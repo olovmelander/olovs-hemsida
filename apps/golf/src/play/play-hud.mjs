@@ -267,11 +267,15 @@ body.pl-clean .pl-clean-hint{display:block}
 .pl-sheet::backdrop{background:transparent}
 .pl-sheet.open{display:grid;animation:pl-fadein .25s}
 @keyframes pl-fadein{from{opacity:0}}
-.pl-sheet-box{width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:0;border-radius:22px;color:var(--ink);font-family:Outfit,system-ui,sans-serif;animation:pl-rise .3s var(--ease)}
-.pl-sheet-box>section,.pl-sheet-box>.pl-pad-in{padding:20px 22px}
+.pl-sheet-box{display:flex;flex-direction:column;width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:hidden;padding:0;border-radius:22px;color:var(--ink);font-family:Outfit,system-ui,sans-serif;animation:pl-rise .3s var(--ease)}
+.pl-sheet-box>.pl-hero,.pl-sheet-box>.pl-tabs,.pl-sheet-box>.pl-actions{flex:none}
+.pl-sheet-box>section,.pl-sheet-box>.pl-pad-in{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px}
+.pl-sheet-box>section[hidden]{display:none}
 .pl-sheet h2{margin:0 0 2px;font-size:26px;font-weight:750}
 .pl-sheet .pl-sub{color:var(--dim);margin:0 0 14px;font-size:13.5px}
-.pl-hero{position:relative;padding:22px 22px 18px;border-bottom:1px solid var(--edge);background:radial-gradient(ellipse at 20% 0%,rgba(95,208,122,.18),transparent 65%)}
+.pl-hero{position:relative;padding:22px 68px 18px 22px;border-bottom:1px solid var(--edge);background:radial-gradient(ellipse at 20% 0%,rgba(95,208,122,.18),transparent 65%)}
+.pl-sheet-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:var(--bv-hit);height:var(--bv-hit);border:1px solid var(--bv-hairline-strong);border-radius:var(--bv-radius-pill);background:var(--bv-surface-2);color:var(--ink);font:600 var(--bv-type-title2)/1 var(--bv-font);cursor:pointer;touch-action:manipulation}
+.pl-sheet-close:hover{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
 .pl-hero.bad{background:radial-gradient(ellipse at 20% 0%,rgba(240,162,58,.16),transparent 65%)}
 .pl-hero h2{font-size:40px;letter-spacing:-.02em;margin:6px 0 4px}
 .pl-hero.good h2{color:var(--turf-hi)}.pl-hero.bad h2{color:#ffc58f}
@@ -319,13 +323,13 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-left{top:max(10px,env(safe-area-inset-top));gap:8px;max-width:calc(100vw - 140px)}
   .pl-right{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));gap:8px}
   .pl-bug{min-height:56px;border-radius:14px}
-  .pl-bug-hole{min-width:46px;padding:0 7px}
+  .pl-bug-hole{min-width:42px;padding:0 6px}
   .pl-bug-hole b{font-size:23px}
-  .pl-bug-main{padding:7px 10px;gap:2px}
+  .pl-bug-main{padding:7px 8px;gap:2px;overflow:hidden}
   .pl-bug-name{font-size:13.5px;max-width:none}
   .pl-bug-main .pl-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pl-bug-guide{display:none}
-  .pl-bug-score{min-width:46px;padding:0 8px}
+  .pl-bug-score{min-width:44px;padding:0 6px}
   .pl-bug-score b{font-size:19px}
   .pl-dist{padding:9px 12px;gap:6px 12px;border-radius:14px}
   .pl-dist-big{font-size:28px}
@@ -341,7 +345,7 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-map-toggle[aria-pressed=true]{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
   /* Mobile portrait declutter: pin distance merges into scorebug, conditions collapse to a single pill,
      and the hole map opens on demand via the top-right toggle (right-edge HUD <30%). */
-  .pl-bug-dist{display:inline-flex;align-items:baseline;gap:4px;margin-top:2px;font:700 var(--bv-type-footnote)/1.15 var(--bv-font);font-variant-numeric:tabular-nums;color:var(--bv-signal);white-space:nowrap}
+  .pl-bug-dist{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin-top:2px;font:700 var(--bv-type-footnote)/1.15 var(--bv-font);font-variant-numeric:tabular-nums;color:var(--bv-signal);white-space:nowrap}
   .pl-bug-dist small{font-weight:550;color:var(--dim);font-size:var(--bv-type-caption)}
   .pl-dist-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:0 10px;border-radius:var(--bv-radius-pill);font:650 var(--bv-type-caption)/1 var(--bv-font);color:var(--dim);cursor:pointer}
   .pl-hud:not(.pl-dist-open) .pl-dist{display:none}
@@ -356,7 +360,7 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-wind-text b{font-size:16px}
   .pl-wind-text>span,.pl-cond-sub,.pl-cond-row .pl-k{display:none}
   .pl-idx{display:none}
-  .pl-bugwrap{max-width:calc(100vw - 186px)}
+  .pl-bugwrap{max-width:calc(100vw - 170px)}
   .pl-bug{max-width:100%}
   .pl-bug-main{min-width:0;flex:1}
   .pl-swing.off{opacity:0}
@@ -389,13 +393,15 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-third b{font-size:21px}
   .pl-third p{font-size:13.5px}
   .pl-power{right:calc(max(14px,env(safe-area-inset-right)) + 92px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 130px);font-size:13.5px}
-  .pl-hero h2{font-size:32px}
+  .pl-hero{padding:16px 64px 12px 16px}
+  .pl-hero h2{font-size:var(--bv-type-title2)}
   .pl-lights{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .pl-light{font-size:11px;padding:6px 2px 5px}
   .pl-light i{height:26px}
-  .pl-sheet-box>section,.pl-sheet-box>.pl-pad-in{padding:16px}
-  .pl-actions{padding:14px 16px 16px}
-  .pl-tabs{margin:12px 16px 0}
+  .pl-sheet-box>section,.pl-sheet-box>.pl-pad-in{padding:12px 16px}
+  .pl-menu .pl-row{margin:7px 0}
+  .pl-actions{padding:12px 16px max(14px,env(safe-area-inset-bottom));background:var(--bv-surface-solid)}
+  .pl-tabs{margin:10px 16px 0}
 }
 @media (max-height:720px) and (min-width:641px){
   .pl-map{width:200px;height:238px}
@@ -404,14 +410,19 @@ body.pl-clean .pl-clean-hint{display:block}
 .pl-map:not(.small){max-height:clamp(120px,calc(100dvh - 610px),300px)}
 .pl-setup-panel{max-height:calc(100dvh - 104px);overflow:auto;z-index:2}
 @media (max-width:640px) and (orientation:portrait){
-  .pl-swing[data-method=drag]{width:94px;right:max(8px,env(safe-area-inset-right))}
+  .pl-swing[data-method=drag]{width:104px;right:max(8px,env(safe-area-inset-right))}
   .pl-swing[data-method=drag] .pl-pad{max-width:100%}
-  .pl-swing-hint{text-align:center}
-  .pl-dock{max-width:calc(100% - 118px);gap:5px}
+  .pl-swing-hint{text-align:center;white-space:nowrap;font-size:var(--bv-type-caption)}
+  .pl-dock{max-width:calc(100% - 126px);gap:5px}
   .pl-club{min-width:0;max-width:100px}
   .pl-club b,.pl-setup-btn b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pl-clubs,.pl-setup-btn{min-width:0}
   .pl-clubs button{width:44px;flex-shrink:0}
+}
+@media (max-width:360px) and (orientation:portrait){
+  .pl-swing[data-method=drag]{width:92px}
+  .pl-swing-hint{white-space:normal}
+  .pl-dock{max-width:calc(100% - 116px)}
 }
 @media (max-width:380px){
   .pl-top [data-practice-exit]{width:54px;min-width:54px;padding:0;font-size:0;gap:0}
@@ -689,7 +700,7 @@ export function createPlayHud({ onMenu, onClub, onView, onSetup, onSetupToggle, 
       q('[data-to]').innerHTML = `${metres(toPin)}<small>m</small>`;
       const bugDist = q('[data-bug-dist]');
       if (bugDist) {
-        const plainPlays = plays ? plays.replace(/<[^>]+>/g, '').replace(/\bsom\s+/i, '').trim() : '';
+        const plainPlays = plays ? plays.replace(/<[^>]+>/g, '').replace(/\bsom\s+/i, '').replace(/\s*m$/i, '').trim() : '';
         bugDist.innerHTML = `${metres(toPin)} m${plainPlays ? ` <small>· ${esc(plainPlays)}</small>` : ''}`;
       }
       const playsEl = q('[data-plays]');

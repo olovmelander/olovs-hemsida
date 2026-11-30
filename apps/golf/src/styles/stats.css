@@ -777,16 +777,16 @@
     height: 3px; border-radius: 3px 3px 0 0; background: #89e5a4;
   }
   .st-tabs button:focus-visible { outline-offset: -3px; border-radius: 6px; }
-  .st-inner { padding: 12px max(12px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .st-inner { padding: 12px max(12px, env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .st-card { border-radius: 16px; }
   .st-leading, .st-leading:has(.st-insights) { gap: 10px; margin-bottom: 12px; }
-  .st-latest { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 14px; gap: 12px 8px; }
+  .st-latest { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 14px; gap: 12px 10px; }
   .sl-main { gap: 9px; }
   .sl-thumb { width: 42px; height: 44px; border-radius: 9px; }
   .sl-course { white-space: normal; }
-  .sl-score { flex-direction: column; align-items: flex-end; gap: 3px; max-width: 112px; text-align: right; }
+  .sl-score { flex-direction: column; align-items: flex-end; gap: 3px; max-width: 152px; text-align: right; }
   .sl-score b { font-size: 32px; }
-  .sl-score-sub span { font-size: 13px; }
+  .sl-score-sub span { font-size: var(--bv-type-caption); line-height: 1.35; }
   .is-single-hole .sl-main, .is-single-hole .sl-facts { grid-column: 1 / -1; }
   .is-single-hole .sl-facts { gap: 0; padding-top: 9px; border-top: 1px solid var(--grid); }
   .is-single-hole .sl-fact { flex: 1; }
