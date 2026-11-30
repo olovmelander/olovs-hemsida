@@ -210,6 +210,20 @@ export function installDetailedHud() {
     }));
   }
 
+  function teeColorFor(name, src) {
+    const inline = src?.style?.color || src?.querySelector('i')?.style?.color;
+    if (inline) return inline;
+    const key = String(name || '').toLowerCase();
+    if (/gul|yellow|guld|gold/.test(key)) return 'var(--bv-flag)';
+    if (/vit|white/.test(key)) return 'var(--bv-ink-1)';
+    if (/bl[åa]|blue/.test(key)) return 'var(--bv-water)';
+    if (/r[öo]d|red/.test(key)) return 'var(--bv-danger)';
+    if (/svart|black/.test(key)) return 'var(--bv-canvas)';
+    if (/orange/.test(key)) return 'var(--bv-warn)';
+    if (/gr[öo]n|green/.test(key)) return 'var(--bv-turf)';
+    return 'var(--bv-ink-2)';
+  }
+
   function syncTeeChipAndList() {
     if (!teesHost || !cardTeeBtn) return;
     const tees = [...teesHost.querySelectorAll('.tee')];
@@ -220,7 +234,7 @@ export function installDetailedHud() {
       const name = active.querySelector('i')?.textContent.trim() || 'Tee';
       const dot = cardTeeBtn.querySelector('.card-tee-dot');
       const label = cardTeeBtn.querySelector('.card-tee-label');
-      if (dot) dot.style.background = active.style.color || active.querySelector('i')?.style.color || 'var(--bv-ink-2)';
+      if (dot) dot.style.background = teeColorFor(name, active);
       if (label) label.textContent = dist ? `${name} ${dist} m` : name;
       cardTeeBtn.setAttribute('aria-label', `Tee: ${name}${dist ? `, ${dist} meter` : ''}. Tryck för att byta tee.`);
     }
@@ -239,7 +253,7 @@ export function installDetailedHud() {
       btn.setAttribute('aria-pressed', String(active));
       const dist = src.querySelector('b')?.textContent.trim() || '';
       const name = src.querySelector('i')?.textContent.trim() || 'Tee';
-      const color = src.style.color || src.querySelector('i')?.style.color || 'var(--bv-ink-2)';
+      const color = teeColorFor(name, src);
       btn.innerHTML = `<span class="card-tee-dot" style="background:${color}"></span><b>${name}</b><span>${dist ? `${dist} m` : ''}</span>`;
       btn.addEventListener('click', () => {
         src.click();
