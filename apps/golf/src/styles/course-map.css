@@ -800,7 +800,9 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
 }
-.map-menu-views button { min-height: 40px; padding: 0 6px; font-size: var(--bv-type-footnote); }
+/* The design system's 44 px floor (--bv-hit): at 40 and 36 px these were the menu's only
+   targets under it, against "nothing a finger must hit on a sheet is under 44 px". */
+.map-menu-views button { min-height: var(--bv-hit); padding: 0 6px; font-size: var(--bv-type-footnote); }
 .map-menu-sun-row {
   display: flex;
   align-items: center;
@@ -816,7 +818,7 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   display: inline-grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.map-sun-seg button { min-height: 36px; padding: 0 10px; font-size: var(--bv-type-caption); }
+.map-sun-seg button { min-height: var(--bv-hit); padding: 0 10px; font-size: var(--bv-type-caption); }
 .map-menu-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -948,6 +950,8 @@ button.map-shot[aria-expanded="true"]::after { margin-top: 3px; transform: rotat
 .map-dot.is-water { background: #3c97d6; }
 .map-dot.is-bunker { background: #f0e5c2; }
 .map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A tee named "61" is narrower than a thumb: every chip keeps the 44 px floor both ways. */
+.map-chips .map-chip { min-width: var(--bv-hit); }
 .map-holes { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
 .map-chip {
   min-height: 44px;
@@ -1713,6 +1717,13 @@ a.map-row-next { text-decoration: none; }
     flex-direction: column;
     align-items: center;
     gap: 8px;
+  }
+  /* The wheel by the left hand stands beside the docked panel, never under it (the panel
+     hid the wheel and Logga), and the bottom column steps right to leave it room. */
+  #courseMap.is-desktop.is-desk-open.is-left .map-thumb-cluster { left: calc(var(--desk-w) + 24px); }
+  #courseMap.is-desktop.is-desk-open.is-left .map-bottom {
+    left: calc(var(--desk-w) + var(--side-width) + 36px);
+    right: 24px;
   }
   #courseMap.is-desktop:not(.is-desk-open) .map-top,
   #courseMap.is-desktop:not(.is-desk-open) .map-bottom {
