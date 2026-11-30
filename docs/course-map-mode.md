@@ -511,8 +511,8 @@ from there. The tour ends on the owner's 27 November case, and its `--far-card` 
 case on its own, on Puttom's 1st: a fix in Stockholm, 444 km away, while the measure card is
 open, on 412 x 915, 360 x 740, a tablet's 768 x 1024 and a 1280 x 800 desk. The release
 journeys run it with `--manual-card`, plain and with sun, left hand and large text; against the
-stack before #218 it fails on every one of the four screens. The whole tour takes about half an
-hour on a GPU and stays a manual check.
+stack before #218 it fails on every one of the four screens. The whole tour (32 runs, about four
+minutes on an idle GPU) stays a manual check.
 
 ## The test round's log
 
