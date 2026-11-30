@@ -37,10 +37,12 @@ It has to be obvious with a glove on, in sunlight, in the middle of a conversati
   dot. Tapping or dragging a new target immediately centres the wheel on its club.
   Clearing a measured point, a new automatic landing, a new hole, or walking 15 m
   from a shot lock also hands the wheel back to the suggestion.
-- **Logga slag** records the selected club. Holding a club for 0.9 s also records it. The club under the finger fills and the
-  whole panel lights up, since a thumb covers the band, and the phone gives a tick where
-  it can. Nothing moves under a finger that is holding. It is a hold and not a tap so that a pocket or a stray
-  thumb cannot start a shot. Letting go early changes nothing.
+- **Logga slag** records the selected club, and it is the one way to log: the button under the wheel names the
+  club (Logga · Dr) and the hole when the shot belongs to another. The wheel only chooses. Until 22 November a
+  hold of 0.9 s on a club also logged it; the map's simplified HUD of that day turned the hold off
+  (`holdToLock: false` in `map-session.js`, and a test that a long press never logs), so a pocket or a thumb
+  resting on the wheel can never start a shot. The owner kept it so on 30 November: one explicit button, no
+  accidental locks. `map-wheel.mjs` still supports a hold, should it come back as a shortcut.
 - **The confirmation** names the played hole, stroke and club. It shows the previous length for a measurable shot, or “osäker längd” when the fixes are imprecise or a lock appears to have been missed.
 - **By the ball** the band turns green: that one sign says it is locked.
 - **While walking**, “Från slaget” shows the distance from the recorded ball position when both GPS fixes are accurate enough.
@@ -51,8 +53,8 @@ The Mät slag button is gone: the wheel does its job.
 
 | The situation | What the player does | What is recorded |
 | --- | --- | --- |
-| Standing at the ball, first shot | Holds the club | A shot opens at this fix |
-| Standing at the ball, next shot | Holds the next club | The last shot ends here, with its length and lie, and the new one opens |
+| Standing at the ball, first shot | Chooses the club, then Logga | A shot opens at this fix |
+| Standing at the ball, next shot | Chooses the next club, then Logga | The last shot ends here, with its length and lie, and the new one opens |
 | On the next tee | Waits for a second fresh fix after 20 s, or selects Spela hål in the hole sheet | The previous hole closes and the player can log the tee shot. Until the change, the log button names the hole being played. |
 | Second lock within 12 m | Chooses Byt klubba, Nytt slag or Omslag +1 | Changed club, a duffed shot, or stroke and distance |
 | Slip of the thumb | Ångra | Reverts the last shot action and its calculated score fields. Hand-entered scores remain on the card. |
@@ -80,7 +82,7 @@ length is rough. That shapes the design:
 - **Putts are counted, never measured:** they are shorter than the error.
 - **A player must stand at the ball.** The lock is taken as the ball's spot.
 - **A position over 10 s old is not trusted:** a phone just woken shows where it was. A
-  lock waits up to 10 s for a fresh fix, and otherwise asks to be held again.
+  lock waits up to 10 s for a fresh fix, and otherwise asks to be logged again.
 
 Height and wind are not taken out of the lengths yet. Height gained is stored per shot, so
 that can come later without losing a round.
@@ -114,4 +116,4 @@ map no frames. `map-session.js` joins them to the GPS, the card and the suggesti
 are stored on the phone under `banvy-map-shots-v1`, the newest 6,000, across all courses.
 
 **Not yet proven:** nothing here has been tried on a real course, or on a real phone with a
-glove on. The wheel's feel and the 0.9 s hold are the first things to judge there.
+glove on. The wheel's feel and reaching Logga with the thumb that spins it are the first things to judge there.

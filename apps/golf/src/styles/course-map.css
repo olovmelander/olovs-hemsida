@@ -1355,6 +1355,9 @@ a.map-row-next { text-decoration: none; }
 .is-tight .map-locked:not(.map-same) { flex-wrap: wrap; padding: 6px; }
 .is-tight .map-locked:not(.map-same) b { flex: 1 0 100%; padding: 2px 6px; white-space: normal; }
 .is-tight .map-locked:not(.map-same) button { flex: 1; }
+/* "Logga · Putt" in large text: the button gives up its icon before its words, as the narrowest phones' tools
+   do (cut by three pixels on a 412 px phone and on one on its side, the HUD tour, 30 November) */
+.is-large .map-log-fab svg { display: none; }
 /* ---- the wheel by the other hand (left-thumb mirror) ---- */
 .is-left .map-thumb-cluster { right: auto; left: calc(env(safe-area-inset-left, 0px) + 10px); }
 .is-left .map-bottom {
@@ -1366,6 +1369,10 @@ a.map-row-next { text-decoration: none; }
 .is-left.is-tight .map-locked:not(.map-same) { margin-right: 0; margin-left: 0; }
 @media (orientation: landscape) and (max-height: 520px) {
   .is-left .map-thumb-cluster { right: auto; left: calc(env(safe-area-inset-left, 0px) + 10px); }
+  /* the distance card keeps its corner when the wheel goes left, and on a phone on its side the stack would
+     climb into it: a message or a prompt over the green's numbers (the HUD tour, 30 November). The stack keeps
+     clear of that column, as it does of the wheel's for the right hand. */
+  .is-left .map-bottom { right: calc(env(safe-area-inset-right, 0px) + max(var(--side-width), 104px) + 18px); }
   .map-locked:not(.map-same) b { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.2; }
 }
 

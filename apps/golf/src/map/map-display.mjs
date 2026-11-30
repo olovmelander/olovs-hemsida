@@ -13,6 +13,17 @@ export function activeFrameMs(previous, requestedAt, nextStart) {
   return Math.max(0, nextStart - previous.start - idle);
 }
 
+/* Score and putt keys a fingertip wide (the 44 px floor): where one row of `count` keys in `width` px would make
+   them narrower, they wrap into balanced rows, and this is the number of columns (0: one row as before). */
+export const KEY_FLOOR = 44, KEY_GAP = 5;
+export function keyColumns(count, width, { floor = KEY_FLOOR, gap = KEY_GAP } = {}) {
+  if (!count || !(width > 0)) return 0;
+  const per = Math.max(1, Math.floor((width + gap) / (floor + gap)));
+  if (count <= per) return 0;
+  const rows = Math.ceil(count / per);
+  return Math.ceil(count / rows);
+}
+
 export const DISPLAY_KEY = 'banvy-map-display-v1';
 const KEY = DISPLAY_KEY;
 /* Above this a player has turned the size up: the system's default is 17 px. */
