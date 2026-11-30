@@ -304,8 +304,8 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   missing round a hole when zooming out). The stands and objects of a 1 m tile are about
   7 KB against its ground's 50, so a wide view fetches only those for tiles the 1 m ground
   has not reached, plants them on the coarser ground in memory, and keeps them for the
-  visit (`store.forest`). Tiles outside a saved course's holes are not saved, so offline a
-  wood there stays painted.
+  visit (`store.forest`). A saved course keeps the stands and objects of every wood its
+  framed views show; offline, a wood only a panned or zoomed view reaches stays painted.
 - **The active hole keeps its trees.** The map uses the hole's published ground tiles
   to keep its measured trees visible when zooming out. Tree buffers survive changes
   in terrain detail. Beyond the hole, the forest thins with distance and the painted
@@ -541,6 +541,15 @@ course data and published tiles. Open the start sheet or Meny → Bana to check 
 download and restore missing files. Start GPS and use the map online even when
 offline storage is unavailable. The planner retries a failed terrain request while
 the golfer stays on the same hole.
+
+Since 30 November the tiles saved are the ones the map's own views ask for
+(`map-offline-views.mjs`, held to every published course by its test): each view a
+golfer reaches with the map's buttons and the follow mode, and the overview, is framed
+as `map-session.js` frames it on a phone, and the tile chooser and the forest are run on
+it until everything they asked for has arrived; a hole's own 1 m tiles missed tiles at a
+view's edge, and the blanket of every level-3 tile was mostly never drawn. A hole framed
+straight from the overview is about twice as wide (`frameHole` takes the flag's room from
+the overview's distance) and can still draw a 1 m tile from the tile above it.
 
 ## Checks
 
