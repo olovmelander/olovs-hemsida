@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ATMOSPHERE_PRESETS } from './atmosphere-presets.mjs';
 import { paintedAtmosphere } from './painted-world-palette.mjs';
-import { WATER_ROAD, schlick, roadGrazing, roadCloudShare, reliefSunOf } from './water-road.mjs';
+import { WATER_ROAD, schlick, roadGrazing, roadCloudShare, reliefSunOf, glintAboveAt } from './water-road.mjs';
+import { preparedTintAllowed } from './prepared-ground-tint.mjs';
 
 const painted = name => paintedAtmosphere(name, ATMOSPHERE_PRESETS[name]);
 const cosd = d => Math.cos(d * Math.PI / 180);
@@ -57,7 +58,7 @@ describe('the water road pass', () => {
     expect(shading).toMatch(/const sparkle = road\n\s+\? waterSun\.mul\(sunRoad\(\{ nh: N\.dot\(H\), vh: V\.dot\(H\), sunUp: uSun\.y, sunlight: sunlit \}\)\)/);
     expect(shading).toMatch(/const sigma = nordic && !road \?/);
     /* the road takes the clouds inside sunRoad, so not a second time */
-    expect(shading).toMatch(/c = c\.add\(sunlit && !road \? sparkle\.mul\(sunlit\) : sparkle\);/);
+    expect(shading).toMatch(/c = c\.add\(sunlit && !road \? glinting\.mul\(sunlit\) : glinting\);/);
     expect(shading).toContain('mirrorShare({ fres, glow: glowShare })');
     expect(shading).toContain('const params = reflection?.params ?? WATER_REFLECTION;');
     expect(shading).toContain('const hit = reflection ? reflection.trace(positionWorld, ray) : vec4(0);');
@@ -89,5 +90,40 @@ describe('the water road pass', () => {
     expect(main).toMatch(/new THREE\.Mesh\(g, seaSheetMat \?\? openSeaMat\)/);
     expect(main).toMatch(/const oceanMat = CONTINUOUS_OCEAN \? makeWater\(\{showBed:false,ocean:true\}\) : openSeaMat;/);
     expect(main).toMatch(/const m = new THREE\.Mesh\(g, openSeaMat\);\n\s+m\.renderOrder = 5;/);
+  });
+});
+
+describe('the glint from above', () => {
+  /* A broad pale blotch on Malaren from above (Bro Hof's blind review, 27 November): every pixel inside the
+     dabs' window lit, since the ripples tilt a facet by about two degrees and the window is five to ten. */
+  const { steep, speckle } = WATER_ROAD.above;
+  it('is a field of sparkles as the eye looks down, and untouched along the water', () => {
+    for (const mark of [0, 0.1, 0.3, 0.9]) {
+      expect(glintAboveAt(steep[0] - 0.05, mark), 'a tee view, golden hour: the road as it was').toBe(1);
+      expect(glintAboveAt(1, mark)).toBeCloseTo(mark <= speckle[0] ? 0 : mark >= speckle[1] ? 1 : glintAboveAt(1, mark), 9);
+    }
+    expect(glintAboveAt(1, speckle[0])).toBe(0);
+    expect(glintAboveAt(1, speckle[1])).toBe(1);
+    /* halfway down, half the way to the sparkles */
+    expect(glintAboveAt((steep[0] + steep[1]) / 2, 0)).toBeCloseTo(0.5, 6);
+  });
+
+  it('keeps about a fifth of the surface sparkling, so it still reads as the sun on water', async () => {
+    const { fillGroundDetailPixels } = await import('./ground-detail-texture.mjs');
+    const pixels = new Uint8ClampedArray(512 * 512 * 4);
+    fillGroundDetailPixels(pixels, 512, { seamless: true });
+    let sum = 0;
+    for (let i = 3; i < pixels.length; i += 4) sum += glintAboveAt(1, pixels[i] / 255);
+    const share = sum / (512 * 512);
+    expect(share).toBeGreaterThan(0.12);
+    expect(share).toBeLessThan(0.35);
+  });
+
+  it('reads the glint mask from the water shader, and its before draws prepared data', () => {
+    const shading = fs.readFileSync(new URL('./water-shading.mjs', import.meta.url), 'utf8');
+    expect(shading).toContain('glintAbove({ V, speckle })');
+    expect(shading).toContain('texture(DETAIL, wp.mul(WATER_ROAD.above.scale)');
+    expect(shading).toContain('const glinting = speckle ? sparkle.mul(glintAbove({ V, speckle })) : sparkle;');
+    expect(preparedTintAllowed('?bana=bro-hof-stadium&glintabove=0')).toBe(true);
   });
 });

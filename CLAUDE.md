@@ -380,7 +380,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   under a high sun. Do not trade the far dabs for a smooth glow again: past
   800 m they are steady, and the glow read as a smear. (That expectation in
   `nordic-water.mjs` is the `?waterroad=0` before; keep its `slopeSpread` in
-  step with `water-normal-texture.mjs`.) The reflection takes the sky's own sun
+  step with `water-normal-texture.mjs`.) Looked down on, the glint is a field of
+  sparkles from the detail texture's glint mask, never one lit sheet: the dabs'
+  window is wider than the ripples' tilt, so from above every pixel in it lit and
+  lay on a lake as a milky blotch (`water-road.mjs` `glintAbove`, 30 November;
+  `?glintabove=0`). Along the water, the road is untouched. The reflection takes the sky's own sun
   glow, mirrored more inside its lobe, and a lake's dark far-shore band, read
   off a calmer surface; sea sheets are drawn as open sea, without it. From
   above the body shows the ripples' relief, ruffled in a gusty patch and glassy
@@ -455,6 +459,7 @@ land cover's WATER class is a colour verdict: never paint from it. See
   - reeds stand at the first lake's level by any water, as before, and also
     where the ground lies at a lake's or pond's own level beside it
     (`reedWaterAt`); that rule moves plantings, so change it only with a re-bake.
+    No reed stands in sand: bunkers, open sand and waste areas (`?reedsand=0`).
 
   `?groundedges=0`, `?stripereach=0`, `?hardground=0`, `?coverlight=0`,
   `?covershadow=0`, `?covercolour=0` and `?coverseat=0` are drawn befores;

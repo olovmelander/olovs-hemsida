@@ -38,6 +38,8 @@ export function preparedTintAllowed(search) {
     'houses', 'roofs', 'houseparts',
     // nor do the water road pass's: the sun's road, the water's mirror, the waves' relief and the open sea are drawn
     'waterroad', 'watermirror', 'waterrelief', 'opensea',
+    // nor does the glint from above: a field of sparkles is drawn
+    'glintabove',
     // nor do the water from above's: the water's cloud shade and its patches seen from above are drawn
     'watercloud', 'waterlanes',
     // nor does the shores' fade: the sheet's opacity is drawn (waterreach, waterlevel and
