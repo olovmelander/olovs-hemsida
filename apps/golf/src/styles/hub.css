@@ -737,16 +737,20 @@
 
 @media (max-width: 768px) {
   .lobby-top {
-    grid-template-columns: auto 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--bv-space-2);
     padding: max(var(--bv-space-2), env(safe-area-inset-top, 0px)) var(--pad) var(--bv-space-2);
   }
-  .lobby-top .hub-brand { grid-column: 1; grid-row: 1; }
+  .lobby-top .hub-brand { order: 1; flex: none; }
   .lobby-top-nav { display: none; }
-  .lobby-top .lobby-top-end { grid-column: 2; grid-row: 1; justify-self: end; }
+  .lobby-top .lobby-top-end { order: 2; margin-left: auto; max-width: 100%; }
+  .lobby-top .hub-top-actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   .lobby-map-quick { display: inline-flex; height: auto; min-height: var(--bv-hit); padding: 8px var(--bv-space-3); font-size: var(--bv-type-body-rem); }
   .lobby-map-quick-icon { display: inline-flex; align-items: center; }
-  .lobby-top .lobby-top-search { grid-column: 1 / -1; grid-row: 2; }
+  .lobby-top .lobby-top-search { order: 3; flex: 1 0 100%; }
   .lobby-search-key { display: none; }
   .lobby-filter-btn { display: inline-flex; }
   .lobby-filter-text { display: none; }
@@ -798,9 +802,10 @@
 /* Mobile landscape & virtual keyboard open: hide bottom tab bar so content gets full height */
 @media (max-height: 500px) {
   .hub-tabbar { display: none !important; }
-  .lobby-top { grid-template-columns: auto minmax(180px, 1fr) auto; padding-block: 6px; }
-  .lobby-top-search { grid-column: auto; grid-row: auto; }
-  .lobby-top .lobby-top-end { grid-column: auto; grid-row: auto; }
+  .lobby-top { display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; padding-block: 6px; }
+  .lobby-top .hub-brand { order: 0; }
+  .lobby-top .lobby-top-search { order: 0; flex: initial; grid-column: auto; grid-row: auto; }
+  .lobby-top .lobby-top-end { order: 0; margin-left: 0; grid-column: auto; grid-row: auto; }
   .lobby-top-nav { display: flex; }
   .lobby-map-quick { display: inline-flex; }
   .lobby-filter-btn { display: inline-flex; height: var(--bv-hit); }
