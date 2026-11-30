@@ -90,8 +90,8 @@ describe('a saved course with no signal', () => {
      pixels a CSS pixel), recorded from the app; tools/check-map-field.mjs reopens the
      saved course there offline. The old saved set missed the tiles named here. */
   const OPENED = {
-    veckefjarden: { camera: { x: 220.9169, y: 23.9386, z: -186.4633, distance: 528.0756, bearing: 2.3101615711451373 }, missed: ['l0/10/7', 'l1/5/3'] },
-    visby: { camera: { x: -412.8767, y: 5.6555, z: 0.2420, distance: 431.6595, bearing: -2.240944157810842 }, missed: ['l0/4/8'] },
+    veckefjarden: { camera: { x: 221.2044, y: 23.9208, z: -186.8005, distance: 528.0544, bearing: 2.3101615711451373 }, missed: ['l0/10/7', 'l1/5/3'] },
+    visby: { camera: { x: -406.1232, y: 6.6373, z: 9.3403, distance: 434.7301, bearing: -2.240944157810842 }, missed: ['l0/4/8'] },
   };
   for (const [slug, opened] of Object.entries(OPENED)) {
     it(`${slug}: saves every tile hole 9 asks for as the map opens on it`, () => {
@@ -189,7 +189,10 @@ describe('a saved course with no signal', () => {
       `minDistance: ${minDistance.course}, pivot: shown`,
       `+ Math.max(${flagRoom.least}, camera.state.distance * ${flagRoom.share}), h.pin[1]]`,
       'const rest = guidancePosition().source === \'tee\' ? [from, ...h.line.slice(1)] : [from];',
-      'h.green.ring.filter((_, i) => i % 3 === 0), h.green.c].map(lifted)',
+      'const ahead = Math.hypot(from[0] - h.green.c[0], from[1] - h.green.c[1]) + 10;',
+      'const fairway = (h.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0',
+      '&& Math.hypot(p[0] - h.green.c[0], p[1] - h.green.c[1]) < ahead));',
+      'const points = [...rest, ...fairway, ...h.green.ring.filter((_, i) => i % 3 === 0), h.green.c].map(lifted);',
       'const points = [...h.green.ring, h.green.c].map(lifted);',
       'const points = course.holes.flatMap(each => [each.line[0], each.green.c]);',
       `exaggeration: ${VIEW_FRAMING.relief},`,

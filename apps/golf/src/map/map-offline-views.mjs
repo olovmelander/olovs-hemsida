@@ -98,7 +98,11 @@ export function frameView({ course, hole, kind, from, source = 'tee', flagRoom, 
     camera.fit(points, { bearing: bearingOf(from, hole.green.c), tilt: tilt.green, insets: screen.insets, minDistance: VIEW_FRAMING.minDistance.green, pivot: shown });
   } else {
     const rest = source === 'tee' ? [from, ...hole.line.slice(1)] : [from];
-    const points = [...rest, ...hole.green.ring.filter((_, i) => i % 3 === 0), hole.green.c].map(lifted);
+    /* and the fairway still to play, which frames a dogleg's outer edge */
+    const ahead = Math.hypot(from[0] - hole.green.c[0], from[1] - hole.green.c[1]) + 10;
+    const fairway = (hole.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0
+      && Math.hypot(p[0] - hole.green.c[0], p[1] - hole.green.c[1]) < ahead));
+    const points = [...rest, ...fairway, ...hole.green.ring.filter((_, i) => i % 3 === 0), hole.green.c].map(lifted);
     const room = flagRoom ?? Math.max(VIEW_FRAMING.flagRoom.least, before * VIEW_FRAMING.flagRoom.share);
     points.push([hole.pin[0], shown(hole.pin[0], hole.pin[1]) + room, hole.pin[1]]);
     camera.fit(points, { bearing: bearingOf(from, hole.green.c), tilt: tilt[kind], insets: screen.insets, minDistance, pivot: shown });
