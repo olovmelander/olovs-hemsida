@@ -197,6 +197,14 @@
   box-shadow: var(--bv-shadow-1);
 }
 
+.bv-dag .bv-seg > button[aria-selected="true"],
+.bv-dag .bv-seg > button[aria-pressed="true"],
+.bv-dag .bv-seg > button.is-active,
+.bv-dag .bv-seg > label:has(input:checked) > span {
+  background: var(--bv-surface-solid);
+  border-color: var(--bv-hairline-strong);
+}
+
 /* Interactive states */
 .bv-btn-primary:active:not(:disabled),
 .bv-btn-secondary:active:not(:disabled),
@@ -237,10 +245,14 @@
 @media (hover: hover) and (pointer: fine) {
   .bv-btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
   .bv-btn-secondary:hover:not(:disabled),
-  .bv-icon-btn:hover:not(:disabled),
-  .bv-toggle:hover:not(:disabled),
-  .bv-pill:hover:not(:disabled) {
+  .bv-toggle:hover:not(:disabled) {
     background: var(--bv-surface-3);
+    border-color: var(--bv-selected-border);
+    color: var(--bv-ink-1);
+  }
+  .bv-icon-btn:hover:not(:disabled),
+  .bv-pill:hover:not(:disabled) {
+    background: linear-gradient(var(--bv-surface-3), var(--bv-surface-3)), var(--bv-surface-glass);
     border-color: var(--bv-selected-border);
     color: var(--bv-ink-1);
   }
