@@ -24,7 +24,7 @@ import { restoredSyncEntries } from './sync-model.mjs';
 import { prepareLiveBackup } from './live-rounds.mjs';
 import { groupCourses, layoutLabel } from './course-clubs.mjs';
 import { savedCourseStatus } from '../map/map-offline-status.mjs';
-import { displayChoices, systemDisplay } from '../map/map-display.mjs';
+import { displayChoices, resolveSunActive, sleepPreference, sunModeOf, systemDisplay } from '../map/map-display.mjs';
 import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
 import { parseBag } from '../engine/caddie.js';
@@ -88,7 +88,18 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   el.setAttribute('aria-labelledby', 'settingsTitle');
 
   const s = readSettings(storage());
-  const display = displayChoices(readText(storage(), MAP_KEYS.display), systemDisplay());
+  const rawDisplay = readText(storage(), MAP_KEYS.display);
+  const display = displayChoices(rawDisplay, systemDisplay());
+  let sunMode = sunModeOf(rawDisplay);
+  const SUN_CHOICES = [
+    { value: 'dag', label: 'Dag' },
+    { value: 'auto', label: 'Auto' },
+    { value: 'natt', label: 'Natt' },
+  ];
+  const saveDisplay = () => {
+    const allowSleep = sleepPreference(readText(storage(), MAP_KEYS.display));
+    return writeText(storage(), MAP_KEYS.display, JSON.stringify({ ...display, sunMode, allowSleep }));
+  };
   const webgpu = typeof navigator !== 'undefined' && 'gpu' in navigator;
 
   el.innerHTML = `
@@ -149,7 +160,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
             </div>
             <h3 class="set-subhead" id="set-map" tabindex="-1">Lätt 3D</h3>
             <div class="set-panel">
-              ${switchRow('sun', 'Solläge', 'Ljusa paneler som syns i starkt solljus.', display.sun)}
+              ${row('Skärmläge', 'Dag ger ljusa paneler i solljus. Auto växlar automatiskt under pågående runda i dagsljus.', seg('sunmode', SUN_CHOICES, sunMode, 'lbl-sunmode'), { id: 'lbl-sunmode' })}
               ${switchRow('large', 'Större text', '', display.large)}
               ${switchRow('left', 'Klubbhjulet till vänster', 'För dig som håller telefonen i vänster hand.', display.left)}
               <details class="set-disclosure set-preference">
@@ -221,6 +232,11 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     light: v => writeSettings(storage(), { light: v }),
     view: v => writeSettings(storage(), { view: v }),
     fps: v => writeText(storage(), FRAME_CAP_KEY, Number(v)),
+    sunmode: v => {
+      sunMode = v;
+      display.sun = resolveSunActive(sunMode, { contrast: systemDisplay().contrast });
+      return saveDisplay();
+    },
     maplight: v => writeText(storage(), MAP_KEYS.light, v),
     mapdetail: v => writeText(storage(), MAP_KEYS.quality, Number(v)),
   };
@@ -241,11 +257,11 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     rings: on => writeText(storage(), MAP_KEYS.rings, on ? '1' : '0'),
     contours: on => writeText(storage(), MAP_KEYS.contours, on ? '1' : '0'),
   };
-  /* the map stores its three looks as one choice (map-display.mjs createDisplay) */
-  for (const name of ['sun', 'large', 'left']) {
+  /* the map stores its looks as one choice (map-display.mjs createDisplay) */
+  for (const name of ['large', 'left']) {
     onSwitch[name] = on => {
       display[name] = on;
-      return writeText(storage(), MAP_KEYS.display, JSON.stringify(display));
+      return saveDisplay();
     };
   }
 
@@ -558,18 +574,20 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
      again (the map or the course may have changed a value meanwhile). */
   function sync() {
     const now = readSettings(storage());
-    const fresh = displayChoices(readText(storage(), MAP_KEYS.display), systemDisplay());
+    const storedDisplay = readText(storage(), MAP_KEYS.display);
+    const fresh = displayChoices(storedDisplay, systemDisplay());
     Object.assign(display, fresh);
+    sunMode = sunModeOf(storedDisplay);
     const values = {
       quality: now.quality, renderer: now.renderer, light: now.light, view: now.view,
-      fps: readFrameCap(storage()), maplight: mapLight(storage()), mapdetail: mapDetail(storage()),
+      fps: readFrameCap(storage()), sunmode: sunMode, maplight: mapLight(storage()), mapdetail: mapDetail(storage()),
     };
     for (const [name, value] of Object.entries(values)) {
       for (const input of el.querySelectorAll(`input[name="${name}"]`)) input.checked = input.value === String(value);
     }
     showLightChoice('light');
     showLightChoice('maplight');
-    const switches = { dev: readText(storage(), DEV_OVERLAY_KEY) === '1', sun: display.sun, large: display.large, left: display.left,
+    const switches = { dev: readText(storage(), DEV_OVERLAY_KEY) === '1', large: display.large, left: display.left,
       hazards: mapSwitch(storage(), MAP_KEYS.hazards), rings: mapSwitch(storage(), MAP_KEYS.rings, '0'), contours: mapSwitch(storage(), MAP_KEYS.contours) };
     for (const [name, on] of Object.entries(switches)) { const input = el.querySelector(`[data-switch="${name}"]`); if (input) input.checked = on; }
     showHcp();

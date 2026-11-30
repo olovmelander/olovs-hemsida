@@ -843,6 +843,12 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   color: var(--ink);
   font-weight: 700;
 }
+.bv-dag .map-menu-tabs button[aria-selected="true"],
+.bv-dag .map-desk-tabs button[aria-selected="true"] {
+  background: var(--bv-surface-solid);
+  border-color: var(--bv-hairline-strong);
+  box-shadow: var(--bv-shadow-1);
+}
 .map-siblings { display: grid; gap: 4px; margin-bottom: 10px; }
 .map-sibling-btn { padding: 6px 10px; border-radius: var(--bv-radius-control); background: var(--fill); }
 .map-menu-pane[hidden] { display: none; }
@@ -956,6 +962,8 @@ button.map-shot[aria-expanded="true"]::after { margin-top: 3px; transform: rotat
   cursor: pointer;
 }
 .map-chip[aria-pressed="true"] { background: var(--fill-on); color: var(--ink-on); }
+.map-holes .map-chip[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--bv-ink-1); font-weight: 800; }
+.bv-dag .map-holes .map-chip[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; min-width: 0; }
 .map-keys .map-chip { min-height: 44px; padding: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
 .map-keys-strokes .map-chip { min-height: 48px; font-size: 20px; }
