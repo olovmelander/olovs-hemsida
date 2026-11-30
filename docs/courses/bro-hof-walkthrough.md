@@ -135,9 +135,12 @@ build's own records, and a test fails when they fall behind. Everything else is 
 - **From the blind looks of 27 November after the mown banks** (kept as faults in `visual-review.json`): the sun's
   glitter on the water reads as static in Lätt 3D at the hole view's zoom (Castle 17, Stadium 9 and 15;
   `map-gl.mjs`); and the reach's slab in the pond on Stadium 7 (above). The first of the two looks also saw, from
-  above on Stadium 4 and 14, a lake's mirror of the sky's sun glow as a broad pale blotch on the sun's side; it is
-  the same with `?waterreflect=0`, so it is the water's own shading (`water-shading.mjs`), and it touches every
-  course. The earlier look's cut-off carry pills (Stadium 11, 13 and 16, Castle 12) were put right the same evening:
+  above on Stadium 4 and 14, a broad pale blotch on the lakes on the sun's side: the sun's glint drawn as one lit
+  sheet, since the dabs' window is wider than the ripples' tilt. Since 30 November it is a field of sparkles
+  (`water-road.mjs` `glintAbove`, `?glintabove=0`), and no reed stands in sand (`?reedsand=0`; none did on any course
+  that day). The blind look of 30 November after that doubted neither, and kept one new fault: on Castle 1 Lätt 3D's
+  hole view frames the line, not the fairway's width at the dogleg, so from about 200 to 300 m the fairway's left
+  side and the aim ring stand at the screen's left edge (`map-session.js`). The earlier look's cut-off carry pills (Stadium 11, 13 and 16, Castle 12) were put right the same evening:
   every hazard pill whose middle is on the screen is shown whole, and a bunker's takes the side of its sand that fits
   (`map-overlay.mjs`); and the map draws the islands a lake holds as land (`map-course.mjs` `islands`, holes in the
   lake's path in `map-paint.mjs`; `?waterislands=0` draws them under the water, as in the detailed course).
