@@ -30,7 +30,7 @@ import { createClubWheel } from './map-wheel.mjs';
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { shotHud } from './map-shot-hud.mjs';
 import { createDiary } from './map-diary.mjs';
-import { activeFrameMs, createDisplay } from './map-display.mjs';
+import { activeFrameMs, createDisplay, keyColumns } from './map-display.mjs';
 import { dateText, markCardOverflow, renderClubs, renderHoleHistory, renderRound, renderRounds } from './map-panels.mjs';
 import { atTheTurn, courseLength, dropRound, dropRoundShots, holeHistory, holesScored, isRoundComplete, keepRound, parseRounds, roundEntry, roundIsOver, roundRecord, roundSummary, roundText, roundTrend, storeRounds } from './map-rounds.mjs';
 import { createTeeWatch } from './map-follow.mjs';
@@ -981,7 +981,12 @@ async function start() {
     const rest = guidancePosition().source === 'tee' ? [from, ...h.line.slice(1)] : [from];
     if (state.guidance?.target) rest.push(state.guidance.target);
     for (const leg of state.guidance?.legs ?? []) rest.push(leg.point);
-    const points = [...rest, ...h.green.ring.filter((_, i) => i % 3 === 0), h.green.c].map(lifted);
+    /* and the fairway still to play: framed on its line alone, a dogleg's outer edge and the aim ring at its
+       corner stood off the screen (Castle 1 at Bro Hof, the blind review of 30 November) */
+    const ahead = Math.hypot(from[0] - h.green.c[0], from[1] - h.green.c[1]) + 10;
+    const fairway = (h.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0
+      && Math.hypot(p[0] - h.green.c[0], p[1] - h.green.c[1]) < ahead));
+    const points = [...rest, ...fairway, ...h.green.ring.filter((_, i) => i % 3 === 0), h.green.c].map(lifted);
     /* Room above the flag, which stands taller than the green it marks. */
     points.push([h.pin[0], shown(h.pin[0], h.pin[1]) + Math.max(10, camera.state.distance * 0.05), h.pin[1]]);
     const saved = { ...camera.state };
@@ -3871,6 +3876,19 @@ async function start() {
   }
   addEventListener('resize', resize);
   addEventListener('orientationchange', resize);
+  /* Every score and putt key a fingertip wide (the 44 px floor): a row that would make them narrower wraps
+     into balanced rows, three and three or three and two, measured from the room the keys really have. On a
+     375 px phone the prompt beside the wheel drew them 33 px wide (the HUD tour, 30 November). */
+  const fitKeys = keys => {
+    const cols = keyColumns(keys.children.length, keys.clientWidth);
+    keys.style.gridAutoFlow = cols ? 'row' : '';
+    keys.style.gridTemplateColumns = cols ? `repeat(${cols}, minmax(0, 1fr))` : '';
+  };
+  const keyRows = new ResizeObserver(entries => { for (const entry of entries) fitKeys(entry.target); });
+  for (const keys of [ui.promptKeys, ui.strokeKeys, ui.puttKeys]) keyRows.observe(keys);
+  const keysChanged = new MutationObserver(records => { for (const record of records) fitKeys(record.target); });
+  for (const keys of [ui.promptKeys, ui.strokeKeys, ui.puttKeys]) keysChanged.observe(keys, { childList: true });
+
   const hudSize = new ResizeObserver(() => {
     const box = root.getBoundingClientRect();
     if (box.width !== camera.state.width || box.height !== camera.state.height) resize();

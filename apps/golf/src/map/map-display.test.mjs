@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { activeFrameMs, displayChoices, resolveSunActive, sleepPreference, sunModeOf } from './map-display.mjs';
+import { activeFrameMs, displayChoices, keyColumns, resolveSunActive, sleepPreference, sunModeOf } from './map-display.mjs';
 import { diaryCounts, parseDiary, trimDiary } from './map-diary.mjs';
 
 const plain = { contrast: false, textPixels: 16 };
@@ -121,5 +121,25 @@ describe('the HUD for a finger, an ear and either hand', () => {
   it('stands the left hand\'s wheel beside a desk\'s docked panel, never under it', () => {
     expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-thumb-cluster \{ left: calc\(var\(--desk-w\) \+ 24px\); \}/);
     expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-bottom \{\s*left: calc\(var\(--desk-w\) \+ var\(--side-width\) \+ 36px\);/);
+  });
+});
+
+describe('score and putt keys a fingertip wide', () => {
+  /* On a 375 px phone the score prompt beside the wheel drew its six keys 33 px wide (the HUD tour, 30 November). */
+  const width = (cols, key = 44) => cols * key + (cols - 1) * 5;
+  it('keeps one row while every key is at least 44 px', () => {
+    expect(keyColumns(6, width(6))).toBe(0);
+    expect(keyColumns(5, 260)).toBe(0);
+    expect(keyColumns(0, 200)).toBe(0);
+    expect(keyColumns(6, 0)).toBe(0);
+  });
+  it('wraps into balanced rows where one row would be narrower', () => {
+    expect(keyColumns(6, 223)).toBe(3); /* strokes in a 375 px prompt: three and three */
+    expect(keyColumns(5, 203)).toBe(3); /* putts in a 360 px prompt: three and two */
+    expect(keyColumns(7, 260)).toBe(4); /* the sheet's six and + on the narrowest phone: four and three */
+    for (const [count, room] of [[6, 223], [5, 203], [7, 260], [6, 140]]) {
+      const cols = keyColumns(count, room);
+      expect((room - (cols - 1) * 5) / cols, `${count} keys in ${room} px`).toBeGreaterThanOrEqual(44);
+    }
   });
 });
