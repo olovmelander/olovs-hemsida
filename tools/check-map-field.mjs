@@ -23,6 +23,17 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const failures = [];
 const expect = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failures.push(what); };
+/* Since 22 November a phone's dock is Meny alone: the scorecard opens from it, and a
+   sheet closes by its own x (the scrim lies over the dock). */
+async function openScore(on) {
+  await on.click('[data-menu]');
+  await on.click('[data-menu-score]');
+  await on.locator('[data-score-sheet]').waitFor();
+}
+async function closeSheet(sheet, on = page) {
+  await on.click(`${sheet} [data-close]`);
+  await on.waitForFunction(() => !document.querySelector('.map-sheet:not([hidden])'));
+}
 const settled = page => page.waitForFunction(() => {
   const s = V3DMap.stats();
   return s.frames > 0 && s.busy === 0 && !V3DMap.state.flight && !V3DMap.state.opening
@@ -40,6 +51,26 @@ const browser = await chromium.launch({ ...browserExecutable(), args: browserArg
 const context = await browser.newContext({
   viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
   serviceWorkers: 'allow',
+});
+/* The words in the pills the map paints on its last frame: the recommended shot's
+   length is one of them, since the card only opens for a tap (22 November). */
+await context.addInitScript(() => {
+  window.mapPillTexts = [];
+  const ctx = CanvasRenderingContext2D.prototype;
+  const clear = ctx.clearRect, rounded = ctx.roundRect, write = ctx.fillText;
+  let pill = false;
+  ctx.clearRect = function (...args) {
+    if (this.canvas.matches('.map-marks')) window.mapPillTexts.length = 0;
+    return clear.apply(this, args);
+  };
+  ctx.roundRect = function (...args) {
+    if (this.canvas.matches('.map-marks')) pill = true;
+    return rounded.apply(this, args);
+  };
+  ctx.fillText = function (text, ...position) {
+    if (pill && this.canvas.matches('.map-marks')) { window.mapPillTexts.push(text); pill = false; }
+    return write.call(this, text, ...position);
+  };
 });
 const page = await context.newPage();
 const problems = [];
@@ -206,8 +237,13 @@ if (SLUG === 'upsala') {
     'a GPS fix in the mapped water has no invented target, route or club recommendation');
 }
 await standAt(approach);
-await checkGuidance('auto', 'walking toward the green');
-expect(await page.isVisible('[data-reading]'), 'the recommended shot is visible before the first tap');
+const recommended = await checkGuidance('auto', 'walking toward the green');
+/* Since the HUD of 22 November the card opens for a tap, a recovery or a club chosen by
+   hand. Before one, the recommendation is on the map, as its line and length, and on the
+   wheel (checked above). */
+const recommendedPill = `${Math.round(recommended.reading.distance)} m`;
+const pillsBeforeTap = await page.evaluate(() => window.mapPillTexts.slice());
+expect(pillsBeforeTap.includes(recommendedPill), `the recommended shot is visible before the first tap: its ${recommendedPill} on the map (${pillsBeforeTap.join(', ')})`);
 const lineOnMap = await page.evaluate(() => {
   const { state, camera, heightAt } = V3DMap;
   const canvas = document.querySelector('.map-marks'), ctx = canvas.getContext('2d');
@@ -231,7 +267,12 @@ expect(stripLate.share > stripEarly.share + 0.2 && stripEarly.share > 0.05, `and
 expect(stripEarly.x <= 0.2201 && stripLate.x <= 0.2201, `holding its place while the ground ahead spreads out (at ${stripLate.x})`);
 expect(Math.abs(late - wantLate) <= 1, `and keeps following it (${late} m, expected ${wantLate.toFixed(1)} m)`);
 expect(late < quarter, 'the number falls as the player walks to the green');
-expect((await page.textContent('[data-from]')).includes('dig'), 'distances are from the player');
+/* Since 27 November the label shows a live fix's accuracy beside a live dot; the words
+   a screen reader hears still say whose the numbers are. */
+const from = await page.evaluate(() => ({ text: document.querySelector('[data-from]').textContent,
+  dot: document.querySelector('[data-gps-dot]').dataset.state, spoken: document.querySelector('[data-green]').getAttribute('aria-label') }));
+expect(from.dot === 'live' && /^±\d+ m$/.test(from.text) && /^Till greenen från dig\b/.test(from.spoken),
+  `distances are from the player: a live dot, ${from.text}, "${from.spoken.split(':')[0]}"`);
 await shot(page, 'gps');
 
 /* ---- measuring: tap the ground ---- */
@@ -285,7 +326,13 @@ const hazards = await page.evaluate(() => V3DMap.state.hazards);
 expect(hazards.every(hazard => hazard.front > 0), `hazards ahead carry their distances (${hazards.length} on this hole)`);
 await page.evaluate(() => V3DMap.setWeather({ windFromDeg: 0, windMs: 6, gustMs: 9, tempC: 12, code: 2, fetchedAt: Date.now(), source: 'test' }));
 await page.waitForTimeout(250);
-expect(await page.isVisible('[data-wind]'), 'the wind shows, with its arrow');
+/* Since 22 November the wind is in the distance card's foot on a phone, not a button of its own. */
+const wind = await page.evaluate(() => {
+  const shown = document.querySelector('[data-green-wind]'), arrow = document.querySelector('[data-green-wind-arrow]');
+  return { shown: Boolean(shown.getClientRects().length) && getComputedStyle(shown).visibility === 'visible',
+    text: shown.textContent.trim(), arrow: Boolean(arrow.getClientRects().length) && /rotate\(/.test(arrow.style.transform) };
+});
+expect(wind.shown && wind.text === '6 m/s' && wind.arrow, `the wind shows, with its arrow (${wind.text})`);
 const windy = await page.textContent('[data-reading]');
 const windReading = await page.evaluate(() => V3DMap.state.guidance.reading);
 expect(Boolean(windReading) && /spelas/i.test(windy) === (Math.round(windReading.plays) !== Math.round(windReading.distance)),
@@ -313,7 +360,7 @@ if (args.includes('--guidance-only')) {
   await standAt(walk.playedTee);
   await box.tap({ position: { x: 160, y: 430 } });
   const pinned = await checkGuidance('manual', 'choosing a target for a recorded shot');
-  await holdWheel();
+  await logShot();
   const locked = await page.evaluate(() => V3DMap.shots().at(-1));
   expect(locked?.club === pinned.centred && samePoint(locked?.from, pinned.origin), 'holding the chosen club records it at the GPS position');
   await standAt(fromTee(10));
@@ -331,8 +378,10 @@ if (args.includes('--guidance-only')) {
 }
 
 /* ---- what lies ahead, in words ---- */
-await page.click('[data-hole]');
-expect(await page.isVisible('[data-hole-sheet]'), 'Hålet opens the hole');
+/* Since 22 November a phone's dock is Meny alone: Hålet is in it, and in the header. */
+await page.click('[data-menu]');
+await page.click('[data-menu-hole]');
+expect(await page.isVisible('[data-hole-sheet]'), 'Meny\'s Hålguide & hinder opens the hole');
 expect(await page.locator('[data-hazard-list] li').count() === hazards.length, 'with the hazards ahead listed');
 expect(await page.locator('[data-holes] button').count() === await page.evaluate(() => V3DMap.course.holes.length), 'and every hole a tap away');
 const sheetBox = await page.locator('[data-hole-sheet] .map-sheet-head b').boundingBox();
@@ -343,7 +392,7 @@ await page.mouse.up();
 expect(!(await page.isVisible('[data-hole-sheet]')), 'a sheet goes when it is pulled down');
 await page.click('[data-hole-text]');
 expect(await page.isVisible('[data-hole-sheet]'), 'the header opens it too');
-await page.click('[data-hole]');
+await closeSheet('[data-hole-sheet]');
 
 /* ---- off the shot, and back ---- */
 expect(!(await page.isVisible('[data-recentre]')), 'nothing asks to go back while the view is on the shot');
@@ -358,91 +407,43 @@ await settled(page);
 expect(await page.evaluate(() => V3DMap.state.follow && !V3DMap.state.viewMoved), 'and it follows the player again');
 
 /* ---- the quick views ---- */
-async function pickView(selector) {
-  await page.click('[data-view-toggle]');
-  await page.click(selector);
+/* Since 22 November a phone's camera views are in Meny (Hålet, Green, Ovan, Banan), and
+   choosing one closes it. That HUD left out Bakom and Min vy: nothing reaches them now. */
+async function pickView(view) {
+  await page.click('[data-menu]');
+  await page.click(`[data-menu-sheet] [data-quick-view="${view}"]`);
+  await page.locator('[data-menu-sheet]').waitFor({ state: 'hidden' });
 }
 const framing = () => page.evaluate(() => {
   const { tilt, bearing } = V3DMap.camera.state;
   const { state, course } = V3DMap;
   const green = course.holes[state.hole - 1].green.c, from = state.player.point;
   const wanted = Math.atan2(green[0] - from[0], -(green[1] - from[1]));
-  return { tilt, off: Math.abs(Math.atan2(Math.sin(bearing - wanted), Math.cos(bearing - wanted))), pressed: document.querySelector('[data-views] [aria-pressed="true"]').dataset.view };
+  return { tilt, off: Math.abs(Math.atan2(Math.sin(bearing - wanted), Math.cos(bearing - wanted))), pressed: document.querySelector('[data-menu-views] [aria-pressed="true"]')?.dataset.quickView };
 });
-await pickView('[data-view="behind"]');
-await settled(page);
-const behind = await framing();
-expect(behind.tilt > 1.1 && behind.off < 0.01 && behind.pressed === 'behind', `Bakom stands low behind the player, facing the green (tilt ${behind.tilt.toFixed(2)})`);
-await shot(page, 'behind');
-await fixAt(0.5);
-const walked = await framing();
-expect(walked.tilt > 1.1 && walked.off < 0.01, 'and stays lined up as the player walks');
-await pickView('[data-view="above"]');
+await pickView('above');
 await settled(page);
 const above = await framing();
 expect(above.tilt < 0.1 && above.off < 0.01 && above.pressed === 'above', 'Ovan looks straight down, with play up the screen');
+expect(await page.evaluate(() => localStorage.getItem('banvy-map-view-v1')) === 'above', 'the view chosen is remembered');
 await shot(page, 'above');
+await fixAt(0.5);
+const walked = await framing();
+expect(walked.tilt < 0.1 && walked.off < 0.01, 'and stays lined up as the player walks');
 await page.mouse.move(200, 420);
 await page.mouse.down();
 await page.mouse.move(120, 300, { steps: 8 });
 await page.mouse.up();
 await page.waitForTimeout(250);
-await pickView('[data-view="hole"]');
+await pickView('hole');
 await settled(page);
 const framed = await framing();
-expect(framed.tilt > 0.8 && framed.tilt < 1 && framed.off < 0.01, 'Hål brings a moved view back, and fingers still move it');
-expect(await page.evaluate(() => localStorage.getItem('banvy-map-view-v1')) === 'hole', 'the view chosen is remembered');
-const reliefBefore = await page.evaluate(() => V3DMap.state.exaggeration);
-const beforeEye = await page.evaluate(() => V3DMap.stats().frames);
-await pickView('[data-view="eye"]');
-/* The panoramic view streams distant stands after the ground at the ball is
-   ready. A golfer can already turn and measure on the metres beneath their feet. */
-await page.waitForFunction(before => {
-  const { state, camera, store, stats } = V3DMap;
-  const point = state.player?.point, eye = camera.derived.eye;
-  if (!state.atEye || state.flight || !point || !store.onMetreGround([point])) return false;
-  const above = eye[1] - store.heightAt(...point);
-  return stats().frames > before && Math.hypot(eye[0] - point[0], eye[2] - point[1]) < 1 && Math.abs(above - 1.8) < .1;
-}, beforeEye, { timeout: 180000, polling: 100 });
-const eyeView = () => page.evaluate(() => {
-  const { state, camera, heightAt } = V3DMap, { eye } = camera.derived;
-  return { relief: state.exaggeration, fov: camera.state.fov, above: eye[1] - heightAt(eye[0], eye[2]) * state.exaggeration, bearing: camera.state.bearing, along: Math.hypot(eye[0] - state.player.point[0], eye[2] - state.player.point[1]) };
-});
-const standing = await eyeView();
-expect(standing.relief === 1 && standing.above > 1 && standing.above < 3 && standing.along < 1, `Min vy stands at the player on the true ground, ${standing.above.toFixed(1)} m up`);
-await page.mouse.move(120, 420);
-await page.mouse.down();
-await page.mouse.move(60, 420, { steps: 6 });
-await page.mouse.up();
-await page.waitForTimeout(300);
-const turned = await eyeView();
-expect(Math.abs(turned.bearing - standing.bearing) > 0.02 && turned.along < 1, 'a finger turns the head and the feet stay put');
-/* From eye level y=420 is the horizon on this phone. Tap visible ground, as a
-   golfer does, then compare the actual pin to the point under the finger. */
-const eyeGround = await page.evaluate(() => {
-  const { camera, heightAt, state } = V3DMap;
-  const marks = document.querySelector('.map-marks'), bounds = marks.getBoundingClientRect();
-  for (const row of [.58, .62, .55]) {
-    const x = Math.round(bounds.width * .32), y = Math.round(bounds.height * row);
-    if (document.elementFromPoint(bounds.left + x, bounds.top + y) !== marks) continue;
-    const point = camera.pick(x, y, heightAt, state.exaggeration);
-    if (point) return { x, y, point };
-  }
-  throw new Error('No visible ground in the eye-level map');
-});
-await page.locator('.map-marks').tap({ position: { x: eyeGround.x, y: eyeGround.y } });
-await page.waitForFunction(() => V3DMap.state.target !== null);
-const eyePinError = await page.evaluate(point => Math.hypot(...V3DMap.state.target.map((value, i) => value - point[i])), eyeGround.point);
-expect(eyePinError < 1, `a tap on eye-level ground measures the point under the finger (within ${eyePinError.toFixed(2)} m)`);
-await page.click('[data-reading-close]');
-await pickView('[data-view="hole"]');
-await settled(page);
-const backOnMap = await page.evaluate(() => ({ relief: V3DMap.state.exaggeration, fov: V3DMap.camera.state.fov, tilt: V3DMap.camera.state.tilt }));
-expect(backOnMap.relief === reliefBefore && backOnMap.fov === 30 && backOnMap.tilt < 1, 'and Hela hålet goes back to the map as it was');
-await pickView('[data-view="green"]');
+expect(framed.tilt > 0.8 && framed.tilt < 1 && framed.off < 0.01 && framed.pressed === 'hole', 'Hålet brings a moved view back, and fingers still move it');
+expect(await page.evaluate(() => localStorage.getItem('banvy-map-view-v1')) === 'hole', 'and is remembered in turn');
+await pickView('green');
 await settled(page);
 expect(await page.evaluate(() => V3DMap.state.greenView), 'Green opens the green');
-await pickView('[data-view="hole"]');
+await pickView('hole');
 await settled(page);
 await fixAt(0.75);
 
@@ -450,7 +451,7 @@ await fixAt(0.75);
 await page.click('[data-green]');
 await settled(page);
 await page.waitForTimeout(300);
-const green = await page.evaluate(() => ({ view: V3DMap.state.greenView, distance: V3DMap.camera.state.distance, pulses: (V3DMap.state.greenGrid?.pulses.length ?? 0) / 13, lines: V3DMap.state.greenGrid?.indices.length ?? 0, marked: document.querySelector('[data-view="green"]').getAttribute('aria-pressed') }));
+const green = await page.evaluate(() => ({ view: V3DMap.state.greenView, distance: V3DMap.camera.state.distance, pulses: (V3DMap.state.greenGrid?.pulses.length ?? 0) / 13, lines: V3DMap.state.greenGrid?.indices.length ?? 0, marked: document.querySelector('[data-quick-view="green"]').getAttribute('aria-pressed') }));
 expect(green.view && green.distance < 250 && green.marked === 'true', `the numbers open the green (from ${Math.round(green.distance)} m)`);
 expect(green.lines > 100 && green.pulses > 20, `and lay the greengrid over it, ${Math.round(green.pulses)} pulses`);
 expect(/^Snitt \d/.test(await page.textContent('[data-hole-facts]')) && await page.isVisible('[data-legend]'), `with its slopes in words: ${await page.textContent('[data-hole-facts]')}`);
@@ -467,7 +468,7 @@ await page.waitForTimeout(800);
 expect((await page.evaluate(() => V3DMap.stats().frames)) === afterGrid, 'and the map goes back to drawing nothing');
 
 /* ---- the card ---- */
-await page.click('[data-score]');
+await openScore(page);
 const parHere = await page.evaluate(() => V3DMap.course.holes[V3DMap.state.hole - 1].par);
 await page.click(`[data-stroke-key="${parHere + 1}"]`);
 await page.click('[data-putt-key="2"]');
@@ -479,8 +480,9 @@ expect(card.round.scores[card.hole].putts === 2, 'and the putts in another');
 const scoreStored = await page.evaluate(slug => localStorage.getItem(`banvy-map-round-v1:${slug}`), SLUG);
 expect(scoreStored?.includes('"strokes"'), 'and keeps them on the phone');
 expect(/poäng/.test(await page.textContent('[data-score-sum]')), 'and adds up Stableford with a handicap');
-expect((await page.textContent('[data-score-label]')).includes('+1'), 'the Score button shows how the round stands');
-await page.click('[data-score]');
+/* Since 22 November the dock's Meny carries the round's standing (Score is in Meny). */
+expect(await page.isVisible('[data-menu-score-tag]') && (await page.textContent('[data-menu-score-tag]')).includes('+1'), 'the Meny button shows how the round stands');
+await closeSheet('[data-score-sheet]');
 
 /* ---- the next tee ---- */
 const played = await page.evaluate(() => V3DMap.state.hole);
@@ -513,7 +515,7 @@ await settled(page);
 expect(await page.evaluate(n => V3DMap.state.hole === n && V3DMap.state.playing === n, played + 1),
   'the round button returns to the confirmed playing hole');
 await page.click('[data-prev]');
-await page.click('[data-hole]');
+await page.click('[data-hole-text]');
 await page.click('[data-play-hole]');
 await settled(page);
 await page.evaluate(() => V3DMap.skipTime(70000));
@@ -528,13 +530,11 @@ expect(await page.evaluate(([a, b]) => { V3DMap.fix(a, b, 5); return !V3DMap.sta
 
 /* ---- the club wheel ---- */
 const wheelState = () => page.evaluate(() => ({ chosen: V3DMap.wheel(), suggested: document.querySelector('.map-wheel-row.is-suggested')?.dataset.club, count: V3DMap.shots().length, open: V3DMap.shots().at(-1) }));
-async function holdWheel() {
+/* Since 22 November the map's wheel only chooses (holdToLock: false): Logga slag, under
+   it, records the shot. */
+async function logShot() {
   await page.evaluate(() => V3DMap.refix());
-  const band = await page.locator('.map-wheel-band').boundingBox();
-  await page.mouse.move(band.x + band.width / 2, band.y + band.height / 2);
-  await page.mouse.down();
-  await page.waitForTimeout(1050);
-  await page.mouse.up();
+  await page.click('[data-wheel-lock]');
   await page.waitForTimeout(250);
 }
 expect(await page.isVisible('[data-wheel]'), 'the club wheel is always on screen');
@@ -543,28 +543,28 @@ await page.waitForTimeout(900);
 const rested = await wheelState();
 expect(rested.chosen === rested.suggested && Boolean(rested.chosen), `it rests on the suggested club (${rested.chosen})`);
 const logged = rested.count;
-await holdWheel();
+await logShot();
 const first = await wheelState();
-expect(first.count === logged + 1 && first.open.club === rested.chosen, 'a hold locks the club and the spot');
+expect(first.count === logged + 1 && first.open.club === rested.chosen, 'Logga slag locks the club and the spot');
 expect(await page.isVisible('[data-locked]'), 'and says so');
 await page.click('[data-locked-undo]');
 expect((await wheelState()).count === logged, 'Ångra takes it back');
-await holdWheel();
-await holdWheel();
-expect(await page.isVisible('[data-same]') && (await wheelState()).count === logged + 1, 'a second hold on the same spot asks what happened');
+await logShot();
+await logShot();
+expect(await page.isVisible('[data-same]') && (await wheelState()).count === logged + 1, 'a second Logga on the same spot asks what happened');
 await page.click('[data-same-out]');
 const retaken = await page.evaluate(() => V3DMap.shots().slice(-2).map(shot => shot.outcome));
 expect(retaken[0] === 'out' && retaken[1] === 'open', 'out of bounds goes again from the same spot, a stroke on');
 await fixAt(0.9);
 await page.waitForTimeout(400);
 expect(/\d+ m/.test(await page.textContent('[data-wheel-hint]')), `the shot's length counts up on the walk: ${await page.textContent('[data-wheel-hint]')}`);
-await holdWheel();
+await logShot();
 const landed = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { outcome: shot.outcome, metres: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
 expect(landed.outcome === 'played' && landed.metres > 20, `the next lock ends the shot, at ${Math.round(landed.metres)} m`);
 expect(/\d+ m/.test(await page.textContent('[data-locked-text]')), `and the player sees what it did: ${await page.textContent('[data-locked-text]')}`);
 /* The wrong club, found out later. */
 const logRow = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { club: shot.club, length: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
-await page.click('[data-hole]');
+await page.click('[data-hole-text]');
 await page.waitForSelector('[data-shots] button.map-shot');
 expect(await page.isVisible('[data-shots-hint]'), 'the hole says how to put a club right');
 const shotRows = page.locator('[data-shots] button.map-shot');
@@ -588,13 +588,13 @@ const putRight = await page.evaluate(() => {
 });
 expect(putRight.club !== logRow.club && putRight.stored === putRight.club, `a tap puts it right, even with a fix under the finger (${rightName})`);
 expect(putRight.length === logRow.length && putRight.row.includes(rightName) && putRight.open === 0, 'the length stands, the row says the new club and the bag closes');
-await page.click('[data-hole]');
+await closeSheet('[data-hole-sheet]');
 const greenCentre = await page.evaluate(() => V3DMap.course.holes[V3DMap.state.hole - 1].green.c);
 await onPoint(greenCentre);
 await page.waitForTimeout(900);
 const onGreen = await wheelState();
 expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter', 'on the green the wheel turns to the putter by itself');
-await holdWheel();
+await logShot();
 expect(await page.isVisible('[data-prompt]'), 'the putter asks for the putts');
 await page.reload({ waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => globalThis.V3DMap);
@@ -606,7 +606,7 @@ await page.click('[data-putts-key="2"]');
 const written = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(written.score.putts === 2 && written.score.strokes === card.par + 1, `and the score entered by hand stays: ${written.score.strokes}, with the log at ${written.tally}`);
 await page.evaluate(() => { delete V3DMap.round().scores[V3DMap.state.hole]; });
-await holdWheel();
+await logShot();
 await page.click('[data-putts-key="2"]');
 const logged2 = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(logged2.score.logged && logged2.score.strokes >= logged2.tally, `with none, the score writes itself: ${logged2.score.strokes}`);
@@ -619,13 +619,13 @@ await settled(page);
 expect(await page.evaluate(() => V3DMap.state.hole) === hole + 1, 'the next hole opens');
 expect(await page.evaluate(() => V3DMap.state.playing) === hole && !await page.isVisible('[data-prompt]'),
   'browsing the next hole leaves the score and played hole alone');
-await page.click('[data-hole]');
+await page.click('[data-hole-text]');
 await page.click('[data-play-hole]');
 const skipped = hole + 1;
 await page.click('[data-next]');
 await settled(page);
 expect(!await page.isVisible('[data-prompt]'), 'looking ahead again leaves the previous hole open');
-await page.click('[data-hole]');
+await page.click('[data-hole-text]');
 await page.click('[data-play-hole]');
 expect(await page.isVisible('[data-prompt]') && await page.getAttribute('[data-prompt]', 'data-asked') === String(skipped),
   'explicitly moving on asks about the unscored hole just played');
@@ -645,7 +645,7 @@ await page.click('[data-prev]');
 await settled(page);
 expect(await page.evaluate(() => Number.isFinite(V3DMap.camera.state.x) && V3DMap.stats().patches < 120), 'the camera frames it from close in on the last green');
 await note(page, 'next hole');
-await pickView('[data-overview]');
+await pickView('course');
 await settled(page);
 expect(await page.evaluate(() => V3DMap.state.mode) === 'course', 'the overview opens');
 await note(page, 'overview');
@@ -675,7 +675,7 @@ await page.click('[data-clubs-open]');
 expect(await page.isVisible('[data-clubs-sheet]') && await page.locator('[data-clubs] li').count() > 5, 'Mina klubbor lists the bag');
 await page.click('[data-clubs-back]');
 expect(await page.isVisible('[data-menu-sheet]'), 'the picker goes back to Meny');
-await page.click('[data-menu]');
+await page.click('[data-menu-sheet] [data-close]');
 expect(!(await page.isVisible('[data-menu-sheet]')), 'and Meny closes');
 const stillDrawing = await page.evaluate(() => V3DMap.stats().frames);
 await page.waitForTimeout(1500);
@@ -714,7 +714,7 @@ const view = restored.camera;
 expect(['x', 'y', 'z', 'distance', 'bearing', 'tilt'].every(key => Number.isFinite(view[key])), `the camera survives it ${JSON.stringify(view)}`);
 
 /* ---- no signal ---- */
-await pickView('[data-overview]');
+await pickView('course');
 await settled(page);
 await checkSavedCourse();
 
@@ -744,11 +744,14 @@ expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3
 await phone.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
 expect(!(await isMap(phone)), 'a link that asks for the player still gets it on a phone');
-/* Since 7 November the start menu offers a phone the detailed course as a mode of its
-   own, in place of a "3D" chip on every card. */
+/* Since 27 November the start menu is one lobby of clubs, and a club opens its own page in
+   the golfer's last mode, else the device's (Lätt 3D on a phone, checked on a fresh phone
+   below). This phone has just used the detailed course. */
 await phone.goto(BASE, { waitUntil: 'domcontentloaded' });
-await phone.waitForSelector('#home .mode-card[data-mode="detailed"]', { timeout: 60000 });
-expect(await phone.locator('#home .mode-card').first().getAttribute('data-mode') === 'map', 'the phone start menu presents Lätt 3D first');
+await phone.locator('#home .home-club').first().click({ timeout: 60000 });
+await phone.locator('#courseSheet[open]').waitFor();
+expect(await phone.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
+  && await phone.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
 await phone.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
@@ -764,10 +767,21 @@ golfer.on('pageerror', error => golferProblems.push(error.message));
 await golfer.goto(BASE, { waitUntil: 'domcontentloaded' });
 await golfer.waitForSelector('#home [data-near]', { timeout: 20000 });
 expect(await golfer.evaluate(() => document.querySelector('#home [data-near]').dataset.slug) === 'angso', 'with the position allowed, the start menu offers the round on the course under the player');
+/* Since 27 November #karta is the one lobby of clubs. With a position it sorts them by
+   distance, and every card says how far away its club is. */
 await golfer.goto(`${BASE}#karta`, { waitUntil: 'domcontentloaded' });
-await golfer.locator('#coursesCardList .card-item').first().locator('.club-place .is-near').waitFor({ timeout: 20000 });
-expect(await golfer.locator('#chooserSort').inputValue() === 'distance', 'the visible distances match the active proximity sort');
-expect(await golfer.evaluate(() => document.querySelector('.card-item').dataset.slug) === 'angso', 'and the map\'s list leads with it');
+await golfer.waitForFunction(() => /Närmast/.test(document.querySelector('[data-filter-summary]')?.textContent ?? '')
+  && /\bbort\b/.test(document.querySelector('#home .home-club-card')?.textContent ?? ''), null, { timeout: 20000 });
+const lobbyDistances = await golfer.evaluate(() => [...document.querySelectorAll('#home .home-club-card')].map(card => {
+  const [, number, unit] = card.textContent.match(/([\d,]+)\s*(km|m) bort/) ?? [];
+  return number ? Number(number.replace(',', '.')) * (unit === 'km' ? 1000 : 1) : NaN;
+}));
+expect(lobbyDistances.length > 1 && lobbyDistances.every((metres, i) => Number.isFinite(metres) && (i === 0 || metres >= lobbyDistances[i - 1])),
+  `the visible distances match the active proximity sort (${lobbyDistances.map(metres => Math.round(metres / 1000)).join(', ')} km)`);
+expect(await golfer.evaluate(() => document.querySelector('#home .home-club-card .home-club').dataset.club) === 'angso', 'and the map\'s list leads with it');
+await golfer.locator('#home .home-club-card .home-club').first().click();
+await golfer.locator('#courseSheet[open]').waitFor();
+expect(await golfer.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'map', 'a phone with no history opens a club in Lätt 3D');
 await golfer.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await golfer.waitForFunction(() => globalThis.V3DMap, null, { timeout: 60000 });
 await settled(golfer);
@@ -801,9 +815,9 @@ const lastHole = await golfer.evaluate(() => {
   return { n: last.n, par: last.par, count: course.holes.length };
 });
 await settled(golfer);
-await golfer.click('[data-hole]');
+await golfer.click('[data-hole-text]');
 await golfer.click('[data-play-hole]');
-await golfer.click('[data-score]');
+await openScore(golfer);
 await golfer.click(`[data-stroke-key="${lastHole.par}"]`);
 expect(await golfer.textContent('[data-score-done]') === 'Se rundan', 'the last hole on the card offers the round');
 await golfer.click('[data-score-done]');
@@ -834,17 +848,22 @@ await settled(golfer);
 expect(!(await golfer.isVisible('[data-start-sheet]')), 'Bara titta is taken at its word');
 
 /* A preview must start a round before any score can be written. */
-expect(!await golfer.isVisible('[data-score]'), 'the browsing dock leaves room for the start action');
+expect(await golfer.evaluate(() => document.querySelector('[data-menu-score]').hidden
+  && document.querySelector('[data-wheel-lock-label]').textContent === 'Starta runda'), 'the browsing dock leaves room for the start action, and Meny keeps the card shut');
 await golfer.click('[data-wheel-lock]');
 await golfer.waitForSelector('[data-start-sheet]:not([hidden])');
 expect(await golfer.evaluate(() => !V3DMap.round().begunAt && !Object.keys(V3DMap.round().scores).length), 'opening round setup from a preview leaves the card untouched');
 await golfer.click('[data-start-go]');
 await golfer.waitForSelector('[data-start-sheet]', { state: 'hidden' });
-await golfer.click('[data-score]');
+await openScore(golfer);
 await golfer.waitForSelector('[data-score-sheet]:not([hidden])');
 await golfer.click('[data-stroke-key="3"]');
 expect(await golfer.evaluate(() => Boolean(V3DMap.round().begunAt) && V3DMap.round().scores[V3DMap.state.playing]?.strokes === 3), 'the confirmed round records three strokes on its playing hole');
 await golfer.locator('[data-end-round]').scrollIntoViewIfNeeded();
+/* Since 22 November ending a round asks first, as taking one out does. */
+await golfer.click('[data-end-round]');
+expect(await golfer.textContent('[data-end-round]') === 'Säker? Tryck igen' && !await golfer.evaluate(() => V3DMap.round().endedAt),
+  'Avsluta rundan asks first');
 await golfer.click('[data-end-round]');
 await golfer.waitForSelector('[data-round-sheet]:not([hidden])');
 expect(/1 av \d+ hål/.test(await golfer.textContent('.map-hero')), 'a round cut short says how many holes it holds');
@@ -884,9 +903,11 @@ expect(await golfer.evaluate(() => V3DMap.rounds().length) === roundsHeld - 1 &&
 await golfer.click('[data-rounds-back]');
 
 /* The display, for the sun, the hand and the eyes. */
-const panel = () => golfer.evaluate(() => { const { backgroundColor, color } = getComputedStyle(document.querySelector('.map-green')); return { backgroundColor, color, left: document.querySelector('.map-side').getBoundingClientRect().left, classes: document.querySelector('#courseMap').className }; });
+/* Since 22 November the wheel is a cluster of its own, not under the distances. */
+const panel = () => golfer.evaluate(() => { const { backgroundColor, color } = getComputedStyle(document.querySelector('.map-green')); return { backgroundColor, color, left: document.querySelector('.map-thumb-cluster').getBoundingClientRect().left, classes: document.querySelector('#courseMap').className }; });
 await golfer.click('[data-menu-tab="visning"]');
-await golfer.locator('[data-sun]').click();
+/* Since 27 November Skärmläge is Dag, Auto or Natt, at the head of Meny. */
+await golfer.locator('[data-sun-mode="dag"]').click();
 await golfer.waitForTimeout(350);
 const sunny = await panel();
 expect(sunny.backgroundColor === 'rgb(255, 255, 255)' && sunny.color === 'rgb(0, 0, 0)', 'Solläge is black on white');
@@ -899,9 +920,11 @@ await golfer.waitForFunction(() => globalThis.V3DMap, null, { timeout: 60000 });
 await settled(golfer);
 const remembered = await panel();
 expect(/is-sun/.test(remembered.classes) && /is-left/.test(remembered.classes) && /is-large/.test(remembered.classes), 'and all three are kept');
-await golfer.click('[data-menu]');
+/* The reload brings Meny back as it was left, open. */
+if (!await golfer.isVisible('[data-menu-sheet]')) await golfer.click('[data-menu]');
 await golfer.click('[data-menu-tab="visning"]');
-for (const name of ['sun', 'large', 'left']) await golfer.locator(`[data-${name}]`).click();
+await golfer.locator('[data-sun-mode="auto"]').click();
+for (const name of ['large', 'left']) await golfer.locator(`[data-${name}]`).click();
 const sheetOpened = await golfer.evaluate(() => document.activeElement?.getAttribute('aria-label'));
 await golfer.click('[data-menu-sheet] [data-close]');
 await golfer.waitForTimeout(100);
@@ -925,7 +948,7 @@ const courseStats = await golfer.evaluate(() => {
   return row && row.offsetParent ? { href: row.getAttribute('href'), text: row.textContent.replace(/\s+/g, ' ').trim() } : null;
 });
 expect(courseStats?.href?.endsWith(`#statistik/${SLUG}`) && /hål för hål/.test(courseStats.text), `and the menu leads to this course in Statistik (${courseStats?.href}, "${courseStats?.text}")`);
-await golfer.click('[data-menu]');
+await closeSheet('[data-menu-sheet]', golfer);
 
 /* The test round's log says what happened and never where. */
 const log = await golfer.evaluate(() => V3DMap.diary.file());
@@ -938,13 +961,16 @@ const desktop = await desktopContext.newPage();
 await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await desktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
 expect(!(await isMap(desktop)), 'a computer still opens the detailed course');
-/* Since 7 November the start menu offers the map as a mode of its own (Lätt 3D),
-   whose list's cards open it, in place of a "Karta" chip on every card. */
+/* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 await desktop.goto(BASE, { waitUntil: 'domcontentloaded' });
-await desktop.waitForSelector('#home .mode-card[data-mode="map"]', { timeout: 60000 });
+await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
+await desktop.locator('#courseSheet[open]').waitFor();
+expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'every club\'s page on a computer offers Lätt 3D');
+/* Since 27 November #karta leads to the one lobby, and a club chosen there opens in Lätt 3D. */
 await desktop.goto(`${BASE}#karta`, { waitUntil: 'domcontentloaded' });
-await desktop.waitForSelector('#chooser:not([hidden]) .card', { timeout: 60000 });
-expect(await desktop.locator('#chooserModeToggle [data-mode-name]').innerText() === 'Lätt 3D',
+await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
+await desktop.locator('#courseSheet[open]').waitFor();
+expect(await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'map' && /lage=karta/.test(desktop.url()),
   'the catalogue keeps the selected mode visible while choosing a club');
 await desktopContext.close();
 
@@ -984,7 +1010,7 @@ async function checkSavedCourse() {
     expect(offline.failures === 0 && offline.metreTiles > 0, `a saved course opens with no signal, on 1 m tiles (${offline.metreTiles} tiles, ${offline.failures} failures)`);
     await page.evaluate(() => V3DMap.goHole(3, { fly: false }));
     if (await page.evaluate(() => V3DMap.state.playing !== 3)) {
-      await page.click('[data-hole]');
+      await page.click('[data-hole-text]');
       await page.click('[data-play-hole]');
       if (await page.isVisible('[data-prompt]')) await page.click('[data-prompt-close]');
     }
