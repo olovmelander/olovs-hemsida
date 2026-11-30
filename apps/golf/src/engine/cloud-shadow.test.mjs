@@ -189,7 +189,8 @@ describe('cloud shadows', () => {
        read once per pixel, for both (the body's by water-above.mjs) */
     const water = fs.readFileSync(new URL('./water-shading.mjs', import.meta.url), 'utf8');
     expect(water).toMatch(/const sunlit = cloud \? cloud\.sunlightAt\(positionWorld\) : null;/);
-    expect(water).toMatch(/sparkle\.mul\(sunlit\)/);
+    /* the glint as drawn (`glinting`: from above, its field of sparkles) goes out in a cloud's shade */
+    expect(water).toMatch(/glinting\.mul\(sunlit\)/);
     expect(water.match(/sunlightAt\(/g)).toHaveLength(1);
     expect(main).toMatch(/cloud: CLOUD, ocean, showBed/);
     expect(main).toMatch(/createFlagMaterial\(flagAtlas, uSun, SUNLIT \? uThroughSun\.mul\(SUNLIT\) : uThroughSun\)/);

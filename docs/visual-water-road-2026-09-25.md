@@ -229,3 +229,35 @@ node docs/graphics/water-road-2026-09-25/check-isolated.mjs
 node docs/graphics/water-road-2026-09-25/check-boot.mjs
 node docs/graphics/water-road-2026-09-25/check-publication.mjs   # after the re-bake
 ```
+
+## The glint from above (30 November 2026)
+
+Bro Hof's blind review (27 November) saw a broad pale blotch on Mälaren from above, and it was on every course's
+lakes in Dag and Sommar. Seen from straight overhead the sun's glint lay on the lake as one milky sheet, about a
+fifth of the camera's height across.
+
+It was the dabs. Their window on N·H is five to ten degrees, and the ripples tilt a facet by about two (the normal
+texture's slope spread times the lake's wave slope). So, looking down, the window was set by the view and the sun
+alone: every pixel inside it lit, and nothing broke it up. Finding that took elimination:
+
+- The patch was unchanged with `?waterroad=0`, `?waterrelief=0`, `?waterlanes=0`, `?waterreflect=0`, `?post=0`,
+  `?godrays=0`, `?lakemist=0`, `?hazespectrum=0` and `?waterreach=0`.
+- It disappeared with the water sheets hidden.
+- It moved with the sun between lights, and was absent in Kväll and Dis.
+- `?waterroad=0` changed nothing because near the camera both versions use the same dabs.
+
+Real sunglint seen from above is a field of sparkles from facets finer than a pixel. So, as the eye looks down
+(`WATER_ROAD.above.steep`, the sine of its height over the water from 0.45 to 0.75), the glint keeps only what the
+detail texture's glint mask marks:
+
+- the mask is its alpha, sparse by design;
+- it is read through `speckle`, so about a fifth of the surface sparkles on average;
+- it drifts slowly with the water at 0.008 cycles a metre, so its 512 texels repeat every 125 m and no lattice shows.
+
+It reads as glitter and averages to the share of the surface that faces the sun. Along the water, where the road is
+(a tee's view, golden hour), nothing changes. Stadium 17's tee view in Kväll and Dag differs from the before in
+about 0.15% of its pixels, at the water just below the tee.
+
+`?glintabove=0` is the before, and it is display-only. The tests are in `water-road.test.mjs`: the rule, the share
+kept over the real mask, and the wiring. The bed seen from above when the water sheets are hidden is the laser's
+plate.

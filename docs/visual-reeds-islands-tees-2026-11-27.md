@@ -53,3 +53,11 @@ too. Every tee mark's line of play is now the segment from the mark to its landi
 The three befores together reproduce the earlier counts exactly. The pictures were taken on the GPU before the bake:
 Bro Hof Stadium 7, 11, 15 and 18 from the tee, the island from above and from the shore, Castle 4 and 17, and on
 Puttom, Veckefjärden, Tjusta, Johannesberg and Ängsö.
+
+## No reed in sand (30 November 2026)
+
+The reed scan kept off fairway, green, tee and path (`classify`), but never checked sand: a bunker, open sand or a
+waste area beside a pond took stems wherever the bank rule let them stand (twelve in a Castle bunker by `-21`, which
+the mown-bank list happened to remove). The scan now skips any cell whose classifier reads sand over 0.02, from the
+analytic classifier or the ground atlas, which counts a waste area as sand too (`main.js`, `REED_SAND_ON`).
+`?reedsand=0` plants as before. It moves plantings, so prepared data was baked again for every course.
