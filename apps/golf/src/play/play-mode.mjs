@@ -1137,7 +1137,7 @@ async function startPlay(h, query) {
       `<button type="button" data-v="${id}" aria-pressed="${id === current}">${o.label || o}</button>`).join('')}</div>`;
     const tab = menuTab;
     const box = hud.openSheet(`
-      <header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current}</span><h2>${h.courseName}</h2></header>
+      <header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current}</span><h2>${h.courseName}</h2><button type="button" class="pl-sheet-close" data-sheet-close aria-label="Stäng meny">×</button></header>
       <div class="pl-tabs" role="tablist" aria-label="Menyns delar">
         <button type="button" role="tab" id="pl-tab-game" aria-controls="pl-panel-game" tabindex="${tab === 'game' ? '0' : '-1'}" data-tab="game" aria-selected="${tab === 'game'}">Spelet</button>
         <button type="button" role="tab" id="pl-tab-light" aria-controls="pl-panel-light" tabindex="${tab === 'light' ? '0' : '-1'}" data-tab="light" aria-selected="${tab === 'light'}">Ljus</button>
@@ -1209,6 +1209,7 @@ async function startPlay(h, query) {
     box.querySelector('[data-practice]').addEventListener('click', () => practice ? endPractice() : startPractice());
     box.querySelector('[data-clean]').addEventListener('click', () => { hud.closeSheet(); setClean(true); });
     box.querySelector('[data-resume]').addEventListener('click', () => hud.closeSheet());
+    box.querySelector('[data-sheet-close]')?.addEventListener('click', () => hud.closeSheet());
     wireRoundActions(box);
     // Open at the top (the lights), with the way back ready under the keyboard.
     box.querySelector('[data-resume]').focus({ preventScroll: true });

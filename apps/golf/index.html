@@ -117,13 +117,13 @@ canvas{display:block;position:fixed;inset:0}
 #tees{display:none}
 .card-tee-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--bv-hairline-strong);border-radius:var(--bv-radius-pill);background:var(--bv-surface-2);color:var(--ink);font:650 var(--bv-type-footnote)/1 var(--bv-font);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background var(--bv-dur-press),border-color var(--bv-dur-press);touch-action:manipulation}
 .card-tee-btn:hover,.card-tee-btn[aria-expanded="true"]{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
-.card-tee-dot{width:8px;height:8px;border-radius:var(--bv-radius-pill);flex:none}
+.card-tee-dot{width:8px;height:8px;border-radius:var(--bv-radius-pill);box-shadow:inset 0 0 0 1px var(--bv-selected-border);flex:none}
 .card-tee-chev{font-size:var(--bv-type-caption);color:var(--dim)}
 
 /* Detailed 3D Shell Overlays (.det-hud) */
 .det-top-right{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:24;display:flex;align-items:center;gap:8px}
-.det-icon-btn{width:44px;height:44px;border-radius:var(--bv-radius-pill);background:var(--glass);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid var(--edge);box-shadow:var(--bv-shadow-hud);font:700 var(--bv-type-body)/1 var(--bv-font)}
-.det-icon-btn.is-active{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
+#detTopRight .det-icon-btn{width:44px;height:44px;border-radius:var(--bv-radius-pill);background:var(--glass);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid var(--edge);box-shadow:var(--bv-shadow-hud);font:700 var(--bv-type-body)/1 var(--bv-font)}
+#detTopRight .det-icon-btn.is-active{background:linear-gradient(var(--bv-surface-3),var(--bv-surface-3)),var(--bv-surface-glass);border-color:var(--bv-selected-border)}
 .det-cam-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:22;display:inline-flex;align-items:center;gap:6px;padding:4px;border-radius:var(--bv-radius-pill);max-width:calc(100vw - 16px)}
 .det-cam-seg{background:transparent;border:0;padding:0;gap:3px}
 .det-cam-seg button{min-height:38px;padding:0 12px;border-radius:var(--bv-radius-pill);font-size:var(--bv-type-footnote)}
@@ -155,11 +155,12 @@ canvas{display:block;position:fixed;inset:0}
 .det-sc-list kbd{display:inline-block;padding:1px 5px;border-radius:var(--bv-radius-chip);background:var(--bv-surface-3);border:1px solid var(--bv-hairline-strong);font:700 var(--bv-type-caption)/1.3 var(--bv-font);color:var(--ink)}
 
 /* Tabbed Right Inspector (#rail) */
-.det-rail-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
-.det-rail-tabs button{min-height:34px;font-size:var(--bv-type-footnote)}
+#rail .det-rail-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+#rail .det-rail-tabs button{min-height:34px;font-size:var(--bv-type-footnote)}
 #rail .grp.det-mobile-extras{display:none}
 #rail .rail-hole-summary,#rail [data-cam],#rail .lbl[title*="kameravy" i]{display:none}
 #rail .grp:has([data-cam]){display:none}
+@media(min-width:769px){#rail #flyBtn,#rail #bytBtn{display:none}}
 #rail[data-rail-tab="tools"] #railLights{display:none}
 #rail[data-rail-tab="lights"] > :not(.det-rail-tabs):not(#railLights):not(.rail-hole-summary):not(#railCloseBtn){display:none}
 #rail[data-rail-tab="lights"] #railLights summary{display:none}
@@ -281,6 +282,7 @@ body.hub .det-hud,body.course-map .det-hud,body.pl-on .det-hud,body.clean .det-h
 .btn-nav{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-color:rgba(255,255,255,.14)}
 .btn-nav svg{color:var(--turf)}
 .tool-hint{font-size:var(--bv-type-caption);line-height:1.35;color:var(--faint);padding:0 3px;margin:-2px 0 6px;letter-spacing:.01em}
+#toolHint{display:none}
 .debug-pipeline{opacity:.45;font-size:var(--bv-type-caption)}
 
 /* holes container retired visually in favor of Top-Center Stepper Pill + 18-Hole Popover Grid */
