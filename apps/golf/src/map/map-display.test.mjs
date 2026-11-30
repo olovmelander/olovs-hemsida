@@ -98,3 +98,28 @@ describe('the bottom stack', () => {
     expect(template).toMatch(/ui\.status\.hidden \? mapFoot\.getBoundingClientRect\(\)\.top/);
   });
 });
+
+/* What the repaired HUD checks found (check-map-hud.mjs, check-map-field.mjs, 30 November). */
+describe('the HUD for a finger, an ear and either hand', () => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const template = fs.readFileSync(path.join(here, 'map-session.js'), 'utf8');
+  const css = fs.readFileSync(path.join(here, '../styles/course-map.css'), 'utf8');
+  const rule = selector => css.match(new RegExp(`(^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`))?.[2] ?? '';
+
+  it('keeps Meny\'s camera views, Skärmläge and tee chips at the 44 px floor', () => {
+    /* At 40 and 36 px they were the menu's only targets under it. */
+    for (const selector of ['.map-menu-views button', '.map-sun-seg button']) expect(rule(selector)).toMatch(/min-height: var\(--bv-hit\)/);
+    expect(rule('.map-chips .map-chip')).toMatch(/min-width: var\(--bv-hit\)/);
+  });
+
+  it('reads the distances out as the player\'s, not as a fix\'s accuracy', () => {
+    /* The label beside a live dot is "±5 m" since 27 November; read out it gave "Till greenen ±5 m". */
+    const spoken = template.slice(template.indexOf('function greenSpokenFrom()'), template.indexOf('function refreshGreenPlays()'));
+    expect(spoken).toMatch(/startsWith\('±'\) \? `från dig \(\$\{shown\}\)`/);
+  });
+
+  it('stands the left hand\'s wheel beside a desk\'s docked panel, never under it', () => {
+    expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-thumb-cluster \{ left: calc\(var\(--desk-w\) \+ 24px\); \}/);
+    expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-bottom \{\s*left: calc\(var\(--desk-w\) \+ var\(--side-width\) \+ 36px\);/);
+  });
+});

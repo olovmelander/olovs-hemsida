@@ -1124,8 +1124,11 @@ async function start() {
       && surfaceAt(position.point, hole()) === 'green';
   }
 
+  /* A live fix shows its accuracy beside the dot (27 November), which says nothing in words
+     of whose the numbers are: "Till greenen ±5 m" is what a screen reader was left with. */
   function greenSpokenFrom() {
-    return ui.from.textContent;
+    const shown = ui.from.textContent;
+    return shown.startsWith('±') ? `från dig (${shown})` : shown;
   }
 
   function refreshGreenPlays() {
