@@ -899,7 +899,7 @@
      ]
     },
     "painted-hi": {
-     "identity": "e57533399286ed22cfba050e39b6e7b5a9e67f4db85d2de6afada571561bc7a4",
+     "identity": "9e93ec394a4b55723a5549d6bd0c034c9f5ee27d45a7c714a65cd71c6b943607",
      "url": "courses/upsala/prepared/tint-4096394e3b130670aaac54d403ef9478efd04496909f040e19637914dfc9006d.bin",
      "bytes": 1421651,
      "decodedBytes": 3074760,
@@ -933,7 +933,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "7180d0bd422d7b44e7f1d100df768e1858c8347362fc8fdcd8d0ca1aaaaf7400",
+     "identity": "d25b6ba6fb5de72700d4d07fa891435adb1ffc4b4a9e21f34726f8f9352e293e",
      "url": "courses/upsala/prepared/tint-4096394e3b130670aaac54d403ef9478efd04496909f040e19637914dfc9006d.bin",
      "bytes": 1421651,
      "decodedBytes": 3074760,
@@ -968,16 +968,16 @@
     }
    },
    "preparedWater": {
-    "identity": "cee001a13bf1b920d6785320cca0634194af9bea981986a4c7b3c0309c7d8272",
-    "url": "courses/upsala/prepared/water-d41d7e9b016a85ab9e761629d2854b514f8b9e9f37bda1c9fc128dd9d6c4e458.bin",
-    "bytes": 333966,
+    "identity": "295068b8b76f548e1a4f13b118f96a60dc47b44a8c3c74635c6ad55863569c4a",
+    "url": "courses/upsala/prepared/water-0b3720b19da08748e75aff719caf4e7ce6fd5a164a0f24654696d6851c341137.bin",
+    "bytes": 333964,
     "decodedBytes": 63016105,
-    "sha256": "d41d7e9b016a85ab9e761629d2854b514f8b9e9f37bda1c9fc128dd9d6c4e458",
-    "decodedSha256": "adffb2a0ebb4733fcd65750669c943ed6ee82666a4a6cd370f21f4c72c1be1da"
+    "sha256": "0b3720b19da08748e75aff719caf4e7ce6fd5a164a0f24654696d6851c341137",
+    "decodedSha256": "6e2564daecdc140f4e3324c99dbaea5a4bb4bc9d365f8ae58ab43a2bfeb716d0"
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "037c7ee7fbb41f905ffbb3916e99eccad85cd575db6c49c08842d2cc2a510cf8",
+     "identity": "bde6efcb70f5aba149dda88ae33aeeaa04eb5d659854361aa0bf9f890760c563",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":20206,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/vista-7a33fef76c9784a611072b6add9ef07c3111999f7b9eb96ce992c5b9bd1af220.bin",
      "bytes": 9949,
@@ -990,7 +990,7 @@
      "points": 64374
     },
     "vista-lo": {
-     "identity": "29b6d9c727f0e733bcedb4056b542f7a560e5f7189f4c87e70333380683702fe",
+     "identity": "b5f6266e6fb7758caa677c35e2e17f7cd9a96d09a4f303bb90c674ce7d5699e4",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":11242,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/vista-13958ebf27eb2c0f8f6fff387316ddbd05f1e5fdf9a0ac206fa0785c85596e3b.bin",
      "bytes": 5604,
@@ -1005,7 +1005,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "0e6ec6505ede693aa06366fd207c2b809a0952d54f4486f46ccba5e9f5d4a818",
+     "identity": "90b452a7ae0287e8e1a735b106fadb4fd5700bcbcf588dca356339d846328d66",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/scatter-3b96f8f85483d253213167746efbb38c6562aa6d64467e33d73c4e86bdb3e298.bin",
      "bytes": 14814,
@@ -1031,7 +1031,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "0014683ee737cea9d61b172c113363dd021b16032d19a073373766b6fc411897",
+     "identity": "86ba9351f54a8eba2940595b503638b0393031a82952864fddbfd16a8be42b9f",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala/prepared/scatter-535c596e22e13bc72bd7f263c7787cc312298520081de702b3d63807e9a4af9b.bin",
      "bytes": 15100,
@@ -1175,7 +1175,7 @@
      ]
     },
     "painted-hi": {
-     "identity": "b565a7a7765142d8a3eedb54e4d134f3ab2244a0b4d3a04a50d9df5052ae370c",
+     "identity": "8e0f0ad3fd0af9cc648e2c1369a3ed319a22e0bf663b976aa185e7e4f97d28f7",
      "url": "courses/upsala-mellanbanan/prepared/tint-1ef72c50086eb95aedc2a622a5fd264c32aac0ab4d9a7c3e51d16dfc17a2707c.bin",
      "bytes": 1419177,
      "decodedBytes": 3074760,
@@ -1209,7 +1209,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "0caa7592ec53e6efb47ac663369b6b6588b9d23f7382128dca883789c5946cea",
+     "identity": "139c30ff334575b177fc85cc84ab3e7bcefefde3bd5b69d4e355caa115862650",
      "url": "courses/upsala-mellanbanan/prepared/tint-1ef72c50086eb95aedc2a622a5fd264c32aac0ab4d9a7c3e51d16dfc17a2707c.bin",
      "bytes": 1419177,
      "decodedBytes": 3074760,
@@ -1244,16 +1244,16 @@
     }
    },
    "preparedWater": {
-    "identity": "66b43af19d318774b3722cc74face2eb6b3e1aef8573788c70aaafe07bedd36a",
-    "url": "courses/upsala-mellanbanan/prepared/water-91a1baa14941cd999eb9f3325b650dd7d6c977c59eed060c990ed855705997cc.bin",
-    "bytes": 333958,
+    "identity": "e295d3a1dc04436778adaf4f07a86854cb436173f7de597da2c9b56ba7639eab",
+    "url": "courses/upsala-mellanbanan/prepared/water-00e80dbcd80b019d30cde94645866cd54f12463aaa63a2bc36edc74dd85e04b3.bin",
+    "bytes": 333959,
     "decodedBytes": 63016105,
-    "sha256": "91a1baa14941cd999eb9f3325b650dd7d6c977c59eed060c990ed855705997cc",
-    "decodedSha256": "b6bd88c100d66e1a85ccf13d4f48bbaf0c70706157f414d26605369218214fb0"
+    "sha256": "00e80dbcd80b019d30cde94645866cd54f12463aaa63a2bc36edc74dd85e04b3",
+    "decodedSha256": "facdd0eb56f93fdb5536471505b42575f39dc0e001fa69cb44619f254dffb7fc"
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "48da814eb6182def67b0373ed1d4f972e02903536c3bfbc360b9c04622b6db1b",
+     "identity": "68e1f3c521bec6cfe7b7dd8b67bb7a68816c9e652c11371ecc14c11978d9132b",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":20206,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/vista-7a33fef76c9784a611072b6add9ef07c3111999f7b9eb96ce992c5b9bd1af220.bin",
      "bytes": 9949,
@@ -1266,7 +1266,7 @@
      "points": 64374
     },
     "vista-lo": {
-     "identity": "ec55ab3dab320796ce025d492dafc2e1e2fffd414e3b2823cadd43bb88ddcc47",
+     "identity": "a195cc6765a30c16803345ece57483aa02da26ab21d923601382cb8bc8216ef3",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":11242,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/vista-13958ebf27eb2c0f8f6fff387316ddbd05f1e5fdf9a0ac206fa0785c85596e3b.bin",
      "bytes": 5604,
@@ -1281,7 +1281,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "8d82de35d9d2122d197bc566697b1e4c7b5c99d03aae54199e549118b5d63184",
+     "identity": "8bbff12be4b3b0f4463b65b434688e6b96fdd342e349b60b440a9b602f7c6138",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/scatter-9d437dbf46a86f4f5f68f52350449fdc843bc687a8aa6edf8c2624d5f9b6cd8c.bin",
      "bytes": 7653,
@@ -1307,7 +1307,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "c10ad8c41104699d731c15de3a7070e96fed3c3a9550c19956273fe9ddc20c46",
+     "identity": "5f7860c258cc00b7a242f785f1058e06dc1fc4c4ea5f7559fe2a2798b03d849a",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/upsala-mellanbanan/prepared/scatter-e2f880b438a725265aed206006c162c8492394bd2f0861b3cefb346dfb45d0de.bin",
      "bytes": 7612,
