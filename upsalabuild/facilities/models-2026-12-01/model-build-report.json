@@ -1,0 +1,50 @@
+{
+  "sceneName": "UPSALA | Finished facilities | 2026-12-01",
+  "anchorLocalXZ": [
+    17.78293267410761,
+    -279.14314741547946
+  ],
+  "anchorHeightRH2000": 34.968,
+  "assets": 12,
+  "municipalParts": 19,
+  "triangles": 29577,
+  "trianglesByAsset": {
+    "upsala-clubhouse": 10812,
+    "upsala-north-small": 1014,
+    "upsala-parking-barn": 2093,
+    "upsala-red-house": 1610,
+    "upsala-practice-building": 2894,
+    "upsala-range-shelter": 1792,
+    "upsala-service-long": 2048,
+    "upsala-service-light": 740,
+    "upsala-service-red": 2380,
+    "upsala-east-building": 1136,
+    "upsala-north-barn": 1264,
+    "upsala-north-outbuildings": 1794
+  },
+  "meshJsonBytes": 1246437,
+  "meshJsonSha256": "2e2beda78070a105e81594dbe4d884a7d16a32da28775e456e7c52754c7749a2",
+  "preservedLiveScene": true,
+  "preservedLiveFile": true,
+  "hiddenLowerRoofs": [
+    "B06-lean-to-3"
+  ],
+  "blendPath": "upsalabuild/facilities/models-2026-12-01/upsala-facilities.blend",
+  "blenderVersion": "5.3.0",
+  "savedAsNormalBlend": true,
+  "blenderMeshObjects": 384,
+  "glbPath": "upsalabuild/facilities/models-2026-12-01/upsala-facilities.glb",
+  "glbBytes": 1884308,
+  "blendBytes": 509486,
+  "glbSha256": "2c744cd8719c65f1166fb0a4bd080b455964809d2282786037be61dd9faeac41",
+  "blendSha256": "6bd3d8b582532c6cf380cb4637aa946da4825eab64500944efe6064bf3b87b60",
+  "previewRenders": [
+    "upsalabuild/cache/models-2026-12-01/review-renders/clubhouse-terrace.png",
+    "upsalabuild/cache/models-2026-12-01/review-renders/clubhouse-entrance.png",
+    "upsalabuild/cache/models-2026-12-01/review-renders/parking-barn.png",
+    "upsalabuild/cache/models-2026-12-01/review-renders/practice-building.png",
+    "upsalabuild/cache/models-2026-12-01/review-renders/campus.png",
+    "upsalabuild/cache/models-2026-12-01/review-renders/practice-range.png"
+  ],
+  "renderMethod": "Independent Blender 5.3.0 Cycles render on a flat review plane (the DTM cache was absent). Terrain/light collection excluded from production exports."
+}

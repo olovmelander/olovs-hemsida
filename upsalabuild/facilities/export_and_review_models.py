@@ -6,7 +6,7 @@ import bpy
 from mathutils import Vector
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'upsalabuild/facilities/models-2026-09-10'
+OUT=ROOT/'upsalabuild/facilities/models-2026-12-01'
 report=json.loads((OUT/'model-build-report.json').read_text())
 scene=bpy.data.scenes[report['sceneName']]
 bpy.context.window.scene=scene
@@ -22,7 +22,13 @@ glb=OUT/'upsala-facilities.glb'
 bpy.ops.export_scene.gltf(filepath=str(glb),export_format='GLB',use_active_scene=True,export_yup=True,export_extras=True)
 
 review=bpy.data.collections.new('REVIEW ONLY | Native terrain and studio lights');scene.collection.children.link(review)
-terrain=json.loads((ROOT/'upsalabuild/cache/facilities-2026-09-10/model-preview-terrain.json').read_text())
+# The native DTM review mesh lives in the ignored cache (prepare_preview_terrain.py); without it the
+# review stands on a flat plane at the anchor's ground, and says so in the report.
+terrain_path=ROOT/'upsalabuild/cache/facilities-2026-09-10/model-preview-terrain.json'
+if terrain_path.exists():
+    terrain=json.loads(terrain_path.read_text())
+else:
+    terrain=dict(vertices=[(-400,-400,-.05),(400,-400,-.05),(400,400,-.05),(-400,400,-.05)],faces=[(0,1,2,3)])
 mesh=bpy.data.meshes.new('REVIEW native DTM');mesh.from_pydata(terrain['vertices'],[],terrain['faces']);mesh.update()
 obj=bpy.data.objects.new('REVIEW native DTM | excluded from GLB and runtime',mesh);review.objects.link(obj);obj['review_only']=True
 mat=bpy.data.materials.new('REVIEW meadow');mat.diffuse_color=(.16,.205,.11,1);obj.data.materials.append(mat)
@@ -34,7 +40,7 @@ scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=
 scene.render.threads_mode='FIXED';scene.render.threads=4
 scene.render.resolution_x=1500;scene.render.resolution_y=1100;scene.render.resolution_percentage=100
 scene.view_settings.view_transform='AgX'
-preview=ROOT/'upsalabuild/cache/facilities-2026-09-10/model-renders';preview.mkdir(exist_ok=True)
+preview=ROOT/'upsalabuild/cache/models-2026-12-01/review-renders';preview.mkdir(parents=True,exist_ok=True)
 views=[('clubhouse-terrace',(-52,-83,49),(0,0,4),76),('clubhouse-entrance',(66,50,39),(0,0,4),76),('parking-barn',(100,102,34),(49,36,4),33),('practice-building',(63,-96,22),(21,-64,4),35),('campus',(-190,-260,210),(10,12,1),310),('practice-range',(-200,-145,38),(-149,-89,-7),50)]
 renders=[]
 for name,position,target,scale in views:
@@ -50,6 +56,6 @@ blend=ROOT/report['blendPath'];bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(blend),check_existing=False)
 report.update(savedAsNormalBlend=True,blenderMeshObjects=len(meshes),glbPath=str(glb.relative_to(ROOT)).replace('\\','/'),glbBytes=glb.stat().st_size,blendBytes=blend.stat().st_size,
               glbSha256=hashlib.sha256(glb.read_bytes()).hexdigest(),blendSha256=hashlib.sha256(blend.read_bytes()).hexdigest(),previewRenders=renders,
-              renderMethod='Independent Blender4.5.9 Cycles render on native2m DTM review mesh. Terrain/light collection excluded from production exports.')
-(OUT/'model-build-report.json').write_text(json.dumps(report,indent=2)+'\n')
+              renderMethod='Independent Blender '+bpy.app.version_string+' Cycles render on '+('the native 2 m DTM review mesh' if terrain_path.exists() else 'a flat review plane (the DTM cache was absent)')+'. Terrain/light collection excluded from production exports.')
+(OUT/'model-build-report.json').write_bytes((json.dumps(report,indent=2)+'\n').encode('utf-8'))
 print(json.dumps(report))

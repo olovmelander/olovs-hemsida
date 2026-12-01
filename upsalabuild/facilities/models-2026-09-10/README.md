@@ -1,5 +1,9 @@
 # Upsala facility models
 
+> The app now draws [the revision of 1 December 2026](../models-2026-12-01/README.md). It is built
+> from the reviewed inputs in this folder (the plan, the roof measurements and the roof facets),
+> which are unchanged; the export, preview and runtime report here describe the September model.
+
 The exterior asset set replaces 13 older building renderings with 12 Blender-authored facility groups on **both Stora banan and Mellanbanan**. It covers 19 municipal building parts: the clubhouse and west veranda, parking barn, red house, practice building and deck, covered range and small range building, service buildings and northern outbuildings.
 
 [View the finished clubhouse preview](preview.png). The placed asset set contains 39,479 authored triangles; its optional app chunk is approximately 253 kB with gzip compression.

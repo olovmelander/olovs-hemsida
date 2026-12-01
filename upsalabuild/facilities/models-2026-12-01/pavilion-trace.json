@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "upsala-terrace-pavilion-trace-2026-12-01",
+  "subject": "Small white pavilion with a dark metal gable roof on the restaurant terrace, south-west of the clubhouse",
+  "source": {
+    "orthophoto": "Lantmäteriet Ortofoto 0.16 m, collection orto-o2-2025, item o66350_6375_25_mr25, captured 2025-06-14T09:25:58Z (Ortofoto Nedladdning © Lantmäteriet, CC BY 4.0)",
+    "photographs": [
+      "https://upsalagk.se/news/medlemsinformation-sommar-2025/ (uteserv.webp, uploaded 2025-07-21): white walls, divided windows, dark roof, flue",
+      "https://upsalagk.se/news/klubbchefsbrev-maj-2026-2/ (dji-0008.webp, published 2026-06-25): dark gable roof along its long axis, lean-to awning toward the terrace, flue at its north end"
+    ]
+  },
+  "method": "Roof corners read by eye on a 1 m grid over a 6x enlargement of a 16 x 16 m crop; the dark strip north-west of the roof is the pavilion's own shadow (sun in the south-south-east at 11:25 local time) and is left out. Corners converted to the course frame by bilinear interpolation between the four EPSG:3006/course corner pairs of image 0 in reference-2026-09-10/orthophoto-manifest.json (4 mm from the exact transform at the campus anchor).",
+  "roofCornersEPSG3006": [[639813.4, 6636387.1], [639816.7, 6636388.4], [639819.0, 6636382.6], [639815.7, 6636381.2]],
+  "roofCornersCourseXZ": [[-6.576, -272.972], [-3.237, -274.146], [-1.161, -268.267], [-4.504, -266.993]],
+  "roofRectangleMetres": { "length": 6.3, "width": 3.55 },
+  "interpretation": {
+    "eaveOverhangMetres": 0.25,
+    "wallsMetres": { "length": 5.8, "width": 3.05 },
+    "floorRH2000": 35.0,
+    "eaveAboveFloorMetres": 2.35,
+    "ridgeRiseMetres": 0.8,
+    "note": "Wall height, pitch and openings are read from the two photographs and are estimates; the published 4 m height grid gives 34.80-34.91 m RH 2000 under it, the terrace paving's level."
+  },
+  "uncertaintyMetres": { "horizontal": 0.4, "vertical": 0.4 }
+}
