@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "scene": "UPSALA | Finished facilities | 2026-12-01",
+  "meshJsonSha256": "2e2beda78070a105e81594dbe4d884a7d16a32da28775e456e7c52754c7749a2",
+  "seeds": [
+    7,
+    11,
+    23
+  ],
+  "samplesPerSeed": 12000,
+  "blenderVersion": "5.3.0",
+  "frame": "Blender metres about the campus anchor (course x - 17.783, -279.143 - course z, RH2000 - 34.968)",
+  "rays": 214169,
+  "holes": 0,
+  "buildings": [
+    {
+      "asset": "upsala-clubhouse",
+      "feature": "B01",
+      "rays": 14459,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-clubhouse",
+      "feature": "B02",
+      "rays": 15492,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-north-small",
+      "feature": "B03",
+      "rays": 17309,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-parking-barn",
+      "feature": "B04",
+      "rays": 15943,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-red-house",
+      "feature": "B05",
+      "rays": 13832,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-practice-building",
+      "feature": "B06",
+      "rays": 18379,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-service-long",
+      "feature": "B10",
+      "rays": 16484,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-service-light",
+      "feature": "B11",
+      "rays": 18437,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-service-red",
+      "feature": "B12",
+      "rays": 20023,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-service-red",
+      "feature": "B13",
+      "rays": 16260,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-east-building",
+      "feature": "B14",
+      "rays": 16570,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-east-building",
+      "feature": "B15",
+      "rays": 393,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-north-barn",
+      "feature": "B16",
+      "rays": 11982,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-north-outbuildings",
+      "feature": "B17",
+      "rays": 8739,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-north-outbuildings",
+      "feature": "B18",
+      "rays": 2997,
+      "holes": 0,
+      "samples": []
+    },
+    {
+      "asset": "upsala-north-outbuildings",
+      "feature": "B19",
+      "rays": 6870,
+      "holes": 0,
+      "samples": []
+    }
+  ]
+}
