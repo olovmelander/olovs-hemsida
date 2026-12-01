@@ -44,7 +44,7 @@ for journey in hub-journeys lobby-scale club-sorting course-loading session-navi
   node "tools/check-$journey.mjs" "$origin/"
   echo '::endgroup::'
 done
-echo '::group::Pinned shot card on a short phone screen'
-node tools/check-map-hud.mjs --manual-card --url "$origin/" --quality 3
-node tools/check-map-hud.mjs --manual-card --url "$origin/" --quality 3 --setting sun-left-large
+echo '::group::Pinned shot card on a short phone screen, and a far-away note over the measure card'
+node tools/check-map-hud.mjs --manual-card --far-card --url "$origin/" --quality 3
+node tools/check-map-hud.mjs --manual-card --far-card --url "$origin/" --quality 3 --setting sun-left-large
 echo '::endgroup::'

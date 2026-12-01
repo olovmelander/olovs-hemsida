@@ -6,7 +6,7 @@ import { LAST_MODE_KEY, MAP_KEYS, MODES, courseSessions, lastLaunch, recentLaunc
 import { clubIdFor, clubLayouts, groupCourses, layoutLabel } from './course-clubs.mjs';
 import { COURSE_LOCATIONS } from './course-places.mjs';
 import { coursesByDistance, distanceText } from './nearest-course.mjs';
-import { CATEGORIES } from './club-search.mjs';
+import { CATEGORIES, COURSE_LINES } from './club-search.mjs';
 import { sortClubs } from './club-sort.mjs';
 import { LOBBY_SHORT_LIST, LOBBY_SHORT_LIST_PHONE, catalogueIsLarge, dayText, lobbyClubs, recentCourses, searchClubs } from './lobby-model.mjs';
 import { ICONS } from './icons.js';
@@ -75,18 +75,20 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
           </button>
         </div>
 
-        <nav class="lobby-top-nav" aria-label="Huvudnavigering">
-          <a class="lobby-nav-link" href="#statistik" data-nav="stats">Statistik</a>
-          <a class="lobby-nav-link" href="#installningar" data-nav="settings">Inställningar</a>
-        </nav>
+        <div class="lobby-top-end">
+          <nav class="lobby-top-nav" aria-label="Huvudnavigering">
+            <a class="lobby-nav-link" href="#statistik" data-nav="stats">Statistik</a>
+            <a class="lobby-nav-link" href="#installningar" data-nav="settings">Inställningar</a>
+          </nav>
 
-        <span class="hub-top-actions">
-          <button class="hub-icon-btn lobby-map-quick" type="button" data-view-quick aria-pressed="false" aria-label="Visa Sverigekarta">
-            ${ICONS.map(16)}<span data-view-quick-label>Karta</span>
-          </button>
-          <button class="hub-icon-btn hub-install" type="button" data-install hidden>${INSTALL}<span>Installera</span></button>
-          <button class="hub-icon-btn hub-account" type="button" data-account hidden></button>
-        </span>
+          <span class="hub-top-actions">
+            <button class="hub-icon-btn lobby-map-quick" type="button" data-view-quick aria-pressed="false" aria-label="Visa Sverigekarta">
+              <span class="lobby-map-quick-icon" data-view-quick-icon aria-hidden="true">${ICONS.map(16)}</span><span data-view-quick-label>Karta</span>
+            </button>
+            <button class="hub-icon-btn hub-install" type="button" data-install hidden>${INSTALL}<span>Installera</span></button>
+            <button class="hub-icon-btn hub-account" type="button" data-account hidden></button>
+          </span>
+        </div>
       </header>
 
       <div class="bv-popover lobby-filter-pop" id="lobbyFilterPop" role="dialog" aria-label="Sortera och filtrera klubbar" hidden>
@@ -115,7 +117,15 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         </div>
       </div>
 
-      <h1 class="cs-sr" id="homeTitle" tabindex="-1">Banvy — Golfklubbar i Sverige</h1>
+      <div class="lobby-masthead" data-masthead>
+        <div class="lm-copy">
+          <p class="lm-eyebrow">Svenska golfbanor i realtid</p>
+          <h1 class="lm-title" id="homeTitle" tabindex="-1">Välj bana och spela</h1>
+        </div>
+        <p class="lm-modes" aria-label="Lägen i Banvy">
+          <span>Lätt 3D &amp; GPS</span><span class="lm-sep" aria-hidden="true">·</span><span>Detaljerad 3D</span><span class="lm-sep" aria-hidden="true">·</span><span>Simulator</span>
+        </p>
+      </div>
 
       <div class="home-resume-slot"></div>
       <section class="home-live-transfer" data-live-rounds aria-label="Rundor mellan enheter" hidden></section>
@@ -126,13 +136,25 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
             <h2 id="homeClubsTitle" data-clubs-heading>Klubbar</h2>
             <span class="lobby-count" data-clubs-count role="status" aria-live="polite"></span>
           </div>
-          <div class="lobby-toolbar-right">
-            <button class="lobby-filter-desktop" type="button" data-filter-trigger aria-expanded="false" aria-haspopup="dialog" aria-controls="lobbyFilterPop">
-              ${FILTER_ICON}<span data-filter-summary>Sortera: A–Ö</span>
+          <div class="lobby-cat-rail" data-cat-rail role="group" aria-label="Filtrera på bantyp">
+            <button type="button" class="lobby-cat-chip" data-cat-chip="all" aria-pressed="true">Alla</button>
+            <button type="button" class="lobby-cat-chip" data-cat-chip="kust" aria-pressed="false">${ICONS.wave(14)}<span>Kust &amp; Hav</span></button>
+            <button type="button" class="lobby-cat-chip" data-cat-chip="skog" aria-pressed="false">${ICONS.tree(14)}<span>Skog &amp; Park</span></button>
+            <button type="button" class="lobby-cat-chip" data-cat-chip="slott" aria-pressed="false">${ICONS.castle(14)}<span>Slott &amp; Herrgård</span></button>
+          </div>
+          <div class="lobby-toolbar-actions">
+            <button class="lobby-near-quick" type="button" data-near-quick aria-pressed="false">
+              <span class="lnq-icon" aria-hidden="true">${PIN}</span>
+              <span data-near-quick-label>Närmast</span>
             </button>
-            <div class="bv-seg lobby-view-seg" role="group" aria-label="Klubbvisning">
-              <button type="button" id="lobbyViewList" data-lobby-view="list" aria-pressed="true">${ICONS.gridCards(15)}<span>Lista</span></button>
-              <button type="button" id="lobbyViewMap" data-lobby-view="map" aria-pressed="false">${ICONS.map(15)}<span>Karta</span></button>
+            <div class="lobby-toolbar-right">
+              <button class="lobby-filter-desktop" type="button" data-filter-trigger aria-expanded="false" aria-haspopup="dialog" aria-controls="lobbyFilterPop">
+                ${FILTER_ICON}<span data-filter-summary>Sortera: A–Ö</span>
+              </button>
+              <div class="bv-seg lobby-view-seg" role="group" aria-label="Klubbvisning">
+                <button type="button" id="lobbyViewList" data-lobby-view="list" aria-pressed="true">${ICONS.gridCards(15)}<span>Lista</span></button>
+                <button type="button" id="lobbyViewMap" data-lobby-view="map" aria-pressed="false">${ICONS.map(15)}<span>Karta</span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -177,6 +199,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   const clubsMore = el.querySelector('[data-clubs-more]');
   const nearButton = el.querySelector('[data-clubs-near]');
   const nearLabel = el.querySelector('[data-near-label]');
+  const nearQuickBtn = el.querySelector('[data-near-quick]');
+  const nearQuickLabel = el.querySelector('[data-near-quick-label]');
+  const catRail = el.querySelector('[data-cat-rail]');
   const showAllBtn = el.querySelector('[data-show-all]');
   const showAllLabel = el.querySelector('[data-show-all-label]');
   const filterBtn = el.querySelector('#lobbyFilterBtn');
@@ -190,6 +215,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   const viewListBtn = el.querySelector('#lobbyViewList');
   const viewMapBtn = el.querySelector('#lobbyViewMap');
   const viewQuickBtn = el.querySelector('[data-view-quick]');
+  const viewQuickIcon = el.querySelector('[data-view-quick-icon]');
   const viewQuickLabel = el.querySelector('[data-view-quick-label]');
 
   const preferredMode = () => {
@@ -242,6 +268,13 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     }
     for (const btn of filterPop.querySelectorAll('[data-filter]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.filter === activeFilter));
+    }
+    for (const chip of catRail.querySelectorAll('[data-cat-chip]')) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.catChip === activeFilter));
+    }
+    if (nearQuickBtn) {
+      nearQuickBtn.setAttribute('aria-pressed', String(sortOrder === 'distance'));
+      nearQuickBtn.classList.toggle('is-active', sortOrder === 'distance');
     }
   }
 
@@ -326,6 +359,11 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     nearButton.disabled = true;
     nearButton.setAttribute('aria-busy', 'true');
     nearLabel.textContent = 'Söker din position…';
+    if (nearQuickBtn) {
+      nearQuickBtn.disabled = true;
+      nearQuickBtn.setAttribute('aria-busy', 'true');
+      if (nearQuickLabel) nearQuickLabel.textContent = 'Söker…';
+    }
     if (forSort) {
       sortStatus.textContent = 'Hämtar din position…';
       sortStatus.hidden = false;
@@ -335,6 +373,11 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       nearButton.disabled = false;
       nearButton.removeAttribute('aria-busy');
       nearLabel.textContent = label;
+      if (nearQuickBtn) {
+        nearQuickBtn.disabled = false;
+        nearQuickBtn.removeAttribute('aria-busy');
+        if (nearQuickLabel) nearQuickLabel.textContent = 'Närmast';
+      }
     };
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       if (reqId !== gpsRequestId) return;
@@ -361,6 +404,34 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     }, { timeout: 15000, maximumAge: 120000 });
   }
   nearButton.addEventListener('click', () => requestPosition());
+  nearQuickBtn?.addEventListener('click', () => {
+    if (sortOrder === 'distance') {
+      gpsRequestId++;
+      sortOrder = 'name';
+      explicitSort = 'name';
+      writeText(storage(), SORT_KEY, 'name');
+      updateFilterIndicators();
+      renderClubList();
+      return;
+    }
+    if (place) {
+      gpsRequestId++;
+      sortOrder = 'distance';
+      explicitSort = 'distance';
+      writeText(storage(), SORT_KEY, 'distance');
+      updateFilterIndicators();
+      renderClubList();
+      return;
+    }
+    requestPosition('distance');
+  });
+  catRail?.addEventListener('click', e => {
+    const chip = e.target.closest('[data-cat-chip]');
+    if (!chip) return;
+    activeFilter = chip.dataset.catChip;
+    updateFilterIndicators();
+    renderClubList();
+  });
 
   function clubRow({ club, why, session = null, at = null, metres = null, matchedLayouts = null }, sessions) {
     const cover = club.cover;
@@ -368,6 +439,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     const orderedLayouts = clubLayouts(club.courses, cover.slug);
     const multi = orderedLayouts.length > 1;
     const town = COURSE_LOCATIONS[cover.slug]?.city;
+    const cat = CATEGORIES[cover.slug] || null;
+    const catIcon = cat?.iconName && ICONS[cat.iconName] ? ICONS[cat.iconName](12) : '';
+    const charTag = cat?.label?.includes('·') ? cat.label.split('·')[1].trim() : (cat?.label || '');
     const heroImg = cover.photos ? poster(cover.slug, 1) : cover.overviewUrl ? `${BASE}${cover.overviewUrl}` : '';
     const thumbImg = cover.photos ? thumbnail(cover.slug) : heroImg;
     const distLabel = Number.isFinite(metres) ? distanceText(metres) : '';
@@ -379,18 +453,40 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     const directHitSlug = matchedLayouts && matchedLayouts.length === 1 && multi ? matchedLayouts[0].slug : '';
     const metaText = [town, multi ? `${orderedLayouts.length} banor` : singleMeta].filter(Boolean).join(' · ');
 
+    const rightBadge = live
+      ? `<span class="hc-photo-pill is-live"><i class="bv-live-dot" aria-hidden="true"></i>Pågår</span>`
+      : distLabel
+        ? `<span class="hc-photo-pill">${esc(distLabel)}</span>`
+        : multi
+          ? `<span class="hc-photo-pill">${orderedLayouts.length} banor</span>`
+          : '';
+    const leftBadge = charTag
+      ? `<span class="hc-photo-pill">${catIcon}<span>${esc(charTag)}</span></span>`
+      : '';
+    const photoBadges = (leftBadge || rightBadge)
+      ? `<span class="hc-photo-badges" aria-hidden="true">${leftBadge}${rightBadge}</span>`
+      : '';
+
     const pills = multi ? `<div class="hc-layouts" role="group" aria-label="Banor på ${esc(club.name)}">${orderedLayouts.map(layout => {
       const matched = matchedLayouts ? matchedLayouts.some(m => m.slug === layout.slug) : false;
       const layoutLive = sessions.find(entry => entry.course.slug === layout.slug);
       return `<button type="button" class="hc-layout-pill${matched ? ' is-hit' : ''}${layoutLive ? ' is-live' : ''}" data-club-layout="${esc(layout.slug)}" data-club-id="${esc(club.id)}">
-        ${layoutLive ? '<span class="bv-live-dot" aria-hidden="true"></span>' : ''}<span>${esc(pillLabel(layout))}</span><small>${layout.holes}</small>
+        <span class="hcl-lead">${layoutLive ? '<span class="bv-live-dot" aria-hidden="true"></span>' : ''}<span class="hcl-name">${esc(pillLabel(layout))}</span></span><small>${layout.holes}</small>
       </button>`;
     }).join('')}</div>` : '';
 
+    const courseLine = (COURSE_LINES[cover.slug] || '').split(/[:.]/)[0].trim();
+    const singleFoot = !multi
+      ? `<span class="hc-single-foot" aria-hidden="true"><span class="hcsf-tag">${esc(courseLine || singleMeta)}</span><span class="hcsf-cta">Utforska${ARROW}</span></span>`
+      : '';
+
     return `<li class="home-club-card${multi ? ' is-multi' : ''}">
       <button type="button" class="home-club" id="homeClub-${esc(club.id)}" data-club="${esc(club.id)}"${directHitSlug ? ` data-direct-slug="${esc(directHitSlug)}"` : ''}>
-        ${heroImg ? `<span class="hc-poster" style="background-image:url('${esc(heroImg)}')" aria-hidden="true"></span>` : '<span class="hc-poster" aria-hidden="true"></span>'}
-        ${thumbImg ? `<img class="hc-thumb" src="${esc(thumbImg)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : '<span class="hc-thumb" aria-hidden="true"></span>'}
+        <span class="hc-media">
+          ${heroImg ? `<span class="hc-poster" style="background-image:url('${esc(heroImg)}')" aria-hidden="true"></span>` : '<span class="hc-poster" aria-hidden="true"></span>'}
+          ${photoBadges}
+        </span>
+        ${thumbImg ? `<img class="hc-thumb" src="${esc(thumbImg)}" alt="" width="72" height="52" loading="lazy" decoding="async">` : '<span class="hc-thumb" aria-hidden="true"></span>'}
         <span class="hc-text">
           <strong>${esc(club.name)}</strong>
           <small>${esc(metaText)}</small>
@@ -398,6 +494,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
             : note ? `<span class="hc-note">${esc(note)}</span>` : ''}
         </span>
         <span class="hc-go" aria-hidden="true">${ARROW}</span>
+        ${singleFoot}
       </button>
       ${pills}
     </li>`;
@@ -412,6 +509,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       ? clubs
       : clubs.filter(club => club.courses.some(course => catOf(course) === activeFilter));
     const query = queryInput.value.trim();
+    el.classList.toggle('is-searching', Boolean(query));
     queryClear.hidden = !query;
     const limit = expandedAll ? clubs.length : (phone ? LOBBY_SHORT_LIST_PHONE : LOBBY_SHORT_LIST);
 
@@ -466,6 +564,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     clubList.hidden = showEmpty;
 
     nearButton.hidden = !(large && !query && !place && navigator.geolocation && rows.length === 0);
+    if (nearQuickBtn) nearQuickBtn.hidden = !navigator.geolocation || !nearButton.hidden;
+    if (catRail) catRail.hidden = large && !expandedAll && !query && activeFilter === 'all' && rows.length === 0;
     const hasMore = (query ? totalFound > rows.length : large && !expandedAll && totalFound > rows.length);
     showAllBtn.hidden = !hasMore;
     if (hasMore) {
@@ -491,6 +591,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     viewListBtn.setAttribute('aria-pressed', String(!isMap));
     viewMapBtn.setAttribute('aria-pressed', String(isMap));
     viewQuickBtn.setAttribute('aria-pressed', String(isMap));
+    viewQuickBtn.setAttribute('aria-label', isMap ? 'Visa klubblista' : 'Visa Sverigekarta');
+    if (viewQuickIcon) viewQuickIcon.innerHTML = isMap ? ICONS.gridCards(16) : ICONS.map(16);
     viewQuickLabel.textContent = isMap ? 'Lista' : 'Karta';
     listWrap.hidden = isMap;
     mapWrap.hidden = !isMap;

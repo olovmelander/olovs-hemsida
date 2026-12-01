@@ -1,6 +1,7 @@
 /* What the map needs to stand up to a real round: the phone's position, a
    screen that stays on, and a course that keeps working with no signal. */
 import { cacheKey, isPrecached, MAP_OFFLINE_CACHE, receiptKey, receiptUrl, savedCourseStatus, shellCache, validIndex } from './map-offline-status.mjs';
+import { courseViews, OFFLINE_SCREENS, rootGround, viewTiles } from './map-offline-views.mjs';
 
 export const FRESH_FIX_MS = 10000, PLACING_ACCURACY_METRES = 20;
 
@@ -113,21 +114,57 @@ export function createScreenLock() {
   };
 }
 
-/* The tiles a course needs with no signal: all of its 1 m tiles, every tile above
-   them, and the broad levels around them for the overview. */
-export function offlineTiles(store, course) {
-  const wanted = new Set();
+/* The tiles a course needs with no signal: every hole's own 1 m tiles and every tile
+   above them (the shot planner reads those, and a hole fetches them ahead of its
+   view), and what each view a golfer can reach asks for (map-offline-views.mjs):
+   its ground, as the tile chooser picks it, and the 1 m tiles whose trees it plants.
+   `ground` keeps a tile's every layer, `trees` a 1 m tile's vegetation alone. */
+function* collectTiles(store, course, { groundAt = rootGround(store.root), screens = OFFLINE_SCREENS } = {}) {
+  const ground = new Set(), trees = new Set();
   for (const hole of course.holes) {
     for (const id of hole.tileIds) {
-      for (let node = store.nodes.get(id); node; node = node.parent) wanted.add(node);
+      for (let node = store.nodes.get(id); node; node = node.parent) ground.add(node);
     }
   }
-  for (const node of store.nodes.values()) if (node.lod >= 3) wanted.add(node);
-  return [...wanted];
+  const metreTiles = [...store.nodes.values()].filter(node => node.lod === 0 && (node.layers.stands || node.layers.objects));
+  const seen = { ground, trees };
+  for (const view of courseViews(course, { groundAt, screens })) {
+    viewTiles({ root: store.root, metreTiles, ...view }, seen);
+    yield;
+  }
+  for (const node of ground) trees.delete(node);
+  return { ground: [...ground], trees: [...trees] };
 }
 
-/* Every published file those tiles need, heights and vegetation. */
-export const offlineFiles = tiles => tiles.flatMap(node => [node.layers.terrain, node.layers.stands, node.layers.objects].filter(Boolean));
+export function offlineTiles(store, course, options) {
+  const steps = collectTiles(store, course, options);
+  for (;;) {
+    const step = steps.next();
+    if (step.done) return step.value;
+  }
+}
+
+/* The same, a few milliseconds at a time: a phone frames a few thousand views for it,
+   and the sheet that asks for the download's size must not stall while it does. */
+async function offlineTilesSoon(store, course, sliceMs = 8) {
+  const steps = collectTiles(store, course);
+  let started = performance.now();
+  for (;;) {
+    const step = steps.next();
+    if (step.done) return step.value;
+    if (performance.now() - started > sliceMs) {
+      await new Promise(resolve => setTimeout(resolve));
+      started = performance.now();
+    }
+  }
+}
+
+/* Every published file those tiles need: a tile's heights and, on a 1 m tile, its
+   vegetation; for a wood seen past the drawn 1 m ground, the vegetation alone. */
+export const offlineFiles = ({ ground, trees }) => [
+  ...ground.flatMap(node => [node.layers.terrain, node.layers.stands, node.layers.objects]),
+  ...trees.flatMap(node => [node.layers.stands, node.layers.objects]),
+].filter(Boolean);
 
 /* Actual URLs from the build's map dependency graph plus the selected pack.
    The two mutable roots are scoped to the layout; the other data is immutable. */
@@ -149,7 +186,7 @@ export async function courseDownload(store, course, { extras, moduleUrl }) {
   const code = inventory.files.map(file => ({ ...file, href: new URL(file.url, base).href }));
   if (!code.some(file => file.href === moduleUrl)) throw new Error('Ladda om för den aktuella banversionen');
   if (!held) await cache.put(inventoryUrl, response);
-  const terrain = offlineFiles(offlineTiles(store, course)).map(file => ({ ...file, href: store.fileUrl(file) }));
+  const terrain = offlineFiles(await offlineTilesSoon(store, course)).map(file => ({ ...file, href: store.fileUrl(file) }));
   const unique = new Map();
   for (const file of [...code, ...course.offlineRoots, ...course.offlineData, ...extras, ...terrain]) {
     const href = absolute(file.href);

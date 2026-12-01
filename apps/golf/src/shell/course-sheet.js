@@ -109,8 +109,9 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
             `<i class="${i === 0 ? 'is-on' : ''}" data-src="${BASE}courses/${c.slug}/hero-${i + 1}.webp"></i>`).join('')}</div>
           <div class="cs-media-shade" aria-hidden="true"></div>
           <div class="cs-media-top">
-            <button type="button" class="cs-back-pill" data-close aria-label="Tillbaka till klubbar">
-              ${PREV}<span>Klubbar</span>
+            <button type="button" class="cs-close" data-close aria-label="Stäng och återvänd till klubbar">
+              <span class="cs-close-back">${PREV}<span>Klubbar</span></span>
+              <span class="cs-close-x">${CLOSE}</span>
             </button>
             ${photos > 1 ? `<div class="cs-slide-nav">
               <button type="button" class="cs-round-btn" data-slide="-1" aria-label="Föregående bild">${PREV}</button>
@@ -118,7 +119,6 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
               <span class="cs-dots" aria-hidden="true">${Array.from({ length: photos }, (_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('')}</span>
               <button type="button" class="cs-round-btn" data-slide="1" aria-label="Nästa bild">${NEXT}</button>
             </div>` : ''}
-            <button type="button" class="cs-close" data-close aria-label="Stäng">${CLOSE}</button>
           </div>
           <div class="cs-media-text">
             <div class="cs-where-row">

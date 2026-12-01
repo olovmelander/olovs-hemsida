@@ -64,26 +64,10 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--bv-space-2);
 }
-.cs-back-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--bv-space-1);
-  min-height: var(--bv-hit);
-  padding: 0 var(--bv-space-4) 0 var(--bv-space-3);
-  border-radius: var(--bv-radius-pill);
-  border: 1px solid var(--bv-hairline-strong);
-  background: var(--bv-surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--bv-ink-1);
-  font: 650 var(--bv-type-footnote)/1 var(--bv-font);
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.cs-slide-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.cs-slide-nav { display: flex; align-items: center; gap: 8px; order: 1; }
 .cs-round-btn, .cs-close {
   display: grid;
   place-items: center;
@@ -99,7 +83,9 @@
   touch-action: manipulation;
   transition: background-color var(--bv-dur-state), border-color var(--bv-dur-state);
 }
-.cs-close { position: static; flex: none; }
+.cs-close { position: static; flex: none; order: 2; }
+.cs-close-back { display: none; }
+.cs-close-x { display: grid; place-items: center; }
 .cs-dots { display: flex; align-items: center; gap: 5px; }
 .cs-dots i { width: 6px; height: 6px; border-radius: var(--bv-radius-pill); background: rgba(255, 255, 255, 0.45); transition: width 0.3s var(--ease), background-color 0.3s; }
 .cs-dots i.is-on { width: 18px; background: var(--bv-ink-1); }
@@ -536,8 +522,10 @@
   .cs[open] { animation-name: cs-up; }
   @keyframes cs-up { from { transform: translateY(40px); opacity: 0; } }
   .cs-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(156px, 24dvh) minmax(0, 1fr); border-radius: 0; border: 0; }
-  .cs-media-top { top: max(10px, env(safe-area-inset-top, 0px)); left: 12px; right: 12px; }
-  .cs-close { display: none; }
+  .cs-media-top { top: max(10px, env(safe-area-inset-top, 0px)); left: 12px; right: 12px; justify-content: space-between; }
+  .cs-close { order: 0; width: auto; padding: 0 var(--bv-space-4) 0 var(--bv-space-3); }
+  .cs-close-back { display: inline-flex; align-items: center; gap: var(--bv-space-1); font: 650 var(--bv-type-footnote)/1 var(--bv-font); }
+  .cs-close-x { display: none; }
   .cs-media-text { left: 16px; right: 16px; bottom: 12px; }
   .cs-title { font-size: var(--bv-type-title1); }
   .cs-facts { gap: 14px; margin-top: 6px; }

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { activeFrameMs, displayChoices, resolveSunActive, sleepPreference, sunModeOf } from './map-display.mjs';
+import { activeFrameMs, displayChoices, keyColumns, resolveSunActive, sleepPreference, sunModeOf } from './map-display.mjs';
 import { diaryCounts, parseDiary, trimDiary } from './map-diary.mjs';
 
 const plain = { contrast: false, textPixels: 16 };
@@ -96,5 +96,50 @@ describe('the bottom stack', () => {
   it('keeps a message visible while a sheet is open, as before, and out of the camera\'s framing', () => {
     expect(css).toMatch(/\.has-sheet \.map-bottom > :not\(\.map-tools\):not\(\.map-status\)/);
     expect(template).toMatch(/ui\.status\.hidden \? mapFoot\.getBoundingClientRect\(\)\.top/);
+  });
+});
+
+/* What the repaired HUD checks found (check-map-hud.mjs, check-map-field.mjs, 30 November). */
+describe('the HUD for a finger, an ear and either hand', () => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const template = fs.readFileSync(path.join(here, 'map-session.js'), 'utf8');
+  const css = fs.readFileSync(path.join(here, '../styles/course-map.css'), 'utf8');
+  const rule = selector => css.match(new RegExp(`(^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`))?.[2] ?? '';
+
+  it('keeps Meny\'s camera views, Skärmläge and tee chips at the 44 px floor', () => {
+    /* At 40 and 36 px they were the menu's only targets under it. */
+    for (const selector of ['.map-menu-views button', '.map-sun-seg button']) expect(rule(selector)).toMatch(/min-height: var\(--bv-hit\)/);
+    expect(rule('.map-chips .map-chip')).toMatch(/min-width: var\(--bv-hit\)/);
+  });
+
+  it('reads the distances out as the player\'s, not as a fix\'s accuracy', () => {
+    /* The label beside a live dot is "±5 m" since 27 November; read out it gave "Till greenen ±5 m". */
+    const spoken = template.slice(template.indexOf('function greenSpokenFrom()'), template.indexOf('function refreshGreenPlays()'));
+    expect(spoken).toMatch(/startsWith\('±'\) \? `från dig \(\$\{shown\}\)`/);
+  });
+
+  it('stands the left hand\'s wheel beside a desk\'s docked panel, never under it', () => {
+    expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-thumb-cluster \{ left: calc\(var\(--desk-w\) \+ 24px\); \}/);
+    expect(css).toMatch(/#courseMap\.is-desktop\.is-desk-open\.is-left \.map-bottom \{\s*left: calc\(var\(--desk-w\) \+ var\(--side-width\) \+ 36px\);/);
+  });
+});
+
+describe('score and putt keys a fingertip wide', () => {
+  /* On a 375 px phone the score prompt beside the wheel drew its six keys 33 px wide (the HUD tour, 30 November). */
+  const width = (cols, key = 44) => cols * key + (cols - 1) * 5;
+  it('keeps one row while every key is at least 44 px', () => {
+    expect(keyColumns(6, width(6))).toBe(0);
+    expect(keyColumns(5, 260)).toBe(0);
+    expect(keyColumns(0, 200)).toBe(0);
+    expect(keyColumns(6, 0)).toBe(0);
+  });
+  it('wraps into balanced rows where one row would be narrower', () => {
+    expect(keyColumns(6, 223)).toBe(3); /* strokes in a 375 px prompt: three and three */
+    expect(keyColumns(5, 203)).toBe(3); /* putts in a 360 px prompt: three and two */
+    expect(keyColumns(7, 260)).toBe(4); /* the sheet's six and + on the narrowest phone: four and three */
+    for (const [count, room] of [[6, 223], [5, 203], [7, 260], [6, 140]]) {
+      const cols = keyColumns(count, room);
+      expect((room - (cols - 1) * 5) / cols, `${count} keys in ${room} px`).toBeGreaterThanOrEqual(44);
+    }
   });
 });

@@ -253,6 +253,12 @@ async function checkHubHistory(browser) {
   const matchingClubs = () => page.locator('.home-club-card:visible .home-club').evaluateAll(cards => cards.map(card => card.dataset.club));
   await search.fill('Bro Hof');
   const broHof = page.locator('#homeClub-bro-hof');
+  /* Count the list once it has filtered: counted at once it raced the render (PR #221's run
+     46419774217 failed here and passed on a rerun). It must still come to exactly one. */
+  await page.waitForFunction(() => [...document.querySelectorAll('.home-club-card')].filter(card => {
+    const box = card.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && getComputedStyle(card).visibility !== 'hidden';
+  }).length === 1, null, { timeout: 10000 }).catch(() => {});
   assert.equal(await page.locator('.home-club-card:visible').count(), 1, 'Bro Hof appears once in the catalogue');
   await broHof.click();
   await sheet.waitFor();

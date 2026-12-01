@@ -25,7 +25,7 @@ import { attribute, cameraPosition, color, float, max, mix, normalize, oneMinus,
 import { paintedWaterShallow, paintedWaterDeep, paintedWaterSparkle } from './painted-world-lighting.mjs';
 import { NORDIC_WATER, SLOPE_SCALE, expectedGlitter, reflectedSunGlow, waterSun, waterSkyGlow,
   waterFlow, waterChop, waterPatchChop } from './nordic-water.mjs';
-import { sunRoad, mirrorShare, bodyRelief } from './water-road.mjs';
+import { WATER_ROAD, sunRoad, mirrorShare, bodyRelief, glintAbove } from './water-road.mjs';
 import { reflectedBank } from './measured-bank-reflection.mjs';
 import { WATER_REFLECTION } from './water-reflection.mjs';
 import { shoreDistanceNode } from './coastal-terrain-mask.mjs';
@@ -46,7 +46,7 @@ export const WATER_SHORE_FADE = Object.freeze({ metres: 2.5 });
 
 export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, cloud = null, ocean = false, showBed = true, nordic = false, wind = false,
   road = false, mirror = false, relief = false, sea = false, cloudShade = false, lanes = false, longShadows = false, bank = false,
-  reflection = null, measuredBank = null, lightScale = null, shoreFade = false, seaShore = null }) {
+  reflection = null, measuredBank = null, lightScale = null, shoreFade = false, seaShore = null, sparklesAbove = false }) {
   const uSun = sun, uWaterChop = chop;
   const aFoam = attribute('aFoam', 'float');
   const wp = positionWorld.xz;
@@ -221,7 +221,12 @@ export function waterShading({ WATERN, DETAIL, sun, waterLighting, glint, chop, 
     ? waterSun.mul(mix(expectedGlitter({ V, L: uSun, sigma }), dabs, oneMinus(smoothstep(NORDIC_WATER.sharpMetres[0], NORDIC_WATER.sharpMetres[1], cd))))
       .mul(paintedWaterSparkle).mul(uWaterGlint)
     : color(0xfff4d9).mul(dabs).mul(paintedWaterSparkle).mul(uWaterGlint);
-  c = c.add(sunlit && !road ? sparkle.mul(sunlit) : sparkle);
+  /* from above the glint is a field of sparkles, not a milky sheet (water-road.mjs glintAbove); along the water,
+     where the road is, it is as it was */
+  const speckle = sparklesAbove
+    ? texture(DETAIL, wp.mul(WATER_ROAD.above.scale).add(vec2(t.mul(-0.0012), t.mul(0.0009)))).a : null;
+  const glinting = speckle ? sparkle.mul(glintAbove({ V, speckle })) : sparkle;
+  c = c.add(sunlit && !road ? glinting.mul(sunlit) : glinting);
   /* foam, broken up by noise so a shoreline is a shoreline and not a stripe */
   /* Foam only where there is enough water behind it to make a wave. A metre-deep
      pond in a field has none at all, and drawing a three-metre white band round every

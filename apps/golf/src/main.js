@@ -2229,6 +2229,9 @@ const REED_LAKES_ON = new URLSearchParams(location.search).get('reedlakes') !== 
    and the cover kept off every tee's line of play, not only the back tee's (tee-corridors.mjs;
    ?teecorridor=0) */
 const REED_BANK_ON = new URLSearchParams(location.search).get('reedbank') !== '0';
+/* and no reed in sand: a bunker, open sand or a waste area by a pond took stems wherever the bank rule
+   let them stand (twelve in a Castle bunker, 27 November); ?reedsand=0 plants as before */
+const REED_SAND_ON = new URLSearchParams(location.search).get('reedsand') !== '0';
 const TEE_CORRIDOR_ON = new URLSearchParams(location.search).get('teecorridor') !== '0';
 /* The grass round the ball (near-grass.mjs): blades round the eye in every low
    view -- the tee view, and wherever the camera goes down to the ground -- grown
@@ -2263,6 +2266,9 @@ const WATER_ROAD_ON = new URLSearchParams(location.search).get('waterroad') !== 
 const WATER_MIRROR_ON = new URLSearchParams(location.search).get('watermirror') !== '0';
 const WATER_RELIEF_ON = new URLSearchParams(location.search).get('waterrelief') !== '0';
 const OPEN_SEA_ON = new URLSearchParams(location.search).get('opensea') !== '0';
+/* from above the sun's glint is a field of sparkles, not a milky sheet on the lake (engine/water-road.mjs
+   glintAbove; Bro Hof's blind review, 27 November); ?glintabove=0 is the before */
+const GLINT_ABOVE_ON = new URLSearchParams(location.search).get('glintabove') !== '0';
 /* THE WATER FROM ABOVE (engine/water-above.mjs): the body in a cloud's shade as level
    ground is, so the clouds' shadows cross the shoreline (?watercloud=0 leaves them at
    the water's edge); and the calm and gusty patches, glassy and ruffled as the eye
@@ -2672,7 +2678,7 @@ const farRingRuns = line => {
 const stats = { verts: 0, tris: 0, trees: 0, draws: 0, surfaceOverlays: 0 };
 /* the ground cover as drawn, per population (V3D.cover) */
 stats.cover = { light: COVER_LIGHT_ON, shadow: COVER_SHADOW_ON, colour: COVER_COLOUR_ON, seat: COVER_SEAT_ON,
-  reedLakes: REED_LAKES_ON, reedBank: REED_BANK_ON, teeCorridor: TEE_CORRIDOR_ON, waterIslands: WATER_ISLANDS_ON,
+  reedLakes: REED_LAKES_ON, reedBank: REED_BANK_ON, reedSand: REED_SAND_ON, teeCorridor: TEE_CORRIDOR_ON, waterIslands: WATER_ISLANDS_ON,
   mownBanks: { on: MOWN_BANK_ON, named: SCENERY?.mownBanks?.length ?? 0, marked: MOWN_BANKS?.marked.size ?? 0, missed: MOWN_BANKS?.missed ?? [] },
   populations: {} };
 const coverDrawn = (name, im, extra = {}) => {
@@ -4498,7 +4504,7 @@ function makeWater({ mask = null, showBed = true, ocean = false, sea = false, fr
   const { colour, opacity: sheetOpacity, wp, seaFade } = waterShading({ WATERN, DETAIL, sun: uSun, waterLighting, glint: uWaterGlint, chop: uWaterChop,
     cloud: CLOUD, ocean, showBed, nordic: NORDIC_WATER_ON, wind: WATER_WIND_ON,
     road: WATER_ROAD_ON, mirror: WATER_MIRROR_ON, relief: WATER_RELIEF_ON, sea: sea && OPEN_SEA_ON,
-    cloudShade: WATER_CLOUD_ON, lanes: WATER_LANES_ON, longShadows: CLOUD_STRETCH_ON,
+    cloudShade: WATER_CLOUD_ON, lanes: WATER_LANES_ON, longShadows: CLOUD_STRETCH_ON, sparklesAbove: GLINT_ABOVE_ON,
     /* the bank's reflection and shade inside the waterline (engine/water-shading.mjs WATER_BANK); ?waterbank=0 is the before */
     bank: new URLSearchParams(location.search).get('waterbank') !== '0',
     /* in from nothing at the shore (engine/water-shading.mjs WATER_SHORE_FADE); ?shorefade=0 is the before */
@@ -5331,6 +5337,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
       if (c.dLine < 34) dens *= 0.12;                    /* play stays open -- the moat above all */
       if (c.wet > 0.3) dens *= 2.2;                      /* the mapped reedbed */
       if (c.fair > 0.05 || c.green > 0.02 || c.tee > 0.02 || c.path > 0.1) return;
+      if (REED_SAND_ON && c.sand > 0.02) return;
       if (hash2(i + 31, j + 17) > dens) return;
       }
       pts.push(px, h - 0.06, pz, 0.5 + hash2(i + 61, j + 3) * 0.4, hash2(i + 3, j + 41) * TAU);
@@ -13649,6 +13656,7 @@ window.V3D = {
       wind: WATER_WIND_ON ? { chop: WATER_MOTION.chop, patch: [...WATER_MOTION.patch], flow: WATER_MOTION.flow.map(f => [...f]) } : null,
       /* the water road pass (docs/visual-water-road-2026-09-25.md): its switches, and the sheets drawn as open sea */
       road: WATER_ROAD_ON, mirror: WATER_MIRROR_ON, relief: WATER_RELIEF_ON ? waterReliefSun.value : null,
+      glintAbove: GLINT_ABOVE_ON,
       openSea: { on: OPEN_SEA_ON, sheets: WATER_MESHES.filter(m => m.material === openSeaMat && openSeaMat !== waterMat).length,
         lakeSheets: WATER_MESHES.filter(m => m.material === waterMat).length },
       /* the water from above (docs/visual-water-above-2026-09-25.md): the body's share in a cloud's full shade, and the patches */

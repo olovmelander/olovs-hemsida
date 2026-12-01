@@ -106,7 +106,7 @@ try {
     },
   });
 
-  /* Persistent mobile 3-tab bottom bar (Klubbar · Statistik · Profil) */
+  /* Persistent mobile 3-tab bottom bar (Klubbar · Statistik · Inställningar) */
   const tabBar = document.createElement('nav');
   tabBar.id = 'hubTabBar';
   tabBar.className = 'hub-tabbar';
@@ -114,7 +114,7 @@ try {
   tabBar.innerHTML = `
     <a class="htb-item" href="#" data-tab="home">${TAB_ICONS.home}<span>Klubbar</span></a>
     <a class="htb-item" href="#statistik" data-tab="stats">${TAB_ICONS.stats}<span>Statistik</span></a>
-    <a class="htb-item" href="#installningar" data-tab="settings">${TAB_ICONS.settings}<span>Profil</span></a>`;
+    <a class="htb-item" href="#installningar" data-tab="settings">${TAB_ICONS.settings}<span>Inställningar</span></a>`;
   document.body.append(tabBar);
   tabBar.addEventListener('click', e => {
     const link = e.target.closest('[data-tab]');

@@ -53,10 +53,11 @@ them; swiping between holes is Caddee's on the watch, and the fairway and green 
 are Golf i Sverige's and GameBook's. What they do not have, as far as their listings
 say, is the green in 3D with its fall drawn on it.
 
-- **Always on screen:** the hole in the header, the three distances (plus a compact plays-like pill when slope or wind moves the middle yardage by at least two metres), the wind, a compact
-  3-row club wheel whose chosen club draws its landing arc (and learned spread corridor once five shots are recorded) along the hole, the slim smoothed elevation strip, the current view pill, and the
-  four bottom buttons GPS, Hålet, Score and Meny. Score shows how the round stands
-  (`Score +2`). Yellow is what is chosen, green what is on or locked. On the green the elevation strip steps aside and the numbers say "På green"; in Min vy the strip steps aside while the plays-like number stays with the yardages.
+- **Always on screen:** the hole in the header, the three distances (plus a compact plays-like pill when slope or wind moves the middle yardage by at least two metres) with the wind and the GPS state in their foot, a compact
+  3-row club wheel whose chosen club draws its landing arc (and learned spread corridor once five shots are recorded) along the hole, Logga slag under it, and Meny.
+  Since the HUD of 22 November a phone's dock is Meny alone: Scorekort, Hålguide & hinder and
+  the camera views are at its head, its button shows how the round stands (`+2`), and the
+  elevation strip is in Hålet. Yellow is what is chosen, green what is on or locked. On the green the numbers say "På green".
 - **Header.** ‹ and › or a sideways swipe change hole. A tap opens Hålet.
 - **Hålet:** the hole's tip, up to five hazards ahead in words with their side, reach and
   carry, the hole's recorded shots (each expandable to fix the club or add/remove penalties, plus a persistent Plikt +1 button), and every hole a tap away.
@@ -76,18 +77,19 @@ say, is the green in 3D with its fall drawn on it.
   speed or pin.
 - **Back to the shot:** the round button appears as soon as the view has left it, and
   returns to the player or the hole. Without it a panned map had no way back.
-- **Min vy** (owner request, 5 November): the first person view. The camera stands 1.8 m
+- **Min vy** (owner request, 5 November; no control has reached it since the HUD of
+  22 November left it out of the camera views, though its code remains): the first person view. The camera stands 1.8 m
   above the ground at the player, or the tee, facing the green, with a 52° lens. The
   relief is drawn at its true height here, whatever Höjdskala says, since a gentle rise
   raised twice is a wall. The carry arcs and contours go, since they heap up on the horizon,
   and the air starts 700 m out. One finger turns the head, two zoom, as binoculars do, and
   a tap still measures. The round button faces the green again.
-- **Quick views** (owner request, 5 November): a compact view pill opposite the wheel opens
-  a quick popover with Banan, Hela hålet, Bakom, Ovanifrån, Min vy and Green. The three
+- **Quick views** (owner request, 5 November): since the HUD of 22 November a row at the
+  head of Meny (a desk shows it over the bottom stack): Hålet, Green, Ovan and Banan. The
   hole views frame the same thing, from the ball or the tee to the green with play up the
-  screen, at three leans: the map, the golfer's eye and straight down. They keep following
-  the player, the choice is remembered, and a tap brings back a view a finger has moved.
-  One and two fingers work as before.
+  screen, the map's lean and straight down (Bakom and Min vy were left out). They keep
+  following the player, the choice is remembered, and a tap brings back a view a finger has
+  moved. One and two fingers work as before.
 - **Measuring.** A tap sets the point, a drag moves it and “Automatiskt mål”
   restores the suggested landing.
 - **The club wheel** stands under the numbers, always: see [the club wheel](club-wheel.md).
@@ -302,8 +304,8 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   missing round a hole when zooming out). The stands and objects of a 1 m tile are about
   7 KB against its ground's 50, so a wide view fetches only those for tiles the 1 m ground
   has not reached, plants them on the coarser ground in memory, and keeps them for the
-  visit (`store.forest`). Tiles outside a saved course's holes are not saved, so offline a
-  wood there stays painted.
+  visit (`store.forest`). A saved course keeps the stands and objects of every wood its
+  framed views show; offline, a wood only a panned or zoomed view reaches stays painted.
 - **The active hole keeps its trees.** The map uses the hole's published ground tiles
   to keep its measured trees visible when zooming out. Tree buffers survive changes
   in terrain detail. Beyond the hole, the forest thins with distance and the painted
@@ -502,8 +504,15 @@ height any more (`fitLayout` in `map-session.js`, on every resize and display ch
   message coming and going never moves the camera.
 
 `tools/check-map-hud.mjs` drives every state on ten screens, with and without a notch, in
-each display setting. Run it after any change to the HUD. Build at the root path first:
-`check-basepath` leaves a build the map cannot boot from there.
+each display setting, and fails when a visible HUD element covers another (a sheet on a phone
+covers the game by design; a desk's docked panel must cover nothing). Run it after any change
+to the HUD. Build at the root path first: `check-basepath` leaves a build the map cannot boot
+from there. The tour ends on the owner's 27 November case, and its `--far-card` mode is that
+case on its own, on Puttom's 1st: a fix in Stockholm, 444 km away, while the measure card is
+open, on 412 x 915, 360 x 740, a tablet's 768 x 1024 and a 1280 x 800 desk. The release
+journeys run it with `--manual-card`, plain and with sun, left hand and large text; against the
+stack before #218 it fails on every one of the four screens. The whole tour (32 runs, about four
+minutes on an idle GPU) stays a manual check.
 
 ## The test round's log
 
@@ -533,6 +542,15 @@ download and restore missing files. Start GPS and use the map online even when
 offline storage is unavailable. The planner retries a failed terrain request while
 the golfer stays on the same hole.
 
+Since 30 November the tiles saved are the ones the map's own views ask for
+(`map-offline-views.mjs`, held to every published course by its test): each view a
+golfer reaches with the map's buttons and the follow mode, and the overview, is framed
+as `map-session.js` frames it on a phone, and the tile chooser and the forest are run on
+it until everything they asked for has arrived; a hole's own 1 m tiles missed tiles at a
+view's edge, and the blanket of every level-3 tile was mostly never drawn. A hole framed
+straight from the overview is about twice as wide (`frameHole` takes the flag's room from
+the overview's distance) and can still draw a 1 m tile from the tile above it.
+
 ## Checks
 
 ```sh
@@ -553,7 +571,10 @@ BANVY_GPU=1 node tools/map-timing.mjs --url http://localhost:8620/
 pans away and back, reads a green, enters a score, changes hole, loses the graphics
 context and reopens with no signal. It found the worst bug so far: tapping the next
 hole with GPS on, from close in, left every point behind the camera and blanked the
-map. Run it on more than one course: it took Visby's holes to show that.
+map. Run it on more than one course: it took Visby's holes to show that. From the HUD of
+22 November to 30 November it stopped at its first tap on a hidden dock button; it now goes
+the way a golfer does, through Meny, the header and Logga slag (the map's wheel only chooses
+since then: `holdToLock: false`).
 
 The timing tool is the phone proxy of `docs/load-times-2026-11-04.md` (4x CPU, 20 Mbps,
 80 ms) on this GPU. On Veckefjärden, 5 November: first picture 4.0 s cold and 2.5 s on

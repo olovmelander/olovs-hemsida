@@ -7,7 +7,9 @@
  *
  * pnpm --filter @banvy/golf build && node tools/serve.mjs apps/golf/dist 8620
  * node tools/check-map-hud.mjs [--url http://localhost:8620/] [--phone se3] [--setting left-large] [--concurrency 1] [--quality 3] [--label hud]
- * Pass --manual-card to run only the portrait browser-height and pinned-target regression.
+ * Pass --manual-card to run only the portrait browser-height and pinned-target regression,
+ * and --far-card to run only the far-away note over an open measure card (412x915, 360x740,
+ * a tablet's 768x1024 and a 1280x800 desk); CI runs both. The tour also ends on that note.
  *
  * Build at the root path: check-basepath leaves a build the map cannot boot from here.
  * Fails on a real clash. A question over the wheel, or a passing note over a mark on the
@@ -41,8 +43,19 @@ const SETTINGS = [['plain', {}], ['sun', { sun: true }], ['left-large', { left: 
 
 /* What may lie on what by design: a sheet covers the game until it is closed. */
 const collect = stateName => {
-  const HUD = { hole: '.map-hole', green: '.map-green', wind: '.map-wind', wheel: '.map-wheel', log: '[data-wheel-lock]:not(.map-sr)', hint: '[data-wheel-hint]', recentre: '.map-recentre', viewToggle: '[data-view-toggle]', viewMenu: '[data-view-menu]', note: '[data-locked]', same: '[data-same]', prompt: '[data-prompt]', reading: '[data-reading]', profile: '[data-profile]', legend: '[data-legend]', tools: '.map-tools', status: '[data-status]' };
-  const shown = element => { if (!element || element.hidden) return false; const style = getComputedStyle(element); if (style.display === 'none' || style.visibility === 'hidden') return false; return element.getClientRects().length > 0; };
+  const HUD = { hole: '.map-hole', green: '.map-green', wind: '.map-wind', wheel: '.map-wheel', log: '[data-wheel-lock]:not(.map-sr)', hint: '[data-wheel-hint]', recentre: '.map-recentre', viewToggle: '[data-view-toggle]', viewMenu: '[data-view-menu]', float: '.map-float', note: '[data-locked]', same: '[data-same]', prompt: '[data-prompt]', reading: '[data-reading]', profile: '[data-profile]', legend: '[data-legend]', pending: '[data-pending-shot]', tools: '.map-tools', status: '[data-status]', sheet: '.map-sheet:not([hidden])', deskRail: '[data-desk-rail]', deskBar: '[data-desk-collapsed-bar]' };
+  /* Drawn, by the browser's own reckoning: a HUD under an open sheet keeps its place
+     at opacity 0 (has-sheet), and a desk's inline camera row is shown over its hidden
+     attribute, so neither the attribute nor display alone says what is seen. */
+  const shown = element => {
+    if (!element) return false;
+    const style = getComputedStyle(element);
+    if (style.display === 'none' || style.visibility === 'hidden' || !element.getClientRects().length) return false;
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      if (Number(getComputedStyle(node).opacity) === 0) return false;
+    }
+    return true;
+  };
   const rects = {}, elements = {};
   for (const [name, selector] of Object.entries(HUD)) {
     const element = document.querySelector(selector);
@@ -52,8 +65,9 @@ const collect = stateName => {
     rects[name] = { l: box.left, t: box.top, r: box.right, b: box.bottom };
   }
   const issues = [];
-  if (innerWidth > innerHeight && stateName === 'view-menu') {
-    const choices = [...document.querySelectorAll('[data-view-menu] button')].filter(shown);
+  /* Since the HUD of 22 November a phone's camera views are in Meny, not a popover. */
+  if (innerWidth > innerHeight && stateName === 'menu') {
+    const choices = [...document.querySelectorAll('[data-menu-views] button')].filter(shown);
     if (choices.length !== 4) issues.push('missing landscape camera choices');
     for (const choice of choices) {
       const { x, y, width, height } = choice.getBoundingClientRect();
@@ -67,10 +81,20 @@ const collect = stateName => {
     if (!shown(label) || !label.textContent.includes('Förra:')) issues.push('missing landscape shot confirmation with previous shot');
     else if (label.scrollHeight > label.clientHeight + 1) issues.push('clipped landscape shot confirmation height');
   }
+  /* The owner's phone, 27 November: "428 km från närmaste hål" drawn over the measure
+     card. Both must be up for the overlap test below to mean anything. */
+  if (stateName.startsWith('far-card')) {
+    if (!rects.status || !/km från närmaste hål/.test(elements.status.textContent)) issues.push('missing far-away status');
+    if (!rects.reading) issues.push('missing measure card');
+  }
+  /* A sheet on a phone is modal, over a scrim: what it covers is by design. A desk's
+     docked panel is not, and must cover nothing. */
+  const modal = document.querySelector('#courseMap').classList.contains('has-sheet');
   const names = Object.keys(rects);
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
     const first = elements[names[i]], second = elements[names[j]];
     if (first.contains(second) || second.contains(first)) continue;
+    if (modal && (names[i] === 'sheet' || names[j] === 'sheet')) continue;
     const a = rects[names[i]], b = rects[names[j]];
     const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
     if (w > 1 && h > 1) issues.push(`overlap ${names[i]}/${names[j]} ${Math.round(w)}x${Math.round(h)}`);
@@ -90,17 +114,18 @@ const collect = stateName => {
     if (element.children.length && element.tagName !== 'BUTTON') continue;
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0) issues.push(`clipped "${(element.textContent ?? '').trim().slice(0, 24)}" ${element.clientWidth}<${element.scrollWidth}`);
   }
-  /* Targets. */
-  for (const button of root.querySelectorAll('button, a, input')) {
+  /* Targets, for a finger: a desk's rail is sized for a mouse. */
+  if (matchMedia('(pointer: coarse)').matches) for (const button of root.querySelectorAll('button, a, input')) {
     if (!shown(button) || button.closest('.map-sr') || button.closest('[hidden]')) continue;
-    const box = button.getBoundingClientRect();
+    /* A switch is hit through the whole row of its label. */
+    const box = (button.matches('input') && button.closest('label') || button).getBoundingClientRect();
     if (box.height < 40 || box.width < 40) issues.push(`small "${(button.getAttribute('aria-label') ?? button.textContent ?? '').trim().slice(0, 18)}" ${Math.round(box.width)}x${Math.round(box.height)}`);
   }
   /* What on the course lies behind a panel. */
   const { camera, state, course, heightAt } = V3DMap;
   const hole = course.holes[state.hole - 1];
   const screen = point => camera.project(point[0], heightAt(point[0], point[1]) * state.exaggeration, point[1]);
-  const under = at => Object.entries(rects).find(([, r]) => at.x > r.l && at.x < r.r && at.y > r.t && at.y < r.b)?.[0];
+  const under = at => Object.entries(rects).find(([name, r]) => !(modal && name === 'sheet') && at.x > r.l && at.x < r.r && at.y > r.t && at.y < r.b)?.[0];
   if (state.mode === 'hole' && !state.atEye) {
     const marks = { pin: hole.pin, greenCentre: hole.green.c, you: state.player?.point };
     if (!state.viewMoved && !state.greenView) marks.target = state.guidance?.target;
@@ -126,6 +151,30 @@ const collect = stateName => {
   return { issues, rects };
 };
 
+/* The map declutters landmarks according to reach and priority. Capture the actual
+   rounded labels, including their width, on the most recent canvas frame. */
+const watchPills = context => context.addInitScript(() => {
+  window.mapPillBoxes = [];
+  const ctx = CanvasRenderingContext2D.prototype;
+  const clear = ctx.clearRect, rounded = ctx.roundRect, write = ctx.fillText;
+  ctx.clearRect = function (...args) {
+    if (this.canvas.matches('.map-marks')) window.mapPillBoxes.length = 0;
+    return clear.apply(this, args);
+  };
+  ctx.roundRect = function (x, y, w, h, ...radii) {
+    if (this.canvas.matches('.map-marks')) window.mapPillBoxes.push({ l: x, t: y, r: x + w, b: y + h });
+    return rounded.call(this, x, y, w, h, ...radii);
+  };
+  ctx.fillText = function (text, ...position) {
+    const pill = this.canvas.matches('.map-marks') && window.mapPillBoxes.at(-1);
+    if (pill && !pill.text) pill.text = text;
+    return write.call(this, text, ...position);
+  };
+});
+/* A real fix far from the course: Sergels torg, 444 km from Puttom's 1st and 441 km from
+   Veckefjärden (the owner's phone said 428 km). */
+const FAR_AWAY = [59.3326, 18.0649];
+
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 const report = {};
 const add = (phone, setting, state, found) => {
@@ -150,6 +199,97 @@ const write = () => {
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(rows, null, 1));
   return rows;
 };
+
+const settledOn = page => page.waitForFunction(() => { const s = globalThis.V3DMap?.stats(); return s && s.frames > 0 && s.busy === 0 && !V3DMap.state.flight && !V3DMap.state.opening; }, null, { timeout: 180000, polling: 150 });
+/* A slow first frame can start the card's 12 px slide after the wait.
+   Measure the controls in their resting positions. */
+const restingOn = page => page.evaluate(async () => {
+  const animations = document.querySelector('#courseMap').getAnimations({ subtree: true });
+  await Promise.all(animations.filter(a => a.animationName === 'map-rise' || a.animationName === 'map-fall')
+    .map(a => a.finished.catch(() => {})));
+});
+const exposedGroundOn = page => page.evaluate(() => {
+  const { camera, state, heightAt } = V3DMap;
+  const target = state.guidance?.target;
+  const mark = target && camera.project(target[0], heightAt(...target) * state.exaggeration, target[1]);
+  for (const row of [.42, .33, .52, .25]) for (const col of [.35, .5, .65]) {
+    const x = Math.round(innerWidth * col), y = Math.round(innerHeight * row);
+    if (!document.elementFromPoint(x, y)?.matches('.map-marks') || (mark && Math.hypot(mark.x - x, mark.y - y) < 35)) continue;
+    if (camera.pick(x, y, heightAt, state.exaggeration)) return { x, y };
+  }
+  throw new Error('No exposed ground available for a map gesture');
+});
+/* Since 22 November a phone's camera views are in Meny (Hålet, Green, Ovan, Banan),
+   and choosing one closes it. */
+async function pickViewOn(page, view) {
+  await page.click('[data-menu]');
+  await page.click(`[data-menu-sheet] [data-quick-view="${view}"]`);
+  await page.locator('[data-menu-sheet]').waitFor({ state: 'hidden' });
+}
+/* A tap that measures, then a fix far from the course while the card is open, the
+   order of the owner's phone: GPS keeps sending its far fixes as the golfer measures. */
+async function measureFarAway(page, touch) {
+  if (await page.evaluate(() => V3DMap.state.guidance?.mode !== 'manual')) {
+    const at = await exposedGroundOn(page);
+    if (touch) await page.touchscreen.tap(at.x, at.y);
+    else await page.mouse.click(at.x, at.y);
+    await page.waitForFunction(() => V3DMap.state.guidance?.mode === 'manual');
+  }
+  await page.evaluate(([lat, lon]) => V3DMap.fix(lat, lon, 5), FAR_AWAY);
+  await page.waitForFunction(() => {
+    const note = document.querySelector('[data-status]');
+    return !note.hidden && /km från närmaste hål/.test(note.textContent);
+  });
+}
+
+/* The far-away note over an open measure card, on the phones the owner and most golfers
+   hold, a tablet's centred column and a computer's desk. On Puttom's 1st, as the manual
+   card: it boots in half Veckefjärden's time, which keeps this quick enough for CI. */
+async function checkFarCard() {
+  const farUrl = new URL(pageUrl);
+  farUrl.searchParams.set('bana', 'puttom');
+  farUrl.searchParams.set('hal', '1');
+  const [setting, display] = SETTINGS.find(([name]) => name === onlySetting) ?? SETTINGS[0];
+  const screens = [
+    ['phone', true, [[412, 915], [360, 740], [768, 1024]]],
+    ['desk', false, [[1280, 800]]],
+  ];
+  for (const [kind, touch, sizes] of screens) {
+    const [first] = sizes;
+    const context = await browser.newContext({ viewport: { width: first[0], height: first[1] }, deviceScaleFactor: touch ? 2 : 1,
+      hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
+    try {
+      await watchPills(context);
+      await context.addInitScript(values => {
+        localStorage.setItem('banvy-map-hint-v1', '1');
+        localStorage.setItem('banvy-map-display-v1', JSON.stringify(values));
+      }, display);
+      const page = await context.newPage();
+      const problems = [];
+      page.on('pageerror', error => problems.push(error.message));
+      await page.goto(farUrl.href, { waitUntil: 'domcontentloaded' });
+      await settledOn(page);
+      for (const [width, height] of sizes) {
+        const label = `${kind}-${width}x${height}`;
+        try {
+          await page.setViewportSize({ width, height });
+          await page.waitForFunction(([w, h]) => V3DMap.camera.state.width === w && V3DMap.camera.state.height === h, [width, height]);
+          await settledOn(page);
+          await measureFarAway(page, touch);
+          await page.waitForTimeout(260);
+          await restingOn(page);
+          const { issues } = await page.evaluate(collect, 'far-card');
+          add(kind, setting, `far-card-${width}x${height}`, issues);
+          await page.screenshot({ path: path.join(OUT, `far-card-${setting}-${label}.png`) });
+          console.log(`${label}: far-away note with the measure card open, ${issues.length ? issues.join('; ') : 'nothing covers anything'}`);
+        } catch (error) {
+          add(kind, setting, `far-card-${width}x${height}`, [`script in far card: ${String(error.message).slice(0, 60).replace(/\s+/g, ' ')}`]);
+        }
+      }
+      if (problems.length) add(kind, setting, 'far-card', [`pageerror ${problems[0].slice(0, 90)}`]);
+    } finally { await context.close(); }
+  }
+}
 
 // Expanding a phone's browser bars shrinks the map even without a rotation.
 // Puttom's first yellow tee is 309 m from the middle of the green; a tap just
@@ -257,44 +397,19 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
       const checkRotation = phone === 'se1' || phone === 'side-small';
       const before = Object.values(report).reduce((sum, value) => sum + value.count, 0);
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, permissions: ['geolocation'], geolocation: { latitude: 59.6, longitude: 17.8 } });
-      // The map declutters landmarks according to reach and priority. Capture the
-      // actual rounded labels, including their width, on the most recent canvas frame.
-      await context.addInitScript(() => {
-        window.mapPillBoxes = [];
-        const ctx = CanvasRenderingContext2D.prototype;
-        const clear = ctx.clearRect, rounded = ctx.roundRect, write = ctx.fillText;
-        ctx.clearRect = function (...args) {
-          if (this.canvas.matches('.map-marks')) window.mapPillBoxes.length = 0;
-          return clear.apply(this, args);
-        };
-        ctx.roundRect = function (x, y, w, h, ...radii) {
-          if (this.canvas.matches('.map-marks')) window.mapPillBoxes.push({ l: x, t: y, r: x + w, b: y + h });
-          return rounded.call(this, x, y, w, h, ...radii);
-        };
-        ctx.fillText = function (text, ...position) {
-          const pill = this.canvas.matches('.map-marks') && window.mapPillBoxes.at(-1);
-          if (pill && !pill.text) pill.text = text;
-          return write.call(this, text, ...position);
-        };
-      });
+      await watchPills(context);
       await context.addInitScript(values => { try { localStorage.setItem('banvy-map-display-v1', JSON.stringify(values)); localStorage.setItem('banvy-map-hint-v1', '1'); } catch {} }, display);
       const page = await context.newPage();
       const problems = [];
       page.on('pageerror', e => problems.push(e.message));
       const cdp = await context.newCDPSession(page);
       if (top || bottom) await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top, left: 0, bottom, right: 0 } }).catch(() => {});
-      const settled = () => page.waitForFunction(() => { const s = globalThis.V3DMap?.stats(); return s && s.frames > 0 && s.busy === 0 && !V3DMap.state.flight && !V3DMap.state.opening; }, null, { timeout: 180000, polling: 150 });
+      const settled = () => settledOn(page);
       let lastStep = 'boot';
       const record = async state => {
         lastStep = state;
         await page.waitForTimeout(260);
-        /* A slow first frame can start the card's 12 px slide after the wait.
-           Measure the controls in their resting positions. */
-        await page.evaluate(async () => {
-          const animations = document.querySelector('#courseMap').getAnimations({ subtree: true });
-          await Promise.all(animations.filter(a => a.animationName === 'map-rise' || a.animationName === 'map-fall')
-            .map(a => a.finished.catch(() => {})));
-        });
+        await restingOn(page);
         const { issues } = await page.evaluate(collect, state);
         add(phone, setting, state, issues);
         if (issues.some(each => each.startsWith('overlap') || each.startsWith('offscreen') || each.startsWith('clipped')) && setting !== 'sun') await page.screenshot({ path: path.join(OUT, `${phone}-${setting}-${state}.png`) }).catch(() => {});
@@ -304,17 +419,7 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
         await page.waitForFunction(([w, h]) => V3DMap.camera.state.width === w && V3DMap.camera.state.height === h, [w, h]);
         await settled();
       };
-      const exposedGround = () => page.evaluate(() => {
-        const { camera, state, heightAt } = V3DMap;
-        const target = state.guidance?.target;
-        const mark = target && camera.project(target[0], heightAt(...target) * state.exaggeration, target[1]);
-        for (const row of [.42, .33, .52, .25]) for (const col of [.35, .5, .65]) {
-          const x = Math.round(innerWidth * col), y = Math.round(innerHeight * row);
-          if (!document.elementFromPoint(x, y)?.matches('.map-marks') || (mark && Math.hypot(mark.x - x, mark.y - y) < 35)) continue;
-          if (camera.pick(x, y, heightAt, state.exaggeration)) return { x, y };
-        }
-        throw new Error('No exposed ground available for a map gesture');
-      });
+      const exposedGround = () => exposedGroundOn(page);
       const stand = async share => {
         const point = await page.evaluate(t => { const h = V3DMap.course.holes[V3DMap.state.hole - 1]; const [a, b] = [h.line[0], h.green.c]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }, share);
         await page.evaluate(([x, z]) => {
@@ -330,10 +435,7 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
         await page.locator('[data-wheel-lock]').tap();
         await page.waitForTimeout(220);
       };
-      const pickView = async selector => {
-        await page.click('[data-view-toggle]');
-        await page.click(selector);
-      };
+      const pickView = view => pickViewOn(page, view);
       try {
         await page.goto(pageUrl.href, { waitUntil: 'domcontentloaded' });
         await settled();
@@ -354,9 +456,11 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
         if (!await tabInside()) add(phone, setting, 'menu', ['focus escaped the sheet going forwards']);
         await page.keyboard.press('Escape');
         if (!await page.locator('[data-menu]').evaluate(button => button === document.activeElement)) add(phone, setting, 'menu', ['focus did not return to the menu']);
-        await page.click('[data-view-toggle]');
-        await record('view-menu');
-        await page.click('[data-view-toggle]');
+        await page.click('[data-menu]');
+        await page.locator('[data-menu-sheet]').waitFor();
+        await record('menu');
+        await page.click('[data-menu-sheet] [data-close]');
+        await page.locator('[data-menu-sheet]').waitFor({ state: 'hidden' });
         await stand(0.12);
         await settled();
         await record('gps');
@@ -416,7 +520,7 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
           if (!beforeRotation[0] || JSON.stringify(await pan()) !== JSON.stringify(beforeRotation)) add(phone, setting, 'pan-rotated', ['rotation reset the panned camera']);
           await rotate(width, height);
         }
-        await pickView('[data-view="hole"]');
+        await pickView('hole');
         await settled();
         const green = await page.evaluate(() => V3DMap.course.holes[V3DMap.state.hole - 1].green.c);
         await page.evaluate(([x, z]) => {
@@ -433,26 +537,38 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
         await page.click('[data-putts-key="2"]').catch(() => {});
         await record('hole-note');
         await page.evaluate(() => { document.querySelector('[data-locked]').hidden = true; });
-        await pickView('[data-view="green"]').catch(() => {});
+        await pickView('green');
         await settled();
         await page.waitForTimeout(400);
         await record('green-view');
-        await pickView('[data-view="above"]').catch(() => {});
+        await pickView('above');
         await settled();
         await record('above-view');
-        await pickView('[data-view="hole"]').catch(() => {});
-        await page.click('[data-next]');
-        await settled();
-        await page.click('[data-next]');
-        await settled();
+        await pickView('hole');
+        /* Browsing ahead asks nothing (the preview of 22 November): playing on from a hole
+           left unscored is what asks for its score. */
+        const playNext = async () => {
+          await page.click('[data-next]');
+          await settled();
+          await page.click('[data-hole-text]');
+          await page.click('[data-play-hole]');
+          await settled();
+        };
+        await playNext();
+        await playNext();
+        await page.locator('[data-prompt]').waitFor();
         await record('score-prompt');
         await page.locator('[data-prompt-close]').click().catch(() => {});
-        await pickView('[data-overview]');
+        await pickView('course');
         await settled();
         await record('overview');
         await page.evaluate(() => V3DMap.fix(62.5, 18, 5));
         await page.waitForTimeout(120);
         await record('far-status');
+        await pickView('hole');
+        await settled();
+        await measureFarAway(page, true);
+        await record('far-card');
       } catch (error) {
         const seen = await page.evaluate(() => { const s = globalThis.V3DMap?.stats(); return s ? { frames: s.frames, busy: s.busy, flight: Boolean(V3DMap.state.flight), opening: V3DMap.state.opening } : null; }).catch(() => null);
         add(phone, setting, 'script', [`script after ${lastStep}: ${String(error.message).slice(0, 60).replace(/\s+/g, ' ')} ${JSON.stringify(seen)}`]);
@@ -463,14 +579,16 @@ const runOne = async ([[phone, width, height, top, bottom], [setting, display]])
       console.log('done', ++finished, 'of', jobs.length, phone, setting, 'new issues', Object.values(report).reduce((sum, value) => sum + value.count, 0) - before);
 };
 try {
-  const manualOnly = args.includes('--manual-card');
-  if (manualOnly || (!only && !onlySetting)) await checkManualCard();
-  if (!manualOnly) await Promise.all(Array.from({ length: CONCURRENT }, async () => { while (jobs.length > finished + 0 && pending.length) await runOne(pending.shift()); }));
+  const manualCard = args.includes('--manual-card'), farCard = args.includes('--far-card');
+  const everything = !manualCard && !farCard;
+  if (manualCard || (everything && !only && !onlySetting)) await checkManualCard();
+  if (farCard || (everything && !only)) await checkFarCard();
+  if (everything) await Promise.all(Array.from({ length: CONCURRENT }, async () => { while (jobs.length > finished + 0 && pending.length) await runOne(pending.shift()); }));
 } finally { await browser.close(); }
 const rows = write();
 for (const row of rows) console.log(String(row.count).padStart(4), row.example.slice(0, 80), '|', row.where.slice(0, 3).join(' '));
 /* The clashes that fail it. The rest is reported for reading. */
 const BY_DESIGN = /overlap (prompt|same)\/(prompt|same)/;
-const clashes = rows.filter(row => /^(overlap|offscreen|clipped|script|pageerror|small|focus|rotation|unreachable landscape camera choice|painted map label behind walking distance|shot distance smaller|missing (landscape|walking distance|automatic tee target)|outside target|hidden target behind (hole|green|wind|wheel|log|reading|profile|viewToggle|tools)|hidden (pin|greenCentre) behind (hole|viewToggle|tools))/.test(row.example) && !BY_DESIGN.test(row.example));
+const clashes = rows.filter(row => /^(overlap|offscreen|clipped|script|pageerror|small|focus|rotation|unreachable landscape camera choice|painted map label behind walking distance|shot distance smaller|missing (landscape|walking distance|automatic tee target|far-away status|measure card)|outside target|hidden target behind (hole|green|wind|wheel|log|reading|profile|viewToggle|tools|sheet)|hidden (pin|greenCentre) behind (hole|viewToggle|tools|sheet))/.test(row.example) && !BY_DESIGN.test(row.example));
 console.log(clashes.length ? `${clashes.length} kinds of clash` : 'the HUD fits every phone measured');
 process.exitCode = clashes.length ? 1 : 0;
