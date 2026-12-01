@@ -10,10 +10,14 @@ import { mobileBranchletAtlas } from './woodland_atlas_mip.mjs';
 const work = process.argv[2];
 if (!work) throw Error('Pass the render directory from woodland_sprigs.py');
 const packed = path.join(work, 'packed');
-const keys = ['ek','björk','al'];
+/* --keys björk: only those species are packed again; the others keep their published records (a fresh render
+   is not byte-stable, so re-packing an unchanged species only churns its files) */
+const keysAt = process.argv.indexOf('--keys');
+const keys = keysAt > 0 ? process.argv[keysAt + 1].split(',') : ['ek','björk','al','gran'];
 execFileSync(process.execPath,[fileURLToPath(new URL('pack_sprigs.mjs',import.meta.url)),work,packed,'--keys',keys.join(',')],{stdio:'inherit'});
 const atlas = JSON.parse(fs.readFileSync(path.join(packed, 'atlas.json'))).species;
-const manifest = {};
+const { default: published } = await import(new URL('../../../apps/golf/src/data/woodland-sprigs.mjs', import.meta.url));
+const manifest = keysAt > 0 ? { ...published } : {};
 for (const key of keys) {
   const item = atlas[key];
   function publish(content, expected) {

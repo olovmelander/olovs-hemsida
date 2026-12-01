@@ -105,7 +105,8 @@ describe('the realistic catalogue (treeset v2)', () => {
     for (const s of v2.species) {
       expect(size(s.foliage.atlas)).toEqual([1024, 6]);
       expect(size(s.foliage.normals)).toEqual([512, 2]);
-      expect(size(s.bark.normals)).toEqual([256, 2]);
+      /* the bark's relief at half its colour's size (the birch's colour at 1024 since 30 November, the rest at 512) */
+      for (const b of [s.bark, s.bark.foot].filter(Boolean)) expect(size(b.normals)).toEqual([size(b.atlas)[0] / 2, 2]);
     }
   });
   it('gives Visby its coastal pine in the kept growth forms, and every other tree as the other courses have it', () => {
@@ -233,7 +234,9 @@ describe('the bark and the shadow-only trees', () => {
     expect(REALISTIC_BARK.reliefBy.ek).toBeGreaterThan(REALISTIC_BARK.relief);
     expect(REALISTIC_BARK.reliefBy.al).toBeGreaterThan(REALISTIC_BARK.relief);
     const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
-    expect(main).toContain('barkSurface({ bark, key: GHIBLI.species[s].foliage.key })');
+    expect(main).toContain('barkSurface({ bark, key: GHIBLI.species[s].foliage.key,');
+    /* a bark's foot (the birch's black plates) by height up the template, its top a share of the species' height */
+    expect(main).toContain("footMask: bark.foot ? dot(attribute('color', 'vec3'), vec3(1 / 3)) : null");
     expect(main).toContain('TREE_LOD.stats.shadowTrees = shadowTrees;');
   });
 });
@@ -248,5 +251,43 @@ describe('the trees by place', () => {
     expect(main).toContain("tier(tpl.band ? [['crown', tpl.band.crown, crownMat], ['trunk', tpl.band.trunk, trunkMat]] : [], 'band'),");
     expect(main).toContain("bandTier: TREE_BANDS ? 'full' : null,");
     expect(fs.readFileSync(new URL('./prepared-ground-tint.mjs', import.meta.url), 'utf8')).toContain("'treebands'");
+  });
+});
+
+describe('the silver birch\'s foot', () => {
+  it('turns the birch\'s white bark to its black plates near the ground, in both catalogues, and no other tree', async () => {
+    const { BARK_FOOT } = await import('./ghibli-foliage-material.mjs');
+    let top = null;
+    for (const name of ['realistic-v2.json', 'realistic-visby.json']) {
+      const catalogue = JSON.parse(fs.readFileSync(new URL(`../../public/models/trees/${name}`, import.meta.url)));
+      for (const s of catalogue.species) {
+        if (s.key !== 'björk') { expect(s.bark?.foot).toBeUndefined(); continue; }
+        const { foot } = s.bark;
+        expect(foot.top).toBeGreaterThan(0.03); expect(foot.top).toBeLessThan(0.15);
+        top = foot.top;
+      }
+    }
+    expect(BARK_FOOT.blend).toBeGreaterThan(0);
+    /* the foot's darkness is the trunk's own colour (a CC0 photo bark carries only its plates' relief and contrast),
+       so a phone, which draws no bark maps, still sees a dark foot under a white stem */
+    const { default: woodland } = await import('../data/woodland-tree-tiers.mjs');
+    /* the foot is meant to be uneven (lobes, tongues, white islands; black bands and the diamonds under the limbs
+       above it), so shares are counted, not means: black at the ground, white on the clear stem between the foot's
+       highest reach and the first limbs. The hero tier carries the rings to look at; a phone's full tier has them
+       coarser, and is held to the same white stem. */
+    for (const form of woodland['björk']) for (const tier of ['hero', 'full']) {
+      const mesh = await fetchGlb(form[tier].file, form[tier], async file => new Response(fs.readFileSync(new URL(`../../public/models/trees/${file}`, import.meta.url))));
+      const p = mesh.trunk.attributes.position, c = mesh.trunk.attributes.color;
+      mesh.trunk.computeBoundingBox();
+      const H = mesh.trunk.boundingBox.max.y, low = [0, 0], white = [0, 0];
+      for (let i = 0; i < p.count; i++) {
+        const r = Math.hypot(p.getX(i), p.getZ(i)), y = p.getY(i) / H, g = (c.getX(i) + c.getY(i) + c.getZ(i)) / 3;
+        if (c.getZ(i) < c.getX(i) * 0.85) continue;   /* a young limb's warm brown, not the stem's bark */
+        if (r < 0.6 && y > 0.005 && y < top * 0.5) { low[0] += g < 0.3 ? 1 : 0; low[1]++; }
+        if (r < 0.35 && y > top * 1.65 && y < top * 1.9) { white[0] += g > 0.5 ? 1 : 0; white[1]++; }
+      }
+      if (tier === 'hero') { expect(low[1]).toBeGreaterThan(0); expect(low[0] / low[1]).toBeGreaterThan(0.8); }
+      if (white[1]) expect(white[0] / white[1]).toBeGreaterThan(0.6);
+    }
   });
 });

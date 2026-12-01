@@ -13,7 +13,7 @@ const [treeDir, atlasDir] = process.argv.slice(2);
 const root = path.resolve('apps/golf/public/models/trees');
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f)));
 const base = read('realistic-v2.json'), painted = read('ghibli-visby.json');
-export const REVISION = 'realistic-visby-2026-11-04';
+export const REVISION = 'realistic-visby-2026-11-30';
 const write = (bytes, ext = 'glb') => {
   const h = createHash('sha256').update(bytes).digest('hex'), file = `realistic-v2/${h}.${ext}`;
   fs.writeFileSync(path.join(root, file), bytes);

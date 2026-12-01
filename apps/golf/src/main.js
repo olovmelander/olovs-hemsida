@@ -2135,6 +2135,9 @@ const startGhibliLoad = async () => {
        comparison; old ?hero=0 links change nothing. No Lite downloads. */
     const loaded = await loadGhibliTrees({ baseUrl: import.meta.env.BASE_URL, courseSlug: CMETA.slug, playingHeight: PLAYER_ART_PILOT,
       treeArt: !['treeArt', 'playerArt'].some(key => new URLSearchParams(location.search).get(key) === '0'),
+      /* Visby's martall grows each habit as three trees (owner request, 30 November); ?martallforms=3 is the before,
+         the three originals alone */
+      ...(new URLSearchParams(location.search).get('martallforms') === '3' ? { variants: 3 } : {}),
       shrubSprigs: M.infra.vegetationPlacement !== 'measured-only' && new URLSearchParams(location.search).get('covershapes') !== '0',
       tier: playerTreeMeshTier(location.search, LOWQ),
       /* the realistic catalogue (engine/ghibli-trees.mjs); ?treeset=v1 is the before, the painted one */
@@ -5790,7 +5793,9 @@ const TREE_LOD = {
        relief in the light; ?bark=0 is the before */
     const bark = GHIBLI.species[s].foliage.bark;
     if (bark?.map && bark.normals && new URLSearchParams(location.search).get('bark') !== '0') {
-      const surface = barkSurface({ bark, key: GHIBLI.species[s].foliage.key });
+      /* the foot's rugged bark (a birch's black plates) wherever the trunk's own colour is dark */
+      const surface = barkSurface({ bark, key: GHIBLI.species[s].foliage.key,
+        footMask: bark.foot ? dot(attribute('color', 'vec3'), vec3(1 / 3)) : null });
       mat.colorNode = mat.colorNode.mul(surface.pigment);
       mat.normalNode = transformNormalByViewMatrix(surface.normal, cameraViewMatrix);
       mat.roughnessNode = surface.roughness;

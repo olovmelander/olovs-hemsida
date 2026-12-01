@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { Vector3 } from 'three';
+import { Box3, Vector3 } from 'three';
 import { expect, it } from 'vitest';
 import pine from '../data/scots-pine-assets.mjs';
 import { fetchGlb, fitFoliageTier } from './ghibli-tree-assets.mjs';
@@ -30,11 +30,37 @@ function outwardFraction(wood) {
   return outward / (indices.length / 3);
 }
 
+/* Visby's martall grows each habit as further trees (martall.py's variations): each names the shipped variant whose
+   box it fills -- its reach and top as built, so the loader's fit leaves it as it is, and its crown no lower than
+   that variant's, which the placement record's facility test reads -- with that variant's triangles and its own seed. */
+it('keeps the martall variations in their habits\' boxes and budgets', async () => {
+  const original = JSON.parse(read('realistic-visby.json')).species.find(s => s.key === 'tall');
+  const forms = pine.coastal.variants.slice(original.variants.length);
+  expect(forms.length).toBeGreaterThan(0);
+  expect(new Set(pine.coastal.variants.map((f, i) => f.seed ?? original.variants[i].seed)).size).toBe(pine.coastal.variants.length);
+  for (const form of forms) {
+    const variant = original.variants[form.habit];
+    expect(variant).toBeDefined();
+    const reference = await fittedMesh(variant.tiers.hero, variant);
+    for (const tier of ['hero', 'full']) {
+      const mesh = await fetchGlb(form[tier].file, form[tier], async file => new Response(read(file)));
+      const box = new Box3();
+      for (const part of [mesh.crown, mesh.trunk]) { part.computeBoundingBox(); box.union(part.boundingBox); }
+      expect(Math.abs(Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) - variant.templateRadius)).toBeLessThan(0.01);
+      expect(Math.abs(box.max.y - variant.templateHeight)).toBeLessThan(0.01);
+      expect(mesh.crown.boundingBox.min.y).toBeGreaterThan(reference.crown.boundingBox.min.y - 0.001);
+      expect((mesh.crown.index.count + mesh.trunk.index.count) / 3).toBe(variant.tiers[tier].tris);
+      expect(outwardFraction(mesh.trunk)).toBeGreaterThan(.997);
+    }
+  }
+});
+
 it.each([['inland', 'realistic-v2.json'], ['coastal', 'realistic-visby.json']])(
   'keeps the %s pine crown envelopes, triangle budgets and outward-facing bark', async (family, catalogue) => {
     const original = JSON.parse(read(catalogue)).species.find(s => s.key === 'tall');
-    const { variants, foliage } = pine[family];
-    expect(variants).toHaveLength(original.variants.length);
+    const { foliage } = pine[family], variants = pine[family].variants.slice(0, original.variants.length);
+    expect(pine[family].variants.length).toBeGreaterThanOrEqual(original.variants.length);
+    if (family === 'inland') expect(pine[family].variants).toHaveLength(original.variants.length);
     for (const [map, size] of [[foliage.atlas, 1024], [foliage.normals, 512]]) {
       const bytes = read(map.file);
       expect(bytes.length).toBe(map.bytes);

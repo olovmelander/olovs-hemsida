@@ -8,7 +8,7 @@
 
    node tools/check-tree-shadows.mjs --out output/tree-shadows --ref GIT_REF
      [--backend webgl2|webgpu] [--modes match,thin,colour,fade] [--tier hero|full] [--species 0,2] [--treeset v1] [--course visby]
-     [--woodland] [--variant 0|1|2] [--low] [--map-size 1024|2048]
+     [--woodland] [--variant 0|1|2, or a library's further forms: Visby's pine has 0-8] [--low] [--map-size 1024|2048]
 
    A native WebGPU player allocates one shadow map per visit. Use --map-size
    2048 on desktop, or --low --tier full --map-size 1024 for the phone preset.

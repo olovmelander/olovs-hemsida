@@ -1,0 +1,113 @@
+{
+  "reviewed": "2026-12-01",
+  "usage": "CC0 1.0 PBR barks for all five tree species in the player: resampled to 512 px by tools/blender-tree-study/realistic/bark_pbr.py and shipped as content-addressed PNGs (realistic-v2.json and realistic-visby.json)",
+  "sources": [
+    {
+      "use": "the silver birch's white bark",
+      "name": "Birch Tree Bark Texture (Wood 0027)",
+      "publisher": "TextureCan",
+      "page": "https://www.texturecan.com/details/221/",
+      "download": "https://www.texturecan.com/downloads/wood_0027/wood_0027_2k_fW4TSp.zip",
+      "licence": "CC0 1.0 (the page's tex1:license meta and the site's own statement: 'CC0 Textures')",
+      "also": "the same asset on BlenderKit (asset 315d1003-c912-4a3d-becf-b18c55e94827, 'Birch Tree Bark' by Textures Can), the owner's find",
+      "notes": "authored in Substance Designer, not a photo scan; 1 m tile at the source, used on the engine's 0.6 m bark tile",
+      "zipSha256": "4b866b03c9fdd6abc82dcd037eb8a7f07cb694ac7f2fe68209e28a8ecb96ec06",
+      "files": {
+        "wood_0027_color_2k.jpg": "1eaec39a2f288ddf3c01d4f981ff08a0ffa4d1e5c7e029782397b33d6067aa57",
+        "wood_0027_normal_opengl_2k.png": "50ca13e469aeb3d61799e919e8674c48ec628954f636f8d0fa62d79fd271c2b0",
+        "wood_0027_height_2k.png": "5821c84168d90fd319f43c7397e5662f340d74bb53c9a8a9ae0fca3d03e9b20c"
+      }
+    },
+    {
+      "use": "the silver birch's black foot (desaturated, and darkened by the trunk's own colour in the player)",
+      "name": "Bark 004",
+      "publisher": "ambientCG",
+      "page": "https://ambientcg.com/view?id=Bark004",
+      "download": "https://ambientcg.com/get?file=Bark004_2K-JPG.zip",
+      "licence": "CC0 1.0 (ambientCG: 'free for everyone under the CC0 Public Domain license')",
+      "zipSha256": "1ef152366455b01423e1e8498db430fea691bda8cb388f235cbec49bd94eb7ea",
+      "files": {
+        "Bark004_2K-JPG_Color.jpg": "0f58ee777450fd5a709fa2cd1046e8a224c6efd60e221507f2e61d0aa1e3c682",
+        "Bark004_2K-JPG_NormalGL.jpg": "08bdd376d4da6451ce8004776c72e575b3faf31c7dc1bb3011d5a675861ced6c",
+        "Bark004_2K-JPG_Displacement.jpg": "5b84d113b0f3cd44a5e08fee11f39a67bed2cfc809f4a3ea82bcba6589e70880"
+      }
+    },
+    {
+      "use": "Scots pine (tall) and Visby martall scaly fissured pine bark (half desaturated so vertex colours carry the grey lower bole to flame-orange upper limbs)",
+      "name": "Pine Bark (pine_bark)",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/pine_bark",
+      "licence": "CC0 1.0 (Poly Haven: all assets are CC0 Public Domain)",
+      "files": {
+        "pine_bark_diff_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/pine_bark/pine_bark_diff_2k.png",
+          "sha256": "5bbefb465d4e4485eec1b06f3912568cc727c0608a899780a2dbd66d17ba5869"
+        },
+        "pine_bark_nor_gl_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/pine_bark/pine_bark_nor_gl_2k.png",
+          "sha256": "a2c1783e4190480d2b5eb4fd5da0ba828ba70c940d64614c60cfe4e997a0749e"
+        },
+        "pine_bark_disp_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/pine_bark/pine_bark_disp_2k.png",
+          "sha256": "3cab0dd9efa1972168d6ad7245a5b561f7a700a039f9c1313d882b638d5d0925"
+        }
+      }
+    },
+    {
+      "use": "Norway spruce (gran) flaking scaly reddish-brown bark",
+      "name": "Bark 014",
+      "publisher": "ambientCG",
+      "page": "https://ambientcg.com/view?id=Bark014",
+      "download": "https://ambientcg.com/get?file=Bark014_2K-JPG.zip",
+      "licence": "CC0 1.0 (ambientCG: 'free for everyone under the CC0 Public Domain license')",
+      "zipSha256": "2ae21b265b55512521b0c1f161ebaa5bbc9867d8e47327974027d38fb711d7eb",
+      "files": {
+        "Bark014_2K-JPG_Color.jpg": "bf9a043aa46155c8cdbf2f539386b77a7af3f91ac0e57b4896eae349f6092140",
+        "Bark014_2K-JPG_NormalGL.jpg": "6c281325af3c2ed58dbd511d1d7753ef6be2228ca47d2ba3d840f09cbcd6be69",
+        "Bark014_2K-JPG_Displacement.jpg": "6b0894a76653f1dea0cd933e60b54387f78b274b78dcd4c2ed5d289774cbe8ba"
+      }
+    },
+    {
+      "use": "pasture oak (ek) deeply furrowed interlaced grey-brown bark",
+      "name": "Bark Willow 02 (bark_willow_02)",
+      "publisher": "Poly Haven",
+      "page": "https://polyhaven.com/a/bark_willow_02",
+      "licence": "CC0 1.0 (Poly Haven: all assets are CC0 Public Domain)",
+      "notes": "seamless square photogrammetry scan of rugged deeply-furrowed broadleaf bark with zero repeating knots or moss stripes",
+      "files": {
+        "bark_willow_02_diff_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_diff_2k.png",
+          "sha256": "983f41b05126abc35bafc1fb90a2c42a38f3a83e41f55415eee47995151fb756"
+        },
+        "bark_willow_02_nor_gl_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_nor_gl_2k.png",
+          "sha256": "d8bb42ffd6e161b60d9958bc5eae548ecc7575a1fa68bb8aa600bf5c4b877aa4"
+        },
+        "bark_willow_02_disp_2k.png": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_willow_02/bark_willow_02_disp_2k.png",
+          "sha256": "dab4417023bb94e9869a7465e766b796982b4419700d802ea6514c157871b4af"
+        }
+      }
+    },
+    {
+      "use": "alder (al) tightly fissured dark deciduous bark",
+      "name": "Bark 002",
+      "publisher": "ambientCG",
+      "page": "https://ambientcg.com/view?id=Bark002",
+      "download": "https://ambientcg.com/get?file=Bark002_2K-JPG.zip",
+      "licence": "CC0 1.0 (ambientCG: 'free for everyone under the CC0 Public Domain license')",
+      "zipSha256": "2f507f82affa4dfc730f4ae67989faee2420a13b446ea45cce34999876f891c9",
+      "files": {
+        "Bark002_2K-JPG_Color.jpg": "283cf1cd6b02c6a69bb0e3538bdb4309104de55ee663724f1a16f1f70a3d98e9",
+        "Bark002_2K-JPG_NormalGL.jpg": "24d370149f7af8da7af5f5f65fead525fd94b192af62514f5f4da0b2cc13a434",
+        "Bark002_2K-JPG_Displacement.jpg": "97f774eb34bd642ea440fa84e3c790e774e272fe112482647913cd47548377a5"
+      }
+    }
+  ],
+  "considered": [
+    { "name": "Wooden birch panel board texture (Sketchfab / Fab, matousekfoto)", "why": "a photogrammetry scan of a birch-log fence: paid, its licence not shown without an account, and a model, not a tileable texture" },
+    { "name": "TurboSquid 1007091 and 3dmodels.org Betula pendula AM299", "why": "paid models, pages refuse automated reading; used as the look to aim for only" },
+    { "name": "Poly Haven tree_bark_03", "why": "CC0, but has a prominent mossy vertical strip along one seam that reads as a stripe on thin trunks" },
+    { "name": "Poly Haven japanese_zelkova_bark and ambientCG Bark006", "why": "CC0, but scattered bright orange blotches repeat conspicuously up a tall trunk" }
+  ]
+}

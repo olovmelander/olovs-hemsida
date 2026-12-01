@@ -84,10 +84,12 @@ export const IMPOSTOR_BACK_EDGE=.34;
 const REALISTIC_FOLIAGE = {
   tall: [0x213b31, 0x526d47, 0x91a16a],
   martall: [0x21352f, 0x4c6052, 0x849378],
-  gran: [0x1a332c, 0x3d6047, 0x79916a],
-  bjork: [0x344b2b, 0x6e8946, 0xabb968],
-  al: [0x29422d, 0x52764c, 0x91aa72],
-  ek: [0x37472c, 0x78864a, 0xb0b16d],
+  gran: [0x142a22, 0x365b41, 0x708d62],
+  // the silver birch a fresh, vivid green with deeper cool-forest interior shadow and crisp sunlit leaf tips
+  // (references 1-3: rich sunlit-leaf-against-deep-shadow volume without pale chartreuse washout)
+  bjork: [0x1c351d, 0x48792f, 0x8db951],
+  al: [0x183423, 0x3d663f, 0x789c60],
+  ek: [0x1c321a, 0x42682d, 0x7c974a],
 };
 
 // The two noise terms are broad (3.3 m and 1.4 m wavelengths) and small, so
@@ -187,14 +189,32 @@ export function paintedFoliageColour({key,normal,sunDirection,position=null,tint
 /* THE MODELLED BARK (bark_atlas.py): the trunk's per-height tone (its vertex colour) times the bark's own near-neutral
    colour over its mean, and the trunk's normal tilted by the bark's relief in the uv's frame, as the leaves' are */
 /* relief: the tilt the bark's normals give the light; reliefBy, the dark even barks, whose colour shows less of it */
-export const REALISTIC_BARK=Object.freeze({share:.9,relief:1,reliefBy:Object.freeze({ek:2.4,al:2.2})});
-export function barkSurface({bark,key=null}){
+export const REALISTIC_BARK=Object.freeze({share:.9,relief:1,reliefBy:Object.freeze({ek:1.75,al:1.45})});
+/* A bark's foot (owner request, 30 November 2026: much better birch bark, "striking", its black foot not "too tall and
+   too even"): a second bark, the silver birch's rugged black plates (bark_pbr.py, CC0 PBR sets), drawn wherever the
+   trunk's own colour is dark -- its foot with its lobes, tongues and white islands, the black bands across the white,
+   the diamonds under the branches (woodland_trees.py birch_bark) -- so a phone, which draws no bark maps, sees the same
+   black parts. `footMask` is that colour's lightness; the edge sits at `edge` of it, made ragged by the foot's own relief
+   (`ragged`) and kept crisp (`blend`). */
+export const BARK_FOOT=Object.freeze({edge:.32,ragged:.34,blend:.05,relief:1.6});
+export function barkSurface({bark,key=null,footMask=null}){
   const t=texture(bark.normals);
   const reflectance=texture(bark.map).rgb.div(vec3(...(bark.mean??[.8,.8,.8])));
-  const pigment=mix(vec3(1),reflectance,REALISTIC_BARK.share);
+  let pigment=mix(vec3(1),reflectance,REALISTIC_BARK.share);
   // Pale bark plates catch a broad highlight; recessed fissures stay matte.
-  const roughness=mix(float(.98),float(key==='bjork' ? .67 : .78),smoothstep(.70,1.25,reflectance.g));
-  return {pigment,roughness,normal:leafNormal({normals:bark.normals,texel:t,strength:REALISTIC_BARK.reliefBy[key]??REALISTIC_BARK.relief})};
+  let roughness=mix(float(.98),float(key==='bjork' ? .67 : .78),smoothstep(.70,1.25,reflectance.g));
+  let normal=leafNormal({normals:bark.normals,texel:t,strength:REALISTIC_BARK.reliefBy[key]??REALISTIC_BARK.relief});
+  const foot=bark.foot;
+  if(foot?.map&&foot.normals&&footMask){
+    const ft=texture(foot.normals);
+    const footPigment=mix(vec3(1),texture(foot.map).rgb.div(vec3(...(foot.mean??[.2,.2,.2]))),REALISTIC_BARK.share);
+    const edge=footMask.add(ft.b.sub(.5).mul(BARK_FOOT.ragged));
+    const w=float(1).sub(smoothstep(BARK_FOOT.edge-BARK_FOOT.blend,BARK_FOOT.edge+BARK_FOOT.blend,edge));
+    pigment=mix(pigment,footPigment,w);
+    roughness=mix(roughness,float(.97),w);
+    normal=normalize(mix(normal,leafNormal({normals:foot.normals,texel:ft,strength:BARK_FOOT.relief}),w));
+  }
+  return {pigment,roughness,normal};
 }
 export function foliageSurfacePigment(texel,realistic=false,mean=null){
   if(realistic)return realisticLeafPigment(texel,mean);
