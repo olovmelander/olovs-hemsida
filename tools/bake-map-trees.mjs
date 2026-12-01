@@ -9,7 +9,7 @@
  * map are then the simulator's trees, to the pixel of their atlas.
  *
  *   pnpm --filter @banvy/golf dev --port 8631     (or any dev server)
- *   BANVY_GPU=1 node tools/bake-map-trees.mjs [--url http://localhost:8631/]
+ *   BANVY_GPU=1 node tools/bake-map-trees.mjs [--url http://localhost:8631/] [--only visby]
  *
  * Rerun it after any change to a tree catalogue. It writes
  * apps/golf/public/models/map-trees/ and map-trees.json, replacing the set.
@@ -50,7 +50,12 @@ async function bake({ key, course }) {
     const response = await route.fetch();
     const text = await response.text();
     if (!text.includes('REALISTIC_IMPOSTOR_FRAME = 128')) throw new Error('the impostor frame constant moved');
-    await route.fulfill({ response, body: text.replace('REALISTIC_IMPOSTOR_FRAME = 128', `REALISTIC_IMPOSTOR_FRAME = ${FRAME}`) });
+    /* the woodland library (26 November) chooses its own grids, 16 small frames for an open pine: the map's
+       shader reads 8 a side (map-trees.mjs), so every tree is baked to that grid at the map's frame size */
+    const WOODLAND_GRID = 'framesPerSide ??= openBoughs ? 16 : openCrown ? 9 : 8;';
+    if (!text.includes(WOODLAND_GRID)) throw new Error('the woodland impostor grid moved');
+    await route.fulfill({ response, body: text.replace('REALISTIC_IMPOSTOR_FRAME = 128', `REALISTIC_IMPOSTOR_FRAME = ${FRAME}`)
+      .replace(WOODLAND_GRID, `framesPerSide ??= 8; frameSize ??= ${FRAME};`) });
   });
   await page.goto(`${BASE}?bana=${course}&gl=1&q=hi&det=1`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => globalThis.V3D?.treeTemplates && globalThis.V3D.treeAtlas, null, { polling: 500 });
@@ -140,12 +145,21 @@ async function bake({ key, course }) {
   return { key, species: row };
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
+/* --only visby: bake those catalogues and keep the others' records and files as they are (a GPU bake is not
+   byte-stable, so re-baking an unchanged catalogue only churns its files); files nothing names any more go */
+const RECORD = path.resolve('apps/golf/public/models/map-trees.json');
+const only = flag('only', null)?.split(',') ?? null;
+if (only?.some(key => !CATALOGUES.some(c => c.key === key))) throw new Error(`--only takes ${CATALOGUES.map(c => c.key).join(', ')}`);
+const catalogues = only ? JSON.parse(fs.readFileSync(RECORD, 'utf8')).catalogues : {};
+if (!only) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-const catalogues = {};
-for (const catalogue of CATALOGUES) {
+for (const catalogue of CATALOGUES.filter(c => !only || only.includes(c.key))) {
   console.log(`baking ${catalogue.key} from ${catalogue.course}`);
   catalogues[catalogue.key] = { grounds: catalogue.grounds, species: (await bake(catalogue)).species };
 }
-fs.writeFileSync(path.resolve('apps/golf/public/models/map-trees.json'), `${JSON.stringify({ schemaVersion: 1, catalogues }, null, 1)}\n`);
+fs.writeFileSync(RECORD, `${JSON.stringify({ schemaVersion: 1, catalogues }, null, 1)}\n`);
+if (only) {
+  const named = new Set(Object.values(catalogues).flatMap(c => c.species.flatMap(s => [s.colour.file, s.normal.file])).map(f => path.basename(f)));
+  for (const file of fs.readdirSync(OUT)) if (!named.has(file)) fs.rmSync(path.join(OUT, file));
+}
 await browser.close();

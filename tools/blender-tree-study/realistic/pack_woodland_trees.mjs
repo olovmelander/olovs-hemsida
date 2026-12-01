@@ -8,7 +8,8 @@ import { treeGlb } from './tree-glb.mjs';
 const work = process.argv[2];
 if (!work) throw Error('Pass the intermediate directory from woodland_trees.py');
 const base = 'apps/golf/public/models/trees';
-const { species } = JSON.parse(fs.readFileSync(path.join(base, 'realistic-v2.json'), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(path.join(base, 'realistic-v2.json'), 'utf8'));
+const { species } = catalog;
 const woodland = {}, assets = new Map();
 
 function orientPackedBark(bytes) {
@@ -45,7 +46,9 @@ for (const key of ['gran', 'björk', 'al', 'ek']) {
       const model = JSON.parse(fs.readFileSync(path.join(work, `${key}-${i}-${tier}.json`), 'utf8'));
       const crown = model.crown, trunk = model.trunk;
       const tris = (crown.index.length + trunk.index.length) / 3;
-      if (!Number.isInteger(tris) || tris > template.tiers[tier].tris) throw Error('Triangle budget exceeded');
+      // the birch takes the catalogue's ceiling (woodland_trees.py BIRCH_TRIS), every other species its template's count
+      const limit = key === 'björk' ? catalog.budgets[tier] : template.tiers[tier].tris;
+      if (!Number.isInteger(tris) || tris > limit) throw Error('Triangle budget exceeded');
       let top = -Infinity, radius = 0;
       for (const part of [crown, trunk]) {
         const count = part.position.length / 3;

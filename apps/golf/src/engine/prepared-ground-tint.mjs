@@ -68,6 +68,8 @@ export function preparedTintAllowed(search) {
     'airmotes',
     // nor do the god rays: the scene's depth marched through the sun's shadow map after it is drawn
     'godrays',
+    // nor do the martall's further forms: the same trees, planted where they were, drawn by more templates
+    'martallforms',
     // and the surface relief pilot, which the painted finish never read
     'surfaceRelief']);
   return [...params.keys()].every(key => displayOnly.has(key));

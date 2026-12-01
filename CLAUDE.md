@@ -679,17 +679,54 @@ land cover's WATER class is a colour verdict: never paint from it. See
     `pack_bark.mjs`, UVs on the trunks, `barkSurface`; `?bark=0`). The tree
     harnesses take `--treeset v1` for the before. The two catalogues plant the
     same trees, so `treeset` is display-only for the prepared data.
-    - **Visby's coastal pine** (`kust` in `realistic_trees.py`, its wood in
-      `coastal_wood`, its sprig `coastal_sprig`, `pack_coastal.mjs`,
-      `realistic-visby.json`): the three growth forms the owner kept in
-      September, in their boxes and with the `tall` palette. The owner declined
-      two darker, more windswept proposals then, so keep to these forms. Its
-      cards stand upright and its pads are thick: laid flat they read as leaf
-      plates, and thin pads fail the low-sun shadow proof. Its crown's underside
-      answers the facility test, so check the plantings if it moves. Its proof
-      is `check-tree-shadows --course visby --species 1` (species 0 is the
-      spruce). The tree builds need no open scene: they run in
-      `blender --background --factory-startup`.
+    - **Visby's coastal pine is the martall** (owner request, 30 November: "the
+      martall is iconic on Visby"): `martall.py`, `martall_sprigs.py` and
+      `pack_martall.mjs`, drawn from the coastal entry of
+      `data/scots-pine-assets.mjs` (outside the hashed folders, so no bake).
+      Three habits after the club's photographs 465 and 567 and the owner's
+      references (wind-leaning, many-stemmed, serpentine): snaking trunks,
+      elbowed level limbs bare and orange on their inner half, grey dead twigs,
+      and dense needle pads in tiers. They keep the September boxes, seeds and
+      `tall` palette (the darker palette was declined then), each crown's six
+      faces and each tier's triangles (`scots-pine-assets.test.mjs`).
+      `realistic-visby.json` (`kust`, `pack_coastal.mjs`) stays the catalogue
+      the placements and `?treeArt=0` read; `pack_scots_pine.mjs` packs the
+      inland pine only. Visby's measured pines are drawn at about 0.45 of the
+      box's width to height, so judge a change in the player, not in Blender.
+      Each habit also grows as two more trees (`RECIPES`, owner request the
+      same day): the library's coastal list holds nine forms, the further ones
+      naming the `habit` whose box, placement and fallback they share, and
+      `loadGhibliTrees` draws a library's further forms of any species.
+      `?martallforms=3` is the before. Its proof is
+      `check-tree-shadows --course visby --species 1 --woodland` (species 0 is
+      the spruce), each `--variant` 0-8; rerun
+      `bake-map-trees.mjs --only visby` after it. See
+      [the martall](docs/visual-martall-2026-11-30.md). The tree builds need
+      no open scene: they run in `blender --background --factory-startup`.
+    - **The woodland trees and all-species CC0 PBR barks** (owner request,
+      30 November–1 December): all five player species (`tall`/martall, `gran`,
+      `bjork`, `ek`, `al`) share CC0 1.0 photogrammetry PBR barks
+      (`bark_pbr.py`, `publish_bark.mjs`, provenance in
+      `docs/graphics/visby-martall-2026-11-30/sources.json`): Poly Haven
+      `pine_bark` (`tall`), ambientCG `Bark014` (`gran`), TextureCan `Wood 0027`
+      + ambientCG `Bark004` dark foot (`bjork`; `barkSurface` `footMask`,
+      `BARK_FOOT`; any species may carry `bark.foot`), Poly Haven
+      `bark_willow_02` (`ek`), and ambientCG `Bark002` (`al`), with root-flare
+      UV scaling fixed and 4-lobe root buttresses. The inland pine
+      (`scots_pine.py`) pairs organic multi-leader orange upper boles and blunt
+      dead snags with two-role `martall_sprigs.py <work> inland` needle cushions
+      (separate tufts on 1.85 m cards mip into round leaves). The silver birch
+      (`weeping_birch`, `woodland_trees.py`) has seamless arched white limbs,
+      double-serrated ovate-deltoid 2-role foliage cards (`woodland_sprigs.py`),
+      the catalogue's ceiling (`BIRCH_TRIS`, 6,500 and 2,552) spent on leaves,
+      and fresh green `REALISTIC_FOLIAGE.bjork`. Norway spruce (`spruce`) adds
+      its own 2-role bottle-brush + weeping sprig atlas in `woodland-sprigs.mjs`
+      (with 512 px `lowAtlas`) across three Nordic forms (forest skirt,
+      clear-bole with dead stubs, weeping *slokgran*). Pasture oak (`oak`) and
+      black alder (`alder`) add dedicated wave-lobed oak rosette and notched
+      alder sprig atlases, continuous Catmull-Rom limbs, riparian multi-stem
+      alder forms, harmonized `REALISTIC_FOLIAGE` palettes, and tuned
+      `REALISTIC_BARK.reliefBy`.
     - **The spruce's crest** (`crest` in `realistic_trees.py`, 4 November): the
       stem narrows to a point, the top limbs sweep up, the sprays shrink toward
       the tip and upright shoots stand round the leader. Ended at a third of its

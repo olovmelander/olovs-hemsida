@@ -76,14 +76,18 @@ def periodic_voronoi(u, v, nu, nv, rnd, jitter=0.85):
 def bark_field(key, u, v, rnd):
     """height (0..1) and near-neutral colour (r, g, b arrays) at u (round the trunk) and v (up it)"""
     if key == 'björk':
+        # (owner request, 30 November: the birches' trunks read as plain white tubes) the lenticels are bold black
+        # dashes a centimetre tall and up to a hand long in loose rows, and here and there a band has split open
+        # into a black patch; between them the white is faintly creamy and grey
         base = fbm(u, v, 6, 6, rnd) * 0.15
-        rows = (v * 22 + periodic_noise(u, v, 4, 4, rnd) * 0.6) % 1.0
-        dash = periodic_noise(u, v, 18, 22, rnd)
-        lent = (rows < 0.13) & (dash > 0.6)
+        rows = (v * 13 + periodic_noise(u, v, 4, 4, rnd) * 0.8) % 1.0
+        dash = periodic_noise(u, v, 9, 13, rnd)
+        lent = (rows < 0.17) & (dash > 0.5)
+        patch = (fbm(u, v, 4, 5, rnd) > 0.64) & (rows < 0.42)
         strips = fbm(u, v, 3, 10, rnd) > 0.64
-        h = 0.55 + base - lent * 0.35 + strips * 0.12
-        tone = 0.95 + fbm(u, v, 8, 8, rnd) * 0.1
-        k = np.where(lent, 0.12, np.where(strips, tone * 0.92, tone))
+        h = 0.55 + base - (lent | patch) * 0.35 + strips * 0.12
+        tone = 0.93 + fbm(u, v, 8, 8, rnd) * 0.12
+        k = np.where(lent | patch, 0.06, np.where(strips, tone * 0.9, tone))
         return h, (k * 1.0, k * 0.99, k * 0.95)
     if key == 'tall':
         # plates longer up the trunk than round it: fewer cells in v, and the pattern still wraps both ways

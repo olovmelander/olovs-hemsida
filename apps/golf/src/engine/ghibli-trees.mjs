@@ -16,8 +16,8 @@ import { bakePuffNormals, CROWN_PUFFS } from './crown-puffs.mjs';
    (tools/blender-tree-study/realistic/). The default since 4 November (owner request);
    ?treeset=v1 is the before, the painted catalogue. Visby has its own of each, with its coastal
    pine: the same growth forms and boxes as the painted one the owner kept. */
-export const REALISTIC_TREE_REVISION = 'realistic-v2-2026-11-26';
-export const REALISTIC_VISBY_REVISION = 'realistic-visby-2026-11-04';
+export const REALISTIC_TREE_REVISION = 'realistic-v2-2026-11-30';
+export const REALISTIC_VISBY_REVISION = 'realistic-visby-2026-11-30';
 export const PLAYER_TREE_SETS = Object.freeze(['v1', 'v2']);
 /** The catalogue a visit draws: the realistic one, or ?treeset=v1 the painted one; any other value is ignored. */
 export function playerTreeSet(search = '') {
@@ -42,7 +42,7 @@ export function playerTreeMeshTier(search = '', lowQuality = false) {
 /* relief loads the realistic catalogue's leaf normals and bark maps; false leaves them out and
    draws what ?leafnormals=0&bark=0 draws, the models and the leaves' own colours. */
 /* bandTier also loads that tier's meshes as `band`, for the trees further from the holes (main.js TREE_BANDS) */
-export async function loadGhibliTrees({ baseUrl = '/', variants = 4, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false } = {}) {
+export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false } = {}) {
   if (!PLAYER_TREE_MESH_TIERS.includes(tier)) throw new Error(`Ghibli trees: the player draws no ${tier} tier`);
   const coastalPine = courseSlug === 'visby';
   const realistic = treeset === 'v2';
@@ -123,17 +123,34 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 4, fetchImpl =
       jobs.push(async () => { foliage.bark.map = await loadFoliageAtlas(base, entry.bark.atlas, fetchImpl, { repeat: true }); });
       jobs.push(async () => { foliage.bark.normals = await loadFoliageAtlas(base, entry.bark.normals, fetchImpl, { linear: true, repeat: true }); });
       out.summary.files += 2; out.summary.bytes += entry.bark.atlas.bytes + entry.bark.normals.bytes;
+      /* the bark's foot (the silver birch's black plates, bark_pbr.py): its own colour and relief, and where it
+         ends as a share of the template's height */
+      const footRec = entry.bark.foot;
+      if (footRec) {
+        validateAsset(footRec.atlas, 'png'); validateAsset(footRec.normals, 'png');
+        const foot = foliage.bark.foot = { map: null, normals: null, mean: footRec.mean, top: footRec.top };
+        jobs.push(async () => { foot.map = await loadFoliageAtlas(base, footRec.atlas, fetchImpl, { repeat: true }); });
+        jobs.push(async () => { foot.normals = await loadFoliageAtlas(base, footRec.normals, fetchImpl, { linear: true, repeat: true }); });
+        out.summary.files += 2; out.summary.bytes += footRec.atlas.bytes + footRec.normals.bytes;
+      }
     }
     const list = [];
     const originalCrown = pilot?.[key]?.[0]?.[tier] ?? entry.variants[0]?.tiers[tier];
     const placement = woodland?.placementCrowns[originalCrown?.sha256] ?? null;
-    for (let v = 0; v < Math.min(variants, entry.variants.length); v++) {
-      const variant = entry.variants[v], original = variant.tiers, overrides = tierOverrides?.[key]?.[v];
+    /* The tree library may carry more forms of a species than the catalogue: Visby's martall grows each of its
+       three habits as more than one tree (owner request, 30 November; martall.py). An extra form names the
+       catalogue variant whose box, placement and fallback meshes it shares (`habit`) and its own seed. */
+    const forms = tierOverrides?.[key] ?? [], catalogueTiers = entry.variants.map(variant => variant.tiers);
+    for (let v = 0; v < Math.min(variants, Math.max(entry.variants.length, forms.length)); v++) {
+      const form = forms[v], shared = entry.variants[v] ? null : entry.variants[form.habit];
+      if (!entry.variants[v] && !shared) throw new Error(`Ghibli tree library: ${key} form ${v} names no catalogue variant`);
+      const variant = shared ? { ...shared, seed: form.seed, tiers: catalogueTiers[form.habit] } : entry.variants[v], original = variant.tiers;
+      const overrides = form && Object.fromEntries(Object.entries(form).filter(([name]) => name in original));
       const tiers = overrides ? { ...original, ...overrides } : original;
-      variant.tiers = tiers;
+      variant.tiers = shared ? tiers : (entry.variants[v].tiers = tiers);
       /* `mesh` is the drawn template whichever tier it is; it is also filed
          under the tier's own name, so a Full visit carries no `hero` */
-      const item = { key, variant: v, seed: variant.seed, foliage, tier, placement, playingHeight: false,
+      const item = { key, variant: v, habit: shared ? form.habit : v, seed: variant.seed, foliage, tier, placement, playingHeight: false,
         templateHeight: variant.templateHeight, templateRadius: variant.templateRadius,
         trunkMean: null, mesh: null, band: null,
         tris: Object.fromEntries(Object.entries(tiers).map(([t, r]) => [t, r.tris])) };

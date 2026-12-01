@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "ghibli-trees",
   "design": "realistic-v2",
-  "revision": "realistic-v2-2026-11-26",
+  "revision": "realistic-v2-2026-11-30",
   "budgets": {
     "hero": 6500,
     "full": 2552
@@ -37,19 +37,19 @@
       },
       "bark": {
         "atlas": {
-          "file": "realistic-v2/3b41e08f7c71c7a1015eaf8fb14b62f55bca30a8029cfa53ce85350fc6c96a11.png",
-          "bytes": 179971,
-          "sha256": "3b41e08f7c71c7a1015eaf8fb14b62f55bca30a8029cfa53ce85350fc6c96a11"
+          "file": "realistic-v2/fb82030be86a82f7a529241e26dfb73d2bec1a58e011d76a2dd67b49044bfa1b.png",
+          "bytes": 644549,
+          "sha256": "fb82030be86a82f7a529241e26dfb73d2bec1a58e011d76a2dd67b49044bfa1b"
         },
         "normals": {
-          "file": "realistic-v2/adda1b86c366e6b38692d6e9847e0bfd9cc82dfe971588f2b034fb15cd4b319a.png",
-          "bytes": 85231,
-          "sha256": "adda1b86c366e6b38692d6e9847e0bfd9cc82dfe971588f2b034fb15cd4b319a"
+          "file": "realistic-v2/ee428a62cb3de6a64445816d30ee85835d01dbabf663f6c36f17b4f4431c0e9c.png",
+          "bytes": 144159,
+          "sha256": "ee428a62cb3de6a64445816d30ee85835d01dbabf663f6c36f17b4f4431c0e9c"
         },
         "mean": [
-          0.7293,
-          0.7074,
-          0.6709
+          0.205,
+          0.1572,
+          0.1188
         ],
         "tileMetres": 0.6
       },
@@ -136,19 +136,19 @@
       },
       "bark": {
         "atlas": {
-          "file": "realistic-v2/5e8c655b58ddc80d3381e7a2fe43cec793f88f6f85dd9f2316c824b2b20b4cce.png",
-          "bytes": 189030,
-          "sha256": "5e8c655b58ddc80d3381e7a2fe43cec793f88f6f85dd9f2316c824b2b20b4cce"
+          "file": "realistic-v2/d4499fed58e376bf085e7bc2f4c4b7656087e0b933f57b1a7869c52dd228df06.png",
+          "bytes": 757346,
+          "sha256": "d4499fed58e376bf085e7bc2f4c4b7656087e0b933f57b1a7869c52dd228df06"
         },
         "normals": {
-          "file": "realistic-v2/ff07508338527101295772ca1d3e5805c1dfc847833fa6a68f4c780b0e924b39.png",
-          "bytes": 122640,
-          "sha256": "ff07508338527101295772ca1d3e5805c1dfc847833fa6a68f4c780b0e924b39"
+          "file": "realistic-v2/74b033c147a278120dfa00e97fe23a08f6bb0acb89fb51ce3ccd84f9181965e9.png",
+          "bytes": 130404,
+          "sha256": "74b033c147a278120dfa00e97fe23a08f6bb0acb89fb51ce3ccd84f9181965e9"
         },
         "mean": [
-          0.7286,
-          0.714,
-          0.6921
+          0.3292,
+          0.2451,
+          0.1667
         ],
         "tileMetres": 0.6
       },
@@ -235,21 +235,39 @@
       },
       "bark": {
         "atlas": {
-          "file": "realistic-v2/8499ba2bb79a534c20affafc0b32b5f2a22c33b4724513d26810634ac64b4c19.png",
-          "bytes": 151654,
-          "sha256": "8499ba2bb79a534c20affafc0b32b5f2a22c33b4724513d26810634ac64b4c19"
+          "file": "realistic-v2/f26867fbab4dac15ce1899cc21cc08352d532e7c4190b66712baaf2fe0c87064.png",
+          "bytes": 561377,
+          "sha256": "f26867fbab4dac15ce1899cc21cc08352d532e7c4190b66712baaf2fe0c87064"
         },
         "normals": {
-          "file": "realistic-v2/77ab3fb9a21db9fda4487bd4100f4d46e74ff5983499a8b73bce12d05f0340cd.png",
-          "bytes": 57440,
-          "sha256": "77ab3fb9a21db9fda4487bd4100f4d46e74ff5983499a8b73bce12d05f0340cd"
+          "file": "realistic-v2/569166292a2ddfbabd69efa67e5b0738ac8f34976371eda9a30251343bd8864a.png",
+          "bytes": 135438,
+          "sha256": "569166292a2ddfbabd69efa67e5b0738ac8f34976371eda9a30251343bd8864a"
         },
         "mean": [
-          0.7628,
-          0.7552,
-          0.7247
+          0.593,
+          0.5901,
+          0.5955
         ],
-        "tileMetres": 0.6
+        "tileMetres": 0.6,
+        "foot": {
+          "atlas": {
+            "file": "realistic-v2/f6c81bb2cc951d797fe8a9ab3f58cdeae5180ce2214f46af649a048b2469b86c.png",
+            "bytes": 266681,
+            "sha256": "f6c81bb2cc951d797fe8a9ab3f58cdeae5180ce2214f46af649a048b2469b86c"
+          },
+          "normals": {
+            "file": "realistic-v2/e1e5de8c4cb9b55e3f6c2690abefab84ab756409c444b1ea30483c2820cb777e.png",
+            "bytes": 83177,
+            "sha256": "e1e5de8c4cb9b55e3f6c2690abefab84ab756409c444b1ea30483c2820cb777e"
+          },
+          "mean": [
+            0.2881,
+            0.2845,
+            0.2816
+          ],
+          "top": 0.065
+        }
       },
       "variants": [
         {
@@ -334,19 +352,19 @@
       },
       "bark": {
         "atlas": {
-          "file": "realistic-v2/a8c7d1f407f22caae02914bdc2ee1c958ad33537546f7fbf49b8f40152fbe307.png",
-          "bytes": 119728,
-          "sha256": "a8c7d1f407f22caae02914bdc2ee1c958ad33537546f7fbf49b8f40152fbe307"
+          "file": "realistic-v2/2e9ecae152eebaff8b4f32fd945611f9b5e49a83e159a9490c51d9dbd59476dc.png",
+          "bytes": 631872,
+          "sha256": "2e9ecae152eebaff8b4f32fd945611f9b5e49a83e159a9490c51d9dbd59476dc"
         },
         "normals": {
-          "file": "realistic-v2/c5299f5342c99b50aed7785bc23a6728256e4fee6f35181173f3662fa3f458ed.png",
-          "bytes": 48372,
-          "sha256": "c5299f5342c99b50aed7785bc23a6728256e4fee6f35181173f3662fa3f458ed"
+          "file": "realistic-v2/54a37b431a28a577aec700f1831bc1e0b87bf4a0bd0844d78696d3ea9debc2f9.png",
+          "bytes": 149632,
+          "sha256": "54a37b431a28a577aec700f1831bc1e0b87bf4a0bd0844d78696d3ea9debc2f9"
         },
         "mean": [
-          0.7624,
-          0.7471,
-          0.7319
+          0.2809,
+          0.2551,
+          0.2076
         ],
         "tileMetres": 0.6
       },
@@ -433,19 +451,19 @@
       },
       "bark": {
         "atlas": {
-          "file": "realistic-v2/4addac40dafba9e4869cccaedc8c5ffe23a33b8c1968e7741ee22448b9d935e1.png",
-          "bytes": 191518,
-          "sha256": "4addac40dafba9e4869cccaedc8c5ffe23a33b8c1968e7741ee22448b9d935e1"
+          "file": "realistic-v2/e8b089971363fbd9b638d436734467a3bdf53b893dadad8a9c7b7c5736d5c0f6.png",
+          "bytes": 672382,
+          "sha256": "e8b089971363fbd9b638d436734467a3bdf53b893dadad8a9c7b7c5736d5c0f6"
         },
         "normals": {
-          "file": "realistic-v2/60113644735d050e7b7b24059b6c586e3ae3b369333cc3789f3cd4825642e0ae.png",
-          "bytes": 102879,
-          "sha256": "60113644735d050e7b7b24059b6c586e3ae3b369333cc3789f3cd4825642e0ae"
+          "file": "realistic-v2/87e6e8f26ad8bc88be11776a85b223b86f073e314658131f9df80a83724d7890.png",
+          "bytes": 149984,
+          "sha256": "87e6e8f26ad8bc88be11776a85b223b86f073e314658131f9df80a83724d7890"
         },
         "mean": [
-          0.7265,
-          0.7047,
-          0.6756
+          0.372,
+          0.3189,
+          0.2729
         ],
         "tileMetres": 0.6
       },

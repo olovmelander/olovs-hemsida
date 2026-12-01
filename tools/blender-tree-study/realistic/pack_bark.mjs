@@ -16,7 +16,9 @@ fs.mkdirSync(out, { recursive: true });
 const sha = b => createHash('sha256').update(b).digest('hex');
 const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 const record = { tileMetres: 0.6, species: {} };
-for (const key of ['björk', 'ek', 'al', 'tall', 'gran']) {
+/* --keys björk: only those species' renders are packed */
+const keysAt = process.argv.indexOf('--keys');
+for (const key of keysAt > 0 ? process.argv[keysAt + 1].split(',') : ['björk', 'ek', 'al', 'tall', 'gran']) {
   const c = decodePNG(fs.readFileSync(path.join(renders, `bark-${key}-colour.png`)));
   const n = decodePNG(fs.readFileSync(path.join(renders, `bark-${key}-normal.png`)));
   const W = c.width, H = c.height, colour = new Uint8Array(W * H * 4), normal = new Uint8Array(W * H * 4);

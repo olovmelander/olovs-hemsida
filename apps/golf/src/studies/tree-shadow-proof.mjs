@@ -46,7 +46,8 @@ result.backend = renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
 result.reversedDepth = renderer.reversedDepthBuffer === true;
 
 /* the player's catalogue (ghibli-trees.mjs), ?treeset=v1 the painted one and ?course=visby its own, proved the same way */
-const variantIndex = Math.max(0, Math.min(2, Number(q.get('variant')) | 0));
+/* a species may have more forms than its catalogue's three (Visby's martall variations, ghibli-trees.mjs) */
+const variantIndex = Math.max(0, Math.min(11, Number(q.get('variant')) | 0));
 const GHIBLI = await loadGhibliTrees({ baseUrl: '/', variants: variantIndex + 1, tier, treeset: playerTreeSet(location.search),
   courseSlug: q.get('course'), playingHeight: q.has('playingHeight'), treeArt: q.has('treeArt'), relief: !q.has('low') });
 result.treeset = GHIBLI.summary.treeset;
@@ -73,7 +74,7 @@ const captureCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 2000);
 const rt = new THREE.RenderTarget(W, W, { type: THREE.UnsignedByteType, depthBuffer: true });
 
 const species = GHIBLI.species.map((speciesRecord, s) => {
-  const sp = speciesRecord.variants[variantIndex];
+  const sp = speciesRecord.variants[Math.min(variantIndex, speciesRecord.variants.length - 1)];
   const near = sp.mesh;
   const baked = bakeImpostorAtlas(renderer, { crown: near.crown, trunk: near.trunk, trunkColor: new THREE.Color(...sp.trunkMean), foliage: sp.foliage,
     framesPerSide: +q.get('views') || null, frameSize: +q.get('pixels') || null });

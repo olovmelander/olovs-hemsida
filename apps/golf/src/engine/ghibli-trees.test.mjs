@@ -46,7 +46,10 @@ describe('production foliage loader',()=>{
     const before = await loadGhibliTrees({ ...options, fetchImpl: assetFetch });
     const fetchImpl = vi.fn(assetFetch);
     const after = await loadGhibliTrees({ ...options, treeArt: true, fetchImpl });
-    expect(after.summary).toMatchObject({ woodland: true, pineSprigs: true, playingHeightMeshes: 30, playingHeightFallbacks: 0 });
+    expect(after.summary).toMatchObject({ woodland: true, pineSprigs: true, playingHeightFallbacks: 0 });
+    /* every form's hero and full: three a species, and Visby's martall grows each of its three habits as three trees */
+    expect(after.species.map(sp => sp.variants.length)).toEqual(courseSlug === 'visby' ? [3, 9, 3, 3, 3] : [3, 3, 3, 3, 3]);
+    expect(after.summary.playingHeightMeshes).toBe(2 * after.species.reduce((n, sp) => n + sp.variants.length, 0));
     expect(fetchImpl.mock.calls.filter(([url]) => url.endsWith('.png'))).toHaveLength(5);
     for (const [s, sp] of after.species.entries()) {
       const crown = before.species[s].mesh.crown;
@@ -56,8 +59,10 @@ describe('production foliage loader',()=>{
       expect(sp.foliage.normals).toBeNull();
       expect(sp.foliage.bark).toBeUndefined();
       for (const [v, form] of sp.variants.entries()) {
-        const previous = before.species[s].variants[v];
-        expect([form.seed, form.templateHeight, form.templateRadius]).toEqual([previous.seed, previous.templateHeight, previous.templateRadius]);
+        /* a further form shares its habit's box and placement, with a seed of its own */
+        const previous = before.species[s].variants[form.habit];
+        expect(form.habit === v || form.seed !== previous.seed).toBe(true);
+        expect([form.habit === v ? form.seed : previous.seed, form.templateHeight, form.templateRadius]).toEqual([previous.seed, previous.templateHeight, previous.templateRadius]);
         for (const mesh of [form.mesh, form.band]) {
           const box = new THREE.Box3();
           for (const part of [mesh.crown, mesh.trunk]) { part.computeBoundingBox(); box.union(part.boundingBox); }
