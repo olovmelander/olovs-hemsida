@@ -3,176 +3,176 @@ export default {
   "gran": [
     {
       "hero": {
-        "file": "realistic-v2/03e05121572b722d7afc23f6570b7cd08f4732c4d06adf15b3237a57e33ca03a.glb",
-        "bytes": 226908,
-        "sha256": "03e05121572b722d7afc23f6570b7cd08f4732c4d06adf15b3237a57e33ca03a",
-        "tris": 6356
+        "file": "realistic-v2/f0edb7bbb3bbe2120bf9595550f0c99f79c4fc0b161b2cdf20bd08eb38466bb0.glb",
+        "bytes": 359656,
+        "sha256": "f0edb7bbb3bbe2120bf9595550f0c99f79c4fc0b161b2cdf20bd08eb38466bb0",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/2b2fedcd8f866ab91dfffe7fa070e80469764aa5728354467fb4c29507f09880.glb",
-        "bytes": 93268,
-        "sha256": "2b2fedcd8f866ab91dfffe7fa070e80469764aa5728354467fb4c29507f09880",
-        "tris": 2516
+        "file": "realistic-v2/df15ac6426753b43f8f82944f898cc6ceacef547965830884075a820d4591e5e.glb",
+        "bytes": 108572,
+        "sha256": "df15ac6426753b43f8f82944f898cc6ceacef547965830884075a820d4591e5e",
+        "tris": 2940
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/8539e202423badc271e3012b3b59986c3e53ac803f27252e2c51981c2fa78136.glb",
-        "bytes": 233432,
-        "sha256": "8539e202423badc271e3012b3b59986c3e53ac803f27252e2c51981c2fa78136",
-        "tris": 6500
+        "file": "realistic-v2/c47fb62094c1144c96a637a2f2d64d5aef0bd6d28ab1f296a6139ade1dab5964.glb",
+        "bytes": 361656,
+        "sha256": "c47fb62094c1144c96a637a2f2d64d5aef0bd6d28ab1f296a6139ade1dab5964",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/d45e09eb842253b602c07c6fd0678f8be56dd79e95c54bf51a000f4ce127b6e0.glb",
-        "bytes": 94980,
-        "sha256": "d45e09eb842253b602c07c6fd0678f8be56dd79e95c54bf51a000f4ce127b6e0",
-        "tris": 2552
+        "file": "realistic-v2/493647ddc37b82aa2dfcd6035d28bfd7ad88991502b2b81bb0eef652c90d67fd.glb",
+        "bytes": 109216,
+        "sha256": "493647ddc37b82aa2dfcd6035d28bfd7ad88991502b2b81bb0eef652c90d67fd",
+        "tris": 2940
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/bd91db2770ea6e5d86f9c8969689be2d8755fa1a98e0b6bb5954d6d8bdae1203.glb",
-        "bytes": 231504,
-        "sha256": "bd91db2770ea6e5d86f9c8969689be2d8755fa1a98e0b6bb5954d6d8bdae1203",
-        "tris": 6500
+        "file": "realistic-v2/c17a360acdc2a6302e08436513d61b92a703f701b10cb04ea30000f122250a76.glb",
+        "bytes": 358468,
+        "sha256": "c17a360acdc2a6302e08436513d61b92a703f701b10cb04ea30000f122250a76",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/63c452c92d239bdb41884928551101762eadaafb8c0d1fabe4fe8374ddabc057.glb",
-        "bytes": 93072,
-        "sha256": "63c452c92d239bdb41884928551101762eadaafb8c0d1fabe4fe8374ddabc057",
-        "tris": 2516
+        "file": "realistic-v2/3646433d3d4e0639e4cdec5c257ab0bd498af2c87d290327f8e4d08b25829771.glb",
+        "bytes": 108300,
+        "sha256": "3646433d3d4e0639e4cdec5c257ab0bd498af2c87d290327f8e4d08b25829771",
+        "tris": 2940
       }
     }
   ],
   "björk": [
     {
       "hero": {
-        "file": "realistic-v2/6579e4ebfc8ca436f6264d6b980946033a56b1f34cf6d8ca4ccb7cdcb5e0d27f.glb",
-        "bytes": 221668,
-        "sha256": "6579e4ebfc8ca436f6264d6b980946033a56b1f34cf6d8ca4ccb7cdcb5e0d27f",
-        "tris": 6500
+        "file": "realistic-v2/e3e1d2152cf713aea3330d7480c8dd8db3583feb0e459b234cc7215be75d2451.glb",
+        "bytes": 348148,
+        "sha256": "e3e1d2152cf713aea3330d7480c8dd8db3583feb0e459b234cc7215be75d2451",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/c0bf9492d64f79cc6b238c361937afd2ac365c6772d8e5bf5118d9eb47a806d3.glb",
-        "bytes": 93016,
-        "sha256": "c0bf9492d64f79cc6b238c361937afd2ac365c6772d8e5bf5118d9eb47a806d3",
-        "tris": 2552
+        "file": "realistic-v2/2fadbe261f75ff6708859b0b95d40fc5348bd0ebec20c47e139cef7f9cebcde9.glb",
+        "bytes": 103028,
+        "sha256": "2fadbe261f75ff6708859b0b95d40fc5348bd0ebec20c47e139cef7f9cebcde9",
+        "tris": 2940
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/c382eefe6dcad52ba8a08bea7d50e3b8198a1e4301eced5f4534e23e1aa6e0e6.glb",
-        "bytes": 217976,
-        "sha256": "c382eefe6dcad52ba8a08bea7d50e3b8198a1e4301eced5f4534e23e1aa6e0e6",
-        "tris": 6500
+        "file": "realistic-v2/e954c63de339e58182c88536849773d316fb0f6ad16c396ef216126dfbd3430a.glb",
+        "bytes": 347556,
+        "sha256": "e954c63de339e58182c88536849773d316fb0f6ad16c396ef216126dfbd3430a",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/9125d4cfce08e64522a14dda6a3a22dfe2f22f314ca1ce61f79e0dc94085c42d.glb",
-        "bytes": 91440,
-        "sha256": "9125d4cfce08e64522a14dda6a3a22dfe2f22f314ca1ce61f79e0dc94085c42d",
-        "tris": 2552
+        "file": "realistic-v2/7ad828e0d12408ab70ec275265162526a85b97b45100b4426ec42d31c3a3fabc.glb",
+        "bytes": 102520,
+        "sha256": "7ad828e0d12408ab70ec275265162526a85b97b45100b4426ec42d31c3a3fabc",
+        "tris": 2940
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/61dbd898c68cc53cf06a5f2021194df6f47b3c45650731c836d49b685c5e218d.glb",
-        "bytes": 222928,
-        "sha256": "61dbd898c68cc53cf06a5f2021194df6f47b3c45650731c836d49b685c5e218d",
-        "tris": 6500
+        "file": "realistic-v2/bd4b098dd54b238ac2575ea249b705c012441ff5bd5fba2f9eacd1f5c9c2e533.glb",
+        "bytes": 350796,
+        "sha256": "bd4b098dd54b238ac2575ea249b705c012441ff5bd5fba2f9eacd1f5c9c2e533",
+        "tris": 11960
       },
       "full": {
-        "file": "realistic-v2/9bfc62e0ec18f6619c57efe0c24b51d4b260ad7c409a78c3a9266dbd529aa13b.glb",
-        "bytes": 93324,
-        "sha256": "9bfc62e0ec18f6619c57efe0c24b51d4b260ad7c409a78c3a9266dbd529aa13b",
-        "tris": 2552
+        "file": "realistic-v2/544b37249b41c36af836b794d1bafe07b70d17325a6f8b4bb20fdc2aab13c00a.glb",
+        "bytes": 103956,
+        "sha256": "544b37249b41c36af836b794d1bafe07b70d17325a6f8b4bb20fdc2aab13c00a",
+        "tris": 2940
       }
     }
   ],
   "al": [
     {
       "hero": {
-        "file": "realistic-v2/5ad82a7607541433c0babd1b2ce403ae616edd7a2c6d288d552d6880d8c54199.glb",
-        "bytes": 169168,
-        "sha256": "5ad82a7607541433c0babd1b2ce403ae616edd7a2c6d288d552d6880d8c54199",
-        "tris": 4578
+        "file": "realistic-v2/9dd65c006c9a693a6c1efb27439e2eaf03f0bc77e599fe4416e593aadd7b28ac.glb",
+        "bytes": 352864,
+        "sha256": "9dd65c006c9a693a6c1efb27439e2eaf03f0bc77e599fe4416e593aadd7b28ac",
+        "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/d7df87f8909228769de8a41287aa83a536faaf61469c8207330a0e4f01727096.glb",
-        "bytes": 78276,
-        "sha256": "d7df87f8909228769de8a41287aa83a536faaf61469c8207330a0e4f01727096",
-        "tris": 2040
+        "file": "realistic-v2/fd80c12a305ff9605f26d2da5d87d434bf92fa91b2d31542d31f9ab5aa16b9ac.glb",
+        "bytes": 104408,
+        "sha256": "fd80c12a305ff9605f26d2da5d87d434bf92fa91b2d31542d31f9ab5aa16b9ac",
+        "tris": 2840
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/8a0ade2831dc6b6427740b58e65adcc95b7fbc96b34c08df6a5996546b84cfd3.glb",
-        "bytes": 162028,
-        "sha256": "8a0ade2831dc6b6427740b58e65adcc95b7fbc96b34c08df6a5996546b84cfd3",
-        "tris": 4482
+        "file": "realistic-v2/120b5ca1ac62388890d7345e7c66c00932e761d73910044bf2d1a066ff43b2f3.glb",
+        "bytes": 341388,
+        "sha256": "120b5ca1ac62388890d7345e7c66c00932e761d73910044bf2d1a066ff43b2f3",
+        "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/00787fb2ca8daf6a3c8e301e530fe35b7039de61a6075a74e5bc3fe691f4c5d0.glb",
-        "bytes": 76016,
-        "sha256": "00787fb2ca8daf6a3c8e301e530fe35b7039de61a6075a74e5bc3fe691f4c5d0",
-        "tris": 2004
+        "file": "realistic-v2/5b8d2c51e702d707ad8dee0475b8b9bf09bd69c21fed8eaaa401e9dc0074e317.glb",
+        "bytes": 101848,
+        "sha256": "5b8d2c51e702d707ad8dee0475b8b9bf09bd69c21fed8eaaa401e9dc0074e317",
+        "tris": 2840
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/314c4a5f7816d1dcda4703d596728a3f3f9fa996e54ce41a4fffbd9560e357ab.glb",
-        "bytes": 160816,
-        "sha256": "314c4a5f7816d1dcda4703d596728a3f3f9fa996e54ce41a4fffbd9560e357ab",
-        "tris": 4480
+        "file": "realistic-v2/66254580b62d2862641f4bbfb10e4f19f014a017c2966c5b9c6767b868966f4b.glb",
+        "bytes": 339704,
+        "sha256": "66254580b62d2862641f4bbfb10e4f19f014a017c2966c5b9c6767b868966f4b",
+        "tris": 11200
       },
       "full": {
-        "file": "realistic-v2/444ee5740ff2bcd3d5c9c8bd9ad303c7487983fc2dc3147e97d7522e2fdac9a4.glb",
-        "bytes": 76428,
-        "sha256": "444ee5740ff2bcd3d5c9c8bd9ad303c7487983fc2dc3147e97d7522e2fdac9a4",
-        "tris": 2022
+        "file": "realistic-v2/ef7e9c3eea9cd044d1d817fdb68bf8c4c1a00ff90f095c6e53b220eea87f5128.glb",
+        "bytes": 100996,
+        "sha256": "ef7e9c3eea9cd044d1d817fdb68bf8c4c1a00ff90f095c6e53b220eea87f5128",
+        "tris": 2840
       }
     }
   ],
   "ek": [
     {
       "hero": {
-        "file": "realistic-v2/a191fb1e731dbf0827f3a7600fade1aa05203c37bc4f41e0c8c4e364a1075c4d.glb",
-        "bytes": 181016,
-        "sha256": "a191fb1e731dbf0827f3a7600fade1aa05203c37bc4f41e0c8c4e364a1075c4d",
-        "tris": 5072
+        "file": "realistic-v2/1dd1df37ea4b4427778b28e0f4cdb1a4a3e496b9a010b3b491a7502993828326.glb",
+        "bytes": 341836,
+        "sha256": "1dd1df37ea4b4427778b28e0f4cdb1a4a3e496b9a010b3b491a7502993828326",
+        "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/f52dab358b962c7b008a1f14937a75ddbf631219f0dea2135b8afda77ce923b9.glb",
-        "bytes": 72456,
-        "sha256": "f52dab358b962c7b008a1f14937a75ddbf631219f0dea2135b8afda77ce923b9",
-        "tris": 1928
+        "file": "realistic-v2/4018aab50d71750d7879d9d8d5d75e3e1c325987880c9b0aec599a78c382c512.glb",
+        "bytes": 101944,
+        "sha256": "4018aab50d71750d7879d9d8d5d75e3e1c325987880c9b0aec599a78c382c512",
+        "tris": 2920
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/3f33e8395dc7118aad180263f508249a23a5c48c5702276b1e62ee3468679a52.glb",
-        "bytes": 183188,
-        "sha256": "3f33e8395dc7118aad180263f508249a23a5c48c5702276b1e62ee3468679a52",
-        "tris": 5124
+        "file": "realistic-v2/2219c1adb89090315c9b48a5855695441b88a4de68741b2644e2d4e651a96e62.glb",
+        "bytes": 342296,
+        "sha256": "2219c1adb89090315c9b48a5855695441b88a4de68741b2644e2d4e651a96e62",
+        "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/6f07402d55346303eda11cae7190f9cc582fe77d0e2d3715069bca91a0a6dd2b.glb",
-        "bytes": 72480,
-        "sha256": "6f07402d55346303eda11cae7190f9cc582fe77d0e2d3715069bca91a0a6dd2b",
-        "tris": 1928
+        "file": "realistic-v2/45106a47bbe127fb9ec6d89cc3748dcef8c5b0c964173016b9ae2e8c5fcec2e6.glb",
+        "bytes": 102224,
+        "sha256": "45106a47bbe127fb9ec6d89cc3748dcef8c5b0c964173016b9ae2e8c5fcec2e6",
+        "tris": 2920
       }
     },
     {
       "hero": {
-        "file": "realistic-v2/1c27ab6cea575a5eb35ce1b95322a9dc58d546524a0c993456f280033e77d3f8.glb",
-        "bytes": 177456,
-        "sha256": "1c27ab6cea575a5eb35ce1b95322a9dc58d546524a0c993456f280033e77d3f8",
-        "tris": 5024
+        "file": "realistic-v2/c7609540ab61147ecda10975e236929dcfce1c1263ea4fde92a633e2a7ed5c29.glb",
+        "bytes": 337216,
+        "sha256": "c7609540ab61147ecda10975e236929dcfce1c1263ea4fde92a633e2a7ed5c29",
+        "tris": 11800
       },
       "full": {
-        "file": "realistic-v2/32d5c5587109ddd42c98a23619b57df6641621314af5f0bb2b7ff1006100e640.glb",
-        "bytes": 70056,
-        "sha256": "32d5c5587109ddd42c98a23619b57df6641621314af5f0bb2b7ff1006100e640",
-        "tris": 1874
+        "file": "realistic-v2/0462a2f6a3457728ec65a2036e9098ee349e90b74006d05bd62fa9c85b83c68b.glb",
+        "bytes": 100976,
+        "sha256": "0462a2f6a3457728ec65a2036e9098ee349e90b74006d05bd62fa9c85b83c68b",
+        "tris": 2920
       }
     }
   ]

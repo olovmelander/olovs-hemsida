@@ -34,7 +34,9 @@ function outwardFraction(wood) {
    box it fills -- its reach and top as built, so the loader's fit leaves it as it is, and its crown no lower than
    that variant's, which the placement record's facility test reads -- with that variant's triangles and its own seed. */
 it('keeps the martall variations in their habits\' boxes and budgets', async () => {
-  const original = JSON.parse(read('realistic-visby.json')).species.find(s => s.key === 'tall');
+  const manifest = JSON.parse(read('realistic-visby.json'));
+  const original = manifest.species.find(s => s.key === 'tall');
+  const budgets = manifest.budgets ?? { hero: 12000, full: 3000 };
   const forms = pine.coastal.variants.slice(original.variants.length);
   expect(forms.length).toBeGreaterThan(0);
   expect(new Set(pine.coastal.variants.map((f, i) => f.seed ?? original.variants[i].seed)).size).toBe(pine.coastal.variants.length);
@@ -49,15 +51,20 @@ it('keeps the martall variations in their habits\' boxes and budgets', async () 
       expect(Math.abs(Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z) - variant.templateRadius)).toBeLessThan(0.01);
       expect(Math.abs(box.max.y - variant.templateHeight)).toBeLessThan(0.01);
       expect(mesh.crown.boundingBox.min.y).toBeGreaterThan(reference.crown.boundingBox.min.y - 0.001);
-      expect((mesh.crown.index.count + mesh.trunk.index.count) / 3).toBe(variant.tiers[tier].tris);
+      const tris = (mesh.crown.index.count + mesh.trunk.index.count) / 3;
+      expect(tris).toBe(form[tier].tris);
+      expect(tris).toBeLessThanOrEqual(budgets[tier]);
       expect(outwardFraction(mesh.trunk)).toBeGreaterThan(.997);
     }
+    expect(form.full.tris).toBeLessThan(form.hero.tris / 2);
   }
 });
 
 it.each([['inland', 'realistic-v2.json'], ['coastal', 'realistic-visby.json']])(
   'keeps the %s pine crown envelopes, triangle budgets and outward-facing bark', async (family, catalogue) => {
-    const original = JSON.parse(read(catalogue)).species.find(s => s.key === 'tall');
+    const manifest = JSON.parse(read(catalogue));
+    const original = manifest.species.find(s => s.key === 'tall');
+    const budgets = manifest.budgets ?? { hero: 12000, full: 3000 };
     const { foliage } = pine[family], variants = pine[family].variants.slice(0, original.variants.length);
     expect(pine[family].variants.length).toBeGreaterThanOrEqual(original.variants.length);
     if (family === 'inland') expect(pine[family].variants).toHaveLength(original.variants.length);
@@ -75,8 +82,11 @@ it.each([['inland', 'realistic-v2.json'], ['coastal', 'realistic-visby.json']])(
           const delta = mesh.crown.boundingBox[face][axis] - reference.crown.boundingBox[face][axis];
           expect(Math.abs(delta)).toBeLessThan(.0003);
         }
-        expect((mesh.crown.index.count + mesh.trunk.index.count) / 3).toBe(variant.tiers[tier].tris);
+        const tris = (mesh.crown.index.count + mesh.trunk.index.count) / 3;
+        expect(tris).toBe(variants[i][tier].tris);
+        expect(tris).toBeLessThanOrEqual(budgets[tier]);
         expect(outwardFraction(mesh.trunk)).toBeGreaterThan(.997);
       }
+      expect(variants[i].full.tris).toBeLessThan(variants[i].hero.tris / 2);
     }
   });

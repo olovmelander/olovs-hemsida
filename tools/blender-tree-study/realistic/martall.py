@@ -180,57 +180,94 @@ HABITS = [
 
 GREY, PLATE, FLAME, TWIG, DEAD = (0.082, 0.07, 0.06), (0.125, 0.104, 0.086), (0.40, 0.165, 0.07), (0.2, 0.125, 0.08), (0.19, 0.182, 0.17)
 
-def bark(kind, p, H, theta, rng, share):
-    """Linear bark colour: fissured grey plates low on the trunk, the flame-orange upper bark above, grey-brown
-    small branches, silver dead wood."""
-    n = 0.86 + 0.24 * rng.random()
+def bark(kind, p, H, theta, seed, share):
+    """Smooth continuous spatial bark colour (zero per-vertex Gouraud triangle noise!): fissured grey plates low on
+    the trunk, flame-orange upper bark above, warm grey-brown small branches, silver dead wood."""
+    n = (0.96 + 0.045 * math.sin(p.y * 1.8 + theta * 2.0 + seed * 0.11)
+         + 0.032 * math.cos(p.y * 3.7 - theta * 3.0 + seed * 0.07))
     if kind == 'dead':
         return tuple(c * n for c in DEAD)
     up = p.y / H
     if kind in ('trunk', 'leader'):
-        t = smoothstep(0.26, 0.58, up)
-        plate = PLATE if math.sin(theta * 3 + p.y * 5.3) * math.sin(p.y * 2.1 + theta) > 0.25 else GREY
+        t = smoothstep(0.24, 0.56, up)
+        mottle = 0.5 + 0.5 * math.sin(theta * 3 + p.y * 4.8) * math.sin(p.y * 2.0 + theta)
+        plate = tuple(GREY[i] + (PLATE[i] - GREY[i]) * mottle for i in range(3))
         base = tuple(plate[i] + (FLAME[i] - plate[i]) * t for i in range(3))
     elif kind == 'limb':
         t = 0.45 + 0.55 * smoothstep(0.22, 0.5, up)
         base = tuple(GREY[i] + (FLAME[i] - GREY[i]) * t for i in range(3))
     else:   # branch
-        base = tuple(FLAME[i] * 0.45 + TWIG[i] * 0.55 for i in range(3))
+        base = tuple(FLAME[i] * 0.48 + TWIG[i] * 0.52 for i in range(3))
     return tuple(c * n for c in base)
+
+def smooth_wood_normals(P, I, N_hint):
+    """Welded, area-weighted smooth surface normals across gnarled stems, root flares, collars, and seams."""
+    groups = {}
+    for idx, p in enumerate(P):
+        key = (round(p.x * 10000), round(p.y * 10000), round(p.z * 10000))
+        groups.setdefault(key, []).append(idx)
+    accum = [Vector((0.0, 0.0, 0.0)) for _ in P]
+    for t in range(0, len(I), 3):
+        a, b, c = I[t], I[t + 1], I[t + 2]
+        fn = (P[b] - P[a]).cross(P[c] - P[a])
+        hint = N_hint[a] + N_hint[b] + N_hint[c]
+        if fn.dot(hint) < 0:
+            fn = -fn
+            I[t + 1], I[t + 2] = c, b
+        accum[a] += fn; accum[b] += fn; accum[c] += fn
+    out_N = list(N_hint)
+    for indices in groups.values():
+        summed = Vector((0.0, 0.0, 0.0))
+        hint_sum = Vector((0.0, 0.0, 0.0))
+        for idx in indices:
+            summed += accum[idx]; hint_sum += N_hint[idx]
+        h_n = hint_sum.normalized() if hint_sum.length > 1e-6 else UP
+        s_n = summed.normalized() if summed.length > 1e-6 else h_n
+        if s_n.dot(h_n) < 0:
+            s_n = -s_n
+        blended = (s_n * 0.76 + h_n * 0.24).normalized()
+        for idx in indices:
+            out_N[idx] = blended
+    for t in range(0, len(I), 3):
+        a, b, c = I[t], I[t + 1], I[t + 2]
+        if (P[b] - P[a]).cross(P[c] - P[a]).dot(out_N[a] + out_N[b] + out_N[c]) < 0:
+            I[t + 1], I[t + 2] = c, b
+    return out_N
 
 class Wood:
     def __init__(self): self.P, self.N, self.C, self.U, self.I = [], [], [], [], []
 
-    def tube(self, pts, radii, sides, kind, H, rng, gnarl=0.0, flare=False):
-        """A tapered tube, its triangles facing out; uv round it in whole repeats of the bark's tile and up it by
-        its length (v falling upward, as the sprigs' images run). `gnarl` swells and hollows the rings in slow
-        lobes that wander along it; `flare` spreads the foot into roots."""
+    def tube(self, pts, radii, sides, kind, H, rng, seed=0, gnarl=0.0, flare=False, collar=0.0):
+        """A smooth tapered tube with UV aspect matched to mid-stem radius, optional root flare & branch collar."""
         if len(pts) < 2 or sides < 3: return
         t0 = (pts[1] - pts[0]).normalized()
         a = UP if abs(t0.dot(UP)) < 0.9 else Vector((1.0, 0.0, 0.0))
         nrm = t0.cross(a).normalized()
         base = len(self.P)
-        rounds = max(1, round(2 * math.pi * radii[0] / BARK_TILE))
+        r_mid = radii[min(len(radii) - 1, max(1, len(radii) // 4))]
+        rounds = max(1, round(2 * math.pi * r_mid / BARK_TILE))
         ph = [rng.uniform(0, 6.283) for _ in range(3)]
-        along = 0.0
+        along_len = 0.0
         for i, p in enumerate(pts):
-            if i: along += (p - pts[i - 1]).length
+            if i: along_len += (p - pts[i - 1]).length
             tan = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
             nrm = (nrm - tan * nrm.dot(tan)).normalized()
             bin_ = tan.cross(nrm)
             first = None
             foot = max(0.0, 1 - (p.y + 0.2) / 1.1) if flare else 0.0
+            u_frac = i / max(1, len(pts) - 1)
+            c_flare = 1.0 + collar * (max(0.0, 1.0 - u_frac / 0.18) ** 2.2)
             for s in range(sides + 1):
                 th = 2 * math.pi * s / sides
                 d = nrm * math.cos(th) + bin_ * math.sin(th)
-                lobe = gnarl * (0.6 * math.sin(3 * th + ph[0] + along * 0.9) + 0.4 * math.sin(5 * th + ph[1] - along * 1.7))
+                lobe = gnarl * (0.6 * math.sin(3 * th + ph[0] + along_len * 0.9) + 0.4 * math.sin(5 * th + ph[1] - along_len * 1.7))
                 root = foot * foot * (0.9 + 0.45 * math.sin(4 * th + ph[2]))
-                r = radii[i] * (1 + lobe + root)
+                r = radii[i] * c_flare * (1 + lobe + root)
                 q = p + d * r
-                c = first if s == sides else bark(kind, q, H, th, rng, i / (len(pts) - 1))
+                c = first if s == sides else bark(kind, q, H, th, seed, u_frac)
                 if s == 0: first = c
                 self.P.append(q); self.N.append(d); self.C.append(c)
-                self.U.append((rounds * s / sides, -along / BARK_TILE))
+                self.U.append((rounds * s / sides, -along_len / BARK_TILE))
         ring = sides + 1
         for i in range(len(pts) - 1):
             for s in range(sides):
@@ -265,7 +302,7 @@ def skeleton(habit):
     stems, pads = [], []
     scaffold = []
     for ctrl, r0, kind in habit['scaffold']:
-        path = catmull(ctrl, 6)
+        path = catmull(ctrl, 14)
         top = kind == 'leader'
         forks = kind == 'trunk' and any((ctrl[-1] - c[0][0]).length < 0.05 for c in habit['scaffold'])
         r1 = r0 * (0.32 if top else 0.72 if forks else 0.4 if len(habit['scaffold']) > 1 else 0.22)
@@ -286,7 +323,7 @@ def skeleton(habit):
         # hook round on itself; it reaches out short and level over the trunk, as photograph 465's crown does
         ctrl = elbowed(start, heading, length, rng, run=(0.5, 0.9), turn=0.55, pitch=(-0.04, 0.16), lee=0.16 if heading.x > -0.3 else 0.05,
                        droop=0.1 if depth == 0 else 0.05, ceiling=ceiling)
-        limb = Stem(catmull(ctrl, 3), r0, max(0.025, r0 * 0.3), 'limb' if depth == 0 else 'branch', gnarl=0.05 if r0 > 0.07 else 0.0)
+        limb = Stem(catmull(ctrl, 8), r0, max(0.025, r0 * 0.3), 'limb' if depth == 0 else 'branch', gnarl=0.05 if r0 > 0.07 else 0.0)
         stems.append(limb)
         tip, tip_dir = at_length(limb.path, limb.length)
         pads.append(pad(tip + UP * rng.uniform(-0.1, 0.35), tip_dir, 0.9 + 0.38 * min(length, 2.6), rng, thick=habit.get('pad_thick', 1.0)))
@@ -310,16 +347,16 @@ def skeleton(habit):
 
     def dead_twig(at, along, length, r0):
         az = rng.uniform(0, 6.283)
-        out = Vector((math.cos(az), rng.uniform(-0.55, 0.65), math.sin(az)))
-        out = (out - along * out.dot(along) * 0.7).normalized()
-        mid = at + out * length * 0.55 + Vector((rng.uniform(-0.1, 0.1), rng.uniform(-0.12, 0.05), rng.uniform(-0.1, 0.1)))
-        end = mid + (out + Vector((rng.uniform(-0.4, 0.4), rng.uniform(-0.3, 0.3), rng.uniform(-0.4, 0.4)))).normalized() * length * 0.45
-        stems.append(Stem([at, mid, end], r0, r0 * 0.3, 'dead'))
+        out = Vector((math.cos(az), rng.uniform(-0.50, 0.55), math.sin(az)))
+        out = (out - along * out.dot(along) * 0.65).normalized()
+        mid = at + out * length * 0.52 + Vector((rng.uniform(-0.12, 0.12), rng.uniform(-0.14, 0.06), rng.uniform(-0.12, 0.12)))
+        end = mid + (out + Vector((rng.uniform(-0.42, 0.42), rng.uniform(-0.34, 0.26), rng.uniform(-0.42, 0.42)))).normalized() * length * 0.48
+        stems.append(Stem(catmull([at, mid, end], 3), r0, r0 * 0.32, 'dead'))
 
     def dead_limb(start, heading, length, r0):
         length, r0 = length * 0.6, r0 * 0.6
         ctrl = elbowed(start, heading, length, rng, run=(0.45, 0.8), turn=0.6, pitch=(-0.1, 0.12), lee=0.1, droop=0.15)
-        limb = Stem(catmull(ctrl, 3), r0, max(0.02, r0 * 0.25), 'dead', gnarl=0.04)
+        limb = Stem(catmull(ctrl, 7), r0, max(0.02, r0 * 0.25), 'dead', gnarl=0.04)
         stems.append(limb)
         for k in range(rng.randint(4, 6)):
             u = rng.uniform(0.25, 0.95)
@@ -364,29 +401,30 @@ def pad(centre, direction, size, rng, top=False, thick=1.0):
 # ---------------------------------------------------------------------------------------------- meshes
 
 def wood_mesh(stems, H, seed, hero):
-    """The tier's wood. The full tier keeps every limb with fewer sides and rings, and half the dead twigs."""
+    """High-resolution smooth serpentine martall wood on Hero (15-sided trunks, 0.15 m ring spacing, flared collars)
+    and smooth decimated curves on Full."""
     wood, rng = Wood(), random.Random(seed + 102)
     skip = random.Random(seed + 7)
     for st in stems:
         k = st.kind
-        if k == 'trunk':   sides, step = ((11 if st.radii[0] > 0.28 else 8), 0.34) if hero else ((7 if st.radii[0] > 0.28 else 6), 0.66)
-        elif k == 'leader': sides, step = (8, 0.42) if hero else (5, 0.8)
-        elif k == 'limb':  sides, step = (6 if st.radii[0] > 0.07 else 5, 0.5) if hero else (4, 1.0)
-        elif k == 'branch': sides, step = (4 if st.radii[0] > 0.035 else 3, 0.55) if hero else (3, 1.6)
-        else:              sides, step = (3, 0.6) if hero else (3, 2.0)
+        if k == 'trunk':    sides, step, col = ((14 if st.radii[0] > 0.26 else 11), 0.22, 0.0) if hero else ((8 if st.radii[0] > 0.26 else 6), 0.56, 0.0)
+        elif k == 'leader': sides, step, col = (9, 0.28, 0.22) if hero else (5, 0.72, 0.18)
+        elif k == 'limb':   sides, step, col = (6 if st.radii[0] > 0.07 else 5, 0.34, 0.36) if hero else (4, 0.95, 0.25)
+        elif k == 'branch': sides, step, col = (4 if st.radii[0] > 0.035 else 3, 0.48, 0.30) if hero else (3, 1.5, 0.20)
+        else:               sides, step, col = (3, 0.44, 0.24) if hero else (3, 1.8, 0.15)
         if k == 'dead' and not hero and (st.radii[0] < 0.022 or skip.random() < 0.5): continue
         if k == 'dead' and hero and st.radii[0] < 0.016 and skip.random() < 0.35: continue
-        path = resample(st.path, step, 1 if k in ('dead', 'branch') else 2)
+        path = resample(st.path, step, 2 if k in ('dead', 'branch') else 3)
         radii = [st.radius_at(i / (len(path) - 1)) for i in range(len(path))]
-        wood.tube(path, radii, sides, k, H, rng, gnarl=st.gnarl, flare=st.flare)
+        wood.tube(path, radii, sides, k, H, rng, seed=seed, gnarl=st.gnarl, flare=st.flare, collar=col)
     return wood
 
 def card_candidates(pads, rng, crown_centre, crown_half):
-    """Card places in each pad, by area: shoots standing up out of its top, laid flat under it, thrust out at its
-    rim. Each candidate: (role, position, up direction, face, pad)."""
+    """Card places in each pad, by area: wind-sheared reclined dome tufts on top (no vertical combed-hair paper fins!),
+    laid flat under it, thrust out at its rim."""
     out = []
     for P in pads:
-        n = max(8, int(P['a'] * P['b'] * DENSITY))
+        n = max(12, int(P['a'] * P['b'] * DENSITY))
         for _ in range(n):
             r = math.sqrt(rng.random()); th = rng.uniform(0, 6.283)
             u, v = r * math.cos(th), r * math.sin(th)
@@ -397,65 +435,95 @@ def card_candidates(pads, rng, crown_centre, crown_half):
             pos = P['c'] + horiz + UP * (h * P['t'])
             radial = (P['d'] * u + side * v)
             radial = radial.normalized() if radial.length > 1e-4 else P['d']
-            if r > 0.78:
+            if r > 0.76:
                 role = 'rim'
-                up_dir = (radial * 0.85 + UP * rng.uniform(0.25, 0.6)).normalized()
+                up_dir = (radial * 0.86 + P['d'] * 0.22 + UP * rng.uniform(0.20, 0.52)).normalized()
             elif h < 0.05:
                 role = 'under'
-                up_dir = (radial * 0.9 + P['d'] * 0.3 + UP * rng.uniform(-0.05, 0.15)).normalized()
+                up_dir = (radial * 0.90 + P['d'] * 0.30 + UP * rng.uniform(-0.05, 0.15)).normalized()
             else:
                 role = 'top'
-                up_dir = (UP * 0.85 + radial * rng.uniform(0.15, 0.5) + P['d'] * 0.2).normalized()
+                # Wind-sheared reclined dome angle (eliminates vertical paper fins sticking straight up!)
+                up_dir = (UP * rng.uniform(0.46, 0.68) + radial * rng.uniform(0.38, 0.68) + P['d'] * 0.32).normalized()
             out.append((role, pos, up_dir, P, horiz))
     rng.shuffle(out)
     return out
 
-def crown_mesh(cands, count, size, rng, crown_centre, crown_half):
+def crown_mesh(cands, rem_tris, size, rng, crown_centre, crown_half, hero=True):
     crown = dict(P=[], N=[], U=[], I=[])
-    for (role, pos, up_dir, P, horiz) in cands[:count]:
-        s = size * rng.uniform(0.8, 1.2)
+    tris_used = 0
+    idx = 0
+    while tris_used + 2 <= rem_tris:
+        role, pos, up_dir, P, horiz = cands[idx % len(cands)]
+        idx += 1
+        use_curved = hero and (rem_tris - tris_used >= 4) and ((idx % 20) < 13)
+        card_tris = 4 if use_curved else 2
+        if tris_used + card_tris > rem_tris:
+            use_curved = False
+            card_tris = 2
+
+        s = size * rng.uniform(0.82, 1.18)
         jitter = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
         if role == 'under':
-            # laid nearly flat under the pad, its face down and a little out: the pads' dark flat undersides
             face = (-UP * 0.85 + (P['d'] + jitter * 0.4) * 0.35).normalized()
         else:
             az = rng.uniform(0, 6.283)
-            face = Vector((math.cos(az), rng.uniform(-0.25, 0.25), math.sin(az)))
+            face = Vector((math.cos(az) * 0.72, rng.uniform(0.28, 0.68), math.sin(az) * 0.72)).normalized()
         up = (up_dir - face * up_dir.dot(face))
         if up.length < 1e-3: up = face.cross(Vector((1.0, 0.0, 0.0)))
         up.normalize()
         right = up.cross(face).normalized()
+        pad_out = pos - (P['c'] - UP * 0.22)
+        if role != 'under' and face.dot(pad_out) < 0:
+            face = -face
+            right = -right
+
         cell = (rng.randrange(2) + 2) if role == 'under' else rng.randrange(2) if role == 'top' else rng.randrange(4)
         mirror = rng.random() < 0.5
-        o = pos - up * s * (0.3 if role == 'top' else 0.15)
+        o = pos - up * s * (0.28 if role == 'top' else 0.15)
+        camber = s * (0.08 if role == 'under' else rng.uniform(0.11, 0.18))
+        twist = rng.uniform(-0.10, 0.10)
         base = len(crown['P'])
-        for (a, b) in ((-0.5, 0.0), (0.5, 0.0), (0.5, 1.0), (-0.5, 1.0)):
-            q = o + right * (a * s) + up * (b * s)
-            rq = Vector(((q.x - crown_centre.x) / crown_half.x, (q.y - crown_centre.y) / crown_half.y, (q.z - crown_centre.z) / crown_half.z))
-            rq = rq.normalized() if rq.length > 1e-4 else UP
-            pl = Vector(((q - P['c']).x / P['a'], (q - P['c']).y / (P['t'] * 1.6), (q - P['c']).z / P['b']))
-            pl = (pl + UP * 0.35).normalized() if pl.length > 1e-4 else UP
-            crown['P'].append(q)
-            crown['N'].append((rq * 0.38 + pl * 0.47 + face * 0.15).normalized())
-            uu = (0.5 - a) if mirror else (a + 0.5)
-            crown['U'].append(((cell % 2 + 0.02 + 0.96 * uu) / 2, (cell // 2 + 0.98 - 0.96 * b) / 2))
-        crown['I'] += [base, base + 1, base + 2, base, base + 2, base + 3]
+
+        b_rows = (0.0, 0.5, 1.0) if use_curved else (0.0, 1.0)
+        for b in b_rows:
+            arch_lift = camber * (4.0 * b * (1.0 - b))
+            for a in (-0.5, 0.5):
+                q = o + right * (a * s) + up * (b * s) + face * (arch_lift + twist * (2 * a) * b * s)
+                rq = Vector(((q.x - crown_centre.x) / crown_half.x, (q.y - crown_centre.y) / crown_half.y, (q.z - crown_centre.z) / crown_half.z))
+                rq = rq.normalized() if rq.length > 1e-4 else UP
+                pl = Vector(((q - P['c']).x / P['a'], (q - P['c']).y / (P['t'] * 1.6), (q - P['c']).z / P['b']))
+                pl = (pl + UP * 0.35).normalized() if pl.length > 1e-4 else UP
+                crown['P'].append(q)
+                crown['N'].append((rq * 0.40 + pl * 0.52 + face * 0.08).normalized())
+                uu = (0.5 - a) if mirror else (a + 0.5)
+                crown['U'].append(((cell % 2 + 0.02 + 0.96 * uu) / 2, (cell // 2 + 0.98 - 0.96 * b) / 2))
+
+        if use_curved:
+            crown['I'] += [base, base + 1, base + 3, base, base + 3, base + 2, base + 2, base + 3, base + 5, base + 2, base + 5, base + 4]
+        else:
+            crown['I'] += [base, base + 1, base + 3, base, base + 3, base + 2]
+        tris_used += card_tris
     return crown
 
 def ambient_normals(crown):
-    """Each card's normals lean toward the open sky round it (scots_pine.py's pass): a pad's heart and
-    underside read darker, its rim and top open."""
-    quads = [tuple(range(i, i + 4)) for i in range(0, len(crown['P']), 4)]
-    bvh = BVHTree.FromPolygons(crown['P'], quads)
+    """BVH ambient sky openness supporting mixed 4-vertex and 6-vertex curved 3D cushion shells."""
+    tris = [tuple(crown['I'][k:k + 3]) for k in range(0, len(crown['I']), 3)]
+    bvh = BVHTree.FromPolygons(crown['P'], tris)
     dirs = [Vector((x, y, z)).normalized() for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    for quad in quads:
-        centre = sum((crown['P'][i] for i in quad), Vector()) / 4
-        open_light = Vector()
+    accum = [Vector((0.0, 0.0, 0.0)) for _ in crown['P']]
+    counts = [0] * len(crown['P'])
+    for a, b, c in tris:
+        centre = (crown['P'][a] + crown['P'][b] + crown['P'][c]) / 3.0
+        open_light = Vector((0.0, 0.0, 0.0))
         for d in dirs:
-            hit, _, _, dist = bvh.ray_cast(centre + d * 0.09, d, 3)
-            open_light += d * (1 if hit is None else 0.31 + 0.14 * dist)
-        for i in quad:
-            crown['N'][i] = (crown['N'][i] + open_light * 0.24).normalized()
+            hit, _, _, dist = bvh.ray_cast(centre + d * 0.09, d, 3.0)
+            open_light += d * (1.0 if hit is None else 0.31 + 0.14 * dist)
+        for idx in (a, b, c):
+            accum[idx] += open_light; counts[idx] += 1
+    for idx in range(len(crown['P'])):
+        if counts[idx]:
+            crown['N'][idx] = (crown['N'][idx] + (accum[idx] / counts[idx]) * 0.22).normalized()
 
 def reference_crown(variant):
     """The shipped crown's six faces, fitted as the loader fits it (fitFoliageTier): the envelope the course's
@@ -508,32 +576,36 @@ def fit_box(parts, crown, radius, height, base):
             part['N'][i] = Vector((n.x / k['xz'], n.y / sy, n.z / k['xz'])).normalized()
     return {key: round(v, 3) for key, v in k.items()}
 
+MARTALL_BUDGETS = {'hero': 11500, 'full': 2920}
+
 def grow(habit, tier, budget, card_size, bounds, box=None):
     """One tier of one habit, fitted to the shipped crown's envelope, or with `box` (radius, height, crown base) to
     that box alone: (crown, wood, stats)."""
     hero = tier == 'hero'
     stems, pads = skeleton(habit)
     wood = wood_mesh(stems, habit['height'], habit['seed'], hero)
-    count = (budget - wood.tris()) // 2
-    if count < 300: raise ValueError(f"{habit['name']} {tier}: {wood.tris()} wood triangles leave too few cards")
+    rem_tris = budget - wood.tris()
+    if rem_tris < 600: raise ValueError(f"{habit['name']} {tier}: {wood.tris()} wood triangles leave too few crown tris ({rem_tris})")
+    est_cards = int(rem_tris / (3.3 if hero else 2.0))
     rng = random.Random(habit['seed'] + 202)
     lo = Vector((min(P['c'].x - P['a'] for P in pads), min(P['c'].y for P in pads), min(P['c'].z - P['a'] for P in pads)))
     hi = Vector((max(P['c'].x + P['a'] for P in pads), max(P['c'].y for P in pads), max(P['c'].z + P['a'] for P in pads)))
     centre = (lo + hi) / 2
     half = Vector((max(1.0, (hi.x - lo.x) / 2), max(1.0, (hi.y - lo.y) / 2 + 0.6), max(1.0, (hi.z - lo.z) / 2)))
     cands = card_candidates(pads, rng, centre, half)
-    for _ in range(2):   # a tree with little wood (a twin-stemmed variation) has more cards to place than one round offers
-        if len(cands) >= count: break
+    for _ in range(3):
+        if len(cands) >= est_cards + 100: break
         cands += card_candidates(pads, rng, centre, half)
-    if len(cands) < count: raise ValueError(f"{habit['name']} {tier}: {len(cands)} card places, {count} wanted")
-    # the full tier's fewer cards are larger, so a pad keeps its cover
-    size = card_size * (1.0 if hero else math.sqrt(min(len(cands), 2 * count) / max(1, count)) * 0.95)
+    # Scale card size cleanly to actual card count so every pad keeps thick, shadow-proof coverage near and far!
+    size = card_size * math.sqrt(2050.0 / max(400, est_cards)) * (0.98 if hero else 0.94)
     wood_d = dict(P=wood.P, N=wood.N, C=wood.C, U=wood.U, I=wood.I)
-    crown = crown_mesh(cands, count, size, random.Random(habit['seed'] + 303), centre, half)
+    crown = crown_mesh(cands, rem_tris, size, random.Random(habit['seed'] + 303), centre, half, hero=hero)
     k = fit_box([crown, wood_d], crown, *box) if box else fit_envelope([crown, wood_d], crown, bounds)
+    wood_d['N'] = smooth_wood_normals(wood_d['P'], wood_d['I'], wood_d['N'])
     ambient_normals(crown)
+    crown_tris = len(crown['I']) // 3
     P = crown['P'] + wood_d['P']
-    stats = dict(habit=habit['name'], tier=tier, wood=wood.tris(), cards=count, tris=wood.tris() + 2 * count, budget=budget,
+    stats = dict(habit=habit['name'], tier=tier, wood=wood.tris(), cards=est_cards, tris=wood.tris() + crown_tris, budget=budget,
                  floor=round(min(p.y for p in crown['P']), 3), height=round(max(p.y for p in P), 3),
                  radius=round(max(max(abs(p.x), abs(p.z)) for p in P), 3), fit=k, pads=len(pads), size=round(size, 3))
     return crown, wood_d, stats
@@ -661,7 +733,7 @@ def build(directory, preview=None, variations=VARIATIONS):
         habit = dict(habit, height=variant['templateHeight'], radius=variant['templateRadius'])
         boxes.append((habit, variant, reference_crown(variant)))
         for tier in ('hero', 'full'):
-            crown, wood, stats = grow(habit, tier, variant['tiers'][tier]['tris'], CARD_SIZE, boxes[-1][2])
+            crown, wood, stats = grow(habit, tier, MARTALL_BUDGETS[tier], CARD_SIZE, boxes[-1][2])
             write_tree(directory, i, tier, crown, wood)
             report.append(stats)
             if preview: preview(i, tier, crown, wood)
@@ -672,7 +744,7 @@ def build(directory, preview=None, variations=VARIATIONS):
             box = (variant['templateRadius'], variant['templateHeight'], bounds[0].y)
             for attempt in range(16):
                 hv = varied(habit, k, attempt, h)
-                crown, wood, stats = grow(hv, 'hero', variant['tiers']['hero']['tris'], CARD_SIZE, bounds, box)
+                crown, wood, stats = grow(hv, 'hero', MARTALL_BUDGETS['hero'], CARD_SIZE, bounds, box)
                 if all(FIT_RANGE[0] <= f <= FIT_RANGE[1] for f in stats['fit'].values()): break
             else:
                 raise ValueError(f"{hv['name']}: no draw fits its box within {FIT_RANGE}")
@@ -680,7 +752,7 @@ def build(directory, preview=None, variations=VARIATIONS):
             write_tree(directory, index, 'hero', crown, wood)
             report.append(stats)
             if preview: preview(index, 'hero', crown, wood)
-            crown, wood, stats = grow(hv, 'full', variant['tiers']['full']['tris'], CARD_SIZE, bounds, box)
+            crown, wood, stats = grow(hv, 'full', MARTALL_BUDGETS['full'], CARD_SIZE, bounds, box)
             write_tree(directory, index, 'full', crown, wood)
             report.append(stats)
             if preview: preview(index, 'full', crown, wood)

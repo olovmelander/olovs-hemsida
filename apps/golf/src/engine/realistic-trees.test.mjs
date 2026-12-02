@@ -6,6 +6,7 @@ import { PLAYER_TREE_SETS, REALISTIC_TREE_REVISION, REALISTIC_VISBY_REVISION, pl
 import { fetchGlb, fitFoliageTier } from './ghibli-tree-assets.mjs';
 import { bakeImpostorAtlas, frameNdcOffset, hemiOctahedralDecode, viewBasis } from './tree-impostor.mjs';
 import pilotTiers from '../data/playing-height-tree-tiers.mjs';
+import woodlandTiers from '../data/woodland-tree-tiers.mjs';
 import { REALISTIC_BARK, REALISTIC_LEAVES } from './ghibli-foliage-material.mjs';
 
 const root = new URL('../../public/models/trees/', import.meta.url);
@@ -226,6 +227,28 @@ describe('the realistic catalogue (treeset v2)', () => {
     expect(atlas.height).toBeCloseTo(variant.templateHeight, 4);
     expect(atlas.centreY).toBeCloseTo(variant.templateHeight / 2, 4);
     foliage.map.dispose(); mesh.crown.dispose(); mesh.trunk.dispose();
+  });
+});
+
+/* A BOUGH NO GOLFER WALKS INTO (2 December 2026). A rewrite of the oak let its lowest boughs leave the stem at two
+   metres and run level: under the tree the camera looked up at wood half a metre through, tapering to a thorn. Seen
+   whole, with its leaves on, the tree looked fine, and that is how it was checked. So the wood itself is held: away
+   from its stem a broadleaf carries none below 3.3 m at its template's height, on either drawn tier. (The live
+   models' lowest stood at 3.5 m: a birch's.) */
+describe("the lowest boughs of the broadleaves", () => {
+  it('keeps every oak, alder and birch clear of the ground away from its stem', async () => {
+    for (const key of ['ek', 'al', 'björk']) {
+      const entry = v2.species.find(sp => sp.key === key);
+      for (const [i, form] of woodlandTiers[key].entries()) for (const tier of ['hero', 'full']) {
+        const rec = form[tier], template = entry.variants[i];
+        const mesh = await fetchGlb(rec.file, rec, async file => new Response(read(file)));
+        fitFoliageTier(mesh, template.templateHeight, template.templateRadius);
+        const p = mesh.trunk.attributes.position;
+        let lowest = Infinity;
+        for (let v = 0; v < p.count; v++) if (Math.hypot(p.getX(v), p.getZ(v)) > 1.5) lowest = Math.min(lowest, p.getY(v));
+        expect(lowest, `${key} ${i} ${tier}`).toBeGreaterThan(3.3);
+      }
+    }
   });
 });
 

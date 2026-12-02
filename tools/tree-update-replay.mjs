@@ -12,7 +12,7 @@ export function treeFunctions(source) {
 
 export function captureTreeInput(lod, holes, heightAt, detailHeight) {
   const fields = ['cell', 'fadeS', 'cellMode', 'nominalHeight', 'heroPx', 'switchPx', 'impostorPx',
-    'hysteresis', 'lodMode', 'zoneTiers', 'distantHeroPx', 'dwell', 'floors', 'floorReach', 'force'];
+    'hysteresis', 'lodMode', 'zoneTiers', 'distantHeroPx', 'nearFull', 'nearHero', 'dwell', 'floors', 'floorReach', 'force'];
   return {
     config: Object.fromEntries(fields.map(k => [k, lod[k]])), detailHeight,
     cells: lod.cells.map(c => ({ x0: c.x0, x1: c.x1, z0: c.z0, z1: c.z1, y0: c.y0, y1: c.y1,
@@ -25,8 +25,8 @@ export function captureTreeInput(lod, holes, heightAt, detailHeight) {
 
 // Pass the caller's pinned Three instance; tools have no Three dependency.
 export function createTreeReplay(THREE) {
-  function makeTier(n, index) {
-    const capacity = index === 2 || index === 3 ? 0 : initialTreeTierCapacity(n);
+  function makeTier(n, index, hasBand = false) {
+    const capacity = (index === 2 && !hasBand) || index === 3 ? 0 : initialTreeTierCapacity(n);
     const geometry = crown => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('aFade', new THREE.InstancedBufferAttribute(new Float32Array(capacity * 2), 2));
@@ -40,7 +40,7 @@ export function createTreeReplay(THREE) {
       tier.par = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 4), 4);
       tier.geo.setAttribute('aImpostorPos', tier.pos); tier.geo.setAttribute('aImpostorParam', tier.par);
       tier.mesh = new THREE.Mesh(tier.geo);
-    } else tier.parts = index === 1 ? [true, false].map(crown => new THREE.InstancedMesh(geometry(crown), undefined, capacity)) : [];
+    } else tier.parts = (index === 1 || (index === 2 && hasBand)) ? [true, false].map(crown => new THREE.InstancedMesh(geometry(crown), undefined, capacity)) : [];
     const objects = tier.mesh ? [tier.mesh] : tier.parts;
     tier.fade = objects.map(o => o.geometry.getAttribute('aFade'));
     tier.tint = objects.map(o => o.geometry.getAttribute('aTint')).filter(Boolean);
@@ -58,7 +58,7 @@ export function createTreeReplay(THREE) {
       tiers: input.tiers.map(sp => sp && ({ n: sp.n, zone: Uint8Array.from(sp.zone), treeH: Float32Array.from(sp.treeH), treeCY: Float32Array.from(sp.treeCY),
         tierOf: new Uint8Array(sp.n), where: new Int32Array(sp.n).fill(-1), pend: new Uint8Array(sp.n), pendN: new Uint8Array(sp.n),
         outTier: new Uint8Array(sp.n), whereOut: new Int32Array(sp.n).fill(-1), fadeT0: new Float32Array(sp.n), fadeCode: new Uint8Array(sp.n),
-        t: [null, ...[1, 2, 3, 4].map(i => makeTier(sp.n, i))] })),
+        t: [null, ...[1, 2, 3, 4].map(i => makeTier(sp.n, i, input.config.zoneTiers?.[1] === 2))] })),
     };
     const camera = new THREE.PerspectiveCamera(48, 1000 / 700, 1, 14000);
     camera.coordinateSystem = coordinateSystem;
@@ -80,7 +80,7 @@ export function createTreeReplay(THREE) {
         'a.needsUpdate = true; for (const r of a.updateRanges) { counters.uploads++; counters.uploadBytes += r.count * a.array.BYTES_PER_ELEMENT; if (runs.length > 96) counters.fragmentedBytes += r.count * a.array.BYTES_PER_ELEMENT; }\n  }\n  dirty.length = 0;');
     }
     const factory = new Function('THREE', 'PAIR', 'FADE_EPOCH_S', 'drainAt', 'reversedFade', 'reserveTreeTier', 'TREE_LOD', 'camera', 'renderer', 'renderResolution', 'counters',
-      `let FRAME_NO = 0, TIER_FRAME = 0, treeUploadsThisFrame = 0;\n${source}\nreturn { update: () => { FRAME_NO++; updateTreeTiers(); }, audit: treeTierAudit };`);
+      `const TREE_BANDS = TREE_LOD.zoneTiers?.[1] === 2;\nlet FRAME_NO = 0, TIER_FRAME = 0, treeUploadsThisFrame = 0;\n${source}\nreturn { update: () => { FRAME_NO++; updateTreeTiers(); }, audit: treeTierAudit };`);
     const actual = factory(THREE, PAIR, FADE_EPOCH_S, drainAt, reversedFade, reserveTreeTier, lod, camera,
       { coordinateSystem }, { detailHeight: () => input.detailHeight }, counters);
     return { lod, camera, counters, ...actual };

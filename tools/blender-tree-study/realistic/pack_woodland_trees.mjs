@@ -46,9 +46,9 @@ for (const key of ['gran', 'björk', 'al', 'ek']) {
       const model = JSON.parse(fs.readFileSync(path.join(work, `${key}-${i}-${tier}.json`), 'utf8'));
       const crown = model.crown, trunk = model.trunk;
       const tris = (crown.index.length + trunk.index.length) / 3;
-      // the birch takes the catalogue's ceiling (woodland_trees.py BIRCH_TRIS), every other species its template's count
-      const limit = key === 'björk' ? catalog.budgets[tier] : template.tiers[tier].tris;
-      if (!Number.isInteger(tris) || tris > limit) throw Error('Triangle budget exceeded');
+      // Every woodland species may use up to the catalogue's Hero (12,000) and Full (3,000) budgets.
+      const limit = catalog.budgets[tier];
+      if (!Number.isInteger(tris) || tris > limit) throw Error(`Triangle budget exceeded: ${key} ${i} ${tier} has ${tris} > ${limit}`);
       let top = -Infinity, radius = 0;
       for (const part of [crown, trunk]) {
         const count = part.position.length / 3;

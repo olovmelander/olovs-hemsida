@@ -2,90 +2,90 @@
 export default {
   "ek": {
     "atlas": {
-      "file": "realistic-v2/32b8adcee5c720556d64b1d0a26fac3244f95cc333b11acc8c9febc43607507e.png",
-      "bytes": 781460,
-      "sha256": "32b8adcee5c720556d64b1d0a26fac3244f95cc333b11acc8c9febc43607507e"
+      "file": "realistic-v2/3cb2d1e1a2a171d8d28f0aa281a3b697e8fc1920717215440f39cb9a93dfd759.png",
+      "bytes": 888655,
+      "sha256": "3cb2d1e1a2a171d8d28f0aa281a3b697e8fc1920717215440f39cb9a93dfd759"
     },
     "normals": {
-      "file": "realistic-v2/1b677fc7f4c427c426192d7f998b821179c479a934c917ac0f94cbc27330d938.png",
-      "bytes": 229658,
-      "sha256": "1b677fc7f4c427c426192d7f998b821179c479a934c917ac0f94cbc27330d938"
+      "file": "realistic-v2/7b850375e265f0e52985a899a7db4988e5d9215e83895927a80e74011b9ce0b5.png",
+      "bytes": 236523,
+      "sha256": "7b850375e265f0e52985a899a7db4988e5d9215e83895927a80e74011b9ce0b5"
     },
     "mean": [
-      0.8158,
-      0.8322,
-      0.8035
+      0.8155,
+      0.8319,
+      0.8032
     ],
     "lowAtlas": {
-      "file": "realistic-v2/db3f5a4cc44c343c00fc35cf9f590b778a2245e983a2a134634dbade10da3cd0.png",
-      "bytes": 190740,
-      "sha256": "db3f5a4cc44c343c00fc35cf9f590b778a2245e983a2a134634dbade10da3cd0"
+      "file": "realistic-v2/2927c05d0048dae0592ea23ee301a2448c66f06b911a624f19f69cd2fb059cd8.png",
+      "bytes": 234843,
+      "sha256": "2927c05d0048dae0592ea23ee301a2448c66f06b911a624f19f69cd2fb059cd8"
     }
   },
   "björk": {
     "atlas": {
-      "file": "realistic-v2/82ed42a1b815c2215f66593df0e6d6eb7545c0b4aa143e46a9de74cf121116db.png",
-      "bytes": 727563,
-      "sha256": "82ed42a1b815c2215f66593df0e6d6eb7545c0b4aa143e46a9de74cf121116db"
+      "file": "realistic-v2/ea6fbd9a8b163fed0ccb59fd40fec08a1ddba8d4ba602fe6b9333bef4f4f656c.png",
+      "bytes": 921433,
+      "sha256": "ea6fbd9a8b163fed0ccb59fd40fec08a1ddba8d4ba602fe6b9333bef4f4f656c"
     },
     "normals": {
-      "file": "realistic-v2/91a277affedde0718811f49238bbab459e67319f641fd88503e9b1f7807ed6ce.png",
-      "bytes": 198390,
-      "sha256": "91a277affedde0718811f49238bbab459e67319f641fd88503e9b1f7807ed6ce"
+      "file": "realistic-v2/66883c5685ed049eed70082717679415c6211ea250cc923381f9533f322afc2b.png",
+      "bytes": 215989,
+      "sha256": "66883c5685ed049eed70082717679415c6211ea250cc923381f9533f322afc2b"
     },
     "mean": [
-      0.8122,
-      0.8331,
-      0.795
+      0.8166,
+      0.8372,
+      0.7994
     ],
     "lowAtlas": {
-      "file": "realistic-v2/a905b85a0422ac27d5296172880cae527e801f08e7c22c20c3c6a8a04faf9fe6.png",
-      "bytes": 187530,
-      "sha256": "a905b85a0422ac27d5296172880cae527e801f08e7c22c20c3c6a8a04faf9fe6"
+      "file": "realistic-v2/615cee14bc48da42b3cf7310cd768291b04aeb4d7dc52a1d1244906ab12c306b.png",
+      "bytes": 254754,
+      "sha256": "615cee14bc48da42b3cf7310cd768291b04aeb4d7dc52a1d1244906ab12c306b"
     }
   },
   "al": {
     "atlas": {
-      "file": "realistic-v2/f53be4bbb1e64582753da932415280280085f342c8dd7371a20b8aa03be960fa.png",
-      "bytes": 834788,
-      "sha256": "f53be4bbb1e64582753da932415280280085f342c8dd7371a20b8aa03be960fa"
+      "file": "realistic-v2/8e06a97b8ea86a7106aea23ab9b5a6457c4a3fc5dc269d2b490cabac11e43554.png",
+      "bytes": 906411,
+      "sha256": "8e06a97b8ea86a7106aea23ab9b5a6457c4a3fc5dc269d2b490cabac11e43554"
     },
     "normals": {
-      "file": "realistic-v2/4f4b4924c6e37ab9d67eb7738a4b6d0aa9f43d7325d07e5ec0732bc32998c175.png",
-      "bytes": 244566,
-      "sha256": "4f4b4924c6e37ab9d67eb7738a4b6d0aa9f43d7325d07e5ec0732bc32998c175"
+      "file": "realistic-v2/d536fea338b0c4159f9963123eacacfed293bf243369fac6e0f65a0d9c231170.png",
+      "bytes": 251742,
+      "sha256": "d536fea338b0c4159f9963123eacacfed293bf243369fac6e0f65a0d9c231170"
     },
     "mean": [
-      0.8054,
-      0.8237,
-      0.8033
+      0.8035,
+      0.8217,
+      0.8012
     ],
     "lowAtlas": {
-      "file": "realistic-v2/b98aef274e8d8548169cceeb27baccf96bc853b4fc07cb4963dffa7165f88ec9.png",
-      "bytes": 194620,
-      "sha256": "b98aef274e8d8548169cceeb27baccf96bc853b4fc07cb4963dffa7165f88ec9"
+      "file": "realistic-v2/e263e9ca051362df84846a3ddf6f1b36d0193975a8e0696935ed1489024a8983.png",
+      "bytes": 231526,
+      "sha256": "e263e9ca051362df84846a3ddf6f1b36d0193975a8e0696935ed1489024a8983"
     }
   },
   "gran": {
     "atlas": {
-      "file": "realistic-v2/d4ef0306c7eda46f755d3c51dd3979ad6f771cb6db22271d2fe42e7ac2db0e06.png",
-      "bytes": 1097333,
-      "sha256": "d4ef0306c7eda46f755d3c51dd3979ad6f771cb6db22271d2fe42e7ac2db0e06"
+      "file": "realistic-v2/b217e83ea30780bdbbaee53b0333a4cc98fae13a34b6f428975db1741292a790.png",
+      "bytes": 1163745,
+      "sha256": "b217e83ea30780bdbbaee53b0333a4cc98fae13a34b6f428975db1741292a790"
     },
     "normals": {
-      "file": "realistic-v2/71577f33b76c7ffc95828e44b1c55041a2a10bb6f63194da1bcc44d6b57d852e.png",
-      "bytes": 254501,
-      "sha256": "71577f33b76c7ffc95828e44b1c55041a2a10bb6f63194da1bcc44d6b57d852e"
+      "file": "realistic-v2/1df5540bfbd6934bb190746060934476d5d6271d5cbc45d4acf67c687a499688.png",
+      "bytes": 255955,
+      "sha256": "1df5540bfbd6934bb190746060934476d5d6271d5cbc45d4acf67c687a499688"
     },
     "mean": [
-      0.6665,
+      0.6672,
       0.7387,
-      0.651
+      0.6511
     ],
     "lowAtlas": {
-      "file": "realistic-v2/f866598ae45b806f2db7452cb6bbc3d9ed5923c3515741de5ceee1dfb80516b9.png",
-      "bytes": 290525,
-      "sha256": "f866598ae45b806f2db7452cb6bbc3d9ed5923c3515741de5ceee1dfb80516b9"
+      "file": "realistic-v2/6c928ad9f09f1e8caaa58537fb87e70d1c06cc8fad44140e149d639892d6acae.png",
+      "bytes": 306923,
+      "sha256": "6c928ad9f09f1e8caaa58537fb87e70d1c06cc8fad44140e149d639892d6acae"
     }
   }
 };

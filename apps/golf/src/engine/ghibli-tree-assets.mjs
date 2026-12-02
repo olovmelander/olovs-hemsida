@@ -127,7 +127,9 @@ function validateAsset(rec, extension) {
 
 /* `linear`: the realistic sprigs' normal and light-through atlas, data rather than colour */
 /* `repeat`: the bark, which wraps round a trunk and repeats up it */
-async function loadFoliageAtlas(base, rec, fetchImpl, { linear = false, repeat = false, retainVerified = null } = {}) {
+/* `sharp`: read at a slant with anisotropic filtering -- the bark always (it is seen along a trunk), the leaves where
+   the visit asks (high quality: low quality, every phone, keeps the plain filter it was measured with) */
+async function loadFoliageAtlas(base, rec, fetchImpl, { linear = false, repeat = false, sharp = false, retainVerified = null } = {}) {
   validateAsset(rec, 'png');
   const url = base + rec.file;
   const controlled = Boolean(globalThis.navigator?.serviceWorker?.controller);
@@ -141,6 +143,7 @@ async function loadFoliageAtlas(base, rec, fetchImpl, { linear = false, repeat =
   const finish = map => {
     map.colorSpace = linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;map.name = `ghibli-foliage-${rec.sha256}`;
     map.flipY = false; // Preserve the exported glTF UV convention.
+    if (repeat) map.anisotropy = 8; else if (sharp) map.anisotropy = 4;
     map.wrapS = map.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;map.needsUpdate = true;
     return map;
   };

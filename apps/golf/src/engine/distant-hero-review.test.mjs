@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { distantHeroReviewPixels } from './distant-hero-review.mjs';
+import { distantHeroReviewPixels, nearTreeShares } from './distant-hero-review.mjs';
 import { preparedTintAllowed } from './prepared-ground-tint.mjs';
 import { preparedWaterAllowed } from './prepared-water.mjs';
 import { preparedVistaAllowed } from './prepared-vista.mjs';
@@ -48,8 +48,85 @@ describe('distant Hero policy', () => {
     expect(distantHeroReviewPixels('?distanthero=48')).toBe(48);
   });
   it('keeps the independent prepared startup paths eligible during review', () => {
-    for (const allowed of [preparedTintAllowed, preparedWaterAllowed, preparedVistaAllowed, preparedScatterAllowed])
+    for (const allowed of [preparedTintAllowed, preparedWaterAllowed, preparedVistaAllowed, preparedScatterAllowed]) {
       for (const value of ['0', '16', '24', '32', '48']) expect(allowed(`?bana=puttom&distanthero=${value}`)).toBe(true);
+      for (const key of ['neartree', 'crownsun']) expect(allowed(`?bana=puttom&${key}=0`)).toBe(true);
+    }
+  });
+  /* WHAT STANDS NEAR THE EYE IS A MODEL (nearTreeShares): place sets the least a tree is drawn with, and nearness
+     raises it -- beyond the corridor to the Full model once the tree is taller than its impostor's picture, anywhere
+     to Hero once it fills the view -- with the pixel rule's hysteresis and dwell. Four trees in one cell, one in
+     each zone (corridor, band, outer, off the map). The thresholds are shares of the view's height, so the steps
+     below are heights as a 1080p screen would show them, and a 4K screen switches at the same distances. */
+  const near = (config, detailHeight = 1080, backend = THREE.WebGPUCoordinateSystem) => {
+    const mats = Array.from({ length: 4 }, () => new THREE.Matrix4().elements).flat();
+    const input = { config: { fadeS: .3, cellMode: false, nominalHeight: 12, heroPx: 64, switchPx: 24,
+      impostorPx: 8, hysteresis: .1, lodMode: 'zone', zoneTiers: [1, 2, 4, 4], distantHeroPx: 48,
+      nearFull: 140 / 1080, nearHero: 420 / 1080, dwell: 6, floors: [1, 2], floorReach: [500, 900], force: 0, ...config }, detailHeight,
+      cells: [{ min: [-10, 0, -10], max: [10, 24, 10], x0: -10, x1: 10, y0: 0, y1: 24, z0: -10, z1: 10, lists: [[0, 1, 2, 3]] }],
+      mats: [mats], imp: [[0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1]],
+      tint: [Array(16).fill(1)], tiers: [{ n: 4, treeH: [24, 24, 24, 24], treeCY: [12, 12, 12, 12], zone: [1, 2, 3, 0] }] };
+    const replay = createReplay(input, source, backend);
+    let time = 0;
+    const step = (px, count = 1) => {
+      for (let i = 0; i < count; i++) {
+        time += 1 / 60;
+        stepReplay(replay, { position: [0, 12, 24 * 1080 / (2 * Math.tan(48 * Math.PI / 360) * px)], target: [0, 12, 0], time });
+        expect(replay.audit().ok).toBe(true);
+        expect(replay.lod.tiers[0].t[3].count).toBe(0);
+      }
+      return Array.from(replay.lod.tiers[0].tierOf);
+    };
+    return { replay, step };
+  };
+  it('reads the near-tree thresholds, their before switch and the geographic opt-out', () => {
+    expect(nearTreeShares('')).toEqual({ full: 0.13, hero: 0.39 });
+    expect(nearTreeShares('?bana=angso&q=lo')).toEqual({ full: 0.13, hero: 0.39 });
+    expect(nearTreeShares('?neartree=0')).toEqual({ full: 0, hero: 0 });
+    expect(nearTreeShares('?distanthero=0')).toEqual({ full: 0, hero: 0 });
+    /* 140 px and two fifths of the view on a 1080p screen */
+    expect(Math.round(nearTreeShares('').full * 1080)).toBe(140);
+    expect(Math.round(nearTreeShares('').hero * 1080)).toBe(421);
+  });
+  for (const backend of [THREE.WebGLCoordinateSystem, THREE.WebGPUCoordinateSystem]) for (const height of [1080, 2160]) {
+    it(`draws what stands near the eye as a model, whatever its place (${backend}, ${height})`, () => {
+      const { replay, step } = near({}, height, backend);
+      /* from where a hole is seen, place alone decides */
+      expect(step(100, 30)).toEqual([1, 2, 4, 4]);
+      /* inside the band above the threshold nothing moves; past it, after the dwell, the outer trees are models */
+      expect(step(150, 30)).toEqual([1, 2, 4, 4]);
+      expect(step(160, 5)).toEqual([1, 2, 4, 4]);
+      expect(step(160)).toEqual([1, 2, 2, 2]);
+      expect(Array.from(replay.lod.tiers[0].outTier)).toEqual([0, 0, 4, 4]);
+      /* and stay models until they are 10% under it */
+      expect(step(130, 30)).toEqual([1, 2, 2, 2]);
+      expect(step(120, 5)).toEqual([1, 2, 2, 2]);
+      expect(step(120)).toEqual([1, 2, 4, 4]);
+      /* a tree that fills the view is Hero: the band's from Full, an outer one straight from its impostor */
+      expect(step(440, 30)).toEqual([1, 2, 2, 2]);
+      expect(step(470, 6)).toEqual([1, 1, 1, 1]);
+      expect(step(400, 30)).toEqual([1, 1, 1, 1]);
+      expect(step(300, 6)).toEqual([1, 2, 2, 2]);
+      expect(step(100, 6)).toEqual([1, 2, 4, 4]);
+      /* a tree that comes into view near the eye is a model at once, at the threshold itself */
+      const fresh = near({}, height, backend);
+      expect(fresh.step(145)).toEqual([1, 2, 2, 2]);
+      expect(near({}, height, backend).step(430)).toEqual([1, 1, 1, 1]);
+    });
+  }
+  it('keeps place alone with the near rule off, with the geographic opt-out, and under a forced tier', () => {
+    for (const config of [{ nearFull: 0, nearHero: 0 }, { distantHeroPx: 0 }]) {
+      const { step } = near(config);
+      for (const px of [160, 470, 900]) expect(step(px, 12)).toEqual([1, 2, 4, 4]);
+    }
+    expect(near({ force: 4 }).step(900, 12)).toEqual([4, 4, 4, 4]);
+  });
+  it('raises a near tree to the one model low quality draws', () => {
+    const { replay, step } = near({ zoneTiers: [1, 1, 4, 4] });
+    expect(step(100, 12)).toEqual([1, 1, 4, 4]);
+    expect(step(160, 6)).toEqual([1, 1, 1, 1]);
+    expect(replay.lod.tiers[0].t[2].count).toBe(0);
+    expect(step(120, 6)).toEqual([1, 1, 4, 4]);
   });
   for (const backend of [THREE.WebGLCoordinateSystem, THREE.WebGPUCoordinateSystem]) for (const height of [450, 1080]) {
     it(`keeps explicit opt-out geographic detail at every distance (${backend}, ${height})`, () => {

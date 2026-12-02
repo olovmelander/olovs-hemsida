@@ -21,7 +21,7 @@ from pathlib import Path
 import bpy
 import numpy as np
 
-SIZE = 512       # 1.2 mm a pixel on the 0.6 m tile: finer than a screen pixel past a metre or two, and a fifth of 1024's bytes
+SIZE = 1024      # 0.59 mm a pixel on the 0.6 m tile (512 px normal+height after pack_bark.mjs): crisp up close across all 5 species
 SETS = {
     # key: (default folder name / positional index, colour, normal (OpenGL), height, desaturation, levels (black, white, gamma) or None, normal_gain)
     # (the white bark's green-grey weathering and grey cast made the trunks read grey, not "striking": its colour is

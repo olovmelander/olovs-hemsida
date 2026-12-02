@@ -1,6 +1,6 @@
 import {Color,MeshBasicNodeMaterial,MeshStandardNodeMaterial,DoubleSide} from 'three/webgpu';
-import {abs,cameraPosition,color,dot,float,fract,mix,mx_noise_float,normalize,normalWorldGeometry,positionLocal,positionWorld,pow,saturate,smoothstep,texture,uniform,uv,vec2,vec3,vertexColor} from 'three/tsl';
-import {CROWN_DEPTH} from './crown-depth.mjs';
+import {abs,attribute,cameraPosition,color,dot,float,fract,mix,mx_noise_float,normalize,normalWorldGeometry,positionLocal,positionWorld,pow,saturate,smoothstep,texture,uniform,uv,vec2,vec3,vertexColor} from 'three/tsl';
+import {CROWN_DEPTH,CROWN_SUN} from './crown-depth.mjs';
 import {FOLIAGE_PALETTES,AUTUMN_FOLIAGE} from './painted-world-palette.mjs';
 import {coverOpaqueBackdrop,centredCoverageCut} from './msaa-coverage.mjs';
 import {snowOnCrown} from './snow.mjs';
@@ -97,9 +97,14 @@ const REALISTIC_FOLIAGE = {
 // a 1080p frame in tree views (docs/performance-plan-2026-09-23.md, 3.3). The
 // position is the same one the pixel path read -- instanced and wind-swayed --
 // so the pattern still varies from tree to tree. noisePerPixel is the before.
-function foliageNoise(position,noisePerPixel){
+// `rider`: one more per-vertex number carried in the same varying (the sun through the crown, crownSunShare): a
+// crown material stands at 14 of the 15 vertex outputs this project allows itself, and a varying of its own took the 15th.
+function foliageNoise(position,noisePerPixel,rider=null){
   const noise=vec2(mx_noise_float(position.mul(.30)),mx_noise_float(position.mul(.70)));
-  return noisePerPixel?noise:noise.toVarying('vFoliageNoise');
+  if(noisePerPixel)return {noise,rider:rider?rider.toVertexStage():null};
+  if(!rider)return {noise:noise.toVarying('vFoliageNoise'),rider:null};
+  const packed=vec3(noise,rider).toVarying('vFoliageNoise');
+  return {noise:packed.xy,rider:packed.z};
 }
 
 // Meshes and all impostor rings share this light/season response. Impostors
@@ -108,7 +113,7 @@ function foliageNoise(position,noisePerPixel){
 // per vertex): in a cloud's shade its direct light, highlight and back-light
 // give way to the sky's, as on its own shaded side, and it dims as open ground
 // does (foliageCloudShade). Without it, the before.
-export function paintedFoliageColour({key,normal,sunDirection,position=null,tint=vec3(1),autumn=float(0),seed=float(.5),lighting=foliageLight,noisePerPixel=false,backLight=null,sunlit=null,canopy=false,openness=null,perVertex=false,throughScale=null,realistic=false}){
+export function paintedFoliageColour({key,normal,sunDirection,position=null,tint=vec3(1),autumn=float(0),seed=float(.5),lighting=foliageLight,noisePerPixel=false,backLight=null,sunlit=null,canopy=false,openness=null,perVertex=false,throughScale=null,realistic=false,crownSun=null,crownSunPerVertex=false}){
   const palette=(realistic ? REALISTIC_FOLIAGE : FOLIAGE_PALETTES)[key];
   if(!palette)throw new Error(`Unknown foliage palette: ${key}`);
   const seasonal=AUTUMN_FOLIAGE[key];
@@ -122,12 +127,18 @@ export function paintedFoliageColour({key,normal,sunDirection,position=null,tint
     return mix(color(hex),warm,turned);
   });
   const alignment=normal.dot(sunDirection);
-  const noise=position?foliageNoise(position,noisePerPixel):null;
+  /* a mesh crown's share of the sun is reckoned per vertex and rides with the noise; an impostor's is per pixel */
+  const carried=position?foliageNoise(position,noisePerPixel,crownSunPerVertex?crownSun:null):null;
+  const noise=carried?carried.noise:null;
+  if(crownSunPerVertex)crownSun=carried?carried.rider:crownSun.toVertexStage();
   const dabs=noise?noise.x.mul(.07):float(0);
   // Broad canopy normals need a deeper light-to-shade transition: wrapping
   // sunlight too far around them lifts the whole crown into pale midtones.
   const diffuse=normal.y.mul(.28).add(.50);
-  const direct=sunlit?foliageDirect.mul(sunlit):foliageDirect;
+  /* `crownSun`: how far this part of the crown stands in the sun, 0 in the crown's own shade to 1 (crownSunShare):
+     a shaded bough keeps CROWN_SUN.shade of the sun, and one in the sun gains what the shade gave up */
+  const open=sunlit?foliageDirect.mul(sunlit):foliageDirect;
+  const direct=crownSun?open.mul(mix(float(CROWN_SUN.shade),float(1),crownSun)):open;
   const lit=mix(diffuse,smoothstep(-.18,.85,alignment.add(dabs)),direct);
   // Concentrate the bright pigment on the sun-facing tops, with a smooth
   // transition into the stronger green body rather than a pale overall wash.
@@ -135,6 +146,7 @@ export function paintedFoliageColour({key,normal,sunDirection,position=null,tint
   const pigment=noise?noise.y.mul(.0125).add(1):float(1);
   let lightTint=mix(foliageShadow,foliageSun,lit);
   let body=mix(mix(shades[0],shades[1],lit),shades[2],highlight);
+  if(crownSun)body=body.mul(crownSun.mul(open).mul(CROWN_SUN.gain-1).add(1));
   if(realistic){
     // Diffuse transmission through thin outer leaves also occurs in high
     // sun. The atlas masks wood; the baked crown occlusion attenuates the
@@ -284,7 +296,21 @@ export function leafNormal({normals,normal=normalWorldGeometry,strength=REALISTI
    each of their triangles into a green orb in the trees (Veckefjärden's 13th under the
    midnight sun). Per pixel, from the same per-vertex noise, they stay in their range: a few
    smoothsteps a crown pixel. ?canopybands=vertex is the before. */
-export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn,seed,lighting=foliageLight,noisePerPixel=false,mipShadow=false,backLight=true,sunlit=null,coverage=true,canopy=false,bandsPerVertex=false,realistic=false,normals=null,mean=null,woodland=false}){
+/* THE SUN THROUGH A CROWN (crown-depth.mjs, CROWN_SUN): each vertex's baked fit read toward the sun, with the
+   normal the instance has turned, so the fit turns with the tree. Reckoned per vertex, as every crown term is
+   (paintedFoliageColour's crownSunPerVertex carries it to the pixel in the noise's varying). */
+export function crownSunShare(sunDirection){
+  return crownSunToward(attribute('aCrownSun','vec3'),normalWorldGeometry,sunDirection);
+}
+/* 0 in the crown's own shade to 1 in the sun: the fit [a, up, out] read toward the sun with the normal's level
+   heading. An impostor reads its crown's mean fit with its baked normal. */
+export function crownSunToward(fit,normal,sunDirection){
+  const heading=normalize(normal.xz.add(vec2(1e-4,0)));
+  const toward=fit.x.add(fit.y.mul(sunDirection.y)).add(fit.z.mul(heading.dot(sunDirection.xz)));
+  return smoothstep(CROWN_SUN.edges[0],CROWN_SUN.edges[1],toward);
+}
+
+export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn,seed,lighting=foliageLight,noisePerPixel=false,mipShadow=false,backLight=true,sunlit=null,coverage=true,canopy=false,bandsPerVertex=false,realistic=false,normals=null,mean=null,woodland=false,crownSun=false}){
   /* the realistic crowns are lit as a volume, without the painted canopy's bands */
   if(realistic)canopy=false;
   const m=new MeshBasicNodeMaterial({vertexColors:true,side:DoubleSide});
@@ -294,7 +320,8 @@ export function makeGhibliFoliageMaterial({key,map=null,sunDirection,tint,autumn
   /* the crown-depth bake's openness rides in the vertex colours the material already multiplies */
   m.colorNode=paintedFoliageColour({key,normal:lightNormal,sunDirection,position:positionLocal,tint,autumn,seed,lighting,noisePerPixel,
     backLight:backLight?foliageBackLight({normal:normalWorldGeometry,sunDirection}):null,sunlit,
-    canopy,openness:canopy?vertexColor().r:null,perVertex:canopy&&!noisePerPixel&&bandsPerVertex,throughScale:nTexel?nTexel.b:null,realistic});
+    canopy,openness:canopy?vertexColor().r:null,perVertex:canopy&&!noisePerPixel&&bandsPerVertex,throughScale:nTexel?nTexel.b:null,realistic,
+    crownSun:realistic&&crownSun?crownSunShare(sunDirection):null,crownSunPerVertex:realistic&&crownSun});
   if(map){
     /* the realistic sprigs are read half a mip sharper: their leaves blurred into streaks at the
        distance a crown is seen from, and the temporal AA steadies what the sharper mip adds */
