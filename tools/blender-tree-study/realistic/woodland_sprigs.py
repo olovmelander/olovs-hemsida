@@ -159,26 +159,28 @@ def birch_blade(s, p, angle, length, rng, depth_shade=1.0):
     tilt = rng.uniform(.18, .38)
     curl = rng.uniform(-.08, .15)
     rows = []
-    for j in range(21):
-        t = j / 20
+    for j in range(23):
+        t = j / 22
         # Smooth botanical Betula pendula silhouette: rounded-cuneate shoulder peaking smoothly around t=0.31,
         # tapering cleanly to a fine acuminate point with no hard crease
         envelope = (math.sin(math.pi * (t ** .70)) ** .84) * (1.0 - .18 * t)
         serr_env = min(1.0, max(0.0, (t - .10) / .14)) * min(1.0, (1.0 - t) / .12)
         row = []
-        for u in (-1, -.22, 0, .22, 1):
+        for u in (-1, -.58, -.22, 0, .22, .58, 1):
             side_phase = phase if u < 0 else -phase + .37
             tooth = .5 + .5 * math.sin(t * 48 + side_phase)
             sub = .65 + .35 * math.sin(t * 24 + side_phase)
             teeth = 1.0 - .16 * serr_env * (1.0 - tooth * sub)
             span = u * length * width * envelope * teeth
-            curve = length * (curl * t * t + abs(span / length) * tilt)
+            # Smooth parabolic cross-camber + longitudinal curl so leaves light as silky curved 3D blades
+            camber = (abs(u) ** 1.35) * (length * width * envelope) * tilt
+            curve = length * (curl * t * t) + camber
             v = root + along * (length * t) + side * span + mid * curve
             vein = .026 * math.sin((t - abs(u) * .32) * 32)
-            rib = (1.07 if u == 0 else .97 if abs(u) < .3 else .92) + t * .055 + vein
-            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .90 + .08 * (1 - abs(u))))
+            rib = (1.07 if u == 0 else .99 if abs(u) < .3 else .95 if abs(u) < .7 else .92) + t * .055 + vein
+            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .88 + .10 * (1 - abs(u) * .7)))
         rows.append(row)
-    s.strip(rows, 5)
+    s.strip(rows, 7)
 
 
 def birch_branchlet(seed, cell):
@@ -195,7 +197,7 @@ def birch_branchlet(seed, cell):
     pale_twig = (.32, .29, .26)
 
     def clothed_shoot(start, length, angle0, curve, sway_amp, z_off, leaf_range, depth_shade, radius0, density=1.0, depth=0):
-        n = 14
+        n = 20
         phase = rng.uniform(0, math.tau)
         pts = [start]
         q = start.copy()
@@ -207,7 +209,7 @@ def birch_branchlet(seed, cell):
             q = q + plan(math.cos(ang) * step, math.sin(ang) * step, z_off * (math.sin(math.pi * t) * .55))
             pts.append(q.copy())
         col = pale_twig if (depth == 0 and radius0 > .0034) else dark_twig
-        twig.tube(pts, [radius0 * (1 - .78 * k / n) + .00065 for k in range(n + 1)], col, 4 if depth == 0 else 3)
+        twig.tube(pts, [radius0 * (1 - .78 * k / n) + .00060 for k in range(n + 1)], col, 5 if depth == 0 else 4)
         s = rng.uniform(.04, .09)
         side = 1 if rng.random() < .5 else -1
         while s < .96:
@@ -505,18 +507,19 @@ def oak_blade(s, p, angle, length, rng, depth_shade=1.0):
         # 4.5 deep sinusoidal oak lobes tapering smoothly into the rounded terminal lobe
         lobe_env = min(1.0, max(0.0, (t - .06) / .14)) * min(1.0, (1.0 - t) / .14)
         row = []
-        for u in (-1, -.22, 0, .22, 1):
+        for u in (-1, -.58, -.22, 0, .22, .58, 1):
             side_phase = phase if u < 0 else -phase + .55
             wave = .5 - .5 * math.cos(t * math.tau * 4.2 + side_phase)
             lobes = 1.0 - .46 * lobe_env * (1.0 - wave)
             span = u * length * width * envelope * lobes
-            curve = length * (curl * t * t + abs(span / length) * tilt)
+            camber = (abs(u) ** 1.35) * (length * width * envelope * lobes) * tilt
+            curve = length * (curl * t * t) + camber
             v = root + along * (length * t) + side * span + mid * curve
             vein = .030 * math.sin((t - abs(u) * .36) * 26.0)
-            rib = (1.08 if u == 0 else .98 if abs(u) < .3 else .92) + t * .05 + vein
-            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .88 + .10 * (1 - abs(u))))
+            rib = (1.08 if u == 0 else .99 if abs(u) < .3 else .95 if abs(u) < .7 else .91) + t * .05 + vein
+            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .86 + .12 * (1 - abs(u) * .7)))
         rows.append(row)
-    s.strip(rows, 5)
+    s.strip(rows, 7)
 
 
 def oak_branchlet(seed, cell):
@@ -607,25 +610,26 @@ def alder_blade(s, p, angle, length, rng, depth_shade=1.0):
     tilt = rng.uniform(.16, .34)
     curl = rng.uniform(-.07, .12)
     rows = []
-    for j in range(21):
-        t = j / 20
+    for j in range(23):
+        t = j / 22
         # Broadly obovate/rounded Alnus glutinosa silhouette (widest around t ~ 0.58)
         envelope = (math.sin(math.pi * (t ** 1.12)) ** .60) * (.72 + .36 * t)
         serr_env = min(1.0, max(0.0, (t - .15) / .16)) * min(1.0, (1.0 - t) / .10)
         row = []
-        for u in (-1, -.22, 0, .22, 1):
+        for u in (-1, -.58, -.22, 0, .22, .58, 1):
             side_phase = phase if u < 0 else -phase + .33
             teeth = 1.0 - .11 * serr_env * (.5 - .5 * math.cos(t * 42.0 + side_phase))
             span = u * length * width * envelope * teeth
             # Iconic shallow notch at the rounded apex of black alder!
             tip_t = t - max(0.0, (t - .80) / .20) ** 2 * .095 * (1.0 - abs(u))
-            curve = length * (curl * t * t + abs(span / length) * tilt)
+            camber = (abs(u) ** 1.35) * (length * width * envelope * teeth) * tilt
+            curve = length * (curl * t * t) + camber
             v = root + along * (length * tip_t) + side * span + mid * curve
             vein = .028 * math.sin((t - abs(u) * .30) * 28.0)
-            rib = (1.07 if u == 0 else .98 if abs(u) < .3 else .93) + t * .045 + vein
-            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .90 + .08 * (1 - abs(u))))
+            rib = (1.07 if u == 0 else .99 if abs(u) < .3 else .95 if abs(u) < .7 else .92) + t * .045 + vein
+            row.append(s.vert(v, tuple(min(1.0, max(.12, c * rib)) for c in base), .88 + .10 * (1 - abs(u) * .7)))
         rows.append(row)
-    s.strip(rows, 5)
+    s.strip(rows, 7)
 
 
 def alder_branchlet(seed, cell):
@@ -711,7 +715,7 @@ def alder_branchlet(seed, cell):
 def render(out,keys=None):
     """`keys`: render only those species (the others keep their renders)"""
     out.mkdir(exist_ok=True,parents=True)
-    scene=ensure_scene();scene.cycles.samples=6
+    scene=ensure_scene();scene.cycles.samples=28
     colour,normal=material('woodland-leaf-pigment','colour'),material('woodland-leaf-normal','normal')
     for idx,key in enumerate(SPECS):
         if keys and key not in keys: continue

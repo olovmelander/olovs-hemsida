@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { treeGlb } from './tree-glb.mjs';
 import { decodePNG } from '../../../geobuild/png.mjs';
-import { encodeRGBA } from './make_leaf_atlas.mjs';
+import { encodePNG } from './tree-png.mjs';
 
 const dir = process.argv[2];
 if (!dir) throw new Error('Pass the directory martall.py and martall_sprigs.py wrote');
@@ -31,7 +31,7 @@ function colourAtlas(filename) {
     const v = data[i + c];
     if (v % 2 && v !== 255) data[i + c] = v % 4 === 1 ? v - 1 : v + 1;
   }
-  return encodeRGBA(width, height, data);
+  return encodePNG(width, height, data);
 }
 function publish(bytes, ext) {
   const sha256 = createHash('sha256').update(bytes).digest('hex');
@@ -42,7 +42,9 @@ function publish(bytes, ext) {
 
 const { default: families } = await import(`${new URL(`file:///${module.replaceAll('\\', '/')}`).href}?t=${Date.now()}`);
 const before = families.coastal;
-const shipped = JSON.parse(fs.readFileSync(path.join(root, 'realistic-visby.json'))).species.find(s => s.key === 'tall');
+const visbyManifest = JSON.parse(fs.readFileSync(path.join(root, 'realistic-visby.json')));
+const shipped = visbyManifest.species.find(s => s.key === 'tall');
+const budgets = visbyManifest.budgets ?? { hero: 12000, full: 3000 };
 const foliage = {
   atlas: publish(colourAtlas(path.join(packed, 'coastal.png')), 'png'),
   normals: publish(fs.readFileSync(path.join(packed, 'coastal-normal.png')), 'png'),
@@ -53,11 +55,11 @@ const foliage = {
 const forms = fs.existsSync(path.join(dir, 'variants.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'variants.json')))
   : shipped.variants.map((v, index) => ({ index, habit: index, seed: v.seed }));
 const variants = forms.map(({ index, habit, seed }) => {
-  const original = shipped.variants[habit], tiers = {};
+  const tiers = {};
   for (const tier of ['hero', 'full']) {
     const data = JSON.parse(fs.readFileSync(path.join(dir, `coastal-${index}-${tier}.json`)));
     const tris = (data.crown.index.length + data.trunk.index.length) / 3;
-    if (tris !== original.tiers[tier].tris) throw new Error(`coastal ${index} ${tier}: ${tris} triangles, the course ships ${original.tiers[tier].tris}`);
+    if (!Number.isInteger(tris) || tris > budgets[tier]) throw new Error(`coastal ${index} ${tier}: ${tris} triangles exceeds budget ${budgets[tier]}`);
     tiers[tier] = { ...publish(treeGlb(data), 'glb'), tris };
   }
   return index < shipped.variants.length ? tiers : { habit, seed, ...tiers };

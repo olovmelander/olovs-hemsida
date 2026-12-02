@@ -75,7 +75,7 @@ import { persistDevOverlay, readDevOverlay, terrainBadgeVisible } from './engine
 import { teePadSurfaceOwners } from './engine/tee-surface-ownership.mjs';
 import { treeFadeClock, treeFadeDuration, attachTreeFade, createFadeAttribute, PAIR, drainAt, reversedFade, FADE_EPOCH_S } from './engine/tree-fade.mjs';
 import { initialTreeTierCapacity, reserveTreeTier, treeTierAllocation } from './engine/tree-tier-capacity.mjs';
-import { distantHeroReviewPixels } from './engine/distant-hero-review.mjs';
+import { distantHeroReviewPixels, nearTreeShares } from './engine/distant-hero-review.mjs';
 import { createGroundClamp, GROUND_CLAMP } from './engine/camera-clamp.mjs';
 import { createCameraBreathing } from './engine/camera-breathing.mjs';
 import { coastalCameraNear } from './engine/coastal-camera-depth.mjs';
@@ -2104,6 +2104,11 @@ const LOCAL_HEIGHT = new URLSearchParams(location.search).get('localheight') ===
 /* Crowns glow at the edge against a low sun, meshes and impostors alike
    (ghibli-foliage-material.mjs foliageBackLight); ?backlight=0 is the before. */
 const CROWN_BACK_LIGHT = new URLSearchParams(location.search).get('backlight') !== '0';
+/* THE SUN THROUGH A CROWN (engine/crown-depth.mjs CROWN_SUN, 2 December): a bough under another bough, and a
+   crown's far side, take the sky's light alone. ?crownsun=0 is the before. */
+const CROWN_SUN_ON = new URLSearchParams(location.search).get('crownsun') !== '0';
+/* each impostor atlas's crown: its mean fit (the atlas record itself is frozen) */
+const CROWN_SUN_FITS = new WeakMap();
 /* THE PAINTED CANOPY (engine/ghibli-foliage-material.mjs, after serenity-blocks'
    Odyssey crowns): the crowns' light in three tones cut by wide band edges that
    the crown's depth, its clumps and each tree move, with a warm cap on every
@@ -2148,6 +2153,7 @@ const startGhibliLoad = async () => {
       bandTier: TREE_BANDS ? 'full' : null,
       /* ?crowndepth=0 is the before: every card of a crown one flat colour */
       crownDepth: new URLSearchParams(location.search).get('crowndepth') !== '0',
+      crownSun: CROWN_SUN_ON,
       /* the painted canopy's masses (engine/crown-puffs.mjs); ?canopy=0 or ?puffs=0 is the before */
       puffs: CANOPY_ON && new URLSearchParams(location.search).get('puffs') !== '0' });
     console.info(`ghibli trees: ${loaded.summary.revision || loaded.summary.design}, ${loaded.summary.tier} meshes, ${loaded.summary.files} assets, ${(loaded.summary.bytes / 1024).toFixed(0)} kB`);
@@ -5756,6 +5762,9 @@ const TREE_LOD = {
   /* 48 px by default; ?distanthero=24 is the before, 0 restores geographic detail, 16 compares
      the conservative threshold. Only zone A/B Hero trees may demote. */
   distantHeroPx: distantHeroReviewPixels(location.search),
+  /* what stands near the eye is a model whatever its place (engine/distant-hero-review.mjs nearTreeShares):
+     the shares of the view's height above which a tree is drawn as Full, and as Hero; ?neartree=0 is the before */
+  nearFull: nearTreeShares(location.search).full, nearHero: nearTreeShares(location.search).hero,
   /* frames a tree must want its new tier for before it switches: a fast camera
      wobbles a tree's size across a threshold and back within a fade, and each
      wobble was a crossfade -- 450 a second in a flight, most of them reversals */
@@ -5782,6 +5791,7 @@ const TREE_LOD = {
       /* ?foliageshadow=mip is the before: the cards' shadow cut on the mip the shadow map picks */
       mipShadow: new URLSearchParams(location.search).get('foliageshadow') === 'mip',
       backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, coverage: CROWN_COVERAGE_ON, canopy: CANOPY_ON, realistic: foliage.realistic === true,
+      crownSun: CROWN_SUN_ON,
       woodland: foliage.woodland,
       /* the modelled sprigs' normals and light through, and the atlas's own leaf mean (engine/ghibli-foliage-material.mjs); ?leafnormals=0 is the before */
       normals: new URLSearchParams(location.search).get('leafnormals') !== '0' ? foliage.normals ?? null : null, mean: foliage.mean ?? null,
@@ -5870,6 +5880,8 @@ const TREE_LOD = {
         const trunkColor = new THREE.Color(...form.trunkMean).multiply(new THREE.Color(SPECIES[s].tc));
         const args = { ...form.mesh, trunkColor, foliage: form.foliage };
         const atlas = bakeImpostorAtlas(renderer, args);
+        /* the crown's mean fit of the sun through it, for the billboard's own share (engine/crown-depth.mjs CROWN_SUN) */
+        if (CROWN_SUN_ON && form.mesh.crown.userData.crownSun) CROWN_SUN_FITS.set(atlas, form.mesh.crown.userData.crownSun);
         if (isBroadleaf(form.foliage.key)) WINTER.impostors.push({ atlas, args });
         return atlas;
       });
@@ -5884,6 +5896,7 @@ const TREE_LOD = {
       /* the authored birches turn to deep amber, so their impostors take the preset's gold darkened to match */
       crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, fade: true,
       backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic,
+      crownSun: CROWN_SUN_FITS.get(atlas) ?? null,
     });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.castShadow = IMPOSTOR_SHADOWS;
@@ -6290,6 +6303,15 @@ function updateTreeTiers() {
   // still run every frame. Screen mode and unfinished dwell never reuse it.
   const zoneMode = TREE_LOD.lodMode === 'zone', ZT = TREE_LOD.zoneTiers;
   const distantHeroPx = TREE_LOD.distantHeroPx || 0;
+  /* nearness raises a tree's detail only beside the pixel rule (the geographic opt-out keeps place alone), and only
+     in the cells within reach of the tallest tree's threshold: the other cells' outer trees are not measured */
+  const nearOn = zoneMode && distantHeroPx && !force;
+  const nearFullPx = nearOn ? (TREE_LOD.nearFull || 0) * viewportH : 0, nearHeroPx = nearOn ? (TREE_LOD.nearHero || 0) * viewportH : 0;
+  let nearReach = 0;
+  if (nearFullPx || nearHeroPx) {
+    TREE_LOD.tallest ??= TREE_LOD.tiers.reduce((top, sp) => sp ? sp.treeH.reduce((a, b) => Math.max(a, b), top) : top, 1);
+    nearReach = TREE_LOD.tallest * Kpx / (Math.min(nearFullPx || Infinity, nearHeroPx || Infinity) * (1 - hy));
+  }
   const decisionKey = force || (zoneMode && !distantHeroPx ? ZT.reduce((key, tier, i) => key | ((tier === 4 ? 1 : 0) << i), 16) : 0);
   const floorA = TREE_LOD.floors[0], floorB = TREE_LOD.floors[1], reachH = TREE_LOD.floorReach[0], reachF = TREE_LOD.floorReach[1], floorAFar = Math.max(floorA, 2);
   const cells = TREE_LOD.cells;
@@ -6327,6 +6349,7 @@ function updateTreeTiers() {
     if (decisionKey && !reset && wasVisible && c.tierDecisionKey === decisionKey) continue;
     let settled = true;
     let pxCell = 0;
+    const nearCell = nearReach > 0 && Math.hypot(Math.max(c.x0 - cx, 0, cx - c.x1), Math.max(c.y0 - cy, 0, cy - c.y1), Math.max(c.z0 - cz, 0, cz - c.z1)) < nearReach;
     if (cellMode) {
       const dx = Math.max(c.x0 - cx, 0, cx - c.x1), dy = Math.max(c.y0 - cy, 0, cy - c.y1), dz = Math.max(c.z0 - cz, 0, cz - c.z1);
       pxCell = TREE_LOD.nominalHeight * Kpx / Math.max(1, Math.hypot(dx, dy, dz));
@@ -6340,7 +6363,7 @@ function updateTreeTiers() {
         // Geographic opt-out and forced review tiers skip distance.
         // The distant-Hero exception only considers zone A/B trees.
         let d = 1, px = 0;
-        if (!force && (!zoneMode || (distantHeroPx && Z[k] > 0 && Z[k] <= 2))) {
+        if (!force && (!zoneMode || (distantHeroPx && ((Z[k] > 0 && Z[k] <= 2) || nearCell)))) {
           const dx = imp[k * 6] - cx, dy = CY[k] - cy, dz = imp[k * 6 + 2] - cz;
           d = Math.max(1, Math.sqrt(dx * dx + dy * dy + dz * dz));
           px = cellMode ? pxCell : H[k] * Kpx / d;
@@ -6356,6 +6379,12 @@ function updateTreeTiers() {
             // complementary fade below. Fresh/reset trees use the threshold.
             const band = reset || !was ? 1 : was < 4 ? 1 - hy : 1 + hy;
             if (px < distantHeroPx * band) want = 4;
+          }
+          /* near the eye: Hero for what fills the view, the Full model for what its impostor can no longer show */
+          if (nearCell && want !== 1) {
+            const fresh = reset || !was;
+            if (nearHeroPx && px > nearHeroPx * (fresh ? 1 : was === 1 ? 1 - hy : 1 + hy)) want = 1;
+            else if (want === 4 && nearFullPx && px > nearFullPx * (fresh ? 1 : was < 4 ? 1 - hy : 1 + hy)) want = 2;
           }
         }
         else if (!was || reset) { want = 1; while (want < 4 && px < thr[want - 1]) want++; }
@@ -6806,7 +6835,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     for (const [s, groups] of vistaForms.entries()) for (const [v, list] of groups.entries()) {
       if (!list.length) continue;
       const geo = createImpostorGeometry(list.length);
-      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic });
+      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
       const posA = geo.getAttribute('aImpostorPos'), parA = geo.getAttribute('aImpostorParam');
       const form = GHIBLI.species[s].variants[v];
       const th = GHIBLI.summary.woodland ? form.templateHeight : SPECIES[s].templateHeight || 13;

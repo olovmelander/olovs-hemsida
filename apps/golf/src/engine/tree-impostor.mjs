@@ -20,11 +20,11 @@ import * as THREE from 'three/webgpu';
 import {
   Fn, float, vec2, vec3, vec4, color, uv, attribute, varying, texture, cameraPosition, uniform,
   cameraProjectionMatrix, cameraWorldMatrix,
-  normalize, abs, floor, fract, select, dot, pow, saturate, sin, cos,
+  normalize, abs, floor, fract, select, dot, pow, saturate, sin, cos, smoothstep,
   transformNormalToView, positionWorld, positionGeometry, normalWorldGeometry,
 } from 'three/tsl';
 import { treeFadeMask, createFadeAttribute } from './tree-fade.mjs';
-import { paintedFoliageColour, foliageLight, foliageSurfacePigment, foliageFacingSun, leafNormal, IMPOSTOR_BACK_EDGE } from './ghibli-foliage-material.mjs';
+import { paintedFoliageColour, foliageLight, foliageSurfacePigment, foliageFacingSun, leafNormal, crownSunToward, IMPOSTOR_BACK_EDGE } from './ghibli-foliage-material.mjs';
 import { coverOpaqueBackdrop } from './msaa-coverage.mjs';
 
 /** The harness's debug switch for materials built with `debug: true`:
@@ -55,6 +55,15 @@ export const impostorBend = uniform(IMPOSTOR_BEND);
  * box size (docs/tree-shadows-zoom.md).
  */
 export const IMPOSTOR_SHADOW_COVERAGE = 0.5;
+/**
+ * A CROWN OF SPRAYS IS HALF SKY. Where one shadow texel spans metres of a crown the filtered coverage sits near
+ * the crown's mean, and the cut that keeps a twig's gaps open at a fine texel then drops most of an airy crown's
+ * shadow: in the sun's widest boxes the alder's and the martall's impostors kept under 0.7 of theirs, down to
+ * 0.44 (2 December, with the finer cards of the 12,000-triangle crowns; check-tree-shadows' `thin` rows). So
+ * between `texels` metres a shadow texel the realistic crowns' cut eases down by `ease`. Under a metre -- every
+ * box the mesh-against-impostor gate reads -- it is as it was.
+ */
+export const IMPOSTOR_FAR_SHADOW = Object.freeze({ texels: [1.0, 2.2], ease: 0.09 });
 
 /* Two facts about render targets that decide the atlas layout, both read
    out of three.js 0.185 rather than assumed:
@@ -405,7 +414,7 @@ const enableImpostorCoverage = coverOpaqueBackdrop;
  * crossfades (`fade`), `aFade` (engine/tree-fade.mjs). The quad's own `uv`
  * runs 0..1.
  */
-export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn = float(0), roughness = 0.92, debug = null, fade = false, backLight = true, sunlit = null, canopy = false } = {}) {
+export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn = float(0), roughness = 0.92, debug = null, fade = false, backLight = true, sunlit = null, canopy = false, crownSun = null } = {}) {
   const material = atlas.foliage ? new THREE.MeshBasicNodeMaterial() : new THREE.MeshStandardNodeMaterial({ roughness, metalness: 0, flatShading: false });
   const n = atlas.framesPerSide;
   const cell = 1 / n;
@@ -564,6 +573,10 @@ export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn 
   // silhouette keeps those gaps in the baked coverage without the much
   // higher overhead cutoff of the earlier, denser spruce model.
   if (atlas.foliage?.woodland && atlas.foliage.key === 'gran' && atlas.foliage.meshTier === 'full') shadowCoverage = .55;
+  if (atlas.foliage?.realistic) {
+    const farTexel = uv().fwidth().length().mul(2 * atlas.radius);
+    shadowCoverage = float(shadowCoverage).sub(smoothstep(IMPOSTOR_FAR_SHADOW.texels[0], IMPOSTOR_FAR_SHADOW.texels[1], farTexel).mul(IMPOSTOR_FAR_SHADOW.ease));
+  }
   const shadowCut = coverage.greaterThan(atlas.shadowThreshold ?? shadowCoverage);
   material.maskShadowNode = fade ? shadowCut.and(treeFadeMask()) : shadowCut;
   material.shadowSide = THREE.DoubleSide;
@@ -586,7 +599,9 @@ export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn 
       tint:tint.xyz,seed:tint.w,autumn,realistic:atlas.foliage.realistic,
       backLight:backLight ? foliageFacingSun(view.negate(), sunDirection).mul(IMPOSTOR_BACK_EDGE) : null, sunlit,
       /* the painted canopy's tones, per pixel from the baked normal; the crown's depth is already in the baked albedo */
-      canopy});
+      canopy,
+      /* the sun through the crown (crown-depth.mjs CROWN_SUN): the crown's mean fit along the baked normal */
+      crownSun:crownSun?crownSunToward(vec3(...crownSun),nWorld,sunDirection):null});
     /* the trunk's direct light gives way in a cloud's shade as the crown's does (sunlit, cloud-shadow.mjs) */
     const barkDirect = nWorld.dot(sunDirection).max(0).mul(.65);
     const barkLight = (sunlit ? barkDirect.mul(sunlit) : barkDirect).add(.55);

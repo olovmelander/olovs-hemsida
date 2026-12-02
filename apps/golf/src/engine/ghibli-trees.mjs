@@ -7,7 +7,7 @@
 import { GHIBLI_SPECIES, GHIBLI_COLOURS, GHIBLI_FOLIAGE_REVISION, VISBY_PINE_REVISION,
   fetchGlb, loadFoliageAtlas, validateAsset, fitFoliageTier } from './ghibli-tree-assets.mjs';
 export { GHIBLI_SPECIES, GHIBLI_COLOURS, GHIBLI_FOLIAGE_REVISION, VISBY_PINE_REVISION } from './ghibli-tree-assets.mjs';
-import { bakeCrownDepth } from './crown-depth.mjs';
+import { bakeCrownDepth, bakeCrownSun } from './crown-depth.mjs';
 import { bakePuffNormals, CROWN_PUFFS } from './crown-puffs.mjs';
 
 /* THE REALISTIC CATALOGUE (treeset v2, 3 November; owner request: trees as realistic as the new
@@ -16,8 +16,8 @@ import { bakePuffNormals, CROWN_PUFFS } from './crown-puffs.mjs';
    (tools/blender-tree-study/realistic/). The default since 4 November (owner request);
    ?treeset=v1 is the before, the painted catalogue. Visby has its own of each, with its coastal
    pine: the same growth forms and boxes as the painted one the owner kept. */
-export const REALISTIC_TREE_REVISION = 'realistic-v2-2026-11-30';
-export const REALISTIC_VISBY_REVISION = 'realistic-visby-2026-11-30';
+export const REALISTIC_TREE_REVISION = 'realistic-v2-2026-12-02';
+export const REALISTIC_VISBY_REVISION = 'realistic-visby-2026-12-02';
 export const PLAYER_TREE_SETS = Object.freeze(['v1', 'v2']);
 /** The catalogue a visit draws: the realistic one, or ?treeset=v1 the painted one; any other value is ignored. */
 export function playerTreeSet(search = '') {
@@ -42,7 +42,7 @@ export function playerTreeMeshTier(search = '', lowQuality = false) {
 /* relief loads the realistic catalogue's leaf normals and bark maps; false leaves them out and
    draws what ?leafnormals=0&bark=0 draws, the models and the leaves' own colours. */
 /* bandTier also loads that tier's meshes as `band`, for the trees further from the holes (main.js TREE_BANDS) */
-export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false } = {}) {
+export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl = fetch, courseSlug = null, tier = 'hero', crownDepth = true, crownSun = true, puffs = false, treeset = 'v1', relief = true, bandTier = null, playingHeight = false, treeArt = false, shrubSprigs = false } = {}) {
   if (!PLAYER_TREE_MESH_TIERS.includes(tier)) throw new Error(`Ghibli trees: the player draws no ${tier} tier`);
   const coastalPine = courseSlug === 'visby';
   const realistic = treeset === 'v2';
@@ -81,11 +81,11 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl 
       // Publish the paired maps and their reflectance together. A missing
       // relief map must never light one shoot using a different shoot's normals.
       const loadSprigs = async (records, retainVerified) => {
-        const map = await loadFoliageAtlas(base, records.atlas, fetchImpl, { retainVerified });
+        const map = await loadFoliageAtlas(base, records.atlas, fetchImpl, { retainVerified, sharp: relief });
         let normals = null;
         try {
           if (realistic && relief && records.normals)
-            normals = await loadFoliageAtlas(base, records.normals, fetchImpl, { linear: true, retainVerified });
+            normals = await loadFoliageAtlas(base, records.normals, fetchImpl, { linear: true, retainVerified, sharp: relief });
         } catch (error) {
           map.dispose();
           map.image?.close?.();
@@ -184,6 +184,8 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl 
       jobs.push(async () => {
         const mesh = await loadTier(tier);
         if (!mesh.crown.attributes.uv) throw new Error(`Ghibli foliage ${key}/${tier} lacks UVs`);
+        /* the sun through the crown reads the modelled crown's own normals, before any puff turns them */
+        if (crownSun && realistic) bakeCrownSun(mesh.crown);
         if (crownDepth) bakeCrownDepth(mesh.crown);
         if (puffs) bakePuffNormals(mesh.crown, key === 'gran'
           ? { puffs: CROWN_PUFFS.spruce[tier] ?? CROWN_PUFFS.spruce.full, tierWeight: CROWN_PUFFS.spruce.tierWeight }
@@ -194,6 +196,7 @@ export async function loadGhibliTrees({ baseUrl = '/', variants = 12, fetchImpl 
       if (bandRec) {
         jobs.push(async () => {
           const mesh = await loadTier(bandTier);
+          if (crownSun && realistic) bakeCrownSun(mesh.crown);
           if (crownDepth) bakeCrownDepth(mesh.crown);
           item.band = mesh;
         });

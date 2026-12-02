@@ -8,7 +8,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { decodePNG } from '../../../geobuild/png.mjs';
-import { encodeRGBA } from './make_leaf_atlas.mjs';
 import { encodePNG } from './tree-png.mjs';
 
 const [renders, out] = process.argv.slice(2);
@@ -32,7 +31,7 @@ for (const key of keysAt > 0 ? process.argv[keysAt + 1].split(',') : ['björk', 
   for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) for (let k = 0; k < 4; k++) {
     let s = 2; for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) s += normal[((y * 2 + dy) * W + x * 2 + dx) * 4 + k];
     small[(y * W2 + x) * 4 + k] = s >> 2; }
-  const cb = encodeRGBA(W, H, colour), nb = encodePNG(W2, H2, small, { opaque: true });
+  const cb = encodePNG(W, H, colour, { opaque: true }), nb = encodePNG(W2, H2, small, { opaque: true });
   fs.writeFileSync(path.join(out, `bark-${key}.png`), cb);
   fs.writeFileSync(path.join(out, `bark-${key}-normal.png`), nb);
   record.species[key] = { colour: { bytes: cb.length, sha256: sha(cb) }, normal: { bytes: nb.length, sha256: sha(nb) },

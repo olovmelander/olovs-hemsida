@@ -1,6 +1,7 @@
 /* The modelled sprigs' atlases (sprig_atlas.py's renders) for the realistic catalogue: per species
-   <out>/<key>.png -- the colour, straight alpha, the colour bled into the clear texels so the mipmaps
-   do not darken the edges -- and <out>/<key>-normal.png -- the card-frame normal in R and G, the light
+   <out>/<key>.png -- the colour, the colour bled into the clear texels so the mipmaps do not darken the
+   edges, and the alpha a short distance field round the leaves' outline (leaf-contour.mjs: the cut at
+   0.5 is the render's own, and stays a smooth curve however close the leaf is seen) -- and <out>/<key>-normal.png -- the card-frame normal in R and G, the light
    through in B, the coverage in A (clear texels flat and opaque to light) -- and <out>/atlas.json with
    their bytes, hashes and the colour's mean over the leaves. With --preview, <out>/preview.png: each
    species tinted and lit from the upper left by its normals, on the sky.
@@ -10,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { decodePNG, encodePNG } from '../../../geobuild/png.mjs';
-import { encodeRGBA } from './make_leaf_atlas.mjs';
 import { encodePNG as encodeFiltered } from './tree-png.mjs';
+import { contourAlpha, LEAF_CONTOUR } from './leaf-contour.mjs';
 
 const [renders, out] = process.argv.slice(2);
 const preview = process.argv.includes('--preview');
@@ -69,7 +70,13 @@ for (const key of KEYS) {
   }
   for (let k = 0; k < 3; k++) mean[k] /= Math.max(1, leaves);
   bleed(colour, W, H);
-  const colourPng = encodeRGBA(W, H, colour), normalPng = encodeFiltered(W >> 1, H >> 1, half(normal, W, H), { opaque: true });
+  /* the outline as a distance field, each of the atlas's cells on its own (--coverage keeps the render's alpha) */
+  if (!process.argv.includes('--coverage')) {
+    const coverage = Float32Array.from({ length: W * H }, (_, i) => c.data[i * 4 + 3] / 255);
+    const field = contourAlpha(coverage, W, H, LEAF_CONTOUR);
+    for (let i = 0; i < W * H; i++) colour[i * 4 + 3] = Math.round(field[i] * 255);
+  }
+  const colourPng = encodeFiltered(W, H, colour), normalPng = encodeFiltered(W >> 1, H >> 1, half(normal, W, H), { opaque: true });
   fs.writeFileSync(path.join(out, `${key}.png`), colourPng);
   fs.writeFileSync(path.join(out, `${key}-normal.png`), normalPng);
   record[key] = { bytes: colourPng.length, sha256: sha(colourPng), mean: mean.map(v => +v.toFixed(4)),
@@ -85,7 +92,7 @@ if (preview) {
   const L = [-0.45, 0.55, 0.7], Ln = Math.hypot(...L);
   previews.forEach((p, n) => {
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const i = (y * 2 * p.W + x * 2) * 4, a = p.colour[i + 3] / 255;
+      const i = (y * 2 * p.W + x * 2) * 4, a = Math.min(1, Math.max(0, (p.colour[i + 3] / 255 - .5) * 8 + .5));
       const nx = p.normal[i] / 127.5 - 1, ny = p.normal[i + 1] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
       const lit = 0.35 + 0.75 * Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / Ln) + 0.15 * (p.normal[i + 2] / 255);
       for (let k = 0; k < 3; k++) {

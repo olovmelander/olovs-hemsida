@@ -79,62 +79,58 @@ def brush(sp, a, b, sag, rng, flush=True, age=0.0, density=1.0):
         sp.tube([b - axis * 0.004, bud, bud + axis * 0.012], [0.0042, 0.0036, 0.0008], (0.62, 0.48, 0.34), sides=5)
 
 
-def branchlet(cell):
-    """One cell's branchlet. Cells 0 and 1 stand up (the pad's top and rim), 2 and 3 lie flat (its underside)."""
-    rng = random.Random(91307 + cell * 271)
+def branchlet(cell, inland=False):
+    """One cell's branchlet. Cells 0 and 1 stand up (the pad's top and rim), 2 and 3 lie flat (its underside).
+    `inland` models slightly longer, airier paired Scots pine needle brushes over warm cinnamon-orange inner twigs."""
+    rng = random.Random((95113 if inland else 91307) + cell * 271)
     sp = Sprig()
     flat = cell >= 2
+    wood_col = (0.43, 0.27, 0.16) if inland else WOOD
     base = Vector((rng.uniform(0.45, 0.55), 0.04, -0.03))
     shoots, stems = [], []
-    # a cushion: shoots crowded through a dome over one low knot, each pointing out of it and up, so the card is
-    # a dense bristling mass of needles; a few spurs and twigs show through it. The standing cells' dome is tall
-    # (the pad's top and rim); the flat cells' is low and wide, older and twiggier (its underside).
     knot = Vector((rng.uniform(0.47, 0.53), rng.uniform(0.05, 0.08), 0.0))
     stems.append((base, knot, Vector((0, 0, 0.01)), 0.012))
     half_w, height = (0.44, 0.86) if not flat else (0.46, 0.62)
-    for j in range(6):
-        ang = math.radians(25 + 130 * (j + rng.uniform(0.2, 0.8)) / 6)
-        d = Vector((math.cos(ang) * half_w, math.sin(ang) * height, 0.0)) * rng.uniform(0.45, 0.65)
-        stems.append((knot, knot + d, Vector((0, -0.01, rng.uniform(-0.01, 0.01))), 0.0075))
-    n = 104 if not flat else 92
+    for j in range(7 if inland else 6):
+        ang = math.radians(22 + 136 * (j + rng.uniform(0.2, 0.8)) / (7 if inland else 6))
+        d = Vector((math.cos(ang) * half_w, math.sin(ang) * height, 0.0)) * rng.uniform(0.46, 0.68)
+        stems.append((knot, knot + d, Vector((0, -0.01, rng.uniform(-0.012, 0.012))), 0.0072))
+    n = (98 if not flat else 86) if inland else (104 if not flat else 92)
     placed = 0
     while placed < n:
         x = rng.uniform(-half_w, half_w)
         y = rng.uniform(0.06, height)
         if (x / half_w) ** 2 + ((y - 0.02) / height) ** 2 > 1: continue
-        at = Vector((knot.x + x, knot.y + y * 0.92, rng.uniform(-0.05, 0.05)))
+        at = Vector((knot.x + x, knot.y + y * 0.92, rng.uniform(-0.055, 0.055)))
         out = (at - knot); out = out.normalized() if out.length > 1e-4 else Vector((0, 1, 0))
         up = Vector((0, 1, 0)) * (0.55 if not flat else 0.2)
         dd = (out * (0.7 if not flat else 0.9) + up + Vector((rng.uniform(-0.35, 0.35), rng.uniform(-0.1, 0.15), rng.uniform(-0.4, 0.4)))).normalized()
-        L = rng.uniform(0.055, 0.095)
+        L = rng.uniform(0.064, 0.108) if inland else rng.uniform(0.055, 0.095)
         a = at - dd * L * 0.45
-        age = rng.uniform(0.0, 0.35) if not flat else rng.uniform(0.25, 0.7)
+        age = rng.uniform(0.0, 0.32) if not flat else rng.uniform(0.22, 0.68)
         shoots.append((a, a + dd * L, Vector((0, -0.004, 0.003)), age))
-        if rng.random() < (0.12 if not flat else 0.25):   # a little of the twig behind it shows
-            stems.append((knot.lerp(a, rng.uniform(0.7, 0.85)), a, Vector((0, -0.003, 0.002)), 0.0038))
+        if rng.random() < (0.16 if not flat else 0.28):
+            stems.append((knot.lerp(a, rng.uniform(0.68, 0.85)), a, Vector((0, -0.003, 0.002)), 0.0038))
         placed += 1
     for (a, b, sag, r) in stems:
-        path = [bend(a, b, sag, t) for t in (0, 0.34, 0.67, 1)]
-        sp.tube(path, [r, r * 0.85, r * 0.7, r * 0.5], WOOD, sides=5)
+        path = [bend(a, b, sag, t) for t in (0, 0.25, 0.5, 0.75, 1)]
+        sp.tube(path, [r, r * 0.88, r * 0.76, r * 0.63, r * 0.5], wood_col, sides=5)
     for (a, b, sag, age) in shoots:
-        sp.tube([a, b], [0.0032, 0.0018], WOOD, sides=4)
-        brush(sp, a, b, sag, rng, flush=True, age=age, density=1.15 if not flat else 1.0)
+        sp.tube([a, b], [0.0030, 0.0016], wood_col, sides=4)
+        brush(sp, a, b, sag, rng, flush=True, age=age, density=(1.10 if not flat else 0.98) if inland else (1.15 if not flat else 1.0))
     return sp
 
 
 def render(output, family='coastal'):
     """The four cells into one atlas, colour then normal, in the approved 2 x 2 layout: <family>-colour.png and
-    <family>-normal.png. `coastal` is the martall's; `inland` the inland pine's (pack_scots_pine.mjs), the same
-    cushions (owner request, 30 November: the inland pines' crowns read as broadleaf). Two inland branch ends were
-    tried first, round tufts and then long brushes along open twigs: on its 1.85 m cards their separate masses mipped
-    into ovals and read as small round leaves. Dense cushions keep a ragged needle mass at every distance."""
+    <family>-normal.png. `coastal` is the martall's; `inland` the inland pine's (pack_scots_pine.mjs)."""
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     sc = ensure_scene()
-    sc.cycles.samples = 10
+    sc.cycles.samples = 28
     mats = [(kind, material('Martall ' + kind, kind), view) for kind, view in [('colour', 'Standard'), ('normal', 'Raw')]]
     objects = []
     for cell in range(4):
-        sp = branchlet(cell)
+        sp = branchlet(cell, inland=(family == 'inland'))
         lo = [min(v[d] for v in sp.V) for d in (0, 1)]
         hi = [max(v[d] for v in sp.V) for d in (0, 1)]
         scale = 0.94 / max(hi[0] - lo[0], hi[1] - lo[1])

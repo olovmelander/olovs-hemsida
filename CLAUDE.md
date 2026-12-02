@@ -66,6 +66,16 @@ this guide or the current production workflow.
   detail goes by where a tree stands, never by how far the camera is, so never
   add a distance ladder: tree meshes are the frame's largest cost, and a tier by
   place keeps every tree still in flight (`tree-flight.test.mjs` holds it).
+  Place sets the least a tree is drawn with. Since 2 December nearness may raise
+  it and nothing else may (the camera walks anywhere now, and a tree off the
+  corridor seen from 20 m was a billboard magnified into blocks): a tree taller
+  than 13% of the view (140 px at 1080p, where its impostor's picture runs out)
+  is drawn as Full, and above 39% as Hero, whatever its zone (`nearTreeShares`,
+  `?neartree=0`). They are shares of the view's height, never pixels: in pixels
+  a 4K screen raises trees at twice the distance. No tee, green or hole flight
+  brings a tree off the corridor that near, so those views still switch nothing. A
+  Hero-to-Full band by pixels inside the corridor was tried the same day and
+  removed: it drew two thirds of a tee view's Hero trees as Full.
   The catalogue is the realistic one (owner request, 4 November; `?treeset=v1`
   is the painted before), and Visby has its own of each, for its coastal pine.
   Low quality
@@ -718,7 +728,7 @@ land cover's WATER class is a colour verdict: never paint from it. See
       (separate tufts on 1.85 m cards mip into round leaves). The silver birch
       (`weeping_birch`, `woodland_trees.py`) has seamless arched white limbs,
       double-serrated ovate-deltoid 2-role foliage cards (`woodland_sprigs.py`),
-      the catalogue's ceiling (`BIRCH_TRIS`, 6,500 and 2,552) spent on leaves,
+      the catalogue's ceiling (`BIRCH_TRIS`, then 6,500 and 2,552) spent on leaves,
       and fresh green `REALISTIC_FOLIAGE.bjork`. Norway spruce (`spruce`) adds
       its own 2-role bottle-brush + weeping sprig atlas in `woodland-sprigs.mjs`
       (with 512 px `lowAtlas`) across three Nordic forms (forest skirt,
@@ -727,6 +737,51 @@ land cover's WATER class is a colour verdict: never paint from it. See
       alder sprig atlases, continuous Catmull-Rom limbs, riparian multi-stem
       alder forms, harmonized `REALISTIC_FOLIAGE` palettes, and tuned
       `REALISTIC_BARK.reliefBy`.
+    - **Smoother, deeper trees** (owner request, 2 December; see
+      [the trees of 2 December](docs/visual-trees-2026-12-02.md)):
+      - **Budgets.** Hero 12,000 and Full 3,000 triangles a tree (the
+        catalogues' `budgets`; they were 6,500 and 2,552), spent on rounder
+        wood (collars, more rings and sides) and on cambered six-vertex cards.
+        The packers hold every form to the budget; the pine tests hold each
+        tier to its form's own count and Full under half of Hero.
+      - **Leaf outlines are a distance field** (`leaf-contour.mjs`, in
+        `pack_sprigs.mjs`, so every species' atlas): the alpha is the signed
+        distance to the render's own 0.5 contour, 4 texels either side. The cut
+        keeps its area, and stays a smooth curve however close a leaf is seen;
+        as coverage it stepped along the texel grid. `--coverage` packs the
+        before. Bleed and the leaf mean are taken from the render's alpha,
+        before the field replaces it.
+      - **The sun through a crown** (`crown-depth.mjs` `CROWN_SUN`,
+        `bakeCrownSun`; `?crownsun=0`): crowns are unlit materials, so a bough
+        under another bough was as bright as the one above it. The crown-depth
+        sweeps also fit, per vertex, the light reaching it from each side
+        (`aCrownSun`: mean, what the sun's height adds, what its reach along the
+        normal's level heading adds); the crown reads it toward the sun per
+        vertex, shades what stands in the crown's own shadow and gives the lit
+        boughs what the shaded ones lose. The extinction is scaled to one optical
+        depth a crown (`CROWN_SUN.depth`), or a 12,000-triangle crown reads as
+        solid. Impostors carry the crown's mean fit with their baked normal
+        (`CROWN_SUN_FITS` in `main.js`), so the hand-over is as close as before.
+        The fit shares the UVs' vertex buffer: under the temporal AA an instanced
+        crown already binds all eight WebGPU allows. Its share rides to the pixel
+        in the noise's varying; a crown stands at 14 of 15 vertex outputs.
+      - **An airy crown's far shadow** (`IMPOSTOR_FAR_SHADOW` in
+        `tree-impostor.mjs`): past a metre a shadow texel the realistic
+        impostors' shadow cut eases down by 0.09, or the finer cards' crowns
+        (the alder, the martall) kept as little as 0.44 of their shadow in the
+        sun's widest boxes. Under a metre, every box the mesh-against-impostor
+        gate reads, it is as it was.
+      - **A look at every form.** `studio_dump.mjs` and `studio_render.py`
+        (beside the tree builders) draw every form of a checkout's trees in a
+        row, for a build and for its before. They show shapes; judge the look in
+        the player, on matched cameras.
+      - **Look at the wood from under the crown** (`studio_render.py --wood
+        --under`). The rewritten oak passed every whole-tree picture with boughs
+        half a metre through running level at two metres, each a blade ending in
+        a thorn; the owner found it standing under the tree. A limb takes
+        `limb_radii` (girth held, a blunt end in the leaves), never a straight
+        taper to a point, and no broadleaf carries wood below 3.3 m more than
+        1.5 m from its stem (`realistic-trees.test.mjs`).
     - **The spruce's crest** (`crest` in `realistic_trees.py`, 4 November): the
       stem narrows to a point, the top limbs sweep up, the sprays shrink toward
       the tip and upright shoots stand round the leader. Ended at a third of its

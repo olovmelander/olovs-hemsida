@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-01",
-  "usage": "CC0 1.0 PBR barks for all five tree species in the player: resampled to 512 px by tools/blender-tree-study/realistic/bark_pbr.py and shipped as content-addressed PNGs (realistic-v2.json and realistic-visby.json)",
+  "usage": "CC0 1.0 PBR barks for all five tree species in the player: resampled to 1024 px colour + 512 px normal/height by tools/blender-tree-study/realistic/bark_pbr.py and pack_bark.mjs and shipped as content-addressed PNGs (realistic-v2.json and realistic-visby.json)",
   "sources": [
     {
       "use": "the silver birch's white bark",
