@@ -706,6 +706,7 @@ body.gps-on #v2TerrainBadge{top:118px}
       <a id="bootSaved" hidden>Öppna sparad karta</a>
     </span>
     <a id="bootReturn" href="./" hidden>Avbryt</a>
+    <a id="bootLobby" data-relive-exit="home" href="./" hidden>Alla klubbar</a>
   </div>
 </div></div>
 
@@ -723,8 +724,19 @@ body.gps-on #v2TerrainBadge{top:118px}
   };
   var params = new URLSearchParams(location.search);
   var slug = params.get('bana');
+  var relive = params.has('aterupplev') && (!params.has('karta') || params.get('karta') === '0');
   var link = document.getElementById('bootReturn');
-  if (slug) {
+  if (relive) {
+    // Keep the scorecard reachable even if the entry module cannot load.
+    var roundKey = params.get('aterupplev');
+    var example = roundKey.startsWith('exempel-');
+    var roundId = example ? roundKey.slice('exempel-'.length) : roundKey;
+    link.href = './#statistik' + (slug && roundId ? '/' + encodeURIComponent(slug) + '/' + encodeURIComponent(roundId) : '') + (example ? '?exempel=1' : '');
+    link.dataset.reliveExit = 'stats';
+    link.textContent = 'Till statistiken';
+    link.hidden = false;
+    document.getElementById('bootLobby').hidden = false;
+  } else if (slug) {
     var mode = params.get('spela') === '1' ? 'spela' : params.get('karta') === '1' ? 'karta' : '3d';
     var setup = new URLSearchParams();
     ['hal', 'tee'].forEach(function (key) {
@@ -743,7 +755,7 @@ body.gps-on #v2TerrainBadge{top:118px}
     if (!actions.hidden) return;
     var title = document.getElementById('bootTitle');
     if (slug && title.textContent === 'Banvy 3D') title.textContent = slug.replace(/-/g, ' ');
-    link.textContent = 'Till klubbsidan';
+    link.textContent = relive ? 'Till statistiken' : 'Till klubbsidan';
     link.hidden = false;
     document.getElementById('bootRetry').onclick = function () { location.reload(); };
     actions.hidden = false;

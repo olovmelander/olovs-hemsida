@@ -117,7 +117,7 @@ export function reliveRound(storage, slug, roundId, { toCourse, cupOf, parOf = (
    pin, closer the fewer putts were taken. Seeded by round and hole, so the same
    example always plays the same. */
 
-export const EXAMPLE_PREFIX = 'exempel-';
+export { EXAMPLE_PREFIX } from '../shell/router.js';
 
 function seededRandom(seed) {
   let s = (Math.abs(Math.floor(seed)) % 2147483646) + 1;

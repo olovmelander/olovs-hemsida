@@ -409,6 +409,9 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       <button class="set-primary" type="button" data-filter-close>Visa statistik</button>
     </dialog>`;
   const body = el.querySelector('[data-body]');
+  // Touch browsers can follow a link without focusing it. Save the actual
+  // replay launcher as the control to restore on this Statistics entry.
+  body.addEventListener('click', event => event.target.closest('a[data-relive-round]')?.focus({ preventScroll: true }));
   const header = el.querySelector('.st-top');
   const toolbar = header.querySelector('.st-toolbar');
   const nav = header.querySelector('.st-tabs');
@@ -668,7 +671,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     const scoreMeta = row => `${row.holes < row.of ? `${row.holes} av ${row.of}` : row.holes} hål med score · ${puttCoverageText(row.putts)}`;
     const canReplay = ({record, shots}) => courses.some(c => c.slug === record.course) && shots.some(s => Array.isArray(s.from));
     const replayLink = (session, placement) => canReplay(session)
-      ? `<a class="st-view" id="replay-${placement}-${esc(session.record.course)}-${esc(session.record.id)}" href="${import.meta.env.BASE_URL}${reliveUrl(session.record.course, state.example ? `exempel-${session.record.id}` : session.record.id)}">Återupplev i 3D →</a>` : '';
+      ? `<a class="st-view" data-relive-round id="replay-${placement}-${esc(session.record.course)}-${esc(session.record.id)}" href="${BASE}${reliveUrl(session.record.course, session.record.id, { example: state.example, fromStats: true })}">Återupplev i 3D →</a>` : '';
     const latestRow = latest && roundRow(latest.record);
     const versusPrevious = latestRow ? stat.latest?.vsAverage : null;
     const lastHole = latestRow?.singleHole;
