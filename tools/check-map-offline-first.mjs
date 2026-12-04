@@ -73,16 +73,24 @@ try {
   await openHubCourse();
   await page.getByRole('button', { name: 'Reparera offlinebanan' }).waitFor();
   await openSettings();
-  await savedRow.getByRole('link', { name: /Reparera/ }).click();
-  await page.locator('[data-menu-sheet]:visible [data-download]').waitFor();
+  const settingsUrl = page.url();
+  await page.context().setOffline(true);
+  await savedRow.getByRole('button', { name: /Reparera/ }).click();
+  await savedRow.getByRole('button', { name: /Försök igen/ }).waitFor({ timeout: 90000 });
+  assert.equal(page.url(), settingsUrl);
+  await page.context().setOffline(false);
+  await savedRow.getByRole('button', { name: /Försök igen/ }).click();
+  await savedRow.locator('[aria-disabled="true"]').waitFor();
+  await savedRow.getByText('Redo för spel offline').waitFor({ timeout: 90000 });
+  assert.equal(page.url(), settingsUrl);
+  const openMap = savedRow.getByRole('link', { name: /Öppna karta/ });
+  assert.ok(await openMap.evaluate(el => el === document.activeElement));
+  await openMap.click();
+  await wait(() => !!window.V3DMap);
   assert.deepEqual(await page.evaluate(() => [V3DMap.round().begunAt || null, document.querySelector('[data-gps]').getAttribute('aria-pressed')]), [null, 'false']);
-  await wait(() => document.querySelector('[data-download]').textContent === 'Reparera offlinebanan');
-  await page.locator('[data-download]').click();
-  await wait(ready);
   console.log(`First install verified. Evicted code, terrain, download inventory and shell repaired (${count} durable entries).`);
 
   await page.evaluate(() => caches.delete('banvy-map-offline-v1'));
-  await page.locator('[data-menu-sheet] [data-close]').click();
   await page.locator('[data-menu]').click();
   await page.locator('[data-menu-tab="bana"]').click();
   await wait(() => document.querySelector('[data-download]').textContent === 'Reparera offlinebanan');
@@ -132,6 +140,20 @@ try {
   await page.locator('#stats:not([hidden])').waitFor();
   assert.equal(new URL(page.url()).hash, '#statistik');
   console.log('A direct legacy index.html link opens Statistik offline.');
+
+  await context.close();
+  disconnected = false;
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const settings = await fresh.newPage();
+  const settingsPage = new URL('#installningar/offline', base).href;
+  await settings.goto(settingsPage);
+  const layout = settings.locator('[data-offline-course="visby"]');
+  await layout.getByRole('button', { name: /Spara offline/ }).click();
+  await layout.getByText('Redo för spel offline').waitFor({ timeout: 90000 });
+  assert.equal(settings.url(), settingsPage);
+  assert.deepEqual(await settings.evaluate(() => [!!window.V3DMap, !!navigator.serviceWorker.controller,
+    !!localStorage.getItem('banvy-map-offline:visby')]), [false, true, true]);
+  console.log('A fresh device can save a verified course directly from Settings.');
 } finally {
   releaseInstall();
   await browser.close();

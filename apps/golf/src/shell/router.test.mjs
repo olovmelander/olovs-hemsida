@@ -3,7 +3,7 @@
    links this project was shared with, so the mapping is a contract. */
 import { describe, it, expect } from 'vitest';
 import { legacyTarget, LEGACY_PAGES, VIEW_KEYS, courseUrl, detailedUrl, mapUrl, playUrl, parentHubRoute, previousCourseEntry,
-  previousStatsEntry, reliveStatsUrl, reliveUrl } from './router.js';
+  previousMapEntry, previousStatsEntry, reliveMapUrl, reliveStatsUrl, reliveUrl } from './router.js';
 
 const q = url => Object.fromEntries(new URLSearchParams(url.split('?')[1]));
 
@@ -95,6 +95,21 @@ describe('hub returns', () => {
     expect(reliveStatsUrl('upsala', 42)).toBe('/#statistik/upsala/42');
     expect(reliveStatsUrl('angso', 'exempel-1015')).toBe('/#statistik/angso/1015?exempel=1');
     expect(reliveStatsUrl('angso', '')).toBe('/#statistik');
+  });
+
+  it('returns a GPS replay to the archive that opened it, including a different course', () => {
+    const base = 'https://example.org/golf/';
+    const href = base + reliveUrl('angso', 42, { fromMap: 'visby' });
+    const map = base + '?karta=1&bana=visby';
+    const visit = { href, referrer: map, base: '/golf/', historyLength: 2 };
+    expect(previousMapEntry(visit)).toBe(true);
+    expect(previousMapEntry({ ...visit, previousUrl: map })).toBe(true);
+    for (const previousUrl of [null, map.replace('visby', 'angso'), map.replace('karta=1', 'karta=0'), map.replace('/golf/', '/'), base + '#statistik']) {
+      expect(previousMapEntry({ ...visit, previousUrl })).toBe(false);
+    }
+    expect(previousMapEntry({ ...visit, historyLength: 1 })).toBe(false);
+    expect(reliveMapUrl('angso', 42, new URL(href).searchParams)).toBe('/?bana=visby&karta=1&runda=visa&kort=42&kortbana=angso');
+    expect(reliveMapUrl('angso', 42, new URLSearchParams())).toBeNull();
   });
 
   it('only traverses back to Statistics in the same tab and mount', () => {

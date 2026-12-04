@@ -92,24 +92,26 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       </header>
 
       <div class="bv-popover lobby-filter-pop" id="lobbyFilterPop" role="dialog" aria-label="Sortera och filtrera klubbar" hidden>
-        <div class="lfp-group">
-          <p class="lfp-title">Sortera</p>
-          <div class="lfp-pills" role="radiogroup" aria-label="Sortering">
-            <button type="button" class="lfp-chip" role="radio" data-sort="name" aria-checked="true">Klubbnamn A–Ö</button>
-            <button type="button" class="lfp-chip" role="radio" data-sort="distance" aria-checked="false">Närmast mig</button>
-            <button type="button" class="lfp-chip" role="radio" data-sort="recent" aria-checked="false">Senast öppnad</button>
+        <div class="lfp-options">
+          <div class="lfp-group">
+            <p class="lfp-title">Sortera</p>
+            <div class="lfp-pills" role="radiogroup" aria-label="Sortering">
+              <button type="button" class="lfp-chip" role="radio" data-sort="name" aria-checked="true">Klubbnamn A–Ö</button>
+              <button type="button" class="lfp-chip" role="radio" data-sort="distance" aria-checked="false">Närmast mig</button>
+              <button type="button" class="lfp-chip" role="radio" data-sort="recent" aria-checked="false">Senast öppnad</button>
+            </div>
           </div>
-        </div>
-        <div class="lfp-group">
-          <p class="lfp-title">Bantyp</p>
-          <div class="lfp-pills" role="group" aria-label="Bantyp">
-            <button type="button" class="lfp-chip" data-filter="all" aria-pressed="true">Alla</button>
-            <button type="button" class="lfp-chip" data-filter="kust" aria-pressed="false">${ICONS.wave(13)} Kust &amp; Hav</button>
-            <button type="button" class="lfp-chip" data-filter="skog" aria-pressed="false">${ICONS.tree(13)} Skog &amp; Park</button>
-            <button type="button" class="lfp-chip" data-filter="slott" aria-pressed="false">${ICONS.castle(13)} Slott &amp; Herrgård</button>
+          <div class="lfp-group">
+            <p class="lfp-title">Bantyp</p>
+            <div class="lfp-pills" role="group" aria-label="Bantyp">
+              <button type="button" class="lfp-chip" data-filter="all" aria-pressed="true">Alla</button>
+              <button type="button" class="lfp-chip" data-filter="kust" aria-pressed="false">${ICONS.wave(13)} Kust &amp; Hav</button>
+              <button type="button" class="lfp-chip" data-filter="skog" aria-pressed="false">${ICONS.tree(13)} Skog &amp; Park</button>
+              <button type="button" class="lfp-chip" data-filter="slott" aria-pressed="false">${ICONS.castle(13)} Slott &amp; Herrgård</button>
+            </div>
           </div>
+          <p class="lfp-status" data-sort-status role="status" hidden></p>
         </div>
-        <p class="lfp-status" data-sort-status role="status" hidden></p>
         <div class="lfp-foot">
           <button type="button" class="bv-btn-ghost lfp-retry" data-sort-retry hidden>Försök igen</button>
           <button type="button" class="bv-btn-ghost lfp-reset" data-filter-reset hidden>Återställ</button>
@@ -278,18 +280,25 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     }
   }
 
-  function openFilterPopover(anchor) {
+  function positionFilterPopover() {
+    if (filterPop.hidden) return;
+    const rect = (filterDesktopBtn.offsetParent ? filterDesktopBtn : filterBtn).getBoundingClientRect();
+    const { width, height } = filterPop.getBoundingClientRect();
+    const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+    const top = Math.max(12, Math.min(rect.bottom + 8, window.innerHeight - height - 12));
+    filterPop.style.left = `${Math.round(left)}px`;
+    filterPop.style.top = `${Math.round(top)}px`;
+  }
+  new ResizeObserver(positionFilterPopover).observe(filterPop);
+  window.addEventListener('resize', positionFilterPopover);
+
+  function openFilterPopover() {
     const open = filterPop.hidden;
     filterPop.hidden = !open;
     filterBtn.setAttribute('aria-expanded', String(open));
     filterDesktopBtn.setAttribute('aria-expanded', String(open));
     if (!open) return;
-    const rect = anchor.getBoundingClientRect();
-    const top = Math.min(window.innerHeight - 280, Math.max(12, rect.bottom + 8));
-    const right = Math.max(12, window.innerWidth - rect.right);
-    filterPop.style.top = `${Math.round(top)}px`;
-    filterPop.style.right = `${Math.round(right)}px`;
-    filterPop.style.left = 'auto';
+    positionFilterPopover();
     filterPop.querySelector('[aria-checked="true"], button')?.focus({ preventScroll: true });
   }
   function closeFilterPopover(returnFocus = false) {
@@ -299,8 +308,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     filterDesktopBtn.setAttribute('aria-expanded', 'false');
     if (returnFocus) (filterDesktopBtn.offsetParent ? filterDesktopBtn : filterBtn).focus();
   }
-  filterBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(filterBtn); });
-  filterDesktopBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(filterDesktopBtn); });
+  filterBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(); });
+  filterDesktopBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(); });
   filterPop.querySelector('[data-filter-done]').addEventListener('click', () => closeFilterPopover(true));
   filterReset.addEventListener('click', () => {
     gpsRequestId++;
@@ -882,6 +891,13 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   });
 
   refresh();
+  el.snapshot = () => ({ query: queryInput.value, filter: activeFilter, expanded: expandedAll, view: viewMode });
+  el.restoreLobby = saved => {
+    queryInput.value = saved.query ?? '';
+    activeFilter = Object.hasOwn(FILTER_LABELS, saved.filter) ? saved.filter : 'all';
+    expandedAll = Boolean(saved.expanded);
+    if (saved.view !== viewMode) setViewMode(saved.view);
+  };
   el.refresh = refresh;
   el.setViewMode = setViewMode;
   el.focusClub = id => {

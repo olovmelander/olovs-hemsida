@@ -58,6 +58,12 @@ try {
   await stats.locator('[data-filter-toggle]').click();
   await stats.getByRole('radio', { name: 'Senaste 5' }).check();
   await stats.locator('[data-filter-close]').click();
+  const filtered = await page.evaluate(() => navigation.currentEntry.key);
+  const statsTab = page.locator('#hubTabBar [data-tab="stats"]');
+  await statsTab.click();
+  await statsTab.click();
+  assert.equal(await stats.locator('[name="st-period"]:checked').inputValue(), 'last5');
+  assert.equal(await page.evaluate(() => navigation.currentEntry.key), filtered);
   await latest.click();
   await page.locator('#bootReturn').click();
   await latest.waitFor();
@@ -132,6 +138,41 @@ try {
   await bookmark.locator(`#stats details[data-round-key="${exampleSlug}|${exampleId}"][open]`).waitFor();
   assert.equal(new URL(bookmark.url()).hash, `#statistik/${exampleSlug}/${exampleId}?exempel=1`);
   console.log('An example replay opened in a fresh tab returns to its example scorecard.');
+
+  await examples.locator('#stats a[data-hub-home]').click();
+  await examples.locator('#home:visible').waitFor();
+
+  // The map's archive includes rounds from every layout.
+  const sourceCourse = courses.find(c => c.slug !== slug && c.status !== 'mapping').slug;
+  await page.goto(new URL(`?bana=${sourceCourse}&karta=1&runda=visa`, base).href);
+  await page.locator('[data-menu]:visible').click();
+  await page.locator('[data-rounds-open]:visible').click();
+  await page.locator(`[data-review-round="${id}"]:visible`).click();
+  const gpsCard = page.locator('[data-round-sheet]:visible');
+  const replay = gpsCard.locator('[data-round-relive]');
+  const gpsEntry = await page.evaluate(() => navigation.currentEntry.key);
+  await replay.click();
+  const fallback = await page.locator('#bootReturn').evaluate(link => link.href);
+  await page.locator('#bootReturn').click();
+  await gpsCard.waitFor();
+  assert.equal(await page.evaluate(() => navigation.currentEntry.key), gpsEntry);
+  await replay.click();
+  await ready();
+  await menuButton.click();
+  await menu.getByRole('link', { name: 'Till statistiken' }).waitFor();
+  await menu.getByRole('link', { name: 'Tillbaka till rundan' }).click();
+  await gpsCard.waitFor();
+  assert.equal(await page.evaluate(() => navigation.currentEntry.key), gpsEntry);
+  await page.goBack();
+  await page.locator('[data-rounds-sheet]:visible').waitFor();
+  const shared = await context.newPage();
+  await shared.goto(fallback);
+  await shared.locator('[data-round-sheet]:visible').waitFor();
+  assert.equal(new URL(shared.url()).searchParams.get('bana'), sourceCourse);
+  assert.equal(await shared.locator('[data-round-sheet] [data-round-relive]').evaluate(link => new URL(link.href).searchParams.get('aterupplev')), String(id));
+  assert.equal(await shared.locator('[data-gps]').getAttribute('aria-pressed'), 'false');
+  await shared.close();
+  console.log('The GPS replay returns to its original card and archive, including a card from another layout.');
 
   const oldUrl = new URL(base);
   oldUrl.search = new URLSearchParams({ karta: '0', aterupplev: String(id) });

@@ -14,10 +14,10 @@ import { shotReviewText } from '../map/map-shots.mjs';
 import { BALL, launchState, simulateShot, puttSpeedFor, SURFACES, CLUB_LAUNCH } from './ball-physics.mjs';
 import { clubCategory, launchFor, powerFor, LIE_NAME } from './shot-model.mjs';
 import { reliveRound, exampleRound } from './relive-model.mjs';
-import { hubUrl, reliveId, reliveStatsUrl } from '../shell/router.js';
+import { hubUrl, reliveId, reliveMapUrl, reliveStatsUrl } from '../shell/router.js';
 import { ICONS } from '../shell/icons.js';
 import { createPanelHistory } from '../ui/panel-history.mjs';
-import { RELIVE_MENU_KEY, syncReliveEntry } from '../ui/relive-navigation.mjs';
+import { RELIVE_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
 import { createPlayCamera } from './play-camera.mjs';
 import { standAtBall, fitFeet, restoreLegs } from './golfer-rig.mjs';
 import { createPlayHud, scorecardHtml } from './play-hud.mjs';
@@ -122,22 +122,25 @@ export async function mountRelive(h, roundId) {
   const { id, example } = reliveId(roundId);
   const statsUrl = reliveStatsUrl(slug, roundId);
   const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">Till statistiken</a>`;
+  const mapUrl = reliveMapUrl(slug, roundId, new URLSearchParams(location.search));
+  const mapLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="map" href="${mapUrl}">Tillbaka till rundan</a>`;
+  const returnLinks = primary => mapUrl ? mapLink(primary) + statsLink(false) : statsLink(primary);
   const lobbyLink = `<a class="pl-btn pl-ghost" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
   document.body.classList.add('pl-on', 'pl-relive');
   const hud = createPlayHud({ onMenu: () => panels.open({ name: 'menu' }) });
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   hud.root.classList.add('is-loading');
-  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="stats" href="${statsUrl}">${ICONS.chevronLeft(18)} Statistik</a>
+  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="${mapUrl ? 'map' : 'stats'}" href="${mapUrl || statsUrl}">${ICONS.chevronLeft(18)} ${mapUrl ? 'Tillbaka till rundan' : 'Statistik'}</a>
     <a class="pl-rv-lobby pl-btn pl-glass" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`);
   const menuButton = hud.root.querySelector('[data-menu]');
   menuButton.setAttribute('aria-haspopup', 'dialog');
   menuButton.setAttribute('aria-expanded', 'false');
   for (const control of hud.root.querySelectorAll('[data-view], [data-help-btn], [data-cond-toggle], [data-dist-toggle]')) control.hidden = true;
   const fail = message => {
-    syncReliveEntry(slug);
+    syncPlayerEntry(slug);
     hud.hideBanner();
     const box = hud.openSheet(`<section><h2>Rundan kunde inte spelas upp</h2><p class="pl-sub"></p></section>
-      <div class="pl-actions">${statsLink(true)}${lobbyLink}</div>`);
+      <div class="pl-actions">${returnLinks(true)}${lobbyLink}</div>`);
     box.querySelector('p').textContent = message;
     box.querySelector('a').focus();
     return null;
@@ -313,7 +316,7 @@ export async function mountRelive(h, roundId) {
     clearTimeout(holeStartTimer);
     holeIndex = Math.max(0, Math.min(playable.length - 1, i)); strokeIndex = shot;
     if (h.hole() !== hole().n) h.goHole(hole().n, false, true);
-    syncReliveEntry(slug);
+    syncPlayerEntry(slug);
     h.releaseCamera(); h.quietCourse?.();
     const H = h.holes[hole().n - 1];
     holeMap.setHole({ line: H.line || [hole().plays[0].from, cup()], boundaries: world.boundaries });
@@ -349,8 +352,8 @@ export async function mountRelive(h, roundId) {
       <p class="pl-sub">${round.example
         ? 'Ett exempel från Statistik: en påhittad spelares runda, med slagen lagda längs banans hål. Det är inte dina siffror.'
         : `${playable.length} av ${round.holes.length} hål har inmätta slag. Puttar är räknade, inte inmätta. Inget i rundan ändras.`}</p></section>
-      <div class="pl-actions">${finished ? `${statsLink(true)}<button class="pl-btn pl-ghost" data-again type="button">Spela upp igen</button>`
-        : `<button class="pl-btn pl-primary" data-resume type="button">${paused ? 'Stäng menyn' : 'Fortsätt'}</button>${statsLink(false)}`}${lobbyLink}</div>`);
+      <div class="pl-actions">${finished ? `${returnLinks(true)}<button class="pl-btn pl-ghost" data-again type="button">Spela upp igen</button>`
+        : `<button class="pl-btn pl-primary" data-resume type="button">${paused ? 'Stäng menyn' : 'Fortsätt'}</button>${returnLinks(false)}`}${lobbyLink}</div>`);
     box.querySelector('h2').textContent = round.courseName || h.courseName;
     box.querySelector('[data-round-info]').textContent = [round.date, round.tee && `${round.tee} tee`, t?.strokes ? `${t.strokes} slag` : 'Score saknas'].filter(Boolean).join(' · ');
     box.querySelector('[data-resume]')?.addEventListener('click', closeSheet);

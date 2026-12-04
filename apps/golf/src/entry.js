@@ -6,8 +6,8 @@ import './styles/tokens.css';
 import './styles/primitives.css';
 import { isPhone, navigationParams, opensMap } from './shell/map-default.mjs';
 import { clubIdFor } from './shell/course-clubs.mjs';
-import { hubUrl, legacyTarget, mapUrl, reliveStatsUrl } from './shell/router.js';
-import { installReliveExits } from './ui/relive-navigation.mjs';
+import { hubUrl, legacyTarget, mapUrl, reliveMapUrl, reliveStatsUrl } from './shell/router.js';
+import { capturePlayerEntry, installReliveExits, PLAY_MENU_KEY } from './ui/player-navigation.mjs';
 import { coursePreview } from './course-previews.mjs';
 import { supportedVisualSearch } from './engine/look-mode.mjs';
 import { MOVE_PARAM } from './shell/pages-move.mjs';
@@ -37,7 +37,24 @@ if (supportedSearch !== location.search) {
 const legacy = legacyTarget(location.pathname, location.search);
 const lightMap = opensMap(location.search, isPhone());
 const launch = navigationParams(location.search);
-if (!legacy && (launch.get('bana') || (!lightMap && launch.has('aterupplev')))) showLaunchContext(launch, lightMap);
+const player = !lightMap && (launch.has('aterupplev') || launch.get('spela') === '1');
+if (!legacy && player && !launch.has('aterupplev')) capturePlayerEntry(PLAY_MENU_KEY);
+if (!legacy && player && !launch.get('bana')) {
+  // Older links to the catalogue's first course omitted bana. Resolve the
+  // same default before the viewer reads its route or opens its chooser.
+  let first;
+  try {
+    const catalogue = await fetch(`${import.meta.env.BASE_URL}courses/index.json`).then(r => r.json());
+    first = catalogue.courses?.[0]?.slug;
+  } catch { first = cachedCatalogue()?.[0]?.slug; }
+  if (first) {
+    const url = new URL(location.href);
+    url.searchParams.set('bana', first);
+    history.replaceState(history.state, '', url);
+    launch.set('bana', first);
+  }
+}
+if (!legacy && (launch.get('bana') || player)) showLaunchContext(launch, lightMap);
 if (legacy) {
   location.replace(legacy + location.hash);
 } else if (lightMap) {
@@ -81,6 +98,11 @@ if (legacy) {
   ]);
 }
 
+function cachedCatalogue() {
+  try { return JSON.parse(localStorage.getItem('banvy-hub-catalogue-v1')); }
+  catch { return null; }
+}
+
 function showLaunchContext(params, map) {
   const slug = params.get('bana');
   const relive = !map && params.has('aterupplev');
@@ -93,13 +115,11 @@ function showLaunchContext(params, map) {
   const back = document.getElementById('bootReturn');
   if (relive) {
     installReliveExits();
-    // Older bookmarks of the first course omitted bana. The viewer resolves
-    // it from the same catalogue, including the offline copy.
-    if (!slug) fetch(`${import.meta.env.BASE_URL}courses/index.json`).then(r => r.json()).then(catalogue => {
-      const first = catalogue.courses?.[0];
-      if (first) back.href = reliveStatsUrl(first.slug, params.get('aterupplev'));
-    }).catch(() => {});
-  } else if (back) {
+    if (slug) {
+      const round = params.get('aterupplev');
+      back.href = reliveMapUrl(slug, round, params) || reliveStatsUrl(slug, round);
+    }
+  } else if (back && slug) {
     const modeRoute = map ? 'karta' : params.get('spela') === '1' ? 'spela' : '3d';
     const q = new URLSearchParams({ bana: slug, lage: modeRoute });
     for (const key of ['hal', 'tee']) if (/^[1-9]\d*$/.test(params.get(key))) q.set(key, params.get(key));
@@ -107,12 +127,10 @@ function showLaunchContext(params, map) {
     back.textContent = 'Avbryt';
     back.hidden = false;
   }
-  try {
-    const catalogue = JSON.parse(localStorage.getItem('banvy-hub-catalogue-v1'));
-    const course = Array.isArray(catalogue) && catalogue.find(c => c.slug === slug);
-    if (course?.name) document.getElementById('bootTitle').textContent = course.name;
-    if (course?.club) document.getElementById('bootSub').textContent = course.club;
-  } catch { /* Direct links receive their official names when the course loads. */ }
+  const catalogue = cachedCatalogue();
+  const course = Array.isArray(catalogue) && catalogue.find(c => c.slug === slug);
+  if (course?.name) document.getElementById('bootTitle').textContent = course.name;
+  if (course?.club) document.getElementById('bootSub').textContent = course.club;
 
   const bar = document.getElementById('bar');
   const fill = bar.firstElementChild;

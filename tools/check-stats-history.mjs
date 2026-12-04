@@ -421,10 +421,10 @@ try {
   });
   assert.ok(headingClear, 'the reloaded section heading stays visible below the index');
   const bro = sparsePage.locator('[data-offline-club="bro-hof"]');
-  await bro.locator('[data-offline-course="bro-hof-castle"] a:visible').waitFor();
+  await bro.locator('[data-offline-course="bro-hof-castle"] button:visible').waitFor();
   assert.equal(await bro.locator('[data-offline-course]').count(), 2);
-  assert.equal(await bro.locator('[data-offline-course="bro-hof-stadium"] a').innerText(), 'Reparera');
-  assert.equal(await bro.locator('[data-offline-course="bro-hof-castle"] a').innerText(), 'Spara offline');
+  assert.equal(await bro.locator('[data-offline-course="bro-hof-stadium"] button').innerText(), 'Reparera');
+  assert.equal(await bro.locator('[data-offline-course="bro-hof-castle"] button').innerText(), 'Spara offline');
   assert.match(await bro.locator('[data-offline-course="bro-hof-stadium"] a').getAttribute('href'), /bana=bro-hof-stadium/);
   assert.match(await bro.locator('[data-offline-course="bro-hof-castle"] a').getAttribute('href'), /bana=bro-hof-castle/);
   await sparsePage.locator('[data-jump="set-account"]').click();
@@ -446,6 +446,12 @@ try {
   await sparsePage.locator('[data-offline-course]').first().waitFor({ state: 'attached' });
   const accountY = await sparsePage.locator('#set-account-h').evaluate(el => el.getBoundingClientRect().top);
   assert.ok(accountY >= 0 && accountY < 844, 'Konto remains visible when newly verified course rows arrive above it');
+  await sparsePage.setViewportSize({ width: 1366, height: 768 });
+  await sparsePage.locator('#settings a[data-hub-home]').click();
+  await sparsePage.locator('#home:visible').waitFor();
+  await sparsePage.goBack();
+  await sparsePage.locator('#set-account:visible').waitFor();
+  await sparsePage.setViewportSize({ width: 390, height: 844 });
   await sparsePage.goto(base + '/');
   await sparsePage.locator('#home:visible').waitFor();
   await sparsePage.locator('#hubTabBar [data-tab="stats"]:visible, [data-nav="stats"]:visible').first().click();

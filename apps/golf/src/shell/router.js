@@ -21,7 +21,7 @@ const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.me
 
 import { LEGACY_PAGES, VIEW_KEYS, mapLegacyLocation } from './legacy-links.mjs';
 import { readSettings, withSettings } from './settings-store.mjs';
-import { navigationParams } from './map-default.mjs';
+import { navigationParams, opensMap } from './map-default.mjs';
 export { LEGACY_PAGES, VIEW_KEYS } from './legacy-links.mjs';
 
 /* The mount belongs to this build, so a GitHub Pages bookmark never escapes
@@ -78,9 +78,10 @@ export function playUrl(slug, context) {
 
 /* Återupplev: a round the map kept, replayed on the detailed course */
 export const EXAMPLE_PREFIX = 'exempel-';
-export function reliveUrl(slug, roundId, { example = false, fromStats = false } = {}) {
+export function reliveUrl(slug, roundId, { example = false, fromStats = false, fromMap = null } = {}) {
   const id = example ? EXAMPLE_PREFIX + roundId : roundId;
-  return `${detailedUrl(slug)}&aterupplev=${encodeURIComponent(id)}${fromStats ? '&fran=statistik' : ''}`;
+  const source = fromMap ? '&fran=karta&kartbana=' + encodeURIComponent(fromMap) : fromStats ? '&fran=statistik' : '';
+  return `${detailedUrl(slug)}&aterupplev=${encodeURIComponent(id)}${source}`;
 }
 
 export function reliveId(value) {
@@ -96,6 +97,28 @@ export function roundStatsRoute(slug, id, example = false) {
 export function reliveStatsUrl(slug, roundId) {
   const { id, example } = reliveId(roundId);
   return hubUrl(id ? roundStatsRoute(slug, id, example) : 'statistik');
+}
+
+/* A map can show a saved round from a different course. A shared replay
+   returns to that card in preview mode without starting a GPS round. */
+export function reliveMapUrl(slug, roundId, params) {
+  if (params.get('fran') !== 'karta') return null;
+  const mapCourse = params.get('kartbana') || slug;
+  const card = new URLSearchParams({ kort: roundId, kortbana: slug });
+  return BASE + mapUrl(mapCourse, { preview: true }) + '&' + card;
+}
+
+export function previousMapEntry({ href, referrer, previousUrl, historyLength, base = BASE }) {
+  if (historyLength < 2) return false;
+  try {
+    const current = new URL(href), scope = new URL(base, href);
+    const from = new URL(previousUrl === undefined ? referrer : previousUrl);
+    const params = current.searchParams;
+    return params.get('fran') === 'karta' && from.origin === scope.origin
+      && [scope.pathname, scope.pathname + 'index.html'].includes(from.pathname)
+      && from.searchParams.get('bana') === (params.get('kartbana') || params.get('bana'))
+      && opensMap(from.search, true);
+  } catch { return false; }
 }
 
 /* A native traversal restores the hub's saved filters, open cards, focus and
