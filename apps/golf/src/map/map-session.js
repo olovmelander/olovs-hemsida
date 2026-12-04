@@ -18,8 +18,9 @@ import { liveFrozen, liveGuardChange, publishLive } from '../shell/live-rounds.m
 import { frustumPlanes, selectPatches } from './map-lod.mjs';
 import { createCamera, createFlight, EYE_FOV_DEGREES, MAX_DISTANCE, MAX_EYE_FOV_DEGREES, MAX_TILT, MIN_DISTANCE, MIN_EYE_FOV_DEGREES, MIN_TILT } from './map-camera.mjs';
 import { loadMapCourse } from './map-course.mjs';
+import { mapDownloadPackage } from './map-download.mjs';
 import { savedCourseStatus } from './map-offline-status.mjs';
-import { createGps, createGuidanceFix, createScreenLock, courseDownload, downloadCourse, offlineStatus } from './map-field.mjs';
+import { createGps, createGuidanceFix, createScreenLock, downloadCourse, offlineStatus } from './map-field.mjs';
 import { createMapRenderer } from './map-gl.mjs';
 import { shotUndo } from './map-shot-undo.mjs';
 import { addPenalty, beforePutterLock, changeClub, closeHole, clubStats, correctClub, holeTally, isMeasured, isPutt, isPutter, learnedBag, lockShot, MEASURABLE_ACCURACY_METRES, openShot, parseHistory, reachOf, reopenPuttOnlyScores, retakeShot, SAME_SPOT_METRES, scoreAfterPutting, setPutts, shotAim, shotLength, shotReviewText, storeHistory, surfaceAt } from './map-shots.mjs';
@@ -649,6 +650,7 @@ async function fail(error) {
   const setup = new URLSearchParams();
   for (const key of ['hal', 'tee']) if (/^[1-9]\d*$/.test(params.get(key))) setup.set(key, params.get(key));
   back.href = hubUrl(`klubb/${encodeURIComponent(clubIdFor(slug))}?bana=${encodeURIComponent(slug)}&lage=karta${setup.size ? '&' + setup : ''}`);
+  back.dataset.courseExit = 'club';
   back.textContent = 'Till klubbsidan';
   document.getElementById('bootRecovery').hidden = false;
   if (!graphicsError && !params.has('kopia') && await savedCourseStatus(slug) === 'ready') {
@@ -674,17 +676,12 @@ async function start() {
   rememberLaunch(localStorageOrNull(), slug, 'map');
 
   const rules = createTreeRules(course);
-  const treeFiles = rules.catalogue.species.slice(0, speciesCount(slug)).flatMap(entry => [entry.colour, entry.normal])
-    .map(entry => ({ ...entry, href: assetUrl(entry.file) }));
   const landFiles = landRecord(course.ground.groundId);
   /* Each lake out to its ground's own shore (map-shores.mjs); ?waterreach=0 is the before. */
   const shoresWanted = params.get('waterreach') !== '0';
-  const landExtras = landFiles ? [landFiles.water, landFiles.forest, ...(shoresWanted && landFiles.shores ? [landFiles.shores.picture, landFiles.shores.lakes] : [])]
-    .map(entry => ({ ...entry, href: assetUrl(entry.file) })) : [];
   /* The club's own buildings, simpler, in place of the footprints they stand for
      (map-club-buildings.mjs). ?clubhouses=0 is the layout's houses alone. */
   const clubFiles = params.get('clubhouses') === '0' ? null : clubRecord(course.ground.groundId);
-  const clubExtras = clubFiles ? [{ file: clubFiles.file, sha256: clubFiles.sha256, bytes: clubFiles.bytes, href: assetUrl(clubFiles.file) }] : [];
   const groundCanvas = $('.map-ground');
   let store = null;
   let hydroRequest = null, hydro = null, visuals = null;
@@ -1833,6 +1830,12 @@ async function start() {
     if (sheet === ui.roundSheet) { panel.round = state.roundShown.id; panel.course = state.roundShown.course; }
     panels.open(panel, { replace });
   }
+  const roundReplayLink = ui.roundSheet.querySelector('[data-round-relive]');
+  roundReplayLink.addEventListener('click', event => {
+    if (!event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      panels.update({ replayScroll: ui.roundSheet.scrollTop });
+    }
+  });
   function renderPanels(path, previous) {
     const panel = path.at(-1), parent = path.at(-2);
     const cameraOpen = panel?.name === 'camera', wasCamera = !ui.viewMenu.hidden;
@@ -1877,6 +1880,10 @@ async function start() {
       if (!returnTo) open.scrollTop = 0;
       if (!isDesktop() || !state.deskOpen || open === ui.startSheet) (returnTo || open).focus({ preventScroll: true });
       if (returnTo) returnTo.scrollIntoView({ block: 'nearest' });
+      if (!previous.length && open === ui.roundSheet && Number.isFinite(panel.replayScroll) && !roundReplayLink.hidden) {
+        open.scrollTop = panel.replayScroll;
+        roundReplayLink.focus({ preventScroll: true });
+      }
       diary.add('sheet', open.getAttribute('aria-label'));
     } else if (cameraOpen) {
       (ui.viewMenu.querySelector('[aria-pressed="true"]') ?? ui.viewMenu.querySelector('button')).focus({ preventScroll: true });
@@ -2902,7 +2909,7 @@ async function start() {
     const relive = ui.roundSheet.querySelector('[data-round-relive]');
     const located = record.course && shots.some(s => s.course === record.course && s.round === record.id && Array.isArray(s.from));
     relive.hidden = !located || record.id === round.id && !record.endedAt;
-    if (located) relive.href = `${BASE}${reliveUrl(record.course, record.id)}`;
+    if (located) relive.href = `${BASE}${reliveUrl(record.course, record.id, { fromMap: course.slug })}`;
     renderRound(ui.roundBody, {
       record,
       summary: roundSummary(record, shots),
@@ -3671,8 +3678,8 @@ async function start() {
   const megabytes = bytes => `${(bytes / 1048576).toFixed(1).replace('.', ',')} MB`;
   let packageRequest = null, saving = false, check = 0;
   function getPackage() {
-    if (!packageRequest) packageRequest = courseDownload(store, course, {
-      extras: [...treeFiles, ...landExtras, ...clubExtras], moduleUrl: import.meta.url,
+    if (!packageRequest) packageRequest = mapDownloadPackage(store, course, {
+      shores: shoresWanted, clubhouses: Boolean(clubFiles),
     }).catch(error => { packageRequest = null; throw error; });
     return packageRequest;
   }
@@ -4191,6 +4198,14 @@ async function start() {
 
   if (window.history.state?.banvyMapPanels?.course === course.slug) {
     panels.restore(window.history.state);
+  } else if (params.get('kort')) {
+    const record = rounds.find(row => String(row.id) === params.get('kort') && row.course === params.get('kortbana'));
+    const address = new URL(location.href);
+    for (const key of ['kort', 'kortbana']) { params.delete(key); address.searchParams.delete(key); }
+    canonicalMapAddress = address.href;
+    history.replaceState(history.state, '', address);
+    showSheet(ui.roundsSheet);
+    if (record) showRound(record);
   } else if (openOffline) {
     setMenuTab('bana');
     refreshMenu();

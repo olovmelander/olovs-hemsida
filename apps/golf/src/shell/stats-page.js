@@ -383,9 +383,10 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
           <h1 class="set-title" id="statsTitle" tabindex="-1">Statistik</h1>
           <span class="st-sub" data-sub></span>
         </div>
+        <a class="hub-icon-btn hub-home-link" id="statsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
         <button class="st-filter-toggle" type="button" id="statsFilters" data-filter-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="st-filter-dialog" hidden>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
-          Filter<span data-filter-count hidden></span>
+          <span class="st-filter-label">Filter</span><span data-filter-count hidden></span>
         </button>
       </div>
       <div class="st-toolbar" hidden>

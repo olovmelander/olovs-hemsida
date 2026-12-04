@@ -16,7 +16,10 @@ try {
   page.setDefaultTimeout(120_000);
   const errors = [];
   page.on('pageerror', e => { errors.push(e.message); console.error(e.message); });
-  const url = new URL('/?bana=veckefjarden&karta=0&spela=1&hal=1&q=lo&sim=ny', base);
+  const { courses } = await (await fetch(new URL('courses/index.json', base))).json();
+  const slug = courses[0].slug;
+  const url = new URL('?karta=0&spela=1&hal=1&q=lo&sim=ny', base);
+  const setupUrl = new URL(`#klubb/${slug}?bana=${slug}&lage=spela`, base);
   page.on('console', message => { if (message.type() === 'error' && message.text().startsWith('Spela:')) console.error(message.text()); });
   const ready = async () => {
     const state = () => page.evaluate(() => ({ boot: document.querySelector('#bmsg')?.innerText?.trim(),
@@ -47,8 +50,18 @@ try {
     }, power);
     await ready();
   };
+  await page.route('**/models/golfer/golfer.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
+  const failure = page.getByRole('dialog', { name: 'Golfaren kunde inte laddas' });
+  await failure.waitFor({ timeout: 360_000 });
+  await failure.getByRole('link', { name: 'Till klubbsidan' }).waitFor();
+  await failure.getByRole('link', { name: 'Alla klubbar' }).waitFor();
+  const retry = failure.getByRole('button', { name: 'Försök igen' });
+  assert.ok(await retry.evaluate(el => el === document.activeElement));
+  await page.unroute('**/models/golfer/golfer.json');
+  await retry.click();
   await ready();
+  assert.equal(new URL(page.url()).searchParams.get('bana'), slug);
   const stopSoftwareDrawing = async () => {
     if (GPU) return;
     // A real frame, golfer and ground have loaded. Keep the live simulator's
@@ -115,8 +128,16 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   console.log('Viewport controls passed.');
   await page.locator('[data-menu]').tap();
-  assert.ok(await page.getByRole('dialog', { name: /veckefj/i }).isVisible());
+  assert.ok(await page.getByRole('dialog', { name: courses[0].name }).isVisible());
   console.log('Simulator menu opened.');
+  const menu = page.locator('dialog.pl-sheet[open]');
+  await menu.getByRole('tab', { name: 'Scorekort' }).click();
+  await page.goBack();
+  await menu.waitFor({ state: 'hidden' });
+  assert.ok(await page.locator('[data-menu]').evaluate(el => el === document.activeElement));
+  await page.goForward();
+  await menu.getByRole('tab', { name: 'Scorekort', selected: true }).waitFor();
+  await menu.getByRole('tab', { name: 'Spelet' }).click();
   await page.locator('[data-end]').click();
   assert.ok(await page.getByRole('dialog', { name: 'Avsluta rundan?' }).isVisible());
   assert.ok(await page.locator('[data-cancel-end]').evaluate(el => el === document.activeElement));
@@ -195,7 +216,16 @@ try {
   assert.ok(await page.locator('[data-stats]').isVisible());
   console.log('Scored stroke settled. Saving and leaving through the menu.');
   await page.locator('[data-menu]').click();
-  const checkpointKey = 'banvy-play-checkpoint-v1:veckefjarden';
+  const checkpointKey = 'banvy-play-checkpoint-v1:' + slug;
+  await page.getByRole('tab', { name: 'Scorekort' }).click();
+  await page.setViewportSize(bootViewport);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await ready(); await stopSoftwareDrawing();
+  assert.deepEqual(await model(), settled);
+  assert.equal(await page.evaluate(() => BANVY_PLAY.state().round.slug), slug);
+  await page.getByRole('tab', { name: 'Scorekort', selected: true }).waitFor();
+  await page.getByRole('tab', { name: 'Spelet' }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
   const stored = await page.evaluate(key => localStorage.getItem(key), checkpointKey);
   const save = page.getByRole('button', { name: 'Spara och lämna' });
   await page.evaluate(key => {
@@ -207,7 +237,7 @@ try {
   assert.deepEqual(await model(), settled);
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [checkpointKey, stored]);
   await save.click();
-  await page.waitForURL('**/#klubb/veckefjarden?bana=veckefjarden&lage=spela');
+  await page.waitForURL(setupUrl.href);
   const resume = page.getByRole('button', { name: /Fortsätt simuleringen.*hål 1/ });
   await resume.waitFor();
   assert.equal(await page.evaluate(() => localStorage.getItem('banvy-play-rounds-v1')), null);
@@ -229,7 +259,7 @@ try {
   await page.locator('[data-save-error]').filter({ hasText: /webbläsarens lagring/ }).waitFor();
   assert.deepEqual(await model(), settled);
   await finish.click();
-  await page.waitForURL('**/#klubb/veckefjarden?bana=veckefjarden&lage=spela');
+  await page.waitForURL(setupUrl.href);
   await page.getByRole('button', { name: 'Starta simuleringen' }).waitFor();
   assert.equal(await page.evaluate(key => localStorage.getItem(key), checkpointKey), null);
   const history = await page.evaluate(() => JSON.parse(localStorage.getItem('banvy-play-rounds-v1')).rounds);

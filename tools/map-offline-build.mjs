@@ -19,7 +19,9 @@ export function mapOfflineBuild() {
       const entry = chunks.find(chunk => chunk.isEntry && chunk.facadeModuleId?.endsWith('/index.html'));
       if (!entry) this.error('Missing mobile app shell');
       const shell = path.basename(entry.fileName, '.js');
-      manifest = session.fileName.replace(/\.js$/, `.${shell}.offline.json`);
+      const download = chunks.find(chunk => Object.keys(chunk.modules).some(id => id.endsWith('/map/map-download.mjs')));
+      if (!download) this.error('Missing map download module');
+      manifest = download.fileName.replace(/\.js$/, `.${shell}.offline.json`);
       paths = new Set(['index.html']);
       function include(file, dynamic = false) {
         if (paths.has(file)) return;

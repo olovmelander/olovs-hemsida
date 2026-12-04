@@ -69,6 +69,23 @@ async function openLobby(page) {
 }
 
 try {
+  const landscape = await context(phone);
+  const short = await landscape.newPage();
+  await short.goto(url.href);
+  for (const [width, height] of [[568, 320], [667, 375]]) {
+    await short.setViewportSize({ width, height });
+    const pop = await ensureFilterOpen(short);
+    const done = pop.locator('[data-filter-done]');
+    assert.ok(await done.evaluate(el => {
+      const r = el.getBoundingClientRect(), panel = el.closest('[role="dialog"]').getBoundingClientRect();
+      return panel.left >= 0 && panel.right <= innerWidth && panel.top >= 0 && panel.bottom <= innerHeight
+        && r.height >= 44 && el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    }), `Klar is reachable at ${width} × ${height}`);
+    await pop.locator('[data-filter="skog"]').click();
+    await done.click();
+    assert.ok(await short.locator('#lobbyFilterBtn').evaluate(el => el === document.activeElement));
+  }
+  await landscape.close();
   for (const device of [phone, desktop]) {
     const ctx = await context({ ...device, permissions: ['geolocation'], geolocation: atAngso });
     await ctx.addInitScript(() => {

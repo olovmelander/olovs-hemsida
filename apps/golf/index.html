@@ -706,6 +706,7 @@ body.gps-on #v2TerrainBadge{top:118px}
       <a id="bootSaved" hidden>Öppna sparad karta</a>
     </span>
     <a id="bootReturn" href="./" hidden>Avbryt</a>
+    <a id="bootStats" data-relive-exit="stats" hidden>Till statistiken</a>
     <a id="bootLobby" data-relive-exit="home" href="./" hidden>Alla klubbar</a>
   </div>
 </div></div>
@@ -734,18 +735,71 @@ body.gps-on #v2TerrainBadge{top:118px}
     link.href = './#statistik' + (slug && roundId ? '/' + encodeURIComponent(slug) + '/' + encodeURIComponent(roundId) : '') + (example ? '?exempel=1' : '');
     link.dataset.reliveExit = 'stats';
     link.textContent = 'Till statistiken';
+    if (params.get('fran') === 'karta' && slug) {
+      var stats = document.getElementById('bootStats');
+      stats.href = link.href;
+      stats.hidden = false;
+      link.href = './?' + new URLSearchParams({ bana: params.get('kartbana') || slug, karta: '1', runda: 'visa', kort: roundKey, kortbana: slug });
+      link.dataset.reliveExit = 'map';
+      link.textContent = 'Tillbaka till rundan';
+    }
     link.hidden = false;
     document.getElementById('bootLobby').hidden = false;
-  } else if (slug) {
+  } else if (slug || params.get('spela') === '1') {
+    link.dataset.courseExit = 'cancel';
     var mode = params.get('spela') === '1' ? 'spela' : params.get('karta') === '1' ? 'karta' : '3d';
     var setup = new URLSearchParams();
     ['hal', 'tee'].forEach(function (key) {
       if (/^[1-9]\d*$/.test(params.get(key))) setup.set(key, params.get(key));
     });
-    link.href = './#' + mode + '/' + encodeURIComponent(slug) + (setup.toString() ? '?' + setup : '');
+    if (slug) link.href = './#' + mode + '/' + encodeURIComponent(slug) + (setup.toString() ? '?' + setup : '');
     link.textContent = 'Avbryt';
     link.hidden = false;
   }
+  // Available before the first module or course file arrives. Returning to the
+  // launch entry restores the actual layout, settings and search in the hub.
+  var leavingCourse = false;
+  window.addEventListener('pageshow', function () { leavingCourse = false; });
+  document.addEventListener('click', function (e) {
+    var exit = e.target.closest && e.target.closest('a[data-course-exit], #boot a[data-relive-exit]');
+    if (exit && exit.dataset.reliveExit && document.getElementById('boot').dataset.reliveReady) return;
+    if (!exit || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (leavingCourse) return;
+    leavingCourse = true;
+    var panel = history.state && (history.state.banvyPlayMenu || history.state.banvyReliveMenu);
+    var layers = panel && panel.path.length || 0;
+    var nav = window.navigation;
+    var previous = nav && nav.currentEntry && nav.entries()[nav.currentEntry.index - 1 - layers];
+    var source = nav && nav.currentEntry ? previous && previous.url : document.referrer;
+    var scope = new URL('./', location.href);
+    if (source && history.length > 1 + layers) {
+      var from = new URL(source);
+      var local = from.origin === scope.origin && (from.pathname === scope.pathname || from.pathname === scope.pathname + 'index.html');
+      var hub = Array.from(from.searchParams.keys()).every(function (key) { return /^(utm_.*|fbclid|gclid|msclkid)$/i.test(key); });
+      var to = exit.dataset.courseExit || exit.dataset.reliveExit;
+      var club = /^#\/?(?:klubb|3d|spela|karta)\//.test(from.hash);
+      var stats = nav ? /^#\/?statistik(?:[/?]|$)/.test(from.hash) : params.get('fran') === 'statistik';
+      var map = params.get('fran') === 'karta' && from.searchParams.get('bana') === (params.get('kartbana') || slug)
+        && (from.searchParams.get('karta') === '1' || Array.from(from.searchParams.keys()).every(function (key) { return key === 'bana' || key === 'hal'; }));
+      if (local && ((hub && (to === 'cancel' || (to === 'club' && club) || (to === 'stats' && stats))) || (to === 'map' && map))) {
+        history.go(-1 - layers);
+        return;
+      }
+    }
+    var leave = function () {
+      // Older browsers only expose the referrer to the destination. A replaced
+      // launch must never become the club sheet's Back destination.
+      if (!nav && exit.dataset.courseExit && exit.dataset.courseExit !== 'home') {
+        try { sessionStorage.setItem('banvy-cancelled-launch', exit.href); } catch {}
+      }
+      location.replace(exit.href);
+    };
+    if (layers) {
+      window.addEventListener('popstate', leave, { once: true });
+      history.go(-layers);
+    } else leave();
+  });
   // This also works if the application entry module itself fails to load.
   var failed = function (msg) {
     if (!booting()) return;
@@ -755,7 +809,7 @@ body.gps-on #v2TerrainBadge{top:118px}
     if (!actions.hidden) return;
     var title = document.getElementById('bootTitle');
     if (slug && title.textContent === 'Banvy 3D') title.textContent = slug.replace(/-/g, ' ');
-    link.textContent = relive ? 'Till statistiken' : 'Till klubbsidan';
+    if (!relive) { link.dataset.courseExit = 'club'; link.textContent = 'Till klubbsidan'; }
     link.hidden = false;
     document.getElementById('bootRetry').onclick = function () { location.reload(); };
     actions.hidden = false;

@@ -66,6 +66,8 @@
   transition: background-color 0.2s, border-color 0.2s;
 }
 .hub-back { padding: 0 14px 0 8px; }
+.hub-home-link { text-decoration: none; flex-shrink: 0; }
+@media (max-width: 768px) and (min-height: 501px) { .hub-home-link { display: none; } }
 .hub-top-actions { display: flex; align-items: center; gap: 8px; }
 .hub-install { padding: 0 14px 0 11px; border-color: rgba(95, 208, 122, 0.55); color: var(--turf); }
 .hub-install[hidden] { display: none; }
@@ -266,7 +268,8 @@
 .lobby-map-quick { display: none; }
 
 /* Sort & Filter popover */
-.lobby-filter-pop { display: grid; gap: var(--bv-space-3); width: min(332px, calc(100vw - 24px)); }
+.lobby-filter-pop { display: grid; gap: var(--bv-space-3); width: min(332px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; grid-template-rows: minmax(0, 1fr) auto; }
+.lfp-options { display: grid; gap: var(--bv-space-3); overflow-y: auto; overscroll-behavior: contain; }
 .lobby-filter-pop[hidden] { display: none; }
 .lfp-group { display: grid; gap: var(--bv-space-2); }
 .lfp-title { font: 700 var(--bv-type-caption)/1 var(--bv-font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bv-ink-3); }

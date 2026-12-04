@@ -40,6 +40,8 @@ import {
 } from './shot-model.mjs';
 import { createRound, addStroke, addPenalty, holeCard, roundTotals, nextHole, scoreName, playHoleReaction, dropPoint, PLAY_KEYS,
   receivedOn, pointsOn, roundStats, getPlayStorage, readPlayCheckpoint } from './play-rules.mjs';
+import { createPanelHistory } from '../ui/panel-history.mjs';
+import { afterPlayerPanels, PLAY_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
 import { createPlayPersistence, recoverPlayWrites } from './play-persistence.mjs';
 import { conditionsFor, groundWith, strokeWind } from './conditions.mjs';
 import { createHoleMap } from './hole-map.mjs';
@@ -105,6 +107,8 @@ function sample(path, t) {
 }
 
 async function startPlay(h, query) {
+  const slug = h.slug || window.V3D.course().slug;
+  syncPlayerEntry(slug);
   const abort = new AbortController();
   let detached = false;
   addEventListener('banvy-account-changed', event => {
@@ -114,8 +118,8 @@ async function startPlay(h, query) {
   const settings = readSettings();
   const intent = query.get('sim');
   const ownsAccount = () => !detached;
-  await recoverPlayWrites(h.slug, { ownsAccount });
-  const initialCheckpoint = readPlayCheckpoint(getPlayStorage(), h.slug, h.holes.length);
+  await recoverPlayWrites(slug, { ownsAccount });
+  const initialCheckpoint = readPlayCheckpoint(getPlayStorage(), slug, h.holes.length);
   const saved = intent === 'ny' ? null : initialCheckpoint;
   let directPractice = intent === 'traning';
   const persistence = createPlayPersistence({ revision: initialCheckpoint?.revision, ownsAccount });
@@ -135,6 +139,8 @@ async function startPlay(h, query) {
 
   const hud = createPlayHud({
     onMenu: () => openMenu(),
+    onResult: () => panels.open({ name: 'result' }),
+    onCloseResult: () => panels.back(),
     onCleanExit: () => setClean(false),
     onPracticeExit: () => endPractice(),
     onClub: d => changeClub(d),
@@ -145,8 +151,24 @@ async function startPlay(h, query) {
     onClearTarget: () => clearTarget(),
   });
   hud.root.classList.add('is-loading');
-  hud.banner('Laddar golfaren…', '', '', 0);
-  const golfer = await loadGolfer(import.meta.env.BASE_URL, characterId);
+  const clubUrl = document.getElementById('bootReturn').href;
+  const exits = `<a class="pl-btn pl-ghost" data-course-exit="club" href="${clubUrl}">Till klubbsidan</a>
+    <a class="pl-btn pl-ghost" data-course-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
+  hud.openSheet(`<section><h2>Laddar golfaren…</h2></section><div class="pl-actions">${exits}</div>`);
+  let golfer;
+  try {
+    golfer = await loadGolfer(import.meta.env.BASE_URL, characterId);
+  } catch {
+    const box = hud.openSheet(`<section><h2>Golfaren kunde inte laddas</h2>
+      <p class="pl-sub">Kontrollera anslutningen och försök igen.</p></section>
+      <div class="pl-actions"><button type="button" class="pl-btn pl-primary" data-retry-golfer>Försök igen</button>${exits}</div>`);
+    const retry = box.querySelector('[data-retry-golfer]');
+    retry.onclick = () => location.reload();
+    retry.focus();
+    abort.abort();
+    return null;
+  }
+  hud.closeSheet();
   h.scene.add(golfer.root);
   hud.hideBanner();
   hud.root.classList.remove('is-loading');
@@ -202,7 +224,7 @@ async function startPlay(h, query) {
     onAim: (x, z) => setTarget(x, z), small: settings.bigMap === undefined ? narrow() : !settings.bigMap });
 
   const cam = createPlayCamera({ camera: h.camera, heightAt });
-  const round = saved?.round ?? createRound({ slug: h.slug, courseName: h.courseName, holes: h.holes, startHole: h.hole(), tee: h.tee(),
+  const round = saved?.round ?? createRound({ slug, courseName: h.courseName, holes: h.holes, startHole: h.hole(), tee: h.tee(),
     character: characterId, difficulty: settings.difficulty });
   // The handicap the course page set (the map's own key); the menu changes it for this round only.
   if (!saved) round.handicap = mapHandicap();
@@ -263,7 +285,9 @@ async function startPlay(h, query) {
   }
   function chooseLight(name) {
     if (!globalThis.V3D?.chooseLight) return;
+    const entry = history.state?.[PLAY_MENU_KEY];
     globalThis.V3D.chooseLight(name);
+    syncPlayerEntry(slug, entry);
     // The light's snow and Nu's choice settle within a frame.
     setTimeout(() => {
       refreshConditions();
@@ -940,7 +964,7 @@ async function startPlay(h, query) {
       playHoleReaction(golfer, card.strokes, par);
       if (card.strokes <= par) audio.chime(card.strokes < par);
     }
-    setTimeout(() => holeSheet(), holed ? 2700 : 400);
+    setTimeout(() => { if (!panels.current && state === 'holed') holeSheet(); }, holed ? 2700 : 400);
   }
   function holeSheet() {
     const card = holeCard(round, round.current), par = hole().par, next = nextHole(round);
@@ -991,7 +1015,7 @@ async function startPlay(h, query) {
         const url = new URL(location.href);
         url.searchParams.set('sim', 'fortsatt');
         leaving = true;
-        location.replace(url.href);
+        afterPlayerPanels(() => location.replace(url.href));
       };
       status.append(document.createElement('br'), action);
     }
@@ -1004,19 +1028,19 @@ async function startPlay(h, query) {
 
   function leaveToSetup(target = 'club') {
     leaving = true;
-    if (target === 'lobby') { location.replace(hubUrl()); return; }
-    location.replace(hubUrl(`klubb/${encodeURIComponent(clubIdFor(round.slug))}?bana=${encodeURIComponent(round.slug)}&lage=spela`));
+    const url = target === 'lobby' ? hubUrl() : hubUrl(`klubb/${encodeURIComponent(clubIdFor(round.slug))}?bana=${encodeURIComponent(round.slug)}&lage=spela`);
+    afterPlayerPanels(() => location.replace(url));
   }
   /* The other two modes open on this hole and tee once the game is saved, and the
      checkpoint brings the golfer back to the same ball (docs/ui-redesign-2026-11-25.md). */
   function leaveToMode(mode) {
     leaving = true;
     if (typeof mode === 'object' && mode?.sibling) {
-      location.assign(`${import.meta.env.BASE_URL}${playUrl(mode.sibling)}`);
+      afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}${playUrl(mode.sibling)}`));
       return;
     }
     const place = { hole: round.current, tee: Number.isInteger(round.tee) ? round.tee + 1 : undefined };
-    location.assign(`${import.meta.env.BASE_URL}${mode === 'map' ? mapUrl(round.slug, { ...place, preview: true }) : detailedUrl(round.slug, place)}`);
+    afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}${mode === 'map' ? mapUrl(round.slug, { ...place, preview: true }) : detailedUrl(round.slug, place)}`));
   }
   async function saveAndExit(box, finish, mode = null) {
     if (leaving || savingExit || practice) return;
@@ -1032,6 +1056,8 @@ async function startPlay(h, query) {
       else if (mode) leaveToMode(mode);
       else leaveToSetup('club');
     } else {
+      if (!hud.sheetOpen) openMenu();
+      box = hud.sheet.querySelector('.pl-sheet-box');
       explainSaveError(box, detached ? 'account' : result);
       box.querySelector('[data-save-error] button, [data-confirm-end], [data-leave]')?.focus();
     }
@@ -1042,31 +1068,27 @@ async function startPlay(h, query) {
     for (const button of box.querySelectorAll('[data-switch-mode]')) button.addEventListener('click', () => saveAndExit(box, false, button.dataset.switchMode));
     for (const button of box.querySelectorAll('[data-switch-sibling]')) button.addEventListener('click', () => saveAndExit(box, false, { sibling: button.dataset.switchSibling }));
     box.querySelector('[data-end]').addEventListener('click', () => {
-      if (leaving || practice) return;
-      const confirm = hud.openSheet(`<header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current}</span>
+      if (!leaving && !practice) panels.open({ name: 'end' });
+    });
+  }
+  function showEndConfirmation() {
+    const confirm = hud.openSheet(`<header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current}</span>
         <h2>Avsluta rundan?</h2><p>Ditt resultat sparas. Efteråt kan du inte fortsätta spela den här rundan.</p></header>
         <div class="pl-actions"><button type="button" class="pl-btn pl-primary" data-cancel-end>Tillbaka</button>
         <button type="button" class="pl-btn pl-ghost" data-confirm-end>Avsluta rundan</button>
         <p class="pl-save-error" role="alert" data-save-error></p></div>`);
-      const cancel = confirm.querySelector('[data-cancel-end]');
-      cancel.addEventListener('click', () => {
-        if (state === 'holed') holeSheet(); else openMenu();
-        hud.sheet.querySelector('[data-end]').focus();
-      });
-      confirm.querySelector('[data-confirm-end]').addEventListener('click', () => saveAndExit(confirm, true));
-      cancel.focus();
-    });
+    const cancel = confirm.querySelector('[data-cancel-end]');
+    cancel.addEventListener('click', () => panels.back());
+    confirm.querySelector('[data-confirm-end]').addEventListener('click', () => saveAndExit(confirm, true));
+    cancel.focus();
   }
   function backFromSheet() {
-    if (savingExit) return;
-    const cancel = hud.sheet.querySelector('[data-cancel-end]');
-    if (cancel) cancel.click();
-    else if (state !== 'holed') hud.closeSheet();
+    if (panels.current && !savingExit) panels.back();
   }
   const practiceExitLabel = () => directPractice && !saved ? 'Avsluta träningen' : 'Till rundan';
   function startPractice() {
     if (state !== 'address' || practice) return;
-    hud.closeSheet();
+    panels.close();
     if (!initializingPractice) checkpoint();
     practice = { origin: position(), last, difficulty: settings.difficulty, count: 0, attempt: null };
     last = null;
@@ -1075,11 +1097,11 @@ async function startPlay(h, query) {
   }
   function endPractice() {
     if (!practice || state !== 'address') return;
-    hud.closeSheet();
     if (directPractice && !saved) {
-      location.assign(`${import.meta.env.BASE_URL}#spela`);
+      afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}#spela`));
       return;
     }
+    panels.close();
     const origin = practice.origin;
     last = practice.last;
     settings.difficulty = practice.difficulty;
@@ -1094,13 +1116,14 @@ async function startPlay(h, query) {
     }
     if (directPractice) {
       directPractice = false;
-      const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(null, '', url);
+      const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(history.state, '', url);
     }
   }
   function startHole(n, savedPosition = null) {
     round.current = n;
     holeCard(round, n);
     if (h.hole() !== n) h.goHole(n, false, true);
+    syncPlayerEntry(slug);
     h.releaseCamera(); h.quietCourse?.();
     const H = hole();
     const marks = H.tees.marks;
@@ -1131,7 +1154,25 @@ async function startPlay(h, query) {
   }
 
   /* -- the menu ------------------------------------------------------------- */
+  const menuButton = hud.root.querySelector('[data-menu]');
+  menuButton.setAttribute('aria-haspopup', 'dialog');
+  const panels = createPanelHistory({ history, key: PLAY_MENU_KEY, course: slug, render(path, previous) {
+    const panel = path.at(-1);
+    if (panel?.name === 'end') showEndConfirmation();
+    else if (panel?.name === 'result') {
+      if (!hud.openResult()) { panels.back(); return; }
+    } else if (panel?.name === 'menu') {
+      menuTab = panel.tab;
+      showMenu();
+    } else if (state === 'holed') holeSheet();
+    else hud.closeSheet();
+    if (previous.at(-1)?.name === 'end' && panel?.name !== 'end') hud.sheet.querySelector('[data-end]')?.focus();
+    menuButton.setAttribute('aria-expanded', String(path.some(layer => layer.name === 'menu')));
+  } });
   function openMenu() {
+    if (!panels.current) panels.open({ name: 'menu', tab: menuTab });
+  }
+  function showMenu() {
     hud.toggleSetup(false);
     const seg = (key, options, current) => `<div class="pl-seg" role="group" data-seg="${key}">${Object.entries(options).map(([id, o]) =>
       `<button type="button" data-v="${id}" aria-pressed="${id === current}">${o.label || o}</button>`).join('')}</div>`;
@@ -1187,6 +1228,7 @@ async function startPlay(h, query) {
     }
     for (const t of box.querySelectorAll('[data-tab]')) t.addEventListener('click', () => {
       menuTab = t.dataset.tab;
+      panels.update({ tab: menuTab });
       for (const x of box.querySelectorAll('[data-tab]')) {
         x.setAttribute('aria-selected', String(x === t));
         x.tabIndex = x === t ? 0 : -1;
@@ -1207,12 +1249,12 @@ async function startPlay(h, query) {
       showHud(); fillGuide();
     });
     box.querySelector('[data-practice]').addEventListener('click', () => practice ? endPractice() : startPractice());
-    box.querySelector('[data-clean]').addEventListener('click', () => { hud.closeSheet(); setClean(true); });
-    box.querySelector('[data-resume]').addEventListener('click', () => hud.closeSheet());
-    box.querySelector('[data-sheet-close]')?.addEventListener('click', () => hud.closeSheet());
+    box.querySelector('[data-clean]').addEventListener('click', () => { panels.close(); setClean(true); });
+    box.querySelector('[data-resume]').addEventListener('click', () => panels.close());
+    box.querySelector('[data-sheet-close]')?.addEventListener('click', () => panels.close());
     wireRoundActions(box);
-    // Open at the top (the lights), with the way back ready under the keyboard.
-    box.querySelector('[data-resume]').focus({ preventScroll: true });
+    const focus = tab === 'game' ? '[data-resume]' : '[data-tab][aria-selected="true"]';
+    box.querySelector(focus).focus({ preventScroll: true });
     box.scrollTop = 0;
   }
 
@@ -1349,8 +1391,10 @@ async function startPlay(h, query) {
   startHole(round.current, directPractice && saved?.position.phase === 'holed' ? null : saved?.position);
   if (directPractice) { startPractice(); initializingPractice = false; }
   if (intent === 'ny') {
-    const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(null, '', url);
+    const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(history.state, '', url);
   }
+  panels.restore(history.state);
+  addEventListener('popstate', e => { if (!leaving) panels.restore(e.state); }, { signal: abort.signal });
   function preserveOnHide() {
     if (leaving || detached) return;
     if (!savingExit && state === 'address' && !round.endedAt) checkpoint();

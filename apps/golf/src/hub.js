@@ -118,8 +118,9 @@ try {
   document.body.append(tabBar);
   tabBar.addEventListener('click', e => {
     const link = e.target.closest('[data-tab]');
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
+    if (link.getAttribute('aria-current') === 'page' && !location.hash.split('?')[0].includes('/')) return;
     const t = link.dataset.tab;
     if (t === 'home') openHome();
     else if (t === 'stats') go('statistik');
@@ -139,7 +140,12 @@ try {
     history.replaceState({ ...previous, ...patch }, '');
   };
   const nav = window.navigation;
-  if (typeof history.state?.hubFrom !== 'string' && previousCourseEntry({
+  let cancelledLaunch = false;
+  try {
+    cancelledLaunch = sessionStorage.getItem('banvy-cancelled-launch') === location.href;
+    sessionStorage.removeItem('banvy-cancelled-launch');
+  } catch { /* Storage is optional. */ }
+  if (!cancelledLaunch && typeof history.state?.hubFrom !== 'string' && previousCourseEntry({
     href: location.href, referrer: document.referrer, historyLength: history.length,
     previousUrl: nav?.currentEntry ? nav.entries().find(entry => entry.index === nav.currentEntry.index - 1)?.url ?? null : undefined,
   })) patchHistory({ hubFrom: document.referrer });
@@ -153,6 +159,7 @@ try {
     const active = document.activeElement;
     const focusId = active?.id;
     const state = { scroll: current.scrollTop, focusId: focusId || null };
+    if (current === home) state.lobby = home.snapshot();
     if (current === stats) state.stats = stats.snapshot();
     if (sheet.isOpen()) state.setup = sheet.snapshot();
     patchHistory(state);
@@ -178,11 +185,17 @@ try {
   const openCourse = (slug, mode) => go(clubRoute(slug, mode), { overHome: current === home });
 
   function back() {
-    if (typeof history.state?.hubFrom === 'string') { history.back(); return; }
+    let cancelledLaunch = false;
+  try {
+    cancelledLaunch = sessionStorage.getItem('banvy-cancelled-launch') === location.href;
+    sessionStorage.removeItem('banvy-cancelled-launch');
+  } catch { /* Storage is optional. */ }
+  if (!cancelledLaunch && typeof history.state?.hubFrom === 'string') { history.back(); return; }
     history.replaceState(null, '', routeUrl(parentHubRoute(location.hash)));
     show();
   }
   function openHome() {
+    if (!location.hash || location.hash === '#') return;
     const from = history.state?.hubFrom;
     if (from === '' || from === '#') history.back();
     else if (from == null) { history.replaceState(null, '', routeUrl('')); show(); }
@@ -363,7 +376,8 @@ try {
       if ((course || example) && !statsView) screen.showCourse(course || 'all', third || null, example);
       else screen.restore(statsView ?? null);
     } else if (key === 'home') {
-      screen.refresh?.();
+      if (entry.lobby) screen.restoreLobby(entry.lobby);
+      screen.refresh();
     }
     if (key === 'settings') screen.selectSection(toBag ? 'spelare' : detail);
 
@@ -443,6 +457,7 @@ try {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest?.('a[href]');
     if (!link || link.target || link.hasAttribute('download')) return;
+    if (link.hasAttribute('data-hub-home')) { event.preventDefault(); openHome(); return; }
     const target = new URL(link.href);
     const base = new URL(import.meta.env.BASE_URL, location.href);
     if (!target.hash || target.origin !== base.origin || ![base.pathname, base.pathname + 'index.html'].includes(target.pathname)) return;

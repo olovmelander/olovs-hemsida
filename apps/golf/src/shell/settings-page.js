@@ -107,6 +107,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
       <div class="hub-top set-top-in">
         <button class="hub-back" type="button" data-back aria-label="Tillbaka">${BACK}<span>Tillbaka</span></button>
         <h1 class="set-title" id="settingsTitle" tabindex="-1">Inställningar</h1>
+        <a class="hub-icon-btn hub-home-link" id="settingsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
         <span class="set-saved" data-saved role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -344,6 +345,51 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   /* ----------------------------------------------------------------- data */
   let offlineCheck = 0;
   let offlineMenu = '';
+  const transfers = new Map();
+  const offlineLabels = {
+    ready: ['Redo för spel offline', ''],
+    repair: ['Filer saknas eller behöver uppdateras', 'Reparera'],
+    unsaved: ['Finns inte på enheten', 'Spara offline'],
+    unavailable: ['Kunde inte kontrollera filerna', 'Försök igen'],
+  };
+  function renderOfflineRow(row, state, message, action) {
+    const button = row.querySelector('button'), link = row.querySelector('a');
+    const focused = document.activeElement === button;
+    row.dataset.state = state;
+    const note = row.querySelector('small');
+    if (note.textContent !== message) note.textContent = message;
+    button.hidden = state === 'ready';
+    button.setAttribute('aria-disabled', String(state === 'saving'));
+    if (action) {
+      button.textContent = action;
+      button.setAttribute('aria-label', action + ' · ' + row.dataset.label);
+    }
+    link.hidden = state !== 'ready';
+    if (focused && !link.hidden) link.focus({ preventScroll: true });
+  }
+  $('[data-offline-list]').addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const row = button.closest('[data-offline-course]'), slug = row.dataset.offlineCourse;
+    if (transfers.get(slug)?.state === 'saving') return;
+    const progress = message => {
+      if (transfers.get(slug)?.message === message) return;
+      transfers.set(slug, { state: 'saving', message, action: 'Sparar…' });
+      renderOfflineRow(row, 'saving', message, 'Sparar…');
+    };
+    progress('Förbereder offlinebanan…');
+    try {
+      const { saveOfflineLayout } = await import('../map/map-download.mjs');
+      await saveOfflineLayout(slug, share => progress(`Sparar · ${Math.round(share * 100)} %`));
+      transfers.delete(slug);
+      renderOfflineRow(row, 'ready', ...offlineLabels.ready);
+      checkOfflineCourses();
+    } catch (error) {
+      const message = 'Kunde inte spara banan. ' + error.message;
+      transfers.set(slug, { state: 'error', message, action: 'Försök igen' });
+      renderOfflineRow(row, 'error', message, 'Försök igen');
+    }
+  });
   async function checkOfflineCourses() {
     const check = ++offlineCheck;
     const available = courses.filter(course => course.status !== 'mapping');
@@ -353,10 +399,12 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     const menu = clubs.map(club => {
       const multiple = club.courses.length > 1;
       const rows = club.courses.map(course => {
-        const url = launchUrl(course.slug, 'map', { plan: { round: false, offline: true } });
+        const url = launchUrl(course.slug, 'map', { plan: { round: false } });
         const name = multiple ? layoutLabel(course) : club.name;
-        return `<div class="set-row" data-offline-course="${esc(course.slug)}"><div class="set-label"><b>${esc(name)}</b><small>Kontrollerar…</small></div>
-          <a hidden class="set-link" id="settingsOffline-${esc(course.slug)}" href="${esc(url)}"></a></div>`;
+        const label = name === club.name ? name : club.name + ' · ' + name;
+        return `<div class="set-row" data-offline-course="${esc(course.slug)}" data-label="${esc(label)}"><div class="set-label"><b>${esc(name)}</b><small role="status">Kontrollerar…</small></div>
+          <button type="button" hidden class="set-link" id="settingsOffline-${esc(course.slug)}"></button>
+          <a hidden class="set-link" href="${esc(url)}&amp;kopia=1" aria-label="Öppna karta · ${esc(label)}">Öppna karta</a></div>`;
       }).join('');
       return `<div class="set-panel" data-offline-club="${esc(club.id)}" role="group" aria-label="${esc(club.name)}">
         ${multiple ? `<h3 class="set-club-name">${esc(club.name)}</h3>` : ''}${rows}</div>`;
@@ -373,24 +421,14 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     status.textContent = available.length
       ? `${ready} av ${available.length} ${available.length === 1 ? 'bana' : 'banor'} redo för spel utan täckning.`
       : 'Ingen banlista tillgänglig.';
-    const labels = {
-      ready: ['Redo för spel offline', ''],
-      repair: ['Filer saknas eller behöver uppdateras', 'Reparera'],
-      unsaved: ['Finns inte på enheten', 'Spara offline'],
-      unavailable: ['Kunde inte kontrollera filerna', 'Kontrollera'],
-    };
     available.forEach((course, i) => {
       const row = list.querySelector(`[data-offline-course="${CSS.escape(course.slug)}"]`);
-      const link = row.querySelector('a');
-      const [message, action] = labels[statuses[i]] ?? labels.unavailable;
-      row.dataset.state = statuses[i];
-      row.querySelector('small').textContent = message;
-      link.hidden = !action;
-      link.textContent = action;
-      if (action) {
-        const groupName = row.closest('[data-offline-club]').getAttribute('aria-label');
-        const name = row.querySelector('b').textContent;
-        link.setAttribute('aria-label', `${action} · ${name === groupName ? name : groupName + ' · ' + name}`);
+      const transfer = transfers.get(course.slug);
+      if (transfer && (transfer.state === 'saving' || statuses[i] !== 'ready')) {
+        renderOfflineRow(row, transfer.state, transfer.message, transfer.action);
+      } else {
+        transfers.delete(course.slug);
+        renderOfflineRow(row, statuses[i], ...(offlineLabels[statuses[i]] ?? offlineLabels.unavailable));
       }
     });
   }

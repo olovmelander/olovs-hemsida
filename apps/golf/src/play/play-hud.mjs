@@ -502,7 +502,7 @@ const DIAL = `<svg class="pl-dial" viewBox="-32 -32 64 64" aria-hidden="true">
   <circle class="hub" r="3.2"/>
 </svg>`;
 
-export function createPlayHud({ onMenu, onClub, onView, onSetup, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit }) {
+export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView, onSetup, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   const bars = document.createElement('div'); bars.className = 'pl-bars'; bars.innerHTML = '<i></i><i></i>'; document.body.append(bars);
   const root = document.createElement('div'); root.className = 'pl-hud';
@@ -849,6 +849,7 @@ export function createPlayHud({ onMenu, onClub, onView, onSetup, onSetupToggle, 
     /** A broadcast bug on its own (Återupplev's), or null. */
     live(text) { const bug = q('[data-live]'); bug.classList.toggle('show', Boolean(text)); if (text) q('[data-live-text]').textContent = text; },
     fade(on) { fade.classList.toggle('on', on); },
+    openResult,
     openSheet(html) {
       const box = sheet.querySelector('.pl-sheet-box');
       box.innerHTML = html;
@@ -882,16 +883,21 @@ export function createPlayHud({ onMenu, onClub, onView, onSetup, onSetupToggle, 
     },
     dispose() { root.remove(); fade.remove(); sheet.remove(); bars.remove(); style.remove(); document.body.classList.remove('pl-clean', 'pl-cinema'); },
   };
-  resultButton.onclick = () => {
-    if (!lastResult) return;
-    resultButton.focus({ preventScroll: true });
+  function openResult() {
+    if (!lastResult) return false;
     const box = hud.openSheet(`<section>
       <div class="pl-result-heading"><h2>Slagdata</h2><button type="button" data-close-result class="pl-btn pl-ghost">Stäng</button></div>
       ${resultDetails()}
     </section>`);
     const close = box.querySelector('[data-close-result]');
-    close.onclick = () => hud.closeSheet();
+    close.onclick = onCloseResult ?? (() => hud.closeSheet());
     close.focus({ preventScroll: true });
+    return true;
+  }
+  resultButton.onclick = () => {
+    if (!lastResult) return;
+    resultButton.focus({ preventScroll: true });
+    (onResult ?? openResult)();
   };
   return hud;
 }
