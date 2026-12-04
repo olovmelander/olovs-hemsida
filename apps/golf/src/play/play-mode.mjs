@@ -106,6 +106,26 @@ function sample(path, t) {
     v: [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt, (b[3] - a[3]) / dt], done: false };
 }
 
+async function loadPlayGolfer(hud, characterId) {
+  const clubUrl = document.getElementById('bootReturn').href;
+  const exits = `<a class="pl-btn pl-ghost" data-course-exit="club" href="${clubUrl}">Till klubbsidan</a>
+    <a class="pl-btn pl-ghost" data-course-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
+  for (;;) {
+    const loading = hud.openSheet(`<section><h2 tabindex="-1">Laddar golfaren…</h2></section><div class="pl-actions">${exits}</div>`);
+    loading.querySelector('h2').focus({ preventScroll: true });
+    try {
+      return await loadGolfer(import.meta.env.BASE_URL, characterId);
+    } catch {
+      const box = hud.openSheet(`<section><h2>Golfaren kunde inte laddas</h2>
+        <p class="pl-sub">Kontrollera anslutningen och försök igen.</p></section>
+        <div class="pl-actions"><button type="button" class="pl-btn pl-primary" data-retry-golfer>Försök igen</button>${exits}</div>`);
+      const retry = box.querySelector('[data-retry-golfer]');
+      retry.focus();
+      await new Promise(resolve => retry.addEventListener('click', resolve, { once: true }));
+    }
+  }
+}
+
 async function startPlay(h, query) {
   const slug = h.slug || window.V3D.course().slug;
   syncPlayerEntry(slug);
@@ -151,23 +171,7 @@ async function startPlay(h, query) {
     onClearTarget: () => clearTarget(),
   });
   hud.root.classList.add('is-loading');
-  const clubUrl = document.getElementById('bootReturn').href;
-  const exits = `<a class="pl-btn pl-ghost" data-course-exit="club" href="${clubUrl}">Till klubbsidan</a>
-    <a class="pl-btn pl-ghost" data-course-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
-  hud.openSheet(`<section><h2>Laddar golfaren…</h2></section><div class="pl-actions">${exits}</div>`);
-  let golfer;
-  try {
-    golfer = await loadGolfer(import.meta.env.BASE_URL, characterId);
-  } catch {
-    const box = hud.openSheet(`<section><h2>Golfaren kunde inte laddas</h2>
-      <p class="pl-sub">Kontrollera anslutningen och försök igen.</p></section>
-      <div class="pl-actions"><button type="button" class="pl-btn pl-primary" data-retry-golfer>Försök igen</button>${exits}</div>`);
-    const retry = box.querySelector('[data-retry-golfer]');
-    retry.onclick = () => location.reload();
-    retry.focus();
-    abort.abort();
-    return null;
-  }
+  const golfer = await loadPlayGolfer(hud, characterId);
   hud.closeSheet();
   h.scene.add(golfer.root);
   hud.hideBanner();

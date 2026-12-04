@@ -58,10 +58,12 @@ try {
   await failure.getByRole('link', { name: 'Alla klubbar' }).waitFor();
   const retry = failure.getByRole('button', { name: 'Försök igen' });
   assert.ok(await retry.evaluate(el => el === document.activeElement));
+  const loadedCourse = await page.evaluate(() => performance.timeOrigin);
   await page.unroute('**/models/golfer/golfer.json');
   await retry.click();
   await ready();
   assert.equal(new URL(page.url()).searchParams.get('bana'), slug);
+  assert.equal(await page.evaluate(() => performance.timeOrigin), loadedCourse);
   const stopSoftwareDrawing = async () => {
     if (GPU) return;
     // A real frame, golfer and ground have loaded. Keep the live simulator's
@@ -224,6 +226,7 @@ try {
   assert.deepEqual(await model(), settled);
   assert.equal(await page.evaluate(() => BANVY_PLAY.state().round.slug), slug);
   await page.getByRole('tab', { name: 'Scorekort', selected: true }).waitFor();
+  console.log('Reload restored the same ball, round, strokes and scorecard tab.');
   await page.getByRole('tab', { name: 'Spelet' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   const stored = await page.evaluate(key => localStorage.getItem(key), checkpointKey);
