@@ -2,7 +2,8 @@
    key, and the shapes that must NOT be treated as legacy links. These are the
    links this project was shared with, so the mapping is a contract. */
 import { describe, it, expect } from 'vitest';
-import { legacyTarget, LEGACY_PAGES, VIEW_KEYS, courseUrl, detailedUrl, mapUrl, playUrl, parentHubRoute, previousCourseEntry } from './router.js';
+import { legacyTarget, LEGACY_PAGES, VIEW_KEYS, courseUrl, detailedUrl, mapUrl, playUrl, parentHubRoute, previousCourseEntry,
+  previousStatsEntry, reliveStatsUrl, reliveUrl } from './router.js';
 
 const q = url => Object.fromEntries(new URLSearchParams(url.split('?')[1]));
 
@@ -88,6 +89,30 @@ describe('courseUrl', () => {
 });
 
 describe('hub returns', () => {
+  it('links a recorded or example replay to the matching Statistics scorecard', () => {
+    expect(q(reliveUrl('upsala', 42))).toEqual({ bana: 'upsala', karta: '0', aterupplev: '42' });
+    expect(q(reliveUrl('angso', 1015, { example: true, fromStats: true }))).toMatchObject({ aterupplev: 'exempel-1015', fran: 'statistik' });
+    expect(reliveStatsUrl('upsala', 42)).toBe('/#statistik/upsala/42');
+    expect(reliveStatsUrl('angso', 'exempel-1015')).toBe('/#statistik/angso/1015?exempel=1');
+    expect(reliveStatsUrl('angso', '')).toBe('/#statistik');
+  });
+
+  it('only traverses back to Statistics in the same tab and mount', () => {
+    const root = 'https://example.org/golf/';
+    const visit = { href: root + '?bana=upsala&aterupplev=42&fran=statistik', base: '/golf/', referrer: root, historyLength: 2 };
+    for (const previousUrl of [root + '#statistik', root + 'index.html?utm_source=club#statistik/upsala/42']) {
+      expect(previousStatsEntry({ ...visit, previousUrl })).toBe(true);
+    }
+    for (const previousUrl of [null, root, root + '#installningar', root + '?bana=upsala#statistik',
+      'https://example.org/#statistik', 'https://other.example/golf/#statistik']) {
+      expect(previousStatsEntry({ ...visit, previousUrl })).toBe(false);
+    }
+    expect(previousStatsEntry(visit)).toBe(true); // older browser, referrer without its fragment
+    expect(previousStatsEntry({ ...visit, historyLength: 1 })).toBe(false);
+    expect(previousStatsEntry({ ...visit, referrer: '' })).toBe(false);
+    expect(previousStatsEntry({ ...visit, href: root + reliveUrl('upsala', 42) })).toBe(false);
+  });
+
   it('walks shared round links and filter dialogs one level at a time', () => {
     expect(parentHubRoute('#statistik/upsala/42?filter=1')).toBe('statistik/upsala/42');
     expect(parentHubRoute('#statistik/upsala/42')).toBe('statistik/upsala');
@@ -113,5 +138,6 @@ describe('hub returns', () => {
     expect(previousCourseEntry({ ...visit, previousUrl: null })).toBe(false);
     expect(previousCourseEntry({ ...visit, previousUrl: href })).toBe(false);
     expect(previousCourseEntry({ ...visit, historyLength: 1 })).toBe(false);
+    expect(previousCourseEntry({ ...visit, referrer: referrer + '&aterupplev=42' })).toBe(false);
   });
 });

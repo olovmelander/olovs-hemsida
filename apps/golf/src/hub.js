@@ -13,7 +13,7 @@ import { CLUB_LAYOUT_KEY, clubIdFor, clubLayouts, groupCourses, layoutLabel, pre
 import { buildHome } from './shell/home.js';
 import { createCourseSheet } from './shell/course-sheet.js';
 import { isPhone } from './shell/map-default.mjs';
-import { parentHubRoute, previousCourseEntry } from './shell/router.js';
+import { parentHubRoute, previousCourseEntry, roundStatsRoute } from './shell/router.js';
 import { LAST_COURSE_KEY, LAST_MODE_KEY, MODES, courseSessions, launchUrl, modeOfRoute, readSettings, readText, rememberLaunch, savedTee, writeText } from './shell/settings-store.mjs';
 import { getCloudState, initCloud } from './shell/cloud.mjs';
 import { recoverPlayWrites } from './play/play-persistence.mjs';
@@ -242,7 +242,7 @@ try {
       courses, onBack: back, onPlay: () => openHome(), onCourse: slug => openCourse(slug, 'map'),
       onLeaveExample: () => go('statistik'),
       onRound: (course, id, example) => {
-        const path = `statistik/${encodeURIComponent(course)}/${encodeURIComponent(id)}${example ? '?exempel=1' : ''}`;
+        const path = roundStatsRoute(course, id, example);
         if (location.hash === '#' + path) stats.revealCourse();
         else go(path);
       },

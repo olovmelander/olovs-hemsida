@@ -39,7 +39,7 @@ echo '::endgroup::'
 echo '::group::A visitor moved from the retired GitHub Pages address'
 node tools/check-pages-move.mjs --receive "$origin/"
 echo '::endgroup::'
-for journey in hub-journeys lobby-scale club-sorting course-loading session-navigation stats-history play-concurrency play-session map-round map-field-recovery map-offline-first live-handoff; do
+for journey in hub-journeys lobby-scale club-sorting course-loading session-navigation stats-history relive-navigation play-concurrency play-session map-round map-field-recovery map-offline-first live-handoff; do
   echo "::group::Browser journey $journey"
   node "tools/check-$journey.mjs" "$origin/"
   echo '::endgroup::'

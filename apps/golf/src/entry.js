@@ -7,6 +7,7 @@ import './styles/primitives.css';
 import { isPhone, navigationParams, opensMap } from './shell/map-default.mjs';
 import { clubIdFor } from './shell/course-clubs.mjs';
 import { hubUrl, legacyTarget, mapUrl } from './shell/router.js';
+import { installReliveExits } from './ui/relive-navigation.mjs';
 import { coursePreview } from './course-previews.mjs';
 import { supportedVisualSearch } from './engine/look-mode.mjs';
 import { MOVE_PARAM } from './shell/pages-move.mjs';
@@ -56,7 +57,7 @@ if (legacy) {
   addEventListener('banvy-boot-failed', async () => {
     const params = new URLSearchParams(location.search);
     const slug = params.get('bana');
-    if (!slug) return;
+    if (!slug || params.has('aterupplev')) return;
     const lite = document.getElementById('bootLite');
     if (lite) {
       lite.href = mapUrl(slug, { hole: params.get('hal'), tee: params.get('tee'), preview: true });
@@ -82,14 +83,17 @@ if (legacy) {
 
 function showLaunchContext(params, map) {
   const slug = params.get('bana');
-  const mode = map ? 'Lätt 3D med GPS' : params.get('spela') === '1' ? 'Simulator' : 'Detaljerad 3D';
+  const relive = !map && params.has('aterupplev');
+  const mode = map ? 'Lätt 3D med GPS' : relive ? 'Återupplev i 3D' : params.get('spela') === '1' ? 'Simulator' : 'Detaljerad 3D';
   const boot = document.getElementById('boot');
   const kicker = document.getElementById('bootMode');
   const hole = params.get('hal');
   kicker.textContent = /^[1-9]\d*$/.test(hole) ? `${mode} · Hål ${hole}` : mode;
   kicker.hidden = false;
   const back = document.getElementById('bootReturn');
-  if (back) {
+  if (relive) {
+    installReliveExits();
+  } else if (back) {
     const modeRoute = map ? 'karta' : params.get('spela') === '1' ? 'spela' : '3d';
     const q = new URLSearchParams({ bana: slug, lage: modeRoute });
     for (const key of ['hal', 'tee']) if (/^[1-9]\d*$/.test(params.get(key))) q.set(key, params.get(key));

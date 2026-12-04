@@ -21,6 +21,7 @@ const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.me
 
 import { LEGACY_PAGES, VIEW_KEYS, mapLegacyLocation } from './legacy-links.mjs';
 import { readSettings, withSettings } from './settings-store.mjs';
+import { navigationParams } from './map-default.mjs';
 export { LEGACY_PAGES, VIEW_KEYS } from './legacy-links.mjs';
 
 /* The mount belongs to this build, so a GitHub Pages bookmark never escapes
@@ -76,8 +77,40 @@ export function playUrl(slug, context) {
 }
 
 /* Återupplev: a round the map kept, replayed on the detailed course */
-export function reliveUrl(slug, roundId) {
-  return `${detailedUrl(slug)}&aterupplev=${encodeURIComponent(roundId)}`;
+export const EXAMPLE_PREFIX = 'exempel-';
+export function reliveUrl(slug, roundId, { example = false, fromStats = false } = {}) {
+  const id = example ? EXAMPLE_PREFIX + roundId : roundId;
+  return `${detailedUrl(slug)}&aterupplev=${encodeURIComponent(id)}${fromStats ? '&fran=statistik' : ''}`;
+}
+
+export function reliveId(value) {
+  const key = String(value ?? '');
+  const example = key.startsWith(EXAMPLE_PREFIX);
+  return { example, id: example ? key.slice(EXAMPLE_PREFIX.length) : key };
+}
+
+export function roundStatsRoute(slug, id, example = false) {
+  return `statistik/${encodeURIComponent(slug)}/${encodeURIComponent(id)}${example ? '?exempel=1' : ''}`;
+}
+
+export function reliveStatsUrl(slug, roundId) {
+  const { id, example } = reliveId(roundId);
+  return hubUrl(id ? roundStatsRoute(slug, id, example) : 'statistik');
+}
+
+/* A native traversal restores the hub's saved filters, open cards, focus and
+   scroll. Older browsers strip the fragment from the referrer, so also check
+   that Statistik marked the launch. A shared link has its scorecard as href. */
+export function previousStatsEntry({ href, referrer, previousUrl, historyLength, base = BASE }) {
+  if (historyLength < 2) return false;
+  try {
+    const scope = new URL(base, href);
+    const from = new URL(previousUrl === undefined ? referrer : previousUrl);
+    if (from.origin !== scope.origin || ![scope.pathname, scope.pathname + 'index.html'].includes(from.pathname)
+        || navigationParams(from.search).size) return false;
+    return previousUrl === undefined ? new URL(href).searchParams.get('fran') === 'statistik'
+      : /^#\/?statistik(?:[/?]|$)/.test(from.hash);
+  } catch { return false; }
 }
 
 /* The start menu's settings ride along where the running link says nothing:
@@ -118,7 +151,7 @@ export function previousCourseEntry({ href, referrer, historyLength, previousUrl
     const scope = new URL(base, href);
     const from = new URL(referrer);
     if (from.origin !== scope.origin || ![scope.pathname, scope.pathname + 'index.html'].includes(from.pathname)
-        || !from.searchParams.get('bana')) return false;
+        || !from.searchParams.get('bana') || from.searchParams.has('aterupplev')) return false;
     if (previousUrl !== undefined) {
       if (!previousUrl) return false;
       const previous = new URL(previousUrl);
