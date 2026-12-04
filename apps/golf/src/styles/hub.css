@@ -268,7 +268,18 @@
 .lobby-map-quick { display: none; }
 
 /* Sort & Filter popover */
-.lobby-filter-pop { display: grid; gap: var(--bv-space-3); width: min(332px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; grid-template-rows: minmax(0, 1fr) auto; }
+.lobby-filter-pop {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--bv-space-3);
+  width: min(332px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  background: var(--bv-surface-opaque);
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .lobby-filter-pop { width: 520px; max-width: calc(100vw - 24px); }
+}
 .lfp-options { display: grid; gap: var(--bv-space-3); overflow-y: auto; overscroll-behavior: contain; }
 .lobby-filter-pop[hidden] { display: none; }
 .lfp-group { display: grid; gap: var(--bv-space-2); }
@@ -805,10 +816,6 @@
 /* Mobile landscape & virtual keyboard open: hide bottom tab bar so content gets full height */
 @media (max-height: 500px) {
   .hub-tabbar { display: none !important; }
-  .lobby-top { display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; padding-block: 6px; }
-  .lobby-top .hub-brand { order: 0; }
-  .lobby-top .lobby-top-search { order: 0; flex: initial; grid-column: auto; grid-row: auto; }
-  .lobby-top .lobby-top-end { order: 0; margin-left: 0; grid-column: auto; grid-row: auto; }
   .lobby-top-nav { display: flex; }
   .lobby-map-quick { display: inline-flex; }
   .lobby-filter-btn { display: inline-flex; height: var(--bv-hit); }
@@ -823,6 +830,14 @@
   .hc-layouts { display: flex; flex-wrap: wrap; padding: var(--bv-space-2); }
   .hc-layout-pill { width: auto; }
   .home-inner { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* On wider landscape screens there is room for navigation and search in one row. */
+@media (min-width: 681px) and (max-height: 500px) {
+  .lobby-top { display: grid; grid-template-columns: auto minmax(180px, 1fr) auto; padding-block: 6px; }
+  .lobby-top .hub-brand { order: 0; }
+  .lobby-top .lobby-top-search { order: 0; flex: initial; grid-column: auto; grid-row: auto; }
+  .lobby-top .lobby-top-end { order: 0; margin-left: 0; grid-column: auto; grid-row: auto; }
 }
 
 /* ================================================================= SETTINGS */
