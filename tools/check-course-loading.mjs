@@ -16,6 +16,7 @@ try {
       serviceWorkers: 'block', reducedMotion: 'reduce',
       ...(query ? {} : { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }),
     });
+    if (mode === '3d') await page.addInitScript(() => Object.defineProperty(window, 'navigation', { value: undefined }));
     let release;
     const waiting = new Promise(resolve => { release = resolve; });
     await page.route('**/courses/index.json*', async route => {
@@ -52,12 +53,12 @@ try {
         await sheet.locator('label:has(#csTee-1)').click();
         await sheet.locator('#csInfoTitle').click();
         const setup = page.url();
-        const entry = await page.evaluate(() => navigation.currentEntry.key);
+        await page.evaluate(() => history.replaceState({ ...history.state, launching: 'castle' }, ''));
         await sheet.locator('[data-go]').click();
         await page.locator('#bootReturn').click();
         await sheet.waitFor();
         assert.equal(page.url(), setup);
-        assert.equal(await page.evaluate(() => navigation.currentEntry.key), entry);
+        assert.equal(await page.evaluate(() => history.state.launching), 'castle');
         assert.equal(await sheet.locator('#csInfoTitle').getAttribute('aria-selected'), 'true');
         await sheet.locator('.cs-close').click();
         await sheet.waitFor({ state: 'hidden' });

@@ -1101,6 +1101,14 @@ async function startPlay(h, query) {
       afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}#spela`));
       return;
     }
+    if (directPractice) {
+      // Consume the practice intent on both the menu and the game entry it
+      // returns to, so refresh or Forward continues from the saved ball.
+      continueOnReload();
+      if (history.state?.[PLAY_MENU_KEY]?.path?.length) {
+        addEventListener('popstate', continueOnReload, { once: true, signal: abort.signal });
+      }
+    }
     panels.close();
     const origin = practice.origin;
     last = practice.last;
@@ -1114,10 +1122,12 @@ async function startPlay(h, query) {
       if (last) showStats();
       checkpoint();
     }
-    if (directPractice) {
-      directPractice = false;
-      const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(history.state, '', url);
-    }
+    directPractice = false;
+  }
+  function continueOnReload() {
+    const url = new URL(location.href);
+    url.searchParams.set('sim', 'fortsatt');
+    history.replaceState(history.state, '', url);
   }
   function startHole(n, savedPosition = null) {
     round.current = n;
@@ -1390,11 +1400,12 @@ async function startPlay(h, query) {
 
   startHole(round.current, directPractice && saved?.position.phase === 'holed' ? null : saved?.position);
   if (directPractice) { startPractice(); initializingPractice = false; }
-  if (intent === 'ny') {
-    const url = new URL(location.href); url.searchParams.set('sim', 'fortsatt'); history.replaceState(history.state, '', url);
-  }
+  if (intent === 'ny') continueOnReload();
   panels.restore(history.state);
   addEventListener('popstate', e => { if (!leaving) panels.restore(e.state); }, { signal: abort.signal });
+  addEventListener('pageshow', event => {
+    if (event.persisted) { leaving = false; panels.restore(history.state); }
+  }, { signal: abort.signal });
   function preserveOnHide() {
     if (leaving || detached) return;
     if (!savingExit && state === 'address' && !round.endedAt) checkpoint();

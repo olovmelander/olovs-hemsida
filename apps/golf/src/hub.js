@@ -185,12 +185,7 @@ try {
   const openCourse = (slug, mode) => go(clubRoute(slug, mode), { overHome: current === home });
 
   function back() {
-    let cancelledLaunch = false;
-  try {
-    cancelledLaunch = sessionStorage.getItem('banvy-cancelled-launch') === location.href;
-    sessionStorage.removeItem('banvy-cancelled-launch');
-  } catch { /* Storage is optional. */ }
-  if (!cancelledLaunch && typeof history.state?.hubFrom === 'string') { history.back(); return; }
+    if (typeof history.state?.hubFrom === 'string') { history.back(); return; }
     history.replaceState(null, '', routeUrl(parentHubRoute(location.hash)));
     show();
   }
