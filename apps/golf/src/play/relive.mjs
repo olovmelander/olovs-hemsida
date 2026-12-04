@@ -17,7 +17,7 @@ import { reliveRound, exampleRound } from './relive-model.mjs';
 import { hubUrl, reliveId, reliveStatsUrl } from '../shell/router.js';
 import { ICONS } from '../shell/icons.js';
 import { createPanelHistory } from '../ui/panel-history.mjs';
-import { RELIVE_MENU_KEY } from '../ui/relive-navigation.mjs';
+import { RELIVE_MENU_KEY, syncReliveEntry } from '../ui/relive-navigation.mjs';
 import { createPlayCamera } from './play-camera.mjs';
 import { standAtBall, fitFeet, restoreLegs } from './golfer-rig.mjs';
 import { createPlayHud, scorecardHtml } from './play-hud.mjs';
@@ -33,10 +33,12 @@ body.pl-relive .pl-dock,body.pl-relive .pl-swing,body.pl-relive .pl-help,body.pl
 body.pl-relive .pl-live{top:max(14px,env(safe-area-inset-top));background:rgba(9,18,14,.78);border:1px solid rgba(160,230,185,.15)}
 body.pl-relive .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px);border-left-color:#4bb4d8}
 body.pl-relive .pl-third-kicker{color:#9fdcf2}
-.pl-rv-back{position:absolute;left:var(--gap);top:max(8px,env(safe-area-inset-top));text-decoration:none}
+.pl-rv-back,.pl-rv-lobby{position:absolute;top:max(8px,env(safe-area-inset-top));text-decoration:none}
+.pl-rv-back{left:var(--gap)}
+.pl-rv-lobby{right:var(--gap)}
 body.pl-relive .pl-left{top:calc(max(8px,env(safe-area-inset-top)) + 54px)}
-body.pl-relive .pl-hud.is-loading>:not(.pl-rv-back):not(.pl-banner){visibility:hidden}
-body.pl-relive .pl-hud.is-loading>.pl-rv-back{opacity:1;pointer-events:auto}
+body.pl-relive .pl-hud.is-loading>:not([data-relive-exit]):not(.pl-banner){visibility:hidden}
+body.pl-relive .pl-hud.is-loading>[data-relive-exit]{opacity:1;pointer-events:auto}
 body.pl-relive .pl-actions a{text-decoration:none;text-align:center}
 body.pl-relive .pl-sheet .pl-sub:last-child{margin-bottom:0}
 .pl-rv-bar{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;padding:10px 12px 8px;border-radius:20px}
@@ -116,20 +118,23 @@ function sample(path, t) {
 
 export async function mountRelive(h, roundId) {
   document.title = `Återupplev · ${h.courseName} · Banvy`;
+  const slug = h.slug || window.V3D.course().slug;
   const { id, example } = reliveId(roundId);
-  const statsUrl = reliveStatsUrl(h.slug, roundId);
+  const statsUrl = reliveStatsUrl(slug, roundId);
   const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">Till statistiken</a>`;
   const lobbyLink = `<a class="pl-btn pl-ghost" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
   document.body.classList.add('pl-on', 'pl-relive');
   const hud = createPlayHud({ onMenu: () => panels.open({ name: 'menu' }) });
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   hud.root.classList.add('is-loading');
-  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="stats" href="${statsUrl}">${ICONS.chevronLeft(18)} Statistik</a>`);
+  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="stats" href="${statsUrl}">${ICONS.chevronLeft(18)} Statistik</a>
+    <a class="pl-rv-lobby pl-btn pl-glass" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`);
   const menuButton = hud.root.querySelector('[data-menu]');
   menuButton.setAttribute('aria-haspopup', 'dialog');
   menuButton.setAttribute('aria-expanded', 'false');
   for (const control of hud.root.querySelectorAll('[data-view], [data-help-btn], [data-cond-toggle], [data-dist-toggle]')) control.hidden = true;
   const fail = message => {
+    syncReliveEntry(slug);
     hud.hideBanner();
     const box = hud.openSheet(`<section><h2>Rundan kunde inte spelas upp</h2><p class="pl-sub"></p></section>
       <div class="pl-actions">${statsLink(true)}${lobbyLink}</div>`);
@@ -148,13 +153,13 @@ export async function mountRelive(h, roundId) {
       const data = exampleData({ courses: catalog.courses || [], bag: parseBag(null) });
       round = exampleRound(data, id, { holes: h.holes, tee: h.tee() });
     } catch (error) { return fail(`Exemplet kunde inte läsas: ${error.message}`); }
-    if (!round || round.slug !== h.slug) return fail('Exemplet hör till en annan bana.');
+    if (!round || round.slug !== slug) return fail('Exemplet hör till en annan bana.');
   } else {
     if (!h.ground) return fail('Den här banan saknar höjddata att återuppleva på.');
     let frame;
     try { frame = createMapFrame(h.ground.groundId, h.ground.frame); } catch (error) { return fail(`Kunde inte läsa banans ram: ${error.message}`); }
     try {
-      round = reliveRound(localStorage, h.slug, id, { toCourse: ([x, z]) => frame.toPack(x, z), cupOf,
+      round = reliveRound(localStorage, slug, id, { toCourse: ([x, z]) => frame.toPack(x, z), cupOf,
         parOf: n => h.holes[n - 1]?.par, holeCount: h.holes.length });
     } catch { return fail('Den sparade rundan kunde inte läsas på den här enheten.'); }
     if (!round) return fail('Rundan finns inte på den här enheten.');
@@ -192,6 +197,7 @@ export async function mountRelive(h, roundId) {
   catch { return fail('Golfaren kunde inte laddas.'); }
   h.scene.add(golfer.root);
   hud.hideBanner();
+  hud.root.querySelector('.pl-rv-lobby').remove();
   hud.root.classList.remove('is-loading');
 
   const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL.radius, 20, 14), new THREE.MeshStandardNodeMaterial({ color: '#fbfaf3', roughness: .42, emissive: '#5a5a52' }));
@@ -208,7 +214,7 @@ export async function mountRelive(h, roundId) {
 
   let holeIndex = 0, strokeIndex = 0, state = 'idle', timer = 0, paused = false, speed = 1, flight = null, flightT = 0, eventIdx = 0;
   let holeStartTimer;
-  const panels = createPanelHistory({ history, key: RELIVE_MENU_KEY, course: h.slug, render: path => {
+  const panels = createPanelHistory({ history, key: RELIVE_MENU_KEY, course: slug, render: path => {
     if (path.length) openSheet();
     else hud.closeSheet();
     menuButton.setAttribute('aria-expanded', String(hud.sheetOpen));
@@ -307,6 +313,7 @@ export async function mountRelive(h, roundId) {
     clearTimeout(holeStartTimer);
     holeIndex = Math.max(0, Math.min(playable.length - 1, i)); strokeIndex = shot;
     if (h.hole() !== hole().n) h.goHole(hole().n, false, true);
+    syncReliveEntry(slug);
     h.releaseCamera(); h.quietCourse?.();
     const H = h.holes[hole().n - 1];
     holeMap.setHole({ line: H.line || [hole().plays[0].from, cup()], boundaries: world.boundaries });

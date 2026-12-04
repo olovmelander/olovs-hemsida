@@ -7,9 +7,10 @@ import { roundRecord, storeRounds } from '../apps/golf/src/map/map-rounds.mjs';
 import { storeHistory } from '../apps/golf/src/map/map-shots.mjs';
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:5173/');
-const slug = 'veckefjarden', id = 42;
 const { courses } = await (await fetch(new URL('courses/index.json', base))).json();
-const course = courses.find(c => c.slug === slug);
+// The ordinary viewer drops the first course from its camera URL. A replay
+// bookmark still needs that course to find the stored round after a reload.
+const course = courses[0], slug = course.slug, id = 42;
 const holes = Array.from({ length: course.holes }, (_, i) => ({ n: i + 1, par: 4, index: i + 1 }));
 const round = roundRecord({ id, startedAt: new Date().toISOString().slice(0, 10), scores: { 1: { strokes: 1, putts: 0 } } }, { ...course, holes });
 const shots = [{ course: slug, round: id, hole: 1, club: 'iron-7', at: Date.now(), from: [0, 0], to: [80, 20], outcome: 'played' }];
@@ -22,6 +23,7 @@ const browser = await chromium.launch({ ...browserExecutable(), args: browserArg
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true,
     reducedMotion: 'reduce', serviceWorkers: 'block', storageState: { cookies: [], origins: [{ origin: base.origin, localStorage: stored }] } });
+  context.setDefaultTimeout(120_000);
   const page = await context.newPage();
   const stats = page.locator('#stats'), menu = page.locator('.pl-sheet[open]');
   const menuButton = page.locator('.pl-top [data-menu]');
@@ -31,13 +33,18 @@ try {
   const action = stats.locator('#' + replayId);
   async function ready() {
     if (!GPU) await page.setViewportSize({ width: 390, height: 320 });
-    await page.waitForFunction(() => window.BANVY_PLAY && window.BANVY_PLAY.state().state !== 'idle', null, { timeout: 360_000, polling: 300 });
+    const status = await page.waitForFunction(() => {
+      if (window.BANVY_PLAY && window.BANVY_PLAY.state().state !== 'idle') return 'ready';
+      return document.querySelector('#bmsg[role="alert"],.pl-hud.is-loading ~ .pl-sheet[open]')?.textContent.trim();
+    }, null, { timeout: 360_000, polling: 300 });
+    assert.equal(await status.jsonValue(), 'ready');
     // The real course and golfer have drawn. Leave the controls live without
     // spending each DOM interaction drawing another frame on the CI CPU.
     if (!GPU) {
       await page.evaluate(() => window.V3D.harness().renderer.setAnimationLoop(null));
       await page.setViewportSize({ width: 390, height: 844 });
     }
+    assert.equal(new URL(page.url()).searchParams.get('bana'), slug);
   }
   async function reachable(locator) {
     assert.ok(await locator.evaluate(el => {
@@ -84,12 +91,15 @@ try {
     await reachable(menu.locator('[data-relive-exit="home"]'));
     if (width !== 390) await menu.locator('[data-resume]').click();
   }
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await ready();
+  await menu.waitFor();
   await menu.locator('[data-relive-exit="stats"]').click();
   await page.waitForFunction(id => document.activeElement?.id === id, replayId);
   assert.equal(new URL(page.url()).hash, originalHash);
   assert.equal(await action.evaluate(el => el.closest('details').open), true);
   assert.ok(Math.abs(await stats.evaluate(el => el.scrollTop) - scroll) <= 2);
-  console.log('Menu Back, Forward and Escape preserve pause and focus. Statistics restores the open scorecard and scroll.');
+  console.log('Menu Back, Forward and Escape preserve pause and focus. Reloading the menu still returns to the open scorecard and scroll position.');
 
   await action.click();
   await ready();
@@ -122,4 +132,14 @@ try {
   await bookmark.locator(`#stats details[data-round-key="${exampleSlug}|${exampleId}"][open]`).waitFor();
   assert.equal(new URL(bookmark.url()).hash, `#statistik/${exampleSlug}/${exampleId}?exempel=1`);
   console.log('An example replay opened in a fresh tab returns to its example scorecard.');
+
+  const oldUrl = new URL(base);
+  oldUrl.search = new URLSearchParams({ karta: '0', aterupplev: String(id) });
+  const legacy = await context.newPage();
+  await legacy.goto(oldUrl.href, { waitUntil: 'domcontentloaded' });
+  await legacy.waitForFunction(hash => new URL(document.getElementById('bootReturn').href).hash === hash, originalHash);
+  await legacy.locator('#bootReturn').click();
+  await legacy.locator('#' + replayId).waitFor();
+  assert.equal(new URL(legacy.url()).hash, originalHash);
+  console.log('A legacy replay URL without a course opens the saved scorecard from the loading screen.');
 } finally { await browser.close(); }

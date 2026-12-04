@@ -726,12 +726,12 @@ body.gps-on #v2TerrainBadge{top:118px}
   var slug = params.get('bana');
   var relive = params.has('aterupplev') && (!params.has('karta') || params.get('karta') === '0');
   var link = document.getElementById('bootReturn');
-  if (slug && relive) {
+  if (relive) {
     // Keep the scorecard reachable even if the entry module cannot load.
     var roundKey = params.get('aterupplev');
     var example = roundKey.startsWith('exempel-');
     var roundId = example ? roundKey.slice('exempel-'.length) : roundKey;
-    link.href = './#statistik' + (roundId ? '/' + encodeURIComponent(slug) + '/' + encodeURIComponent(roundId) + (example ? '?exempel=1' : '') : '');
+    link.href = './#statistik' + (slug && roundId ? '/' + encodeURIComponent(slug) + '/' + encodeURIComponent(roundId) : '') + (example ? '?exempel=1' : '');
     link.dataset.reliveExit = 'stats';
     link.textContent = 'Till statistiken';
     link.hidden = false;

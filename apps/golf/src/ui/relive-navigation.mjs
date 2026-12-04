@@ -1,11 +1,26 @@
 import { previousStatsEntry } from '../shell/router.js';
 
 export const RELIVE_MENU_KEY = 'banvyReliveMenu';
-const menuDepth = () => history.state?.[RELIVE_MENU_KEY]?.path?.length ?? 0;
+let loadingMenu;
+const menuDepth = () => (history.state?.[RELIVE_MENU_KEY] ?? loadingMenu)?.path?.length ?? 0;
+
+/* The course viewer writes its camera URL at startup and on hole changes.
+   Keep the default course explicit in a replay bookmark and restore the menu
+   entry when a reload began inside it. */
+export function syncReliveEntry(slug) {
+  const url = new URL(location.href);
+  if (!url.searchParams.get('bana') || (loadingMenu && !history.state?.[RELIVE_MENU_KEY])) {
+    url.searchParams.set('bana', slug);
+    history.replaceState(loadingMenu ? { ...history.state, [RELIVE_MENU_KEY]: loadingMenu } : history.state, '', url);
+  }
+  loadingMenu = null;
+}
 
 /* The loader, player and scorecard all use the same two exits. Keep ordinary
    link behaviour for opening a destination in another tab. */
 export function installReliveExits() {
+  loadingMenu = history.state?.[RELIVE_MENU_KEY];
+  if (loadingMenu) window.addEventListener('popstate', () => { loadingMenu = null; }, { once: true });
   const nav = window.navigation;
   const depth = menuDepth();
   const fromStats = previousStatsEntry({

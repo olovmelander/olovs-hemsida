@@ -6,7 +6,7 @@ import './styles/tokens.css';
 import './styles/primitives.css';
 import { isPhone, navigationParams, opensMap } from './shell/map-default.mjs';
 import { clubIdFor } from './shell/course-clubs.mjs';
-import { hubUrl, legacyTarget, mapUrl } from './shell/router.js';
+import { hubUrl, legacyTarget, mapUrl, reliveStatsUrl } from './shell/router.js';
 import { installReliveExits } from './ui/relive-navigation.mjs';
 import { coursePreview } from './course-previews.mjs';
 import { supportedVisualSearch } from './engine/look-mode.mjs';
@@ -37,7 +37,7 @@ if (supportedSearch !== location.search) {
 const legacy = legacyTarget(location.pathname, location.search);
 const lightMap = opensMap(location.search, isPhone());
 const launch = navigationParams(location.search);
-if (!legacy && launch.get('bana')) showLaunchContext(launch, lightMap);
+if (!legacy && (launch.get('bana') || (!lightMap && launch.has('aterupplev')))) showLaunchContext(launch, lightMap);
 if (legacy) {
   location.replace(legacy + location.hash);
 } else if (lightMap) {
@@ -93,6 +93,12 @@ function showLaunchContext(params, map) {
   const back = document.getElementById('bootReturn');
   if (relive) {
     installReliveExits();
+    // Older bookmarks of the first course omitted bana. The viewer resolves
+    // it from the same catalogue, including the offline copy.
+    if (!slug) fetch(`${import.meta.env.BASE_URL}courses/index.json`).then(r => r.json()).then(catalogue => {
+      const first = catalogue.courses?.[0];
+      if (first) back.href = reliveStatsUrl(first.slug, params.get('aterupplev'));
+    }).catch(() => {});
   } else if (back) {
     const modeRoute = map ? 'karta' : params.get('spela') === '1' ? 'spela' : '3d';
     const q = new URLSearchParams({ bana: slug, lage: modeRoute });
