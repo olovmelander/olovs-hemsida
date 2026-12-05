@@ -345,6 +345,11 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   turf, blue sand and white forest. Forest is the three at once because a filtered
   blend of two pure colours still splits back into its two classes.
 - Water's depth comes from a wide mip of that mask: shallows by the shore, deep beyond.
+- The sun's glint is only as sharp as the eye can read it (5 December): as a CSS pixel
+  comes to cover 4 to 20 cm of water, the fine ripples' tilt is left out of the glint and
+  its lobe widens by `GLINT_SPREAD` with its energy kept (`map-gl.mjs`, after Toksvig), so a lake at a hole's zoom keeps its sun road and loses the white
+  specks that crawled over it as the camera moved (Bro Hof's blind review, Castle 17 and
+  Stadium 9 and 15). `?mapglint=before` is the before.
 - Mowing stripes are concentric strokes about the hole's line, so they bend with it.
 - Fairway outlines are softened for drawing only. No distance reads a painted edge.
 
@@ -547,9 +552,21 @@ Since 30 November the tiles saved are the ones the map's own views ask for
 golfer reaches with the map's buttons and the follow mode, and the overview, is framed
 as `map-session.js` frames it on a phone, and the tile chooser and the forest are run on
 it until everything they asked for has arrived; a hole's own 1 m tiles missed tiles at a
-view's edge, and the blanket of every level-3 tile was mostly never drawn. A hole framed
-straight from the overview is about twice as wide (`frameHole` takes the flag's room from
-the overview's distance) and can still draw a 1 m tile from the tile above it.
+view's edge, and the blanket of every level-3 tile was mostly never drawn.
+
+Since 5 December a hole is framed alike wherever the camera came from: the room above
+its flag is a share of the distance the hole is framed at (`fitWithFlagRoom` in
+`map-camera.mjs`, which the map and the saved set both call), where it was a share of the
+distance the camera came from, so a hole picked from the overview was about twice as wide
+(Veckefjärden 9: 1,070 m against 528 m). The saved set frames on the root tile alone, and
+the map frames on finer ground once a hole's own tiles are in, so the first phone's hole
+views are framed also 3 m over and under the root tile's ground (`groundSlack`): the
+root tile stands within 1.5 to 4 m of the finer ground at the 1st and 99th percentiles of
+the holes' points. With no signal a flight's passing views ask for no tiles, ground or trees (`map-session.js`):
+they want tiles no resting view needs, which a saved course does not hold, and each failed
+as a logged load (`check-map-field`'s GPS fix flies from hole 9 to hole 3). The view it lands
+on asks as ever, since the browser's own cache serves the year-long tiles of an earlier visit
+offline (Chrome, 5 December): a golfer who looked at a course at home keeps them unsaved.
 
 ## Checks
 

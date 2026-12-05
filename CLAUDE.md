@@ -225,7 +225,9 @@ and walls' foot from the same records (`map-roof-colours.mjs`, restating the hou
 and building paint's rules, held equal by `map-roof-colours.test.mjs`), and far crowns
 settle toward their wood (`?roofs=palette`, `?wallfoot=0`, `?treecalm=0`). A lake's shallows are
 read off one shore field for the whole ground (`map-paint.mjs` `shoreField`), never off a tile's own
-mask, which drew straight seams across the lakes (`?watertone=before`). Never import
+mask, which drew straight seams across the lakes (`?watertone=before`). The sun's glint keeps no
+sharper lobe than a pixel can show (`map-gl.mjs` `GLINT_SPREAD`, 5 December): at a hole's zoom it
+crawled over the lakes as white specks (`?mapglint=before`). Never import
 a scenery module into the map (`engine/scenery/*.js` brings three.js; its `.json`
 records are data), and keep its work out of the folders the source revision
 hashes. Wider than a phone (760 px), its hole bar, dock and sheets keep to one centred
@@ -450,6 +452,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   [one way to stand the water](docs/visual-water-levels-2026-11-08.md).
   `?waterreach=0`, `?shorefade=0`, `?shoredamp=0` and `?waterlevel=before` are the
   befores. See [the water's shores](docs/visual-water-shores-2026-11-07.md).
+  On a measured-only ground (Visby, Lidingö, Tortuna) the sheet stands just high enough
+  over its level to cover the ground inside the outline that the game calls water
+  (`measuredSheetLift` in `water-render-policy.mjs`, 6-30 cm, 5 December;
+  `?measuredsheet=0`); keep display-only water rules out of `water-level.mjs`, whose
+  rules the map's bake hashes. See [the water in both modes](docs/visual-water-modes-2026-12-05.md).
   Inside Visby's mapped window the sea has its own shore field (`coastal-water.mjs` `SEA_SHORE`,
   27 November): the laser's sea plate is masked past a 4.5 m strip, so the water's reflection finds no
   ground under the sheet (it drew 32 m squares), and the sheet fades in over 3 m from the mapped shore

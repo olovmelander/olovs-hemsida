@@ -1,6 +1,7 @@
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LessDepth, LessEqualDepth, Matrix4, MeshBasicNodeMaterial, Vector3, WebGPUCoordinateSystem } from 'three/webgpu';
-import { configureWaterDepth, configureWaterRenderPasses, waterSheetIsOpaque, MEASURED_WATER_CLEARANCE_METRES } from './water-render-policy.mjs';
+import { configureWaterDepth, configureWaterRenderPasses, measuredSheetLift, MEASURED_SHEET, waterSheetIsOpaque, MEASURED_WATER_CLEARANCE_METRES } from './water-render-policy.mjs';
 import { coastalCameraNear } from './coastal-camera-depth.mjs';
 
 const projection = (reversed, near = 1) => {
@@ -98,5 +99,46 @@ describe('a sheet is see-through only where a bed is drawn under it', () => {
     /* the carved inland lakes and the flat-water sheets keep their bed read-through */
     expect(waterSheetIsOpaque({ ocean: false, showBed: true })).toBe(false);
     expect(waterSheetIsOpaque()).toBe(false);
+  });
+});
+
+const square = (half) => [[-half, -half], [half, -half], [half, half], [-half, half]];
+
+describe("a measured ground's sheet", () => {
+  /* Tortuna's pond by the 1st, in small: a plate at the level, and inside the traced outline
+     a notch 5-10 cm over it and a margin to 20 cm, which the photos see as water */
+  const level = 21.66;
+  const pond = (x, z) => (x > 10 && x < 16 && z < 0 ? level + 0.08 : x < -16 ? level + 0.18 : level);
+
+  it('stands over the ground inside its outline that the game calls water, and no higher', () => {
+    const sheet = measuredSheetLift({ ring: square(20), level, heightAt: pond });
+    expect(sheet.lift).toBe(0.2);
+    expect(sheet.coveredShare).toBe(1);
+    expect(sheet.lift).toBeLessThanOrEqual(MEASURED_SHEET.gameWaterMetres);
+  });
+
+  it('keeps its 6 cm over a plate the outline holds, and gives no lift to ground the game calls dry', () => {
+    expect(measuredSheetLift({ ring: square(20), level, heightAt: () => level }).lift).toBe(MEASURED_WATER_CLEARANCE_METRES);
+    expect(MEASURED_SHEET.minimumMetres).toBe(MEASURED_WATER_CLEARANCE_METRES);
+    /* a mound 0.6 m over the water: the laser's ground over the game's water stays above the sheet */
+    const mound = (x, z) => (Math.hypot(x, z) < 6 ? level + 0.6 : level);
+    expect(measuredSheetLift({ ring: square(20), level, heightAt: mound }).lift).toBe(MEASURED_WATER_CLEARANCE_METRES);
+  });
+
+  it('leaves the last share of a rise to the bank, and reads no ground on an island', () => {
+    /* a fortieth of the inside rises to 25 cm: that is past the share the sheet covers */
+    const strip = (x) => (x > 19 ? level + 0.25 : level);
+    expect(measuredSheetLift({ ring: square(20), level, heightAt: strip }).lift).toBe(MEASURED_WATER_CLEARANCE_METRES);
+    const islanded = (x, z) => (Math.hypot(x, z) < 8 ? level + 0.2 : level);
+    expect(measuredSheetLift({ ring: square(20), level, heightAt: islanded }).lift).toBe(0.22);
+    expect(measuredSheetLift({ ring: square(20), islands: [square(9)], level, heightAt: islanded }).lift).toBe(MEASURED_WATER_CLEARANCE_METRES);
+  });
+
+  it('is how the detailed course stands every measured lake, and what stands on the water stands on the sheet', () => {
+    const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
+    expect(main).toContain("measuredSheetLift({ ring: w.ring, islands: w.innerRings ?? [], level: w.level, heightAt: terrainH }).lift");
+    expect(main).toContain('m.position.y = w.sheetLift;');
+    expect(main.split('level: drawnWaterLevel(w)').length - 1).toBe(3);
+    expect(main).not.toMatch(/\.map\(w => \(\{ id: w\.id, ring: w\.ring, level: w\.level \}\)\)/);
   });
 });

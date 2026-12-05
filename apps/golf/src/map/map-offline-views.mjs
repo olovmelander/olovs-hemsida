@@ -12,8 +12,9 @@
 
    The framing is copied from map-session.js (frameHole, frameGreen, frameCourse,
    QUICK_VIEWS, GREEN_TILT, COURSE_TILT, TREE_REACH, the relief and the pixel
-   ratio); the test reads those there, so a change on either side fails it. */
-import { createCamera } from './map-camera.mjs';
+   ratio); the test reads those there, so a change on either side fails it. A hole's
+   room above its flag is the one function both call (map-camera.mjs fitWithFlagRoom). */
+import { createCamera, fitWithFlagRoom } from './map-camera.mjs';
 import { sampleTile } from './map-height.mjs';
 import { forestInView, frustumPlanes, selectPatches, TILE_SAMPLES } from './map-lod.mjs';
 import { bearingOf, principalBearing } from './map-measure.mjs';
@@ -23,10 +24,13 @@ export const VIEW_FRAMING = Object.freeze({
   tilt: Object.freeze({ hole: 0.9, above: 0.06, green: 0.89, course: 0.72 }),
   /* a hole view keeps 150 m with a player on the course, 200 m without */
   minDistance: Object.freeze({ hole: 200, onCourse: 150, green: 60, course: 400 }),
-  /* the room above the flag: a share of the camera's distance before the fit */
-  flagRoom: Object.freeze({ least: 10, share: 0.05 }),
-  /* createCamera's distance, which the first hole view of a visit is framed from */
+  /* createCamera's distance, which the first view of a visit is framed from */
   openingDistance: 1000,
+  /* how far the saved set frames the first phone's hole views over and under the root
+     tile's ground: the map frames on the finer ground once a hole's own tiles are in,
+     and the root tile stands within about 1.5 to 4 m of it at the 1st and 99th
+     percentiles of the holes' points (5 December) */
+  groundSlack: 3,
   /* the map's relief (state.exaggeration) and its sharpest pixel ratio (QUALITY_STEPS[0]) */
   relief: 2,
   pixelRatio: 2,
@@ -82,7 +86,7 @@ export function walkPoints(line, step = WALK_STEP_METRES) {
 }
 
 /* One framed view, as the session's frame functions place the camera. */
-export function frameView({ course, hole, kind, from, source = 'tee', flagRoom, minDistance, screen = OFFLINE_SCREEN,
+export function frameView({ course, hole, kind, from, source = 'tee', minDistance, screen = OFFLINE_SCREEN,
   relief = VIEW_FRAMING.relief, groundAt, before = VIEW_FRAMING.openingDistance }) {
   const camera = createCamera();
   Object.assign(camera.state, { width: screen.width, height: screen.height, distance: before });
@@ -103,37 +107,24 @@ export function frameView({ course, hole, kind, from, source = 'tee', flagRoom, 
     const fairway = (hole.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0
       && Math.hypot(p[0] - hole.green.c[0], p[1] - hole.green.c[1]) < ahead));
     const points = [...rest, ...fairway, ...hole.green.ring.filter((_, i) => i % 3 === 0), hole.green.c].map(lifted);
-    const room = flagRoom ?? Math.max(VIEW_FRAMING.flagRoom.least, before * VIEW_FRAMING.flagRoom.share);
-    points.push([hole.pin[0], shown(hole.pin[0], hole.pin[1]) + room, hole.pin[1]]);
-    camera.fit(points, { bearing: bearingOf(from, hole.green.c), tilt: tilt[kind], insets: screen.insets, minDistance, pivot: shown });
-  }
-  return camera;
-}
-
-/* A hole view framed again from itself until it holds still: the view a golfer sees
-   once the map has reframed for its own bars, and walking on. */
-function settledView(view) {
-  let before = VIEW_FRAMING.openingDistance, camera = null;
-  for (let i = 0; i < 6; i++) {
-    camera = frameView({ ...view, before });
-    if (Math.abs(camera.state.distance - before) < 1) break;
-    before = camera.state.distance;
+    fitWithFlagRoom(camera, points, room => [hole.pin[0], shown(hole.pin[0], hole.pin[1]) + room, hole.pin[1]],
+      { bearing: bearingOf(from, hole.green.c), tilt: tilt[kind], insets: screen.insets, minDistance, pivot: shown });
   }
   return camera;
 }
 
 /* Every view a golfer reaches on a hole with the map's own buttons and the follow
    mode, and the overview. On the first phone: from each tee, Hela hålet and Ovanifrån
-   as the map opens on them, settled, and after the green view (the flag's room is a
-   share of the distance the camera came from); walking down the hole, the same from
-   where the player stands; and the green, played from each of those places. On every
-   phone: the widest of those, as the map opens on a hole, and the overview with and
-   without a message, at each quality step. A hole framed straight from the overview
-   is framed from five kilometres and is not among them: see docs/course-map-mode.md.
+   as the map opens on them and once the golfer is on the course; walking down the hole,
+   the same from where the player stands, each also on the root tile's ground lifted and
+   lowered by `groundSlack`; and the green, played from each of those places. A hole is framed alike wherever the camera came from (fitWithFlagRoom), the
+   overview included. On every phone: the widest of those, as the map opens on a hole,
+   and the overview with and without a message, at each quality step.
    Yields { camera, pixelRatio, relief }, as viewTiles takes them. */
 export function* courseViews(course, { groundAt, screens = OFFLINE_SCREENS, relief = VIEW_FRAMING.relief } = {}) {
-  const { minDistance, flagRoom, pixelRatio } = VIEW_FRAMING;
+  const { minDistance, pixelRatio, groundSlack } = VIEW_FRAMING;
   const view = camera => ({ camera, pixelRatio, relief });
+  const grounds = [groundAt, (x, z) => groundAt(x, z) + groundSlack, (x, z) => groundAt(x, z) - groundSlack];
   for (const [index, screen] of screens.entries()) {
     const base = { course, screen, relief, groundAt };
     for (const bottom of [screen.insets.bottom, screen.insets.bottom + MESSAGE_PIXELS]) {
@@ -147,17 +138,17 @@ export function* courseViews(course, { groundAt, screens = OFFLINE_SCREENS, reli
           const fromTee = { ...base, hole, kind, from, source: 'tee', minDistance: minDistance.hole };
           yield view(frameView(fromTee));
           if (index) continue;
-          yield view(frameView({ ...fromTee, flagRoom: flagRoom.least }));
-          yield view(settledView(fromTee));
-          yield view(settledView({ ...fromTee, minDistance: minDistance.onCourse }));
+          for (const [i, ground] of grounds.entries()) {
+            if (i) yield view(frameView({ ...fromTee, groundAt: ground }));
+            yield view(frameView({ ...fromTee, groundAt: ground, minDistance: minDistance.onCourse }));
+          }
         }
       }
       if (index) continue;
       for (const from of [...tees, ...walkPoints(hole.line)]) {
         for (const kind of ['hole', 'above']) {
           const walking = { ...base, hole, kind, from, source: 'gps', minDistance: minDistance.onCourse };
-          yield view(frameView({ ...walking, flagRoom: flagRoom.least }));
-          yield view(settledView(walking));
+          for (const ground of grounds) yield view(frameView({ ...walking, groundAt: ground }));
         }
         yield view(frameView({ ...base, hole, kind: 'green', from }));
       }
