@@ -29,6 +29,15 @@ function sameBounds(left, right) {
     .every(key => near(left?.[key], right?.[key]));
 }
 
+/** True when a published graph reaches beyond the pilot's course window: a ring graph,
+    whose world (v2-graph-terrain.mjs) then becomes the only terrain and carves every lake bed. */
+export function graphCoversHorizon(ground, previewBounds) {
+  if (!ground?.bounds || !previewBounds) return false;
+  const groundSpan = Math.min(ground.bounds.maxEasting - ground.bounds.minEasting, ground.bounds.maxNorthing - ground.bounds.minNorthing);
+  const previewSpan = Math.min(previewBounds.maxEasting - previewBounds.minEasting, previewBounds.maxNorthing - previewBounds.minNorthing);
+  return groundSpan >= previewSpan * 2 - EPSILON && ground.tiles.some(tile => tile.parentId !== undefined);
+}
+
 function sortedUnique(values) {
   return Object.freeze([...values].sort((left, right) => left - right)
     .filter((value, index, all) => index === 0 || !near(value, all[index - 1])));
@@ -366,10 +375,26 @@ export async function loadPublishedGraphTerrainFrontier({
      adapter carves as it decodes; so does this. The caller hands over the
      model's water (rings at their committed levels, and the traced silt
      shallows) as a function, because the model is inflated beside these
-     tiles and is not a value yet when the load begins. */
+     tiles and is not a value yet when the load begins.
+
+     ...UNLESS A WORLD WILL CARVE THEM (5 December 2026, owner report: "the water often
+     looks better aligned in Lätt 3D than in Detailed 3D", Ängsö's 15th). On a ring graph
+     the world (v2-graph-terrain.mjs) becomes the only terrain, re-measures every level and
+     every lake's reach off this window's ground, and carves the beds into its own tiles.
+     Carved here first, at the pack's old levels, the window handed those readings a basin
+     it had dug itself: on the five grounds without a flag against it 44 of the 50 ponds
+     beside play stood 0.05-1.28 m under the laser's own water (Ängsö's 15th 0.32 m;
+     Upsala's 3rd and Veckefjärden's 6th under their ground, not drawn at all), and the
+     reach, refusing to carve ground above its too-low water, left the GPU's uncarved banks
+     over the sheet as brown rims round a staircase of open water. The map read the same
+     lakes off the tiles as published and drew them right. So the caller is told whether
+     the world carves (`worldCarvesWater`), and main.js then hands over no water: no ground
+     needs a flag for it any more (`deferWaterBedToWorld`, which Bro Hof, Tjusta and
+     Johannesberg had set). */
+  const worldCarvesWater = graphCoversHorizon(graph.ground, frontierBounds);
   let waterBed = null, waterBedSummary = null;
   if (waterBeds) {
-    const water = await waterBeds();
+    const water = await waterBeds({ worldCarvesWater });
     if (water && Array.isArray(water.bodies) && water.bodies.length) {
       const started = Date.now();
       waterBed = buildFrontierWaterBedField({
@@ -484,8 +509,9 @@ export async function loadPublishedGraphTerrainFrontier({
     bounds: sampler.bounds,
     legacyBounds,
     bridge,
-    /* the carved lake beds, for the sampler's readers and the gates */
+    /* the carved lake beds, for the sampler's readers and the gates; none when the world carves */
     waterBed,
+    worldCarvesWater,
     waterBedSummary: waterBedSummary ? Object.freeze(waterBedSummary) : null,
     /* `heightAt` takes LEGACY world coordinates and so goes through the
        bridge; `heightAtGrid` is for the caller that compares v2 against v2 and

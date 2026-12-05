@@ -1,0 +1,209 @@
+# The water in both modes, 5 December
+
+**Owner report, 5 December**, with three phone pictures of Ängsö's 15th: "Why does the
+water often look better aligned in Lätt 3D map mode than in Detailed 3D mode? In Lätt 3D,
+the water usually sits accurately inside the ponds, trenches, and lakes, whereas in Detailed
+3D mode it often feels off. [...] Please audit this issue and come up with a solution to fix
+it and improve the pipeline."
+
+In Detaljerad 3D, the 15th's pond was a stepped blue patch in half of a brown basin. On the
+map it filled the basin to its banks.
+
+Before switch: `?waterbed=frontier`. Like every switch that changes the prepared water's
+inputs, it turns the prepared data off.
+
+## Why the modes differed
+
+Both modes stand a lake by one rule (`water-level.mjs` `shoreLevel`, since 8 November) and
+flood it to its shore by one reach (`water-reach.mjs`). They read that rule off different
+ground.
+
+- **The map's bake** (`tools/map-shores-bake.mjs`) reads the published 1 m tiles as they
+  are.
+- **Detaljerad 3D**, on every ground whose published graph has rings, loaded the 1 m course
+  window first. As it decoded each tile, it carved every lake bed in it at the pack's old
+  level (`v2-graph-frontier.mjs`, `buildFrontierWaterBedField`). Only then did `main.js`
+  measure each lake's level and reach, through `worldHeightAt`, which reads the window.
+
+So the boot measured a basin it had just dug out. The shore fit floods the ground from the
+outline's inside and keeps the level that covers the outline best. Over a lowered basin it
+found that level lower. The reach never rises above the laser's surface plus 8 cm, and over
+the carved floor it covered a smaller patch, stepped along its 1.5 m lattice. The world then
+carved each bed again at the lowered level, and drew the sheet there.
+
+Bro Hof, Tjusta and Johannesberg had already met this. On 24 November Bro Hof's ponds stood
+up to 0.75 m low, and each of the three was given a flag, `deferWaterBedToWorld`. The flag
+skipped the early carve where a ground was "flown with its ponds full". A ground without the
+flag still carried the fault, and no check measured it.
+
+## What it was
+
+Each lake was compared exactly (same ring) between the boot's reaches (`?waterAudit=1`) and
+the map's baked shores. These counts are for the five grounds without the flag:
+
+| Ground | Lakes beside play | Apart before | How far | After |
+| --- | --- | --- | --- | --- |
+| Ängsö | 8 | 8 | 0.11-0.32 m low | all within 2 cm |
+| Norrfällsviken | 9 | 7 | 0.05-0.41 m low | all within 2 cm |
+| Upsala | 14 | 13 | 0.11-1.28 m low | all within 2 cm |
+| Veckefjärden | 10 | 7 | 0.05-0.83 m low | all within 2 cm |
+| Ribbingsfors | 9 | 9 | 0.05-0.19 m low | all within 2 cm |
+
+That is 44 of 50 lakes beside play. Every gap ran the same way: Detaljerad 3D's water stood
+lower than the map's.
+
+- Ängsö's 15th stood at 14.80 m against 15.12 m. Its water reached 68 m² past its outline
+  against the map's 333 m².
+- Upsala's 3rd and Veckefjärden's 6th were not drawn at all.
+- Puttom's lakes stand at the laser's plate and were already right.
+- On the three flagged grounds, all 34 lakes beside play already agreed.
+
+After the change, all 86 lakes beside play on nine grounds agree to the centimetre. The 76 far
+lakes agree within 9 cm. The boot reads a far lake off the 2 m rings; the bake reads the
+finest tile there is, and nobody stands close enough to see the difference.
+
+The ditches and streams were not affected. The early carve never took a stream: they stand in
+their cut channels (`stream-water.mjs`), as before.
+
+## The rule now
+
+One rule for every ground, with no flag. When the published graph has rings
+(`graphCoversHorizon`, now in `v2-graph-frontier.mjs`), the world becomes the terrain and
+carves every bed. The 1 m window then carves none (`worldCarvesWater`), and the boot reads every
+level and reach off the ground as published, which is what the map reads. A ground without rings
+still carves its window at load, as before, because nothing else would carve it.
+
+`deferWaterBedToWorld` is gone from Bro Hof, Tjusta and Johannesberg. A new ground needs nothing.
+
+## The check
+
+`waterModesDisagree` (`tools/map-shores-bake.mjs`) sets each layout's boot reaches against the
+map's baked lakes, matching them exactly by ring. It names every lake whose levels are too far
+apart, and every lake only one mode reaches.
+
+- Lakes beside play, on the 1.5 m lattice, may be at most 2 cm apart. Both modes read the
+  same 1 m ground there.
+- Far lakes, on the 5 m lattice, may be at most 10 cm apart.
+
+`tools/check-prepared-water.mjs` runs it for every course in the GPU pass (stage 8) and fails on
+any disagreement. The same mistake now fails a release, where before only a picture could show
+it. `map-shores.test.mjs` holds the rule to `main.js`'s text and the comparison to its cases.
+
+The traced water's first GPU pass (evening of 5 December) found two lakes the check named, and
+neither called for a wider tolerance:
+
+- **Tjusta's lake stood 3 cm apart (map 15.87 m, Detaljerad 3D 15.84 m).** Both modes read the
+  same ground, inside and round the ring, to the millimetre. The laser's heights there are whole
+  centimetres, and the shore fit tried levels a centimetre apart, so the lake's flat ground stood
+  exactly on a level tried. Whether those nodes counted as covered was then decided by the last
+  float bit, and the map's decoder and the boot's read the same 15.77 m a millionth apart. A
+  millionth either way moved the shore 2.5 cm. The fit now counts its spill and its levels in whole
+  millimetres (`fitShoreLevel`, `water-reach.mjs`), and rounds the level from the shore's
+  millimetres, which can lie exactly half a centimetre from two levels. The same ground then gives
+  the same level in both modes. `water-level.test.mjs` reads a centimetre ground with noise of a
+  millionth and of 0.3 mm. That test fails on the fit as it was.
+- **Upsala's far pond piece on Mellanbanan was "reached in Detaljerad 3D only".** The piece (the
+  24th's, 75 m², 494 m from Mellanbanan's play) is read there on the 5 m lattice, and its ground
+  stands above its level everywhere: its reach wets no node. The map bakes no shore for such a
+  reach (`shoreMasks` is null), and the boot draws its sheet under its own ground, so neither mode
+  shows water there. The boot now reports whether a reach wets any ground (`wets` in
+  `__WATER_BAKE__.reaches`), and a reach that wets none is owed no lake on the map. One that wets
+  some still is.
+
+## The water past its outline
+
+**Owner report, the same day**, once both modes agreed: "the pond is not perfectly shaped in
+the lätt 3d map either [...] in uppsla and other courses they leak water onto the fairways and
+places where there sould be no water". With pictures, it covered three places:
+
+- Upsala's 3rd: water on the fairway;
+- Veckefjärden's 6th: a crescent of water in the wood and over the path west of the pond;
+- Ängsö's 15th: a tail up the swale east of the pond ("not sure this little tail should be
+  here").
+
+The modes now drew the same water, so the fault was in the reach they share.
+
+### Why it leaked
+
+The reach floods from the outline's inside over any ground below the level plus 8 cm, out to
+32 m (`reachMetres`). That reading is right for the level's fit, which has to see the whole
+basin to know which shore the outline means. It was wrong for the drawn sheet. Three kinds of
+ground lie below a pond's level beside it, and the sheet went into each of them:
+
+- flat play beside a pond (a fairway a few centimetres above the water is inside 8 cm);
+- a ditch or swale draining it (the 15th's tail);
+- the next hollow over a low saddle (the 6th's crescent was a second pond's worth of water,
+  3,242 m² past a 6,039 m² outline).
+
+On the 87 lakes beside play there was 5.7 ha of drawn water past the outlines. Of that, 3.3 ha
+lay more than 4 m out, and 0.38 ha lay on ground mapped as fairway, green, tee, bunker, path,
+track, road, parking or a building. 33 lakes reached more than 12 m past their outline.
+
+### The rule now
+
+The traced outline bounds the drawn water (`water-reach.mjs`, the boot and the map's bake
+alike):
+
+- **The band.** The sheet may run past the outline only by the outline's own precision: a
+  quarter of the nearest segment's length, from 2 m to 12 m (`WATER_REACH` `band*`). A ring
+  traced in 4 m steps may be 1 m off; one sketched in 40 m steps, 10 m.
+- **The ground mapped dry.** No water on a fairway, green, tee pad (inferred pads too),
+  bunker, mapped grass or feature, range, parking lot or building, nor within a path's, a
+  track's or a road's half-width of its line (`waterDryGround`, read off the model the boot
+  has, before the shores and mown edges are smoothed).
+- **The cut.** Where the band or the dry ground cuts across ground below the level, the sheet
+  ends on the cut, interpolated between the lattice's nodes, so it ends in a smooth line
+  rather than in 1.5 m steps. Toward a bank it ends where the cut or the ground's level line
+  comes first. The sheet tucks under a bank only where no low, dry node beside it would show
+  the tuck.
+- **The fit is unchanged.** The level is still fitted over the unbounded 32 m reach, so no
+  level moved.
+
+After the change, the 87 lakes beside play draw 2.3 ha past their outlines, 0.27 ha of it more
+than 4 m out. None is on mapped dry ground, and none reaches more than 12 m. What is left is
+the bank strip where the laser's ground really lies below the water's level just outside the
+traced edge. The far lakes went from 37.7 to 21.0 ha past their outlines; on their 5 m lattice
+a cell is already a band's width.
+
+| Place | Past the outline before | After |
+| --- | --- | --- |
+| Ängsö 15th | 333 m², to 31.6 m (the tail) | 110 m², to 1.9 m |
+| Upsala 3rd | 992 m², 324 m² on the fairway | 650 m², to 4.4 m, none on it |
+| Upsala 13th | 1,546 m², 155 m² fairway, 171 m² track | 365 m², to 2.9 m |
+| Veckefjärden 6th | 3,242 m², to 31.8 m (the crescent) | 113 m², to 1.2 m |
+| Veckefjärden 9th | 1,391 m² from a 270 m² ring, 369 m² fairway | 52 m², to 1.8 m |
+
+Every reach reports three new figures, which the player shows in `V3D.waterReaches()`:
+
+- `keptOffSquareMetres`: what the band and the dry ground withheld;
+- `cutShare`: how much of the sheet's edge ends on a cut rather than on a bank;
+- `insideDryShare`: how much of the outline's inside stands above the level.
+
+`water-reach.test.mjs` holds the three places as small cases: a fairway beside a pond, a ditch
+draining one, and a saddle into the next hollow. It also holds that a sketched outline's water
+still reaches its shore at the vertices, and that the fit is unchanged. The map's rule hash now
+covers `tee-pads.mjs` and `surface-features.mjs`, which the dry ground reads.
+
+### What it does not change
+
+An outline that misses its basin is still drawn partly empty, in both modes, because the inside
+it encloses stands above the level:
+
+- Bro Hof's 7th: 89% of the inside dry;
+- Upsala's 4th: 80% (the creek drawn as a pond, a known fault);
+- Bro Hof's 18th and 9th: 45%;
+- Upsala's 12th: 36%.
+
+Filling them would mean carving ground the laser shows dry. Whether the outline or the laser
+is right there is a look at the photo, not a rule.
+
+## For a ground, new or upgraded
+
+- Nothing to set. The water is stood from the published ground in both modes.
+- Water past its outline is bounded by the outline's own precision. A pond drawn larger than
+  its outline in both modes is a coarse outline: retrace it, don't widen the band.
+- `insideDryShare` above a third names an outline that misses its basin.
+- When a pond looks wrong in one mode only, run the GPU pass's `prepared-water` step. It names
+  the lake, both levels and which mode reaches it.
+- When a pond looks wrong in both modes, the level rule or the outline is at fault, not the
+  modes. Use `tools/audit-water-levels.mjs` and the pond's own lines (`tools/water-line.mjs`).

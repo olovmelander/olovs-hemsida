@@ -9,6 +9,7 @@ import { compileMapping } from './production-mapping.mjs';
 import { executeProductionStage, capturePlan } from './production-stages.mjs';
 import { safePath, writeJson, readJson, inventory, digest } from './io.mjs';
 import { STAGES, assertWorkflow } from './standard.mjs';
+import { tracedWaterPath } from '../course-pack/traced-water.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export function verifyCaptureCandidate(ctx, built) {
@@ -39,13 +40,15 @@ export function configuredWorkflow(ctx) {
   const w = structuredClone(ctx.workflow), base = ctx.stageRoot;
   w.watch = [...STAGE_CODE, ctx.configPath];
   const inputs = stageInputFiles(ctx);
+  /* the ground's traced water (tools/water-trace.mjs), once it has one: every pack the mapping stage compiles draws it */
+  const water = fs.existsSync(safePath(ctx.root, tracedWaterPath(ctx.groundId))) ? [tracedWaterPath(ctx.groundId)] : [];
   for (const [i, stage] of STAGES.entries()) {
     const previous = i ? STAGES[i - 1] : null;
     w.stages[stage] = {
       command: ['node', 'packages/course-workflow/production.mjs', '--ground', ctx.groundId, '--stage', stage],
       inputs: stage === 'sources' ? inputs : [ctx.configPath,
         ...(stage === 'terrain' ? inputs.filter(p => p.includes('-ground-rings/') || p.includes('/grounds/')) : []),
-        ...(stage === 'mapping' ? inputs.filter(p => ctx.config.courses.some(c => p.startsWith(`${c.player.build}/`)) || p === ctx.workflow.sourceManifest) : []),
+        ...(stage === 'mapping' ? [...inputs.filter(p => ctx.config.courses.some(c => p.startsWith(`${c.player.build}/`)) || p === ctx.workflow.sourceManifest), ...water] : []),
         ...(stage === 'vegetation' ? inputs.filter(p => p.includes('-vegetation/') || p.includes('/objects/')) : []),
         `${base}/sources`,
         ...(previous && previous !== 'sources' ? [previous === 'assemble' ? w.publicRoot : `${base}/${previous}`] : []),

@@ -1127,6 +1127,7 @@
       "inputs": [
         "course-workflows/puttom/production.json",
         "geo_data/course-v2/puttom/source-manifest.json",
+        "geo_data/course-v2/puttom/water/traced-water.json",
         "output/course-workflow/puttom/stages/sources",
         "output/course-workflow/puttom/stages/terrain",
         "puttombuild/card.json",

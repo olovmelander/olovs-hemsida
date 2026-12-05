@@ -21,12 +21,6 @@ export const groundAppearance = Object.freeze({
   palette: Object.freeze({ sand: 0xdedbd2, waste: 0xb8aa93 }),
 });
 
-/* THE WATER. Every pond here was flown full (Lantmäteriet's plate and the laser's own flat agree to the
-   centimetre), so its level is read off the ground as published. The frontier's early carve would lower
-   that ground first, and the ponds then stood up to 0.75 m down, eight metres inside their own walls
-   (seen on the first GPU pictures, 24 November). The beds are carved with the world instead. */
-export const deferWaterBedToWorld = true;
-
 /* THE MOWN BANKS (the owner, 27 November 2026: Bro Hof's mown pond banks bear no reeds). Judged one water at a
    time on the 2025-06-14 photo; the record, with what the photo shows round each water and the waters that keep
    their reeds (Mälaren's natural shore, the meadow pond by Castle 5, and the reed belts, wetland and woods of the

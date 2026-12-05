@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "groundId": "veckefjarden",
+  "horizontalCrs": "EPSG:3006",
+  "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
+  "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
+  "generatedAt": "2026-12-05T12:20:40.588687Z",
+  "windows": [
+    {
+      "id": "water-1-2024",
+      "rasterFile": "water-1-2024.tif",
+      "sha256": "da9f1f17e71c634469ea060028bff4bc0c4a1affb71115c99fa498a94490d65e",
+      "bytes": 163530573,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        683110.0,
+        7022032.0,
+        684666.0,
+        7023000.0
+      ],
+      "width": 9725,
+      "height": 6050,
+      "geoTransform": [
+        683110.0,
+        0.16,
+        0.0,
+        7023000.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2024",
+      "leafState": "leaf-on",
+      "solar": {
+        "solarElevationDeg": 37.29,
+        "solarAzimuthDeg": 246.04,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o70200_6825_25_mr24",
+          "capturedAt": "2024-06-27T14:17:34Z",
+          "collection": "orto-u2-2024"
+        },
+        {
+          "id": "o70225_6825_25_mr24",
+          "capturedAt": "2024-06-27T14:17:49Z",
+          "collection": "orto-u2-2024"
+        }
+      ]
+    },
+    {
+      "id": "water-2-2024",
+      "rasterFile": "water-2-2024.tif",
+      "sha256": "5f6053cf73551d81e8247b85bd26364427be5441135a7ce9f8f52359d588b2fe",
+      "bytes": 185350789,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        683110.0,
+        7023000.0,
+        684666.0,
+        7023967.0
+      ],
+      "width": 9725,
+      "height": 6044,
+      "geoTransform": [
+        683110.0,
+        0.16,
+        0.0,
+        7023967.0,
+        0.0,
+        -0.1599933818663137
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2024",
+      "leafState": "leaf-on",
+      "solar": {
+        "solarElevationDeg": 37.27,
+        "solarAzimuthDeg": 246.1,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o70225_6825_25_mr24",
+          "capturedAt": "2024-06-27T14:17:49Z",
+          "collection": "orto-u2-2024"
+        }
+      ]
+    }
+  ]
+}

@@ -159,6 +159,7 @@ did not exist; the last column says whether it exists now.
 | The range and two practice greens given to holes as fairway | a sand area the audit named (two bunkers by a small green), then the photo | 3 | `fairwayExclude` with its reason. No check finds a practice ground among the fairways |
 | The sand audit crashed on a ground note containing the word "core" | the audit itself | 3 | `audit-sand.py` reads only the band keys now |
 | Water 22 is a creek drawn as a pond | `audit-water-levels.mjs`, then the photo | 5 (on the published model) | the audit's water lines; not yet fixed |
+| Ponds up to 1.28 m low in Detaljerad 3D (19 of 24 lakes off the map's level), then, once level, water on Stora 3's fairway (324 m²) and Stora 13's (155 m²) and a track: the reach ran 32 m past any outline over low ground | the owner's phone pictures in both modes (5 December) | 8 | the frontier carves no bed under a world, `check-prepared-water.mjs` sets each lake against the map's bake, and the outline bounds the water (`water-reach.mjs` `band`, `waterDryGround`) with its tests; see [the water in both modes](../visual-water-modes-2026-12-05.md) |
 
 ## Decisions
 

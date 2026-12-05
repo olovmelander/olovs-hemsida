@@ -18,6 +18,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { readPack, inflateStream, readCard } from './lib.mjs';
+import { runtimeWater } from './runtime-water.mjs';
+import { applyTracedWater, loadTracedWater } from './traced-water.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -65,9 +67,13 @@ gate(Buffer.compare(s1, b64('HF1.b64')) === 0, `HF1 stream byte-identical to the
     const pv = JSON.parse(zlib.inflateRawSync(pageBytes).toString('utf8'));
     const kv = JSON.parse(inflateStream(sv).toString('utf8'));
     for (const w of pv.water) if (w.isSea === undefined) w.isSea = false;   /* the declared migration */
+    /* the second declared migration (5 December 2026): a ground whose water is traced (tools/water-trace.mjs) draws
+       its page's rings with the traces, as every pack is compiled (compile-pack.mjs); the page keeps its builder's */
+    const traced = loadTracedWater(ROOT, header.slug);
+    if (traced?.size) pv.water = applyTracedWater(pv.water, traced).map(runtimeWater);
     const same = Object.keys(kv).every(k => meta(pv[k], kv[k]))
               && Object.keys(pv).length === Object.keys(kv).length;
-    gate(same, `vector stream equals the page after the declared migration (isSea defaulted on ${pv.water.length} rings)`);
+    gate(same, `vector stream equals the page after the declared migration (isSea defaulted on ${pv.water.length} rings${traced?.size ? `, ${traced.size} drawn as traced` : ''})`);
   }
 }
 const sansBytes = ({ bytes, ...r }) => r;

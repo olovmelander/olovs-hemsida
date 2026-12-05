@@ -215,7 +215,7 @@ is a check that did not exist; the last column says whether it exists now.
 | Fault | Found by | When | Held now by |
 | --- | --- | --- | --- |
 | 13 tee decks on rough OSM sketches or on platforms from before the 2021 rebuild, 4 decks the photo does not show | a picture: the paired overlay of Stadium 17 | after the mapping had been committed as done | the ring review: every ring on a sheet, a record a test holds, a verdict for each ring under the score line |
-| Every pond up to 0.75 m low, eight metres inside its own walls | the first GPU picture | after the first promotion | `deferWaterBedToWorld` and its test; the first-pictures list. No CPU check sees it yet. |
+| Every pond up to 0.75 m low, eight metres inside its own walls | the first GPU picture | after the first promotion | since 5 December one rule for every ground (the frontier carves no bed under a world) and `check-prepared-water.mjs`, which sets each lake's level against the map's bake |
 | Castle 18's tees under water | a GPU picture | after the first promotion | the quality gate names a tee on ground at a water's own level |
 | Waste sand turning grey with distance (drawn by the ground and again as a gravel sheet) | a GPU picture | after the first promotion | the fix only; no test |
 | Nearly every broadleaf a birch | a GPU picture | after the first promotion | the ground's species rule and its test |

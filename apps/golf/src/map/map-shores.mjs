@@ -14,6 +14,11 @@
    - the BANK the reach found above the water, which takes that picture's 8 m water
      off ground the laser shows dry: filtered, it reached a few metres up the bank.
 
+   Since 5 December the outline bounds what is painted (owner report: water on Upsala's
+   fairways, a tail up the ditch at Ängsö's 15th): the reach runs past it only by its own
+   precision and never onto ground mapped dry. The bake's wet and bank pictures carry
+   that rule, so nothing here changes with it.
+
    The outline stays every other reader's water: hazards, carries and the frozen lake.
    `?waterreach=0` is the before. */
 

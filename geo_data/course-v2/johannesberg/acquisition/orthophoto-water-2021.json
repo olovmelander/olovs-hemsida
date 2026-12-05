@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "groundId": "johannesberg",
+  "horizontalCrs": "EPSG:3006",
+  "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
+  "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
+  "generatedAt": "2026-12-05T12:19:58.418719Z",
+  "windows": [
+    {
+      "id": "water-1-2021",
+      "rasterFile": "water-1-2021.tif",
+      "sha256": "750690f6155540f0d318c3a657bdb72ea96bbef71a75e429c996b21f90b03499",
+      "bytes": 218193271,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        678397.0,
+        6624135.0,
+        680475.0,
+        6624915.0
+      ],
+      "width": 12988,
+      "height": 4875,
+      "geoTransform": [
+        678397.0,
+        0.15999384046812443,
+        0.0,
+        6624915.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2021",
+      "leafState": "leaf-off",
+      "solar": {
+        "solarElevationDeg": 32.75,
+        "solarAzimuthDeg": 132.25,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66225_6775_25_mr21",
+          "capturedAt": "2021-04-18T08:09:39Z",
+          "collection": "orto-o2-2021"
+        },
+        {
+          "id": "o66225_6800_25_mr21",
+          "capturedAt": "2021-04-18T07:58:01Z",
+          "collection": "orto-o2-2021"
+        }
+      ]
+    },
+    {
+      "id": "water-2-2021",
+      "rasterFile": "water-2-2021.tif",
+      "sha256": "cb4ae297414140640885cfa9aa1c167ef83389f45f7545420b13af4ae3790986",
+      "bytes": 208217575,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        678397.0,
+        6624915.0,
+        680475.0,
+        6625695.0
+      ],
+      "width": 12988,
+      "height": 4875,
+      "geoTransform": [
+        678397.0,
+        0.15999384046812443,
+        0.0,
+        6625695.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2021",
+      "leafState": "leaf-off",
+      "solar": {
+        "solarElevationDeg": 32.75,
+        "solarAzimuthDeg": 132.26,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66225_6775_25_mr21",
+          "capturedAt": "2021-04-18T08:09:39Z",
+          "collection": "orto-o2-2021"
+        },
+        {
+          "id": "o66225_6800_25_mr21",
+          "capturedAt": "2021-04-18T07:58:01Z",
+          "collection": "orto-o2-2021"
+        },
+        {
+          "id": "o66250_6775_25_mr21",
+          "capturedAt": "2021-04-18T08:09:22Z",
+          "collection": "orto-o2-2021"
+        },
+        {
+          "id": "o66250_6800_25_mr21",
+          "capturedAt": "2021-04-18T07:58:10Z",
+          "collection": "orto-o2-2021"
+        }
+      ]
+    },
+    {
+      "id": "water-3-2021",
+      "rasterFile": "water-3-2021.tif",
+      "sha256": "55735ea522f79ca877d3e3ca6be52c95a34f9fa29d00c504e8a439abb6b0423f",
+      "bytes": 211259141,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        678397.0,
+        6625695.0,
+        680475.0,
+        6626475.0
+      ],
+      "width": 12988,
+      "height": 4875,
+      "geoTransform": [
+        678397.0,
+        0.15999384046812443,
+        0.0,
+        6626475.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2021",
+      "leafState": "leaf-off",
+      "solar": {
+        "solarElevationDeg": 32.72,
+        "solarAzimuthDeg": 132.19,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66250_6775_25_mr21",
+          "capturedAt": "2021-04-18T08:09:22Z",
+          "collection": "orto-o2-2021"
+        },
+        {
+          "id": "o66250_6800_25_mr21",
+          "capturedAt": "2021-04-18T07:58:10Z",
+          "collection": "orto-o2-2021"
+        }
+      ]
+    }
+  ]
+}

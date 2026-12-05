@@ -21,18 +21,18 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/angso-shores-a32ff6afb979207e.png",
-     "sha256": "a32ff6afb979207e566aa1f7cb10ef871a15654d6396f857ca451824c4c59295",
-     "bytes": 5419
+     "file": "models/map-land/angso-shores-bf5174e7710cfba5.png",
+     "sha256": "bf5174e7710cfba53ecfe783f2b313516c0a6c4aced3e496c1e1a1e013d9c7eb",
+     "bytes": 5069
     },
     "lakes": {
-     "file": "models/map-land/angso-shores-fa823e93df30648c.json",
-     "sha256": "fa823e93df30648c8651992c01f7beb34bd452326a46d339f3bc5851f184ef67",
-     "bytes": 3006
+     "file": "models/map-land/angso-shores-14592b4a94914e34.json",
+     "sha256": "14592b4a94914e34392ef43da43ddacdf1a22f6cef79a287c851be4fb1ab9d87",
+     "bytes": 2633
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "angso": "d6ad5ded63c24892d2e842f59d5d39596ce0f2484893fe319e08d56b4d152702"
+     "angso": "28edf4759d943c1268afdf920636964ba5640f112685480754082144154b64e3"
     }
    },
    "ground": "bfc6a0f04badb8e31cd874bc28e58ed679dd591164d8cb9a96ca9a96209b9318",
@@ -57,19 +57,19 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/bro-hof-shores-398ed8fa8da7a510.png",
-     "sha256": "398ed8fa8da7a510511bb73e57a4749e6014963563d65e7ba94aa13a3a8a4b6a",
-     "bytes": 15334
+     "file": "models/map-land/bro-hof-shores-c1a939e9fc8ae081.png",
+     "sha256": "c1a939e9fc8ae081822e5e1610c94111467415540e52b2168b45388646fab0ae",
+     "bytes": 13404
     },
     "lakes": {
-     "file": "models/map-land/bro-hof-shores-38e2a1d92f9d99b4.json",
-     "sha256": "38e2a1d92f9d99b4eeafaeeb140d64050ed090bd598ed806cefafec5dcaf8759",
-     "bytes": 10562
+     "file": "models/map-land/bro-hof-shores-f5b519cbdc0e7c47.json",
+     "sha256": "f5b519cbdc0e7c4779e54e3428f64e6d5d52d3d89a54395efdf2273f384c4960",
+     "bytes": 11556
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "bro-hof-castle": "2922d6c9d6cc515acc69aa2d4d6c319e2b96ded032a0f7e99aef3c0840408c6a",
-     "bro-hof-stadium": "229e095fc1806073eab9345c54202419abf7c005054466aa827e91bf5a1b49ae"
+     "bro-hof-castle": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
+     "bro-hof-stadium": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916"
     }
    },
    "ground": "c4b165ba2fa965cb58fcfe59c4bf410c48f03a00bc9cc5c9d23574b93bdc88d0",
@@ -94,19 +94,19 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/johannesberg-shores-5fd9dc067ae49d09.png",
-     "sha256": "5fd9dc067ae49d090ffa3d2162be2ef12b82fa968448bf42868d1672753b3a88",
-     "bytes": 2536
+     "file": "models/map-land/johannesberg-shores-adfbaa34b31bafdc.png",
+     "sha256": "adfbaa34b31bafdc5ea7915922d3a70d726baa8635d9997da6d9a980df34227b",
+     "bytes": 2417
     },
     "lakes": {
-     "file": "models/map-land/johannesberg-shores-282beb5652d84c55.json",
-     "sha256": "282beb5652d84c552300186776c2be3d648ef105f97b14882e904bd5bc1c9ee1",
+     "file": "models/map-land/johannesberg-shores-29d15d5dc7bd5ce9.json",
+     "sha256": "29d15d5dc7bd5ce9408aafbdba57a2be4a15dbd55dfccb34a339788ffbfa9cb1",
      "bytes": 680
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "johannesberg": "2295c1340c6e1b98c8374464df257facfc76739b26739322eece6c9bfec9d12b",
-     "johannesberg-9": "3bb71cc0f11f5c41705ed64bf2ea0cd32c890434e5e249b2e166a3f628c0f300"
+     "johannesberg": "a34b1940feaeba6d4a33dc00f106c6d3121753d6847680000c30fbdaee8ee4ec",
+     "johannesberg-9": "6b4ee3888810bb985b8fb794cf069b563ab1ee8a976784a5cbeaa73ea87ccf24"
     }
    },
    "ground": "3b6db48a9134351129c33ee0e167aa1f5a295f9724f1e3a42ab797a2153209d4",
@@ -160,18 +160,18 @@
    ],
    "shores": {
     "picture": {
-     "file": "models/map-land/norrfallsviken-shores-b42f514840325520.png",
-     "sha256": "b42f51484032552012b661eb313c342eeb8500ff2dfe93c226aa08964bbaded4",
-     "bytes": 3362
+     "file": "models/map-land/norrfallsviken-shores-3bd532d2a40cd113.png",
+     "sha256": "3bd532d2a40cd11380d70bfd7a52d55cc6e43aa34e9d2938041f9fbfaa4cf596",
+     "bytes": 2675
     },
     "lakes": {
-     "file": "models/map-land/norrfallsviken-shores-609acab1f8fd61fb.json",
-     "sha256": "609acab1f8fd61fb0f5ece1113bdf7b448451c2f20fdd5291f1ea37cf9bca496",
-     "bytes": 1906
+     "file": "models/map-land/norrfallsviken-shores-986b81924c5f600d.json",
+     "sha256": "986b81924c5f600d4133b620d84334d5ca3851146169de965040ac8dbaa1e4d7",
+     "bytes": 1517
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "norrfallsviken": "783b0169550a652a6e54e4e981ab706d929634806bf2e552c1cae4e94fba1b6b"
+     "norrfallsviken": "a608072b46d885343c8f1bb2bbde7a455adc85c9cc27d6724be9598c8520141d"
     }
    },
    "ground": "f3c5d5b875eb5d4b75726bdaf1a0ba30583a7227dcd2ab854bb469040d3f758a",
@@ -196,18 +196,18 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/puttom-shores-43ebd7ab24a7b8da.png",
-     "sha256": "43ebd7ab24a7b8da01d1b6c8b1355a271597222f012b82907738b7109cffa418",
-     "bytes": 14797
+     "file": "models/map-land/puttom-shores-36fa2c08b61bdb54.png",
+     "sha256": "36fa2c08b61bdb540c2038a9b8fb201d5fa85785e4538b09ea0d0d5216cf33cd",
+     "bytes": 14360
     },
     "lakes": {
-     "file": "models/map-land/puttom-shores-d2710ccecbf04878.json",
-     "sha256": "d2710ccecbf04878e7913121abc34a628f9c866740f9f457eb7d0406db3fff54",
-     "bytes": 2737
+     "file": "models/map-land/puttom-shores-f43bf6ff18ee18f2.json",
+     "sha256": "f43bf6ff18ee18f25fa3817bee92f76c8725ecd12f94e558ab1c21e64a92a2a8",
+     "bytes": 2752
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "puttom": "2e07d11db74efe05ad92959bd6b7acae97cb8f55e8b526ca8058315ee6077475"
+     "puttom": "fe82a3a8c28e625407ae691d86f43f733c4a2f7442b900a874add1aa01a18414"
     }
    },
    "ground": "07385de7aae61f2e4399e3e18e1df931c86f2bdff4ec233319bfd2d3f03377c8",
@@ -232,18 +232,18 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/ribbingsfors-shores-34077f3a14748c59.png",
-     "sha256": "34077f3a14748c59c47403a0b9e3184921f9dd1e441f1dda314b721159479fc3",
-     "bytes": 2232
+     "file": "models/map-land/ribbingsfors-shores-8d45652797f96e6e.png",
+     "sha256": "8d45652797f96e6e3a6d0ab97762f571920d4af08cdd2ef913ba947b635ed24d",
+     "bytes": 7169
     },
     "lakes": {
-     "file": "models/map-land/ribbingsfors-shores-307e802b9b10b06c.json",
-     "sha256": "307e802b9b10b06c153937639db83f3c3cd57f78304f2c7d5dc282cdfe0461fd",
-     "bytes": 2462
+     "file": "models/map-land/ribbingsfors-shores-8748bec3b1d8964c.json",
+     "sha256": "8748bec3b1d8964c3a4d8d8e6f06c49af3ab3df1b0e2f26dc5e3b8ad930b6d47",
+     "bytes": 2963
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "ribbingsfors": "2e14128bfce9f1e5bd8e7b939e8e4d0c917915713e5547f78fe90c63200faeb1"
+     "ribbingsfors": "17d0fc3f8f7540f5e78488402e15e39412aaab35c9e3eea9c6491980350e9210"
     }
    },
    "ground": "5d616311e246c109899b52223af5ed4a68f372f9b923787d6c0354b33b2c968f",
@@ -268,18 +268,18 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/tjusta-shores-e2025db74374118e.png",
-     "sha256": "e2025db74374118e9184b62a04b9bd1a3127a0ff48971b7ec1b6d5504a20a88b",
-     "bytes": 5054
+     "file": "models/map-land/tjusta-shores-824da6b6e0d51598.png",
+     "sha256": "824da6b6e0d515981341af61df6a7ddb49653f0ac2f001803b38f444f62478aa",
+     "bytes": 4525
     },
     "lakes": {
-     "file": "models/map-land/tjusta-shores-0ebf66f3cf5a135e.json",
-     "sha256": "0ebf66f3cf5a135ebe63ff5d29366f1efe412008d7e48458724aa2ff6fd7a324",
-     "bytes": 6020
+     "file": "models/map-land/tjusta-shores-0440136a8155b571.json",
+     "sha256": "0440136a8155b5713926fcfc2774e7a9711900b64edb527babfc02e76bbecd55",
+     "bytes": 5331
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "tjusta": "63ffcbc0963d5a4d464d61f7d91dad26155c40e2bdddadda169085731d7492f6"
+     "tjusta": "a34efac18789e9be86177050848052778c43fb984ef305d5af11bc6ece142a5e"
     }
    },
    "ground": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad",
@@ -324,19 +324,19 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/upsala-shores-ec50baa5bd447bf7.png",
-     "sha256": "ec50baa5bd447bf74f58a5dee1275e37993456c6fcc8486970a785a3e48e21d4",
-     "bytes": 7535
+     "file": "models/map-land/upsala-shores-ed528973e0f52e43.png",
+     "sha256": "ed528973e0f52e439fcf467b348b049cf21a24c8f1502689854268fb319c3e8a",
+     "bytes": 6881
     },
     "lakes": {
-     "file": "models/map-land/upsala-shores-f1a50c7647627c73.json",
-     "sha256": "f1a50c7647627c734b12019767fa182e01e3ae6c30baee0effb3758e6bd5f6e2",
-     "bytes": 6990
+     "file": "models/map-land/upsala-shores-a060f2961dceaac4.json",
+     "sha256": "a060f2961dceaac45090863a02fd7bcb7eef4d5f35e2cea962a6fd1e7fe59b61",
+     "bytes": 7954
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "upsala": "a64156be29be9aacd4df2108c388733ba9852fd148a9443389c77b5b82d977dd",
-     "upsala-mellanbanan": "d76a1c1a76ce9c6758fdb6a3e853fcccaf565441d0ac12f9d9e107a2377f4675"
+     "upsala": "9db6d01142b47c2c2e878064ce2fcb6f0c316a2d07e38eb457290e52fda85ed3",
+     "upsala-mellanbanan": "94991a4130c6e97a839058288c4714d65285978f3414d8e54d8002669e108bb6"
     }
    },
    "ground": "628d86e3e5bf35bd79500173488c31a31fe101c06d1acad56033d089d2846d86",
@@ -361,19 +361,19 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/veckefjarden-shores-1f35a917d0bb9ffb.png",
-     "sha256": "1f35a917d0bb9ffbc5c4d7af3380fcfd577f9024172d7530469ca1ef0eff18ef",
-     "bytes": 14935
+     "file": "models/map-land/veckefjarden-shores-efc454cbd0159dd3.png",
+     "sha256": "efc454cbd0159dd3f78b7ee515985bfb6d1caafaa5e45fb65e10a0f89c2aee67",
+     "bytes": 14197
     },
     "lakes": {
-     "file": "models/map-land/veckefjarden-shores-66063ad4edd12634.json",
-     "sha256": "66063ad4edd1263425d2df8e179fc4a9d9e6dedfb1c30387c2f08af8312413b2",
-     "bytes": 5677
+     "file": "models/map-land/veckefjarden-shores-d256f2970d8e86f9.json",
+     "sha256": "d256f2970d8e86f9546501520236ee0d3cc0528ef67aa51fd1e8ddd9b8dba6a9",
+     "bytes": 5810
     },
-    "rules": "2e069c81d72f99a184a8bd7a22d25f207b1c3f82da93df91f17846476d010d76",
+    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "veckefjarden": "ce3ef5d2ae1ac5e8f0217c936cb53b4c9552b238548e6dd67ad3fac06212e26f",
-     "veckefjarden-korthalsbanan": "83578dc072ddcd7fbb0a51c2e847d682e542ad467a434236edf55680cbdfe17f"
+     "veckefjarden": "670762f057cad0b5bcfab957326b4da8ded3db6f4e812b6bb5cd43d88e503a86",
+     "veckefjarden-korthalsbanan": "86b7771d4b0224c3ea2ae415f0dc53ec144bcfed6f99eb99d1ac0fbbec766d02"
     }
    },
    "ground": "2e56c2fd7f8cbb04b684fb0222d2a0890201ccb23f635d068302be0569760fa6",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { waterReach, traceMaskOutline, refineNearShore, refineReachedWaterBeds, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './water-reach.mjs';
+import { waterReach, waterDryGround, traceMaskOutline, refineNearShore, refineReachedWaterBeds, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './water-reach.mjs';
 import { carveTerrainTile } from './v2-water-bed.mjs';
 
 const area = ring => {
@@ -20,31 +20,125 @@ const bowl = (x, z) => { const r = Math.hypot(x, z); return r <= 60 ? 10 : 10 + 
 /* the traced ring: an octagon well inside the real shore, as an extract's sketch is */
 const octagon = Array.from({ length: 8 }, (_, i) => [Math.cos(i / 8 * Math.PI * 2) * 52, Math.sin(i / 8 * Math.PI * 2) * 52]);
 
+/* metres from (x, z) to a ring's nearest segment */
+const toRing = (ring, x, z) => {
+  let best = Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const [ax, az] = ring[i], [bx, bz] = ring[(i + 1) % ring.length];
+    const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+    best = Math.min(best, Math.hypot(x - ax - t * dx, z - az - t * dz));
+  }
+  return best;
+};
+const eachNode = (reach, visit) => {
+  for (let r = 0; r < reach.rows; r++) for (let c = 0; c < reach.cols; c++) visit(reach.x0 + c * reach.cell, reach.z0 + r * reach.cell, r * reach.cols + c);
+};
+/* a pond traced off the photos: a circle of radius 20, every 2 m */
+const traced = Array.from({ length: 63 }, (_, i) => [Math.cos(i / 63 * Math.PI * 2) * 20, Math.sin(i / 63 * Math.PI * 2) * 20]);
+/* The water one SEES: every point of the drawn sheet (inside its outline) over ground
+   below the sheet, on a 0.25 m grid. The rest of the sheet is under a bank, hidden. */
+const visibleWater = (reach, ground) => {
+  const xs = reach.outline.map(p => p[0]), zs = reach.outline.map(p => p[1]), points = [];
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.25) {
+    for (let z = Math.min(...zs); z <= Math.max(...zs); z += 0.25) if (ground(x, z) < reach.level && inRing(x, z, reach.outline)) points.push([x, z]);
+  }
+  return points;
+};
+/* how far the visible water lies past the band round a ring */
+const pastBand = (reach, ground, ring, band) => Math.max(0, ...visibleWater(reach, ground).filter(([x, z]) => !inRing(x, z, ring)).map(([x, z]) => toRing(ring, x, z) - band));
+
 describe('the water the ground holds', () => {
-  it('runs past a sketched ring to the shore the ground draws', () => {
+  it('runs past a sketched ring to the shore the ground draws, as far as the sketch is uncertain', () => {
     const reach = waterReach({ ring: octagon, level: 10.06, heightAt: bowl });
     expect(reach.stats.outsideWetSquareMetres).toBeGreaterThan(1500);
     /* every wet node lies inside the true shore (radius 60 plus the 0.14 m the level and
-       tolerance reach up the bank: 61.4 m), and the wet edge is the shore to a node */
-    let worstOutside = 0, wetAt58 = 0, total58 = 0;
-    for (let r = 0; r < reach.rows; r++) for (let c = 0; c < reach.cols; c++) {
-      const x = reach.x0 + c * reach.cell, z = reach.z0 + r * reach.cell, d = Math.hypot(x, z);
-      if (reach.wet[r * reach.cols + c]) worstOutside = Math.max(worstOutside, d - 61.4);
-      if (Math.abs(d - 58) < reach.cell / 2) { total58++; wetAt58 += reach.wet[r * reach.cols + c]; }
-    }
+       tolerance reach up the bank: 61.4 m), and within the sketch's band: a quarter of its
+       39.8 m chords */
+    const band = 39.8 * WATER_REACH.bandChordShare;
+    let worstOutside = 0, worstBand = 0, wetAtVertex = 0;
+    eachNode(reach, (x, z, i) => {
+      if (!reach.wet[i]) return;
+      worstOutside = Math.max(worstOutside, Math.hypot(x, z) - 61.4);
+      if (!inRing(x, z, octagon)) worstBand = Math.max(worstBand, toRing(octagon, x, z) - band);
+    });
     expect(worstOutside).toBeLessThanOrEqual(1e-9);
-    expect(wetAt58).toBe(total58);
-    /* the sheet's outline holds the ring and runs under the bank, never far up it */
-    for (const p of octagon) expect(inRing(p[0], p[1], reach.outline)).toBe(true);
-    for (const [x, z] of reach.outline) {
+    expect(worstBand).toBeLessThanOrEqual(0.01);
+    /* where the sketch's corners lie 8 m inside the shore, the water reaches the shore */
+    for (const [x, z] of octagon) {
       const d = Math.hypot(x, z);
-      expect(d).toBeGreaterThan(61);
-      expect(d).toBeLessThan(61.4 + (WATER_REACH.tuckNodes + 1) * reach.cell);
+      if (reach.wetAt(x / d * 58, z / d * 58) === 1) wetAtVertex++;
     }
+    expect(wetAtVertex).toBeGreaterThanOrEqual(6);
+    /* the sheet's outline holds the ring and runs under the bank, never far up it; the water
+       one sees ends on the band's edge where that cuts the flat lake surface */
+    for (const p of octagon) expect(inRing(p[0], p[1], reach.outline)).toBe(true);
+    for (const [x, z] of reach.outline) expect(Math.hypot(x, z)).toBeLessThan(61.4 + (WATER_REACH.tuckNodes + 1) * reach.cell);
+    expect(pastBand(reach, bowl, octagon, band)).toBeLessThan(0.3);
     /* the bank distance: none at the shore, metres inside it */
     expect(reach.bankAt(64, 0)).toBe(0);
     expect(reach.bankAt(50, 0)).toBeGreaterThan(9);
     expect(reach.bankAt(50, 0)).toBeLessThan(13);
+  });
+
+  it('keeps a traced pond to its outline: a ditch running off it is cut 2 m out, on a smooth line (Angso 15)', () => {
+    /* the pond's laser surface at 10, and a ditch running east at the same level, its floor
+       3 m wide and its walls rising 0.4 m a metre */
+    const pond = (x, z) => (Math.hypot(x, z) <= 20 ? 10 : 10 + (Math.hypot(x, z) - 20) * 0.1);
+    const ground = (x, z) => (x > 0 && x < 70 ? Math.min(pond(x, z), 10 + Math.max(0, Math.abs(z) - 1.5) * 0.4) : pond(x, z));
+    const reach = waterReach({ ring: traced, level: 10.06, heightAt: ground });
+    const fit = waterReach({ ring: traced, heightAt: ground, surface: 10, fit: true });
+    let farthest = 0;
+    eachNode(reach, (x, z, i) => { if (reach.wet[i] && !inRing(x, z, traced)) farthest = Math.max(farthest, toRing(traced, x, z)); });
+    expect(farthest).toBeLessThanOrEqual(WATER_REACH.bandMinimumMetres + 1e-6);
+    expect(reach.stats.keptOffSquareMetres).toBeGreaterThan(30);
+    expect(reach.stats.cutShare).toBeGreaterThan(0);
+    /* the water one sees in the ditch ends on the band's edge, 22 m out, not on the lattice's steps */
+    const inDitch = visibleWater(reach, ground).filter(([x, z]) => x > 20 && Math.abs(z) < 1.5);
+    expect(inDitch.length).toBeGreaterThan(0);
+    expect(Math.max(...inDitch.map(([x]) => x))).toBeGreaterThan(21.5);
+    expect(pastBand(reach, ground, traced, WATER_REACH.bandMinimumMetres)).toBeLessThan(0.3);
+    /* the level's fit still sees the ditch: water that would run off is evidence against a level */
+    expect(fit.stats.outsideWetSquareMetres).toBeGreaterThan(reach.stats.outsideWetSquareMetres);
+  });
+
+  it('never draws water on ground mapped dry: a fairway below the level stays dry, and the sheet ends on its edge (Upsala 3)', () => {
+    /* the lake's flat surface runs on east under a fairway mapped from x = 56 */
+    const ground = (x, z) => (x > 40 ? 10 : bowl(x, z));
+    const fairway = [[56, -20], [90, -20], [90, 20], [56, 20]];
+    const dry = waterDryGround({ holes: [{ green: { ring: [] }, fairway: { rings: [fairway] }, tees: { pads: [] }, bunkers: [] }] });
+    const open = waterReach({ ring: octagon, level: 10.06, heightAt: ground });
+    const reach = waterReach({ ring: octagon, level: 10.06, heightAt: ground, dry });
+    let onFairway = 0, openOnFairway = 0;
+    eachNode(reach, (x, z, i) => { if (inRing(x, z, fairway)) { onFairway += reach.wet[i]; openOnFairway += open.wet[i]; } });
+    expect(openOnFairway).toBeGreaterThan(20);
+    expect(onFairway).toBe(0);
+    /* the water one sees comes up to the fairway's own edge and stops there, not on the lattice */
+    const seen = visibleWater(reach, ground).filter(([, z]) => Math.abs(z) < 10).map(([x]) => x);
+    expect(Math.max(...seen)).toBeGreaterThan(55.6);
+    expect(Math.max(...seen)).toBeLessThan(56.2);
+    /* and fades out toward it */
+    expect(reach.bankAt(55.5, 0)).toBeLessThan(1);
+  });
+
+  it('never spills over a saddle into the next hollow (Veckefjarden 6)', () => {
+    /* a saddle running west from the pond, below its level, into a wide hollow lower still */
+    const pond = (x, z) => (Math.hypot(x, z) <= 20 ? 10 : 10 + (Math.hypot(x, z) - 20) * 0.1);
+    const hollow = (x, z) => 9.9 + Math.max(0, Math.abs(z) - 20, -24 - x > 0 ? 0 : x + 24, -50 - x) * 0.3;
+    const saddle = (x, z) => (x < 0 ? 10 + Math.max(0, Math.abs(z) - 2) * 0.3 : Infinity);
+    const ground = (x, z) => Math.min(pond(x, z), hollow(x, z), saddle(x, z));
+    const reach = waterReach({ ring: traced, level: 10.06, heightAt: ground });
+    eachNode(reach, (x, z, i) => { if (x < -24) expect(reach.wet[i]).toBe(0); });
+    /* and none of it is seen there */
+    expect(visibleWater(reach, ground).filter(([x]) => x < -23)).toEqual([]);
+    expect(pastBand(reach, ground, traced, WATER_REACH.bandMinimumMetres)).toBeLessThan(0.3);
+  });
+
+  it('draws the same level from the fit, whatever is mapped dry beside it', () => {
+    const ground = (x, z) => (x > 40 ? 10 : bowl(x, z));
+    const dry = waterDryGround({ holes: [{ fairway: { rings: [[[56, -20], [90, -20], [90, 20], [56, 20]]] } }] });
+    const plain = waterReach({ ring: octagon, heightAt: ground, surface: 10, fit: true });
+    const mapped = waterReach({ ring: octagon, heightAt: ground, surface: 10, fit: true, dry });
+    expect(mapped.fitted).toEqual(plain.fitted);
   });
 
   it('leaves an island the outline holds dry, however low its ground, and counts its shore as a bank', () => {
@@ -134,6 +228,23 @@ describe('the water the ground holds', () => {
     expect(reach.wetAt(20, 0)).toBe(0);
     expect(reach.bankAt(20, 0)).toBe(0);
     expect(reach.wetAt(-20, 0)).toBe(1);
+  });
+});
+
+describe('the ground mapped dry', () => {
+  it('is every played surface, the scenery\'s, car parks, buildings and the ways at their drawn width', () => {
+    const square = (x, z) => [[x, z], [x + 4, z], [x + 4, z + 4], [x, z + 4]];
+    const dry = waterDryGround({
+      holes: [{ green: { ring: square(0, 0) }, fairway: { rings: [square(10, 0)] }, tees: { pads: [{ ring: square(20, 0) }] }, bunkers: [{ ring: square(30, 0) }] }],
+      scenery: { greens: [square(40, 0)], fairways: [], tees: [], bunkers: [], grass: [square(50, 0)], range: [], mappedFeatures: [{ kind: 'waste_sand', rings: [square(60, 0)] }] },
+      infra: { parking: [{ ring: square(70, 0) }], buildings: [{ ring: square(80, 0) }],
+        paths: [{ line: [[0, 10], [9, 10]] }, { line: [[0, 20], [9, 20]], widthMetres: 4 }], tracks: [{ line: [[0, 30], [9, 30]] }],
+        roads: [{ line: [[0, 40], [9, 40]], surface: 'gravel' }, { line: [[0, 50], [9, 50]], kind: 'trunk' }] },
+    });
+    expect(dry.areas).toHaveLength(9);
+    expect(dry.lines.map(line => line.half)).toEqual([1.5, 2, 1.7, 2.4, 8]);
+    /* an empty model is no ground */
+    expect(waterDryGround({})).toEqual({ areas: [], lines: [] });
   });
 });
 

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tortuna",
+  "horizontalCrs": "EPSG:3006",
+  "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
+  "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
+  "generatedAt": "2026-12-05T12:30:14.805913Z",
+  "windows": [
+    {
+      "id": "water-1-2022",
+      "rasterFile": "water-1-2022.tif",
+      "sha256": "7ca5d489adcaa0cdf58efab69d7ec9dbcee415112fe48f19ea3cc674088570ed",
+      "bytes": 189070871,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        596832.0,
+        6613614.0,
+        598037.0,
+        6614874.0
+      ],
+      "width": 7531,
+      "height": 7875,
+      "geoTransform": [
+        596832.0,
+        0.16000531137963087,
+        0.0,
+        6614874.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2022",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 39.58,
+        "solarAzimuthDeg": 123.54,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66125_5950_25_mr22",
+          "capturedAt": "2022-05-19T07:57:19Z",
+          "collection": "orto-n2-2022"
+        },
+        {
+          "id": "o66125_5975_25_mr22",
+          "capturedAt": "2022-05-19T08:17:36Z",
+          "collection": "orto-n2-2022"
+        }
+      ]
+    },
+    {
+      "id": "water-2-2022",
+      "rasterFile": "water-2-2022.tif",
+      "sha256": "324abc70658da645f803fb6a785425a3dbfb8635439387002dc0452eabb3df52",
+      "bytes": 173751863,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        596832.0,
+        6614874.0,
+        598037.0,
+        6616134.0
+      ],
+      "width": 7531,
+      "height": 7875,
+      "geoTransform": [
+        596832.0,
+        0.16000531137963087,
+        0.0,
+        6616134.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2022",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 39.57,
+        "solarAzimuthDeg": 123.55,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66125_5950_25_mr22",
+          "capturedAt": "2022-05-19T07:57:19Z",
+          "collection": "orto-n2-2022"
+        },
+        {
+          "id": "o66125_5975_25_mr22",
+          "capturedAt": "2022-05-19T08:17:36Z",
+          "collection": "orto-n2-2022"
+        },
+        {
+          "id": "o66150_5950_25_mr22",
+          "capturedAt": "2022-05-19T07:57:02Z",
+          "collection": "orto-n2-2022"
+        },
+        {
+          "id": "o66150_5975_25_mr22",
+          "capturedAt": "2022-05-19T08:18:00Z",
+          "collection": "orto-n2-2022"
+        }
+      ]
+    }
+  ]
+}

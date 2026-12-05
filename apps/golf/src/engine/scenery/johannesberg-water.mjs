@@ -2,12 +2,25 @@ import review from '../../../../../johannesbergbuild/mapping/water-source-review
 import { MEASURED_WATER_CLEARANCE_METRES } from '../water-render-policy.mjs';
 
 export const JOHANNESBERG_WATER_REVIEW = review;
-// Both course entries use the verified world graph. Keep the 1 m source
-// sampler raw: pre-carving its fixed frontier would bias the later water
-// measurement and leave the CPU's dry banks dented by an obsolete coarse bed.
-export const deferWaterBedToWorld = true;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const byId = new Map(review.bodies.map(body => [body.id, body]));
+
+/** A ring's whole geometry in a few bytes: its point count, its first point and an FNV-1a hash of every
+ * coordinate as the pack writes them. A traced pond's ring runs to thousands of points; pinned whole, the review
+ * this module bundles grew from 30 KB to 577 KB. */
+export function ringFingerprint(ring) {
+  const text = JSON.stringify(ring);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 0x01000193); }
+  return `${ring.length}|${ring[0][0]}|${ring[0][1]}|${(hash >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+/** The pieces a pond is drawn as: since the water was traced (5 December 2026), its trace's pieces, each pinned by
+ * its fingerprint at the index every layout draws it at; before, its baseline ring. A pond merged into another is
+ * drawn as part of that one, and is not matched. */
+const piecesOf = source => source.traced?.pieces
+  ?? [{ packIndex: source.packIndex, fingerprint: ringFingerprint(source.baseline.ring) }];
+export const reviewedPonds = () => review.bodies.filter(source => !source.mergedInto);
 
 /** The historical GPK1 stream omits water IDs. Match its complete, pinned
  * geometry before adding source identities; never identify a pond by height
@@ -17,19 +30,20 @@ export function applyWaterSourceReview(model, geo) {
     || Math.abs(geo.mPerLon - review.frame.metresPerLongitude) > .02) {
     throw new Error('Johannesberg water review: coordinate frame mismatch');
   }
-  const matches = review.bodies.map(source => {
-    const water = model.water?.[source.packIndex];
-    if (!water || !same(water.ring, source.baseline.ring)
+  const matches = reviewedPonds().flatMap(source => piecesOf(source).map(piece => {
+    const water = model.water?.[piece.packIndex];
+    if (!water?.ring?.length || ringFingerprint(water.ring) !== piece.fingerprint
       || (water.waterReviewId !== review.id && water.level !== source.baseline.level)
       || (water.id !== undefined && water.id !== source.id)) {
-      throw new Error(`Johannesberg water review: changed pond baseline ${source.id}`);
+      throw new Error(`Johannesberg water review: changed pond baseline ${source.id} (water traced again? `
+        + 'node johannesbergbuild/mapping/rebind-water-review.mjs --write)');
     }
     return { source, water };
-  });
+  }));
   for (const { source, water } of matches) Object.assign(water, {
     id: source.id, waterReviewId: review.id, vegetatedBank: true,
   });
-  return { id: review.id, ponds: matches.length };
+  return { id: review.id, ponds: reviewedPonds().length, pieces: matches.length };
 }
 
 /** Read the uncarved terrain at dispersed, imagery-contained interior controls.

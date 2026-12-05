@@ -21,6 +21,8 @@ import { detectFlatWater, rasterFromRingTiles, waterRingTiles } from './v2-flat-
 import { buildWaterBedField, carveDecodedTerrainTile, carveTerrainTile } from './v2-water-bed.mjs';
 import { refineMappedWaterBeds } from './mapped-water-bed.mjs';
 import { refineReachedWaterBeds } from './water-reach.mjs';
+/* the frontier decides by the same test whether it leaves the lake beds to this world */
+export { graphCoversHorizon } from './v2-graph-frontier.mjs';
 
 const EPSILON = 1e-6;
 
@@ -46,14 +48,6 @@ function errorText(error) {
 function finite(value, label) {
   if (!Number.isFinite(value)) throw new TypeError(`${label} must be finite`);
   return value;
-}
-
-/** True when a published graph reaches beyond the pilot's course window: a ring graph. */
-export function graphCoversHorizon(ground, previewBounds) {
-  if (!ground?.bounds || !previewBounds) return false;
-  const groundSpan = Math.min(ground.bounds.maxEasting - ground.bounds.minEasting, ground.bounds.maxNorthing - ground.bounds.minNorthing);
-  const previewSpan = Math.min(previewBounds.maxEasting - previewBounds.minEasting, previewBounds.maxNorthing - previewBounds.minNorthing);
-  return groundSpan >= previewSpan * 2 - EPSILON && ground.tiles.some(tile => tile.parentId !== undefined);
 }
 
 /**

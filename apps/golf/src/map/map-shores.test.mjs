@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { legacyGridBridge } from '../engine/geodetic-frame.mjs';
 import {
   bakeShores, nearPlay, packShores, reachableInSimulator, shoreMasks, shoreRuleHash, SHORE_BANK_METRES,
-  SIMULATOR_LEVEL, simulatorLevel,
+  SIMULATOR_LEVEL, simulatorLevel, waterModesDisagree, MODES_AGREE,
 } from '../../../../tools/map-shores-bake.mjs';
 import { buildMapCourse } from './map-course.mjs';
 import { landRecord } from './map-land.mjs';
@@ -59,6 +59,29 @@ describe('the simulator\'s rules, copied for the bake', () => {
     /* the one level rule comes first, and the bake reads the same */
     expect(MAIN).toContain('const shore = SHORE_LEVELS ? shoreLevel({ ring: w.ring, heightAt: groundProbe, near: (x, z) => near([x, z]) }) : null;');
     expect(MAIN).toContain('near = p => p[0] > x0 - 180 && p[0] < x1 + 180 && p[1] > z0 - 180 && p[1] < z1 + 180;');
+  });
+
+  it('reads the ground as published, as the bake does: no window carved before the levels', () => {
+    /* the bake reads the tiles uncarved; so must the boot (v2-graph-frontier.mjs worldCarvesWater) */
+    expect(MAIN).toContain("if (worldCarvesWater && new URLSearchParams(location.search).get('waterbed') !== 'frontier') return null;");
+    expect(MAIN).not.toContain('deferWaterBedToWorld');
+  });
+
+  it('names every lake the two modes stand differently', () => {
+    const lake = (first, level, layouts = ['a'], cell = 1.5) => ({ points: 5, first, level, layouts, cell });
+    const reach = (first, level) => ({ points: 5, first, level, outsideWetSquareMetres: 0 });
+    /* Ängsö's 15th before 5 December, a near pond at the tolerance, a far lake, another layout's, the map's only */
+    const lakes = [lake([1, 2], 15.12), lake([3, 4], 7.05), lake([5, 5], 23.52, ['a'], 5), lake([5, 6], 2, ['b']), lake([7, 8], 1)];
+    const faults = waterModesDisagree({ slug: 'a', lakes, reaches: [reach([1, 2], 14.8), reach([3, 4], 7.05 + MODES_AGREE.nearMetres),
+      reach([5, 5], 23.52 - MODES_AGREE.farMetres), reach([9, 9], 3)] });
+    expect(faults.map(f => f.why)).toEqual(['levels -0.32 m apart', 'reached on the map only', 'reached in Detaljerad 3D only']);
+    expect(faults[0]).toMatchObject({ first: [1, 2], map: 15.12, detailed: 14.8 });
+    expect(waterModesDisagree({ slug: 'b', lakes, reaches: [reach([5, 6], 2.01)] })).toEqual([]);
+    expect(waterModesDisagree({ slug: 'b', lakes, reaches: [reach([5, 6], 2.04)] })).toHaveLength(1);
+    /* a reach that wets no ground (Upsala's far pond piece on Mellanbanan, 5 December) is no water in
+       either mode; one that wets some is still owed its lake on the map */
+    expect(waterModesDisagree({ slug: 'b', lakes, reaches: [reach([5, 6], 2), { ...reach([9, 9], 3), wets: false }] })).toEqual([]);
+    expect(waterModesDisagree({ slug: 'b', lakes, reaches: [reach([5, 6], 2), { ...reach([9, 9], 3), wets: true }] })).toHaveLength(1);
   });
 
   it('reaches what the simulator reaches', () => {

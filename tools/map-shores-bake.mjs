@@ -15,7 +15,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { squaredDistanceTransform } from '../packages/course-v2/distance-transform.mjs';
-import { waterReach } from '../apps/golf/src/engine/water-reach.mjs';
+import { waterDryGround, waterReach, WATER_REACH } from '../apps/golf/src/engine/water-reach.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from '../apps/golf/src/engine/water-plate-level.mjs';
 import { shoreLevel } from '../apps/golf/src/engine/water-level.mjs';
 
@@ -25,6 +25,9 @@ export const SHORE_RULE_FILES = Object.freeze([
   'apps/golf/src/engine/water-reach.mjs',
   'apps/golf/src/engine/water-plate-level.mjs',
   'apps/golf/src/engine/water-level.mjs',
+  /* the ground mapped dry the reach keeps off (5 December): the tee decks and the ways' widths */
+  'apps/golf/src/engine/tee-pads.mjs',
+  'apps/golf/src/engine/surface-features.mjs',
 ]);
 export function shoreRuleHash(root = '.') {
   const hash = createHash('sha256');
@@ -113,6 +116,8 @@ export function bakeShores({ layouts, probe }) {
     const model = { water: (vectors.water ?? []).map(water => ({ ...water })) };
     review?.applyWaterSourceReview?.(model, geo);
     const near = nearPlay(vectors.holes ?? []);
+    /* main.js's ground mapped dry, from the same records */
+    const dry = waterDryGround(vectors);
     for (const water of model.water) {
       if (water.stream || !(water.ring?.length >= 3)) continue;
       if (review?.reviewedWaterLevel?.(water, probe, review.datum)) water.exactShore = true;
@@ -122,7 +127,7 @@ export function bakeShores({ layouts, probe }) {
       const { level, evidence } = shore ? { level: shore.level, evidence: shore }
         : simulatorLevel({ ring: water.ring, level: water.level, probe, plate: LASER_PLATE_COURSES.has(slug) });
       const surface = evidence?.shoreMetres ?? evidence?.surfaceMetres ?? laserPlateLevel(water.ring, probe)?.surfaceMetres ?? NaN;
-      const reach = waterReach({ ring: water.ring, level, surface, heightAt: probe, near });
+      const reach = waterReach({ ring: water.ring, level, surface, heightAt: probe, near, islands: water.innerRings ?? [], dry });
       if (!reach) continue;
       const masks = shoreMasks(reach);
       if (!masks) continue;
@@ -137,6 +142,39 @@ export function bakeShores({ layouts, probe }) {
     }
   }
   return [...lakes.values()];
+}
+
+/* THE TWO MODES STAND EVERY LAKE ALIKE (5 December 2026, owner report: "the water often looks
+   better aligned in Lätt 3D than in Detailed 3D", Ängsö's 15th). This file copies main.js's
+   RULES, and map-shores.test.mjs holds the copy to main.js's text; both passed while the boot
+   read its levels off a window it had carved first, 0.32 m under the 15th's own water. Only the
+   outcomes show that, so tools/check-prepared-water.mjs sets the boot's lakes
+   (window.__WATER_BAKE__.reaches) against these baked ones, keyed by the raw ring as the map
+   matches them. A lake one mode draws to its shore and the other does not, or a level apart by
+   more than its tolerance, is a disagreement. Beside play both read the same 1 m ground, and on
+   5 December every such lake agreed to the centimetre (86 of 86 on nine grounds; 44 of 50 on the
+   five grounds the frontier carved were 0.05-1.28 m apart before); a far lake is read by the boot off
+   its 2 m rings and here off the finest tile, 4-9 cm apart on 15 of 76, where nobody stands close
+   enough to see it. */
+export const MODES_AGREE = Object.freeze({ nearMetres: 0.02, farMetres: 0.1 });
+const lakeKey = (points, first) => `${points}|${first[0]}|${first[1]}`;
+export function waterModesDisagree({ slug, reaches, lakes, nearMetres = MODES_AGREE.nearMetres, farMetres = MODES_AGREE.farMetres }) {
+  const boot = new Map(reaches.map(reach => [lakeKey(reach.points, reach.first), reach]));
+  const faults = [];
+  for (const lake of lakes.filter(entry => entry.layouts.includes(slug))) {
+    const key = lakeKey(lake.points, lake.first), reach = boot.get(key);
+    boot.delete(key);
+    if (!reach) faults.push({ first: lake.first, map: lake.level, detailed: null, why: 'reached on the map only' });
+    /* levels are whole centimetres: a hair of slack so 0.02 apart is 0.02 */
+    else if (!(Math.abs(reach.level - lake.level) <= (lake.cell <= WATER_REACH.nearCellMetres ? nearMetres : farMetres) + 1e-9)) {
+      faults.push({ first: lake.first, map: lake.level, detailed: reach.level, why: `levels ${(reach.level - lake.level).toFixed(2)} m apart` });
+    }
+  }
+  /* a reach that wets no ground is no water in either mode (its ground stands above its level
+     everywhere, and the map bakes no shore for it: shoreMasks is null), so only one that wets
+     some ground is owed a lake on the map */
+  for (const reach of boot.values()) if (reach.wets !== false) faults.push({ first: reach.first, map: null, detailed: reach.level, why: 'reached in Detaljerad 3D only' });
+  return faults;
 }
 
 /* Every lake's two pictures on one sheet, in shelves, two transparent pixels apart so

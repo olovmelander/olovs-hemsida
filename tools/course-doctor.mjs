@@ -35,6 +35,7 @@ import { exportErrors, isExported } from '../packages/course-geo/mapping/export-
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
+import { readRecord as readTracedWater, waterRecordProblems } from './water-trace.mjs';
 import { hasModelledBuildings } from './bake-map-buildings.mjs';
 import { admitReviewed, visualReviewPath } from '../packages/course-workflow/visual-review.mjs';
 import { MAP_GROUND_FRAMES } from '../apps/golf/src/map/map-frames.mjs';
@@ -160,6 +161,20 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   }
 
   if (water) out.push(...waterFindings(facts));
+
+  // the water traced from the photos and the laser (tools/water-trace.mjs, 5 December 2026), on a published ground
+  const catalogue = json('apps/golf/public/courses/index.json').courses;
+  if (facts.routings.some(x => catalogue.some(course => course.slug === x.slug))) {
+    const record = readTracedWater(groundId);
+    if (!record) say('todo', 'traced water', "its water is its builders' outlines: trace every body from the photos and the laser",
+      `node tools/water-trace.mjs --ground ${groundId} (no photos on this machine: node --env-file=<checkout>/.env tools/water-photos.mjs --ground ${groundId} first)`);
+    else {
+      const problems = waterRecordProblems(groundId);
+      if (problems.length) say('broken', 'traced water', problems.slice(0, 3).join('; '), `node tools/water-trace.mjs --ground ${groundId} --check (see docs/water-tracing-2026-12-05.md)`);
+      else say('ok', 'traced water', `${record.bodies.length} bodies traced and looked at twice, drawn by every layout; ${record.untraced.length} kept as their builder drew them`);
+      for (const [id, doubt] of Object.entries(record.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced water', `${id}: ${doubt.fault}`);
+    }
+  }
 
   // the model against its own checks
   if (facts.quality.errors) say('broken', 'quality gate', `${facts.quality.errors} errors`, `node tools/check-course-quality.mjs --ground ${groundId}`);

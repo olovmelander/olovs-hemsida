@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "terrain",
   "status": "passed",
-  "startedAt": "2026-11-27T17:56:54.871Z",
-  "finishedAt": "2026-11-27T17:57:00.378Z",
+  "startedAt": "2026-12-05T17:26:39.108Z",
+  "finishedAt": "2026-12-05T17:26:44.195Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -446,7 +446,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/bro-hof-ground-rings/l5.f32": "ab74018f4f7372bb56c05e699f9c985dbec7c9e652b7570270cd6bcfd8de0044",
     "packages/course-geo/toolchain/.cache/acquisition/bro-hof-ground-rings/l6.f32": "81e4d9b5134a50154c86339daa0ab702c7f27925e9cc1beefeeeb6e9161e1c48"
   },
-  "fingerprint": "9569ced724791b8011a63c05e16de207ea5fb14aec66ea294ba06871b32fb962",
+  "fingerprint": "19df81c8ec520831728d1223af44099bb0abf797df66e835390117bde01b765f",
   "outputs": {
     "output/course-workflow/bro-hof/stages/terrain/compilation.json": "3742356c11003f992d0427a7ab396c9f54ce470afced761515e3a9fe27935123",
     "output/course-workflow/bro-hof/stages/terrain/grounds/bro-hof/terrain/0127df6ca25c32ff2305f5c7dfeae3869f70ed013fe87bb78a010eb3b6f3770f.bvch": "0127df6ca25c32ff2305f5c7dfeae3869f70ed013fe87bb78a010eb3b6f3770f",
