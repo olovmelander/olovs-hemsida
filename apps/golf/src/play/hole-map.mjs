@@ -48,7 +48,7 @@ const COLOURS = {
   rough: [77, 128, 64], forest: [52, 92, 54], sand: [234, 219, 172], water: [74, 160, 205], path: [182, 174, 152],
 };
 
-export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, small = false }) {
+export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, onDrop = null, small = false }) {
   const el = document.createElement('div');
   el.className = `pl-map pl-glass${small ? ' small' : ''}`;
   el.innerHTML = `<canvas class="pl-map-base" aria-hidden="true"></canvas><canvas class="pl-map-over" role="img" aria-label="Hålkarta: tryck för att sikta dit"></canvas>
@@ -57,7 +57,7 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, small
   const base = el.querySelector('.pl-map-base'), over = el.querySelector('.pl-map-over'), sizeButton = el.querySelector('.pl-map-size');
   const bctx = base.getContext('2d'), octx = over.getContext('2d');
   const raster = document.createElement('canvas'), rctx = raster.getContext('2d');
-  let frame = null, fit = null, job = null, hole = null, marks = null, w = 0, h = 0, dpr = 1;
+  let frame = null, fit = null, job = null, hole = null, marks = null, w = 0, h = 0, dpr = 1, dropMode = false;
 
   function resize() {
     const r = el.getBoundingClientRect();
@@ -78,7 +78,8 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, small
     if (!fit) return;
     const r = over.getBoundingClientRect();
     const [x, z] = fit.fromPx(e.clientX - r.left, e.clientY - r.top);
-    onAim?.(x, z);
+    if ((dropMode || e.shiftKey) && onDrop) onDrop(x, z);
+    else onAim?.(x, z);
   });
 
   /* The ground, a slice at a time: colour by lie, shaded by its relief (lit from the map's top left). */
@@ -239,6 +240,12 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, small
     marks(next) { marks = next; paintMarks(); },
     setSmall,
     get small() { return small; },
+    setDropMode(on) {
+      dropMode = Boolean(on);
+      el.classList.toggle('is-drop', dropMode);
+      over.setAttribute('aria-label', dropMode ? 'Hålkarta: tryck för att släppa bollen där' : 'Hålkarta: tryck för att sikta dit');
+    },
+    get dropMode() { return dropMode; },
     set hidden(v) { el.hidden = v; },
     dispose() { el.remove(); },
   };

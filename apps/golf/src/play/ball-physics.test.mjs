@@ -161,4 +161,23 @@ describe('what a listener hears, and a plugged lie', () => {
     const { velocity, spin } = launchState({ speed: 12, launchDeg: 10, yaw: 0, spinRpm: 3000 });
     expect(simulateShot(flat('sand'), { start: [0, BALL.radius, 0], velocity, spin }).plugged).toBe(false);
   });
+  it('simulates flagstick hits when pinIn is true and skips them when pulled', () => {
+    const cup = [0, 4];
+    const hitPin = simulateShot(flat('green', { cup }), { start: [0, BALL.radius, 0], velocity: [0, 0, puttSpeedFor(12)], spin: [0, 0, 0], roll: true, pinIn: true });
+    expect(hitPin.pinHits).toBeGreaterThan(0);
+    expect(hitPin.events.some(e => e.type === 'pin')).toBe(true);
+    const noPin = simulateShot(flat('green', { cup }), { start: [0, BALL.radius, 0], velocity: [0, 0, puttSpeedFor(12)], spin: [0, 0, 0], roll: true, pinIn: false });
+    expect(noPin.pinHits).toBe(0);
+    expect(noPin.events.some(e => e.type === 'pin')).toBe(false);
+  });
+  it('deflects a fast rim-catching putt as a realistic lip-out and tracks minPinDist', () => {
+    const cup = [0, 4];
+    // Aim 4.4 cm off center at firm pace so it catches the cup lip and curves sideways
+    const lip = simulateShot(flat('green', { cup }), { start: [0.044, BALL.radius, 0], velocity: [0, 0, puttSpeedFor(9)], spin: [0, 0, 0], roll: true, pinIn: false });
+    expect(lip.outcome).toBe('rest');
+    expect(lip.lippedOut).toBe(true);
+    expect(lip.events.some(e => e.type === 'lipout')).toBe(true);
+    expect(Math.abs(lip.rest[0] - 0.044)).toBeGreaterThan(0.2);
+    expect(lip.minPinDist).toBeLessThan(0.1);
+  });
 });

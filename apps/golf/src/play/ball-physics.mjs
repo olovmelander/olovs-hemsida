@@ -144,31 +144,45 @@ export function simulateShot(world, shot, options = {}) {
   const { heightAt, surfaceAt } = world;
   const groundOf = world.ground || surfaceOf, plugBonus = world.plug || 0, rho = shot.rho ?? BALL.rho;
   const cup = world.cup || null;
+  const cupY = cup ? heightAt(cup[0], cup[1]) : 0;
+  const pinIn = shot.pinIn !== false;
   let p = shot.start.slice(), vel = shot.velocity.slice(), spin = shot.spin.slice();
   const wind = shot.wind || [0, 0];
   const path = [];
-  /* What a listener would hear: every bounce and branch, the cup, the water. */
+  /* What a listener would hear: every bounce and branch, the cup, the water, pin and lip-out. */
   const events = [];
-  let t = 0, phase = shot.roll ? 'roll' : 'air', step = 0, bounces = 0, apex = p[1], landing = null, treeHits = 0;
+  let t = 0, phase = shot.roll ? 'roll' : 'air', step = 0, bounces = 0, apex = p[1], apexPos = p.slice(), landing = null, treeHits = 0;
   let lastDry = [p[0], p[2]], entry = null, plugged = false;
+  let pinHits = 0, pinCooldown = 0, lippedOut = false;
+  let minPinDist = cup ? Math.hypot(p[0] - cup[0], p[2] - cup[1]) : Infinity, minPinT = 0;
   const startXZ = [p[0], p[2]];
+  const trackPin = () => {
+    if (!cup) return;
+    const d = Math.hypot(p[0] - cup[0], p[2] - cup[1]);
+    if (d < minPinDist) { minPinDist = d; minPinT = t; }
+  };
   const push = () => { if (record) path.push([t, p[0], p[1], p[2], phase]); };
   push();
   const finish = (outcome, extra = {}) => {
+    trackPin();
     if (record) path.push([t, p[0], p[1], p[2], phase]);
     const total = Math.hypot(p[0] - startXZ[0], p[2] - startXZ[1]);
-    if (outcome === 'holed') events.push({ t, type: 'cup' });
-    if (outcome === 'water') events.push({ t, type: 'water' });
-    return { path, events, rest: p, outcome, total, apex: apex - shot.start[1], landing, bounces, treeHits, time: t, plugged,
+    if (outcome === 'holed') events.push({ t, type: 'cup', pos: cup ? [cup[0], cupY, cup[1]] : p.slice() });
+    if (outcome === 'water') events.push({ t, type: 'water', pos: p.slice() });
+    return { path, events, rest: p, outcome, total, apex: apex - shot.start[1], apexPos, landing, bounces, treeHits,
+      pinHits, lippedOut, minPinDist, minPinT, time: t, plugged,
       carry: landing ? Math.hypot(landing[0] - startXZ[0], landing[2] - startXZ[1]) : total, ...extra };
   };
-  const holeCheck = (a, b, speed) => {
-    if (!cup) return false;
-    // Closest approach of this step's segment to the cup's centre.
+  const segCupDist = (a, b) => {
     const ax = a[0] - cup[0], az = a[2] - cup[1], bx = b[0] - a[0], bz = b[2] - a[2];
     const l2 = bx * bx + bz * bz;
     const s = l2 > 0 ? clamp(-(ax * bx + az * bz) / l2, 0, 1) : 0;
-    const d = Math.hypot(ax + bx * s, az + bz * s);
+    const cx = ax + bx * s, cz = az + bz * s;
+    return { d: Math.hypot(cx, cz), cx, cz, s };
+  };
+  const holeCheck = (a, b, speed) => {
+    if (!cup) return false;
+    const { d } = segCupDist(a, b);
     // A ball dies in when its centre passes over the cup slowly enough; faster
     // it needs to be truer to the middle, and above ~1.6 m/s it lips out.
     const allowed = CUP_RADIUS * clamp(1.15 - speed / 1.6, 0, 1);
@@ -189,7 +203,30 @@ export function simulateShot(world, shot, options = {}) {
       p = add(p, mul(add(add(vel, mul(add(v2, v3), 2)), v4), dt / 6));
       vel = add(vel, mul(add(add(a1, mul(add(a2, a3), 2)), a4), dt / 6));
       spin = mul(spin, Math.exp(-dt / 24));
-      t += dt; apex = Math.max(apex, p[1]);
+      t += dt;
+      if (p[1] > apex) { apex = p[1]; apexPos = p.slice(); }
+      if (pinCooldown > 0) pinCooldown -= dt;
+      trackPin();
+      // Flagstick collision in flight: a direct strike dead-drops soft shots or clanks off hard ones.
+      if (cup && pinIn && pinCooldown <= 0 && p[1] >= cupY && p[1] <= cupY + 2.15) {
+        const hit = segCupDist(prev, p);
+        const pinR = 0.008 + BALL.radius;
+        if (hit.d < pinR) {
+          const spd = len(vel);
+          pinHits++; pinCooldown = 0.22;
+          events.push({ t, type: 'pin', speed: spd, pos: p.slice() });
+          if (spd < 5.5 && p[1] - cupY < 0.4) {
+            vel = [vel[0] * 0.12, -Math.max(0.4, Math.abs(vel[1]) * 0.25), vel[2] * 0.12];
+          } else {
+            const nx = hit.d > 1e-5 ? hit.cx / hit.d : -(vel[0] / (spd || 1));
+            const nz = hit.d > 1e-5 ? hit.cz / hit.d : -(vel[2] / (spd || 1));
+            const vn = vel[0] * nx + vel[2] * nz;
+            if (vn < 0) vel = [(vel[0] - 1.42 * vn * nx) * 0.46, vel[1] * 0.45, (vel[2] - 1.42 * vn * nz) * 0.46];
+            else vel = mul(vel, 0.46);
+            spin = mul(spin, 0.25);
+          }
+        }
+      }
       // Trees: the trunk turns the ball back, the crown slows and scatters it.
       if (world.trees) {
         for (const tree of world.trees.near(p[0], p[2], 12)) {
@@ -201,7 +238,7 @@ export function simulateShot(world, shot, options = {}) {
           if (h < crownBase + .4 && horizontal < tree.trunk + BALL.radius) {
             const nx = rx / (horizontal || 1), nz = rz / (horizontal || 1);
             const vn = vel[0] * nx + vel[2] * nz;
-            if (vn < 0) { vel = [vel[0] - 1.45 * vn * nx, vel[1], vel[2] - 1.45 * vn * nz]; vel = mul(vel, .55); treeHits++; events.push({ t, type: 'trunk' }); }
+            if (vn < 0) { vel = [vel[0] - 1.45 * vn * nx, vel[1], vel[2] - 1.45 * vn * nz]; vel = mul(vel, .55); treeHits++; events.push({ t, type: 'trunk', pos: p.slice() }); }
             continue;
           }
           const ex = horizontal / crownR, ey = (h - crownMid) / (crownH * .5);
@@ -212,7 +249,7 @@ export function simulateShot(world, shot, options = {}) {
               const speed = len(vel) * (.25 + .25 * rand());
               const out = norm([rand() - .5, -.4 - rand() * .6, rand() - .5]);
               vel = mul(norm(add(mul(norm(vel), .35), out)), speed);
-              spin = mul(spin, .3); treeHits++; events.push({ t, type: 'leaves' });
+              spin = mul(spin, .3); treeHits++; events.push({ t, type: 'leaves', pos: p.slice() });
             }
           }
         }
@@ -235,7 +272,7 @@ export function simulateShot(world, shot, options = {}) {
               vel = [vel[0] - (1 + restit) * vn * nx, vel[1] * 0.85, vel[2] - (1 + restit) * vn * nz];
               p[0] = cx + nx * (hitR + 0.005);
               p[2] = cz + nz * (hitR + 0.005);
-              events.push({ t, type: 'bulkhead', kind: seg.kind, speed: -vn });
+              events.push({ t, type: 'bulkhead', kind: seg.kind, speed: -vn, pos: p.slice() });
             }
           }
         }
@@ -260,7 +297,7 @@ export function simulateShot(world, shot, options = {}) {
         // (likelier in wet sand).
         if (kind === 'sand' && bounces === 0 && -vn > 11 - 4 * plugBonus && rand() < clamp((-vn - 11) / 10 + .4 * plugBonus, 0, .85)) {
           plugged = true; vel = [0, 0, 0]; phase = 'roll'; bounces++;
-          events.push({ t, type: 'bounce', surface: kind, speed: -vn });
+          events.push({ t, type: 'bounce', surface: kind, speed: -vn, pos: p.slice(), plugged: true });
           push();
           continue;
         }
@@ -280,7 +317,7 @@ export function simulateShot(world, shot, options = {}) {
         vel = add(vt, mul(n, -vn * e));
         spin = mul(spin, .35);
         bounces++;
-        events.push({ t, type: 'bounce', surface: kind, speed: Math.abs(vn) });
+        events.push({ t, type: 'bounce', surface: kind, speed: Math.abs(vn), pos: p.slice() });
         if (Math.abs(vn) * e < .7 || bounces > 6 || kind === 'sand') {
           phase = 'roll';
           vel = sub(vel, mul(n, dot(vel, n)));
@@ -320,8 +357,38 @@ export function simulateShot(world, shot, options = {}) {
       p = [p[0] + vx * dt, 0, p[2] + vz * dt];
       p[1] = heightAt(p[0], p[2]) + BALL.radius;
       t += dt;
+      if (pinCooldown > 0) pinCooldown -= dt;
+      trackPin();
       if (kind === 'green' || kind === 'fringe') {
-        if (holeCheck(prev, p, Math.hypot(vx, vz))) { p = [cup[0], heightAt(cup[0], cup[1]) - .05, cup[1]]; return finish('holed'); }
+        const rollSpeed = Math.hypot(vx, vz);
+        if (pinCooldown <= 0 && holeCheck(prev, p, rollSpeed)) {
+          if (pinIn && rollSpeed > 0.72) events.push({ t, type: 'pin', speed: rollSpeed, pos: [cup[0], cupY + 0.04, cup[1]] });
+          p = [cup[0], heightAt(cup[0], cup[1]) - .05, cup[1]];
+          return finish('holed');
+        }
+        if (cup && rollSpeed > 0.35) {
+          const hit = segCupDist(prev, p);
+          // Only test pin / lip-out at the step of closest passage past the cup centre (not 5 cm ahead of the rim).
+          const passing = hit.s > 0 && hit.s < 1;
+          if (passing && pinIn && pinCooldown <= 0 && hit.d < 0.008 + BALL.radius * 0.65 && rollSpeed > 1.55) {
+            pinHits++; pinCooldown = 0.25;
+            events.push({ t, type: 'pin', speed: rollSpeed, pos: [cup[0], cupY + 0.04, cup[1]] });
+            const sideSign = (vx * hit.cz - vz * hit.cx) >= 0 ? 1 : -1;
+            const ang = sideSign * (0.45 + 0.35 * rand());
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            vel = [(vx * ca - vz * sa) * 0.42, 0, (vx * sa + vz * ca) * 0.42];
+          } else if (passing && !lippedOut && hit.d >= 0.008 && hit.d < CUP_RADIUS * 1.06) {
+            lippedOut = true;
+            events.push({ t, type: 'lipout', speed: rollSpeed, pos: [cup[0], cupY + 0.01, cup[1]] });
+            // Orbital cup-rim deflection: curves dramatically around the lip it caught.
+            const cross2 = vx * hit.cz - vz * hit.cx;
+            const sideSign = cross2 >= 0 ? -1 : 1;
+            const edgeFactor = clamp(1 - Math.abs(hit.d - CUP_RADIUS * 0.72) / (CUP_RADIUS * 0.45), 0.35, 1);
+            const deflect = sideSign * (0.46 + 0.52 * edgeFactor);
+            const ca = Math.cos(deflect), sa = Math.sin(deflect);
+            vel = [(vx * ca - vz * sa) * 0.68, 0, (vx * sa + vz * ca) * 0.68];
+          }
+        }
       }
     }
     if (++step % every === 0) push();

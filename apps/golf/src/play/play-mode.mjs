@@ -30,16 +30,18 @@ import * as THREE from 'three/webgpu';
 import { loadGolfer, GOLF_SWINGS, GOLFER_CHARACTERS } from '../engine/golfer.mjs';
 import { playsLike, greenDistances, lineHazards } from '../engine/rangefinder.js';
 import { GROUND_WETNESS } from '../engine/painted-world-lighting.mjs';
-import { LIGHTS, NOW_LIGHT, MAP_KEYS, readText } from '../shell/settings-store.mjs';
+import { LIGHTS, NOW_LIGHT, MAP_KEYS, PLAY_PALETTES, readText } from '../shell/settings-store.mjs';
 import { clubIdFor, clubLayouts, layoutLabel } from '../shell/course-clubs.mjs';
 import { detailedUrl, hubUrl, mapUrl, playUrl } from '../shell/router.js';
 import { launchState, simulateShot, seeded, BALL } from './ball-physics.mjs';
 import {
   playBag, launchFor, puttRangeFor, planPower, LIE_NAME, DIFFICULTY, SHOT_TYPES, SHAPES, HEIGHTS, SPINS, STOCK_SETUP,
-  shotTypesFor, shapeable, swingFor, fitSetup, lieQuality, slopeLie, slopeWords, suggestShot, puttPlaysLike, clubReach, setupForClub,
+  shotTypesFor, shapeable, swingFor, fitSetup, lieQuality, slopeLie, slopeWords, suggestShot, puttPlaysLike, clubReach, setupForClub, caddieAdvice,
 } from './shot-model.mjs';
-import { createRound, addStroke, addPenalty, holeCard, roundTotals, nextHole, scoreName, dropPoint, PLAY_KEYS,
-  receivedOn, pointsOn, roundStats, getPlayStorage, readPlayCheckpoint } from './play-rules.mjs';
+import {
+  createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, nextHole, scoreName, dropPoint, PLAY_KEYS,
+  receivedOn, pointsOn, roundStats, getPlayStorage, readPlayCheckpoint, parseHolesParam, formatLabel, readNtpBest, saveNtpBest,
+} from './play-rules.mjs';
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { afterPlayerPanels, PLAY_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
 import { createPlayPersistence, recoverPlayWrites } from './play-persistence.mjs';
@@ -48,7 +50,7 @@ import { createHoleMap } from './hole-map.mjs';
 import { createPlayWorld } from './play-world.mjs';
 import { createPlayCamera } from './play-camera.mjs';
 import { standAtBall, fitFeet, restoreLegs } from './golfer-rig.mjs';
-import { enhanceGolferMaterials } from './golfer-look.mjs';
+import { enhanceGolferMaterials, applyGolferPalette } from './golfer-look.mjs';
 import { createGolferMood, swingClipFor, selectHoleReaction, selectShotReaction, applyMoodLayer, restoreMoodLayer } from './golfer-mood.mjs';
 import { createSwingPad, SWING_METHODS, tempoOf } from './swing-input.mjs';
 import { createPlayHud, scorecardHtml } from './play-hud.mjs';
@@ -56,6 +58,7 @@ import { createGamepadInput } from './gamepad-input.mjs';
 import { createPlayAudio } from './play-audio.mjs';
 import { createRibbonTracer } from './ribbon-tracer.mjs';
 import { createGreenRead } from './green-read.mjs';
+import { createPlayFx } from './play-fx.mjs';
 import { flyoverPose, flyoverSeconds, lineLength } from './flyover.mjs';
 
 export async function mountPlay(handle) {
@@ -68,6 +71,7 @@ export async function mountPlay(handle) {
 }
 
 const ON_OFF = Object.freeze({ on: 'På', off: 'Av' });
+const HANDED_OPTS = Object.freeze({ right: 'Höger', left: 'Vänster' });
 /* The player's handicap where the course page and the map keep it (read, never written here). */
 function mapHandicap() {
   const text = readText(getPlayStorage(), MAP_KEYS.handicap, '');
@@ -75,20 +79,41 @@ function mapHandicap() {
 }
 function readSettings() {
   let s = {};
-  try { s = JSON.parse(getPlayStorage()?.getItem(PLAY_KEYS.settings) || '{}') || {}; } catch { s = {}; }
-  return { difficulty: DIFFICULTY[s.difficulty] ? s.difficulty : 'normal', method: SWING_METHODS[s.method] ? s.method : 'drag',
-    sound: s.sound !== false, flyover: s.flyover !== false, bigMap: s.bigMap };
+  const store = getPlayStorage();
+  try { s = JSON.parse(store?.getItem(PLAY_KEYS.settings) || '{}') || {}; } catch { s = {}; }
+  let savedPal = s.palette, savedHand = s.handed;
+  try {
+    if (!savedPal) savedPal = store?.getItem('banvy-play-palette');
+    if (!savedHand) savedHand = store?.getItem('banvy-play-handed');
+  } catch {}
+  return {
+    difficulty: DIFFICULTY[s.difficulty] ? s.difficulty : 'normal',
+    method: SWING_METHODS[s.method] ? s.method : 'drag',
+    sound: s.sound !== false,
+    gallery: s.gallery !== false,
+    flyover: s.flyover !== false,
+    bigMap: s.bigMap,
+    palette: PLAY_PALETTES.some(p => p.id === savedPal) ? savedPal : 'default',
+    handed: savedHand === 'left' ? 'left' : 'right',
+  };
 }
-function saveSettings({ difficulty, method, sound, flyover, bigMap }) {
-  try { getPlayStorage()?.setItem(PLAY_KEYS.settings, JSON.stringify({ difficulty, method, sound, flyover, bigMap })); } catch {}
+function saveSettings({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed }) {
+  try {
+    const store = getPlayStorage();
+    store?.setItem(PLAY_KEYS.settings, JSON.stringify({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed }));
+    if (palette) store?.setItem('banvy-play-palette', palette);
+    if (handed) store?.setItem('banvy-play-handed', handed);
+  } catch {}
 }
 
-const KEY_HELP = 'Trycksving: mellanslag · Sikta ← → · Klubba ↑ ↓ · Slag T · Form Q E · Höjd W S · Spinn Z X · Repris R · Kamera C · Green G · Banguide B · Karta M';
+const KEY_HELP = 'Trycksving: mellanslag · Sikta ← → · Klubba ↑ ↓ · Slag T · Form Q E · Höjd W S · Spinn Z X · Målvy F · Övningssving V · Byt hål K · Repris R · Kamera C · Green G';
 const PAD_HELP = 'Vänster spak siktar · höger spak svingar · LB RB klubba · X slag · ←→ form · ↑↓ höjd · LT RT spinn · Y kamera · Back repris';
 /* The lights, as the course's drawer shows them: Nu first, each as its own sky. */
 const NOW_SKY = 'conic-gradient(from 200deg, #294885, #8295ba, #d3b89a, #568bc6, #294885)';
 const LIGHT_LABEL = Object.freeze({ nu: NOW_LIGHT.label, ...Object.fromEntries(LIGHTS.map(l => [l.preset, l.label])) });
-const VIEWS = Object.freeze([['bakom', 'Bakom'], ['oversikt', 'Översikt'], ['green', 'Greenen'], ['fri', 'Fri']]);
+const VIEWS_FULL = Object.freeze([['bakom', 'Bakom'], ['mal', 'Målvy'], ['oversikt', 'Översikt'], ['green', 'Greenen'], ['fri', 'Fri']]);
+const VIEWS_PUTT = Object.freeze([['bakom', 'Bakom'], ['lagputt', 'Låg putt'], ['bakomhal', 'Bakom hål'], ['green', 'Greenen'], ['fri', 'Fri']]);
+const VIEW_LABELS = Object.freeze({ bakom: 'Bakom', mal: 'Målvy', oversikt: 'Översikt', green: 'Greenen', lagputt: 'Låg putt', bakomhal: 'Bakom hål', fri: 'Fri' });
 const TYPE_LABELS = Object.freeze(Object.fromEntries(Object.entries(SHOT_TYPES).map(([k, v]) => [k, v.label])));
 const SETUP_LABELS = Object.freeze({ type: TYPE_LABELS, shape: SHAPES, height: HEIGHTS, spin: SPINS });
 
@@ -142,12 +167,15 @@ async function startPlay(h, query) {
   const ownsAccount = () => !detached;
   await recoverPlayWrites(slug, { ownsAccount });
   const initialCheckpoint = readPlayCheckpoint(getPlayStorage(), slug, h.holes.length);
-  const saved = intent === 'ny' ? null : initialCheckpoint;
+  const saved = (intent === 'ny' || intent === 'utmaning') ? null : initialCheckpoint;
   let directPractice = intent === 'traning';
+  const startChallenge = intent === 'utmaning';
   const persistence = createPlayPersistence({ revision: initialCheckpoint?.revision, ownsAccount });
   let leaving = false, savingExit = false, saveWarning = false, inputSave = 0;
   const wanted = saved?.round.character || query.get('golfare');
   const characterId = Object.hasOwn(GOLFER_CHARACTERS, wanted) ? wanted : 'female';
+  if (PLAY_PALETTES.some(p => p.id === query.get('palett'))) settings.palette = query.get('palett');
+  if (query.get('hand') === 'v') settings.handed = 'left';
   if (saved && DIFFICULTY[saved.round.difficulty]) settings.difficulty = saved.round.difficulty;
   const world = createPlayWorld(h);
   const bag = playBag(h.bag());
@@ -164,23 +192,32 @@ async function startPlay(h, query) {
     onResult: () => panels.open({ name: 'result' }),
     onCloseResult: () => panels.back(),
     onCleanExit: () => setClean(false),
-    onPracticeExit: () => endPractice(),
+    onPracticeExit: () => (ntp ? endNtp() : endPractice()),
     onClub: d => changeClub(d),
     onView: () => cycleView(),
     onSetup: (key, value) => changeSetup(key, value),
     onReplay: () => startReplay(),
     onSkip: () => { if (state === 'flyover') endFlyover(); else if (state === 'replay') endReplay(); },
     onClearTarget: () => clearTarget(),
+    onHolePicker: () => openMenu('holes'),
+    onTargetZoom: () => toggleTargetZoom(),
+    onPracticeSwing: () => startPracticeSwing(),
+    onMulligan: () => takeMulligan(),
+    onPinToggle: () => togglePin(),
+    onDropToggle: () => toggleDropMode(),
+    onSpinNudge: dir => nudgeFlightSpin(dir),
   });
   hud.root.classList.add('is-loading');
   const golfer = await loadPlayGolfer(hud, characterId);
   enhanceGolferMaterials(golfer);
+  applyGolferPalette(golfer, settings.palette);
   const mood = createGolferMood();
   hud.closeSheet();
   h.scene.add(golfer.root);
   hud.hideBanner();
   hud.root.classList.remove('is-loading');
-  const audio = createPlayAudio({ enabled: settings.sound });
+  const audio = createPlayAudio({ enabled: settings.sound, gallery: settings.gallery });
+  const fx = createPlayFx({ scene: h.scene, heightAt });
   const pads = createGamepadInput({
     onConnect: on => {
       hud.help(on ? PAD_HELP : KEY_HELP);
@@ -228,12 +265,22 @@ async function startPlay(h, query) {
   const tracer = createRibbonTracer({ scene: h.scene, camera: h.camera });
   const greenRead = createGreenRead({ scene: h.scene, heightAt });
   hud.help(KEY_HELP);
-  const holeMap = createHoleMap({ parent: hud.mapSlot, surfaceAt: world.surfaceAt, heightAt, trees: world.trees,
-    onAim: (x, z) => setTarget(x, z), small: settings.bigMap === undefined ? narrow() : !settings.bigMap });
+  const holeMap = createHoleMap({
+    parent: hud.mapSlot, surfaceAt: world.surfaceAt, heightAt, trees: world.trees,
+    onAim: (x, z) => setTarget(x, z),
+    onDrop: (x, z) => dropBallAt(x, z),
+    small: settings.bigMap === undefined ? narrow() : !settings.bigMap,
+  });
 
   const cam = createPlayCamera({ camera: h.camera, heightAt });
-  const round = saved?.round ?? createRound({ slug, courseName: h.courseName, holes: h.holes, startHole: h.hole(), tee: h.tee(),
-    character: characterId, difficulty: settings.difficulty });
+  const reqFormat = startChallenge ? 'ntp' : (query.get('format') || 'full');
+  const reqCustom = parseHolesParam(query.get('halval'), h.holes.length);
+  const round = saved?.round ?? createRound({
+    slug, courseName: h.courseName, holes: h.holes, startHole: h.hole(),
+    holeOrder: reqFormat === 'custom' && reqCustom.length ? reqCustom : null,
+    format: reqFormat, tee: h.tee(), character: characterId, difficulty: settings.difficulty,
+    mulligans: query.get('mulligan') === '1',
+  });
   // The handicap the course page set (the map's own key); the menu changes it for this round only.
   if (!saved) round.handicap = mapHandicap();
   const ball = new THREE.Vector3();
@@ -241,10 +288,13 @@ async function startPlay(h, query) {
   let shot = null, flightT = 0, fast = 1, airTime = 1, waitFor = 0, after = null;
   let strokeFrom = [0, 0], pending = null, planned = 1, eventIdx = 0, clock = 0, teeSpot = null;
   let setup = { ...STOCK_SETUP }, quality = null, slope = null, nextPlugged = false;
-  let backTween = null, last = null, replay = null, fly = null;
+  let backTween = null, last = null, replay = null, fly = null, bestShotReplay = null;
   let targetDist = null, view = 'bakom', conditions = null, clean = false, mapMarks = null, flightMarks = [], mapClock = 0, menuTab = 'game';
-  let practice = null, pluggedLie = false;
-  let initializingPractice = directPractice;
+  let practice = null, pluggedLie = false, pinIn = true, dropMode = false, practiceSwing = false;
+  let heartbeatInfo = null, heartbeatPulseAt = 0, apexTime = 0, spinNudges = 0;
+  let ntp = null;
+  const _proj = new THREE.Vector3();
+  let initializingPractice = directPractice || startChallenge;
   const club = () => bag[clubIndex];
   const hole = () => h.holes[round.current - 1];
   const toCup = () => Math.hypot(cup[0] - ball.x, cup[1] - ball.z);
@@ -271,8 +321,18 @@ async function startPlay(h, query) {
   });
 
   golfer.onImpact = () => {
-    if (state === 'swinging') launch();
-    else if (state === 'replay' && replay?.phase === 'swing') replayLaunch();
+    if (state === 'swinging') {
+      if (practiceSwing) {
+        practiceSwing = false;
+        golfer.rate = 1;
+        state = 'address';
+        pad.setEnabled(true);
+        hud.flash('Övningssving · redo att slå', 'good', 1400);
+        setTimeout(() => { if (state === 'address') golfer.play(`Address${swingName()}`, { fade: .28 }); }, 850);
+        return;
+      }
+      launch();
+    } else if (state === 'replay' && replay?.phase === 'swing') replayLaunch();
   };
 
   /* -- the light and the day's conditions --------------------------------------- */
@@ -290,6 +350,7 @@ async function startPlay(h, query) {
     world.setGround(groundWith(conditions), conditions.plug);
     ballMaterial.color.set(conditions.ball);
     audio.wind(Math.hypot(...wind()));
+    audio.setAmbience({ preset: light.preset });
   }
   function chooseLight(name) {
     if (!globalThis.V3D?.chooseLight) return;
@@ -344,7 +405,7 @@ async function startPlay(h, query) {
       // The caddie's club for the target, as it plays from this lie.
       const pick = suggestShot(bag, playsTo([x, z]).total / Math.max(.6, quality?.speed ?? 1), lie);
       clubIndex = Math.max(0, bag.indexOf(pick.club));
-      setup = fitSetup(club(), { ...STOCK_SETUP, type: pick.type });
+      setup = fitSetup(club(), { ...STOCK_SETUP, type: pick.type }, lie);
     }
     reAddress();
   }
@@ -354,18 +415,23 @@ async function startPlay(h, query) {
     if (state === 'address') { plan(); showHud(); preview(); scheduleInputSave(); }
   }
 
-  /* -- the camera's views (the course's Tee, Green, Fri) ------------------------------ */
+  /* -- the camera's views (Bakom, Målvy/Låg putt/Bakom hål, Översikt, Greenen, Fri) -- */
+  const activeViews = () => (putting() ? VIEWS_PUTT : VIEWS_FULL);
   function frameView() {
     const pin = new THREE.Vector3(cup[0], cup[2], cup[1]);
-    if (view === 'oversikt') cam.overview(ball, aimPoint(), yaw);
+    if (view === 'mal') cam.targetZoom(ball, aimPoint(), yaw);
+    else if (view === 'lagputt') cam.puttLow(ball, pin);
+    else if (view === 'bakomhal') cam.puttReverse(ball, pin);
+    else if (view === 'oversikt') cam.overview(ball, aimPoint(), yaw);
     else if (view === 'green') cam.greenView(ball, pin);
-    else if (view !== 'fri') cam.address(ball, yaw, { putt: putting(), distance: Math.min(toCup(), club().carry || toCup()) });
+    else if (view !== 'fri') cam.address(ball, yaw, { putt: putting(), distance: Math.min(toCup(), club().carry || toCup()), handed: settings.handed });
   }
   function setView(next) {
     if (state !== 'address' || next === view) return;
     const leaving = view;
     view = next;
-    hud.view(VIEWS.find(v => v[0] === view)[1]);
+    hud.view(VIEW_LABELS[view] || 'Bakom');
+    audio.ui('tick');
     if (view === 'fri') {
       // The course's own orbit controls, round the ball: main.js runs them while the game lets go of the camera.
       h.controls.target?.copy(ball);
@@ -376,8 +442,83 @@ async function startPlay(h, query) {
       cam.adopt();
     }
     frameView();
+    showGreenRead();
+    syncQuickBar();
   }
-  const cycleView = () => setView(VIEWS[(VIEWS.findIndex(v => v[0] === view) + 1) % VIEWS.length][0]);
+  const cycleView = () => {
+    const list = activeViews();
+    const idx = list.findIndex(v => v[0] === view);
+    setView(list[(idx + 1 + list.length) % list.length][0]);
+  };
+  function toggleTargetZoom() {
+    if (state !== 'address') return;
+    if (putting()) setView(view === 'lagputt' ? 'bakom' : 'lagputt');
+    else setView(view === 'mal' ? 'bakom' : 'mal');
+  }
+  function startPracticeSwing() {
+    if (state !== 'address') return;
+    if (view !== 'bakom') { setView('bakom'); cam.snap(); }
+    practiceSwing = true;
+    state = 'swinging';
+    pad.setEnabled(false);
+    hud.toggleSetup(false);
+    const clip = swingClip();
+    swingFrom(clip, clamp(planned, .35, 1));
+  }
+  function togglePin() {
+    if (state !== 'address' || !putting()) return;
+    pinIn = !pinIn;
+    audio.ui('tick');
+    hud.flash(pinIn ? 'Flaggan i hålet' : 'Flaggan urdragen', '', 1400);
+    syncQuickBar();
+  }
+  function toggleDropMode() {
+    if (!practice || state !== 'address') return;
+    dropMode = !dropMode;
+    holeMap.setDropMode(dropMode);
+    if (dropMode && holeMap.small) holeMap.setSmall(false);
+    hud.flash(dropMode ? 'Tryck på kartan eller marken för att släppa bollen' : 'Sikteläge återställt', '', 2000);
+    syncQuickBar();
+  }
+  function dropBallAt(x, z) {
+    if (!practice || state !== 'address') return;
+    const surf = world.surfaceAt(x, z);
+    if (surf === 'water') { hud.flash('Kan inte släppa i vatten', 'bad', 1500); return; }
+    if (world.forStroke(strokeFrom, cup).isOut?.(x, z)) { hud.flash('Utanför banan (OB)', 'bad', 1500); return; }
+    dropMode = false;
+    holeMap.setDropMode(false);
+    setBall(x, z);
+    address(true);
+    practice.origin = position();
+    practice.attempt = position();
+    audio.ui('tick');
+    hud.banner('Ny träningspunkt', `${LIE_NAME[lie] || lie} · ${metres(toCup())} m till hål`, '', 2000);
+  }
+  function takeMulligan() {
+    if (!round.mulligans || practice || ntp || state !== 'address' || !last) return;
+    const removed = undoLastStroke(round);
+    if (!removed) return;
+    const prev = last;
+    last = null;
+    nextPlugged = Boolean(prev.pluggedBefore);
+    setBall(prev.from[0], prev.from[1]);
+    tracer.reset();
+    address(true);
+    checkpoint();
+    audio.ui('tick');
+    hud.banner('Mulligan', 'Slaget ogiltigförklarat · slå om', '', 2000);
+  }
+  function syncQuickBar() {
+    const canMulligan = Boolean(round.mulligans && !practice && !ntp && state === 'address' && last && holeCard(round, round.current).shots.length > 0);
+    hud.quick({
+      putting: putting(),
+      zoomActive: putting() ? view === 'lagputt' : view === 'mal',
+      pinIn,
+      dropAvailable: Boolean(practice && !ntp && state === 'address'),
+      dropActive: dropMode,
+      mulliganAvailable: canMulligan,
+    });
+  }
   function setClean(on) {
     clean = on;
     hud.clean(on);
@@ -441,7 +582,7 @@ async function startPlay(h, query) {
     quality = lieQuality(lie, rand, { plugged: pluggedLie });
     nextPlugged = false;
   }
-  const readSlope = () => { slope = putting() ? null : slopeLie(heightAt, ball.x, ball.z, yaw); };
+  const readSlope = () => { slope = putting() ? null : slopeLie(heightAt, ball.x, ball.z, yaw, settings.handed); };
   /** How far this club and shot type go at full power from this lie, as set up: its carry for a full
       swing, its whole run otherwise (clubReach; the bag's carry only from a clean fairway lie). */
   const reachOf = () => (putting() ? toCup() : clubReach(club(), lie, setup, quality) ?? club().carry);
@@ -493,19 +634,44 @@ async function startPlay(h, query) {
         .filter(z => z.to > 8);
     }
     const gust = conditions.gustMs ?? ms * conditions.gust;
+    const windWord = ms > .2 ? `${along[0].toUpperCase()}${along.slice(1)}${gust > ms + 1.5 ? ` · byar ${Math.round(gust)}` : ''}` : 'Stilla';
+    // Quick cross-slope read on the green for the caddie line
+    let sideSlopeCm = 0;
+    if (putt && toCup() > 0.5) {
+      const mx = (ball.x + cup[0]) * 0.5, mz = (ball.z + cup[1]) * 0.5;
+      const rx = -Math.cos(yaw), rz = Math.sin(yaw); // right of putt line
+      sideSlopeCm = (heightAt(mx - rx * 0.6, mz - rz * 0.6) - heightAt(mx + rx * 0.6, mz + rz * 0.6)) / 1.2 * toCup() * 55;
+    }
+    const caddie = state === 'address' ? caddieAdvice({
+      toPin: toCup(), plays: pl, windMs: ms, windWord, lie, quality, hazards, putt, sideSlopeCm, clubName: club().name,
+    }) : '';
     hud.shot({ toPin: toCup(), lie: LIE_NAME[lie] || lie, liePct: putt ? null : quality?.pct, slope: words,
       lieTitle: [quality?.label, words].filter(Boolean).join(' · '), plays, playsTitle, green, target, hazards,
-      cond: { label: conditions.label, note: conditions.note },
-      windMs: ms, windDeg: -rel, windWord: ms > .2 ? `${along[0].toUpperCase()}${along.slice(1)}${gust > ms + 1.5 ? ` · byar ${Math.round(gust)}` : ''}` : 'Stilla',
+      cond: { label: conditions.label, note: conditions.note }, caddie,
+      windMs: ms, windDeg: -rel, windWord,
       windLabel: `Vind ${ms.toFixed(1)} m/s, ${along}${gust > ms + 1.5 ? `, byar till ${Math.round(gust)} m/s` : ''}. Pilen visar vart vinden blåser; upp är mot målet.` });
-    const shotType = fitSetup(club(), setup).type;
+    const shotType = fitSetup(club(), setup, lie).type;
     hud.club({ name: club().name, carry: reachOf(), putt, range: puttRange, stock: club().carry,
       full: shotType === 'full', type: shotType === 'full' ? null : SHOT_TYPES[shotType]?.label });
-    hud.setup({ types: shotTypesFor(club()), labels: SETUP_LABELS, current: setup, shapeable: shapeable(setup.type), putt });
+    hud.setup({ types: shotTypesFor(club(), lie), labels: SETUP_LABELS, current: setup, shapeable: shapeable(setup.type), putt });
+    syncQuickBar();
   }
   function showGreenRead() {
-    if (state !== 'address' || toCup() > 30) { greenRead.hide(); return; }
-    greenRead.show({ from: [ball.x, ball.z], to: [cup[0], cup[1]], isGreen: (x, z) => world.surfaceAt(x, z) === 'green' });
+    if (state !== 'address') { greenRead.hide(); return; }
+    const isGreen = (x, z) => world.surfaceAt(x, z) === 'green';
+    if (toCup() <= 32) {
+      greenRead.show({ from: [ball.x, ball.z], to: [cup[0], cup[1]], isGreen });
+      return;
+    }
+    // In Target Zoom (Målvy) or Green view, also show the 3D contour grid around the pin/landing zone!
+    if (view === 'mal' || view === 'green') {
+      const pt = view === 'mal' ? aimPoint() : new THREE.Vector3(cup[0], cup[2], cup[1]);
+      if (Math.hypot(pt.x - cup[0], pt.z - cup[1]) <= 34 || isGreen(pt.x, pt.z)) {
+        greenRead.show({ from: [pt.x, pt.z], to: [cup[0], cup[1]], isGreen, margin: 7 });
+        return;
+      }
+    }
+    greenRead.hide();
   }
 
   function position() {
@@ -538,14 +704,14 @@ async function startPlay(h, query) {
     const asPlays = lie === 'green' ? toCup() : playsNow(false).total;
     const pick = suggestShot(bag, asPlays / Math.max(.6, quality?.speed ?? 1), lie);
     clubIndex = Math.max(0, bag.indexOf(pick.club));
-    setup = fitSetup(club(), { ...STOCK_SETUP, type: pick.type });
+    setup = fitSetup(club(), { ...STOCK_SETUP, type: pick.type }, lie);
     puttRange = puttRangeFor(putting() ? Math.max(toCup(), playsNow().total) : toCup());
     yaw = aimYaw(reachOf());
     if (savedPosition && Number.isFinite(savedPosition.yaw)) {
       const savedClub = bag.findIndex(c => c.id === savedPosition.club);
       if (savedClub >= 0) {
         clubIndex = savedClub;
-        setup = fitSetup(club(), savedPosition.setup || STOCK_SETUP);
+        setup = fitSetup(club(), savedPosition.setup || STOCK_SETUP, lie);
       }
       yaw = savedPosition.yaw;
       targetDist = Number.isFinite(savedPosition.targetDist) && savedPosition.targetDist > 0 ? savedPosition.targetDist : null;
@@ -575,8 +741,16 @@ async function startPlay(h, query) {
     golfer.paused = false; golfer.rate = 1;
     const swing = swingName();
     golfer.selectClub(swing, false);
-    standAtBall(golfer, ball, yaw, swing, heightAt, swingClip(swing).name);
+    standAtBall(golfer, ball, yaw, swing, heightAt, swingClip(swing).name, settings.handed);
     if (replayClip || golfer.current !== `Address${swing}`) golfer.play(`Address${swing}`, { fade: .2 });
+    const teed = lie === 'tee' && !putting();
+    if (teed) {
+      ballMesh.position.set(ball.x, heightAt(ball.x, ball.z) + BALL.radius + 0.025, ball.z);
+      fx.showTee(ball.x, heightAt(ball.x, ball.z), ball.z, 0.025);
+    } else {
+      ballMesh.position.copy(ball);
+      fx.hideTee();
+    }
   }
   function reAddress() {
     puttRange = puttRangeFor(putting() ? Math.max(toCup(), playsNow().total) : toCup());
@@ -588,14 +762,17 @@ async function startPlay(h, query) {
   /** Another club, with the set-up it starts with (setupForClub). */
   function changeClub(d, from = club()) {
     if (state !== 'address') return;
+    const prev = clubIndex;
     clubIndex = Math.max(0, Math.min(bag.length - 1, clubIndex + d));
-    setup = setupForClub(setup, from, club());
+    if (clubIndex !== prev) audio.ui('club');
+    setup = setupForClub(setup, from, club(), lie);
     reAddress();
   }
   function changeSetup(key, value) {
     if (state !== 'address' || putting()) return;
-    if (key === 'type') setup = fitSetup(club(), { ...setup, type: value });
-    else setup = fitSetup(club(), { ...setup, [key]: Number(value) });
+    audio.ui('tick');
+    if (key === 'type') setup = fitSetup(club(), { ...setup, type: value }, lie);
+    else setup = fitSetup(club(), { ...setup, [key]: Number(value) }, lie);
     reAddress();
   }
   function stepSetup(key, d) {
@@ -605,7 +782,7 @@ async function startPlay(h, query) {
   }
   function cycleType() {
     if (state !== 'address' || putting()) return;
-    const types = shotTypesFor(club());
+    const types = shotTypesFor(club(), lie);
     changeSetup('type', types[(types.indexOf(setup.type) + 1) % types.length]);
     hud.flash(TYPE_LABELS[setup.type], '', 1000);
   }
@@ -614,10 +791,10 @@ async function startPlay(h, query) {
     const rad = degrees * Math.PI / 180;
     yaw -= rad;                                // positive turns the aim to the right
     mood.nudgeGlance(-rad);
-    standAtBall(golfer, ball, yaw, swingName(), heightAt, swingClip().name);
+    standAtBall(golfer, ball, yaw, swingName(), heightAt, swingClip().name, settings.handed);
     readSlope();
     frameView();
-    plan(); showHud(); preview(); scheduleInputSave();
+    plan(); showHud(); preview(); if (view === 'mal') showGreenRead(); scheduleInputSave();
   }
   function aimPoint() {
     const reach = targetDist ?? (putting() ? Math.min(toCup(), puttRange) : Math.min(toCup() + 5, reachOf()));
@@ -754,31 +931,145 @@ async function startPlay(h, query) {
     // The shot meets the wind as it is at that moment: the mean, or a gust.
     const gustRand = seeded(seed + 17); gustRand();
     const met = strokeWind(wind(), { gustMs: conditions.gustMs, share: conditions.gust }, gustRand);
-    shot = simulateShot(world.forStroke(strokeFrom, cup), { start, velocity, spin, wind: met.wind, roll: L.roll, rho: conditions.rho, seed });
+    shot = simulateShot(world.forStroke(strokeFrom, cup), { start, velocity, spin, wind: met.wind, roll: L.roll, rho: conditions.rho, seed, pinIn });
     shot.windMs = met.ms; shot.gust = met.gust;
-    if (!practice) addStroke(round, { club: c.id, putt: c.cat === 'putter', from: strokeFrom, to: [shot.rest[0], shot.rest[2]], lie,
-      result: shot.outcome, distance: Math.round(shot.total * 10) / 10 });
+    const distFrom = toCup();
+    const toPinAfter = Math.hypot(shot.rest[0] - cup[0], shot.rest[2] - cup[1]);
+    if (!practice && !ntp) addStroke(round, { club: c.id, putt: c.cat === 'putter', from: strokeFrom, to: [shot.rest[0], shot.rest[2]], lie,
+      result: shot.outcome, distance: Math.round(shot.total * 10) / 10,
+      carry: Math.round(shot.carry * 10) / 10, distFrom: Math.round(distFrom * 10) / 10, toPin: Math.round(toPinAfter * 100) / 100 });
     const tempo = input.tempo;
     const pure = (tempo?.grade === 'perfect' ? 1 : tempo?.grade === 'good' ? .8 : tempo && tempo.grade !== 'none' ? .45 : .7) * (1 - Math.min(.6, Math.abs(input.face) + Math.abs(input.path) * .5));
     audio.strike(soundKind(c), { pure, power: input.power, lie });
+    if (tempo?.grade === 'perfect') audio.ui('sweet');
     if (pure > .85 && c.cat !== 'putter') pads.rumble(.55, 110); else pads.rumble(.3, 80);
+    // 3D Impact FX (physical tee launch, turf divot burst, bunker explosion, pure impact puff & micro camera shake)
+    if (c.cat !== 'putter') {
+      if (lie === 'tee') fx.launchTee(yaw, input.power);
+      else if (lie === 'sand' || lie === 'waste') fx.sandBurst(start, yaw, input.power);
+      else fx.divotBurst(start, yaw, lie, input.power);
+      if (pure > .82) {
+        fx.impactFlash(start, pure);
+        if (!still) cam.impactShake(c.cat === 'driver' ? .042 : .024);
+      }
+    }
+    // Dynamic EA-style shot tracer coloring by quality/spin/power
+    const tracerStyle = (pure >= .86 || tempo?.grade === 'perfect') ? { color: '#ffd97d', widthPx: 5.8 }
+      : L.spinRpm >= 8200 ? { color: '#9ae8ff', widthPx: 5.0 }
+      : (input.power > 1.02 || Math.abs(input.face) > .55) ? { color: '#ff9d6e', widthPx: 4.8 }
+      : { color: '#fff2c4', widthPx: 5.0 };
+    tracer.setStyle(tracerStyle);
     last = { shot, from: strokeFrom.slice(), fromY: start[1], yaw, swing: swingName(), power: input.power, putt: c.cat === 'putter',
-      club: c, setup: { ...setup }, L, input, plays: playsNow(), cup: cup.slice(), lie, pure, distFrom: toCup() };
+      club: c, setup: { ...setup }, L, input, plays: playsNow(), cup: cup.slice(), lie, pure, distFrom, pluggedBefore: pluggedLie,
+      tracerStyle, metWind: met.wind, seed, spinVec: spin.slice() };
+    // Save best approach/holed shot of the round for one-click replay on the summary card
+    if (!practice && !ntp && !last.putt && distFrom >= 35 && (shot.outcome === 'holed' || toPinAfter <= 8)) {
+      const score = shot.outcome === 'holed' ? -1 : toPinAfter;
+      if (!bestShotReplay || score < bestShotReplay.score) bestShotReplay = { score, snapshot: last, hole: round.current };
+    }
     const firstGround = shot.path.find(p => p[4] !== 'air');
     airTime = firstGround ? firstGround[0] : shot.time;
+    const apexSample = shot.path.reduce((best, p) => (p[2] > best[2] ? p : best), shot.path[0]);
+    apexTime = apexSample ? apexSample[0] : 0;
+    // EA Heartbeat Moment: slow-motion dramatic zoom when tracking right at the cup for a hole-out or tap-in approach
+    const cardNow = holeCard(round, round.current);
+    const bigScore = shot.outcome === 'holed' && (distFrom >= 4.5 || !last.putt || cardNow.strokes <= hole().par);
+    const tightApproach = !last.putt && distFrom >= 28 && shot.minPinDist <= 1.25 && shot.outcome !== 'water' && shot.outcome !== 'out';
+    heartbeatInfo = (!still && !practice && (bigScore || tightApproach))
+      ? { start: Math.max(.35, shot.minPinT - 1.35), end: shot.minPinT + .4 }
+      : null;
+    heartbeatPulseAt = 0;
+    spinNudges = 0;
     flightT = 0; fast = 1; eventIdx = 0;
     tracer.reset(); flightMarks = []; targetDist = null;
     cam.launch();
     state = 'flight';
     showHud();
   }
+  /** Arcade in-flight spin boost on Lätt difficulty while the ball is still airborne. */
+  function nudgeFlightSpin(dir) {
+    if (state !== 'flight' || !shot || !last || last.putt || settings.difficulty !== 'latt' || spinNudges >= 3) return;
+    const cur = sample(shot.path, flightT);
+    if (cur.done || cur.p[4] !== 'air') return;
+    spinNudges++;
+    const fwd = new THREE.Vector3(cur.v[0], 0, cur.v[2]);
+    if (fwd.lengthSq() < 1e-4) return;
+    fwd.normalize();
+    const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+    const spin = last.spinVec.slice();
+    const delta = 115; // rad/s (~1100 rpm)
+    let label = 'Extra spinn';
+    if (dir === 'up') { spin[0] += right.x * delta; spin[2] += right.z * delta; label = 'Extra bakspinn!'; }
+    else if (dir === 'down') { spin[0] -= right.x * delta; spin[2] -= right.z * delta; label = 'Extra toppspinn!'; }
+    else if (dir === 'left') { spin[1] += delta * 0.75; label = 'Skruv vänster!'; }
+    else if (dir === 'right') { spin[1] -= delta * 0.75; label = 'Skruv höger!'; }
+    last.spinVec = spin;
+    const rem = simulateShot(world.forStroke(strokeFrom, cup), {
+      start: [cur.p[1], cur.p[2], cur.p[3]], velocity: cur.v, spin, wind: last.metWind || wind(),
+      roll: false, rho: conditions.rho, seed: last.seed + spinNudges * 31, pinIn,
+    }, { every: 6 });
+    const keptPath = shot.path.filter(q => q[0] <= flightT);
+    const shiftedPath = rem.path.slice(1).map(q => [q[0] + flightT, q[1], q[2], q[3], q[4]]);
+    const keptEvents = shot.events.slice(0, eventIdx);
+    const shiftedEvents = rem.events.map(e => ({ ...e, t: e.t + flightT }));
+    shot = {
+      ...rem,
+      path: [...keptPath, ...shiftedPath],
+      events: [...keptEvents, ...shiftedEvents],
+      carry: rem.landing ? Math.hypot(rem.landing[0] - strokeFrom[0], rem.landing[2] - strokeFrom[1]) : Math.hypot(rem.rest[0] - strokeFrom[0], rem.rest[2] - strokeFrom[1]),
+      total: Math.hypot(rem.rest[0] - strokeFrom[0], rem.rest[2] - strokeFrom[1]),
+      apex: Math.max(shot.apex, rem.apex + (cur.p[2] - last.fromY)),
+      time: flightT + rem.time,
+    };
+    last.shot = shot;
+    if (!practice && !ntp) {
+      const card = holeCard(round, round.current);
+      const sh = card.shots.at(-1);
+      if (sh) {
+        sh.to = [shot.rest[0], shot.rest[2]];
+        sh.result = shot.outcome;
+        sh.distance = Math.round(shot.total * 10) / 10;
+      }
+    }
+    audio.ui('tick');
+    hud.flash(label, 'good', 900);
+  }
+  function panFor(pos) {
+    if (!pos) return 0;
+    _proj.set(pos[0], pos[1] ?? ball.y, pos[2] ?? pos[1]).project(h.camera);
+    return clamp(_proj.x * 0.75, -0.85, 0.85);
+  }
   function playEvent(e) {
-    if (e.type === 'bounce') audio.bounce(e.surface, e.speed);
-    else if (e.type === 'trunk') audio.trunk();
-    else if (e.type === 'bulkhead') audio.bulkhead(e.kind, e.speed);
-    else if (e.type === 'leaves') audio.leaves();
-    else if (e.type === 'cup') audio.cup();
-    else if (e.type === 'water') audio.splash();
+    const pan = panFor(e.pos);
+    if (e.type === 'bounce') {
+      audio.bounce(e.surface, e.speed, pan);
+      if (e.pos && (e.surface === 'sand' || e.surface === 'waste')) fx.sandBurst(e.pos, yaw, e.speed / 11, { landing: true, plugged: e.plugged });
+      else if (e.pos && e.surface === 'green' && e.speed > 4.5) fx.pitchMark(e.pos, e.speed);
+    } else if (e.type === 'trunk') {
+      audio.trunk(pan);
+      if (e.pos) fx.leafBurst(e.pos);
+      if (!still) cam.impactShake(.032);
+    } else if (e.type === 'bulkhead') {
+      audio.bulkhead(e.kind, e.speed, pan);
+    } else if (e.type === 'leaves') {
+      audio.leaves(pan);
+      if (e.pos) fx.leafBurst(e.pos);
+    } else if (e.type === 'pin') {
+      audio.pin(e.speed, pan);
+      audio.gallery('pin');
+      hud.flash('Träff på flaggan!', 'good', 1700);
+    } else if (e.type === 'lipout') {
+      audio.lipout(e.speed, pan);
+      audio.gallery('lipout');
+      hud.flash('Hålkant ut!', 'bad', 1800);
+    } else if (e.type === 'cup') {
+      audio.cup(pan);
+      const card = holeCard(round, round.current);
+      if (e.pos) fx.cupSparkle(e.pos, card.strokes <= hole().par - 1);
+    } else if (e.type === 'water') {
+      audio.splash(pan);
+      if (e.pos) fx.waterSplash(e.pos, 10);
+    }
   }
   /** One frame of a shot's playback: the ball, its trace and its sounds. Returns the sample. */
   function playback(dt, played) {
@@ -802,8 +1093,17 @@ async function startPlay(h, query) {
   /* -- where it came to rest ------------------------------------------------- */
   function settle() {
     audio.roll(0);
+    hud.telemetry(null);
+    hud.apexTag(null);
+    hud.heartbeat(false);
+    hud.spinPad(false);
+    heartbeatInfo = null;
     const card = holeCard(round, round.current), par = hole().par;
     const restXZ = [shot.rest[0], shot.rest[2]];
+    if (ntp) {
+      settleNtp(restXZ);
+      return;
+    }
     if (practice) {
       practice.count++;
       const target = practice.attempt.targetDist;
@@ -857,8 +1157,10 @@ async function startPlay(h, query) {
     const shotCtx = {
       outcome: shot.outcome, pure: last?.pure ?? 0.7, surface, plugged: Boolean(shot.plugged),
       toPinAfter: left, distFrom: last?.distFrom ?? shot.total, putt, fromLie: last?.fromLie ?? last?.lie ?? '',
+      lippedOut: Boolean(shot.lippedOut), pinHits: shot.pinHits || 0,
     };
     mood.recordShot(shotCtx);
+    if (!putt && surface === 'green' && left <= 4.5 && (last?.distFrom ?? 0) >= 35) audio.gallery('approach');
     if (surface === 'green' && left < .45) {
       // A tap-in: it counts, and it goes in.
       addStroke(round, { club: bag.at(-1).id, putt: true, from: restXZ, to: [cup[0], cup[1]], lie: 'green', result: 'holed', distance: left });
@@ -918,24 +1220,30 @@ async function startPlay(h, query) {
   }
 
   /* -- the instant replay ----------------------------------------------------- */
-  function startReplay(then = null) {
-    if (!last || (state !== 'address' && state !== 'holed')) return;
+  function startReplay(then = null, customShot = null) {
+    const targetShot = customShot || last;
+    if (!targetShot || (state !== 'address' && state !== 'holed')) return;
+    const prevLast = last;
+    last = targetShot;
     hud.toggleSetup(false); hud.replay(false); hud.power('');
     hideAids(); pad.setEnabled(false);
-    replay = { then, phase: 'address', wait: .7 };
+    replay = { then, prevLast, phase: 'address', wait: .7 };
     state = 'replay';
     hud.hideBanner();
     hud.cinema('replay', { live: 'Repris' });
+    if (last.tracerStyle) tracer.setStyle(last.tracerStyle);
     const shotNo = holeCard(round, round.current).shots.findIndex(x => x.from?.[0] === last.from[0] && x.from?.[1] === last.from[1]) + 1;
     hud.third({ kicker: `Slag ${shotNo || ''} · ${last.club.name}${last.putt ? '' : ` · ${TYPE_LABELS[last.setup.type]}`}`.replace('Slag  · ', ''),
       title: last.putt ? `${metres(last.shot.total)} m putt` : `${Math.round(last.shot.carry)} m i luften · ${Math.round(last.shot.total)} m totalt`,
       sub: last.input.tempo && last.input.tempo.grade !== 'none' ? `${last.input.tempo.label} · ${last.input.tempo.ratio.toFixed(1).replace('.', ',')}:1` : '' });
     const from = new THREE.Vector3(last.from[0], last.fromY, last.from[1]);
     ballMesh.position.copy(from); ballMesh.visible = true;
+    if (last.lie === 'tee' && !last.putt) fx.showTee(last.from[0], heightAt(last.from[0], last.from[1]), last.from[1], 0.025);
+    else fx.hideTee();
     tracer.reset();
     golfer.paused = false; golfer.rate = 1;
     golfer.selectClub(last.swing, false);
-    standAtBall(golfer, from, last.yaw, last.swing, heightAt, swingClip(last.swing, last.setup?.type).name);
+    standAtBall(golfer, from, last.yaw, last.swing, heightAt, swingClip(last.swing, last.setup?.type).name, settings.handed);
     golfer.play(`Address${last.swing}`, { fade: 0 });
     cam.replaySwing(from, last.yaw, { putt: last.putt }); cam.snap();
   }
@@ -944,10 +1252,17 @@ async function startPlay(h, query) {
     flightT = 0; fast = 1; eventIdx = 0;
     const tempo = last.input.tempo;
     audio.strike(soundKind(last.club, last.setup.type), { pure: tempo?.grade === 'perfect' ? 1 : .7, power: last.power, lie: last.lie });
+    if (!last.putt) {
+      const start = [last.from[0], last.fromY, last.from[1]];
+      if (last.lie === 'tee') fx.launchTee(last.yaw, last.power);
+      else if (last.lie === 'sand' || last.lie === 'waste') fx.sandBurst(start, last.yaw, last.power);
+      else fx.divotBurst(start, last.yaw, last.lie, last.power);
+    }
   }
   function endReplay() {
     if (state !== 'replay') return;
-    const then = replay.then;
+    const { then, prevLast } = replay;
+    last = prevLast;
     replay = null; backTween = null; state = 'loading';
     audio.roll(0);
     hud.cinema(null);
@@ -999,7 +1314,10 @@ async function startPlay(h, query) {
         golfer.play(reaction, { fade: .2 });
         if (!still) cam.reaction(golfer.root.position, golfer.root.rotation.y);
       }
-      if (card.strokes <= par) audio.chime(card.strokes < par);
+      if (card.strokes <= par) {
+        audio.chime(card.strokes < par);
+        audio.gallery(card.strokes <= par - 2 ? 'eagle' : card.strokes === par - 1 ? 'birdie' : 'approach');
+      }
     } else {
       mood.recordHole({ strokes: card.strokes, par, picked: Boolean(card.picked) });
     }
@@ -1014,19 +1332,24 @@ async function startPlay(h, query) {
     const tile = (label, value, unit = '') => `<div class="pl-tile"><span class="pl-k">${label}</span><b>${value}${unit ? `<small> ${unit}</small>` : ''}</b></div>`;
     const box = hud.openSheet(`
       <header class="pl-hero ${tone}">
-        <span class="pl-k">Hål ${round.current}${H.name ? ` · ${H.name}` : ''} · par ${par}</span>
+        <span class="pl-k">Hål ${round.current}${H.name ? ` · ${H.name}` : ''} · par ${par} · ${formatLabel(round)}</span>
         <h2>${card.picked ? 'Plockad' : scoreName(card.strokes, par)}</h2>
         <p>${card.picked ? 'Bollen togs upp' : `<b>${card.strokes}</b> slag · <b>${card.putts}</b> puttar`}${card.penalties ? ` · ${card.penalties} pliktslag` : ''}${points != null ? ` · <b>${points}</b> poäng` : ''}</p>
       </header>
       <section>
         <div class="pl-tiles">${tile('Totalt', toPar, `${totals.strokes} slag`)}${stats.points != null ? tile('Poäng', stats.points) : ''}
-          ${stats.fairwaysTried ? tile('Fairwayträffar', `${stats.fairways}/${stats.fairwaysTried}`) : ''}${stats.greensTried ? tile('Greenträffar', `${stats.greens}/${stats.greensTried}`) : ''}
-          ${stats.greensTried ? tile('Puttar', stats.putts) : ''}</div>
+          ${stats.fairwaysTried ? tile('Fairway', `${stats.fairways}/${stats.fairwaysTried}`, `${Math.round(100 * stats.fairways / stats.fairwaysTried)}%`) : ''}
+          ${stats.greensTried ? tile('GIR', `${stats.greens}/${stats.greensTried}`, `${Math.round(100 * stats.greens / stats.greensTried)}%`) : ''}
+          ${stats.scramblingTried ? tile('Scrambling', `${stats.scrambling}/${stats.scramblingTried}`) : ''}
+          ${stats.greensTried ? tile('Puttar', stats.putts) : ''}
+          ${stats.longestDrive >= 80 ? tile('Längsta drive', `${Math.round(stats.longestDrive)} m`) : ''}
+          ${stats.bestApproach ? tile('Bästa inspel', stats.bestApproach.holed ? 'I hål!' : `${metres(stats.bestApproach.toPin)} m`, `Hål ${stats.bestApproach.hole}`) : ''}</div>
         ${scorecardHtml(round, h.holes, n => pointsOn(round, h.holes, n))}
         ${hud.scorecardResult()}
       </section>
       <div class="pl-actions">${next ? `<button class="pl-btn pl-primary" data-next type="button">Nästa hål · ${next}</button>` : ''}
-      ${last && card.holed ? `<button class="pl-btn pl-ghost" data-replay-last type="button">${'Se sista slaget igen'}</button>` : ''}
+      ${last && card.holed ? `<button class="pl-btn pl-ghost" data-replay-last type="button">Se sista slaget igen</button>` : ''}
+      ${bestShotReplay && !next && bestShotReplay.hole === round.current ? `<button class="pl-btn pl-ghost" data-replay-best type="button">Se rondens bästa slag</button>` : ''}
       ${next ? '<button class="pl-btn pl-ghost" data-leave type="button">Spara och lämna</button>' : ''}
       <button class="pl-btn ${next ? 'pl-ghost' : 'pl-primary'}" data-end type="button">Avsluta rundan</button>
       <p class="pl-save-error" role="alert" data-save-error></p></div>`);
@@ -1034,6 +1357,10 @@ async function startPlay(h, query) {
     box.querySelector('[data-replay-last]')?.addEventListener('click', () => {
       hud.closeSheet();
       startReplay(() => { ballMesh.visible = false; state = 'holed'; holeSheet(); });
+    });
+    box.querySelector('[data-replay-best]')?.addEventListener('click', () => {
+      hud.closeSheet();
+      startReplay(() => { ballMesh.visible = false; state = 'holed'; holeSheet(); }, bestShotReplay.snapshot);
     });
     wireRoundActions(box);
     (box.querySelector('[data-next]') || box.querySelector('[data-end]')).focus();
@@ -1131,11 +1458,14 @@ async function startPlay(h, query) {
     if (!initializingPractice) checkpoint();
     practice = { origin: position(), last, difficulty: settings.difficulty, count: 0, attempt: null };
     last = null;
+    dropMode = false; holeMap.setDropMode(false);
     hud.replay(false); hud.stats(null); hud.practice(0, practiceExitLabel());
-    hud.banner('Träning från detta läge', 'Bollen återställs efter varje försök.', '', 3000);
+    syncQuickBar();
+    hud.banner('Träning från detta läge', 'Bollen återställs efter varje försök · använd Släpp boll för valfri punkt.', '', 3200);
   }
   function endPractice() {
     if (!practice || state !== 'address') return;
+    dropMode = false; holeMap.setDropMode(false);
     if (directPractice && !saved) {
       afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}#spela`));
       return;
@@ -1163,6 +1493,107 @@ async function startPlay(h, query) {
     }
     directPractice = false;
   }
+
+  /* -- Nearest-to-Pin (Närmast hål) quick challenge ------------------------- */
+  function startNtp() {
+    if (state !== 'address' && !initializingPractice) return;
+    panels.close();
+    const par3s = h.holes.filter(x => x.par === 3).map(x => x.n);
+    const holesList = par3s.length ? par3s : h.holes.slice(0, Math.min(3, h.holes.length)).map(x => x.n);
+    const record = readNtpBest(getPlayStorage(), slug);
+    ntp = {
+      holes: holesList, holeIdx: 0, attemptsPerHole: 3, attempt: 0,
+      results: [], record, fromStandalone: startChallenge && !saved,
+      originHole: round.current, originPos: position(),
+    };
+    hud.practice(0, ntp.fromStandalone ? 'Avsluta utmaningen' : 'Till rundan');
+    updateNtpBar();
+    startHole(holesList[0]);
+    hud.banner('Närmast hål', `${holesList.length} par 3-hål · 3 försök per hål`, 'good', 2800);
+  }
+  function updateNtpBar() {
+    if (!ntp) { hud.ntp(''); return; }
+    const holeNo = ntp.holes[ntp.holeIdx];
+    const valid = ntp.results.filter(r => Number.isFinite(r.dist));
+    const best = valid.length ? Math.min(...valid.map(r => r.dist)) : null;
+    const rec = ntp.record?.bestDist;
+    const fmt = d => (d < 1 ? `${Math.round(d * 100)} cm` : `${metres(d)} m`);
+    hud.ntp(`<span>Närmast hål · Hål <b>${holeNo}</b> (${ntp.attempt + 1}/${ntp.attemptsPerHole})</span>`
+      + (best != null ? `<span>Bäst: <b>${fmt(best)}</b></span>` : '')
+      + (rec != null ? `<span>Banrekord: <b>${fmt(rec)}</b></span>` : ''));
+  }
+  function settleNtp(restXZ) {
+    const holeNo = ntp.holes[ntp.holeIdx];
+    const dist = shot.outcome === 'holed' ? 0
+      : (shot.outcome === 'water' || shot.outcome === 'out') ? Infinity
+      : Math.hypot(restXZ[0] - cup[0], restXZ[1] - cup[1]);
+    ntp.results.push({ hole: holeNo, dist, outcome: shot.outcome });
+    ntp.attempt++;
+    const fmt = d => (d === 0 ? 'HOLE IN ONE!' : !Number.isFinite(d) ? (shot.outcome === 'water' ? 'Vatten' : 'OB') : d < 1 ? `${Math.round(d * 100)} cm` : `${metres(d)} m`);
+    const label = fmt(dist);
+    showStats(`Närmast hål · ${label}`);
+    hud.banner(label, `Hål ${holeNo} · försök ${ntp.attempt}/${ntp.attemptsPerHole}`, dist <= 4 ? 'good' : !Number.isFinite(dist) ? 'bad' : '', 2400);
+    if (dist === 0) audio.gallery('eagle');
+    else if (dist <= 3.5) audio.gallery('approach');
+    const doneHole = ntp.attempt >= ntp.attemptsPerHole;
+    const doneAll = doneHole && ntp.holeIdx + 1 >= ntp.holes.length;
+    pause(2.1, () => {
+      if (doneAll) { showNtpSummary(); return; }
+      if (doneHole) {
+        ntp.holeIdx++;
+        ntp.attempt = 0;
+        updateNtpBar();
+        startHole(ntp.holes[ntp.holeIdx]);
+      } else {
+        updateNtpBar();
+        const H = hole();
+        const mark = H.tees.marks[Math.min(round.tee, H.tees.marks.length - 1)] || H.tees.marks[0];
+        setBall(mark.c[0], mark.c[1]);
+        tracer.reset();
+        address(true);
+      }
+      hud.practice(ntp.results.length);
+    });
+  }
+  function showNtpSummary() {
+    const valid = ntp.results.filter(r => Number.isFinite(r.dist));
+    const best = valid.length ? valid.reduce((a, b) => (a.dist <= b.dist ? a : b)) : null;
+    const avg = valid.length ? valid.reduce((s, r) => s + r.dist, 0) / valid.length : null;
+    const rec = best ? saveNtpBest(getPlayStorage(), slug, { bestDist: best.dist, avgDist: avg ?? best.dist, hole: best.hole, attempts: ntp.results.length }) : ntp.record;
+    const fmt = d => (d == null ? '–' : d === 0 ? 'Hole in one!' : d < 1 ? `${Math.round(d * 100)} cm` : `${metres(d)} m`);
+    const isNewRecord = best && (!ntp.record || best.dist < ntp.record.bestDist);
+    const tile = (k, v) => `<div class="pl-tile"><span class="pl-k">${k}</span><b>${v}</b></div>`;
+    const box = hud.openSheet(`
+      <header class="pl-hero ${best && best.dist <= 4 ? 'good' : ''}">
+        <span class="pl-k">Närmast hål · ${h.courseName}</span>
+        <h2>${isNewRecord ? 'Nytt banrekord!' : best ? fmt(best.dist) : 'Utmaningen klar'}</h2>
+        <p>${valid.length} av ${ntp.results.length} slag i spel${best ? ` · bästa slag på hål ${best.hole}` : ''}</p>
+      </header>
+      <section>
+        <div class="pl-tiles">
+          ${tile('Bästa slag', fmt(best?.dist))}
+          ${tile('Snittavstånd', fmt(avg))}
+          ${tile('Banrekord', fmt(rec?.bestDist))}
+        </div>
+      </section>
+      <div class="pl-actions">
+        <button type="button" class="pl-btn pl-primary" data-ntp-again>Spela igen</button>
+        <button type="button" class="pl-btn pl-ghost" data-ntp-exit>${ntp.fromStandalone ? 'Till klubbsidan' : 'Tillbaka till rundan'}</button>
+      </div>`);
+    box.querySelector('[data-ntp-again]')?.addEventListener('click', () => { hud.closeSheet(); startNtp(); });
+    box.querySelector('[data-ntp-exit]')?.addEventListener('click', () => { hud.closeSheet(); endNtp(); });
+    box.querySelector('[data-ntp-again]')?.focus();
+  }
+  function endNtp() {
+    if (!ntp) return;
+    const standalone = ntp.fromStandalone;
+    const backHole = ntp.originHole, backPos = ntp.originPos;
+    ntp = null;
+    hud.ntp('');
+    hud.practice(null);
+    if (standalone) { leaveToSetup('club'); return; }
+    startHole(backHole, backPos);
+  }
   function continueOnReload() {
     const url = new URL(location.href);
     url.searchParams.set('sim', 'fortsatt');
@@ -1183,6 +1614,8 @@ async function startPlay(h, query) {
     strokeFrom = mark.c.slice();
     teeSpot = mark.c.slice();
     last = null; nextPlugged = false; hud.stats(null); hud.toggleGuide(false);
+    hud.telemetry(null); hud.apexTag(null); hud.heartbeat(false); hud.spinPad(false);
+    fx.clearMarks();
     tracer.reset(); flightMarks = [];
     audio.wind(Math.hypot(...wind()));
     holeMap.setHole({ line: H.line || [mark.c, [cup[0], cup[1]]], boundaries: world.boundaries });
@@ -1193,8 +1626,8 @@ async function startPlay(h, query) {
       state = 'holed'; ballMesh.visible = false; pad.setEnabled(false); hideAids(); holeSheet();
       return;
     }
-    checkpoint();
-    if (initializingPractice) return;
+    if (!ntp) checkpoint();
+    if (initializingPractice || ntp) return;
     if (savedPosition) {
       hud.banner('Rundan fortsätter', `Hål ${n} · slag ${holeCard(round, n).strokes + 1}`, '', 2200);
       return;
@@ -1219,7 +1652,8 @@ async function startPlay(h, query) {
     if (previous.at(-1)?.name === 'end' && panel?.name !== 'end') hud.sheet.querySelector('[data-end]')?.focus();
     menuButton.setAttribute('aria-expanded', String(path.some(layer => layer.name === 'menu')));
   } });
-  function openMenu() {
+  function openMenu(nextTab = null) {
+    if (nextTab) menuTab = nextTab;
     if (!panels.current) panels.open({ name: 'menu', tab: menuTab });
   }
   function showMenu() {
@@ -1227,13 +1661,28 @@ async function startPlay(h, query) {
     const seg = (key, options, current) => `<div class="pl-seg" role="group" data-seg="${key}">${Object.entries(options).map(([id, o]) =>
       `<button type="button" data-v="${id}" aria-pressed="${id === current}">${o.label || o}</button>`).join('')}</div>`;
     const tab = menuTab;
+    const holeCards = h.holes.map(H => {
+      const card = round.holes[H.n];
+      const badge = card?.holed ? `${card.strokes}` : card?.picked ? '–' : '';
+      return `<button type="button" class="pl-hole-card${H.n === round.current ? ' current' : ''}" data-jump-hole="${H.n}" ${state === 'address' ? '' : 'disabled'}>
+        <b>${H.n}</b><small>Par ${H.par} · ${holeLength(H)} m</small>${badge ? `<em>${badge} slag</em>` : ''}</button>`;
+    }).join('');
+    const palButtons = PLAY_PALETTES.map(p =>
+      `<button type="button" class="pl-pal-btn" data-palette="${p.id}" aria-pressed="${p.id === settings.palette}"><i style="background:${p.swatch}"></i>${p.label}</button>`).join('');
     const box = hud.openSheet(`
-      <header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current}</span><h2>${h.courseName}</h2><button type="button" class="pl-sheet-close" data-sheet-close aria-label="Stäng meny">×</button></header>
+      <header class="pl-hero"><span class="pl-k">Simulator · hål ${round.current} · ${formatLabel(round)}</span><h2>${h.courseName}</h2><button type="button" class="pl-sheet-close" data-sheet-close aria-label="Stäng meny">×</button></header>
       <div class="pl-tabs" role="tablist" aria-label="Menyns delar">
         <button type="button" role="tab" id="pl-tab-game" aria-controls="pl-panel-game" tabindex="${tab === 'game' ? '0' : '-1'}" data-tab="game" aria-selected="${tab === 'game'}">Spelet</button>
+        <button type="button" role="tab" id="pl-tab-holes" aria-controls="pl-panel-holes" tabindex="${tab === 'holes' ? '0' : '-1'}" data-tab="holes" aria-selected="${tab === 'holes'}">Hål</button>
         <button type="button" role="tab" id="pl-tab-light" aria-controls="pl-panel-light" tabindex="${tab === 'light' ? '0' : '-1'}" data-tab="light" aria-selected="${tab === 'light'}">Ljus</button>
         <button type="button" role="tab" id="pl-tab-card" aria-controls="pl-panel-card" tabindex="${tab === 'card' ? '0' : '-1'}" data-tab="card" aria-selected="${tab === 'card'}">Scorekort</button>
       </div>
+      <section class="pl-menu" id="pl-panel-holes" role="tabpanel" aria-labelledby="pl-tab-holes" data-panel="holes" ${tab === 'holes' ? '' : 'hidden'}>
+        <p class="pl-note">Hoppa direkt till valfritt hål, starta om nuvarande hål eller utmana dig själv i Närmast hål.</p>
+        <div class="pl-hole-grid">${holeCards}</div>
+        <div class="pl-row"><span>Nuvarande hål</span><button type="button" class="pl-btn pl-ghost" data-restart-hole ${state === 'address' && !ntp ? '' : 'disabled'}>Starta om hål ${round.current}</button></div>
+        <div class="pl-row"><span>Utmaning</span><button type="button" class="pl-btn pl-ghost" data-start-ntp ${state === 'address' ? '' : 'disabled'}>${ntp ? 'Avsluta Närmast hål' : 'Närmast hål (Par 3)'}</button></div>
+      </section>
       <section class="pl-menu" id="pl-panel-light" role="tabpanel" aria-labelledby="pl-tab-light" data-panel="light" ${tab === 'light' ? '' : 'hidden'}>
         <div class="pl-lights" role="group" aria-label="Ljus">${[['nu', NOW_SKY], ...LIGHTS.map(l => [l.preset, `linear-gradient(180deg, ${l.sky[0]} 0%, ${l.sky[1]} 64%, ${l.sky[2]} 100%)`])].map(([id, sky]) =>
           `<button class="pl-light" type="button" data-light="${id}" aria-pressed="${id === lightNow().choice}" title="${id === 'nu' ? 'Solen och vädret just nu' : LIGHT_LABEL[id]}"><i style="background:${sky}"></i>${LIGHT_LABEL[id]}</button>`).join('')}</div>
@@ -1242,40 +1691,86 @@ async function startPlay(h, query) {
       <section class="pl-menu" id="pl-panel-game" role="tabpanel" aria-labelledby="pl-tab-game" data-panel="game" ${tab === 'game' ? '' : 'hidden'}>
         <div class="pl-row"><span>Svårighet</span>${seg('difficulty', DIFFICULTY, settings.difficulty)}</div>
         <div class="pl-row"><span>Sving</span>${seg('method', SWING_METHODS, settings.method)}</div>
+        <div class="pl-row"><span>Klädpalett</span><div class="pl-pal-row" role="group" aria-label="Klädpalett">${palButtons}</div></div>
+        <div class="pl-row"><span>Spelhand</span>${seg('handed', HANDED_OPTS, settings.handed)}</div>
+        <div class="pl-row"><span>Mulligan</span>${seg('mulligans', ON_OFF, round.mulligans ? 'on' : 'off')}</div>
         <div class="pl-row"><span>Spelhandicap</span><div class="pl-stepper" role="group" aria-label="Spelhandicap">
           <button type="button" data-hcp="-1" ${practice ? 'disabled' : ''} aria-label="Sänk spelhandicap">−</button><output data-hcp-value>${round.handicap ?? 'Ingen'}</output>
           <button type="button" data-hcp="1" ${practice ? 'disabled' : ''} aria-label="Höj spelhandicap">+</button></div></div>
         <div class="pl-row"><span>Ljud</span>${seg('sound', ON_OFF, settings.sound ? 'on' : 'off')}</div>
+        <div class="pl-row"><span>Tour-publik</span>${seg('gallery', ON_OFF, settings.gallery ? 'on' : 'off')}</div>
         <div class="pl-row"><span>Hålöverflygning</span>${seg('flyover', ON_OFF, settings.flyover ? 'on' : 'off')}</div>
-        <div class="pl-row"><span>Träning</span><button type="button" class="pl-btn pl-ghost" data-practice ${state === 'address' ? '' : 'disabled'}>${practice ? practiceExitLabel() : 'Öva slag här'}</button></div>
+        <div class="pl-row"><span>Träning</span><button type="button" class="pl-btn pl-ghost" data-practice ${state === 'address' && !ntp ? '' : 'disabled'}>${practice ? practiceExitLabel() : 'Öva slag här'}</button></div>
         <div class="pl-row"><span>Ren vy</span><button class="pl-btn pl-ghost" type="button" data-clean>Dölj panelerna (H)</button></div>
         <div class="pl-row"><span>Visa hålet i</span><div class="pl-switch">
-          <button class="pl-btn pl-ghost" type="button" data-switch-mode="detailed" ${practice || state !== 'address' ? 'disabled' : ''}>Detaljerad 3D</button>
-          <button class="pl-btn pl-ghost" type="button" data-switch-mode="map" ${practice || state !== 'address' ? 'disabled' : ''}>Lätt 3D</button></div></div>
+          <button class="pl-btn pl-ghost" type="button" data-switch-mode="detailed" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Detaljerad 3D</button>
+          <button class="pl-btn pl-ghost" type="button" data-switch-mode="map" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Lätt 3D</button></div></div>
         ${siblingLayouts.length ? `<div class="pl-row"><span>Byt bana på klubben</span><div class="pl-switch">${siblingLayouts.map(other =>
-          `<button class="pl-btn pl-ghost" type="button" data-switch-sibling="${other.slug}" ${practice || state !== 'address' ? 'disabled' : ''}>${layoutLabel(other)}</button>`).join('')}</div></div>` : ''}
-        <div class="pl-row"><span>Klubblobby</span><button class="pl-btn pl-ghost" type="button" data-leave-lobby ${practice || state !== 'address' ? 'disabled' : ''}>Alla klubbar</button></div>
+          `<button class="pl-btn pl-ghost" type="button" data-switch-sibling="${other.slug}" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>${layoutLabel(other)}</button>`).join('')}</div></div>` : ''}
+        <div class="pl-row"><span>Klubblobby</span><button class="pl-btn pl-ghost" type="button" data-leave-lobby ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Alla klubbar</button></div>
       </section>
       <section class="pl-menu" id="pl-panel-card" role="tabpanel" aria-labelledby="pl-tab-card" data-panel="card" ${tab === 'card' ? '' : 'hidden'}>
         ${scorecardHtml(round, h.holes, n => pointsOn(round, h.holes, n))}
       </section>
       <div class="pl-actions"><button class="pl-btn pl-primary" data-resume type="button">Fortsätt spela</button>
-      <button class="pl-btn pl-ghost" data-leave type="button" ${practice || state !== 'address' ? 'disabled' : ''}>Spara och lämna</button>
-      <button class="pl-btn pl-ghost" data-end type="button" ${practice || state !== 'address' ? 'disabled' : ''}>Avsluta rundan</button>
+      <button class="pl-btn pl-ghost" data-leave type="button" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Spara och lämna</button>
+      <button class="pl-btn pl-ghost" data-end type="button" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Avsluta rundan</button>
       <p class="pl-save-error" role="alert" data-save-error></p></div>`);
     for (const group of box.querySelectorAll('[data-seg]')) {
       group.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         const key = group.dataset.seg, value = b.dataset.v;
-        if (key === 'sound' || key === 'flyover') settings[key] = value === 'on'; else settings[key] = value;
+        if (key === 'mulligans') {
+          round.mulligans = value === 'on';
+          for (const x of group.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+          if (!practice && !ntp && state === 'address') checkpoint();
+          syncQuickBar();
+          return;
+        }
+        if (key === 'sound' || key === 'flyover' || key === 'gallery') settings[key] = value === 'on';
+        else settings[key] = value;
         saveSettings(settings);
         for (const x of group.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
         if (key === 'method') pad.setMethod(value);
         if (key === 'sound') { audio.setEnabled(settings.sound); audio.wind(Math.hypot(...wind())); }
-        if (!practice) { round.difficulty = settings.difficulty; if (state === 'address') checkpoint(); }
+        if (key === 'gallery') audio.setGallery(settings.gallery);
+        if (key === 'handed' && state === 'address') reAddress();
+        if (!practice && !ntp) { round.difficulty = settings.difficulty; if (state === 'address') checkpoint(); }
         if (state === 'address') { plan(); preview(); }
       });
     }
+    for (const b of box.querySelectorAll('[data-palette]')) b.addEventListener('click', () => {
+      settings.palette = b.dataset.palette;
+      saveSettings(settings);
+      applyGolferPalette(golfer, settings.palette);
+      for (const x of box.querySelectorAll('[data-palette]')) x.setAttribute('aria-pressed', String(x === b));
+      audio.ui('tick');
+    });
+    for (const b of box.querySelectorAll('[data-jump-hole]')) b.addEventListener('click', () => {
+      const targetHole = Number(b.dataset.jumpHole);
+      if (state !== 'address') return;
+      panels.close();
+      if (ntp) { ntp = null; hud.ntp(''); hud.practice(null); }
+      if (practice) {
+        startHole(targetHole);
+        practice.origin = position();
+        practice.attempt = position();
+      } else {
+        selectRoundHole(round, targetHole, h.holes.length);
+        startHole(targetHole);
+      }
+    });
+    box.querySelector('[data-restart-hole]')?.addEventListener('click', () => {
+      if (state !== 'address' || ntp) return;
+      panels.close();
+      if (!practice) resetHoleCard(round, round.current);
+      startHole(round.current);
+      if (practice) { practice.origin = position(); practice.attempt = position(); }
+    });
+    box.querySelector('[data-start-ntp]')?.addEventListener('click', () => {
+      if (ntp) { panels.close(); endNtp(); }
+      else startNtp();
+    });
     for (const t of box.querySelectorAll('[data-tab]')) t.addEventListener('click', () => {
       menuTab = t.dataset.tab;
       panels.update({ tab: menuTab });
@@ -1332,12 +1827,24 @@ async function startPlay(h, query) {
     if (state === 'replay') { if (key === ' ' || key === 'Enter' || key === 'Escape' || lower === 'r') { e.preventDefault(); endReplay(); } return; }
     if (clean) { if (key === 'Escape' || lower === 'h') { setClean(false); e.preventDefault(); } return; }
     if (e.repeat && (key === ' ' || key === 'Enter') && (e.target.closest?.('.pl-swing') || (state === 'address' && key === ' '))) { e.preventDefault(); return; }
+    if (key === ' ' && (state === 'flight' || state === 'rest')) {
+      e.preventDefault();
+      if (state === 'flight') fast = fast > 1 ? 1 : 4;
+      else waitFor = 0;
+      return;
+    }
     if ((key === ' ' || key === 'Enter') && e.target.closest?.('button,a')) return;
     if (key === 'Escape' && hud.helpOpen) { hud.toggleHelp(false); e.preventDefault(); return; }
     if (key === 'Escape' && hud.setupOpen) { hud.toggleSetup(false); e.preventDefault(); return; }
     if (key === 'Escape' && hud.guideOpen) { hud.toggleGuide(false); e.preventDefault(); return; }
     if (key === 'Backspace' && targetDist != null) { clearTarget(); e.preventDefault(); return; }
     if (key === '?') { hud.toggleHelp(); e.preventDefault(); return; }
+    if (state === 'flight' && settings.difficulty === 'latt') {
+      if (key === 'ArrowUp') { nudgeFlightSpin('up'); e.preventDefault(); return; }
+      if (key === 'ArrowDown') { nudgeFlightSpin('down'); e.preventDefault(); return; }
+      if (key === 'ArrowLeft') { nudgeFlightSpin('left'); e.preventDefault(); return; }
+      if (key === 'ArrowRight') { nudgeFlightSpin('right'); e.preventDefault(); return; }
+    }
     if (key === 'ArrowLeft' || key === 'ArrowRight') { turn((key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? .2 : 1)); e.preventDefault(); }
     else if (key === 'ArrowUp' || key === 'ArrowDown') { changeClub(key === 'ArrowUp' ? -1 : 1); e.preventDefault(); }
     else if (key === ' ') {
@@ -1346,6 +1853,11 @@ async function startPlay(h, query) {
       else if (state === 'rest') { waitFor = 0; }
       else pad.key();
     } else if (lower === 'o') setOverview(view !== 'oversikt');
+    else if (lower === 'f') toggleTargetZoom();
+    else if (lower === 'v') startPracticeSwing();
+    else if (lower === 'i') togglePin();
+    else if (lower === 'u') takeMulligan();
+    else if (lower === 'k') openMenu('holes');
     else if (lower === 't') cycleType();
     else if (lower === 'q') stepSetup('shape', -1);
     else if (lower === 'e') stepSetup('shape', 1);
@@ -1354,7 +1866,7 @@ async function startPlay(h, query) {
     else if (lower === 'z') stepSetup('spin', -1);
     else if (lower === 'x') stepSetup('spin', 1);
     else if (lower === 'r') startReplay();
-    else if (lower === 'c' || lower === 'v') cycleView();
+    else if (lower === 'c') cycleView();
     else if (lower === 'g') setView(view === 'green' ? 'bakom' : 'green');
     else if (lower === 'b') hud.toggleGuide();
     else if (lower === 'l') cycleLight();
@@ -1384,10 +1896,13 @@ async function startPlay(h, query) {
   }, { signal: abort.signal });
   const stopAim = e => { if (aiming && e.pointerId === aiming.id) aiming = null; };
   canvas.addEventListener('pointerup', e => {
-    // A tap (no drag) on the ground sets a target there, as the rangefinder measures a tapped point.
+    // A tap (no drag) on the ground sets a target there — or drops the ball in practice drop mode.
     if (aiming && e.pointerId === aiming.id && !aiming.moved && performance.now() - aiming.t0 < 450 && state === 'address') {
       const hit = h.groundHit?.(e.clientX, e.clientY);
-      if (hit && Number.isFinite(hit[0])) setTarget(hit[0], hit[1]);
+      if (hit && Number.isFinite(hit[0])) {
+        if (practice && (dropMode || e.shiftKey)) dropBallAt(hit[0], hit[1]);
+        else setTarget(hit[0], hit[1]);
+      }
     }
     stopAim(e);
   }, { signal: abort.signal });
@@ -1439,7 +1954,8 @@ async function startPlay(h, query) {
   }
 
   startHole(round.current, directPractice && saved?.position.phase === 'holed' ? null : saved?.position);
-  if (directPractice) { startPractice(); initializingPractice = false; }
+  if (startChallenge) { startNtp(); initializingPractice = false; }
+  else if (directPractice) { startPractice(); initializingPractice = false; }
   if (intent === 'ny') continueOnReload();
   panels.restore(history.state);
   addEventListener('popstate', e => { if (!leaving) panels.restore(e.state); }, { signal: abort.signal });
@@ -1479,13 +1995,46 @@ async function startPlay(h, query) {
       applyMoodLayer(golfer, mood, dt, { wind: wind(), allowFace: !still, allowGlance: !still });
       pad.step(dt);
       greenRead.update(clock, still);
+      fx.update(dt);
       if (!holeMap.ready) holeMap.step(state === 'flyover' ? 6 : 2.5);
       // In the free view the orbit controls hold the camera; the trace still turns to it.
       if (view === 'fri' && state === 'address') tracer.update(h.renderer.domElement.clientHeight || innerHeight);
       if (state === 'flight' && shot) {
-        const s = playback(dt, shot);
+        const inHeartbeat = Boolean(heartbeatInfo && fast === 1 && flightT >= heartbeatInfo.start && flightT <= heartbeatInfo.end);
+        const simDt = inHeartbeat ? dt * 0.34 : dt;
+        const s = playback(simDt, shot);
         const landing = shot.landing ? new THREE.Vector3(shot.landing[0], shot.landing[1], shot.landing[2]) : new THREE.Vector3(shot.rest[0], shot.rest[1], shot.rest[2]);
-        cam.flight(ballMesh.position, new THREE.Vector3(...s.v), { landing, start: new THREE.Vector3(strokeFrom[0], ball.y, strokeFrom[1]), progress: flightT / Math.max(.1, airTime), putt: putting() });
+        const startVec = new THREE.Vector3(strokeFrom[0], ball.y, strokeFrom[1]);
+        const pinVec = new THREE.Vector3(cup[0], cup[2], cup[1]);
+        hud.heartbeat(inHeartbeat);
+        if (inHeartbeat) {
+          cam.heartbeat(ballMesh.position, pinVec, startVec);
+          if (clock - heartbeatPulseAt >= 0.85) { heartbeatPulseAt = clock; audio.heartbeat(); }
+        } else {
+          cam.flight(ballMesh.position, new THREE.Vector3(...s.v), { landing, start: startVec, progress: flightT / Math.max(.1, airTime), putt: putting() });
+        }
+        // Live TrackMan telemetry pill + projected Apex tag + Lätt arcade spin pad
+        const liveDist = Math.hypot(s.p[1] - strokeFrom[0], s.p[3] - strokeFrom[1]);
+        const liveToPin = Math.hypot(s.p[1] - cup[0], s.p[3] - cup[1]);
+        const liveHeight = Math.max(0, s.p[2] - heightAt(s.p[1], s.p[3]));
+        hud.telemetry({
+          dist: liveDist,
+          height: s.p[4] === 'air' ? liveHeight : shot.apex,
+          speedKmh: (last?.L?.speed ?? Math.hypot(...s.v)) * 3.6,
+          spinRpm: last?.L?.spinRpm ?? 0,
+          toPin: liveToPin,
+        });
+        hud.spinPad(settings.difficulty === 'latt' && !putting() && s.p[4] === 'air' && spinNudges < 3);
+        if (!putting() && shot.apex >= 8 && shot.apexPos && flightT >= apexTime && flightT <= apexTime + 2.8) {
+          _proj.set(shot.apexPos[0], shot.apexPos[1], shot.apexPos[2]).project(h.camera);
+          if (_proj.z > -1 && _proj.z < 1) {
+            hud.apexTag({
+              x: (_proj.x * 0.5 + 0.5) * (h.renderer.domElement.clientWidth || innerWidth),
+              y: (-_proj.y * 0.5 + 0.5) * (h.renderer.domElement.clientHeight || innerHeight),
+              height: shot.apex,
+            });
+          } else hud.apexTag(null);
+        } else hud.apexTag(null);
         if (s.done) settle();
       } else if (state === 'rest') {
         waitFor -= dt;
@@ -1529,9 +2078,15 @@ async function startPlay(h, query) {
       shot: shot ? { outcome: shot.outcome, carry: shot.carry, total: shot.total, plugged: shot.plugged, events: shot.events.map(e => e.surface || e.type) } : null,
       greenArrows: greenRead.visible, round, view, targetDist, conditions, light: lightNow(), mapReady: holeMap.ready,
       guideOpen: hud.guideOpen, clean, practice: practice ? { attempts: practice.count } : null,
+      ntp: ntp ? { hole: ntp.holes[ntp.holeIdx], attempt: ntp.attempt, results: ntp.results.length } : null,
+      palette: settings.palette, handed: settings.handed, pinIn, mulligans: Boolean(round.mulligans),
       // the landing ring where it stands (null when not drawn): for a harness
       ring: marker.visible ? [marker.position.x, marker.position.z] : null,
       run: restMark.visible ? [restMark.position.x, restMark.position.z] : null }),
+    jumpHole(n) { if (state === 'address' && selectRoundHole(round, n, h.holes.length)) startHole(n); },
+    setPalette(id) { settings.palette = id; applyGolferPalette(golfer, id); },
+    setHanded(handed) { settings.handed = handed === 'left' ? 'left' : 'right'; if (state === 'address') reAddress(); },
+    practiceSwing() { startPracticeSwing(); },
     /** For a harness: swing without the pad. back/down (seconds) time the tempo. */
     swing(input = { power: 1, face: 0, path: 0 }) {
       const tempo = input.back && input.down ? tempoOf({ back: input.back, down: input.down, power: input.power }) : input.tempo;
@@ -1554,6 +2109,7 @@ async function startPlay(h, query) {
     dispose() {
       clearTimeout(inputSave);
       abort.abort(); pad.dispose(); holeMap.dispose(); hud.dispose(); golfer.dispose(); audio.dispose(); tracer.dispose(); greenRead.dispose();
+      fx.dispose();
       glow.dispose();
       for (const o of [ballMesh, marker, dots, halo, spreadFill, spreadEdge, runDots, restMark]) { o.parent?.remove(o); o.geometry.dispose(); o.material.dispose(); }
       h.scene.remove(spread);

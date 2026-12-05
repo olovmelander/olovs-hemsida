@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { boundaryCrossings, outTest, dropPoint, createRound, addStroke, addPenalty, holeCard, roundTotals, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS } from './play-rules.mjs';
+import { boundaryCrossings, outTest, dropPoint, createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, roundStats, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS, buildHoleOrder, parseHolesParam, formatLabel, readNtpBest, saveNtpBest } from './play-rules.mjs';
 import { playBag, clubCategory, suggestClub, launchFor, puttRangeFor, setupForClub } from './shot-model.mjs';
 import { DEFAULT_BAG } from '../engine/caddie.js';
 
@@ -295,5 +295,51 @@ describe('simulator checkpoints', () => {
     store.setItem(PLAY_KEYS.checkpoint + course.slug, 'broken');
     expect(readPlayCheckpoint(store, course.slug)).toBeNull();
     expect(readPlayedRounds(store)).toEqual([round]);
+  });
+});
+
+describe('flexible round formats, hole jumping, mulligan and NTP', () => {
+  const holes18 = Array.from({ length: 18 }, (_, i) => ({ n: i + 1, par: [4, 3, 5, 4, 4, 3, 4, 5, 4][i % 9] }));
+  it('builds hole orders for single, front9, back9, quick3, par3 and custom formats', () => {
+    expect(buildHoleOrder(holes18, 'single', { startHole: 7 })).toEqual([7]);
+    expect(buildHoleOrder(holes18, 'front9')).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(buildHoleOrder(holes18, 'back9')).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18]);
+    expect(buildHoleOrder(holes18, 'quick3', { startHole: 16 })).toEqual([16, 17, 18]);
+    expect(buildHoleOrder(holes18, 'par3')).toEqual([2, 6, 11, 15]);
+    expect(buildHoleOrder(holes18, 'custom', { customHoles: [18, 7, 7, 99, 3] })).toEqual([18, 7, 3]);
+    expect(parseHolesParam('3, 7-9, 14, 99', 18)).toEqual([3, 7, 8, 9, 14]);
+  });
+  it('saves and resumes subset rounds (single hole, back 9) while checking course hole count', () => {
+    const store = memory();
+    const back9 = createRound({ slug: 'visby', courseName: 'Visby', holes: holes18, format: 'back9', now: 10 });
+    expect(back9.order).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18]);
+    expect(formatLabel(back9)).toBe('Sista 9');
+    holeCard(back9, 10);
+    const rev = savePlayCheckpoint(store, back9, { phase: 'address', ball: [10, 20] });
+    expect(rev).toEqual(expect.any(String));
+    expect(readPlayCheckpoint(store, 'visby', 18)?.round.order).toEqual(back9.order);
+    expect(readPlayCheckpoint(store, 'visby', 9)).toBeNull();
+  });
+  it('supports mulligan undo (strokes, putts, penalties), hole jumping, reset and NTP records', () => {
+    const round = createRound({ slug: 'visby', courseName: 'Visby', holes: holes18, format: 'single', startHole: 4, mulligans: true, now: 20 });
+    addStroke(round, { club: 'driver', from: [0, 0], to: [10, 220], lie: 'tee', result: 'water', distance: 220 });
+    addPenalty(round, 1);
+    expect(holeCard(round, 4).strokes).toBe(2);
+    expect(undoLastStroke(round)).toMatchObject({ club: 'driver' });
+    expect(holeCard(round, 4)).toMatchObject({ strokes: 0, penalties: 0, shots: [] });
+    expect(selectRoundHole(round, 12, 18)).toBe(true);
+    expect(round.current).toBe(12);
+    expect(round.order).toEqual([4, 12]);
+    addStroke(round, { club: 'iron-7', from: [0, 0], to: [0, 150], lie: 'tee', result: 'rest', distance: 150, distFrom: 150, toPin: 1.8 });
+    addStroke(round, { club: 'putter', putt: true, from: [0, 150], to: [0, 151.8], lie: 'green', result: 'holed', distance: 1.8 });
+    holeCard(round, 12).holed = true;
+    const stats = roundStats(round, holes18);
+    expect(stats.bestApproach).toMatchObject({ hole: 12, toPin: 1.8 });
+    resetHoleCard(round, 12);
+    expect(holeCard(round, 12).strokes).toBe(0);
+    const store = memory();
+    saveNtpBest(store, 'visby', { bestDist: 2.4, avgDist: 4.5, hole: 2, attempts: 3 });
+    saveNtpBest(store, 'visby', { bestDist: 1.1, avgDist: 3.1, hole: 6, attempts: 3 });
+    expect(readNtpBest(store, 'visby')).toMatchObject({ bestDist: 1.1, bestHole: 6, sessions: 2, attempts: 6 });
   });
 });

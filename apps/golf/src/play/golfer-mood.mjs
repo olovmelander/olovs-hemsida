@@ -27,7 +27,7 @@ const REACTION_CLIPS = new Set([
 export function swingClipFor(golfer, swingFamily, shotType = 'full') {
   const clips = golfer?.clips;
   if (shotType === 'punch' && clips?.has('SwingPunch')) return 'SwingPunch';
-  if (shotType === 'flop' && clips?.has('SwingFlop')) return 'SwingFlop';
+  if ((shotType === 'flop' || shotType === 'blast') && clips?.has('SwingFlop')) return 'SwingFlop';
   return GOLF_SWINGS[swingFamily] || 'SwingIron';
 }
 
@@ -50,13 +50,17 @@ export function selectHoleReaction(golfer, { strokes, par, picked = false, hadHa
 /** Choose a contextual mid-hole shot reaction (pure strike club twirl, hazard frustration, stiff approach). */
 export function selectShotReaction(golfer, {
   outcome = '', pure = 0, surface = '', plugged = false, toPinAfter = Infinity, distFrom = 0, putt = false, fromLie = '',
+  lippedOut = false, pinHits = 0,
 } = {}) {
   const has = name => Boolean(golfer?.clips?.has(name));
   if (outcome === 'water' || outcome === 'out') {
     return has('ReactFrustrated') ? 'ReactFrustrated' : has('Disappointed') ? 'Disappointed' : null;
   }
-  if (plugged) {
+  if (plugged || (lippedOut && outcome !== 'holed')) {
     return has('ReactFrustrated') ? 'ReactFrustrated' : has('Disappointed') ? 'Disappointed' : null;
+  }
+  if (!putt && pinHits > 0 && surface === 'green' && toPinAfter <= 3.5) {
+    return has('FistPump') ? 'FistPump' : null;
   }
   if (!putt && distFrom >= 28 && surface === 'green' && toPinAfter <= 2.8) {
     return has('FistPump') ? 'FistPump' : null;
@@ -100,17 +104,22 @@ export function createGolferMood(initial = 'composed') {
     nudgeGlance(deltaRad) {
       state.glanceGoal = clamp(state.glanceGoal + deltaRad * 0.55, -0.34, 0.34);
     },
-    recordShot({ outcome = '', pure = 0, surface = '', plugged = false, toPinAfter = Infinity, distFrom = 0, putt = false, fromLie = '' } = {}) {
+    recordShot({ outcome = '', pure = 0, surface = '', plugged = false, toPinAfter = Infinity, distFrom = 0, putt = false, fromLie = '', lippedOut = false, pinHits = 0 } = {}) {
       if (outcome === 'water' || outcome === 'out') {
         state.hadHazardOnHole = true;
         state.momentum = clamp(state.momentum - 1.15, -3, 3);
         if (!state.manual) state.mood = 'frustrated';
         return;
       }
-      if (plugged) {
-        state.hadHazardOnHole = true;
+      if (plugged || (lippedOut && outcome !== 'holed')) {
+        if (plugged) state.hadHazardOnHole = true;
         state.momentum = clamp(state.momentum - 0.85, -3, 3);
         if (!state.manual) state.mood = 'frustrated';
+        return;
+      }
+      if (!putt && pinHits > 0 && surface === 'green' && toPinAfter <= 3.5) {
+        state.momentum = clamp(state.momentum + 1.1, -3, 3);
+        if (!state.manual) state.mood = 'elated';
         return;
       }
       if (!putt && distFrom >= 28 && surface === 'green' && toPinAfter <= 2.8) {
@@ -167,6 +176,7 @@ const OVERLAY_BONES = [
   'Neck', 'Head', 'Eye_L', 'Eye_R', 'Jaw', 'LipUp', 'LipLo',
   'Mouth_L', 'Mouth_R', 'Cheek_L', 'Cheek_R', 'BrowIn_L', 'BrowIn_R', 'BrowOut_L', 'BrowOut_R',
   'LidLow_L', 'LidLow_R', 'Braid2', 'Braid3', 'Braid4', 'Braid5', 'Braid6',
+  'Hand_L', 'Hand_R',
 ];
 
 function getBones(golfer) {
@@ -244,14 +254,27 @@ export function applyMoodLayer(golfer, moodCtrl, dt = 0.016, { wind = [0, 0], al
     }
   }
 
-  // Live aim target glance: smoothly follows aim rotation, then relaxes back to the ball.
+  // Live aim target glance + subtle tour pre-shot club waggle while at address.
   st.glanceGoal *= Math.exp(-1.5 * Math.max(0, dt));
   st.glanceYaw += (st.glanceGoal - st.glanceYaw) * (1 - Math.exp(-8.0 * Math.max(0, dt)));
-  if (allowGlance && clipName.startsWith('Address') && Math.abs(st.glanceYaw) > 0.002) {
-    mulLocalAxis(bones.Neck, saved, _axisY, st.glanceYaw * 0.35);
-    mulLocalAxis(bones.Head, saved, _axisY, st.glanceYaw * 0.65);
-    mulLocalAxis(bones.Eye_L, saved, _axisY, st.glanceYaw * 0.45);
-    mulLocalAxis(bones.Eye_R, saved, _axisY, st.glanceYaw * 0.45);
+  st.wagglePhase = (st.wagglePhase || 0) + Math.max(0, dt);
+  if (allowGlance && clipName.startsWith('Address')) {
+    if (Math.abs(st.glanceYaw) > 0.002) {
+      mulLocalAxis(bones.Neck, saved, _axisY, st.glanceYaw * 0.35);
+      mulLocalAxis(bones.Head, saved, _axisY, st.glanceYaw * 0.65);
+      mulLocalAxis(bones.Eye_L, saved, _axisY, st.glanceYaw * 0.45);
+      mulLocalAxis(bones.Eye_R, saved, _axisY, st.glanceYaw * 0.45);
+    }
+    // Gentle two-beat wrist waggle pulse every ~4.2 s while lining up (never during putts)
+    if (clipName !== 'AddressPutter' && !golfer.paused) {
+      const cycle = st.wagglePhase % 4.4;
+      if (cycle < 0.85) {
+        const env = Math.sin((cycle / 0.85) * Math.PI);
+        const waggle = Math.sin(cycle * Math.PI * 4.7) * env * 2.6 * DEG;
+        mulLocalAxis(bones.Hand_R, saved, _axisZ, waggle);
+        mulLocalAxis(bones.Hand_L, saved, _axisZ, waggle * 0.75);
+      }
+    }
   }
 
   // Live wind-driven braid flutter (projected into golfer's local orientation; supports {x,z} or [x,z]).

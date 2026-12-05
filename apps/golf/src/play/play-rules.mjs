@@ -6,8 +6,88 @@
    (stats-model.mjs reads only the map's keys). */
 import { strokesReceived, stablefordPoints } from '../map/map-score.mjs';
 
-export const PLAY_KEYS = Object.freeze({ rounds: 'banvy-play-rounds-v1', settings: 'banvy-play-settings-v1', checkpoint: 'banvy-play-checkpoint-v1:' });
+export const PLAY_KEYS = Object.freeze({
+  rounds: 'banvy-play-rounds-v1',
+  settings: 'banvy-play-settings-v1',
+  checkpoint: 'banvy-play-checkpoint-v1:',
+  ntp: 'banvy-play-ntp-v1:',
+});
 export const CLUB_LENGTH = 1.0;          // the drop's measuring club, in metres
+
+export const ROUND_FORMATS = Object.freeze({
+  full:   { id: 'full',   label: 'Full runda' },
+  front9: { id: 'front9', label: 'Första 9' },
+  back9:  { id: 'back9',  label: 'Sista 9' },
+  quick3: { id: 'quick3', label: 'Snabb 3' },
+  single: { id: 'single', label: 'Enskilt hål' },
+  par3:   { id: 'par3',   label: 'Par 3' },
+  custom: { id: 'custom', label: 'Välj hål' },
+  ntp:    { id: 'ntp',    label: 'Närmast hål' },
+});
+
+/** Parse a comma/range hole string (e.g. "3,7,14" or "10-18") into unique valid 1-based hole numbers. */
+export function parseHolesParam(text, holeCount) {
+  if (!text || !(holeCount > 0)) return [];
+  const out = [], seen = new Set();
+  const push = n => {
+    if (Number.isInteger(n) && n >= 1 && n <= holeCount && !seen.has(n)) {
+      seen.add(n);
+      out.push(n);
+    }
+  };
+  for (const part of String(text).split(',')) {
+    const token = part.trim();
+    const range = /^(\d+)\s*-\s*(\d+)$/.exec(token);
+    if (range) {
+      const a = Number(range[1]), b = Number(range[2]);
+      const step = a <= b ? 1 : -1;
+      for (let k = a; step > 0 ? k <= b : k >= b; k += step) push(k);
+    } else if (/^\d+$/.test(token)) {
+      push(Number(token));
+    }
+  }
+  return out;
+}
+
+/** Build the ordered hole list for a chosen simulator format. */
+export function buildHoleOrder(holes, format = 'full', { startHole = 1, customHoles = null } = {}) {
+  const count = Array.isArray(holes) ? holes.length : 0;
+  if (!count) return [];
+  const start = Math.max(1, Math.min(count, Math.round(Number(startHole) || 1)));
+  const rotateFrom = (from, len) => Array.from({ length: Math.min(count, len) }, (_, i) => ((from - 1 + i) % count) + 1);
+  if (format === 'single') return [start];
+  if (format === 'front9') return rotateFrom(1, Math.min(9, count));
+  if (format === 'back9') return count >= 10 ? rotateFrom(10, Math.min(9, count - 9)) : rotateFrom(1, count);
+  if (format === 'quick3') return rotateFrom(start, Math.min(3, count));
+  if (format === 'par3' || format === 'ntp') {
+    const par3s = holes.filter(h => h.par === 3).map(h => h.n);
+    return par3s.length ? par3s : rotateFrom(start, Math.min(3, count));
+  }
+  if (format === 'custom') {
+    const clean = [];
+    const seen = new Set();
+    for (const n of Array.isArray(customHoles) ? customHoles : []) {
+      const v = Math.round(Number(n));
+      if (Number.isInteger(v) && v >= 1 && v <= count && !seen.has(v)) { seen.add(v); clean.push(v); }
+    }
+    return clean.length ? clean : [start];
+  }
+  return rotateFrom(start, count);
+}
+
+/** Short Swedish label describing a round's format and length. */
+export function formatLabel(round) {
+  if (!round) return '';
+  const n = round.order?.length || 0;
+  if (round.format === 'ntp') return `Närmast hål · ${n} hål`;
+  if (round.format === 'single' || n === 1) return `Enskilt hål · Hål ${round.order?.[0] ?? 1}`;
+  if (round.format === 'front9') return 'Första 9';
+  if (round.format === 'back9') return 'Sista 9';
+  if (round.format === 'quick3') return `Snabbrunda · ${n} hål`;
+  if (round.format === 'par3') return `Par 3 · ${n} hål`;
+  if (round.format === 'custom') return `Eget urval · ${n} hål`;
+  return `${n} hål`;
+}
 
 function segmentsCross(ax, az, bx, bz, cx, cz, dx, dz) {
   const d1 = (dx - cx) * (az - cz) - (dz - cz) * (ax - cx);
@@ -72,12 +152,21 @@ export function dropPoint({ entry, cup, isDry, isOut = () => false }) {
 }
 
 /** A new played round. */
-export function createRound({ slug, courseName, holes, startHole = 1, tee = 0, character = 'female', difficulty = 'normal', now = Date.now() }) {
-  const order = [];
-  for (let i = 0; i < holes.length; i++) order.push(((startHole - 1 + i) % holes.length) + 1);
-  return { version: 1, id: now, slug, courseName, tee, character, difficulty, startedAt: now, endedAt: null,
+export function createRound({
+  slug, courseName, holes, startHole = 1, holeOrder = null, format = 'full',
+  tee = 0, character = 'female', difficulty = 'normal', mulligans = false, now = Date.now(),
+}) {
+  const validFormat = Object.hasOwn(ROUND_FORMATS, format) ? format : 'full';
+  const order = Array.isArray(holeOrder) && holeOrder.length
+    ? buildHoleOrder(holes, 'custom', { startHole, customHoles: holeOrder })
+    : buildHoleOrder(holes, validFormat, { startHole });
+  return {
+    version: 1, id: now, slug, courseName, tee, character, difficulty,
+    format: validFormat, courseHoles: holes.length, mulligans: Boolean(mulligans),
+    startedAt: now, endedAt: null,
     order, pars: Object.fromEntries(holes.map(h => [h.n, h.par])),
-    holes: {}, current: order[0] };
+    holes: {}, current: order[0],
+  };
 }
 
 /** The card of one hole: strokes include penalties. */
@@ -90,14 +179,51 @@ export function addStroke(round, shot) {
   const card = holeCard(round, round.current);
   card.strokes++;
   if (shot.putt) card.putts++;
-  card.shots.push({ club: shot.club, from: shot.from, to: shot.to, lie: shot.lie, result: shot.result, distance: shot.distance });
+  card.shots.push({
+    club: shot.club, from: shot.from, to: shot.to, lie: shot.lie,
+    result: shot.result, distance: shot.distance,
+    ...(shot.putt ? { putt: true } : {}),
+    ...(Number.isFinite(shot.carry) ? { carry: shot.carry } : {}),
+    ...(Number.isFinite(shot.toPin) ? { toPin: shot.toPin } : {}),
+    ...(Number.isFinite(shot.distFrom) ? { distFrom: shot.distFrom } : {}),
+  });
   return card;
 }
 
 export function addPenalty(round, strokes = 1) {
   const card = holeCard(round, round.current);
   card.strokes += strokes; card.penalties += strokes;
+  const lastShot = card.shots.at(-1);
+  if (lastShot) lastShot.penalty = (lastShot.penalty || 0) + strokes;
   return card;
+}
+
+/** Undo the latest stroke on the current hole (for Mulligan in casual play). Returns removed shot or null. */
+export function undoLastStroke(round) {
+  const card = holeCard(round, round.current);
+  if (!card.shots.length || card.holed || card.picked) return null;
+  const removed = card.shots.pop();
+  const pen = Number(removed.penalty) || 0;
+  card.strokes = Math.max(0, card.strokes - 1 - pen);
+  if (removed.putt || removed.club === 'putter') card.putts = Math.max(0, card.putts - 1);
+  if (pen > 0) card.penalties = Math.max(0, card.penalties - pen);
+  return removed;
+}
+
+/** Jump to any hole on the course, appending it to the round order if not already listed. */
+export function selectRoundHole(round, n, holeCount = null) {
+  const max = holeCount ?? round.courseHoles ?? round.order.length;
+  if (!Number.isInteger(n) || n < 1 || n > max) return false;
+  if (!round.order.includes(n)) round.order.push(n);
+  round.current = n;
+  holeCard(round, n);
+  return true;
+}
+
+/** Reset the current hole card so the player can replay it from the tee. */
+export function resetHoleCard(round, n = round.current) {
+  round.holes[n] = { strokes: 0, putts: 0, penalties: 0, shots: [], holed: false };
+  return round.holes[n];
 }
 
 /** The name a score has against par. */
@@ -152,9 +278,14 @@ export function pointsOn(round, holes, n) {
   return card.picked ? 0 : stablefordPoints(round.pars[n], card.strokes, received);
 }
 
-/** What the round's holes add up to, as the map's round sheet counts it: fairways, greens, putts, points. */
+/** What the round's holes add up to, as the map's round sheet counts it: fairways, greens, putts, points, plus tour breakdown. */
 export function roundStats(round, holes) {
-  const s = { fairways: 0, fairwaysTried: 0, greens: 0, greensTried: 0, putts: 0, points: null };
+  const s = {
+    fairways: 0, fairwaysTried: 0, greens: 0, greensTried: 0, putts: 0, points: null,
+    scrambling: 0, scramblingTried: 0,
+    eagles: 0, birdies: 0, pars: 0, bogeys: 0, doublesPlus: 0,
+    longestDrive: 0, bestApproach: null,
+  };
   for (const [key, card] of Object.entries(round.holes)) {
     if (!card.holed && !card.picked) continue;
     const n = Number(key), par = round.pars[n];
@@ -162,11 +293,36 @@ export function roundStats(round, holes) {
       s.fairwaysTried++;
       // The second stroke's lie is where the tee shot finished.
       if (card.shots[1]?.lie === 'fairway' || (card.holed && card.shots.length === 1)) s.fairways++;
+      const driveDist = Number(card.shots[0]?.distance) || 0;
+      if (card.shots[0]?.result !== 'water' && card.shots[0]?.result !== 'out' && driveDist > s.longestDrive) {
+        s.longestDrive = driveDist;
+      }
+    }
+    for (let idx = 0; idx < card.shots.length; idx++) {
+      const sh = card.shots[idx];
+      if (!sh.putt && Number.isFinite(sh.distFrom) && sh.distFrom >= 35 && Number.isFinite(sh.toPin)) {
+        if (!s.bestApproach || sh.toPin < s.bestApproach.toPin) {
+          s.bestApproach = { hole: n, stroke: idx + 1, club: sh.club, distFrom: sh.distFrom, toPin: sh.toPin, holed: sh.result === 'holed' };
+        }
+      }
     }
     if (card.holed) {
       s.greensTried++;
-      if (card.strokes - card.putts <= par - 2) s.greens++;
+      const gir = card.strokes - card.putts <= par - 2;
+      if (gir) s.greens++;
+      else {
+        s.scramblingTried++;
+        if (card.strokes <= par) s.scrambling++;
+      }
       s.putts += card.putts;
+      const diff = card.strokes - par;
+      if (diff <= -2) s.eagles++;
+      else if (diff === -1) s.birdies++;
+      else if (diff === 0) s.pars++;
+      else if (diff === 1) s.bogeys++;
+      else s.doublesPlus++;
+    } else if (card.picked) {
+      s.doublesPlus++;
     }
     const points = pointsOn(round, holes, n);
     if (points != null) s.points = (s.points ?? 0) + points;
@@ -226,9 +382,10 @@ function storedCheckpoint(storage, slug, holeCount = null) {
   try { saved = JSON.parse(raw); } catch { return null; }
   if (!saved || saved.version !== 1) return null;
   const { round, position } = saved;
+  const totalHoles = Number.isInteger(round?.courseHoles) && round.courseHoles >= 1 ? round.courseHoles : round?.order?.length;
   if (round?.slug !== slug || !Number.isFinite(round.id) || round.endedAt != null ||
-      !Array.isArray(round.order) || !round.order.length || (holeCount != null && round.order.length !== holeCount) ||
-      !round.order.every(n => Number.isInteger(n) && n >= 1 && n <= round.order.length) ||
+      !Array.isArray(round.order) || !round.order.length || (holeCount != null && totalHoles !== holeCount) ||
+      !round.order.every(n => Number.isInteger(n) && n >= 1 && n <= totalHoles) ||
       new Set(round.order).size !== round.order.length || !round.order.includes(round.current) ||
       !round.pars || !round.holes || !round.holes[round.current] || !Number.isInteger(round.tee) || round.tee < 0) return null;
   if (!Object.values(round.holes).every(c => c && [c.strokes, c.putts, c.penalties].every(n => Number.isInteger(n) && n >= 0) && Array.isArray(c.shots))) return null;
@@ -251,7 +408,7 @@ export function writePlayCheckpoint(storage, round, position, previousRevision, 
     const rounds = storedRounds(storage);
     const ended = candidate => rounds.some(r => sameRound(r, candidate) && r.endedAt != null);
     if (ended(round)) return { error: 'conflict' };
-    const current = storedCheckpoint(storage, round.slug, round.order.length);
+    const current = storedCheckpoint(storage, round.slug, round.courseHoles ?? round.order.length);
     const activeRevision = current?.round && !ended(current.round) ? current.revision ?? null : null;
     if (previousRevision !== undefined && activeRevision !== previousRevision) return { error: 'conflict' };
     const key = PLAY_KEYS.checkpoint + round.slug;
@@ -289,4 +446,32 @@ export function finishPlayRound(storage, round, revision, endedAt = Date.now()) 
     clearPlayCheckpoint(storage, round, revision);
     return 'finished';
   } catch { return 'unavailable'; }
+}
+
+/** Read the saved Nearest-to-Pin personal best record for a course. */
+export function readNtpBest(storage, slug) {
+  try {
+    const raw = storage?.getItem(PLAY_KEYS.ntp + slug);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (data?.version !== 1 || !Number.isFinite(data.bestDist)) return null;
+    return data;
+  } catch { return null; }
+}
+
+/** Persist a Nearest-to-Pin result if it beats the course record (or is the first). */
+export function saveNtpBest(storage, slug, { bestDist, avgDist, hole, attempts, now = Date.now() }) {
+  if (!storage || !slug || !Number.isFinite(bestDist)) return null;
+  const prev = readNtpBest(storage, slug);
+  const record = {
+    version: 1,
+    bestDist: prev ? Math.min(prev.bestDist, bestDist) : bestDist,
+    bestHole: !prev || bestDist < prev.bestDist ? hole : prev.bestHole,
+    avgDist: prev && Number.isFinite(prev.avgDist) ? Math.min(prev.avgDist, avgDist) : avgDist,
+    sessions: (prev?.sessions || 0) + 1,
+    attempts: (prev?.attempts || 0) + (attempts || 0),
+    updatedAt: now,
+  };
+  try { storage.setItem(PLAY_KEYS.ntp + slug, JSON.stringify(record)); } catch { return prev; }
+  return record;
 }

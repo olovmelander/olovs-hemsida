@@ -13,7 +13,7 @@ import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
 import { savedCourseStatus } from '../map/map-offline-status.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
 import {
-  LIGHTS, MAP_KEYS, MODES, NOW_LIGHT, PLAYER_DEFAULT_LIGHT, PLAY_CHARACTERS, TEE_KEY, courseSessions, liveRound, offlineCourses, readSettings, readText, savedTee,
+  LIGHTS, MAP_KEYS, MODES, NOW_LIGHT, PLAYER_DEFAULT_LIGHT, PLAY_CHARACTERS, PLAY_PALETTES, TEE_KEY, courseSessions, liveRound, offlineCourses, readSettings, readText, savedTee,
   sessionBadge, sessionPosition, teeColour, writeText,
 } from './settings-store.mjs';
 import { bestScorecard, perEighteen, perHole } from './stats-model.mjs';
@@ -38,6 +38,8 @@ const ICON = {
 const MODE_SHORT = { detailed: 'Detaljerad 3D', map: 'Lätt 3D', play: 'Simulator' };
 const SUB = { detailed: 'Full 3D-grafik', map: 'GPS & score', play: 'Spela slag för slag' };
 const CHARACTER_KEY = 'banvy-play-character';
+const PALETTE_KEY = 'banvy-play-palette';
+const HANDED_KEY = 'banvy-play-handed';
 const WIND = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M6 10l6-6 6 6"/></svg>';
 
 const signed = value => (Math.abs(value) < 0.05 ? '±0' : `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(1).replace('.', ',')}`);
@@ -90,6 +92,20 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     const tees = c.tees?.names ?? [];
     const photos = Math.max(1, c.photos || 1);
     const startingHoles = [...new Set([1, ...(c.holes >= 18 ? [10] : []), plan.hole])].sort((a, b) => a - b);
+    const simFormats = [
+      { id: 'full', label: `${c.holes} hål` },
+      ...(c.holes >= 18 ? [{ id: 'front9', label: 'Första 9' }, { id: 'back9', label: 'Sista 9' }] : []),
+      { id: 'quick3', label: 'Snabb 3' },
+      { id: 'single', label: 'Enskilt hål' },
+      { id: 'custom', label: 'Välj hål' },
+      { id: 'par3', label: 'Par 3' },
+    ];
+    if (!simFormats.some(f => f.id === plan.format)) plan.format = 'full';
+    const holeButtons = Array.from({ length: c.holes }, (_, idx) => {
+      const n = idx + 1;
+      const selected = plan.format === 'custom' ? plan.customHoles.includes(n) : plan.hole === n;
+      return `<button type="button" class="cs-hole-chip" data-sim-hole="${n}" aria-pressed="${selected}"><span>${n}</span><small data-hole-par="${n}"></small></button>`;
+    }).join('');
     const openIf = name => expanded.includes(name) ? ' open' : '';
     const layouts = clubLayouts(courses, c.slug).filter(layout => layout.status !== 'mapping' || layout.slug === c.slug);
     const past = history(c.slug);
@@ -164,9 +180,14 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
             </fieldset>` : ''}
 
             <div class="cs-setup-row" data-round-setup>
-              <fieldset class="cs-field cs-start-field">
+              <fieldset class="cs-field cs-start-field" data-only="detailed map">
                 <legend>Starta på</legend>
                 <div class="seg cs-seg">${startingHoles.map(n => `<label class="seg-opt"><input type="radio" id="csStart-${n}" name="cs-hole" value="${n}"${plan.hole === n ? ' checked' : ''}><span>Hål ${n}</span></label>`).join('')}</div>
+              </fieldset>
+
+              <fieldset class="cs-field" data-only="play">
+                <legend>Spelformat</legend>
+                <div class="cs-formats">${simFormats.map(f => `<label class="cs-format"><input type="radio" id="csFormat-${f.id}" name="cs-format" value="${f.id}"${plan.format === f.id ? ' checked' : ''}><span>${f.label}</span></label>`).join('')}</div>
               </fieldset>
 
               <fieldset class="cs-field cs-hcp-field" data-only="map play">
@@ -179,6 +200,11 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
               </fieldset>
             </div>
 
+            <fieldset class="cs-field cs-hole-picker" data-only="play" data-hole-picker>
+              <div class="cs-hole-meta"><legend style="margin:0" data-hole-picker-legend>Välj hål</legend><button type="button" data-hole-clear hidden>Rensa urval</button></div>
+              <div class="cs-hole-grid" data-hole-grid>${holeButtons}</div>
+            </fieldset>
+
             <details class="cs-collapse" data-disclosure="options" data-only="detailed play"${openIf('options')}>
               <summary id="csOptionsTitle"><b data-options-label></b><span data-light-label></span></summary>
               <div class="cs-section-body">
@@ -186,6 +212,28 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
                   <legend>Golfare</legend>
                   <div class="seg cs-seg">${PLAY_CHARACTERS.map(ch => `<label class="seg-opt"><input type="radio" id="csGolfer-${ch.id}" name="cs-character" value="${ch.id}"${plan.character === ch.id ? ' checked' : ''}><span>${ch.label}</span></label>`).join('')}</div>
                 </fieldset>
+
+                <fieldset class="cs-field" data-only="play">
+                  <legend>Klädpalett</legend>
+                  <div class="cs-palettes">${PLAY_PALETTES.map(p => `<label class="cs-palette"><input type="radio" id="csPalette-${p.id}" name="cs-palette" value="${p.id}"${plan.palette === p.id ? ' checked' : ''}><span><i style="background:${p.swatch}"></i>${p.label}</span></label>`).join('')}</div>
+                </fieldset>
+
+                <div class="cs-setup-row" data-only="play">
+                  <fieldset class="cs-field">
+                    <legend>Spelhand</legend>
+                    <div class="seg cs-seg">
+                      <label class="seg-opt"><input type="radio" name="cs-handed" value="right"${plan.handed !== 'left' ? ' checked' : ''}><span>Höger</span></label>
+                      <label class="seg-opt"><input type="radio" name="cs-handed" value="left"${plan.handed === 'left' ? ' checked' : ''}><span>Vänster</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="cs-field">
+                    <legend>Mulligan</legend>
+                    <div class="seg cs-seg">
+                      <label class="seg-opt"><input type="radio" name="cs-mulligan" value="off"${!plan.mulligans ? ' checked' : ''}><span>Av</span></label>
+                      <label class="seg-opt"><input type="radio" name="cs-mulligan" value="on"${plan.mulligans ? ' checked' : ''}><span>På</span></label>
+                    </div>
+                  </fieldset>
+                </div>
 
                 <fieldset class="cs-field" data-only="detailed play">
                   <legend>Ljus</legend>
@@ -242,7 +290,10 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
           <div class="cs-actions">
             <button type="button" class="cs-go" id="csLaunch" data-go></button>
             <button type="button" class="cs-ghost" id="csNewSimulator" data-new-sim hidden>Starta ny simulering</button>
-            <button type="button" class="cs-ghost" id="csPractice" data-practice data-only="play">Träna slag</button>
+            <div class="cs-actions-row" data-only="play">
+              <button type="button" class="cs-ghost" id="csPractice" data-practice>Träna slag</button>
+              <button type="button" class="cs-ghost" id="csNtp" data-ntp>Närmast hål</button>
+            </div>
             <button type="button" class="cs-ghost" id="csPreview" data-look data-only="map">Bara titta på banan</button>
           </div>
         </div>
@@ -305,9 +356,43 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
         paintCard();
       }
       if (name === 'cs-tee') { plan.tee = Number(value); paintCard(); }
-      if (name === 'cs-hole') { plan.hole = Number(value); showHole(plan.hole); }
+      if (name === 'cs-hole') { plan.hole = Number(value); showHole(plan.hole); reflectHolePicker(); }
+      if (name === 'cs-format') {
+        plan.format = value;
+        if (value === 'front9') plan.hole = 1;
+        else if (value === 'back9' && course.holes >= 10) plan.hole = 10;
+        else if (value === 'custom' && !plan.customHoles.length) plan.customHoles = [plan.hole];
+        reflect();
+      }
       if (name === 'cs-light') { plan.light = value; updateLightLabel(); }
       if (name === 'cs-character') plan.character = value;
+      if (name === 'cs-palette') plan.palette = value;
+      if (name === 'cs-handed') plan.handed = value === 'left' ? 'left' : 'right';
+      if (name === 'cs-mulligan') plan.mulligans = value === 'on';
+      onEdit?.();
+    });
+    dialog.querySelector('[data-hole-grid]')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-sim-hole]');
+      if (!btn) return;
+      const n = Number(btn.dataset.simHole);
+      if (plan.format === 'custom') {
+        if (plan.customHoles.includes(n)) {
+          if (plan.customHoles.length > 1) plan.customHoles = plan.customHoles.filter(x => x !== n);
+        } else {
+          plan.customHoles = [...plan.customHoles, n];
+        }
+        plan.hole = plan.customHoles[0] ?? 1;
+      } else {
+        plan.hole = n;
+        if (plan.format === 'front9' || plan.format === 'back9' || plan.format === 'par3') plan.format = 'single';
+      }
+      showHole(n);
+      reflect();
+      onEdit?.();
+    });
+    dialog.querySelector('[data-hole-clear]')?.addEventListener('click', () => {
+      plan.customHoles = [plan.hole];
+      reflect();
       onEdit?.();
     });
     for (const closer of dialog.querySelectorAll('[data-close]')) closer.addEventListener('click', dismiss);
@@ -319,8 +404,13 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     dialog.querySelector('[data-practice]').onclick = () => {
       onEdit?.();
       close();
-      onLaunch(course.slug, 'play', { ...plan, sim: 'traning' });
+      onLaunch(course.slug, 'play', { ...plan, sim: 'traning', format: 'single' });
     };
+    dialog.querySelector('[data-ntp]')?.addEventListener('click', () => {
+      onEdit?.();
+      close();
+      onLaunch(course.slug, 'play', { ...plan, sim: 'utmaning', format: 'par3' });
+    });
     dialog.querySelector('[data-look]').addEventListener('click', () => launch(false));
     dialog.querySelector('[data-offline-action]').addEventListener('click', () => launch(false, true));
     const scroller = dialog.querySelector('.cs-scroll');
@@ -414,6 +504,10 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     const total = card.lengths[tee];
     length.textContent = Number.isFinite(total) ? total.toLocaleString('sv-SE') : '–';
     length.classList.remove('is-wait');
+    for (const h of card.holes) {
+      const parEl = dialog.querySelector(`[data-hole-par="${h.n}"]`);
+      if (parEl) parEl.textContent = `P${h.par}`;
+    }
 
     const guideTab = dialog.querySelector('[data-guide-wrap]');
     guideTab.hidden = !card.described;
@@ -524,6 +618,8 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     const named = teeName ? (course.tees?.names ?? []).indexOf(teeName) : -1;
     plan.tee = named >= 0 ? named : savedTee(storage(), course);
     if (!(plan.hole >= 1 && plan.hole <= course.holes)) plan.hole = 1;
+    plan.customHoles = (plan.customHoles || []).filter(n => n >= 1 && n <= course.holes);
+    if (!plan.customHoles.length) plan.customHoles = [plan.hole];
     if (!(guideHole >= 1 && guideHole <= course.holes)) guideHole = plan.hole;
     restoreScroll = 0;
     restoreFocus = '';
@@ -533,10 +629,49 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     dialog.querySelector('input[name="cs-layout"]:checked')?.focus({ preventScroll: true });
   }
 
+  function reflectHolePicker() {
+    const picker = dialog.querySelector('[data-hole-picker]');
+    if (!picker) return;
+    const showPicker = plan.mode === 'play' && ['single', 'custom', 'quick3', 'full'].includes(plan.format);
+    picker.hidden = !showPicker;
+    if (!showPicker) return;
+    const legend = dialog.querySelector('[data-hole-picker-legend]');
+    const clearBtn = dialog.querySelector('[data-hole-clear]');
+    const labels = {
+      single: `Välj hål att spela (Hål ${plan.hole})`,
+      custom: `Valda hål (${plan.customHoles.length} st): ${plan.customHoles.join(', ')}`,
+      quick3: `Starta 3-hålsrundan på hål ${plan.hole}`,
+      full: `Starthål för rundan (Hål ${plan.hole})`,
+    };
+    if (legend) legend.textContent = labels[plan.format] || 'Välj hål';
+    if (clearBtn) clearBtn.hidden = !(plan.format === 'custom' && plan.customHoles.length > 1);
+    for (const btn of dialog.querySelectorAll('[data-sim-hole]')) {
+      const n = Number(btn.dataset.simHole);
+      const on = plan.format === 'custom'
+        ? plan.customHoles.includes(n)
+        : plan.format === 'quick3'
+          ? [0, 1, 2].map(i => ((plan.hole - 1 + i) % course.holes) + 1).includes(n)
+          : plan.hole === n;
+      btn.setAttribute('aria-pressed', String(on));
+    }
+    const fmtRadio = dialog.querySelector(`input[name="cs-format"][value="${plan.format}"]`);
+    if (fmtRadio) fmtRadio.checked = true;
+  }
+
+  function simCtaLabel() {
+    if (plan.format === 'single') return `Spela hål ${plan.hole}`;
+    if (plan.format === 'front9') return 'Spela Första 9';
+    if (plan.format === 'back9') return 'Spela Sista 9';
+    if (plan.format === 'quick3') return `Snabbrunda · 3 hål från hål ${plan.hole}`;
+    if (plan.format === 'par3') return 'Spela Par 3-runda';
+    if (plan.format === 'custom') return `Spela ${plan.customHoles.length} valda hål`;
+    return plan.hole > 1 ? `Starta simuleringen · hål ${plan.hole}` : 'Starta simuleringen';
+  }
+
   function reflect() {
     dialog.dataset.mode = plan.mode;
     paintLayouts();
-    dialog.querySelector('[data-options-label]').textContent = plan.mode === 'play' ? 'Ljus och golfare' : 'Ljus';
+    dialog.querySelector('[data-options-label]').textContent = plan.mode === 'play' ? 'Golfare, kläder och ljus' : 'Ljus';
     updateLightLabel();
     const resume = plan.mode === 'map' && Boolean(activeRound);
     const teeLegend = dialog.querySelector('[data-tee-legend]');
@@ -545,12 +680,15 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       el.hidden = (el.dataset.only && !el.dataset.only.split(' ').includes(plan.mode))
         || (resume && el.hasAttribute('data-round-setup'));
     }
+    reflectHolePicker();
     checkOffline();
     const go = dialog.querySelector('[data-go]');
-    dialog.querySelector('[data-new-sim]').hidden = !(plan.mode === 'play' && checkpoint);
+    const newSim = dialog.querySelector('[data-new-sim]');
+    newSim.hidden = !(plan.mode === 'play' && checkpoint);
+    if (!newSim.hidden) newSim.textContent = `Ny simulering · ${simCtaLabel().replace(/^Starta simuleringen/, 'Full runda')}`;
     go.innerHTML = plan.mode === 'map'
       ? `${ICON.map}<span>${resume ? 'Fortsätt rundan' : 'Starta GPS-runda'}</span>`
-      : plan.mode === 'play' ? `${ICON.play}<span>${checkpoint ? `Fortsätt simuleringen · hål ${checkpoint.round.current}` : 'Starta simuleringen'}</span>`
+      : plan.mode === 'play' ? `${ICON.play}<span>${checkpoint ? `Fortsätt simuleringen · hål ${checkpoint.round.current}` : simCtaLabel()}</span>`
       : `${ICON.detailed}<span>Utforska i 3D</span>`;
     dialog.querySelector('[data-hint]').textContent = resume
       ? `GPS-rundan pågår${activeRound.hole ? ` på hål ${activeRound.hole}` : ''}.`
@@ -571,9 +709,27 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       hint.scrollIntoView({ block: 'nearest' });
       return;
     }
-    if (plan.mode === 'play') { try { storage()?.setItem(CHARACTER_KEY, plan.character); } catch {} }
+    if (plan.mode === 'play') {
+      try {
+        storage()?.setItem(CHARACTER_KEY, plan.character);
+        storage()?.setItem(PALETTE_KEY, plan.palette || 'default');
+        storage()?.setItem(HANDED_KEY, plan.handed || 'right');
+      } catch {}
+    }
     close();
-    onLaunch(course.slug, plan.mode, { tee: plan.tee, hole: plan.hole, light: plan.light, sim: plan.mode === 'play' ? 'ny' : undefined, character: plan.character, round: plan.mode === 'map' && round });
+    const launchHole = plan.format === 'custom' ? (plan.customHoles[0] ?? plan.hole)
+      : plan.format === 'front9' ? 1 : plan.format === 'back9' && course.holes >= 10 ? 10 : plan.hole;
+    onLaunch(course.slug, plan.mode, {
+      tee: plan.tee, hole: launchHole, light: plan.light,
+      sim: plan.mode === 'play' ? 'ny' : undefined,
+      character: plan.character,
+      format: plan.mode === 'play' ? plan.format : undefined,
+      customHoles: plan.mode === 'play' && plan.format === 'custom' ? plan.customHoles : undefined,
+      palette: plan.mode === 'play' ? plan.palette : undefined,
+      handed: plan.mode === 'play' ? plan.handed : undefined,
+      mulligans: plan.mode === 'play' ? plan.mulligans : undefined,
+      round: plan.mode === 'map' && round,
+    });
   }
 
   function dismiss() { if (onDismiss) onDismiss(); else close(); }
@@ -597,9 +753,13 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       if (!course) return;
       activeRound = liveRound(storage(), [course]);
       checkpoint = readPlayCheckpoint(storage(), slug, course.holes);
-      let character = 'female';
-      try { character = PLAY_CHARACTERS.some(c => c.id === storage()?.getItem(CHARACTER_KEY)) ? storage().getItem(CHARACTER_KEY) : 'female'; } catch {}
-      plan = { mode: MODES[mode] ? mode : 'detailed', tee: savedTee(storage(), course), hole: 1, light: null, character };
+      let character = 'female', palette = 'default', handed = 'right';
+      try {
+        character = PLAY_CHARACTERS.some(c => c.id === storage()?.getItem(CHARACTER_KEY)) ? storage().getItem(CHARACTER_KEY) : 'female';
+        palette = PLAY_PALETTES.some(p => p.id === storage()?.getItem(PALETTE_KEY)) ? storage().getItem(PALETTE_KEY) : 'default';
+        handed = storage()?.getItem(HANDED_KEY) === 'left' ? 'left' : 'right';
+      } catch {}
+      plan = { mode: MODES[mode] ? mode : 'detailed', tee: savedTee(storage(), course), hole: 1, light: null, character, format: 'full', customHoles: [1], palette, handed, mulligans: false };
       if (!readSettings(storage()).light) plan.light = PLAYER_DEFAULT_LIGHT;
       const validHole = n => Number.isInteger(n) && n > 0 && n <= course.holes;
       if (validHole(draft.hole)) plan.hole = draft.hole;
@@ -607,6 +767,16 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       if (MODES[draft.mode]) plan.mode = draft.mode;
       if (draft.handicap === null || Number.isFinite(draft.handicap)) plan.handicap = draft.handicap;
       if (PLAY_CHARACTERS.some(c => c.id === draft.character)) plan.character = draft.character;
+      if (PLAY_PALETTES.some(p => p.id === draft.palette)) plan.palette = draft.palette;
+      if (draft.handed === 'left' || draft.handed === 'right') plan.handed = draft.handed;
+      if (typeof draft.mulligans === 'boolean') plan.mulligans = draft.mulligans;
+      if (['full', 'front9', 'back9', 'quick3', 'single', 'par3', 'custom'].includes(draft.format)) plan.format = draft.format;
+      if (Array.isArray(draft.customHoles) && draft.customHoles.length) {
+        const clean = draft.customHoles.filter(validHole);
+        if (clean.length) plan.customHoles = clean;
+      } else {
+        plan.customHoles = [plan.hole];
+      }
       if (draft.light === NOW_LIGHT.player || LIGHTS.some(l => l.player === draft.light)) plan.light = draft.light;
       guideHole = validHole(draft.guideHole) ? draft.guideHole : plan.hole;
       restoreScroll = Math.max(0, Number(draft.scroll) || 0);

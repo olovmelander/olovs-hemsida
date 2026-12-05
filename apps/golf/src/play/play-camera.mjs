@@ -13,7 +13,7 @@ export function createPlayCamera({ camera, heightAt }) {
   const eye = camera.position.clone(), look = new THREE.Vector3();
   camera.getWorldDirection(look); look.multiplyScalar(20).add(eye);
   const goalEye = eye.clone(), goalLook = look.clone(), launchEye = eye.clone();
-  let stiffness = 3.2;
+  let stiffness = 3.2, shakeAmp = 0, shakeTime = 0, shakePhase = 0;
   const keepAbove = (p, clearance) => {
     const g = heightAt(p.x, p.z);
     if (Number.isFinite(g) && p.y < g + clearance) p.y = g + clearance;
@@ -23,18 +23,70 @@ export function createPlayCamera({ camera, heightAt }) {
   return {
     /** Snap to the goal (after a cut or a teleport). */
     snap() { eye.copy(goalEye); look.copy(goalLook); },
+    /** Subtle damped camera punch on pure driver strikes or hard trunk hits. */
+    impactShake(intensity = 0.04) {
+      shakeAmp = Math.max(shakeAmp, Math.min(0.08, intensity));
+      shakeTime = 0.14;
+    },
     /** Behind the ball, looking down the aim line. */
-    address(ball, yaw, { putt = false, distance = 150 } = {}) {
+    address(ball, yaw, { putt = false, distance = 150, handed = 'right' } = {}) {
       const d = dirOf(yaw), left = new THREE.Vector3(d.z, 0, -d.x);
+      const handSign = handed === 'left' ? -1 : 1;
       // A portrait screen sees a narrow slice: stand further back and a little
-      // toward the golfer (who stands left of the line), so she stays in frame.
+      // toward the golfer, so the golfer stays cleanly in frame.
       const narrow = Math.max(0, Math.min(1, (1.2 - camera.aspect) / .75));
       const back = (putt ? 3.1 : 4.6) * (1 + narrow * .75), high = (putt ? 1.25 : 1.9) * (1 + narrow * .25);
-      goalEye.copy(ball).addScaledVector(d, -back).addScaledVector(UP, high).addScaledVector(left, narrow * (putt ? .35 : .55));
+      goalEye.copy(ball).addScaledVector(d, -back).addScaledVector(UP, high).addScaledVector(left, narrow * (putt ? .35 : .55) * handSign);
       keepAbove(goalEye, 1.2);
       const ahead = putt ? Math.min(10, Math.max(3, distance)) : Math.min(60, Math.max(20, distance * .4));
       goalLook.copy(ball).addScaledVector(d, ahead).addScaledVector(UP, putt ? 0 : .8);
       stiffness = 3.2;
+    },
+    /** EA-style Zoom-to-Landing camera: drops right onto the aimed landing ring to read green/bunker slope. */
+    targetZoom(ball, target, yaw) {
+      const d = new THREE.Vector3(target.x - ball.x, 0, target.z - ball.z);
+      const dist = d.length();
+      if (dist < 1e-3) d.copy(dirOf(yaw)); else d.multiplyScalar(1 / dist);
+      const side = new THREE.Vector3(-d.z, 0, d.x);
+      const back = Math.min(22, Math.max(9, dist * 0.14));
+      const high = Math.min(14, Math.max(4.8, back * 0.62));
+      goalEye.copy(target).addScaledVector(d, -back).addScaledVector(side, back * 0.16).addScaledVector(UP, high);
+      keepAbove(goalEye, 2.2);
+      goalLook.copy(target).addScaledVector(UP, 0.35);
+      stiffness = 3.6;
+    },
+    /** EA-style low green-level crouch camera behind the ball for reading subtle putt break. */
+    puttLow(ball, cup) {
+      const d = new THREE.Vector3(cup.x - ball.x, 0, cup.z - ball.z);
+      const dist = d.length();
+      if (dist < 1e-3) d.set(0, 0, 1); else d.multiplyScalar(1 / dist);
+      goalEye.copy(ball).addScaledVector(d, -1.85).addScaledVector(UP, 0.62);
+      const aheadG = heightAt(goalEye.x + d.x * 0.45, goalEye.z + d.z * 0.45);
+      const behindG = heightAt(goalEye.x - d.x * 0.3, goalEye.z - d.z * 0.3);
+      const maxG = Math.max(heightAt(goalEye.x, goalEye.z), Number.isFinite(aheadG) ? aheadG : -1e9, Number.isFinite(behindG) ? behindG : -1e9);
+      if (Number.isFinite(maxG) && goalEye.y < maxG + 0.52) goalEye.y = maxG + 0.52;
+      goalLook.copy(ball).addScaledVector(d, Math.min(dist, 9)).addScaledVector(UP, 0.08);
+      stiffness = 4.0;
+    },
+    /** EA-style reverse putt-read camera crouching behind the cup looking back at the ball. */
+    puttReverse(ball, cup) {
+      const d = new THREE.Vector3(ball.x - cup.x, 0, ball.z - cup.z);
+      const dist = d.length();
+      if (dist < 1e-3) d.set(0, 0, 1); else d.multiplyScalar(1 / dist);
+      goalEye.copy(cup).addScaledVector(d, -2.35).addScaledVector(UP, 0.72);
+      keepAbove(goalEye, 0.54);
+      goalLook.copy(ball).addScaledVector(UP, 0.06);
+      stiffness = 3.8;
+    },
+    /** EA Heartbeat Moment: low dramatic pin-side zoom tracking an incoming near-hole-out or eagle putt. */
+    heartbeat(ball, cup, start) {
+      const line = new THREE.Vector3(cup.x - start.x, 0, cup.z - start.z);
+      if (line.lengthSq() < 1e-5) line.set(0, 0, 1); else line.normalize();
+      const side = new THREE.Vector3(-line.z, 0, line.x);
+      goalEye.copy(cup).addScaledVector(line, 2.5).addScaledVector(side, 1.35).addScaledVector(UP, 0.68);
+      keepAbove(goalEye, 0.42);
+      goalLook.copy(ball).lerp(cup, 0.35);
+      stiffness = 5.4;
     },
     /** High over the landing zone, looking down the hole (the overview). */
     overview(ball, target, yaw) {
@@ -149,8 +201,16 @@ export function createPlayCamera({ camera, heightAt }) {
     update(dt) {
       const a = 1 - Math.exp(-stiffness * dt);
       eye.lerp(goalEye, a); look.lerp(goalLook, a);
-      keepAbove(eye, .8);
+      keepAbove(eye, .28);
       camera.position.copy(eye);
+      if (shakeTime > 0 && shakeAmp > 1e-4) {
+        shakeTime = Math.max(0, shakeTime - dt);
+        shakePhase += dt * 78;
+        const env = (shakeTime / 0.14) * shakeAmp;
+        camera.position.x += Math.sin(shakePhase * 1.1) * env;
+        camera.position.y += Math.cos(shakePhase * 1.7) * env * 0.8;
+        if (shakeTime <= 0) shakeAmp = 0;
+      }
       camera.lookAt(look);
     },
   };

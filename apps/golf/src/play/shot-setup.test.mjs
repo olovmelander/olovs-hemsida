@@ -3,7 +3,7 @@ import { DEFAULT_BAG } from '../engine/caddie.js';
 import { launchState, simulateShot, BALL, seeded } from './ball-physics.mjs';
 import {
   playBag, launchFor, flatShot, shotTypesFor, swingFor, fitSetup, lieQuality, slopeLie, slopeWords, suggestShot, puttPlaysLike, STOCK_SETUP,
-  clubReach,
+  clubReach, caddieAdvice,
 } from './shot-model.mjs';
 import { tempoOf, dragSwing, stickSwing } from './swing-input.mjs';
 import { deadZone, readPad } from './gamepad-input.mjs';
@@ -110,9 +110,18 @@ describe('the shot\'s setup', () => {
   it('the caddie hands over a chip by the green, a pitch a little out and a full iron from the fairway', () => {
     expect(suggestShot(clubs, 12, 'fairway').type).toBe('chip');
     expect(suggestShot(clubs, 60, 'fairway').type).toBe('pitch');
-    const approach = suggestShot(clubs, 140, 'fairway');
-    expect(approach.type).toBe('full');
+    expect(suggestShot(clubs, 140, 'fairway').type).toBe('full');
     expect(suggestShot(clubs, 6, 'green').club.cat).toBe('putter');
+    expect(shotTypesFor(byCat('sw'), 'sand')).toContain('blast');
+    expect(suggestShot(clubs, 18, 'sand').type).toBe('blast');
+  });
+  it('flips side slope for left-handed golfers and formats concise caddie advice', () => {
+    const rh = slopeLie(x => -x * .1, 0, 0, 0, 'right');
+    const lh = slopeLie(x => -x * .1, 0, 0, 0, 'left');
+    expect(rh.side).toBeGreaterThan(5);
+    expect(lh.side).toBeLessThan(-5);
+    expect(caddieAdvice({ putt: true, plays: { dh: 0.14, total: 5.2 }, sideSlopeCm: -12 })).toContain('Uppför 14 cm');
+    expect(caddieAdvice({ lie: 'sand', windMs: 4.2, windWord: 'Motvind', plays: { wind: 9 }, toPin: 145, clubName: 'Järn 7' })).toContain('Bunkerslag');
   });
 });
 

@@ -48,6 +48,7 @@ export const SHOT_TYPES = Object.freeze({
   pitch: { label: 'Pitch', speed: .76, launch: 1.1, spin: 1.02, error: .7, swing: 'Wedge' },
   chip:  { label: 'Chip', speed: .32, launch: .72, spin: .6, error: .55, swing: 'Wedge' },
   flop:  { label: 'Flopp', speed: .56, launch: 1.6, spin: 1.12, error: 1.25, swing: 'Wedge' },
+  blast: { label: 'Bunker', speed: .48, launch: 1.72, spin: 1.28, error: .82, swing: 'Wedge' },
   bump:  { label: 'Bump & run', speed: .23, launch: .5, spin: .3, error: .6, swing: 'Wedge' },
 });
 /* Shape, height and spin, each a step from the stock shot. */
@@ -57,10 +58,13 @@ export const SPINS = Object.freeze({ '-1': 'Toppspinn', 0: 'Normal spinn', 1: 'B
 export const STOCK_SETUP = Object.freeze({ type: 'full', shape: 0, height: 0, spin: 0 });
 const WEDGES = new Set(['pw', 'gw', 'sw', 'lw']);
 
-/** The shot types a club can play. */
-export function shotTypesFor(club) {
+/** The shot types a club can play (adds Bunker splash/blast on wedges in sand). */
+export function shotTypesFor(club, lie = null) {
   if (!club || club.cat === 'putter') return ['full'];
-  if (WEDGES.has(club.cat)) return club.cat === 'pw' ? ['full', 'punch', 'pitch', 'chip'] : ['full', 'punch', 'pitch', 'chip', 'flop'];
+  if (WEDGES.has(club.cat)) {
+    const base = club.cat === 'pw' ? ['full', 'punch', 'pitch', 'chip'] : ['full', 'punch', 'pitch', 'chip', 'flop'];
+    return lie === 'sand' && club.cat !== 'pw' ? [...base, 'blast'] : base;
+  }
   if (club.cat === 'iron7' || club.cat === 'iron8' || club.cat === 'iron9') return ['full', 'punch', 'bump'];
   if (/^iron/.test(club.cat) || club.cat === 'hybrid') return ['full', 'punch'];
   return ['full'];
@@ -74,8 +78,8 @@ export function swingFor(club, type = 'full') {
   return club.swing === 'Wedge' ? 'Iron' : club.swing;
 }
 /** A setup that fits the club: an unplayable type falls back to full, the short game is straight. */
-export function fitSetup(club, setup = STOCK_SETUP) {
-  const type = shotTypesFor(club).includes(setup.type) ? setup.type : 'full';
+export function fitSetup(club, setup = STOCK_SETUP, lie = null) {
+  const type = shotTypesFor(club, lie).includes(setup.type) ? setup.type : 'full';
   const clampStep = (x, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(x) || 0)));
   return { type, shape: shapeable(type) && club.cat !== 'putter' ? clampStep(setup.shape, -2, 2) : 0,
     height: club.cat === 'putter' ? 0 : clampStep(setup.height, -1, 1), spin: club.cat === 'putter' ? 0 : clampStep(setup.spin, -1, 1) };
@@ -83,14 +87,14 @@ export function fitSetup(club, setup = STOCK_SETUP) {
 
 /**
  * The set-up after a change of club: the new club starts its own full swing, a
- * punch, the shape, height and spin kept where it can play them. A chip, pitch or
- * flop stays only from one wedge to another, where the short game is chosen club
- * by club. (Carried on to an iron or a wood, a chip read as that club's distance.)
+ * punch, the shape, height and spin kept where it can play them. A chip, pitch,
+ * flop or bunker blast stays only from one wedge to another, where the short game
+ * is chosen club by club.
  */
-export function setupForClub(setup, from, to) {
+export function setupForClub(setup, from, to, lie = null) {
   const wedge = c => WEDGES.has(c?.cat);
   const keep = setup.type === 'full' || setup.type === 'punch' || (wedge(from) && wedge(to));
-  return fitSetup(to, { ...setup, type: keep ? setup.type : 'full' });
+  return fitSetup(to, { ...setup, type: keep ? setup.type : 'full' }, lie);
 }
 
 /* How the ball sits. The lie % is the share of a clean strike's speed the lie
@@ -116,15 +120,16 @@ export function lieQuality(surface, rand = Math.random, { plugged = false } = {}
 /**
  * The slope under a ball, against the aim: up is the rise along the aim in
  * degrees (positive uphill), side is the tilt across it (positive when the ball
- * sits above the feet of a right-handed golfer, who stands left of the ball).
+ * sits above the feet — flipped for a left-handed golfer).
  */
-export function slopeLie(heightAt, x, z, yaw) {
+export function slopeLie(heightAt, x, z, yaw, handed = 'right') {
   const n = groundNormal(heightAt, x, z, .6);
   const d = [Math.sin(yaw), Math.cos(yaw)], left = [Math.cos(yaw), -Math.sin(yaw)];
   // The ground's gradient is (-nx, -nz) / ny.
   const gx = -n[0] / n[1], gz = -n[2] / n[1];
   const deg = g => Math.atan(g) * 180 / Math.PI;
-  const up = deg(gx * d[0] + gz * d[1]), side = -deg(gx * left[0] + gz * left[1]);
+  const handSign = handed === 'left' ? -1 : 1;
+  const up = deg(gx * d[0] + gz * d[1]), side = -deg(gx * left[0] + gz * left[1]) * handSign;
   const clampDeg = a => Math.max(-15, Math.min(15, a));
   return { up: clampDeg(up), side: clampDeg(side) };
 }
@@ -246,7 +251,7 @@ export function launchFor({ club, power, face = 0, path = 0, lie = 'fairway', ya
   const spec = CLUB_LAUNCH[club.cat] || CLUB_LAUNCH.iron7;
   const effect = LIE_EFFECT[lie] || LIE_EFFECT.fairway;
   const q = quality || { speed: 1, spin: 1, launch: 0, error: 1 };
-  const set = fitSetup(club, setup), type = SHOT_TYPES[set.type];
+  const set = fitSetup(club, setup, lie), type = SHOT_TYPES[set.type];
   const s = slope || { up: 0, side: 0 };
   // A forced swing past 100% gains a little speed and loses accuracy.
   const over = Math.max(0, p - 1);
@@ -310,7 +315,7 @@ const GREEN_HALF = 15;
  * with no end, a low shot ran 100 m and more, which no real green allows.)
  */
 export function flatShot(club, power, lie = 'fairway', setup = STOCK_SETUP, quality = null, landOn = 'fairway', pin = null) {
-  const set = fitSetup(club, setup);
+  const set = fitSetup(club, setup, lie);
   const shaped = landOn === 'green' && Number.isFinite(pin) ? Math.round(pin) : null;
   const key = `${club.cat}:${club.carry}:${power.toFixed(4)}:${lie}:${set.type}:${set.height}:${set.spin}:${quality ? `${quality.speed}:${quality.spin}:${quality.launch}` : ''}:${landOn}:${shaped ?? ''}`;
   if (flats.has(key)) return flats.get(key);
@@ -338,7 +343,7 @@ export function flatShot(club, power, lie = 'fairway', setup = STOCK_SETUP, qual
 export function clubReach(club, lie = 'fairway', setup = STOCK_SETUP, quality = null) {
   if (!club || club.cat === 'putter') return null;
   const shot = flatShot(club, 1, lie, setup, quality);
-  return fitSetup(club, setup).type === 'full' ? shot.carry : shot.total;
+  return fitSetup(club, setup, lie).type === 'full' ? shot.carry : shot.total;
 }
 
 /**
@@ -354,7 +359,7 @@ export function clubReach(club, lie = 'fairway', setup = STOCK_SETUP, quality = 
  */
 export function planPower(club, distance, lie = 'fairway', setup = STOCK_SETUP, quality = null, landOn = 'fairway') {
   if (club.cat === 'putter') return null;
-  return powerFor(club, distance, lie, fitSetup(club, setup), quality, landOn);
+  return powerFor(club, distance, lie, fitSetup(club, setup, lie), quality, landOn);
 }
 
 /**
@@ -393,18 +398,60 @@ export function suggestShot(clubs, distance, lie = 'fairway') {
   if (lie === 'green') return { club: clubs.find(c => c.cat === 'putter'), type: 'full' };
   const playing = clubs.filter(c => c.cat !== 'putter');
   const reach = (club, type) => flatShot(club, 1, lie, { type }).total;
+  if (lie === 'sand' && distance <= 32) {
+    const blasts = playing.filter(c => shotTypesFor(c, 'sand').includes('blast')).sort((a, b) => a.carry - b.carry);
+    const blast = blasts.find(c => reach(c, 'blast') >= distance * 0.95) || blasts.at(-1);
+    if (blast) return { club: blast, type: 'blast' };
+  }
   if (lie !== 'sand' && distance <= 40) {
     // Short of the green's edge: the chip that reaches with the least loft, a lob when it must.
-    const chips = playing.filter(c => shotTypesFor(c).includes('chip')).sort((a, b) => a.carry - b.carry);
+    const chips = playing.filter(c => shotTypesFor(c, lie).includes('chip')).sort((a, b) => a.carry - b.carry);
     const chip = chips.find(c => reach(c, 'chip') >= distance * 1.05);
     if (chip) return { club: chip, type: 'chip' };
   }
   if (distance <= 95) {
-    const pitches = playing.filter(c => shotTypesFor(c).includes('pitch')).sort((a, b) => a.carry - b.carry);
+    const pitches = playing.filter(c => shotTypesFor(c, lie).includes('pitch')).sort((a, b) => a.carry - b.carry);
     const pitch = pitches.find(c => reach(c, 'pitch') >= distance * 1.04 && c.carry * (LIE_EFFECT[lie]?.speed ?? 1) * 1.08 >= distance * 1.15);
     if (pitch) return { club: pitch, type: 'pitch' };
   }
   return { club: suggestClub(clubs, distance, lie), type: 'full' };
+}
+
+/** Concise one-line Swedish tour caddie read for the HUD. */
+export function caddieAdvice({ toPin = 0, plays = null, windMs = 0, windWord = '', lie = 'fairway', quality = null, hazards = [], putt = false, sideSlopeCm = 0, clubName = '' } = {}) {
+  const parts = [];
+  if (putt) {
+    const cm = Math.round(Math.abs(plays?.dh || 0) * 100);
+    if (cm >= 3) parts.push(`${plays.dh > 0 ? 'Uppför' : 'Nedför'} ${cm} cm`);
+    else parts.push('Plant');
+    if (Math.abs(sideSlopeCm) >= 3) {
+      parts.push(`faller ${Math.abs(Math.round(sideSlopeCm))} cm åt ${sideSlopeCm > 0 ? 'höger' : 'vänster'}`);
+    } else {
+      parts.push('rak linje');
+    }
+    if (plays?.total != null) parts.push(`spela ${plays.total < 10 ? plays.total.toFixed(1).replace('.', ',') : Math.round(plays.total)} m`);
+    return parts.join(' · ');
+  }
+  if (lie === 'sand') {
+    parts.push(quality?.label === 'Pluggad' ? 'Pluggad i sanden · ta extra kraft' : 'Bunkerslag · sikta högt och mjukt');
+  } else if (quality && quality.pct < 84) {
+    parts.push(`Tungt läge (${quality.pct} %) · ta mer klubba`);
+  }
+  if (windMs >= 2.2) {
+    const wDir = windWord ? windWord.split(' · ')[0].toLowerCase() : 'vind';
+    const wDiff = plays && Number.isFinite(plays.wind) && Math.abs(plays.wind) >= 2 ? ` (${plays.wind > 0 ? '+' : '−'}${Math.abs(Math.round(plays.wind))} m)` : '';
+    parts.push(`${wDir[0].toUpperCase()}${wDir.slice(1)} ${windMs.toFixed(1).replace('.', ',')} m/s${wDiff}`);
+  } else if (plays && Number.isFinite(plays.slope) && Math.abs(plays.slope) >= 3) {
+    parts.push(`${plays.slope > 0 ? 'Uppför' : 'Nedför'} (${plays.slope > 0 ? '+' : '−'}${Math.abs(Math.round(plays.slope))} m)`);
+  }
+  if (hazards?.length) {
+    const z = hazards[0];
+    parts.push(z.type === 'vatten' ? `vatten vid ${Math.round(z.from)}–${Math.round(z.to)} m` : `bunker vid ${Math.round(z.from)} m`);
+  }
+  if (!parts.length && clubName && toPin > 15) {
+    parts.push(`Rent läge · ${clubName} mot målet`);
+  }
+  return parts.slice(0, 2).join(' · ');
 }
 
 /** A putt's length as it plays: a rise of h metres adds (5/7) h / roll of flat green. */

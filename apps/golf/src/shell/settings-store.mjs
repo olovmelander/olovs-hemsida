@@ -36,6 +36,14 @@ export const PLAY_CHARACTERS = Object.freeze([
   Object.freeze({ id: 'female', label: 'Kvinna' }),
   Object.freeze({ id: 'male', label: 'Man' }),
 ]);
+/* Curated Nordic tour outfit palettes applied at runtime with zero extra asset bytes. */
+export const PLAY_PALETTES = Object.freeze([
+  Object.freeze({ id: 'default', label: 'Nordisk Tour', swatch: '#2c5e3f' }),
+  Object.freeze({ id: 'archipelago', label: 'Skärgård', swatch: '#244b73' }),
+  Object.freeze({ id: 'sand', label: 'Sand & Grädde', swatch: '#c9b38c' }),
+  Object.freeze({ id: 'midnight', label: 'Tour Svart', swatch: '#262b30' }),
+]);
+const PLAY_FORMATS = new Set(['full', 'front9', 'back9', 'quick3', 'single', 'par3', 'custom']);
 export const modeOfRoute = route => Object.keys(MODES).find(mode => MODES[mode].route === route) || null;
 
 /* ---------------------------------------------------------------- the lights
@@ -155,8 +163,16 @@ export function launchUrl(slug, mode, { phone = false, settings = DEFAULTS, plan
   if (phone || mode === 'play') params.set('karta', '0');
   if (mode === 'play') {
     params.set('spela', '1');
-    if (['ny', 'fortsatt', 'traning'].includes(plan?.sim)) params.set('sim', plan.sim);
+    if (['ny', 'fortsatt', 'traning', 'utmaning'].includes(plan?.sim)) params.set('sim', plan.sim);
     if (PLAY_CHARACTERS.some(c => c.id === plan?.character)) params.set('golfare', plan.character);
+    if (plan?.format && plan.format !== 'full' && PLAY_FORMATS.has(plan.format)) params.set('format', plan.format);
+    if (plan?.format === 'custom' && Array.isArray(plan?.customHoles) && plan.customHoles.length) {
+      const clean = [...new Set(plan.customHoles.map(Number).filter(n => Number.isInteger(n) && n >= 1))];
+      if (clean.length) params.set('halval', clean.join(','));
+    }
+    if (plan?.palette && plan.palette !== 'default' && PLAY_PALETTES.some(p => p.id === plan.palette)) params.set('palett', plan.palette);
+    if (plan?.handed === 'left') params.set('hand', 'v');
+    if (plan?.mulligans === true) params.set('mulligan', '1');
   }
   for (const [key, value] of detailedParams(settings)) params.set(key, value);
   /* a game is played from behind the golfer: the course's own start view does not apply */

@@ -32,11 +32,16 @@ export function createRibbonTracer({ scene, camera, max = 600, color = '#fff2c4'
   mesh.renderOrder = 3; mesh.frustumCulled = false;
   scene.add(mesh);
 
+  let currentWidth = widthPx;
   const points = [];
   const tangent = new THREE.Vector3(), toEye = new THREE.Vector3(), side = new THREE.Vector3(), lastSide = new THREE.Vector3(1, 0, 0);
   return {
     mesh,
     get count() { return points.length; },
+    setStyle({ color: nextColor = '#fff2c4', widthPx: nextWidth = widthPx } = {}) {
+      material.color.set(nextColor);
+      currentWidth = nextWidth;
+    },
     reset() { points.length = 0; geometry.setDrawRange(0, 0); },
     push(x, y, z) {
       if (points.length >= max) return;
@@ -58,7 +63,7 @@ export function createRibbonTracer({ scene, camera, max = 600, color = '#fff2c4'
         side.crossVectors(tangent, toEye);
         if (side.lengthSq() < 1e-10) side.copy(lastSide); else side.normalize();
         lastSide.copy(side);
-        const half = Math.max(.012, widthPx * .5 * perPixel * distance);
+        const half = Math.max(.012, currentWidth * .5 * perPixel * distance);
         const o = i * 6;
         positions[o] = p[0] - side.x * half; positions[o + 1] = p[1] - side.y * half; positions[o + 2] = p[2] - side.z * half;
         positions[o + 3] = p[0] + side.x * half; positions[o + 4] = p[1] + side.y * half; positions[o + 5] = p[2] + side.z * half;

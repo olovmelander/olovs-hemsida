@@ -131,6 +131,8 @@ body.pl-on canvas{touch-action:none}
 .pl-map-size::before{content:'–';font:700 15px/28px Outfit,system-ui,sans-serif}
 .pl-map.small .pl-map-size::before{content:'+'}
 .pl-map::after{content:'Hålkarta';position:absolute;left:10px;top:9px;font:650 var(--bv-type-caption)/1 var(--bv-font);letter-spacing:.1em;text-transform:uppercase;color:rgba(234,243,236,.78);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.pl-map.is-drop{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,162,58,.38),var(--bv-shadow-hud)}
+.pl-map.is-drop::after{content:'Släpp boll';color:var(--amber)}
 .pl-map.small::after{display:none}
 
 /* -- the dock: club and setup -- */
@@ -155,6 +157,64 @@ body.pl-on canvas{touch-action:none}
 
 /* -- the swing -- */
 .pl-swing{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:8px}
+.pl-swing-stage{position:relative;display:grid;place-items:center}
+.pl-arc{position:absolute;right:56px;top:-6px;width:118px;height:226px;pointer-events:none;overflow:visible}
+.pl-arc-track{stroke:rgba(234,243,236,.16);stroke-width:6;stroke-linecap:round}
+.pl-arc-over{stroke:rgba(240,162,58,.35);stroke-width:6;stroke-linecap:round}
+.pl-arc-fill{stroke:var(--turf);stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .04s linear,stroke .12s}
+.pl-swing.over .pl-arc-fill{stroke:var(--amber)}
+.pl-arc-target{fill:var(--amber);stroke:#0b1a13;stroke-width:1.5;opacity:0}
+.pl-arc-dot{fill:#ffffff;stroke:var(--turf-hi);stroke-width:2;opacity:0}
+.pl-swing[data-method=tap] .pl-swing-stage{display:none}
+.pl-swing-fb{position:absolute;right:calc(100% + 12px);bottom:28px;display:grid;gap:5px;min-width:146px;padding:8px 11px;border-radius:12px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .22s,transform .24s var(--ease)}
+.pl-swing-fb.show{opacity:1;transform:none}
+.pl-fb-bar{position:relative;display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.12)}
+.pl-fb-bar i{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--turf-hi);border-radius:2px}
+.pl-fb-bar b{position:absolute;top:50%;left:calc(50% + var(--x,0) * 42%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.pl-swing-fb em{font:650 12px/1.2 var(--bv-font);font-style:normal;color:var(--ink);text-align:center;white-space:nowrap}
+.pl-swing-fb.good em{color:var(--turf-hi)}.pl-swing-fb.bad em{color:var(--amber)}
+
+/* -- EA-style quick actions, caddie read, live flight telemetry, heartbeat & spin pad -- */
+.pl-caddie{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:10px;background:rgba(95,208,122,.10);border:1px solid rgba(95,208,122,.22);font-size:12.5px;line-height:1.3;color:#dcf4e2}
+.pl-caddie::before{content:'CADDIE';font:750 9.5px/1 var(--bv-font);letter-spacing:.12em;color:var(--turf-hi);flex:none}
+.pl-quick-bar{position:absolute;left:var(--gap);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);display:flex;flex-wrap:wrap;gap:6px;max-width:min(480px,calc(100vw - 150px))}
+.pl-qpill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:999px;font:650 12px/1 var(--bv-font);color:var(--ink);cursor:pointer;transition:border-color .18s,background .18s}
+.pl-qpill:hover{border-color:rgba(160,230,185,.38)}
+.pl-qpill[aria-pressed=true]{border-color:var(--amber);color:#ffe4b8;background:rgba(240,162,58,.18)}
+.pl-qpill.mulligan{border-color:rgba(240,162,58,.45);color:#ffdca3}
+.pl-telemetry{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);display:flex;align-items:stretch;gap:0;padding:8px 6px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:41}
+.pl-telemetry.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.pl-tel-cell{display:grid;justify-items:center;gap:2px;padding:2px 14px;border-left:1px solid rgba(255,255,255,.10)}
+.pl-tel-cell:first-child{border-left:0}
+.pl-tel-cell small{font:650 10px/1 var(--bv-font);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.pl-tel-cell b{font:700 18px/1.1 var(--bv-font);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pl-tel-cell.hi b{color:var(--turf-hi)}
+.pl-apex{position:fixed;left:0;top:0;transform:translate(-50%,-125%);padding:4px 9px;border-radius:999px;background:rgba(8,20,14,.84);border:1px solid rgba(255,217,125,.55);color:#ffe7a3;font:700 11.5px/1 var(--bv-font);font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .22s;z-index:39}
+.pl-apex.show{opacity:1}
+.pl-heartbeat{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:38;background:radial-gradient(ellipse at center,transparent 48%,rgba(120,16,24,.34) 100%)}
+.pl-heartbeat.show{opacity:1;animation:pl-hb 0.9s ease-in-out infinite}
+@keyframes pl-hb{0%,100%{opacity:.55}35%{opacity:1}}
+.pl-spinpad{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 84px);display:none;grid-template-columns:repeat(3,38px);gap:4px;padding:8px;border-radius:16px;z-index:41}
+.pl-spinpad.show{display:grid}
+.pl-spinpad span{grid-column:1/-1;text-align:center;font:700 10px/1.1 var(--bv-font);letter-spacing:.1em;text-transform:uppercase;color:var(--turf-hi);margin-bottom:2px}
+.pl-spinpad button{width:38px;height:38px;border:1px solid var(--bv-hairline-strong);border-radius:10px;background:var(--bv-surface-2);color:var(--ink);font:700 16px/1 var(--bv-font);cursor:pointer}
+.pl-spinpad button:active,.pl-spinpad button.hit{background:rgba(95,208,122,.28);border-color:var(--turf)}
+.pl-ntp-bar{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:14px;padding:8px 16px;border-radius:999px;font-size:13px;z-index:41}
+.pl-ntp-bar.show{display:inline-flex}
+.pl-ntp-bar b{color:var(--turf-hi);font-variant-numeric:tabular-nums}
+.pl-hole-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:4px 0 12px}
+.pl-hole-card{display:grid;justify-items:center;gap:3px;padding:10px 6px;border-radius:12px;border:1px solid var(--bv-hairline-strong);background:var(--bv-surface-2);color:var(--ink);cursor:pointer;font-family:var(--bv-font);transition:border-color .16s,background .16s}
+.pl-hole-card:hover{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
+.pl-hole-card.current{border-color:var(--turf);background:rgba(95,208,122,.16)}
+.pl-hole-card b{font:750 18px/1 var(--bv-font);font-variant-numeric:tabular-nums}
+.pl-hole-card small{font:600 11px/1 var(--bv-font);color:var(--dim)}
+.pl-hole-card em{font:700 11px/1 var(--bv-font);font-style:normal;color:var(--turf-hi)}
+.pl-guide-actions{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--edge)}
+.pl-guide-actions .pl-btn{min-height:38px;padding:0 12px;font-size:13px}
+.pl-pal-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pl-pal-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--bv-hairline-strong);border-radius:10px;background:var(--bv-surface-2);color:var(--dim);font:600 12px/1 var(--bv-font);cursor:pointer}
+.pl-pal-btn i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.pl-pal-btn[aria-pressed=true]{background:var(--bv-surface-3);border-color:var(--bv-selected-border);color:var(--ink)}
 .pl-method{display:inline-flex;padding:2px;border-radius:var(--bv-radius-control-touch);background:var(--bv-surface-solid);border:1px solid var(--bv-hairline-strong)}
 .pl-method button{min-width:44px;min-height:44px;padding:0 6px;border:1px solid transparent;border-radius:var(--bv-radius-control);background:transparent;color:var(--dim);font:650 var(--bv-type-footnote) var(--bv-font);cursor:pointer}
 .pl-method button[aria-pressed=true]{background:var(--bv-surface-3);border-color:var(--bv-selected-border);color:var(--ink)}
@@ -198,7 +258,7 @@ body.pl-on canvas{touch-action:none}
 .pl-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .pl-result-heading button{min-height:44px}
 .pl-shot-review summary{padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:650}
-.pl-hud:has(.pl-swing.off) :is(.pl-dock,.pl-swing,.pl-help,.pl-cond,.pl-dist){visibility:hidden}
+.pl-hud:has(.pl-swing.off) :is(.pl-dock,.pl-swing,.pl-help,.pl-cond,.pl-dist,.pl-quick-bar){visibility:hidden}
 
 /* -- the banner -- */
 .pl-banner{position:absolute;left:50%;top:21%;transform:translate(-50%,-10px) scale(.97);min-width:240px;padding:14px 26px 14px;text-align:center;opacity:0;transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
@@ -382,6 +442,12 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-setup-panel .pl-seg{flex:1 1 100%;flex-wrap:nowrap}
   .pl-setup-panel .pl-seg button{flex:1 1 0;min-width:0;padding:0 4px}
   .pl-pad{width:80px;height:184px}
+  .pl-arc{display:none}
+  .pl-quick-bar{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px);max-width:calc(100vw - 118px)}
+  .pl-qpill{min-height:30px;padding:0 9px;font-size:11px}
+  .pl-telemetry{padding:6px 4px;max-width:calc(100vw - 20px)}
+  .pl-tel-cell{padding:2px 8px}
+  .pl-tel-cell b{font-size:14.5px}
   .pl-help{display:none}
   .pl-actions .pl-primary{flex-basis:100%}
   .pl-swing[data-method=tap]{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px)}
@@ -502,7 +568,10 @@ const DIAL = `<svg class="pl-dial" viewBox="-32 -32 64 64" aria-hidden="true">
   <circle class="hub" r="3.2"/>
 </svg>`;
 
-export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView, onSetup, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit }) {
+export function createPlayHud({
+  onMenu, onResult, onCloseResult, onClub, onView, onSetup, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit,
+  onHolePicker, onTargetZoom, onPracticeSwing, onMulligan, onPinToggle, onDropToggle, onSpinNudge,
+}) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   const bars = document.createElement('div'); bars.className = 'pl-bars'; bars.innerHTML = '<i></i><i></i>'; document.body.append(bars);
   const root = document.createElement('div'); root.className = 'pl-hud';
@@ -519,6 +588,7 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
         <aside class="pl-guide pl-glass" id="pl-guide" data-guide-panel hidden aria-label="Banguide">
           <button class="pl-guide-close" type="button" data-guide-close aria-label="Stäng banguiden">×</button>
           <span class="pl-k">Banguide</span><h3 data-guide-title></h3><p class="pl-guide-sub" data-guide-sub></p><p data-guide-note></p><p class="pl-guide-from" data-guide-facts></p>
+          <div class="pl-guide-actions"><button type="button" class="pl-btn pl-ghost" data-open-holes>Byt hål ›</button></div>
         </aside>
       </div>
       <button type="button" class="pl-dist-toggle pl-glass" data-dist-toggle aria-expanded="false">Bak · Mitt · Fram ▾</button>
@@ -528,6 +598,7 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
           <span><i>Bak</i><b data-g="back">–</b></span><span class="mid"><i>Mitt</i><b data-g="centre">–</b></span><span><i>Fram</i><b data-g="front">–</b></span>
         </div>
         <div class="pl-dist-rows" data-rows></div>
+        <div class="pl-caddie" data-caddie hidden></div>
       </section>
       <button type="button" class="pl-stats pl-glass" data-stats aria-haspopup="dialog" hidden>
         <b data-result-outcome></b><span data-result-length></span><em>Slagdata ›</em>
@@ -579,12 +650,35 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
         <li><span>Byt klubba</span><b><kbd>↑</kbd> <kbd>↓</kbd></b></li>
         <li><span>Slagtyp / Form</span><b><kbd>T</kbd> · <kbd>Q</kbd> <kbd>E</kbd></b></li>
         <li><span>Höjd / Spinn</span><b><kbd>W</kbd> <kbd>S</kbd> · <kbd>Z</kbd> <kbd>X</kbd></b></li>
-        <li><span>Byt kameravy / Greenvy</span><b><kbd>C</kbd> · <kbd>G</kbd></b></li>
-        <li><span>Banguide / Hålkarta</span><b><kbd>B</kbd> · <kbd>M</kbd></b></li>
+        <li><span>Byt kameravy / Greenvy / Målvy</span><b><kbd>C</kbd> · <kbd>G</kbd> · <kbd>F</kbd></b></li>
+        <li><span>Övningssving / Flagga i-ur / Mulligan</span><b><kbd>V</kbd> · <kbd>I</kbd> · <kbd>U</kbd></b></li>
+        <li><span>Banguide / Hålkarta / Byt hål</span><b><kbd>B</kbd> · <kbd>M</kbd> · <kbd>K</kbd></b></li>
         <li><span>Repris / Byt ljus</span><b><kbd>R</kbd> · <kbd>L</kbd></b></li>
         <li><span>Ren vy / Meny</span><b><kbd>H</kbd> · <kbd>Esc</kbd></b></li>
       </ul>
     </div>
+    <div class="pl-quick-bar" data-quick-bar>
+      <button type="button" class="pl-qpill pl-glass" data-zoom-btn title="Zooma till landningszon (F)">Målvy</button>
+      <button type="button" class="pl-qpill pl-glass" data-practice-swing title="Övningssving utan att slå bollen (V)">Övningssving</button>
+      <button type="button" class="pl-qpill pl-glass" data-pin-btn hidden title="Flagga i eller ur vid puttning (I)">Flagga: I</button>
+      <button type="button" class="pl-qpill pl-glass" data-drop-btn hidden aria-pressed="false" title="Släpp boll var som helst på kartan">Släpp boll</button>
+      <button type="button" class="pl-qpill pl-glass mulligan" data-mulligan-btn hidden title="Ta om senaste slaget (U)">Mulligan</button>
+    </div>
+    <div class="pl-telemetry pl-glass" data-telemetry aria-hidden="true">
+      <div class="pl-tel-cell"><small>Distans</small><b data-tel-dist>0 m</b></div>
+      <div class="pl-tel-cell"><small>Höjd</small><b data-tel-apex>0 m</b></div>
+      <div class="pl-tel-cell"><small>Bollfart</small><b data-tel-speed>0 km/h</b></div>
+      <div class="pl-tel-cell"><small>Spinn</small><b data-tel-spin>0 rpm</b></div>
+      <div class="pl-tel-cell hi"><small>Till hål</small><b data-tel-pin>–</b></div>
+    </div>
+    <div class="pl-spinpad pl-glass" data-spinpad aria-label="Spinn i luften">
+      <span>Spinn i luften</span>
+      <i></i><button type="button" data-spin="up" aria-label="Mer bakspinn">↑</button><i></i>
+      <button type="button" data-spin="left" aria-label="Skruva vänster">←</button><button type="button" data-spin="down" aria-label="Mer rull">↓</button><button type="button" data-spin="right" aria-label="Skruva höger">→</button>
+    </div>
+    <div class="pl-ntp-bar pl-glass" data-ntp-bar aria-live="polite"></div>
+    <div class="pl-apex" data-apex aria-hidden="true"></div>
+    <div class="pl-heartbeat" data-heartbeat aria-hidden="true"></div>
     <div class="pl-power pl-glass" data-power></div>
     <div class="pl-banner pl-glass" data-banner role="status"><b></b><span></span></div>
     <div class="pl-third pl-glass" data-third aria-live="polite"><span class="pl-third-kicker" data-third-kicker></span><b data-third-title></b><span class="pl-third-sub" data-third-sub></span><p data-third-body></p></div>
@@ -603,6 +697,19 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
   q('[data-practice-exit]').onclick = onPracticeExit;
   q('[data-view]').onclick = () => onView?.();
   q('[data-replay]').onclick = () => onReplay?.();
+  q('[data-open-holes]')?.addEventListener('click', () => { toggleGuide(false); onHolePicker?.(); });
+  q('[data-zoom-btn]')?.addEventListener('click', () => onTargetZoom?.());
+  q('[data-practice-swing]')?.addEventListener('click', () => onPracticeSwing?.());
+  q('[data-pin-btn]')?.addEventListener('click', () => onPinToggle?.());
+  q('[data-drop-btn]')?.addEventListener('click', () => onDropToggle?.());
+  q('[data-mulligan-btn]')?.addEventListener('click', () => onMulligan?.());
+  q('[data-spinpad]')?.addEventListener('click', e => {
+    const b = e.target.closest('button[data-spin]');
+    if (!b) return;
+    b.classList.add('hit');
+    setTimeout(() => b.classList.remove('hit'), 180);
+    onSpinNudge?.(b.dataset.spin);
+  });
   const skipButton = q('[data-skip]');
   skipButton.onclick = onSkip;
   let cinemaLauncher = null;
@@ -695,7 +802,7 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
     },
     /** The distance panel and the conditions card. */
     shot({ toPin, lie, liePct = null, lieTitle = '', slope = '', plays = '', playsTitle = '', windMs = 0, windDeg = 0, windLabel = '', windWord = '',
-      green = null, target = null, hazards = [], cond = null, toLabel = 'Till hål' }) {
+      green = null, target = null, hazards = [], cond = null, toLabel = 'Till hål', caddie = '' }) {
       q('[data-to-label]').textContent = toLabel;
       q('[data-to]').innerHTML = `${metres(toPin)}<small>m</small>`;
       const bugDist = q('[data-bug-dist]');
@@ -738,6 +845,62 @@ export function createPlayHud({ onMenu, onResult, onCloseResult, onClub, onView,
       q('[data-lie]').closest('.pl-cond-row').title = lieTitle;
       q('[data-cond-row]').hidden = !cond;
       if (cond) { q('[data-cond]').textContent = cond.label; q('[data-cond-row]').title = cond.note; }
+      const cadEl = q('[data-caddie]');
+      if (cadEl) { cadEl.textContent = caddie || ''; cadEl.hidden = !caddie; }
+    },
+    /** Contextual quick action pills above the club dock. */
+    quick({ putting = false, zoomActive = false, pinIn = true, dropAvailable = false, dropActive = false, mulliganAvailable = false } = {}) {
+      const zoomBtn = q('[data-zoom-btn]');
+      if (zoomBtn) {
+        zoomBtn.textContent = putting ? (zoomActive ? 'Bakom boll' : 'Låg putt') : (zoomActive ? 'Bakom boll' : 'Målvy');
+        zoomBtn.setAttribute('aria-pressed', String(zoomActive));
+      }
+      const pinBtn = q('[data-pin-btn]');
+      if (pinBtn) {
+        pinBtn.hidden = !putting;
+        pinBtn.textContent = pinIn ? 'Flagga: I' : 'Flagga: Ur';
+        pinBtn.setAttribute('aria-pressed', String(!pinIn));
+      }
+      const dropBtn = q('[data-drop-btn]');
+      if (dropBtn) {
+        dropBtn.hidden = !dropAvailable;
+        dropBtn.setAttribute('aria-pressed', String(dropActive));
+      }
+      const mulBtn = q('[data-mulligan-btn]');
+      if (mulBtn) mulBtn.hidden = !mulliganAvailable;
+    },
+    /** Live in-flight TrackMan telemetry card; pass null to hide. */
+    telemetry(data) {
+      const el = q('[data-telemetry]');
+      if (!el) return;
+      if (!data) { el.classList.remove('show'); return; }
+      q('[data-tel-dist]').textContent = `${metres(data.dist)} m`;
+      q('[data-tel-apex]').textContent = `${Math.round(Math.max(0, data.height))} m`;
+      q('[data-tel-speed]').textContent = `${Math.round(data.speedKmh)} km/h`;
+      q('[data-tel-spin]').textContent = data.spinRpm > 0 ? `${Math.round(data.spinRpm / 50) * 50} rpm` : '–';
+      q('[data-tel-pin]').textContent = `${metres(data.toPin)} m`;
+      el.classList.add('show');
+    },
+    /** Floating 2D apex callout tag projected from 3D peak position. */
+    apexTag(data) {
+      const el = q('[data-apex]');
+      if (!el) return;
+      if (!data) { el.classList.remove('show'); return; }
+      el.textContent = `Apex ${Math.round(data.height)} m`;
+      el.style.left = `${data.x.toFixed(1)}px`;
+      el.style.top = `${data.y.toFixed(1)}px`;
+      el.classList.add('show');
+    },
+    /** Dramatic Heartbeat Moment vignette overlay. */
+    heartbeat(on) { q('[data-heartbeat]')?.classList.toggle('show', Boolean(on)); },
+    /** Arcade in-flight spin control pad (Lätt difficulty only). */
+    spinPad(on) { q('[data-spinpad]')?.classList.toggle('show', Boolean(on)); },
+    /** Nearest-to-Pin challenge status pill. */
+    ntp(text) {
+      const el = q('[data-ntp-bar]');
+      if (!el) return;
+      el.innerHTML = text || '';
+      el.classList.toggle('show', Boolean(text));
     },
     /** The club and how far it goes from here as set up (play-mode reachOf). Where that is not the
         bag's own full carry, the number says why on hover. */

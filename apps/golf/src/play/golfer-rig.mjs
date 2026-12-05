@@ -9,12 +9,17 @@ const clamp = THREE.MathUtils.clamp;
 const restPoses = new WeakMap();
 
 /** Stand the golfer so that this club's contact point sits on the ball, aimed along yaw. */
-export function standAtBall(golfer, ball, yaw, swing, heightAt, clipName = null) {
+export function standAtBall(golfer, ball, yaw, swing, heightAt, clipName = null, handed = 'right') {
   const key = clipName && golfer.clips.has(clipName) ? clipName : GOLF_SWINGS[swing];
   const clip = golfer.clips.get(key) || golfer.clips.get(GOLF_SWINGS[swing]);
+  const lefty = handed === 'left';
+  golfer.root.scale.set(lefty ? -1 : 1, 1, 1);
   const dir = [Math.sin(yaw), Math.cos(yaw)];
-  golfer.root.rotation.y = shotYawForDirection(dir[0], dir[1], clip.shotDirection || [1, 0, 0]);
-  const contact = new THREE.Vector3(...(clip.contact || [0, .02135, .75]));
+  const rawShotDir = clip.shotDirection || [1, 0, 0];
+  const shotDir = lefty ? [-rawShotDir[0], rawShotDir[1], rawShotDir[2]] : rawShotDir;
+  golfer.root.rotation.y = shotYawForDirection(dir[0], dir[1], shotDir);
+  const rawContact = clip.contact || [0, .02135, .75];
+  const contact = new THREE.Vector3(lefty ? -rawContact[0] : rawContact[0], rawContact[1], rawContact[2]);
   contact.applyAxisAngle(UP, golfer.root.rotation.y);
   const x = ball.x - contact.x, z = ball.z - contact.z;
   // The stance plane is the ball's ground; leg IK takes up each foot's own.
@@ -29,6 +34,8 @@ export function restoreLegs(golfer) {
 
 /** Fit each leg to the ground under its foot, within 16 cm, and tilt the foot to the slope. */
 export function fitFeet(root, heightAt) {
+  // Mirrored left-handed rig uses negative root X scale; keep clean clip legs to avoid handedness inversion in IK.
+  if (root.scale.x < 0) { restPoses.set(root, []); return; }
   root.updateMatrixWorld(true);
   const original = [];
   const ground = root.position.y;

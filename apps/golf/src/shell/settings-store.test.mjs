@@ -89,6 +89,16 @@ describe('launchUrl', () => {
     expect(q(launchUrl('visby', 'detailed', { plan: { tee: 9, hole: 0, light: 'disco' } }))).toEqual({ bana: 'visby' });
   });
 
+  it('encodes flexible Spela formats, custom holes, palettes, left-handed and mulligan only when non-default', () => {
+    expect(q(launchUrl('visby', 'play', {
+      plan: { sim: 'ny', format: 'custom', customHoles: [3, 7, 14], hole: 3, palette: 'archipelago', handed: 'left', mulligans: true },
+    }))).toEqual({
+      bana: 'visby', karta: '0', spela: '1', sim: 'ny', format: 'custom', halval: '3,7,14', palett: 'archipelago', hand: 'v', mulligan: '1', hal: '3',
+    });
+    expect(q(launchUrl('visby', 'play', { plan: { sim: 'utmaning', format: 'par3', palette: 'default', handed: 'right', mulligans: false } })))
+      .toEqual({ bana: 'visby', karta: '0', spela: '1', sim: 'utmaning', format: 'par3' });
+  });
+
   it('keeps the tee where the map reads it, and falls back on the course\'s own', () => {
     const course = { slug: 'visby', tees: { names: ['63', '59', '55'], def: 2 } };
     expect(savedTee(memory(), course)).toBe(2);

@@ -7,6 +7,14 @@ import { color, dot, float, max, normalView, positionViewDirection } from 'three
 const SKIN_SCATTER_TINT = { female: '#e07a5f', male: '#b85c3e' };
 const HAIR_SHEEN_TINT = { female: '#b98b60', male: '#4d3c30' };
 
+/** Curated Nordic tour outfit palettes applied at runtime with 0 KB extra GLB data. */
+export const GOLFER_PALETTES = Object.freeze({
+  default:     { id: 'default',     label: 'Nordisk Tour',  polo: null,      trim: null,      bottom: null,      hat: null,      accent: '#2c5e3f' },
+  archipelago: { id: 'archipelago', label: 'Skärgård',      polo: '#244b73', trim: '#e8eff7', bottom: '#d8d3c5', hat: '#1b3552', accent: '#3d7bb3' },
+  sand:        { id: 'sand',        label: 'Sand & Grädde', polo: '#ece4d3', trim: '#8a6b43', bottom: '#4d463c', hat: '#c8b48e', accent: '#c9b38c' },
+  midnight:    { id: 'midnight',    label: 'Tour Svart',    polo: '#262b30', trim: '#5fd07a', bottom: '#1c2024', hat: '#1e2226', accent: '#5fd07a' },
+});
+
 /** Copy standard PBR fields from a GLTF MeshStandardMaterial onto a NodeMaterial. */
 function copyStandardProps(src, dst) {
   dst.name = src.name;
@@ -136,5 +144,39 @@ export function enhanceGolferMaterials(golfer) {
     if (Array.isArray(obj.material)) obj.material = obj.material.map(convert);
     else obj.material = convert(obj.material);
   });
+  return golfer;
+}
+
+function paletteSlot(name = '') {
+  const lower = name.toLowerCase();
+  if (lower.includes('| polo') || lower.includes('| placket')) return 'polo';
+  if (lower.includes('| collar') || lower.includes('| tipping') || lower.includes('| sleeve band') || lower.includes('| tie')) return 'trim';
+  if (lower.includes('| trousers') || lower.includes('| skort')) return 'bottom';
+  if (lower.includes('| headwear') || lower.includes('| cap seam') || lower.includes('| bill under')) return 'hat';
+  return null;
+}
+
+/** Apply a curated outfit palette to an already-loaded golfer at runtime (reversible to 'default'). */
+export function applyGolferPalette(golfer, paletteId = 'default') {
+  if (!golfer?.root) return golfer;
+  const pal = GOLFER_PALETTES[paletteId] || GOLFER_PALETTES.default;
+  if (!golfer._baseColors) golfer._baseColors = new WeakMap();
+  const seen = new Set();
+  golfer.root.traverse(obj => {
+    if (!obj.isMesh || !obj.material) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const mat of mats) {
+      if (!mat || seen.has(mat) || !mat.color) continue;
+      seen.add(mat);
+      const slot = paletteSlot(mat.name);
+      if (!slot) continue;
+      if (!golfer._baseColors.has(mat)) golfer._baseColors.set(mat, mat.color.clone());
+      const hex = pal[slot];
+      if (hex) mat.color.set(hex);
+      else mat.color.copy(golfer._baseColors.get(mat));
+      if (mat.sheenColor) mat.sheenColor.copy(mat.color).lerp(new THREE.Color('#ffffff'), 0.45);
+    }
+  });
+  golfer.palette = pal.id;
   return golfer;
 }

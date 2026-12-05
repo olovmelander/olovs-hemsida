@@ -478,6 +478,57 @@
 .cs-offline-tools .cs-ghost { min-width: var(--bv-hit); padding-inline: var(--bv-space-3); }
 .cs .cs-offline-tools[hidden], .cs-offline-tools [hidden] { display: none; }
 .cs-actions [hidden] { display: none; }
+.cs-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-2); }
+.cs-actions-row[hidden] { display: none; }
+
+/* Simulator format & free hole selection */
+.cs-formats { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-format { position: relative; cursor: pointer; }
+.cs-format input { position: absolute; opacity: 0; pointer-events: none; }
+.cs-format span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 11px; border-radius: var(--bv-radius-pill);
+  border: 1px solid var(--bv-hairline-strong); background: var(--bv-surface-2);
+  color: var(--bv-ink-2); font: 600 var(--bv-type-footnote)/1 var(--bv-font);
+  transition: background-color var(--bv-dur-state), border-color var(--bv-dur-state), color var(--bv-dur-state);
+}
+.cs-format input:checked + span {
+  background: var(--bv-surface-3); border-color: var(--bv-selected-border);
+  color: var(--bv-ink-1); box-shadow: var(--bv-shadow-1);
+}
+.cs-format input:focus-visible + span { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
+.cs-hole-picker { display: grid; gap: 8px; }
+.cs-hole-picker[hidden] { display: none; }
+.cs-hole-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.cs-hole-chip {
+  display: grid; place-items: center; min-height: 38px; padding: 4px 2px;
+  border-radius: var(--bv-radius-control); border: 1px solid var(--bv-hairline-strong);
+  background: var(--bv-surface-2); color: var(--bv-ink-2); cursor: pointer;
+  font: 700 var(--bv-type-footnote)/1 var(--bv-font); font-variant-numeric: tabular-nums;
+  transition: background-color var(--bv-dur-state), border-color var(--bv-dur-state), color var(--bv-dur-state);
+}
+.cs-hole-chip small { font: 550 10px/1 var(--bv-font); color: var(--bv-ink-3); margin-top: 2px; }
+.cs-hole-chip[aria-pressed="true"] {
+  background: rgba(95, 208, 122, 0.18); border-color: var(--bv-turf); color: var(--bv-ink-1);
+}
+.cs-hole-chip[aria-pressed="true"] small { color: var(--bv-turf-hi); }
+.cs-hole-chip:focus-visible { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
+.cs-hole-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 var(--bv-type-caption)/1.3 var(--bv-font); color: var(--cs-ink-3); }
+.cs-hole-meta button { border: 0; background: transparent; color: var(--bv-turf-hi); font: 650 var(--bv-type-caption)/1 var(--bv-font); cursor: pointer; padding: 4px 2px; }
+.cs-palettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cs-palette { position: relative; cursor: pointer; }
+.cs-palette input { position: absolute; opacity: 0; pointer-events: none; }
+.cs-palette span {
+  display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 10px;
+  border-radius: var(--bv-radius-control); border: 1px solid var(--bv-hairline-strong);
+  background: var(--bv-surface-2); color: var(--bv-ink-2); font: 600 var(--bv-type-footnote)/1 var(--bv-font);
+}
+.cs-palette i { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+.cs-palette input:checked + span { background: var(--bv-surface-3); border-color: var(--bv-selected-border); color: var(--bv-ink-1); }
+.cs-palette input:focus-visible + span { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .cs-hole-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 .cs-go {
   display: flex;
   align-items: center;
