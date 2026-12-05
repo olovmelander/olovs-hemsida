@@ -148,6 +148,8 @@ an empty cell is no promise that the hole is right.
 | The sand audit named all 33 bunkers with Bro Hof's white-sand bands | the audit's own count, then the sand measured on the 2025 photo | 3 | `sand` in `trace-config.json` |
 | The catalogue row lost its startup and prepared records when the pack changed | the walkthrough's summary (prepared data 0 of 4) | 5 | `build-startup-packs.mjs` and the bakes; `check-prepared-startup.mjs` |
 | The map's land and the measured roofs were tied to the old pack | `map-shores.test.mjs` and `house-kit.test.mjs` | 5 | those tests |
+| Every pond beside play up to 0.32 m low in Detaljerad 3D (the 15th's a stepped patch in half its basin) while the map filled it: the boot read its levels off ground it had carved first | the owner's phone pictures of the 15th in both modes (5 December) | 8 | the frontier carves no bed under a world (`worldCarvesWater`) and `check-prepared-water.mjs` sets every lake against the map's bake; see [the water in both modes](../visual-water-modes-2026-12-05.md) |
+| The 15th's pond, once level, grew a tail up a swale east of its outline, 31.6 m past it at its tip, in both modes | the owner ("not sure this little tail should be here") | 8 | the outline bounds the water (`water-reach.mjs` `band`, `waterDryGround`) and its ditch test |
 
 ## Decisions
 

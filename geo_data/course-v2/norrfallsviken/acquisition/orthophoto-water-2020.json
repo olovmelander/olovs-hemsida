@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "groundId": "norrfallsviken",
+  "horizontalCrs": "EPSG:3006",
+  "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
+  "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
+  "generatedAt": "2026-12-05T12:25:10.888243Z",
+  "windows": [
+    {
+      "id": "water-1-2020",
+      "rasterFile": "water-1-2020.tif",
+      "sha256": "a6ac7041597e12c58f6f9706593f80ce7fe654b46dc0304f501ff3d90306c64e",
+      "bytes": 151998163,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        678326.0,
+        6987675.0,
+        679608.0,
+        6988565.0
+      ],
+      "width": 8012,
+      "height": 5562,
+      "geoTransform": [
+        678326.0,
+        0.1600099850224663,
+        0.0,
+        6988565.0,
+        0.0,
+        -0.1600143833153542
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2020",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 47.4,
+        "solarAzimuthDeg": 176.68,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o69875_6775_25_mr20",
+          "capturedAt": "2020-05-22T10:32:41Z",
+          "collection": "orto-u2-2020"
+        }
+      ]
+    },
+    {
+      "id": "water-2-2020",
+      "rasterFile": "water-2-2020.tif",
+      "sha256": "388acee91becfda24fbf07775c8c72b3840fc0a1e5de78a8fe4c44be7900081e",
+      "bytes": 141196231,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        678326.0,
+        6988565.0,
+        679608.0,
+        6989454.0
+      ],
+      "width": 8012,
+      "height": 5556,
+      "geoTransform": [
+        678326.0,
+        0.1600099850224663,
+        0.0,
+        6989454.0,
+        0.0,
+        -0.16000719942404606
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2020",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 47.4,
+        "solarAzimuthDeg": 176.68,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o69875_6775_25_mr20",
+          "capturedAt": "2020-05-22T10:32:41Z",
+          "collection": "orto-u2-2020"
+        }
+      ]
+    }
+  ]
+}

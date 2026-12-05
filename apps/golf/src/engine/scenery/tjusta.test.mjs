@@ -16,10 +16,6 @@ describe('Tjusta\'s scenery', () => {
     expect(luminance(tjusta.groundAppearance.palette.sand)).toBeLessThan(GLOW.threshold * 0.6);
   });
 
-  it('carves its ponds with the world: the terrain was flown with them full', () => {
-    expect(tjusta.deferWaterBedToWorld).toBe(true);
-  });
-
   it('plants conifers in the woods and broadleaves round the farm', () => {
     const share = (x, z) => {
       let conifers = 0;

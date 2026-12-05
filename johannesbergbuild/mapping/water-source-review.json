@@ -460,7 +460,20 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.03
+      "baselineRuntimeLevelLegacyMetres": 16.03,
+      "traced": {
+        "body": "johannesberg-w04",
+        "pieces": [
+          {
+            "packIndex": 3,
+            "fingerprint": "3294|-808.79|-599.6|cd257797"
+          },
+          {
+            "packIndex": 4,
+            "fingerprint": "29|-237.97|-290.81|7be4c182"
+          }
+        ]
+      }
     },
     {
       "id": "w539915583",
@@ -662,7 +675,20 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.7
+      "baselineRuntimeLevelLegacyMetres": 16.7,
+      "traced": {
+        "body": "johannesberg-w05",
+        "pieces": [
+          {
+            "packIndex": 5,
+            "fingerprint": "1435|8.13|-270.41|0b8a5297"
+          },
+          {
+            "packIndex": 6,
+            "fingerprint": "43|328.37|-248.4|004774f3"
+          }
+        ]
+      }
     },
     {
       "id": "w539915581",
@@ -792,7 +818,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.06
+      "baselineRuntimeLevelLegacyMetres": 16.06,
+      "traced": {
+        "body": "johannesberg-w06",
+        "pieces": [
+          {
+            "packIndex": 7,
+            "fingerprint": "523|-369.8|-612.07|28628723"
+          }
+        ]
+      }
     },
     {
       "id": "w539915582",
@@ -938,7 +973,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.71
+      "baselineRuntimeLevelLegacyMetres": 16.71,
+      "traced": {
+        "body": "johannesberg-w07",
+        "pieces": [
+          {
+            "packIndex": 8,
+            "fingerprint": "384|279.55|-156.94|e211ac3c"
+          }
+        ]
+      }
     },
     {
       "id": "w539915584",
@@ -1104,7 +1148,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.64
+      "baselineRuntimeLevelLegacyMetres": 16.64,
+      "traced": {
+        "body": "johannesberg-w08",
+        "pieces": [
+          {
+            "packIndex": 9,
+            "fingerprint": "385|-61.82|-176.32|4c49036f"
+          }
+        ]
+      }
     },
     {
       "id": "w539915585",
@@ -1206,7 +1259,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.74
+      "baselineRuntimeLevelLegacyMetres": 16.74,
+      "traced": {
+        "body": "johannesberg-w09",
+        "pieces": [
+          {
+            "packIndex": 10,
+            "fingerprint": "165|-95.31|-268.82|7d229c63"
+          }
+        ]
+      }
     },
     {
       "id": "w539915586",
@@ -1332,7 +1394,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 17.06
+      "baselineRuntimeLevelLegacyMetres": 17.06,
+      "traced": {
+        "body": "johannesberg-w10",
+        "pieces": [
+          {
+            "packIndex": 11,
+            "fingerprint": "243|-229.67|438.13|6c70e7d8"
+          }
+        ]
+      }
     },
     {
       "id": "w539915578",
@@ -1446,7 +1517,16 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.22
+      "baselineRuntimeLevelLegacyMetres": 16.22,
+      "traced": {
+        "body": "johannesberg-w11",
+        "pieces": [
+          {
+            "packIndex": 12,
+            "fingerprint": "192|-170.51|-578.54|4a450724"
+          }
+        ]
+      }
     },
     {
       "id": "trace-pond-18-north",
@@ -1560,7 +1640,17 @@
       ],
       "shorelineDecision": "retain mapped bank footprint; orthophoto corroborates location, reeds and vegetated margins; do not adopt the DTM-only flood outline",
       "shorelineUncertaintyMetres": 2,
-      "baselineRuntimeLevelLegacyMetres": 16.11
+      "baselineRuntimeLevelLegacyMetres": 16.11,
+      "mergedInto": "w539915580",
+      "traced": {
+        "body": "johannesberg-w12",
+        "merged": "johannesberg-w04"
+      }
     }
-  ]
+  ],
+  "tracedWater": {
+    "record": "geo_data/course-v2/johannesberg/water/traced-water.json",
+    "pinnedOn": "2026-12-05",
+    "about": "Each pond is drawn with its trace (traced.pieces: the index every layout draws each piece at, and its ring's fingerprint), matched in place of its baseline; the baseline, controls and levels are the September review's. A pond merged into another (mergedInto) is drawn as part of it, at its level."
+  }
 }

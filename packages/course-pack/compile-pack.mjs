@@ -4,8 +4,11 @@ import zlib from 'node:zlib';
 import { writePack } from './lib.mjs';
 import { runtimeScenery } from './runtime-scenery.mjs';
 import { runtimeWater } from './runtime-water.mjs';
+import { applyTracedWater } from './traced-water.mjs';
 
-export function compilePack({ model, heightfields: hf, cover = null, slug }) {
+/* `tracedWater`: the layout's traced water (traced-water.mjs), which every ground's water is drawn with once it
+   is traced and looked at; without it the model's water is compiled as it was. */
+export function compilePack({ model, heightfields: hf, cover = null, slug, tracedWater = null }) {
 const OLD = model.lakeLevel !== undefined;
 /* -- verbatim from the builds' embed.mjs; do not "improve" the key order -------- */
 const vec = {
@@ -20,7 +23,7 @@ const vec = {
     name: h.name, note: h.note, shape: h.shape,
     ...(OLD ? { sp: h.sp } : {}),
   })),
-  water: model.water.map(runtimeWater),
+  water: applyTracedWater(model.water, tracedWater).map(runtimeWater),
   /* the older schema always carried marking; a newer build carries it once its
      reconcile has a rule set to place it from (Ängsö's Lokala regler, Johannesberg's
      hole plans) */

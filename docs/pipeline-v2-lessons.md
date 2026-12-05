@@ -111,8 +111,9 @@ one change with one bake:
   is an error.
 - **One sand or two is a measurement.** Read the raked sand's brightness in one exposure across both routings.
   A waste area is its own ground class, and must not also be drawn as a sheet over it.
-- **The laser can be older than the ground,** and a ground flown with full ponds needs its water read before any
-  bed is carved.
+- **The laser can be older than the ground,** and a lake's water is read before any bed is carved: on every ground
+  since 5 December, not only one flown with full ponds (five grounds without the flag stood 44 of 50 ponds low in
+  Detaljerad 3D, which the map's bake did not; see [the water in both modes](visual-water-modes-2026-12-05.md)).
 - **A new ground has no baseline;** placed trees need the first generation as theirs.
 - **Line endings are part of a checksum,** and published JSON is canonical (`v2-index.json` has no final newline).
 - **A campus model starts from the laser:** roof breaks and cornices tabulated along the building's own axes,

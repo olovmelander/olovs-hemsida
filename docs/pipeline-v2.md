@@ -165,6 +165,7 @@ and `layer-decisions.json` (practice areas, walls, bridges, plates, cart rows). 
 | Read the photo round every hole against the model's sand, both ways | `$PX -e mapping python packages/course-geo/mapping/audit-sand.py --config <build>/mapping/trace-config.json --compare <leaf-off photo>` |
 | Say what each thing it named is | `node packages/course-geo/mapping/sand-audit.mjs --build <build> --verdict id="what it is"` or `--fault id="what is wrong, and what will put it right"` |
 | Water, facilities, infrastructure, from the ground's `layer-decisions.json` | `mapping/prepare-osm-context.py`, then `$PX -e mapping python packages/course-geo/mapping/build-layers.py --config <build>/mapping/trace-config.json` (one builder for every ground: a ground brings decisions, not a script) |
+| Every water body traced from the photos and the laser, on a published ground (its packs drawn from the record, whatever builder made them) | `node tools/water-trace.mjs --ground <ground>`, then `--record`, the blind sheets to the `ring-reviewer` agent and `--second`, each doubt answered (a decision in `geo_data/course-v2/<ground>/water/water-decisions.json` and a trace again, or `--resolve`/`--fault`), `--check --looked`; see [the water tracing](water-tracing-2026-12-05.md) |
 | Which rings need a look: the new ones and the ones that moved | `node packages/course-geo/mapping/ring-review.mjs --build <build>` (it prints the command that draws them) |
 | Those rings on the photo, both photo years; every ring, worst score first, the first time | `$PX -e mapping python packages/course-geo/mapping/render-ring-sheets.py --config <build>/mapping/trace-config.json --compare <leaf-off photo> [--only <ring id>,...]` |
 | Record the look | `node packages/course-geo/mapping/ring-review.mjs --build <build> --record --reviewer "<who, on what>"` |
@@ -429,6 +430,7 @@ Generate the ground's walkthrough first if it has none; it works on every publis
 | --- | --- | --- | --- |
 | A tee, green, bunker or fairway outline | its `decisions.json` | stages 3, 4, the six stages, promote, map pictures | that ground: `gpu-pass.mjs --only <slugs>` |
 | A water edge, wall, bridge, plate or cart row | `layer-decisions.json` | `course-rebuild.mjs --from layers`, then as above | that ground |
+| A traced water body's shape (a doubt, a newer photo) | `geo_data/course-v2/<ground>/water/water-decisions.json`, or new photo years | `course-rebuild.mjs --from water`: the trace, its looks, the packs (`emit-pack.mjs` or the stages) | that ground |
 | The card (lengths, par, index, a new tee) | `card.json` and the scorecard reference | stage 4, the six stages, promote, `emit-manifest.mjs --only` | that ground |
 | A newer photo | stage 1 for the window | all of stage 3, with a full ring review | that ground |
 | Newer terrain or laser | stage 2 | everything after it | that ground |
@@ -472,7 +474,9 @@ Each row is a fault that happened, and what stands in its way now.
 | A campus model that is too bright, too heavy or not what its manifest says | `validate-facility-glb.mjs`, the campus loader's tests | 5 |
 | A pond whose outline misses its basin, or that stands at the height of its bank | `audit-water-levels.mjs --check`: the lines every accepted pond keeps (`tools/water-line.mjs`) | 5 |
 | White stakes drawn across a hole's play, so Spela calls a ball on its own fairway or green out (Veckefjärden's 2nd, 3rd, 5th, 12th and 14th, found playing) | the quality gate, item 8: every tee shot and approach onto the hole's own ground replayed against the stakes (`tools/out-of-bounds-shots.mjs`) | 5 |
-| Ponds standing low inside their banks because the engine read its level from carved ground | **a picture only** (the first look); `deferWaterBedToWorld` is the fix | 6 |
+| Ponds standing low inside their banks because the engine read its level from carved ground (Bro Hof, 24 November; Ängsö's 15th and four other grounds until 5 December) | the frontier carves no bed under a world (`worldCarvesWater`), and `check-prepared-water.mjs` sets every lake's level in Detaljerad 3D against the map's bake | 8 |
+| Water drawn past its outline onto a fairway, up a ditch or over a saddle into the next hollow, in both modes (Upsala's 3rd and 13th, Veckefjärden's 6th and 9th, Ängsö's 15th, found by the owner on 5 December) | the outline bounds the water: the band of its own precision and the ground mapped dry (`water-reach.mjs` `band`, `waterDryGround`), held by `water-reach.test.mjs` | 5 |
+| A water outline that was a builder's sketch, a plate, a hand ring or a lake cut into pieces (every ground until 5 December) | `water-trace.mjs`: every body under the photos traced, looked at and blind-reviewed, its record drawn by every pack (`water-trace.node-test.mjs`) | 3 |
 | A mapped surface painted by the ground and laid as a sheet as well | `mapped-surface-once.test.mjs`, on every published course | 5 |
 | A surface wrong at a distance for another reason | **a picture only** | 6 |
 | The water's reflection finding ground under an opaque sheet (Visby's 32 m squares, 27 November) | **a picture only**; compare `?waterreflect=0` | 6 |
@@ -483,7 +487,7 @@ Each row is a fault that happened, and what stands in its way now.
 | A check that needs a private file | the rehearsal in a clean worktree | 8 |
 | A walkthrough that has gone stale | its test | always |
 
-The three rows marked "a picture only" are the gaps. Until a check exists for each, the first look is the gate.
+The rows marked "a picture only" are the gaps. Until a check exists for each, the first look is the gate.
 
 ## What a ground writes by hand
 
@@ -501,7 +505,6 @@ The three rows marked "a picture only" are the gaps. Until a check exists for ea
   - the sand's colour, if measured on the photo;
   - buildings the kit would guess wrong (`houseKitBuildings`) and the clubhouse fallback;
   - `species`: which broadleaves and conifers grow there, or every typed broadleaf is drawn a birch;
-  - `deferWaterBedToWorld`, when the ground was flown with its ponds full;
   - the campus, if it has one;
 - `course-workflows/<ground>/trees.json` for the tree pipeline;
 - the start menu's rows (card): `shell/course-places.mjs` (place, and `HOST_CLUB` for a second routing),

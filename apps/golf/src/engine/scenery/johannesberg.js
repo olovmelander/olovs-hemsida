@@ -13,7 +13,7 @@
    when that asset is unavailable; the name match still distinguishes the golf
    clubhouse from the manor. */
 export { applyGroundSurfaceReview, groundAppearance } from './johannesberg-ground-surfaces.mjs';
-export { applyWaterSourceReview, reviewedWaterLevel, deferWaterBedToWorld } from './johannesberg-water.mjs';
+export { applyWaterSourceReview, reviewedWaterLevel } from './johannesberg-water.mjs';
 import roofColours from './johannesberg-roof-colours.json' with { type: 'json' };
 
 /* The houses on Johannesberg's ground are drawn with the house kit (engine/house-kit.mjs; owner request,

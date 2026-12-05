@@ -18,8 +18,10 @@ export const PUTTOM_PREVIEW_CONFIG = Object.freeze({
      tiles. Derived from compile-puttom-surface-preview.mjs's output, never
      typed -- see docs/v2-course-runbook.md. */
   /* Recompiled from the 2026-09-09 orthophoto review. Native interpreted
-     boundaries are retained; unresolved camera positions do not invent pads. */
-  surfaceDescriptorSha256: 'a51b2fc96eea0646c7001ace84e3bf26f2366826bba3209c6808ba3c9c8f9a4a',
+     boundaries are retained; unresolved camera positions do not invent pads.
+     Recompiled 2026-12-05 from the pack drawing the traced water
+     (docs/water-tracing-2026-12-05.md): the two tiles under its ponds changed. */
+  surfaceDescriptorSha256: 'e96e82ae8fb1e5fcf24b961f3c38cb261b7f5870da0d550478221c260c518712',
   surfaceProvisionalReason: 'migration-vectors-not-survey-approved',
   frameFingerprint: '07385de7aae61f2e4399e3e18e1df931c86f2bdff4ec233319bfd2d3f03377c8',
   packOriginWgs84: Object.freeze({ latitude: 63.2992, longitude: 18.9413 }),

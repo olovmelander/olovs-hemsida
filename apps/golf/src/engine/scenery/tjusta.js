@@ -20,12 +20,6 @@ export const groundAppearance = Object.freeze({
   palette: Object.freeze({ sand: 0xaa9d94 }),
 });
 
-/* THE WATER. Every pond here is in Lantmäteriet's break geometry: the terrain was flown with the ponds
-   full and carries their surface as a level plate, so each level is read off the ground as published.
-   The frontier's early carve would lower that ground first and the ponds would stand low inside their
-   banks (Bro Hof's first pictures, 24 November), so the beds are carved with the world instead. */
-export const deferWaterBedToWorld = true;
-
 /* THE TREES. The first generation's crowns are untyped. On the leafless April 2021 photo the woods the
    holes run through are dark and green, so conifers: spruce on the slopes and in the big wood between
    the two halves, pine on the rock knolls. The bare crowns stand round the farm, along the ditches and

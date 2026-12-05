@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "vegetation",
   "status": "passed",
-  "startedAt": "2026-11-27T00:20:02.993Z",
-  "finishedAt": "2026-11-27T00:54:32.045Z",
+  "startedAt": "2026-12-05T15:55:30.132Z",
+  "finishedAt": "2026-12-05T16:03:29.786Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -14,11 +14,11 @@
   ],
   "inputsBefore": {
     "course-workflows/tjusta/production.json": "74a669d2bc26ca125ba2d8bb61f8ce0273690248555c77bf7da7619b29f294ec",
-    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "14492ddd0c9a3244a56fb8a214373366ae01173ad2f063d4a14674e636b37862",
+    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "0566b84f42945767a55394eed421b4bcb416d0e834ce716b14d42e0452bf81b7",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "c13e3e3b10bdc073ed61e14fff2187eee5ecea245c6785b09b6bbe4262ee84a0",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "38968bc6e0d377817473c8c374f2da8130e4abbba8ad5dfac1c0ebeab9ab5f99",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "02cfc25a0b70b5a0025ebf72b606363bf8808594d5d359ea6aa34d8fe3f614c1",
     "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/landcover.json": "625a3ea12659c91b68183d203f738d855a7989141168b06b0983d6e4a1cc69a4",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "63ffcbc0963d5a4d464d61f7d91dad26155c40e2bdddadda169085731d7492f6",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "a34efac18789e9be86177050848052778c43fb984ef305d5af11bc6ece142a5e",
     "output/course-workflow/tjusta/stages/mapping/review/discrepancies.json": "543b5f8ea875abbccb90adf75f64c2025cfbcba5e92e5848c7c25603d82ab3c6",
     "output/course-workflow/tjusta/stages/mapping/review/index.html": "cc1d64bef0f266e408c74185bfb193eba192444bc7e12d5267787d428850f08e",
     "output/course-workflow/tjusta/stages/mapping/review/per-hole-coverage.json": "7cbbe23da39b6dca690c94f9b9bac283415661babc6e0098e4f18a6ae17da3c9",
@@ -524,7 +524,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6700-25.f32": "837f2f25322ad7fa99598a578723345f22bd869ca69008a1cd4d14e6c2b058b0",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6700-25.json": "736cf1ed2f590eb00893df7230a79845c919dc5677af97f689d4f70145788407"
   },
-  "fingerprint": "dfc8b494ce92913046f8ed2f6648319c544df2d26281362821735ad74465578d",
+  "fingerprint": "252144adfd3133db0e45aac454f2a83aaddcbdcc53940203cf75f3fcafa6d7c0",
   "outputs": {
     "output/course-workflow/tjusta/stages/vegetation/candidates.json": "a1e9f4325b947119b81abaca1d080012ca5e964917ed9daeca0f1549eb62e61d",
     "output/course-workflow/tjusta/stages/vegetation/evidence.json": "e6c923cf89db1ccb43352753314d479e271d1d640363830d28a4a4e438d92c42",

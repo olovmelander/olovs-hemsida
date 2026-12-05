@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "groundId": "ribbingsfors",
+  "horizontalCrs": "EPSG:3006",
+  "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
+  "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
+  "generatedAt": "2026-12-05T12:27:40.425129Z",
+  "windows": [
+    {
+      "id": "water-1-2024",
+      "rasterFile": "water-1-2024.tif",
+      "sha256": "9432b2b747b162fab3c6e3c44ca365c70438ac9c1d1ebdf66db5d847f444b73f",
+      "bytes": 130514513,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        448424.0,
+        6535347.0,
+        449856.0,
+        6536037.0
+      ],
+      "width": 8950,
+      "height": 4312,
+      "geoTransform": [
+        448424.0,
+        0.16,
+        0.0,
+        6536037.0,
+        0.0,
+        -0.16001855287569575
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2024",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 49.5,
+        "solarAzimuthDeg": 197.21,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o65350_4475_25_mr24",
+          "capturedAt": "2024-05-17T11:46:40Z",
+          "collection": "orto-k2-2024"
+        }
+      ]
+    },
+    {
+      "id": "water-2-2024",
+      "rasterFile": "water-2-2024.tif",
+      "sha256": "f45d339c2f16eb9156bfe1d1d9e1110d48d0cc76228aad42bc81a8c7d7f76da6",
+      "bytes": 111593411,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        448424.0,
+        6536037.0,
+        449856.0,
+        6536726.0
+      ],
+      "width": 8950,
+      "height": 4306,
+      "geoTransform": [
+        448424.0,
+        0.16,
+        0.0,
+        6536726.0,
+        0.0,
+        -0.1600092893636786
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2024",
+      "leafState": "leaf-out",
+      "solar": {
+        "solarElevationDeg": 49.5,
+        "solarAzimuthDeg": 197.21,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o65350_4475_25_mr24",
+          "capturedAt": "2024-05-17T11:46:40Z",
+          "collection": "orto-k2-2024"
+        }
+      ]
+    }
+  ]
+}

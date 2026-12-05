@@ -155,7 +155,7 @@ import { createFramePacer, shouldRenderFrame, resolveFrameCap, nextFrameCap, fra
 import { createWaterReflectionLighting } from './engine/water-lighting.mjs';
 import { configureWaterRenderPasses, configureWaterDepth, waterSheetIsOpaque, MEASURED_WATER_CLEARANCE_METRES } from './engine/water-render-policy.mjs';
 import { waterShoreDistance } from './engine/water-shore.mjs';
-import { waterReach, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
+import { waterReach, waterDryGround, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from './engine/water-plate-level.mjs';
 import { shoreLevel } from './engine/water-level.mjs';
 import { buildStreamWater } from './engine/stream-water.mjs';
@@ -451,9 +451,12 @@ const terrainPreviewPromise = selectV2TerrainSource({
       startup: new URLSearchParams(location.search).get('startup') === 'raw' ? null : CMETA.startup,
       baseUrl: new URL(import.meta.env.BASE_URL, location.href).href });
   },
-  waterBeds: async () => {
+  /* none where the world carves (v2-graph-frontier.mjs): every level and every lake's reach is
+     then read off the ground as published, as the map reads it, and the world carves each bed
+     at that level. ?waterbed=frontier is the before: the window carved first, at the pack's levels */
+  waterBeds: async ({ worldCarvesWater = false } = {}) => {
     const model = await modelPromise;
-    if (SCENERY?.deferWaterBedToWorld) return null;
+    if (worldCarvesWater && new URLSearchParams(location.search).get('waterbed') !== 'frontier') return null;
     if (model.infra?.terrainPlacement === 'measured-only') return null;
     return {
       bodies: (model.water || []).filter(w => !w.stream && !(CMETA.slug === 'norrfallsviken' && w.isSea) && w.ring?.length >= 3)
@@ -891,12 +894,16 @@ function reachWaters(bodies, heightAt, near = null) {
   const height = (x, z) => { const p = heightAt(x, z); return Number.isFinite(p) ? p : p?.height; };
   /* the far water the ground found, which the flat sheet draws (and a cut lake runs on as) */
   const otherWater = typeof terrainV2.isFlatWaterAt === 'function' ? (x, z) => terrainV2.isFlatWaterAt(x, z) : null;
+  /* the ground mapped dry, which no lake's water takes past its outline (water-reach.mjs), read
+     off the same records the map's bake reads: before any ring here is smoothed */
+  let dry = null;
   for (const w of bodies) {
     if (w.reach !== undefined || !reachableWater(w)) continue;
+    dry ??= waterDryGround(M);
     /* the laser's own surface inside the lake caps how high its water may reach */
     const surface = w.levelEvidence?.shoreMetres ?? w.levelEvidence?.surfaceMetres ?? laserPlateLevel(w.ring, height)?.surfaceMetres ?? NaN;
     w.reach = waterReach({ ring: w.ring, level: w.level, surface, heightAt: height, near: (x, z) => near([x, z]), otherWater,
-      islands: w.innerRings ?? [] }) ?? null;
+      islands: w.innerRings ?? [], dry }) ?? null;
     if (!w.reach) continue;
     reached++; samples += w.reach.stats.samples; outside += w.reach.stats.outsideWetSquareMetres;
   }
@@ -1078,6 +1085,10 @@ function reachWaters(bodies, heightAt, near = null) {
         // a deterministic comparison without competing for the design GPU.
         window.__WATER_BAKE__ = { revision: COURSE_SOURCE_REVISION, identity: await WATER_IDENTITY,
           prepared: restoreWater, load: BOOT_PERF.preparedWaterLoad, spans: BOOT_PERF.spans, levels: M.water.map(w => w.level),
+          /* each lake read off its ground, keyed as the map keys it (its raw ring), for the check that
+             the two modes stand it alike (tools/check-prepared-water.mjs against the map's shores) */
+          reaches: M.water.filter(w => w.reach).map(w => ({ points: w.ring.length, first: w.ring[0], level: w.level,
+            outsideWetSquareMetres: w.reach.stats.outsideWetSquareMetres, wets: w.reach.wet.includes(1) })),
           fingerprint: () => WATER_PREPARATION.waterFingerprint(terrainV2),
           bytes: () => WATER_PREPARATION.encodePreparedWater({ identity: window.__WATER_BAKE__.identity, inputs: waterInputs,
             flatWater: terrainV2.flatWater, waterBed: terrainV2.waterBed }) };

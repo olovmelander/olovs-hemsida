@@ -1,11 +1,15 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadSceneryModule } from './index.js';
 import * as scenery from './bro-hof.js';
 import { inRing } from '../geom.js';
 import { mownBankWaters } from '../ground-cover.mjs';
+import { applyTracedWater, loadTracedWater, ringKey } from '../../../../../packages/course-pack/traced-water.mjs';
+import { runtimeWater } from '../../../../../packages/course-pack/runtime-water.mjs';
 
+const ROOT = fileURLToPath(new URL('../../../../../', import.meta.url));
 const read = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'));
 const pack = slug => {
   const bytes = fs.readFileSync(new URL(`../../../public/courses/${slug}/pack.bin`, import.meta.url));
@@ -19,10 +23,6 @@ describe('the scenery both Bro Hof courses share', () => {
     const [stadium, castle] = await Promise.all(['bro-hof-stadium', 'bro-hof-castle'].map(loadSceneryModule));
     expect(stadium).toBe(castle);
     expect(stadium.houseKit).toBe(true);
-  });
-
-  it('reads the ponds off the ground as published', () => {
-    expect(scenery.deferWaterBedToWorld).toBe(true); // the early carve stood every pond inside its own walls
   });
 
   it('mixes the park trees, and never plants a conifer on the low shore', () => {
@@ -67,16 +67,29 @@ describe('the scenery both Bro Hof courses share', () => {
       for (const bank of scenery.mownBanks) expect(kept).not.toContain(bank.id);
     });
 
+    /* The packs draw the ground's traced water (packages/course-pack/traced-water.mjs, 5 December): a bank's water
+       is its id's water as traced, and a piece the trace drew as part of another body (the 9th's creek, 09-b, a
+       piece of 09-a's water) is that body's. Both banks of that creek are mown whole, so the creek is. */
+    const traced = read('../../../../../geo_data/course-v2/bro-hof/water/traced-water.json');
+    const drawnAs = (slug, id) => {
+      const key = ringKey(model.water.find(w => w.id === id).ring);
+      const piece = traced.untraced.find(b => b.status === 'merged' && b.layouts?.[slug]?.seedKey === key);
+      if (!piece) return id;
+      const whole = traced.bodies.find(b => b.id === piece.into).layouts[slug].seedKey;
+      return model.water.find(w => w.ring?.length >= 3 && ringKey(w.ring) === whole).id;
+    };
+
     it('find their water in both published packs', () => {
       for (const slug of ['bro-hof-stadium', 'bro-hof-castle']) {
         const { water } = pack(slug);
+        const drawn = applyTracedWater(model.water, loadTracedWater(ROOT, slug));
         const { marked, missed } = mownBankWaters(water, scenery.mownBanks, inRing);
         expect(missed, slug).toEqual([]);
-        expect(marked.size, slug).toBe(scenery.mownBanks.length);
-        /* the same outline as the model's water of that id */
+        expect(marked.size, slug).toBe(new Set(scenery.mownBanks.map(bank => drawnAs(slug, bank.id))).size);
+        /* the same outline as the traced water of that id */
         for (const bank of scenery.mownBanks) {
           const q = water.find(w => marked.has(w) && inRing(bank.at[0], bank.at[1], w.ring));
-          expect(q.ring, `${slug} ${bank.id}`).toEqual(model.water.find(w => w.id === bank.id).ring);
+          expect(drawn.filter(w => w.id === drawnAs(slug, bank.id)).map(w => runtimeWater(w).ring), `${slug} ${bank.id}`).toContainEqual(q.ring);
           if (bank.stretch) expect(marked.get(q)).toEqual([bank.stretch]);
         }
       }

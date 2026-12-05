@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { deflateRawSync } from 'node:zlib';
 import { compilePack } from '../course-pack/compile-pack.mjs';
+import { loadTracedWater } from '../course-pack/traced-water.mjs';
 import { writePack } from '../course-pack/lib.mjs';
 import { loadProduction, pinned, readPinned, stageOutput, writeBytes, validateCanopySidecar } from './production-inputs.mjs';
 import { configuredWorkflow, verifyCaptureCandidate, STAGE_CODE } from './production.mjs';
@@ -57,7 +58,7 @@ test('fresh compilation of all three retained layout inputs matches published pa
     const ctx = loadProduction(REAL, ground);
     for (const c of ctx.config.courses) {
       const inputs = { model: readPinned(REAL, c.model), heightfields: readPinned(REAL, c.heightfields),
-        cover: c.cover ? readPinned(REAL, c.cover) : null, slug: c.slug };
+        cover: c.cover ? readPinned(REAL, c.cover) : null, slug: c.slug, tracedWater: loadTracedWater(REAL, c.slug) };
       const bytes = compilePack(inputs);
       assert.equal(digest(bytes), published.courses.find(e => e.slug === c.slug).sha256);
       assert.deepEqual(compilePack(inputs), bytes);

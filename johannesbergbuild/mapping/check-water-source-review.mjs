@@ -36,11 +36,15 @@ for (const source of review.bodies) {
     assert.ok(inRingIndexed(...c.point, source.baseline.ring));
     assert.ok(Math.abs(T.hAt(...c.point) - c.heightRH2000Metres) < .005);
   }
-  const w = after[source.packIndex];
+  // since the water was traced (5 December 2026) a pond is drawn as its trace's pieces, and one merged into another
+  // is drawn as part of it (rebind-water-review.mjs); its evidence above is still checked
+  if (source.mergedInto) continue;
+  const at = source.traced?.pieces[0].packIndex ?? source.packIndex;
+  const w = after[at];
   const result = reviewedWaterLevel(w, (x,z) => T.hAt(x,z) + T.datum, T.datum);
   assert.ok(result, source.id);
   w.level = result.level; w.exactShore = true;
-  baseline[source.packIndex].level = source.baselineRuntimeLevelLegacyMetres;
+  baseline[at].level = source.baselineRuntimeLevelLegacyMetres;
   levels.push({ id:source.id, sourceRH2000:source.levelRH2000Metres,
     beforeLegacy:source.baselineRuntimeLevelLegacyMetres, afterLegacy:+w.level.toFixed(4),
     changeMetres:+(w.level-source.baselineRuntimeLevelLegacyMetres).toFixed(4) });

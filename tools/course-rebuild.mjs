@@ -81,6 +81,13 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
           + 'say what each thing the sand audit named is (sand-audit.mjs --verdict or --fault), then continue with --from layers.' }),
     ] : []),
     ...(layers ? [step('layers', 'water, facilities and infrastructure', [python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
+    /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026) */
+    step('water', 'every water body traced from the photos and the laser, and looked at', when(published, [node('tools/water-trace.mjs', '--ground', groundId),
+      node('tools/water-trace.mjs', '--ground', groundId, '--check', '--looked')]),
+      { gate: `Look at output/water-trace/${groundId}/sheets and record it (water-trace.mjs --ground ${groundId} --record --reviewer "<who, on what>"), `
+        + `give output/water-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; water-trace.mjs --second), answer each doubt `
+        + `(a decision in geo_data/course-v2/${groundId}/water/water-decisions.json and trace again, or --resolve / --fault), emit the packs `
+        + "(the builder's emit-pack, or the stages below), then continue with --from water." }),
     step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
@@ -103,7 +110,8 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     // step refuses when a footprint changed, and the roofs are then measured again (roof-colours.py).
     step('roofs', 'the measured roof colours, pinned to the republished pack', when((hasProfile || published) && has(`apps/golf/src/engine/scenery/${groundId}-roof-colours.json`),
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
-    step('quality', 'the quality gate', when(hasProfile || published, [node('tools/check-course-quality.mjs', '--ground', groundId)])),
+    step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [node('tools/check-course-quality.mjs', '--ground', groundId),
+      node('tools/water-trace.mjs', '--ground', groundId, '--check')])),
     step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),

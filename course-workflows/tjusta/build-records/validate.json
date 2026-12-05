@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "validate",
   "status": "passed",
-  "startedAt": "2026-11-27T00:55:26.408Z",
-  "finishedAt": "2026-11-27T00:55:28.998Z",
+  "startedAt": "2026-12-05T16:04:07.355Z",
+  "finishedAt": "2026-12-05T16:04:08.696Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -15,12 +15,12 @@
   "inputsBefore": {
     "course-workflows/tjusta/production.json": "74a669d2bc26ca125ba2d8bb61f8ce0273690248555c77bf7da7619b29f294ec",
     "output/course-workflow/tjusta/public/assembly-report.json": "c32cc97f373f1712f5a7c8e1b925bf41a3e7c78e84048ca082527bd5f811d4ca",
-    "output/course-workflow/tjusta/public/courses/index.json": "8ea07b7ee4673c0bc99ef01ebdae46ff597960a0381c7438cc559f0b10f35cfd",
-    "output/course-workflow/tjusta/public/courses/tjusta/course-v2-55a634fcbd9eeb722bc70754da119d259602519857d217b63e5ac3079d1aa53b.json": "55a634fcbd9eeb722bc70754da119d259602519857d217b63e5ac3079d1aa53b",
+    "output/course-workflow/tjusta/public/courses/index.json": "204fc11fcab4bb1f50efe54a304ab27673a6a35377c2146fcd2fb0b64e412599",
+    "output/course-workflow/tjusta/public/courses/tjusta/course-v2-3ca1cc9980e3a11ff4ee08468cfdcad9fdf573082135ac5fde9a8e0b380132bd.json": "3ca1cc9980e3a11ff4ee08468cfdcad9fdf573082135ac5fde9a8e0b380132bd",
     "output/course-workflow/tjusta/public/courses/tjusta/landcover.json": "625a3ea12659c91b68183d203f738d855a7989141168b06b0983d6e4a1cc69a4",
-    "output/course-workflow/tjusta/public/courses/tjusta/pack.bin": "63ffcbc0963d5a4d464d61f7d91dad26155c40e2bdddadda169085731d7492f6",
+    "output/course-workflow/tjusta/public/courses/tjusta/pack.bin": "a34efac18789e9be86177050848052778c43fb984ef305d5af11bc6ece142a5e",
     "output/course-workflow/tjusta/public/courses/tjusta/routing/7ba0aa97722c98b743dc2432977d9bea87d88b9b1dc327b1251d5a77765df7c8.bvch": "7ba0aa97722c98b743dc2432977d9bea87d88b9b1dc327b1251d5a77765df7c8",
-    "output/course-workflow/tjusta/public/courses/v2-index.json": "afaa9fd289da9d18364bd08937b2a8a707b5dcc22ac1b290c3e3842f9d20c846",
+    "output/course-workflow/tjusta/public/courses/v2-index.json": "9dadd84737c0b9af1f91f3a8895879aef14fd07f8f7477f02713c9fe723f2b4e",
     "output/course-workflow/tjusta/public/grounds/tjusta/ground-v2-144cc658696e65bd333f0d59cc564099035a0b74343d3a070e3683c3d6b8368b.json": "144cc658696e65bd333f0d59cc564099035a0b74343d3a070e3683c3d6b8368b",
     "output/course-workflow/tjusta/public/grounds/tjusta/objects/0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c.bvch": "0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c",
     "output/course-workflow/tjusta/public/grounds/tjusta/objects/01f887ab6d9a2373b8f807537e2f32de364e518afe56065e6dd890a45656252c.bvch": "01f887ab6d9a2373b8f807537e2f32de364e518afe56065e6dd890a45656252c",
@@ -850,11 +850,11 @@
     "output/course-workflow/tjusta/public/grounds/tjusta/terrain/ff7070ba31cdeb8e76ab21c8379b839d4db7a9d4e2d350d339bc03e2b487c76b.bvch": "ff7070ba31cdeb8e76ab21c8379b839d4db7a9d4e2d350d339bc03e2b487c76b",
     "output/course-workflow/tjusta/public/grounds/tjusta/terrain/ffdbaf2710e5ee4c20052c63f528b88da2c72c687d750de3e9544e9987eb9bc8.bvch": "ffdbaf2710e5ee4c20052c63f528b88da2c72c687d750de3e9544e9987eb9bc8",
     "output/course-workflow/tjusta/public/grounds/tjusta/terrain/fffcb49cdeeccc38fca650421495b92ea0600f034cbe85c392d9c44c7d4816b3.bvch": "fffcb49cdeeccc38fca650421495b92ea0600f034cbe85c392d9c44c7d4816b3",
-    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "14492ddd0c9a3244a56fb8a214373366ae01173ad2f063d4a14674e636b37862",
+    "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "0566b84f42945767a55394eed421b4bcb416d0e834ce716b14d42e0452bf81b7",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "c13e3e3b10bdc073ed61e14fff2187eee5ecea245c6785b09b6bbe4262ee84a0",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "38968bc6e0d377817473c8c374f2da8130e4abbba8ad5dfac1c0ebeab9ab5f99",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "02cfc25a0b70b5a0025ebf72b606363bf8808594d5d359ea6aa34d8fe3f614c1",
     "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/landcover.json": "625a3ea12659c91b68183d203f738d855a7989141168b06b0983d6e4a1cc69a4",
-    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "63ffcbc0963d5a4d464d61f7d91dad26155c40e2bdddadda169085731d7492f6",
+    "output/course-workflow/tjusta/stages/mapping/public/courses/tjusta/pack.bin": "a34efac18789e9be86177050848052778c43fb984ef305d5af11bc6ece142a5e",
     "output/course-workflow/tjusta/stages/mapping/review/discrepancies.json": "543b5f8ea875abbccb90adf75f64c2025cfbcba5e92e5848c7c25603d82ab3c6",
     "output/course-workflow/tjusta/stages/mapping/review/index.html": "cc1d64bef0f266e408c74185bfb193eba192444bc7e12d5267787d428850f08e",
     "output/course-workflow/tjusta/stages/mapping/review/per-hole-coverage.json": "7cbbe23da39b6dca690c94f9b9bac283415661babc6e0098e4f18a6ae17da3c9",
@@ -880,9 +880,9 @@
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h18.svg": "07f688b7897cd1ce2e315a180287a7ce5023fa4c7ecdd5b7b0be9637bbee2517",
     "output/course-workflow/tjusta/stages/sources/sources.json": "067cb5260cc45408f42ecba90da317d32f2bd0bb42f174ef7e586328f2dc77d2"
   },
-  "fingerprint": "761f6a09ba9214b17abb50c14c659475bde4a96b154b48fa19a60c3f25ad7b4c",
+  "fingerprint": "9d750d6f1030b6419e79769db0b0913fd68b54f2be8b96b43875c000c19abe19",
   "outputs": {
     "output/course-workflow/tjusta/stages/validate/capture-plan.json": "b49329a4450a36d3a495a48d1c7e61c159a61b355dfc69391c30ad28059ef15b",
-    "output/course-workflow/tjusta/stages/validate/validation.json": "680f01bfc3d9ed5cf0b3022249802ba580e27cc77e6e22d99bbdd595bccb4ee7"
+    "output/course-workflow/tjusta/stages/validate/validation.json": "36d896ff82ca7bf26894b9d72b5bf4f372abe0e075389d6ff99b56295c2387e3"
   }
 }

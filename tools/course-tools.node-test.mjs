@@ -99,7 +99,7 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'water', 'compile', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(full.find(step => step.id === 'review').gate);
   // the sheets hold the rings a look still owes, and no others
   const render = (blind, only) => [blind ? 'blind' : 'scored', only ? only.join(',') : 'every ring'];
@@ -129,7 +129,7 @@ test('a rebuild serves a ground before it has a production profile, and an older
   // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
   assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone

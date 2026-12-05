@@ -172,6 +172,8 @@ records do not say what found a fault, the row says so.
 | A four-storey block of flats stood by the 10th | the owner, on a phone | 8 November, after the house kit | the `BLOCK_COMPANY` rule (90 m) and its tests in `house-kit.test.mjs` |
 | Spela called balls on the fairway and the green out of bounds on five holes: every approach to the 2nd, 3rd and 5th, every tee shot onto the 12th and the 14th (5,469 of 33,681 replayed good shots). `reconcile.mjs` drew "behind the green" across its front (it read a = PI, back down the hole, as behind), "around the green" as a closed circle, and snapped the 13th's last right-hand stakes to the lake shore across the 14th. Six more stakes stood on a hole's own ground: the 1st's and the 5th's tee decks, the 2nd's and the 13th's fairways | the owner, playing Spela | 26-27 November; nothing looked at the stakes before | the arcs drawn on the far side and open to the approach; the white runs moved off every hole's ground and split where they cross a line of play, after the orthophoto review; quality gate item 8 (`tools/out-of-bounds-shots.mjs`, every course) and its test in `course-tools.node-test.mjs` |
 
+| Ponds up to 0.83 m low in Detaljerad 3D (7 of 16 lakes off the map's level), and once level, at the 6th a second pond's worth of water (3,242 m² past a 6,039 m² outline) spilled over a saddle into the wood and across the path west of it; the 9th's pond put 369 m² on its fairway | the owner's phone pictures (5 December) | 8 | the frontier carves no bed under a world, `check-prepared-water.mjs`, and the outline bounds the water (`water-reach.mjs` `band`, `waterDryGround`); see [the water in both modes](../visual-water-modes-2026-12-05.md) |
+
 ## Decisions
 
 Decided by the owner, as the records give it:

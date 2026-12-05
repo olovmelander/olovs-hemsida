@@ -1126,6 +1126,7 @@
       "inputs": [
         "course-workflows/johannesberg/production.json",
         "geo_data/course-v2/johannesberg/source-manifest.json",
+        "geo_data/course-v2/johannesberg/water/traced-water.json",
         "johannesberg9build/card.json",
         "johannesberg9build/course-model.json",
         "johannesberg9build/heightfields.json",

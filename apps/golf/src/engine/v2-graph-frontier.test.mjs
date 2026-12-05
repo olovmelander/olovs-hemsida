@@ -87,22 +87,52 @@ describe('published graph fixed frontier', () => {
     }
   }, 30_000);
 
-  it('carves the lake beds into the tiles as they decode, re-flooring the lake tiles', async () => {
+  /* the model's water, as main.js hands it over: none where the world carves */
+  const ribbingsforsWater = () => {
     const model = JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../../../../ribbingsforsbuild/course-model.json'), 'utf8'));
-    const skagern = model.water.find(w => w.name === 'Skagern');
-    expect(skagern).toBeTruthy();
+    return { model, waterBeds: vi.fn(async ({ worldCarvesWater }) => (worldCarvesWater ? null : {
+      bodies: model.water.filter(w => !w.stream && w.ring?.length >= 3).map(w => ({ ring: w.ring, level: w.level })),
+      shallows: model.surround?.shallows ?? [],
+    })) };
+  };
+  /* the same ground published as one rectangle: no rings, so the frontier is the whole terrain */
+  const withoutRings = graph => ({ ...graph, ground: { ...graph.ground,
+    tiles: graph.ground.tiles.map(({ parentId, ...tile }) => tile) } });
+
+  it('leaves the lake beds to the world on a ring graph, so every level is read off the ground as published', async () => {
+    const { model, waterBeds } = ribbingsforsWater();
     const plain = await loadPublishedGraphTerrainFrontier({
       graph: publishedGraph(), geo: GEO, config: RIBBINGSFORS_V2_CONFIG,
       baseUrl: 'https://proof.test/', locationHref: 'https://proof.test/app', fetchImpl: localFetch(),
     });
-    const carved = await loadPublishedGraphTerrainFrontier({
+    const source = await loadPublishedGraphTerrainFrontier({
       graph: publishedGraph(), geo: GEO, config: RIBBINGSFORS_V2_CONFIG,
-      baseUrl: 'https://proof.test/', locationHref: 'https://proof.test/app', fetchImpl: localFetch(),
-      waterBeds: async () => ({
-        bodies: model.water.filter(w => !w.stream && w.ring?.length >= 3).map(w => ({ ring: w.ring, level: w.level })),
-        shallows: model.surround?.shallows ?? [],
-      }),
+      baseUrl: 'https://proof.test/', locationHref: 'https://proof.test/app', fetchImpl: localFetch(), waterBeds,
     });
+    /* Ängsö's ponds stood under the laser's own water when the window was carved first */
+    expect(source.worldCarvesWater).toBe(true);
+    expect(waterBeds).toHaveBeenCalledWith({ worldCarvesWater: true });
+    expect(source.waterBed).toBeNull();
+    expect(source.waterBedSummary).toBeNull();
+    const skagern = model.water.find(w => w.name === 'Skagern');
+    expect(source.heightAt(-100, -300)).toBe(plain.heightAt(-100, -300));
+    expect(source.heightAt(-100, -300)).toBeCloseTo(skagern.level, 0);
+  }, 60_000);
+
+  it('carves the lake beds into the tiles as they decode where it is the whole terrain', async () => {
+    const { model, waterBeds } = ribbingsforsWater();
+    const skagern = model.water.find(w => w.name === 'Skagern');
+    expect(skagern).toBeTruthy();
+    const plain = await loadPublishedGraphTerrainFrontier({
+      graph: withoutRings(publishedGraph()), geo: GEO, config: RIBBINGSFORS_V2_CONFIG,
+      baseUrl: 'https://proof.test/', locationHref: 'https://proof.test/app', fetchImpl: localFetch(),
+    });
+    const carved = await loadPublishedGraphTerrainFrontier({
+      graph: withoutRings(publishedGraph()), geo: GEO, config: RIBBINGSFORS_V2_CONFIG,
+      baseUrl: 'https://proof.test/', locationHref: 'https://proof.test/app', fetchImpl: localFetch(), waterBeds,
+    });
+    expect(carved.worldCarvesWater).toBe(false);
+    expect(waterBeds).toHaveBeenCalledWith({ worldCarvesWater: false });
     expect(plain.waterBed).toBeNull();
     expect(carved.waterBedSummary).toMatchObject({ maximumDepthMetres: 5.5 });
     expect(carved.waterBedSummary.carvedTiles).toBeGreaterThan(10);

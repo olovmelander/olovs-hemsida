@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-11-27T00:18:51.198Z",
-  "finishedAt": "2026-11-27T00:19:04.234Z",
+  "startedAt": "2026-12-05T15:54:39.321Z",
+  "finishedAt": "2026-12-05T15:54:49.214Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -50,7 +50,7 @@
     "tjustabuild/mapping/trace-report.json": "f61ecfb9a1850f2ff4f5f91c3c3816d8e42bef2fd5d28ef745b6cb7ea07f6625",
     "tjustabuild/reference/club-scorecard.json": "65ac97c876abc3135fd03948a8bc6856bb61bf4085263d7b98f114659d9945c1"
   },
-  "fingerprint": "2c61a8f8deca46700afaba1b89a44e3673ed461f14a14a3c2a577d4a525df87d",
+  "fingerprint": "47b3932c985af9b9a9c8973e756ca208360bd8190fe9465aaad3103ac4302af2",
   "outputs": {
     "output/course-workflow/tjusta/stages/sources/sources.json": "067cb5260cc45408f42ecba90da317d32f2bd0bb42f174ef7e586328f2dc77d2"
   }

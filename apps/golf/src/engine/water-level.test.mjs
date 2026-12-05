@@ -21,6 +21,14 @@ describe('one way to stand the water at its level', () => {
     expect(level.overlap).toBeGreaterThan(0.9);
   });
 
+  it('stands the same ground at the same level, whatever the float noise of the decoder that read it', () => {
+    /* the laser's heights are whole centimetres, as are the levels tried: Tjusta's lake stood 3 cm
+       apart in the two modes on a millionth of a metre (5 December) */
+    const cm = (x, z) => Math.round(basin(20)(x, z) * 100) / 100;
+    const levels = [0, 1e-6, -1e-6, 3e-4, -3e-4].map(e => shoreLevel({ ring: square(23.4), heightAt: (x, z) => cm(x, z) + e }));
+    for (const level of levels) expect([level.level, level.shoreMetres, level.overlap]).toEqual([levels[0].level, levels[0].shoreMetres, levels[0].overlap]);
+  });
+
   it('keeps a large flat lake the laser measured within a decimetre of that surface', () => {
     /* an outline drawn loosely 8 m up the banks of a 200 m lake */
     const level = shoreLevel({ ring: square(108), heightAt: basin(100) });

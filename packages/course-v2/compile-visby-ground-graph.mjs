@@ -13,6 +13,7 @@ import { TerrainPyramidSampler } from './terrain-pyramid.mjs';
 import { emitGroundGraph, writeGroundGraphFiles } from './emit-ground-graph-node.mjs';
 import { readPack, inflateStream } from '../course-pack/lib.mjs';
 import { runtimeWater } from '../course-pack/runtime-water.mjs';
+import { applyTracedWater, loadTracedWater } from '../course-pack/traced-water.mjs';
 import { planV2LegacyCutout } from '../../apps/golf/src/engine/v2-legacy-cutout.mjs';
 import { VISBY_FRAME, VISBY_FRONTIER_BOUNDS, projected } from '../../visbybuild/frame.mjs';
 
@@ -29,7 +30,8 @@ export function assertVisbyCanonicalRouting(geometry, model, pack) {
       pack.header.GEO.mPerLon !== model.mPerLon) throw new Error('Visby pack and canonical frame differ');
   const vectors = JSON.parse(inflateStream(pack.sv).toString('utf8'));
   if (vectors.holes.length !== 18) throw new Error('Visby fallback has an incomplete hole set');
-  if (model.water && JSON.stringify(vectors.water) !== JSON.stringify(model.water.map(runtimeWater))) throw new Error('Visby fallback water or original shoreline evidence differs from the authored model');
+  /* the pack draws the authored water with the ground's traced record applied (compile-pack.mjs, 5 December 2026) */
+  if (model.water && JSON.stringify(vectors.water) !== JSON.stringify(applyTracedWater(model.water, loadTracedWater(ROOT, 'visby')).map(runtimeWater))) throw new Error('Visby fallback water or original shoreline evidence differs from the authored model and its traced water');
   const holes = model.holes.map((hole, index) => {
     const source = geometry.holes.find(record => record.n === hole.n), fallback = vectors.holes[index];
     if (!source || hole.n !== index + 1 || fallback.n !== hole.n || fallback.par !== hole.par || fallback.idx !== hole.idx ||

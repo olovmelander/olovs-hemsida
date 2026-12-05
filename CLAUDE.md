@@ -256,8 +256,24 @@ land cover's WATER class is a colour verdict: never paint from it. See
   shows (timber, stone or boulders), and a campus is a Blender model built from the
   laser's levels, loaded whole by `scenery/campus-facilities.mjs`. A hole guide's plate
   is a drawing: it names things, and never places them.
-- A ground flown with its ponds full sets `deferWaterBedToWorld` in its scenery module, or
-  the early carve lowers the ground before the level is read. `tools/gpu-pass.mjs` bakes
+- Every lake's level and reach is read off the ground as published, never off ground the boot
+  carved first (5 December): on a ring graph the 1 m window carves no bed (`worldCarvesWater`,
+  `v2-graph-frontier.mjs`) and the world carves each at its measured level, so Detaljerad 3D
+  stands every lake where Lätt 3D's bake does. `check-prepared-water.mjs` (in the GPU pass)
+  fails when the two modes stand a lake beside play more than 2 cm apart (a far lake 10 cm) or
+  only one reaches it (`waterModesDisagree`); `?waterbed=frontier` is the before. See
+  [the water in both modes](docs/visual-water-modes-2026-12-05.md).
+- Every water body under a ground's photos is traced from the photos and the laser
+  (`tools/water-trace.mjs`, owner request, 5 December), whatever builder made the ground:
+  each photo year calibrated on the laser's own water and land, the bank and the water's
+  height from the laser, mapped dry rings kept unless the evidence agrees against them, and a
+  lake its builder cut into pieces traced as one body. The record
+  (`geo_data/course-v2/<ground>/water/traced-water.json`) is looked at and blind-reviewed as
+  rings are (the `ring-reviewer` agent; its doubts bind), and judgement goes in
+  `water-decisions.json`, never into a result. Every pack takes it in `compile-pack.mjs`
+  (`traced-water.mjs`), and `water-trace.node-test.mjs` fails when a pack does not draw it.
+  The rebuild's `water` step runs it. See [the water tracing](docs/water-tracing-2026-12-05.md).
+- `tools/gpu-pass.mjs` bakes
   prepared data and runs the GPU checks in one sitting (`--only <slugs>` for some courses);
   take pictures before it. Since 27 November each course's prepared data answers to its own
   source revision (`tools/course-source-revision.mjs`): an edit to engine code every course
@@ -415,7 +431,13 @@ land cover's WATER class is a colour verdict: never paint from it. See
   strip the ring left dry is carved as water, and the near tint darkens the bank
   by height. The ring stays the hazard and every other reader's water; a reach
   never rises above the laser's own surface plus 8 cm, never floods water another
-  sheet draws, and never lowers a bank. Far lakes grow one mask cell under their
+  sheet draws, and never lowers a bank. Since 5 December the traced outline bounds the
+  drawn water (owner report: water on Upsala's and Veckefjärden's fairways and woods, a
+  tail on Ängsö 15): it runs past the ring by at most the ring's own precision (a quarter
+  of its local segment, 2-12 m: `band` in `WATER_REACH`) and never onto ground mapped dry
+  (`waterDryGround`: played surfaces, scenery, car parks, buildings and ways), and where
+  that cuts low ground the sheet ends on the cut, between the lattice's nodes. The level's
+  fit still reads 32 m round, unbounded. Far lakes grow one mask cell under their
   banks, and Visby's coast one 32 m cell, masked by height. Puttom's lakes stand
   at the laser's surface plus the measured-water 6 cm (`LASER_PLATE_COURSES`).
   Since 8 November one rule stands every lake, pond and waterhole (`water-level.mjs`

@@ -2,10 +2,12 @@ import { applyReviewedBunkers } from './mapping/reviewed-bunkers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { centroid, decodeHF, pointInPoly, polyLen } from '../geobuild/lib.mjs';
 import { holeNotes, teeMarks, vistaLandcover } from './build-course.mjs';
 import { runtimeWater } from '../packages/course-pack/runtime-water.mjs';
+import { applyTracedWater, loadTracedWater } from '../packages/course-pack/traced-water.mjs';
 import { assertVisbyCanonicalRouting, visbyRuntimeContract } from '../packages/course-v2/compile-visby-ground-graph.mjs';
 import { VISBY_V2_CONFIG } from '../apps/golf/src/engine/v2-visby-config.mjs';
 import { assertV2LegacyCutoutContract } from '../apps/golf/src/engine/v2-legacy-cutout.mjs';
@@ -253,7 +255,8 @@ test('water render partitions preserve source topology, levels and physical shor
   const pack = readPack(bytes('../apps/golf/public/courses/visby/pack.bin'));
   const vectors = JSON.parse(inflateStream(pack.sv));
   assert.equal(model.water.length, simple.features.length);
-  assert.deepEqual(vectors.water, model.water.map(runtimeWater));
+  // the pack draws the model's water with the ground's traced record applied (compile-pack.mjs, 5 December 2026)
+  assert.deepEqual(vectors.water, applyTracedWater(model.water, loadTracedWater(fileURLToPath(new URL('..', import.meta.url)), 'visby')).map(runtimeWater));
   simple.features.forEach((feature, index) => {
     const water = model.water[index], parent = canonical.features.find(candidate => candidate.id === feature.properties.parentWaterId);
     assert.deepEqual(water.ring, feature.geometry.coordinates[0].map(coordinate => local(coordinate.slice(0, 2))));

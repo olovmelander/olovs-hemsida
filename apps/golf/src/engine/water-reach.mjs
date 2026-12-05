@@ -1,4 +1,6 @@
 import { squaredDistanceTransform } from '../../../../packages/course-v2/distance-transform.mjs';
+import { mappedLineHalfWidth } from './surface-features.mjs';
+import { withInferredTeePads } from './tee-pads.mjs';
 
 /* THE WATER ENDS WHERE THE GROUND RISES OUT OF IT (7 November, owner request:
    "i dont want these straight and sharp lines on the water").
@@ -27,11 +29,32 @@ import { squaredDistanceTransform } from '../../../../packages/course-v2/distanc
 
    The source ring is untouched: it stays the hazard, the level's evidence and
    every other reader's water. Only the drawn sheet and the carved bed follow
-   the ground. */
+   the ground.
+
+   THE OUTLINE BOUNDS THE WATER (5 December 2026, owner report: Upsala's 3rd and
+   Veckefjarden's 6th "leak water onto the fairways and places where there should be no
+   water", and Angso's 15th grew a tail). Over low ground the reach ran 32 m past any
+   ring: up swales and ditches, over a saddle into the next hollow, onto fairways a few
+   centimetres above the level. On 87 lakes beside play it drew 5.7 ha of water outside
+   their outlines, 3.3 ha of it more than 4 m out, and 0.38 ha on mapped fairways,
+   greens, tees, bunkers and paths. The photo is the truth for where water stands, and the
+   laser for its height, so the drawn water now keeps to its outline within the outline's
+   own precision -- `band`: a quarter of the ring's local segment, 2 m for a ring traced
+   off the photos, up to 12 m for a sketch whose 40 m chords cut across the shore -- and
+   never onto ground mapped dry (`waterDryGround`). Where that cuts across low ground, the
+   sheet ends on the cut itself, placed between the lattice's nodes by the distance to it,
+   not on the lattice's steps. The level's fit still reads 32 m round the ring: water
+   that would run off over a low saddle is evidence against a level. */
 
 export const WATER_REACH = Object.freeze({
-  /* how far past its ring a lake may run over low ground (probes reached 29 m) */
+  /* how far past its ring the level's fit reads the ground: water that would run off
+     counts against a level (probes reached 29 m) */
   reachMetres: 32,
+  /* how far past its ring a lake's water is drawn: the ring's local segment times
+     `bandChordShare`, between the two (see above) */
+  bandMinimumMetres: 2,
+  bandMaximumMetres: 12,
+  bandChordShare: 0.25,
   /* ground this little above the level is still the water's: the laser's
      surface over a lake is flat to 2 cm, and a node is a 1-2 m average */
   wetToleranceMetres: 0.08,
@@ -78,6 +101,105 @@ function medianChord(ring) {
   return lengths[lengths.length >> 1];
 }
 
+const insideRing = (ring, x, z) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > z) !== (zj > z) && x < xi + (z - zi) * (xj - xi) / (zj - zi)) inside = !inside;
+  }
+  return inside;
+};
+const segmentDistance = (x, z, ax, az, bx, bz) => {
+  const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)) : 0;
+  return Math.hypot(x - ax - t * dx, z - az - t * dz);
+};
+
+/**
+ * The ground the photos show dry, which no lake's water crosses past its own outline:
+ * every hole's green, fairway, tee pads and bunkers, the scenery's mown and sand
+ * surfaces and mapped features, car parks and buildings, and the mapped ways at the
+ * width the ground draws them (main.js). Read from a pack's vectors or the boot's model
+ * alike: both hold the same records, and the boot reads them before it smooths a ring.
+ */
+export function waterDryGround(model) {
+  const areas = [], lines = [];
+  const area = ring => { if (Array.isArray(ring) && ring.length >= 3) areas.push({ ring, box: bbox(ring) }); };
+  const line = (item, fallback) => {
+    if (!(item?.line?.length >= 2)) return;
+    const half = mappedLineHalfWidth(item, fallback), box = bbox(item.line);
+    lines.push({ line: item.line, half, box: { x0: box.x0 - half, z0: box.z0 - half, x1: box.x1 + half, z1: box.z1 + half } });
+  };
+  /* with the tee decks the boot infers for marks no mapped pad holds (tee-pads.mjs), on copies */
+  for (const hole of withInferredTeePads(model?.holes ?? [])) {
+    area(hole.green?.ring);
+    for (const ring of hole.fairway?.rings ?? []) area(ring);
+    for (const pad of hole.tees?.pads ?? []) area(pad.ring);
+    for (const bunker of hole.bunkers ?? []) area(bunker.ring);
+  }
+  const scenery = model?.scenery ?? {};
+  for (const key of ['greens', 'fairways', 'tees', 'bunkers', 'grass', 'range']) for (const ring of scenery[key] ?? []) area(ring);
+  for (const feature of scenery.mappedFeatures ?? []) area(feature.rings?.[0] ?? feature.ring);
+  const infra = model?.infra ?? {};
+  for (const lot of infra.parking ?? []) area(lot.ring);
+  for (const building of infra.buildings ?? []) area(building.ring);
+  /* main.js's class bands: paths 1.5 m, service ways 1.9 m and tracks 1.7 m each side,
+     roads 3 m (gravel 2.4 m, trunk roads 8 m) */
+  for (const path of infra.paths ?? []) line(path, path.kind === 'service' ? 1.9 : 1.5);
+  for (const track of infra.tracks ?? []) line(track, 1.7);
+  for (const road of infra.roads ?? []) line(road, road.kind === 'trunk' ? 8 : /gravel|compacted|ground|unpaved/.test(road.surface || '') ? 2.4 : 3);
+  return Object.freeze({ areas, lines });
+}
+
+/* The signed distance to ground mapped dry, negative on it, read only as far as `cap`:
+   beyond that it is `cap`. */
+function dryDistance(dry, x, z, cap) {
+  let best = cap;
+  for (const { ring, box } of dry.areas) {
+    if (x < box.x0 - best || x > box.x1 + best || z < box.z0 - best || z > box.z1 + best) continue;
+    let edge = Infinity;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) edge = Math.min(edge, segmentDistance(x, z, ring[j][0], ring[j][1], ring[i][0], ring[i][1]));
+    const signed = insideRing(ring, x, z) ? -edge : edge;
+    if (signed < best) best = signed;
+  }
+  for (const { line, half, box } of dry.lines) {
+    if (x < box.x0 - best || x > box.x1 + best || z < box.z0 - best || z > box.z1 + best) continue;
+    let d = Infinity;
+    for (let i = 0; i + 1 < line.length; i++) d = Math.min(d, segmentDistance(x, z, line[i][0], line[i][1], line[i + 1][0], line[i + 1][1]));
+    if (d - half < best) best = d - half;
+  }
+  return best;
+}
+
+/* The ring's segments in buckets, for the distance from a node to its nearest segment
+   and that segment's length: the outline's own precision there. */
+function ringSegments(ring, bucket) {
+  const box = bbox(ring);
+  const cols = Math.max(1, Math.ceil((box.x1 - box.x0) / bucket) + 1), rows = Math.max(1, Math.ceil((box.z1 - box.z0) / bucket) + 1);
+  const cells = Array.from({ length: cols * rows }, () => []);
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length];
+    const c0 = Math.floor((Math.min(a[0], b[0]) - box.x0) / bucket), c1 = Math.floor((Math.max(a[0], b[0]) - box.x0) / bucket);
+    const r0 = Math.floor((Math.min(a[1], b[1]) - box.z0) / bucket), r1 = Math.floor((Math.max(a[1], b[1]) - box.z0) / bucket);
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) cells[r * cols + c].push(i);
+  }
+  /** { distance, chord } of the nearest segment, searching `within` metres */
+  return (x, z, within) => {
+    const c = Math.floor((x - box.x0) / bucket), r = Math.floor((z - box.z0) / bucket), k = Math.ceil(within / bucket);
+    let distance = Infinity, chord = 0;
+    for (let rr = Math.max(0, r - k); rr <= Math.min(rows - 1, r + k); rr++) {
+      for (let cc = Math.max(0, c - k); cc <= Math.min(cols - 1, c + k); cc++) {
+        for (const i of cells[rr * cols + cc]) {
+          const a = ring[i], b = ring[(i + 1) % ring.length];
+          const d = segmentDistance(x, z, a[0], a[1], b[0], b[1]);
+          if (d < distance) { distance = d; chord = Math.hypot(b[0] - a[0], b[1] - a[1]); }
+        }
+      }
+    }
+    return { distance, chord };
+  };
+}
+
 /* even-odd scanline fill of a ring at the lattice's node centres */
 function fillRing(ring, x0, z0, cell, cols, rows) {
   const inside = new Uint8Array(cols * rows);
@@ -99,19 +221,28 @@ function fillRing(ring, x0, z0, cell, cols, rows) {
   return inside;
 }
 
-/* The outer boundary of a node mask, through the midpoints of the lattice edges
-   it crosses (marching squares at 0.5). Inside lies on the left, so an outer
-   loop has positive area and a hole negative; the largest outer loop is kept,
-   since a hole in the sheet is ground the terrain hides anyway. */
-export function traceMaskOutline(mask, cols, rows, x0, z0, cell) {
+/* The outer boundary of a node mask, through the lattice edges it crosses
+   (marching squares): at their midpoints, or where `crossing(in, out)` puts it, as a
+   share of the way from the node in the mask to the one out of it (-1 off the
+   lattice). Inside lies on the left, so an outer loop has positive area and a hole
+   negative; the largest outer loop is kept, since a hole in the sheet is ground the
+   terrain hides anyway. */
+export function traceMaskOutline(mask, cols, rows, x0, z0, cell, crossing = null) {
   const at = (c, r) => (c < 0 || r < 0 || c >= cols || r >= rows ? 0 : mask[r * cols + c]);
+  const node = (c, r) => (c < 0 || r < 0 || c >= cols || r >= rows ? -1 : r * cols + c);
+  /* the share along an edge from (c, r) to (c2, r2), one of which is in the mask */
+  const share = (c, r, c2, r2) => {
+    if (!crossing) return 0.5;
+    const t = at(c, r) ? crossing(node(c, r), node(c2, r2)) : 1 - crossing(node(c2, r2), node(c, r));
+    return Number.isFinite(t) ? Math.min(0.98, Math.max(0.02, t)) : 0.5;
+  };
   /* edge ids: horizontal edge (c, r)-(c+1, r) = 2 * (r * (cols + 1) + c), vertical (c, r)-(c, r+1) = +1 */
   const W = cols + 1;
   const hEdge = (c, r) => 2 * ((r + 1) * (W + 1) + (c + 1));
   const vEdge = (c, r) => 2 * ((r + 1) * (W + 1) + (c + 1)) + 1;
   const point = id => {
     const k = id >> 1, r = Math.floor(k / (W + 1)) - 1, c = k % (W + 1) - 1;
-    return id & 1 ? [x0 + c * cell, z0 + (r + 0.5) * cell] : [x0 + (c + 0.5) * cell, z0 + r * cell];
+    return id & 1 ? [x0 + c * cell, z0 + (r + share(c, r, c, r + 1)) * cell] : [x0 + (c + share(c, r, c + 1, r)) * cell, z0 + r * cell];
   };
   const next = new Map();
   /* each square (c, r)-(c+1, r+1); corners a (c,r) b (c+1,r) d (c+1,r+1) e (c,r+1) */
@@ -194,10 +325,11 @@ function simplifyRing(ring, tolerance) {
 /**
  * The water a ring's ground holds. `heightAt(x, z)` is the UNCARVED ground (the
  * laser's lake surface inside the ring); `near(x, z)` says whether the lake is
- * beside the played ground, which earns it the fine lattice.
+ * beside the played ground, which earns it the fine lattice; `dry` is the ground
+ * mapped dry (waterDryGround), which the drawn water never takes past the ring.
  * Returns null when the ring is degenerate or nothing could be sampled.
  */
-export function waterReach({ ring, level, heightAt, near = () => true, surface = NaN, otherWater = null, fit = false, islands = [], options = {} } = {}) {
+export function waterReach({ ring, level, heightAt, near = () => true, surface = NaN, otherWater = null, fit = false, islands = [], dry = null, options = {} } = {}) {
   const o = { ...WATER_REACH, ...options };
   if (!Array.isArray(ring) || ring.length < 3 || (!fit && !Number.isFinite(level)) || typeof heightAt !== 'function') return null;
   /* the highest ground that is still the lake's: its level, and never above the laser's
@@ -295,14 +427,65 @@ export function waterReach({ ring, level, heightAt, near = () => true, surface =
     ceiling = Math.min(level, Number.isFinite(surface) ? surface : Infinity) + o.wetToleranceMetres;
   }
   for (let i = 0; i < n; i++) if (kind[i] === 1 && Number.isFinite(heights[i]) && heights[i] <= ceiling) kind[i] = 2;
-  /* the water: every node the level reaches from the ring's inside */
+  /* THE BAND (see the head of this file), for the water drawn, never for a level's fit.
+     `allow` is the signed distance to the edge of what the water may take: outside the
+     ring, the nearer of the band's outer edge and ground mapped dry, positive within;
+     inside it, how far that edge lies. NaN where nothing near bounds it. */
+  const allow = new Float32Array(n).fill(Number.NaN);
+  let bounded = null;
+  if (!fit) {
+    const nearest = ringSegments(ring, Math.max(8, o.bandMaximumMetres));
+    const bandAt = chord => Math.min(o.bandMaximumMetres, Math.max(o.bandMinimumMetres, chord * o.bandChordShare));
+    const reachNodes = (o.bandMaximumMetres / cell + 2) ** 2, edgeNodes = 4;
+    const toOutside = squaredDistanceTransform(cols, rows, i => inside[i] === 0);
+    const cap = 2 * cell, within = o.bandMaximumMetres + 2 * cell;
+    /* dry ground read to `cap`: farther is no bound on anything near */
+    const dryAt = (x, z) => { const d = dry ? dryDistance(dry, x, z, cap) : cap; return d < cap ? d : Infinity; };
+    bounded = new Uint8Array(n);
+    for (let r = 0; r < rows; r++) {
+      const z = z0 + r * cell;
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, x = x0 + c * cell;
+        if (inside[i]) {
+          if (toOutside[i] > edgeNodes) continue;
+          const { distance, chord } = nearest(x, z, within);
+          allow[i] = Math.min(distance + bandAt(chord), dryAt(x, z));
+          continue;
+        }
+        bounded[i] = 1;
+        if (isle?.[i] || kind[i] === 3 || toInside[i] > reachNodes) continue;
+        const { distance, chord } = nearest(x, z, within);
+        const inBand = bandAt(chord) - distance;
+        allow[i] = inBand > -cap ? Math.min(inBand, dryAt(x, z)) : inBand;
+        if (allow[i] > 0) bounded[i] = 0;
+      }
+    }
+  }
+  /* the water: every node the level reaches from the ring's inside, through the ground it may take */
+  let drawnSpill = spill;
+  if (bounded) {
+    const blocked = new Uint8Array(n);
+    for (let i = 0; i < n; i++) blocked[i] = bounded[i] || (isle?.[i] ?? 0);
+    drawnSpill = spillFrom(heights, inside, kind, cols, rows, blocked);
+  }
   const wet = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if ((kind[i] === 1 || kind[i] === 2) && spill[i] <= ceiling) wet[i] = 1;
-  const dry = squaredDistanceTransform(cols, rows, i => wet[i] === 0 && kind[i] !== 3);
-  const bank = new Float32Array(n);
-  let outsideWet = 0, farthest = 0;
+  let kept = 0;
   for (let i = 0; i < n; i++) {
-    bank[i] = Math.sqrt(dry[i]) * cell;
+    if (!(kind[i] === 1 || kind[i] === 2)) continue;
+    if (drawnSpill[i] <= ceiling) wet[i] = 1;
+    else if (spill[i] <= ceiling) kept++;
+  }
+  /* the ground below the water that the water does not reach is the bank beside it (the map
+     takes its own water picture off it, map-shores-bake.mjs) */
+  if (!fit) for (let i = 0; i < n; i++) if (kind[i] === 2 && !wet[i]) kind[i] = 1;
+  const dryDT = squaredDistanceTransform(cols, rows, i => wet[i] === 0 && kind[i] !== 3);
+  const bank = new Float32Array(n);
+  let outsideWet = 0, farthest = 0, insideNodes = 0, insideDry = 0;
+  for (let i = 0; i < n; i++) {
+    bank[i] = Math.sqrt(dryDT[i]) * cell;
+    /* the water's edge is no farther than the edge of what it may take */
+    if (wet[i] && allow[i] > 0 && allow[i] < bank[i]) bank[i] = allow[i];
+    if (inside[i] && (kind[i] === 1 || kind[i] === 2)) { insideNodes++; if (!wet[i]) insideDry++; }
     /* 4: open water inside the ring, far from any bank, left to the broad field's bed */
     if (wet[i] && inside[i] && bank[i] > o.ownBandMetres) kind[i] = 4;
     if (wet[i] && !inside[i]) {
@@ -311,22 +494,56 @@ export function waterReach({ ring, level, heightAt, near = () => true, surface =
       if (d > farthest) farthest = d;
     }
   }
-  /* the sheet: the water and the ring's own inside, grown under the bank */
+  /* the sheet: the water and the ring's own inside, grown under the bank -- only into ground
+     above the sheet, which the terrain hides, and with no low ground beside it that the water
+     does not reach: there the sheet's edge, placed between nodes, would lie over that ground
+     (a ditch's floor past the cut, a hollow behind a bank) */
   const region = squaredDistanceTransform(cols, rows, i => wet[i] === 1 || inside[i] === 1);
   const tuck2 = o.tuckNodes * o.tuckNodes + 1e-6;
   const sheet = new Uint8Array(n);
+  const lowAndDry = j => j >= 0 && j < n && !wet[j] && !inside[j] && (kind[j] === 1 || kind[j] === 2) && heights[j] <= level;
   for (let i = 0; i < n; i++) {
     if (region[i] > tuck2 || kind[i] === 3) continue;
     /* past the reach too, another sheet's water is never tucked into */
     if (kind[i] === 0 && otherWater && otherWater(x0 + (i % cols) * cell, z0 + Math.floor(i / cols) * cell)) continue;
+    if (!fit && !wet[i] && !inside[i]) {
+      if (!(heights[i] > level)) continue;
+      const c = i % cols;
+      if ((c && lowAndDry(i - 1)) || (c + 1 < cols && lowAndDry(i + 1)) || lowAndDry(i - cols) || lowAndDry(i + cols)) continue;
+    }
     sheet[i] = 1;
   }
-  const outline = traceMaskOutline(sheet, cols, rows, x0, z0, cell);
+  /* where the sheet's edge falls between the water and a node it does not cover: on a cut over
+     low ground, where the distance to the cut runs out; toward a bank, where the ground rises
+     to the sheet; else half way */
+  const crossing = fit ? null : (a, b) => {
+    if (b < 0 || kind[b] === 3 || isle?.[b] || !(wet[a] || inside[a])) return 0.5;
+    const ha = heights[a], hb = heights[b];
+    const p = inside[a] ? Math.max(allow[a], 1e-3) : allow[a], q = allow[b];
+    const cut = p > 0 && q <= 0 ? p / (p - q) : Infinity;
+    if (hb <= level) return Number.isFinite(cut) ? cut : 0.5;
+    /* toward a bank past a cut: whichever comes first */
+    return Math.min(cut, hb > ha && ha < level ? (level - ha) / (hb - ha) : 0.5);
+  };
+  /* how much of the water's edge is a cut over low ground rather than a bank rising out of it */
+  let cutEdges = 0, bankEdges = 0;
+  for (let i = 0; i < n; i++) {
+    if (!wet[i]) continue;
+    const c = i % cols;
+    for (const j of [c ? i - 1 : -1, c + 1 < cols ? i + 1 : -1, i - cols, i + cols]) {
+      if (j < 0 || j >= n || wet[j] || kind[j] === 3 || isle?.[j]) continue;
+      if (heights[j] <= level) cutEdges++; else bankEdges++;
+    }
+  }
+  const outline = traceMaskOutline(sheet, cols, rows, x0, z0, cell, crossing);
   if (!outline) return null;
+  const square = nodes => Math.round(nodes * cell * cell);
   return makeReach({
     level, ceiling, fitted, x0, z0, cell, cols, rows, wet, bank, kind, outline,
-    stats: { cell, samples, nodes: n, outsideWetSquareMetres: Math.round(outsideWet * cell * cell),
-      farthestOutsideMetres: +farthest.toFixed(1), outlinePoints: outline.length, ringPoints: ring.length },
+    stats: { cell, samples, nodes: n, outsideWetSquareMetres: square(outsideWet),
+      farthestOutsideMetres: +farthest.toFixed(1), outlinePoints: outline.length, ringPoints: ring.length,
+      keptOffSquareMetres: square(kept), insideDryShare: insideNodes ? +(insideDry / insideNodes).toFixed(3) : 0,
+      cutShare: cutEdges + bankEdges ? +(cutEdges / (cutEdges + bankEdges)).toFixed(3) : 0 },
   });
 }
 
@@ -391,13 +608,22 @@ function spillFrom(heights, inside, kind, cols, rows, blocked = null) {
    union) between the water and the traced polygon, the lowest such level within half
    a percent, never below the laser's own surface inside (the water was at least that
    high when it was measured) and at most `maximumRise` above it. The sheet stands the
-   measured-water display clearance above that shore. */
+   measured-water display clearance above that shore.
+
+   IN WHOLE MILLIMETRES (5 December). The laser's heights are whole centimetres and the
+   levels tried step by a centimetre, so a lake's flat ground stands exactly on a level
+   tried, and whether it counts as covered was decided by the last float bit: the map's
+   decoder and the boot's read the same 15.77 m a millionth apart, and Tjusta's lake
+   stood 3 cm apart in the two modes (a millionth either way moved its shore 2.5 cm). The
+   spill and the levels are counted as integers of a millimetre, so the same ground gives
+   the same level in both. */
+const MM = v => Math.round(v * 1000);
 export function fitShoreLevel({ spill, inside, kind, n, surface = NaN, insideHeights = [], maximumRise = 1.5,
   clearance = 0.06, step = 0.01 }) {
   const insideSpill = [], outsideSpill = [];
   for (let i = 0; i < n; i++) {
     if (!(kind[i] === 1 || kind[i] === 2) || !Number.isFinite(spill[i])) continue;
-    (inside[i] ? insideSpill : outsideSpill).push(spill[i]);
+    (inside[i] ? insideSpill : outsideSpill).push(MM(spill[i]));
   }
   /* the inside's ground the lattice could read: the polygon's own area in nodes */
   let insideTotal = 0;
@@ -405,11 +631,11 @@ export function fitShoreLevel({ spill, inside, kind, n, surface = NaN, insideHei
   if (!insideSpill.length || !insideTotal) return null;
   insideSpill.sort((a, b) => a - b); outsideSpill.sort((a, b) => a - b);
   const below = (sorted, v) => { let lo = 0, hi = sorted.length; while (lo < hi) { const m = (lo + hi) >> 1; if (sorted[m] <= v) lo = m + 1; else hi = m; } return lo; };
-  const floor = Number.isFinite(surface) ? surface : insideHeights[Math.floor(insideHeights.length * 0.1)];
-  const top = floor + maximumRise;
+  const floor = MM(Number.isFinite(surface) ? surface : insideHeights[Math.floor(insideHeights.length * 0.1)]);
+  const top = floor + MM(maximumRise), stride = Math.max(1, MM(step));
   let best = -1, bestLevel = floor;
   const scores = [];
-  for (let L = floor; L <= top + 1e-9; L += step) {
+  for (let L = floor; L <= top; L += stride) {
     const iou = below(insideSpill, L) / (insideTotal + below(outsideSpill, L));
     scores.push([L, iou]);
     if (iou > best) { best = iou; bestLevel = L; }
@@ -423,10 +649,11 @@ export function fitShoreLevel({ spill, inside, kind, n, surface = NaN, insideHei
   while (hi + 1 < scores.length && scores[hi + 1][1] >= best - 0.005) hi++;
   /* ...unless the run reaches down to the laser's own surface: the measured water already
      covers the outline, and the water stands there */
-  const shore = lo === 0 ? scores[0][0] : (scores[lo][0] + scores[hi][0]) / 2;
+  const shore = (lo === 0 ? scores[0][0] : Math.round((scores[lo][0] + scores[hi][0]) / 2)) / 1000;
   return Object.freeze({
-    shore: Math.round(shore * 1000) / 1000,
-    level: Math.round((shore + clearance) * 100) / 100,
+    shore,
+    /* a shore on 5 mm stands half a centimetre from two levels: round the millimetres */
+    level: Math.round((MM(shore) + MM(clearance)) / 10) / 100,
     overlap: +best.toFixed(3),
     surface: Number.isFinite(surface) ? surface : null,
     method: 'shore-fit',
