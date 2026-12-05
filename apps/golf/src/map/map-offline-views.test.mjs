@@ -74,17 +74,6 @@ function expectSaved(saved, need, what) {
 }
 const savedFor = ({ course, store }) => offlineTiles(store, course);
 
-/* A hole view framed again from itself until it holds still, as the map settles it. */
-function settled(view) {
-  let before = VIEW_FRAMING.openingDistance, camera;
-  for (let i = 0; i < 8; i++) {
-    camera = frameView({ ...view, before });
-    if (Math.abs(camera.state.distance - before) < 0.5) break;
-    before = camera.state.distance;
-  }
-  return camera;
-}
-
 describe('a saved course with no signal', () => {
   /* The cameras the map stood at on opening hole 9 of a phone (412 x 915, two device
      pixels a CSS pixel), recorded from the app; tools/check-map-field.mjs reopens the
@@ -104,15 +93,29 @@ describe('a saved course with no signal', () => {
       expectSaved(saved, need, `${slug} hole 9`);
       /* and the copy of the map's framing lands where the map did */
       const hole = course.course.holes[8], from = hole.tees[course.course.tees?.def ?? 0].point;
-      const framed = settled({ course: course.course, hole, kind: 'hole', from, source: 'tee', minDistance: VIEW_FRAMING.minDistance.hole, groundAt: holeGround(course) });
+      const framed = frameView({ course: course.course, hole, kind: 'hole', from, source: 'tee', minDistance: VIEW_FRAMING.minDistance.hole, groundAt: holeGround(course) });
       expect(framed.state.bearing).toBeCloseTo(opened.camera.bearing, 6);
       expect(Math.abs(framed.state.distance / opened.camera.distance - 1)).toBeLessThan(0.03);
       expect(Math.hypot(framed.state.x - opened.camera.x, framed.state.z - opened.camera.z)).toBeLessThan(15);
     });
   }
 
+  it('frames a hole alike wherever the camera came from, the overview included', () => {
+    /* the flag's room was a share of the distance the camera came from: picked from the
+       overview, Veckefjärden 9 was framed about twice as wide (1,070 m against 528 m) */
+    const course = storeFor('veckefjarden'), hole = course.course.holes[8];
+    const view = { course: course.course, hole, kind: 'hole', from: hole.tees[course.course.tees?.def ?? 0].point,
+      source: 'tee', minDistance: VIEW_FRAMING.minDistance.hole, groundAt: holeGround(course) };
+    const opened = frameView(view).state;
+    for (const before of [300, 5000, 12000]) {
+      const picked = frameView({ ...view, before }).state;
+      expect(Math.abs(picked.distance / opened.distance - 1), `from ${before} m`).toBeLessThan(0.01);
+      expect(Math.hypot(picked.x - opened.x, picked.z - opened.z), `from ${before} m`).toBeLessThan(5);
+    }
+  });
+
   /* Each hole's views as the map frames them on that phone: opening on the hole as the
-     map does, on the root tile alone; and settled, after the green view, walking down
+     map does, on the root tile alone; and on the finer ground, walking down
      the hole and the green, on the finer ground a phone holds by then. Then the same
      on every phone in the list, and from places along the hole the saved set did not
      stand on: there a view's edge can graze a tile from one place and miss it from the
@@ -138,14 +141,13 @@ describe('a saved course with no signal', () => {
             for (const kind of ['hole', 'above']) {
               const view = { ...base, kind, from, source: 'tee', minDistance: VIEW_FRAMING.minDistance.hole };
               list.push([`hole ${hole.n} tee ${t} ${kind} opening`, frameView({ ...view, groundAt: coarse })]);
-              list.push([`hole ${hole.n} tee ${t} ${kind}`, settled({ ...view, groundAt })]);
-              list.push([`hole ${hole.n} tee ${t} ${kind} after the green`, frameView({ ...view, groundAt, flagRoom: VIEW_FRAMING.flagRoom.least })]);
+              list.push([`hole ${hole.n} tee ${t} ${kind}`, frameView({ ...view, groundAt })]);
             }
             list.push([`hole ${hole.n} green from tee ${t}`, frameView({ ...base, groundAt, kind: 'green', from })]);
           }
           for (const [k, from] of walkPoints(hole.line, walk).entries()) {
             for (const kind of ['hole', 'above']) {
-              list.push([`hole ${hole.n} walking ${k} ${kind}`, settled({ ...base, groundAt, kind, from, source: 'gps', minDistance: VIEW_FRAMING.minDistance.onCourse })]);
+              list.push([`hole ${hole.n} walking ${k} ${kind}`, frameView({ ...base, groundAt, kind, from, source: 'gps', minDistance: VIEW_FRAMING.minDistance.onCourse })]);
             }
             list.push([`hole ${hole.n} green from ${k}`, frameView({ ...base, groundAt, kind: 'green', from })]);
           }
@@ -179,7 +181,7 @@ describe('a saved course with no signal', () => {
   it('frames the map\'s views as map-session.js does', () => {
     const session = fs.readFileSync(path.join(HERE, 'map-session.js'), 'utf8');
     const camera = fs.readFileSync(path.join(HERE, 'map-camera.mjs'), 'utf8');
-    const { tilt, minDistance, flagRoom, treeReach } = VIEW_FRAMING;
+    const { tilt, minDistance, treeReach } = VIEW_FRAMING;
     for (const text of [
       `const COURSE_TILT = ${tilt.course};`,
       `const GREEN_TILT = ${tilt.green};`,
@@ -187,7 +189,7 @@ describe('a saved course with no signal', () => {
       `minDistance: state.player?.onCourse ? ${minDistance.onCourse} : ${minDistance.hole},`,
       `minDistance: ${minDistance.green}, pivot: shown`,
       `minDistance: ${minDistance.course}, pivot: shown`,
-      `+ Math.max(${flagRoom.least}, camera.state.distance * ${flagRoom.share}), h.pin[1]]`,
+      'const view = fitWithFlagRoom(camera, points, room => [h.pin[0], shown(h.pin[0], h.pin[1]) + room, h.pin[1]], {',
       'const rest = guidancePosition().source === \'tee\' ? [from, ...h.line.slice(1)] : [from];',
       'const ahead = Math.hypot(from[0] - h.green.c[0], from[1] - h.green.c[1]) + 10;',
       'const fairway = (h.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0',

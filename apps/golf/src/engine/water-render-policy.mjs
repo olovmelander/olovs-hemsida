@@ -11,6 +11,74 @@ export function configureWaterRenderPasses(material, { mask = null } = {}) {
 
 export const MEASURED_WATER_CLEARANCE_METRES = 0.06;
 
+/* THE SHEET ON A MEASURED GROUND (5 December). Visby, Lidingö and Tortuna keep their packs'
+   levels on the laser's ground as it is, uncarved, and draw each body as its traced outline:
+   a sheet that ends on the outline itself, faded in from it. The sheet stood a fixed 6 cm
+   (`MEASURED_WATER_CLEARANCE_METRES`) over the level, so ground inside the outline more than
+   6 cm over the level hid the water the photos see there, along the 1 m steps of the agency's
+   flattened plate (Tortuna's pond by the 1st: a notch and a margin 5-20 cm over the plate,
+   drawn dry), while the map drew the whole outline. The game already calls that ground water
+   (inside the outline and under the level plus `gameWaterMetres`, main.js's lie).
+
+   So the sheet stands just high enough to cover that ground: `coverShare` of it, with
+   `clearMetres` to spare, in whole centimetres, never under the 6 cm it stood at and never
+   over the game's own water. The level, the hazard and the ground are unchanged, and the
+   water still ends on the outline. Ground the game does not call water (over the level plus
+   `gameWaterMetres`: a mound, or a reed bed the laser took for ground) stays above it.
+   ?measuredsheet=0 is the before. */
+export const MEASURED_SHEET = Object.freeze({
+  minimumMetres: MEASURED_WATER_CLEARANCE_METRES,
+  gameWaterMetres: 0.3,
+  coverShare: 0.98,
+  clearMetres: 0.02,
+  /* the most points read inside one outline; a large lake is read on a coarser lattice */
+  samples: 4000,
+  finestMetres: 0.5,
+});
+
+const inside = (ring, x, z) => {
+  let inRing = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > z) !== (zj > z) && x < xi + (z - zi) * (xj - xi) / (zj - zi)) inRing = !inRing;
+  }
+  return inRing;
+};
+
+/**
+ * How high over its level a measured ground's sheet stands. `heightAt` is the ground the sheet
+ * is drawn over (a number or { height }); `islands` are holes in the outline. Returns
+ * { lift, coveredShare, points, gameWaterPoints }.
+ */
+export function measuredSheetLift({ ring, islands = [], level, heightAt, options = {} }) {
+  const o = { ...MEASURED_SHEET, ...options };
+  const height = (x, z) => { const p = heightAt(x, z); return Number.isFinite(p) ? p : p?.height; };
+  const none = Object.freeze({ lift: o.minimumMetres, coveredShare: 1, points: 0, gameWaterPoints: 0 });
+  if (!Array.isArray(ring) || ring.length < 3 || !Number.isFinite(level)) return none;
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const [x, z] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  const step = Math.max(o.finestMetres, Math.sqrt((x1 - x0) * (z1 - z0) / o.samples));
+  const over = [];
+  let points = 0;
+  for (let z = z0 + step / 2; z < z1; z += step) {
+    for (let x = x0 + step / 2; x < x1; x += step) {
+      if (!inside(ring, x, z) || islands.some(island => island?.length >= 3 && inside(island, x, z))) continue;
+      const h = height(x, z);
+      if (!Number.isFinite(h)) continue;
+      points++;
+      const d = h - level;
+      if (d < o.gameWaterMetres) over.push(d);
+    }
+  }
+  if (!over.length) return Object.freeze({ ...none, points });
+  over.sort((a, b) => a - b);
+  const wanted = over[Math.min(over.length - 1, Math.floor(over.length * o.coverShare))] + o.clearMetres;
+  const lift = Math.min(o.gameWaterMetres, Math.max(o.minimumMetres, Math.ceil(Math.round(wanted * 1000) / 10) / 100));
+  let covered = 0;
+  for (const d of over) if (d + o.clearMetres <= lift + 1e-9) covered++;
+  return Object.freeze({ lift, coveredShare: +(covered / over.length).toFixed(3), points, gameWaterPoints: over.length });
+}
+
 /* A sheet is see-through only where there is a bed to see through it to. The
    shader's opacity ramp (0.62 at the shore to 0.97 over deep water) exists so
    a carved lake bed reads through the shallows. On a measured-only ground the

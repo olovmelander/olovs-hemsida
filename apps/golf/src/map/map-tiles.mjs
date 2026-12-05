@@ -405,8 +405,9 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     },
 
     /* The forest in view, as far as a tree still reads. Its tiles are asked for nearest
-       first, and those a 1 m tile already plants are left to it. */
-    forest({ planes, eye, reach, exaggeration, holeTiles = [] }) {
+       first, and those a 1 m tile already plants are left to it; with `fetch` false (a
+       flight with no signal) none is asked for, and the trees in memory still stand. */
+    forest({ planes, eye, reach, exaggeration, holeTiles = [], fetch = true }) {
       const standing = [], missing = [];
       for (const node of metreTiles) {
         const away = Math.hypot(node.x0 + node.size / 2 - eye[0], node.z0 + node.size / 2 - eye[2]) - node.size;
@@ -418,7 +419,7 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
         }
       }
       forestWanted.clear();
-      for (const { node } of missing.sort((a, b) => Number(b.foreground) - Number(a.foreground) || a.away - b.away)) forestWanted.set(node.id, node);
+      if (fetch) for (const { node } of missing.sort((a, b) => Number(b.foreground) - Number(a.foreground) || a.away - b.away)) forestWanted.set(node.id, node);
       pumpForest();
       /* The far wood waits for enough measured trees to be drawn from, and is planted
          again when finer ground arrives under it, so it stands on what is drawn. */

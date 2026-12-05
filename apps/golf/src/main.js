@@ -153,7 +153,7 @@ import { guardParallelCompile } from './engine/webgl-compile-guard.mjs';
 import { warmFramePipelines } from './engine/warm-pipelines.mjs';
 import { createFramePacer, shouldRenderFrame, resolveFrameCap, nextFrameCap, frameCapLabel, FRAME_CAP_KEY } from './engine/frame-pacer.mjs';
 import { createWaterReflectionLighting } from './engine/water-lighting.mjs';
-import { configureWaterRenderPasses, configureWaterDepth, waterSheetIsOpaque, MEASURED_WATER_CLEARANCE_METRES } from './engine/water-render-policy.mjs';
+import { configureWaterRenderPasses, configureWaterDepth, waterSheetIsOpaque, measuredSheetLift, MEASURED_WATER_CLEARANCE_METRES } from './engine/water-render-policy.mjs';
 import { waterShoreDistance } from './engine/water-shore.mjs';
 import { waterReach, waterDryGround, refineNearShore, growFlatWaterMask, shoreWetness, SHORE_DAMP, WATER_REACH } from './engine/water-reach.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from './engine/water-plate-level.mjs';
@@ -4609,6 +4609,12 @@ if (SEA_WINDOW) for (const w of M.water) {
   w.shoreline = { rings: [], lines, windowCutsOmitted: true };
 }
 
+/* the height the water is drawn at: a measured ground's sheet stands its lift over the level, and
+   what floats or wades on the water (swans, herons, lilies) stands on the sheet as drawn */
+const drawnWaterLevel = w => w.level + (w.sheetLift ?? 0);
+/* a measured ground's lake stands over the ground the game calls water inside its outline
+   (engine/water-render-policy.mjs measuredSheetLift, 5 December); ?measuredsheet=0 is the fixed 6 cm */
+const MEASURED_SHEET_ON = new URLSearchParams(location.search).get('measuredsheet') !== '0';
 /* ?pondfetch=lake is the before: every body the pack flags a lake gets a lake's chop, wash and mesh */
 const POND_FETCH_LEGACY = new URLSearchParams(location.search).get('pondfetch') === 'lake';
 /* a ground whose beds were not carved from the rings at boot (a fixed frontier) reads
@@ -4672,8 +4678,15 @@ for (const w of M.water) {
   g.computeVertexNormals();
   const m = new THREE.Mesh(g, seaSheetFor(w.level, w.isSea));
   // Display clearance above laser-flattened water. Source levels/DTM stay
-  // unchanged; this 6 cm lift is confined to the exact water polygon.
-  if (M.infra.terrainPlacement === 'measured-only') m.position.y = MEASURED_WATER_CLEARANCE_METRES;
+  // unchanged; the lift is confined to the exact water polygon. A lake's sheet
+  // stands just over the ground the game calls water inside its traced outline
+  // (engine/water-render-policy.mjs measuredSheetLift); the sea keeps its 6 cm.
+  if (M.infra.terrainPlacement === 'measured-only') {
+    w.sheetLift = MEASURED_SHEET_ON && !w.isSea
+      ? measuredSheetLift({ ring: w.ring, islands: w.innerRings ?? [], level: w.level, heightAt: terrainH }).lift
+      : MEASURED_WATER_CLEARANCE_METRES;
+    m.position.y = w.sheetLift;
+  }
   m.renderOrder = 6;
   m.userData.tag = 'water';
   m.userData.water = w;
@@ -8680,7 +8693,7 @@ const GOLF_CART_LOADING = PROPS_ON && CART_ROWS.length
 {
   const on = new URLSearchParams(location.search).get('swans') !== '0';
   const bodies = on ? M.water.filter(w => !w.stream && !w.isSea && w.ring?.length >= 3 && Number.isFinite(w.level))
-    .map(w => ({ id: w.id, ring: w.ring, level: w.level })) : [];
+    .map(w => ({ id: w.id, ring: w.ring, level: drawnWaterLevel(w) })) : [];
   const plan = bodies.length ? planSwans(bodies, { ground: terrainH, focus: playB }) : [];
   const parts = plan.length ? await loadPaintedProp({ asset: SWAN_ASSET, baseUrl: import.meta.env.BASE_URL })
     .catch(error => { console.warn('swan:', error.message); return null; }) : null;
@@ -8713,7 +8726,7 @@ if (new URLSearchParams(location.search).get('lakemist') !== '0') {
 }
 if (new URLSearchParams(location.search).get('herons') !== '0') {
   const bodies = M.water.filter(w => !w.stream && !w.isSea && w.ring?.length >= 3 && Number.isFinite(w.level))
-    .map(w => ({ id: w.id, ring: w.ring, level: w.level }));
+    .map(w => ({ id: w.id, ring: w.ring, level: drawnWaterLevel(w) }));
   const plan = bodies.length ? planHerons(bodies, { ground: terrainH, focus: playB }) : [];
   const parts = plan.length ? await loadPaintedProp({ asset: HERON_ASSET, baseUrl: import.meta.env.BASE_URL })
     .catch(error => { console.warn('heron:', error.message); return null; }) : null;
@@ -8735,7 +8748,7 @@ if (new URLSearchParams(location.search).get('herons') !== '0') {
 let waterLilies = null;
 if (new URLSearchParams(location.search).get('lilies') !== '0') {
   const bodies = M.water.filter(w => !w.stream && !w.isSea && w.ring?.length >= 3 && Number.isFinite(w.level))
-    .map(w => ({ id: w.id, ring: w.ring, level: w.level }));
+    .map(w => ({ id: w.id, ring: w.ring, level: drawnWaterLevel(w) }));
   const plan = planWaterLilies(bodies, { ground: terrainH, focus: playB });
   if (plan.length) {
     waterLilies = createWaterLilies(plan);

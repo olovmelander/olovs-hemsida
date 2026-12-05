@@ -197,6 +197,40 @@ it encloses stands above the level:
 Filling them would mean carving ground the laser shows dry. Whether the outline or the laser
 is right there is a look at the photo, not a rule.
 
+## A measured ground's sheet
+
+Visby, Lidingö and Tortuna are measured-only grounds. Their water is neither reached nor
+carved. Each body is its traced outline, standing at its pack's level over the laser's ground,
+uncarved. The sheet stood a fixed 6 cm (`MEASURED_WATER_CLEARANCE_METRES`) over that level.
+Ground inside the outline more than 6 cm over the level then hid the water the photos see
+there, along the 1 m steps of the agency's flattened plate. Tortuna's pond by the 1st showed a
+notch and a stair-stepped margin, 5-20 cm over the plate, drawn dry. The map drew the whole
+outline, and the game already called that ground water: inside the outline and under the
+level plus 0.3 m is `vatten` to main.js's lie.
+
+Since the evening of 5 December the sheet stands just high enough to cover that ground
+(`measuredSheetLift` in `water-render-policy.mjs`, `MEASURED_SHEET`):
+
+- it covers 98% of the inside the game calls water, with 2 cm to spare;
+- it rises in whole centimetres;
+- it never stands under the 6 cm it stood at, nor over the game's own 0.3 m.
+
+The level, the hazard and the ground are unchanged, and the water still ends on the outline.
+Ground the game does not call water, such as a mound or a reed bed the laser took for ground,
+stays above the sheet. Islands are left out. The swans, herons and lilies read the drawn level
+(`drawnWaterLevel`). The rule is drawn only, so `?measuredsheet=0` is on
+`preparedTintAllowed`'s list. It lives with the draw passes, not in `water-level.mjs`, whose
+rules the map's bake hashes.
+
+On the 97 bodies:
+
+- 34 keep their 6 cm and the rest stand 7-27 cm over their levels;
+- the water drawn dry inside the outlines (ground under the game's 0.3 m) falls from
+  6,223 m² to 1,325 m² at Visby, from 1,651 m² to 266 m² at Tortuna and from 382 m² to 218 m²
+  at Lidingö.
+
+What remains is the 2% each body leaves above the sheet.
+
 ## For a ground, new or upgraded
 
 - Nothing to set. The water is stood from the published ground in both modes.

@@ -16,7 +16,7 @@ import { MODES, rememberLaunch } from '../shell/settings-store.mjs';
 import { getCloudState, initCloud, notifyLocalChange, savePlayerProfile } from '../shell/cloud.mjs';
 import { liveFrozen, liveGuardChange, publishLive } from '../shell/live-rounds.mjs';
 import { frustumPlanes, selectPatches } from './map-lod.mjs';
-import { createCamera, createFlight, EYE_FOV_DEGREES, MAX_DISTANCE, MAX_EYE_FOV_DEGREES, MAX_TILT, MIN_DISTANCE, MIN_EYE_FOV_DEGREES, MIN_TILT } from './map-camera.mjs';
+import { createCamera, createFlight, fitWithFlagRoom, EYE_FOV_DEGREES, MAX_DISTANCE, MAX_EYE_FOV_DEGREES, MAX_TILT, MIN_DISTANCE, MIN_EYE_FOV_DEGREES, MIN_TILT } from './map-camera.mjs';
 import { loadMapCourse } from './map-course.mjs';
 import { mapDownloadPackage } from './map-download.mjs';
 import { savedCourseStatus } from './map-offline-status.mjs';
@@ -89,6 +89,8 @@ const WALL_FOOT = params.get('wallfoot') === '0' ? EVEN_WALLS : MAP_WALL_FOOT;
 const TREE_CALM = params.get('treecalm') === '0' ? null : Object.freeze([400, 2500]);
 /* The lakes' shore tone over the same metres on every tile; ?watertone=before is the fixed mip. */
 const WATER_TONE = params.get('watertone') === 'before' ? 0 : undefined;
+/* The sun's glint widened by the ripples' change across a pixel; ?mapglint=before is the same sharp glint at every zoom. */
+const GLINT_SPREAD = params.get('mapglint') === 'before' ? 0 : undefined;
 /* Min vy: standing at the ball, at a golfer's height, on the ground as it really is.
    The relief is drawn at its true height here: raised, a gentle rise becomes a wall. */
 const EYE_HEIGHT_METRES = 1.8, EYE_LOOK_METRES = 120, EYE_PITCH = 0.04, EYE_PITCH_LIMIT = 0.5;
@@ -984,10 +986,10 @@ async function start() {
     const fairway = (h.fairways ?? []).flatMap(ring => ring.filter((p, i) => i % 4 === 0
       && Math.hypot(p[0] - h.green.c[0], p[1] - h.green.c[1]) < ahead));
     const points = [...rest, ...fairway, ...h.green.ring.filter((_, i) => i % 3 === 0), h.green.c].map(lifted);
-    /* Room above the flag, which stands taller than the green it marks. */
-    points.push([h.pin[0], shown(h.pin[0], h.pin[1]) + Math.max(10, camera.state.distance * 0.05), h.pin[1]]);
     const saved = { ...camera.state };
-    const view = camera.fit(points, {
+    /* Room above the flag, which stands taller than the green it marks: a share of the distance the
+       hole is framed at, wherever the camera came from (map-camera.mjs fitWithFlagRoom) */
+    const view = fitWithFlagRoom(camera, points, room => [h.pin[0], shown(h.pin[0], h.pin[1]) + room, h.pin[1]], {
       bearing: bearingOf(from, h.green.c), tilt: QUICK_VIEWS[state.view].tilt, insets: insets(),
       minDistance: state.player?.onCourse ? 150 : 200,
       pivot: shown,
@@ -3979,7 +3981,12 @@ async function start() {
       pixelsPerRadian: pixelsPerRadian * pixelRatio(),
       exaggeration: state.exaggeration,
     });
-    store.request(selection.wanted);
+    /* With no signal a flight's passing views ask for nothing, ground or trees (5 December): they
+       want tiles no resting view needs, which a saved course does not hold, and each failed as a
+       logged load (a GPS fix flying from hole 9 to hole 3). The view it lands on asks as ever, and
+       the browser's own cache still serves the tiles of an earlier visit. */
+    const passing = Boolean(state.flight) && globalThis.navigator?.onLine === false;
+    store.request(passing ? [] : selection.wanted);
 
     if (selection.patches.length) {
       for (const patch of selection.patches) {
@@ -4012,7 +4019,7 @@ async function start() {
         : clamp(distance * TREE_REACH.perDistance, pixelsPerRadian * pixelRatio() / 2.6, TREE_REACH.most));
       state.stats.treeReach = treeReach;
       const forest = store.forest({ planes, eye, reach: treeReach, exaggeration: state.exaggeration,
-        holeTiles: state.mode === 'hole' ? hole().tileIds : [] });
+        holeTiles: state.mode === 'hole' ? hole().tileIds : [], fetch: !passing });
       const houseReach = state.atEye ? HOUSE_REACH.eye : clamp(distance * HOUSE_REACH.perDistance, HOUSE_REACH.least, HOUSE_REACH.most);
       const houses = store.houses({ planes, eye, reach: houseReach, exaggeration: state.exaggeration });
       /* A low sun throws the land's own shadow, tile by tile, nearest first. */
@@ -4046,6 +4053,8 @@ async function start() {
         wallFoot: WALL_FOOT,
         treeCalm: TREE_CALM,
         waterToneMetres: WATER_TONE,
+        glintSpread: GLINT_SPREAD,
+        pixelRatio: pixelRatio(),
         /* From the ground the air starts well out, whatever the map's own reach. */
         fog: state.atEye ? [EYE_FOG_METRES, 9000] : [distance * 2.2, Math.max(distance * 14, 9000)],
         /* The greengrid reads the green by itself, as it does in the simulator. */

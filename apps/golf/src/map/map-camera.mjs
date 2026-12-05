@@ -22,6 +22,26 @@ function multiply(a, b) {
   return out;
 }
 
+/* Room above a hole's flag, which stands taller than the green it marks: a share of the
+   distance the hole is framed at, and never less than `least` metres. */
+export const FLAG_ROOM = Object.freeze({ least: 10, share: 0.05 });
+
+/* A hole's view with room above its flag (`flagAt(room)` is the point that far above it),
+   as map-session.js frames it and map-offline-views.mjs saves it. The room is a share of the
+   distance the view itself is framed at, so the view is framed again until that holds. Taken
+   from the distance the camera came from, a hole picked from the overview (five kilometres)
+   was framed about twice as wide as the same hole from its tee (1,070 m against 528 m). */
+export function fitWithFlagRoom(camera, points, flagAt, options) {
+  let room = FLAG_ROOM.least, view = null;
+  for (let i = 0; i < 6; i++) {
+    view = camera.fit([...points, flagAt(room)], options);
+    const next = Math.max(FLAG_ROOM.least, view.distance * FLAG_ROOM.share);
+    if (Math.abs(next - room) < 0.05) break;
+    room = next;
+  }
+  return view;
+}
+
 export function createCamera() {
   const state = { x: 0, y: 0, z: 0, distance: 1000, bearing: 0, tilt: 0.9, fov: FOV_DEGREES, atEyeLevel: false, width: 1, height: 1 };
   const derived = { eye: [0, 0, 0], clip: new Float32Array(16), pixelsPerRadian: 1, right: [1, 0, 0], up: [0, 1, 0], forward: [0, 0, -1] };
