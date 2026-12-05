@@ -9,8 +9,9 @@ const clamp = THREE.MathUtils.clamp;
 const restPoses = new WeakMap();
 
 /** Stand the golfer so that this club's contact point sits on the ball, aimed along yaw. */
-export function standAtBall(golfer, ball, yaw, swing, heightAt) {
-  const clip = golfer.clips.get(GOLF_SWINGS[swing]);
+export function standAtBall(golfer, ball, yaw, swing, heightAt, clipName = null) {
+  const key = clipName && golfer.clips.has(clipName) ? clipName : GOLF_SWINGS[swing];
+  const clip = golfer.clips.get(key) || golfer.clips.get(GOLF_SWINGS[swing]);
   const dir = [Math.sin(yaw), Math.cos(yaw)];
   golfer.root.rotation.y = shotYawForDirection(dir[0], dir[1], clip.shotDirection || [1, 0, 0]);
   const contact = new THREE.Vector3(...(clip.contact || [0, .02135, .75]));

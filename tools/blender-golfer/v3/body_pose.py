@@ -349,45 +349,76 @@ class Body:
             else:
                 pose[e] = base
             # The upper lid: a relaxed droop over the iris, following the gaze down
-            # (and a little up), and the blink closing it over the eyeball.
+            # (and a little up), subtle narrowing on squint/smile, and the blink closing it.
             lid = 'Lid_' + side
             if lid in s.rest:
                 hf = pose['Head'].to_3x3() @ s.rest3['Head'].transposed()
                 gaze = pose[e].to_3x3() @ s.rest3[e].transposed() @ FWD
                 local = hf.transposed() @ gaze
                 pitch = math.atan2(local.z, -local.y)
-                open_a = LID_DROOP + LID_FOLLOW * max(0.0, -pitch) - .35 * max(0.0, pitch)
+                face_now = spec.get('face', self.face) or {}
+                sq = clamp(face_now.get('squint', 0.0), 0, 1)
+                sm = clamp(face_now.get('smile', 0.0), 0, 1)
+                open_a = LID_DROOP + LID_FOLLOW * max(0.0, -pitch) - .35 * max(0.0, pitch) + math.radians(5.5) * max(sq, .45 * sm)
                 blink = spec.get('blink', self.blink)
                 a = open_a + (LID_CLOSED - open_a) * blink
                 lbase = pose['Head'] @ s.rest['Head'].inverted() @ s.rest[lid]
                 rot = hf @ Matrix.Rotation(a, 3, 'X') @ hf.transposed()
                 push = hf @ V((0, -.0009 * blink, 0))
                 pose[lid] = mat4(rot @ lbase.to_3x3(), lbase.translation + push)
-        # The face: jaw (degrees, + opens), smile 0..1, brow -1 (drawn down) .. 1 (raised), squint 0..1.
+        # The face: jaw (deg, + opens), smile/frown/squint/cheek (0..1), brow/brow_in/brow_out (-1..1).
         face = spec.get('face', self.face)
         if face and 'Jaw' in s.rest:
             H = pose['Head'] @ s.rest['Head'].inverted()
             hf = H.to_3x3()
 
-            def turn(name, rx=0.0, rz=0.0):
-                base = H @ s.rest[name]
-                R = hf @ (Matrix.Rotation(rz, 3, 'Z') @ Matrix.Rotation(rx, 3, 'X')) @ hf.transposed()
+            def turn(name, rx=0.0, rz=0.0, parent_xf=None):
+                if name not in s.rest:
+                    return
+                Pxf = H if parent_xf is None else parent_xf
+                pf = Pxf.to_3x3()
+                base = Pxf @ s.rest[name]
+                R = pf @ (Matrix.Rotation(rz, 3, 'Z') @ Matrix.Rotation(rx, 3, 'X')) @ pf.transposed()
                 pose[name] = mat4(R @ base.to_3x3(), base.translation)
 
-            smile = clamp(face.get('smile', 0.0), 0, 1); brow = clamp(face.get('brow', 0.0), -1, 1)
+            jaw_deg = face.get('jaw', 0.0)
+            smile = clamp(face.get('smile', 0.0), 0, 1)
+            frown = clamp(face.get('frown', 0.0), 0, 1)
+            brow = clamp(face.get('brow', 0.0), -1, 1)
+            brow_in = clamp(face.get('brow_in', brow), -1, 1)
+            brow_out = clamp(face.get('brow_out', brow), -1, 1)
             squint = clamp(face.get('squint', 0.0), 0, 1)
-            # About the head's lateral axis a positive turn carries the face's front down.
-            turn('Jaw', rx=math.radians(face.get('jaw', 0.0)))
+            cheek = clamp(face.get('cheek', max(smile * .88, squint * .42)), 0, 1)
+            lip_up = clamp(face.get('lip_up', 0.0), -1, 1)
+            lip_lo = clamp(face.get('lip_lo', 0.0), -1, 1)
+            # About the head's lateral axis (+X) a positive turn carries the front of the face down.
+            turn('Jaw', rx=math.radians(jaw_deg))
             for side, sgn in SIDES:
-                # A smile lifts each corner up and draws it back and out.
-                turn('Mouth_' + side, rx=-math.radians(4.2) * smile, rz=sgn * math.radians(2.6) * smile)
-                # A raised brow rides up; a drawn brow comes down and in.
-                turn('Brow_' + side, rx=-math.radians(2.6 * brow if brow > 0 else 1.9 * brow),
-                     rz=-sgn * math.radians(1.3) * max(0.0, -brow))
-                turn('LidLow_' + side, rx=-math.radians(11) * max(squint, .7 * smile))
-            # The upper lip lifts off the teeth in a smile, and a little as the jaw drops.
-            if 'LipUp' in s.rest:
-                turn('LipUp', rx=-math.radians(2.0 * smile + .09 * max(0.0, face.get('jaw', 0.0))))
+                # Smile lifts and widens each corner cleanly; frown gently draws corners down.
+                turn('Mouth_' + side,
+                     rx=-math.radians(2.9) * smile + math.radians(2.5) * frown,
+                     rz=sgn * (math.radians(2.1) * smile - math.radians(0.6) * frown))
+                # Malar cheek pad rises smoothly into a Duchenne smile / squint.
+                turn('Cheek_' + side, rx=-math.radians(3.0) * cheek, rz=sgn * math.radians(1.3) * cheek)
+                # Split inner/outer brows: enables expressive worry/sadness (+in, -out), focus (-in, -out), surprise (+in, +out).
+                if 'BrowIn_' + side in s.rest:
+                    turn('BrowIn_' + side,
+                         rx=-math.radians(3.4 * brow_in if brow_in > 0 else 2.6 * brow_in),
+                         rz=-sgn * math.radians(1.9) * max(0.0, -brow_in))
+                    turn('BrowOut_' + side,
+                         rx=-math.radians(3.0 * brow_out if brow_out > 0 else 2.2 * brow_out),
+                         rz=sgn * math.radians(0.9) * max(0.0, brow_out))
+                else:
+                    turn('Brow_' + side,
+                         rx=-math.radians(2.6 * brow if brow > 0 else 1.9 * brow),
+                         rz=-sgn * math.radians(1.3) * max(0.0, -brow))
+                turn('LidLow_' + side, rx=-math.radians(11.5) * max(squint, .75 * smile))
+            # Cohesive upper-lip arch: lifts smoothly across centre & sides with zero W-dip or snarl.
+            turn('LipUp', rx=-math.radians(2.3 * smile + .06 * max(0.0, jaw_deg) + 1.4 * lip_up - .6 * frown))
+            # Lower lip follows Jaw automatically, adding subtle shape for smiles, frowns and pouts.
+            if 'LipLo' in s.rest:
+                J_xf = pose['Jaw'] @ s.rest['Jaw'].inverted()
+                turn('LipLo', rx=math.radians(1.1 * smile - 1.6 * frown - 1.4 * lip_lo), parent_xf=J_xf)
         if 'club' in spec:
             pose['ClubGrip'] = root @ spec['club']
         for name, m in spec.get('extra', {}).items():

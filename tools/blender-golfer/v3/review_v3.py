@@ -79,12 +79,20 @@ SHOTS = {
     'hip':         ('Idle', .5, 'Hand_L', 0, .75, 35, 8, 60, (800, 800)),
     'hip-side':    ('Idle', .5, 'Hand_L', 0, .75, 90, 5, 60, (800, 800)),
     'hip-top':     ('Idle', .5, 'Hand_L', 0, .75, 60, 60, 60, (800, 800)),
-    'disappointed-face': ('Disappointed', 1.05, 'Head', .045, 1.0, 20, -24, 110, (720, 800)),
+    'disappointed-face': ('Disappointed', 1.05, 'Head', .045, 1.0, 20, -12, 110, (720, 800)),
     'celebrate-face': ('Celebrate', .85, 'Head', .045, 1.0, 10, 0, 110, (720, 800)),
     'smile-face':  ('Celebrate', 2.2, 'Head', .045, 1.0, 14, 0, 110, (720, 800)),
     'impact-face': ('SwingIron', 'impact', 'Head', .045, 1.0, -40, -14, 110, (720, 800)),
     'finish-face': ('SwingIron', 'finish', 'Head', .045, 1.0, 60, 0, 110, (720, 800)),
     'address-face': ('AddressIron', 2.6, 'Head', .045, 1.0, 14, -30, 110, (720, 800)),
+    'punch-finish': ('SwingPunch', 'finish', 'Hips', .02, 3.8, 12, 6, 70, (760, 940)),
+    'flop-finish': ('SwingFlop', 'finish', 'Hips', .05, 3.8, 14, 6, 70, (760, 940)),
+    'club-twirl':  ('ClubTwirl', .88, 'Hips', .05, 3.9, 18, 5, 70, (680, 980)),
+    'big-celebrate': ('ReactBigCelebrate', .62, 'Hips', .12, 4.4, 14, 4, 70, (700, 980)),
+    'relieved':    ('ReactRelieved', .95, 'Hips', .05, 3.8, 16, 4, 70, (680, 980)),
+    'frustrated':  ('ReactFrustrated', .88, 'Hips', .05, 3.8, 16, 4, 70, (680, 980)),
+    'frustrated-face': ('ReactFrustrated', .72, 'Head', .045, 1.0, 16, -8, 110, (720, 800)),
+    'relieved-face': ('ReactRelieved', 1.25, 'Head', .045, 1.0, 14, 0, 110, (720, 800)),
 }
 DEFAULT = ['face', 'face-34', 'portrait', 'full-front', 'full-back', 'address', 'top', 'finish']
 

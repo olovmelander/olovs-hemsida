@@ -6,7 +6,7 @@
   "file": "banvy-golfer-male.glb",
   "height": 1.8,
   "forward": "+Z",
-  "bones": 68,
+  "bones": 73,
   "clips": [
     {
       "name": "Idle",
@@ -132,7 +132,7 @@
       "contact": [
         0.11117646843194962,
         0.02135000005364418,
-        1.0199811458587646
+        1.0657652616500854
       ],
       "shotDirection": [
         1,
@@ -140,9 +140,9 @@
         0
       ],
       "faceDirection": [
-        0.9873509407043457,
-        0.1585504114627838,
-        0.000016551464796066284
+        0.983680248260498,
+        0.1799250692129135,
+        0.000007577240467071533
       ],
       "trailRelease": 2.65
     },
@@ -155,7 +155,7 @@
       "contact": [
         0.06352940946817398,
         0.02135000005364418,
-        0.9023457169532776
+        0.9468106031417847
       ],
       "shotDirection": [
         1,
@@ -163,9 +163,9 @@
         0
       ],
       "faceDirection": [
-        0.9802393913269043,
-        0.19781528413295746,
-        0.000017756596207618713
+        0.9788101315498352,
+        0.20476995408535004,
+        0.000021189451217651367
       ],
       "trailRelease": 2.566666666666667
     },
@@ -178,7 +178,7 @@
       "contact": [
         0.005294117610901594,
         0.02135000005364418,
-        0.7615616917610168
+        0.8036576509475708
       ],
       "shotDirection": [
         1,
@@ -186,9 +186,9 @@
         0
       ],
       "faceDirection": [
-        0.8972469568252563,
-        0.44152894616127014,
-        0.000007484108209609985
+        0.8936997652053833,
+        0.44866541028022766,
+        0.000016033649444580078
       ],
       "trailRelease": 2.5
     },
@@ -201,7 +201,7 @@
       "contact": [
         -0.03705882281064987,
         0.02135000005364418,
-        0.7007824778556824
+        0.7406150698661804
       ],
       "shotDirection": [
         1,
@@ -209,9 +209,9 @@
         0
       ],
       "faceDirection": [
-        0.6377182602882385,
-        0.7702696919441223,
-        0.000016011297702789307
+        0.6359292268753052,
+        0.7717471718788147,
+        0.00001387670636177063
       ]
     },
     {
@@ -223,7 +223,7 @@
       "contact": [
         0.03176470473408699,
         0.02135000005364418,
-        0.512881338596344
+        0.5534389615058899
       ],
       "shotDirection": [
         1,
@@ -231,9 +231,9 @@
         0
       ],
       "faceDirection": [
-        0.9994480609893799,
-        0.03322124481201172,
-        -0.000003646026016213
+        0.9994609951972961,
+        0.03283153474330902,
+        -0.0000047598223318345845
       ]
     },
     {
@@ -257,6 +257,74 @@
     {
       "name": "Disappointed",
       "duration": 2.9,
+      "loop": false,
+      "club": "Iron"
+    },
+    {
+      "name": "SwingPunch",
+      "duration": 2.7,
+      "loop": false,
+      "club": "Iron",
+      "impact": 1.15,
+      "contact": [
+        -0.021176470443606377,
+        0.02135000005364418,
+        0.80339515209198
+      ],
+      "shotDirection": [
+        1,
+        0,
+        0
+      ],
+      "faceDirection": [
+        0.9086502194404602,
+        0.41755813360214233,
+        -0.00003366544842720032
+      ]
+    },
+    {
+      "name": "SwingFlop",
+      "duration": 2.8666666666666667,
+      "loop": false,
+      "club": "Wedge",
+      "impact": 1.3666666666666667,
+      "contact": [
+        0.03176470473408699,
+        0.02135000005364418,
+        0.7318222522735596
+      ],
+      "shotDirection": [
+        1,
+        0,
+        0
+      ],
+      "faceDirection": [
+        0.5610920786857605,
+        0.827753484249115,
+        0.00003542006015777588
+      ]
+    },
+    {
+      "name": "ClubTwirl",
+      "duration": 2.1,
+      "loop": false,
+      "club": "Iron"
+    },
+    {
+      "name": "ReactBigCelebrate",
+      "duration": 3,
+      "loop": false,
+      "club": "Iron"
+    },
+    {
+      "name": "ReactRelieved",
+      "duration": 2.4,
+      "loop": false,
+      "club": "Iron"
+    },
+    {
+      "name": "ReactFrustrated",
+      "duration": 2.5,
       "loop": false,
       "club": "Iron"
     }
@@ -283,10 +351,10 @@
       "length": 0.906
     }
   ],
-  "bytes": 10917616,
-  "sha256": "88b5c3af62c8399cd46198d6fbe2606aadaf27643a8e18084758b9e322122324",
-  "vertices": 22914,
-  "triangles": 45142,
+  "bytes": 11486732,
+  "sha256": "e8e34dd1c5ae7de7760eed60b7af0a9cabbecb393ce93b3a06f6b705f22bb1a7",
+  "vertices": 22976,
+  "triangles": 45266,
   "grip": {
     "L": 0.046,
     "R": 0.1154
@@ -298,22 +366,12 @@
       "Idle": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            35.9,
-            36.7
-          ]
-        },
-        "hand": {
-          "depth_mm": 0,
-          "closest_mm": 1.5,
-          "part": null,
-          "frame": null,
-          "push_mm": [
-            35.3,
-            40.9
+            35.8,
+            36.5
           ]
         },
         "reach_gap_m": 0,
@@ -322,12 +380,12 @@
       "Walk": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            35.9,
-            37.4
+            35.8,
+            37.2
           ]
         },
         "reach_gap_m": 0,
@@ -341,7 +399,7 @@
           "frame": null,
           "rise_mm": [
             35.3,
-            37.5
+            37.3
           ]
         },
         "reach_gap_m": 0,
@@ -350,12 +408,12 @@
       "StrafeLeft": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.4,
-            36.9
+            36.3,
+            36.8
           ]
         },
         "reach_gap_m": 0,
@@ -364,12 +422,12 @@
       "StrafeRight": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.4,
-            36.9
+            36.3,
+            36.8
           ]
         },
         "reach_gap_m": 0,
@@ -378,12 +436,12 @@
       "Jog": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 1,
+          "closest_mm": 1.1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            35.5,
-            37.8
+            35.4,
+            37.6
           ]
         },
         "reach_gap_m": 0,
@@ -392,12 +450,12 @@
       "TurnLeft": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.7,
-            36.7
+            36.5,
+            36.5
           ]
         },
         "reach_gap_m": 0,
@@ -406,12 +464,12 @@
       "TurnRight": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.7,
-            36.7
+            36.5,
+            36.5
           ]
         },
         "reach_gap_m": 0,
@@ -440,143 +498,143 @@
       "SwingDriver": {
         "impact_error": [
           0,
-          -0.00005,
-          -0.00005,
+          -0.00003,
+          -0.00003,
           -0.00001,
-          -0.00027
+          0
         ],
         "goals": {
           "2": {
-            "lift": 15,
-            "across": 2,
-            "hinge": 22.8,
-            "roll": 82.1,
+            "lift": 11.9,
+            "across": 2.5,
+            "hinge": 24.2,
+            "roll": 81.4,
             "arm_err_deg": 18.4,
-            "shaft_err_deg": 5.3,
-            "trail_reach": 0.94,
+            "shaft_err_deg": 5.4,
+            "trail_reach": 0.939,
             "wrist_deg": {
-              "L": 26.1,
-              "R": 61.1
+              "L": 26.8,
+              "R": 59.2
             },
-            "toe_err_deg": 33.8
+            "toe_err_deg": 31
           },
           "3": {
-            "lift": 76.9,
-            "across": 4,
-            "hinge": 50.6,
-            "roll": 62.9,
-            "arm_err_deg": 20,
-            "shaft_err_deg": 7.2,
-            "trail_reach": 0.962,
+            "lift": 73.7,
+            "across": 3.8,
+            "hinge": 52.9,
+            "roll": 64.2,
+            "arm_err_deg": 19.6,
+            "shaft_err_deg": 7.1,
+            "trail_reach": 0.956,
             "wrist_deg": {
-              "L": 47,
-              "R": 61.3
+              "L": 46.9,
+              "R": 59.3
             }
           },
           "4": {
-            "lift": 91.1,
-            "across": 43.1,
-            "hinge": 52.9,
-            "roll": 109.4,
-            "arm_err_deg": 18.7,
-            "shaft_err_deg": 14.1,
-            "trail_reach": 0.606,
+            "lift": 87.4,
+            "across": 44.7,
+            "hinge": 49.9,
+            "roll": 110.9,
+            "arm_err_deg": 19.6,
+            "shaft_err_deg": 16.2,
+            "trail_reach": 0.587,
             "wrist_deg": {
-              "L": 61.6,
-              "R": 61.1
+              "L": 59.7,
+              "R": 59.1
             }
           },
           "5": {
-            "lift": 69,
-            "across": -1,
-            "hinge": 60.9,
-            "roll": 51.8,
-            "arm_err_deg": 27.7,
-            "shaft_err_deg": 18.2,
-            "trail_reach": 0.955,
+            "lift": 65.1,
+            "across": 2.3,
+            "hinge": 61.8,
+            "roll": 65.5,
+            "arm_err_deg": 30.8,
+            "shaft_err_deg": 7.3,
+            "trail_reach": 0.895,
             "wrist_deg": {
-              "L": 56.3,
-              "R": 61.4
+              "L": 58.5,
+              "R": 59.5
             }
           },
           "6": {
-            "lift": 33.2,
-            "across": 1.6,
-            "hinge": 13.1,
-            "roll": 62,
-            "arm_err_deg": 10.3,
-            "shaft_err_deg": 3.6,
-            "trail_reach": 0.833,
+            "lift": 29.2,
+            "across": 0.9,
+            "hinge": 16.3,
+            "roll": 63.4,
+            "arm_err_deg": 9.4,
+            "shaft_err_deg": 3.2,
+            "trail_reach": 0.872,
             "wrist_deg": {
-              "L": 24.5,
-              "R": 36.4
+              "L": 26.5,
+              "R": 38.7
             },
-            "toe_err_deg": 42.8
+            "toe_err_deg": 41.7
           },
           "8": {
-            "lift": -0.7,
-            "across": 10,
-            "hinge": 37.2,
-            "roll": -38.1,
-            "arm_err_deg": 1.1,
-            "shaft_err_deg": 0.2,
-            "trail_reach": 0.773,
+            "lift": -4.1,
+            "across": 10.5,
+            "hinge": 38.5,
+            "roll": -36.2,
+            "arm_err_deg": 1.6,
+            "shaft_err_deg": 0.3,
+            "trail_reach": 0.822,
             "wrist_deg": {
-              "L": 26,
-              "R": 38.2
+              "L": 26.7,
+              "R": 37.9
             },
-            "toe_err_deg": 5.8
+            "toe_err_deg": 8.9
           },
           "9": {
-            "lift": 46.6,
-            "across": -9.6,
-            "hinge": 60.6,
-            "roll": -16.9,
+            "lift": 42.6,
+            "across": -9.4,
+            "hinge": 62.7,
+            "roll": -15.5,
             "arm_err_deg": 0,
             "shaft_err_deg": 0,
-            "trail_reach": 0.863,
+            "trail_reach": 0.914,
             "wrist_deg": {
-              "L": 40,
-              "R": 43.4
+              "L": 40.1,
+              "R": 41.2
             }
           },
           "10": {
-            "lift": 95.8,
-            "across": -7.4,
-            "hinge": 26.6,
-            "roll": -49.9,
-            "arm_err_deg": 10.5,
-            "shaft_err_deg": 0.9,
-            "trail_reach": 0.969,
+            "lift": 91.4,
+            "across": -5.3,
+            "hinge": 25.7,
+            "roll": -44.3,
+            "arm_err_deg": 11.7,
+            "shaft_err_deg": 1,
+            "trail_reach": 0.962,
             "wrist_deg": {
-              "L": 13.1,
-              "R": 25.9
+              "L": 14.1,
+              "R": 30.2
             }
           },
           "11": {
-            "lift": 129.1,
-            "across": -15.2,
-            "hinge": 66.8,
-            "roll": -40.1,
-            "arm_err_deg": 17.3,
-            "shaft_err_deg": 6.5,
-            "trail_reach": 0.925,
+            "lift": 125.3,
+            "across": -14.4,
+            "hinge": 64,
+            "roll": -39,
+            "arm_err_deg": 17.5,
+            "shaft_err_deg": 6.7,
+            "trail_reach": 0.936,
             "wrist_deg": {
-              "L": 61.3,
-              "R": 57.7
+              "L": 59.3,
+              "R": 56.3
             }
           },
           "12": {
-            "lift": 129,
-            "across": -13.7,
-            "hinge": 67.6,
-            "roll": -41.6,
-            "arm_err_deg": 16.2,
-            "shaft_err_deg": 5.8,
-            "trail_reach": 0.92,
+            "lift": 125.1,
+            "across": -12.9,
+            "hinge": 64.6,
+            "roll": -40.5,
+            "arm_err_deg": 16.4,
+            "shaft_err_deg": 6,
+            "trail_reach": 0.931,
             "wrist_deg": {
-              "L": 61.3,
-              "R": 56.9
+              "L": 59.3,
+              "R": 55.7
             }
           }
         },
@@ -587,142 +645,142 @@
         "impact_error": [
           -0.00003,
           -0.00012,
-          -0.00013,
+          -0.00011,
           -0.00001,
-          -0.00074
+          -0.00065
         ],
         "goals": {
           "2": {
-            "lift": 18.6,
+            "lift": 15.6,
             "across": 2.1,
-            "hinge": 18.4,
-            "roll": 81.9,
-            "arm_err_deg": 22,
-            "shaft_err_deg": 6.2,
-            "trail_reach": 0.95,
+            "hinge": 20.9,
+            "roll": 81,
+            "arm_err_deg": 21.2,
+            "shaft_err_deg": 6.3,
+            "trail_reach": 0.944,
             "wrist_deg": {
-              "L": 21.5,
-              "R": 61.2
+              "L": 23,
+              "R": 59.2
             },
-            "toe_err_deg": 34.8
+            "toe_err_deg": 32
           },
           "3": {
-            "lift": 79.9,
-            "across": 3.5,
-            "hinge": 48.5,
-            "roll": 56.4,
-            "arm_err_deg": 17.8,
-            "shaft_err_deg": 13.3,
-            "trail_reach": 0.966,
+            "lift": 77.8,
+            "across": 3.6,
+            "hinge": 50.3,
+            "roll": 62.7,
+            "arm_err_deg": 18.4,
+            "shaft_err_deg": 7.2,
+            "trail_reach": 0.947,
             "wrist_deg": {
-              "L": 45,
-              "R": 61.2
+              "L": 45.1,
+              "R": 59.5
             }
           },
           "4": {
-            "lift": 90.7,
-            "across": 43.6,
-            "hinge": 55.6,
-            "roll": 103.9,
-            "arm_err_deg": 17.2,
-            "shaft_err_deg": 13.4,
-            "trail_reach": 0.564,
+            "lift": 88.2,
+            "across": 44.1,
+            "hinge": 53.2,
+            "roll": 104.9,
+            "arm_err_deg": 17.9,
+            "shaft_err_deg": 15.7,
+            "trail_reach": 0.549,
             "wrist_deg": {
-              "L": 61.6,
-              "R": 61.1
+              "L": 59.7,
+              "R": 59.1
             }
           },
           "5": {
-            "lift": 75.4,
-            "across": -0.3,
-            "hinge": 53.8,
-            "roll": 52.4,
-            "arm_err_deg": 27.8,
-            "shaft_err_deg": 15.8,
-            "trail_reach": 0.948,
+            "lift": 71.3,
+            "across": 0.8,
+            "hinge": 56.4,
+            "roll": 59.9,
+            "arm_err_deg": 28.7,
+            "shaft_err_deg": 9.9,
+            "trail_reach": 0.913,
             "wrist_deg": {
-              "L": 51.7,
-              "R": 61.5
+              "L": 52.9,
+              "R": 59.1
             }
           },
           "6": {
-            "lift": 35.2,
-            "across": -0.6,
-            "hinge": 11.5,
-            "roll": 65.4,
-            "arm_err_deg": 11.1,
-            "shaft_err_deg": 4.1,
-            "trail_reach": 0.87,
+            "lift": 31.4,
+            "across": -0.9,
+            "hinge": 14.9,
+            "roll": 65.8,
+            "arm_err_deg": 10.2,
+            "shaft_err_deg": 3.5,
+            "trail_reach": 0.893,
             "wrist_deg": {
-              "L": 22.3,
-              "R": 39.6
+              "L": 24.5,
+              "R": 41.5
             },
-            "toe_err_deg": 45.7
+            "toe_err_deg": 44.2
           },
           "8": {
-            "lift": 5.5,
-            "across": 5.6,
-            "hinge": 35,
-            "roll": -42.4,
-            "arm_err_deg": 0.6,
-            "shaft_err_deg": 0.1,
-            "trail_reach": 0.783,
+            "lift": 1.6,
+            "across": 5.3,
+            "hinge": 36.3,
+            "roll": -38.6,
+            "arm_err_deg": 1.3,
+            "shaft_err_deg": 0.3,
+            "trail_reach": 0.84,
             "wrist_deg": {
-              "L": 26.3,
-              "R": 43
+              "L": 26.6,
+              "R": 39.7
             },
-            "toe_err_deg": 3.3
+            "toe_err_deg": 6.8
           },
           "9": {
-            "lift": 52.6,
-            "across": -14.9,
-            "hinge": 56.5,
-            "roll": -24.1,
-            "arm_err_deg": 0,
-            "shaft_err_deg": 0,
-            "trail_reach": 0.94,
+            "lift": 48.5,
+            "across": -13.6,
+            "hinge": 59.2,
+            "roll": -20.6,
+            "arm_err_deg": 1.1,
+            "shaft_err_deg": 0.5,
+            "trail_reach": 0.961,
             "wrist_deg": {
-              "L": 40.7,
+              "L": 41.3,
               "R": 38
             }
           },
           "10": {
-            "lift": 98.5,
-            "across": -10.3,
-            "hinge": 33.9,
-            "roll": -55.4,
-            "arm_err_deg": 16.2,
-            "shaft_err_deg": 1.4,
-            "trail_reach": 0.971,
+            "lift": 95.2,
+            "across": -8.6,
+            "hinge": 31.9,
+            "roll": -50.1,
+            "arm_err_deg": 16.4,
+            "shaft_err_deg": 1.3,
+            "trail_reach": 0.962,
             "wrist_deg": {
-              "L": 18.6,
-              "R": 25.6
+              "L": 18.4,
+              "R": 30.1
             }
           },
           "11": {
-            "lift": 132.9,
-            "across": -20.9,
-            "hinge": 70.1,
-            "roll": -43.8,
-            "arm_err_deg": 23,
+            "lift": 129.7,
+            "across": -20.5,
+            "hinge": 68.4,
+            "roll": -44.2,
+            "arm_err_deg": 22,
             "shaft_err_deg": 12.2,
-            "trail_reach": 0.896,
+            "trail_reach": 0.907,
             "wrist_deg": {
-              "L": 61.4,
-              "R": 61.1
+              "L": 59.5,
+              "R": 59
             }
           },
           "12": {
-            "lift": 132.6,
-            "across": -19.2,
-            "hinge": 71.2,
-            "roll": -44.8,
-            "arm_err_deg": 21.9,
-            "shaft_err_deg": 11.5,
-            "trail_reach": 0.889,
+            "lift": 130.4,
+            "across": -17.7,
+            "hinge": 68.3,
+            "roll": -44.2,
+            "arm_err_deg": 21.6,
+            "shaft_err_deg": 10.6,
+            "trail_reach": 0.899,
             "wrist_deg": {
-              "L": 61.4,
-              "R": 60.9
+              "L": 59.4,
+              "R": 59.1
             }
           }
         },
@@ -732,143 +790,143 @@
       "SwingIron": {
         "impact_error": [
           -0.00011,
-          -0.00015,
-          -0.00009,
+          -0.00014,
+          -0.00007,
           -0.00001,
-          -0.00089
+          -0.00079
         ],
         "goals": {
           "2": {
-            "lift": 13.9,
-            "across": 2.5,
-            "hinge": 18.3,
-            "roll": 85.3,
-            "arm_err_deg": 28.6,
-            "shaft_err_deg": 4.1,
-            "trail_reach": 0.971,
+            "lift": 11.4,
+            "across": 2.4,
+            "hinge": 19.7,
+            "roll": 84.3,
+            "arm_err_deg": 27.6,
+            "shaft_err_deg": 4,
+            "trail_reach": 0.962,
             "wrist_deg": {
-              "L": 22.8,
-              "R": 61.1
+              "L": 24.7,
+              "R": 57.5
             },
-            "toe_err_deg": 24.2
+            "toe_err_deg": 21.8
           },
           "3": {
-            "lift": 67.4,
-            "across": 11.2,
-            "hinge": 48.4,
-            "roll": 81.1,
-            "arm_err_deg": 20.2,
-            "shaft_err_deg": 7.6,
-            "trail_reach": 0.89,
+            "lift": 65.9,
+            "across": 9.5,
+            "hinge": 48.7,
+            "roll": 81.4,
+            "arm_err_deg": 19.4,
+            "shaft_err_deg": 6.6,
+            "trail_reach": 0.897,
             "wrist_deg": {
-              "L": 47,
-              "R": 61.4
+              "L": 46.2,
+              "R": 59.4
             }
           },
           "4": {
-            "lift": 65.7,
-            "across": 51.5,
-            "hinge": 53.1,
+            "lift": 64.5,
+            "across": 52.6,
+            "hinge": 49.7,
             "roll": 111.9,
-            "arm_err_deg": 21.3,
-            "shaft_err_deg": 12.2,
-            "trail_reach": 0.415,
+            "arm_err_deg": 22.6,
+            "shaft_err_deg": 14.4,
+            "trail_reach": 0.406,
             "wrist_deg": {
-              "L": 61.6,
-              "R": 48.5
+              "L": 59.7,
+              "R": 57.1
             }
           },
           "5": {
-            "lift": 63.8,
-            "across": 7.6,
-            "hinge": 47.8,
-            "roll": 79,
-            "arm_err_deg": 33.3,
-            "shaft_err_deg": 8.7,
-            "trail_reach": 0.879,
+            "lift": 60.9,
+            "across": 6.1,
+            "hinge": 51.2,
+            "roll": 77.9,
+            "arm_err_deg": 32.2,
+            "shaft_err_deg": 9,
+            "trail_reach": 0.876,
             "wrist_deg": {
-              "L": 49.6,
-              "R": 61.3
+              "L": 51.1,
+              "R": 59.3
             }
           },
           "6": {
-            "lift": 27.4,
-            "across": -5.2,
-            "hinge": 13.8,
-            "roll": 72.8,
-            "arm_err_deg": 12.7,
-            "shaft_err_deg": 3.6,
-            "trail_reach": 0.966,
+            "lift": 22.9,
+            "across": -4,
+            "hinge": 16.2,
+            "roll": 70.4,
+            "arm_err_deg": 13.4,
+            "shaft_err_deg": 3.4,
+            "trail_reach": 0.961,
             "wrist_deg": {
-              "L": 27,
-              "R": 49.4
+              "L": 29,
+              "R": 46.6
             },
-            "toe_err_deg": 37.6
+            "toe_err_deg": 32.7
           },
           "8": {
-            "lift": 6.2,
-            "across": 8.1,
-            "hinge": 36.1,
-            "roll": -50.4,
-            "arm_err_deg": 1.7,
-            "shaft_err_deg": 0.3,
-            "trail_reach": 0.766,
+            "lift": 3.8,
+            "across": 9.6,
+            "hinge": 37.9,
+            "roll": -48.5,
+            "arm_err_deg": 2.2,
+            "shaft_err_deg": 0.5,
+            "trail_reach": 0.813,
             "wrist_deg": {
-              "L": 30,
-              "R": 61
+              "L": 32.4,
+              "R": 59
             },
-            "toe_err_deg": 12.5
+            "toe_err_deg": 14.8
           },
           "9": {
-            "lift": 41.2,
-            "across": -11.4,
-            "hinge": 66.6,
-            "roll": -36.4,
-            "arm_err_deg": 6.7,
-            "shaft_err_deg": 0.9,
-            "trail_reach": 0.968,
+            "lift": 38.6,
+            "across": -7.9,
+            "hinge": 69,
+            "roll": -32.8,
+            "arm_err_deg": 9.5,
+            "shaft_err_deg": 1.6,
+            "trail_reach": 0.962,
             "wrist_deg": {
-              "L": 50.5,
-              "R": 44.8
+              "L": 51.2,
+              "R": 47.2
             }
           },
           "10": {
-            "lift": 76.9,
-            "across": -8.2,
-            "hinge": 51.9,
-            "roll": -54.2,
-            "arm_err_deg": 30.3,
-            "shaft_err_deg": 2.5,
-            "trail_reach": 0.975,
+            "lift": 73.7,
+            "across": -5.7,
+            "hinge": 51.1,
+            "roll": -49.8,
+            "arm_err_deg": 31,
+            "shaft_err_deg": 2.4,
+            "trail_reach": 0.964,
             "wrist_deg": {
-              "L": 35.6,
-              "R": 39.1
+              "L": 35.4,
+              "R": 44.3
             }
           },
           "11": {
-            "lift": 110.2,
-            "across": -35.2,
-            "hinge": 71.8,
-            "roll": -44.5,
-            "arm_err_deg": 28.3,
-            "shaft_err_deg": 22.9,
-            "trail_reach": 0.936,
+            "lift": 109,
+            "across": -32.9,
+            "hinge": 69.4,
+            "roll": -44.2,
+            "arm_err_deg": 28.8,
+            "shaft_err_deg": 22.1,
+            "trail_reach": 0.941,
             "wrist_deg": {
-              "L": 61.9,
-              "R": 61.1
+              "L": 59.8,
+              "R": 59.2
             }
           },
           "12": {
-            "lift": 110.7,
-            "across": -32.6,
-            "hinge": 73,
+            "lift": 108.9,
+            "across": -30.3,
+            "hinge": 70.7,
             "roll": -45.8,
-            "arm_err_deg": 28,
-            "shaft_err_deg": 21.8,
-            "trail_reach": 0.923,
+            "arm_err_deg": 28.1,
+            "shaft_err_deg": 21.2,
+            "trail_reach": 0.931,
             "wrist_deg": {
-              "L": 61.8,
-              "R": 61.2
+              "L": 59.8,
+              "R": 59.2
             }
           }
         },
@@ -877,76 +935,76 @@
       },
       "ChipWedge": {
         "impact_error": [
-          -0.00017,
-          -0.00011,
+          -0.00018,
+          -0.00009,
+          0,
           -0.00002,
-          -0.00002,
-          -0.00115
+          -0.00111
         ],
         "goals": {
           "2": {
-            "lift": 14.7,
-            "across": -0.6,
-            "hinge": 0.6,
-            "roll": 66.8,
-            "arm_err_deg": 24.3,
-            "shaft_err_deg": 1.7,
-            "trail_reach": 0.971,
+            "lift": 9.5,
+            "across": -1.4,
+            "hinge": 5.4,
+            "roll": 67.1,
+            "arm_err_deg": 23.5,
+            "shaft_err_deg": 1.3,
+            "trail_reach": 0.963,
             "wrist_deg": {
-              "L": 22.1,
-              "R": 35.4
+              "L": 23.4,
+              "R": 35.7
             }
           },
           "3": {
-            "lift": 14.5,
-            "across": -1.1,
-            "hinge": 37.5,
-            "roll": 76.1,
-            "arm_err_deg": 29.8,
-            "shaft_err_deg": 7.1,
-            "trail_reach": 0.954,
+            "lift": 11.1,
+            "across": -1.8,
+            "hinge": 40.2,
+            "roll": 76.6,
+            "arm_err_deg": 28.7,
+            "shaft_err_deg": 7,
+            "trail_reach": 0.947,
             "wrist_deg": {
-              "L": 33.2,
-              "R": 61.4
+              "L": 34.8,
+              "R": 59.3
             }
           },
           "5": {
-            "lift": 10.3,
-            "across": -0.8,
-            "hinge": 18.7,
-            "roll": -54.7,
-            "arm_err_deg": 7.5,
-            "shaft_err_deg": 1.3,
-            "trail_reach": 0.968,
+            "lift": 6,
+            "across": -1.6,
+            "hinge": 16.3,
+            "roll": -46.9,
+            "arm_err_deg": 6.9,
+            "shaft_err_deg": 4.7,
+            "trail_reach": 0.962,
             "wrist_deg": {
-              "L": 17.1,
-              "R": 46.2
+              "L": 17,
+              "R": 46.4
             }
           },
           "6": {
-            "lift": 8,
-            "across": -3.9,
-            "hinge": 73.5,
-            "roll": -38.5,
-            "arm_err_deg": 1.4,
-            "shaft_err_deg": 0.7,
-            "trail_reach": 0.954,
+            "lift": 3.7,
+            "across": -4.7,
+            "hinge": 73.9,
+            "roll": -35.1,
+            "arm_err_deg": 1.7,
+            "shaft_err_deg": 2.2,
+            "trail_reach": 0.961,
             "wrist_deg": {
-              "L": 61,
-              "R": 39.3
+              "L": 59.1,
+              "R": 39
             }
           },
           "7": {
-            "lift": 8,
-            "across": -3.9,
-            "hinge": 73.5,
-            "roll": -38.5,
-            "arm_err_deg": 1.4,
-            "shaft_err_deg": 0.7,
-            "trail_reach": 0.954,
+            "lift": 3.7,
+            "across": -4.7,
+            "hinge": 73.9,
+            "roll": -35.1,
+            "arm_err_deg": 1.7,
+            "shaft_err_deg": 2.2,
+            "trail_reach": 0.961,
             "wrist_deg": {
-              "L": 61,
-              "R": 39.3
+              "L": 59.1,
+              "R": 39
             }
           }
         },
@@ -955,7 +1013,7 @@
       },
       "Putt": {
         "impact_error": [
-          0,
+          -0.00001,
           -0.00001,
           -0.00002,
           0,
@@ -968,12 +1026,12 @@
       "ClubChange": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.7,
-            36.7
+            36.5,
+            36.5
           ]
         },
         "reach_gap_m": 0,
@@ -985,10 +1043,10 @@
           "closest_mm": 1.1,
           "part": null,
           "frame": null,
-          "extra_mm": 16.1,
+          "extra_mm": 16.3,
           "rise_mm": [
-            35.1,
-            36.7
+            35,
+            36.5
           ]
         },
         "reach_gap_m": 0.0598,
@@ -1002,8 +1060,8 @@
           "frame": null,
           "extra_mm": 8.7,
           "rise_mm": [
-            35.8,
-            36.7
+            35.7,
+            36.5
           ]
         },
         "reach_gap_m": 0.0026,
@@ -1012,44 +1070,407 @@
       "Disappointed": {
         "carry": {
           "depth_mm": 0,
-          "closest_mm": 0.9,
+          "closest_mm": 1,
           "part": null,
           "frame": null,
           "rise_mm": [
-            36.6,
-            36.7
+            36.4,
+            36.5
           ]
         },
         "reach_gap_m": 0.0293,
+        "leg_gap_m": 0
+      },
+      "SwingPunch": {
+        "impact_error": [
+          -0.00019,
+          -0.00019,
+          -0.00004,
+          0.00003,
+          -0.00119
+        ],
+        "goals": {
+          "2": {
+            "lift": 12.7,
+            "across": 2.9,
+            "hinge": 17.4,
+            "roll": 82.8,
+            "arm_err_deg": 23.7,
+            "shaft_err_deg": 6.6,
+            "trail_reach": 0.961,
+            "wrist_deg": {
+              "L": 27.2,
+              "R": 59.1
+            },
+            "toe_err_deg": 22.2
+          },
+          "3": {
+            "lift": 61.3,
+            "across": 11.7,
+            "hinge": 57.4,
+            "roll": 79.9,
+            "arm_err_deg": 13,
+            "shaft_err_deg": 5.3,
+            "trail_reach": 0.847,
+            "wrist_deg": {
+              "L": 57,
+              "R": 59.3
+            }
+          },
+          "4": {
+            "lift": 72.4,
+            "across": 31.3,
+            "hinge": 55.4,
+            "roll": 82.3,
+            "arm_err_deg": 7.2,
+            "shaft_err_deg": 4,
+            "trail_reach": 0.672,
+            "wrist_deg": {
+              "L": 59.2,
+              "R": 53.6
+            }
+          },
+          "5": {
+            "lift": 64.8,
+            "across": 8.3,
+            "hinge": 60.7,
+            "roll": 68.5,
+            "arm_err_deg": 21.3,
+            "shaft_err_deg": 9.9,
+            "trail_reach": 0.867,
+            "wrist_deg": {
+              "L": 59.4,
+              "R": 59.3
+            }
+          },
+          "6": {
+            "lift": 23.4,
+            "across": 5.2,
+            "hinge": 16.2,
+            "roll": 73.5,
+            "arm_err_deg": 8.5,
+            "shaft_err_deg": 2.9,
+            "trail_reach": 0.854,
+            "wrist_deg": {
+              "L": 33.4,
+              "R": 48.4
+            },
+            "toe_err_deg": 36.4
+          },
+          "8": {
+            "lift": 6.4,
+            "across": 7.9,
+            "hinge": 41.2,
+            "roll": -50.8,
+            "arm_err_deg": 2.2,
+            "shaft_err_deg": 0.4,
+            "trail_reach": 0.844,
+            "wrist_deg": {
+              "L": 30.9,
+              "R": 57.6
+            },
+            "toe_err_deg": 12.6
+          },
+          "9": {
+            "lift": 40.1,
+            "across": -4.1,
+            "hinge": 74.7,
+            "roll": -29.1,
+            "arm_err_deg": 12.8,
+            "shaft_err_deg": 2.1,
+            "trail_reach": 0.963,
+            "wrist_deg": {
+              "L": 53.8,
+              "R": 46.6
+            }
+          },
+          "10": {
+            "lift": 65.5,
+            "across": -1,
+            "hinge": 56.1,
+            "roll": -38.9,
+            "arm_err_deg": 20,
+            "shaft_err_deg": 2,
+            "trail_reach": 0.963,
+            "wrist_deg": {
+              "L": 36.2,
+              "R": 45
+            }
+          },
+          "11": {
+            "lift": 65.5,
+            "across": -1,
+            "hinge": 56.1,
+            "roll": -38.9,
+            "arm_err_deg": 20,
+            "shaft_err_deg": 2,
+            "trail_reach": 0.963,
+            "wrist_deg": {
+              "L": 36.2,
+              "R": 45
+            }
+          },
+          "12": {
+            "lift": 65.5,
+            "across": -1,
+            "hinge": 56.1,
+            "roll": -38.9,
+            "arm_err_deg": 20,
+            "shaft_err_deg": 2,
+            "trail_reach": 0.963,
+            "wrist_deg": {
+              "L": 36.2,
+              "R": 45
+            }
+          }
+        },
+        "reach_gap_m": 0,
+        "leg_gap_m": 0
+      },
+      "SwingFlop": {
+        "impact_error": [
+          -0.00003,
+          -0.00004,
+          -0.00003,
+          -0.00004,
+          -0.00001
+        ],
+        "goals": {
+          "2": {
+            "lift": 12.1,
+            "across": 2.7,
+            "hinge": 23,
+            "roll": 86.1,
+            "arm_err_deg": 26.1,
+            "shaft_err_deg": 7.3,
+            "trail_reach": 0.962,
+            "wrist_deg": {
+              "L": 25.3,
+              "R": 59.2
+            },
+            "toe_err_deg": 22.8
+          },
+          "3": {
+            "lift": 59.3,
+            "across": 11.6,
+            "hinge": 63,
+            "roll": 84.2,
+            "arm_err_deg": 12.8,
+            "shaft_err_deg": 5.2,
+            "trail_reach": 0.836,
+            "wrist_deg": {
+              "L": 54.2,
+              "R": 59.4
+            }
+          },
+          "4": {
+            "lift": 69.4,
+            "across": 41.6,
+            "hinge": 61.8,
+            "roll": 95.2,
+            "arm_err_deg": 11.8,
+            "shaft_err_deg": 6.8,
+            "trail_reach": 0.534,
+            "wrist_deg": {
+              "L": 59.4,
+              "R": 58.4
+            }
+          },
+          "5": {
+            "lift": 57.1,
+            "across": 10.6,
+            "hinge": 65.8,
+            "roll": 81.8,
+            "arm_err_deg": 24.8,
+            "shaft_err_deg": 6.5,
+            "trail_reach": 0.808,
+            "wrist_deg": {
+              "L": 58.5,
+              "R": 59.5
+            }
+          },
+          "6": {
+            "lift": 19.3,
+            "across": -2,
+            "hinge": 25,
+            "roll": 86.1,
+            "arm_err_deg": 8.9,
+            "shaft_err_deg": 2.6,
+            "trail_reach": 0.945,
+            "wrist_deg": {
+              "L": 31,
+              "R": 59
+            },
+            "toe_err_deg": 43.3
+          },
+          "8": {
+            "lift": 9.2,
+            "across": 5.8,
+            "hinge": 37.9,
+            "roll": -43.2,
+            "arm_err_deg": 3.5,
+            "shaft_err_deg": 0.7,
+            "trail_reach": 0.823,
+            "wrist_deg": {
+              "L": 35.9,
+              "R": 57.5
+            },
+            "toe_err_deg": 19
+          },
+          "9": {
+            "lift": 44.2,
+            "across": -7.5,
+            "hinge": 67.9,
+            "roll": -34.3,
+            "arm_err_deg": 12.7,
+            "shaft_err_deg": 1.9,
+            "trail_reach": 0.963,
+            "wrist_deg": {
+              "L": 53.9,
+              "R": 50.4
+            }
+          },
+          "10": {
+            "lift": 74.9,
+            "across": -4.4,
+            "hinge": 54.3,
+            "roll": -50.1,
+            "arm_err_deg": 34.9,
+            "shaft_err_deg": 2.7,
+            "trail_reach": 0.964,
+            "wrist_deg": {
+              "L": 41.4,
+              "R": 48.7
+            }
+          },
+          "11": {
+            "lift": 109,
+            "across": -37.1,
+            "hinge": 66.4,
+            "roll": -43.6,
+            "arm_err_deg": 30.7,
+            "shaft_err_deg": 28.8,
+            "trail_reach": 0.955,
+            "wrist_deg": {
+              "L": 60,
+              "R": 59.2
+            }
+          },
+          "12": {
+            "lift": 109,
+            "across": -37.1,
+            "hinge": 66.4,
+            "roll": -43.6,
+            "arm_err_deg": 30.7,
+            "shaft_err_deg": 28.8,
+            "trail_reach": 0.955,
+            "wrist_deg": {
+              "L": 60,
+              "R": 59.2
+            }
+          },
+          "13": {
+            "lift": 109,
+            "across": -37.1,
+            "hinge": 66.4,
+            "roll": -43.6,
+            "arm_err_deg": 30.7,
+            "shaft_err_deg": 28.8,
+            "trail_reach": 0.955,
+            "wrist_deg": {
+              "L": 60,
+              "R": 59.2
+            }
+          }
+        },
+        "reach_gap_m": 0,
+        "leg_gap_m": 0
+      },
+      "ClubTwirl": {
+        "carry": {
+          "depth_mm": 0,
+          "closest_mm": 1,
+          "part": null,
+          "frame": null,
+          "rise_mm": [
+            36.5,
+            36.5
+          ]
+        },
+        "reach_gap_m": 0,
+        "leg_gap_m": 0
+      },
+      "ReactBigCelebrate": {
+        "carry": {
+          "depth_mm": 0,
+          "closest_mm": 1.1,
+          "part": null,
+          "frame": null,
+          "extra_mm": 13.6,
+          "rise_mm": [
+            35,
+            36.5
+          ]
+        },
+        "reach_gap_m": 0.0578,
+        "leg_gap_m": 0
+      },
+      "ReactRelieved": {
+        "carry": {
+          "depth_mm": 0,
+          "closest_mm": 0.2,
+          "part": null,
+          "frame": null,
+          "rise_mm": [
+            35.5,
+            36.5
+          ]
+        },
+        "reach_gap_m": 0.0374,
+        "leg_gap_m": 0
+      },
+      "ReactFrustrated": {
+        "carry": {
+          "depth_mm": 0,
+          "closest_mm": 1.3,
+          "part": null,
+          "frame": null,
+          "extra_mm": 11.2,
+          "rise_mm": [
+            36.2,
+            36.5
+          ]
+        },
+        "reach_gap_m": 0.0385,
         "leg_gap_m": 0
       }
     },
     "validation": {
       "sampleHz": 120,
-      "clips": 22,
-      "verifiedAt": "2026-11-12T12:09:43.093Z"
+      "clips": 28,
+      "verifiedAt": "2026-12-05T12:36:32.551Z"
     }
   },
   "compaction": {
-    "weights": 93821,
-    "colours": 54264,
-    "normals": 179632,
+    "weights": 101469,
+    "colours": 61834,
+    "normals": 169155,
     "indices": 0,
-    "rotations": 127906,
-    "before": 14190592,
-    "after": 10917616
+    "rotations": 187822,
+    "before": 15340048,
+    "after": 11486732
   },
-  "design": "Original designs for Banvy's courses (no likeness of any existing game's\ncharacter):\n  female -- vivid coral pique polo with a white collar, sleeve bands and flag,\n            royal-blue tailored golf shorts with a teal belt, a white visor with\n            a teal underbill, chestnut hair combed back into a braid, a white\n            glove, and white golf shoes with navy laces and outsoles.\n  male   -- cobalt pique polo with sunny-yellow tipping and flag, stone tailored\n            trousers with belt loops and a cognac belt, a structured white\n            six-panel cap with a cobalt underbill, a close crop, a white glove,\n            and white shoes on gum soles.",
-  "palette": "Cobalt & stone",
+  "design": "Original Scandinavian tour golf designs for Banvy's courses (no likeness of any\nexisting game's character):\n  female -- warm terracotta-coral performance pique polo with crisp warm-ivory\n            tailored collar, sleeve bands and flag, deep midnight-navy tailored\n            mid-thigh athletic shorts with slash pockets and sea-teal belt,\n            low-profile ivory visor with midnight-navy underbill, sculpted\n            chestnut hair with face-framing wisps and lush plait braid, Cabretta\n            glove, petite gold huggie hoops, and modern athletic tour shoes.\n  male   -- tour cobalt-blue performance pique polo with integrated warm-gold\n            collar tipping and flag, tailored warm-sand golf chinos with slash\n            pockets and cognac leather belt, low-profile structured ivory tour\n            cap with real open keyhole back strap and tapered espresso fade hair,\n            Cabretta glove, GPS sports watch, and white/gum athletic tour shoes.",
+  "palette": "Nordic cobalt & warm sand",
   "source": {
     "asset": "Blender Studio Human Base Meshes v1.4.1 - realistic male",
     "license": "CC0",
     "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/"
   },
-  "status": "Revision 3: all 22 clips verified at 120 Hz",
+  "status": "Revision 3: all 28 clips verified at 120 Hz",
   "cpuAudit": {
     "sampleHz": 120,
-    "clips": 22,
+    "clips": 28,
     "passed": true,
     "checks": "audit_cpu_v3.py"
   }

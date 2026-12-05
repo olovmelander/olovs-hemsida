@@ -38,7 +38,7 @@ import {
   playBag, launchFor, puttRangeFor, planPower, LIE_NAME, DIFFICULTY, SHOT_TYPES, SHAPES, HEIGHTS, SPINS, STOCK_SETUP,
   shotTypesFor, shapeable, swingFor, fitSetup, lieQuality, slopeLie, slopeWords, suggestShot, puttPlaysLike, clubReach, setupForClub,
 } from './shot-model.mjs';
-import { createRound, addStroke, addPenalty, holeCard, roundTotals, nextHole, scoreName, playHoleReaction, dropPoint, PLAY_KEYS,
+import { createRound, addStroke, addPenalty, holeCard, roundTotals, nextHole, scoreName, dropPoint, PLAY_KEYS,
   receivedOn, pointsOn, roundStats, getPlayStorage, readPlayCheckpoint } from './play-rules.mjs';
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { afterPlayerPanels, PLAY_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
@@ -48,6 +48,8 @@ import { createHoleMap } from './hole-map.mjs';
 import { createPlayWorld } from './play-world.mjs';
 import { createPlayCamera } from './play-camera.mjs';
 import { standAtBall, fitFeet, restoreLegs } from './golfer-rig.mjs';
+import { enhanceGolferMaterials } from './golfer-look.mjs';
+import { createGolferMood, swingClipFor, selectHoleReaction, selectShotReaction, applyMoodLayer, restoreMoodLayer } from './golfer-mood.mjs';
 import { createSwingPad, SWING_METHODS, tempoOf } from './swing-input.mjs';
 import { createPlayHud, scorecardHtml } from './play-hud.mjs';
 import { createGamepadInput } from './gamepad-input.mjs';
@@ -107,7 +109,7 @@ function sample(path, t) {
 }
 
 async function loadPlayGolfer(hud, characterId) {
-  const clubUrl = document.getElementById('bootReturn').href;
+  const clubUrl = document.getElementById('bootReturn')?.href || hubUrl();
   const exits = `<a class="pl-btn pl-ghost" data-course-exit="club" href="${clubUrl}">Till klubbsidan</a>
     <a class="pl-btn pl-ghost" data-course-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
   for (;;) {
@@ -172,6 +174,8 @@ async function startPlay(h, query) {
   });
   hud.root.classList.add('is-loading');
   const golfer = await loadPlayGolfer(hud, characterId);
+  enhanceGolferMaterials(golfer);
+  const mood = createGolferMood();
   hud.closeSheet();
   h.scene.add(golfer.root);
   hud.hideBanner();
@@ -246,7 +250,7 @@ async function startPlay(h, query) {
   const toCup = () => Math.hypot(cup[0] - ball.x, cup[1] - ball.z);
   const putting = () => club().cat === 'putter';
   const swingName = () => swingFor(club(), setup.type);
-  const swingClip = (name = swingName()) => golfer.clips.get(GOLF_SWINGS[name]);
+  const swingClip = (name = swingName(), type = setup.type) => golfer.clips.get(swingClipFor(golfer, name, type)) || golfer.clips.get(GOLF_SWINGS[name]);
 
   const pad = createSwingPad({
     parent: hud.root, method: settings.method,
@@ -334,6 +338,7 @@ async function startPlay(h, query) {
     const d = Math.hypot(x - ball.x, z - ball.z);
     if (!(d > 1)) return;
     yaw = Math.atan2(x - ball.x, z - ball.z);
+    mood.nudgeGlance(.22);
     targetDist = d;
     if (!putting() && lie !== 'green') {
       // The caddie's club for the target, as it plays from this lie.
@@ -570,7 +575,7 @@ async function startPlay(h, query) {
     golfer.paused = false; golfer.rate = 1;
     const swing = swingName();
     golfer.selectClub(swing, false);
-    standAtBall(golfer, ball, yaw, swing, heightAt);
+    standAtBall(golfer, ball, yaw, swing, heightAt, swingClip(swing).name);
     if (replayClip || golfer.current !== `Address${swing}`) golfer.play(`Address${swing}`, { fade: .2 });
   }
   function reAddress() {
@@ -606,8 +611,10 @@ async function startPlay(h, query) {
   }
   function turn(degrees) {
     if (state !== 'address') return;
-    yaw -= degrees * Math.PI / 180;            // positive turns the aim to the right
-    standAtBall(golfer, ball, yaw, swingName(), heightAt);
+    const rad = degrees * Math.PI / 180;
+    yaw -= rad;                                // positive turns the aim to the right
+    mood.nudgeGlance(-rad);
+    standAtBall(golfer, ball, yaw, swingName(), heightAt, swingClip().name);
     readSlope();
     frameView();
     plan(); showHud(); preview(); scheduleInputSave();
@@ -756,7 +763,7 @@ async function startPlay(h, query) {
     audio.strike(soundKind(c), { pure, power: input.power, lie });
     if (pure > .85 && c.cat !== 'putter') pads.rumble(.55, 110); else pads.rumble(.3, 80);
     last = { shot, from: strokeFrom.slice(), fromY: start[1], yaw, swing: swingName(), power: input.power, putt: c.cat === 'putter',
-      club: c, setup: { ...setup }, L, input, plays: playsNow(), cup: cup.slice(), lie };
+      club: c, setup: { ...setup }, L, input, plays: playsNow(), cup: cup.slice(), lie, pure, distFrom: toCup() };
     const firstGround = shot.path.find(p => p[4] !== 'air');
     airTime = firstGround ? firstGround[0] : shot.time;
     flightT = 0; fast = 1; eventIdx = 0;
@@ -822,21 +829,36 @@ async function startPlay(h, query) {
       addPenalty(round, 1);
       const entry = shot.entry || strokeFrom;
       const drop = dropPoint({ entry, cup, isDry: (x, z) => world.surfaceAt(x, z) !== 'water', isOut: world.forStroke(strokeFrom, cup).isOut });
+      mood.recordShot({ outcome: 'water' });
+      const react = selectShotReaction(golfer, { outcome: 'water' });
+      if (react) golfer.play(react, { fade: .2 });
       hud.banner('I vattnet', 'Pliktslag · droppa vid inträdet', 'bad');
       setBall(drop[0], drop[1]); settled(); ballMesh.visible = false;
-      return pause(2.2, () => { ballMesh.visible = true; nextShot(); });
+      pause(2.2, () => { ballMesh.visible = true; nextShot(); });
+      if (react && !still) cam.reaction(golfer.root.position, golfer.root.rotation.y);
+      return;
     }
     if (shot.outcome === 'out') {
       addPenalty(round, 1);
+      mood.recordShot({ outcome: 'out' });
+      const react = selectShotReaction(golfer, { outcome: 'out' });
+      if (react) golfer.play(react, { fade: .2 });
       hud.banner('Out of bounds', 'Pliktslag · slå om från samma plats', 'bad');
       setBall(...strokeFrom); settled();
-      return pause(2.2, nextShot);
+      pause(2.2, nextShot);
+      if (react && !still) cam.reaction(golfer.root.position, golfer.root.rotation.y);
+      return;
     }
     setBall(restXZ[0], restXZ[1]);
     updateMap({ flight: flightMarks });
     const surface = shot.surface || world.surfaceAt(ball.x, ball.z);
     const putt = putting();
     const left = toCup();
+    const shotCtx = {
+      outcome: shot.outcome, pure: last?.pure ?? 0.7, surface, plugged: Boolean(shot.plugged),
+      toPinAfter: left, distFrom: last?.distFrom ?? shot.total, putt, fromLie: last?.fromLie ?? last?.lie ?? '',
+    };
+    mood.recordShot(shotCtx);
     if (surface === 'green' && left < .45) {
       // A tap-in: it counts, and it goes in.
       addStroke(round, { club: bag.at(-1).id, putt: true, from: restXZ, to: [cup[0], cup[1]], lie: 'green', result: 'holed', distance: left });
@@ -852,8 +874,13 @@ async function startPlay(h, query) {
     const name = shot.plugged ? 'Pluggad i bunkern' : LIE_NAME[surface] || surface;
     hud.banner(name, putt ? `${metres(left)} m kvar` : `${Math.round(shot.carry)} m i luften · ${Math.round(shot.total)} m totalt`,
       surface === 'fairway' || surface === 'green' ? 'good' : shot.plugged ? 'bad' : '');
+    const shotReaction = selectShotReaction(golfer, shotCtx);
+    if (shotReaction) golfer.play(shotReaction, { fade: .22 });
     settled();
-    pause(1.9, nextShot);
+    pause(shotReaction ? 2.2 : 1.9, nextShot);
+    if (shotReaction && !still && (shot.plugged || shotReaction === 'FistPump' || shotReaction === 'ReactRelieved')) {
+      cam.reaction(golfer.root.position, golfer.root.rotation.y);
+    }
   }
   /** The last shot's numbers and the swing's verdict. */
   function showStats(practiceOutcome = '') {
@@ -908,7 +935,7 @@ async function startPlay(h, query) {
     tracer.reset();
     golfer.paused = false; golfer.rate = 1;
     golfer.selectClub(last.swing, false);
-    standAtBall(golfer, from, last.yaw, last.swing, heightAt);
+    standAtBall(golfer, from, last.yaw, last.swing, heightAt, swingClip(last.swing, last.setup?.type).name);
     golfer.play(`Address${last.swing}`, { fade: 0 });
     cam.replaySwing(from, last.yaw, { putt: last.putt }); cam.snap();
   }
@@ -965,8 +992,16 @@ async function startPlay(h, query) {
     if (holed) {
       const name = scoreName(card.strokes, par);
       hud.banner(name, `${card.strokes} slag på hål ${round.current}`, card.strokes <= par ? 'good' : '', 2600);
-      playHoleReaction(golfer, card.strokes, par);
+      const hadHazard = mood.state.hadHazardOnHole;
+      mood.recordHole({ strokes: card.strokes, par, picked: false, hadHazard });
+      const reaction = selectHoleReaction(golfer, { strokes: card.strokes, par, picked: false, hadHazard });
+      if (reaction) {
+        golfer.play(reaction, { fade: .2 });
+        if (!still) cam.reaction(golfer.root.position, golfer.root.rotation.y);
+      }
       if (card.strokes <= par) audio.chime(card.strokes < par);
+    } else {
+      mood.recordHole({ strokes: card.strokes, par, picked: Boolean(card.picked) });
     }
     setTimeout(() => { if (!panels.current && state === 'holed') holeSheet(); }, holed ? 2700 : 400);
   }
@@ -1135,6 +1170,7 @@ async function startPlay(h, query) {
   }
   function startHole(n, savedPosition = null) {
     round.current = n;
+    mood.startHole();
     holeCard(round, n);
     if (h.hole() !== n) h.goHole(n, false, true);
     syncPlayerEntry(slug);
@@ -1431,6 +1467,7 @@ async function startPlay(h, query) {
       if (g.connected) controllerInput(g, dt);
       if (hud.sheetOpen) return;
       restoreLegs(golfer);
+      restoreMoodLayer(golfer);
       if (backTween) {
         backTween.t += dt;
         const u = Math.min(1, backTween.t / backTween.dur);
@@ -1439,6 +1476,7 @@ async function startPlay(h, query) {
       }
       golfer.update(dt);
       fitFeet(golfer.root, heightAt);
+      applyMoodLayer(golfer, mood, dt, { wind: wind(), allowFace: !still, allowGlance: !still });
       pad.step(dt);
       greenRead.update(clock, still);
       if (!holeMap.ready) holeMap.step(state === 'flyover' ? 6 : 2.5);
@@ -1455,7 +1493,7 @@ async function startPlay(h, query) {
       } else if (state === 'replay' && replay) {
         if (replay.phase === 'address') {
           replay.wait -= dt;
-          if (replay.wait <= 0) { replay.phase = 'swing'; swingFrom(swingClip(last.swing), clamp(last.power, .12, 1)); }
+          if (replay.wait <= 0) { replay.phase = 'swing'; swingFrom(swingClip(last.swing, last.setup?.type), clamp(last.power, .12, 1)); }
         } else if (replay.phase === 'flight') {
           const played = last.shot;
           const s = playback(dt, played);

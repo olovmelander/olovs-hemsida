@@ -299,10 +299,14 @@ def build_rig(variant, me, joints, collection, braid=False):
         skull = V((0, J['ears'].y + .008, J['ears'].z + .012))
         for side in 'LR':
             bone('Mouth_' + side, skull, J['mouth_corner_' + side], 'Head', z=UP)
-            bone('Brow_' + side, skull, J['brow_' + side], 'Head', z=UP)
-        # The upper lip rises in a smile and shows the teeth.
+            bone('Cheek_' + side, skull, J['cheek_' + side], 'Head', z=UP)
+            bone('BrowIn_' + side, skull, J['brow_in_' + side], 'Head', z=UP)
+            bone('BrowOut_' + side, skull, J['brow_out_' + side], 'Head', z=UP)
+        # The upper lip lifts smoothly with smiles; the lower lip rides on the jaw so it
+        # follows mouth opening automatically while shaping frowns, pouts and wide grins.
         bone('LipUp', skull, J['lip_line'] + V((0, 0, .005)), 'Head', z=UP)
         bone('Jaw', J['jaw_hinge'], J['chin_front'], 'Head', z=UP)
+        bone('LipLo', J['jaw_hinge'], J['lip_line'] + V((0, 0, -.006)), 'Jaw', z=UP)
     if braid:
         start = V((0, J['head_top'].y + .085, J['ears'].z - .005))
         pts = [start + V((0, .012 * i, -.062 * i)) for i in range(7)]
@@ -317,7 +321,7 @@ def build_rig(variant, me, joints, collection, braid=False):
     return rig
 
 
-NON_DEFORM_FOR_HEAT = ('Root', 'ClubGrip', 'Eye_', 'Lid_', 'LidLow_', 'Braid', 'Mouth_', 'Brow_', 'Jaw', 'LipUp')
+NON_DEFORM_FOR_HEAT = ('Root', 'ClubGrip', 'Eye_', 'Lid_', 'LidLow_', 'Braid', 'Mouth_', 'Brow', 'Cheek_', 'Jaw', 'LipUp', 'LipLo')
 
 
 def heat_weights(cage, rig):
@@ -453,7 +457,9 @@ def face_joints(me, J, variant):
     out = {}
     for side, s in (('L', 1), ('R', -1)):
         out['mouth_corner_' + side] = surface(s * half, z_line - .0015 * k)
-        out['brow_' + side] = surface(s * .036 * k, eye.z + .0225 * k)
+        out['cheek_' + side] = surface(s * .036 * k, eye.z - .027 * k)
+        out['brow_in_' + side] = surface(s * .018 * k, eye.z + .0205 * k)
+        out['brow_out_' + side] = surface(s * .045 * k, eye.z + .0235 * k)
     out['jaw_hinge'] = V((0, J['ears'].y - .012 * k, J['ears'].z - .006 * k))
     chin = co[sorted(per[FS['chin']])]
     out['chin_front'] = V((0, float(chin[:, 1].min()), float(chin[:, 2].min()) + .012 * k))
@@ -462,10 +468,11 @@ def face_joints(me, J, variant):
 
 
 def face_weights(body, joints, eyes, variant):
-    """Weight the face to its bones: fields over the skin, measured from each landmark.
+    """Weight the face to its 16 expression bones: fields over the skin, measured from each landmark.
 
     Each vertex's existing influences (the head, the neck, an upper lid) are scaled
-    down by what the face bones take, as the upper lids' weights are.
+    down by what the face bones take, as the upper lids' weights are. The upper lip
+    is strictly isolated from the jaw so wide smiles form a clean, natural arch.
     """
     import numpy as np
     J = joints
@@ -485,73 +492,135 @@ def face_weights(body, joints, eyes, variant):
 
     W = {}
     z_line = J['lip_line'].z
-    # The jaw carries the lower lip, the chin and the mouth's floor (see MOUTH_INSIDE above for
-    # what the sets hold). The lower lip's edge follows it fully, so the lips part where they
-    # meet; up the sides of the face the pull fades out over two centimetres.
-    low = np.zeros(len(ids))
-    for n in ('chin', 'jaw'):
-        for v in per[FS[n]]:
-            low[index[v]] = 1.0
+    y_front = J['lip_line'].y
+    in_head = np.zeros(len(ids), dtype=bool)
+    in_jaw = np.zeros(len(ids), dtype=bool)
+    in_chin = np.zeros(len(ids), dtype=bool)
+    in_mouth = np.zeros(len(ids), dtype=bool)
+    for v in per[FS['head']]:
+        in_head[index[v]] = True
+    for v in per[FS['jaw']]:
+        in_jaw[index[v]] = True
+    for v in per[FS['chin']]:
+        in_chin[index[v]] = True
+    for v in per[FS['mouth']]:
+        in_mouth[index[v]] = True
+
+    # Strict anatomical barrier along the lip slit: exterior upper lip (FS['head']) and
+    # inner upper lip/palate (FS['mouth']) must NEVER inherit Jaw weight during smoothing,
+    # otherwise opening the jaw in a smile pulls the upper-lip centre down into a W-snarl.
+    mouth_front = (np.abs(P[:, 0]) < .029 * k) & (P[:, 1] < y_front + .028 * k)
+    upper_lip_barrier = ((in_mouth & ~in_chin) | (in_head & ~in_chin & mouth_front & (P[:, 2] >= z_line - .0010 * k)))
+
+    # Strip any Neck heat-weight bleed off the front face/lips (attached to the skull, never the neck!)
+    # so pitching the head up during Celebrate never drags the upper-lip centre downward.
+    front_face = (P[:, 1] < J['ears'].y - .018 * k) & (P[:, 2] > J['chin_front'].z - .008 * k)
+    neck_g = body.vertex_groups.get('Neck')
+    head_g = body.vertex_groups.get('Head')
+    if neck_g is not None and head_g is not None:
+        neck_idx = neck_g.index
+        for n_i, vi in enumerate(ids):
+            if not front_face[n_i]:
+                continue
+            v = me.vertices[int(vi)]
+            nw = 0.0
+            hw = 0.0
+            for ge in v.groups:
+                if ge.group == neck_idx:
+                    nw = ge.weight
+                elif ge.group == head_g.index:
+                    hw = ge.weight
+            if nw > 1e-4:
+                neck_g.remove([int(vi)])
+                head_g.add([int(vi)], hw + nw, 'REPLACE')
+
+    low = np.where((in_chin | in_jaw) & ~upper_lip_barrier, 1.0, 0.0)
     nb = [[] for _ in ids]
     for e in me.edges:
         a, b = e.vertices
         if a in index and b in index:
             nb[index[a]].append(index[b]); nb[index[b]].append(index[a])
-    side_fall = 1 - ease((P[:, 2] - (z_line + .001 * k)) / (.018 * k))
+    side_fall = 1 - ease((P[:, 2] - (z_line + .001 * k)) / (.020 * k))
     low = low * side_fall
-    for _ in range(2):                                   # soften the sets' edge over a couple of rings
+    for _ in range(2):                                   # soften cheek/jaw boundary, never crossing the lip slit
         soft = np.array([(low[i] * 2 + sum(low[j] for j in nb[i])) / (2 + len(nb[i])) for i in range(len(ids))])
-        # ...but never across the slit: the upper lip's edge stays with the head.
-        low = np.where(low > .98, low, soft)
-    upper_inside = np.zeros(len(ids), dtype=bool)
-    for v in per[FS['mouth']]:
-        upper_inside[index[v]] = True
-    low[upper_inside & (P[:, 2] > z_line - .0004 * k)] = 0.0
-    W['Jaw'] = low * .97
+        low = np.where(upper_lip_barrier, 0.0, np.where(low > .98, low, soft))
+    low[upper_lip_barrier] = 0.0
+    W['Jaw'] = low * .96
+
     for side, s in (('L', 1), ('R', -1)):
         c = np.array(J['mouth_corner_' + side][:])
         d = np.linalg.norm(P - c, axis=1)
         same = ease((P[:, 0] * s + .006 * k) / (.012 * k))
-        # The corner pulls its lips and, more gently, the cheek above it.
-        cheek = c + np.array([s * .012 * k, .004, .022 * k])
-        W['Mouth_' + side] = np.maximum(np.exp(-(d / (.019 * k)) ** 2) * .9,
-                                        np.exp(-(np.linalg.norm(P - cheek, axis=1) / (.026 * k)) ** 2) * .36) * same
-        b = np.array(J['brow_' + side][:])
-        q = (P - b) / np.array([.027 * k, .034 * k, .0115 * k])
-        W['Brow_' + side] = np.exp(-(q * q).sum(axis=1)) * .92 * ease((P[:, 0] * s + .004 * k) / (.01 * k))
-    # The upper lip: the skin above the slit, fading out up the philtrum and toward the corners.
-    lip = np.array([0.0, J['lip_line'].y, z_line + .005 * k])
-    q = (P - lip) / np.array([.021 * k, .022 * k, .0105 * k])
-    above = ease((P[:, 2] - (z_line - .0006 * k)) / (.0016 * k))
-    W['LipUp'] = np.exp(-(q * q).sum(axis=1)) * .8 * above
-    # Lower lids: the skin under each eye (most of it belongs to the head's set, not the lids').
+        # Mouth corner pulls the commissure cleanly; malar lift is handled by Cheek_L/R.
+        W['Mouth_' + side] = np.exp(-(d / (.0195 * k)) ** 2) * .84 * same
+        ck = np.array(J['cheek_' + side][:])
+        qc = (P - ck) / np.array([.025 * k, .026 * k, .020 * k])
+        W['Cheek_' + side] = np.exp(-(qc * qc).sum(axis=1)) * .76 * ease((P[:, 0] * s - .004 * k) / (.014 * k))
+        bi = np.array(J['brow_in_' + side][:])
+        qi = (P - bi) / np.array([.016 * k, .028 * k, .011 * k])
+        W['BrowIn_' + side] = np.exp(-(qi * qi).sum(axis=1)) * .90 * ease((P[:, 0] * s + .004 * k) / (.010 * k))
+        bo = np.array(J['brow_out_' + side][:])
+        qo = (P - bo) / np.array([.021 * k, .030 * k, .0115 * k])
+        W['BrowOut_' + side] = np.exp(-(qo * qo).sum(axis=1)) * .90 * ease((P[:, 0] * s - .015 * k) / (.016 * k))
+
+    # Upper lip: cohesive full-width arch including the entire bottom upper-lip rim (FS['mouth'])
+    # so the centre tubercle lifts smoothly with the sides instead of dipping over the front teeth.
+    lip_u = np.array([0.0, y_front, z_line + .0036 * k])
+    qu = (P - lip_u) / np.array([.0265 * k, .024 * k, .0128 * k])
+    above = np.where(in_mouth & ~in_chin, 1.0,
+                     ease((P[:, 2] - (z_line - .0016 * k)) / (.0018 * k)) * (~in_chin).astype(np.float64))
+    W['LipUp'] = np.exp(-(qu * qu).sum(axis=1)) * .90 * above
+
+    # Lower lip (parented to Jaw): adds subtle local lower-lip shape in frowns/smiles without fighting Jaw.
+    lip_l = np.array([0.0, y_front + .002 * k, z_line - .0062 * k])
+    ql = (P - lip_l) / np.array([.022 * k, .022 * k, .0095 * k])
+    below = np.where(upper_lip_barrier, 0.0,
+                     np.where(in_chin, 1.0, 1 - ease((P[:, 2] - (z_line - .0010 * k)) / (.0014 * k))))
+    W['LipLo'] = np.exp(-(ql * ql).sum(axis=1)) * .68 * below
+
+    # Lower lids: the skin under each eye (rises into a natural squint / Duchenne eye smile).
     for side, eye in (('L', eyes[0]), ('R', eyes[1])):
         c = np.array((sum((v.co for v in eye.data.vertices), V()) / len(eye.data.vertices))[:])
         low_c = c + np.array([0.0, -.011 * k, -.0085 * k])
         q = (P - low_c) / np.array([.0165 * k, .014 * k, .0068 * k])
         under = ease((c[2] - .0008 * k - P[:, 2]) / (.002 * k)) * (P[:, 1] < c[1] - .004 * k)
         W['LidLow_' + side] = np.exp(-(q * q).sum(axis=1)) * .85 * under
-    # At a corner the mouth's own bone leads: the jaw's share gives way to it, late, so an
-    # open mouth is a U and not a V.
-    W['Jaw'] = W['Jaw'] * (1 - .8 * np.maximum(W['Mouth_L'], W['Mouth_R']) ** 1.7)
-    W['LipUp'] = W['LipUp'] * (1 - .7 * np.maximum(W['Mouth_L'], W['Mouth_R']))
+
+    # Corner blend: mouth corners smoothly lead over Jaw at the commissures, while LipUp
+    # keeps strong central lift so the upper lip forms a clean arc instead of dipping in the middle.
+    corner_max = np.maximum(W['Mouth_L'], W['Mouth_R'])
+    W['Jaw'] = W['Jaw'] * (1 - .78 * corner_max ** 1.6) * (1 - .72 * W['LipLo'])
+    W['LipUp'] = W['LipUp'] * (1 - .28 * corner_max)
+    W['LipLo'] = W['LipLo'] * (1 - .45 * corner_max)
+
     total = np.zeros(len(ids))
     for w in W.values():
         total += w
     scale = np.where(total > .96, .96 / np.maximum(total, 1e-9), 1.0)
     groups = {n: (body.vertex_groups.get(n) or body.vertex_groups.new(name=n)) for n in W}
+    gnames = {g.index: g.name for g in body.vertex_groups}
     count = 0
     for n_i, vi in enumerate(ids):
         share = float(total[n_i] * scale[n_i])
         if share < 2e-3:
             continue
         v = me.vertices[int(vi)]
-        for ge in v.groups:
-            ge.weight *= (1 - share)
+        cur = {gnames[ge.group]: ge.weight * (1 - share) for ge in v.groups if ge.weight > 1e-4}
         for name, w in W.items():
             wv = float(w[n_i] * scale[n_i])
             if wv > 1e-3:
-                groups[name].add([int(vi)], wv, 'REPLACE')
+                cur[name] = cur.get(name, 0.0) + wv
+        # Keep top 4 influences normalized so Blender Cycles matches Three.js 4-bone GPU skinning exactly.
+        top = sorted(cur.items(), key=lambda kv: -kv[1])[:4]
+        tot = sum(val for _, val in top) or 1.0
+        for ge in list(v.groups):
+            body.vertex_groups[ge.group].remove([int(vi)])
+        for name, val in top:
+            g = body.vertex_groups.get(name) or body.vertex_groups.new(name=name)
+            g.add([int(vi)], val / tot, 'REPLACE')
         count += 1
     return dict(vertices=count, jaw=int((W['Jaw'] > .05).sum()), mouth=int((W['Mouth_L'] > .05).sum()),
-                brow=int((W['Brow_L'] > .05).sum()), lid_low=int((W['LidLow_L'] > .05).sum()))
+                cheek=int((W['Cheek_L'] > .05).sum()), brow_in=int((W['BrowIn_L'] > .05).sum()),
+                brow_out=int((W['BrowOut_L'] > .05).sum()), lip_up=int((W['LipUp'] > .05).sum()),
+                lip_lo=int((W['LipLo'] > .05).sum()), lid_low=int((W['LidLow_L'] > .05).sum()))

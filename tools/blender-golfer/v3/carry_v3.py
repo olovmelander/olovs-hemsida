@@ -31,8 +31,8 @@ GAP = .0015            # the shaft rests this far off the shirt (m)
 LIMIT = .0015          # the build fails if the club goes deeper than this into anything
 RISE_RANGE = (-.03, .12)    # m along the chest's up: down onto a shoulder it floats over, up off one it enters
 # What the club may touch: the shoulder, the collar, the head's hair and headwear.
-PARTS = ('Body', 'Polo', 'Collar', 'CollarTipping', 'SleeveBands', 'PoloSeams', 'Hair',
-         'Visor', 'Bill', 'Cap', 'CapRim', 'CapSeams', 'CapButton', 'CapClosure', 'CapClasp')
+PARTS = ('Body', 'Polo', 'Collar', 'CollarTipping', 'SleeveBands', 'PoloSeams', 'Hair', 'HairLocks',
+         'Visor', 'Bill', 'Cap', 'CapRim', 'CapSeams', 'CapButton', 'CapClosure', 'CapClasp', 'CapArchPipe', 'CapStrap')
 # Which side of a surface a point is on means something only for a closed volume (the body)
 # and for a garment wrapped round one: a point under the polo, the hair or the cap is inside
 # only within the layer between it and the skin. Behind a thin open part (a seam strip, the

@@ -29,7 +29,7 @@ class Braid:
         hr = skel.rest['Head'].inverted()
         self.local = [hr @ p for p in self.rest_pts]
         self.head_c_local = hr @ (skel.head['Head'] + V((0, .01, .09)))
-        self.stiff = [1.0, .14, .045, .018, .009, .005, .003]
+        self.stiff = [1.0, .12, .042, .018, .010, .006, .005]
         h3 = skel.rest3['Head']
         self.root_dir = (h3.transposed() @ (self.rest_pts[1] - self.rest_pts[0])).normalized()
         self.root_frame = h3.transposed() @ skel.rest3[self.names[0]]
@@ -49,7 +49,7 @@ class Braid:
             ys = np.array(ys); ok = ~np.isnan(ys)
             if ok.sum() > 4:
                 self.back = (zs[ok], ys[ok])
-        self.clear = .028      # polo, its ease and the braid's own radius
+        self.clear = .028      # polo ease and the braid's own radius (drapes smoothly without collider snap)
 
     def run(self, poses, loop):
         if not self.on:
@@ -74,14 +74,17 @@ class Braid:
                 to_rest = C_rest @ C_pose.inverted(); from_rest = C_pose @ C_rest.inverted()
                 for _ in range(sub):
                     for i in range(1, len(x)):
-                        v = (x[i] - xp[i]) * .952
+                        v = (x[i] - xp[i]) * .942
                         xp[i] = x[i].copy()
                         x[i] = x[i] + v + g * h * h
                     x[0] = tgt[0].copy(); xp[0] = tgt[0].copy()
                     for _it in range(3):
                         for i in range(1, len(x)):
-                            # Shape memory: the braid keeps its sweep near the head.
-                            x[i] = x[i].lerp(tgt[i], self.stiff[i] * .35)
+                            # Only the very base (x[1]) keeps a whisper of root-tangent guidance;
+                            # the rest hangs freely under real gravity so leaning forward at Address
+                            # drapes the braid naturally down the back instead of sticking out horizontally.
+                            if i == 1:
+                                x[i] = x[i].lerp(tgt[i], .006)
                             d = x[i] - x[i - 1]; L = self.lengths[i - 1]
                             if d.length > 1e-6:
                                 x[i] = x[i - 1] + d.normalized() * L
@@ -91,23 +94,18 @@ class Braid:
                                 x[i] = centre + r.normalized() * .118
                             if self.back is not None:
                                 q = to_rest @ x[i]
-                                # Continuous everywhere below the neck (np.interp holds the
-                                # lowest measured line below the profile): a collider that
-                                # switched off at an edge snapped the braid's tip.
                                 if q.z < self.back[0][-1]:
                                     by = float(np.interp(q.z, self.back[0], self.back[1])) + self.clear
                                     if q.y < by:
-                                        # Only behind the back: the profile is measured near
-                                        # the spine, so it fades out toward the sides and front.
                                         w = smooth((.13 - abs(q.x)) / .05) * smooth((q.y - (by - .09)) / .03)
                                         q.y += (by - q.y) * .5 * w; x[i] = from_rest @ q
-                        # A braid bends, it does not fold: at most 32 degrees per joint.
+                        # Natural fluid curve: up to 34 degrees per segment so the braid drapes cleanly without whipping.
                         for i in range(2, len(x)):
                             prev = x[i - 1] - x[i - 2]; d = x[i] - x[i - 1]
                             if prev.length > 1e-6 and d.length > 1e-6:
                                 ang = prev.angle(d)
-                                if ang > .56:
-                                    d = prev.normalized().slerp(d.normalized(), .56 / ang) * d.length
+                                if ang > .60:
+                                    d = prev.normalized().slerp(d.normalized(), .60 / ang) * d.length
                                     x[i] = x[i - 1] + d
                 # Record the clip's own frames only: the warm-up repeats frame 0, and
                 # recording it delayed the braid by a second on every one-shot clip.
@@ -116,23 +114,39 @@ class Braid:
             if pas == passes - 1:
                 out = result
         assert len(out) == n, (len(out), n)
-        # Two passes of a light temporal filter remove the last flutter.
-        for _ in range(2):
-            out = [[(out[max(f - 1, 0)][i] + out[f][i] * 2 + out[min(f + 1, n - 1)][i]) * .25 for i in range(len(out[f]))]
-                   for f in range(n)]
+        # Convert to unit segment directions, close loops smoothly, smooth temporally,
+        # and cap per-frame angular velocity (<= 10 deg at 60 fps) before reconstructing
+        # exact-length points. Guarantees natural gravity drape with zero braid-tip whip.
+        nb = len(self.names)
+        dirs = [[(out[f][i + 1] - out[f][i]).normalized() for i in range(nb)] for f in range(n)]
         if loop and n > 20:
-            # Close the loop: ease the last frames into the first.
-            k = 16
+            k = 20
             for j in range(k):
                 f = n - k + j; w = smooth((j + 1) / k)
-                out[f] = [a.lerp(b, w) for a, b in zip(out[f], out[0])]
+                dirs[f] = [a.slerp(b, w) if a.angle(b) > 1e-5 else b.copy() for a, b in zip(dirs[f], dirs[0])]
+            m = n - 1
+            for _ in range(5):
+                sm = [[(dirs[(f - 1) % m][i] + dirs[f][i] * 2 + dirs[(f + 1) % m][i]).normalized() for i in range(nb)]
+                      for f in range(m)]
+                dirs = sm + [[d.copy() for d in sm[0]]]
+        else:
+            for _ in range(5):
+                dirs = [[(dirs[max(f - 1, 0)][i] + dirs[f][i] * 2 + dirs[min(f + 1, n - 1)][i]).normalized() for i in range(nb)]
+                        for f in range(n)]
+        max_step = math.radians(10)
+        for _ in range(3):
+            for f in range(1, n):
+                for i in range(nb):
+                    ang = dirs[f - 1][i].angle(dirs[f][i])
+                    if ang > max_step:
+                        dirs[f][i] = dirs[f - 1][i].slerp(dirs[f][i], max_step / ang)
+            if loop and n > 1:
+                dirs[-1] = [d.copy() for d in dirs[0]]
         for f in range(n):
-            pts = out[f]
+            pts = [out[f][0].copy()]
+            for i in range(nb):
+                pts.append(pts[-1] + dirs[f][i] * self.lengths[i])
             H = poses[f]['Head'].to_3x3()
-            # The root takes its roll from the head; each further bone carries the
-            # previous bone's frame down the chain (parallel transport), so no
-            # bone's roll depends on how the braid happens to hang.
-            # The root turns from its rest frame (relative to the head) by the least rotation.
             d_local = (H.transposed() @ (pts[1] - pts[0])).normalized()
             q = self.root_dir.rotation_difference(d_local)
             z = H @ (q.to_matrix() @ self.root_frame).col[2]
@@ -167,56 +181,88 @@ def blink_times(name, duration):
         return [.86, 2.42]
     if name.startswith('Turn'):
         return [.04]
-    if name == 'ClubChange':
-        return [.28]
-    if name == 'Celebrate':
+    if name in ('ClubChange', 'ClubTwirl'):
+        return [.28, duration - .55]
+    if name in ('Celebrate', 'ReactBigCelebrate'):
         return [.06, duration - .75]
-    if name == 'FistPump':
-        return [.05, duration - .45]
-    if name == 'Disappointed':
-        return [.42, 1.5, duration - .5]
-    if name in ('SwingDriver', 'SwingWood', 'SwingIron', 'ChipWedge', 'Putt'):
+    if name in ('FistPump', 'ReactRelieved'):
+        return [.08, duration - .48]
+    if name in ('Disappointed', 'ReactFrustrated'):
+        return [.40, 1.48, duration - .5]
+    if name in ('SwingDriver', 'SwingWood', 'SwingIron', 'SwingPunch', 'SwingFlop', 'ChipWedge', 'Putt'):
         return [.12, duration - .95]
     return []
 
 
 def expression(name, t, duration, impact=None):
-    """The face at a moment of a clip: jaw (degrees, + opens), smile, brow (-1 drawn .. 1 raised), squint.
-
-    The sculpt's lips rest a little parted; a slightly closed jaw is the neutral face.
-    """
+    """Expressive 16-bone face state at a moment of a clip: jaw, smile, frown, split inner/outer
+    brows (brow_in, brow_out), cheek lift, squint, and upper/lower lip shaping."""
     def window(t0, t1, rise=.25, fall=.35):
         return smooth((t - t0) / rise) * (1 - smooth((t - t1) / fall))
-    f = dict(jaw=-.9, smile=.08, brow=0.0, squint=.04)
+    f = dict(jaw=-.85, smile=.12, frown=0.0, brow=0.0, brow_in=.04, brow_out=.08, squint=.04, lip_up=0.0, lip_lo=0.0)
     if name == 'Idle':
-        look = window(2.9, 4.3)                           # shading the eyes, looking down the course
-        easy = window(4.7, 5.9)
-        f.update(squint=.04 + .42 * look, brow=-.28 * look + .2 * easy, smile=.1 + .16 * easy)
+        look = window(1.30, 2.65)                          # synced with shading eyes down the fairway!
+        easy = window(3.8, 5.4)
+        f.update(squint=.05 + .40 * look, brow_in=-.32 * look + .12 * easy, brow_out=-.12 * look + .18 * easy,
+                 smile=.12 + .18 * easy)
     elif name.startswith('Address'):
-        glance = window(.7, 1.5)                          # the look at the target
-        f.update(brow=-.34 + .2 * glance, squint=.28 + .12 * glance, smile=.0, jaw=-1.1)
+        glance = window(.85, 1.85)                         # target look
+        f.update(brow_in=-.40 + .22 * glance, brow_out=-.18 + .18 * glance, squint=.26 + .10 * glance,
+                 smile=.02, jaw=-1.05)
     elif impact is not None:
-        effort = window(impact - .16, impact + .14, .1, .3)
-        watch = window(impact + .45, impact + 1.2, .3, .5)
-        pleased = smooth((t - (impact + 1.25)) / .5)
-        f.update(brow=-.36 - .3 * effort + .5 * watch + .46 * pleased, squint=.3 + .42 * effort - .1 * watch + .2 * pleased,
-                 smile=.3 * pleased, jaw=-1.1 - .4 * effort + .5 * watch + .4 * pleased)
+        effort = window(impact - .18, impact + .14, .10, .28)
+        watch = window(impact + .42, impact + 1.15, .28, .45)
+        pleased = smooth((t - (impact + 1.15)) / .50)
+        f.update(brow_in=-.38 - .36 * effort + .38 * watch + .24 * pleased,
+                 brow_out=-.18 - .20 * effort + .44 * watch + .36 * pleased,
+                 squint=.28 + .44 * effort - .08 * watch + .24 * pleased,
+                 smile=.38 * pleased, jaw=-1.05 - .35 * effort + .6 * watch + .5 * pleased,
+                 lip_lo=.22 * effort)
     elif name == 'Celebrate':
-        joy = smooth((t - .2) / .3)
-        shout = window(.42, 1.2, .14, .4)
-        f.update(smile=.25 + .75 * joy, jaw=-.9 + 7.0 * shout + 3.4 * joy * (1 - shout), brow=.55 * joy, squint=.5 * joy)
+        joy = smooth((t - .18) / .28)
+        shout = window(.40, 1.15, .14, .38)
+        f.update(smile=.28 + .66 * joy, cheek=.30 + .68 * joy,
+                 jaw=-.8 + 5.6 * shout + 3.0 * joy * (1 - shout),
+                 brow_in=.46 * joy, brow_out=.68 * joy, squint=.56 * joy)
+    elif name == 'ReactBigCelebrate':
+        joy = smooth((t - .16) / .24)
+        shout = window(.44, 1.35, .14, .36)
+        f.update(smile=.32 + .68 * joy, cheek=.35 + .65 * joy,
+                 jaw=-.7 + 6.6 * shout + 3.4 * joy * (1 - shout),
+                 brow_in=.62 * joy, brow_out=.84 * joy, squint=.62 * joy)
     elif name == 'FistPump':
-        on = window(.45, 1.35, .2, .4)
-        effort = window(.6, 1.08, .1, .3)
-        f.update(smile=.12 + .5 * on, brow=-.3 * effort + .2 * smooth((t - 1.25) / .4),
-                 squint=.1 + .4 * on, jaw=-1.0 + 1.2 * effort)
+        on = window(.42, 1.40, .18, .38)
+        effort = window(.56, 1.10, .10, .28)
+        f.update(smile=.14 + .52 * on, cheek=.16 + .56 * on,
+                 brow_in=-.34 * effort + .24 * smooth((t - 1.20) / .4),
+                 brow_out=.15 * on + .25 * smooth((t - 1.20) / .4),
+                 squint=.12 + .42 * on, jaw=-.95 + 1.6 * effort)
+    elif name == 'ClubTwirl':
+        proud = window(.15, 1.75, .25, .40)
+        f.update(smile=.16 + .48 * proud, cheek=.18 + .48 * proud,
+                 brow_in=.10 * proud, brow_out=.34 * proud, squint=.08 + .26 * proud, jaw=-.6 + .6 * proud)
+    elif name == 'ReactRelieved':
+        exhale = window(.45, 1.25, .22, .35)
+        warm = smooth((t - 1.10) / .38) * (1 - smooth((t - 2.05) / .35))
+        f.update(brow_in=.56 * exhale + .24 * warm, brow_out=.44 * exhale + .32 * warm,
+                 jaw=-.8 + 3.1 * exhale + .6 * warm, smile=.10 + .46 * warm, cheek=.10 + .44 * warm,
+                 squint=.18 * exhale + .22 * warm)
     elif name == 'Disappointed':
-        down = window(.35, 1.5, .25, .3)
-        sky = window(1.55, 2.2, .2, .4)
-        f.update(brow=-.75 * down + .7 * sky - .15 * smooth((t - 2.4) / .4), squint=.38 * down, smile=0.0,
-                 jaw=-1.2 + 3.4 * sky)
+        down = window(.32, 1.48, .22, .30)
+        sky = window(1.52, 2.25, .22, .38)
+        # Split inner/outer brows create unmistakable authentic disappointment (raised inner + drooped outer).
+        f.update(brow_in=.88 * down + .54 * sky - .10 * smooth((t - 2.35) / .4),
+                 brow_out=-.58 * down + .22 * sky - .10 * smooth((t - 2.35) / .4),
+                 frown=.82 * down + .34 * sky, smile=0.0, squint=.32 * down + .10 * sky,
+                 jaw=-.9 + 3.2 * sky, lip_lo=.46 * down)
+    elif name == 'ReactFrustrated':
+        wince = window(.18, 1.38, .14, .32)
+        recover = window(1.45, 2.15, .25, .35)
+        f.update(brow_in=-.90 * wince + .28 * recover, brow_out=-.34 * wince - .12 * recover,
+                 frown=.86 * wince + .25 * recover, smile=0.0, squint=.68 * wince + .15 * recover,
+                 jaw=-1.1 + 1.4 * window(.22, .65, .10, .20) + 1.8 * recover, lip_lo=.52 * wince)
     elif name == 'Jog':
-        f.update(jaw=1.2, smile=.05)
+        f.update(jaw=1.1, smile=.08, brow_in=-.12, brow_out=-.06)
     return f
 
 
@@ -226,8 +272,12 @@ def expression(name, t, duration, impact=None):
 DARTS = {
     'Idle': [(.42, 3.5, -1.0), (.95, 0, 0), (2.92, -4.0, 1.0), (3.36, 2.5, 0), (3.8, 0, 0), (5.32, 3.0, 1.5), (5.78, 0, 0)],
     'Celebrate': [(1.72, -3.0, .5), (2.2, 0, 0)],
+    'ReactBigCelebrate': [(1.92, -3.5, .5), (2.55, 0, 0)],
     'FistPump': [(1.42, 3.0, 0), (1.72, 0, 0)],
+    'ClubTwirl': [(.55, 4.0, 1.0), (1.35, 1.5, .5), (1.85, 0, 0)],
+    'ReactRelieved': [(.65, -2.5, 1.0), (1.45, 2.5, 0), (2.05, 0, 0)],
     'Disappointed': [(.9, -3.5, 1.0), (1.3, 2.0, 0), (2.36, -2.5, 0), (2.66, 0, 0)],
+    'ReactFrustrated': [(.48, -4.0, -.5), (.96, 3.5, 0), (1.65, -2.0, 1.0), (2.20, 0, 0)],
     'ClubChange': [(.5, 3.0, 1.0), (.95, 0, 0)],
 }
 

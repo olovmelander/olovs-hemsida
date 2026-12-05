@@ -23,7 +23,7 @@ CLUBS = {
 # Where the sole sits at impact (m, ground = 0): woods sweep, irons take turf.
 SOLE_AT_IMPACT = {'Driver': .004, 'Wood': -.001, 'Iron': -.006, 'Wedge': -.004, 'Putter': .003}
 BALL_R = .02135
-DECIMATE = {'Driver': .32, 'Wood': .32, 'Iron': .4, 'Wedge': .4, 'Putter': .3}
+DECIMATE = {'Driver': .24, 'Wood': .24, 'Iron': .30, 'Wedge': .30, 'Putter': .24}
 
 
 def load_clubs(collection):

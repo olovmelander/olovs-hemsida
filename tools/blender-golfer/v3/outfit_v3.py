@@ -1,15 +1,18 @@
-"""Outfits, hair and materials for the v3 golfers.
+"""Outfits, hair and materials for the v3/v4 golfers.
 
-Original designs for Banvy's courses (no likeness of any existing game's
-character):
-  female -- vivid coral pique polo with a white collar, sleeve bands and flag,
-            royal-blue tailored golf shorts with a teal belt, a white visor with
-            a teal underbill, chestnut hair combed back into a braid, a white
-            glove, and white golf shoes with navy laces and outsoles.
-  male   -- cobalt pique polo with sunny-yellow tipping and flag, stone tailored
-            trousers with belt loops and a cognac belt, a structured white
-            six-panel cap with a cobalt underbill, a close crop, a white glove,
-            and white shoes on gum soles.
+Original Scandinavian tour golf designs for Banvy's courses (no likeness of any
+existing game's character):
+  female -- warm terracotta-coral performance pique polo with crisp warm-ivory
+            tailored collar, sleeve bands and flag, deep midnight-navy tailored
+            mid-thigh athletic shorts with slash pockets and sea-teal belt,
+            low-profile ivory visor with midnight-navy underbill, sculpted
+            chestnut hair with face-framing wisps and lush plait braid, Cabretta
+            glove, petite gold huggie hoops, and modern athletic tour shoes.
+  male   -- tour cobalt-blue performance pique polo with integrated warm-gold
+            collar tipping and flag, tailored warm-sand golf chinos with slash
+            pockets and cognac leather belt, low-profile structured ivory tour
+            cap with real open keyhole back strap and tapered espresso fade hair,
+            Cabretta glove, GPS sports watch, and white/gum athletic tour shoes.
 """
 import bpy, bmesh, math
 import numpy as np
@@ -25,14 +28,15 @@ from body_v3 import FS, FINGERS, TOES, FOREFOOT
 DRAPE = os.environ.get('GOLFER_DRAPE', '1') != '0'
 
 PALETTE = {
-    # Vivid on the green: a coral-red polo with royal navy and a teal accent for her,
-    # cobalt with Swedish-yellow tipping for him.
-    'female': dict(skin='#E9B898', polo='#F2503A', trim='#FBF9F4', navy='#1C3A86', hair='#4A301E', hair_hi='#946A45',
-                   shoe='#FBFAF6', accent='#F2503A', sole='#FBF9F4', outsole='#1C3A86', lip='#C9504C', iris='#2F8FB5',
-                   headwear='#FBFAF6', bill_under='#11A7A1', trousers='#1C3A86', belt='#11A7A1', tie='#11A7A1'),
-    'male': dict(skin='#A86E4F', polo='#1F5FD6', trim='#F7C93C', navy='#16357F', hair='#1E1511', hair_hi='#3C2B21',
-                 shoe='#FBFAF6', accent='#1F5FD6', sole='#F4F1EA', outsole='#B9844C', trousers='#E6DAC0', belt='#A65A24',
-                 lip='#8F4B42', iris='#5B381F', headwear='#FBFAF6', bill_under='#1F5FD6', tie='#F7C93C'),
+    # Refined Scandinavian tour golf palettes: rich natural colour, crisp tailored contrast.
+    'female': dict(skin='#E7B89A', polo='#DE5444', trim='#F7F4EC', navy='#1B2B4B', hair='#4B3120', hair_hi='#946943',
+                   shoe='#FAF8F4', shoe_panel='#E2E5EC', shoe_lining='#ECEAE4', accent='#DE5444', sole='#F8F6F1',
+                   outsole='#1B2B4B', laces='#1B2B4B', lip='#C45652', iris='#347FA3',
+                   headwear='#FAF8F4', bill_under='#1B2B4B', trousers='#1B2B4B', belt='#2B8A88', tie='#2B8A88'),
+    'male': dict(skin='#B07757', polo='#2253A8', trim='#EAC65C', navy='#17336B', hair='#1E1612', hair_hi='#3D2C22',
+                 shoe='#FAF8F4', shoe_panel='#E3E2DD', shoe_lining='#EAE8E2', accent='#2253A8', sole='#F5F2EB',
+                 outsole='#A87643', laces='#F6F4EE', trousers='#DED2BA', belt='#8C4A22',
+                 lip='#945249', iris='#5E3B20', headwear='#FAF8F4', bill_under='#1B3F85', tie='#EAC65C'),
 }
 
 
@@ -141,29 +145,29 @@ class Outfit:
                         m[i] = False
         ob, used = C.extract(self.body, m, f'Golfer_v3_{self.v}_Polo', self.col)
         me = ob.data
-        C.inflate(me, ((.0125 if self.v == 'female' else .013) if DRAPE else (.0095 if self.v == 'female' else .010)) * k)
+        C.inflate(me, ((.0108 if self.v == 'female' else .0116) if DRAPE else (.0090 if self.v == 'female' else .0096)) * k)
         # Bridge the hollows of the trunk (not the arms).
         co = C.coords(me)
         trunk = [i for i, p in enumerate(co) if abs(p[0]) < .145 * k or p[2] > J['shoulder_L'].z - .03]
-        C.bridge_slices(me, (0, 0, 0), (0, 0, 1), .96 if self.v == 'female' else .9, step=.012, select=trunk)
+        C.bridge_slices(me, (0, 0, 0), (0, 0, 1), .95 if self.v == 'female' else .88, step=.012, select=trunk)
         for side in 'LR':
             sh, el = self.arm_frame(side); ax = (el - sh).normalized()
             co = C.coords(me)
             arm = [i for i, p in enumerate(co) if (V(p) - sh).dot(ax) > .03 and (V(p) - (sh + ax * (V(p) - sh).dot(ax))).length < .09 * k]
             if arm:
-                C.bridge_slices(me, sh, ax, .7, step=.012, select=arm)
+                C.bridge_slices(me, sh, ax, .68, step=.012, select=arm)
         if DRAPE:
-            # The cut: the trunk hangs from the bust or chest and the shoulder blades to the waistband.
+            # The cut: the trunk hangs smoothly from chest and shoulder blades to the waistband.
             co = C.coords(me)
-            trunk = np.array([i for i, p in enumerate(co) if abs(p[0]) < .16 * k])
+            trunk = np.array([i for i, p in enumerate(co) if abs(p[0]) < .155 * k])
             cy = float(co[trunk, 1].mean())
             C.hang(me, trunk, (0.0, cy), self.waist_z + .005 * k, J['shoulder_L'].z - .075 * k,
-                   drop=.30 if self.v == 'female' else .5)
-        C.smooth(me, 26, .5, pin=C.boundary_vertices(me))
-        self.keep_off_body(ob, (.0065 if self.v == 'female' else .0075) * k)
+                   drop=.28 if self.v == 'female' else .44)
+        C.smooth(me, 24, .48, pin=C.boundary_vertices(me))
+        self.keep_off_body(ob, (.0058 if self.v == 'female' else .0066) * k)
         C.smooth(me, 6, .35, pin=C.boundary_vertices(me))
-        self.keep_off_body(ob, (.005 if self.v == 'female' else .0055) * k)
-        self.clamp_drift(ob, used, (.075 if DRAPE else .045) * k)
+        self.keep_off_body(ob, (.0048 if self.v == 'female' else .0052) * k)
+        self.clamp_drift(ob, used, (.065 if DRAPE else .042) * k)
         self.tuck(ob)
         if not DRAPE:
             self.folds(ob, sleeve)
@@ -173,7 +177,7 @@ class Outfit:
             sh, el = self.arm_frame(side); ax = (el - sh)
             point = sh + ax * sleeve
             self._cut_arm(ob, side, point, -ax.normalized())
-        # A little ease at the sleeve openings and a drape below the chest.
+        # Refined athletic sleeve ease toward the opening (clean taper, no boxy wings).
         co = C.coords(me); n = C.normals(me)
         bnd = C.boundary_vertices(me)
         add = np.zeros(len(co))
@@ -182,12 +186,11 @@ class Outfit:
             for i, p in enumerate(co):
                 t = (V(p) - sh).dot(ax) / L
                 radial = (V(p) - (sh + ax * t * L)).length
-                if t > .05 and radial < .1 * k:
-                    # The sleeve eases toward its opening: cloth, not a band.
-                    add[i] = max(add[i], (.011 if DRAPE else .0085) * k * smooth_np((t - (sleeve - .34)) / .3))
+                if t > .08 and radial < .095 * k:
+                    add[i] = max(add[i], (.0078 if DRAPE else .0065) * k * smooth_np((t - (sleeve - .30)) / .28))
         for i, p in enumerate(co):
             if abs(p[0]) > .17 * k and i in bnd:
-                add[i] = max(add[i], .004 * k)
+                add[i] = max(add[i], .0025 * k)
         C.inflate(me, add)
         # The sleeve openings are hemmed round: each boundary ring is relaxed in place
         # (the cut leaves a ragged edge where the bisect crosses the arm's triangles).
@@ -225,7 +228,8 @@ class Outfit:
         TX.cylinder_uv(ob, (0, 0, 0), (0, 0, 1), 55)
         # Clearing a mesh's materials resets every face's slot: read the band flags first.
         self.band_mask = [p.material_index == 1 for p in me.polygons]
-        self.finish(ob, polo_mat, None, smooth_weights=8 if DRAPE else 3)
+        self.finish(ob, polo_mat, None, smooth_weights=3)
+        self._clean_polo_weights(ob, sleeve)
         hidden = C.shrink_mask(self.me, m & np.array([c.z > hem + .015 for c in self.centre]), 2)
         for side in 'LR':
             sh, el = self.arm_frame(side); ax = el - sh; L = ax.length; ax.normalize()
@@ -248,6 +252,40 @@ class Outfit:
                         '#FBF9F4' if self.v == 'female' else P['trim'], '#FBF9F4' if self.v == 'female' else P['trim'],
                         weights_from=ob)
 
+    def _clean_polo_weights(self, ob, sleeve):
+        """Gently clear torso bleed strictly on the free outer sleeve tip, then smooth so armpits never tear."""
+        k = self.k; me = ob.data
+        gnames = {g.index: g.name for g in ob.vertex_groups}
+        torso_bones = {'Hips', 'Spine', 'Chest', 'UpperChest', 'Neck'}
+        for side, sgn in (('L', 1), ('R', -1)):
+            sh, el = self.arm_frame(side); ax = el - sh; L = ax.length; ax.normalize()
+            arm_bone = 'UpperArm_' + side
+            for v in me.vertices:
+                p = v.co
+                t = (p - sh).dot(ax) / L
+                radial = (p - (sh + ax * t * L)).length
+                # Strictly free outer sleeve (never touching ribcage or armpit gusset).
+                if t > .26 and t < sleeve + .08 and radial < .066 * k and sgn * p.x > abs(sh.x) + .026 * k:
+                    pure = smooth_np((t - .26) / .18)
+                    wmap = {gnames[ge.group]: ge.weight for ge in v.groups if ge.weight > 1e-4}
+                    stripped = 0.0
+                    for bn in list(wmap):
+                        if bn in torso_bones:
+                            drop = wmap[bn] * pure
+                            wmap[bn] -= drop
+                            stripped += drop
+                    if stripped > 1e-4:
+                        wmap[arm_bone] = wmap.get(arm_bone, 0.0) + stripped
+                        top = sorted(((n, w) for n, w in wmap.items() if w > 1e-4), key=lambda kv: -kv[1])[:4]
+                        tot = sum(w for _, w in top) or 1.0
+                        for ge in list(v.groups):
+                            ob.vertex_groups[ge.group].remove([v.index])
+                        for n, w in top:
+                            g = ob.vertex_groups.get(n) or ob.vertex_groups.new(name=n)
+                            g.add([v.index], w / tot, 'REPLACE')
+        # Light post-smooth ensures a seamless transition across the armhole (zero armpit tear or chest ridge).
+        C.smooth_weights(ob, 2)
+
     def mark_sleeve_bands(self, ob, sleeve):
         """Score the sleeves a band's width in from each hem, and flag the cloth beyond the score.
 
@@ -255,7 +293,7 @@ class Outfit:
         subdivision and the drape), so it follows every fold of the sleeve it hems.
         """
         k = self.k; me = ob.data
-        width = (.017 if self.v == 'female' else .007) * k
+        width = (.016 if self.v == 'female' else .0085) * k
         me.materials.clear()
         for name in ('polo', 'band'):
             me.materials.append(bpy.data.materials.get('Golfer v3 | slot ' + name) or bpy.data.materials.new('Golfer v3 | slot ' + name))
@@ -288,7 +326,29 @@ class Outfit:
             print('BAND none', sum(mask), len(mask), len(me.polygons))
             return
         band, used = C.extract(polo, mask, f'Golfer_v3_{self.v}_SleeveBands', self.col)
-        C.inflate(band.data, .0011 * k)
+        # Follow the cleaned polo sleeve weights (pure UpperArm + smooth Clavicle on inner upper arm,
+        # zero torso bleed -> smooth overhead arm raise with zero bicep poke-through or cuff buckling).
+        C.transfer_weights(band, polo)
+        C.smooth_weights(band, 2)
+        gnames_b = {g.index: g.name for g in band.vertex_groups}
+        torso_bones = {'Hips', 'Spine', 'Chest', 'UpperChest', 'Neck'}
+        for v in band.data.vertices:
+            arm_b = 'UpperArm_L' if v.co.x >= 0 else 'UpperArm_R'
+            wmap = {gnames_b[ge.group]: ge.weight for ge in v.groups if ge.weight > 1e-4}
+            stripped = 0.0
+            for bn in list(wmap):
+                if bn in torso_bones:
+                    stripped += wmap.pop(bn)
+            if stripped > 1e-4 or not wmap:
+                wmap[arm_b] = wmap.get(arm_b, 0.0) + (stripped if stripped > 1e-4 else 1.0)
+                top = sorted(wmap.items(), key=lambda kv: -kv[1])[:4]
+                tot = sum(w for _, w in top) or 1.0
+                for ge in list(v.groups):
+                    band.vertex_groups[ge.group].remove([v.index])
+                for n, w in top:
+                    g = band.vertex_groups.get(n) or band.vertex_groups.new(name=n)
+                    g.add([v.index], w / tot, 'REPLACE')
+        C.inflate(band.data, .0016 * k)
         rib = self.textures.normal('rib')
         mat = self.mat('sleeve band', P['trim'], .8, specular=.2, normal_image=rib, normal_strength=.5)
         self.finish(band, mat, .0014 * k, weights=False, offset=1.0)
@@ -370,12 +430,12 @@ class Outfit:
             # Gathered: soft vertical folds where the fabric bunches over the band.
             gather = .55 + .45 * math.sin(11 * a + 1.7 * math.sin(3 * a)) * math.sin(7 * a + .6)
             if DRAPE:
-                # Cut long: the spare length stands out above the band, and the solver lets it fall and gather.
-                blouse = smooth_np((z - (top - .006 * k)) / (.02 * k)) * (1 - smooth_np((z - (top + .03 * k)) / (.075 * k)))
-                g = mix(gap, .0035 * k, tuck) + (.021 if self.v == 'male' else .017) * k * blouse
+                # Tailored athletic tuck: clean subtle blouse over the waistband (not bulky overhang).
+                blouse = smooth_np((z - (top - .006 * k)) / (.02 * k)) * (1 - smooth_np((z - (top + .028 * k)) / (.068 * k)))
+                g = mix(gap, .0035 * k, tuck) + (.0145 if self.v == 'male' else .0120) * k * blouse
                 g = max(g, gap * (1 - tuck))
             else:
-                g = mix(gap, .0035 * k, tuck) + (.0075 if self.v == 'male' else .0062) * k * blouse * (.55 + .9 * gather)
+                g = mix(gap, .0035 * k, tuck) + (.0065 if self.v == 'male' else .0055) * k * blouse * (.55 + .9 * gather)
             co[i] = np.array(loc + nrm * g)
         C.set_coords(me, co)
 
@@ -453,33 +513,37 @@ class Outfit:
             self.finish(sj, self.mat('polo seam', '#%02X%02X%02X' % tuple(int(c * 255) for c in dark), .9))
 
     def watch(self):
-        """A sports watch on the trail wrist: a white band and a dark face on its back
-        (hers slimmer, with a coral bezel)."""
+        """A sleek modern GPS golf watch on the trail wrist: contoured strap, low-profile bezel & side crown."""
         k = self.k; J = self.J
         fem = self.v == 'female'
-        sz = .82 if fem else 1.0
+        sz = .80 if fem else .96
         wr = J['wrist_R']; el = J['elbow_R']; ax = (wr - el).normalized()
-        c = wr - ax * .026 * k
+        c = wr - ax * .025 * k
         ref = V((0, 0, 1)) - ax * ax.dot(V((0, 0, 1))); ref.normalize(); ref2 = ax.cross(ref)
         pts = []
         for j in range(33):
             a = 2 * math.pi * j / 32
             d = ref * math.cos(a) + ref2 * math.sin(a)
             hit = self.bvh.ray_cast(c + d * .15, -d, .2)
-            pts.append((hit[0] if hit[0] is not None else c + d * .03 * k) + d * .0022 * k)
-        band = self.ribbon(f'Golfer_v3_{self.v}_WatchBand', pts, [(.0095 * k * sz, .0016 * k)] * len(pts), c, sides=8)
+            pts.append((hit[0] if hit[0] is not None else c + d * .03 * k) + d * .0016 * k)
+        band = self.ribbon(f'Golfer_v3_{self.v}_WatchBand', pts, [(.0082 * k * sz, .0014 * k)] * len(pts), c, sides=8)
         C.transfer_weights(band, self.body)
-        self.finish(band, self.mat('watch band', '#F4F1EA', .5))
+        self.finish(band, self.mat('watch band', '#F2EFE8' if fem else '#262B33', .48))
         out = V((-1, 0, 0)) - ax * ax.dot(V((-1, 0, 0))); out.normalize()     # the back of the right wrist
         hit = self.bvh.ray_cast(c + out * .15, -out, .2)
         if hit[0] is not None:
-            q = hit[0] + out * .0035 * k
-            face = C.tube(f'Golfer_v3_{self.v}_WatchFace', [q, q + out * .0045 * k], [.0125 * k * sz, .0118 * k * sz], self.col, 20)
+            q = hit[0] + out * .0024 * k
+            face = C.tube(f'Golfer_v3_{self.v}_WatchFace', [q, q + out * .0038 * k], [.0118 * k * sz, .0112 * k * sz], self.col, 22)
             C.transfer_weights(face, self.body)
-            self.finish(face, self.mat('watch face', '#16191F', .18, metal=.3))
-            bezel = C.tube(f'Golfer_v3_{self.v}_WatchBezel', [q + out * .0042 * k, q + out * .0052 * k], [.0128 * k * sz, .0128 * k * sz], self.col, 20, caps=False)
+            self.finish(face, self.mat('watch face', '#12151B', .14, metal=.35))
+            bezel = C.tube(f'Golfer_v3_{self.v}_WatchBezel', [q + out * .0032 * k, q + out * .0044 * k], [.0122 * k * sz, .0120 * k * sz], self.col, 22, caps=False)
             C.transfer_weights(bezel, self.body)
-            self.finish(bezel, self.mat('watch bezel', self.P['accent'], .3, metal=.6))
+            self.finish(bezel, self.mat('watch bezel', '#D4B26A' if fem else '#B8BEC6', .25, metal=.88))
+            crown = C.tube(f'Golfer_v3_{self.v}_WatchCrown',
+                           [q + out * .0020 * k + ax * (.0115 * k * sz), q + out * .0020 * k + ax * (.0140 * k * sz)],
+                           [.0017 * k * sz, .0015 * k * sz], self.col, 10)
+            C.transfer_weights(crown, self.body)
+            self.finish(crown, self.mat('watch bezel', '#D4B26A' if fem else '#B8BEC6', .25, metal=.88))
 
     def emblem(self, name, q, normal, size, staff_col, flag_col, weights_from=None, bone=None):
         """The Banvy flag, embroidered: a staff and a pennant lying on a surface at q."""
@@ -575,36 +639,32 @@ class Outfit:
         return c, out
 
     def collar(self):
-        """A polo's collar: a stand round the neck, rolled over into a leaf that lies on the shirt.
+        """A sleek tailored flat-knit polo collar: zero polo poke-through and integrated male tipping.
 
-        Five control points across (seam, stand top, roll, mid-leaf, edge) are
-        subdivided into a smooth sheet. The edge is laid on the shirt's own surface
-        (rays down onto the draped polo), so the collar hugs the shoulders. The
-        neckline under it is trimmed to the same smooth ring first: the polo's top
-        edge is cut from the body's faces and was a sawtooth inside the collar.
+        All polo vertices near the neck opening are recessed cleanly below the collar stand
+        so zero shirt triangles ever poke inside the collar. Male collar tipping is built
+        directly as the collar leaf's outer material strip (crisp, flush, zero wiggle).
         """
         P = self.P; k = self.k
         c, ring = self.neck_ring(96)
         polo = self.polo_ob; pme = polo.data
-        # Trim the neckline: no vertex of the neck's edge stands above the fitted ring.
         ring_a = np.array([a for a, _ in ring]); ring_z = np.array([p.z for _, p in ring])
-        order = np.argsort(ring_a); ring_a = ring_a[order]; ring_z = ring_z[order]
+        ring_r = np.array([math.hypot(p.x - c.x, p.y - c.y) for _, p in ring])
+        order = np.argsort(ring_a); ring_a = ring_a[order]; ring_z = ring_z[order]; ring_r = ring_r[order]
         co = C.coords(pme)
-        nb = C.neighbours(pme)
-        loops = self._loops(polo)
-        centre = np.array((c.x, c.y, c.z))
-        neck = min(loops, key=lambda L: float(np.linalg.norm(co[L].mean(axis=0) - centre)) + (1.0 if np.linalg.norm(co[L] - co[L].mean(axis=0), axis=1).max() > .14 * k else 0.0))
-        near = set(neck); ring2 = set()
-        for i in neck:
-            near.update(nb[i])
-        for i in list(near):
-            ring2.update(nb[i])
-        for i in near | ring2:
-            a_ = math.atan2(co[i][0] - c.x, -(co[i][1] - c.y))
-            drop = .009 if i in neck else .005 if i in near else .0015
-            zf = float(np.interp(a_, ring_a, ring_z, period=2 * math.pi)) - drop * k
-            if co[i][2] > zf:
-                co[i][2] = zf
+        # Recess EVERY polo vertex inside the collar footprint cleanly below the collar stand.
+        for i, p in enumerate(co):
+            dx = p[0] - c.x; dy = p[1] - c.y
+            rad = math.hypot(dx, dy)
+            if rad < .105 * k and p[2] > c.z - .05 * k:
+                a_ = math.atan2(dx, -dy)
+                rz = float(np.interp(a_, ring_a, ring_z, period=2 * math.pi))
+                rr = float(np.interp(a_, ring_a, ring_r, period=2 * math.pi))
+                # Inner neckline drops 12 mm below ring_z, tapering smoothly to 0 past 28 mm outside the seam.
+                w_in = 1.0 - smooth_np((rad - rr) / (.026 * k))
+                zf = rz - (.0125 * w_in + .0015) * k
+                if co[i][2] > zf and w_in > .02:
+                    co[i][2] = zf
         C.set_coords(pme, co)
         bvh = BVHTree.FromObject(polo, bpy.context.evaluated_depsgraph_get())
         gap = math.radians(10)
@@ -616,75 +676,78 @@ class Outfit:
             aa = a if a <= math.pi else a - 2 * math.pi
             out = V((math.sin(aa), -math.cos(aa), 0))
             front = max(0.0, 1 - abs(aa) / math.radians(60))
-            stand_h = ((.016 if fem else .019) - .004 * front) * k
-            q0 = p + V((0, 0, -.013 * k)) - out * .0008
-            q1 = p + V((0, 0, stand_h)) + out * .0012
-            q2 = q1 + out * .0042 * k + V((0, 0, .0014 * k))                   # the roll's crest
-            leaf = ((.021 if fem else .027) + (.013 if fem else .018) * front ** 1.6) * k
-            # Collar points: the leaf runs longer toward the front opening.
+            stand_h = ((.0135 if fem else .0155) - .0035 * front) * k
+            q0 = p + V((0, 0, -.013 * k)) - out * .0006
+            q1 = p + V((0, 0, stand_h)) + out * .0008
+            q2 = q1 + out * .0028 * k + V((0, 0, .0010 * k))                   # crisp flat-knit roll crest
+            leaf = ((.020 if fem else .025) + (.012 if fem else .016) * front ** 1.6) * k
             point = smooth_np(1 - (abs(aa) - gap) / math.radians(30))
-            leaf += (.022 if fem else .027) * k * point ** 1.4
-            q4 = q2 + out * leaf * (.40 + .1 * point) + V((0, 0, -leaf * .9)) + V((0, -.008 * front - .006 * k * point, 0))
-            # The edge rests on the shirt.
-            hit = bvh.ray_cast(q4 + V((0, 0, .05)), V((0, 0, -1)), .12)
-            if hit[0] is not None and abs(hit[0].z - q4.z) < .03:
-                q4 = hit[0] + V((0, 0, .0030 * k)) + out * .001
-            rows.append([q0, q1, q2, None, q4, out])
-        # An even edge: where a ray met the placket or missed, the edge stepped. Smooth it along the collar.
-        edge = [r[4].copy() for r in rows]
-        for _ in range(3):
+            leaf += (.020 if fem else .024) * k * point ** 1.4
+            q5 = q2 + out * leaf * (.42 + .10 * point) + V((0, 0, -leaf * .88)) + V((0, -.007 * front - .005 * k * point, 0))
+            hit = bvh.ray_cast(q5 + V((0, 0, .05)), V((0, 0, -1)), .12)
+            if hit[0] is not None and abs(hit[0].z - q5.z) < .03:
+                q5 = hit[0] + V((0, 0, .0024 * k)) + out * .0008
+            rows.append([q0, q1, q2, None, None, q5, out])
+        edge = [r[5].copy() for r in rows]
+        for _ in range(4):
             edge = [edge[i] if i in (0, len(edge) - 1) else (edge[i - 1] + edge[i] * 2 + edge[i + 1]) / 4 for i in range(len(edge))]
         for r, e in zip(rows, edge):
-            r[4] = e
-            r[3] = r[2].lerp(e, .5) + r[5] * .0034 * k + V((0, 0, .0022 * k))    # the leaf bellies a little
-            del r[5]
-        verts = [tuple(v) for r in rows for v in r]; faces = []; cols = 5
+            r[5] = e
+            r[3] = r[2].lerp(e, .46) + r[6] * .0020 * k + V((0, 0, .0014 * k))
+            # Outer tipping strip (crisp 3.2 mm integrated trim band along leaf edge).
+            d_edge = (e - r[3])
+            tip_t = min(.30, (.0034 * k) / max(d_edge.length, 1e-5))
+            r[4] = e.lerp(r[3], tip_t)
+            del r[6]
+        verts = [tuple(v) for r in rows for v in r]; faces = []; cols = 6; face_mats = []
         for i in range(len(rows) - 1):
             for j in range(cols - 1):
                 a_ = i * cols + j
                 faces.append((a_, a_ + cols, a_ + cols + 1, a_ + 1))
+                face_mats.append(1 if (not fem and j == cols - 2) else 0)
         me = bpy.data.meshes.new(f'Golfer_v3_{self.v}_Collar'); me.from_pydata(verts, [], faces); me.update()
-        # Rib knit runs across the collar: U along the neck, V from seam to edge.
         uv = me.uv_layers.new(name='UVMap')
-        for poly in me.polygons:
+        for poly, mi in zip(me.polygons, face_mats):
+            poly.material_index = mi
             for li in poly.loop_indices:
                 i, j = divmod(me.loops[li].vertex_index, cols)
-                uv.data[li].uv = (i * .22, j * .25)
+                uv.data[li].uv = (i * .22, j * .22)
         ob = bpy.data.objects.new(me.name, me); self.col.objects.link(ob)
+        rib = self.textures.normal('rib')
+        trim = self.mat('collar', P['trim'] if fem else P['polo'], .82, specular=.18, normal_image=rib, normal_strength=.42)
+        ob.data.materials.append(trim)
+        if not fem:
+            ob.data.materials.append(self.mat('tipping', P['trim'], .76, specular=.22, normal_image=rib, normal_strength=.35))
         D.subdivide(ob, 1)
         C.transfer_weights(ob, polo)
-        rib = self.textures.normal('rib')
-        trim = self.mat('collar', P['trim'] if fem else P['polo'], .84, specular=.2, normal_image=rib, normal_strength=.45)
-        self.finish(ob, trim, .0015 * k, offset=0)
-        if not fem:
-            edge = [r[4] for r in rows]
-            t = C.tube(f'Golfer_v3_{self.v}_CollarTipping', edge, [.0014 * k] * len(edge), self.col, 6)
-            C.transfer_weights(t, polo)
-            self.finish(t, self.mat('tipping', P['trim'], .55))
+        C.solidify(ob, .0011 * k, 0)
+        C.smooth_weights(ob, 3)
+        ob.parent = self.rig
+        mod = ob.modifiers.new('Golfer rig', 'ARMATURE'); mod.object = self.rig
+        self.parts.append(ob)
 
     def placket(self):
         P = self.P; k = self.k
         top = max(self.neck_loop, key=lambda p: -p.y if abs(p.x) < .03 else -9)
-        # Raycast the polo surface down the centre front.
         bvh = BVHTree.FromObject(self.polo_ob, bpy.context.evaluated_depsgraph_get())
         pts = []
         for i in range(9):
-            z = top.z - .006 - i * .0135 * k
+            z = top.z - .006 - i * .0132 * k
             hit = bvh.ray_cast(V((0, -1, z)), V((0, 1, 0)), 2)
             if hit[0] is not None:
-                pts.append(hit[0] + V((0, -.0012, 0)))
+                pts.append(hit[0] + V((0, -.0009, 0)))
         if len(pts) < 3:
             return
-        strip = C.tube(f'Golfer_v3_{self.v}_Placket', pts, [(.013 * k, .0016)] * len(pts), self.col, 8)
+        strip = C.tube(f'Golfer_v3_{self.v}_Placket', pts, [(.012 * k, .0011)] * len(pts), self.col, 8)
         C.transfer_weights(strip, self.polo_ob)
         self.finish(strip, self.mat('placket', P['polo'] if self.v == 'male' else P['trim'], .8))
         buttons = []
         for p in (pts[2], pts[5]):
-            b = C.tube(f'Golfer_v3_{self.v}_Button', [p + V((0, .0005, 0)), p + V((0, -.0028, 0))], [.0042 * k, .0040 * k], self.col, 12)
+            b = C.tube(f'Golfer_v3_{self.v}_Button', [p + V((0, .0004, 0)), p + V((0, -.0022, 0))], [.0038 * k, .0036 * k], self.col, 14)
             buttons.append(b)
         b = C.join(buttons, f'Golfer_v3_{self.v}_Buttons')
         C.transfer_weights(b, self.polo_ob)
-        self.finish(b, self.mat('buttons', '#F7F5EF', .35))
+        self.finish(b, self.mat('buttons', '#F7F5EF', .30))
 
     def sleeve_bands(self):
         P = self.P; k = self.k
@@ -843,52 +906,68 @@ class Outfit:
     def trousers(self, shorts=False):
         P = self.P; k = self.k; J = self.J
         top = self.waist_z + .005 * k
-        hem_z = (J['knee_L'].z + .14 * k) if shorts else (J['ankle_L'].z + .035 * k)
+        # Modern athletic mid-thigh tailored golf shorts for her; crisp tour chino hem hovering cleanly above shoe collar for him.
+        hem_z = (J['knee_L'].z + .190 * k) if shorts else (J['ankle_L'].z + .039 * k)
         m = self.mask({FS['pelvis'], FS['belly'], FS['thigh_L'], FS['thigh_R'], FS['shin_L'], FS['shin_R']},
                       lambda c: hem_z - .03 < c.z < top + .02)
         ob, used = C.extract(self.body, m, f'Golfer_v3_{self.v}_Trousers', self.col)
         me = ob.data
-        C.inflate(me, ((.0125 if shorts else .0175) if DRAPE else (.009 if shorts else .015)) * k)
+        C.inflate(me, ((.0120 if shorts else .0205) if DRAPE else (.009 if shorts else .016)) * k)
         co = C.coords(me)
         for side, sgn in (('L', 1), ('R', -1)):
             hip = J['hip_L' if side == 'L' else 'hip_R']; ankle = J['ankle_' + side]
             leg = [i for i, p in enumerate(co) if sgn * p[0] > .012 and p[2] < J['hip_L'].z - .06 * k]
-            C.bridge_slices(me, ankle, hip - ankle, .95, step=.014, select=leg)
+            C.bridge_slices(me, ankle, hip - ankle, .96, step=.014, select=leg)
         co = C.coords(me)
         seat = [i for i, p in enumerate(co) if p[2] > J['hip_L'].z - .09 * k]
-        C.bridge_slices(me, (0, 0, 0), (0, 0, 1), .8, step=.012, select=seat)
-        # The seat drapes: across the back, cloth spans the cleft and falls from the
-        # seat's fullest point instead of following each cheek.
+        C.bridge_slices(me, (0, 0, 0), (0, 0, 1), .82, step=.012, select=seat)
         co = C.coords(me)
         back = [i for i, p in enumerate(co) if p[1] > J['hip_L'].y and J['hip_L'].z - .075 * k < p[2] < J['hip_L'].z + .06 * k]
         if back:
             C.bridge_slices(me, (0, 0, 0), (0, 0, 1), .97, step=.012, select=back)
-        # Below the knee the leg falls straight: blend each ring toward a slim tube.
-        co = C.coords(me)
-        for side, sgn in (('L', 1), ('R', -1)):
-            knee = J['knee_' + side]; ankle = J['ankle_' + side]
-            for i, p in enumerate(co):
-                if sgn * p[0] > .012 and p[2] < knee.z:
-                    t = (knee.z - p[2]) / (knee.z - ankle.z)
-                    cx = mix(knee.x, ankle.x, t); cy = mix(knee.y, ankle.y + .006, t)
-                    r = mix(.074, .063, t) * k
-                    d = np.array([p[0] - cx, p[1] - cy]); n = np.linalg.norm(d)
-                    if n > 1e-6:
-                        q = np.array([cx, cy]) + d / n * max(r, n * .4 + r * .6)
-                        w = smooth_np(t * 1.4)
-                        co[i][:2] = co[i][:2] * (1 - w) + q * w
+        if not shorts:
+            # Tailored athletic golf chino: relaxed thigh flowing into a clean tapered straight leg
+            # (never vacuum-clinging like leggings), plus a subtle pressed front vertical crease.
+            co = C.coords(me)
+            for side, sgn in (('L', 1), ('R', -1)):
+                hip = J['hip_' + side]; knee = J['knee_' + side]; ankle = J['ankle_' + side]
+                for i, p in enumerate(co):
+                    if sgn * p[0] <= .010:
+                        continue
+                    if p[2] < knee.z + .16 * k:
+                        if p[2] >= knee.z:
+                            t_hi = (knee.z + .16 * k - p[2]) / (.16 * k)
+                            cx = mix(hip.x, knee.x, (hip.z - p[2]) / max(hip.z - knee.z, 1e-4))
+                            cy = mix(hip.y, knee.y, (hip.z - p[2]) / max(hip.z - knee.z, 1e-4))
+                            r_want = mix(.106, .093, t_hi) * k
+                            w = .35 * smooth_np(t_hi)
+                        else:
+                            t = (knee.z - p[2]) / max(knee.z - ankle.z, 1e-4)
+                            cx = mix(knee.x, ankle.x, t); cy = mix(knee.y, ankle.y + .004, t)
+                            r_want = mix(.093, .078, t) * k
+                            w = .55 + .40 * smooth_np(t * 1.2)
+                        d = np.array([p[0] - cx, p[1] - cy]); n = np.linalg.norm(d)
+                        if n > 1e-6:
+                            r_target = max(r_want, n * .35 + r_want * .65)
+                            q = np.array([cx, cy]) + d / n * r_target
+                            co[i][:2] = co[i][:2] * (1 - w) + q * w
+                        # Subtle pressed chino crease down front & back center line.
+                        dx = abs(co[i][0] - cx)
+                        if dx < .026 * k and p[2] < hip.z - .14 * k:
+                            cr = (1 - dx / (.026 * k)) ** 2 * .0024 * k
+                            co[i][1] += -cr if co[i][1] < cy else cr * .75
         if shorts:
-            # A tailored short with a little A-line at the hem.
+            # Sleek tailored athletic golf shorts with subtle clean A-line ease at the hem.
             for side, sgn in (('L', 1), ('R', -1)):
                 hip = J['hip_L' if side == 'L' else 'hip_R']; knee = J['knee_' + side]
                 ax = (knee - hip).normalized()
                 for i, p in enumerate(co):
-                    if sgn * p[0] > .012 and p[2] < hem_z + .07 * k:
+                    if sgn * p[0] > .012 and p[2] < hem_z + .075 * k:
                         c = hip + ax * (V(p) - hip).dot(ax)
                         d = V(p) - c
                         if d.length > 1e-6:
-                            w = smooth_np((hem_z + .07 * k - p[2]) / (.08 * k))
-                            co[i] = np.array(V(p) + d.normalized() * .012 * k * w)
+                            w = smooth_np((hem_z + .075 * k - p[2]) / (.08 * k))
+                            co[i] = np.array(V(p) + d.normalized() * .011 * k * w)
         C.set_coords(me, co)
         # Cloth falls from the seat's fullest point: below it, the back of each leg is
         # held out to a line dropping almost straight down (no tuck under the cheeks).
@@ -930,7 +1009,7 @@ class Outfit:
                 if co[i][1] < J['hip_L'].y and abs(co[i][0]) < .045 * k:
                     co[i][1] -= .004 * k * smooth_np(1 - abs(co[i][0]) / (.045 * k))
             C.set_coords(me, co)
-        self.keep_off_body(ob, (.008 if shorts else .012) * k)
+        self.keep_off_body(ob, (.008 if shorts else .013) * k)
         self.clamp_drift(ob, used, (.085 if DRAPE else .06) * k)
         # The waistband closes on the tucked shirt: no opening shows above the belt.
         polo = getattr(self, 'polo_ob', None)
@@ -982,20 +1061,13 @@ class Outfit:
         self.belt(top)
 
     def extend_hems(self, ob, hem_z):
-        """Trousers reach the shoe: each hem is carried down past the ankle, a little wider, in three rings.
-
-        The legs are cut from the body's shin, which ends at the ankle; a hem there
-        left bare ankle between trouser and shoe. The new rings take their hem's weights.
-        """
+        """Carry each chino hem smoothly down in one tailored cuff ring stopping cleanly above the shoe laces."""
         k = self.k; me = ob.data
         bm = bmesh.new(); bm.from_mesh(me)
         hem = [e for e in bm.edges if e.is_boundary and all(v.co.z < hem_z + .03 * k for v in e.verts)]
-        for step in range(3):
-            if not hem:
-                break
+        if hem:
             ret = bmesh.ops.extrude_edge_only(bm, edges=hem)
             new_v = [g for g in ret['geom'] if isinstance(g, bmesh.types.BMVert)]
-            hem = [g for g in ret['geom'] if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
             by_leg = {1: [v for v in new_v if v.co.x > 0], -1: [v for v in new_v if v.co.x <= 0]}
             for vs in by_leg.values():
                 if not vs:
@@ -1004,61 +1076,92 @@ class Outfit:
                 for v in vs:
                     out = V((v.co.x - c.x, v.co.y - c.y, 0))
                     out = out.normalized() if out.length > 1e-6 else V((0, 0, 0))
-                    v.co += V((0, 0, -.0155 * k)) + out * .0016 * k
+                    # Clean slight-break tour cuff sitting smoothly over the shoe collar with zero lace collision.
+                    fwd_ease = .0045 * k * max(0.0, -out.y)
+                    v.co += V((0, -fwd_ease, -.014 * k)) + out * .0038 * k
         bm.to_mesh(me); bm.free(); me.update()
 
+    def keep_off_shoes(self, ob, gap):
+        """Ensure male trouser hems clear the shoe upper and tongue cleanly without poking through."""
+        shoes = list(getattr(self, 'shoe_colliders', []))
+        if not shoes:
+            return
+        dg = bpy.context.evaluated_depsgraph_get()
+        bvhs = [BVHTree.FromObject(s, dg) for s in shoes]
+        me = ob.data; co = C.coords(me)
+        for i, p in enumerate(co):
+            if p[2] > self.J['ankle_L'].z + .08 * self.k:
+                continue
+            pv = V(p)
+            for bvh in bvhs:
+                hit = bvh.find_nearest(pv)
+                if hit[0] is None:
+                    continue
+                loc, nrm, _idx, dist = hit
+                if dist < .025 * self.k:
+                    d = (pv - loc).dot(nrm)
+                    if d < gap:
+                        pv = loc + nrm * gap
+                        co[i] = np.array(pv)
+        C.set_coords(me, co)
+
     def drape_trousers(self, ob, top, hem_z, shorts):
-        """Trousers as cloth: held by the waistband and across the seat, hanging down each leg."""
+        """Trousers as cloth: held by waistband, seat and tailored chino silhouette with clean hem."""
         k = self.k; J = self.J; me = ob.data
         D.subdivide(ob, 1)
         self.keep_off_body(ob, .0045 * k)
+        if not shorts:
+            self.keep_off_shoes(ob, .0045 * k)
         co = C.coords(me)
         hipz = J['hip_L'].z
-        # The waistband (under the belt) is held; the cloth is free from just below it.
         pin = np.clip((co[:, 2] - (top - .05 * k)) / (.014 * k), 0, 1)
-        # Tailored trousers sit on the seat and the hips: there the cloth mostly keeps its cut
-        # (free cloth sagged under the seat like a nappy).
         seat = np.clip((co[:, 2] - (hipz - .10 * k)) / (.07 * k), 0, 1)
-        pin = np.maximum(pin, seat * (.42 if shorts else .55))
-        # Between the legs the cloth is sewn into the rise and trapped by the thighs: it follows the cut.
+        pin = np.maximum(pin, seat * (.42 if shorts else .58))
         rise = np.clip(1 - np.abs(co[:, 0]) / (.05 * k), 0, 1) * np.clip((co[:, 2] - (hipz - .2 * k)) / (.04 * k), 0, 1) \
             * np.clip((hipz + .04 * k - co[:, 2]) / (.03 * k), 0, 1)
-        pin = np.maximum(pin, rise * .75)
-        # A hem is doubled cloth: it keeps its ring, loosely (a trouser's hem is nearly free: it rests on the shoe).
+        pin = np.maximum(pin, rise * .78)
+        # Keep the hem clean, cylindrical & unbroken (zero shredding over the shoe collar/laces).
         for L in self._loops(ob):
             pts = co[L]
             if pts[:, 2].mean() < hem_z + .06 * k:
                 dh = np.array([np.linalg.norm(pts - p, axis=1).min() for p in co])
-                pin = np.maximum(pin, np.clip(1 - dh / (.014 * k), 0, 1) * (.3 if shorts else .22))
+                pin = np.maximum(pin, np.clip(1 - dh / (.024 * k), 0, 1) * (.35 if shorts else .82))
         if not shorts:
-            # A trouser leg keeps its tube by its weave and its crease. Free cloth has neither here:
-            # it fell in and clung to the calf like leggings. So the legs hold their cut, loosely,
-            # and the solver adds the folds: behind the knee, and the break on the shoe.
-            pin = np.maximum(pin, .34)
+            # Chino weave holds its tailored straight-tapered leg cleanly while adding natural knee folds.
+            pin = np.maximum(pin, .48)
         colliders = [self.body] + ([] if shorts else list(getattr(self, 'shoe_colliders', [])))
-        D.drape(ob, colliders, pin, frames=40, grow=.018 if shorts else .006, bending=1.5 if shorts else 2.2,
-                tension=26, shear=8, gap=.0035 * k, label=f'{self.v} trousers')
-        D.calm(ob, limit=.45)
-        # Twill is smooth: the solver's small buckles are taken off, its folds stay.
-        D.relax(ob, 1 if shorts else 4, .2 if shorts else .4)
+        D.drape(ob, colliders, pin, frames=36, grow=.016 if shorts else .004, bending=1.6 if shorts else 2.8,
+                tension=26, shear=9, gap=.0036 * k, label=f'{self.v} trousers')
+        D.calm(ob, limit=.42)
+        D.relax(ob, 1 if shorts else 4, .2 if shorts else .38)
+        self.keep_off_body(ob, .0035 * k)
+        if not shorts:
+            self.keep_off_shoes(ob, .0032 * k)
+        D.thin(ob, .7 if shorts else .45, label=f'{self.v} trousers')
         self.keep_off_body(ob, .0032 * k)
-        D.thin(ob, .7 if shorts else .42, label=f'{self.v} trousers')
-        self.keep_off_body(ob, .003 * k)
+        if not shorts:
+            self.keep_off_shoes(ob, .0030 * k)
+            # Final smoothing pass on the bottom 3 cm chino cuff so the hem rim is silky-clean and crisp.
+            co_h = C.coords(me)
+            above_cuff = {i for i, p in enumerate(co_h) if p[2] > hem_z + .018 * k}
+            C.smooth(me, 4, .45, pin=above_cuff)
+            self.keep_off_shoes(ob, .0026 * k)
 
     def tailoring(self, ob, top, hem_z, J):
-        """Side seams down each leg and welt back pockets under the belt."""
+        """Side seams, angled front slash pockets, and welt back pockets with tonal buttons."""
         k = self.k
         bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
-        dark = tuple(max(0.0, c * .8) for c in C.hexrgb(self.P['trousers']))
+        dark = tuple(max(0.0, c * .84) for c in C.hexrgb(self.P['trousers']))
+        deep_s = tuple(max(0.0, c * .55) for c in C.hexrgb(self.P['trousers']))
         seam_mat = self.mat('fly seam', '#%02X%02X%02X' % tuple(int(c * 255) for c in dark), .9)
-        parts = []
+        slit_mat = self.mat('pocket slit', '#%02X%02X%02X' % tuple(int(c * 255) for c in deep_s), .95)
+        parts = []; slits = []; buttons = []
         for side, sgn in (('L', 1), ('R', -1)):
             hip = J['hip_' + side]; knee = J['knee_' + side]; ankle = J['ankle_' + side]
             pts = []
             steps = 24
             for i in range(steps + 1):
                 z = mix(top - .045 * k, hem_z + .006 * k, i / steps)
-                # The leg's centre at this height, then a ray in from the outside.
                 if z > knee.z:
                     t = (hip.z - z) / max(hip.z - knee.z, 1e-4); cx = mix(hip.x, knee.x, max(0.0, t)); cy = mix(hip.y, knee.y, max(0.0, t))
                 else:
@@ -1066,23 +1169,48 @@ class Outfit:
                 o = V((cx + sgn * .4, cy + .004, z))
                 hit = bvh.ray_cast(o, V((-sgn, 0, 0)), .5)
                 if hit[0] is not None:
-                    pts.append(hit[0] + hit[1] * .0008)
+                    pts.append(hit[0] + hit[1] * .0007)
             if len(pts) > 6:
-                parts.append(C.tube(f'Golfer_v3_{self.v}_SideSeam', pts, [.0010 * k] * len(pts), self.col, 5))
-            # A welt pocket across the seat, under the belt.
+                parts.append(C.tube(f'Golfer_v3_{self.v}_SideSeam', pts, [.00085 * k] * len(pts), self.col, 5))
+            # Crisp angled front slash pocket running diagonally from upper hip toward outer side seam.
+            p_pts = []
+            for j in range(9):
+                u = j / 8
+                ang = sgn * mix(math.radians(38), math.radians(80), u)
+                z = mix(top - .036 * k, top - .145 * k, u)
+                d = V((math.sin(ang), -math.cos(ang), 0))
+                o = V((0, hip.y, z)) + d * .45
+                hit = bvh.ray_cast(o, -d, .5)
+                if hit[0] is not None:
+                    p_pts.append(hit[0] + hit[1] * .0008)
+            if len(p_pts) >= 5:
+                slits.append(C.tube(f'Golfer_v3_{self.v}_SlashPocket', p_pts, [(.0013 * k, .0006)] * len(p_pts), self.col, 5))
+            # Welt back pocket with a subtle tonal button.
             row = []
             for j in range(7):
                 x = sgn * mix(.035, .105, j / 6) * k
-                z = top - .07 * k - .006 * k * (j / 6)
+                z = top - .070 * k - .005 * k * (j / 6)
                 hit = bvh.ray_cast(V((x, .6, z)), V((0, -1, 0)), 1)
                 if hit[0] is not None:
                     row.append(hit[0] + hit[1] * .0009)
             if len(row) > 4:
-                parts.append(C.tube(f'Golfer_v3_{self.v}_Welt', row, [(.0022 * k, .0008)] * len(row), self.col, 5))
+                parts.append(C.tube(f'Golfer_v3_{self.v}_Welt', row, [(.0020 * k, .0007)] * len(row), self.col, 5))
+                mid_w = row[len(row) // 2]
+                buttons.append(C.tube(f'Golfer_v3_{self.v}_PocketBtn',
+                                      [mid_w + V((0, -.0002, .003 * k)), mid_w + V((0, .0016 * k, .003 * k))],
+                                      [.0032 * k, .0030 * k], self.col, 10))
         sj = C.join(parts, f'Golfer_v3_{self.v}_Tailoring')
         if sj:
             C.transfer_weights(sj, ob)
             self.finish(sj, seam_mat)
+        sl = C.join(slits, f'Golfer_v3_{self.v}_SlashPockets')
+        if sl:
+            C.transfer_weights(sl, ob)
+            self.finish(sl, slit_mat)
+        bt = C.join(buttons, f'Golfer_v3_{self.v}_PocketButtons')
+        if bt:
+            C.transfer_weights(bt, ob)
+            self.finish(bt, seam_mat)
 
     def box(self, name, c, ax_w, ax_h, ax_d, w, h, d):
         """A small box on explicit axes (half sizes w, h, d), bevel-free."""
@@ -1098,22 +1226,22 @@ class Outfit:
         return ob
 
     def fly(self, ob, top, J):
-        """The fly: a stitched J-curve on the front of the trousers or shorts."""
+        """The fly: a subtle tonal stitched J-curve on the front of the trousers or shorts."""
         k = self.k
         bvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
         pts = []
         for i in range(12):
             t = i / 11
-            z = top - .03 * k - t * .135 * k
-            x = .018 * k * math.sin(math.pi / 2 * min(1.0, t * 1.25)) if t < .8 else .018 * k * (1 - (t - .8) / .2 * .9)
+            z = top - .030 * k - t * .128 * k
+            x = .016 * k * math.sin(math.pi / 2 * min(1.0, t * 1.25)) if t < .8 else .016 * k * (1 - (t - .8) / .2 * .9)
             hit = bvh.ray_cast(V((x, -.6, z)), V((0, 1, 0)), 1)
             if hit[0] is not None:
-                pts.append(hit[0] + V((0, -.0009, 0)))
+                pts.append(hit[0] + V((0, -.0007, 0)))
         if len(pts) > 5:
-            t = C.tube(f'Golfer_v3_{self.v}_Fly', pts, [(.0011 * k, .0005)] * len(pts), self.col, 5)
+            t = C.tube(f'Golfer_v3_{self.v}_Fly', pts, [(.0008 * k, .00038)] * len(pts), self.col, 5)
             C.transfer_weights(t, ob)
-            dark = tuple(max(0.0, c * .78) for c in C.hexrgb(self.P['trousers']))
-            self.finish(t, self.mat('fly seam', '#%02X%02X%02X' % tuple(int(c * 255) for c in dark), .9))
+            dark = tuple(max(0.0, c * .88) for c in C.hexrgb(self.P['trousers']))
+            self.finish(t, self.mat('fly stitch', '#%02X%02X%02X' % tuple(int(c * 255) for c in dark), .88))
 
     def belt(self, top):
         P = self.P; k = self.k
@@ -1204,7 +1332,7 @@ class Outfit:
             shoes_v3.build(self, side, sgn)
             self.hide |= self.mask({FS['foot_' + side], FOREFOOT[side]} | TOES[side])
             self.sock(side, self.J['ankle_' + side].z - .012 * self.k)
-        self.shoe_colliders = [ob for ob in self.parts if any(tag in ob.name for tag in ('_Shoe_', '_ShoeTongue_', '_ShoeCollar_'))]
+        self.shoe_colliders = [ob for ob in self.parts if any(tag in ob.name for tag in ('_Shoe_', '_ShoeCollar_'))]
 
     def sock(self, side, shoe_top):
         P = self.P; k = self.k
@@ -1307,9 +1435,12 @@ class Outfit:
         u = abs(a) / math.pi
         if u < .5:
             return mix(front, side, smooth_np(u / .5))
-        # His nape is rounded and nearly level across the back, not a point.
-        span = .5 if self.v == 'female' else .3
-        return mix(side, nape, smooth_np(min(1.0, (u - .5) / span)))
+        # Natural gently rounded nape hairline (avoiding a harsh trapezoid box cut).
+        span = .50 if self.v == 'female' else .44
+        base = mix(side, nape, smooth_np(min(1.0, (u - .5) / span)))
+        if self.v == 'male':
+            base -= .0055 * self.k * smooth_np((u - .72) / .28)
+        return base
 
     def hairline(self, c, eye, centre):
         """True above the hairline (front: forehead, sides: above the ears, back: the nape)."""
@@ -1348,75 +1479,120 @@ class Outfit:
         thick = np.zeros(len(co))
         for i, p in enumerate(co):
             h = p[2] - (eye.z + .03 * k)
-            base = (.0085 if self.v == 'female' else .0032) * k
-            thick[i] = base * (.35 + .65 * smooth_np(h / (.07 * k)))
+            base = (.0122 if self.v == 'female' else .0038) * k
+            thick[i] = base * (.38 + .62 * smooth_np(h / (.065 * k)))
             if self.v == 'female' and p[1] > centre.y and p[2] < centre.z:
-                thick[i] += .004 * k * smooth_np((p[1] - centre.y) / .06)
-        # Fade to the skin at the hairline.
+                thick[i] += .0055 * k * smooth_np((p[1] - centre.y) / .055)
+        # Fade smoothly to the skin at the hairline.
         dist_edge = self._edge_distance(me, bnd)
-        thick *= np.clip(dist_edge / ((.012 if self.v == 'female' else .02) * k), .15 if self.v == 'female' else 0.0, 1.0)
+        thick *= np.clip(dist_edge / ((.011 if self.v == 'female' else .018) * k), .18 if self.v == 'female' else 0.0, 1.0)
         C.inflate(me, thick)
         C.smooth(me, 4, .4, pin=bnd)
-        TX.hair_uv(ob, centre, (V((0, .55, -.83)) if self.v == 'female' else V((0, .25, -.97))))
+        # Place the spherical UV convergence pole at the back braid root (female) / occiput (male)
+        # so its antipole falls on the face/nose where there is no hair -> ZERO crown pinch!
+        if self.v == 'female':
+            broot = self.rig.data.bones['Braid1'].head_local
+            root_dir = (broot - centre).normalized()
+        else:
+            root_dir = V((0, .86, -.50)).normalized()
+        TX.hair_uv(ob, centre, root_dir)
         hair_col = self.textures.hair_color(P['hair'], P['hair_hi'])
         if self.v == 'female':
             strands = self.textures.normal('hair')
-            mat = self.mat('hair', P['hair'], .46, normal_image=strands, normal_strength=1.0, color_image=hair_col, specular=.42)
+            mat = self.mat('hair', P['hair'], .42, normal_image=strands, normal_strength=1.0, color_image=hair_col, specular=.44)
         else:
-            # A close crop is short hairs seen end on: a fine grain, no combed locks.
-            mat = self.mat('hair', P['hair'], .62, normal_image=self.textures.normal('crop'), normal_strength=.7, specular=.3)
+            mat = self.mat('hair', P['hair'], .60, normal_image=self.textures.normal('crop'), normal_strength=.75, specular=.32)
         self.finish(ob, mat, None)
         if self.v == 'female':
+            self.hair_locks(ob, eye, centre, mat)
             self.braid(centre)
-            if os.environ.get('GOLFER_HAIR_STRIPS') == '1':
-                self.strands(ob, eye, centre, mat)      # the mesh locks of 8 November, for comparison
 
-    def strands(self, hair_ob, eye, centre, mat):
-        """Clumps of combed-back hair from the visor line and the nape into the braid's root."""
+    def hair_locks(self, hair_ob, eye, centre, mat):
+        """Silky tapered swept-back crown locks hugging the hair dome plus soft face-framing temple wisps."""
         k = self.k; J = self.J
         bones = [b for b in self.rig.data.bones if b.name.startswith('Braid')]
-        root = bones[0].head_local.copy() + V((0, -.004, .004))
+        root = bones[0].head_local.copy() + V((0, -.008 * k, .006 * k))
         hbvh = BVHTree.FromObject(hair_ob, bpy.context.evaluated_depsgraph_get())
         c = V((0, J['ears'].y + .01, J['ears'].z + .03 * k))
+        front_z = eye.z + .040 * k
+        def visor_edge(a):
+            u = abs(a) / math.pi
+            return mix(front_z, J['ears'].z + .027 * k, smooth_np(u / .5)) if u < .5 else mix(J['ears'].z + .027 * k, J['ears'].z - .005 * k, smooth_np((u - .5) / .5))
         def surface(d):
-            hit = hbvh.ray_cast(c + d * .3, -d, .3)
-            return hit[0] if hit[0] is not None else c + d * .1 * k
+            hit = hbvh.ray_cast(c + d * .30, -d, .30)
+            if hit[0] is not None:
+                return hit[0]
+            bhit = self.bvh.ray_cast(c + d * .30, -d, .30)
+            return (bhit[0] + d * .0045 * k) if bhit[0] is not None else c + d * .088 * k
         rd = (root - c).normalized()
         objs = []
         import random
-        rng = random.Random(7)
-        # Combed hair is not a row of equal ridges: many narrow locks of uneven width,
-        # lying at slightly different heights and wandering a little as they run back.
-        n = 210
+        rng = random.Random(19)
+        # Part A: 30 silky, slender, smoothly tapered sculpted locks swept from under the visor crown
+        # back into the braid tie (zero boxy starts, zero floating ear-flaps).
+        n = 30
         for i in range(n):
-            a = -math.pi * .92 + 2 * math.pi * .92 * i / (n - 1) + rng.uniform(-.045, .045)
-            u = abs(a) / math.pi
-            if u < .62:
-                z0 = self.hairline_z(a, eye) + .03 * k        # above the visor band
-            else:
-                z0 = self.hairline_z(a, eye) + .006 * k       # the nape, swept up
-            d0 = V((math.sin(a), -math.cos(a), 0)) * .09 * k + V((0, 0, z0 - c.z))
-            d0 = d0.normalized()
-            pts = []
-            steps = 13
-            layer = rng.random()                       # which locks lie over which
-            wander = rng.uniform(-.05, .05); phase = rng.uniform(0, 6.28)
+            a = -math.pi * .66 + 2 * math.pi * .66 * i / (n - 1) + rng.uniform(-.025, .025)
+            # Start cleanly tucked beneath the visor band's upper rim so roots are never blunt steps.
+            z0 = visor_edge(a) + .012 * k
+            d_az = V((math.sin(a), -math.cos(a), 0))
+            h0 = hbvh.ray_cast(V((c.x, c.y, z0)) + d_az * .28, -d_az, .28)
+            p_start = h0[0] if h0[0] is not None else surface((d_az * .09 * k + V((0, 0, z0 - c.z))).normalized())
+            d0 = (p_start - c).normalized()
             side_axis = V((0, 0, 1)).cross(d0)
             side_axis = side_axis.normalized() if side_axis.length > 1e-6 else V((1, 0, 0))
+            pts = []; steps = 20
+            layer = (i % 3) / 2.0
+            wander = rng.uniform(-.022, .022); phase = rng.uniform(0, 6.28)
             for j in range(steps + 1):
                 t = j / steps
                 d = d0.slerp(rd, t) if d0.angle(rd) > 1e-3 else d0
-                d = (d + side_axis * wander * math.sin(math.pi * t) * math.sin(3.1 * t + phase)).normalized()
-                # Over the crown the path bows up a little (the hair is full there).
+                d = (d + side_axis * wander * math.sin(math.pi * t) * math.sin(2.4 * t + phase)).normalized()
                 p = surface(d)
-                lift = (.0004 + (.0010 + .0022 * layer) * math.sin(math.pi * t) ** .8 + rng.uniform(0, .0004)) * k
+                # Subtle organic hair-bundle relief hugging the scalp dome, tucking flush at both ends.
+                arch = math.sin(math.pi * t) ** .85
+                lift = (.0001 + (.0007 + .0010 * layer) * arch) * k
                 pts.append(p + (p - c).normalized() * lift)
-            pts[-1] = pts[-1].lerp(root, .6)
-            w = .0034 * k * math.exp(rng.gauss(0, .38))
-            radii = [(w * (.5 + .5 * math.sin(math.pi * min(1.0, .15 + .85 * j / steps))), (.00045 + .0003 * layer) * k)
-                     for j in range(steps + 1)]
-            objs.append(self.ribbon(f'Golfer_v3_{self.v}_Strand', pts, radii, c, sides=4, u0=rng.random()))
-        sj = C.join(objs, f'Golfer_v3_{self.v}_HairStrands')
+            pts[-1] = pts[-1].lerp(root, .72)
+            # Smoothly taper both root and tail to delicate thin points (zero rectangular brick ends!).
+            w = (.0052 + .0020 * rng.random()) * k
+            thick = (.00075 + .00045 * layer) * k
+            radii = []
+            for j in range(steps + 1):
+                t = j / steps
+                env = math.sin(math.pi * t) ** .72
+                radii.append((max(.00035 * k, w * env), max(.00020 * k, thick * env)))
+            objs.append(self.ribbon(f'Golfer_v3_{self.v}_Lock', pts, radii, c, sides=8, u0=rng.random()))
+
+        # Part B: 2 soft curved face-framing wispy strands per side tucked under the visor temple
+        # and sweeping smoothly back over the sideburn toward the ear (hugging the skin cleanly).
+        for sgn in (1, -1):
+            for idx_w, (a0, drop_l, w0, back_sw) in enumerate((
+                (.66, .036, .0034, .026),
+                (.74, .030, .0028, .022),
+            )):
+                a = sgn * a0
+                z0 = visor_edge(a) + .005 * k
+                d0 = V((math.sin(a), -math.cos(a), 0))
+                hit = self.bvh.ray_cast(V((c.x, c.y, z0)) + d0 * .28, -d0, .28)
+                if hit[0] is None:
+                    continue
+                p0 = hit[0] + hit[1] * .0024 * k
+                pts = []; radii = []
+                for j in range(11):
+                    t = j / 10
+                    q_raw = p0 + V((0, back_sw * k * (t ** 1.1), -drop_l * k * (t ** .95)))
+                    nh = self.bvh.find_nearest(q_raw)
+                    if nh[0] is not None:
+                        q = nh[0] + nh[1] * (.0020 + .0014 * math.sin(math.pi * t)) * k
+                    else:
+                        q = q_raw
+                    pts.append(q)
+                    taper = math.sin(math.pi * t) ** .65 * (1.0 - .35 * t)
+                    radii.append((max(.00028 * k, w0 * k * taper), max(.00018 * k, .00085 * k * taper)))
+                objs.append(self.ribbon(f'Golfer_v3_{self.v}_Wisp', pts, radii, c, sides=6, u0=.23 * idx_w))
+
+        sj = C.join(objs, f'Golfer_v3_{self.v}_HairLocks')
         if sj:
             C.rigid(sj, 'Head')
             self.finish(sj, mat, None, weights=False)
@@ -1438,6 +1614,9 @@ class Outfit:
                 faces.append((a, b2, b2 + sides, a + sides))
         faces.append(tuple(reversed(range(sides)))); faces.append(tuple((n - 1) * sides + j for j in range(sides)))
         me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()
+        # Recalculate face normals outward natively so vertex AO shading never has to flip ribbons.
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        me.update()
         # UVs run along the strand (U, the hair texture's streak direction).
         acc = [0.0]
         for i in range(1, n):
@@ -1473,13 +1652,53 @@ class Outfit:
                     dist[j] = nd; heapq.heappush(heap, (nd, j))
         return dist
 
+    def _weight_braid(self, ob, pts, bones):
+        """Smooth continuous bone weights along the braid polyline (eliminates rigid segment kinks)."""
+        for g in list(ob.vertex_groups):
+            ob.vertex_groups.remove(g)
+        groups = {b.name: ob.vertex_groups.new(name=b.name) for b in bones}
+        groups['Head'] = ob.vertex_groups.new(name='Head')
+        # Cumulative arc-length at each joint (pts[0..len(bones)]).
+        cum = [0.0]
+        for i in range(len(pts) - 1):
+            cum.append(cum[-1] + (pts[i + 1] - pts[i]).length)
+        total = cum[-1] or 1.0
+        n_b = len(bones)
+        for v in ob.data.vertices:
+            p = v.co
+            best_s = 0.0; best_d2 = 1e9
+            for i in range(n_b):
+                a, b_p = pts[i], pts[i + 1]
+                ab = b_p - a; L2 = ab.length_squared or 1e-9
+                u = max(0.0, min(1.0, (p - a).dot(ab) / L2))
+                q = a + ab * u
+                d2 = (p - q).length_squared
+                if d2 < best_d2:
+                    best_d2 = d2; best_s = cum[i] + u * (cum[i + 1] - cum[i])
+            # Smoothly blend adjacent braid bones centered at each segment midpoint.
+            f = best_s / total * n_b - .5
+            i0 = max(0, min(n_b - 1, int(math.floor(f))))
+            i1 = max(0, min(n_b - 1, i0 + 1))
+            w1 = max(0.0, min(1.0, f - i0)) if i0 != i1 else 0.0
+            w1 = w1 * w1 * (3 - 2 * w1)
+            w0 = 1.0 - w1
+            # Root gently transitions from Head into Braid1.
+            if best_s < .024 * self.k:
+                wh = (1.0 - best_s / (.024 * self.k)) * .55
+                groups['Head'].add([v.index], wh, 'REPLACE')
+                w0 *= (1.0 - wh); w1 *= (1.0 - wh)
+            if w0 > 1e-4:
+                groups[bones[i0].name].add([v.index], w0, 'REPLACE')
+            if w1 > 1e-4 and i1 != i0:
+                groups[bones[i1].name].add([v.index], w1, 'REPLACE')
+
     def braid(self, centre):
-        """A three-strand braid along the braid bones, tied off with a coral band."""
+        """A lush, continuous sculpted 3-strand braid with smooth bone weights and multi-lock tassel."""
         P = self.P; k = self.k
         bones = [b for b in self.rig.data.bones if b.name.startswith('Braid')]
         pts = [b.head_local.copy() for b in bones] + [bones[-1].tail_local.copy()]
         objs = []
-        n_lobes = 19
+        n_lobes = 24
         total = sum((pts[i + 1] - pts[i]).length for i in range(len(pts) - 1))
         def at(s):
             acc = 0
@@ -1489,53 +1708,76 @@ class Outfit:
                     return pts[i].lerp(pts[i + 1], (s - acc) / L), (pts[i + 1] - pts[i]).normalized(), i
                 acc += L
             return pts[-1], (pts[-1] - pts[-2]).normalized(), len(pts) - 2
+        # Tightly overlapping diagonal 3-strand plaits (smooth continuous weave, zero beaded gaps).
         for j in range(n_lobes):
-            s = (j + .5) / n_lobes * total * .93
+            u_j = j / n_lobes
+            s = (j + .45) / n_lobes * total * .88
             p, d, seg = at(s)
-            taper = 1 - .45 * (j / n_lobes) ** 1.5
-            side = d.cross(V((1, 0, 0))).normalized()
-            off = V((1, 0, 0)) * (.0105 * k * (1 if j % 2 else -1)) * taper
-            a = p + off * 1.1 - d * .019 * k; b = p - off * .35 + d * .019 * k
-            m = a.lerp(b, .5) + side * .004
-            # A smooth, full lobe: seven rings along a curve, rounded at both ends.
-            lobe_pts = []; radii = []          # (not `pts`: at() walks the bones through it)
-            for t in (0, .12, .3, .5, .7, .88, 1.0):
-                lobe_pts.append(a * (1 - t) ** 2 + m * 2 * t * (1 - t) + b * t * t)
-                f = math.sin(math.pi * (.06 + .88 * t)) ** .55
-                radii.append((max(.0025 * k, .0175 * k * taper * f), max(.002 * k, .0135 * k * taper * f)))
-            lobe = C.tube(f'Golfer_v3_{self.v}_BraidLobe', lobe_pts, radii, self.col, 16, uv=(5.0, .9, j * .137))
-            C.rigid(lobe, bones[seg].name)
+            taper = 1.0 - .48 * (u_j ** 1.35)
+            back = d.cross(V((1, 0, 0))).normalized()
+            sgn = 1 if j % 2 else -1
+            off = V((1, 0, 0)) * (.0125 * k * sgn) * taper
+            # Diagonal interlocking chevron sweep: enters wide at side, weaves cleanly into midline below.
+            a = p + off * 1.15 - d * .020 * k - back * .0025 * k
+            b_pt = p - off * .55 + d * .022 * k - back * .0020 * k
+            m = p + off * .52 + back * .0065 * k * taper
+            lobe_pts = []; radii = []
+            for t in (0, .14, .32, .52, .72, .88, 1.0):
+                lobe_pts.append(a * (1 - t) ** 2 + m * 2 * t * (1 - t) + b_pt * t * t)
+                f = math.sin(math.pi * (.08 + .84 * t)) ** .50
+                radii.append((max(.0028 * k, .0165 * k * taper * f), max(.0022 * k, .0115 * k * taper * f)))
+            lobe = C.tube(f'Golfer_v3_{self.v}_BraidLobe', lobe_pts, radii, self.col, 14, uv=(4.5, .85, j * .17))
             objs.append(lobe)
-        core_pts = [at(total * .93 * i / 24)[0] for i in range(25)]
+        # Soft inner braid spine tucked forward inside the plaits (solid at bends, never poking out the back!).
+        core_pts = []
+        for i in range(29):
+            p_c, d_c, _ = at(total * .89 * i / 28)
+            bk_c = d_c.cross(V((1, 0, 0))).normalized()
+            core_pts.append(p_c - bk_c * .0038 * k)
         core = C.tube(f'Golfer_v3_{self.v}_BraidCore', core_pts,
-                      [((.0125 - .005 * (i / 24) ** 1.3) * k, (.0100 - .004 * (i / 24) ** 1.3) * k) for i in range(25)], self.col, 14)
-        cw = {}
-        for vi in range(len(core.data.vertices)):
-            ring = vi // 14
-            s_ = total * .93 * min(ring, 24) / 24
-            _, _, seg = at(s_)
-            cw.setdefault(bones[seg].name, []).append(vi)
-        for name, ids in cw.items():
-            g = core.vertex_groups.get(name) or core.vertex_groups.new(name=name)
-            g.add(ids, 1.0, 'REPLACE')
+                      [((.0108 - .0048 * (i / 28) ** 1.2) * k, (.0062 - .0028 * (i / 28) ** 1.2) * k) for i in range(29)],
+                      self.col, 14, uv=(6.0, 1.0, 0.0))
         objs.append(core)
-        # Root where the hair gathers, the tie and a short tuft.
-        root = C.tube(f'Golfer_v3_{self.v}_BraidRoot', [pts[0] - V((0, .02, -.01)), pts[0] + (pts[1] - pts[0]) * .4],
-                      [(.024 * k, .018 * k), (.014 * k, .012 * k)], self.col, 14)
-        C.rigid(root, bones[0].name); objs.append(root)
-        end, d, seg = at(total * .93)
-        tuft = C.tube(f'Golfer_v3_{self.v}_BraidTuft', [end, end + d * .03 * k, end + d * .055 * k],
-                      [.007 * k, .009 * k, .002 * k], self.col, 10)
-        C.rigid(tuft, bones[-1].name); objs.append(tuft)
+        # Gathered crown-to-braid transition funnel at the nape.
+        root = C.tube(f'Golfer_v3_{self.v}_BraidRoot',
+                      [pts[0] - V((0, .026 * k, -.014 * k)), pts[0] - V((0, .006 * k, -.004 * k)), pts[0] + (pts[1] - pts[0]) * .38],
+                      [(.030 * k, .022 * k), (.022 * k, .016 * k), (.015 * k, .012 * k)], self.col, 16, uv=(2.5, 1.5, 0.2))
+        objs.append(root)
+        # Lush 5-lock wavy tapered hair tail below the hair tie (organic natural end, no single spike!).
+        end, d, seg = at(total * .87)
+        back_e = d.cross(V((1, 0, 0))).normalized()
+        for idx_t, (ox, obk, ln, rw) in enumerate((
+            (0.0, .001, .072, .0075),
+            (.0055, -.001, .065, .0058),
+            (-.0055, -.001, .064, .0058),
+            (.0035, .0045, .058, .0050),
+            (-.0035, .0045, .056, .0050),
+        )):
+            tpts = []; tradii = []
+            for j in range(7):
+                u = j / 6
+                wave = math.sin(u * math.pi * 1.4 + idx_t * 1.1) * .0035 * k * u
+                spread = 1.0 + 1.1 * math.sin(math.pi * min(1.0, u * 1.15))
+                p_t = end + d * (ln * k * u) + V((ox * k * spread + wave, 0, 0)) + back_e * (obk * k * spread)
+                tpts.append(p_t)
+                r_sc = (.85 + .35 * math.sin(math.pi * u)) * (1 - u ** 1.65)
+                tradii.append((max(.0009 * k, rw * k * r_sc), max(.0007 * k, rw * .75 * k * r_sc)))
+            objs.append(C.tube(f'Golfer_v3_{self.v}_BraidTail', tpts, tradii, self.col, 10, uv=(3.5, .6, idx_t * .21)))
         for part in objs:
             if not part.data.uv_layers:
                 TX.scale_uv_box(part, 18)
         braid = C.join(objs, f'Golfer_v3_{self.v}_Braid')
+        self._weight_braid(braid, pts, bones)
         self.finish(braid, self.mats[f'Golfer v3 {self.v} | hair'], None, weights=False)
-        tie_p, d, seg = at(total * .86)
-        tie = C.tube(f'Golfer_v3_{self.v}_BraidTie', [tie_p - d * .006, tie_p + d * .006], [.0085 * k, .0085 * k], self.col, 14)
-        C.rigid(tie, bones[seg].name)
-        self.finish(tie, self.mat('tie', P['tie'], .5), None, weights=False)
+        # Sleek double-wrapped elastic hair tie.
+        tie_p, d, seg = at(total * .855)
+        ties = [
+            C.tube(f'Golfer_v3_{self.v}_BraidTieA', [tie_p - d * .0055 * k, tie_p - d * .0008 * k], [.0092 * k, .0094 * k], self.col, 16),
+            C.tube(f'Golfer_v3_{self.v}_BraidTieB', [tie_p + d * .0008 * k, tie_p + d * .0055 * k], [.0092 * k, .0088 * k], self.col, 16),
+        ]
+        tie = C.join(ties, f'Golfer_v3_{self.v}_BraidTie')
+        self._weight_braid(tie, pts, bones)
+        self.finish(tie, self.mat('tie', P['tie'], .52), None, weights=False)
 
     def head_dome(self, z_lo, z_hi, lift, rows=14, cols=72, front_only=None):
         """A shell over the head between two edge heights (functions of azimuth)."""
@@ -1572,13 +1814,14 @@ class Outfit:
             z = edge(a)
             hit = self.bvh.ray_cast(V((c.x, c.y, z)) + d * .3, -d, .3)
             base = hit[0] if hit[0] is not None else V((c.x, c.y, z)) + d * .09 * k
-            pts.append(base + d * lift)
+            l_val = lift(a) if callable(lift) else lift
+            pts.append(base + d * l_val)
         return c, pts
 
-    def bill(self, name, edge, c, reach_c, half_angle=.92, pitch=9.0, curve=.012, thick=.0036):
-        """A curved, D-shaped bill built as top, underside and rim (materials by construction)."""
+    def bill(self, name, edge, c, reach_c, half_angle=.94, pitch=9.0, curve=.012, thick=.0033, base_lift=.0055):
+        """A sleek curved tour bill that tapers flush to zero at the temples (zero cliff) with topstitching."""
         P = self.P; k = self.k
-        rows = 9; cols = 35
+        rows = 10; cols = 39
         top = []
         for r in range(rows + 1):
             t = r / rows
@@ -1586,33 +1829,36 @@ class Outfit:
             for cc in range(cols):
                 a = mix(-half_angle, half_angle, cc / (cols - 1))
                 dir_ = V((math.sin(a), -math.cos(a), 0))
-                z0 = edge(a) + .004 * k
+                z0 = edge(a) + .0032 * k
                 hit = self.bvh.ray_cast(V((c.x, c.y, z0)) + dir_ * .3, -dir_, .35)
                 base = hit[0] if hit[0] is not None else V((c.x, c.y, z0)) + dir_ * .09 * k
-                base = base + dir_ * .0075 * k
                 u = abs(a) / half_angle
-                reach = reach_c * k * (.10 + .90 * max(0.0, 1 - u ** 2.4) ** .6)
-                fwd = V((0, -1, 0)).lerp(dir_, .6).normalized()
+                # Smooth cosine zero-slope taper into the temples (zero boxy step or vertical cliff!).
+                base = base + dir_ * (base_lift * (1.0 - .48 * (u ** 2)) * k)
+                reach = reach_c * k * (math.cos(u * math.pi * .5) ** 1.35)
+                fwd = V((0, -1, 0)).lerp(dir_, .55).normalized()
                 p = base + fwd * reach * t
-                # Pitched down and curved across: the sides fall away from the centre.
-                p.z -= reach * t * math.tan(math.radians(pitch)) + curve * k * (u ** 2) * (.35 + .65 * t)
+                p.z -= reach * t * math.tan(math.radians(pitch)) + curve * k * (u ** 2) * (.25 + .75 * t)
                 row.append(p)
             top.append(row)
         nb = V((0, math.sin(math.radians(pitch)), math.cos(math.radians(pitch))))
-        T = thick * k
         verts = []; faces = []; mats = []
         idx_top = {}; idx_bot = {}
         for r in range(rows + 1):
+            t = r / rows
             for cc in range(cols):
                 idx_top[r, cc] = len(verts); verts.append(tuple(top[r][cc]))
         for r in range(rows + 1):
+            t = r / rows
             for cc in range(cols):
+                u = abs(mix(-1.0, 1.0, cc / (cols - 1)))
+                # Subtle edge taper so the bill rim looks sleek and authentic.
+                T = thick * k * (.70 + .30 * (1.0 - .35 * t)) * max(.35, 1.0 - .55 * (u ** 3))
                 idx_bot[r, cc] = len(verts); verts.append(tuple(top[r][cc] - nb * T))
         for r in range(rows):
             for cc in range(cols - 1):
                 faces.append((idx_top[r, cc], idx_top[r, cc + 1], idx_top[r + 1, cc + 1], idx_top[r + 1, cc])); mats.append(0)
                 faces.append((idx_bot[r, cc], idx_bot[r + 1, cc], idx_bot[r + 1, cc + 1], idx_bot[r, cc + 1])); mats.append(1)
-        # Rim: the two side ends and the outer edge.
         ring = [(r, 0) for r in range(rows + 1)] + [(rows, cc) for cc in range(1, cols)] + [(r, cols - 1) for r in range(rows - 1, -1, -1)]
         for (a1, b1), (a2, b2) in zip(ring[:-1], ring[1:]):
             faces.append((idx_top[a1, b1], idx_bot[a1, b1], idx_bot[a2, b2], idx_top[a2, b2])); mats.append(0)
@@ -1628,24 +1874,29 @@ class Outfit:
         C.rigid(ob, 'Head')
         ob.parent = self.rig; mod = ob.modifiers.new('Golfer rig', 'ARMATURE'); mod.object = self.rig
         self.parts.append(ob)
+        # Subtle twin curved bill topstitch rings for tour craftsmanship.
+        stitches = []
+        for r_idx in (rows - 2, rows - 4):
+            s_pts = [top[r_idx][cc] + nb * .00035 * k for cc in range(3, cols - 3)]
+            stitches.append(C.tube(name + 'Stitch', s_pts, [.00042 * k] * len(s_pts), self.col, 4))
+        sj = C.join(stitches, name + 'Stitches')
+        if sj:
+            C.rigid(sj, 'Head'); self.finish(sj, self.mat('cap stitch', '#E6E3DB', .82), weights=False)
         return ob
 
     def headwear(self):
         P = self.P; k = self.k; J = self.J
         eye, centre = self.head_frame()
-        front_z = eye.z + (.040 if self.v == 'female' else .044) * k
+        front_z = eye.z + (.040 if self.v == 'female' else .043) * k
         def edge(a):
             u = abs(a) / math.pi
-            return mix(front_z, J['ears'].z + .028 * k, smooth_np(u / .5)) if u < .5 else mix(J['ears'].z + .028 * k, J['ears'].z - .004 * k, smooth_np((u - .5) / .5))
+            return mix(front_z, J['ears'].z + .027 * k, smooth_np(u / .5)) if u < .5 else mix(J['ears'].z + .027 * k, J['ears'].z - .005 * k, smooth_np((u - .5) / .5))
         twill = self.textures.normal('twill')
         cloth = self.mat('headwear', P['headwear'], .78, normal_image=twill, normal_strength=.25)
         if self.v == 'female':
-            hair_lift = .0105 * k
-            # The band at exact heights. Laid out on a sphere (head_dome) its lower edge rode up
-            # over the forehead and dipped at the temples, since a head is longer than it is wide:
-            # skin showed between the band and the bill.
+            hair_lift = .0088 * k
             def tall(a):
-                return (.036 - .012 * smooth_np(abs(a) / (math.pi * .55))) * k     # a taller front panel, a strap behind
+                return (.033 - .011 * smooth_np(abs(a) / (math.pi * .55))) * k
             rows_v = 5; cols_v = 72
             c = V((0, J['ears'].y + .008, J['ears'].z + .02 * k))
             verts = []
@@ -1656,8 +1907,7 @@ class Outfit:
                     z = edge(a) + tall(a) * r / rows_v
                     hit = self.bvh.ray_cast(V((c.x, c.y, z)) + d * .3, -d, .3)
                     base = hit[0] if hit[0] is not None else V((c.x, c.y, z)) + d * .09 * k
-                    # The front panel stands a little proud of the brow and leans back with the head.
-                    verts.append(V((base.x, base.y, z)) + d * (hair_lift + .0015 * k * max(0.0, math.cos(a)) * (1 - r / rows_v)))
+                    verts.append(V((base.x, base.y, z)) + d * (hair_lift + .0012 * k * max(0.0, math.cos(a)) * (1 - r / rows_v)))
             faces = [(r * cols_v + j, r * cols_v + (j + 1) % cols_v, (r + 1) * cols_v + (j + 1) % cols_v, (r + 1) * cols_v + j)
                      for r in range(rows_v) for j in range(cols_v)]
             me = bpy.data.meshes.new(f'Golfer_v3_{self.v}_Visor'); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
@@ -1666,197 +1916,276 @@ class Outfit:
                 p.use_smooth = True
             C.smooth(me, 4, .4, pin=C.boundary_vertices(me))
             TX.cylinder_uv(ob, c, (0, 0, 1), 40, .1)
-            self.finish(ob, cloth, .0028 * k, weights=False)
+            self.finish(ob, cloth, .0024 * k, weights=False)
             C.rigid(ob, 'Head')
-            self.bill(f'Golfer_v3_{self.v}_Bill', edge, c, .072, half_angle=.95, pitch=11, curve=.010)
+            self.bill(f'Golfer_v3_{self.v}_Bill', edge, c, .072, half_angle=.94, pitch=11, curve=.011, base_lift=.0082)
             vbvh = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
-            hit = vbvh.ray_cast(V((0, -.5, front_z + .0145 * k)), V((0, 1, 0)), 1)
+            hit = vbvh.ray_cast(V((0, -.5, front_z + .0135 * k)), V((0, 1, 0)), 1)
             if hit[0] is not None:
-                self.emblem(f'Golfer_v3_{self.v}_VisorFlag', hit[0], hit[1], .0085, P['navy'], P['polo'], bone='Head')
+                self.emblem(f'Golfer_v3_{self.v}_VisorFlag', hit[0], hit[1], .0082, P['navy'], P['polo'], bone='Head')
             return
-        # A structured six-panel cap: the crown rises steeply from the band (the front
-        # panels stand up off the forehead), rounds over a low top and is buttoned there.
-        lift = .0062 * k
-        c, band = self.band(edge, lift)
-        top_z = J['head_top'].z + .010 * k
-        axis = V((c.x, c.y + .006 * k, 0))
-        rows = 20; cols = len(band)
+
+        # Sleek low-profile 6-panel athletic tour cap with silky-smooth semicircular back keyhole arch.
+        def cap_lift(a):
+            front = max(0.0, math.cos(a)) ** 1.4
+            return (.0036 + .0015 * front) * k
+        c, band = self.band(edge, cap_lift, cols=108)
+        top_z = J['head_top'].z + .0058 * k
+        axis = V((c.x, c.y + .005 * k, 0))
+        rows = 28; cols = len(band)
+        arch_half = .31
+        arch_h = .035 * k
+        def arch_top_at(a):
+            ab = abs(abs(a) - math.pi)
+            if ab >= arch_half:
+                return None
+            return edge(a) + arch_h * (math.sqrt(max(0.0, 1.0 - (ab / arch_half) ** 2)) ** .85)
+        def in_back_arch(a, z):
+            at_z = arch_top_at(a)
+            return at_z is not None and z < at_z
+
+        grid_v = []
         verts = []
         for r in range(rows + 1):
             th = (math.pi / 2) * (r / rows)
+            row_v = []
             for j, B in enumerate(band):
                 a = -math.pi + 2 * math.pi * j / cols
                 front = max(0.0, math.cos(a)) ** 1.5
-                pexp = 2.6 + 1.2 * front                  # squarer at the structured front
+                pexp = 2.15 + .65 * front                  # streamlined athletic tour crown (no bloat!)
                 rvec = V((B.x - axis.x, B.y - axis.y, 0))
                 r0 = rvec.length; dirh = rvec.normalized()
                 H = top_z - B.z
                 ct, st = math.cos(th), math.sin(th)
                 rr = r0 * (abs(ct) ** (2 / pexp)) if r < rows else 0.0
                 zz = B.z + H * (abs(st) ** (2 / pexp))
-                verts.append(axis + dirh * rr + V((0, 0, zz)))
+                pt = axis + dirh * rr + V((0, 0, zz))
+                verts.append(pt); row_v.append(pt)
+            grid_v.append(row_v)
         faces = []
         for r in range(rows):
             for j in range(cols):
                 a_ = r * cols + j; b_ = r * cols + (j + 1) % cols
+                fc = (verts[a_] + verts[b_] + verts[b_ + cols] + verts[a_ + cols]) * .25
+                fa = math.atan2(fc.x - axis.x, -(fc.y - axis.y))
+                # Cut out the real open keyhole arch at the back!
+                if in_back_arch(fa, fc.z):
+                    continue
                 faces.append((a_, b_, b_ + cols, a_ + cols))
         me = bpy.data.meshes.new(f'Golfer_v3_{self.v}_Cap'); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
         bm = bmesh.new(); bm.from_mesh(me)
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0008 * k)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0006 * k)
+        # Drop any orphaned vertices left inside the cutout arch.
+        loose = [v for v in bm.verts if not v.link_faces]
+        if loose:
+            bmesh.ops.delete(bm, geom=loose, context='VERTS')
+        # Snap every boundary vertex of the back keyhole opening directly onto the exact smooth arch
+        # curve so the opening is a crisp semicircle (zero jagged stair-stepped quad edges!).
+        for v in bm.verts:
+            if not v.is_boundary:
+                continue
+            va = math.atan2(v.co.x - axis.x, -(v.co.y - axis.y))
+            ab = abs(abs(va) - math.pi)
+            if ab < arch_half + .05 and v.co.z > edge(va) + .0015 * k and v.co.z < edge(va) + arch_h + .018 * k:
+                # Project radially/vertically onto the smooth ellipse (ab/arch_half)^2 + ((z - edge)/arch_h)^2 = 1.
+                u_a = min(1.0, ab / arch_half)
+                z_e = edge(va)
+                u_z = max(0.0, (v.co.z - z_e) / arch_h)
+                rad_e = math.hypot(u_a, u_z) or 1e-6
+                u_a2 = min(1.0, u_a / rad_e)
+                u_z2 = max(0.0, u_z / rad_e)
+                a_new = math.copysign(math.pi - u_a2 * arch_half, va if va != 0 else 1.0)
+                z_new = edge(a_new) + arch_h * (u_z2 ** .85)
+                d_new = V((math.sin(a_new), -math.cos(a_new), 0))
+                bh = self.bvh.ray_cast(V((axis.x, axis.y, z_new)) + d_new * .3, -d_new, .35)
+                if bh[0] is not None:
+                    v.co = bh[0] + d_new * (.0042 * k)
         bm.to_mesh(me); bm.free()
         ob = bpy.data.objects.new(me.name, me); self.col.objects.link(ob)
         for p in me.polygons:
             p.use_smooth = True
-        # Never inside the head: keep a felt's gap off the skull everywhere.
-        self.keep_off_body(ob, .0055 * k)
-        C.smooth(me, 3, .35, pin=C.boundary_vertices(me))
-        self.keep_off_body(ob, .005 * k)
+        self.keep_off_body(ob, .0038 * k)
+        C.smooth(me, 2, .30, pin=C.boundary_vertices(me))
+        self.keep_off_body(ob, .0036 * k)
         TX.cylinder_uv(ob, c, (0, 0, 1), 40, .1)
-        self.finish(ob, cloth, .0026 * k, weights=False)
+        self.finish(ob, cloth, .0021 * k, weights=False)
         C.rigid(ob, 'Head')
         crown = ob
-        # Panel seams and the top button.
         cbvh = BVHTree.FromObject(crown, bpy.context.evaluated_depsgraph_get())
+
+        # Flush full-length 6-panel seams from bottom hem all the way to the top button (zero floating pipes!).
         seams = []
         top = V((axis.x, axis.y, top_z))
         for deg in (30, 90, 150, -30, -90, -150):
-            a = math.radians(deg)
-            d = V((math.sin(a), -math.cos(a), 0))
+            j_col = int(round(((math.radians(deg) + math.pi) / (2 * math.pi)) * cols)) % cols
             pts = []
-            for i in range(14):
-                el = math.radians(4 + 82 * i / 13)
-                ray = V((math.cos(el) * d.x, math.cos(el) * d.y, math.sin(el)))
-                o = V((axis.x, axis.y, edge(a) + .01 * k)) + ray * .25
-                hit = cbvh.ray_cast(o, -ray, .3)
+            for r in range(rows + 1):
+                p_ref = grid_v[r][j_col]
+                d_out = (p_ref - V((axis.x, axis.y, c.z))).normalized()
+                hit = cbvh.ray_cast(p_ref + d_out * .04, -d_out, .08)
                 if hit[0] is not None:
-                    pts.append(hit[0] + hit[1] * .0007)
-            if len(pts) > 4:
-                seams.append(C.tube(f'Golfer_v3_{self.v}_CapSeam', pts, [.0011 * k] * len(pts), self.col, 5))
+                    pts.append(hit[0] + hit[1] * .00045 * k)
+            if len(pts) > 6:
+                seams.append(C.tube(f'Golfer_v3_{self.v}_CapSeam', pts, [.00058 * k] * len(pts), self.col, 5))
         sj = C.join(seams, f'Golfer_v3_{self.v}_CapSeams')
         if sj:
-            C.rigid(sj, 'Head'); self.finish(sj, self.mat('cap seam', '#E4E1D8', .8), weights=False)
+            C.rigid(sj, 'Head'); self.finish(sj, self.mat('cap seam', '#E8E5DC', .82), weights=False)
+
+        # Six crisp tiny embroidered crown eyelets centered in each panel.
+        eyelets = []
+        for deg in (0, 60, 120, 180, -60, -120):
+            j_col = int(round(((math.radians(deg) + math.pi) / (2 * math.pi)) * cols)) % cols
+            p_ref = grid_v[int(rows * .68)][j_col]
+            d_out = (p_ref - V((axis.x, axis.y, c.z))).normalized()
+            hit = cbvh.ray_cast(p_ref + d_out * .05, -d_out, .10)
+            if hit[0] is not None:
+                n = hit[1].normalized()
+                t1 = n.orthogonal().normalized(); t2 = n.cross(t1).normalized()
+                ring_e = [hit[0] + n * .0004 * k + (t1 * math.cos(2 * math.pi * m / 10) + t2 * math.sin(2 * math.pi * m / 10)) * .0024 * k for m in range(10)]
+                eyelets.append(C.tube(f'Golfer_v3_{self.v}_CapEyelet', ring_e, [.00055 * k] * 10, self.col, 4, closed=True, caps=False))
+        ej = C.join(eyelets, f'Golfer_v3_{self.v}_CapEyelets')
+        if ej:
+            C.rigid(ej, 'Head'); self.finish(ej, self.mat('cap seam', '#E4E1D8', .80), weights=False)
+
+        # Low-profile top fabric button.
         hit = cbvh.ray_cast(top + V((0, 0, .1)), V((0, 0, -1)), .2)
         tp = hit[0] if hit[0] is not None else top
-        btn = C.tube(f'Golfer_v3_{self.v}_CapButton', [tp - V((0, 0, .001)), tp + V((0, 0, .0032 * k)), tp + V((0, 0, .0042 * k))],
-                     [.0068 * k, .0062 * k, .002 * k], self.col, 14)
+        btn = C.tube(f'Golfer_v3_{self.v}_CapButton', [tp - V((0, 0, .0008)), tp + V((0, 0, .0026 * k)), tp + V((0, 0, .0034 * k))],
+                     [.0062 * k, .0056 * k, .0018 * k], self.col, 14)
         C.rigid(btn, 'Head'); self.finish(btn, cloth, weights=False)
-        # The sweatband edge: a soft rolled rim along the band.
-        rim = C.tube(f'Golfer_v3_{self.v}_CapRim', [p + (p - V((axis.x, axis.y, p.z))).normalized() * .0012 for p in band],
-                     [.0022 * k] * len(band), self.col, 6, closed=True, caps=False)
-        C.rigid(rim, 'Head'); self.finish(rim, cloth, weights=False)
-        self.bill(f'Golfer_v3_{self.v}_Bill', edge, c, .080, half_angle=.98, pitch=9, curve=.024)
-        # The back closure: a cobalt arch over the opening and a strap with a clasp.
-        def on_crown(a, z, lift=.0009):
-            d = V((math.sin(a), -math.cos(a), 0))
-            o = V((axis.x, axis.y, z)) + d * .3
-            hit = cbvh.ray_cast(o, -d, .4)
-            return (hit[0] + hit[1] * lift) if hit[0] is not None else None
-        arch = []
+
+        # Sleek curved bill blending flush into the crown side seam.
+        self.bill(f'Golfer_v3_{self.v}_Bill', edge, c, .078, half_angle=.96, pitch=9.5, curve=.022, base_lift=.0048)
+
+        # Back keyhole arch piping + real spanning fabric strap + brushed-silver metal slide buckle!
+        arch_pts = []
         for i in range(19):
             th = math.pi * i / 18
-            a = math.pi + .30 * math.cos(th)
-            z = edge(a) + .006 * k + .034 * k * math.sin(th) ** .9
-            q = on_crown(a if a <= math.pi else a - 2 * math.pi, z)
-            if q is not None:
-                arch.append(q)
-        strap = []
-        for i in range(13):
-            a = math.pi - .30 + .60 * i / 12
+            a = math.pi + arch_half * math.cos(th)
             aa = a if a <= math.pi else a - 2 * math.pi
-            q = on_crown(aa, edge(aa) + .0075 * k, .0016)
-            if q is not None:
-                strap.append(q)
-        bits = []
-        if len(arch) > 8:
-            bits.append(C.tube(f'Golfer_v3_{self.v}_CapArch', arch, [.0019 * k] * len(arch), self.col, 6))
-        if len(strap) > 6:
-            bits.append(self.ribbon(f'Golfer_v3_{self.v}_CapStrap', strap, [(.0042 * k, .0009 * k)] * len(strap), V((axis.x, axis.y, strap[0].z))))
-        bj = C.join(bits, f'Golfer_v3_{self.v}_CapClosure')
-        if bj:
-            C.rigid(bj, 'Head'); self.finish(bj, self.mat('cap closure', P['accent'], .6), weights=False)
-        if len(strap) > 6:
-            q = strap[len(strap) // 2 + 2]; t = (strap[len(strap) // 2 + 3] - strap[len(strap) // 2 + 1]).normalized()
+            z = edge(aa) + arch_h * (math.sin(th) ** .85)
+            d = V((math.sin(aa), -math.cos(aa), 0))
+            hit = self.bvh.ray_cast(V((axis.x, axis.y, z)) + d * .3, -d, .35)
+            if hit[0] is not None:
+                arch_pts.append(hit[0] + d * (.0042 * k))
+        if len(arch_pts) > 8:
+            piping = C.tube(f'Golfer_v3_{self.v}_CapArchPipe', arch_pts, [.0014 * k] * len(arch_pts), self.col, 8)
+            C.rigid(piping, 'Head'); self.finish(piping, cloth, weights=False)
+        strap_pts = []
+        for i in range(15):
+            a = math.pi - arch_half * 1.08 + (2 * arch_half * 1.08) * i / 14
+            aa = a if a <= math.pi else a - 2 * math.pi
+            z = edge(aa) + .0065 * k
+            d = V((math.sin(aa), -math.cos(aa), 0))
+            hit = self.bvh.ray_cast(V((axis.x, axis.y, z)) + d * .3, -d, .35)
+            if hit[0] is not None:
+                strap_pts.append(hit[0] + d * (.0054 * k))
+        if len(strap_pts) > 6:
+            strap = self.ribbon(f'Golfer_v3_{self.v}_CapStrap', strap_pts, [(.0052 * k, .0010 * k)] * len(strap_pts), V((axis.x, axis.y, strap_pts[0].z)))
+            C.rigid(strap, 'Head'); self.finish(strap, cloth, weights=False)
+            mid_s = len(strap_pts) // 2 + 2
+            q = strap_pts[mid_s]; t = (strap_pts[mid_s + 1] - strap_pts[mid_s - 1]).normalized()
             out = V((q.x - axis.x, q.y - axis.y, 0)).normalized()
-            clasp = self.box(f'Golfer_v3_{self.v}_CapClasp', q + out * .0012 * k, t, V((0, 0, 1)), out, .0055 * k, .0048 * k, .0012 * k)
-            C.rigid(clasp, 'Head'); self.finish(clasp, self.mat('buckle', '#C9CCCF', .25, metal=1.0), weights=False)
-        # The embroidered flag: a cobalt staff and a sunny pennant on the front panels.
-        hit = cbvh.ray_cast(V((0, -.5, front_z + .036 * k)), V((0, 1, 0)), 1)
+            clasp = self.box(f'Golfer_v3_{self.v}_CapClasp', q + out * .0013 * k, t, V((0, 0, 1)), out, .0062 * k, .0058 * k, .0013 * k)
+            C.rigid(clasp, 'Head'); self.finish(clasp, self.mat('buckle', '#C9CCCF', .22, metal=1.0), weights=False)
+
+        # Embroidered Banvy tour flag on the structured front panel.
+        hit = cbvh.ray_cast(V((0, -.5, front_z + .032 * k)), V((0, 1, 0)), 1)
         if hit[0] is not None:
-            q = hit[0] + V((0, -.0010, 0))
-            flag = C.tube(f'Golfer_v3_{self.v}_CapFlag', [q - V((0, 0, .012 * k)), q + V((0, 0, .012 * k))], [(.0013 * k, .0005)] * 2, self.col, 6)
+            q = hit[0] + V((0, -.0009, 0))
+            flag = C.tube(f'Golfer_v3_{self.v}_CapFlag', [q - V((0, 0, .011 * k)), q + V((0, 0, .011 * k))], [(.0012 * k, .00045)] * 2, self.col, 6)
             C.rigid(flag, 'Head'); self.finish(flag, self.mat('emblem', P['polo'], .7), weights=False)
-            pennant = C.tube(f'Golfer_v3_{self.v}_CapPennant', [q + V((.0006, -.0002, .012 * k)), q + V((.0125 * k, -.0004, .008 * k))],
-                             [(.0045 * k, .0005), (.0006, .0004)], self.col, 4)
+            pennant = C.tube(f'Golfer_v3_{self.v}_CapPennant', [q + V((.0005, -.0002, .011 * k)), q + V((.0115 * k, -.0004, .0075 * k))],
+                             [(.0042 * k, .00045), (.00055, .00038)], self.col, 4)
             C.rigid(pennant, 'Head'); self.finish(pennant, self.mat('emblem flag', P['trim'], .7), weights=False)
 
     def lashes(self):
-        """Upper lashes: clumped, curled blades along each lid margin, on the lid bones.
-
-        The margin is found by rays from in front of the eye: scanning down, the
-        first height at which the eyeball is nearer than the skin is the opening;
-        the last skin hit above it is the margin.
-        """
+        """Refined curved upper lashes (on Lid_L/R) plus subtle delicate lower lashes (on LidLow_L/R)."""
         k = self.k; fem = self.v == 'female'
         objs = []
         dg = bpy.context.evaluated_depsgraph_get()
         for side, eye in (('L', self.G['eyes'][0]), ('R', self.G['eyes'][1])):
             c = sum((v.co for v in eye.data.vertices), V()) / len(eye.data.vertices)
             ebvh = BVHTree.FromObject(eye, dg)
-            margin = []
+            margin_up = []; margin_lo = []
             for i in range(49):
                 x = c.x + (-.0165 + .033 * i / 48)
-                prev = None
-                for j in range(110):
+                prev = None; saw_eye = False
+                for j in range(130):
                     z = c.z + .016 - j * .0002
                     o = V((x, c.y - .06, z)); d = V((0, 1, 0))
                     hb = self.bvh.ray_cast(o, d, .1); he = ebvh.ray_cast(o, d, .1)
                     on_eye = he[0] is not None and (hb[0] is None or he[3] < hb[3] - 1e-5)
-                    if on_eye:
+                    if on_eye and not saw_eye:
                         if prev is not None:
-                            margin.append(prev)
+                            margin_up.append(prev)
+                        saw_eye = True
+                    elif not on_eye and saw_eye:
+                        if hb[0] is not None:
+                            margin_lo.append(hb[0].copy())
                         break
                     prev = hb[0].copy() if hb[0] is not None else None
-            if len(margin) < 6:
-                continue
-            outer = 1 if side == 'L' else -1          # +x is the left eye's outer corner
-            n = 46 if fem else 30                       # many fine lashes, not a comb
-            xs = [p.x for p in margin]; x0, x1 = min(xs), max(xs)
+            outer = 1 if side == 'L' else -1
             up = V((0, 0, 1)); fwd = V((0, -1, 0))
-            for i in range(n):
-                u = (i + .5) / n
-                x = mix(x0, x1, u)
-                p = min(margin, key=lambda q: abs(q.x - x))
-                o = u if outer > 0 else 1 - u                # 0 inner corner .. 1 outer corner
-                jitter = .78 + .44 * ((i * 7919) % 13) / 12
-                L = (.0046 if fem else .0032) * (.45 + .55 * math.sin(math.pi * min(1.0, .1 + o * .8)) ** .6) * (1 + (.25 if fem else .08) * o) * jitter
-                lat = V((outer, 0, 0)) * (o - .45 + .12 * (((i * 104729) % 7) / 6 - .5)) * .6
-                d0 = (fwd * .85 + up * .30 + lat).normalized()
-                d1 = (fwd * .30 + up * .95 + lat * 1.2).normalized()
-                root = p + fwd * .0002 + up * .0001
-                pts = []
-                for t in (0, .33, .66, 1.0):
-                    d = d0.lerp(d1, t).normalized()
-                    pts.append(root + d0 * L * t * .5 + d * L * t * .5)
-                w0 = .00046 if fem else .0004
-                blade = C.tube(f'Golfer_v3_{self.v}_Lash', pts, [(w0, .00016), (w0 * .8, .00014), (w0 * .5, .00011), (.00007, .00005)],
-                               self.col, 4)
-                C.rigid(blade, 'Lid_' + side)
-                objs.append(blade)
+            if len(margin_up) >= 6:
+                n = 52 if fem else 32
+                xs = [p.x for p in margin_up]; x0, x1 = min(xs), max(xs)
+                for i in range(n):
+                    u = (i + .5) / n
+                    x = mix(x0, x1, u)
+                    p = min(margin_up, key=lambda q: abs(q.x - x))
+                    o = u if outer > 0 else 1 - u
+                    jitter = .80 + .40 * ((i * 7919) % 13) / 12
+                    L = (.0048 if fem else .0031) * (.45 + .55 * math.sin(math.pi * min(1.0, .1 + o * .8)) ** .6) * (1 + (.28 if fem else .08) * o) * jitter
+                    lat = V((outer, 0, 0)) * (o - .45 + .12 * (((i * 104729) % 7) / 6 - .5)) * .6
+                    d0 = (fwd * .84 + up * .32 + lat).normalized()
+                    d1 = (fwd * .28 + up * .96 + lat * 1.2).normalized()
+                    root = p + fwd * .0002 + up * .0001
+                    pts = [root + d0 * L * t * .5 + d0.lerp(d1, t).normalized() * L * t * .5 for t in (0, .33, .66, 1.0)]
+                    w0 = .00044 if fem else .00038
+                    blade = C.tube(f'Golfer_v3_{self.v}_Lash', pts, [(w0, .00015), (w0 * .78, .00013), (w0 * .48, .00010), (.00006, .00004)],
+                                   self.col, 4)
+                    C.rigid(blade, 'Lid_' + side)
+                    objs.append(blade)
+            # Subtle sparse lower lashes for natural portrait definition.
+            if len(margin_lo) >= 6:
+                n_lo = 22 if fem else 12
+                xs = [p.x for p in margin_lo]; x0, x1 = min(xs), max(xs)
+                low_bone = 'LidLow_' + side if ('LidLow_' + side) in self.rig.data.bones else 'Head'
+                for i in range(n_lo):
+                    u = .12 + .80 * (i + .5) / n_lo
+                    x = mix(x0, x1, u)
+                    p = min(margin_lo, key=lambda q: abs(q.x - x))
+                    o = u if outer > 0 else 1 - u
+                    L = (.0022 if fem else .0015) * (.55 + .45 * math.sin(math.pi * o)) * (.82 + .36 * ((i * 5381) % 11) / 10)
+                    lat = V((outer, 0, 0)) * (o - .45) * .45
+                    d0 = (fwd * .86 - up * .34 + lat).normalized()
+                    d1 = (fwd * .55 - up * .75 + lat).normalized()
+                    root = p + fwd * .0002 - up * .0001
+                    pts = [root + d0 * L * t * .5 + d0.lerp(d1, t).normalized() * L * t * .5 for t in (0, .5, 1.0)]
+                    w0 = .00028 if fem else .00024
+                    blade = C.tube(f'Golfer_v3_{self.v}_LashLo', pts, [(w0, .00010), (w0 * .65, .00008), (.00005, .00004)],
+                                   self.col, 4)
+                    C.rigid(blade, low_bone)
+                    objs.append(blade)
         if not objs:
             return
         lashes = C.join(objs, f'Golfer_v3_{self.v}_Lashes')
-        m = self.mat('lashes', '#1B1512' if fem else '#1E1813', .55)
+        m = self.mat('lashes', '#1A1411' if fem else '#1D1712', .52)
         m.use_backface_culling = False
         self.finish(lashes, m, None, weights=False)
 
     def earrings(self):
+        """Delicate petite gold huggie hoop earrings hugging her earlobes."""
         k = self.k
-        for side in 'LR':
+        for side, sgn in (('L', 1), ('R', -1)):
             ear = [c for c, f in zip(self.centre, self.fs) if f == FS['ear_' + side]]
             lobe = min(ear, key=lambda c: c[2])
-            p = V(lobe) + V((0, -.002, -.001))
-            e = C.tube(f'Golfer_v3_{self.v}_Earring_{side}', [p + V((0, .0, -.0025)), p + V((0, 0, .0025))], [.0026 * k, .0026 * k], self.col, 12)
-            C.rigid(e, 'Head'); self.finish(e, self.mat('gold', '#D9B35E', .25, metal=1.0), weights=False)
+            c_hoop = V(lobe) + V((sgn * .0005 * k, -.0018 * k, -.0018 * k))
+            rad = .0050 * k
+            ring = [c_hoop + V((0, -rad * math.cos(2 * math.pi * i / 16), rad * math.sin(2 * math.pi * i / 16))) for i in range(16)]
+            e = C.tube(f'Golfer_v3_{self.v}_Earring_{side}', ring, [.00095 * k] * 16, self.col, 10, closed=True, caps=False)
+            C.rigid(e, 'Head'); self.finish(e, self.mat('gold', '#D8B462', .22, metal=1.0), weights=False)
 
     # -- body skin and eyes -----------------------------------------------------------------------
     def shade(self, samples=24, strength=.82):

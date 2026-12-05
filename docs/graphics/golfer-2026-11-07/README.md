@@ -1,6 +1,6 @@
 # Banvy golfers, revision 3 (7–8 November)
 
-Both golfers are rebuilt in Blender 5.2: new anatomy, rig, outfits, textures and all twenty animations. A third round, on the night of 7–8 November, made them vivid. It gave them blinking lids, lashes, a structured cap, combed hair, tailoring and livelier motion off the course. It also fixed two long-standing bugs: blank fabric normal maps, and a braid that lagged one-shot clips by a second. See [the third round](#third-round-8-november). A fourth round, on 12 November, drapes the clothes as cloth and paints the skin. It also gives the golfers modelled shoes, a face rig with expressions, two new reactions, a club that rests on the shoulder, and smaller files. See [the fourth round](#fourth-round-12-november). Revision 3 replaces the September golfers in the lab. Those are kept in `experiments/golfer/assets/v1`, and `?golferset=v1` brings them back. Since 8 November the models ship with Spela ([the play mode](../../play-mode.md)), downloaded only when a game starts. The character studio and the lab's course mount stay lab-only.
+Both golfers are rebuilt in Blender 5.2: new anatomy, rig, outfits, textures and all twenty animations. A third round, on the night of 7–8 November, made them vivid. It gave them blinking lids, lashes, a structured cap, combed hair, tailoring and livelier motion off the course. It also fixed two long-standing bugs: blank fabric normal maps, and a braid that lagged one-shot clips by a second. See [the third round](#third-round-8-november). A fourth round, on 12 November, drapes the clothes as cloth and paints the skin. It also gives the golfers modelled shoes, a face rig with expressions, two new reactions, a club that rests on the shoulder, and smaller files. See [the fourth round](#fourth-round-12-november). A fifth round upgrades both characters to AAA visual and gameplay polish: a 16-bone face rig with clean smiles and split inner/outer brows, seamless 3D stubble and feathered brows, polar radial irises, silky sculpted hair locks and a fuller braid, refined Nordic tour palettes, a low-profile cap with an open keyhole arch, rebuilt athletic golf shoes, 28 clips (adding punch/flop swings, club twirl, big celebration, relief and frustration), WebGPU/WebGL2 TSL material polish, and a live gameplay mood/reaction system. See [the fifth round](#fifth-round-aaa-character--gameplay-upgrade). Revision 3 replaces the September golfers in the lab. Those are kept in `experiments/golfer/assets/v1`, and `?golferset=v1` brings them back. Since 8 November the models ship with Spela ([the play mode](../../play-mode.md)), downloaded only when a game starts. The character studio and the lab's course mount stay lab-only.
 
 ![The female golfer](female-portrait.png)
 ![The male golfer at the driver](male-driver-down-the-line.png)
@@ -340,6 +340,40 @@ Positions, UVs and key times stay floats. A skinned mesh ignores its node's tran
 - **Course directions:** `check_directions_v3.mjs` passes for both golfers.
 - **Runtime:** both compacted GLBs load in the studio on WebGPU with all 22 clips and no console errors. The captures above are from that run.
 - **Builds:** 6–7 minutes per golfer on all cores, with both built at once. The review renders ran on the GPU.
+
+## Fifth round (AAA character & gameplay upgrade)
+
+### Face, skin, eyes & hair
+
+- **16-bone face rig** (`body_v3.py`, `body_pose.py`): upgraded to `Jaw`, `LipUp`, `LipLo` (parented to `Jaw`), `Mouth_L/R`, `Cheek_L/R`, `BrowIn_L/R`, `BrowOut_L/R`, `Lid_L/R`, `LidLow_L/R`, and `Eye_L/R`. Front-face `Neck` weight bleed is stripped to `Head`, and the entire upper-lip rim carries cohesive `LipUp` weight with an anatomical lip-slit barrier so wide smiles form a natural, smooth arch over the teeth with zero center dip.
+- **Seamless skin & brows** (`skin_v3.py`): replaced polygon-mask male stubble with smooth 3D anatomical distance fields (zero razor seam on the cheek), added feathered inner brow heads and crisper hair strokes, refined lip vermilion borders, and softened the male nape hairline.
+- **Radial irises & wet corneas** (`textures_v3.py`): polar radial iris stroma fibers (`atan2`), warm amber/gold collarette ring, deep limbal ring, subtle sclera warmth, and high-gloss cornea clearcoat, paired with refined upper lashes (`Lid_L/R`) and delicate lower lashes (`LidLow_L/R`).
+- **Sculpted hair & braid** (`outfit_v3.py`): relocated the spherical hair UV pole to the back braid root (eliminating the crown UV pinch), added 30 slender tapered crown hair locks plus soft temple wisps hugging the dome, and rebuilt the braid as 24 tightly interlocking diagonal plaits with continuous multi-bone blending (`_weight_braid`), a hidden forward-tucked core, double-wrapped hair tie, and a 5-lock wavy tail.
+
+### Tour outfits, headwear & shoes
+
+- **Refined Scandinavian tour palettes** (`outfit_v3.py`): Nordic terracotta-coral polo (`#DE5444`) and midnight navy athletic shorts (`#1B2B4B`) with warm ivory trim and sea-teal belt for her; tour cobalt (`#2253A8`) and warm sand tailored chinos (`#DED2BA`) with integrated gold collar tipping and cognac belt for him.
+- **Tailoring & weighting:** recessed the polo neckline cleanly beneath the flat-knit collar (zero poke-through), integrated male gold collar tipping directly into the collar mesh, smoothed sleeve/armhole weights (`_clean_polo_weights`) so overhead celebrations and forward address postures stay clean, added angled front slash pockets and tonal back pocket buttons, and tailored the male chino cuff to hang cleanly above the shoe collar.
+- **Low-profile cap & visor:** smoothed bill projection with a zero-slope cosine taper into the temples and twin topstitching; rebuilt the male 6-panel cap with a sleeker crown, flush full-length seams, 6 embroidered eyelets, and a smooth semicircular open back keyhole arch with piped edge, spanning fabric strap, and brushed-silver clasp.
+- **Modern athletic tour golf shoes** (`shoes_v3.py`): smooth 48×36 loft with rounded athletic sneaker toe-box, smooth toe/heel bumper outline (zero toe pinch), flush U-shaped padded ankle collar hugging the sock, contoured low-top tongue, projected saddle wings, accent stripes, heel counter and Achilles tab, flat woven laces with tidy bow, and sculpted EVA midsole with tour cleats seated on `z = 0`.
+- **Accessories:** delicate gold huggie hoop earrings for her and refined GPS sports watches with metallic bezels and side crowns.
+
+### Motion & 28 clips
+
+- **Posture & physics** (`stance_v3.py`, `clips_v3.py`, `bake_v3.py`): forward athletic address shoulder protraction clearing the torso cleanly; relaxed athletic `Idle` posture (replacing the hand-on-hip pose) with smooth eye-shading scan; moderated `Disappointed` head pitch so eyes and worried brows stay visible under headwear; angular-rate-damped periodic braid physics keeping every loop smooth.
+- **6 new clips (28 total in `CLIP_ORDER`):**
+  - `SwingPunch` (compact 3/4 knockdown iron stinger with low held finish)
+  - `SwingFlop` (open-stance wide soft wedge lob with high soft finish)
+  - `ClubTwirl` (relaxed one-handed tour club twirl after a pure strike)
+  - `ReactBigCelebrate` (big double-pump eagle/hole-in-one celebration)
+  - `ReactRelieved` (exhaling relieved nod after saving par or escaping trouble)
+  - `ReactFrustrated` (tight-browed palm-out headshake after a hazard/OB penalty)
+
+### Runtime WebGPU/WebGL2 look, mood & gameplay
+
+- **TSL material upgrade** (`apps/golf/src/play/golfer-look.mjs`): view-space subsurface warm rim on skin (WebGPU/WebGL2 TSL with zero extra vertex outputs), glossy wet cornea clearcoat, hair sheen/clearcoat, textile sheen, leather polish, and metallic glint.
+- **Live mood & contextual reactions** (`apps/golf/src/play/golfer-mood.mjs`, `play-mode.mjs`, `relive.mjs`, `play-camera.mjs`): persistent golfer momentum/mood engine (`composed`, `focused`, `confident`, `elated`, `relieved`, `tense`, `frustrated`) driving subtle live facial mood overlays, aim-target head/eye glance, wind-driven braid flutter, automatic `SwingPunch`/`SwingFlop` clip selection, contextual shot reactions (`ClubTwirl`, `ReactFrustrated`, `FistPump`, `ReactRelieved`) and hole reactions (`ReactBigCelebrate`, `Celebrate`, `ReactRelieved`, `FistPump`, `Disappointed`), plus a 3/4 broadcast reaction camera (`cam.reaction`).
+- **Character Studio** (`apps/golf/golfer-study.html`, `apps/golf/src/golfer-study.mjs`): added live Mood selector, controls for all 28 clips, `Portrait`/`Face`/`Shoes` close-up camera presets, and the same TSL material upgrade.
 
 ## Known limits
 

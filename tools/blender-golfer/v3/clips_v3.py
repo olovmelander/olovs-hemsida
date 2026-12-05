@@ -238,49 +238,47 @@ def upright_feet(c, stance=.105, yaw=D(5)):
 
 
 class Idle(Carry):
-    """Standing at ease: weight in one hip, breathing, a look around."""
+    """Standing at ease: poised athletic weight shift, breathing, relaxed free arm,
+    shading the eyes down the fairway, and a casual shoulder club tap."""
     duration = 6.4
-    # The free hand rests on the hip (carry_v3.hip_surface); the bake fits hip_push(t), a push
-    # along the hip's normal that rests the glove on the shirt, while the hand is on the hip.
-    hand_on_hip = True
-    hip_push = None
+    hand_on_hip = False
 
     @staticmethod
     def shading(t):
-        """How far the free hand is off the hip, shading the eyes (about 1.3-2.7 s in)."""
+        """How far the free hand rises to shade the eyes (about 1.3-2.7 s in)."""
         return smooth((t - 1.30) / .38) * (1 - smooth((t - 2.30) / .40))
-
-    def hip_free(self, t):
-        return self.shading(t)
 
     def pose(self, t):
         b = self.b; d = self.duration; p = t / d
         breath = .5 - .5 * math.cos(TAU * p * 3)
         sway = math.sin(TAU * p)
-        plants = upright_feet(self, .11)
+        plants = upright_feet(self, .115)
         feet = {s: b.foot_pose(s, plants[s], D(7) if s == 'L' else D(-9)) for s in 'LR'}
-        # Weight in the left hip (contrapposto), easing across and back.
-        shift = .022 * self.k * (.6 + .4 * sway)
+        # Weight in the left hip (natural contrapposto), easing gently across and back.
+        shift = .020 * self.k * (.55 + .45 * sway)
         pel = self.hips0 + V((shift, .008, -.012 - .004 * breath))
-        prot = rot_axis(FWD, D(-3.5) * (.6 + .4 * sway)) @ rot_axis(UP, D(3) * sway)
-        trot = rot_axis(FWD, D(2.5) * (.6 + .4 * sway)) @ rot_axis(LEFT, D(2 + .8 * breath)) @ rot_axis(UP, D(-2) * sway)
-        # Looks: down the course, back, a glance down.
+        prot = rot_axis(FWD, D(-3.2) * (.55 + .45 * sway)) @ rot_axis(UP, D(3.0) * sway)
+        trot = rot_axis(FWD, D(2.2) * (.55 + .45 * sway)) @ rot_axis(LEFT, D(2.0 + .8 * breath)) @ rot_axis(UP, D(-2.0) * sway)
+        # Looks: scanning down the fairway, back, then a casual glance down.
         yaw = 34 * smooth((t - 1.2) / .6) * (1 - smooth((t - 2.7) / .7)) - 26 * smooth((t - 3.9) / .5) * (1 - smooth((t - 5.0) / .6))
         pitch = -8 * math.sin(PI * clamp((t - 5.1) / 1.0)) ** 2
         eye = V((0, -.06, 1.58)) * self.k
         look = eye + rot_axis(UP, D(yaw)) @ (rot_axis(LEFT, D(pitch - 3)) @ V((0, -6, 0)))
-        # A stretch: a deep breath lifts and rolls the shoulders back (about 3.4 s in).
         stretch = math.sin(PI * clamp((t - 2.9) / 1.0)) ** 2
         trot = rot_axis(LEFT, D(-2.5 * stretch)) @ trot
-        # A fidget: the club bounces twice on the shoulder (about 4.3 s in).
         tap = sum(math.sin(PI * clamp((t - t0) / .30)) ** 2 for t0 in (4.28, 4.62))
-        lead = self.lead_on_hip(trot, t, pel, prot)
-        clav = {'L': (D(1.5 * breath + 5 * stretch), D(-4 - 3 * stretch)),
+        clav = {'L': (D(1.2 * breath + 4.5 * stretch), D(-2 - 2.5 * stretch)),
                 'R': (D(4 + 1.5 * breath + 4 * stretch), D(6 - 2 * stretch))}
+        # Natural relaxed athletic hang on the free left arm (zero floating hip-hand gap!).
+        probe0 = b.solve(dict(pelvis_pos=pel, pelvis_rot=prot, thorax_rot=trot, feet=feet, clavicle=clav))
+        sh_l = probe0['UpperArm_L'].translation
+        hand_a, hint_a = self.free_arm('L', sh_l, trot, swing=2.5 + 2.5 * sway, abduct=12.5, elbow=16 + 3.5 * breath, wrist=6)
+        def relaxed_l(hand_m):
+            return b.relaxed_fingers(hand_m, 'L', amount=.32, spread=.08)
         spec = self.base(pel, prot, trot, feet, look, clav=clav,
-                         lead_hand=lead[0:2], lead_fingers=lead[2], club_lift=-11 * tap, club_bob=.004 * self.k * tap)
-        # Shading the eyes: during the long look down the course the free hand comes up
-        # flat under the bill's edge (about 1.3-2.7 s in).
+                         lead_hand=(hand_a, hint_a), lead_fingers=relaxed_l,
+                         club_lift=-11 * tap, club_bob=.004 * self.k * tap)
+        # Shading the eyes: during the fairway look the free hand rises smoothly up under the bill.
         tug = self.shading(t)
         if tug > 1e-4:
             pose = b.solve(dict(spec))
@@ -288,61 +286,28 @@ class Idle(Carry):
             Hr = Hm.to_3x3()
             J = self.J; k = self.k
             eye_mid = (J['eye_L'] + J['eye_R']) / 2
-            pull = 0.0
-            # The hand comes from the side and pinches the bill's left edge between
-            # thumb and fingers, clear of the eyes.
-            pinch = Hm @ V((.072 * k, eye_mid.y - .080 * k, eye_mid.z + .044 * k - pull))
-            wrist_b = Hm @ V((.150 * k, eye_mid.y - .056 * k, eye_mid.z + .050 * k - pull))
+            pinch = Hm @ V((.072 * k, eye_mid.y - .082 * k, eye_mid.z + .044 * k))
+            wrist_b = Hm @ V((.152 * k, eye_mid.y - .058 * k, eye_mid.z + .050 * k))
             hand_dir = (pinch - wrist_b).normalized()
             Hb = frame(hand_dir, Hr @ V((.1, .1, 1)))
-            Ma, hint_a, fing_a = lead
-            qa = Ma.to_quaternion(); qb = Hb.to_quaternion()
+            qa = hand_a.to_quaternion(); qb = Hb.to_quaternion()
             if qa.dot(qb) < 0:
                 qb.negate()
-            # An outward arc, so the hand never passes in front of the face.
-            a_ = Ma.translation; c_ = wrist_b
-            ctrl = (a_ + c_) * .5 + trot @ V((.17 * k, -.07 * k, -.02 * k))
+            a_ = hand_a.translation; c_ = wrist_b
+            ctrl = (a_ + c_) * .5 + trot @ V((.16 * k, -.08 * k, -.01 * k))
             u = tug
             pos = a_ * (1 - u) ** 2 + ctrl * (2 * u * (1 - u)) + c_ * (u * u)
             M = mat4(qa.slerp(qb, smooth(tug)).to_matrix(), pos)
             hint = V(hint_a).lerp(trot @ V((1, .1, -.7)), tug)
             def fingers(hand_m, tug=tug):
-                # From the resting hand on the hip to the open hand at the bill, without a jump.
                 w = smooth(tug / .35)
-                a = mix(.18, .45 - .3 * tug, w); sp = mix(.15, .6 - .35 * tug, w)
-                pose_f = b.relaxed_fingers(hand_m, 'L', amount=a, spread=sp)
-                az, a1 = b.resting_thumb('L', .006 * k)
-                pose_f.update(b.finger_chain(hand_m, 'L', 'Thumb', (mix(a1, a * .2, w), mix(.15, a * .35, w), mix(.1, a * .3, w)),
-                                             Matrix.Rotation(az * (1 - w), 4, 'Z')))
-                return pose_f
-            spec = self.base(pel, prot, trot, feet, look, clav={'L': (clav['L'][0] + D(9) * tug, clav['L'][1] + D(4) * tug), 'R': clav['R']},
-                             lead_hand=(M, hint), lead_fingers=fingers, club_lift=-11 * tap, club_bob=.004 * self.k * tap)
+                a = mix(.32, .42 - .28 * tug, w); sp = mix(.08, .55 - .30 * tug, w)
+                return b.relaxed_fingers(hand_m, 'L', amount=a, spread=sp)
+            spec = self.base(pel, prot, trot, feet, look,
+                             clav={'L': (clav['L'][0] + D(9) * tug, clav['L'][1] + D(4) * tug), 'R': clav['R']},
+                             lead_hand=(M, hint), lead_fingers=fingers,
+                             club_lift=-11 * tap, club_bob=.004 * self.k * tap)
         return b.solve(spec)
-
-    def lead_on_hip(self, T, t, pel, prot):
-        """The free hand rests on the hip, fingers forward and down, the palm on the shirt.
-
-        The palm lies on the outermost garment at the waist (carry_v3.hip_surface, read off
-        the outfit at rest), carried by the pelvis, so the hand follows the weight shifting
-        into that hip. The fingers run along that surface, curled a little. The bake pushes
-        the hand along the surface's normal until the glove rests on the shirt (hip_push).
-        """
-        k = self.k
-        if getattr(self, '_hip', None) is None:
-            import carry_v3
-            at, normal, axis = carry_v3.hip_surface(self.G, k)   # fingers forward and down, along the hip
-            self._hip = (at - self.hips0, normal, axis)
-            self.hip_normal = normal.copy()
-        at, normal, axis = self._hip
-        n = (prot @ normal).normalized()
-        contact = pel + prot @ at + n * (self.hip_push(t) if self.hip_push else 0.0)
-        hand_dir = (prot @ axis).normalized()
-        H = frame(hand_dir, n)                                    # the back of the hand outward
-        wrist = contact + n * .016 * k - hand_dir * .05 * k       # the palm's centre on the contact
-        def fingers(hand_m):
-            # The thumb lies within the palm's plane: a relaxed one stood out into the body.
-            return self.b.resting_hand(hand_m, 'L', .006 * k)
-        return mat4(H, wrist), V((.6, .5, -.2)), fingers
 
 
 class Gait(Carry):
@@ -637,10 +602,9 @@ class FistPump(Celebrate):
 
 
 class Disappointed(Celebrate):
-    """A shot let go: the head drops and turns away, the free hand comes out, open
-    ("what was that?"), a look to the sky with a breath out, then the shoulders settle."""
+    """A shot let go: shoulders slump, head shakes visibly (eyes clear beneath visor/cap),
+    the free hand opens palm-up ('what was that?'), a resigned sigh to the sky, then settles."""
     duration = 2.9
-    # The open hand comes forward at waist height, palm up; then it drops.
     ARM = dict(Celebrate.ARM,
                open=((.19, -.27, -.27), (.22, -.80, -.42), .0),
                loose=((.08, .05, -.50), (0, .12, -1), .08))
@@ -649,20 +613,110 @@ class Disappointed(Celebrate):
         crouch=[(0, 0), (.5, -.016), (1.3, -.03), (2.0, -.016), (2.9, -.012)],
         hop=[(0, 0), (2.9, 0)],
         heel=[(0, 0), (2.9, 0)],
-        pitch=[(0, 0), (.45, 9), (1.2, 14), (1.75, -3), (2.2, 3), (2.9, 1.5)],
+        pitch=[(0, 0), (.45, 7), (1.2, 11), (1.75, -3), (2.2, 3), (2.9, 1.5)],
         yaw=[(0, 0), (.8, -8), (1.4, -10), (2.1, -3), (2.9, 0)],
-        look_p=[(0, -4), (.5, 26), (1.25, 30), (1.75, -24), (2.05, -20), (2.5, -2), (2.9, 0)],
-        # A slow shake of the head while it hangs.
+        # Moderate downward pitch (+15 deg max) so eyes and worried brows read clearly beneath cap/visor!
+        look_p=[(0, -2), (.5, 13), (1.25, 15), (1.75, -18), (2.05, -15), (2.5, -2), (2.9, 0)],
         look_y=[(0, 0), (.55, -14), (.82, 8), (1.08, -13), (1.34, -3), (1.9, -5), (2.9, 0)],
         lift=[(0, 0), (2.9, 0)],
+    )
+
+
+class ClubTwirl(Carry):
+    """Confident tour-pro club twirl after a pure strike: admires the flight, spins the club
+    effortlessly in front of the right hip, nods proudly and returns it to the shoulder."""
+    duration = 2.1
+
+    def pose(self, t):
+        b = self.b; k = self.k
+        plants = upright_feet(self, .115)
+        feet = {s: b.foot_pose(s, plants[s], D(8) if s == 'L' else D(-8)) for s in 'LR'}
+        down = smooth((t - .10) / .38) * (1 - smooth((t - 1.38) / .52))
+        twirl = TAU * smoother((t - .46) / .82)
+        admire = smooth((t - .08) / .34) * (1 - smooth((t - 1.55) / .45))
+        nod = math.sin(PI * clamp((t - 1.05) / .42)) ** 2
+        pel = self.hips0 + V((.014 * k * admire, 0, -.012 * k))
+        prot = rot_axis(UP, D(8 * admire))
+        trot = rot_axis(UP, D(14 * admire)) @ rot_axis(LEFT, D(1.5 - 3.0 * admire))
+        eye = V((0, -.06, 1.58)) * k
+        look = eye + rot_axis(UP, D(32 * admire)) @ (rot_axis(LEFT, D(-8 * admire + 6 * nod)) @ V((0, -8, 0)))
+        spec = self.base(pel, prot, trot, feet, look,
+                         lead_swing=3 + 5 * admire, lead_elbow=16 + 10 * admire,
+                         club_lift=-54 * down, club_twirl=twirl, club_bob=.003 * k * down)
+        return b.solve(spec)
+
+
+class ReactBigCelebrate(Celebrate):
+    """Emphatic Eagle / Hole-in-One celebration: energetic anticipation crouch, athletic joy hop
+    with skyward fist punch and raised club, landing into double triumphant pumps & crowd wave."""
+    duration = 3.0
+    ARM_KEYS = [(0, 'rest'), (.24, 'wind'), (.40, 'rise'), (.54, 'high'), (.82, 'high'), (.96, 'out'),
+                (1.12, 'down'), (1.28, 'up'), (1.46, 'down'), (1.66, 'up'), (1.88, 'down'), (2.45, 'rest'), (3.0, 'rest')]
+    CHANNELS = dict(
+        crouch=[(0, 0), (.26, -.088), (.42, 0), (.52, .022), (.80, .012), (.92, -.072), (1.12, -.055),
+                (1.28, -.020), (1.46, -.058), (1.66, -.022), (1.88, -.045), (2.45, -.012), (3.0, -.012)],
+        hop=[(0, 0), (.44, 0), (.58, .078), (.70, .074), (.84, 0), (3.0, 0)],
+        heel=[(0, 0), (.28, 0), (.44, 38), (.58, 28), (.74, 18), (.86, 4), (.94, 0), (3.0, 0)],
+        pitch=[(0, 0), (.26, 17), (.48, -11), (.76, -8), (.94, 12), (1.12, 14), (1.28, 5), (1.46, 14),
+               (1.66, 6), (1.88, 9), (2.45, 1.5), (3.0, 1.5)],
+        yaw=[(0, 0), (.60, -6), (1.12, 9), (1.50, 9), (1.95, 4), (2.38, -12), (3.0, -4)],
+        look_p=[(0, -4), (.26, -12), (.50, -14), (.80, -8), (1.12, 5), (1.46, 6), (1.90, -2), (3.0, 0)],
+        look_y=[(0, 0), (1.85, 0), (2.35, 36), (3.0, 14)],
+        lift=[(0, 0), (.26, 5), (.52, -22), (.82, -16), (1.15, 0), (3.0, 0)],
+    )
+
+
+class ReactRelieved(Celebrate):
+    """Tough par / bunker save relief: brief tense inhale, free hand lifts to lightly tap/wipe
+    near the brow, shoulders exhale and drop into a warm relieved nod."""
+    duration = 2.4
+    ARM = dict(Celebrate.ARM,
+               mid=((.22, -.24, -.04), (.05, -.35, 1.0), .18),
+               brow=((.16, -.20, .24), (-.32, -.15, .92), .10),
+               settle=((.08, -.05, -.46), (0, -.12, -1), .22))
+    ARM_KEYS = [(0, 'rest'), (.26, 'rest'), (.54, 'mid'), (.82, 'brow'), (1.22, 'brow'),
+                (1.58, 'mid'), (1.96, 'settle'), (2.4, 'rest')]
+    CHANNELS = dict(
+        crouch=[(0, 0), (.30, -.010), (.85, -.004), (1.35, -.026), (1.95, -.016), (2.4, -.012)],
+        hop=[(0, 0), (2.4, 0)],
+        heel=[(0, 0), (2.4, 0)],
+        pitch=[(0, 0), (.35, 4), (.85, -5), (1.40, 4), (1.95, 2), (2.4, 1.5)],
+        yaw=[(0, 0), (.85, -4), (1.50, 5), (2.4, 0)],
+        look_p=[(0, -2), (.40, 6), (.95, -9), (1.45, 7), (1.78, -2), (2.4, 0)],
+        look_y=[(0, 0), (.90, -8), (1.55, 10), (2.4, 0)],
+        lift=[(0, 0), (.85, -5), (1.45, 0), (2.4, 0)],
+    )
+
+
+class ReactFrustrated(Celebrate):
+    """Hazard / OB / plugged-lie frustration: sharp recoil, brisk dissatisfied head shake,
+    emphatic open-palm 'come on!' gesture, then crisp recovery."""
+    duration = 2.5
+    ARM = dict(Celebrate.ARM,
+               snap=((.24, -.26, -.12), (.25, -.75, -.15), .05),
+               out_open=((.27, -.28, -.18), (.35, -.75, -.32), .0),
+               drop=((.10, .04, -.50), (.05, .05, -1), .25))
+    ARM_KEYS = [(0, 'rest'), (.22, 'rest'), (.54, 'snap'), (.88, 'out_open'), (1.28, 'out_open'),
+                (1.68, 'drop'), (2.5, 'rest')]
+    CHANNELS = dict(
+        crouch=[(0, 0), (.36, -.036), (.90, -.026), (1.50, -.022), (2.5, -.012)],
+        hop=[(0, 0), (2.5, 0)],
+        heel=[(0, 0), (2.5, 0)],
+        pitch=[(0, 0), (.36, 12), (.90, 8), (1.45, 11), (1.95, 3), (2.5, 1.5)],
+        yaw=[(0, 0), (.45, -12), (.92, 6), (1.42, -9), (2.5, 0)],
+        look_p=[(0, -2), (.40, 12), (.95, 9), (1.55, -8), (2.05, 2), (2.5, 0)],
+        look_y=[(0, 0), (.38, -18), (.68, 15), (.98, -15), (1.28, 8), (1.70, -4), (2.5, 0)],
+        lift=[(0, 0), (.36, 4), (.95, 0), (2.5, 0)],
     )
 
 
 CLIP_ORDER = ['Idle', 'Walk', 'WalkBackward', 'StrafeLeft', 'StrafeRight', 'Jog', 'TurnLeft', 'TurnRight',
               'AddressDriver', 'AddressWood', 'AddressIron', 'AddressWedge', 'AddressPutter',
               'SwingDriver', 'SwingWood', 'SwingIron', 'ChipWedge', 'Putt', 'ClubChange', 'Celebrate',
-              'FistPump', 'Disappointed']
-STROKE_CLUB = {'SwingDriver': 'Driver', 'SwingWood': 'Wood', 'SwingIron': 'Iron', 'ChipWedge': 'Wedge', 'Putt': 'Putter'}
+              'FistPump', 'Disappointed',
+              'SwingPunch', 'SwingFlop', 'ClubTwirl', 'ReactBigCelebrate', 'ReactRelieved', 'ReactFrustrated']
+STROKE_CLUB = {'SwingDriver': 'Driver', 'SwingWood': 'Wood', 'SwingIron': 'Iron', 'ChipWedge': 'Wedge', 'Putt': 'Putter',
+               'SwingPunch': 'Punch', 'SwingFlop': 'Flop'}
 
 
 def make_clip(G, name):
@@ -676,13 +730,23 @@ def make_clip(G, name):
         cid = name[len('Address'):]
         return Address(G, cid), cid, True
     if name in STROKE_CLUB:
-        return Stroke(G, STROKE_CLUB[name]), STROKE_CLUB[name], False
+        sw_id = STROKE_CLUB[name]
+        st = Stroke(G, sw_id)
+        return st, st.sw.cid, False
     if name == 'ClubChange':
         return ClubChange(G), 'Iron', False
+    if name == 'ClubTwirl':
+        return ClubTwirl(G), 'Iron', False
     if name == 'Celebrate':
         return Celebrate(G), 'Iron', False
+    if name == 'ReactBigCelebrate':
+        return ReactBigCelebrate(G), 'Iron', False
     if name == 'FistPump':
         return FistPump(G), 'Iron', False
+    if name == 'ReactRelieved':
+        return ReactRelieved(G), 'Iron', False
     if name == 'Disappointed':
         return Disappointed(G), 'Iron', False
+    if name == 'ReactFrustrated':
+        return ReactFrustrated(G), 'Iron', False
     raise KeyError(name)

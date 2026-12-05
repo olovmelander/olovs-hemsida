@@ -108,10 +108,10 @@ if not do_export:
 if not (audit['passed'] and turns['passed']) and '--allow-failures' not in argv:
     raise SystemExit('The motion audit failed; nothing was exported (--allow-failures exports anyway).')
 manifest = bake_v3.export(G, scene, actions, clips, report, stem, 'golfer.json' if variant == 'female' else 'golfer-male.json',
-                          dict(design=G.get('design', ''), palette='Coral & royal blue' if variant == 'female' else 'Cobalt & stone',
+                          dict(design=G.get('design', ''), palette='Nordic coral & midnight navy' if variant == 'female' else 'Nordic cobalt & warm sand',
                                source=dict(asset=f'Blender Studio Human Base Meshes v1.4.1 - realistic {variant}',
                                            license='CC0', url='https://download.blender.org/demo/asset-bundles/human-base-meshes/'),
-                               status='revision 3, round 4: draped cloth, painted skin, face rig, kinematic-sequence motion',
+                               status='revision 3, round 5: AAA face rig, sculpted hair, tailored tour apparel & shoes, 28 expressive clips',
                                cpuAudit=dict(sampleHz=120, clips=len(audit['motions']), passed=bool(audit['passed'] and turns['passed']),
                                              checks='audit_cpu_v3.py')))
 if save_blend:

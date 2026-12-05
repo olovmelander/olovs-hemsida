@@ -11,11 +11,11 @@ import clubs_v3
 # hinge, thorax tilt from vertical, side bend away from target, knee flex,
 # pelvis shift toward the target, shaft lean (hands ahead, deg), feet yaw.
 ADDRESS = {
-    'Driver': dict(width=.235, ball_x=.105, hinge=19, tilt=36, side=12, knee=21, shift=.000, lean=-1.0, lead_yaw=16, trail_yaw=-6, flatten=7, clav_r=(-14, 24)),
-    'Wood':   dict(width=.215, ball_x=.060, hinge=21, tilt=38, side=10, knee=21, shift=.012, lean=1.0, lead_yaw=15, trail_yaw=-5, flatten=5, clav_r=(-13, 22)),
-    'Iron':   dict(width=.190, ball_x=.005, hinge=23, tilt=40, side=8, knee=22, shift=.024, lean=3.0, lead_yaw=14, trail_yaw=-4, flatten=1.5, clav_r=(-11, 20)),
-    'Wedge':  dict(width=.125, ball_x=-.035, hinge=25, tilt=42, side=5, knee=23, shift=.040, lean=6.0, lead_yaw=24, trail_yaw=-2, flatten=0, clav_r=(-10, 18)),
-    'Putter': dict(width=.150, ball_x=.030, hinge=28, tilt=46, side=3, knee=17, shift=.012, lean=2.0, lead_yaw=6, trail_yaw=-4, flatten=0, clav_r=(-9, 18)),
+    'Driver': dict(width=.235, ball_x=.105, hinge=19, tilt=36, side=12, knee=21, shift=.000, lean=-1.0, lead_yaw=16, trail_yaw=-6, flatten=7, clav_r=(-14, 27)),
+    'Wood':   dict(width=.215, ball_x=.060, hinge=21, tilt=38, side=10, knee=21, shift=.012, lean=1.0, lead_yaw=15, trail_yaw=-5, flatten=5, clav_r=(-13, 26)),
+    'Iron':   dict(width=.190, ball_x=.005, hinge=23, tilt=40, side=8, knee=22, shift=.024, lean=3.0, lead_yaw=14, trail_yaw=-4, flatten=1.5, clav_r=(-12, 24)),
+    'Wedge':  dict(width=.125, ball_x=-.035, hinge=25, tilt=42, side=5, knee=23, shift=.040, lean=6.0, lead_yaw=24, trail_yaw=-2, flatten=0, clav_r=(-11, 23)),
+    'Putter': dict(width=.150, ball_x=.030, hinge=28, tilt=46, side=3, knee=17, shift=.012, lean=2.0, lead_yaw=6, trail_yaw=-4, flatten=0, clav_r=(-10, 22)),
 }
 
 
@@ -30,10 +30,11 @@ class Stance:
         h = max(self.J['head_top'].z, 1.0)
         self.k = h / 1.70
         if self.k > 1.02:
-            # A taller golfer flexes the knees and hinges a little more over the same clubs.
+            # A taller golfer flexes the knees and hinges a little more over the same clubs,
+            # while keeping enough forward arm hang so arms clear the torso cleanly.
             self.P['knee'] += 5 * (self.k - 1) / .06
             self.P['hinge'] += 3 * (self.k - 1) / .06
-            self.P.setdefault('hang', 12 - 7 * (self.k - 1) / .06)
+            self.P.setdefault('hang', 15.0 - 5.5 * (self.k - 1) / .06)
         self._solve()
 
     def foot_at_ankle(self, side, ax, ay, yaw):
@@ -101,7 +102,7 @@ class Stance:
         self.arm = {side: s.length['UpperArm_' + side] + s.length['Forearm_' + side] for side in 'LR'}
         self.feet_m = {side: b.foot_pose(side, plants[side], yaws[side]) for side in 'LR'}
         base_tilt, base_side = self.P['tilt'], self.P['side']
-        hang_goal = math.radians(self.P.get('hang', 12))
+        hang_goal = math.radians(self.P.get('hang', 15.0))
         # The arms hang nearly straight down: choose the spine tilt for the
         # lead arm's hang, the side bend for a soft trail arm, the ball
         # distance for a straight lead arm.
@@ -152,9 +153,11 @@ class Stance:
         return hang
 
     def clavicles(self):
-        # The trail shoulder drops and comes forward a little to reach the grip.
-        cr = self.P.get('clav_r', (-11, 20))
-        return {'L': (math.radians(-2), math.radians(4)), 'R': (math.radians(cr[0]), math.radians(cr[1]))}
+        # Both shoulders drop slightly and protract naturally forward at address so both
+        # upper arms hang freely IN FRONT of the polo chest (zero arm-in-torso clipping).
+        cr = self.P.get('clav_r', (-12, 24))
+        cl = self.P.get('clav_l', (-3, 8))
+        return {'L': (math.radians(cl[0]), math.radians(cl[1])), 'R': (math.radians(cr[0]), math.radians(cr[1]))}
 
     def club_at(self, ball, rot=None, address=True):
         """ClubGrip frame placing the ball against the face's contact point."""

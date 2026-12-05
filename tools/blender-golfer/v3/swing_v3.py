@@ -41,8 +41,10 @@ FULL = dict(
     trail_roll=[0, 0, 0, 0, 0, 0, 0, 14, 38, 58, 67.0, 76, 76, 30, 12],
     trail_yaw=[0, 0, 0, 0, 0, 0, 0, 6, 16, 26, 32.0, 38, 38, 34, 32],
     lead_roll=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2.0, -4, -4, -2, 0],
-    clav_lead=[(0, 0)] * 2 + [(0, 6), (2, 12), (4, 16), (2, 10), (0, 4), (-2, 0), (-1, -8), (4, -14), (7, -15), (10, -16), (10, -16), (2, -6), (0, -4)],
-    clav_trail=[(0, 0)] * 2 + [(2, -4), (5, -8), (8, -10), (3, -2), (-2, 6), (-6, 14), (-6, 20), (-2, 18), (2, 13), (6, 8), (6, 8), (0, 8), (0, 6)],
+    # Added on top of stance_v3's +8 deg address protraction: keeps +8 deg forward clearance at impact
+    # and eases gently to -8 deg at finish (crisp sleeve, effortless trail reach!).
+    clav_lead=[(0, 0)] * 2 + [(0, 6), (2, 10), (4, 14), (2, 8), (0, 4), (-1, 0), (-1, -8), (4, -12), (7, -14), (10, -16), (10, -16), (2, -6), (0, -4)],
+    clav_trail=[(0, 0)] * 2 + [(2, -4), (5, -8), (8, -10), (3, -2), (-2, 2), (-6, 5), (-6, 10), (-2, 14), (2, 13), (6, 9), (6, 9), (0, 8), (0, 6)],
 )
 
 
@@ -89,9 +91,9 @@ FULL_GOALS = {
     6: dict(u=(-.62, -.33, -.71), s=(-1, .05, .04), toe=(0, -.3, .95)),     # P6: shaft parallel, deep lag
     8: dict(u=(.40, -.40, -.82), s=(1, -.02, .02), toe=(0, .1, 1)),        # P8: shaft parallel past impact, toe up
     9: dict(u=(.78, -.30, .10), s=(-.05, .40, .92)),    # P9: trail arm parallel, club up
-    10: dict(u=(.56, .02, .83), s=(-.45, .50, .74)),    # rising into the finish, both hands on
-    11: dict(u=(.22, .32, .92), s=(-.72, .42, -.55)),                      # P10: finish, club behind the neck
-    12: dict(u=(.22, .32, .92), s=(-.72, .42, -.55)),                      # ... held while the ball flies
+    10: dict(u=(.56, .02, .83), s=(-.45, .50, .74)),    # rising into balanced high tour finish
+    11: dict(u=(.22, .32, .92), s=(-.72, .42, -.55)),   # P10: classic high tour finish (effortless trail reach, <65 deg wrist)
+    12: dict(u=(.22, .32, .92), s=(-.72, .42, -.55)),   # ... held while admiring the shot
 }
 CHIP_GOALS = {
     2: dict(u=(-.22, -.36, -.90), s=(-.86, -.30, -.40)),
@@ -101,11 +103,86 @@ CHIP_GOALS = {
     7: dict(u=(.38, -.36, -.85), s=(.72, -.05, .69)),
 }
 
+# Compact 3/4 knockdown punch / stinger swing: shorter backswing, driven low abbreviated finish.
+PUNCH = dict(
+    t=[0.0, .20, .46, .66, .88, 1.00, 1.08, 1.15, 1.22, 1.34, 1.54, 2.30, 2.70],
+    pelvis_yaw=[0, 0, -10, -22, -34, -14, 10, 34, 52, 68, 78, 78, 78],
+    thorax_yaw=[0, 0, -24, -50, -76, -52, -24, 14, 50, 76, 92, 92, 92],
+    pelvis_x=[0, 0, -.008, -.012, -.014, .026, .054, .076, .088, .098, .104, .104, .104],
+    pelvis_z=[0, 0, 0, .002, .004, -.020, -.024, -.010, .002, .012, .018, .018, .018],
+    pelvis_y=[0, 0, 0, .003, .006, .008, .006, .002, -.004, -.010, -.016, -.016, -.016],
+    tilt=[0, 0, 0, 1, 2, 2, 1, 0, -5, -12, -18, -18, -18],
+    side=[0, 0, 1, 0, -2, 2, 7, 10, 8, 4, -2, -2, -2],
+    lift=[0, 0, 6, 32, 56, 36, 16, 1, 18, 44, 58, 58, 58],
+    across=[0, 0, 8, 20, 28, 14, 4, -10, -48, -72, -80, -80, -80],
+    hinge=[0, 0, 12, 62, 78, 82, 68, 10, -14, 22, 38, 38, 38],
+    flex=[0, 0, 0, -4, -10, -12, -10, -8, -2, 6, 12, 12, 12],
+    roll=[0, 0, 24, 32, 34, 32, 26, 0, -52, -78, -88, -88, -88],
+    elbow=[3, 3, 3, 4, 6, 5, 4, 2, 5, 22, 42, 42, 42],
+    trail_roll=[0, 0, 0, 0, 0, 0, 0, 12, 32, 48, 58, 58, 58],
+    trail_yaw=[0, 0, 0, 0, 0, 0, 0, 5, 14, 24, 30, 30, 30],
+    lead_roll=[0] * 13,
+    clav_lead=[(0, 0)] * 2 + [(0, 5), (2, 9), (3, 12), (2, 9), (0, 7), (0, 6), (0, -2), (3, -6), (5, -8), (5, -8), (5, -8)],
+    clav_trail=[(0, 0)] * 2 + [(2, -3), (4, -6), (6, -8), (2, -2), (-2, 5), (-5, 12), (-5, 18), (-2, 18), (2, 18), (2, 18), (2, 18)],
+)
+PUNCH_GOALS = {
+    2: dict(u=(-.28, -.36, -.89), s=(-1, .02, .02), toe=(0, 0, 1)),
+    3: dict(u=(-.86, -.38, -.06), s=(.04, .40, .91)),
+    4: dict(u=(-.78, .08, .62), s=(.76, .20, .62)),                         # crisp 3/4 knockdown top
+    5: dict(u=(-.82, -.36, -.22), s=(.20, .38, .90)),
+    6: dict(u=(-.60, -.34, -.72), s=(-1, .04, .04), toe=(0, -.3, .95)),
+    8: dict(u=(.42, -.40, -.81), s=(1, -.02, .02), toe=(0, .1, 1)),
+    9: dict(u=(.74, -.30, .08), s=(.04, .38, .92)),
+    10: dict(u=(.62, -.16, .48), s=(-.18, .40, .90)),                       # abbreviated low knockdown finish held firm!
+    11: dict(u=(.62, -.16, .48), s=(-.18, .40, .90)),
+    12: dict(u=(.62, -.16, .48), s=(-.18, .40, .90)),
+}
+
+# Soft high-lofted greenside flop shot: wide gentle rhythm, smooth slide under ball, high soft finish.
+FLOP = dict(
+    t=[0.0, .22, .52, .76, 1.04, 1.18, 1.28, 1.36, 1.44, 1.56, 1.72, 1.92, 2.52, 2.86],
+    pelvis_yaw=[0, 0, -10, -24, -38, -18, 6, 32, 50, 66, 78, 90, 90, 90],
+    thorax_yaw=[0, 0, -24, -52, -82, -58, -28, 16, 50, 76, 94, 110, 110, 110],
+    pelvis_x=[0, 0, -.006, -.010, -.012, .018, .040, .056, .068, .078, .086, .094, .094, .094],
+    pelvis_z=[0, 0, 0, .002, .004, -.014, -.016, -.006, .004, .014, .022, .028, .028, .028],
+    pelvis_y=[0, 0, 0, .002, .005, .006, .004, .000, -.004, -.010, -.016, -.020, -.020, -.020],
+    tilt=[0, 0, 0, 1, 2, 2, 1, 0, -5, -13, -20, -26, -26, -26],
+    side=[0, 0, 1, 0, -2, 2, 6, 9, 8, 5, 0, -5, -5, -5],
+    lift=[0, 0, 8, 36, 68, 42, 16, 1, 22, 58, 86, 112, 112, 112],
+    across=[0, 0, 10, 22, 30, 16, 4, -10, -50, -76, -84, -90, -90, -90],
+    hinge=[0, 0, 18, 72, 88, 90, 74, 6, -14, 30, 54, 74, 74, 74],
+    flex=[0, 0, 0, -2, -6, -8, -6, -4, 2, 10, 16, 22, 22, 22],
+    roll=[0, 0, 24, 34, 36, 34, 28, 0, -56, -88, -102, -114, -114, -114],
+    elbow=[3, 3, 3, 4, 7, 5, 4, 2, 6, 34, 64, 94, 94, 94],
+    trail_roll=[0, 0, 0, 0, 0, 0, 0, 10, 32, 52, 64, 74, 74, 74],
+    trail_yaw=[0, 0, 0, 0, 0, 0, 0, 4, 14, 24, 30, 36, 36, 36],
+    lead_roll=[0] * 14,
+    clav_lead=[(0, 0)] * 2 + [(0, 5), (2, 9), (3, 12), (2, 8), (0, 4), (-1, 0), (-1, -8), (4, -12), (7, -14), (10, -16), (10, -16), (10, -16)],
+    clav_trail=[(0, 0)] * 2 + [(2, -3), (4, -6), (6, -8), (2, -2), (-2, 5), (-5, 12), (-5, 18), (-2, 18), (2, 14), (6, 12), (6, 12), (6, 12)],
+)
+FLOP_GOALS = {
+    2: dict(u=(-.28, -.36, -.89), s=(-1, .02, .06), toe=(0, 0, 1)),
+    3: dict(u=(-.88, -.38, .00), s=(.04, .40, .91)),
+    4: dict(u=(-.66, .22, .72), s=(.92, .16, .36)),                         # full soft lob backswing
+    5: dict(u=(-.84, -.36, -.18), s=(.18, .40, .90)),
+    6: dict(u=(-.60, -.34, -.72), s=(-1, .05, .04), toe=(0, -.3, .95)),
+    8: dict(u=(.42, -.40, -.81), s=(1, -.02, .06), toe=(0, .1, 1)),
+    9: dict(u=(.78, -.30, .12), s=(-.05, .40, .92)),
+    10: dict(u=(.56, .02, .83), s=(-.45, .50, .74)),                        # smooth rising transition into soft high finish
+    11: dict(u=(.23, .30, .92), s=(-.70, .42, -.58)),                       # high soft-hands flop finish!
+    12: dict(u=(.23, .30, .92), s=(-.70, .42, -.58)),
+    13: dict(u=(.23, .30, .92), s=(-.70, .42, -.58)),
+}
+
 SWINGS = {
     'Driver': dict(table=scaled(FULL, t=1.06, pelvis_x=1.15, thorax_yaw=1.04, pelvis_yaw=1.02), impact_index=7, goals=FULL_GOALS, release=True),
     'Wood': dict(table=scaled(FULL, t=1.03, pelvis_x=1.06), impact_index=7, goals=FULL_GOALS, release=True),
     'Iron': dict(table=FULL, impact_index=7, goals=FULL_GOALS, release=True),
     'Wedge': dict(table=CHIP, impact_index=4, goals=CHIP_GOALS),
+    'Punch': dict(club='Iron', table=PUNCH, impact_index=7, goals=PUNCH_GOALS, release=False,
+                  stance=dict(ball_x=-.020, width=.185, lean=5.5)),
+    'Flop': dict(club='Wedge', table=FLOP, impact_index=7, goals=FLOP_GOALS, release=False,
+                 stance=dict(width=.165, ball_x=.030, lead_yaw=28, trail_yaw=4, lean=1.5, knee=24, shift=.020)),
 }
 
 
@@ -129,11 +206,12 @@ class Swing:
     """Pose generator for one club's stroke (or its address, at t = 0)."""
 
     def __init__(self, G, cid, table=None):
-        self.G = G; self.cid = cid
-        self.st = Stance(G, cid)
-        self.b = G['bodypose']; self.s = G['skel']
-        self.grip = G['grips'][cid]; self.data = G['club_data'][cid]
         spec = SWINGS[cid]
+        club_id = spec.get('club', cid)
+        self.G = G; self.cid = club_id; self.swing_id = cid
+        self.st = Stance(G, club_id, overrides=spec.get('stance'))
+        self.b = G['bodypose']; self.s = G['skel']
+        self.grip = G['grips'][club_id]; self.data = G['club_data'][club_id]
         self.table = dict(table or spec['table'])
         # Keys land on baked frames, so the impact pose is exactly the one stored.
         self.table['t'] = [round(x * 60) / 60 for x in self.table['t']]
@@ -339,10 +417,10 @@ class Swing:
         return u, s, club
 
     def _trail_penalty(self):
-        limit = math.radians(61)   # aim a little inside the 70-degree anatomical limit
+        limit = math.radians(59)   # comfortable safety margin inside the 70-degree anatomical limit
         if self._release_now > 0:
             return [0.0, 4.5 * max(0.0, self.wrist['L'] - limit), 0.0]
-        return [6.0 * max(0.0, self.trail_reach - .965),
+        return [10.0 * max(0.0, self.trail_reach - .960),
                 4.5 * max(0.0, self.wrist['L'] - limit), 4.5 * max(0.0, self.wrist['R'] - limit)]
 
     def _newton(self, names, index, residual, iters=14, step=.5, limit=25.0):

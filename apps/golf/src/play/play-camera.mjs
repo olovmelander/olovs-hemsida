@@ -133,6 +133,17 @@ export function createPlayCamera({ camera, heightAt }) {
       keepAbove(goalEye, 1.2);
       goalLook.copy(ball);
     },
+    /** Broadcast 3/4 portrait framing on the golfer during hole and shot reactions. */
+    reaction(golferPos, golferYaw) {
+      const fwd = new THREE.Vector3(Math.sin(golferYaw), 0, Math.cos(golferYaw));
+      const left = new THREE.Vector3(Math.cos(golferYaw), 0, -Math.sin(golferYaw));
+      const narrow = Math.max(0, Math.min(1, (1.2 - camera.aspect) / .75));
+      const dist = 2.65 * (1 + narrow * .32);
+      goalEye.copy(golferPos).addScaledVector(fwd, dist).addScaledVector(left, .88).addScaledVector(UP, 1.46);
+      keepAbove(goalEye, 1.0);
+      goalLook.copy(golferPos).addScaledVector(UP, 1.18);
+      stiffness = 4.2;
+    },
     /** Looking at a point from a given spot (a cut). */
     frame(eyeAt, lookAt, k = 3) { goalEye.copy(eyeAt); goalLook.copy(lookAt); stiffness = k; },
     update(dt) {

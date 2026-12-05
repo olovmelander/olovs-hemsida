@@ -25,7 +25,9 @@ import { createRibbonTracer } from './ribbon-tracer.mjs';
 import { createPlayAudio } from './play-audio.mjs';
 import { createPlayWorld } from './play-world.mjs';
 import { createHoleMap } from './hole-map.mjs';
-import { scoreName, playHoleReaction, PLAY_KEYS } from './play-rules.mjs';
+import { scoreName, PLAY_KEYS } from './play-rules.mjs';
+import { enhanceGolferMaterials } from './golfer-look.mjs';
+import { createGolferMood, selectHoleReaction, applyMoodLayer, restoreMoodLayer } from './golfer-mood.mjs';
 
 const MAP_LIE = { green: 'green', bunker: 'sand', tee: 'tee', fairway: 'fairway', water: 'water', rough: 'rough' };
 const CSS = `
@@ -198,6 +200,8 @@ export async function mountRelive(h, roundId) {
   let golfer;
   try { golfer = await loadGolfer(import.meta.env.BASE_URL, character); }
   catch { return fail('Golfaren kunde inte laddas.'); }
+  enhanceGolferMaterials(golfer);
+  const mood = createGolferMood();
   h.scene.add(golfer.root);
   hud.hideBanner();
   hud.root.querySelector('.pl-rv-lobby').remove();
@@ -307,7 +311,14 @@ export async function mountRelive(h, roundId) {
     const name = H.picked ? 'Plockad' : scored ? scoreName(H.strokes, H.par) : 'Score saknas';
     const detail = scored ? [`${H.strokes} slag`, Number.isFinite(H.putts) ? `${H.putts} ${H.putts === 1 ? 'putt' : 'puttar'}` : 'Puttar ej förda'].join(' · ') : '';
     hud.banner(`Hål ${H.n} · ${name}`, detail, scored && H.strokes <= H.par ? 'good' : '', 2600);
-    if (scored || H.picked) playHoleReaction(golfer, H.strokes, H.par, H.picked);
+    if (scored || H.picked) {
+      mood.recordHole({ strokes: H.strokes, par: H.par, picked: Boolean(H.picked) });
+      const reaction = selectHoleReaction(golfer, { strokes: H.strokes, par: H.par, picked: Boolean(H.picked) });
+      if (reaction) {
+        golfer.play(reaction, { fade: .2 });
+        cam.reaction(golfer.root.position, golfer.root.rotation.y);
+      }
+    }
     hud.third(null);
     holeMap.marks({ pin: cup(), strokes: H.plays.filter(p => p.to && p.measuredOutcome !== false) });
     state = 'holeEnd'; timer = 2.8;
@@ -419,8 +430,10 @@ export async function mountRelive(h, roundId) {
     update(dt) {
       if (hud.sheetOpen) return;
       restoreLegs(golfer);
+      restoreMoodLayer(golfer);
       golfer.update(dt);
       fitFeet(golfer.root, heightAt);
+      applyMoodLayer(golfer, mood, dt, { wind: [Number(h.wind?.().x) || 0, Number(h.wind?.().z) || 0], allowGlance: false });
       const step = paused ? 0 : dt * speed;
       if (!holeMap.ready) holeMap.step(3);
       if (state === 'address' || state === 'rest' || state === 'holeEnd') {

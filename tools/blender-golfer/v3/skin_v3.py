@@ -437,29 +437,29 @@ def paint(G, P_, variant, maps, hairline=None):
         a = np.clip(amount, 0, 1)[:, None]
         col = col * (1 - a) + np.asarray(colour, dtype=np.float32) * a
 
-    # Mottling: broad warm and cool patches, then finer blotches.
-    n_broad = fbm(P, 38, 3, 1); n_mid = fbm(P, 150, 3, 5); n_fine = fbm(P, 620, 2, 9)
+    # Mottling: subtle healthy warm/cool subsurface variation, refined pore micro-texture.
+    n_broad = fbm(P, 36, 3, 1); n_mid = fbm(P, 145, 3, 5); n_fine = fbm(P, 640, 2, 9)
     col = cool * (1 - n_broad[:, None]) + warm * n_broad[:, None]
-    mix(tone((.93, .9, .88)), (n_mid - .5) * .5 + .12)
-    col *= (1 + (n_fine[:, None] - .5) * .09)
+    mix(tone((.95, .92, .90)), (n_mid - .5) * .32 + .08)
+    col *= (1 + (n_fine[:, None] - .5) * .065)
 
-    # Tone zones of a face.
-    cheek = np.maximum(blob(P, (.040 * k, eye[1] - .002, eye[2] - .034 * k), (.034 * k, .04 * k, .030 * k), 0),
-                       blob(P, (-.040 * k, eye[1] - .002, eye[2] - .034 * k), (.034 * k, .04 * k, .030 * k), 0))
+    # Tone zones of a face: soft healthy athletic warmth without heavy blotching.
+    cheek = np.maximum(blob(P, (.040 * k, eye[1] - .002, eye[2] - .033 * k), (.035 * k, .04 * k, .030 * k), 0),
+                       blob(P, (-.040 * k, eye[1] - .002, eye[2] - .033 * k), (.035 * k, .04 * k, .030 * k), 0))
     nose = blob(P, L['nose_tip'] + np.array([0, .008, .004 * k], dtype=np.float32), (.019 * k, .024 * k, .021 * k), .2)
     chin = blob(P, (0, L['y_front'] + .012, L['z_line'] - .034 * k), (.024 * k, .03 * k, .018 * k), .1)
     brow_z = eye[2] + .022 * k
     forehead = head * sstep(P[:, 2], brow_z + .006 * k, brow_z + .03 * k) * sstep(-P[:, 1], -(L['ears'][1] - .02), -(L['ears'][1] - .06))
-    mix(red, cheek * (.30 if fem else .13) * (.75 + .5 * n_mid))
-    mix(red, nose * (.30 if fem else .22))
-    mix(red, chin * (.12 if fem else .06))
-    mix(red, ear * (.30 if fem else .2))
-    mix(sallow, forehead * .22)
+    mix(red, cheek * (.24 if fem else .11) * (.82 + .36 * n_mid))
+    mix(red, nose * (.24 if fem else .18))
+    mix(red, chin * (.10 if fem else .05))
+    mix(red, ear * (.26 if fem else .18))
+    mix(sallow, forehead * .16)
     for s in (-1, 1):
         under = blob(P, (s * .033 * k, eye[1] + .004, eye[2] - .016 * k), (.019 * k, .022 * k, .009 * k), .1)
-        mix(tone((.80, .68, .74)), under * (.26 if fem else .3))
+        mix(tone((.86, .75, .78)), under * (.18 if fem else .22))
         socket = blob(P, (s * .033 * k, eye[1] + .002, eye[2] + .010 * k), (.022 * k, .022 * k, .010 * k), .2)
-        mix(tone((.86, .72, .66)), socket * lid * (.34 if fem else .22))
+        mix(tone((.88, .75, .69)), socket * lid * (.28 if fem else .18))
 
     # Hands, elbows, knees, feet: joints are redder and a little darker.
     joint_red = np.zeros(K, dtype=np.float32)
@@ -490,31 +490,30 @@ def paint(G, P_, variant, maps, hairline=None):
         zone = np.clip(nose * .9 + cheek * .9, 0, 1) * head
         mix(tone((.70, .52, .40)), spot * zone * .34)
 
-    # Lips: the vermilion, shaped from the front, on the measured line between the lips.
-    w = (.0240 if fem else .0255) * k
+    # Lips: soft natural vermilion border, Cupid's bow and subtle vertical micro-lines.
+    w = (.0242 if fem else .0255) * k
     u = P[:, 0] / w
     z_line = np.polyval(L['lip_curve'], P[:, 0])
     dz = P[:, 2] - z_line
     au = np.abs(u)
-    hu = (.0072 if fem else .0058) * k * np.clip(1 - au ** 2.2, 0, 1) ** .8 * (1 + .20 * np.exp(-((au - .22) / .12) ** 2) - .12 * np.exp(-(u / .09) ** 2))
-    hl = (.0098 if fem else .0088) * k * np.clip(1 - au ** 2.4, 0, 1) ** .7
-    edge = .0009 * k
-    near_mouth = head * (np.abs(P[:, 1] - L['y_front']) < .028) * (au < 1.06)
+    hu = (.0070 if fem else .0056) * k * np.clip(1 - au ** 2.2, 0, 1) ** .82 * (1 + .20 * np.exp(-((au - .21) / .12) ** 2) - .11 * np.exp(-(u / .09) ** 2))
+    hl = (.0096 if fem else .0086) * k * np.clip(1 - au ** 2.4, 0, 1) ** .72
+    edge = .0013 * k
+    near_mouth = head * (np.abs(P[:, 1] - L['y_front']) < .028) * (au < 1.08)
     inside = sstep(dz, -hl - edge, -hl + edge) * (1 - sstep(dz, hu - edge, hu + edge))
-    lips = inside * near_mouth * (1 - sstep(au, .93, 1.03))
+    lips = inside * near_mouth * (1 - sstep(au, .90, 1.04))
     lip_col = lin(P_['lip'])
     lines = fbm(np.stack([P[:, 0] * 1.0, P[:, 1] * .15, P[:, 2] * .12], axis=1), 2300, 2, 41)
-    body_l = lip_col * (.86 + .28 * lines[:, None])
+    body_l = lip_col * (.88 + .24 * lines[:, None])
     centre_light = np.exp(-(u / .5) ** 2) * sstep(-dz, .0015 * k, .006 * k)
-    body_l = body_l * (1 + .16 * centre_light[:, None])
-    mix(body_l, lips * (.9 if fem else .62))
+    body_l = body_l * (1 + .14 * centre_light[:, None])
+    mix(body_l, lips * (.84 if fem else .54))
     seam = np.exp(-(dz / (.0011 * k)) ** 2) * near_mouth * (au < 1.0)
-    mix(lip_col * .42, seam * .62)
+    mix(lip_col * .48, seam * .52)
     corner = np.maximum(blob(P, (w, L['y_front'] + .012, float(np.polyval(L['lip_curve'], w))), (.006 * k, .02, .004 * k), .0),
                         blob(P, (-w, L['y_front'] + .012, float(np.polyval(L['lip_curve'], w))), (.006 * k, .02, .004 * k), .0))
-    mix(deep, corner * head * .4)
-    # Inside the mouth (behind the lips): dark.
-    # The mouth's inside: the lips' wet inner faces first, then dark further in.
+    mix(deep, corner * head * .26)
+    # Inside the mouth (behind the lips): wet inner lip surface fading to dark mouth cavity.
     inside = cv.take(maps['m4'])[:, 0]
     depth = sstep(P[:, 1] - L['y_front'], .004 * k, .016 * k)
     mix(lip_col * .78, inside * (1 - depth) * .9)
@@ -524,68 +523,83 @@ def paint(G, P_, variant, maps, hairline=None):
     nail = tipcap * sstep(N[:, 0] * np.sign(P[:, 0]), .30, .62) * hand
     mix(lin('#F2CFC6' if fem else '#DDB7A8'), nail * .82)
 
-    # Stubble and the crop's fade (him).
+    # Stubble and the crop's fade (him): pure smooth 3D anatomical field (zero face-set seam!).
     stubble = np.zeros(K, dtype=np.float32)
     if not fem:
-        beard = np.maximum(beard_set, blob(P, (0, eye[1] - .01, eye[2] - .078 * k), (.052 * k, .06 * k, .046 * k), .55))
-        beard = np.maximum(beard, blob(P, (0, eye[1] - .03, eye[2] - .058 * k), (.024 * k, .03 * k, .008 * k), .4))
-        beard = beard * head * (1 - lips) * sstep(-(P[:, 2] - (eye[2] - .028 * k)), 0, .02 * k)
-        d, ident = cells(P, 1500, 51)
-        dots = (1 - sstep(d, .16, .42)) * (ident > .25)
+        z_lip = float(L['z_line'])
+        # Cheek contour rises gracefully from the jaw corner toward the sideburn, modulated softly by fbm.
+        y_back = sstep(P[:, 1], L['y_front'] + .018 * k, L['ears'][1] - .014 * k)
+        cheek_top = z_lip + (.002 + .028 * y_back) * k + (n_mid - .5) * .007 * k
+        below_cheek = 1 - sstep(P[:, 2], cheek_top - .015 * k, cheek_top + .009 * k)
+        above_neck = sstep(P[:, 2], L['chin'][2] - .030 * k, L['chin'][2] - .004 * k)
+        front_of_ear = 1 - sstep(P[:, 1], L['ears'][1] - .015 * k, L['ears'][1] + .006 * k)
+        side_reach = 1 - sstep(np.abs(P[:, 0]), .068 * k, .092 * k)
+        jaw_field = below_cheek * above_neck * front_of_ear * side_reach * (1 - ear) * head
+        # Mustache / upper lip zone, stopping cleanly below the nose base.
+        stache = blob(P, (0, L['y_front'] + .005 * k, z_lip + .0085 * k), (.027 * k, .024 * k, .0095 * k), .2)
+        stache *= (1 - sstep(P[:, 2], L['nose_tip'][2] - .009 * k, L['nose_tip'][2] - .002 * k))
+        # Natural chin/jaw fullness with smooth cheeks.
+        chin_full = .72 + .32 * blob(P, (0, L['y_front'] + .012 * k, z_lip - .026 * k), (.032 * k, .036 * k, .028 * k), .1)
+        beard = np.clip(np.maximum(jaw_field * .86, stache * .80) * chin_full, 0, 1) * (1 - lips * .96)
+        d, ident = cells(P, 1850, 51)
+        dots = (1 - sstep(d, .15, .40)) * (ident > .28)
         stubble = beard * dots
-        mix(tone((.72, .74, .80)), beard * .34)
-        mix(lin('#231C19'), stubble * .62)
-        d2, id2 = cells(P, 1250, 61)
-        crop = scalp * (1 - sstep(d2, .2, .5)) * (id2 > .12)
-        mix(tone((.66, .62, .62)), scalp * .5)
-        mix(lin('#17110E'), crop * .92)
+        mix(tone((.78, .80, .85)), beard * .24)
+        mix(lin('#221B18'), stubble * .48)
+        d2, id2 = cells(P, 1350, 61)
+        crop = scalp * (1 - sstep(d2, .18, .48)) * (id2 > .14)
+        mix(tone((.68, .64, .64)), scalp * .46)
+        mix(lin('#17110E'), crop * .86)
 
-    # The hairline: skin darkens into the hair's shade just under it, with a few fine hairs (drawn below).
+    # The hairline: skin darkens subtly into the hair's shade right under it, with fine wispy hairs.
     hair_shade = np.zeros(K, dtype=np.float32)
     if hairline is not None and fem:
         hz = hairline(P)
-        hair_shade = head * sstep(P[:, 2], hz - .012 * k, hz + .002 * k) * (1 - ear)
-        mix(lin(P_['hair']) * 1.25, hair_shade * .5)
+        hair_shade = head * sstep(P[:, 2], hz - .010 * k, hz + .002 * k) * (1 - ear)
+        mix(lin(P_['hair']) * 1.25, hair_shade * .42)
 
-    # The lash line and the lid's fold.
+    # The lash line and subtle upper-lid contour.
     lash = np.zeros(K, dtype=np.float32)
     for c in (L['eye_L'], L['eye_R']):
         r = np.linalg.norm(P - c, axis=1)
-        on_margin = np.exp(-((r - L['eye_radius']) / .0011) ** 2) * lid * (np.abs(P[:, 0] - c[0]) < .019 * k)
+        on_margin = np.exp(-((r - L['eye_radius']) / .00105) ** 2) * lid * (np.abs(P[:, 0] - c[0]) < .019 * k)
         upper = sstep(P[:, 2] - c[2], -.001, .003)
-        lash = np.maximum(lash, on_margin * (upper * 1.0 + (1 - upper) * .35))
-    mix(lin('#2A1D1A' if fem else '#3A2A24'), lash * (.85 if fem else .55))
+        lash = np.maximum(lash, on_margin * (upper * 1.0 + (1 - upper) * .30))
+    mix(lin('#241815' if fem else '#342520'), lash * (.82 if fem else .50))
     if fem:
         for s in (-1, 1):
             shadow = blob(P, (s * .034 * k, eye[1] + .002, eye[2] + .008 * k), (.020 * k, .02 * k, .0085 * k), .2) * lid
-            mix(tone((.80, .60, .52)), shadow * .3)
+            mix(tone((.82, .64, .56)), shadow * .24)
 
     colour = cv.put(col, 0.0)
 
-    # Brows: hair by hair, on the (x, z) grid of the face's front.
+    # Brows: finely feathered individual hairs with soft inner-head fade and tailored arch.
     fg = cv.front_grid(-.085 * k, .085 * k, eye[2] - .01 * k, eye[2] + .05 * k, L['ears'][1] - .02)
     rng = np.random.default_rng(7 if fem else 11)
     hairs = []
-    arch = .0068 if fem else .0045; tail = .006 if fem else .004
+    arch = .0062 if fem else .0038; tail = .0056 if fem else .0038
+    x_in = .0145 if fem else .0135
+    x_out = .0575 if fem else .0595
     def centre(t):
-        z = eye[2] + (.0185 + arch * np.sin(np.pi * np.minimum(1.0, t / .72) * .5) - tail * np.maximum(0.0, (t - .72) / .28) ** 1.6) * k
-        return (.014 + (.058 - .014) * t) * k, z
-    count = 900 if fem else 1050
+        z = eye[2] + (.0188 + arch * np.sin(np.pi * np.minimum(1.0, t / .70) * .5) - tail * np.maximum(0.0, (t - .70) / .30) ** 1.55) * k
+        return (x_in + (x_out - x_in) * t) * k, z
+    count = 1050 if fem else 1200
     for s in (-1, 1):
         for _ in range(count):
-            t = rng.beta(1.25, 1.35)
-            half = ((.0043 if fem else .0052) * (1 - .62 * t ** 1.25)) * k
-            v = rng.uniform(-1, 1)
+            t = float(rng.beta(1.55, 1.45))
+            # Soft feathering at inner head (no blocky edge) and fine taper at tail.
+            inner_fade = float(sstep(np.array(t), 0.0, .18)) * .74 + .26
+            outer_fade = 1.0 - .32 * (t ** 1.5)
+            half = ((.0038 if fem else .0048) * (1 - .64 * t ** 1.25)) * k
+            v = rng.uniform(-1, 1) * (1.0 - .18 * (1.0 - inner_fade))
             x0, zc = centre(t); z0 = zc + v * half
-            # Direction: upright and fanning at the inner end, swept along the arch further out;
-            # the upper hairs lean down and the lower hairs up, onto the brow's centre line.
             x1, z1 = centre(min(1.0, t + .05)); along = np.array([x1 - x0, z1 - zc]); along /= max(np.linalg.norm(along), 1e-9)
-            upright = np.array([.25, 1.0]); upright /= np.linalg.norm(upright)
-            mixw = sstep(np.array(t), .0, .34).item()
+            upright = np.array([.28, 1.0]); upright /= np.linalg.norm(upright)
+            mixw = sstep(np.array(t), .02, .36).item()
             d = upright * (1 - mixw) + along * mixw
-            d = d + np.array([0.0, -v * .42 * mixw]); d /= np.linalg.norm(d)
-            length = ((.0062 if fem else .0072) * (.6 + .5 * rng.random()) * (1 - .35 * t)) * k
-            bend = (rng.random() - .35) * .5 * mixw
+            d = d + np.array([0.0, -v * .45 * mixw]); d /= np.linalg.norm(d)
+            length = ((.0058 if fem else .0068) * (.58 + .50 * rng.random()) * (1 - .36 * t)) * k
+            bend = (rng.random() - .35) * .48 * mixw
             pts = []
             for q in np.linspace(0, 1, 6):
                 dd = d + np.array([q * bend * .6, -q * bend]); dd /= np.linalg.norm(dd)
@@ -595,11 +609,11 @@ def paint(G, P_, variant, maps, hairline=None):
             if (ids < 0).any():
                 continue
             pix = np.stack([cv.ix[ids] + .5, cv.iy[ids] + .5], axis=1).astype(np.float32)
-            hairs.append((pix, .8 if fem else .95, (.34 + .36 * rng.random()) * (1 - .25 * t)))
-    brow = strokes(cv, hairs, width=1.25)
-    brow_soft = blur(brow, 3.0)
-    brow_col = lin('#4A3222' if fem else '#19120E')
-    a = np.clip(brow * .8 + brow_soft * (1.05 if fem else 1.0), 0, .88)[..., None]
+            hairs.append((pix, .68 if fem else .82, (.34 + .38 * rng.random()) * inner_fade * outer_fade))
+    brow = strokes(cv, hairs, width=1.05)
+    brow_soft = blur(brow, 2.4)
+    brow_col = lin('#442D1E' if fem else '#19130F')
+    a = np.clip(brow * .88 + brow_soft * (.50 if fem else .58), 0, .88)[..., None]
     colour = colour * (1 - a) + brow_col * a
 
     # Fine hairs at her hairline (temples and forehead), so the hair does not start as an edge.

@@ -136,14 +136,16 @@ class Library:
         base = np.array(C.lin(C.hexrgb(base_hex))); hi = np.array(C.lin(C.hexrgb(hi_hex)))
         h = hair_height()
         n = h.shape[0]
-        # Sun-lightened locks (their own pattern, not the relief's), and each lock's crest lighter than its valley.
-        streak = tileable_noise(n, 190, 16, aniso=(1.0, 9 / 190))
-        tint = tileable_noise(n, 230, 17, aniso=(1.0, 30 / 230))
-        t = np.clip(.75 * streak + .45 * tint - .22, 0, 1) ** 1.4
+        # Rich multi-scale sun-kissed highlights, fine individual strand glint, and deep lock valleys.
+        streak = tileable_noise(n, 185, 16, aniso=(1.0, 8.5 / 185))
+        tint = tileable_noise(n, 230, 17, aniso=(1.0, 28 / 230))
+        fine_s = tileable_noise(n, 140, 18, aniso=(1.0, 1.5 / 140))
+        t = np.clip(.68 * streak + .38 * tint + .18 * fine_s - .24, 0, 1) ** 1.35
         rgb = base[None, None, :] * (1 - t[..., None]) + hi[None, None, :] * t[..., None]
-        valley = np.clip((.52 - h) * 2.4, 0, 1)[..., None] ** 1.6
-        rgb = rgb * (1 - valley * .62)
-        img = to_image(f'Golfer v3 | hair colour {base_hex}', rgb.astype(np.float32))
+        valley = np.clip((.54 - h) * 2.3, 0, 1)[..., None] ** 1.55
+        crest = np.clip((h - .62) * 2.4, 0, 1)[..., None] ** 1.4
+        rgb = rgb * (1 - valley * .58) + hi[None, None, :] * (crest * .16)
+        img = to_image(f'Golfer v3 | hair colour {base_hex}', np.clip(rgb, 0, 1).astype(np.float32))
         self.cache[key] = img
         return img
 
@@ -507,7 +509,7 @@ def bake_skin(G, P, variant, size=2048):
 
 
 def eye_material(variant, iris_hex):
-    """Sclera, a fibred iris with a darker limbal ring, and the pupil, painted by angle."""
+    """Sclera, a radially fibred iris with collarette & limbal ring, and wet cornea clearcoat."""
     name = f'Golfer v3 {variant} | eye'
     if name in bpy.data.materials:
         return bpy.data.materials[name]
@@ -517,18 +519,20 @@ def eye_material(variant, iris_hex):
     nt = mat.node_tree; b = nt.nodes['Principled BSDF']
     tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img
     nt.links.new(tex.outputs['Color'], b.inputs['Base Color'])
-    # A wet eye: a smooth clear coat over the painted iris gives it its bright, small highlight.
-    b.inputs['Roughness'].default_value = .16
+    # Glossy wet corneal tear film for crisp outdoor catchlights.
+    b.inputs['Roughness'].default_value = .08
+    if 'Specular IOR Level' in b.inputs:
+        b.inputs['Specular IOR Level'].default_value = .62
     if 'Coat Weight' in b.inputs:
         b.inputs['Coat Weight'].default_value = 1.0
     if 'Coat Roughness' in b.inputs:
-        b.inputs['Coat Roughness'].default_value = .03
+        b.inputs['Coat Roughness'].default_value = .015
     mat['iris'] = iris_hex
     return mat
 
 
 def bake_eyes(G, P, variant):
-    """Bake the eye texture with Cycles from the left eye (both share its UVs)."""
+    """Bake a crisp 512^2 radial-fiber eye texture with Cycles from the left eye."""
     scene = bpy.context.scene
     eye = G['eyes'][0]
     mat = eye_material(variant, P['iris'])
@@ -542,25 +546,57 @@ def bake_eyes(G, P, variant):
     d = N.vmath('NORMALIZE', N.vmath('SUBTRACT', pos, tuple(c)))
     cos = N.vmath('DOT_PRODUCT', d, (0, -1, 0))
     ang = N.math('ARCCOSINE', cos)
-    iris = rgba(P['iris']); deep = tuple(x * .45 for x in iris[:3]) + (1,)
-    fib = nt.nodes.new('ShaderNodeTexNoise'); fib.inputs['Scale'].default_value = 60; fib.inputs['Detail'].default_value = 6
-    nt.links.new(N.vmath('MULTIPLY', d, (1, .1, 1)), fib.inputs['Vector'])
-    # A human iris spans about 29 degrees of the eyeball's radius: larger than drawn
-    # before, so the eye no longer stares. A warm sclera darkens toward the corners.
-    col = N.mixc(rgba('#E8E0D5'), rgba('#D6B3A8'), N.smoothstep(ang, .7, 1.3))
-    ring = N.smoothstep(ang, .38, .50)
-    bright = tuple(min(1.0, x * 1.35) for x in iris[:3]) + (1,)
-    inner = N.mixc(bright, iris, N.smoothstep(ang, .17, .30))
-    col = N.mixc(N.mixc(deep, inner, fib.outputs['Fac']), col, N.smoothstep(ang, .49, .53))
-    col = N.mixc(col, rgba('#22252B'), N.math('MULTIPLY', N.math('MULTIPLY', ring, .8), N.math('SUBTRACT', 1.0, N.smoothstep(ang, .49, .53))))
-    col = N.mixc(rgba('#060709'), col, N.smoothstep(ang, .15, .18))
-    # Eye occlusion: the upper lid shades the top of the eyeball (and a little the
-    # bottom), as the lids would in a soft-shadowed render. Without it the white stares.
+
+    # Polar coordinates around optical axis (-Y) for genuine radial iris fibers and crypts.
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(d, sep.inputs['Vector'])
+    phi = N.math('ARCTAN2', sep.outputs['Z'], sep.outputs['X'])
+    cphi = N.math('COSINE', phi); sphi = N.math('SINE', phi)
+    comb_fine = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(N.math('MULTIPLY', cphi, 14.0), comb_fine.inputs['X'])
+    nt.links.new(N.math('MULTIPLY', sphi, 14.0), comb_fine.inputs['Y'])
+    nt.links.new(N.math('MULTIPLY', ang, 2.2), comb_fine.inputs['Z'])
+    fib_fine = nt.nodes.new('ShaderNodeTexNoise')
+    fib_fine.inputs['Scale'].default_value = 1.6; fib_fine.inputs['Detail'].default_value = 8
+    fib_fine.inputs['Roughness'].default_value = .62
+    nt.links.new(comb_fine.outputs['Vector'], fib_fine.inputs['Vector'])
+
+    comb_broad = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(N.math('MULTIPLY', cphi, 4.5), comb_broad.inputs['X'])
+    nt.links.new(N.math('MULTIPLY', sphi, 4.5), comb_broad.inputs['Y'])
+    nt.links.new(N.math('MULTIPLY', ang, 4.0), comb_broad.inputs['Z'])
+    fib_broad = nt.nodes.new('ShaderNodeTexNoise')
+    fib_broad.inputs['Scale'].default_value = 1.8; fib_broad.inputs['Detail'].default_value = 5
+    nt.links.new(comb_broad.outputs['Vector'], fib_broad.inputs['Vector'])
+
+    iris = rgba(P['iris'])
+    deep = tuple(x * .36 for x in iris[:3]) + (1,)
+    bright = tuple(min(1.0, x * 1.48) for x in iris[:3]) + (1,)
+    # Warm golden/amber central collarette ring makes eyes feel genuinely alive in sunlight.
+    collarette_col = rgba('#B98E4E' if variant == 'female' else '#9C682B')
+    limbus_col = tuple(x * .22 for x in iris[:3]) + (1,)
+
+    # Natural off-white sclera darkening softly with warm capillary tint toward corners.
+    col = N.mixc(rgba('#EFEAE3'), rgba('#D9B4A8'), N.smoothstep(ang, .68, 1.28))
+
+    # Build layered iris: stroma depth + fine radial rays + warm inner collarette + crisp limbal ring.
+    stroma = N.mixc(deep, iris, N.smoothstep(fib_broad.outputs['Fac'], .28, .72))
+    stroma = N.mixc(stroma, bright, N.math('MULTIPLY', N.smoothstep(fib_fine.outputs['Fac'], .42, .82), .72))
+    ring_in = N.math('MULTIPLY', N.smoothstep(ang, .15, .21), N.math('SUBTRACT', 1.0, N.smoothstep(ang, .24, .34)))
+    stroma = N.mixc(stroma, collarette_col, N.math('MULTIPLY', ring_in, .58 if variant == 'female' else .65))
+    limbal = N.smoothstep(ang, .39, .49)
+    stroma = N.mixc(stroma, limbus_col, N.math('MULTIPLY', limbal, .82))
+
+    # Crisp iris boundary + deep jet-black pupil.
+    iris_mask = N.math('SUBTRACT', 1.0, N.smoothstep(ang, .485, .515))
+    col = N.mixc(col, stroma, iris_mask)
+    col = N.mixc(rgba('#040507'), col, N.smoothstep(ang, .145, .172))
+
+    # Soft upper-lid occlusion shadow across the top of the sclera and iris.
     up = N.vmath('DOT_PRODUCT', d, (0, 0, 1))
-    shade_top = N.smoothstep(up, .05, .62)
-    shade_bot = N.smoothstep(N.math('MULTIPLY', up, -1.0), .25, .8)
-    occl = N.math('ADD', N.math('MULTIPLY', shade_top, .42), N.math('MULTIPLY', shade_bot, .18))
-    col = N.mixc(col, rgba('#6E5A52'), occl)
+    shade_top = N.smoothstep(up, .08, .64)
+    shade_bot = N.smoothstep(N.math('MULTIPLY', up, -1.0), .28, .82)
+    occl = N.math('ADD', N.math('MULTIPLY', shade_top, .38), N.math('MULTIPLY', shade_bot, .14))
+    col = N.mixc(col, rgba('#5E4E48'), occl)
     nt.links.new(col, emit.inputs['Color'])
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; nt.nodes.active = t
     keep = list(eye.data.materials)
