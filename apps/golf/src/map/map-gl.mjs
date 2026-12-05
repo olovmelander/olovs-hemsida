@@ -26,10 +26,6 @@ import { HOUSE_FLOATS, MAP_WALL_FOOT } from './map-houses.mjs';
 const MAX_THIN = 2;
 /* The shore's tone is read over this many metres on every tile: a 1 m tile's old mip 4. */
 export const WATER_TONE_METRES = 16;
-/* The spread of the fine ripples' reflected light, which the sun's glint takes into its lobe
-   where a pixel covers more water than those ripples can show (Toksvig's rule for a mipped
-   normal map); 0 is the before, the same sharp glint at every zoom. */
-export const GLINT_SPREAD = 0.01;
 /* The texture unit of the whole ground's shore field. The green cache's layers have
    their own (GREEN_CACHE_UNITS, 9 to 11), and no texture here may take one: on the
    scene layer's unit, a still green view was copied into this one-channel field and
@@ -77,8 +73,6 @@ uniform sampler2D uDetail;
 uniform float uBaseHeight;
 uniform float uMaskTexel;    /* metres a texel of this tile's mask covers */
 uniform float uToneMetres;   /* how wide the shore's tone is read; 0 is the before, a fixed mip */
-uniform float uGlintSpread;  /* the fine ripples' reflected spread, taken into the glint where a pixel cannot show them; 0 is the before */
-uniform float uPixelRatio;   /* drawn pixels to a CSS pixel: what the eye reads as one point */
 uniform sampler2D uShoreField; /* how much of the ground round a point is water, the whole ground's */
 uniform vec4 uShore;         /* the field's corner and its size in metres; no field at size 0 */
 uniform float uShoreTexel;   /* metres a texel of the field covers */
@@ -117,9 +111,6 @@ void main() {
   vec4 baked = texture(uRelief, vSample);
   vec4 fine = texture(uDetail, vWorld.xz / 21.0);
   vec4 broad = texture(uDetail, vWorld.xz / 187.0);
-  /* the metres one CSS pixel covers, the point the eye reads on any screen (read here, where
-     every pixel of a quad runs: a derivative inside the water's branch is undefined at its shore) */
-  float footprint = length(fwidth(vWorld.xz)) * uPixelRatio;
   float blades = texture(uDetail, vWorld.xz / 4.7).r;
 
   /* White is forest. The classes stay separate through the texture's filtering,
@@ -198,18 +189,7 @@ void main() {
     float fresnel = 0.03 + 0.97 * facing * facing * facing * facing * facing;
     vec3 reflected = reflect(-toEye, surface);
     vec3 sky = mix(uHaze, uZenith, pow(clamp(reflected.y, 0.0, 1.0), 0.65));
-    /* THE SUN'S GLINT, AS SHARP AS THE EYE CAN READ IT (5 December). A lobe this sharp (260) on
-       ripples a few pixels across lit some and not their neighbours, and every blind look at a
-       hole beside open water toward the sun read the field of white specks as static (Bro Hof
-       Castle 17, Stadium 9 and 15). The fine ripples (a few metres across) are read as points
-       once a CSS pixel covers a few centimetres; where it covers 20 cm they are an average, and
-       their spread goes into the lobe, which widens and dims by as much, so it keeps its light:
-       a soft glitter at the hole's zoom, shaped by the broad ripples, and sparkles close to. */
-    float unresolved = uGlintSpread > 0.0 ? smoothstep(0.04, 0.2, footprint) : 0.0;
-    vec2 glintRipple = (fine.ab - 0.5) * 0.09 * (1.0 - unresolved) + (broad.ab - 0.5) * 0.05;
-    vec3 glintTurn = reflect(-toEye, normalize(vec3(glintRipple.x, 1.0, glintRipple.y)));
-    float sharp = 1.0 / (1.0 / 260.0 + unresolved * uGlintSpread);
-    float glint = pow(max(dot(glintTurn, uSun), 0.0), sharp) * 1.2 * (sharp / 260.0);
+    float glint = pow(max(dot(reflected, uSun), 0.0), 260.0) * 1.2;
     /* How far from the shore: shallows run teal and the open water deep. It is
        read off the whole ground's shore field over the same metres everywhere: a
        tile's own mask sees no shore past its edge, so where a shore lay near one
@@ -1132,8 +1112,6 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
       gl.uniform1f(u.uIce, view.ice);
       gl.uniform1f(u.uHillDark, view.hillDark);
       gl.uniform1f(u.uToneMetres, view.waterToneMetres ?? WATER_TONE_METRES);
-      gl.uniform1f(u.uGlintSpread, view.glintSpread ?? GLINT_SPREAD);
-      gl.uniform1f(u.uPixelRatio, view.pixelRatio ?? 1);
       gl.activeTexture(gl.TEXTURE4);
       gl.bindTexture(gl.TEXTURE_2D, detailTexture);
       gl.activeTexture(gl.TEXTURE0 + SHORE_UNIT);

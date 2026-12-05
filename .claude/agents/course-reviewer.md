@@ -51,7 +51,9 @@ On every sheet, in every panel:
 - **Nothing broken:** holes or seams in the ground, black or blank areas, squares or stripes in
   water, floating or sunken trees and buildings, buildings through trees or roads, flags in the
   wrong place, missing textures, stretched or garbled colours, text or UI drawn over the course
-  where it should not be (the small "Visa reglage" button is expected).
+  where it should not be (the small "Visa reglage" button is expected). In Lätt 3D the sun's
+  glint on water toward the sun is a field of small white sparkles by the owner's choice: it is
+  not static or noise.
 - **Stunning, not just correct:** a view that reads flat, muddy, washed out, wildly saturated or
   ugly where the rest of the course is not; a wood that is bare where the photo is dense; a
   clubhouse that looks unlike a building. Say what is wrong with it in plain words.
