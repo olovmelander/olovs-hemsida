@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "checkedOn": "2026-12-06",
+  "purpose": "Identify whether the two surveyed vegetated channels actually survive mowing in each player. Every sample uses the served course pack verified against its SHA-256.",
+  "stationDefinition": {
+    "units": "metres",
+    "coordinateSystem": "course-local east x, south z",
+    "centre": "Midpoint of each consecutive reviewed bank pair as encoded in the course pack. The first and last pairs lie on the two polygon end caps.",
+    "offBed": "Move four metres outwards along the same transect from each of the two measured banks.",
+    "reaches": {
+      "fifth-approach-channel": {
+        "sourceWay": "w49482082",
+        "bankPairs": 49,
+        "offBedPoints": 98
+      },
+      "range-boundary-channel": {
+        "sourceWay": "w1116909370",
+        "bankPairs": 143,
+        "offBedPoints": 286
+      }
+    }
+  },
+  "measurement": {
+    "detailed": "Read groundSample.surface, classify.wet, probeGround.tintNear and probeGround.water on a normal software WebGL2 course visit. Near tint is the actual prepared or runtime-generated RGB texture, before lighting.",
+    "map": "Visit five and the range on a normal software WebGL2 map. Sample the colour canvas being uploaded by texSubImage2D on the terrain colour texture unit, after every map paint layer. Retain the finest available tile at each point.",
+    "wetlandColourRgb": [
+      99,
+      133,
+      80
+    ],
+    "capBlendRgb": [
+      95,
+      130,
+      70
+    ],
+    "roughColourRgb": [
+      90,
+      127,
+      60
+    ],
+    "mownRangeColoursRgb": [
+      [
+        127,
+        169,
+        86
+      ],
+      [
+        143,
+        185,
+        99
+      ]
+    ]
+  },
+  "generations": {
+    "before": {
+      "packSha256": "1555df48a3fe824786a33305b5a2bb6936251113d6e297fdb0d3bd38d758feab",
+      "rawSampleHashes": {
+        "detailed": "24bd84d3c8de6087f817e9beec900b3bcea7d8a59e93eb1a48ff009aa0e3b2e2",
+        "map": "26ab77fac904b1f569196dee62f937d9934c90b2b63eca94eac39837e18f471d"
+      },
+      "hardwareRangeJpegHashes": {
+        "detailed": "2197384c86edd2c8ae0fc70b5238871009fc4162cf633b9f71169fdffc70f1a5",
+        "map": "7dbd2506bc6b4f4d671a3a9c129a27e60b9f7f1dc3a8b1b526932a245b74a678"
+      },
+      "reaches": {
+        "fifth-approach-channel": {
+          "detailedCentres": {
+            "wetland": 49
+          },
+          "detailedOffBed": {
+            "rough": 98
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              107.0,
+              122.0,
+              68.0
+            ],
+            "offBed": [
+              114.0,
+              121.0,
+              58.0
+            ]
+          },
+          "mapSamplesRead": 147,
+          "mapExactWetlandCentres": 47,
+          "mapBlendedEndCaps": 2,
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        },
+        "range-boundary-channel": {
+          "detailedCentres": {
+            "rough": 2,
+            "fairway": 38,
+            "wetland": 103
+          },
+          "detailedOffBed": {
+            "rough": 212,
+            "fairway": 74
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              103.0,
+              128.0,
+              68.0
+            ],
+            "offBed": [
+              110.0,
+              131.0,
+              55.0
+            ]
+          },
+          "mapSamplesRead": 429,
+          "mapExactWetlandCentres": 103,
+          "mapBlendedEndCaps": 2,
+          "mapCentresInsideOpaqueRange": 37,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        }
+      }
+    },
+    "corrected": {
+      "packSha256": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+      "rawSampleHashes": {
+        "detailed": "daace702798f4c2ad41254fd1c9503fbb150fc864613d26623cfee1df1657471",
+        "map": "764166b41b934db466684a2df51828fb8ff49a6998616f62d96d685a30acbf71"
+      },
+      "hardwareRangeJpegHashes": {
+        "detailed": "dffeb9e63dd9629642190940e996dbbf9cf7cd6298e5241504a527a0893973d0",
+        "map": "1f11c2c6585f4385483ffd35ef72646c3ee16b3c3a7c30a9833ea44e347bf335"
+      },
+      "reaches": {
+        "fifth-approach-channel": {
+          "detailedCentres": {
+            "wetland": 49
+          },
+          "detailedOffBed": {
+            "rough": 98
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              107.0,
+              122.0,
+              68.0
+            ],
+            "offBed": [
+              114.0,
+              121.0,
+              58.0
+            ]
+          },
+          "mapSamplesRead": 147,
+          "mapExactWetlandCentres": 47,
+          "mapBlendedEndCaps": 2,
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        },
+        "range-boundary-channel": {
+          "detailedCentres": {
+            "rough": 2,
+            "wetland": 141
+          },
+          "detailedOffBed": {
+            "rough": 240,
+            "fairway": 46
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              100.0,
+              128.0,
+              72.0
+            ],
+            "offBed": [
+              110.0,
+              131.0,
+              55.0
+            ]
+          },
+          "mapSamplesRead": 429,
+          "mapExactWetlandCentres": 141,
+          "mapBlendedEndCaps": 2,
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        }
+      }
+    }
+  },
+  "flaggedRangeSections": {
+    "originalDetailedFairwayIndicesInclusive": [
+      20,
+      57
+    ],
+    "originalSourceFieldIndicesInclusive": [
+      20,
+      56
+    ],
+    "correctedDetailedRoughEndCapIndices": [
+      0,
+      142
+    ],
+    "correctedMapExactWetlandIndicesInclusive": [
+      1,
+      141
+    ],
+    "controlAtEpsg3006": [
+      668895,
+      6611690
+    ],
+    "storedHardwareViews": {
+      "detailed": {
+        "size": [
+          1280,
+          720
+        ],
+        "pixel": [
+          762,
+          500
+        ]
+      },
+      "map": {
+        "size": [
+          824,
+          1830
+        ],
+        "pixel": [
+          504,
+          1042
+        ]
+      }
+    }
+  }
+}
