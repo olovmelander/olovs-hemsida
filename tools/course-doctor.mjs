@@ -353,7 +353,7 @@ export function mapFindings(groundId, root = ROOT, { verifyLand = false } = {}) 
   else {
     const actual = read(club.file);
     if (actual.frame !== fingerprint || !Array.isArray(actual.buildings) || actual.buildings.length !== club.buildings) say('broken', 'map buildings', `${club.file}: frame or building count differs from the index`, 'node tools/bake-map-buildings.mjs');
-    else say('ok', 'map buildings', `${actual.buildings.length} of the club's own buildings, from their current models`);
+    else say('ok', 'map buildings', `${actual.buildings.length} mapped campus parts match their current models`);
   }
   return out;
 }
