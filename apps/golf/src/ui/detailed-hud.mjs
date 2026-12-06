@@ -99,14 +99,17 @@ export function installDetailedHud() {
       <li><span>Verktygspanel (Inspector)</span><b><kbd>I</kbd></b></li>
       <li><span>Greengrid / Banguide</span><b><kbd>G</kbd> · <kbd>B</kbd></b></li>
       <li><span>Skyltar på / av</span><b><kbd>M</kbd></b></li>
+      <li><span>Återställ kamera</span><b><kbd>0</kbd></b></li>
       <li><span>Ren vy (dölj reglage)</span><b><kbd>H</kbd></b></li>
-      <li><span>Stäng / Meny</span><b><kbd>Esc</kbd></b></li>
+      <li><span>Kortkommandon / Stäng</span><b><kbd>?</kbd> · <kbd>Esc</kbd></b></li>
     </ul>`;
 
   document.body.append(holePop, teePop, shortcutsPop);
 
   const allPops = [holePop, teePop, shortcutsPop];
-  function closeAllPops(except = null) {
+  let popReturnTo = null;
+  function closeAllPops(except = null, { restoreFocus = false } = {}) {
+    const anyOpen = allPops.some(p => p !== except && !p.hidden);
     for (const pop of allPops) {
       if (pop === except) continue;
       pop.hidden = true;
@@ -114,10 +117,17 @@ export function installDetailedHud() {
     cardHoleTrigger?.setAttribute('aria-expanded', String(!holePop.hidden));
     cardTeeBtn?.setAttribute('aria-expanded', String(!teePop.hidden));
     topHelpBtn?.setAttribute('aria-expanded', String(!shortcutsPop.hidden));
+    if (restoreFocus && anyOpen && !except && popReturnTo?.isConnected && popReturnTo.offsetParent !== null) {
+      const target = popReturnTo;
+      popReturnTo = null;
+      target.focus({ preventScroll: true });
+    } else if (!except) {
+      popReturnTo = null;
+    }
   }
 
   for (const pop of allPops) {
-    pop.querySelector('.det-pop-close')?.addEventListener('click', () => closeAllPops());
+    pop.querySelector('.det-pop-close')?.addEventListener('click', () => closeAllPops(null, { restoreFocus: true }));
     pop.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
     pop.addEventListener('pointerdown', e => e.stopPropagation());
   }
@@ -150,9 +160,39 @@ export function installDetailedHud() {
     cardHoleTrigger.setAttribute('aria-expanded', 'false');
     cardHoleTrigger.setAttribute('aria-label', 'Välj hål');
     const cno = document.getElementById('cno');
+    const cpi = document.getElementById('cpi');
     const mid = card.querySelector('.mid');
     if (cno) cardHoleTrigger.append(cno);
     if (mid) cardHoleTrigger.append(mid);
+
+    let formattingPi = false;
+    function syncHoleTriggerMeta() {
+      if (cpi && !formattingPi) {
+        const raw = cpi.textContent || '';
+        const parts = raw.split(' · ');
+        if (parts.length > 2 && !cpi.querySelector('.pi-meta')) {
+          formattingPi = true;
+          cpi.innerHTML = '';
+          const main = document.createElement('span');
+          main.className = 'pi-main';
+          main.textContent = parts.slice(0, 2).join(' · ');
+          const meta = document.createElement('span');
+          meta.className = 'pi-meta';
+          meta.textContent = ` · ${parts.slice(2).join(' · ')}`;
+          cpi.append(main, meta);
+          formattingPi = false;
+        }
+      }
+      const noText = cno?.textContent?.trim();
+      const piText = cpi?.textContent?.trim();
+      cardHoleTrigger.setAttribute('aria-label', noText
+        ? `Hål ${noText}${piText ? `, ${piText}` : ''}. Tryck för att byta hål.`
+        : 'Välj hål');
+    }
+    const holeMetaObs = new MutationObserver(syncHoleTriggerMeta);
+    if (cno) holeMetaObs.observe(cno, { childList: true, characterData: true, subtree: true });
+    if (cpi) holeMetaObs.observe(cpi, { childList: true, characterData: true, subtree: true });
+    syncHoleTriggerMeta();
 
     cardTeeBtn = document.createElement('button');
     cardTeeBtn.type = 'button';
@@ -172,6 +212,7 @@ export function installDetailedHud() {
       const willOpen = holePop.hidden;
       closeAllPops(willOpen ? holePop : null);
       if (willOpen) {
+        popReturnTo = cardHoleTrigger;
         syncHoleGrid();
         holePop.hidden = false;
         cardHoleTrigger.setAttribute('aria-expanded', 'true');
@@ -184,6 +225,7 @@ export function installDetailedHud() {
       const willOpen = teePop.hidden;
       closeAllPops(willOpen ? teePop : null);
       if (willOpen) {
+        popReturnTo = cardTeeBtn;
         syncTeeList();
         teePop.hidden = false;
         cardTeeBtn.setAttribute('aria-expanded', 'true');
@@ -204,7 +246,7 @@ export function installDetailedHud() {
       btn.setAttribute('aria-pressed', String(src.classList.contains('on')));
       btn.addEventListener('click', () => {
         src.click();
-        closeAllPops();
+        closeAllPops(null, { restoreFocus: true });
       });
       return btn;
     }));
@@ -257,7 +299,7 @@ export function installDetailedHud() {
       btn.innerHTML = `<span class="card-tee-dot" style="background:${color}"></span><b>${name}</b><span>${dist ? `${dist} m` : ''}</span>`;
       btn.addEventListener('click', () => {
         src.click();
-        closeAllPops();
+        closeAllPops(null, { restoreFocus: true });
       });
       return btn;
     }));
@@ -331,8 +373,9 @@ export function installDetailedHud() {
   topHelpBtn?.addEventListener('click', e => {
     e.stopPropagation();
     const willOpen = shortcutsPop.hidden;
-    closeAllPops(willOpen ? shortcutsPop : null);
+    closeAllPops(willOpen ? shortcutsPop : null, { restoreFocus: !willOpen });
     if (willOpen) {
+      popReturnTo = topHelpBtn;
       shortcutsPop.hidden = false;
       topHelpBtn.setAttribute('aria-expanded', 'true');
       shortcutsPop.querySelector('.det-pop-close')?.focus({ preventScroll: true });
@@ -391,12 +434,16 @@ export function installDetailedHud() {
     if (facts) railEl.insertBefore(mobileExtras, facts);
     else railEl.append(mobileExtras);
 
+    function closeRailForSubpanel() {
+      if (window.innerWidth <= 768) document.getElementById('railCloseBtn')?.click();
+      else if (!document.body.classList.contains('rail-folded')) toggleInspector();
+    }
     document.getElementById('detSheetNoteBtn')?.addEventListener('click', () => {
-      document.getElementById('railCloseBtn')?.click();
+      closeRailForSubpanel();
       document.getElementById('mobileNoteToggle')?.click();
     });
     document.getElementById('detSheetMiniBtn')?.addEventListener('click', () => {
-      document.getElementById('railCloseBtn')?.click();
+      closeRailForSubpanel();
       document.getElementById('mobileMiniToggle')?.click();
     });
 
@@ -427,12 +474,12 @@ export function installDetailedHud() {
       if (allPops.some(p => !p.hidden)) {
         event.preventDefault();
         event.stopPropagation();
-        closeAllPops();
+        closeAllPops(null, { restoreFocus: true });
         return;
       }
-      for (const [panel, launcher] of panels) {
+      for (const [panel] of panels) {
         if (panel?.classList.contains('mobile-open')) queueMicrotask(() => {
-          if (!panel.classList.contains('mobile-open')) launcher?.focus({ preventScroll: true });
+          if (!panel.classList.contains('mobile-open')) visibleSubpanelReturn()?.focus({ preventScroll: true });
         });
       }
       return;
@@ -446,9 +493,13 @@ export function installDetailedHud() {
       event.preventDefault();
       event.stopPropagation();
       const willOpen = shortcutsPop.hidden;
-      closeAllPops(willOpen ? shortcutsPop : null);
-      shortcutsPop.hidden = !willOpen;
-      topHelpBtn?.setAttribute('aria-expanded', String(willOpen));
+      closeAllPops(willOpen ? shortcutsPop : null, { restoreFocus: !willOpen });
+      if (willOpen) {
+        popReturnTo = topHelpBtn?.offsetParent !== null ? topHelpBtn : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+        shortcutsPop.hidden = false;
+        topHelpBtn?.setAttribute('aria-expanded', 'true');
+        shortcutsPop.querySelector('.det-pop-close')?.focus({ preventScroll: true });
+      }
       return;
     }
     if (lower === 'i') {
@@ -474,6 +525,12 @@ export function installDetailedHud() {
   }, true);
 
   /* ---- 9. Mirror mobile drawer aria-expanded & clean view focus ---- */
+  function visibleSubpanelReturn() {
+    const candidates = window.innerWidth <= 768
+      ? [detToolsBtn, document.getElementById('menuToggle')]
+      : [inspectorBtn, document.getElementById('menuToggle')];
+    return candidates.find(el => el && el.offsetParent !== null) || document.getElementById('menuToggle');
+  }
   const panels = [
     ['mini', 'mobileMiniToggle', 'miniCloseBtn'],
     ['note', 'mobileNoteToggle', 'noteCloseBtn'],
@@ -483,7 +540,7 @@ export function installDetailedHud() {
     const sync = () => launcher.setAttribute('aria-expanded', String(panel.classList.contains('mobile-open')));
     new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['class'] });
     sync();
-    close?.addEventListener('click', () => queueMicrotask(() => launcher.focus({ preventScroll: true })));
+    close?.addEventListener('click', () => queueMicrotask(() => visibleSubpanelReturn()?.focus({ preventScroll: true })));
   }
 
   const exit = document.getElementById('cleanExit');

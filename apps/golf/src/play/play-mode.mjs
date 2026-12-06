@@ -1371,7 +1371,7 @@ async function startPlay(h, query) {
     }
     if (card.strokes >= par + 5) {
       card.picked = true; settled('holed');
-      hud.banner('Plockad', `${card.strokes} slag – nästa hål`, 'bad');
+      hud.banner('Struket', `${card.strokes} slag – nästa hål`, 'bad');
       return pause(1.8, () => finishHole(false));
     }
     const name = shot.plugged ? 'Pluggad i bunkern' : LIE_NAME[surface] || surface;
@@ -1535,8 +1535,8 @@ async function startPlay(h, query) {
     const box = hud.openSheet(`
       <header class="pl-hero ${tone}">
         <span class="pl-k">Hål ${round.current}${H.name ? ` · ${H.name}` : ''} · par ${par} · ${formatLabel(round)}</span>
-        <h2>${card.picked ? 'Plockad' : scoreName(card.strokes, par)}</h2>
-        <p>${card.picked ? 'Bollen togs upp' : `<b>${card.strokes}</b> slag · <b>${card.putts}</b> puttar`}${card.penalties ? ` · ${card.penalties} pliktslag` : ''}${points != null ? ` · <b>${points}</b> poäng` : ''}</p>
+        <h2>${card.picked ? 'Struket' : scoreName(card.strokes, par)}</h2>
+        <p>${card.picked ? 'Bollen togs upp' : `<b>${card.strokes}</b> slag · <b>${card.putts}</b> ${card.putts === 1 ? 'putt' : 'puttar'}`}${card.penalties ? ` · ${card.penalties} pliktslag` : ''}${points != null ? ` · <b>${points}</b> poäng` : ''}</p>
       </header>
       <section>
         <div class="pl-tiles">${tile('Totalt', toPar, `${totals.strokes} slag`)}${stats.points != null ? tile('Poäng', stats.points) : ''}
@@ -1551,7 +1551,7 @@ async function startPlay(h, query) {
       </section>
       <div class="pl-actions">${next ? `<button class="pl-btn pl-primary" data-next type="button">Nästa hål · ${next}</button>` : ''}
       ${last && card.holed ? `<button class="pl-btn pl-ghost" data-replay-last type="button">Se sista slaget igen</button>` : ''}
-      ${bestShotReplay && !next && bestShotReplay.hole === round.current ? `<button class="pl-btn pl-ghost" data-replay-best type="button">Se rondens bästa slag</button>` : ''}
+      ${bestShotReplay && !next && bestShotReplay.hole === round.current ? `<button class="pl-btn pl-ghost" data-replay-best type="button">Se rundans bästa slag</button>` : ''}
       ${next ? '<button class="pl-btn pl-ghost" data-leave type="button">Spara och lämna</button>' : ''}
       <button class="pl-btn ${next ? 'pl-ghost' : 'pl-primary'}" data-end type="button">Avsluta rundan</button>
       <p class="pl-save-error" role="alert" data-save-error></p></div>`);
@@ -1603,6 +1603,10 @@ async function startPlay(h, query) {
      checkpoint brings the golfer back to the same ball (docs/ui-redesign-2026-11-25.md). */
   function leaveToMode(mode) {
     leaving = true;
+    if (typeof mode === 'object' && mode?.hub) {
+      afterPlayerPanels(() => location.assign(hubUrl(mode.hub)));
+      return;
+    }
     if (typeof mode === 'object' && mode?.sibling) {
       afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}${playUrl(mode.sibling)}`));
       return;
@@ -1631,11 +1635,21 @@ async function startPlay(h, query) {
     }
   }
   function wireRoundActions(box) {
+    const standalone = (practice && directPractice && !saved) || (ntp && ntp.fromStandalone);
     box.querySelector('[data-leave]')?.addEventListener('click', () => saveAndExit(box, false));
-    box.querySelector('[data-leave-lobby]')?.addEventListener('click', () => saveAndExit(box, false, 'lobby'));
+    box.querySelector('[data-leave-lobby]')?.addEventListener('click', () => {
+      if (standalone) leaveToSetup('lobby');
+      else saveAndExit(box, false, 'lobby');
+    });
+    for (const button of box.querySelectorAll('[data-open-hub]')) {
+      button.addEventListener('click', () => {
+        if (standalone) leaveToMode({ hub: button.dataset.openHub });
+        else saveAndExit(box, false, { hub: button.dataset.openHub });
+      });
+    }
     for (const button of box.querySelectorAll('[data-switch-mode]')) button.addEventListener('click', () => saveAndExit(box, false, button.dataset.switchMode));
     for (const button of box.querySelectorAll('[data-switch-sibling]')) button.addEventListener('click', () => saveAndExit(box, false, { sibling: button.dataset.switchSibling }));
-    box.querySelector('[data-end]').addEventListener('click', () => {
+    box.querySelector('[data-end]')?.addEventListener('click', () => {
       if (!leaving && !practice) panels.open({ name: 'end' });
     });
   }
@@ -1669,7 +1683,7 @@ async function startPlay(h, query) {
     if (!practice || state !== 'address') return;
     dropMode = false; holeMap.setDropMode(false);
     if (directPractice && !saved) {
-      afterPlayerPanels(() => location.assign(`${import.meta.env.BASE_URL}#spela`));
+      leaveToSetup('club');
       return;
     }
     if (directPractice) {
@@ -1740,7 +1754,7 @@ async function startPlay(h, query) {
     const doneHole = ntp.attempt >= ntp.attemptsPerHole;
     const doneAll = doneHole && ntp.holeIdx + 1 >= ntp.holes.length;
     pause(2.1, () => {
-      if (doneAll) { showNtpSummary(); return; }
+      if (doneAll) { ntp.finished = true; panels.open({ name: 'ntp-summary' }); return; }
       if (doneHole) {
         ntp.holeIdx++;
         ntp.attempt = 0;
@@ -1770,6 +1784,7 @@ async function startPlay(h, query) {
         <span class="pl-k">Närmast hål · ${h.courseName}</span>
         <h2>${isNewRecord ? 'Nytt banrekord!' : best ? fmt(best.dist) : 'Utmaningen klar'}</h2>
         <p>${valid.length} av ${ntp.results.length} slag i spel${best ? ` · bästa slag på hål ${best.hole}` : ''}</p>
+        <button type="button" class="pl-sheet-close" data-ntp-exit aria-label="Stäng">×</button>
       </header>
       <section>
         <div class="pl-tiles">
@@ -1782,8 +1797,18 @@ async function startPlay(h, query) {
         <button type="button" class="pl-btn pl-primary" data-ntp-again>Spela igen</button>
         <button type="button" class="pl-btn pl-ghost" data-ntp-exit>${ntp.fromStandalone ? 'Till klubbsidan' : 'Tillbaka till rundan'}</button>
       </div>`);
-    box.querySelector('[data-ntp-again]')?.addEventListener('click', () => { hud.closeSheet(); startNtp(); });
-    box.querySelector('[data-ntp-exit]')?.addEventListener('click', () => { hud.closeSheet(); endNtp(); });
+    box.querySelector('[data-ntp-again]')?.addEventListener('click', () => {
+      if (ntp) ntp.finished = false;
+      panels.close();
+      startNtp();
+    });
+    for (const exitBtn of box.querySelectorAll('[data-ntp-exit]')) {
+      exitBtn.addEventListener('click', () => {
+        if (ntp) ntp.finished = false;
+        panels.close();
+        endNtp();
+      });
+    }
     box.querySelector('[data-ntp-again]')?.focus();
   }
   function endNtp() {
@@ -1845,13 +1870,22 @@ async function startPlay(h, query) {
   const panels = createPanelHistory({ history, key: PLAY_MENU_KEY, course: slug, render(path, previous) {
     const panel = path.at(-1);
     if (panel?.name === 'end') showEndConfirmation();
-    else if (panel?.name === 'result') {
+    else if (panel?.name === 'ntp-summary') {
+      if (!ntp) { panels.back(); return; }
+      showNtpSummary();
+    } else if (panel?.name === 'result') {
       if (!hud.openResult()) { panels.back(); return; }
     } else if (panel?.name === 'menu') {
       menuTab = panel.tab;
       showMenu();
     } else if (state === 'holed') holeSheet();
-    else hud.closeSheet();
+    else {
+      hud.closeSheet();
+      if (previous.at(-1)?.name === 'ntp-summary' && ntp?.finished) {
+        ntp.finished = false;
+        endNtp();
+      }
+    }
     if (previous.at(-1)?.name === 'end' && panel?.name !== 'end') hud.sheet.querySelector('[data-end]')?.focus();
     menuButton.setAttribute('aria-expanded', String(path.some(layer => layer.name === 'menu')));
   } });
@@ -1861,7 +1895,7 @@ async function startPlay(h, query) {
   }
   function showMenu() {
     hud.toggleSetup(false);
-    const seg = (key, options, current) => `<div class="pl-seg" role="group" data-seg="${key}">${Object.entries(options).map(([id, o]) =>
+    const seg = (key, label, options, current) => `<div class="pl-seg" role="group" aria-label="${label}" data-seg="${key}">${Object.entries(options).map(([id, o]) =>
       `<button type="button" data-v="${id}" aria-pressed="${id === current}">${o.label || o}</button>`).join('')}</div>`;
     const tab = menuTab;
     const holeCards = h.holes.map(H => {
@@ -1892,19 +1926,19 @@ async function startPlay(h, query) {
         <p class="pl-note" data-cond-note>${conditions.note}</p>
       </section>
       <section class="pl-menu" id="pl-panel-game" role="tabpanel" aria-labelledby="pl-tab-game" data-panel="game" ${tab === 'game' ? '' : 'hidden'}>
-        <div class="pl-row"><span>Svårighet</span>${seg('difficulty', DIFFICULTY, settings.difficulty)}</div>
-        <div class="pl-row"><span>Sving</span>${seg('method', SWING_METHODS, settings.method)}</div>
-        <div class="pl-row"><span>Greenhastighet</span>${seg('greenSpeed', GREEN_SPEEDS, settings.greenSpeed)}</div>
-        <div class="pl-row"><span>Gimme-cirkel</span>${seg('gimme', GIMME_RANGES, settings.gimme)}</div>
+        <div class="pl-row"><span>Svårighet</span>${seg('difficulty', 'Svårighet', DIFFICULTY, settings.difficulty)}</div>
+        <div class="pl-row"><span>Sving</span>${seg('method', 'Sving', SWING_METHODS, settings.method)}</div>
+        <div class="pl-row"><span>Greenhastighet</span>${seg('greenSpeed', 'Greenhastighet', GREEN_SPEEDS, settings.greenSpeed)}</div>
+        <div class="pl-row"><span>Gimme-cirkel</span>${seg('gimme', 'Gimme-cirkel', GIMME_RANGES, settings.gimme)}</div>
         <div class="pl-row"><span>Klädpalett</span><div class="pl-pal-row" role="group" aria-label="Klädpalett">${palButtons}</div></div>
-        <div class="pl-row"><span>Spelhand</span>${seg('handed', HANDED_OPTS, settings.handed)}</div>
-        <div class="pl-row"><span>Mulligan</span>${seg('mulligans', ON_OFF, round.mulligans ? 'on' : 'off')}</div>
+        <div class="pl-row"><span>Spelhand</span>${seg('handed', 'Spelhand', HANDED_OPTS, settings.handed)}</div>
+        <div class="pl-row"><span>Mulligan</span>${seg('mulligans', 'Mulligan', ON_OFF, round.mulligans ? 'on' : 'off')}</div>
         <div class="pl-row"><span>Spelhandicap</span><div class="pl-stepper" role="group" aria-label="Spelhandicap">
           <button type="button" data-hcp="-1" ${practice ? 'disabled' : ''} aria-label="Sänk spelhandicap">−</button><output data-hcp-value>${round.handicap ?? 'Ingen'}</output>
           <button type="button" data-hcp="1" ${practice ? 'disabled' : ''} aria-label="Höj spelhandicap">+</button></div></div>
-        <div class="pl-row"><span>Ljud</span>${seg('sound', ON_OFF, settings.sound ? 'on' : 'off')}</div>
-        <div class="pl-row"><span>Tour-publik</span>${seg('gallery', ON_OFF, settings.gallery ? 'on' : 'off')}</div>
-        <div class="pl-row"><span>Hålöverflygning</span>${seg('flyover', ON_OFF, settings.flyover ? 'on' : 'off')}</div>
+        <div class="pl-row"><span>Ljud</span>${seg('sound', 'Ljud', ON_OFF, settings.sound ? 'on' : 'off')}</div>
+        <div class="pl-row"><span>Tour-publik</span>${seg('gallery', 'Tour-publik', ON_OFF, settings.gallery ? 'on' : 'off')}</div>
+        <div class="pl-row"><span>Hålöverflygning</span>${seg('flyover', 'Hålöverflygning', ON_OFF, settings.flyover ? 'on' : 'off')}</div>
         <div class="pl-row"><span>Träning</span><button type="button" class="pl-btn pl-ghost" data-practice ${state === 'address' && !ntp ? '' : 'disabled'}>${practice ? practiceExitLabel() : 'Öva slag här'}</button></div>
         <div class="pl-row"><span>Ren vy</span><button class="pl-btn pl-ghost" type="button" data-clean>Dölj panelerna (H)</button></div>
         <div class="pl-row"><span>Visa hålet i</span><div class="pl-switch">
@@ -1912,14 +1946,20 @@ async function startPlay(h, query) {
           <button class="pl-btn pl-ghost" type="button" data-switch-mode="map" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Lätt 3D</button></div></div>
         ${siblingLayouts.length ? `<div class="pl-row"><span>Byt bana på klubben</span><div class="pl-switch">${siblingLayouts.map(other =>
           `<button class="pl-btn pl-ghost" type="button" data-switch-sibling="${other.slug}" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>${layoutLabel(other)}</button>`).join('')}</div></div>` : ''}
-        <div class="pl-row"><span>Klubblobby</span><button class="pl-btn pl-ghost" type="button" data-leave-lobby ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Alla klubbar</button></div>
+        <div class="pl-row"><span>Klubblobby</span><button class="pl-btn pl-ghost" type="button" data-leave-lobby ${(practice && (!directPractice || saved)) || (ntp && !ntp.fromStandalone) || state !== 'address' ? 'disabled' : ''}>Alla klubbar</button></div>
+        <div class="pl-row"><span>Appen</span><div class="pl-switch">
+          <button class="pl-btn pl-ghost" type="button" data-open-hub="statistik" ${(practice && (!directPractice || saved)) || (ntp && !ntp.fromStandalone) || state !== 'address' ? 'disabled' : ''}>Statistik</button>
+          <button class="pl-btn pl-ghost" type="button" data-open-hub="vanner" ${(practice && (!directPractice || saved)) || (ntp && !ntp.fromStandalone) || state !== 'address' ? 'disabled' : ''}>Vänner</button>
+          <button class="pl-btn pl-ghost" type="button" data-open-hub="installningar" ${(practice && (!directPractice || saved)) || (ntp && !ntp.fromStandalone) || state !== 'address' ? 'disabled' : ''}>Inställningar</button></div></div>
       </section>
       <section class="pl-menu" id="pl-panel-card" role="tabpanel" aria-labelledby="pl-tab-card" data-panel="card" ${tab === 'card' ? '' : 'hidden'}>
         ${scorecardHtml(round, h.holes, n => pointsOn(round, h.holes, n))}
       </section>
-      <div class="pl-actions"><button class="pl-btn pl-primary" data-resume type="button">Fortsätt spela</button>
-      <button class="pl-btn pl-ghost" data-leave type="button" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Spara och lämna</button>
-      <button class="pl-btn pl-ghost" data-end type="button" ${practice || ntp || state !== 'address' ? 'disabled' : ''}>Avsluta rundan</button>
+      <div class="pl-actions"><button class="pl-btn pl-primary" data-resume type="button">${practice ? 'Fortsätt träna' : ntp ? 'Fortsätt utmaningen' : 'Fortsätt spela'}</button>
+      ${practice || ntp
+        ? `<button class="pl-btn pl-ghost" data-exit-submode type="button" ${state !== 'address' ? 'disabled' : ''}>${practice ? practiceExitLabel() : (ntp.fromStandalone ? 'Avsluta utmaningen' : 'Tillbaka till rundan')}</button>`
+        : `<button class="pl-btn pl-ghost" data-leave type="button" ${state !== 'address' ? 'disabled' : ''}>Spara och lämna</button>
+      <button class="pl-btn pl-ghost" data-end type="button" ${state !== 'address' ? 'disabled' : ''}>Avsluta rundan</button>`}
       <p class="pl-save-error" role="alert" data-save-error></p></div>`);
     for (const group of box.querySelectorAll('[data-seg]')) {
       group.addEventListener('click', e => {
@@ -2002,6 +2042,10 @@ async function startPlay(h, query) {
       showHud(); fillGuide();
     });
     box.querySelector('[data-practice]').addEventListener('click', () => practice ? endPractice() : startPractice());
+    box.querySelector('[data-exit-submode]')?.addEventListener('click', () => {
+      if (practice) endPractice();
+      else if (ntp) { panels.close(); endNtp(); }
+    });
     box.querySelector('[data-clean]').addEventListener('click', () => { panels.close(); setClean(true); });
     box.querySelector('[data-resume]').addEventListener('click', () => panels.close());
     box.querySelector('[data-sheet-close]')?.addEventListener('click', () => panels.close());
@@ -2012,6 +2056,7 @@ async function startPlay(h, query) {
   }
 
   /* -- input: keys first in line, a drag on the course to aim, a controller -- */
+  hud.sheet.addEventListener('click', e => { if (e.target === hud.sheet) backFromSheet(); }, { signal: abort.signal });
   const wake = () => audio.unlock();
   addEventListener('pointerdown', wake, { capture: true, signal: abort.signal });
   addEventListener('keydown', e => {
@@ -2091,7 +2136,11 @@ async function startPlay(h, query) {
     else if (lower === 'g') setView(view === 'green' ? 'bakom' : 'green');
     else if (lower === 'b') hud.toggleGuide();
     else if (lower === 'l') cycleLight();
-    else if (lower === 'm') { holeMap.setSmall(!holeMap.small); settings.bigMap = !holeMap.small; saveSettings(settings); }
+    else if (lower === 'm') {
+      const toggle = hud.root.querySelector('[data-map-toggle]');
+      if (toggle?.getClientRects().length) toggle.click();
+      else { holeMap.setSmall(!holeMap.small); settings.bigMap = !holeMap.small; saveSettings(settings); }
+    }
     else if (lower === 'p' && practice && state === 'address') { startHole(((round.current - 2 + h.holes.length) % h.holes.length) + 1); }
     else if (lower === 'n' && practice && state === 'address') { startHole((round.current % h.holes.length) + 1); }
     else if (lower === 'h') setClean(true);
