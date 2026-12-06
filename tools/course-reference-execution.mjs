@@ -42,7 +42,7 @@ export function bootRowProblem(row, quality, backend) {
   if (row.actualSlug !== row.slug || row.active !== backend || row.quality !== quality || row.qualityLocked !== true)
     return 'the renderer reported a different course, quality or backend';
   if (!(row.frames >= 30) || !(row.bootSeconds >= 0) || !Array.isArray(row.errors)) return 'no completed clean 30-frame observation';
-  if (!row.adapter?.name || row.adapter.fallback === true || /swiftshader|llvmpipe|softpipe|software|basic render|warp rasterizer/i.test(row.adapter.name))
+  if (!row.adapter?.name || row.adapter.fallback === true || /swiftshader|llvmpipe|softpipe|software|basic render|\bwarp\b/i.test(row.adapter.name))
     return 'the actual hardware adapter was unavailable or software';
   if (!Number.isInteger(row.vertexOutputs?.max) || row.vertexOutputs.max > 15) return 'vertex output limit was not verified';
   return null;
@@ -79,15 +79,19 @@ export function assessBoots({ root, slugs, identity, revisions, reports, tool })
   return rows;
 }
 
-export async function gpuReferenceFindings(root, slugs, revisions) {
+export async function localBootIdentity(root, slugs, builtOnly = false) {
   // The executable comes from dist. The published course inputs and current source revisions must also match it.
   const readText = file => {
     const rel = file.replace(/^(?:\.\/|\/)+/, '');
-    const compiled = rel === 'index.html' || rel === 'course-startup-build.json' || rel.startsWith('assets/');
+    const compiled = builtOnly || rel === 'index.html' || rel === 'course-startup-build.json' || rel.startsWith('assets/');
     return fs.promises.readFile(path.join(root, compiled ? 'apps/golf/dist' : 'apps/golf/public', rel), 'utf8');
   };
+  return gpuBootIdentity(readText, slugs);
+}
+
+export async function gpuReferenceFindings(root, slugs, revisions) {
   try {
-    return assessBoots({ root, slugs, revisions, identity: await gpuBootIdentity(readText, slugs),
+    return assessBoots({ root, slugs, revisions, identity: await localBootIdentity(root, slugs),
       reports: receipts(path.join(root, bootDir)), tool: hash(fs.readFileSync(path.join(root, 'tools/check-gpu-clean-boot.mjs'))) });
   } catch (error) {
     return [{ about: 'GPU boots', level: 'broken', text: 'Cannot verify GPU boot evidence: ' + error.message,
@@ -95,7 +99,7 @@ export async function gpuReferenceFindings(root, slugs, revisions) {
   }
 }
 
-export function assessRehearsal({ root, ground, commit, tree, dirty, required, reports }) {
+export function assessRehearsal({ root, ground, commit, tree, dirty, required, reports, identity }) {
   const run = 'node tools/course-rehearsal.mjs --ground ' + ground + ' --ref ' + commit + ' --base origin/main';
   const current = reports.find(({ data }) => data.commit === commit && (!data.ground || data.ground === ground));
   const data = current?.data;
@@ -108,6 +112,9 @@ export function assessRehearsal({ root, ground, commit, tree, dirty, required, r
     const dir = path.dirname(current.file);
     const missing = required.filter(id => !data.steps?.some(step => step.id === id && step.ok === true));
     if (missing.length) issue = 'missing successful rehearsal steps: ' + missing.join(', ');
+    else if (!data.built || !isDeepStrictEqual(data.built.player, identity?.player) ||
+      Object.entries(identity?.routes ?? {}).some(([slug, current]) => !isDeepStrictEqual(data.built.routes?.[slug], current)))
+      issue = 'the clean checkout built a different player or course candidate';
     else for (const step of data.steps) {
       const log = path.join(dir, path.basename(step.log));
       if (!fs.existsSync(log) || hash(fs.readFileSync(log)) !== step.sha256) { issue = 'missing or changed rehearsal log for ' + step.id; break; }
@@ -119,11 +126,16 @@ export function assessRehearsal({ root, ground, commit, tree, dirty, required, r
     text: issue || 'All rehearsal steps passed in a clean checkout of ' + commit.slice(0, 12), ...(issue ? { run } : {}) };
 }
 
-export function rehearsalReferenceFinding(root, ground, required) {
+export async function rehearsalReferenceFinding(root, ground, required, slugs) {
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
   try {
     const commit = git('rev-parse', 'HEAD'), dirty = git('diff', '--name-only', 'HEAD');
-    return assessRehearsal({ root, ground, commit, tree: git('rev-parse', 'HEAD^{tree}'), dirty, required, reports: receipts(path.join(root, rehearsalDir), true) });
+    const reports = receipts(path.join(root, rehearsalDir), true);
+    // Keep an actual admission failure visible even before the working checkout has a usable player build.
+    let identity;
+    if (reports.find(r => r.data.commit === commit && (!r.data.ground || r.data.ground === ground))?.data.status === 'passed')
+      identity = await localBootIdentity(root, slugs);
+    return assessRehearsal({ root, ground, commit, tree: git('rev-parse', 'HEAD^{tree}'), dirty, required, reports, identity });
   } catch (error) {
     return { about: 'clean rehearsal', level: 'broken', evidence: rehearsalDir, text: 'Cannot verify the clean rehearsal: ' + error.message,
       run: 'node tools/course-rehearsal.mjs --ground ' + ground + ' --ref HEAD --base origin/main' };

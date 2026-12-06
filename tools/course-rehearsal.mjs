@@ -27,7 +27,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { writeExecution } from './course-reference-execution.mjs';
+import { localBootIdentity, writeExecution } from './course-reference-execution.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -102,7 +102,9 @@ const git = (args, cwd = ROOT) => { const run = spawnSync('git', args, { cwd, en
 async function main() {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground'), ref = flag('ref') ?? 'HEAD', base = flag('base') ?? 'origin/main', only = (flag('only') ?? '').split(',').filter(Boolean);
-  const commit = git(['rev-parse', ref]), baseSha = git(['rev-parse', base]);
+  const commit = git(['rev-parse', ref]), namedBase = git(['rev-parse', base]);
+  // On main itself, check what the release introduced against its first parent.
+  const baseSha = base === 'origin/main' && namedBase === commit ? git(['rev-parse', commit + '^1']) : namedBase;
   // The repository's first checkout holds the Pixi environment and the PROJ grid; a worktree, where most sittings
   // work, has neither. The rehearsal is run from either, and its own worktree lies beside the others.
   const home = path.dirname(git(['rev-parse', '--path-format=absolute', '--git-common-dir']));
@@ -149,6 +151,10 @@ async function main() {
     if (code && step.retry) { again = true; fs.appendFileSync(log, '\n--- the step failed; run once more ---\n'); code = await attempt(); }
     const seconds = Math.round((Date.now() - started) / 1000);
     const bytes = fs.readFileSync(log);
+    if (!code && step.id === 'build') {
+      const { courses } = JSON.parse(fs.readFileSync(path.join(worktree, 'apps/golf/dist/courses/index.json'), 'utf8'));
+      receipt.built = await localBootIdentity(worktree, courses.map(course => course.slug), true);
+    }
     receipt.steps.push({ id: step.id, ok: code === 0, attempts: again ? 2 : 1, seconds, log: path.basename(log),
       sha256: createHash('sha256').update(bytes).digest('hex') });
     if (code) {

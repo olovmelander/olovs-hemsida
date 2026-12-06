@@ -80,14 +80,16 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
     const log = id + '.log'; fs.writeFileSync(path.join(root, log), 'passed ' + id);
     return { id, ok: true, log, sha256: sha('passed ' + id) };
   });
-  const data = { schema: 1, commit, base, tree, ground: null, status: 'passed', steps };
+  const identity = { player: { '/assets/main-test.js': sha('example') }, routes: { tjusta: { pack: sha('example pack') } } };
+  const data = { schema: 1, commit, base, tree, ground: null, status: 'passed', steps, built: identity };
   const inspect = (data, dirty = '') => assessRehearsal({ root, commit, tree, dirty, ground: 'tjusta', required,
-    reports: [{ file: path.join(root, 'receipt.json'), data }] });
+    reports: [{ file: path.join(root, 'receipt.json'), data }], identity });
   assert.equal(inspect(data).level, 'ok');
   assert.match(inspect({ ...data, steps: steps.slice(1) }).text, /install/);
   assert.match(inspect({ ...data, status: 'failed', failedStep: 'check-new' }).text, /failed at check-new/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
+  assert.match(inspect({ ...data, built: { ...identity, player: {} } }).text, /different player/);
   fs.appendFileSync(path.join(root, 'suite.log'), 'altered');
   assert.match(inspect(data).text, /changed rehearsal log for suite/);
   const file = 'walkthrough.md', generated = () => new Map([['status', 'today']]);
