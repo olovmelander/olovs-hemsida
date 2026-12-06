@@ -985,9 +985,16 @@ test('real club model replacements distinguish masses from site pieces and rejec
   assert.ok(good.masses.some(mass=>mass.id==='clubhouse-terrace'));
   assert.ok(good.masses.some(mass=>mass.id==='range-shelter'));
   assert.ok(!good.nonBuildings.includes('clubhouse-terrace'));
-  record.buildings.find(b => b.id === 'clubhouse').origin[0] += 10;
+  const clubhouse = record.buildings.find(b => b.id === 'clubhouse');
+  const moveEast = metres => {
+    for (const point of clubhouse.openMesh.vertices) point[0] += metres * 100;
+    for (const foot of clubhouse.feet) foot[0] += metres;
+  };
+  moveEast(10);
+  assert.deepEqual(buildingDrawProof(args).errors, ['clubhouse: map building shape or position differs from detailed GLB']);
+  moveEast(-10);
+  assert.deepEqual(buildingDrawProof(args).errors, []);
   record.replaces.ids = record.replaces.ids.filter(id => id !== 'w48232863');
-  assert.match(buildingDrawProof(args).errors.join('\n'), /clubhouse: map building shape or position differs/);
   assert.match(buildingDrawProof(args).errors.join('\n'), /w48232863: footprint remains/);
 });
 
