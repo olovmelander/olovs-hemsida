@@ -78,7 +78,7 @@ one change with one bake:
    later is changed in both. Proposed: the build tools read the card, and the start menu's tables are generated
    from the cards into one file.
 4. **Eight grounds have no one command.** A republish with an own builder is a chain typed by hand (a dozen steps
-   at VeckefjÃ¤rden). Proposed: each such ground's card lists its builder's commands, and `course-rebuild.mjs`
+   at Veckefjärden). Proposed: each such ground's card lists its builder's commands, and `course-rebuild.mjs`
    runs them between `review` and `roofs`.
 5. Done the same day: see 11 above. (The tree stage scanned its whole raster once for every tree: 9,184 records at
    Tjusta, each a pass over 268 million cells, 72% of the stage.)
@@ -117,7 +117,7 @@ one change with one bake:
 - **A new ground has no baseline;** placed trees need the first generation as theirs.
 - **Line endings are part of a checksum,** and published JSON is canonical (`v2-index.json` has no final newline).
 - **A campus model starts from the laser:** roof breaks and cornices tabulated along the building's own axes,
-  then a photograph for the order of the faÃ§ade, and a list of what was estimated. A mapped footprint can lie a
+  then a photograph for the order of the façade, and a list of what was estimated. A mapped footprint can lie a
   degree off its roof: fit a line through the ridge's own returns and read every level again in that frame. A
   dark roof returns little, and its shadow on a morning photo looks like a lean-to: the ground returns under it
   say which (Tjusta's barn).
@@ -174,7 +174,7 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
-- **Check the result of the paint operation.** Bro Hof's published lake held 29 islands. LÃ¤tt 3D delivered 20
+- **Check the result of the paint operation.** Bro Hof's published lake held 29 islands. Lätt 3D delivered 20
   to its white-water mask because an array index became the minimum size of each successive island. Executing
   the two canvas passes on the real pack found all nine lost cutouts. The same check catches water redrawn over
   Tjusta's concrete deck, a dropped gravel forecourt and filled grass islands in waste sand.
@@ -194,22 +194,22 @@ one change with one bake:
   the measured indentation on the main fairway. A visual look and a measured boundary
   residual answer different questions.
 
-- **Take mowing-edge measurements after the last crop, smooth and coordinate rounding.** On 6 December 2026 Tjustaâ€™s
+- **Take mowing-edge measurements after the last crop, smooth and coordinate rounding.** On 6 December 2026 Tjusta’s
   accepted 1st, 7th and 14th fairways had inward bites of about 6, 14 and 7 m. The existing snap and ring review had
-  admitted all three. Two photo years showed hole 1â€™s misplaced cut while three independent paved junctions had zero
+  admitted all three. Two photo years showed hole 1’s misplaced cut while three independent paved junctions had zero
   measurable east/north shift at 0.25 m sampling. Continuous photo transects with the fit held fixed brought those arcs
   inside 1.5 m and their adjacent controls within 1 m. On a previously unseen Stadium 4 arc the greatest residual
   fell from 7.56 to 0.80 m. Stadium 1 stayed within 0.64 m. On the separate held-out Tjusta 11 arc the frozen fit still
   missed by 4.04 m and blocked trace. The pre-split 17.90 ha outline showed the opposite error: at the same
-  five hole 7 stations the old edge lay 4.40â€“10.56 m outside the cut, while the subsequent bite lay inside. Read a separate source arc before correcting it and retain that initial failure.
+  five hole 7 stations the old edge lay 4.40–10.56 m outside the cut, while the subsequent bite lay inside. Read a separate source arc before correcting it and retain that initial failure.
   Tjusta 18 also showed why the written ring matters: two protection-clipped segments first crossed at centimetre
   precision. The trace now keeps its prior ring in that case. Photo-station records, source hashes and reproducible
-  measurements live beside each routingâ€™s mapping. Castle retained all 20 fairways and ten waste-sand features; a separate blind Castle 1 control passed within 0.66 m.
+  measurements live beside each routing’s mapping. Castle retained all 20 fairways and ten waste-sand features; a separate blind Castle 1 control passed within 0.66 m.
 
 - **Read the benchmark for the active round.** The doctor missed the suffixed
-  benchmark files for Johannesberg R6 and NorrfÃ¤llsviken R4. Johannesberg measured
+  benchmark files for Johannesberg R6 and Norrfällsviken R4. Johannesberg measured
   0.934 precision and 0.810 recall on 105 crowns and has a recorded exception.
-  NorrfÃ¤llsviken measured 0.938 for both on 112 crowns. Bro Hof measured
+  Norrfällsviken measured 0.938 for both on 112 crowns. Bro Hof measured
   0.784 and 0.807 on 166 crowns. Its production record preserves the owner's earlier
   publication decision. The doctor now uses the tree pipeline's own benchmark gate
   and separately reports that historical decision.

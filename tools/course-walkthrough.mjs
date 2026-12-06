@@ -342,7 +342,7 @@ function holesBlock(f) {
   const parts = f.routings.map(x => {
     const rows = x.holes.map(h => [h.n, h.name, h.par, h.index ?? '', h.back != null ? `${h.back} m` : '', h.decks, h.bunkers, h.water.join(', '),
       h.card != null ? metres(h.card) : '', h.flags.join('; '),
-      `${link('tee', x.slug, `hal=${h.n}&vy=tee`)} Â· ${link('green', x.slug, `hal=${h.n}&vy=green`)} Â· ${link('map', x.slug, `hal=${h.n}&karta=1`)}`]);
+      `${link('tee', x.slug, `hal=${h.n}&vy=tee`)} · ${link('green', x.slug, `hal=${h.n}&vy=green`)} · ${link('map', x.slug, `hal=${h.n}&karta=1`)}`]);
     return `### ${x.label}\n\n${table(['Hole', 'Name', 'Par', 'Index', 'Back tee', 'Decks', 'Bunkers', 'Beside it', 'Card', 'To look at', 'Open'], rows)}`;
   });
   return `## Hole by hole\n\n"Card" is the worst distance between a tee's mark and its card length. "To look at" lists what the checks flag;\nan empty cell is no promise that the hole is right.\n\n${parts.join('\n\n')}`;
