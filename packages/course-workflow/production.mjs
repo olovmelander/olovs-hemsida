@@ -47,9 +47,9 @@ export function configuredWorkflow(ctx) {
     w.stages[stage] = {
       command: ['node', 'packages/course-workflow/production.mjs', '--ground', ctx.groundId, '--stage', stage],
       inputs: stage === 'sources' ? inputs : [ctx.configPath,
-        ...(stage === 'terrain' ? inputs.filter(p => p.includes('-ground-rings/') || p.includes('/grounds/')) : []),
+        ...(stage === 'terrain' ? inputs.filter(p => p.startsWith(ctx.config.terrain.directory + '/') || p.includes('/grounds/')) : []),
         ...(stage === 'mapping' ? [...inputs.filter(p => ctx.config.courses.some(c => p.startsWith(`${c.player.build}/`)) || p === ctx.workflow.sourceManifest), ...water] : []),
-        ...(stage === 'vegetation' ? inputs.filter(p => p.includes('-vegetation/') || p.includes('/objects/')) : []),
+        ...(stage === 'vegetation' ? inputs.filter(p => p.startsWith(ctx.config.vegetation.directory + '/') || p.includes('/objects/')) : []),
         `${base}/sources`,
         ...(previous && previous !== 'sources' ? [previous === 'assemble' ? w.publicRoot : `${base}/${previous}`] : []),
         ...(['vegetation', 'assemble'].includes(stage) ? [`${base}/terrain`] : []),

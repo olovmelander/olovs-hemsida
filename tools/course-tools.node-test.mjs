@@ -410,10 +410,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
   const trees = broHof.find(f => f.about === 'trees');
-  assert.equal(trees.level, 'todo', 'an old publication decision does not classify an unapproved gate failure as an owner request');
-  assert.match(trees.text, /0\.784.*0\.807.*166.*no exception/);
+  assert.equal(trees.status, 'historical-acceptance');
+  assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
+  assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...release, `trees: ${trees.text}`].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -820,7 +821,8 @@ test('rebuilt grid models publish the source IDs and unique water pieces, histor
   const { model, traced } = drawingFixture('tjusta');
   const heightfields = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/heightfields.json')));
   const vectors = m => JSON.parse(inflateStream(readPack(compilePack({ model: m, heightfields, slug: 'tjusta', tracedWater: traced })).sv));
-  assert.equal(vectors(model).drawRecordVersion, undefined);
+  const { drawRecordVersion, ...historical } = model;
+  assert.equal(vectors(historical).drawRecordVersion, undefined);
   const fresh = vectors({ ...model, drawRecordVersion: 1 });
   assert.equal(fresh.drawRecordVersion, 1);
   assert.equal(fresh.holes[0].bunkers[0].id, model.holes[0].bunkers[0].sourceFeatureId);
