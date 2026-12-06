@@ -797,7 +797,8 @@ test('leaf-on crown confirmation follows measured height displacement and preser
   assert.equal(meetsPresence(crownPresence(evidence, { ...crown, easting: 30 }, rule), rule), true);
 });
 
-test('both Tjusta tree samples retain failed gates and the second held-out holes are new', () => {
+test('both Tjusta tree samples retain failed gates and the second held-out holes are new', async () => {
+  const { gateReport } = await import('./benchmark.mjs');
   const ctx = loadGroundConfig(ROOT, 'tjusta');
   const data = file => JSON.parse(fs.readFileSync(ctx.reviewFile(file)));
   const oldHoles = new Set(data('reference-windows.json').windows.flatMap(window => window.holes));
@@ -806,4 +807,18 @@ test('both Tjusta tree samples retain failed gates and the second held-out holes
   }
   assert.equal(evaluateGate(data('benchmark.json'), ctx.roundOf('r1')).status, 'FAIL');
   assert.equal(evaluateGate(data('benchmark-r2.json'), ctx.roundOf('r2')).status, 'FAIL');
+  for (const roundId of ['r1', 'r2']) {
+    const current = loadGroundConfig(ROOT, 'tjusta', { round: roundId });
+    const report = gateReport(current);
+    assert.equal(report.verdict.allowed, false);
+    assert.equal(report.pending, null);
+    assert.equal(report.verdict.retainedGate.decidedOn, '2026-12-06');
+    assert.match(report.verdict.note, /keeps both 90% thresholds/);
+    const changed = structuredClone(current.config);
+    const decision = changed.ownerDecisions.find(d => d.status === 'retain-placement-gate');
+    decision.benchmarks.find(b => b.round === roundId).sha256 = '0'.repeat(64);
+    const superseded = gateReport({ ...current, config: changed });
+    assert.equal(superseded.verdict.allowed, false);
+    assert.equal(superseded.verdict.retainedGate, undefined);
+  }
 });

@@ -1,6 +1,6 @@
 # Tjusta tree and height review, 6 December 2026
 
-Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. The sitting records measurements for a future build and has no owner exception or promoted tree generation.
+Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. On 6 December 2026 the owner delegated the threshold decision. The project keeps the existing minimum of 90% precision and 90% recall on a fresh unseen sample. Both trials remain failed and the published population stays in place. The decision pins the two measured benchmarks and grants neither trial a publication exception. [Decision record](../../../../../course-workflows/tjusta/trees.json)
 
 | Unseen sample | Method | Matched / reference | Extra | Precision | Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -19,6 +19,22 @@ The interpreter read both photos, the two colour infrared images, laser hillshad
 R1 produced 26 extras in the thinned plot and 15 in the felled plot. Comparing April crowns with timber piles, bare extraction tracks and surviving June crowns supports a temporal cause. The R2 rule used a relief-adjusted disc on the June RGBI and held calibration recall fixed. During calibration extras fell from 71 to 44 with 210 correct matches both ways. On the separate sample it removed one true crown and one extra. The original logged parcel supplied no geographically independent repeat of the same logging operation. [First benchmark](benchmark.json) · [Second benchmark](benchmark-r2.json)
 
 R2 recalled 29/33 in closed forest, 28/42 on edges, 20/32 in groups and 2/2 isolated trees. The mixed edge by the sixteenth and the group by the sixth account for 19 of its 30 missed trees. At 3–8 m it found 6/15. On interpreter-labelled broadleaf it found 18/34, versus 58/68 conifers. In R1 the April conifer/broadleaf rule matched the interpreter on 94 held-out typed examples, which only measures already matched and typed crowns. The photos did not establish a publishable pine/spruce breakdown. [R2 measurements by plot and stratum](benchmark-r2.json) · [Type-rule sample](type-rule.json)
+
+### Lower crowns and a third placement round
+
+The second detector missed 30 of its 109 unseen trees. A follow-up used all 22 previously scored windows as calibration. They contain 339 trees on 18 primary holes. A candidate would need at least 306 matches while retaining 90% precision to justify freezing it and interpreting a fresh sample. [Study receipt](low-tree-feasibility.json)
+
+| Combined calibration method | Matched | Extra | Missed | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Published individuals and stands | 154 | 107 | 185 | 59.0% | 45.4% |
+| Locked R2 detector | 289 | 52 | 50 | 84.8% | 85.3% |
+| Best balance after restoring photo-supported low laser tops | 289 | 51 | 50 | 85.0% | 85.3% |
+| Best recall at 90% precision, across both searches | 240 | 24 | 99 | 90.9% | 70.8% |
+| Highest recall in the native-photo fusion search | 293 | 89 | 46 | 76.7% | 86.4% |
+
+The first search tested 1,648 selections across 16 typed, finer broadleaf and photo-refereed laser geometries. Its spectral classifier learned on other primary holes for each prediction. The second search tested 960 selections using 2,095 pretrained crown boxes from the native June RGB image. Both re-used the April 2021 canopy, measured relief displacement and the original 4 m matching rule. The best balanced result matched 35 of 47 trees at 3–8 m and 41 of 57 grouped trees. Eighteen of the 52 R2 extra crowns came from the two harvested plots. Another 17 came from two standing woods. A felling correction alone cannot account for those errors. [Source interpretations](reference-annotations-r2.json)
+
+No selection met both thresholds. R1 and R2 keep their original held-out scores. The follow-up produced no third detector lock, newly scored geographic window, owner decision or publication. Two independent executions reproduced every photo box, both result summaries and the recorded hashes. [CPU replay](../../../../../tjustabuild/reference/low-tree-study/README.md)
 
 ### Repeat the measurement
 

@@ -176,6 +176,25 @@
   },
   "ownerExceptions": [],
   "pendingOwnerApprovals": [],
-  "ownerDecisions": [],
+  "ownerDecisions": [
+    {
+      "decidedOn": "2026-12-06",
+      "status": "retain-placement-gate",
+      "decision": "The owner delegated the threshold decision. Retain at least 90% precision and 90% recall on independent unseen crowns. Hold the incumbent and grant no exception for these two failed placement trials.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md",
+      "benchmarks": [
+        {
+          "round": "r1",
+          "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark.json",
+          "sha256": "834e421c72f84a5e8c804d1efb23f527d0ba1af0d0efd59935d3716f2f0c3586"
+        },
+        {
+          "round": "r2",
+          "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark-r2.json",
+          "sha256": "e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71"
+        }
+      ]
+    }
+  ],
   "geometryDir": "geo_data/course-v2/tjusta"
 }
