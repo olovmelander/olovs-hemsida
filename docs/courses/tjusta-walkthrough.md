@@ -51,7 +51,6 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
 
 ## What is known not to be right
 
-- **The par-72 scorecards disagree on twelve stroke indexes.** Golf GameBook in a filmed round on 8 April 2025 agrees with Hole19 on all 18 indexes. The adopted Golf i Sverige/Caddee card gives different indexes on 1, 2, 5, 7, 8, 9, 12, 13, 14, 15, 16 and 17. The club archive locates the course and includes its older par-71 printed card. Its current WHS poster confirms par 72 and the ratings. A current per-hole club card would settle the disputed stroke allocations. [Club archive and comparison](../../tjustabuild/reference/club-archive-2026-12-06.json)
 - **Five candidate tee marks differ from the card by more than 5 m.** Of the 36 rated tee-to-green routes, the residuals over 5 m are 4 Röd −8.9 m, 11 Gul +6.2 m, 16 Gul −8.2 m, 18 Gul −6.9 m and 18 Röd −13.9 m. Hole 16’s back tee lies under crowns. The club plates and published card constrain the hole, but do not locate the grass deck or fix the route by themselves.
 - **The 10th green's front is a guess.** Its rim shows round the north end and the north-west side; the mown
   tongue runs on as the approach with no rim across it, and the east side lies in the wood's shadow on all four
@@ -70,7 +69,7 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
   ground view from the 9th green locates the long machine hall beside the bale stacks. Its south wall and east gable
   have red vertical cladding, with grey sliding doors on the gable. The detailed and lightweight courses use the same
   red. The club's October 2025 range photo also locates the second hall's red north gable and pale sectional
-  door. Six source/model comparisons now cover the campus. The yard faces, uses of eight mapped
+  door. Seven source/model comparisons now cover the campus. The yard faces, uses of eight mapped
   buildings and the second hall’s eaves still need evidence. [Hole 9 at 16:45](https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s) [October range photo](https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg) [Facility comparisons](../../tjustabuild/facilities/photo-review.json)
 - **Wet width and duration remain uncertain in the shaded drains.** The December review sampled all 26 original way parts and each route crossing. The candidate measures both banks every 2 m over the 686 m reach past 12 and across 13. At the section closest to 12 the June wet width is 4.72 m. Holes 7 and 15 retain different evidence: four surveys locate the bridge on 7, while the first 24 m of the channel by 15 had turf at the flight dates. The short untraced branch, seasonal levels and vegetated channel on 8 remain uncertain. [Reviewed reaches](../../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
 - **The 7th's drain lies in a dark cut in Lätt 3D.** The cut is 1.5 m deep and about 10 m between its lips
@@ -186,6 +185,8 @@ is a check that did not exist; the last column says whether it exists now.
 
 ## Decisions
 
+The GIT record for Arninge’s handicap-qualifying tournament at Tjusta on 27 August 2026 confirms all 18 stroke indexes, all 18 pars and all 36 Gul and Röd tee lengths. The filmed April 2025 card differed on twelve stroke indexes. Hole 1 played to index 5 in the 2026 event. The course model and exported scorecard use the verified values. [Competition](https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results) · [Per-hole comparison](../../tjustabuild/reference/club-archive-2026-12-06.json)
+
 The December crossing review found eight mapped intersections inside the trace box. On the 2025-06-14 and
 2023-05-10 flights the hole 7 deck lies about 6 m east of the line of play on the same drain. The two hole 13
 crossings show an open bend and bank. Holes 8 and 15 have no visible crossing structure. Three roads pass over
@@ -210,8 +211,7 @@ ponds and retained the two seasonal farmland flats. The four water-island rings 
 - **6 December 2026:** the owner reported a bridge over the water on the 7th; it is drawn where the three photo
   years put it, as a concrete deck, from its neutral grey (no planks resolve at 16 cm).
 
-Still the owner's: the routing and the red tees of 4 and 18, the 10th green's front, whether the automatic trees
-stay or wait for placed ones, and the posters (the five here were chosen by the agent from eight candidates).
+For this rebuild the owner delegated the tree decision. The pipeline retains the 90% precision and recall requirement on independently marked trees. The current automatic population remains the published baseline while placement is open. The red tee marks on 4 and 18 and the front of the 10th green still need ground measurements. The five posters were chosen by the agent from eight candidates.
 
 <!-- generated:checks -->
 ## Checking it yourself

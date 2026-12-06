@@ -48,7 +48,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "4ee5b3eca8d682c639c78f97c24bb3c8daccbf0c6a6100b3cf5618483fb4304c"
+        "sha256": "3004482801bf84bd88d7cd828669ded32bd3cd632cb72dbeeba58b2c5a302b0b"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -56,10 +56,10 @@
       },
       "card": {
         "path": "tjustabuild/card.json",
-        "sha256": "c708dcc61d432f0bb9b498de529e6838b34037965a24918f49ad7ee281f231a1"
+        "sha256": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5"
       },
       "cover": null,
-      "strokeIndexStatus": "unverified",
+      "strokeIndexStatus": "verified",
       "accuracyTier": "unrated",
       "player": {
         "slug": "tjusta",
@@ -93,7 +93,7 @@
   "mappingEvidence": [
     {
       "path": "tjustabuild/mapping/decisions.json",
-      "sha256": "346688ad4918a41866010e0930fa9f9e869e16d96e8b9d8157a2ccef71a5ff27"
+      "sha256": "ca64b7a48fe51484ded0ae0a795de0b16730ed4b91bc36a8b96c12aa323fbeb5"
     },
     {
       "path": "tjustabuild/mapping/sand-decisions.json",
@@ -101,11 +101,11 @@
     },
     {
       "path": "tjustabuild/mapping/layer-decisions.json",
-      "sha256": "ae7e58739ea955ef7e64980fee49dcbbd261fbcaab96b1c3c7bd775ee44a6aa9"
+      "sha256": "1e139b3eecc4d1ed9844632b34a378eeff373982eb14d00da3e60f965a20dec6"
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
-      "sha256": "e0af8f63cc4a6eb5842b1006d591ca0b7e0f57fcb1154cb896dd13e5aa8f59bd"
+      "sha256": "e04daf18328b31f99fd794bf7a8a9e0b29370c7c78d0629913a4e21c95cd6c9e"
     },
     {
       "path": "tjustabuild/mapping/guide-plates.json",
@@ -113,11 +113,11 @@
     },
     {
       "path": "tjustabuild/reference/club-scorecard.json",
-      "sha256": "5949327cbd3188c3741cd440978fb154fc9db8118ab4f52768610c20af919c22"
+      "sha256": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
     },
     {
       "path": "tjustabuild/mapping/fairway-edges.json",
-      "sha256": "8ef060b551dbde5b0378992db8ffb85671a66599e8752240fac6720240e189f6"
+      "sha256": "9f0155917a1f98cd7ab863bbf18e7baba3b8a4517da57ae10ea5e04c056734e0"
     },
     {
       "path": "tjustabuild/mapping/fairway-identities.json",
@@ -125,15 +125,15 @@
     },
     {
       "path": "tjustabuild/mapping/ring-review.json",
-      "sha256": "ae5f922719ab8d4a7a79df8edf593856d039a675999cac314ae0f04e5215722b"
+      "sha256": "67c33ed8274062739b47bad99566f466773e27f96ae1d89175520c887fa840bb"
     },
     {
       "path": "tjustabuild/mapping/sand-audit.json",
-      "sha256": "2c82f6e6953a494ecd3381d5b144ec4c85dd50ed1be7eb1e1a198f18ed20271c"
+      "sha256": "a631696e7bfe41e4b7f2ce42cab1f2be392c1dd43fc35c129191eb7eb574bfd0"
     },
     {
       "path": "tjustabuild/mapping/deck-ground.json",
-      "sha256": "e9871f02a2f7b13bba885be8c39de2d37c3c1e9033cdb28c7705c85dc9d24b87"
+      "sha256": "bef4b243c6d3f97d6aed53a8eb7ce40655cd4cb9caf7550ac07acc612ba0638c"
     },
     {
       "path": "tjustabuild/mapping/crossing-review.json",
@@ -145,11 +145,11 @@
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
-      "sha256": "0a1e74107eca82ca3e7e396cb9418d35889109aa60f42079dc09abea456d8b54"
+      "sha256": "1b952aea7b170c03ab6e00b4f3f3b779d8a019a7fdcb7b9c2a18b595dcf6b6f8"
     },
     {
       "path": "tjustabuild/facilities/photo-review.json",
-      "sha256": "d0a1011919fe805e244caa440e4cb08b87202a2486c150c56cf563f012b98a4c"
+      "sha256": "355a8fe444cbec4da22989a181ace1ffd915d1be5e12d2a591d27ae5902dbbfc"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
@@ -157,7 +157,7 @@
     },
     {
       "path": "tjustabuild/reference/club-archive-2026-12-06.json",
-      "sha256": "c4e3492e4bbcb964c23691a7bd88af4fb22da380959b86a8c4551cbeedc60906"
+      "sha256": "3e9ef75c2fdc0593b783cfa555b4dc3f707e6106b65684f6b07b74d298ff1c85"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json",
@@ -165,11 +165,27 @@
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
-      "sha256": "7d2aeb9727c15172b7b5cfb6c3a0731f6fceb42cbe79188167881eb02b9041bf"
+      "sha256": "06ea19dbc43ede4aee49dae136604a0c89b99d26967545c4a0f22777ea9ac5fc"
     },
     {
       "path": "geo_data/course-v2/tjusta/water/water-decisions.json",
       "sha256": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json",
+      "sha256": "be8bab7c33a8844667772f19dd6db8f046f3ca478b90d35ee41cfc706606b525"
+    },
+    {
+      "path": "tjustabuild/mapping/reviewed-roads.json",
+      "sha256": "bd021967b0f89ef7fc7c7072a298ae711ee763cf8120881c57c2f0e64ad32c96"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json",
+      "sha256": "fbc5295467eb94859b29ebbce9c50f2c9d65bdfe8f1d86c632bfbc8fffcab070"
+    },
+    {
+      "path": "tjustabuild/reference/club-scorecard-git-2026.json",
+      "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339"
     }
   ],
   "review": {

@@ -291,7 +291,7 @@
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The 6 December archive search found the club-hosted 18-hole map, 18 hole guides, and an older printed scorecard. The par-72 round and the guides differ on twelve stroke indexes. Sources and dates are in tjustabuild/reference/club-archive-2026-12-06.json."
+      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The 6 December archive search found the club-hosted 18-hole map, 18 hole guides, and an older printed scorecard. A handicap-qualifying GIT competition at Tjusta on 27 August 2026 independently confirms all 18 guide indexes, all 18 pars and 36 tee lengths. Sources and dates are in tjustabuild/reference/club-archive-2026-12-06.json."
     },
     {
       "id": "geodetic-archive-2026-12-06",
@@ -368,7 +368,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "tjustabuild/course-model.json",
-      "sha256": "4ee5b3eca8d682c639c78f97c24bb3c8daccbf0c6a6100b3cf5618483fb4304c",
+      "sha256": "3004482801bf84bd88d7cd828669ded32bd3cd632cb72dbeeba58b2c5a302b0b",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -388,7 +388,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-      "sha256": "97148e6a3b0ebce9bd46c121208cc683f2fc7acc89599004877e825b1fef7d40",
+      "sha256": "07549f615fc58e3de16d4ac140caf9ab85f41a7db9f37cb82407cc0dd2012526",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -408,7 +408,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-      "sha256": "66d55aeb94d90c2abbe6f815446ced24af3aed2bdb6987ba100a28e4d8f9a35c",
+      "sha256": "67c130ce076e34e36d0f482f272e04dd5e9a79cdb501560e02e275de05cb64a6",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -435,13 +435,13 @@
     {
       "id": "routing-unconfirmed",
       "severity": "release-blocking",
-      "description": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The dated par-72 round differs from the adopted guides on twelve stroke indexes.",
-      "exitGate": "Establish the disputed stroke indexes from a current club-issued hole-by-hole card and the disputed tee positions from a dated photograph or survey of the marks."
+      "description": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard.",
+      "exitGate": "Locate the disputed tee marks on a dated photograph or field survey."
     },
     {
       "id": "surface-intake-pending",
       "severity": "release-blocking",
-      "description": "Both dated-photo looks cover the current 89 polygons on all 18 holes. The 20 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements.",
+      "description": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements.",
       "exitGate": "Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
     },
     {

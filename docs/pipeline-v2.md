@@ -142,7 +142,7 @@ photo for tracing, and a leaf-off one, which shows tee decks under crowns and an
 | Do | Tool |
 | --- | --- |
 | Club sources, card, OSM, photo windows, dense laser by the buildings | `packages/course-geo/intake/*` |
-| Check the card: sums, stroke indexes, a second source | `intake/verify-scorecard.mjs` |
+| Check the card’s sums, stroke indexes and tee lengths against a second source | `packages/course-geo/intake/verify-scorecard.mjs --card <card> --compare <independent-card>`. A dated, handicap-qualifying GIT tournament can establish the course used in competition. Record the event, course, tees and per-hole values. [Tjusta example](../tjustabuild/reference/club-scorecard-git-2026.json) |
 | Write the dossier and the source manifest | `docs/courses/<ground>-source-research.md`, `geo_data/course-v2/<ground>/source-manifest.json` |
 
 **Gate:** `node packages/course-geo/check-manifests.mjs` passes; the card's totals agree with its holes; every

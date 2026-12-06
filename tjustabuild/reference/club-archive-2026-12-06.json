@@ -665,11 +665,20 @@
         "guide": 350
       }
     ],
-    "finding": "The present guide matches 33 of the 36 historical Gul/Röd distances. The filmed par-72 card agrees with Hole19 on every stroke index and differs from the par-72 guides on 12 of 18. Retain the adopted guide values with disputed indexes named pending a current club-issued per-hole card.",
+    "finding": "The adopted card agrees with all 18 stroke indexes, all 18 pars and all 36 tee lengths used in the handicap-qualifying GIT event at Tjusta on 27 August 2026. The filmed April 2025 card and Hole19 differ on twelve indexes. The historical printed card matches 33 of the 36 adopted lengths.",
     "mapObservations": [
       "On the 2023 illustration all 18 independently located tee labels and all 18 greens are nearest to the corresponding course endpoints. The 2020 scorecard reverse confirms 18 greens. Holes 8 and 15 share a small indistinct tee glyph in the older drawing. The maps identify corridors at their measured map scale.",
       "The retired 01-2 triangle lies four metres from the yellow tee, with its centre 13.9 m behind the tee along the initial playing direction. The main fairway begins 95.9 m along the route. The separate oval by the car park registers on the chipping apron, 61.7 m to the side. The illustration establishes the practice area and tee-side location. The precise use of the triangle remains unmeasured.",
       "Both illustrated maps support the third and twelfth par-3 routings. The ninth shows a short approach to the green. The approach is clear on the 2019 flight and its upper-west edge is obscured on more recent flights. The older hole 15 guide illustrates a wedge before the ditch. The later overview shows a thinner strip. Tracks and mixed turf obscure the current fairway cut there."
     ]
+  },
+  "officialCompetitionCard": {
+    "title": "Höstklubban 2026 utflykt till Tjusta Golf",
+    "date": "2026-08-27",
+    "url": "https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results",
+    "competitionId": 5581287,
+    "courseId": 2545252,
+    "courseOnlySha256": "3b62e34d29b954661ea7768036bad657b97d18bb62ed21b19345376308be3c2e",
+    "record": "tjustabuild/reference/club-scorecard-git-2026.json"
   }
 }

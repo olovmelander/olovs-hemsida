@@ -74,6 +74,7 @@ Hole by hole (`tjustabuild/reference/club-scorecard.json`, verified by `verify-s
 
 | Source | Par | Tees | Notes |
 | --- | --- | --- | --- |
+| Arninge’s handicap-qualifying GIT tournament at Tjusta, 27 August 2026 | 72 | Gul 5,878 m and Röd 4,959 m | All 18 indexes, all 18 pars and all 36 tee lengths match the adopted card. The tournament identifies the venue, course and round. [Official competition](https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results) |
 | **Golf i Sverige** (golfisverige.com, scorecard and hole plates) and **Caddee** (caddee.se), read 2026-11-26 | 72 | Gul 5,878 m and Röd 4,959 m, per hole | agree cell for cell; **the card used** |
 | Hole19 | 72 | Röd per hole (5,011 m), Gul 5,906 m total | differs on 12 of 18 indexes and on Röd 4, 6 and 16 (`club-scorecard-hole19.json`) |
 | Golf GameBook in a filmed round, 8 April 2025 | 72 | Gul, CR 71.2 and slope 127 | all 18 per-hole pars agree with the adopted card. All 18 indexes agree with Hole19. Hole 1 is index 11 here, 5 in the adopted card and 3 on the club’s July 2020 tee sign. |
@@ -83,7 +84,7 @@ The adopted lengths come from the guide publishers’ printed rows. Their two co
 archived card on 33 of 36 marks. The changes are 6 Röd and both tees on 16, where the older layout played
 as a par 4. The documented competing par-72 stroke indexes affect handicap allocation.
 
-The current club-issued per-hole index allocation remains unverified.
+The competition record establishes the index allocation used in August 2026, including index 5 on hole 1. The source receipt lists the GolfBox course and tee identifiers and the digest of the 18-hole course record. [Tournament and historic card comparison](../../tjustabuild/reference/club-archive-2026-12-06.json)
 
 ## 5. Mapping (stage 3, 2026-11-26)
 
@@ -221,4 +222,3 @@ The walkthrough ([tjusta-walkthrough.md](tjusta-walkthrough.md)) carries what is
 1. **The routing.** The 16 registered guide plates and two visually identified par 3s can now be checked against the club archive. Current tee colours and daily cup locations still require dated site evidence.
 2. **The red tees on 4 and 18,** which no plate draws.
 3. **The 10th green's front,** which no photo shows (see Greens above): a walk round it, or a round's putts.
-4. **The card.** The dated round and the adopted guides disagree on twelve stroke indexes. The historical printed card establishes the earlier layout.

@@ -20,7 +20,7 @@ export const TJUSTA_GROUND_RINGS = standardGroundRings({
   courseModels: {
     tjusta: {
       migration: 'course-model.epsg3006.json',
-      strokeIndexStatus: 'unverified',
+      strokeIndexStatus: 'verified',
       accuracyTier: 'unrated',
     },
   },

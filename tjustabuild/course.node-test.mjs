@@ -31,6 +31,11 @@ test('the card is the guide publishers\' par-72 card, cell by cell, in the model
   assert.equal(model.holes.reduce((s, h) => s + h.par, 0), 72);
   assert.deepEqual(card.tees.map(t => t.total), [5878, 4959]);
   const archive = read('./reference/club-archive-2026-12-06.json');
+  const competition = read('./reference/club-scorecard-git-2026.json');
+  assert.equal(competition.handicapQualifying, true);
+  assert.equal(competition.courseId, archive.officialCompetitionCard.courseId);
+  assert.ok(competition.holes.every(h => TEES.every(tee => Number.isInteger(h.lengths[tee]))));
+  assert.deepEqual(verifyScorecard(card, { secondaryCards: [competition] }).errors, []);
   const played = archive.datedRound;
   assert.deepEqual(played.par, model.holes.map(h => h.par));
   assert.deepEqual(played.strokeIndex, read('./reference/club-scorecard-hole19.json').holes.map(h => h.index));
