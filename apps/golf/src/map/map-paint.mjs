@@ -349,7 +349,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     /* An island in a lake is land: its ring is a hole in the lake's (?waterislands=0 is the lake whole). */
     water: f.water.filter(item => !(land?.water && item.overLand)).map(item => ({
       ...shape(item.ring, item.islands?.length && !WHOLE_LAKES ? islandedPath([item.ring, ...item.islands]) : ringPath(item.ring), 10),
-      reached: reachedWater.has(item),
+      lakeMargin: !item.surveyedChannel && !reachedWater.has(item),
     })),
     hayfields: polygons(f.hayfields),
     yards: polygons(f.yards),
@@ -394,7 +394,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       return shape(ring, islands?.length ? islandedPath([ring, ...islands]) : ringPath(ring), 3);
     })),
   };
-  const unreachedWater = layers.water.filter(item => !item.reached);
+  const lakeMargins = layers.water.filter(item => item.lakeMargin);
   let allWater = null;
   const waterPath = () => {
     if (!allWater) {
@@ -500,9 +500,9 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       fill(layers.openSand, MAP_COLOURS.sand);
       fill(layers.wasteAreas, MAP_COLOURS.waste);
 
-      /* A pale rim round an outline, but not round a lake drawn to its own shore,
-         where it would lie on the bank in the outline's straight lines. */
-      stroke(unreachedWater, MAP_COLOURS.shallows, () => 7);
+      /* A lake without a measured shore gets a pale rim. A surveyed channel is
+         already bounded by the two photographed banks. */
+      stroke(lakeMargins, MAP_COLOURS.shallows, () => 7);
       fill(layers.water, MAP_COLOURS.water);
       fill(layers.basins, MAP_COLOURS.water);
       /* Lakes past the outlines, the open sea and each lake out to its shore, read

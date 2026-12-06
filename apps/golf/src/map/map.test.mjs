@@ -1289,6 +1289,21 @@ describe('what covers the ground', () => {
     expect(outlineOverLand('visby', [[1, 2], [3, 4], [5, 6]])).toBe(false);
   });
 
+  it.each(['tjusta', 'bro-hof-stadium', 'bro-hof-castle'])('%s keeps a generic lake margin off surveyed stream banks', slug => {
+    const course = courseFor(slug);
+    const { vectors } = packFor(packs.find(entry => entry.slug === slug));
+    const surveyed = vectors.streams.find(stream => !stream.contextOnly && stream.reviewedBanks?.length > 1);
+    const banks = surveyed?.reviewedBanks;
+    const outline = banks
+      ? [...banks.map(pair => pair[0]), ...banks.map(pair => pair[1]).reverse()].map(p => course.frame.toWorld(...p))
+      : course.features.water.find(body => body.shoreKey && !body.overLand).ring;
+    const [tile] = paintTiles(course, [outline[0]]);
+    const matches = call => JSON.stringify(call.rings[0]) === JSON.stringify(outline);
+    expect(tile.colour.some(call => call.method === 'fill' && call.colour === MAP_COLOURS.water && matches(call))).toBe(true);
+    expect(tile.mask.some(call => call.method === 'fill' && call.colour === '#f00' && matches(call))).toBe(true);
+    expect(tile.colour.some(call => call.method === 'stroke' && call.colour === MAP_COLOURS.shallows && matches(call))).toBe(!banks);
+  });
+
   it('paints the two measured vegetated channel beds as wetland and the surveyed twelfth-hole channel as water', () => {
     const map = courseFor('tjusta');
     const { vectors } = packFor(packs.find(entry => entry.slug === 'tjusta'));

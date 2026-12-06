@@ -131,6 +131,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const streams = vectors.streams ?? [];
   const surveyedWater = streams.filter(stream => !stream.contextOnly && stream.reviewedBanks?.length >= 2).map(stream => ({
     ring: [...stream.reviewedBanks.map(pair => pair[0]), ...stream.reviewedBanks.map(pair => pair[1]).reverse()],
+    surveyedChannel: true,
   }));
   const far = validSurroundings(surroundings);
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
@@ -178,6 +179,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     water: [...(vectors.water ?? []), ...surveyedWater, ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), ...(item.id ? { id: item.id } : {}), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),
+        ...(item.surveyedChannel ? { surveyedChannel: true } : {}),
         /* the islands the outline holds, land as the detailed course draws them (Malaren's at Bro Hof) */
         islands: (item.innerRings ?? []).filter(ring => validRing(ring)).map(placeAll),
         /* a pack's own body, known by its outline as the shores were baked from it */
