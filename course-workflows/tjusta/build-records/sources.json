@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-12-06T18:23:37.215Z",
-  "finishedAt": "2026-12-06T18:23:39.834Z",
+  "startedAt": "2026-12-06T18:56:44.596Z",
+  "finishedAt": "2026-12-06T18:56:45.859Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -14,7 +14,7 @@
   ],
   "inputsBefore": {
     "course-workflows/tjusta/intake-plan.json": "030861b5f9e3a1f687cd73e9d634b79897b856894498fea87a3011c53ed12787",
-    "course-workflows/tjusta/production.json": "55875bb85026472a87f11702cea8a28b27c2209cd6504934a05c281f65c71465",
+    "course-workflows/tjusta/production.json": "0cf3008c0ed02c887d3b15e7f3a017471fcf29b088938d117241a914ca79343c",
     "geo_data/course-v2/source-catalog.json": "e54968afb59f7103b11132321e682ee2c760bc6830727e2f15ca1533f3397c9d",
     "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e",
     "geo_data/course-v2/tjusta/acquisition/d2-discovery.json": "aa71d622e9c00423d127b9c88b5cbde38e6b2c38c32bc7da0d1e928145622b17",
@@ -28,9 +28,10 @@
     "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json": "be8bab7c33a8844667772f19dd6db8f046f3ca478b90d35ee41cfc706606b525",
     "geo_data/course-v2/tjusta/acquisition/practice-flags.json": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c",
     "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json": "ad41030bfeadd27ef0b91e57a9b544b306b8b57fe0d73d94a16b26a6c938c97b",
-    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "a574631cd680001cbd2b6af1db5e029079e8ab5c4a75933c5d76065a96418e77",
-    "geo_data/course-v2/tjusta/migration/residual-report.json": "98fadb416e07e85b57abb39a5267d4a2b568c775aa54963e1eb3cb04e832b43e",
-    "geo_data/course-v2/tjusta/source-manifest.json": "a6d630836a0f80ca4a2b2dbbe8497b5f3a73cc2ddd0f405c9c12413346ac8c01",
+    "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json": "cc0a7b8679f871fde1f0b7897459eeb9d37a4d072f3912603ad03f5f50ac61c9",
+    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "e7022026a8a398cbb20a0999857542414f6f0823e086e3d7528c652293277ae2",
+    "geo_data/course-v2/tjusta/migration/residual-report.json": "fb15e61bf78eddef433593f1006777f4ed67587b9123c214372e7b9138c6576f",
+    "geo_data/course-v2/tjusta/source-manifest.json": "d0127211844f36531663e702bf478860d4054c72865e659e3d15a7c99e29d15f",
     "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8",
     "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0",
     "geo_data/course-v2/tjusta/water/water-decisions.json": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628",
@@ -50,7 +51,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json": "12b928a5b9442225c530afbc7853d98cd88129e3572acfb0f9772372a938afa0",
     "tjustabuild/card.json": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5",
-    "tjustabuild/course-model.json": "64ebe3f3d0c04379266cc7d423b93d51b4ac13d03c029bde101e1c990d9611b8",
+    "tjustabuild/course-model.json": "e014f5ccc4a2cfd0525ed65b1da44e742775e5690cc64ca43c221d956064321b",
     "tjustabuild/facilities/inventory.json": "24e41fb9b445c9f895033fb4b027b260286c4143f6cc8ef86b8236c8dfea5769",
     "tjustabuild/facilities/photo-review.json": "484c80129f7b147e239deca94bebbe0c83e1caa8b2610ffc7a49980bc7c30061",
     "tjustabuild/heightfields.json": "814bc438c0f23696a3334a374ab8a829ad7dc757b1e559dc862abbf44e887ec1",
@@ -61,7 +62,7 @@
     "tjustabuild/mapping/fairway-edges.json": "9f0155917a1f98cd7ab863bbf18e7baba3b8a4517da57ae10ea5e04c056734e0",
     "tjustabuild/mapping/fairway-identities.json": "8e3ce03bc9c63af4d5469079ed376367a218e163a0e34e88040b9ff4ca43ce3a",
     "tjustabuild/mapping/guide-plates.json": "65a9764f098e08a1e5e34220c8e409de58ed6f2f50808797e89e8910b31c572f",
-    "tjustabuild/mapping/layer-decisions.json": "1e139b3eecc4d1ed9844632b34a378eeff373982eb14d00da3e60f965a20dec6",
+    "tjustabuild/mapping/layer-decisions.json": "6b5ab5a005a55e09f4061cf43b6642e63973f1f806d161e2db046b3b4b4a937a",
     "tjustabuild/mapping/reviewed-roads.json": "bd021967b0f89ef7fc7c7072a298ae711ee763cf8120881c57c2f0e64ad32c96",
     "tjustabuild/mapping/reviewed-stream-banks.geojson": "35da8115720facca27b2f48b262ce64a069d81819b000649e3ae3f4389296e88",
     "tjustabuild/mapping/ring-review.json": "67c33ed8274062739b47bad99566f466773e27f96ae1d89175520c887fa840bb",
@@ -72,8 +73,8 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "848d6a4193f4219e9bb2d725c5579c22dc2cfcdd23e4f59d5de03709c03699e5",
+  "fingerprint": "f480baa229ecb997d39c3eccfa864e527f59a0d5c656de82aab86b340fbcad84",
   "outputs": {
-    "output/course-workflow/tjusta/stages/sources/sources.json": "3e31d99eb0b3c26faf60d4dfa04808e79dd9b6acd986458bba2cab0c98168d74"
+    "output/course-workflow/tjusta/stages/sources/sources.json": "1bc0e3260c2e06a04d745639bc2dad173c0ba909ca3877d2bba744e883b4d00f"
   }
 }
