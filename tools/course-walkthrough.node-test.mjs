@@ -34,6 +34,15 @@ test('every walkthrough is current with the records it is written from, and has 
   }
 });
 
+test('a tree sitting does not describe unpromoted candidates as published trees', () => {
+  const tjusta = groundFacts('tjusta'), bro = groundFacts('bro-hof');
+  assert.equal(tjusta.trees.placed, 0);
+  assert.equal(tjusta.trees.gate, false);
+  assert.match(blocks(tjusta).get('summary'), /published trees are automatic/);
+  assert.equal(bro.trees.placed, 15199);
+  assert.match(blocks(bro).get('summary'), /15,199 placed one by one/);
+});
+
 test('the status of every ground in pipeline v2 is current', () => {
   const page = read('docs/pipeline-v2.md');
   assert.equal(merge(page, new Map([['catalogue', catalogueTable()]])), page, 'run node tools/course-walkthrough.mjs --catalogue');
