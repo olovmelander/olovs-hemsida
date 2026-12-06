@@ -1,7 +1,9 @@
 """Photo-fit regressions using synthetic RGBI and a labelled copy of a measured Bro Hof bank."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
@@ -25,6 +27,42 @@ class Photo:
 
 
 class FitTests(unittest.TestCase):
+    def test_local_green_repair_requires_both_dated_sources_and_the_exact_joins(self):
+        path = Path(__file__).with_name('trace-course-surfaces.py')
+        spec = importlib.util.spec_from_file_location('course_surface_test', path)
+        tracer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tracer)
+        seed = Polygon([(0, 0), (12, 0), (12, 12), (0, 12)])
+        original = tt.clean_rings(seed)[0]
+        a, b = original[0], original[1]
+        towards = seed.centroid
+        mid = [(a[0] + b[0] + towards.x) / 3, (a[1] + b[1] + towards.y) / 3]
+        points = [a, mid, b]
+        window = list(LineString(points).envelope.buffer(0.1, join_style=2).exterior.coords)
+        with tempfile.TemporaryDirectory() as tmp:
+            comparison = Path(tmp) / 'comparison.tif'
+            comparison.write_bytes(b'independent spring image')
+            primary = dict(captured='2025-06-14', tile='primary.tif', sha256='a'*64)
+            older = dict(captured='2023-05-10', tile=comparison.name, sha256=tracer.sha(comparison))
+            cfg = {'imagery': {'captured': primary['captured']},
+                   'reviewComparisons': {'spring': {'captured': older['captured'], 'rasters': [str(comparison)]}}}
+            review = dict(id='sample-west', reviewer='independent reader', reason='two distinct photographed cuts',
+                          seedSha256=seed_hash(seed), primary=primary, comparison=older, points=points,
+                          uncertaintyMetres=0.25, window=window)
+            def repaired(observation, poly=seed):
+                return tracer.reviewed_green_arc(observation, poly, cfg, {primary['tile']: primary['sha256']})
+            self.assertTrue(seed.covers(repaired(review)))
+            with self.assertRaisesRegex(ValueError, 'seed changed'):
+                repaired(review, translate(seed, xoff=0.1))
+            for changes, error in [
+                    ({'primary': {**primary, 'sha256': 'b'*64}}, 'primary photo'),
+                    ({'comparison': {**older, 'sha256': 'c'*64}}, 'comparison photo'),
+                    ({'points': [[a[0]+0.01, a[1]], mid, b]}, 'both original vertices'),
+                    ({'points': [b, mid, a]}, 'broke the green'),
+                    ({'window': list(box(20, 20, 30, 30).exterior.coords)}, 'outside its photographed window')]:
+                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                    repaired({**review, **changes})
+
     def test_one_missing_component_does_not_transfer_its_id_to_the_next_fairway(self):
         pieces = {'04-1': (4, box(0, 0, 10, 10), 'a'), '04-2': (4, box(20, 0, 80, 20), 'b')}
         seen = {}
