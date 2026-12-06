@@ -450,7 +450,10 @@ export function merge(text, generated) {
 /* --------------------------------------------------------------- catalogue */
 
 function visualAdmissionText(visual) {
-  return visual.ready ? `admitted on the blind review of ${visual.review.reviewedOn}` : `blind review blocked (${visual.errors[0]})`;
+  if (visual.ready) return `admitted on the blind review of ${visual.review.reviewedOn}`;
+  const open=visual.errors.filter(error=>error.includes(': actionable visual fault')).map(error=>error.split(':')[0]);
+  const unresolved=open.length?`. Actionable views: ${[...new Set(open)].join(', ')}`:'';
+  return `blind review blocked (${visual.errors[0]})${unresolved}`;
 }
 
 export function catalogueTable() {

@@ -19,6 +19,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { reviewCandidate } from '../packages/course-workflow/visual-candidate.mjs';
+import { readCapturePointer } from '../packages/course-workflow/visual-review.mjs';
+import { reviewReportProblems, reviewManifestDigest, verifyBlindLook } from '../packages/course-workflow/visual-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,10 +72,15 @@ async function main() {
   const ringPath = flag('--rings');
   if (!!groundId === !!ringPath || (ringPath && args.includes('--record'))) throw new Error('use --ground <id> [--record] or --rings <blind manifest.json>');
   const rings = ringPath ? blindRingSheets(path.resolve(ringPath)) : null;
-  const sheets = rings?.sheets ?? path.join(ROOT, groundRoutings(groundId).routings[0].build, 'cache', 'visual-review');
+  const archive=groundId && path.join(ROOT,groundRoutings(groundId).routings[0].build,'cache','visual-review');
+  const sheets=rings?.sheets??(flag('--sheets')||path.join(archive,readCapturePointer(archive)));
   const report = rings?.report ?? JSON.parse(fs.readFileSync(path.join(sheets, 'report.json'), 'utf8'));
   if (report.problems?.length) throw new Error(`the sheets were drawn with ${report.problems.length} problems: fix them and draw again`);
 
+  if(!rings){
+    const errors=reviewReportProblems(report,reviewCandidate(ROOT,groundId),sheets);
+    if(errors.length)throw Error('Release review preflight: '+errors.join('\n'));
+  }
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-blind-review-'));
   const problems = blindFolderProblems(folder);
   if (problems.length) throw new Error(`the review would not be blind: ${problems.join('; ')}`);
@@ -80,7 +88,8 @@ async function main() {
   const brief = briefOf(fs.readFileSync(path.join(ROOT, rings ? '.claude/agents/ring-reviewer.md' : '.claude/agents/course-reviewer.md'), 'utf8'));
   const keys = report.sheets.map(s => rings ? s.file : s.id);
   const prompt = `${brief}\n\n## This review\n\nThe sheets are the ${report.sheets.length} .jpg files in your working folder (${keys.join(', ')}). `
-    + (rings ? `The playing-surface manifest digest is ${rings.digest}. ` : '')
+    + (rings ? `The playing-surface manifest digest is ${rings.digest}. ` :
+      `The release manifest digest is ${reviewManifestDigest(report)}. Use only these neutral image names and the images themselves. `)
     + `Write your verdicts to verdicts.json in your working folder, with reviewedOn ${new Date().toISOString().slice(0, 10)}.`;
   const started = Date.now();
   /* --restricted: no tool that runs code, no settings files, the file tools confined to the folder; --strict-mcp-config:
@@ -94,6 +103,7 @@ async function main() {
   const verdicts = JSON.parse(fs.readFileSync(verdictsFile, 'utf8'));
   const missing = keys.filter(id => !(id in (verdicts.looked ?? {})));
   if (missing.length) throw new Error(`the reviewer did not look at ${missing.length} sheets: ${missing.slice(0, 6).join(', ')}`);
+  if(!rings)verifyBlindLook(report,verdicts);
   if (rings && (verdicts.manifestSha256 !== rings.digest || report.sheets.some(s => verdicts.looked[s.file] !== s.panels.length))) {
     throw new Error(`the observed counts or manifest identity differ; inspect the review in ${folder}`);
   }
@@ -103,7 +113,7 @@ async function main() {
   const doubts = Object.keys(verdicts.doubts ?? {}).length, cannot = Object.keys(verdicts.cannotTell ?? {}).length;
   console.log(`${groundId ?? 'surfaces'}: ${Object.keys(verdicts.looked).length} sheets looked at blind in ${Math.round((Date.now() - started) / 1000)} s, ${doubts} doubted, ${cannot} it could not tell\n${said.slice(-1500)}`);
   if (args.includes('--record')) {
-    const record = spawnSync(process.execPath, [path.join(ROOT, 'packages/course-workflow/visual-review.mjs'), '--ground', groundId, '--record', path.join(sheets, 'verdicts.json')], { cwd: ROOT, encoding: 'utf8' });
+    const record = spawnSync(process.execPath, [path.join(ROOT, 'packages/course-workflow/visual-review.mjs'), '--ground', groundId, '--record', path.join(sheets, 'verdicts.json'),'--sheets',sheets], { cwd: ROOT, encoding: 'utf8' });
     process.stdout.write(record.stdout);
     if (record.status !== 0) throw new Error(record.stderr.trim().split('\n').slice(-3).join(' '));
   }

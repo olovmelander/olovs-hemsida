@@ -27,7 +27,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,326 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
-- **Release:** blind review blocked (open release item source-snapshot needs its reason).
+- **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13.
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
@@ -92,10 +92,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   and green with algae in 2025. The map lights its relief twice as steep and from the screen's top left as well
   as by the sun, and the cut's far bank, facing back down the hole, takes the darkest shade any slope takes there
   (0.62 of the rough beside it). The water in it is blue at every zoom now; the bank beside it stays dark.
-- **Two pines by the 13th green lose their needles from 15 m up.** Seen from the review's approach, level with
-  their crowns, two Scots pines left of the green draw their wood alone; from the ground and from above they are
-  whole. No switch of the trees' drawing changes it, and the painted catalogue does the same: the cause is in the
-  player's trees and is not found (the release reviewer, 6 December; a stated fault of the visual review).
+- **The two pines at the 13th green look sparse from the approach.** The December 6 reviewer saw wood where needles were expected. On the exact 15 m-high approach, hiding each crown separately exposed 5,156 and 598 stable needle pixels at the original distance. Both crowns also appeared at the capped 80 m distance. A fresh blind view must assess their appearance on the replacement candidate. [Cameras, thresholds and native image digests](../../course-workflows/tjusta/visual-case-baseline.json)
 - **The range equipment changed between surveys.** Four large, bright objects with shadows can be seen in
   the range field in July 2019 and April 2021. May 2023 and June 2025 show small dark objects at three of these
   sites. The fourth site reads as turf. The candidate locates the three visible footprints and fifteen individual

@@ -361,20 +361,26 @@ export function releaseFindings(groundId, root = ROOT, admission = undefined) {
     say('todo', 'release', 'no reviewer\'s verdict: draw every hole in both modes and have the course-reviewer look', pictures);
     return out;
   }
-  const record = admitted.review;
+  const record=admitted.review;
+  const observations=['doubts','cannotTell','carried'].flatMap(group=>Object.entries(record?.[group]??{}));
   if (admitted.ready) {
-    const answered = Object.values({ ...record.doubts, ...record.cannotTell }), faults = answered.filter(item => item.fault);
-    say('ok', 'release', `on the reviewer's verdict of ${record.reviewedOn}: ${record.looked.length} holes looked at in both modes, ${answered.length} doubts answered${faults.length ? `, ${faults.length} written down as faults` : ''}`);
-    for (const [id, item] of Object.entries({ ...record.doubts, ...record.cannotTell })) if (item.fault) {
-      const needsData = item.disposition?.kind === 'needs-data' && Boolean(item.disposition.source && item.disposition.next);
-      out.push({ level: 'known', about: 'review', feature: id, text: `${id}: ${item.fault}`,
-        status: needsData ? 'needs-data' : 'unresolved', blocking: !needsData, evidence: `course-workflows/${groundId}/visual-review.json`,
-        run: needsData ? item.disposition.next : `reproduce ${id} with tools/course-review-pictures.mjs --ground ${groundId}` });
-    }
+    const holes=record.capture.candidate.routes.reduce((sum,route)=>sum+route.holes,0);
+    say('ok','release',`The blind review of ${record.reviewedOn} covered ${record.looked.length} required views across ${holes} holes. ${observations.length} observations have answers.`);
   } else {
-    const stale = admitted.errors.some(error => /another generation|not drawn/.test(error));
-    say('broken', 'release', `the reviewer's verdict does not admit it: ${admitted.errors.slice(0, 3).join('; ')}${admitted.errors.length > 3 ? ` (+${admitted.errors.length - 3})` : ''}`,
-      stale ? pictures : `node packages/course-workflow/visual-review.mjs --ground ${groundId}   (then --resolve or --fault each doubt, --open each open item)`);
+    const stale=admitted.errors.some(error=>/another generation|not drawn|historical visual review|missing required|different camera|stale render comparisons|another served candidate/.test(error));
+    say('broken','release',`the reviewer's verdict does not admit it: ${admitted.errors.slice(0,3).join('; ')}${admitted.errors.length>3?` (+${admitted.errors.length-3})`:''}`,
+      stale ? `node tools/course-rebuild.mjs --ground ${groundId} --from pictures --to verdict --dry-run` : `node packages/course-workflow/visual-review.mjs --ground ${groundId}   (then --resolve or --fault each doubt, --open each open item)`);
+  }
+  for(const [key,item] of observations){
+    if(!item.fault) continue;
+    const id=item.sheet??key, disposition=item.disposition;
+    const rejected=admitted.errors?.some(e=>e.startsWith(id+': actionable visual fault'));
+    const bounded=!rejected && disposition?.source && disposition?.next;
+    if(bounded && disposition.kind==='superseded')continue;
+    const needsData=bounded && disposition.kind==='needs-data';
+    out.push({level:needsData?'known':'broken',about:'review',feature:id,text:`${id}: ${item.fault}`,
+      status:needsData?'needs-data':'unresolved',blocking:!needsData,evidence:`course-workflows/${groundId}/visual-review.json`,
+      run:needsData?disposition.next:`reproduce ${id} with tools/course-review-pictures.mjs --ground ${groundId}`});
   }
   return out;
 }

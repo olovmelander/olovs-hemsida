@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "observedOn": "2026-12-06",
+ "commit": "77c545f4c1baa9364d986d9c6c7ba29d22310748",
+ "routing": "bro-hof-stadium",
+ "courseRevision": "e67f7264061471702300418d939466b0c582f6eaea2969e546672934ee67fba4",
+ "season": "summer",
+ "quality": "high",
+ "pixels": [
+  1280,
+  720
+ ],
+ "groups": {
+  "stadium-island": {
+   "seconds": 52,
+   "observations": [
+    {
+     "view": "bro-h17-island",
+     "camera": {
+      "pos": [
+       -380.3,
+       17.3,
+       795
+      ],
+      "look": [
+       -434.5,
+       5.1,
+       779.5
+      ],
+      "mode": "green"
+     },
+     "sha256": "85b3b6678f0e863369a0910660532a74fd20a676cffde5d517040869401ddac5",
+     "waterColumns": [
+      {
+       "window": [
+        50,
+        310,
+        385,
+        410
+       ],
+       "wet": 261,
+       "columns": 261,
+       "longestDry": 0,
+       "dry": []
+      },
+      {
+       "window": [
+        950,
+        1180,
+        385,
+        410
+       ],
+       "wet": 231,
+       "columns": 231,
+       "longestDry": 0,
+       "dry": []
+      },
+      {
+       "window": [
+        560,
+        720,
+        385,
+        410
+       ],
+       "wet": 0,
+       "columns": 161,
+       "longestDry": 161,
+       "dry": [
+        [
+         560,
+         720
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "view": "ground",
+     "camera": {
+      "pos": [
+       -325.9,
+       13.1,
+       -194.4
+      ],
+      "look": [
+       -323.3,
+       20.8,
+       -218.3
+      ],
+      "mode": "green"
+     },
+     "tree": {
+      "x": -323.25,
+      "z": -218.25,
+      "height": 15.49,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       0
+      ]
+     ],
+     "roi": [
+      456,
+      824,
+      155,
+      368
+     ],
+     "stableInterior": 25016,
+     "roiPixels": 78966,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "4f3b90d35c21bcd312e5cb7e109f942781ea6b568f25e58e0fed49cd0c343bc3",
+      "-repeat": "001a885e102e686483052ac1f34eb4db348659a33a0502e44c40520b72721692",
+      "-without-crown": "84ac3676a38287aa3ac4af1a4944e0b0105a2e7d749f5d5dcf4e42f67f53e47b",
+      "-mask": "3eb67e7817f2a9444444d1cedacff41d4cca5ca0946a50d241a8c53525bfb7af"
+     }
+    },
+    {
+     "view": "approach",
+     "camera": {
+      "pos": [
+       -325.9,
+       26.4,
+       -194.4
+      ],
+      "look": [
+       -323.3,
+       20.8,
+       -218.3
+      ],
+      "mode": "green"
+     },
+     "tree": {
+      "x": -323.25,
+      "z": -218.25,
+      "height": 15.49,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       0
+      ]
+     ],
+     "roi": [
+      420,
+      860,
+      122,
+      376
+     ],
+     "stableInterior": 14011,
+     "roiPixels": 112455,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "901b6cde3c2c8232b9341ced5f978428cc3af1bba9e92a7247ce0edae956f0d2",
+      "-repeat": "b1d7556212adf16953e0a7b6dfdbab0b44f2d60e0a8888044eefcf6ad5d95303",
+      "-without-crown": "a65fd19ce4a4dc549d4b2b86c0d7118dd060a8a4c818056e57b0479e2c633010",
+      "-mask": "6e1890ad63508177d53407dff5073d28375e971b92c331caa20cd9561f6e5a3e"
+     }
+    },
+    {
+     "view": "overhead",
+     "camera": {
+      "pos": [
+       -326.3,
+       56.9,
+       -212.3
+      ],
+      "look": [
+       -323.3,
+       12.8,
+       -218.3
+      ],
+      "mode": "green"
+     },
+     "tree": {
+      "x": -323.25,
+      "z": -218.25,
+      "height": 15.49,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       0
+      ]
+     ],
+     "roi": [
+      501,
+      779,
+      238,
+      399
+     ],
+     "stableInterior": 12077,
+     "roiPixels": 45198,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "1fcc03c1d0c13fb8dc262390e250a015ee5937dc51a49afadb89518ae535b7a0",
+      "-repeat": "052719020bdd77579389f80632939fd61585dd4f17e21872dc043639ba3972ef",
+      "-without-crown": "9886616a9dae371eb9647caafd08a5413aa79af48b92be19e50e52642406e6ba",
+      "-mask": "40ae74c11291bd56cbfc56950f7a0b2e23a9b747b973dfc5091d10eb353a597a"
+     }
+    }
+   ],
+   "injectedGap": [
+    {
+     "window": [
+      50,
+      310,
+      385,
+      410
+     ],
+     "wet": 230,
+     "columns": 261,
+     "longestDry": 31,
+     "dry": [
+      [
+       140,
+       170
+      ]
+     ]
+    },
+    {
+     "window": [
+      950,
+      1180,
+      385,
+      410
+     ],
+     "wet": 231,
+     "columns": 231,
+     "longestDry": 0,
+     "dry": []
+    },
+    {
+     "window": [
+      560,
+      720,
+      385,
+      410
+     ],
+     "wet": 0,
+     "columns": 161,
+     "longestDry": 161,
+     "dry": [
+      [
+       560,
+       720
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

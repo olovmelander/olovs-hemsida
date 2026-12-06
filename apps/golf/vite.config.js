@@ -16,7 +16,9 @@ import { defineConfig } from 'vite';
 import { mapOfflineBuild } from '../../tools/map-offline-build.mjs';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { mapRendererRevision, sha as reviewSha } from '../../packages/course-workflow/visual-candidate.mjs';
 import { courseSourceRevisions, unheldModules } from '../../tools/course-source-revision.mjs';
 import { golferLabPlugin } from '../../experiments/golfer/vite-plugin.mjs';
 import { productionPublicAssetsPlugin } from '../../tools/production-public-assets.mjs';
@@ -109,6 +111,12 @@ export default defineConfig(({ mode }) => {
           }
         }
         this.emitFile({ type: 'asset', fileName: 'course-startup-build.json', source: JSON.stringify({ revisions: SOURCE_REVISIONS }) + '\n' });
+      },
+      writeBundle(options,bundle) {
+        const modules=Object.fromEntries(Object.values(bundle).filter(entry=>/\.(?:js|css)$/.test(entry.fileName))
+          .map(({fileName})=>[fileName,reviewSha(readFileSync(path.join(options.dir,fileName)))]));
+        writeFileSync(path.join(options.dir,'course-review-build.json'),
+          JSON.stringify({revisions:SOURCE_REVISIONS,mapRevision:mapRendererRevision(SOURCE_ROOT),modules})+'\n');
       },
     },
     !golferLab && VitePWA({
