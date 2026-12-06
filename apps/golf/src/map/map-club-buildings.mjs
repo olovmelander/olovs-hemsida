@@ -57,7 +57,28 @@ export function cutCorner(present, col, row) {
 /* Where a building stands, to file it with the ground under it. */
 export const buildingCentre = building => building.feet[4];
 
-export function raiseClubBuilding(building, heightAt) {
+// Open shelters have measured faces on both sides of their roof. A grid extrusion
+// would add a solid wall across each bay. Their RH2000 reference uses the tile's datum.
+function openBuildingFaces({openMesh, palette}, datum) {
+  const {referenceLevel,vertices,faces} = openMesh;
+  const ground = referenceLevel - datum;
+  const mesh = [];
+  for (const [ia,ib,ic,tint] of faces) {
+    const a=vertices[ia], b=vertices[ib], c=vertices[ic];
+    const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
+    const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
+    const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+    const length=Math.hypot(nx,ny,nz);
+    if (!length) continue;
+    const colour=palette[tint].map(byte=>byte/255);
+    for (const [x,y,z] of [a,b,c]) mesh.push(x/100,y/100,z/100,ground,nx/length,ny/length,nz/length,...colour,1);
+  }
+  return new Float32Array(mesh);
+}
+
+export function raiseClubBuilding(building, heightAt, datum = 0) {
+  if (building.openMesh) return Number.isFinite(heightAt(...buildingCentre(building)))
+    ? openBuildingFaces(building, datum) : new Float32Array(0);
   const { cols, rows, cell, angle, origin, palette } = building;
   const heights = decode(building.heights, Uint16Array), colours = decode(building.colours, Uint8Array);
   const levels = building.feet.map(([x, z]) => heightAt(x, z)).filter(Number.isFinite);

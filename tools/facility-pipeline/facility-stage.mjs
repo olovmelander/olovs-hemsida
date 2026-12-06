@@ -58,12 +58,12 @@ export function checkInventory(inv, manifest, parts, layer, models) {
     for (const side of sides) {
       const s=b.facades?.[side];
       if (s?.status==='from-photo') {
-        if (!views.has(s.view) || !inv.views.some(v=>v.id===s.view && v.facility===b.id))
+        if (![s.view,...(s.additionalViews??[])].every(id=>views.has(id) && inv.views.some(v=>v.id===id && v.facility===b.id)))
           errors.push(b.id+' '+side+': missing associated photo and CPU view');
       } else if (s?.status!=='estimated' || !s.detail) errors.push(b.id+' '+side+': give the photographed side or describe the estimate');
     }
   }
-  for (const v of inv.views) if (!inv.buildings.some(b=>Object.values(b.facades).some(s=>s.view===v.id))) errors.push('unassociated photo view '+v.id);
+  for (const v of inv.views) if (!inv.buildings.some(b=>Object.values(b.facades).some(s=>s.view===v.id || s.additionalViews?.includes(v.id)))) errors.push('unassociated photo view '+v.id);
   const features = new Map(layer.features.map(f=>[f.id,f]));
   const frame = manifest.coordinateFrame;
   const station = layer.features.filter(f=>f.properties.kind==='range_bay_line');

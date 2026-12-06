@@ -75,6 +75,9 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
   assert.match(check().join('\n'),/cross-hall-north-sectional: missing mesh/);
   parts.delete('range-shelter/facade_board');
   assert.match(check().join('\n'),/range-mat-side-distance-board: missing mesh/);
+  const floors=inv.geometry.find(x=>x.id==='two-range-bay-thresholds');
+  const previous=parts.get(floors.part).map(([x,y,z])=>[x, y>17.7 ? 17.74617 : y,z]);
+  assert.match(checkGeometry(new Map([...parts,[floors.part,previous]]),[floors],frame).join('\n'),/two-range-bay-thresholds/);
   const s=inv.geometry.find(x=>x.id==='shelter-divider-under-roof');
   const partition=parts.get(s.part);
   partition.push(...Array(3).fill(point(s.frame,-3.3,-1.34,21.6)));

@@ -111,12 +111,65 @@ describe('the baked records', () => {
       expect(faces.length).toBeGreaterThan(0);
       expect(faces.every(([,nu,,...points]) => nu < -.99 && points.every(([u]) => u < 0))).toBe(true);
     }
-    const backing = facade(shelter, [220,222,220])[0][3][0];
+    const points = vertices(raiseClubBuilding(shelter, () => 0));
+    const rad = 23.1 * Math.PI / 180;
+    // The source board stands on the northern end face of the shelter.
+    const u = p => (p[0] + 49.03) * Math.sin(rad) + (-p[2] - 282.25) * Math.cos(rad);
+    const sameTint = (p,rgb) => rgb.every((byte,j) => Math.round(p[7+j]*255) === byte);
+    const backing = Math.max(...points.filter(p => sameTint(p,[220,222,220])).map(u));
     for (const colour of [[184,138,24],[175,87,46],[153,60,54],[40,86,123],[231,231,219]]) {
-      const marks = facade(shelter, colour);
+      const marks = points.filter(p => sameTint(p,colour));
       expect(marks.length).toBeGreaterThan(0);
-      expect(marks.every(([,nu,,...points]) => nu > .99 && points.every(([u]) => u > backing))).toBe(true);
+      expect(Math.min(...marks.map(u))).toBeGreaterThan(backing);
     }
+  });
+
+  it('keeps both Tjusta bays open and puts the higher southern slab on its measured side', () => {
+    const shelter = JSON.parse(read(index.grounds.tjusta.file)).buildings.find(b => b.id === 'range-shelter');
+    const datum = 12.5;
+    const points = vertices(raiseClubBuilding(shelter, () => 5, datum));
+    const rad = 23.1 * Math.PI / 180, sin = Math.sin(rad), cos = Math.cos(rad);
+    const local = p => [(p[0]+49.03)*sin+(-p[2]-282.25)*cos,
+      -(p[0]+49.03)*cos+(-p[2]-282.25)*sin, p[1]+p[3]+datum];
+    const hits = (axes, sample) => {
+      const [a,b,depth] = axes, levels = [];
+      for (let i=0; i<points.length; i+=3) {
+        const [p,q,r] = points.slice(i,i+3).map(local);
+        const ux=q[a]-p[a], uy=q[b]-p[b], vx=r[a]-p[a], vy=r[b]-p[b];
+        const det=ux*vy-uy*vx;
+        if (Math.abs(det)<1e-8) continue;
+        const x=sample[0]-p[a], y=sample[1]-p[b];
+        const u=(x*vy-y*vx)/det, v=(ux*y-uy*x)/det;
+        if (u>=0 && v>=0 && u+v<=1) levels.push(p[depth]+u*(q[depth]-p[depth])+v*(r[depth]-p[depth]));
+      }
+      return levels;
+    };
+    for (const [u,level] of [[-5.7,18.23],[-0.7,17.79]]) {
+      const beneathRoof = hits([0,1,2], [u,4.0]).filter(h => h < 19);
+      expect(Math.max(...beneathRoof)).toBeCloseTo(level, 2);
+      const bay = hits([0,2,1], [u,19.5]);
+      expect(Math.max(...bay)).toBeLessThan(-1.0); // first sightline hit is on the rear wall
+      expect(bay.length).toBeGreaterThan(0);
+    }
+    expect(hits([0,2,1], [-4.3,19.5])).toHaveLength(0); // through the southern rear doorway
+  });
+
+  it('retains the photographed terrace floor, open space, rail and stairs in the map mesh', () => {
+    const buildings = JSON.parse(read(index.grounds.tjusta.file)).buildings;
+    const terrace = buildings.find(b => b.id === 'clubhouse-terrace');
+    const rad = 17.29 * Math.PI / 180, sin = Math.sin(rad), cos = Math.cos(rad);
+    const timber = vertices(raiseClubBuilding(terrace, () => 0)).filter(p =>
+      Math.round(p[7]*255) === 154 && Math.round(p[8]*255) === 145);
+    const pts = timber.map(p => {
+      const e=p[0]+12.38, n=-p[2]-93.07;
+      return [e*sin+n*cos,-e*cos+n*sin,p[1]+p[3]];
+    });
+    const close = (x,y) => Math.abs(x-y) < 0.035;
+    expect(pts.some(([u,v,z])=>close(u,30.5) && close(v,31) && close(z,22.26))).toBe(true);
+    expect(pts.some(([u,,z])=>u>30 && close(z,23.31))).toBe(true);
+    expect(pts.filter(([u,v,z])=>u>30 && v>16 && v<31 && z<20).length).toBeGreaterThan(0);
+    const stairHeights = new Set(pts.filter(([u,v,z])=>u>27 && u<29.4 && v>31.1 && z<22.26).map(p=>p[2].toFixed(2)));
+    expect(stairHeights.size).toBeGreaterThan(6);
   });
 
   it('cover every ground whose club buildings are modelled', () => {

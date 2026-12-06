@@ -12,9 +12,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/tjusta/facilities-feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900.glb",
-  "sha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-  "bytes": 136332
+  "url": "models/tjusta/facilities-ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa.glb",
+  "sha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+  "bytes": 151228
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -149,7 +149,8 @@
     "plan": "laser returns of the floor and rail; orthophoto 2025-06-14",
     "order": "the club's photographs (reference only): deck on posts before a low black-roofed building, stair at its west end",
     "estimated": "post spacing, the stair, the wall under the deck"
-   }
+   },
+   "mapOpenStructure": true
   },
   {
    "id": "machine-hall",
@@ -294,9 +295,9 @@
    "placement": "absolute-rh2000",
    "boundsLocalRh2000": {
     "min": [
-     -57.193,
+     -57.312,
      16.813,
-     -286.321
+     -286.379
     ],
     "max": [
      -46.584,
@@ -305,14 +306,14 @@
     ]
    },
    "excludeVegetation": true,
-   "triangles": 144,
+   "triangles": 438,
    "evidence": {
     "levels": "Laserdata Skog 2021-04-17: the roof's high edge 21.7, ground 17.3",
     "plan": "laser returns of the high edge; orthophoto 2025-06-14",
     "order": "Two open bays lined in white, black single-pitch roof, red ends. The 28 October 2025 north end carries a green door and a white distance board with eight colour marks.",
-    "estimated": "low roof edge, bay depth, service door and sign dimensions; diagram numerals unresolved"
+    "estimated": "two threshold heights estimated from dated concrete risers and 2021 terrain; low roof, fixtures and openings estimated"
    },
-   "mapFacades": true
+   "mapOpenStructure": true
   }
  ]
 }

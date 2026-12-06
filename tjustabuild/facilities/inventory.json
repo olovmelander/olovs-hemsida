@@ -104,6 +104,21 @@
         2790,
         2560
       ]
+    },
+    {
+      "id": "shelter-bay-thresholds-october",
+      "file": "tjustabuild/cache/club-sources/shelter-bay-thresholds-october.png",
+      "sha256": "1685ec1e2cf5cfbe32c0ef18284f5f14b47faa9da962a6d13f53ed2e0d11ae99",
+      "captured": "2025-10-28",
+      "dateBasis": "Native photographic crop by Johanna Hennerberg; EXIF 11:19:30 local. Both levels are visible where the neighbouring thresholds meet the divider.",
+      "source": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg",
+      "sourceSha256": "029621a0b2fbe9cc0b434f328347c0e97dd4daa5f022b083d30de5f0ea10808a",
+      "nativeCrop": [
+        2940,
+        2130,
+        4120,
+        2760
+      ]
     }
   ],
   "buildings": [
@@ -220,7 +235,7 @@
       "replaces": [
         "w293867832"
       ],
-      "levels": "Laser 2021-04-17: high roof edge 21.70, ground 17.30. Low edge 20.45 estimated.",
+      "levels": "North deck estimated 17.79 and south deck 18.23 m RH2000; adjoining thresholds in the photograph differ by about 0.4–0.5 m. Laser high roof edge 21.70; low edge estimated 20.45.",
       "facades": {
         "north": {
           "status": "from-photo",
@@ -228,15 +243,19 @@
         },
         "east": {
           "status": "estimated",
-          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+          "detail": "Rear exterior cladding is inferred. The south rear doorway is visible through the bay from the field."
         },
         "south": {
           "status": "estimated",
-          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+          "detail": "The exterior is unseen. The white-lined field-side interior is visible."
         },
         "west": {
           "status": "from-photo",
-          "view": "shelter-field"
+          "view": "shelter-field",
+          "detail": "Two open bays at different levels, knee braces under the straight front eave, dark gutter returning to the north end, rear south doorway.",
+          "additionalViews": [
+            "shelter-bay-thresholds-october"
+          ]
         }
       }
     }
@@ -286,6 +305,14 @@
       "elevation": 0.055,
       "photo": "cross-hall-north-october",
       "detail": "Red north cross-gable enclosing one grey horizontally sectioned door. The upright stakes in front belong to a wheeled log trailer. Pale upper band above red wall to its right."
+    },
+    {
+      "id": "shelter-bay-thresholds-october",
+      "facility": "range-shelter",
+      "bearing": 313,
+      "elevation": 0.105,
+      "photo": "shelter-bay-thresholds-october",
+      "detail": "Two adjacent concrete floors. The southern bay is higher, both fronts are open, the central partition has an open top and the rear door is visibly open. Check the continuous gutter and its return at the northern end."
     }
   ],
   "unresolvedFootprints": [
@@ -860,6 +887,45 @@
           [
             19,
             22
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "two-range-bay-thresholds",
+      "part": "range-shelter/concrete",
+      "frame": [
+        669081.47,
+        6611532.75,
+        23.1
+      ],
+      "required": [
+        [
+          [
+            1.98,
+            2.02
+          ],
+          [
+            4.97,
+            5.03
+          ],
+          [
+            17.78,
+            17.8
+          ]
+        ],
+        [
+          [
+            -8.62,
+            -8.58
+          ],
+          [
+            4.97,
+            5.03
+          ],
+          [
+            18.22,
+            18.24
           ]
         ]
       ]

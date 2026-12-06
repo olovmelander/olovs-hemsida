@@ -128,7 +128,7 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     const parts = [];
     if (cell.structures.length) parts.push(raiseHouses(cell.structures, heightAtPoint));
     if (cell.poles.length) parts.push(raiseRangePoles(cell.poles, heightAtPoint));
-    for (const building of cell.buildings) parts.push(raiseClubBuilding(building, heightAtPoint));
+    for (const building of cell.buildings) parts.push(raiseClubBuilding(building, heightAtPoint, datum));
     const length = parts.reduce((sum, part) => sum + part.length, 0);
     if (cell.gpu) renderer.releaseHouses(cell.gpu);
     cell.gpu = null;

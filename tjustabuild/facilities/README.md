@@ -16,7 +16,7 @@ pnpm exec vitest run apps/golf/src/engine/scenery/tjusta.test.mjs
 
 The build needs the acquired 1 m terrain (`packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings`),
 because walls, posts and the stair stand on the ground under them. It uses Blender's data API only, in its own
-scene. Five texture-free facilities use 1,946 triangles, 136 kB and 28 materials.
+scene. Five texture-free facilities use 2,240 triangles, 151 kB and 29 materials.
 The brightest sign mark has linear luminance 0.793, below the validation ceiling of 0.82. The mesh helper is the
 facility pipeline's own ([campus_mesh.py](../../tools/facility-pipeline/campus_mesh.py)), first used here.
 
@@ -52,7 +52,7 @@ the published generation was accepted on, so it joins at the next generation.
 | The terrace | The deck's floor 22.26 and its rail 23.32, 15 m long and 3.5 m deep before the building; the building behind it: ridge 26.58, eaves 23.86. | A timber deck on posts with carts under it, a slatted rail, the low black-roofed building behind, a stair at the west end. | The posts' spacing, the stair's steps, the two noticeboards under the deck. |
 | The machine hall (`w48232860`) | Ridge 31.54 and both eaves 26.09, each a line through the returns; 62.6 m long, 22.4 m wide. | The 8 April 2025 view from the 9th green shows red vertical cladding below the dark south eave and across the east gable. Two grey sliding leaves flank an open dark entrance. The white bale stacks and adjoining farmyard match the June orthophoto. | Board spacing, dimensions of the east entrance, north doors and west gable. |
 | The cross hall (`w189730445`) | Ridge 30.2 and east eave 22.9. | The original October range photograph shows the red north cross-gable, a broad grey sectional door and a pale eave band above the red long wall. The tall stakes across the door stand on a separate wheeled timber trailer. | The main eaves at 26.0, door dimensions and remaining walls. |
-| The range shelter (`w293867832`) | High roof edge 21.7, ground 17.3. | Two open bays lined in white, red ends and translucent rear panes. The mat-side end has a green service door and a white board with eight coloured distance marks. | Low roof edge, bay depth and board dimensions. |
+| The range shelter (`w293867832`) | High roof edge 21.7, ground 17.3. | Two open bays with a stepped concrete floor, white lining, four ceiling fittings, a straight gutter, two knee braces, red ends and translucent rear panes. The mat-side end has a green service door and a white board with eight coloured distance marks. | Low roof edge, bay depth and board dimensions. |
 
 Photographs used for reference only, never as textures or published assets: the club's own pictures of the
 clubhouse, the 18th across the pond, the entrance side and the range shelter, kept in the private
@@ -85,3 +85,7 @@ To replay the two October comparisons, download the native `P1492702.jpg` to the
   front. They now start at the barn's wall and climb its lower slope in two valleys.
 - The range shelter's dividing wall was a box and stood through the roof's low side. It follows the slope now.
 - The first model inferred blue-black walls from an oblique roof edge. The filmed round shows red cladding on two faces. The detailed model adds the visible east entrance and the lightweight model inherits the red wall colour. The CPU camera compares the same two facades with the original and updated model. [Hole 9 at 16:45](https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s) [Comparison receipts](photo-review.json)
+
+The served shelter originally showed grass cutting through the southern bay. At 0.1 m intervals, 1,008 of 3,510 points on the detailed terrain rose above the former common floor. The native October oblique shows a concrete step between the two levels at the central post. The estimated lower north threshold stands at 17.79 m RH2000 and the higher south threshold at 18.23 m. The 1 m mesh reaches 17.67 and 17.87 m respectively. The nearby field rises in front of the steps. Both October views also show a continuous gutter, a return downpipe, two diagonal knee braces and four underside fittings. The rear frame now stays below the roof. Lätt 3D carries the shelter’s small indexed source mesh, including its open bays and the hole through the southern rear doorway. The published record includes the datum and one colour per triangle. [Native source observations and terrain measurements](../../geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json)
+
+The open-structure map bake also retains the raised clubhouse terrace. The previous map bake discarded the complete terrace by name. Its deck, open undercroft, posts, rail and west stair use the same source triangles as the detailed view. The 3 July 2025 club photograph shows the deck against the low barn wing and open space underneath. The April 2021 survey resolves the floor at 22.26 m and railing at 23.32 m RH2000. Post spacing and individual steps are estimated.

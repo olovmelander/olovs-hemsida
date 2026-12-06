@@ -6,8 +6,8 @@
     {
       "id": "barn-north",
       "photoSha256": "2a27e79f4d34a98b939e87da1e1d41c3f3fb1fa6c5339e01efd44d1aabdd2167",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-      "sheetSha256": "2f5bbcb48494cde7ca4936155e55a1d7d1f2be27c799f9d4134742fb1ff8d031",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "20175d5adc235ccd56cfc3f414b0eb836537ab6a353c41312381d4b83c26eb94",
       "outcome": "qualified",
       "observation": "North gable has the two round vents above its low door. The two lower roof wings terminate at the gambrel, and the windowed west wing and deck are on the correct side.",
       "limitation": "The photograph is oblique and the preview uses a level ground plane. Dock, roof patina, east wall, south annex and yard elevations are not verified by this view."
@@ -15,25 +15,30 @@
     {
       "id": "terrace-north",
       "photoSha256": "118469a5d4dd7c7ceb10c34a1b87ca00baa062fa99f43a7743a6badb944ec22f",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-      "sheetSha256": "40f9cb70b68fece6b0cf409acc213db850974395d014d44d3748f04c5a133b45",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "721dd8abd5b6311ce04e0152dc3170f5567b352d9cc04fef021d5ac8089f6a2e",
       "outcome": "qualified",
       "observation": "The deck and slatted rail run before the low roof on the right of the entrance wing. Open space under the deck and the end stair read in the model.",
-      "limitation": "The right end, post spacing and landing are partly concealed by the trees in the photograph."
+      "limitation": "The right end, post spacing and landing are partly concealed by the trees in the photograph.",
+      "previousSheetSha256": "40f9cb70b68fece6b0cf409acc213db850974395d014d44d3748f04c5a133b45",
+      "previousModelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
+      "independentReview": "Second reader confirmed the raised open undercroft, continuous pale slatted rail and placement in front of the low wing in the July 3 photograph. Shrubs hide the end landing and posts. Both rendered courses now retain this same open source geometry."
     },
     {
       "id": "shelter-field",
       "photoSha256": "dd2c7a37048aef5dd5bc397c0bb4d50106493e54428ea6382795ee0eb392da2a",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-      "sheetSha256": "295421b1b14874c6b9cbc5edb6e09c881144e47c2ffcb00beb9bd19652916b57",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "1ed35c00886131604a4bbc0dab563f9cb0c1be54634d5c3bbb45f82e4c6c4762",
       "outcome": "qualified",
       "observation": "Two open bays sit under the single-pitch roof. The dividing wall now ends under the soffit. The revised rear frame and two translucent bands are visible on the same side as the dated club photograph.",
-      "limitation": "Lighting, translucent material, exact mullion widths and occluded glazing adjacent to the partition are estimates. The rear exterior is unseen."
+      "limitation": "Lighting, translucent material, exact mullion widths and occluded glazing adjacent to the partition are estimates. The rear exterior is unseen.",
+      "previousSheetSha256": "295421b1b14874c6b9cbc5edb6e09c881144e47c2ffcb00beb9bd19652916b57",
+      "previousModelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900"
     },
     {
       "id": "hall-from-hole-09",
       "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
       "sheetSha256": "69c05d9e3b68df8c064519f81d3c256e59928c14d67df497fbf2a815df5a576d",
       "outcome": "qualified",
       "observation": "The formerly blue-black south wall now reads as red ribbed cladding under a dark roof. The red east gable surrounds grey sliding leaves and a dark central opening on the side nearest the bale stacks in the reference.",
@@ -44,24 +49,34 @@
     {
       "id": "shelter-north-october",
       "photoSha256": "2b14cd7f49ee19d6b0986c7d6754b237786fbeca04cfb70efecd08832970cf86",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-      "sheetSha256": "0c6655e3a2d64ab1478f92d6d83a8a0359cd72f2b9a08aae1762a4eefa4d0f27",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "d4018442f167d8790c3be74094f905bc292ccb50cb229880ea5ea8e4c1f008cc",
       "outcome": "qualified",
       "observation": "A white board with eight coloured marks is mounted on the red mat-side end of the shelter, beside its green service door. It had been missing from the plain red end.",
       "limitation": "The native pixels establish the layout and colours; the photo omits an accurate scale or a clear reading of all the printed distances. The roof and end proportions retain the measured or bounded building dimensions.",
-      "previousSheetSha256": "fea8571b321f373e8ff7f75c9d9005b98b419712c83ced99354df2a5618ffe87",
-      "previousModelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552"
+      "previousSheetSha256": "0c6655e3a2d64ab1478f92d6d83a8a0359cd72f2b9a08aae1762a4eefa4d0f27",
+      "previousModelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900"
     },
     {
       "id": "cross-hall-north-october",
       "photoSha256": "b2dfad324771acc040b8c0d34d6cf01ebd1a3943f55f6162ba295cfb66d72a5d",
-      "modelSha256": "feacbb7452d1eab8c25ec479ba311bd0efac1b5291d2f373913c7f1c29de5900",
-      "sheetSha256": "8f6427743722c3d9038b04619fbc23db76c122e533c56c5cee10014ca17ea05c",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "091774d9c33b7a031a5a7d18af26b0230fc4e845d1f036ecf48dd30f7da1ad53",
       "outcome": "qualified",
       "observation": "The small cross-gable to the left of the long wall now has red cladding around the broad grey door; a lighter band runs above the long red wall.",
       "limitation": "Source camera looks across a timber trailer toward the building. Trailer uprights obscure some door divisions. East eave asymmetry in the survey and hidden sides remain uncertain; this render retains the deposited laser profiles.",
       "previousSheetSha256": "2af923b531187d19f2c7c9dfcfefb45a3cafd5ba681e96edb9a609e1d41c1d03",
       "previousModelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552"
+    },
+    {
+      "id": "shelter-bay-thresholds-october",
+      "outcome": "qualified",
+      "photoSha256": "1685ec1e2cf5cfbe32c0ef18284f5f14b47faa9da962a6d13f53ed2e0d11ae99",
+      "modelSha256": "ff3f61f0acc3cd69595b4f504118fd9fbe1f39a5a89a7ab881ad27ee076b38fa",
+      "sheetSha256": "92d28e79b0d5cd80fd77b5c8dac04a8ea7ad2cfe4b3bfe1fd289f130018b405a",
+      "observation": "The mat-side floor is lower than the far bay. Both have visible concrete lips at the centre post. Raised far deck, open fronts, knee braces, gutter and bent north downpipe agree with the original. The nearby terrain rises across the far concrete face. The four overhead fittings and side bracing are visible in both comparisons.",
+      "limitation": "Absolute indoor deck levels, brace and fixture sizes are inferred. Camera 313 degrees is approximate. The southern rear door is partly hidden by the central partition at this angle and visible in the field-side render. The isolated render uses level ground.",
+      "independentReview": "Second reader independently checked the full 6000×4000 originals and both final CPU sheets on 2026-12-06. Confirmed the direction of the step, open bays and roof details. The oblique photograph partly obscures the far threshold with grass."
     }
   ]
 }

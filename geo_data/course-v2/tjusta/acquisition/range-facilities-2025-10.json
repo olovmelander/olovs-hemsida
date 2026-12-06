@@ -73,6 +73,12 @@
       2070,
       2790,
       2560
+    ],
+    "shelter-bay-thresholds-october": [
+      2940,
+      2130,
+      4120,
+      2760
     ]
   },
   "shelter": {
@@ -81,7 +87,89 @@
     "board": "White upright board on red end, attached beside a green door. Two amber circles, one central orange, two red, one central blue and two pale circles with dark outlines. Numerals lack consistent legibility. Graphic and placing are approximated from their proportions.",
     "estimatedWidthMetres": 2.52,
     "estimatedHeightMetres": 2.47,
-    "dimensionUncertaintyMetres": 0.5
+    "dimensionUncertaintyMetres": 0.5,
+    "thresholds": {
+      "evidence": "In the original oblique image at the central post, the front lips are at native y≈2655 and y≈2606. The nearer north bay is lower. The south threshold remains above the green ground rising in front. Head-on P1492749 confirms two light diagonal knee braces, one at each end of a continuous dark front gutter, and its downpipe on the north side. The P1492702 view reveals the rear south doorway and clear space above the centre division.",
+      "estimatedLevelsRH2000": {
+        "north": 17.79,
+        "south": 18.23
+      },
+      "levelUncertaintyMetres": 0.15,
+      "basis": "The roughly 49 px relative step at the same front post scales to about 0.4–0.5 m against the known high roof edge and two bay spans. Absolute heights are inferred from the neighbouring April 2021 class-2 returns and visible exposed concrete; no surveyed indoor threshold.",
+      "terrainCheck": {
+        "source": "acquisition/tjusta-ground-rings/l0.f32",
+        "rawSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+        "publishedTile": "l0/7/6",
+        "terrainSha256": "547f2a6f23a9d7c0e1492a4b9dcd841bc502fbdcf215374acb91f36e68d6053c",
+        "frame": [
+          669081.47,
+          6611532.75,
+          23.1
+        ],
+        "longitudinalRangesMetres": {
+          "south": [
+            -8.6,
+            -3.3
+          ],
+          "north": [
+            -3.3,
+            2
+          ]
+        },
+        "acrossRangeMetres": [
+          -1.4,
+          5.0
+        ],
+        "sampleMetres": 0.1,
+        "pointsPerBay": 3510,
+        "sourceBilinearRangesMetres": {
+          "south": [
+            17.396,
+            17.874
+          ],
+          "north": [
+            17.213,
+            17.675
+          ]
+        },
+        "detailedTerrainTriangleRangesMetres": {
+          "south": [
+            17.392,
+            17.874
+          ],
+          "north": [
+            17.212,
+            17.674
+          ]
+        },
+        "previousCommonDeck": 17.74617,
+        "previousAboveDeckPointCount": {
+          "south": 1008,
+          "north": 0
+        },
+        "lightMapMaximaBySpacingMetres": {
+          "spacing": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "south": [
+            17.864,
+            17.843,
+            17.825,
+            17.648
+          ],
+          "north": [
+            17.722,
+            17.742,
+            17.744,
+            17.492
+          ]
+        },
+        "laser": "22 class-2 returns inside the slab plan at its opening, 2021-04-17. Highest 17.88 at u=-5.13/v=4.73. No laser measurements of either indoor slab surface."
+      }
+    }
   },
   "crossHall": {
     "id": "w189730445",

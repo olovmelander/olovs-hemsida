@@ -10,8 +10,8 @@
    of cells, each with how high the building stands there and the colour seen from
    above, and the colour its walls show most. The map raises that as walls and a roof
    (map-club-buildings.mjs): the same outline, height, roof shape, towers and colours,
-   without windows and trim. Flagpoles, nets, mats, terraces and other site pieces are
-   left to the ground.
+   with simplified detail. Authored open shelters and raised decks can retain their
+   indexed faces. Other site equipment stays in the ground's own layers.
 
      node tools/bake-map-buildings.mjs
 
@@ -125,6 +125,28 @@ function ownAxes(points) {
     if (area < best.area - 1e-6) best = { area, angle };
   }
   return best.angle;
+}
+
+// A roof height grid closes every side down to the ground. Small open structures
+// retain their source faces instead. Shared centimetre vertices keep the map record compact.
+function recordOpenBuilding(id, triangles, referenceLevel) {
+  const vertices = [], faces = [], palette = [];
+  const vertexIndices = new Map(), colourIndices = new Map();
+  const indexOf = (array, indices, values) => {
+    const key = values.join(',');
+    if (!indices.has(key)) { indices.set(key, array.length); array.push(values); }
+    return indices.get(key);
+  };
+  for (const {a,b,c,colour} of triangles) {
+    const corners = [a,b,c].map(([x,y,z]) => indexOf(vertices,vertexIndices,
+      [x,y-referenceLevel,z].map(m => Math.round(m*100))));
+    const tint = indexOf(palette,colourIndices,colour.map(v => Math.round(v*255)));
+    if (new Set(corners).size === 3) faces.push([...corners,tint]);
+  }
+  const xs=vertices.map(v=>v[0]/100), zs=vertices.map(v=>v[2]/100);
+  const x0=Math.min(...xs), x1=Math.max(...xs), z0=Math.min(...zs), z1=Math.max(...zs);
+  return {id, cells:0, palette, feet:[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[(x0+x1)/2,(z0+z1)/2]],
+    openMesh:{referenceLevel,vertices,faces}};
 }
 
 export function recordBuilding(id, triangles) {
@@ -321,10 +343,13 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
        its layouts: the map finds them by where they stand instead. */
     for (const { ring } of facility.sourceBuildingRingsLocal ?? []) replaces.rings.push(centroid(ring.map(([x, z]) => place(x, 0, z)).map(p => [p[0], p[2]])));
     const building = facility.kind ? BUILDING_KINDS.has(facility.kind) : !SITE_PIECE.test(facility.id);
-    if (!building) continue;
+    if (!building && !facility.mapOpenStructure) continue;
     const index = nodes.get(facility.nodeName);
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
-    const record = recordBuilding(facility.id, nodeTriangles(glb, index, place, facility.mapFacades));
+    const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
+    const record = facility.mapOpenStructure
+      ? recordOpenBuilding(facility.id, triangles, facility.groundAnchorRh2000M)
+      : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }
   replaces.ids.push(...(receipt.suppressedSourceBuildingIds ?? []));
