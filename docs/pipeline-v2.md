@@ -299,6 +299,27 @@ showed; a ground that sets none is traced as Bro Hof was:
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
+Dated mowing controls live in each routing’s `mapping/fairway-edges.json`. Set `fairwayEdgeEvidence` on the routing
+to fit continuous RGBI and texture profiles through the finished mower-smoothed ring. The final centimetre-rounded
+polygon must pass every readable reference station at trace and review. A routing can use `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
+--build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
+and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
+needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
+
+Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
+Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py
+--build tjustabuild`. Independent fixed road junctions distinguish inter-flight registration from a different mowing cut.
+To guide an unresolved edge, put a separately reviewed polyline in the routing decisions under `reviewedFairwayEdges[featureId]`.
+Record its points in EPSG:3006, source ID, capture date, tile and SHA-256, seed SHA-256 from the trace report, reviewer,
+reason and interpretation uncertainty in metres. The fitter still requires a stronger continuous edge on the photo.
+For a source-supported retirement, `retiredFairways[featureId]` records the reviewed seed hash, dated sources, reviewer and reason.
+A retired piece keeps its ID in the trace provenance. Keep the original held-out failure when choosing new authoring evidence.
+
+After compiling and emitting a candidate, run `node packages/course-geo/mapping/fairway-edge-export.mjs --build tjustabuild
+--pack <candidate-pack> --check`. The command checks every projected fairway vertex and applies the same detailed and light
+boundary functions as the app to the dated stations. It accepts candidate paths through `--surfaces` and `--model`.
+Playing-height terrain, screen scale and material appearance are checked in the field and visual gates.
+
 A routing's `greenOpenMetres` (in its decisions) trims its greens: the model's green component follows a mowing
 line or an apron out of the putting surface as a spike, and an opening of that radius takes it off. Its
 `greenInsetMetres` and `greenReachMetres` start each model-traced green that far inside its component and stop the

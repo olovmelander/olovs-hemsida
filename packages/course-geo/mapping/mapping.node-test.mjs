@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { NEEDS_MAPPING, PIXI } from '../toolchain/mapping-environment.mjs';
 
 import { registerBanguide, transformPixelToEpsg3006, projectPixelAnnotations } from './register-banguide.mjs';
+import { checkExportedFairways } from './fairway-edge-export.mjs';
+import { assessFairwayEdges, fairwayEdgeAssessment } from './fairway-edge.mjs';
 import { compileGridCourse, assertNoEpsg3006Leakage } from './compile-grid-course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -496,4 +498,77 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   assert.ok(!model.scenery.mappedFeatures.some(f => f.kind === 'range_bay_line'));
   assert.throws(() => build(9, {}), /reviewed mark lies outside its platform/);
   assert.equal(build(1.5, {}).model.infra.objectPlacement, 'mapped-only');
+});
+
+test('dated fairway references reject the original bows and retain their neighbouring cuts', () => {
+  const snapshot = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/course-geo/mapping/fixtures/fairway-edge-baseline.json')));
+  const baseline = ground => {
+    const evidence = JSON.parse(fs.readFileSync(path.join(ROOT, ground + 'build/mapping/fairway-edges.json')));
+    const rings = snapshot.clippedPolygons[ground];
+    const features = Object.entries(rings).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-').at(-2)) },
+      geometry: { type: 'Polygon', coordinates: [ring] } }));
+    const surfaces = { crs: { properties: { name: 'EPSG:3006' } }, provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources }, features };
+    return { surfaces, evidence: { ...evidence, uncertain: [], arcs: evidence.arcs.filter(a => rings[a.featureId]) } };
+  };
+  const tjusta = baseline('tjusta');
+  const original = assessFairwayEdges(tjusta.surfaces, tjusta.evidence);
+  const arc = id => original.arcs.find(a => a.id === id);
+  for (const id of ['1-north-bow', '7-east-bow', '14-north-bow', '11-west-blind']) assert.equal(arc(id).status, 'failed');
+  for (const id of ['1-adjacent-north', '7-adjacent-east', '14-adjacent-north']) assert.equal(arc(id).status, 'passed');
+  assert.equal(arc('11-adjacent-west').status, 'passed');
+  const held = tjusta.surfaces.features.find(f => f.id === 'tjusta-fairway-11-2');
+  held.geometry.coordinates = [snapshot.unguidedHoldout[held.id]];
+  const unguided = assessFairwayEdges(tjusta.surfaces, tjusta.evidence);
+  assert.equal(unguided.arcs.find(a => a.id === '11-west-blind').status, 'failed');
+  assert.equal(unguided.arcs.find(a => a.id === '11-adjacent-west').status, 'passed');
+  assert.ok(arc('7-east-bow').longestAdjacentFailureMetres >= 20);
+  assert.ok(arc('7-east-bow').samples.every(s => s.axisErrorMetres < -10));
+  const stadium = baseline('brohof');
+  const before = assessFairwayEdges(stadium.surfaces, stadium.evidence);
+  assert.equal(before.arcs.find(a => a.id === '1-east-open').status, 'passed');
+  assert.equal(before.arcs.find(a => a.id === '4-north-blind').status, 'failed');
+  // Transfer the size of Tjusta 7's inward bite to the clean Stadium edge. This mutation is synthetic.
+  const clean = stadium.surfaces.features.find(f => f.id === 'stadium-fairway-01-1');
+  for (const p of clean.geometry.coordinates[0]) {
+    const notch = Math.max(0, 1 - Math.abs(p[1] - 6598325) / 18);
+    p[0] -= 14 * notch;
+  }
+  assert.equal(assessFairwayEdges(stadium.surfaces, stadium.evidence).arcs.find(a => a.id === '1-east-open').status, 'failed');
+  stadium.surfaces.provenance.imagerySha256 = {};
+  assert.match(assessFairwayEdges(stadium.surfaces, stadium.evidence).errors[0], /imagery changed/);
+});
+
+test('fairway evidence distinguishes a missing registered set, unsupported layouts and unreadable pieces', t => {
+  const empty = tempDir(t);
+  assert.equal(fairwayEdgeAssessment(empty).status, 'unmeasured');
+  fs.mkdirSync(path.join(empty, 'mapping'));
+  fs.writeFileSync(path.join(empty, 'mapping/trace-config.json'), JSON.stringify({ courses: [
+    { outDir: path.basename(empty) + '/mapping', fairwayEdgeEvidence: 'missing.json' }] }));
+  assert.equal(fairwayEdgeAssessment(empty).status, 'failed');
+  const current = fairwayEdgeAssessment(path.join(ROOT, 'tjustabuild'));
+  assert.ok(current.features.find(f => f.id === 'tjusta-fairway-08-1'));
+  const currentSurfaces = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
+  assert.equal(current.features.length, currentSurfaces.features.filter(f => f.properties.kind === 'fairway').length);
+  assert.ok(current.holes.length >= 18);
+});
+
+test('the continuous photo fit protects exclusions and rejects unsupported reviewed edges', { skip: NEEDS_MAPPING }, () => {
+  const run = spawnSync(PIXI, ['run', '--manifest-path', path.join(ROOT, 'packages/course-geo/toolchain/pixi.toml'), '-e', 'mapping', '--frozen',
+    'python', path.join(ROOT, 'packages/course-geo/mapping/fairway_edge_fit_test.py')], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+});
+
+test('a stale emitted vector fails the vertex check even when it has the right shape and count', () => {
+  const ring = [[0, 0], [10, 0], [8, 8], [0, 0]];
+  const feature = { id: 'fairway', properties: { kind: 'fairway', hole: 1 }, geometry: { type: 'Polygon', coordinates: [ring] } };
+  const local = ring.slice(0, -1).map(([e, n]) => [e, -n]);
+  const model = { holes: [{ n: 1, fairway: { rings: [local] } }], infra: { preserveMappedBoundaries: true } };
+  const frame = { easting: 0, northing: 0 };
+  const current = checkExportedFairways({ features: [feature] }, frame, model, model, null);
+  assert.equal(current.vertices, 3);
+  assert.equal(current.maximumVertexErrorMetres, 0);
+  assert.deepEqual(current.errors, []);
+  const stale = structuredClone(model);
+  stale.holes[0].fairway.rings[0][1][0] += 2;
+  assert.match(checkExportedFairways({ features: [feature] }, frame, model, stale, null).errors[0], /changed in model or pack/);
 });

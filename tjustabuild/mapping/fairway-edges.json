@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006",
+  "captured": "2025-06-14",
+  "sourceId": "orto-o2-2025",
+  "observation": "Bracket the continuous mowing transition with the model hidden. Median of a 3 m strip at 0.25 m intervals. Choose the largest four-band difference between adjacent 1.25 m flanks; ties choose the lower coordinate.",
+  "holdoutSelection": "For held-out arcs start at 57% along the route, view 120 m of the dated photograph with no model, freeze the selected four stations and brackets before comparing either outline.",
+  "sources": {
+    "north-w-2025.tif": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+    "mid-e-2025.tif": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+    "mid-w-2025.tif": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+  },
+  "arcs": [
+    {
+      "id": "1-north-bow",
+      "featureId": "tjusta-fairway-01-1",
+      "side": "north",
+      "role": "calibration",
+      "tile": "north-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669318,
+          "bracket": [
+            6611609,
+            6611616
+          ],
+          "cut": 6611612.875
+        },
+        {
+          "station": 669320,
+          "bracket": [
+            6611609,
+            6611616
+          ],
+          "cut": 6611611.625
+        },
+        {
+          "station": 669322,
+          "bracket": [
+            6611609,
+            6611616
+          ],
+          "cut": 6611612.625
+        }
+      ]
+    },
+    {
+      "id": "1-adjacent-north",
+      "featureId": "tjusta-fairway-01-1",
+      "side": "north",
+      "role": "preserve",
+      "tile": "north-w-2025.tif",
+      "limitMetres": 1,
+      "stations": [
+        {
+          "station": 669335,
+          "bracket": [
+            6611607,
+            6611613
+          ],
+          "cut": 6611610.375
+        },
+        {
+          "station": 669340,
+          "bracket": [
+            6611607,
+            6611613
+          ],
+          "cut": 6611609.625
+        },
+        {
+          "station": 669345,
+          "bracket": [
+            6611607,
+            6611613
+          ],
+          "cut": 6611608.125
+        }
+      ]
+    },
+    {
+      "id": "7-east-bow",
+      "featureId": "tjusta-fairway-07-2",
+      "side": "east",
+      "role": "calibration",
+      "tile": "mid-e-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6611000,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669377.125
+        },
+        {
+          "station": 6611005,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669375.875
+        },
+        {
+          "station": 6611010,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669375.375
+        },
+        {
+          "station": 6611015,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669374.625
+        },
+        {
+          "station": 6611020,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669373.375
+        }
+      ]
+    },
+    {
+      "id": "7-adjacent-east",
+      "featureId": "tjusta-fairway-07-2",
+      "side": "east",
+      "role": "preserve",
+      "tile": "mid-e-2025.tif",
+      "limitMetres": 1,
+      "stations": [
+        {
+          "station": 6610975,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669377.125
+        },
+        {
+          "station": 6610985,
+          "bracket": [
+            669370,
+            669382
+          ],
+          "cut": 669377.625
+        }
+      ]
+    },
+    {
+      "id": "14-north-bow",
+      "featureId": "tjusta-fairway-14-2",
+      "side": "north",
+      "role": "calibration",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669190,
+          "bracket": [
+            6610610,
+            6610620
+          ],
+          "cut": 6610617.625
+        },
+        {
+          "station": 669195,
+          "bracket": [
+            6610610,
+            6610620
+          ],
+          "cut": 6610617.125
+        }
+      ]
+    },
+    {
+      "id": "14-adjacent-north",
+      "featureId": "tjusta-fairway-14-2",
+      "side": "north",
+      "role": "preserve",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1,
+      "stations": [
+        {
+          "station": 669215,
+          "bracket": [
+            6610610,
+            6610620
+          ],
+          "cut": 6610611.375
+        }
+      ]
+    },
+    {
+      "id": "11-west-blind",
+      "featureId": "tjusta-fairway-11-2",
+      "side": "west",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610870,
+          "bracket": [
+            668589,
+            668593
+          ],
+          "cut": 668590.625
+        },
+        {
+          "station": 6610860,
+          "bracket": [
+            668589.4,
+            668593.4
+          ],
+          "cut": 668590.275
+        },
+        {
+          "station": 6610850,
+          "bracket": [
+            668592,
+            668596
+          ],
+          "cut": 668592.625
+        },
+        {
+          "station": 6610840,
+          "bracket": [
+            668594.2,
+            668598.2
+          ],
+          "cut": 668596.325
+        }
+      ]
+    },
+    {
+      "id": "11-adjacent-west",
+      "featureId": "tjusta-fairway-11-2",
+      "side": "west",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610824,
+          "bracket": [
+            668595.9,
+            668600.9
+          ],
+          "cut": 668600.025
+        },
+        {
+          "station": 6610818,
+          "bracket": [
+            668598.2,
+            668603.2
+          ],
+          "cut": 668601.825
+        },
+        {
+          "station": 6610812,
+          "bracket": [
+            668599.5,
+            668604.5
+          ],
+          "cut": 668604.125
+        }
+      ],
+      "selection": "Model hidden, three new controls south of the separately re-authored reach, chosen before scoring the reviewed decision. These controls are outside the guide."
+    }
+  ],
+  "uncertain": [
+    {
+      "featureId": "tjusta-fairway-01-2",
+      "finding": "uncertain",
+      "reason": "First and blind looks could not identify a triangular cut beside the car-park road on the June 2025 and May 2023 orthophotos. The Golf i Sverige plate independently places this piece behind/beside the gold tee along the brown verge, between the deck and the separate chipping green/apron.",
+      "next": "Remove this playing fairway at its reviewed seed. Seek grounds evidence before assigning a different land use.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "Golf i Sverige hole 1 plate (guide-plates.json)"
+      ],
+      "disposition": "retire-as-playing-fairway",
+      "guideSource": {
+        "id": "golfisverige-h01-diagram",
+        "sha256": "3a9455c12d1393a4982c353d39ab69723dc481b7582090ccf049e1246fea3727",
+        "manifest": "tjustabuild/reference/club-sources-manifest.json",
+        "registration": "tjustabuild/mapping/guide-plates.json"
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-08-1",
+      "finding": "uncertain",
+      "reason": "At E669160 the June 2025 striped swath reaches about N6610646. The 2023 stripes also continue beyond the trace. The height-of-cut boundary remains uncertain.",
+      "next": "Independently identify the mowing boundary on a closer alternative flight or with the greenkeeper."
+    }
+  ],
+  "comparison": {
+    "sourceId": "orto-o2-2023",
+    "captured": "2023-05-10",
+    "tile": "course-2023.tif",
+    "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+    "cutAtSameStations": {
+      "1-north-bow": [
+        6611613.375,
+        6611613.625,
+        6611613.375
+      ],
+      "1-adjacent-north": [
+        6611607.125,
+        6611608.375,
+        6611608.875
+      ]
+    },
+    "registration": {
+      "resolutionMetres": 0.25,
+      "templateHalfMetres": 8,
+      "searchMetres": 4,
+      "description": "Match 16 m grey high-pass patches at three separate mapped road junctions, selected independently of the turf. Signed offsets give May 2023 relative to June 2025, at 0.25 m sampling. This measures relative registration; absolute positioning and mowing changes require separate evidence.",
+      "controls": [
+        {
+          "at": [
+            669137,
+            6611655
+          ],
+          "easting": 0,
+          "northing": 0,
+          "correlation": 0.694
+        },
+        {
+          "at": [
+            669521,
+            6611632
+          ],
+          "easting": 0,
+          "northing": 0,
+          "correlation": 0.64
+        },
+        {
+          "at": [
+            669087,
+            6611321
+          ],
+          "easting": 0,
+          "northing": 0,
+          "correlation": 0.837
+        }
+      ]
+    }
+  }
+}
