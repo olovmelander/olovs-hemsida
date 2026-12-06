@@ -1,9 +1,4 @@
-import { fitLine } from './exact-class-sdf.mjs';
 import { SURFACE } from './surface.js';
-
-// The detailed surface, lane paint and walking map follow the same core ways.
-export const fittedTransportLine = line => line.length > 2
-  ? fitLine(line, { cornerDeg: 60, chordError: 0.05 }) : line;
 
 // Keep the parking compiler's existing material contract in the fallback too.
 export function parkingSurface(item) {

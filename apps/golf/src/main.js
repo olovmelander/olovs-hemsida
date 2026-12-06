@@ -97,7 +97,8 @@ import { buildCoastalWater, buildSeaShoreField, SEA_SHORE } from './engine/coast
 import { coastalWorldBounds, seaLevelInWorld, excludeOceanFromFlatWater } from './engine/coastal-runtime.mjs';
 import { createCoastalTerrainMask } from './engine/coastal-terrain-mask.mjs';
 import { buildGroundSurfaceFeatures, mappedPathSurface, isTurfRangeTarget, mappedLineHalfWidth } from './engine/surface-features.mjs';
-import { fittedTransportLine, roadSurface, parkingSurface, splitRoadCoverage } from './engine/road-surface.mjs';
+import { fittedTransportLine } from './engine/transport-line.mjs';
+import { roadSurface, parkingSurface, splitRoadCoverage } from './engine/road-surface.mjs';
 import { createRoadAsphalt, createRoadGravel, createBridgeFinish, loadBridgeRelief, createRetainingWallFinish, loadBankGranite } from './engine/road-material.mjs';
 import { measuredRoofGeometry } from './engine/measured-roof.mjs';
 import { createWoodlandContextSampler, woodlandSpeciesPrior } from './engine/woodland-context.mjs';

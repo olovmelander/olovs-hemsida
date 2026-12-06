@@ -433,3 +433,5 @@ revision along with the actual public assets. A pre-marker Worker uses the docum
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
 
 A rehearsal of Tjusta’s reference branch correctly stopped for a stale walkthrough and catalogue, but its receipt cited “unpublished gallery course”. A passing gallery test had deliberately printed that error. Use the runner’s final failure report and its last retry for the reason shown by Course Doctor. Keep the original step log and both attempts.
+
+The shared road drawing fit initially lived beside material classification, which also feeds the forest and water raster recipes. A five-line drawing change then rejected all 12 map-land receipts. Keeping the fit with the runtime geometry restored every unaffected receipt. Only the changed Tjusta source pack required a new land row, and all 12 grounds passed their picture digest checks.

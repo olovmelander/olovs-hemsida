@@ -18,7 +18,8 @@ import { clubRecord } from './map-club-buildings.mjs';
 import { rangeMowing } from '../engine/range-mowing.mjs';
 import { isTurfRangeTarget, mappedPathSurface } from '../engine/surface-features.mjs';
 import { measuredMatLine } from '../engine/range-mat-line.mjs';
-import { fittedTransportLine, roadSurface, parkingSurface } from '../engine/road-surface.mjs';
+import { fittedTransportLine } from '../engine/transport-line.mjs';
+import { roadSurface, parkingSurface } from '../engine/road-surface.mjs';
 import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
