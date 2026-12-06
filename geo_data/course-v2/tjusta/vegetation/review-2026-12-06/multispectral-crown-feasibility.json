@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrospective-calibration",
+  "groundId": "tjusta",
+  "date": "2026-12-06",
+  "status": "no-candidate-to-freeze",
+  "currentSource": "geo_data/course-v2/tjusta/acquisition/current-canopy-coverage.json",
+  "scoredWindows": 22,
+  "originalR2CalibrationWindows": 14,
+  "originalR2SpentEvaluationWindows": 8,
+  "scoredTrees": 339,
+  "primaryHoles": 18,
+  "newEvaluationWindows": 0,
+  "detectorLock": null,
+  "ownerException": null,
+  "model": {
+    "authors": "Freudenberg, Magdon and Nölke",
+    "study": "https://doi.org/10.1007/s00521-022-07640-4",
+    "upstream": "https://github.com/AWF-GAUG/TreeCrownDelineation/tree/9092535f0fb383429bc155054d795fcf8697657a",
+    "weights": "https://owncloud.gwdg.de/index.php/s/9cUza134XSOwZsB/download?path=%2F&files=tcd-20cm-RGBI-v1.0.zip",
+    "weightArchiveSha256": "799c99a60a7cf827ea1e6ba5d03df5a634f57fdb96e02ecab56af0c3d0a1b02d",
+    "modelProperties": "The archive describes 89 German 9 ha images and 146,336 labelled trees at 20 cm. Five ResNet18 U-Net models use RGB, NIR and rescaled NDVI.",
+    "licensing": "Upstream software declares MIT. The separate public weight archive explains intended inference usage and supplies no independent weight-license statement. Only the study and summary are committed.",
+    "weightsMembers": [
+      {
+        "name": "Unet-resnet18_epochs=209_lr=0.0001_width=224_bs=32_divby=255_custom_color_augs_k=0_jitted.pt",
+        "sha256": "4549a1f93c3d0eb5ed66a2845e80d546ef1b90af24c72345da2d35099deb6f91"
+      },
+      {
+        "name": "Unet-resnet18_epochs=209_lr=0.0001_width=224_bs=32_divby=255_custom_color_augs_k=1_jitted.pt",
+        "sha256": "8d9aa33f472e2e3dae4c347b1647971d824c1e5fc896ecf2c8988b64a0922b5f"
+      },
+      {
+        "name": "Unet-resnet18_epochs=209_lr=0.0001_width=224_bs=32_divby=255_custom_color_augs_k=2_jitted.pt",
+        "sha256": "12b34596322e95a18518a55dfd8b06c18a76e5bd3b597563f576b1061f0bb8bf"
+      },
+      {
+        "name": "Unet-resnet18_epochs=209_lr=0.0001_width=224_bs=32_divby=255_custom_color_augs_k=3_jitted.pt",
+        "sha256": "a26cfac92c49728dc7a6a79088a9118dcc6b4ded6e94b82d3394d95b0d6416f9"
+      },
+      {
+        "name": "Unet-resnet18_epochs=209_lr=0.0001_width=224_bs=32_divby=255_custom_color_augs_k=4_jitted.pt",
+        "sha256": "f71239da383c3874734b844449707e8e7f60adf482c594596f2b2007b84a0590"
+      },
+      {
+        "name": "readme.md",
+        "sha256": "afb97721fc5f297cbd5d19aa80f28548d80a54f8f9e665c8fd99633d696dc25f"
+      }
+    ]
+  },
+  "evidence": {
+    "data": "Native registered 14 June 2025 16 cm RGBI from the locked course source, resampled to 20 cm. Each window has 16 m context. Only already-scored labels were used. The existing laser/June method was replayed on the same 22 windows.",
+    "matcher": "Shared scoreWindows one-to-one matcher with its original tolerances, ambiguous masks and margin treatment.",
+    "factors": "3 peak spacings × 4 response thresholds × 2 centre definitions × 2 projection fractions, each direct or with 24 combinations of height-capped lidar confirmation and additions. A null match radius disables that operation.",
+    "selection": "Maximize the lesser of precision and recall using unrounded counts, then maximize matches. The geographic replay picks one setting using only other primary holes and totals the selected predictions on the withheld hole. All 18 folds are retrospective."
+  },
+  "settings": 1200,
+  "passedBoth": 0,
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.9
+  },
+  "scores": {
+    "baseline": {
+      "config": "retrospective-typed-and-June",
+      "tp": 289,
+      "extra": 52,
+      "missed": 50,
+      "precision": 0.8475073313782991,
+      "recall": 0.8525073746312685
+    },
+    "publishedWatershedPhotoOnly": [
+      {
+        "config": {
+          "rule": "d10-t0.4",
+          "centre": "apex",
+          "projection": 0,
+          "method": "photo"
+        },
+        "tp": 264,
+        "extra": 175,
+        "missed": 75,
+        "precision": 0.6013667425968109,
+        "recall": 0.7787610619469026
+      },
+      {
+        "config": {
+          "rule": "d10-t0.4",
+          "centre": "apex",
+          "projection": 0.8,
+          "method": "photo"
+        },
+        "tp": 279,
+        "extra": 172,
+        "missed": 60,
+        "precision": 0.6186252771618626,
+        "recall": 0.8230088495575221
+      },
+      {
+        "config": {
+          "rule": "d10-t0.4",
+          "centre": "centroid",
+          "projection": 0,
+          "method": "photo"
+        },
+        "tp": 269,
+        "extra": 170,
+        "missed": 70,
+        "precision": 0.6127562642369021,
+        "recall": 0.7935103244837758
+      },
+      {
+        "config": {
+          "rule": "d10-t0.4",
+          "centre": "centroid",
+          "projection": 0.8,
+          "method": "photo"
+        },
+        "tp": 281,
+        "extra": 165,
+        "missed": 58,
+        "precision": 0.6300448430493274,
+        "recall": 0.8289085545722714
+      }
+    ],
+    "best": {
+      "config": {
+        "rule": "d14-t0.18",
+        "centre": "apex",
+        "projection": 0.8,
+        "method": "laser-plus-photo",
+        "maxHeight": 8,
+        "verifyRadius": 3.5,
+        "addRadius": 5
+      },
+      "tp": 290,
+      "extra": 51,
+      "missed": 49,
+      "precision": 0.8504398826979472,
+      "recall": 0.855457227138643
+    },
+    "bestAt90Precision": null,
+    "bestAt90Recall": {
+      "config": {
+        "rule": "d10-t0.28",
+        "centre": "centroid",
+        "projection": 0.8,
+        "method": "laser-plus-photo",
+        "maxHeight": 100,
+        "verifyRadius": null,
+        "addRadius": 3.5
+      },
+      "tp": 308,
+      "extra": 107,
+      "missed": 31,
+      "precision": 0.7421686746987952,
+      "recall": 0.9085545722713865
+    },
+    "bestPhoto": {
+      "config": {
+        "rule": "d14-t0.18",
+        "centre": "centroid",
+        "projection": 0.8,
+        "method": "photo"
+      },
+      "tp": 273,
+      "extra": 109,
+      "missed": 66,
+      "precision": 0.7146596858638743,
+      "recall": 0.8053097345132744
+    }
+  },
+  "leaveOnePrimaryHoleOut": {
+    "tp": 286,
+    "extra": 50,
+    "missed": 53,
+    "precision": 0.8511904761904762,
+    "recall": 0.8436578171091446
+  },
+  "reproducibility": {
+    "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+    "r2DetectorLockSha256": "2653bb80dc4f60fdda78931280c7f80e6580a8e4b802aef7d82f2ad9844adde8",
+    "privateFiles": {
+      "rgbis.json": "3d7a6294df82621ee348bac8afec8df821eef8eb3f2d1d55322cad6d1e85e8b5",
+      "instances.json": "1036af31c0bae94a195e5524fa269ecf5147825bc0f0ca9772b47287f11a2478",
+      "scores.json": "4c2058afb836de6498a1d82e8fe5fdd7cc619bd991d64961bf4f920bf48e7d8a",
+      "all-scores.json": "b34668299b04b774ab5d2febd42d06e70fd1ec584fe5c67d09dc636f1f427830"
+    },
+    "independentCpuReplay": "All 22 native crops, all 22 per-pixel three-band model responses and the instance file matched the first CPU run byte for byte. The fold replay confirms the negative result.",
+    "replay": "tjustabuild/reference/multispectral-tree-study/README.md"
+  },
+  "decision": "Retain the existing 90% precision and 90% recall requirement. The calibration search did not justify freezing a new trial or consuming new blind plots. R1 and R2 remain the formal scored results; this screen produced no placements."
+}
