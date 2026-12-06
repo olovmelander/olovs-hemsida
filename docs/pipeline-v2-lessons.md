@@ -247,6 +247,8 @@ or an owner decision. An unpublished ground keeps an explicit missing candidate 
 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
+Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 In [the Stadium field tour](https://github.com/olovmelander/olovs-hemsida/actions/runs/47699683743),
