@@ -177,6 +177,77 @@
         "may",
         "west"
       ]
+    },
+    {
+      "id": "fifth-field-pond-margin",
+      "sourceWayId": "w49482082-5",
+      "sourceLineSha256": "4aee1b1c904814664db263e9f1f311580bf401e3b4814be62f027a180cc2a080",
+      "fromMetres": 0,
+      "toMetres": 16,
+      "type": "no-distinct-open-water",
+      "note": "The separate pond extends west of the field margin. April 2021, May 2023 and June 2025 show one open pond against its eastern bank. They do not resolve a second stream surface along this section of the mapped way."
+    },
+    {
+      "id": "fifth-field-vegetated-channel",
+      "sourceWayId": "w49482082-5",
+      "sourceLineSha256": "4aee1b1c904814664db263e9f1f311580bf401e3b4814be62f027a180cc2a080",
+      "fromMetres": 16,
+      "toMetres": 138,
+      "type": "vegetated-channel",
+      "note": "The incised field drain runs from the pond towards the road, in the background of the fourth green. April 2021 and May 2023 resolve a narrow dark bed. July 2019 and June 2025 show growth continuing along that bed. Standing water in the spring is possible. Use the measured vegetated channel extent for the current landscape.",
+      "sections": 62,
+      "searchCentres": [
+        [
+          16,
+          2
+        ],
+        [
+          32,
+          2.25
+        ],
+        [
+          55,
+          2
+        ],
+        [
+          66,
+          2.5
+        ],
+        [
+          78,
+          2
+        ],
+        [
+          88,
+          0.9
+        ],
+        [
+          108,
+          1
+        ],
+        [
+          124,
+          1.88
+        ],
+        [
+          138,
+          1.3
+        ]
+      ],
+      "flights": [
+        "april",
+        "may",
+        "east"
+      ]
+    },
+    {
+      "id": "fifth-field-road-verge",
+      "sourceWayId": "w49482082-5",
+      "sourceLineSha256": "4aee1b1c904814664db263e9f1f311580bf401e3b4814be62f027a180cc2a080",
+      "fromMetres": 138,
+      "toMetres": 143.174,
+      "type": "no-distinct-open-water",
+      "note": "The ditch alignment continues towards the road. A grassy verge and summer tree crowns cover its final metres. The spring photographs do not establish an exposed water surface here or a crossing under the road."
     }
   ],
   "nativeReleaseCameraObservations": {
@@ -611,5 +682,136 @@
       "widthMetres": 145,
       "finding": "An east–west ditch runs just above the centre from near the road at top-left to a T-junction with a north–south ditch at the right edge. The north–south ditch continues south. A parallel ditch also runs beside the road at top-left. The east–west ditch is narrow with a shaded and vegetated inset bed, and no clearly identifiable open water. The north–south ditch is very dark in 2025 NIR, which could be water or deep shadow (uncertain). No central interruption is visible. The link with the roadside ditch at the west end is not clear."
     }
-  ]
+  ],
+  "fourthApproachFieldDrain": {
+    "sourceWayId": "w49482082-5",
+    "sourceWayLengthMetres": 143.174,
+    "displayedFromHole": 4,
+    "olderRecord": "drains.json",
+    "nativePhotosUsed": [
+      "2021-04-18",
+      "2023-05-10",
+      "2025-06-14"
+    ],
+    "summerCorroboration": "The 2019 coarse crop also shows a continuous vegetated band by the field.",
+    "interpretation": "Climate and season can change the water level in this channel. The dark spring bed provides measurable banks. The June flight does not resolve a continuous exposed water surface between the pond and the road.",
+    "opticalControls": [
+      {
+        "sourceMetres": 22,
+        "aprilNirBedShoulder": [
+          49,
+          138
+        ],
+        "mayNirBedShoulder": [
+          64,
+          116
+        ],
+        "juneNirBedShoulder": [
+          93,
+          114
+        ]
+      },
+      {
+        "sourceMetres": 73,
+        "aprilNirBedShoulder": [
+          97,
+          129
+        ],
+        "mayNirBedShoulder": [
+          85,
+          113
+        ],
+        "juneNirBedShoulder": [
+          119,
+          115
+        ]
+      },
+      {
+        "sourceMetres": 116,
+        "aprilNirBedShoulder": [
+          67,
+          143
+        ],
+        "mayNirBedShoulder": [
+          71,
+          113
+        ],
+        "juneNirBedShoulder": [
+          89,
+          108
+        ]
+      }
+    ],
+    "opticalMethod": "Median of seven readings spanning 1.5 m along the way. Near-infrared centre is within 0.5 m of the spring bed centre. The shoulder spans 4 to 7 m from that centre. Values are 8-bit.",
+    "cameraControl": {
+      "capture": "d35131fdfcfb",
+      "imageSha256": "54a9bd2653c3443166d0efacda48cbc64acca417a92918d798fc6f784de0eb86",
+      "nativePixelStations": [
+        [
+          620,
+          262
+        ],
+        [
+          618,
+          272
+        ],
+        [
+          616,
+          283
+        ],
+        [
+          615,
+          292
+        ]
+      ],
+      "oldLayerIsolation": "Of 102 bright pixels in the half-size canal crop, 98 changed with stream-water hidden. All 168 pond-control pixels stayed bright. Hiding only the ponds changed all 168 pond pixels and only 4 of the canal pixels. Hiding roads changed none of the canal pixels.",
+      "nativeGridSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "projectedEpsg3006": [
+        [
+          669524.25,
+          6611501.97
+        ],
+        [
+          669527.44,
+          6611535.34
+        ],
+        [
+          669530.1,
+          6611563.84
+        ],
+        [
+          669531.95,
+          6611585.83
+        ]
+      ],
+      "sideControlsEpsg3006": [
+        [
+          669531.92,
+          6611554
+        ],
+        [
+          669526.46,
+          6611558.04
+        ]
+      ],
+      "openPondControlEpsg3006": [
+        669505.41,
+        6611402.94
+      ]
+    },
+    "independentSourceRead": "A separate reader saw only the four unmarked dated flight panels and two native enlargements. The open pond meets the line at about 14 to 17 m. The leaf-off channel continues north to at least 143 m, and summer vegetation hides much of it. Dark spring tones could be water, saturation or shadow. A culvert is unconfirmed.",
+    "measuredBed": {
+      "sourceIntervalMetres": [
+        16,
+        138
+      ],
+      "bankPairs": 62,
+      "medianWidthMetres": 2.03,
+      "widthRangeMetres": [
+        1.46,
+        3.07
+      ],
+      "sectionsUsingAdjacentReadings": 5
+    }
+  }
 }

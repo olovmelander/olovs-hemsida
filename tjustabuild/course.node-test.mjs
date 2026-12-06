@@ -25,6 +25,32 @@ const routes = read('./mapping/routes.geojson');
 const inWater = p => model.water.some(w => pointInPoly(p[0], p[1], w.ring));
 const centre = ring => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
 
+test('the photographed field drain behind the fourth green stays vegetated while its pond and the twelfth ditch stay open', () => {
+  const source = 'w49482082-5';
+  const previous = read('../geo_data/course-v2/tjusta/water/review-2026-12-06/drains.json').ways.find(way => way.id === source);
+  assert.deepEqual(previous.publishedL0WithNativeFallbackProbe, { id: source, samples: 72, wet: 66 });
+  const reaches = model.streams.filter(stream => stream.id === source || stream.sourceWayId === source);
+  assert.deepEqual(reaches.map(stream => stream.waterSurfaceStatus),
+    ['no-distinct-open-water', 'vegetated-channel', 'no-distinct-open-water']);
+  assert.ok(reaches.every(stream => stream.contextOnly));
+  const pairs = reaches[1].reviewedBanks;
+  assert.equal(pairs.length, 62);
+  const bed = [...pairs.map(pair => pair[0]), ...pairs.toReversed().map(pair => pair[1])];
+  assert.ok(model.vegetation.wetland.some(ring => JSON.stringify(ring) === JSON.stringify(bed)));
+  const local = ([east, north]) => [east - 669130.5, 6611250.5 - north];
+  // Four bright pixels in the recorded approach projected to the independent native terrain.
+  for (const point of [[669524.25,6611501.97], [669527.44,6611535.34], [669530.10,6611563.84], [669531.95,6611585.83]]) {
+    const [x,z] = local(point);
+    assert.ok(pointInPoly(x,z,bed));
+    assert.equal(inWater([x,z]), false);
+  }
+  for (const side of [[669531.92,6611554], [669526.46,6611558.04]]) assert.equal(pointInPoly(...local(side),bed), false);
+  assert.ok(inWater(local([669505.41,6611402.94])), 'the separately visible pond remains open');
+  const open = model.streams.find(stream => stream.id === 'wet-reach-12-13');
+  assert.equal(open.observation.type, 'observed-open-water');
+  assert.ok(open.reviewedBanks.length > 300 && !open.contextOnly);
+});
+
 test('the card is the guide publishers\' par-72 card, cell by cell, in the model and in the pack card', () => {
   assert.equal(verifyScorecard(card, { requireRated: true }).valid, true);
   assert.equal(model.holes.length, 18);
