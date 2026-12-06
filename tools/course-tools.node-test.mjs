@@ -18,6 +18,7 @@ import { compilePack } from '../packages/course-pack/compile-pack.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { plantTile } from '../apps/golf/src/map/map-trees.mjs';
 import { paintTiles } from './course-paint-calls.mjs';
+import { MAP_COLOURS } from '../apps/golf/src/map/map-paint.mjs';
 import { buildMapCourse } from '../apps/golf/src/map/map-course.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -1194,6 +1195,31 @@ test('real Tjusta water must clear the measured hole 7 deck after waterways are 
   assert.match(after.errors.join('\n'), /bridge-07-drain: map water covers the deck/);
   fixture.vectors.infra.bridges = [];
   assert.match(routingDrawProof(fixture).errors.join('\n'), /bridge-07-drain: observed deck missing/);
+});
+
+test('Tjusta hardstanding proof couples its complete painted rings to the source material', () => {
+  const fixture = drawingFixture('tjusta');
+  const yards = fixture.model.scenery.mappedFeatures.filter(f => f.kind === 'hardstanding');
+  assert.deepEqual(yards.map(f => [f.id, f.material, f.rings.length]), [
+    ['clubhouse-north-apron', 'unverified', 1], ['campus-service-hardstanding', 'unverified', 2], ['west-service-apron', 'unverified', 1],
+  ]);
+  assert.deepEqual(routingDrawProof(fixture).errors, []);
+  const recolour = (from, to) => (course, points) => paintTiles(course, points).map(tile => ({
+    ...tile, colour: tile.colour.map(call => call.colour === from ? { ...call, colour: to } : call),
+  }));
+  const oldColour = routingDrawProof({ ...fixture, paint: recolour(MAP_COLOURS.gravel, MAP_COLOURS.path) });
+  for (const f of yards) assert.ok(oldColour.errors.includes(f.id + ': map colour missing the hardstanding footprint or its islands'));
+  const lostIsland = routingDrawProof({ ...fixture, paint: (course, points) => {
+    course.features.hardstandings = course.features.hardstandings.map(rings => [rings[0]]);
+    return paintTiles(course, points);
+  } });
+  assert.deepEqual(lostIsland.errors, ['campus-service-hardstanding: map colour missing the hardstanding footprint or its islands']);
+  const surfaceChange = yards[0];
+  surfaceChange.material = 'asphalt';
+  fixture.vectors.scenery.mappedFeatures.find(f => f.id === surfaceChange.id).material = 'asphalt';
+  assert.deepEqual(routingDrawProof(fixture).errors, []);
+  const wrongMaterial = routingDrawProof({ ...fixture, paint: recolour(MAP_COLOURS.road, MAP_COLOURS.gravel) });
+  assert.deepEqual(wrongMaterial.errors, [surfaceChange.id + ': map colour missing the hardstanding footprint or its islands']);
 });
 
 test('Bro Hof compares actual hardstanding, waste and lake island colour and mask paths', () => {

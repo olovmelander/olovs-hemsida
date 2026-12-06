@@ -9,7 +9,7 @@ import { waterModesDisagree, MODES_AGREE, nearPlay, reachableInSimulator } from 
 import { waterReach, waterDryGround } from '../apps/golf/src/engine/water-reach.mjs';
 import { buildMapCourse } from '../apps/golf/src/map/map-course.mjs';
 import { MAP_COLOURS } from '../apps/golf/src/map/map-paint.mjs';
-import { buildGroundSurfaceFeatures, mappedPathSurface } from '../apps/golf/src/engine/surface-features.mjs';
+import { buildGroundSurfaceFeatures } from '../apps/golf/src/engine/surface-features.mjs';
 import { SURFACE } from '../apps/golf/src/engine/surface.js';
 import { detailedDecks, detailedWaterRings } from '../apps/golf/course-detailed-draw-inputs.mjs';
 import { applyTracedWater } from '../packages/course-pack/traced-water.mjs';
@@ -53,14 +53,14 @@ export function routingDrawProof({ meta, geo, vectors, model, ground, course, tr
       known.get(key).push(feature);
     }
   }
-  function target({ id, kind, hole = null, rings, width = null }) {
+  function target({ id, kind, hole = null, rings, width = null, colour = null }) {
     const at = rings[0][0];
     const nearest = hole ?? model.holes.reduce((best, h) => {
       const distance = lineDistance(at, h.line);
       return distance < best.distance ? { hole: h.n, distance } : best;
     }, { distance: Infinity }).hole;
     const worldRings = rings.map(r => r.map(p => map.frame.toWorld(...p)));
-    targets.push({ id, kind, rings: worldRings, key: hash(worldRings), width });
+    targets.push({ id, kind, rings: worldRings, key: hash(worldRings), width, colour });
     byHole[nearest].push({ id, kind, ownership: hole === null ? 'ground feature, nearest line' : 'source hole' });
   }
   const surfaces = (id, rings, surface, hole) => known.get(hash(rings))?.some(f =>
@@ -88,10 +88,14 @@ export function routingDrawProof({ meta, geo, vectors, model, ground, course, tr
   for (const f of model.scenery.mappedFeatures ?? []) {
     if (!['hardstanding', 'waste_sand'].includes(f.kind)) continue;
     const actual = vectors.scenery?.mappedFeatures?.find(p => p.id === f.id);
-    const surface = f.kind === 'waste_sand' ? SURFACE.WASTE : mappedPathSurface(f);
+    // Read the source model independently of either renderer. Unspecified yard
+    // material has the shared gravel display; only surveyed asphalt uses road.
+    const asphalt = f.material === 'asphalt';
+    const surface = f.kind === 'waste_sand' ? SURFACE.WASTE : asphalt ? SURFACE.ASPHALT : SURFACE.GRAVEL;
+    const colour = f.kind === 'waste_sand' ? MAP_COLOURS.waste : asphalt ? MAP_COLOURS.road : MAP_COLOURS.gravel;
     if (!actual || actual.hole !== f.hole || !surfaces(f.id, f.rings, surface, null))
       errors.push(`${f.id}: detailed surface missing or changed its owner or island rings`);
-    target({ id: f.id, kind: f.kind, hole: f.hole ?? null, rings: f.rings });
+    target({ id: f.id, kind: f.kind, hole: f.hole ?? null, rings: f.rings, colour });
   }
   const wet = applyTracedWater(model.water, traced);
   const byOuter = new Map(vectors.water.map(b => [hash([b.ring]), b]));
@@ -130,7 +134,7 @@ export function routingDrawProof({ meta, geo, vectors, model, ground, course, tr
           && c.afterWater && (method === 'fill' ? c.rule === 'evenodd' : c.width === target.width)))
         errors.push(`${id}: map water covers the deck or its material mask has no measured deck cut`);
     } else {
-      const colour = { water: MAP_COLOURS.water, bunker: MAP_COLOURS.sand, waste_sand: MAP_COLOURS.waste, hardstanding: MAP_COLOURS.path }[kind];
+      const colour = target.colour ?? { water: MAP_COLOURS.water, bunker: MAP_COLOURS.sand }[kind];
       if (!has('colour', colour)) errors.push(`${id}: map colour missing the ${kind} footprint or its islands`);
       if (kind !== 'hardstanding' && !has('mask', kind === 'water' ? '#f00' : '#00f'))
         errors.push(`${id}: map material mask missing the ${kind} footprint or its islands`);
