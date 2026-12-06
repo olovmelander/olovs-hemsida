@@ -562,7 +562,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const limited = result.findings.filter(f => f.status === 'needs-data').length;
       console.log(`\n${result.groundId}: ${result.scope} ${result.ready ? 'ready' : 'blocked'}${limited ? ', ' + limited + ' source limitations' : ''}`);
       for (const f of result.findings) console.log(`  ${f.status}  stage ${f.stage}  ${f.about}  ${f.text}${f.evidence ? '\n    ' + f.evidence : ''}`);
-      if (result.next) console.log(`Next: ${result.next.about} — ${result.next.run ?? result.next.text}`);
+      if (result.next) console.log(`Next: ${result.next.about} — ${result.next.next ?? result.next.run ?? result.next.text}`);
     }
     if (all.some(result => !result.ready)) process.exitCode = 1;
   } else if (argv.includes('--private')) {

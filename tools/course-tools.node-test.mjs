@@ -491,6 +491,9 @@ test('named tree readiness reads the active benchmark and its actual authority',
   assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
   assert.equal(tjusta.next.level, 'broken');
   assert.equal(tjusta.next.status, 'failed');
+  const child = spawnSync(process.execPath, ['tools/course-doctor.mjs', '--ground', 'tjusta', '--ready', 'trees'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(child.status, 1, child.stderr);
+  assert.ok(child.stdout.split('\n').some(line => line.startsWith('Next: trees') && line.endsWith(tjusta.next.next)), child.stdout);
   assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
   assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, true);
