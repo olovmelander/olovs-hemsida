@@ -231,6 +231,8 @@ alongside the candidate's actual draw checks and public evidence. Each source ro
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
 
+The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
@@ -242,10 +244,16 @@ and Castle both verified all four prepared product families. Removing only Stadi
 a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
 still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
 
-Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
+Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the diagnostic. The later stage-8 fix gives validated missing products a producing action. [Doctor regression](../tools/course-tools.node-test.mjs)
 
 A shared visual change reopened qualification on all twelve grounds. For eight of them the initial instruction to take release pictures ended immediately at a missing production profile. The release check and Course Doctor now report the profile or dated photo pin that the camera needs before a GPU is reserved. The photographer uses the same prerequisite, and a ground with its sources ready still proceeds to the blind review.
 
 The 6 December fleet boot reported successful WebGPU and WebGL2 frames at HI and LO. The elapsed steps were 677 and 397 seconds. Its report recorded the course names and URLs but lacked the identity of the served player, pack and prepared products. The normal boot now captures those identities before and after the run. The reference Doctor also requires the exact clean rehearsal, its step logs and current generated documentation.
+
+A newly promoted Tjusta pack passed its source and pre-bake draw checks while Course Doctor still
+sent the user back to its passing pre-bake check. Classify the absent or stale GPU result once,
+using the same pack and ground evidence as the phased quality gate. Point to first pictures,
+the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
+[Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
 
 **6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.

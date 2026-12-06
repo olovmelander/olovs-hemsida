@@ -50,7 +50,7 @@ import { courseSourceRevisions } from './course-source-revision.mjs';
 import { FIELD_EVIDENCE_DIR, publicCheckFinding } from './course-field-evidence.mjs';
 import { MAP_GROUND_FRAMES } from '../apps/golf/src/map/map-frames.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
-import { checkGroundQuality } from './check-course-quality.mjs';
+import { checkGroundQuality, preparationForPictures } from './check-course-quality.mjs';
 import { MISSING_WATER_PREPARATION } from './course-draw-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 import { reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
@@ -210,15 +210,19 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   }
 
   // the model against its own checks
+  const slugs = (facts.quality.summary?.courses ?? []).map(row => row.slug);
+  const preparation = await preparationForPictures({ groundId }, slugs);
+  out.push(...preparationFindings(groundId, preparation));
+  const owned = preparationDrawErrors(preparation);
   for (const message of facts.quality.errorMessages) {
+    if (owned.has(message)) continue;
     const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
-    const missingWater = message.endsWith(': ' + MISSING_WATER_PREPARATION);
-    say('broken', 'quality gate', message, missingWater ? command + ' --phase before-bake' : command);
+    say('broken', 'quality gate', message, command);
   }
   if (!facts.quality.errors) say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
   for (const x of facts.routings) {
     if (x.card && x.card.marks - x.card.within) say('known', 'card', `${x.slug}: ${x.card.marks - x.card.within} of ${x.card.marks} tee marks are more than 5 m from their card length (worst ${Math.abs(x.card.worst.metres)} m, hole ${x.card.worst.hole})`);
-    if (x.prepared < x.preparedOf) say('owner', 'prepared data', `${x.slug}: ${x.prepared} of ${x.preparedOf} baked records; the bake is a GPU sitting`, 'BANVY_GPU=1 node tools/gpu-pass.mjs --only ' + x.slug);
+    if (x.prepared < x.preparedOf && ![...preparation.pending, ...preparation.stale, ...preparation.unvalidated].some(row => row.slug === x.slug)) say('owner', 'prepared data', `${x.slug}: ${x.prepared} of ${x.preparedOf} baked records; the bake is a GPU sitting`, 'BANVY_GPU=1 node tools/gpu-pass.mjs --only ' + x.slug);
     if (!x.posters) say('owner', 'posters', `${x.slug}: no posters; they are taken on the GPU`, 'node tools/make-posters.mjs');
     const tests = `${x.build}/course.node-test.mjs`;
     if (exists(tests) && !json('package.json').scripts.test.includes(tests)) say('broken', 'tests', `${tests} is not in the suite`, 'add it to package.json scripts.test');
@@ -471,7 +475,10 @@ export function machine() {
 
 function print(title, findings) {
   console.log(`\n${title}`);
-  for (const finding of findings) console.log(`  ${finding.level.padEnd(7)} ${finding.about.padEnd(18)} ${finding.text}${finding.run ? `\n${' '.repeat(29)}> ${finding.run}` : ''}`);
+  for (const finding of findings) {
+    console.log(`  ${finding.level.padEnd(7)} ${finding.about.padEnd(18)} ${finding.text}`);
+    for (const command of [finding.run, ...(finding.after ?? [])].filter(Boolean)) console.log(' '.repeat(29) + '> ' + command);
+  }
 }
 
 // Named scopes use the same findings the overview prints. Stage numbers follow docs/pipeline-v2.md.
@@ -485,7 +492,7 @@ const stages = {
 };
 const readyScopes = {
   outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
-  crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs']),
+  crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
 
@@ -506,12 +513,46 @@ function crossingFindings(groundId, report) {
     : report.errors.map(text => ({ about, level: 'broken', evidence, text, run }));
 }
 
+function preparationDrawErrors({ pending, unvalidated, stale }) {
+  const absent = [...pending, ...unvalidated].map(({ slug }) => slug + ': ' + MISSING_WATER_PREPARATION);
+  return new Set([...absent, ...stale.filter(row => row.drawError).map(row => row.slug + ': ' + row.drawError)]);
+}
+
+export function preparationFindings(groundId, { pending, stale, unvalidated }, root = ROOT) {
+  const findings = unvalidated.filter(row => !row.releasedInputs).map(({ slug, message }) => ({
+    about: 'draw inputs', stage: 5, level: 'broken', text: message, evidence: `apps/golf/public/courses/${slug}/pack.bin`,
+    run: `node tools/course-rebuild.mjs --ground ${groundId} --from configure --to promote`,
+  }));
+  const restore = [...stale, ...unvalidated.filter(row => row.releasedInputs)];
+  if (!pending.length && !restore.length) return findings;
+  const names = [...pending, ...restore].map(row => row.slug);
+  const bake = 'node tools/gpu-pass.mjs --only ' + names.join(',');
+  const verify = `node tools/check-course-quality.mjs --ground ${groundId} --phase after-bake`;
+  const messages = [...pending.map(row => row.slug + ': ' + MISSING_WATER_PREPARATION + ' for validated pack ' + row.packSha256.slice(0, 12)),
+    ...restore.map(row => row.message)];
+  const action = { about: 'prepared data', stage: 8, level: 'broken', evidence: 'apps/golf/public/courses/index.json' };
+  let steps = [bake, verify];
+  let instruction = 'Run the GPU pass with BANVY_GPU=1 for the affected courses, then verify the exact baked products.';
+  if (pending.length) {
+    const photo = reviewPhotoInput(root, groundId);
+    if (photo.problem) findings.push({ about: 'draw inputs', stage: photo.stage, level: 'todo', text: photo.problem, evidence: photo.evidence, run: photo.run });
+    else {
+      steps = [`node tools/course-review-pictures.mjs --ground ${groundId}`, ...steps];
+      instruction = 'Take the first pictures. ' + instruction;
+    }
+  }
+  findings.push({ ...action, text: messages.join('. ') + '. ' + instruction, run: steps[0], after: steps.slice(1) });
+  return findings;
+}
+
 function drawFindings(groundId, summary) {
   const about = 'draw inputs', run = `node tools/check-course-quality.mjs --ground ${groundId}`;
   return (summary?.courses ?? []).flatMap(({ slug, drawProof: proof }) => {
     const evidence = `apps/golf/public/courses/${slug}/pack.bin`;
     if (!proof) return [{ about, level: 'todo', text: `${slug}: the source-to-draw comparison is missing for this builder`, evidence, run }];
-    return proof.errors.length ? proof.errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
+    const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION && text !== proof.water?.preparationIssue);
+    if (!errors.length && proof.errors.length) return [];
+    return errors.length ? errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
       : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree`, evidence, run }];
   });
 }
@@ -550,7 +591,11 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
       if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId))];
-      if (scope === 'map') findings.push(...drawFindings(groundId, checkGroundQuality({ groundId }).summary));
+      if (scope === 'map') {
+        const { summary } = checkGroundQuality({ groundId });
+        const preparation = await preparationForPictures({ groundId }, (summary?.courses ?? []).map(row => row.slug));
+        findings.push(...drawFindings(groundId, summary), ...preparationFindings(groundId, preparation));
+      }
     } else {
       const facts = groundFacts(groundId);
       candidate = facts.generation;
@@ -571,7 +616,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
           await checkPreparedStartup(path.join(ROOT, 'apps/golf/public'), revisions, slugs);
           findings.push({ about: 'prepared data', level: 'ok', text: `verified prepared assets for ${slugs.join(', ')}` });
         } catch (error) {
-          findings.push({ about: 'prepared data', level: 'broken', text: error.message, run: `node tools/check-prepared-startup.mjs --public apps/golf/dist` });
+          findings.push({ about: 'prepared data', level: 'broken', text: error.message, run: `node tools/gpu-pass.mjs --only ${slugs.join(',')}`, after: [`node tools/check-course-quality.mjs --ground ${groundId} --phase after-bake`] });
         }
         for (const slug of slugs) findings.push(await publicCheckFinding({ dir: evidenceDir, kind: 'field', slugs: [slug], groundId, revisions }));
         findings.push(await publicCheckFinding({ dir: evidenceDir, kind: 'live', slugs, groundId, revisions }));
@@ -609,6 +654,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`\n${result.groundId}: ${result.scope} ${result.ready ? 'ready' : 'blocked'}${limited ? ', ' + limited + ' source limitations' : ''}`);
       for (const f of result.findings) console.log(`  ${f.status}  stage ${f.stage}  ${f.about}  ${f.text}${f.evidence ? '\n    ' + f.evidence : ''}`);
       if (result.next) console.log(`Next: ${result.next.about} — ${result.next.next ?? result.next.run ?? result.next.text}`);
+      for (const command of result.next?.after ?? []) console.log('  > ' + command);
     }
     if (all.some(result => !result.ready)) process.exitCode = 1;
   } else if (argv.includes('--private')) {
