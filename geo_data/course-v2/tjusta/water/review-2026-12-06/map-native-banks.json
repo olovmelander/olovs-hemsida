@@ -1,0 +1,111 @@
+{
+  "candidateBefore": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+  "rendererBuildBefore": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5",
+  "fixCommit": "269e6727b032f2cb3168f436ae25bb6a13310ec2",
+  "packSha256": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+  "coordinateSystem": "EPSG:3006",
+  "sourceCaptureDates": ["2019-07-20", "2021-04-18", "2023-05-10", "2025-06-14"],
+  "sourceRecords": ["drains.json", "sources.json", "reach-comparison.json"],
+  "viewport": "412 x 915 CSS pixels, DPR 2, Chrome WebGL2 SwiftShader",
+  "cameras": {
+    "7": {
+      "x": 203.0246889727168,
+      "y": -6.987148034525852,
+      "z": 266.3755990275598,
+      "distance": 709.5093720998725,
+      "bearing": 2.9807987219270045,
+      "tilt": 0.9,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 412,
+      "height": 915
+    },
+    "13": {
+      "x": -431.9991173331149,
+      "y": -20.265572544407433,
+      "z": 729.3444903733341,
+      "distance": 475.41188720205344,
+      "bearing": 1.8850860999522385,
+      "tilt": 0.9,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 412,
+      "height": 915
+    },
+    "15": {
+      "x": 206.38983065611524,
+      "y": -12.733585554476235,
+      "z": 424.70267837884313,
+      "distance": 553.5785589949357,
+      "bearing": -0.4040210841972962,
+      "tilt": 0.9,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 412,
+      "height": 915
+    }
+  },
+  "method": "Open the real map, go to the preview hole and restore the same camera. Project 113 ground-height samples at 0.125 m intervals along each normal. Measure the nearest contiguous blue component within 2 m of centre (B − R > 40 and B ≥ 0.91 G). Remove only HTML map labels for the transect measurement. Raster filtering spreads the fractional edge. Physical screenshot pixels and source-space metres are recorded separately.",
+  "nativePngSha256": {
+    "before-h7": "43dd5863d702e883c5a2ba61328d83f2dafb35989d0a616e9924d12bbfe16e49",
+    "after-h7": "43dd5863d702e883c5a2ba61328d83f2dafb35989d0a616e9924d12bbfe16e49",
+    "before-h13": "d83e595c79c07d0bc3e42adb19659346ddc3713c44fb5c6c9af99045fc53affb",
+    "after-h13": "a88008891be8993844db9f0038cf3b3298a2a554e0f6370394bccfa67015931e",
+    "before-h15": "23c3f152131e0c4a5c4de2713846658625fbf4513651741db09d22876614b722",
+    "after-h15": "23c3f152131e0c4a5c4de2713846658625fbf4513651741db09d22876614b722"
+  },
+  "hole13": {
+    "feature": "wet-reach-12-13",
+    "cause": "The generic lake margin painted a seven-metre-wide blue stroke centred on the surveyed banks. Preserve the observed water polygon and its water mask. Suppress this margin on paired-bank channels.",
+    "columns": ["pair", "chainageM", "easting", "northing", "bankWidthM", "beforeBlueM", "afterBlueM", "beforeBluePx", "afterBluePx"],
+    "transects": [
+      [290, 584.9, 668584.1, 6610572.49, 3.21, 10.12, 3.88, 92.5, 35.1],
+      [303, 610.9, 668609.66, 6610567.71, 3.12, 10.0, 3.75, 86.7, 32.4],
+      [312, 629.0, 668627.21, 6610563.61, 2.97, 9.75, 3.62, 82.0, 30.7],
+      [320, 645.0, 668642.77, 6610559.75, 2.96, 9.88, 3.5, 80.4, 28.6],
+      [330, 664.3, 668661.69, 6610555.99, 3.31, 10.5, 3.62, 80.9, 27.8]
+    ],
+    "excluded": "Pair 276 is partly below the phone frame and was excluded from the reported full-width range.",
+    "controls": "Stadium and Castle ordinary lake outlines retain their stroke. Run the normal map.test.mjs generic lake margin cases with the published packs."
+  },
+  "hole7": {
+    "feature": "w293867846 and bridge-07-drain",
+    "columns": ["wayChainageM", "easting", "northing", "reliefAcross14m", "darkestTurfGreen8bit", "sameProfileUnshadedGreen8bit"],
+    "transects": [
+      [28.0, 669345.12, 6610809.85, 1.52, 71, 99],
+      [42.0, 669358.84, 6610812.63, 1.51, 80, 112],
+      [55.0, 669371.58, 6610815.21, 1.38, 76, 101],
+      [64.0, 669380.47, 6610816.59, 1.45, 83, 112],
+      [73.66, 669390.06, 6610817.73, 1.59, 97, 140],
+      [84.0, 669400.33, 6610818.95, 1.5, 79, 117],
+      [91.0, 669406.73, 6610821.25, 1.38, 64, 94]
+    ],
+    "method": "Repeat the same camera with only the final terrain illumination multiplier set to 1.0. Select turf G > B + 8. The 2.4 m bridge deck sits at 73.66 m on the longitudinal profile and is a separate control.",
+    "observation": "All four flights show the deck across the depressed channel. Slope shading produces a band with intermittent visible water. Its unknown seasonal wet width cannot be recovered from the untagged one-metre nominal drawing width.",
+    "neutralPngSha256": "58c5da0370d27adefb12b530836f5bb9e6559102cec5a4beb584a7ac7e353ee7"
+  },
+  "hole15": {
+    "features": ["w293867826", "dry-crossing-15", "w293867846-from-24"],
+    "control": "188 m is the shot label in this camera. It does not measure the dry reach.",
+    "beforeGapEN": [669304.04, 6610797.32],
+    "nextWayHeadEN": [669317.68, 6610804.29],
+    "wetCutResumesEN": [669341.2, 6610809.06],
+    "betweenWaysM": 15.32,
+    "explicitDryHeadM": 24,
+    "columns": ["featureAndChainageM", "easting", "northing", "beforeBlueM", "afterBlueM"],
+    "transects": [
+      ["between-ways-1", 669304.93, 6610797.78, 0.0, 0.0],
+      ["between-ways-5", 669308.49, 6610799.6, 0.0, 0.0],
+      ["between-ways-10", 669312.94, 6610801.87, 0.0, 0.0],
+      ["between-ways-14", 669316.51, 6610803.69, 0.0, 0.0],
+      ["turf-2", 669319.64, 6610804.69, 0.0, 0.0],
+      ["turf-8", 669325.52, 6610805.88, 0.0, 0.0],
+      ["turf-15", 669332.38, 6610807.27, 0.0, 0.0],
+      ["turf-21", 669338.26, 6610808.46, 0.0, 0.0],
+      ["open-2", 669343.16, 6610809.46, 2.25, 2.25],
+      ["open-9", 669350.02, 6610810.85, 1.75, 1.75],
+      ["open-15", 669355.9, 6610812.04, 1.62, 1.62]
+    ],
+    "observation": "All four native flights show vegetated or travelled ground through the break, with no continuous open-water surface. They do not measure an underground crossing. Adjacent open-cut controls retain blue."
+  }
+}

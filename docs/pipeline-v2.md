@@ -447,6 +447,8 @@ bake.
 
 ### 6. The first look
 
+When water looks wider on the phone map, project normals through the observed bank pairs into the actual camera. Compare the coloured terrain and water mask separately. Ordinary lakes retain their shore treatment. The Tjusta 13 regression also checks ordinary lakes on both Bro Hof routings. [Measured map widths and crossing controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks.json)
+
 The release reviewer examines all routings in both modes. Each hole has a dated photograph, a tee view, an overhead view, a phone map and a native approach along the shot plan within 80 m of the pin. The plan also covers individual campus buildings, the range, practice greens, low-quality phone emulation and winter. The served build, source overlays and measured render cases must verify before the blind reviewer opens the pictures. An actionable observation blocks release until a repaired candidate receives a fresh look or evidence resolves the observation. The `pictures` and `verdict` steps run the process for changed advisory grounds as well as new ones. [Release pictures and the blind verdict](course-visual-review.md)
 
 ```sh
