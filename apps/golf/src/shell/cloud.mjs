@@ -12,6 +12,7 @@ import {
   writePlayerProfile,
   markBagDirty,
   markHandicapDirty,
+  markHcpProfileDirty,
   markRestoredDataDirty,
   markRoundDeleted,
   markRoundDirty,
@@ -391,6 +392,7 @@ export function notifyLocalChange(kind, detail = {}) {
   if (!st) return;
   const now = Date.now();
   if (kind === 'handicap') markHandicapDirty(st, now);
+  else if (kind === 'hcpProfile') markHcpProfileDirty(st, now);
   else if (kind === 'bag') markBagDirty(st, now);
   else if (kind === 'round') markRoundDirty(st, detail.course, detail.id, now);
   else if (kind === 'round-deleted') markRoundDeleted(st, detail.course, detail.id, now);

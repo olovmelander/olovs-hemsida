@@ -2003,3 +2003,42 @@ a.map-row-next { text-decoration: none; }
   #courseMap.is-desktop .map-desk-open:focus-visible,
   #courseMap.is-desktop .map-desk-tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 }
+
+.map-start-hcp-note {
+  margin: 0;
+  text-align: center;
+}
+.map-mingolf {
+  margin: var(--bv-space-3) 0;
+  padding: var(--bv-space-2) var(--bv-space-3);
+  border-radius: var(--bv-radius-card);
+  background: var(--fill);
+  border: 1px solid var(--panel-border);
+}
+.map-mingolf > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bv-space-2);
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--bv-type-footnote);
+  list-style: none;
+}
+.map-mingolf > summary::-webkit-details-marker { display: none; }
+.map-mingolf-badge {
+  padding: 2px 8px;
+  border-radius: var(--bv-radius-pill);
+  background: var(--bv-surface-3);
+  color: var(--ink-soft);
+  font-size: var(--bv-type-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.map-mingolf-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bv-space-2);
+  margin-top: var(--bv-space-2);
+}

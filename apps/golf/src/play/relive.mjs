@@ -13,7 +13,7 @@ import { createMapFrame } from '../map/map-frames.mjs';
 import { shotReviewText } from '../map/map-shots.mjs';
 import { BALL, launchState, simulateShot, puttSpeedFor, SURFACES, CLUB_LAUNCH } from './ball-physics.mjs';
 import { clubCategory, launchFor, powerFor, LIE_NAME } from './shot-model.mjs';
-import { reliveRound, exampleRound } from './relive-model.mjs';
+import { reliveFromRecord, reliveRound, exampleRound } from './relive-model.mjs';
 import { hubUrl, reliveId, reliveMapUrl, reliveStatsUrl } from '../shell/router.js';
 import { ICONS } from '../shell/icons.js';
 import { createPanelHistory } from '../ui/panel-history.mjs';
@@ -135,9 +135,9 @@ function sample(path, t) {
 export async function mountRelive(h, roundId) {
   document.title = `Återupplev · ${h.courseName} · Banvy`;
   const slug = h.slug || window.V3D.course().slug;
-  const { id, example } = reliveId(roundId);
+  const { id, example, shared } = reliveId(roundId);
   const statsUrl = reliveStatsUrl(slug, roundId);
-  const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">Till statistiken</a>`;
+  const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">${shared ? 'Till rundan' : 'Till statistiken'}</a>`;
   const mapUrl = reliveMapUrl(slug, roundId, new URLSearchParams(location.search));
   const mapLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="map" href="${mapUrl}">Tillbaka till rundan</a>`;
   const returnLinks = primary => mapUrl ? mapLink(primary) + statsLink(false) : statsLink(primary);
@@ -146,7 +146,7 @@ export async function mountRelive(h, roundId) {
   const hud = createPlayHud({ onMenu: () => panels.open({ name: 'menu' }) });
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   hud.root.classList.add('is-loading');
-  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="${mapUrl ? 'map' : 'stats'}" href="${mapUrl || statsUrl}">${ICONS.chevronLeft(18)} ${mapUrl ? 'Tillbaka till rundan' : 'Statistik'}</a>
+  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="${mapUrl ? 'map' : 'stats'}" href="${mapUrl || statsUrl}">${ICONS.chevronLeft(18)} ${mapUrl ? 'Tillbaka till rundan' : shared ? 'Delad runda' : 'Statistik'}</a>
     <a class="pl-rv-lobby pl-btn pl-glass" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`);
   const menuButton = hud.root.querySelector('[data-menu]');
   menuButton.setAttribute('aria-haspopup', 'dialog');
@@ -164,6 +164,8 @@ export async function mountRelive(h, roundId) {
   const heightAt = (x, z) => { const y = h.heightAt(x, z); return Number.isFinite(y) ? y : 0; };
   const cupOf = n => { const cup = h.cups().find(c => c.hole === n); return cup ? [cup.x, cup.z] : h.holes[n - 1].pin.slice(); };
   let round;
+  let sharedPlayer = null;
+  let sharedStartHole = null;
   if (example) {
     /* Statistik's example: rebuilt from the same catalog and seed it was drawn from,
        and laid along this course's holes (relive-model.mjs exampleRound) */
@@ -173,6 +175,25 @@ export async function mountRelive(h, roundId) {
       round = exampleRound(data, id, { holes: h.holes, tee: h.tee() });
     } catch (error) { return fail(`Exemplet kunde inte läsas: ${error.message}`); }
     if (!round || round.slug !== slug) return fail('Exemplet hör till en annan bana.');
+  } else if (shared) {
+    if (!h.ground) return fail('Den här banan saknar höjddata att återuppleva på.');
+    let frame;
+    try { frame = createMapFrame(h.ground.groundId, h.ground.frame); } catch (error) { return fail(`Kunde inte läsa banans ram: ${error.message}`); }
+    try {
+      const res = await fetch(`/api/shared/${encodeURIComponent(id)}`, { cache: 'no-store' });
+      const payload = await res.json().catch(() => null);
+      if (!res.ok || !payload?.record) return fail(payload?.error || 'Den delade rundan finns inte längre.');
+      if (payload.course !== slug) return fail('Den delade rundan hör till en annan bana.');
+      sharedPlayer = payload.player?.displayName || null;
+      sharedStartHole = Number(payload.hole) || null;
+      round = reliveFromRecord(payload.record, Array.isArray(payload.shots) ? payload.shots : [], slug, {
+        toCourse: ([x, z]) => frame.toPack(x, z),
+        cupOf,
+        parOf: n => h.holes[n - 1]?.par,
+        holeCount: h.holes.length,
+      });
+    } catch { return fail('Kunde inte hämta den delade rundan just nu.'); }
+    if (!round) return fail('Den delade rundan kunde inte spelas upp.');
   } else {
     if (!h.ground) return fail('Den här banan saknar höjddata att återuppleva på.');
     let frame;
@@ -206,6 +227,7 @@ export async function mountRelive(h, roundId) {
   const date = new Date(`${round.date}T12:00:00`);
   // The broadcast bug: what is being watched, and when it was played.
   hud.live(round.example ? 'Exempel · Återupplev'
+    : sharedPlayer ? `Delad runda · ${sharedPlayer}`
     : `Återupplev · ${Number.isFinite(date.getTime()) ? date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : round.date}`);
   // The hole map, with the round's own shots drawn on it.
   const world = createPlayWorld(h);
@@ -233,7 +255,9 @@ export async function mountRelive(h, roundId) {
   const audio = createPlayAudio({ enabled: (() => { try { return JSON.parse(localStorage.getItem(PLAY_KEYS.settings) || '{}').sound !== false; } catch { return true; } })() });
   const cam = createPlayCamera({ camera: h.camera, heightAt });
 
-  let holeIndex = 0, strokeIndex = 0, state = 'idle', timer = 0, paused = false, speed = 1, flight = null, flightT = 0, eventIdx = 0;
+  const requestedHole = Number(query.get('hal')) || sharedStartHole;
+  const initialHoleIndex = requestedHole ? Math.max(0, playable.findIndex(p => p.n === requestedHole)) : 0;
+  let holeIndex = initialHoleIndex, strokeIndex = 0, state = 'idle', timer = 0, paused = false, speed = 1, flight = null, flightT = 0, eventIdx = 0;
   let holeStartTimer;
   const panels = createPanelHistory({ history, key: RELIVE_MENU_KEY, course: slug, render: path => {
     if (path.length) openSheet();

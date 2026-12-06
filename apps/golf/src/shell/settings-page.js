@@ -26,6 +26,7 @@ import { groupCourses, layoutLabel } from './course-clubs.mjs';
 import { savedCourseStatus } from '../map/map-offline-status.mjs';
 import { displayChoices, resolveSunActive, sleepPreference, sunModeOf, systemDisplay } from '../map/map-display.mjs';
 import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
+import { formatExactHcp, normalizeExactHandicap, parseHcpProfile } from './course-ratings.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
 import { parseBag } from '../engine/caddie.js';
 import { clubAssetKey, clubIcon, clubKind } from '../engine/club-design.mjs';
@@ -130,7 +131,17 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
             <header class="set-head"><span class="sh-icon" aria-hidden="true">${SECTIONS[0].icon}</span>
               <div><h2 id="set-player-h" tabindex="-1">Spelare och bag</h2><p>Klubbråd utgår från din bag. Spelhandicapet används när du startar en runda.</p></div></header>
             <div class="set-panel">
-              ${row('Spelhandicap', 'Ger slag per hål på scorekortet i Lätt 3D.', `
+              ${row('Exakt handicap', 'Med exakt HCP och slopetabell räknar Banvy automatiskt ut ditt spelhandicap för varje bana och tee.', `
+                <div class="stepper" role="group" aria-labelledby="lbl-exact-hcp">
+                  <button type="button" data-exact-step="-0.1" aria-label="Sänk exakt handicap">−</button>
+                  <input type="text" inputmode="decimal" data-exact-hcp aria-labelledby="lbl-exact-hcp" placeholder="14,2">
+                  <button type="button" data-exact-step="0.1" aria-label="Höj exakt handicap">+</button>
+                </div>`, { id: 'lbl-exact-hcp' })}
+              ${row('Slopetabell', 'Välj Herr eller Dam för automatisk beräkning av spelhandicap och WHS-trend.', seg('ratingGender', [
+                { value: 'men', label: 'Herr' },
+                { value: 'women', label: 'Dam' },
+              ], parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, '')).gender, 'lbl-rating-gender'), { id: 'lbl-rating-gender' })}
+              ${row('Spelhandicap (reserv)', 'Används när exakt HCP saknas eller på banor utan slopetabell.', `
                 <div class="stepper" role="group" aria-labelledby="lbl-hcp">
                   <button type="button" data-hcp-step="-1" aria-label="Sänk spelhandicap">−</button>
                   <input type="number" inputmode="numeric" min="${MIN_HANDICAP}" max="${MAX_HANDICAP}" step="1" data-hcp aria-labelledby="lbl-hcp" placeholder="Ingen">
@@ -275,6 +286,59 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   }
 
   /* ------------------------------------------------------------- handicap */
+  const exactHcpInput = $('[data-exact-hcp]');
+  const readHcpProfile = () => parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
+  const showHcpProfile = () => {
+    const prof = readHcpProfile();
+    if (exactHcpInput) exactHcpInput.value = prof.exact === null ? '' : formatExactHcp(prof.exact);
+    for (const radio of el.querySelectorAll('input[name="ratingGender"]')) {
+      radio.checked = radio.value === prof.gender;
+    }
+  };
+  const setHcpProfile = (patch, quiet = false) => {
+    const prev = readHcpProfile();
+    const next = {
+      exact: Object.hasOwn(patch, 'exact') ? normalizeExactHandicap(patch.exact) : prev.exact,
+      gender: patch.gender === 'women' ? 'women' : patch.gender === 'men' ? 'men' : prev.gender,
+      targetHcp: Object.hasOwn(patch, 'targetHcp') ? patch.targetHcp : prev.targetHcp,
+    };
+    const ok = savePlayerProfile('hcpProfile', next);
+    if (ok && next.exact !== null && readHcp() === null) {
+      savePlayerProfile('handicap', Math.round(next.exact));
+      showHcp();
+    }
+    showHcpProfile();
+    if (!ok) saved('Handicap kunde inte sparas', false);
+    else if (!quiet) saved();
+    return ok;
+  };
+  for (const btn of el.querySelectorAll('[data-exact-step]')) {
+    const step = Number(btn.dataset.exactStep);
+    let repeat = 0, delay = 0, written = false;
+    const once = () => {
+      const cur = readHcpProfile().exact;
+      const base = cur === null ? (readHcp() ?? 18) : cur;
+      written = setHcpProfile({ exact: Math.round((base + step) * 10) / 10 }, true);
+    };
+    const stop = () => { clearTimeout(delay); clearInterval(repeat); if (written && (delay || repeat)) saved(); delay = repeat = 0; };
+    btn.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      once();
+      delay = setTimeout(() => { repeat = setInterval(once, 85); }, 420);
+    });
+    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(type, stop);
+    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); once(); if (written) saved(); } });
+  }
+  exactHcpInput?.addEventListener('change', () => {
+    const raw = exactHcpInput.value.trim();
+    setHcpProfile({ exact: raw === '' ? null : raw });
+  });
+  for (const radio of el.querySelectorAll('input[name="ratingGender"]')) {
+    radio.addEventListener('change', () => {
+      if (radio.checked) setHcpProfile({ gender: radio.value });
+    });
+  }
+
   const hcp = $('[data-hcp]');
   const readHcp = () => {
     const text = readText(storage(), MAP_KEYS.handicap, '');
@@ -636,6 +700,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     const switches = { dev: readText(storage(), DEV_OVERLAY_KEY) === '1', large: display.large, left: display.left,
       hazards: mapSwitch(storage(), MAP_KEYS.hazards), rings: mapSwitch(storage(), MAP_KEYS.rings, '0'), contours: mapSwitch(storage(), MAP_KEYS.contours) };
     for (const [name, on] of Object.entries(switches)) { const input = el.querySelector(`[data-switch="${name}"]`); if (input) input.checked = on; }
+    showHcpProfile();
     showHcp();
     showBag();
     showData();
