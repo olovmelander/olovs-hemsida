@@ -5,12 +5,64 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { DEFAULT_PORT, changedRevisions, freePort, gpuPassPlan, sharedMapEdit } from './gpu-pass.mjs';
 import { courseSourceRevisions } from './course-source-revision.mjs';
 import { currentLand, landInputs, publishLand } from './map-land-inputs.mjs';
 import { digest } from '../packages/course-workflow/io.mjs';
+import { watchGalleryErrors } from './gallery-page-errors.mjs';
+import { FLAG_CLOTH_ASSET } from '../apps/golf/src/engine/flag-cloth-asset.mjs';
 
 const ids = plan => plan.map(s => s.id);
+
+test('a drawn detailed scene fails for a missing flag asset; only the real loopback health 404 is expected', () => {
+  const base = 'http://127.0.0.1:8658';
+  const health = base + '/api/health';
+  const flag = new URL(FLAG_CLOTH_ASSET.path, base).href + '?v=' + FLAG_CLOTH_ASSET.sha256.slice(0, 16);
+  const response = (page, url, status, method = 'GET') => page.emit('response',
+    { url: () => url, status: () => status, request: () => ({ method: () => method }) });
+  const error = (page, url, text) => page.emit('console',
+    { type: () => 'error', text: () => text, location: () => ({ url }) });
+  const resource404 = 'Failed to load resource: the server responded with a status of 404 (Not Found)';
+
+  for (const slug of ['tjusta', 'bro-hof-stadium']) {
+    const page = new EventEmitter(), record = watchGalleryErrors(page, base);
+    // Both settled real scenes emitted the resource message as well as a health response.
+    error(page, health, resource404);
+    response(page, health, 404);
+    const drawn = { slug, backend: 'webgl2', draws: 1 };
+    record(drawn);
+    assert.deepEqual(drawn.errors, []);
+    assert.equal(drawn.fail, undefined);
+    response(page, flag, 404);
+    error(page, flag, resource404);
+    record(drawn);
+    assert.deepEqual(drawn.errors, ['HTTP 404 GET ' + flag]);
+    assert.equal(drawn.fail, drawn.errors[0]);
+  }
+  for (const [site, url, status, method] of [
+    [base, health, 500, 'GET'], [base, health, 404, 'POST'],
+    [base, base + '/courses/api/health', 404, 'GET'], [base, health + '?other', 404, 'GET'],
+    [base, 'http://localhost:8658/api/health', 404, 'GET'], ['https://golf.example', 'https://golf.example/api/health', 404, 'GET']
+  ]) {
+    const page = new EventEmitter(), record = watchGalleryErrors(page, site), row = {};
+    response(page, url, status, method);
+    record(row);
+    assert.equal(row.fail, `HTTP ${status} ${method} ${url}`);
+  }
+  const page = new EventEmitter(), record = watchGalleryErrors(page, base);
+  error(page, health, resource404);
+  const noResponse = {};
+  record(noResponse);
+  assert.ok(noResponse.fail.includes(health), 'a console message alone cannot establish the expected static response');
+  response(page, health, 404);
+  error(page, health, 'unhandled application error');
+  page.emit('pageerror', new Error('lost scene'));
+  const failed = { fail: 'original capture timeout' };
+  record(failed);
+  assert.equal(failed.fail, 'original capture timeout');
+  assert.deepEqual(failed.errors, ['Page error: lost scene', 'unhandled application error (' + health + ')']);
+});
 
 test('the app is rebuilt between bakes, and the checks read the last build', () => {
   const plan = gpuPassPlan();
