@@ -10,6 +10,7 @@ import { parseChunkEnvelope } from '../../../../packages/course-v2/chunk.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { nearestHole } from '../engine/caddie.js';
 import { inRing, ringSD } from '../engine/geom.js';
+import { matLineFaces, tjustaMatLine } from '../engine/tjusta-mat-line.mjs';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
 import treeCatalogues from '../../public/models/map-trees.json';
 import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
@@ -19,6 +20,7 @@ import { bakeHillShade, SHADE_SIZE, shadeKey, SHADOW_REACH } from './map-horizon
 import { HOUSE_FLOATS, raiseHouses, raiseRangePoles } from './map-houses.mjs';
 import { hitGreen, newRound, parseRound, roundTotals, scoreName, stablefordPoints, strokeKeys, strokesReceived } from './map-score.mjs';
 import { buildMapCourse, validSurroundings, MAP_KNOWS } from './map-course.mjs';
+import { MAP_GROUND_FRAMES } from './map-frames.mjs';
 import { createTeeWatch, nextHole, TEE_DWELL_MS } from './map-follow.mjs';
 import { buildGreenGrid, GRID_VERTEX_FLOATS, PULSE_FLOATS, slopeAt, slopeColor } from './map-greengrid.mjs';
 import { landRecord, outlineOverLand } from './map-land.mjs';
@@ -1283,6 +1285,46 @@ describe('what covers the ground', () => {
     expect(dry[0].sea).toBe(true);
     expect(outlineOverLand('norrfallsviken', [[1, 2], [3, 4], [5, 6]])).toBe(false);
     expect(outlineOverLand('visby', [[1, 2], [3, 4], [5, 6]])).toBe(false);
+  });
+
+  it('draws the fifteen surveyed Tjusta mats on the same curved, fully supported strip in both modes', () => {
+    const candidate = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
+    const range = candidate.scenery.rangeFacilities;
+    const survey = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json'), 'utf8'));
+    const { easting, northing } = MAP_GROUND_FRAMES.tjusta.legacyOriginEpsg3006;
+    const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
+    const layout = tjustaMatLine('tjusta', range);
+    const slope = (x, z) => 12 + x * 0.13 - z * 0.21;
+    const faces = matLineFaces(layout, slope);
+    const footprint = face => face.corners.map(([x, , z]) => course.frame.toWorld(x, z));
+    const pads = faces.filter(f => f.surface === 'mat'), supports = faces.filter(f => f.surface === 'paving');
+    expect(pads).toHaveLength(15);
+    expect(course.features.mats).toEqual(pads.map(footprint));
+    for (const support of supports) {
+      expect(course.features.paved).toContainEqual(footprint(support));
+      const [[x0,, z0], , , [x3,, z3]] = support.corners;
+      expect(Math.hypot(x3 - x0, z3 - z0)).toBeCloseTo(survey.modelMetres.pavingAcross, 8);
+    }
+    expect(faces.filter(f => f.surface === 'edge')).toHaveLength(4 * pads.length);
+    expect(Math.max(...faces.flatMap(f => f.corners.map(([x, y, z]) => y - slope(x, z))))).toBeCloseTo(0.075, 8);
+    for (const [i, ring] of layout.mats.entries()) {
+      const [[x0, z0], [x1, z1], [x2, z2]] = ring;
+      expect((x0 + x2) / 2).toBeCloseTo(range.bays[i][0], 8);
+      expect((z0 + z2) / 2).toBeCloseTo(range.bays[i][1], 8);
+      expect(easting + (x0 + x2) / 2).toBeCloseTo(survey.centresSouthToNorth[i][0], 2);
+      expect(northing - (z0 + z2) / 2).toBeCloseTo(survey.centresSouthToNorth[i][1], 2);
+      expect(Math.hypot(x1-x0, z1-z0)).toBeCloseTo(survey.modelMetres.matAlong, 8);
+      expect(Math.hypot(x2-x1, z2-z1)).toBeCloseTo(survey.modelMetres.matAcross, 8);
+      for (const [x, y, z] of pads[i].corners) expect(y - slope(x, z)).toBeCloseTo(0.075, 8);
+    }
+    // Both terminal corners must sit behind a real end cap, even on the first and last station.
+    for (const [i, end, outward] of [[0, layout.paving[0], -1], [14, layout.paving.at(-1), 1]]) {
+      const [[x0, z0], [x1, z1]] = layout.mats[i];
+      const [x, z] = range.bays[i];
+      const beyondCentre = ([px, pz]) => outward * ((px-x) * (x1-x0) + (pz-z) * (z1-z0)) / 1.6;
+      expect(Math.max(...end.map(beyondCentre)) - Math.max(...layout.mats[i].map(beyondCentre))).toBeCloseTo(survey.modelMetres.terminalMargin, 8);
+    }
+    expect(tjustaMatLine('bro-hof', range)).toBeNull();
   });
 
   it('paints the three surviving dark range-field marks separately from short-game turf', () => {

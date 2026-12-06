@@ -15,6 +15,7 @@ import { createMapFrame } from './map-frames.mjs';
 import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
 import { clubRecord } from './map-club-buildings.mjs';
+import { tjustaMatLine } from '../engine/tjusta-mat-line.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
@@ -118,6 +119,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   }));
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
+  const photographedMats = tjustaMatLine(ground.groundId, scenery.rangeFacilities);
   const lines = items => (items ?? [])
     .filter(item => validRing(item?.line, 2))
     .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
@@ -210,8 +212,9 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     pistes: rings(far?.pistes),
     rangeMarkers: rings(rangeMarkers),
     rangePoles: (scenery.rangeFacilities?.poles ?? []).map(({ id, c, height }) => ({ id, c: place(c), height })),
-    mats: rings([...traced.mats, ...(scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) => [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]])]),
-    paved: rings(traced.paved),
+    mats: rings([...traced.mats, ...(photographedMats?.mats ?? (scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) =>
+      [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]]))]),
+    paved: rings([...traced.paved, ...(photographedMats?.paving ?? [])]),
     bareGround: rings(traced.bare),
     courts: rings(traced.courts),
     roofs: rings(traced.roofs),

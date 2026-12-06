@@ -2,6 +2,7 @@ import { createBagEditor } from './ui/bag-editor.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
 import { RANGE_POLE_COLOUR, rangePoleFaces } from './engine/range-poles.mjs';
+import { matLineFaces, tjustaMatLine } from './engine/tjusta-mat-line.mjs';
 
 /* ===========================================================================
    Ängsö Golfklubb — a course on a Mälaren peninsula at Stora Bodarna.
@@ -8851,7 +8852,11 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
   const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
     facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);
   stats.authoredRangeFacilities = !!((SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded') || authoredMats);
-  if (RF && RF.bays && RF.bays.length >= 2 && !stats.authoredRangeFacilities) {
+  const photographedMats = tjustaMatLine(CMETA.slug, RF);
+  if (photographedMats && !stats.authoredRangeFacilities) {
+    const colours = { paving: C.hard.map(v => v * 1.18), mat: L(0x2c5a2b), edge: L(0x323535) };
+    for (const { surface, corners } of matLineFaces(photographedMats, terrainH)) quad(...corners, colours[surface]);
+  } else if (RF && RF.bays && RF.bays.length >= 2 && !stats.authoredRangeFacilities) {
     const MAT = L(0x2c5a2b), DIV = L(0xe8e6df), DIVCAP = L(0x2f6f3a), KERB = L(0x8d8a82), STEEL = L(0x4a4d50);
     const STRIP = C.hard.map(v => v * 1.18);
     const pitch = RF.bayPitch || 3;
