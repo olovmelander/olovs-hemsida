@@ -95,10 +95,10 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   their crowns, two Scots pines left of the green draw their wood alone; from the ground and from above they are
   whole. No switch of the trees' drawing changes it, and the painted catalogue does the same: the cause is in the
   player's trees and is not found (the release reviewer, 6 December; a stated fault of the visual review).
-- **The range's targets are the engine's, not the club's.** The photos of 2019 and 2021 show four targets in the
-  range field, at about 50, 100 and 150 m from the tee line (two at 150); the engine plants its own flags along the
-  field. The mats are its generic bays, one every 3 m along the measured line; their number on the photo is
-  about the same.
+- **The range equipment changed between surveys.** Four large, bright objects with shadows can be seen in
+  the range field in July 2019 and April 2021. May 2023 and June 2025 show small dark objects at three of these
+  sites. The fourth site reads as turf. The candidate locates the three visible footprints and fifteen individual
+  outdoor mats. The objects' heights, labels, precise use and current condition need ground photographs.
 - **No independent control.** The frame is Lantmäteriet's own grid and heights; no surveyed point has been held
   against it.
 

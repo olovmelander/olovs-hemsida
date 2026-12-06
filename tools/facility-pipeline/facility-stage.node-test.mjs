@@ -43,6 +43,8 @@ test('Lost traced target, missing facade association and the old oversize puttin
   assert.match(check().join('\n'),/clubhouse north: missing associated photo/);
   layer.features=layer.features.filter(x=>x.id!=='chipping-target-1');
   assert.match(check().join('\n'),/missing traced practice_green chipping-target-1/);
+  models[0].model.scenery.mappedFeatures.find(f=>f.id==='field-marker-3').material='turf';
+  assert.match(check().join('\n'),/wrong material for field-marker-3/);
   models[0].model.scenery.rangeFacilities.bays.pop();
   assert.match(check().join('\n'),/both modes need the individually placed mats/);
 });

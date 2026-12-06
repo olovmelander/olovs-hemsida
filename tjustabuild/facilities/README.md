@@ -63,6 +63,8 @@ smaller houses west of the yard. The house kit draws those from their footprints
 
 The current source inventory and per-side verdicts are in `inventory.json` and `photo-review.json`. The two-bay shelter's field-side photograph was taken on 28 October 2025. It shows a light soffit, timber rails and translucent panels. Their widths are estimated. The club's practice-area photo shows an outdoor mat row on pads; the 2025 orthophoto resolves fifteen outdoor mats. The club describes four short-game circles beyond the putting area; only three are located in the dated imagery.
 
+Four bright objects and their shadows occur in the range field in July 2019 and April 2021. Three of the four sites have smaller dark marks in May 2023 and June 2025. The June outlines cover about 1.6 × 1.3, 0.6 × 0.6 and 0.6 × 0.5 m, including any shadow. The field layer keeps their dark footprints. The second site's current disposition, equipment shape, height, markings and nets are unknown. This field inventory is separate from the mown circles on the short-game area.
+
 ## What the first build got wrong
 
 - The cross wing's roofs were first run 2.2 m into the barn, and their eaves stuck out across the barn's north

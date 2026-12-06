@@ -76,9 +76,11 @@ export function checkInventory(inv, manifest, parts, layer, models) {
     const scenery = model.scenery;
     for (const b of inv.unresolvedFootprints) if (!b.use || b.ownership!=='unresolved' || !model.infra.buildings.some(x=>x.id===b.id))
       errors.push(slug+': unresolved building missing its source footprint or use disposition '+b.id);
-    for (const {id,kind} of inv.practiceSurfaces) {
+    for (const {id,kind,material} of inv.practiceSurfaces) {
       const f=features.get(id);
       if (!f || f.properties.kind!==kind || f.geometry.type!=='Polygon') { errors.push(slug+': missing traced '+kind+' '+id); continue; }
+      if (material && (f.properties.material!==material || !scenery.mappedFeatures.some(x=>x.id===id && x.material===material)))
+        errors.push(slug+': wrong material for '+id+' (expected '+material+')');
       const ring=offset(f.geometry.coordinates[0],frame);
       // The compiler removes a closing duplicate. Preserve all remaining corners and the location.
       if (eq(ring[0],ring.at(-1))) ring.pop();

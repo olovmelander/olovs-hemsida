@@ -1040,6 +1040,174 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "id": "field-marker-1",
+   "properties": {
+    "kind": "range_target_surface",
+    "material": "dark-marker",
+    "parentFacilityId": "driving-range",
+    "sourceId": "orto-o2-2025",
+    "edge": {
+     "start": "as given"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       669040.59,
+       6611573.58
+      ],
+      [
+       669040.36,
+       6611574.03
+      ],
+      [
+       669039.79,
+       6611574.22
+      ],
+      [
+       669039.22,
+       6611574.03
+      ],
+      [
+       669038.99,
+       6611573.58
+      ],
+      [
+       669039.22,
+       6611573.13
+      ],
+      [
+       669039.79,
+       6611572.94
+      ],
+      [
+       669040.36,
+       6611573.13
+      ],
+      [
+       669040.59,
+       6611573.58
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "field-marker-3",
+   "properties": {
+    "kind": "range_target_surface",
+    "material": "dark-marker",
+    "parentFacilityId": "driving-range",
+    "sourceId": "orto-o2-2025",
+    "edge": {
+     "start": "as given"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       668939.29,
+       6611588.42
+      ],
+      [
+       668939.2,
+       6611588.65
+      ],
+      [
+       668938.97,
+       6611588.74
+      ],
+      [
+       668938.74,
+       6611588.65
+      ],
+      [
+       668938.65,
+       6611588.42
+      ],
+      [
+       668938.74,
+       6611588.19
+      ],
+      [
+       668938.97,
+       6611588.1
+      ],
+      [
+       668939.2,
+       6611588.19
+      ],
+      [
+       668939.29,
+       6611588.42
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "field-marker-4",
+   "properties": {
+    "kind": "range_target_surface",
+    "material": "dark-marker",
+    "parentFacilityId": "driving-range",
+    "sourceId": "orto-o2-2025",
+    "edge": {
+     "start": "as given"
+    }
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       668952.7,
+       6611624.15
+      ],
+      [
+       668952.61,
+       6611624.32
+      ],
+      [
+       668952.38,
+       6611624.39
+      ],
+      [
+       668952.15,
+       6611624.32
+      ],
+      [
+       668952.06,
+       6611624.15
+      ],
+      [
+       668952.15,
+       6611623.98
+      ],
+      [
+       668952.38,
+       6611623.91
+      ],
+      [
+       668952.61,
+       6611623.98
+      ],
+      [
+       668952.7,
+       6611624.15
+      ]
+     ]
+    ]
+   }
   }
  ]
 }
