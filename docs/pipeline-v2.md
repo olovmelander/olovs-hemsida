@@ -59,6 +59,9 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
    when a passed validation identifies the exact promoted pack and ground, and their identity differs from
    the released catalogue. The report names each pending routing and keeps its full-quality result red.
+   Course Doctor assigns a validated missing bake to stage 8. Its next command draws the first pictures.
+   The following commands run the affected GPU pass and verify its exact products with `--phase after-bake`.
+   A changed or unverified source remains a source-stage finding.
    Draw the first pictures, run the GPU pass, and review the resulting candidate. The rebuild's `verdict` step
    runs `--phase after-bake` against the published assets before admitting the visual verdict. Each selected
    routing must have its exact pack, startup, water (or verified unsupported receipt), tints, vista and scatter.

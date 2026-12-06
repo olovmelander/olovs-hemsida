@@ -245,3 +245,9 @@ still block first pictures. [Normal rebuild and verification commands](pipeline-
 Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
 
 A shared visual change reopened qualification on all twelve grounds. For eight of them the initial instruction to take release pictures ended immediately at a missing production profile. The release check and Course Doctor now report the profile or dated photo pin that the camera needs before a GPU is reserved. The photographer uses the same prerequisite, and a ground with its sources ready still proceeds to the blind review.
+
+A newly promoted Tjusta pack passed its source and pre-bake draw checks while Course Doctor still
+sent the user back to its passing pre-bake check. Classify the absent or stale GPU result once,
+using the same pack and ground evidence as the phased quality gate. Point to first pictures,
+the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
+[Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
