@@ -3,12 +3,13 @@
   "crs": "EPSG:3006",
   "captured": "2025-06-14",
   "sourceId": "orto-o2-2025",
-  "observation": "Bracket the continuous mowing transition with the model hidden. Median of a 3 m strip at 0.25 m intervals. Choose the largest four-band difference between adjacent 1.25 m flanks; ties choose the lower coordinate.",
+  "observation": "The dated RGBI reference at each station is the largest four-band difference between adjacent 1.25 m flanks in the survey bracket. The original arcs use one transect. New source-only survey arcs take the median of five parallel transects, one metre apart. Surveyors froze brackets with the model hidden; the fitter never reads these stations.",
   "holdoutSelection": "For held-out arcs start at 57% along the route, view 120 m of the dated photograph with no model, freeze the selected four stations and brackets before comparing either outline.",
   "sources": {
     "north-w-2025.tif": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
     "mid-e-2025.tif": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
-    "mid-w-2025.tif": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+    "mid-w-2025.tif": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+    "north-e-2025.tif": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
   },
   "arcs": [
     {
@@ -275,6 +276,226 @@
         }
       ],
       "selection": "Model hidden, three new controls south of the separately re-authored reach, chosen before scoring the reviewed decision. These controls are outside the guide."
+    },
+    {
+      "id": "04-2-independent-east",
+      "featureId": "tjusta-fairway-04-2",
+      "side": "east",
+      "role": "held-out",
+      "tile": "north-e-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6611717,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669549.625
+        },
+        {
+          "station": 6611720,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669549.875
+        },
+        {
+          "station": 6611723,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669550.375
+        },
+        {
+          "station": 6611726,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669550.625
+        }
+      ],
+      "method": "median-of-five-transects",
+      "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
+    },
+    {
+      "id": "05-3-independent-east",
+      "featureId": "tjusta-fairway-05-3",
+      "side": "east",
+      "role": "held-out",
+      "tile": "north-e-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6611258,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.875
+        },
+        {
+          "station": 6611261,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.625
+        },
+        {
+          "station": 6611264,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.875
+        },
+        {
+          "station": 6611267,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.375
+        }
+      ],
+      "method": "median-of-five-transects",
+      "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
+    },
+    {
+      "id": "07-3-independent-west",
+      "featureId": "tjusta-fairway-07-3",
+      "side": "west",
+      "role": "held-out",
+      "tile": "mid-e-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610770,
+          "bracket": [
+            669365.5,
+            669370.5
+          ],
+          "cut": 669370.125
+        },
+        {
+          "station": 6610773,
+          "bracket": [
+            669365.5,
+            669370.5
+          ],
+          "cut": 669369.625
+        },
+        {
+          "station": 6610776,
+          "bracket": [
+            669365.0,
+            669370.0
+          ],
+          "cut": 669369.125
+        },
+        {
+          "station": 6610779,
+          "bracket": [
+            669365.0,
+            669370.0
+          ],
+          "cut": 669368.125
+        }
+      ],
+      "method": "median-of-five-transects",
+      "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
+    },
+    {
+      "id": "12-1-independent-south",
+      "featureId": "tjusta-fairway-12-1",
+      "side": "south",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 668668,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668671,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668674,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668677,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        }
+      ],
+      "method": "median-of-five-transects",
+      "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
+    },
+    {
+      "id": "14-1-independent-north",
+      "featureId": "tjusta-fairway-14-1",
+      "side": "north",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669128,
+          "bracket": [
+            6610621.0,
+            6610627.0
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669131,
+          "bracket": [
+            6610621.0,
+            6610627.0
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669134,
+          "bracket": [
+            6610621.5,
+            6610627.5
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669137,
+          "bracket": [
+            6610621.5,
+            6610627.5
+          ],
+          "cut": 6610623.375
+        }
+      ],
+      "method": "median-of-five-transects",
+      "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
     }
   ],
   "uncertain": [
@@ -297,10 +518,336 @@
       }
     },
     {
+      "featureId": "tjusta-fairway-02-2",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "Both the rear and forward tee decks lie entirely or partly inside this detached funnel immediately north of the paved road. The persistent outer mowing line connects the two tee stations. The registered hole guide puts the starting mark on the southern deck and the playing fairway beyond the road-side teeing ground.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-04-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "A small ring is drawn on uniformly mottled turf southeast of the scrub island at E669578 N6611725. Its oval crosses the curved mowing passes and follows no cut on any of the four dates. The clearly striped playing fairway is a separate leg west of the island, also identifiable on the registered hole diagram.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-05-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The ring follows a worn north-south access strip between the previous green and the two hole 5 tee stations. The forward tee is at its southern end and the registered rear tee is east of its northern end. The longitudinal worn track and outside rough boundary are visible in 2019, 2021, 2023 and 2025, with no separate fairway cut following the oval.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-08-2",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The east-west access track crosses this detached lobe between the teeing ground and the striped landing fairway. Its northwest and southeast edges pass across strips of coarser turf. Four dated images and the registered diagram show the track continuing through the entire component and no surrounding fairway-height cut.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-08-3",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "At the east end of the hole the candidate follows the perimeter of three tee decks, their mown surrounds and the adjacent access path. The registered diagram marks the start at the eastern station. The apparent second landing surface is the connected teeing area, separate from the striped fairway west of it.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-09-3",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The oval encloses the rectangular tee pad beside the north-south path, just north of the east-west gravel road and west of the rock outcrop. The uniform outer short turf is the tee surround in all four years. The hole fairway lies farther north beyond this isolated teeing station.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-14-3",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "This isolated ring is the strip between two parallel paths surrounding the rear rectangular tee. The guide puts its tee mark on that deck. The outer line intersects the deck on the north and crosses the mown strip on the south without delimiting a landing fairway.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-16-2",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The detached strip is in the tee/access corridor at the east edge of the woods north of the east-west road. The pad lies within its west edge, the worn access strip continues north and the golf guide routes the tee shot out from here. No discrete landing surface with these boundaries can be identified in the four photos.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-17-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "This 110 m patch crosses the independently visible rocky and shrubby hollow centred near E669420 N6611455, reaches the round green, and extends into the mottled rough south of it. All four flights separate the green and its concentric surround from that hollow. The registered par-3 diagram joins the tee to that green across open rough. The long combined component is unsupported as fairway.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-17-2",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The small kidney at E669373 N6611445 cuts through a mottled strip west of the rocky hollow. Four dates show the vegetation and patchy rough extending across the line. The registered diagram locates the par-3 shot here without a separate short-turf landing patch.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-17-3",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The oval surrounds the forward rectangular par-3 tee and overlaps its mown margins beside the pale path. The terrace and pad are separately recognizable in every flight and on the registered hole guide. There is no independent fairway boundary around the oval.",
+      "next": "Reopen this playing-fairway classification only if a dated mowing plan or a measured site visit establishes its extent."
+    },
+    {
+      "featureId": "tjusta-fairway-03-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The par-3 back tee and the mown access corridor ahead of it are identifiable in all four flights. The proposed ring crosses tyre tracks and overruns the tee. The line at the east is the mown-to-woodland edge. No separate fairway cut is visible on the west. The hole diagram registration was rejected and did not determine this decision.",
+      "next": "Reopen with a dated summer mowing plan or an on-site measurement that distinguishes the current playing fairway from its surrounds."
+    },
+    {
+      "featureId": "tjusta-fairway-03-2",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "At the other end of the par 3 the visible ring is the putting green and concentric apron. The candidate extends into the mown access strip north and forest shadow east. July 2019, May 2023 and June 2025 do not identify a discrete playable fairway following its boundary. Keep the separately mapped green. A shade-free summer survey is needed to assign any separate approach.",
+      "next": "Reopen with a dated summer mowing plan or an on-site measurement that distinguishes the current playing fairway from its surrounds."
+    },
+    {
+      "featureId": "tjusta-fairway-06-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The yellow tee and its mat are southeast of the green played on this par 3. The four dates show a broad area of common mown ground and cart tracks between them instead of a separate landing surface. The oval green of neighbouring hole 5 and the sharply defined striped fairway leading to it are to the east. Do not assign their mowing boundary to hole 6.",
+      "next": "Reopen with a dated summer mowing plan or an on-site measurement that distinguishes the current playing fairway from its surrounds."
+    },
+    {
+      "featureId": "tjusta-fairway-07-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "A narrow mown access corridor connects the rear and forward tee decks in the woods. The 251 m² classified oval lies on the route only 27 m from the rear tee, before the forward deck at 81 m. Neither endpoint matches the visible corridor on the four flights. The two sides continue past the oval and the path joins on its east. The photographed playing fairway begins much farther south.",
+      "next": "Reopen with a dated summer mowing plan or an on-site measurement that distinguishes the current playing fairway from its surrounds."
+    },
+    {
+      "featureId": "tjusta-fairway-09-1",
+      "finding": "uncertain",
+      "disposition": "retire-as-playing-fairway",
+      "reason": "The oval green and concentric apron are visible throughout. The July 2019 photograph also shows a narrow straight approach tongue to its southwest. The tongue does not delimit a separately identifiable fairway in May 2023 or June 2025. None of those sources supports the large classified lobe encircling the green and reaching the forest. The active green remains mapped. Confirm current approach mowing on the ground.",
+      "next": "Reopen with a dated summer mowing plan or an on-site measurement that distinguishes the current playing fairway from its surrounds."
+    },
+    {
+      "featureId": "tjusta-fairway-01-1",
+      "finding": "uncertain",
+      "reason": "The western fairway terminal and north controls are visible. A worn track follows part of the southern flank on the April 2021 flight, and the present southern cut is indistinct against this track near E669290.",
+      "next": "Walk the southern cut in season or obtain a dated grounds mowing survey.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-02-1",
+      "finding": "uncertain",
+      "reason": "The rounded southern terminal and the dogleg around the heath island appear in both summer flights. Conifer shadows screen the east side at the narrow approach. The May flight does not resolve the west cut against the agricultural margin.",
+      "next": "Survey the approach edge in shadow-free summer light.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-04-2",
+      "finding": "uncertain",
+      "reason": "The rounded tongue ends short of the green and both greenside bunkers. The short eastern concavity runs beneath the tree on the rock mound. July 2019 shows more of that side than June 2025.",
+      "next": "Measure the edge beneath the mound-side canopy in season.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-05-2",
+      "finding": "uncertain",
+      "reason": "The rounded landing end near the pond is visible on the summer photos. The green band east of the mowing fades into damp ground toward the pond and can be mistaken for the boundary.",
+      "next": "Obtain a summer mowing survey along the pond-side flank.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-05-3",
+      "finding": "uncertain",
+      "reason": "Current stripes define the long separate strip by the pond and the hut. The exact transition into the short grass above the oblong green is diffuse on the latest flight.",
+      "next": "Measure the transition to the apron immediately north of the green.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-07-2",
+      "finding": "uncertain",
+      "reason": "The eastern cut and adjacent stations are measured. July 2019 shows a shorter northern terminal and predates the bunker. The modern curve immediately behind that bunker is weak where the turf is worn.",
+      "next": "Check the west tangent at the bunker in a growing-season field survey.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-07-3",
+      "finding": "uncertain",
+      "reason": "The northern end across the ditch and western side toward the rock island are visible. Near the southern bunker and green, the short turf fades into pale worn grass.",
+      "next": "Survey the current edge beside the approach bunker and green apron.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
       "featureId": "tjusta-fairway-08-1",
       "finding": "uncertain",
-      "reason": "At E669160 the June 2025 striped swath reaches about N6610646. The 2023 stripes also continue beyond the trace. The height-of-cut boundary remains uncertain.",
-      "next": "Independently identify the mowing boundary on a closer alternative flight or with the greenkeeper."
+      "reason": "The independent observer placed the northern stripe end within the pale band below the forest. The second perimeter observer could follow the southern and western first cut, but could not distinguish a current height-of-cut line from the remaining bands at the north and east. The photographed transition is preserved as an unresolved reading.",
+      "next": "Locate the northern and eastern first cut in a dated summer mowing survey.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-09-2",
+      "finding": "uncertain",
+      "reason": "The rounded northern terminal and west flank by the pond remain distinguishable on the two summer flights. Tree crowns and cast shadows interrupt the view of the eastern flank.",
+      "next": "Measure the short grass under the east-side crowns.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-10-1",
+      "finding": "uncertain",
+      "reason": "The rounded eastern tip stops above the pond on both summer flights. The mowing line close to the southwest approach runs partly beneath conifer shadows.",
+      "next": "Measure the southwest approach under the trees.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-11-1",
+      "finding": "uncertain",
+      "reason": "The northern terminal sits south of the tee and its mown access. Conifer shadows mask intervals on the east next to the much more distinct drainage-bank corridor.",
+      "next": "Survey the east margin in summer or acquire a shadow-free view.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-11-2",
+      "finding": "uncertain",
+      "reason": "These four stations follow the change between longer mown ground and rough west of the first cut. The separately surveyed inner mowing boundary, continuous on the summer flights, has its own independent west and adjacent control arcs.",
+      "next": "Confirm the distinct western mowing heights beside the approach.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-12-1",
+      "finding": "uncertain",
+      "reason": "The south side beside the heath has measured control stations. North of the fairway the previously rough ground is now mown, and neither the June nor the May flight establishes the full present first cut there.",
+      "next": "Survey the northern change of mowing height and the greenside apron.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-13-1",
+      "finding": "uncertain",
+      "reason": "Both summer flights show the central dogleg. Between the two present bunkers the stripes and outer semi-rough have moved since 2019 and their junction near the green is diffuse on the May flight.",
+      "next": "Survey both current stripe terminations by the approach and bunker lips.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-14-1",
+      "finding": "uncertain",
+      "reason": "The north edge near the unmown triangle has measured stations. East of its tip there is no clear break between fairway and the wider mown corridor toward the hedge.",
+      "next": "Locate the current east end and the south side above the pond.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-14-2",
+      "finding": "uncertain",
+      "reason": "A line within the southern striped band is reproducible on all three dates. The wide views show the short-to-intermediate turf transition in a different position. The precise current edge on this short southern reach remains an open observation.",
+      "next": "Survey the southern first cut above the pond opposite the central rough island.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-15-1",
+      "finding": "uncertain",
+      "reason": "The first reading selected the outside of turf beside the pale boulders. The summer striped surface ends farther east, inside a continuous band of intermediate-length mown grass. Preserve both readings and check the current mowing width here on site.",
+      "next": "Measure the inner cut and the outer mowing band separately beside the rock outcrop.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-15-2",
+      "finding": "uncertain",
+      "reason": "A diagonal access track crosses short-looking mown ground between a tee and the ditch. On the July 2019, May 2023 and June 2025 flights the darker sector and weeds have different extents. A separately maintained playing fairway on this side of the ditch cannot be confirmed.",
+      "next": "Confirm whether this patch is mown as fairway, with the current mowing map and the ditch-side terminals.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-16-1",
+      "finding": "uncertain",
+      "reason": "The station series follows a narrow tonal line outside the inner striped face on the July 2019 flight. June shows a broad transition into longer mown turf beside the rocks, and the two readings disagree over which line is the first cut. A local current height-of-cut survey is needed. The east side also runs beneath crowns.",
+      "next": "Survey the west short-grass boundary, southern terminal and shaded east side.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-18-1",
+      "finding": "uncertain",
+      "reason": "The north-east landing end stops well short of the hillock. The point where the approach ends between the two greenside bunkers and the green collar is less distinct than the landing end.",
+      "next": "Locate the first cut against the eighteenth green collar on the ground.",
+      "sources": [
+        "orto-o2-2025",
+        "orto-o2-2023",
+        "orto-o2-2019"
+      ]
     }
   ],
   "comparison": {
@@ -318,6 +865,36 @@
         6611607.125,
         6611608.375,
         6611608.875
+      ],
+      "04-2-independent-east": [
+        669553.375,
+        669551.625,
+        669551.625,
+        669551.875
+      ],
+      "05-3-independent-east": [
+        669468.625,
+        669468.625,
+        669468.875,
+        669468.625
+      ],
+      "07-3-independent-west": [
+        669369.375,
+        669370.375,
+        669369.625,
+        669369.125
+      ],
+      "12-1-independent-south": [
+        6610634.125,
+        6610634.625,
+        6610634.875,
+        6610634.625
+      ],
+      "14-1-independent-north": [
+        6610623.625,
+        6610623.125,
+        6610623.125,
+        6610622.625
       ]
     },
     "registration": {
@@ -355,5 +932,914 @@
         }
       ]
     }
-  }
+  },
+  "sourceReadings": [
+    {
+      "featureId": "tjusta-fairway-02-2",
+      "id": "02-2-independent-east",
+      "disposition": "retired surface",
+      "side": "east",
+      "tile": "north-e-2025.tif",
+      "stations": [
+        {
+          "station": 6611682,
+          "bracket": [
+            669456.5,
+            669461.5
+          ],
+          "cut": 669458.625
+        },
+        {
+          "station": 6611685,
+          "bracket": [
+            669456.5,
+            669461.5
+          ],
+          "cut": 669459.875
+        },
+        {
+          "station": 6611688,
+          "bracket": [
+            669457.0,
+            669462.0
+          ],
+          "cut": 669461.125
+        },
+        {
+          "station": 6611691,
+          "bracket": [
+            669457.0,
+            669462.0
+          ],
+          "cut": 669461.875
+        }
+      ],
+      "may2023SingleTransect": [
+        669459.625,
+        669459.875,
+        669461.125,
+        669461.875
+      ],
+      "reason": "Both the rear and forward tee decks lie entirely or partly inside this detached funnel immediately north of the paved road. The persistent outer mowing line connects the two tee stations. The registered hole guide puts the starting mark on the southern deck and the playing fairway beyond the road-side teeing ground."
+    },
+    {
+      "featureId": "tjusta-fairway-03-1",
+      "id": "03-1-independent-east",
+      "disposition": "retired surface",
+      "side": "east",
+      "tile": "north-e-2025.tif",
+      "stations": [
+        {
+          "station": 6612034,
+          "bracket": [
+            669643.0,
+            669648.0
+          ],
+          "cut": 669644.125
+        },
+        {
+          "station": 6612037,
+          "bracket": [
+            669642.5,
+            669647.5
+          ],
+          "cut": 669643.875
+        },
+        {
+          "station": 6612040,
+          "bracket": [
+            669642.0,
+            669647.0
+          ],
+          "cut": 669643.125
+        },
+        {
+          "station": 6612043,
+          "bracket": [
+            669641.0,
+            669646.0
+          ],
+          "cut": 669642.875
+        }
+      ],
+      "may2023SingleTransect": [
+        669644.875,
+        669644.125,
+        669644.125,
+        669644.125
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669644.125,
+          669643.875,
+          669643.125,
+          669642.875
+        ],
+        "2023": [
+          669644.875,
+          669644.375,
+          669644.125,
+          669644.125
+        ],
+        "2019": [
+          669643.125,
+          669642.875,
+          669642.625,
+          669642.625
+        ]
+      },
+      "reason": "The par-3 back tee and the mown access corridor ahead of it are identifiable in all four flights. The proposed ring crosses tyre tracks and overruns the tee. The line at the east is the mown-to-woodland edge. No separate fairway cut is visible on the west. The hole diagram registration was rejected and did not determine this decision."
+    },
+    {
+      "featureId": "tjusta-fairway-04-2",
+      "id": "04-2-independent-east",
+      "disposition": "measured mowing edge",
+      "side": "east",
+      "tile": "north-e-2025.tif",
+      "stations": [
+        {
+          "station": 6611717,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669549.625
+        },
+        {
+          "station": 6611720,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669549.625
+        },
+        {
+          "station": 6611723,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669550.625
+        },
+        {
+          "station": 6611726,
+          "bracket": [
+            669548.5,
+            669553.5
+          ],
+          "cut": 669550.625
+        }
+      ],
+      "may2023SingleTransect": [
+        669553.375,
+        669551.625,
+        669551.875,
+        669553.375
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669549.625,
+          669549.875,
+          669550.375,
+          669550.625
+        ],
+        "2023": [
+          669553.375,
+          669551.625,
+          669551.625,
+          669551.875
+        ],
+        "2019": [
+          669550.625,
+          669550.875,
+          669551.375,
+          669551.375
+        ]
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-05-3",
+      "id": "05-3-independent-east",
+      "disposition": "measured mowing edge",
+      "side": "east",
+      "tile": "north-e-2025.tif",
+      "stations": [
+        {
+          "station": 6611258,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.875
+        },
+        {
+          "station": 6611261,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.625
+        },
+        {
+          "station": 6611264,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669469.125
+        },
+        {
+          "station": 6611267,
+          "bracket": [
+            669466,
+            669471
+          ],
+          "cut": 669468.375
+        }
+      ],
+      "may2023SingleTransect": [
+        669468.375,
+        669468.375,
+        669468.875,
+        669468.625
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669468.875,
+          669468.625,
+          669468.875,
+          669468.375
+        ],
+        "2023": [
+          669468.625,
+          669468.625,
+          669468.875,
+          669468.625
+        ],
+        "2019": [
+          669466.375,
+          669466.375,
+          669466.125,
+          669466.125
+        ]
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-07-1",
+      "id": "07-1-independent-west",
+      "disposition": "retired surface",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 6611148,
+          "bracket": [
+            669323.5,
+            669328.5
+          ],
+          "cut": 669325.875
+        },
+        {
+          "station": 6611151,
+          "bracket": [
+            669323.5,
+            669328.5
+          ],
+          "cut": 669323.625
+        },
+        {
+          "station": 6611154,
+          "bracket": [
+            669323.5,
+            669328.5
+          ],
+          "cut": 669325.375
+        },
+        {
+          "station": 6611157,
+          "bracket": [
+            669323.5,
+            669328.5
+          ],
+          "cut": 669325.125
+        }
+      ],
+      "may2023SingleTransect": [
+        669327.375,
+        669326.875,
+        669325.125,
+        669325.875
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669325.875,
+          669324.125,
+          669325.375,
+          669325.125
+        ],
+        "2023": [
+          669327.375,
+          669325.875,
+          669325.125,
+          669325.125
+        ],
+        "2019": [
+          669325.625,
+          669325.625,
+          669325.125,
+          669324.875
+        ]
+      },
+      "reason": "A narrow mown access corridor connects the rear and forward tee decks in the woods. The 251 m² classified oval lies on the route only 27 m from the rear tee, before the forward deck at 81 m. Neither endpoint matches the visible corridor on the four flights. The two sides continue past the oval and the path joins on its east. The photographed playing fairway begins much farther south."
+    },
+    {
+      "featureId": "tjusta-fairway-07-3",
+      "id": "07-3-independent-west",
+      "disposition": "measured mowing edge",
+      "side": "west",
+      "tile": "mid-e-2025.tif",
+      "stations": [
+        {
+          "station": 6610770,
+          "bracket": [
+            669365.5,
+            669370.5
+          ],
+          "cut": 669370.375
+        },
+        {
+          "station": 6610773,
+          "bracket": [
+            669365.5,
+            669370.5
+          ],
+          "cut": 669369.625
+        },
+        {
+          "station": 6610776,
+          "bracket": [
+            669365.0,
+            669370.0
+          ],
+          "cut": 669369.125
+        },
+        {
+          "station": 6610779,
+          "bracket": [
+            669365.0,
+            669370.0
+          ],
+          "cut": 669368.125
+        }
+      ],
+      "may2023SingleTransect": [
+        669369.375,
+        669370.375,
+        669369.875,
+        669367.625
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669370.125,
+          669369.625,
+          669369.125,
+          669368.125
+        ],
+        "2023": [
+          669369.375,
+          669370.375,
+          669369.625,
+          669369.125
+        ],
+        "2019": [
+          669367.125,
+          669366.375,
+          669365.875,
+          669368.875
+        ]
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-08-1",
+      "id": "08-1-independent-north",
+      "disposition": "different or unresolved mowing interface",
+      "side": "north",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 669108,
+          "bracket": [
+            6610693.0,
+            6610699.0
+          ],
+          "cut": 6610698.625
+        },
+        {
+          "station": 669111,
+          "bracket": [
+            6610693.0,
+            6610699.0
+          ],
+          "cut": 6610696.625
+        },
+        {
+          "station": 669114,
+          "bracket": [
+            6610693.0,
+            6610699.0
+          ],
+          "cut": 6610693.625
+        },
+        {
+          "station": 669117,
+          "bracket": [
+            6610693.0,
+            6610699.0
+          ],
+          "cut": 6610698.875
+        }
+      ],
+      "may2023SingleTransect": [
+        6610696.875,
+        6610697.375,
+        6610694.625,
+        6610697.875
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          6610696.125,
+          6610696.625,
+          6610693.625,
+          6610694.875
+        ],
+        "2023": [
+          6610696.875,
+          6610696.875,
+          6610694.625,
+          6610696.625
+        ],
+        "2019": [
+          6610697.375,
+          6610697.625,
+          6610697.125,
+          6610696.375
+        ]
+      },
+      "reason": "The independent observer placed the northern stripe end within the pale band below the forest. The second perimeter observer could follow the southern and western first cut, but could not distinguish a current height-of-cut line from the remaining bands at the north and east. The photographed transition is preserved as an unresolved reading."
+    },
+    {
+      "featureId": "tjusta-fairway-08-2",
+      "id": "08-2-independent-south",
+      "disposition": "retired surface",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 669285,
+          "bracket": [
+            6610648.5,
+            6610653.5
+          ],
+          "cut": 6610648.875
+        },
+        {
+          "station": 669288,
+          "bracket": [
+            6610648.5,
+            6610653.5
+          ],
+          "cut": 6610649.125
+        },
+        {
+          "station": 669291,
+          "bracket": [
+            6610649.0,
+            6610654.0
+          ],
+          "cut": 6610649.625
+        },
+        {
+          "station": 669294,
+          "bracket": [
+            6610649.0,
+            6610654.0
+          ],
+          "cut": 6610650.125
+        }
+      ],
+      "may2023SingleTransect": [
+        6610649.875,
+        6610649.875,
+        6610650.625,
+        6610650.625
+      ],
+      "reason": "The east-west access track crosses this detached lobe between the teeing ground and the striped landing fairway. Its northwest and southeast edges pass across strips of coarser turf. Four dated images and the registered diagram show the track continuing through the entire component and no surrounding fairway-height cut."
+    },
+    {
+      "featureId": "tjusta-fairway-11-2",
+      "id": "11-2-independent-west",
+      "disposition": "different or unresolved mowing interface",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 6610826,
+          "bracket": [
+            668585,
+            668591
+          ],
+          "cut": 668587.125
+        },
+        {
+          "station": 6610829,
+          "bracket": [
+            668585,
+            668591
+          ],
+          "cut": 668586.625
+        },
+        {
+          "station": 6610832,
+          "bracket": [
+            668585,
+            668591
+          ],
+          "cut": 668586.375
+        },
+        {
+          "station": 6610835,
+          "bracket": [
+            668585,
+            668591
+          ],
+          "cut": 668585.875
+        }
+      ],
+      "may2023SingleTransect": [
+        668587.125,
+        668586.375,
+        668586.125,
+        668585.375
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          668587.125,
+          668586.625,
+          668586.375,
+          668585.875
+        ],
+        "2023": [
+          668587.125,
+          668586.375,
+          668586.125,
+          668585.375
+        ],
+        "2019": [
+          668586.125,
+          668585.375,
+          668585.125,
+          668585.125
+        ]
+      },
+      "reason": "These four stations follow the change between longer mown ground and rough west of the first cut. The separately surveyed inner mowing boundary, continuous on the summer flights, has its own independent west and adjacent control arcs."
+    },
+    {
+      "featureId": "tjusta-fairway-12-1",
+      "id": "12-1-independent-south",
+      "disposition": "measured mowing edge",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 668668,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668671,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668674,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610633.625
+        },
+        {
+          "station": 668677,
+          "bracket": [
+            6610632,
+            6610638
+          ],
+          "cut": 6610635.375
+        }
+      ],
+      "may2023SingleTransect": [
+        6610634.625,
+        6610632.125,
+        6610634.625,
+        6610634.625
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          6610635.375,
+          6610635.375,
+          6610635.375,
+          6610635.375
+        ],
+        "2023": [
+          6610634.125,
+          6610634.625,
+          6610634.875,
+          6610634.625
+        ],
+        "2019": [
+          6610635.125,
+          6610635.125,
+          6610633.375,
+          6610633.875
+        ]
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-14-1",
+      "id": "14-1-independent-north",
+      "disposition": "measured mowing edge",
+      "side": "north",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 669128,
+          "bracket": [
+            6610621.0,
+            6610627.0
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669131,
+          "bracket": [
+            6610621.0,
+            6610627.0
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669134,
+          "bracket": [
+            6610621.5,
+            6610627.5
+          ],
+          "cut": 6610623.625
+        },
+        {
+          "station": 669137,
+          "bracket": [
+            6610621.5,
+            6610627.5
+          ],
+          "cut": 6610623.375
+        }
+      ],
+      "may2023SingleTransect": [
+        6610623.625,
+        6610623.125,
+        6610623.125,
+        6610622.625
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          6610623.625,
+          6610623.625,
+          6610623.625,
+          6610623.375
+        ],
+        "2023": [
+          6610623.625,
+          6610623.125,
+          6610623.125,
+          6610622.625
+        ],
+        "2019": [
+          6610624.375,
+          6610624.625,
+          6610624.125,
+          6610624.125
+        ]
+      }
+    },
+    {
+      "featureId": "tjusta-fairway-14-2",
+      "id": "14-2-independent-south",
+      "disposition": "different or unresolved mowing interface",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 669268,
+          "bracket": [
+            6610586.5,
+            6610592.5
+          ],
+          "cut": 6610589.875
+        },
+        {
+          "station": 669271,
+          "bracket": [
+            6610586.5,
+            6610592.5
+          ],
+          "cut": 6610591.875
+        },
+        {
+          "station": 669274,
+          "bracket": [
+            6610586.5,
+            6610592.5
+          ],
+          "cut": 6610589.875
+        },
+        {
+          "station": 669277,
+          "bracket": [
+            6610586.7,
+            6610592.7
+          ],
+          "cut": 6610589.575
+        }
+      ],
+      "may2023SingleTransect": [
+        6610591.625,
+        6610592.375,
+        6610588.875,
+        6610592.575
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          6610590.375,
+          6610591.875,
+          6610589.875,
+          6610589.575
+        ],
+        "2023": [
+          6610591.625,
+          6610592.375,
+          6610588.875,
+          6610589.325
+        ],
+        "2019": [
+          6610591.125,
+          6610588.875,
+          6610589.375,
+          6610589.575
+        ]
+      },
+      "reason": "A line within the southern striped band is reproducible on all three dates. The wide views show the short-to-intermediate turf transition in a different position. The precise current edge on this short southern reach remains an open observation."
+    },
+    {
+      "featureId": "tjusta-fairway-15-1",
+      "id": "15-1-independent-west",
+      "disposition": "different or unresolved mowing interface",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 6610876,
+          "bracket": [
+            669255.5,
+            669261.5
+          ],
+          "cut": 669255.875
+        },
+        {
+          "station": 6610879,
+          "bracket": [
+            669255.5,
+            669261.5
+          ],
+          "cut": 669257.125
+        },
+        {
+          "station": 6610882,
+          "bracket": [
+            669255.5,
+            669261.5
+          ],
+          "cut": 669258.125
+        },
+        {
+          "station": 6610885,
+          "bracket": [
+            669255.5,
+            669261.5
+          ],
+          "cut": 669257.875
+        }
+      ],
+      "may2023SingleTransect": [
+        669257.625,
+        669259.375,
+        669258.125,
+        669255.875
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669256.375,
+          669257.125,
+          669258.375,
+          669257.875
+        ],
+        "2023": [
+          669256.875,
+          669258.625,
+          669258.125,
+          669256.625
+        ],
+        "2019": [
+          669256.875,
+          669256.875,
+          669256.875,
+          669256.375
+        ]
+      },
+      "reason": "The first reading selected the outside of turf beside the pale boulders. The summer striped surface ends farther east, inside a continuous band of intermediate-length mown grass. Preserve both readings and check the current mowing width here on site."
+    },
+    {
+      "featureId": "tjusta-fairway-16-1",
+      "id": "16-1-independent-west",
+      "disposition": "different or unresolved mowing interface",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 6611140,
+          "bracket": [
+            669156.5,
+            669162.5
+          ],
+          "cut": 669160.625
+        },
+        {
+          "station": 6611143,
+          "bracket": [
+            669156.5,
+            669162.5
+          ],
+          "cut": 669161.375
+        },
+        {
+          "station": 6611146,
+          "bracket": [
+            669156.5,
+            669162.5
+          ],
+          "cut": 669160.375
+        },
+        {
+          "station": 6611149,
+          "bracket": [
+            669156.5,
+            669162.5
+          ],
+          "cut": 669159.875
+        }
+      ],
+      "may2023SingleTransect": [
+        669160.125,
+        669160.125,
+        669160.125,
+        669157.125
+      ],
+      "fiveTransectMedians": {
+        "2025": [
+          669160.625,
+          669161.375,
+          669160.375,
+          669159.875
+        ],
+        "2023": [
+          669160.125,
+          669160.125,
+          669160.125,
+          669156.625
+        ],
+        "2019": [
+          669158.125,
+          669161.625,
+          669157.875,
+          669157.875
+        ]
+      },
+      "reason": "The station series follows a narrow tonal line outside the inner striped face on the July 2019 flight. June shows a broad transition into longer mown turf beside the rocks, and the two readings disagree over which line is the first cut. A local current height-of-cut survey is needed."
+    }
+  ]
 }

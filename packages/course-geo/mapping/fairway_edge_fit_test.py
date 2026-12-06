@@ -47,6 +47,11 @@ class FitTests(unittest.TestCase):
         self.assertLess(abs(repaired.bounds[0]), 1.5)
         reference, _ = fit_edge(seed, TexturedPhoto())
         self.assertEqual(repaired.intersection(box(60, -10, 150, 50)), reference.intersection(box(60, -10, 150, 50)))
+        # Two misclassified ends can border a sound central stretch on the same fairway.
+        observation['applyWithinBounds'] = [[-40, -10, 25, 50], [120, -10, 150, 50]]
+        ends, _ = fit_reviewed_outline(seed, observation, TexturedPhoto())
+        middle = box(35, -10, 110, 50)
+        self.assertEqual(ends.intersection(middle), reference.intersection(middle))
         with self.assertRaisesRegex(ValueError, 'coverage'):
             fit_reviewed_outline(seed, observation, Photo(no_data=True))
         with self.assertRaisesRegex(ValueError, 'same fairway'):

@@ -6,6 +6,7 @@ import numpy as np
 from scipy import ndimage as nd
 from shapely.geometry import LineString, Polygon, box
 from shapely.geometry.polygon import orient
+from shapely.ops import unary_union
 
 import turf_tracing as tt
 
@@ -95,12 +96,16 @@ def fit_reviewed_outline(seed, decision, image, protected=None):
         raise ValueError('reviewed perimeter has insufficient photographic separation')
     if 'applyWithinBounds' in decision:
         bounds = decision['applyWithinBounds']
-        if len(bounds) != 4 or not np.isfinite(bounds).all() or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+        windows = [bounds] if isinstance(bounds, list) and bounds and isinstance(bounds[0], (float, int)) else bounds
+        if not isinstance(windows, list) or not windows or any(not isinstance(w, list) or len(w) != 4
+                or not all(isinstance(v, (int, float)) and np.isfinite(v) for v in w)
+                or w[0] >= w[2] or w[1] >= w[3] for w in windows):
             raise ValueError('invalid geographic extent for the reviewed fairway section')
-        extent = box(*bounds)
+        areas = [box(*w) for w in windows]
         prior, _ = fit_edge(seed, image, protected)
-        if not prior.intersects(extent) or not found.intersects(extent):
+        if any(not prior.intersects(area) or not found.intersects(area) for area in areas):
             raise ValueError('reviewed fairway section misses the observed feature')
+        extent = unary_union(areas)
         found = prior.difference(extent).union(found.intersection(extent))
     if protected is not None:
         found = found.difference(protected.difference(seed))
