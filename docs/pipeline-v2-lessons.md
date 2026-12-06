@@ -267,3 +267,5 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+A rehearsal of Tjusta’s reference branch correctly stopped for a stale walkthrough and catalogue, but its receipt cited “unpublished gallery course”. A passing gallery test had deliberately printed that error. Use the runner’s final failure report and its last retry for the reason shown by Course Doctor. Keep the original step log and both attempts.
