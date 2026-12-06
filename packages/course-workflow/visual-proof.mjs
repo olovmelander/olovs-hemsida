@@ -7,10 +7,102 @@ import { caseProblems } from './render-cases.mjs';
 import { identity, sha } from './visual-candidate.mjs';
 const require = createRequire(import.meta.url);
 const digest = /^[a-f0-9]{64}$/;
-export function inspectImage(bytes) {
+export function decodeReviewImage(bytes) {
   const { PNG, jpegjs } = require('playwright-core/lib/utilsBundle');
-  const { data, width, height } =
-    bytes[0] === 137 ? PNG.sync.read(bytes) : jpegjs.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 120 });
+  return bytes[0] === 137 ? PNG.sync.read(bytes) : jpegjs.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 120 });
+}
+
+// Measure the displayed image, accounting for object-fit:contain and left/top positioning.
+// Executed inside the composite sheet document at device scale factor 1.
+export function displayedPanels() {
+  const images = [...document.querySelectorAll('figure img')];
+  return images.map((img) => {
+    if (!img.complete || !img.naturalWidth || !img.naturalHeight || getComputedStyle(img).visibility !== 'visible')
+      throw Error('undrawn image on release sheet');
+    const r = img.getBoundingClientRect(),
+      scale = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    return [r.x, r.y, img.naturalWidth * scale, img.naturalHeight * scale].map((n) => Math.round(n * 100) / 100);
+  });
+}
+function averagePatch(image, box, u, v) {
+  const [x, y, w, h] = box,
+    sum = [0, 0, 0];
+  for (let dy = -2; dy <= 2; dy++)
+    for (let dx = -2; dx <= 2; dx++) {
+      const col = Math.max(0, Math.min(image.width - 1, Math.floor(x + (u + dx * 0.004) * w)));
+      const row = Math.max(0, Math.min(image.height - 1, Math.floor(y + (v + dy * 0.004) * h))),
+        i = 4 * (row * image.width + col);
+      for (let c = 0; c < 3; c++) sum[c] += image.data[i + c];
+    }
+  return sum.map((n) => n / 25);
+}
+export function displayedPanelProof(sheet, native, bounds) {
+  if (bounds?.length !== 4 || !bounds.every(Number.isFinite)) throw Error('missing displayed panel rectangle');
+  const [x, y, w, h] = bounds,
+    visibleWidth = Math.max(0, Math.min(sheet.width, x + w) - Math.max(0, x));
+  const visibleHeight = Math.max(0, Math.min(sheet.height, y + h) - Math.max(0, y)),
+    visible = (visibleWidth * visibleHeight) / (w * h);
+  const nativeBounds = [0, 0, native.width, native.height];
+  if (w < 150 || h < 140 || !(visible >= 0.88)) throw Error('clipped or too small on the composite sheet');
+  let error = 0,
+    matches = 0,
+    samples = 0,
+    sx = 0,
+    sy = 0,
+    sxx = 0,
+    syy = 0,
+    sxy = 0;
+  for (let j = 1; j <= 9; j++)
+    for (let i = 1; i <= 9; i++) {
+      const u = i / 10,
+        v = j / 10;
+      if (x + u * w < 0 || x + u * w >= sheet.width || y + v * h < 0 || y + v * h >= sheet.height) continue;
+      const a = averagePatch(sheet, bounds, u, v),
+        b = averagePatch(native, nativeBounds, u, v);
+      const difference = a.reduce((n, val, c) => n + Math.abs(val - b[c]), 0) / 3;
+      const ax = (a[0] + 2 * a[1] + a[2]) / 4,
+        by = (b[0] + 2 * b[1] + b[2]) / 4;
+      sx += ax;
+      sy += by;
+      sxx += ax * ax;
+      syy += by * by;
+      sxy += ax * by;
+      error += difference;
+      if (difference <= 26) matches++;
+      samples++;
+    }
+  const variance = Math.sqrt(Math.max(0, sxx - (sx * sx) / samples) * Math.max(0, syy - (sy * sy) / samples));
+  const correlation = variance ? (sxy - (sx * sy) / samples) / variance : 0;
+  const proof = {
+    bounds,
+    samples,
+    matched: matches,
+    correlation: +correlation.toFixed(3),
+    meanChannelError: +(error / samples).toFixed(2),
+    visibleFraction: +visible.toFixed(3)
+  };
+  if (!validDisplayedProof(proof)) throw Error('native pixels differ from the displayed composite panel');
+  return proof;
+}
+function validDisplayedProof(p) {
+  return (
+    p?.bounds?.length === 4 &&
+    p.bounds.every(Number.isFinite) &&
+    p.samples >= 72 &&
+    p.samples <= 81 &&
+    p.correlation >= 0.7 &&
+    p.correlation <= 1 &&
+    p.matched <= p.samples &&
+    p.matched / p.samples >= 0.85 &&
+    p.meanChannelError >= 0 &&
+    p.meanChannelError <= 16 &&
+    p.visibleFraction >= 0.88 &&
+    p.visibleFraction <= 1
+  );
+}
+
+export function inspectImage(bytes) {
+  const { data, width, height } = decodeReviewImage(bytes);
   const bins = new Set();
   let sum = 0,
     squares = 0,
@@ -95,11 +187,32 @@ export function reviewReportProblems(report, { candidate, views }, dir) {
       problems.push(view.id + ': missing required panel');
       continue;
     }
+    let composite;
+    if (dir && view.kind === 'hole')
+      try {
+        composite = decodeReviewImage(fs.readFileSync(path.join(dir, view.id + '.jpg')));
+      } catch {
+        problems.push(view.id + ': cannot decode composite');
+      }
     for (const p of s.panels) {
       const expectedFile =
         view.kind === 'hole' ? view.id + '-' + p.role + (p.role === 'photo' ? '.png' : '.jpg') : view.id + '.jpg';
       if (p.file !== expectedFile || (view.kind !== 'hole' && p.sha256 !== s.sha256))
         problems.push(view.id + '/' + p.role + ': panel is not the named captured view');
+      if (view.kind === 'hole') {
+        if (!validDisplayedProof(p.onSheet)) problems.push(view.id + '/' + p.role + ': missing displayed panel proof');
+        else if (composite)
+          try {
+            const bytes = fs.readFileSync(path.join(dir, expectedFile));
+            if (
+              identity(displayedPanelProof(composite, decodeReviewImage(bytes), p.onSheet.bounds)) !==
+              identity(p.onSheet)
+            )
+              throw Error('changed placement or pixels');
+          } catch (e) {
+            problems.push(view.id + '/' + p.role + ': ' + e.message);
+          }
+      }
       const size =
         p.role === 'map'
           ? [824, 1830]

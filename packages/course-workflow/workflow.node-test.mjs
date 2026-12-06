@@ -321,7 +321,7 @@ test('the reviewer\'s verdict admits a ground on its own: every hole looked at, 
 });
 
 import { identity, reviewCandidate } from './visual-candidate.mjs';
-import { imageReceipt, imageProblems, reviewReportProblems, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
+import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
 import { caseProblems, renderCasesFor } from './render-cases.mjs';
 import { PNG } from 'playwright-core/lib/utilsBundle';
 import { crownCoverage, dryMutation, waterRuns } from '../../tools/course-render-coverage.mjs';
@@ -354,6 +354,7 @@ function syntheticCapture(expected){
     const w=kind==='hole'?1560:plan.width??(kind==='map'?824:1280),h=kind==='hole'?1560:plan.height??(kind==='map'?1830:720);
     const panels=plan.panels.map(role=>({...image(kind==='hole'?id+'-'+role+(role==='photo'?'.png':'.jpg'):id+'.jpg',role,
       role==='map'?824:role==='detailed-mobile-emulation'?412:1280,role==='map'?1830:role==='detailed-mobile-emulation'?915:720),
+      ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
       ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
       camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
@@ -369,6 +370,7 @@ test('Both real routing plans require full-resolution approaches, source photos,
     for(const [edit,message] of [
       [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.kind==='approach'),1),/missing or duplicate required release view/],
       [r=>r.sheets.find(s=>s.plan.kind==='hole').panels.pop(),/missing required panel/],
+      [r=>delete r.sheets[0].panels.at(-1).onSheet,/missing displayed panel proof/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').width=700,/undersized/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
@@ -480,4 +482,18 @@ test('a later blind look cannot erase an actionable fault on either ground by re
     next.carried[key].evidence={path:file,sha256:fileDigest(root,file)};
     assert.ok(!verdictProblems(root,w,next).some(e=>e.startsWith(sheet+':')));
   }
+});
+
+test('native images must actually be visible inside a nonblank composite sheet',()=>{
+  const native=new PNG({width:220,height:160}), sheet=new PNG({width:330,height:240});
+  for(let y=0;y<240;y++)for(let x=0;x<330;x++)sheet.data.set([x%255,y%255,99,255],4*(y*330+x));
+  for(let y=0;y<160;y++)for(let x=0;x<220;x++){
+    const color=[60+Math.round(x/8),90+Math.round(x/8),50+Math.round(y/8),255];
+    native.data.set(color,4*(y*220+x));sheet.data.set(color,4*((y+25)*330+x+35));
+  }
+  const rectangle=[35,25,220,160];
+  assert.equal(displayedPanelProof(sheet,native,rectangle).matched,81);
+  assert.throws(()=>displayedPanelProof(sheet,native,[290,25,220,160]),/clipped/);
+  for(let y=25;y<185;y++)for(let x=35;x<255;x++)sheet.data.set([74,104,60,255],4*(y*330+x));
+  assert.throws(()=>displayedPanelProof(sheet,native,rectangle),/native pixels differ/);
 });

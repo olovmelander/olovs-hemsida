@@ -16,7 +16,7 @@ import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
 import { identity, reviewCandidate, verifyServed } from '../packages/course-workflow/visual-candidate.mjs';
 import { collectCases } from '../packages/course-workflow/render-cases.mjs';
-import { imageReceipt, reviewReportProblems } from '../packages/course-workflow/visual-proof.mjs';
+import { decodeReviewImage, displayedPanels, displayedPanelProof, imageReceipt, reviewReportProblems } from '../packages/course-workflow/visual-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
@@ -320,17 +320,20 @@ async function main() {
             </div>
           </div>
         </main>`, { waitUntil: 'load' });
-        const bytes = await sheet.screenshot({ type: 'jpeg', quality: 86 });
+        const rectangles=await sheet.evaluate(displayedPanels);
+        const bytes = await sheet.screenshot({ type: 'jpeg', quality: 86 }), composite=decodeReviewImage(bytes);
         const plan=views.find(v=>v.id===id), approach=views.find(v=>v.id===id+'-approach'), shot=shots.get(n);
-        const panels=plan.panels.map(role=>{
-          if(role==='photo'){
-            const {file,...src}=photos.get(id);
-            return {...imageReceipt(out,id+'-photo.png',fs.readFileSync(file),role),source:src};
-          }
-          return imageReceipt(out,id+'-'+role+'.jpg',shot[role==='approach'?'green':role],role);
+        if(rectangles.length!==plan.panels.length)throw Error(id+': an expected image is absent from the composite');
+        const panels=plan.panels.map((role,i)=>{
+          const {file,...source}=photos.get(id);
+          const native=role==='photo'?fs.readFileSync(file):shot[role==='approach'?'green':role];
+          const receipt=imageReceipt(out,id+'-'+role+(role==='photo'?'.png':'.jpg'),native,role);
+          const onSheet=displayedPanelProof(composite,decodeReviewImage(native),rectangles[i]);
+          return {...receipt,onSheet,...(role==='photo'?{source}:{})};
         });
         sheets.push({id,plan,...imageReceipt(out,id+'.jpg',bytes,'summary'),panels});
-        single(approach,panels.find(p=>p.role==='approach'),{camera:shot.camera});
+        const {onSheet,...nativeApproach}=panels.find(p=>p.role==='approach');
+        single(approach,nativeApproach,{camera:shot.camera});
       }
       await sheet.close();
       console.log(`${routing.slug}: ${holes.length} holes drawn in both modes with their source photographs`);
