@@ -122,18 +122,26 @@ for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
     await context.close();
   }
 
-  /* ---- a returning golfer: the clubs of their own, newest first, never the one on the card above */
+  /* A returning golfer with no active round finds the last layout among their clubs. */
   {
     const { context, page, errors } = await open(options, { storage: returning(lastMode) });
     const m = await lobby(page);
-    assert.deepEqual(m.resume, ['bro-hof'], `${label}: Senast öppnad shows Bro Hof's Castle Course`);
+    assert.deepEqual(m.resume, [], `${label}: no active round occupies the resume header`);
     assert.equal(m.heading, 'Dina klubbar');
     assert.equal(m.rows.length, limit, `${label}: ${limit} clubs of the golfer's own, however many are kept`);
-    assert.ok(!m.rows.some(row => row.id === 'bro-hof'), `${label}: Bro Hof is not repeated under its own card`);
-    assert.deepEqual(m.rows.slice(0, 3).map(row => [row.id, row.note]),
-      [['testklubb-42', 'Öppnad i går'], ['visby', 'Spelad ' + (await page.evaluate(at => new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'short' }).format(at).replace(/\.(?=\s|$)/g, ''), now - 2 * DAY))], ['angso', m.rows[2].note]],
+    assert.equal(m.rows[0].id, 'bro-hof', `${label}: the most recently opened club is first`);
+    assert.equal(m.rows.filter(row => row.id === 'bro-hof').length, 1, `${label}: Bro Hof appears once`);
+    assert.equal(m.rows[0].note, 'Senast öppnad');
+    assert.deepEqual(m.rows.slice(1, 4).map(row => [row.id, row.note]),
+      [['testklubb-42', 'Öppnad i går'], ['visby', 'Spelad ' + (await page.evaluate(at => new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'short' }).format(at).replace(/\.(?=\s|$)/g, ''), now - 2 * DAY))], ['angso', m.rows[3].note]],
       `${label}: launches and kept rounds by time, each saying when`);
     assert.ok(!m.sideways && m.small.length === 0, `${label}: nothing sideways, every target 44 px ${m.small.join(', ')}`);
+    await page.locator('[data-club-layout="bro-hof-castle"]').click();
+    await page.locator('#courseSheet[open]').waitFor();
+    assert.equal(new URL(page.url()).hash, `#klubb/bro-hof?bana=bro-hof-castle&lage=${route}`);
+    assert.equal(await page.locator('#courseSheet input[name="cs-layout"]:checked').inputValue(), 'bro-hof-castle');
+    await page.goBack();
+    await page.locator('#courseSheet[open]').waitFor({ state: 'hidden' });
 
     /* ---- the search: by name, layout and town, every hit counted, the rest a tap away */
     const query = page.locator('#homeClubQuery');
