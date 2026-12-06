@@ -348,7 +348,7 @@ export function treeFinding(groundId, tree) {
   if (tree.gate) return { level: 'ok', about: 'trees', text: `${result}; gate met`, observed: tree.score, evidence: tree.benchmark };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
-  return { level: tree.exception ? 'known' : 'owner', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
+  return { level: tree.exception ? 'known' : tree.pending ? 'owner' : 'todo', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
     observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample', history: tree.history, evidence: tree.benchmark, run };
 }
 

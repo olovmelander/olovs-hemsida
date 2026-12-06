@@ -482,7 +482,10 @@ test('every published ground\'s phone map is current: its frame, its pictures an
 test('named tree readiness reads the active benchmark and its actual authority', async () => {
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
   assert.equal(tjusta.ready, false);
-  assert.match(tjusta.next.text, /automatic trees/);
+  assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
+  assert.equal(tjusta.next.level, 'todo');
+  assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
+  assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, false);
   assert.match(bro.next.text, /0\.784.*0\.807.*166.*Publish if better/);
   assert.equal(bro.next.stage, 7);
