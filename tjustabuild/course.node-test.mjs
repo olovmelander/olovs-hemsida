@@ -56,6 +56,7 @@ test('greens, tees and bunkers are dry, sane in size and clear of each other', (
     const area = Math.abs(polyArea(hole.green.ring));
     // The 3rd and 13th greens are small: 15 m by 16 and 19 m by 15 on the 2023 and 2021 photos (213 and 227 m2). The first
     // trace drew every green out to its collar's outer edge, and none came under 288.
+    if (hole.n === 3) assert.ok(area > 190 && area < 235, `hole 3 collar entered the measured 213 m² putting surface (${area.toFixed(1)} m²)`);
     assert.ok(area > 180 && area < 900, `hole ${hole.n} green ${area.toFixed(0)} m2`);
     for (const p of hole.green.ring) assert.equal(inWater(p), false, `hole ${hole.n} green reaches water`);
     assert.ok(pointInPoly(hole.pin[0], hole.pin[1], hole.green.ring));
