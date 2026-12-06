@@ -13,6 +13,7 @@ import {
   markRoundDeleted,
   markRoundDirty,
   markShotsDirty,
+  purgeAccountData,
   readSyncMeta,
   roundKey,
   restoredSyncEntries,
@@ -245,13 +246,13 @@ describe('offline writes while a sync is pending', () => {
 
   it('isolates active cards, simulator and unsent data, preserving each player and installation preferences', () => {
     const card = 'banvy-map-round-v1:visby', hole = 'banvy-map-hole-v1:visby';
-    const sim = 'banvy-play-checkpoint-v1:upsala', guard = 'banvy-live-owner-v1:visby';
+    const sim = 'banvy-play-checkpoint-v1:upsala', ntp = 'banvy-play-ntp-v1:visby', guard = 'banvy-live-owner-v1:visby';
     const pending = 'banvy_sim_pending_v1:tab-id';
-    const st = memory({ [card]: 'alice', [hole]: '8', [sim]: 'simulation', [guard]: 'claim', [pending]: 'settled shot', 'banvy-device-id-v1': 'phone' });
+    const st = memory({ [card]: 'alice', [hole]: '8', [sim]: 'simulation', [ntp]: '{"version":1,"bestDist":2}', [guard]: 'claim', [pending]: 'settled shot', 'banvy-device-id-v1': 'phone' });
     selectSyncUser(st, 'alice');
     writePlayerProfile(st, 'handicap', 9, 100);
     selectSyncUser(st, 'bob');
-    for (const key of [card, hole, sim, guard, pending, MAP_KEYS.handicap]) expect(st.getItem(key)).toBeNull();
+    for (const key of [card, hole, sim, ntp, guard, pending, MAP_KEYS.handicap]) expect(st.getItem(key)).toBeNull();
     expect(st.getItem('banvy-device-id-v1')).toBe('phone');
     st.setItem(card, 'bob');
     selectSyncUser(st, null);
@@ -259,6 +260,7 @@ describe('offline writes while a sync is pending', () => {
     selectSyncUser(st, 'alice');
     expect(st.getItem(card)).toBe('alice');
     expect(st.getItem(sim)).toBe('simulation');
+    expect(st.getItem(ntp)).toBe('{"version":1,"bestDist":2}');
     expect(st.getItem(pending)).toBe('settled shot');
     expect(st.getItem(guard)).toBe('claim');
     expect(st.getItem(hole)).toBe('8');
@@ -267,6 +269,30 @@ describe('offline writes while a sync is pending', () => {
     expect(st.getItem(card)).toBe('guest');
     selectSyncUser(st, 'bob');
     expect(st.getItem(card)).toBe('bob');
+  });
+
+  it('purges a deleted account without stashing its data, optionally keeping a local guest copy', () => {
+    const st = memory({
+      [SETTINGS_KEY]: JSON.stringify({ quality: 'hi' }),
+      [MAP_KEYS.handicap]: '12',
+      [MAP_KEYS.rounds]: storeRounds([sampleRound('visby', 44)]),
+      banvy_sync_user_v1: JSON.stringify({ id: 'alice' }),
+    });
+    selectSyncUser(st, 'alice');
+    purgeAccountData(st, 'alice', { clearLocalData: true, identityKey: 'banvy_sync_user_v1' });
+    expect(st.getItem(MAP_KEYS.handicap)).toBeNull();
+    expect(st.getItem(MAP_KEYS.rounds)).toBeNull();
+    expect(st.getItem('banvy_sync_user_v1')).toBeNull();
+    expect(st.getItem('banvy_sync_cache_v1:user:alice')).toBeNull();
+    expect(readSyncMeta(st)).toMatchObject({ userId: null, dirty: false });
+    expect(JSON.parse(st.getItem(SETTINGS_KEY))).toEqual({ quality: 'hi' });
+
+    // Keeping a local copy retains rounds & handicap as guest data.
+    st.setItem(MAP_KEYS.handicap, '15');
+    selectSyncUser(st, 'bob');
+    purgeAccountData(st, 'bob', { clearLocalData: false, identityKey: 'banvy_sync_user_v1' });
+    expect(st.getItem(MAP_KEYS.handicap)).toBe('15');
+    expect(readSyncMeta(st)).toMatchObject({ userId: null, dirty: false });
   });
 
   it('restores or undoes a replacement with precise revisions, including removed shot sets and rounds', () => {

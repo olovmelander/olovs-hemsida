@@ -177,6 +177,48 @@
 }
 .cs-tabs button:focus-visible { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
 .cs-pane[hidden] { display: none; }
+.cs-board-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-2); margin-bottom: var(--bv-space-3); }
+.cs-board-seg { display: flex; width: 100%; }
+.cs-board-seg .seg-opt { flex: 1 1 0; min-width: 0; }
+.cs-board-seg .seg-opt span { width: 100%; min-width: 0; padding: 0 6px; font-size: var(--bv-type-footnote); }
+.cs-board-body { display: grid; gap: 14px; }
+.cs-lb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cs-lb-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.cs-lb-row.is-self { border-color: rgba(95, 208, 122, 0.45); background: rgba(95, 208, 122, 0.09); }
+.cs-lb-rank { font: 700 13.5px/1 var(--bv-font); color: var(--turf); font-variant-numeric: tabular-nums; }
+.cs-lb-who { min-width: 0; display: grid; gap: 2px; }
+.cs-lb-who b { font: 650 14px/1.2 Outfit, sans-serif; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-lb-who small { font: 400 12px/1.2 Outfit, sans-serif; color: var(--cs-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-lb-score { text-align: right; display: grid; gap: 1px; font-variant-numeric: tabular-nums; }
+.cs-lb-score b { font: 700 15px/1.1 var(--bv-font); color: #fff; }
+.cs-lb-score small { font: 400 11.5px/1.2 Outfit, sans-serif; color: var(--cs-ink-2); }
+.cs-lb-private { display: grid; gap: 8px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(160, 230, 185, 0.25); background: rgba(255, 255, 255, 0.02); }
+.cs-lb-private-lbl { font: 600 12px/1.2 Outfit, sans-serif; color: var(--cs-ink-2); }
+.cs-cstats { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--cs-line); }
+.cs-cstats h3 { margin: 0; font: 700 15px/1.2 Outfit, sans-serif; color: #fff; }
+.cs-cstats h3 small { font-weight: 400; color: var(--cs-ink-2); font-size: 12.5px; }
+.cs-cstats .cs-past { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-board-foot { display: flex; padding-top: 4px; }
+.cs-board-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 14px;
+  text-decoration: none;
+  border-color: rgba(95, 208, 122, 0.35);
+  color: #a9f2bc;
+}
+.cs-board-more:hover { background: rgba(95, 208, 122, 0.12); color: #fff; }
 /* a scrolling column: its children keep their height (a clamped line has none of its own) */
 .cs-scroll > * { flex-shrink: 0; }
 .cs-line { font: 400 14.5px/1.55 Outfit, sans-serif; color: var(--cs-ink-2); padding-right: 40px; }

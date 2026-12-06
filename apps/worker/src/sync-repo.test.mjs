@@ -6,6 +6,8 @@ import { loadUserState, persistDirtyState } from './sync-repo.mjs';
 function fixture() {
   const sql = new DatabaseSync(':memory:');
   sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0002_active_rounds.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0003_social_and_course_stats.sql', import.meta.url), 'utf8'));
   sql.exec("INSERT INTO user (id,name,email,created_at,updated_at) VALUES ('u','Golfer','u@example.com',1,1)");
   return {
     sql, sizes: [],
@@ -65,5 +67,43 @@ describe('D1 concurrent sync writes', () => {
     await persistDirtyState(db, 'u', { rounds: [round(9)], shotSets: [set(10, 2)] });
     expect(await loadUserState(db, 'u')).toMatchObject({ rounds: [deleted], shotSets: [tomb] });
     expect(db.sql.prepare('SELECT count(*) AS count FROM shots').get().count).toBe(0);
+  });
+
+  it('populates round_holes and qualification counts, and wipes summary columns & round_holes on tombstone', async () => {
+    const db = fixture();
+    const record = {
+      id: 9,
+      course: 'visby',
+      courseName: 'Visby GK',
+      date: '2026-08-01',
+      holeCount: 18,
+      pars: [4, 3, 5],
+      holes: [
+        { n: 1, par: 4, strokes: 4, putts: 2, fairway: 'hit', picked: false },
+        { n: 2, par: 3, strokes: 4, putts: 2, fairway: null, picked: false },
+        { n: 3, par: 5, strokes: null, putts: null, fairway: 'right', picked: true },
+      ],
+      totals: { played: 3, strokes: 8, par: 7, toPar: 1, putts: 4, points: 4, fairways: 1, fairwaysTried: 1, greens: 1, greensTried: 2 },
+    };
+    await persistDirtyState(db, 'u', { rounds: [{ course: 'visby', id: 9, updatedAt: 50, deletedAt: null, record }] });
+
+    const rRow = db.sql.prepare('SELECT holes_played, holes_scored, picked_holes, par_played, strokes, to_par FROM rounds WHERE round_id = 9').get();
+    expect(rRow).toEqual({ holes_played: 3, holes_scored: 2, picked_holes: 1, par_played: 7, strokes: 8, to_par: 1 });
+    const hRows = db.sql.prepare('SELECT hole_n, par, strokes, putts, fairway, picked, gir FROM round_holes WHERE round_id = 9 ORDER BY hole_n').all();
+    expect(hRows).toEqual([
+      { hole_n: 1, par: 4, strokes: 4, putts: 2, fairway: 'hit', picked: 0, gir: 1 },
+      { hole_n: 2, par: 3, strokes: 4, putts: 2, fairway: null, picked: 0, gir: 0 },
+      { hole_n: 3, par: 5, strokes: null, putts: null, fairway: 'right', picked: 1, gir: null },
+    ]);
+
+    // Stale update must not overwrite round_holes.
+    await persistDirtyState(db, 'u', { rounds: [{ course: 'visby', id: 9, updatedAt: 40, deletedAt: null, record: { ...record, holes: [] } }] });
+    expect(db.sql.prepare('SELECT count(*) AS c FROM round_holes WHERE round_id = 9').get().c).toBe(3);
+
+    // Tombstone clears stale summary columns and removes round_holes.
+    await persistDirtyState(db, 'u', { rounds: [{ course: 'visby', id: 9, updatedAt: 60, deletedAt: 60, record: null }] });
+    const tombRow = db.sql.prepare('SELECT course_name, strokes, to_par, holes_scored, picked_holes, deleted_at FROM rounds WHERE round_id = 9').get();
+    expect(tombRow).toEqual({ course_name: '', strokes: 0, to_par: 0, holes_scored: 0, picked_holes: 0, deleted_at: 60 });
+    expect(db.sql.prepare('SELECT count(*) AS c FROM round_holes WHERE round_id = 9').get().c).toBe(0);
   });
 });
