@@ -12,13 +12,16 @@ export function compilePack({ model, heightfields: hf, cover = null, slug, trace
 const OLD = model.lakeLevel !== undefined;
 /* -- verbatim from the builds' embed.mjs; do not "improve" the key order -------- */
 const vec = {
+  ...(model.holes.some(h => h.bunkers.some(b => b.sourceFeatureId)) || model.water.some(w => w.sourceFeatureId)
+    ? { drawRecordVersion: 1 } : {}),
   holes: model.holes.map(h => ({
     n: h.n, par: h.par, idx: h.idx, t: h.t,
     line: h.line, lineLen: h.lineLen, pin: h.pin,
     green: { ring: h.green.ring, c: h.green.c },
     fairway: { rings: h.fairway.rings },
     tees: { ...(h.tees.inferPads === false ? { inferPads: false } : {}), ...(h.tees.status ? { status: h.tees.status } : {}), ...(h.tees.markerLayout ? { markerLayout: h.tees.markerLayout } : {}), ...(h.tees.markerPlacement ? { markerPlacement: h.tees.markerPlacement } : {}), pads: h.tees.pads.map(p => ({ ring: p.ring, ...(p.preserveTerrain ? { preserveTerrain: true } : {}), ...(p.reviewId !== undefined && h.tees.marks.some(m => m.sourcePadId === p.reviewId) ? { reviewId: p.reviewId } : {}), ...(p.id !== undefined && h.tees.marks.some(m => m.sourcePadId === p.id) ? { id: p.id } : {}) })), marks: h.tees.marks.map(m => ({ c: m.c, b: m.b, m: m.m, ...(m.referenceSurfaceKind ? { referenceSurfaceKind: m.referenceSurfaceKind } : {}), ...(m.referenceSurfaceRing ? { referenceSurfaceRing: m.referenceSurfaceRing } : {}), ...(m.orthophotoReference ? { orthophotoReference: m.orthophotoReference } : {}), ...(m.displayC !== undefined ? { displayC: m.displayC } : {}), ...(m.sourcePadId !== undefined ? { sourcePadId: m.sourcePadId } : {}) })) },
-    bunkers: h.bunkers.map(b => ({ ring: b.ring, ...(b.innerRings?.length ? { innerRings: b.innerRings } : {}) })),
+    bunkers: h.bunkers.map(b => ({ ring: b.ring, ...(b.innerRings?.length ? { innerRings: b.innerRings } : {}),
+      ...(b.sourceFeatureId ? { id: b.sourceFeatureId } : {}) })),
     elev: h.elev, tiers: h.tiers,
     name: h.name, note: h.note, shape: h.shape,
     ...(OLD ? { sp: h.sp } : {}),

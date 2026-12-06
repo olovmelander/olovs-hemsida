@@ -54,7 +54,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
   // an older ground's configuration points the looks at its exported outlines; it has no decisions to trace
   const traced = config !== null && JSON.parse(fs.readFileSync(path.join(root, config), 'utf8')).courses.some(course => course.decisions);
   // one layer builder for every ground: what a ground brings is its layer decisions, beside its trace configuration
-  const layers = config !== null && has(`${path.posix.dirname(config)}/layer-decisions.json`);
+  const layers = config !== null && (has(`${path.posix.dirname(config)}/layer-decisions.json`) || has(`${path.posix.dirname(config)}/crossing-review.json`));
   const node = (...args) => [process.execPath, ...args], python = (...args) => [PIXI, ...TOOLCHAIN.slice(0, 3), '-e', 'mapping', '--frozen', 'python', ...args];
   const toolchainNode = (...args) => [PIXI, ...TOOLCHAIN, 'node', ...args];
   const step = (id, what, commands, extra = {}) => ({ id, what, commands, ...extra });
@@ -82,7 +82,9 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
           + '(.claude/agents/ring-reviewer.md; ring-review.mjs --second: answers already given to its doubts on rings that did not move are kept), '
           + 'say what each thing the sand audit named is (sand-audit.mjs --verdict or --fault), then continue with --from layers.' }),
     ] : []),
-    ...(layers ? [step('layers', 'water, facilities and infrastructure', [python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
+    ...(layers ? [step('layers', 'photographed crossings, then water, facilities and infrastructure', [
+      node('packages/course-geo/mapping/crossing-review.mjs', '--config', config),
+      python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
     step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
     /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026). After
        the compile: a body's record is keyed on the ring its builder made, read from the compiled model, and the layers
@@ -115,7 +117,9 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     // step refuses when a footprint changed, and the roofs are then measured again (roof-colours.py).
     step('roofs', 'the measured roof colours, pinned to the republished pack', when((hasProfile || published) && has(`apps/golf/src/engine/scenery/${groundId}-roof-colours.json`),
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
-    step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [node('tools/check-course-quality.mjs', '--ground', groundId),
+    step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
+      ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
+      node('tools/check-course-quality.mjs', '--ground', groundId),
       node('tools/water-trace.mjs', '--ground', groundId, '--check')])),
     step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),

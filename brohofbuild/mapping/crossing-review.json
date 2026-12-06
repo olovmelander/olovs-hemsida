@@ -1,0 +1,216 @@
+{
+ "schemaVersion": 1,
+ "groundId": "bro-hof",
+ "reviewedOn": "2026-12-06",
+ "imagery": [
+  {
+   "captured": "2025-06-14",
+   "files": [
+    {
+     "file": "stadium-sw-2025.tif",
+     "sha256": "a7644c1de4e8c2c89e1217fcf728775fb92f91d46332c5ad0e74448b79796bc5"
+    },
+    {
+     "file": "stadium-ne-2025.tif",
+     "sha256": "5ac0944c4e5e736b2300d26805567f89d11d238f0daf587c4dc17d56c27071cf"
+    },
+    {
+     "file": "castle-n-2025.tif",
+     "sha256": "41208e267f4ea2b6111adbe50ad58244491c8cfe312d557013a0267a10a82842"
+    },
+    {
+     "file": "overview-2025.tif",
+     "sha256": "e4ef98df120981ec85fd45cbd873785909123126d99ed6c614ab7ffd85f60ee2"
+    }
+   ]
+  },
+  {
+   "captured": "2021-04-16",
+   "files": [
+    {
+     "file": "overview-2021.tif",
+     "sha256": "7653481beb5078dab38d6e137f97c0d618b9a3f1e610a624898e9f75184f4315"
+    }
+   ]
+  }
+ ],
+ "scope": "EPSG:3006 trace box, mapped waterway intersections with both playing routes and road, path and cart access. The named ground inventory also includes photographed spans away from line intersections.",
+ "inventorySource": "Eight authored deck axes from the estate's layer inventory, checked against the June 2025 and April 2021 flights. The path east of Stadium 13 was additionally found by intersecting the source lines. The wooded northern crossing remains unresolved.",
+ "crossings": [
+  {
+   "way": "w1023931612",
+   "channel": "w222073035",
+   "at": [
+    649808.3,
+    6598135.3
+   ],
+   "disposition": "bridge",
+   "reason": "A straight deck crosses the channel on both flights, about 97 m from Stadium 13's play line. OSM path is tagged bridge=yes. The finish is unknown. Deck requires a surveyed trace before publication.",
+   "bridgeId": "bridge-stadium-13-east-path"
+  },
+  {
+   "way": "w222073373",
+   "channel": "w222073036",
+   "at": [
+    649809.5,
+    6598215.4
+   ],
+   "disposition": "culvert",
+   "reason": "Paved cart path continuous between a planted cut and open water. OSM identifies a tunnel on this waterway. Internal dimensions unknown."
+  },
+  {
+   "way": "castle-route-05",
+   "channel": "w1110441161",
+   "at": [
+    649309.8,
+    6599250.2
+   ],
+   "disposition": "bridge",
+   "reason": "Narrow foot crossing a few metres south of the line of play, distinct from the two cart crossings on the same waterway.",
+   "bridgeId": "bridge-castle-05-foot"
+  },
+  {
+   "way": "w1110441172",
+   "channel": "w1110441161",
+   "at": [
+    649315.2,
+    6599396
+   ],
+   "disposition": "unresolved",
+   "reason": "OSM tags the path bridge=yes. The 2025 canopy hides part of the span and the 2021 opening is in deep shadow. Obtain a ground photo or closer source before accepting a deck or an open bank."
+  },
+  {
+   "way": "w1110441164",
+   "channel": "w1110441161",
+   "at": [
+    649336.2,
+    6599284.7
+   ],
+   "disposition": "bridge",
+   "reason": "North cart deck and aligned paved approaches in both seasons.",
+   "bridgeId": "bridge-castle-05-north"
+  },
+  {
+   "way": "w1110441166",
+   "channel": "w1110441161",
+   "at": [
+    649291.9,
+    6599225
+   ],
+   "disposition": "bridge",
+   "reason": "South cart deck and aligned paved approaches in both seasons.",
+   "bridgeId": "bridge-castle-05-cart"
+  },
+  {
+   "way": "stadium-route-12",
+   "channel": "w1226223110-5",
+   "at": [
+    649735.6,
+    6598532.1
+   ],
+   "disposition": "open-channel",
+   "reason": "Open channel between the playing surfaces on both flights. The Stadium 12 footbridge is farther north."
+  },
+  {
+   "way": "w222073369",
+   "channel": "w1226223111",
+   "at": [
+    649658.3,
+    6598659.5
+   ],
+   "disposition": "culvert",
+   "reason": "Continuous paved crossing between pond and channel. Both flights show the margins ending either side and OSM tags the waterway tunnel=culvert."
+  }
+ ],
+ "inventory": [
+  {
+   "id": "bridge-stadium-07-causeway",
+   "at": [
+    649184.6,
+    6599058.9
+   ],
+   "style": "stone_bridge",
+   "width": 3.8,
+   "reason": "Wide curved causeway over the pond. Geometry follows its bend. Stone finish from the existing ground inventory."
+  },
+  {
+   "id": "bridge-stadium-06",
+   "at": [
+    649613.8,
+    6598724.1
+   ],
+   "style": "timber_footbridge",
+   "width": 2.4,
+   "reason": "Straight deck between open pond and approach. Timber is the existing inventory classification."
+  },
+  {
+   "id": "bridge-stadium-05-12",
+   "at": [
+    649707.4,
+    6598608.8
+   ],
+   "style": "timber_footbridge",
+   "width": 2.2,
+   "reason": "Long diagonal footbridge between two water areas. Timber is the existing inventory classification."
+  },
+  {
+   "id": "bridge-stadium-12",
+   "at": [
+    649741.6,
+    6598563.0
+   ],
+   "style": "timber_footbridge",
+   "width": 2.2,
+   "reason": "Narrow diagonal deck under the approach. Timber is the existing inventory classification."
+  },
+  {
+   "id": "bridge-castle-09",
+   "at": [
+    649321.1,
+    6599128.0
+   ],
+   "style": "timber_footbridge",
+   "width": 2,
+   "reason": "Broad deck crossing obliquely to open water, pale in 2025 and in shadow in 2021. Timber is the existing inventory classification."
+  },
+  {
+   "id": "bridge-castle-05-foot",
+   "at": [
+    649309.7,
+    6599246.2
+   ],
+   "style": "timber_footbridge",
+   "width": 1.6,
+   "reason": "The narrow footway beside the green crosses a stream, west-east with a slight turn. Timber is the existing inventory classification."
+  },
+  {
+   "id": "bridge-castle-05-cart",
+   "at": [
+    649291.8,
+    6599224.8
+   ],
+   "style": "cart_bridge",
+   "width": 3.2,
+   "reason": "Straight cart deck on paved approaches beside the green. Cart bridge is an access classification."
+  },
+  {
+   "id": "bridge-castle-05-north",
+   "at": [
+    649336.0,
+    6599284.8
+   ],
+   "style": "cart_bridge",
+   "width": 3.2,
+   "reason": "North cart deck, separate from the south cart crossing and the footway. Cart bridge is an access classification."
+  },
+  {
+   "id": "bridge-stadium-13-east-path",
+   "at": [
+    649808.3,
+    6598135.3
+   ],
+   "style": "unknown",
+   "reason": "Two flights show a deck. Width, material and endpoints await measurement."
+  }
+ ]
+}

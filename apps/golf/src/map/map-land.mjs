@@ -1,7 +1,7 @@
 /* What covers a ground past its outlines: lakes beyond the extract's box, the open
    sea, and forest from the laser and the land cover. One small picture of each per
    ground, baked by tools/bake-map-land.mjs with the simulator's own detector. */
-import catalogue from '../../public/models/map-land.json';
+import catalogue from '../../public/models/map-land.json' with { type: 'json' };
 
 export const landRecord = groundId => catalogue.grounds[groundId] ?? null;
 

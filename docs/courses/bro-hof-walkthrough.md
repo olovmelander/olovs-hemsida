@@ -29,7 +29,7 @@ build's own records, and a test fails when they fall behind. Everything else is 
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 120 bunkers and waste areas: 3 of them hold little sand or have sand outside their line, and 20 areas of bright sand are not in the model, 9 of those on nothing the map holds. Each has a verdict; 1 is kept as a fault.
 - **Trees:** 15,199 placed one by one (review-2026-11-24); on unseen trees precision 0.784, recall 0.807, F1 0.795: the 90% gate is **missed**; 2,076 doubtful trees held back. [Review](../../geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/README.md).
 - **Buildings:** 467 mapped, 459 with a roof colour measured on the photo; an authored campus of 22 parts (castle, castle-terrace, pavilion, halfway-stadium, halfway-stadium-walls, halfway-castle, halfway-castle-garden, courtyard, avenue-gate, flagpole-a, flagpole-b, flagpole-c, flagpole-d, flagpole-e, flagpole-f, flagpole-g, flagpole-h, terrace-parasols, practice-green-flags, range-mat-line, range-grass-tee, range-targets), 27,087 triangles; 26 golf carts in 3 rows.
-- **Quality gate:** 0 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
+- **Quality gate:** 4 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: w1110441172 × w1110441161 at 649315.2,6599396: unresolved: OSM tags the path bridge=yes. The 2025 canopy hides part of the span and the 2021 opening is in deep shadow. Obtain a ground photo or closer source before accepting a deck or an open bank. (error); bridge-stadium-13-east-path: observed deck missing from layer decisions (error); bro-hof-castle: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error); bro-hof-stadium: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error).
 - **Release:** on the owner's acceptance of 2026-11-27, with 4 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Bro Hof. The frame is the 1 m national terrain and the 0.16 m orthophoto, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
@@ -237,6 +237,22 @@ is a check that did not exist; the last column says whether it exists now.
 | Reeds on pond banks the 2025 photo shows mown to the water (Stadium 1, 9, 10, 11, 15, 17; Castle 17 and 18's pond; the creek pools of Stadium 5 and 12 and Castle 9; the mown stretches of the ponds by Stadium 2-3, 6, 13-14 and 15): the reed scan reads the ground's level, not its turf | the owner's decision of 27 November (mown pond banks bear no reeds), after the blind review's reeds fix left them | three days after release | 19 waters named in the scenery module (`mownBanks`, four of them by a stretch), each judged on the photo in `reed-bank-decisions.json`; the reed scan's `onMownBank` (`?mownbanks=0`); `bro-hof.test.mjs` holds the list to the record and to both packs. Stadium 10,019 reeds to 9,600, Castle 10,758 to 9,723 |
 
 ## Decisions
+
+The eight authored spans were checked individually on the 2025-06-14 and 2021-04-16 flights. They include
+the curved stone causeway, five timber footbridges and two cart bridges. Channel/access intersections also
+identified a distinct deck about 97 m east of Stadium 13's line, at E649808.3 N6598135.3. Its dimensions and
+finish still require measurement. At E649315.2 N6599396 the tagged northern crossing is hidden in canopy or
+shadow. Its disposition stays open. The observations and exact file digests are in `brohofbuild/mapping/crossing-review.json`.
+
+The December 6 comparison found that the map had painted 20 of the 29 Mälaren islands in each routing. The
+array index had been passed as a minimum ring size, dropping nine small islands later in the list. Both paint
+buffers now receive every ring. Replaying a lost forecourt, filled waste islands or a filled lake island on the
+actual pack fails the quality check. The detailed prepared data and map shore levels agreed for 46 bodies in
+each routing; Mälaren takes its traced outline. Six raised building masses matched the detailed GLB and 16
+site pieces were accounted for separately. The full-detail map drew 180 extra trees within 90 m of Castle's
+play lines and 32 extra near Stadium's, chiefly on roads, gravel and green or tee aprons. The map now omits
+the positions rejected by the detailed planter. All 4,896 remaining Castle trees and 2,115 Stadium trees
+matched in position, height and species. Low-quality detailed placement thinned six and 13 stand representatives.
 
 Decided by the owner on 24 November 2026:
 

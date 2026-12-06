@@ -174,3 +174,12 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
+- **Check the result of the paint operation.** Bro Hof's published lake held 29 islands. Lätt 3D delivered 20
+  to its white-water mask because an array index became the minimum size of each successive island. Executing
+  the two canvas passes on the real pack found all nine lost cutouts. The same check catches water redrawn over
+  Tjusta's concrete deck, a dropped gravel forecourt and filled grass islands in waste sand.
+- **Look along the access lines as well as across the shot.** Two flights show a ninth Bro Hof deck on a path
+  east of Stadium 13. A second tagged crossing near Castle 5 is under trees in June and in shadow in April.
+  Keep that location and its uncertainty available for the next field visit. Comparing near-play trees at full
+  quality separately from intentional low-quality stand thinning also exposed extra map trees on aprons and paths.
+  Replaying both planters after omitting the exact rejected positions brought all three routings into agreement.
