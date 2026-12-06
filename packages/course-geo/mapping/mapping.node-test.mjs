@@ -9,6 +9,7 @@ import { NEEDS_MAPPING, PIXI } from '../toolchain/mapping-environment.mjs';
 
 import { registerBanguide, transformPixelToEpsg3006, projectPixelAnnotations } from './register-banguide.mjs';
 import { checkExportedFairways } from './fairway-edge-export.mjs';
+import { assessGreenEdges, greenEdgeAssessment } from './green-edge.mjs';
 import { assessFairwayEdges, fairwayEdgeAssessment } from './fairway-edge.mjs';
 import { compileGridCourse, assertNoEpsg3006Leakage } from './compile-grid-course.mjs';
 
@@ -572,4 +573,45 @@ test('a stale emitted vector fails the vertex check even when it has the right s
   const stale = structuredClone(model);
   stale.holes[0].fairway.rings[0][1][0] += 2;
   assert.match(checkExportedFairways({ features: [feature] }, frame, model, stale, null).errors[0], /changed in model or pack/);
+});
+
+test('native putting/collar stations reject the archived 427 m2 green and pass each current representation', t => {
+  const historical = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/course-geo/mapping/fixtures/tjusta-historical-outer-collar.json')));
+  const dir = path.join(ROOT, 'tjustabuild/mapping');
+  const surfaces = JSON.parse(fs.readFileSync(path.join(dir, 'playing-surfaces.geojson')));
+  const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'green-edges.json')));
+  const before = { ...surfaces, features: surfaces.features.map(f => f.id === historical.feature.id ? historical.feature : f) };
+  const failed = assessGreenEdges(before, evidence);
+  const archivedRing = historical.feature.geometry.coordinates[0];
+  const [e0, n0] = archivedRing[0];
+  const twiceArea = archivedRing.slice(1).reduce((sum, [e, n], i) => sum
+    + (archivedRing[i][0] - e0) * (n - n0) - (archivedRing[i][1] - n0) * (e - e0), 0);
+  assert.equal(Math.round(Math.abs(twiceArea) * 500000) / 1e6, historical.areaSquareMetres);
+  assert.equal(historical.areaSquareMetres, 427.41565);
+  const oldSurfaces = path.join(tempDir(t), 'outer-collar.geojson');
+  fs.writeFileSync(oldSurfaces, JSON.stringify(before));
+  const cli = spawnSync(process.execPath, ['packages/course-geo/mapping/green-edge.mjs', '--build', 'tjustabuild',
+    '--surfaces', oldSurfaces, '--check', '--json'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(cli.status, 1, cli.stderr);
+  assert.equal(JSON.parse(cli.stdout).errors.length, 3);
+  assert.equal(failed.status, 'failed');
+  assert.equal(failed.samples.filter(s => !s.ok).length, 3);
+  assert.ok(failed.samples.every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
+  for (const [build, slug, count] of [['tjustabuild','tjusta',3], ['brohofbuild','bro-hof-stadium',4]]) {
+    const report = greenEdgeAssessment(path.join(ROOT, build), { pack: path.join(ROOT, 'apps/golf/public/courses', slug, 'pack.bin') });
+    assert.equal(report.status, 'sampled', report.errors.join('\n'));
+    for (const mode of ['trace', 'model', 'light', 'detailed']) assert.equal(report.samples.filter(s => s.mode === mode && s.ok).length, count);
+    assert.equal(report.unmeasured.length, 17);
+  }
+  assert.equal(greenEdgeAssessment(path.join(ROOT, 'brohofcastlebuild')).status, 'unmeasured');
+  assert.equal(assessGreenEdges(surfaces, { ...evidence, sha256: '0'.repeat(64) }).status, 'failed');
+  const model = JSON.parse(fs.readFileSync(path.join(ROOT,'tjustabuild/course-model.json')));
+  const frame = JSON.parse(fs.readFileSync(path.join(dir,'course-input.json'))).frame;
+  const vectors = structuredClone(model);
+  const oldLocal = historical.feature.geometry.coordinates[0].slice(0,-1).map(([e,n]) => [e - frame.easting, frame.northing - n]);
+  vectors.holes.find(h => h.n === 3).green.ring = oldLocal;
+  const exportedRed = assessGreenEdges(surfaces, evidence, { model, vectors, frame });
+  assert.equal(exportedRed.status, 'failed');
+  assert.deepEqual(new Set(exportedRed.samples.filter(s => !s.ok).map(s => s.mode)), new Set(['light','detailed']));
+  assert.ok(exportedRed.samples.filter(s => ['model','trace'].includes(s.mode)).every(s => s.ok));
 });

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006",
+  "sourceId": "orto-o2-2025",
+  "tile": "castle-n-2025.tif",
+  "sha256": "41208e267f4ea2b6111adbe50ad58244491c8cfe312d557013a0267a10a82842",
+  "captured": "2025-06-14",
+  "acquisition": "geo_data/course-v2/bro-hof/acquisition/orthophoto-review.json",
+  "resolutionMetres": 0.16,
+  "comparison": {
+    "tile": "overview-2021.tif",
+    "sha256": "7653481beb5078dab38d6e137f97c0d618b9a3f1e610a624898e9f75184f4315",
+    "captured": "2021-04-16",
+    "acquisition": "geo_data/course-v2/bro-hof/acquisition/orthophoto-leafoff-2021.json",
+    "resolutionMetres": 0.32
+  },
+  "surveyedOn": "2026-12-06",
+  "method": "The routing endpoint located the green. On unmarked, locally contrast-stretched native RGB photographs first identify the putting surface and the separate band outside it, then record one unmistakable point on each side per station. All seven pairs were frozen together before opening either routing's traced ring. Coordinates are metres on the station axis. A boundary must pass strictly between the two different turf samples. The observed interval supplies the uncertainty.",
+  "observations": "The west side immediately east of the bunker shows a dark outer band and the pale continuous putting surface in both June and April. Four pairs span six metres of northing.",
+  "arcs": [
+    {
+      "id": "stadium-03-west-putting-collar",
+      "featureId": "stadium-green-03",
+      "side": "west",
+      "stations": [
+        {
+          "station": 6598642,
+          "collar": 649107.3,
+          "putting": 649109.8
+        },
+        {
+          "station": 6598644,
+          "collar": 649106.8,
+          "putting": 649109.5
+        },
+        {
+          "station": 6598646,
+          "collar": 649106.3,
+          "putting": 649109.2
+        },
+        {
+          "station": 6598648,
+          "collar": 649106.2,
+          "putting": 649109.3
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "featureId": "stadium-green-03",
+      "arc": "southern approach",
+      "reason": "The approaching fairway meets the green here. The western pairs do not locate their junction.",
+      "next": "Inspect a native view with a resolvable cut here before adding stations."
+    }
+  ]
+}
