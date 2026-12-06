@@ -174,6 +174,15 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
+- **Check the result of the paint operation.** Bro Hof's published lake held 29 islands. Lätt 3D delivered 20
+  to its white-water mask because an array index became the minimum size of each successive island. Executing
+  the two canvas passes on the real pack found all nine lost cutouts. The same check catches water redrawn over
+  Tjusta's concrete deck, a dropped gravel forecourt and filled grass islands in waste sand.
+- **Look along the access lines as well as across the shot.** Two flights show a ninth Bro Hof deck on a path
+  east of Stadium 13. A second tagged crossing near Castle 5 is under trees in June and in shadow in April.
+  Keep that location and its uncertainty available for the next field visit. Comparing near-play trees at full
+  quality separately from intentional low-quality stand thinning also exposed extra map trees on aprons and paths.
+  Replaying both planters after omitting the exact rejected positions brought all three routings into agreement.
 - **Count the features actually shown to each reviewer.** The default sheets omitted all 37
   Tjusta fairway pieces and 48 Bro Hof fairway and waste polygons. A targeted enlargement
   could show them, yet the record could certify a full look without one. Bring the traced
@@ -184,5 +193,33 @@ one change with one bake:
   look. The blind Tjusta reviewer questioned the patch beside the first tee but missed
   the measured indentation on the main fairway. A visual look and a measured boundary
   residual answer different questions.
+
+- **Take mowing-edge measurements after the last crop, smooth and coordinate rounding.** On 6 December 2026 Tjusta’s
+  accepted 1st, 7th and 14th fairways had inward bites of about 6, 14 and 7 m. The existing snap and ring review had
+  admitted all three. Two photo years showed hole 1’s misplaced cut while three independent paved junctions had zero
+  measurable east/north shift at 0.25 m sampling. Continuous photo transects with the fit held fixed brought those arcs
+  inside 1.5 m and their adjacent controls within 1 m. On a previously unseen Stadium 4 arc the greatest residual
+  fell from 7.56 to 0.80 m. Stadium 1 stayed within 0.64 m. On the separate held-out Tjusta 11 arc the frozen fit still
+  missed by 4.04 m and blocked trace. The pre-split 17.90 ha outline showed the opposite error: at the same
+  five hole 7 stations the old edge lay 4.40–10.56 m outside the cut, while the subsequent bite lay inside. Read a separate source arc before correcting it and retain that initial failure.
+  Tjusta 18 also showed why the written ring matters: two protection-clipped segments first crossed at centimetre
+  precision. The trace now keeps its prior ring in that case. Photo-station records, source hashes and reproducible
+  measurements live beside each routing’s mapping. Castle retained all 20 fairways and ten waste-sand features; a separate blind Castle 1 control passed within 0.66 m.
+
+- **Read the benchmark for the active round.** The doctor missed the suffixed
+  benchmark files for Johannesberg R6 and Norrfällsviken R4. Johannesberg measured
+  0.934 precision and 0.810 recall on 105 crowns and has a recorded exception.
+  Norrfällsviken measured 0.938 for both on 112 crowns. Bro Hof measured
+  0.784 and 0.807 on 166 crowns. Its production record preserves the owner's earlier
+  publication decision. The doctor now uses the tree pipeline's own benchmark gate
+  and separately reports that historical decision.
+- **Keep a live boot and a round tour as distinct results.** Both modes booted on
+  Tjusta while its round tour stopped at the putt prompt. Save the served build
+  identity with each real run. A local visit, partial tour, or result from a
+  previous build leaves the corresponding release finding open. The fleet
+  diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
+  readiness check additionally verifies the selected routing's map and prepared bytes.
+
+- **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)

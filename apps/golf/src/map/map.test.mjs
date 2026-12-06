@@ -46,13 +46,14 @@ function packFor(meta) {
   return { header, vectors: JSON.parse(zlib.inflateRawSync(bytes.subarray(start, start + header.VEC.bytes)).toString('utf8')) };
 }
 
-function courseFor(slug) {
+function courseFor(slug, changeVectors) {
   const meta = packs.find(entry => entry.slug === slug);
   const entry = index.find(item => item.slug === slug);
   const course = readJson(entry.manifest.url);
   const ground = readJson(course.groundManifest.url);
   const { header, vectors } = packFor(meta);
   const surroundings = meta.surroundings ? readJson(meta.surroundings.url) : null;
+  changeVectors?.(vectors);
   return buildMapCourse({ meta, geo: header.GEO, vectors, ground, course, surroundings });
 }
 
@@ -1275,6 +1276,14 @@ describe('what covers the ground', () => {
     expect(dry[0].sea).toBe(true);
     expect(outlineOverLand('norrfallsviken', [[1, 2], [3, 4], [5, 6]])).toBe(false);
     expect(outlineOverLand('visby', [[1, 2], [3, 4], [5, 6]])).toBe(false);
+  });
+
+  it('paints the three surviving dark range-field marks separately from short-game turf', () => {
+    const candidate = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
+    const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
+    expect(course.features.rangeMarkers).toHaveLength(3);
+    expect(course.features.mats).toHaveLength(15);
+    expect(course.features.rangeMarkers.every(r => r.length === 8)).toBe(true);
   });
 
   it('draws what stands on the ground beside the course', () => {

@@ -56,6 +56,7 @@ test('greens, tees and bunkers are dry, sane in size and clear of each other', (
     const area = Math.abs(polyArea(hole.green.ring));
     // The 3rd and 13th greens are small: 15 m by 16 and 19 m by 15 on the 2023 and 2021 photos (213 and 227 m2). The first
     // trace drew every green out to its collar's outer edge, and none came under 288.
+    if (hole.n === 3) assert.ok(area > 190 && area < 235, `hole 3 collar entered the measured 213 m² putting surface (${area.toFixed(1)} m²)`);
     assert.ok(area > 180 && area < 900, `hole ${hole.n} green ${area.toFixed(0)} m2`);
     for (const p of hole.green.ring) assert.equal(inWater(p), false, `hole ${hole.n} green reaches water`);
     assert.ok(pointInPoly(hole.pin[0], hole.pin[1], hole.green.ring));
@@ -148,10 +149,14 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   assert.equal(model.scenery.range.length, 1);
   // the putting green, the chipping green and the short-game area's three target circles
   assert.equal(model.scenery.practiceGreens.length, 5);
-  assert.deepEqual(model.scenery.mappedFeatures.map(f => f.kind).sort(), Array(5).fill('practice_green'));
-  // the mats: one bay every 3 m along the 43 m tee line (2025 photo)
+  const fieldMarkers = model.scenery.mappedFeatures.filter(f => f.kind === 'range_target_surface');
+  assert.deepEqual(fieldMarkers.map(f => f.id), ['field-marker-1', 'field-marker-3', 'field-marker-4']);
+  assert.ok(fieldMarkers.every(f => f.material === 'dark-marker'));
+  assert.equal(model.scenery.mappedFeatures.filter(f => f.kind === 'practice_green').length, 5);
+  // All fifteen outdoor mats are individually visible in the June 2025 orthophoto.
   const bays = model.scenery.rangeFacilities.bays;
-  assert.ok(bays.length >= 14 && bays.length <= 16, `${bays.length} bays`);
-  for (let i = 1; i < bays.length; i++) assert.ok(Math.abs(Math.hypot(bays[i][0] - bays[i - 1][0], bays[i][1] - bays[i - 1][1]) - 3) < 0.35);
+  assert.equal(bays.length, 15);
+  assert.equal(model.scenery.rangeFacilities.placement, 'mat-centres');
+  assert.equal(model.scenery.rangeFacilities.dividers, false);
   assert.equal(model.water.length, 29);
 });

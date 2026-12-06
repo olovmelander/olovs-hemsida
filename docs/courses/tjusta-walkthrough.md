@@ -25,9 +25,10 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1), Tjusta Gård 10 (1), Tjusta Gård 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 0 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
 - **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
-- **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,276 triangles.
+- **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,326 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
-- **Release:** on the owner's acceptance of 2026-11-26, with 5 items open:
+- **Release:** blind review blocked (open release item source-snapshot needs its reason).
+- **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
   - `release-review`: The 14-gate release review does not exist: no phone timings, no per-hole review by a person, no offline or rollback rehearsal on this candidate.
@@ -92,10 +93,10 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   as by the sun, and the cut's far bank, facing back down the hole, takes the darkest shade any slope takes there
   (0.62 of the rough beside it). The water in it is blue at every zoom now; the bank beside it stays dark.
 - **The two pines at the 13th green look sparse from the approach.** The December 6 reviewer saw wood where needles were expected. On the exact 15 m-high approach, hiding each crown separately exposed 5,156 and 598 stable needle pixels at the original distance. Both crowns also appeared at the capped 80 m distance. A fresh blind view must assess their appearance on the replacement candidate. [Cameras, thresholds and native image digests](../../course-workflows/tjusta/visual-case-baseline.json)
-- **The range's targets are the engine's, not the club's.** The photos of 2019 and 2021 show four targets in the
-  range field, at about 50, 100 and 150 m from the tee line (two at 150); the engine plants its own flags along the
-  field. The mats are its generic bays, one every 3 m along the measured line; their number on the photo is
-  about the same.
+- **The range equipment changed between surveys.** Four large, bright objects with shadows can be seen in
+  the range field in July 2019 and April 2021. May 2023 and June 2025 show small dark objects at three of these
+  sites. The fourth site reads as turf. The candidate locates the three visible footprints and fifteen individual
+  outdoor mats. The objects' heights, labels, precise use and current condition need ground photographs.
 - **No independent control.** The frame is Lantmäteriet's own grid and heights; no surveyed point has been held
   against it.
 
@@ -171,6 +172,19 @@ is a check that did not exist; the last column says whether it exists now.
 
 
 ## Decisions
+
+The December crossing review found eight mapped intersections inside the trace box. On the 2025-06-14 and
+2023-05-10 flights the hole 7 deck lies about 6 m east of the line of play on the same drain. The two hole 13
+crossings show an open bend and bank. Holes 8 and 15 have no visible crossing structure. Three roads pass over
+culverts; their internal dimensions remain unknown. The named source axes, coordinates, photographic observations
+and file digests are in `tjustabuild/mapping/crossing-review.json`.
+
+The 6 December CPU comparison found 3,873 detailed trees within 90 m of play and 3,905 map trees. Twelve of the
+extra map trees were on detailed semi-rough and 20 were in a green or tee apron. The map now omits those exact
+positions. All 3,873 remaining IDs, positions, heights and species matched. Low-quality detailed placement
+also thinned 1,718 stand representatives. The published level check covered 27
+ponds and retained the two seasonal farmland flats. The four water-island rings were below the independent
+8 m picture's interior test. All four club building masses matched the detailed GLB; the terrace is a site piece.
 
 - **26 November 2026:** the owner asked for the course to be built "following the structure", then for one more
   round "to make sure it is perfectly implemented", then for it to be added to the app, and allowed the CPU and

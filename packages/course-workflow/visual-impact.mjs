@@ -4,20 +4,20 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { courseRevisionParts } from '../../tools/course-source-revision.mjs';
-import { importClosure, safePath } from './io.mjs';
+import { importClosure, safePath, digest } from './io.mjs';
 import { identity, readVectors, groundTreeSet, visualPlayerEntry } from './visual-candidate.mjs';
 
-const rangeEdit = {
-  file: 'apps/golf/src/main.js',
-  before: '10dfb395a123532487146d0f3658b4d3abc7acbc',
-  after: 'ac3067826348863dc86080e8bde632f902c02f9f'
-};
-export function scopedRangeEdit(file, before, after) {
-  return (
-    file === rangeEdit.file &&
-    ((before === rangeEdit.before && after === rangeEdit.after) ||
-      (before === rangeEdit.after && after === rangeEdit.before))
-  );
+const rangeFile='apps/golf/src/main.js';
+// The measured-mat edit and its rollback, including three lines of unchanged context.
+// A different edit in the same file adds a hunk and sends the shared renderer for review.
+const measuredMatChanges=new Set([
+  '39a80b16f172f65b0ebde0927db14d57cbed28223ab921dd35b689d89e6a5fa0',
+  '6426f809091f7aa95a935d8bd0cb15db9663e797c8acf1ed3b5dc181622f0e64'
+]);
+export function visualEditDigest(patch){
+  const text=patch.replaceAll('\r\n','\n'), start=text.indexOf('@@ ');
+  if(start<0)return null;
+  return digest(text.slice(start).split('\n').map(line=>line.startsWith('@@ ')?'@@':line).join('\n').trimEnd());
 }
 export function measuredRange(scenery) {
   const r = scenery?.rangeFacilities;
@@ -29,8 +29,8 @@ export function measuredRange(scenery) {
     false
   );
 }
-export function rendererAffectsRoute(file, before, after, getScenery) {
-  return !scopedRangeEdit(file, before, after) || getScenery().some(measuredRange);
+export function rendererAffectsRoute(file, change, getScenery) {
+  return file!==rangeFile || !measuredMatChanges.has(change) || getScenery().some(measuredRange);
 }
 export function changedVisualGrounds(root, base, current, player, oldPlayer) {
   const git = (args, binary = false) =>
@@ -135,12 +135,11 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
     // A formerly imported source can be removed from the current graph; the
     // importing file also changes, handling that removal with its own scope.
     if (!shared && !Object.values(parts.own).some((files) => files.includes(file))) continue;
-    const before = git(['ls-tree', base, '--', file]).trim().split(/\s+/)[2],
-      after = fs.existsSync(safePath(root, file)) ? git(['hash-object', file]).trim() : null;
+    const change=file===rangeFile ? visualEditDigest(git(['diff','--no-ext-diff','--unified=3',base,'--',file])) : null;
     for (const [slug, ground] of grounds) {
       if (!shared && !parts.own[slug]?.includes(file)) continue;
       if (
-        !rendererAffectsRoute(file, before, after, () => {
+        !rendererAffectsRoute(file, change, () => {
           const prev = bySlug.get(slug),
             next = player.courses.find((c) => c.slug === slug);
           const oldPack = prev && git(['show', base + ':apps/golf/public/' + prev.packUrl], true);

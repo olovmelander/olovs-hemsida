@@ -1,0 +1,165 @@
+"""Fit a continuous mowing boundary to RGBI transects through a finished fairway ring (EPSG:3006)."""
+import hashlib
+import json
+
+import numpy as np
+from scipy import ndimage as nd
+from shapely.geometry import LineString, Polygon
+from shapely.geometry.polygon import orient
+
+import turf_tracing as tt
+
+
+def _continuous_path(cost, offsets, spacing):
+    # Two passes allow the closed contour to settle before the retained circuit.
+    count, width = cost.shape
+    transition = 1.2 * ((offsets[:, None] - offsets[None, :]) / spacing) ** 2
+    previous = np.empty((2 * count, width), dtype=np.uint16)
+    accumulated = cost[0]
+    for station in range(1, 2 * count):
+        alternatives = accumulated[:, None] + transition
+        parents = alternatives.argmin(axis=0)
+        previous[station] = parents
+        accumulated = alternatives[parents, np.arange(width)] + cost[station % count]
+    path = np.empty(2 * count, dtype=int)
+    path[-1] = accumulated.argmin()
+    for station in range(2 * count - 1, 0, -1):
+        path[station - 1] = previous[station, path[station]]
+    midpoint = count // 2
+    return np.r_[path[count:count + midpoint], path[midpoint:count]]
+
+
+def _gradient(image, polygon, guide, normals, spacing):
+    resolution = 0.32
+    raw, transform, have = image.read(*polygon.buffer(27).bounds, resolution)
+    def blur(values, metres):
+        return nd.gaussian_filter(values, metres / resolution)
+    intensity = raw[:3].astype('f').mean(axis=0)
+    texture = np.sqrt(np.maximum(blur((intensity - blur(intensity, 0.8)) ** 2, 0.8), 0))
+    channels = [*raw.astype('f'), texture]
+    offsets = np.arange(-25, 25.25, 0.25)
+    points = guide[:, None, :] + offsets[None, :, None] * normals[:, None, :]
+    pixels = [(points[:, :, 1] - transform.f) / transform.e - 0.5,
+              (points[:, :, 0] - transform.c) / transform.a - 0.5]
+    available = nd.map_coordinates(have.astype(np.uint8), pixels, order=0, mode='constant').all(axis=1)
+    profiles = np.array([nd.map_coordinates(blur(channel, 0.32), pixels, order=1, mode='nearest') for channel in channels])
+    profiles = nd.gaussian_filter1d(profiles, 1 / spacing, axis=1, mode='wrap')
+    change = profiles[:, :, 8:] - profiles[:, :, :-8]  # 1 metre either side
+    spectral = np.sqrt(np.sum((change[:4] / 8) ** 2, axis=0))
+    response = np.clip(spectral, 0, 9) + 0.65 * np.clip(change[4] / 1.25, -4, 4)
+    response = response[:, 8:-8]
+    strength = response / np.maximum(np.median(response, axis=1, keepdims=True), 0.65)
+    return offsets[12:-12], strength, available
+
+
+def seed_hash(poly):
+    coords = json.dumps(tt.clean_rings(poly), separators=(',', ':')).encode('ascii')
+    return hashlib.sha256(coords).hexdigest()
+
+
+def validate_decisions(arcs, poly, source_id, captured, raster_sha):
+    for arc in arcs:
+        if (arc.get('sourceId') != source_id or arc.get('captured') != captured
+                or not raster_sha.get(arc.get('tile')) or raster_sha[arc['tile']] != arc.get('sha256')):
+            raise ValueError('reviewed fairway arc has a missing or changed photo')
+        if arc.get('seedSha256') != seed_hash(poly):
+            raise ValueError('fairway seed changed since the reviewed source arc was authored')
+        uncertainty = arc.get('boundaryInterpretationUncertaintyMetres')
+        if not isinstance(uncertainty, (int, float)) or not np.isfinite(uncertainty) or uncertainty <= 0:
+            raise ValueError('reviewed fairway arc needs a positive interpretation uncertainty in metres')
+
+
+def _reviewed_guidance(arcs, points, normals, offsets):
+    """Only allow independent survey decisions to select among locally evidenced photographic edges."""
+    target = np.full(len(points), np.nan)
+    for arc in arcs:
+        if not (arc.get('reviewer') and arc.get('reason') and arc.get('sourceId') and arc.get('captured')
+                and len(arc.get('points', [])) >= 3):
+            raise ValueError('reviewed fairway arc requires reviewer, sourceId, captured, reason and three or more independently surveyed points')
+        line = LineString(arc['points'])
+        if line.is_empty or not np.isfinite(np.asarray(line.coords)).all() or not line.is_simple or line.length < 6:
+            raise ValueError('reviewed fairway arc must be simple and at least 6 m long')
+        hits = 0
+        for index, (point, normal) in enumerate(zip(points, normals)):
+            hit = line.intersection(LineString([point + offsets[0] * normal, point + offsets[-1] * normal]))
+            if hit.geom_type != 'Point' or hit.is_empty:
+                continue
+            distance = np.dot(np.array(hit.coords[0]) - point, normal)
+            if np.isfinite(target[index]) and abs(target[index] - distance) > 1:
+                raise ValueError('reviewed fairway arcs conflict on the same station')
+            target[index] = distance
+            hits += 1
+        if hits < 6:
+            raise ValueError('reviewed fairway arc does not intersect enough transects on this feature')
+    return target
+
+
+def fit_edge(poly, image, protected=None, reviewed=()):
+    """Return the checked polygon and evidence summary. Held-out controls are never an input."""
+    xy, spacing = tt.resample_closed(orient(poly, 1).exterior.coords, 1)
+    guide = tt.smooth_ring(xy, 7, spacing)
+    tangent = np.roll(guide, -1, 0) - np.roll(guide, 1, 0)
+    lengths = np.linalg.norm(tangent, axis=1)
+    if np.any(lengths < 1e-6):
+        return poly, {'kept': 'indeterminate normal'}
+    tangent /= lengths[:, None]
+    normals = np.column_stack((tangent[:, 1], -tangent[:, 0]))
+    offsets, strength, available = _gradient(image, poly, guide, normals, spacing)
+    seed = np.sum((xy - guide) * normals, axis=1)
+    shift = offsets[None, :] - seed[:, None]
+    local = np.max(np.where(np.abs(shift) <= 1.25, strength, 0), axis=1)
+    indentation = np.maximum.reduce([
+        np.sum(((np.roll(xy, radius, 0) + np.roll(xy, -radius, 0)) * 0.5 - xy) * normals, axis=1)
+        for radius in (8, 12, 16, 24, 32)])
+    weak_indent = ((indentation > 1.5) & (local < 3)).astype(float)
+    eligible = nd.maximum_filter1d(weak_indent, 2 * int(12 / spacing) + 1, mode='wrap')
+    confidence = nd.gaussian_filter1d(eligible, 2 / spacing, mode='wrap')
+    cost = -np.clip(strength, 0, 8) + 0.035 * np.abs(shift)
+    cost += 2.5 * (1 - confidence[:, None]) * np.maximum(np.abs(shift) - 0.5, 0)
+    cost += 1.2 * np.maximum(-shift - 2, 0)
+    cost += 1.5 * np.maximum(shift - nd.maximum_filter1d(indentation, 25, mode='wrap')[:, None] - 6, 0)
+    targets = _reviewed_guidance(reviewed, guide, normals, offsets)
+    guided = np.isfinite(targets)
+    # A reviewed guide can select a branch. It cannot supply the actual edge or bypass the imagery check.
+    cost[guided] = -np.clip(strength[guided], 0, 8) + 2.5 * np.abs(offsets[None, :] - targets[guided, None])
+    path = _continuous_path(cost, offsets, spacing)
+    displacement = offsets[path] - seed
+    substantial = available & ((displacement > 1.3) | (guided & (np.abs(displacement) > 1.3)))
+    mask = np.zeros(len(xy))
+    breaks = np.flatnonzero(~substantial)
+    accepted = 0
+    if len(breaks):
+        order = np.roll(np.arange(len(xy)), -breaks[0])
+        for run in np.split(order, np.flatnonzero(np.diff(substantial[order])) + 1):
+            if not substantial[run[0]] or len(run) * spacing <= 6:
+                continue
+            guided_run = np.count_nonzero(guided[run]) * spacing >= 6 and guided[run].mean() >= 0.75
+            proposed = guide[run] + offsets[path[run], None] * normals[run]
+            previous_length = np.linalg.norm(np.diff(xy[run], axis=0), axis=1).sum()
+            new_length = np.linalg.norm(np.diff(proposed, axis=0), axis=1).sum()
+            gradient_improves = np.median(strength[run, path[run]] - local[run]) > 0
+            if (indentation[run].max() > 1.5 or guided_run) and new_length <= previous_length * 1.08 and gradient_improves:
+                mask[run] = 1
+                accepted += 1
+    if not accepted:
+        return poly, {'kept': 'no supported alternative', 'reviewedArcs': len(reviewed)}
+    mask = nd.gaussian_filter1d(mask, 1 / spacing, mode='wrap')
+    moved = xy + (mask * displacement)[:, None] * normals
+    candidate = Polygon(tt.smooth_ring(moved, 1.3, spacing), [r.coords for r in poly.interiors])
+    if not candidate.is_valid:
+        # Reconstruct the sealed loop as in mower_smooth. Tight successive transects can cross
+        # at a sharp bend. Never drop a new island or fill a hole to make a single fairway.
+        candidate = candidate.buffer(0)
+        if candidate.geom_type != 'Polygon' or candidate.is_empty or len(candidate.interiors) != len(poly.interiors):
+            return poly, {'kept': 'proposed ring changes topology'}
+    if protected is not None and candidate.intersects(protected):
+        # Exclude only new incursions. A small adjacent bunker must not invalidate a distant measured correction.
+        candidate = candidate.difference(protected.difference(poly))
+        if (candidate.geom_type != 'Polygon' or not candidate.is_valid or len(candidate.interiors) != len(poly.interiors)):
+            return poly, {'kept': 'proposed ring changes protected geometry'}
+    # A sub-centimetre tongue beside a clipped hazard can cross its neighbour only after writing.
+    rings = tt.clean_rings(candidate)
+    rounded = Polygon(rings[0], rings[1:])
+    if not rounded.is_valid:
+        return poly, {'kept': 'photographic correction intersects itself at output precision'}
+    return rounded, {'acceptedArcs': accepted, 'reviewedArcs': len(reviewed)}

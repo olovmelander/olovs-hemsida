@@ -25,7 +25,7 @@ node packages/course-workflow/visual-review.mjs --ground GROUND --resolve 'SHEET
 node packages/course-workflow/visual-review.mjs --ground GROUND --fault 'SHEET=The observation and what is needed to examine it.' --needs-data path/to/source.json --next 'Identify the required survey or photograph and the local feature.'
 ```
 
-If both types of observation use the same sheet, pass `--kind doubts` or `--kind cannotTell`. An edited candidate receives fresh pictures and an independent look. An unchanged prepared file can retain its pictures when only its bake identity is refreshed. CI selects changed advisory grounds as well as added grounds. A general change to shared drawing code selects the importing grounds. The tested measured-mat renderer change selects grounds whose old or new vectors use that rendering.
+If both types of observation use the same sheet, pass `--kind doubts` or `--kind cannotTell`. An edited candidate receives fresh pictures and an independent look. An unchanged prepared file can retain its pictures when only its bake identity is refreshed. CI selects changed advisory grounds as well as added grounds. A general change to shared drawing code selects the importing grounds. The tested measured-mat renderer change selects grounds whose old or new vectors use that rendering. CI identifies that edit by the exact changed range code with its surrounding context. Unrelated movement elsewhere in the file retains its scope. An additional change in the same diff requests a fresh review from all importers.
 
 ## Measured render comparisons
 

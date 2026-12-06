@@ -51,8 +51,8 @@ export function roofFor(table, structure) {
 }
 
 /* One small file a ground, fetched with the map's code when its course opens. */
-const RECORDS = import.meta.glob('../engine/scenery/*-roof-colours.json', { import: 'default' });
 export async function loadRoofColours(groundId) {
-  const load = RECORDS[`../engine/scenery/${groundId}-roof-colours.json`];
+  const records = import.meta.glob('../engine/scenery/*-roof-colours.json', { import: 'default' });
+  const load = records[`../engine/scenery/${groundId}-roof-colours.json`];
   return load ? roofTable(await load()) : new Map();
 }

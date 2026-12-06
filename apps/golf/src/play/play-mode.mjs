@@ -199,6 +199,7 @@ async function startPlay(h, query) {
     onClub: d => changeClub(d),
     onView: () => cycleView(),
     onSetup: (key, value) => changeSetup(key, value),
+    onSetupReset: () => resetSetup(),
     onReplay: () => startReplay(),
     onSkip: () => { if (state === 'flyover') endFlyover(); else if (state === 'replay') endReplay(); },
     onClearTarget: () => clearTarget(),
@@ -939,6 +940,12 @@ async function startPlay(h, query) {
     audio.ui('tick');
     if (key === 'type') setup = fitSetup(club(), { ...setup, type: value }, lie);
     else setup = fitSetup(club(), { ...setup, [key]: Number(value) }, lie);
+    reAddress();
+  }
+  function resetSetup() {
+    if (state !== 'address' || putting()) return;
+    audio.ui('tick');
+    setup = fitSetup(club(), { ...STOCK_SETUP }, lie);
     reAddress();
   }
   function stepSetup(key, d) {

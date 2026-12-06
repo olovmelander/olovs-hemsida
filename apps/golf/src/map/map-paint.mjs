@@ -6,6 +6,7 @@
    shaded: the shader lays the sun and the relief over it. A second, smaller
    picture says what each surface is (water, mown turf, sand), so the shader can
    give each its own finish. */
+import { softened } from './softened-ring.mjs';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { drawShores, shoreSprites } from './map-shores.mjs';
 import { canopyAlpha } from './map-trees.mjs';
@@ -56,6 +57,7 @@ export const MAP_COLOURS = Object.freeze({
   roof: '#6c655c',
   solar: '#2c3a4a',
   mat: '#4f7d52',
+  rangeMarker: '#45473c',
   hedge: '#35592b',
   fence: 'rgba(40,40,36,.55)',
   wire: 'rgba(30,32,34,.5)',
@@ -125,21 +127,7 @@ function box(points, pad = 0) {
   return { x0: x0 - pad, z0: z0 - pad, x1: x1 + pad, z1: z1 + pad };
 }
 
-/* Some outlines came off a raster and step at its cells. Drawn, never measured:
-   two rounds of corner-cutting ease the stairs without moving an edge a golfer
-   reads, and no distance is ever taken from a painted fairway. */
-export function softened(ring, rounds = 2) {
-  let points = ring;
-  for (let round = 0; round < rounds; round++) {
-    const next = [];
-    for (let i = 0; i < points.length; i++) {
-      const [ax, az] = points[i], [bx, bz] = points[(i + 1) % points.length];
-      next.push([ax * 0.75 + bx * 0.25, az * 0.75 + bz * 0.25], [ax * 0.25 + bx * 0.75, az * 0.25 + bz * 0.75]);
-    }
-    points = next;
-  }
-  return points;
-}
+export { softened };
 
 const shape = (points, path, pad = 0) => ({ path, ...box(points, pad) });
 const polygons = (rings, pad = 0) => rings.map(ring => shape(ring, ringPath(ring), pad));
@@ -369,6 +357,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     pitches: f.pitches.map(item => ({ ...shape(item.ring, ringPath(item.ring)), court: item.court })),
     pistes: polygons(f.pistes),
     mats: polygons(f.mats),
+    rangeMarkers: polygons(f.rangeMarkers ?? []),
     paved: polygons(f.paved),
     bareGround: polygons(f.bareGround),
     courts: polygons(f.courts),
@@ -385,7 +374,10 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     otherBunkers: polygons(f.otherBunkers, 3),
     tees: polygons(course.holes.flatMap(hole => hole.teePads), 4),
     greens: polygons(course.holes.map(hole => hole.green.ring), 8),
-    bunkers: polygons(course.holes.flatMap(hole => hole.bunkers), 3),
+    bunkers: course.holes.flatMap(hole => hole.bunkers.map((ring, i) => {
+      const islands = hole.bunkerIslands?.[i];
+      return shape(ring, islands?.length ? islandedPath([ring, ...islands]) : ringPath(ring), 3);
+    })),
   };
   const unreachedWater = layers.water.filter(item => !item.reached);
   let allWater = null;
@@ -572,6 +564,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       fill(layers.bareGround, MAP_COLOURS.rock);
       fill(layers.courts, MAP_COLOURS.court);
       fill(layers.mats, MAP_COLOURS.mat);
+      fill(layers.rangeMarkers, MAP_COLOURS.rangeMarker);
 
       for (const set of [layers.otherTees, layers.tees]) {
         stroke(set, MAP_COLOURS.semiRough, () => 3);

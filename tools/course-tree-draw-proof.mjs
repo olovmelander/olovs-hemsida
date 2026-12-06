@@ -1,0 +1,136 @@
+/* Real measured trees and stand representatives within the existing 90 m play
+   corridor. Compare the detailed planter's accepted records to Lätt 3D's actual
+   shuffled instance buffer at full near LOD. Report the low-quality thinning
+   separately. Far lattice trees and billboards are outside this view. */
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
+import { decodeStandField } from '../packages/course-v2/stand-field.mjs';
+import { rasterizeGroundAtlas } from '../apps/golf/src/engine/atlas.js';
+import { detailedAtlasFeatures } from '../apps/golf/course-detailed-draw-inputs.mjs';
+import { SURFACE } from '../apps/golf/src/engine/surface.js';
+import { ringSD, smooth, withinRing } from '../apps/golf/src/engine/geom.js';
+import { teePadSurfaceOwners } from '../apps/golf/src/engine/tee-surface-ownership.mjs';
+import { fitLine } from '../apps/golf/src/engine/exact-class-sdf.mjs';
+import { buildGroundSurfaceFeatures } from '../apps/golf/src/engine/surface-features.mjs';
+import { createTreeRules, plantTile, TREE_FLOATS } from '../apps/golf/src/map/map-trees.mjs';
+import { planV2Vegetation } from '../apps/golf/src/engine/v2-vegetation.mjs';
+import { landcoverSampler, unpackNibbles } from '../apps/golf/src/engine/landcover.mjs';
+import { lineDistance } from '../packages/course-geo/mapping/crossing-review.mjs';
+
+export function readTreeRaster(publicRoot, ref) {
+  if (!ref) return null;
+  const r = JSON.parse(fs.readFileSync(path.join(publicRoot, ref.url)));
+  return { ...r, cells: unpackNibbles(zlib.inflateRawSync(Buffer.from(r.b64, 'base64')), r.nx * r.nz) };
+}
+function layer(publicRoot, ref, id) {
+  if (!ref) return null;
+  const bytes = fs.readFileSync(path.join(publicRoot, ref.url));
+  if (bytes.length !== ref.bytes || createHash('sha256').update(bytes).digest('hex') !== ref.sha256) throw new Error(`${ref.url}: vegetation chunk digest mismatch`);
+  const { header, encodedPayload, codec } = parseChunkEnvelope(bytes);
+  if (header.id !== id || header.kind !== ref.kind) throw new Error(`${ref.url}: wrong tile or layer`);
+  return { header, payload: codec === 'deflate-raw' ? zlib.inflateRawSync(encodedPayload) : encodedPayload };
+}
+const played = new Set([SURFACE.GREEN, SURFACE.FRINGE, SURFACE.TEE, SURFACE.SAND, SURFACE.WASTE,
+  SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.PATH, SURFACE.ASPHALT, SURFACE.GRAVEL, SURFACE.DIRT]);
+const className = new Map(Object.entries(SURFACE).map(([name, value]) => [value, name.toLowerCase()]));
+const key = (x, z) => `${Math.fround(x)},${Math.fround(z)}`;
+const digest = items => createHash('sha256').update(items.sort().join('\n')).digest('hex');
+const bbox = ring => {
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, z] of ring) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], z); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], z); }
+  return box;
+};
+const nearBox = (x, z, [x0, z0, x1, z1], pad) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad;
+
+export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, plant = plantTile, placementRecord }) {
+  const rules = createTreeRules(map, placementRecord), { easting, northing } = map.ground.frame.origin;
+  const routeBoxes = map.holes.map(h => ({ h, box: bbox(h.line) }));
+  const owners = teePadSurfaceOwners(vectors.holes);
+  const aprons = vectors.holes.flatMap(h => [{ ring: h.green.ring, pad: 13, inside: 3, weight: 0.85 },
+    ...h.tees.pads.filter(t => owners.has(t)).map(t => ({ ring: t.ring, pad: 7, inside: 1, weight: 0.7 }))]);
+  for (const a of aprons) a.box = bbox(a.ring);
+  const feet = (facility?.facilities ?? []).filter(f => f.excludeVegetation);
+  const points = [...vectors.holes.flatMap(h => [...h.line, ...h.green.ring]), ...vectors.scenery.greens.flat(), ...vectors.scenery.range.flat()];
+  const bounds = bbox(points), snap = n => Math.round(n / 36) * 36;
+  const CORE = { x0: snap(bounds[0] - 150), z0: snap(bounds[1] - 150), x1: snap(bounds[2] + 150), z1: snap(bounds[3] + 150) };
+  const infra = { ...vectors.infra };
+  for (const name of ['roads', 'tracks', 'paths', 'railway']) infra[name] = (infra[name] ?? []).map(way =>
+    way.line?.length > 2 ? { ...way, line: fitLine(way.line, { cornerDeg: 60, chordError: 0.05 }) } : way);
+  const features = buildGroundSurfaceFeatures({ holes: vectors.holes, model: { ...vectors, infra }, smoothEdges: true });
+  const raster = rasterizeGroundAtlas({ CORE, features: detailedAtlasFeatures(features), classesOnly: true });
+  const mownAt = map.mown ? landcoverSampler(map.mown) : null;
+  const exclude = (wx, wz) => {
+    const [x, z] = map.frame.toPack(wx, wz), i = Math.floor(x - CORE.x0), j = Math.floor(z - CORE.z0);
+    if (i < 0 || j < 0 || i >= raster.bounds.w || j >= raster.bounds.h) return 'outside detailed atlas';
+    const surface = raster.classes[j * raster.bounds.w + i];
+    if (played.has(surface)) return `detailed atlas ${className.get(surface)}`;
+    if (mownAt?.(x, z) === 1) return 'photographic mowing mask';
+    const foot = feet.find(f => withinRing(x, z, f.footprintLocal, 0.2));
+    if (foot) return `campus exclusion ${foot.id}`;
+    const apron = aprons.find(a => nearBox(x, z, a.box, a.pad) && (1 - smooth(a.inside, a.pad, ringSD(x, z, a.ring))) * a.weight > 0.05);
+    return apron ? 'detailed green or tee apron' : null;
+  };
+  const byHole = Object.fromEntries(map.holes.map(h => [h.n, { individual: 0, stand: 0, detailedOnly: 0, mapOnly: 0, identities: [], mapIdentities: [] }]));
+  const errors = [], differences = [];
+  let tiles = 0, woodlandThinned = 0, standThinned = 0, mapCount = 0;
+  for (const t of map.ground.tiles.filter(t => t.lod === 0 && (t.layers.objects || t.layers.stands))) {
+    const node = { id: t.id, x0: t.bounds.minEasting - easting, z0: northing - t.bounds.maxNorthing, size: t.bounds.maxEasting - t.bounds.minEasting };
+    const nearby = routeBoxes.filter(r => nearBox(node.x0 + node.size / 2, node.z0 + node.size / 2, r.box, 90 + node.size / 2));
+    if (!nearby.length) continue;
+    tiles++;
+    const owner = (x, z) => {
+      let nearest = null, dist = 90;
+      for (const { h, box } of nearby) {
+        if (!nearBox(x, z, box, 90)) continue;
+        const d = lineDistance([x, z], h.line);
+        if (d < dist) { nearest = h.n; dist = d; }
+      }
+      return nearest;
+    };
+    const o = layer(publicRoot, t.layers.objects, t.id), s = layer(publicRoot, t.layers.stands, t.id);
+    const objects = o ? JSON.parse(o.payload).records : [], stand = s ? { payload: s.payload, section: s.header.standField } : null;
+    const objectAt = new Map(objects.filter(o => o.class === 'tree').map(o => [key(o.easting - easting, northing - o.northing), o.id]));
+    const input = { tiles: [{ id: t.id, bounds: t.bounds, objects, stands: stand && decodeStandField(stand.payload, stand.section) }] };
+    const placement = { mapper: { toWorld: (e, n) => [e - easting, northing - n] }, groundHeightAt: heightAtWorld, excludeAt: exclude,
+      species: rules.species, defaultSpecies: rules.defaultSpecies, shoreDistanceAt: rules.shoreDistanceAt };
+    const detail = planV2Vegetation(input, placement);
+    const low = new Set(planV2Vegetation(input, { ...placement, lowQuality: true }).instances.map(tree => key(tree.x, tree.z)));
+    const data = plant({ node, ground: map.ground, rules, objects, stand, groundAt: heightAtWorld });
+    const light = new Map();
+    for (let k = 0; k < data.length; k += TREE_FLOATS) {
+      const x = data[k], z = data[k + 2], hole = owner(x, z);
+      if (hole != null) {
+        const pos = key(x, z), id = objectAt.get(pos) ?? `${t.id}/stand/${pos}`;
+        light.set(pos, { id, x, z, hole, height: data[k + 5], species: data[k + 6] });
+        byHole[hole].mapIdentities.push(id);
+        mapCount++;
+      }
+    }
+    for (const tree of detail.instances) {
+      const hole = owner(tree.x, tree.z);
+      if (hole == null) continue;
+      const pos = key(tree.x, tree.z), id = tree.id ?? `${t.id}/stand/${pos}`, l = light.get(pos), totals = byHole[hole];
+      totals[tree.kind]++;
+      totals.identities.push(id);
+      if (!low.has(pos)) { if (tree.kind === 'stand') standThinned++; else woodlandThinned++; }
+      if (l && l.species === tree.species && Math.abs(l.height * rules.catalogue.species[l.species].templateHeight - tree.height) < 0.01) light.delete(pos);
+      else {
+        totals.detailedOnly++;
+        differences.push({ id, hole, mode: 'detailed only or different height/species', at: [tree.x, tree.z] });
+      }
+    }
+    for (const l of light.values()) {
+      byHole[l.hole].mapOnly++;
+      differences.push({ id: l.id, tile: t.id, hole: l.hole, mode: 'map only or different height/species', at: [l.x, l.z], reason: exclude(l.x, l.z) ?? 'height, species or position' });
+    }
+  }
+  for (const [hole, counts] of Object.entries(byHole)) {
+    counts.recordSha256 = digest(counts.identities); delete counts.identities;
+    counts.mapRecordSha256 = digest(counts.mapIdentities); delete counts.mapIdentities;
+    if (counts.detailedOnly || counts.mapOnly) errors.push(`h${hole}: near tree draw differs, ${counts.detailedOnly} detailed only, ${counts.mapOnly} map only or changed`);
+  }
+  return { errors, inputs: map.treePlacementInputs, tiles, mapCount, woodlandThinned, standThinned, byHole, differences, corridorMetres: 90 };
+}

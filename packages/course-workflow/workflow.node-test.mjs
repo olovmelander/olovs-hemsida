@@ -416,21 +416,24 @@ test('Dropping the observed crown and cutting a wet ribbon fail separately while
 });
 
 import { readVectors, visualPlayerEntry } from './visual-candidate.mjs';
-import { rendererAffectsRoute } from './visual-impact.mjs';
+import { rendererAffectsRoute, visualEditDigest } from './visual-impact.mjs';
 
 test('release selection scopes the measured-mat renderer to its ground and preserves a matching prepared refresh', () => {
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
   const player=readJson(root,'apps/golf/public/courses/index.json').courses;
   const scenery=slug=>readVectors(fs.readFileSync(safePath(root,'apps/golf/public/'+player.find(c=>c.slug===slug).packUrl))).scenery;
   const tjusta=scenery('tjusta'), angso=scenery('angso');
-  const file='apps/golf/src/main.js', before='10dfb395a123532487146d0f3658b4d3abc7acbc', after='ac3067826348863dc86080e8bde632f902c02f9f';
+  const file='apps/golf/src/main.js', change='39a80b16f172f65b0ebde0927db14d57cbed28223ab921dd35b689d89e6a5fa0';
   // The range stage promotes a set of actual mat centre points. This test begins with
   // those grounds' real player vectors and enables that one placement on Tjusta only.
   const measured=structuredClone(tjusta);
   measured.rangeFacilities.placement='mat-centres';
-  assert.equal(rendererAffectsRoute(file,before,after,()=>[tjusta,measured]),true);
-  assert.equal(rendererAffectsRoute(file,before,after,()=>[angso,angso]),false);
-  assert.equal(rendererAffectsRoute(file,before,'unclassified-shared-edit',()=>[angso,angso]),true);
+  assert.equal(rendererAffectsRoute(file,change,()=>[tjusta,measured]),true);
+  assert.equal(rendererAffectsRoute(file,change,()=>[angso,angso]),false);
+  assert.equal(rendererAffectsRoute(file,'unclassified-shared-edit',()=>[angso,angso]),true);
+  const delta='@@ -8,3 +8,3 @@\n before\n-deleted\n+added\n after\n';
+  assert.equal(visualEditDigest(delta),visualEditDigest(delta.replaceAll('8,3','96,3')));
+  assert.notEqual(visualEditDigest(delta),visualEditDigest(delta+'@@ -99 +99 @@\n-old shader\n+new shader\n'));
   const old=player.find(c=>c.slug==='angso'), refreshed=structuredClone(old);
   refreshed.preparedWater.identity='0'.repeat(64);
   assert.deepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
