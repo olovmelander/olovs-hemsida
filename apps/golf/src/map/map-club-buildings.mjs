@@ -11,7 +11,7 @@
    A roof is smooth: at each corner, cells of one roof share its height. Where a tower
    or a higher wing rises out of a roof the heights jump, and a wall closes the step. */
 import { HOUSE_FLOATS } from './map-houses.mjs';
-import catalogue from '../../public/models/map-buildings.json';
+import catalogue from '../../public/models/map-buildings.json' with { type: 'json' };
 
 /* A jump between neighbouring cells larger than this is a step, not a slope: a cell
    wide plus a little covers roofs up to about 65 degrees. */

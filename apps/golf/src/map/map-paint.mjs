@@ -372,7 +372,10 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     otherBunkers: polygons(f.otherBunkers, 3),
     tees: polygons(course.holes.flatMap(hole => hole.teePads), 4),
     greens: polygons(course.holes.map(hole => hole.green.ring), 8),
-    bunkers: polygons(course.holes.flatMap(hole => hole.bunkers), 3),
+    bunkers: course.holes.flatMap(hole => hole.bunkers.map((ring, i) => {
+      const islands = hole.bunkerIslands?.[i];
+      return shape(ring, islands?.length ? islandedPath([ring, ...islands]) : ringPath(ring), 3);
+    })),
   };
   const unreachedWater = layers.water.filter(item => !item.reached);
   let allWater = null;

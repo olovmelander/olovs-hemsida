@@ -176,6 +176,19 @@ is a check that did not exist; the last column says whether it exists now.
 
 ## Decisions
 
+The December crossing review found eight mapped intersections inside the trace box. On the 2025-06-14 and
+2023-05-10 flights the hole 7 deck lies about 6 m east of the line of play on the same drain. The two hole 13
+crossings show an open bend and bank. Holes 8 and 15 have no visible crossing structure. Three roads pass over
+culverts; their internal dimensions remain unknown. The named source axes, coordinates, photographic observations
+and file digests are in `tjustabuild/mapping/crossing-review.json`.
+
+The 6 December CPU comparison found 3,873 detailed trees within 90 m of play and 3,905 map trees. Twelve of the
+extra map trees were on detailed semi-rough and 20 were in a green or tee apron. The map now omits those exact
+positions. All 3,873 remaining IDs, positions, heights and species matched. Low-quality detailed placement
+also thinned 1,718 stand representatives. The published level check covered 27
+ponds and retained the two seasonal farmland flats. The four water-island rings were below the independent
+8 m picture's interior test. All four club building masses matched the detailed GLB; the terrace is a site piece.
+
 - **26 November 2026:** the owner asked for the course to be built "following the structure", then for one more
   round "to make sure it is perfectly implemented", then for it to be added to the app, and allowed the CPU and
   GPU at full speed.
