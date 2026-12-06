@@ -450,6 +450,19 @@ export function merge(text, generated) {
   return out;
 }
 
+/** Reuse the writer's exact generated blocks and editable placeholder policy in release admission. */
+export function documentFinding(root, file, generated, about, run) {
+  try {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    const next = merge(text, generated());
+    if (text !== next) throw Error('generated content has changed');
+    if (about === 'walkthrough' && text.includes(PROMPT)) throw Error('an authored section still contains its placeholder');
+    return { level: 'ok', about, text: file + ' is current', evidence: file };
+  } catch (error) {
+    return { level: 'broken', about, text: file + ': ' + error.message, evidence: file, run };
+  }
+}
+
 /* --------------------------------------------------------------- catalogue */
 
 function visualAdmissionText(visual) {
