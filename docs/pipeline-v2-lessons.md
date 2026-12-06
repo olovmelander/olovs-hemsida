@@ -260,7 +260,7 @@ The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agric
 
 Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
 
-### First pictures of the unprepared candidate, 6 December 2026
+### Timing the hosted field tour, 6 December 2026
 
 In [the Stadium field tour](https://github.com/olovmelander/olovs-hemsida/actions/runs/47699683743),
 the hosted software renderer completed the phone and desktop Detailed frames in 119 and 241 seconds.
@@ -268,6 +268,10 @@ Chromium then took over 90 seconds to begin the next desktop document. For the s
 the tour closes Chromium and reopens the actual visitor’s saved profile state before clicking both club modes.
 A local D1 replay started in map mode, drew the desktop Detailed frame in 67 seconds, and reopened the
 two club choices in 0.8 and 0.9 seconds. Hardware still exercises the same-tab return.
+
+The full hosted release job on the verified field change took 48 min 10 s. Stadium?s round and offline circuit used 11 min 04 s, Tjusta?s 7 min 31 s and Veckefj?rden?s 9 min 02 s. Within those circuits, the real phone and desktop Detailed first frames took 79/134 s, 59/84 s and 83/105 s respectively. These are elapsed runner times. The subsequent application revision changed the map and club controls and needs its own circuit. [Timed release run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47705462410)
+
+### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
 quality step stopped before the first pictures on the missing detailed water preparation. On the same
