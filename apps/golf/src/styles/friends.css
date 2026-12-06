@@ -265,3 +265,58 @@
   .fr-shared-scores { justify-content: space-between; gap: var(--bv-space-3); }
   .fr-shared-col { display: flex; align-items: baseline; gap: 5px; justify-items: start; }
 }
+
+/* --------------------------------------- Live friend spectating & activity feed */
+.fr-live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: var(--bv-space-2);
+  border-radius: 50%;
+  background: var(--bv-turf);
+  vertical-align: middle;
+}
+.fr-live-list { display: grid; gap: var(--bv-space-2); }
+.fr-live-item {
+  border-radius: var(--bv-radius-control);
+  background: var(--bv-surface-2);
+  border: 1px solid var(--bv-hairline);
+  padding: var(--bv-space-2) var(--bv-space-3);
+}
+.fr-live-item > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bv-space-3);
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.fr-live-item > summary::-webkit-details-marker { display: none; }
+.fr-live-score, .fr-feed-score {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+.fr-live-score b, .fr-feed-score b { font-size: var(--bv-type-title3); line-height: 1.05; color: var(--bv-ink-1); }
+.fr-live-score small, .fr-feed-score small { font-size: var(--bv-type-caption); color: var(--bv-ink-2); }
+.fr-live-holes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bv-space-1);
+  padding-top: var(--bv-space-2);
+  margin-top: var(--bv-space-2);
+  border-top: 1px solid var(--bv-hairline);
+}
+.fr-live-holes > span {
+  display: grid;
+  justify-items: center;
+  min-width: 34px;
+  padding: 4px 6px;
+  border-radius: var(--bv-radius-control);
+  background: var(--bv-surface-3);
+  font-variant-numeric: tabular-nums;
+}
+.fr-live-holes small { font-size: var(--bv-type-caption); color: var(--bv-ink-3); }
+.fr-live-holes b { font-size: var(--bv-type-footnote); color: var(--bv-ink-1); }
+.fr-feed-right { display: flex; align-items: center; gap: var(--bv-space-3); flex-wrap: wrap; justify-content: flex-end; }
