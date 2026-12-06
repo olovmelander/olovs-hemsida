@@ -412,20 +412,7 @@ bake.
 
 ### 6. The first look
 
-A short GPU sitting, before any bake. Since 27 November 2026 the look that releases a course is the
-course-reviewer's, not the owner's (the owner's decision: the reviewer's verdict alone releases a
-course): `tools/course-review-pictures.mjs --ground <ground>` draws every hole of every routing in
-Detaljerad 3D from the tee, from above and on the approach (from the fairway the course's own shot plan
-plays, so a dogleg's approach is not drawn through the wood it bends round, and from at most 80 m, so a flag
-still shows on the sheet), in Lätt 3D's view of the hole
-and on the photo with its outlines; `tools/course-review-run.mjs` has `.claude/agents/course-reviewer.md` look at every sheet blind,
-as its own headless Claude in a folder outside the repository (a session inside it is given CLAUDE.md and
-the project's memory, which name the known faults: the first reviewer asked saw them and stopped);
-`visual-review.mjs --record`
-binds the look to the generation and to every sheet's bytes; each doubt is fixed and drawn again, or
-answered with a resolution or a fault; and `visual-review.mjs --check` (the rebuild's `verdict` step)
-passes when the ground is admitted. CI's `check-new` admits a new ground on that verdict as on an
-owner's acceptance.
+The release reviewer examines all routings in both modes. Each hole has a dated photograph, a tee view, an overhead view, a phone map and a native approach along the shot plan within 80 m of the pin. The plan also covers individual campus buildings, the range, practice greens, low-quality phone emulation and winter. The served build, source overlays and measured render cases must verify before the blind reviewer opens the pictures. An actionable observation blocks release until a repaired candidate receives a fresh look or evidence resolves the observation. The `pictures` and `verdict` steps run the process for changed advisory grounds as well as new ones. [Release pictures and the blind verdict](course-visual-review.md)
 
 ```sh
 node tools/course-walkthrough.mjs --ground <ground> --pictures     # prints the commands; it starts nothing
@@ -620,13 +607,13 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | Ground | Holes | Outlines | Ring review | Trees | Quality gate | Walkthrough | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
-| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (open release item source-snapshot needs its reason) |
+| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
 | `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 0 errors, 0 warnings | none | advisory, 4 open |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (open release item source-snapshot needs its reason) |
+| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

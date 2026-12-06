@@ -17,9 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: pnpm
+      - name: Install locked capture and image-test dependencies
+        run: pnpm install --frozen-lockfile
       - name: Test setup, stages, candidate identity and release rejection
         run: node --test packages/course-workflow/workflow.node-test.mjs packages/course-workflow/production.node-test.mjs
       - uses: actions/setup-python@v5
@@ -37,7 +41,7 @@ jobs:
         run: node packages/course-workflow/cli.mjs check
       - name: Audit every published ground and routing
         run: node packages/course-workflow/cli.mjs audit --check --out output/course-production/audit.json --markdown output/course-production/audit.md
-      - name: Require evidence for new and previously qualified courses
+      - name: Require evidence for new, visually changed and previously qualified courses
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |

@@ -14,6 +14,14 @@ const wait = (page, fn) => page.waitForFunction(fn, null, { timeout: 65000 });
 const home = new URL('#overlamna', base).href;
 const cardKey = 'banvy-map-round-v1:upsala';
 
+async function assertReceivedCard(page, id, tee) {
+  const snapshot = await page.evaluate(() => ({
+    id: V3DMap.round().id, strokes: V3DMap.round().scores[10]?.strokes,
+    tee: V3DMap.state.tee, shots: V3DMap.shots().length,
+  }));
+  assert.deepEqual(snapshot, { id, strokes: 5, tee, shots: 1 });
+}
+
 async function device(phone) {
   const context = await browser.newContext({
     viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 },
@@ -90,15 +98,42 @@ try {
   await source.page.getByText(/Redo att tas över/).waitFor();
   assert.equal(dropped, true);
   assert.equal(await source.page.evaluate(key => localStorage.getItem(key), cardKey), null);
+  const receiverRoutes = [];
+  target.page.on('framenavigated', frame => {
+    if (frame === target.page.mainFrame()) {
+      const url = new URL(frame.url());
+      receiverRoutes.push(url.pathname + url.search + url.hash);
+    }
+  });
   await target.page.reload();
   await target.page.getByRole('button', { name: 'Fortsätt på denna enhet' }).click();
+  // Reload as soon as the transferred card is readable, even during the first terrain draw.
   await wait(target.page, () => globalThis.V3DMap?.round().scores[10]?.strokes === 5);
-  assert.equal(await target.page.evaluate(() => V3DMap.round().id), id);
-  assert.equal(await target.page.evaluate(() => V3DMap.state.tee), playingTee);
-  assert.equal(await target.page.evaluate(() => V3DMap.shots().length), 1);
+  await assertReceivedCard(target.page, id, playingTee);
   await target.page.reload();
-  await wait(target.page, () => globalThis.V3DMap?.round().playingHole === 10);
-  assert.equal(await target.page.evaluate(() => V3DMap.shots().length), 1);
+  try {
+    await wait(target.page, () => {
+      const map = globalThis.V3DMap;
+      return map?.course.slug === 'upsala' && map.state.hole === 10 && map.round().playingHole === 10 &&
+        map.stats().frames > 0 && document.querySelector('#boot')?.classList.contains('done');
+    });
+    await assertReceivedCard(target.page, id, playingTee);
+  } catch (cause) {
+    const snapshot = await target.page.evaluate(({ cardKey, id }) => {
+      const saved = JSON.parse(localStorage.getItem(cardKey));
+      const map = globalThis.V3DMap;
+      const user = JSON.parse(localStorage.getItem('banvy_sync_user_v1'))?.id;
+      const guard = user && JSON.parse(localStorage.getItem('banvy-live-owner-v1:' + JSON.stringify([user, 'upsala', id])));
+      const summary = r => r && { sameRound: r.id === id, hole: r.playingHole, strokes: r.scores?.[10]?.strokes };
+      return {
+        title: document.title, hidden: document.hidden, ready: document.readyState,
+        boot: document.querySelector('#bmsg')?.textContent, frames: map?.stats().frames, shownHole: map?.state.hole,
+        signedIn: Boolean(user), owner: guard && { frozen: guard.frozen, revision: guard.revision, status: guard.status },
+        saved: summary(saved), opened: summary(map?.round()), shots: map?.shots().length,
+      };
+    }, { cardKey, id }).catch(error => ({ snapshotError: error.message }));
+    throw new Error('The receiving device did not reopen hole 10. ' + JSON.stringify({ receiverRoutes, snapshot, errors }), { cause });
+  }
   await target.page.locator('[data-desk-tab="score"]:visible, [data-score]:visible').first().click();
   await target.page.locator('[data-stroke-key="6"]').click();
   await source.page.reload();

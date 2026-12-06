@@ -1,24 +1,10 @@
 #!/usr/bin/env node
-/* EVERY HOLE OF A GROUND, IN BOTH MODES, AS THE REVIEWER SEES IT.
+/* Draw the release camera plan on the served build. Each private archive contains native
+   panels, dated source photographs, measured case comparisons and its own report. An
+   incomplete selection leaves the current full review pointer intact.
 
-   The owner's decision (27 November 2026): a course is released on the automated reviewer's verdict alone. This
-   draws what that reviewer looks at: one sheet a hole, for every hole of every routing of the ground, with
-     - Detaljerad 3D from the tee, from above and on the approach to the green (the desktop's player, high quality,
-       the day's light: the green complex close enough to judge its bunkers and its edge, from the fairway the
-       course's own shot plan plays: approachOnPlay), and
-     - Lätt 3D's view of the hole (the phone map), and
-     - the photo with the traced outlines, where the mapping stage drew one (render-source-overlays.py).
-   The two modes draw the same records with two renderers, so a fault in either shows as a disagreement; whether
-   the outlines match the place is the ring review's question, asked before this. Nothing on a sheet says what is
-   known to be wrong: the review is blind (.claude/agents/course-reviewer.md).
-
-     BANVY_GPU=1 node tools/course-review-pictures.mjs --ground <id> [--base <url>] [--holes 1,2]
-
-   Without --base it serves apps/golf/dist, which must be a build of what is published (pnpm --filter @banvy/golf
-   build). It writes <build>/cache/visual-review/<slug>-hNN.jpg and report.json (each sheet's sha256), and fails on
-   a console error or a view that does not settle. It first draws the photo panels of the current outlines, where the
-   mapping stage planned them and the photo is on this machine (--no-overlays leaves them as they are). Then: the course-reviewer agent on the sheets, and
-   packages/course-workflow/visual-review.mjs --record. */
+   BANVY_GPU=1 node tools/course-review-pictures.mjs --ground <id> [--base <url>] [--holes 1,2]
+   See docs/course-visual-review.md for inputs, blind admission and controlled cases. */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import net from 'node:net';
@@ -27,6 +13,10 @@ import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
+import { fileDigest } from '../packages/course-workflow/io.mjs';
+import { identity, reviewCandidate, verifyServed } from '../packages/course-workflow/visual-candidate.mjs';
+import { collectCases } from '../packages/course-workflow/render-cases.mjs';
+import { decodeReviewImage, displayedPanels, displayedPanelProof, imageReceipt, reviewReportProblems } from '../packages/course-workflow/visual-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
@@ -46,6 +36,18 @@ export const sheetId = (slug, hole) => `${slug}-h${String(hole).padStart(2, '0')
    than APPROACH_MOST_METRES: the sheet shows this view at two thirds of its size, and from 115 m a flag was three
    pixels there and a green a pale ring (the 5th, 7th and 11th, the second blind review of 6 December). */
 export const APPROACH_MOST_METRES = 80;
+// This function also runs inside the player page. All alternatives are real, rated tee marks.
+// A blocked default tee can still have a playable approach from a different tee on this hole.
+export function approachPlanForHole(n) {
+  const h=V3D.HOLES[n-1], pin=h.pin??h.green.c, attempts=[];
+  for(const tee of [undefined,...(h.tees?.marks??[]).map((_,i)=>i)]){
+    const plan=V3D.strategyCheck(n,tee), tip=plan?.line?.at(-1);
+    const reachesPin=tip && Math.hypot(tip[0]-pin[0],tip[1]-pin[1])<=1;
+    if(plan?.status==='playable' && plan.line.length>=2 && reachesPin)return {line:plan.line,tee:tee??'player-default',pin};
+    attempts.push({tee:tee??'player-default',status:plan?.status??'unavailable',points:plan?.line?.length??0});
+  }
+  throw Error('hole '+n+' has no playable approach to its surveyed pin: '+JSON.stringify(attempts));
+}
 export function approachOnPlay(line) {
   if (!(line?.length >= 2)) return null;
   const length = line.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0);
@@ -59,36 +61,18 @@ export function approachOnPlay(line) {
   return { camera: [...line[0]], pin };
 }
 
-/* The photo of a hole with its outlines, if the mapping stage drew one under one of the ground's builds: the newest.
-   A ground's routings can build in folders of their own while its photos are drawn under the first. */
-export function photoFor(builds, id, root = ROOT) {
-  const found = [];
-  const walk = dir => {
-    let entries = [];
-    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
-    for (const entry of entries) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory() && !['node_modules', 'visual-review'].includes(entry.name)) walk(full);
-      else if (entry.name === `${id}.png` && /[\\/]overlays[^\\/]*$/.test(dir)) found.push(full);
-    }
-  };
-  /* private caches stay in the checkout that fetched them: a worktree reads the main checkout's */
-  for (const checkout of new Set([root, mainCheckout(root)])) for (const build of [builds].flat()) walk(path.join(checkout, build, 'cache'));
-  return found.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0] ?? null;
-}
-
 /* The photo panels of the ground's current outlines, drawn if they are not (6 December: a ground's first review
    sheets went to the reviewer without a photo because nobody had run the mapping stage's overlay plan, and a
    re-trace left the old outlines on the photo). The plan (production-mapping.mjs) names the review it draws, the
    pinned acquisition and the private cache, which stays in the checkout that fetched it; the review is read from this
    checkout, as the outlines being judged are. Overlays of the same review are kept; a new review gets a folder of its
-   own beside the old ones, as the renderer never writes over evidence, and photoFor takes the newest. */
-export function ensureOverlays(groundId, root = ROOT, run = runMapping) {
+   own beside the old ones, as the renderer never writes over evidence, and each hole reads the pinned report. */
+export function ensureOverlays(groundId, root = ROOT, run = runMapping, preparedPlan) {
   const checkouts = [...new Set([root, mainCheckout(root)])];
-  const planPath = checkouts.map(c => path.join(c, 'output/course-workflow', groundId, 'stages/mapping/review/source-overlay-plan.json')).find(p => fs.existsSync(p));
+  const planPath = preparedPlan || checkouts.map(c => path.join(c, 'output/course-workflow', groundId, 'stages/mapping/review/source-overlay-plan.json')).find(p => fs.existsSync(p));
   if (!planPath) return { status: 'no-plan' };
   const plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));
-  const planRoot = path.resolve(path.dirname(planPath), '../../../../../..');
+  const planRoot = preparedPlan ? root : path.resolve(path.dirname(planPath), '../../../../../..');
   const option = name => plan.command[plan.command.indexOf(name) + 1];
   const source = checkouts.find(c => fs.existsSync(path.join(c, plan.sourceDirectory)));
   if (!source) return { status: 'no-photo', sourceDirectory: plan.sourceDirectory };
@@ -96,16 +80,21 @@ export function ensureOverlays(groundId, root = ROOT, run = runMapping) {
   const reviewSha = sha256(fs.readFileSync(review));
   const base = path.join(source, option('--out'));
   const parent = path.dirname(base);
+  const acquisitionSha=option('--acquisition-sha256');
+  if(sha256(fs.readFileSync(path.join(planRoot,option('--acquisition'))))!==acquisitionSha)throw Error('changed source acquisition');
   const drawn = (fs.existsSync(parent) ? fs.readdirSync(parent) : []).filter(name => name.startsWith(path.basename(base)))
     .map(name => path.join(parent, name, 'report.json')).filter(file => fs.existsSync(file))
-    .find(file => JSON.parse(fs.readFileSync(file, 'utf8')).reviewSha256 === reviewSha);
-  if (drawn) return { status: 'current', out: path.dirname(drawn) };
-  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}` : base;
+    .find(file => {
+      const report=JSON.parse(fs.readFileSync(file, 'utf8'));
+      return report.reviewSha256===reviewSha && report.acquisitionSha256===acquisitionSha;
+    });
+  if (drawn) return { status: 'current', out: path.dirname(drawn), review };
+  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}-${acquisitionSha.slice(0, 12)}` : base;
   const command = [path.join(root, 'packages/course-workflow/render-source-overlays.py'), '--review', review,
     '--acquisition', path.join(planRoot, option('--acquisition')), '--acquisition-sha256', option('--acquisition-sha256'),
     '--source-dir', path.join(source, plan.sourceDirectory), '--out', out];
   run(command, source);
-  return { status: 'drawn', out };
+  return { status: 'drawn', out, review };
 }
 
 function runMapping(command, cwd) {
@@ -124,15 +113,43 @@ const freePort = () => new Promise(resolve => { const s = net.createServer(); s.
 async function main() {
   const groundId = flag('--ground');
   if (!groundId) throw new Error('usage: course-review-pictures.mjs --ground <id> [--base <url>] [--holes 1,2]');
-  if (!GPU) console.warn('WARN: BANVY_GPU is not 1: the pictures are SwiftShader\'s, slow and not what a golfer sees');
+  if (!GPU) throw Error('BANVY_GPU=1 is required for release photographs');
   const { routings } = groundRoutings(groundId);
   if (!routings.length) throw new Error(`${groundId}: no published routing`);
   const only = flag('--holes')?.split(',').map(Number);
-  const overlays = args.includes('--no-overlays') ? { status: 'left as they are' } : ensureOverlays(groundId);
+  const expected = reviewCandidate(ROOT,groundId);
+  const views = expected.views, {candidate} = expected;
+  const relative='output/course-production/'+groundId;
+  fs.mkdirSync(path.join(ROOT,relative),{recursive:true});
+  // --prepare-review requires a new path. Archive the resulting report even for a rejected pack.
+  const ticket=fs.mkdtempSync(path.join(ROOT,relative,'release-photos-'));
+  const overlayBuild=path.relative(ROOT,path.join(ticket,'mapping')).split(path.sep).join('/');
+  execFileSync(process.execPath,[path.join(ROOT,'packages/course-workflow/production.mjs'),'--ground',groundId,'--prepare-review','--out',overlayBuild],{cwd:ROOT,stdio:'inherit'});
+  const product=JSON.parse(fs.readFileSync(path.join(ROOT,overlayBuild,'mapping-report.json'),'utf8'));
+  for(const route of candidate.routes)if(product.products.find(p=>p.slug===route.slug)?.packSha256!==candidate.packs[route.slug])
+    throw Error('photo outlines were compiled for a different player pack: '+route.slug);
+  const overlays=ensureOverlays(groundId,ROOT,runMapping,path.join(ROOT,overlayBuild,'review/source-overlay-plan.json'));
+  if (!overlays.out) throw Error('missing current source overlays for '+groundId+' ('+overlays.status+')');
+  const source = JSON.parse(fs.readFileSync(path.join(overlays.out,'report.json'),'utf8'));
+  if (!overlays.review) throw Error('missing source mapping inputs');
+  const currentReview=JSON.parse(fs.readFileSync(overlays.review,'utf8'));
+  for(const entry of [...(currentReview.mappingInputs??[]).flatMap(r=>[r.model,r.card]),...(currentReview.sourceEvidence??[])]){
+    if(fileDigest(ROOT,entry.path)!==entry.sha256)throw Error('source overlay was drawn for an earlier revision of '+entry.path);
+  }
+  if (source.groundId!==groundId || source.errors?.length) throw Error('invalid source overlay report');
+  const photos = new Map();
+  for(const plan of views.filter(v=>v.kind==='hole' && (!only || only.includes(v.hole)))){
+    const panel=source.panels.find(p=>p.id===plan.id);
+    if(panel?.status!=='rendered-awaiting-review'||!(panel.displayCoverageFraction>=.95)||panel.image!==plan.id+'.png')throw Error('missing or incomplete photograph for '+plan.id);
+    const file=path.join(overlays.out,panel.image), bytes=fs.readFileSync(file);
+    if(sha256(bytes)!==panel.sha256)throw Error('changed source overlay '+plan.id);
+    const windows=panel.sourceWindows.map(w=>({id:w.id,sha256:w.sha256,captured:[...new Set(w.sources.map(s=>s.capturedAt?.slice(0,10)))].sort()}));
+    photos.set(plan.id,{file,sha256:panel.sha256,acquisitionSha256:source.acquisitionSha256,reviewSha256:source.reviewSha256,coverage:panel.displayCoverageFraction,windows});
+  }
   console.log(`photo overlays: ${overlays.status}${overlays.out ? ` (${overlays.out})` : ''}`);
-  const out = path.join(ROOT, routings[0].build, 'cache', 'visual-review');
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out, { recursive: true });
+  const archive = path.join(ROOT, routings[0].build, 'cache', 'visual-review');
+  fs.mkdirSync(archive,{recursive:true});
+  const out = fs.mkdtempSync(path.join(archive,identity(candidate).slice(0,12)+'-'));
 
   let base = flag('--base'), server = null;
   if (!base) {
@@ -150,6 +167,8 @@ async function main() {
   }
   base = base.replace(/\/?$/, '/');
   const problems = [], sheets = [];
+  let served, cases;
+  const single=(plan,receipt,extra={})=>sheets.push({id:plan.id,plan,...receipt,panels:[receipt],...extra});
   const watch = (page, where) => {
     page.on('pageerror', error => problems.push(`${where}: ${String(error).split('\n')[0].slice(0, 240)}`));
     /* a static server has no /api/health; the app's probe of it is not the course's fault */
@@ -158,6 +177,7 @@ async function main() {
   const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
   const started = Date.now();
   try {
+    served=await verifyServed(base,candidate,path.join(ROOT,'apps/golf/dist'));
     for (const routing of routings) {
       const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/courses/index.json'), 'utf8')).courses.find(c => c.slug === routing.slug);
       const count = Array.isArray(catalogue?.holes) ? catalogue.holes.length : Number(catalogue?.holes ?? 18);
@@ -180,19 +200,49 @@ async function main() {
         await detailed.waitForFunction(([f0, n]) => window.V3D.frame() >= f0 + n && window.V3D.settled(), [f1, TAA_FRAMES], { polling: 20 });
         await detailed.evaluate(() => window.V3D.prepareCapture());
       };
+      if(await detailed.evaluate(()=>V3D.course().slug)!==routing.slug) throw Error('detailed view opened the wrong routing');
+      const plans=new Map();
+      for(const n of holes) plans.set(n,await detailed.evaluate(approachPlanForHole,n));
       for (const n of holes) {
         for (const [view, cam] of [['tee', 'tee'], ['top', 'top'], ['green', 'green']]) {
           await detailed.evaluate(([hole, mode]) => { window.V3D.goHole(hole, true, true); window.V3D.setCam(mode, true); }, [n, cam]);
-          const approach = view === 'green' && approachOnPlay(await detailed.evaluate(hole => window.V3D.strategyCheck(hole).line, n));
+          const approach = view === 'green' && approachOnPlay(plans.get(n).line);
           if (approach) await detailed.evaluate(([[x, z], [px, pz]]) => {
             const V = window.V3D;
             V.setView(x, V.probeH(x, z) + 15, z, px, V.probeH(px, pz) + 1.5, pz);
           }, [approach.camera, approach.pin]);
           await settle();
+          if(approach)shots.get(n).camera={...approach,tee:plans.get(n).tee,surveyedPin:plans.get(n).pin,distance:Math.hypot(approach.camera[0]-approach.pin[0],approach.camera[1]-approach.pin[1]),fromShotPlan:true};
           shots.get(n)[view] = await detailed.locator('body > canvas').screenshot({ type: 'jpeg', quality: 88 });
         }
       }
+      if(!only) {
+        const extras=views.filter(v=>v.slug===routing.slug && (v.kind==='detailed'||v.kind.startsWith('winter-')));
+        for(const v of extras) {
+          const winter=v.kind.startsWith('winter-');
+          await detailed.evaluate(([v,winter])=>{
+            V3D.goHole(v.hole,true,true);
+            if(winter)V3D.setPreset('winter');
+            if(v.at){const [x,z]=v.at, span=Math.max(v.span,14);V3D.setView(x-span*.52,V3D.probeH(x,z)+span*.56+(v.targetHeight??0)*.4,z-span*.95,x,V3D.probeH(x,z)+(v.targetHeight??0)*.42,z);}
+            else V3D.setCam(v.kind==='winter-crowns'?'green':'tee',true);
+          },[v,winter]);
+          await settle();
+          const info=await detailed.evaluate(()=>({camera:V3D.camInfo(),winter:V3D.winter().snow>0}));
+          single(v,imageReceipt(out,v.id+'.jpg',await detailed.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),info);
+        }
+      }
       await detailed.close();
+      if(!only){
+        const v=views.find(v=>v.slug===routing.slug && v.kind==='phone-low');
+        const phone=await browser.newPage({viewport:{width:412,height:915},deviceScaleFactor:1,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+        watch(phone,routing.slug+' detailed phone');
+        await phone.goto(base+'?bana='+routing.slug+'&karta=0&hal=1&ljus=dag&q=lo&qualitylock=1&det=1&ren=1');
+        await phone.waitForSelector('#boot.done',{timeout:240000});
+        await phone.waitForFunction(()=>V3D.quality().lowq && V3D.settled() && !V3D.v2Terrain().adapter?.stream?.loadingTiles);
+        await phone.evaluate(()=>V3D.prepareCapture());
+        single(v,imageReceipt(out,v.id+'.jpg',await phone.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),{device:'browser-emulation',quality:'low'});
+        await phone.close();
+      }
 
       /* Lätt 3D: one start, then every hole as the golfer's phone shows it */
       const map = await browser.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
@@ -209,6 +259,30 @@ async function main() {
         await map.waitForTimeout(900);
         shots.get(n).map = await map.screenshot({ type: 'jpeg', quality: 88 });
       }
+      if(await map.evaluate(()=>V3DMap.course.slug)!==routing.slug) throw Error('map opened the wrong routing');
+      const siteViews=only?[]:views.filter(v=>v.slug===routing.slug && v.kind==='map');
+      if(siteViews.length){
+        await map.evaluate(hole=>V3DMap.goHole(hole),siteViews[0].hole);
+        await map.waitForFunction(()=>V3DMap.stats().busy===0 && !V3DMap.state.flight);
+      }
+      for(const v of siteViews){
+        const mapCamera=await map.evaluate(v=>{
+          const {state,camera,course,store,invalidate}=V3DMap;
+          state.flight=null;state.follow=false;
+          const points=v.corners.flatMap(c=>{
+            const [x,z]=course.frame.toWorld(...c), y=store.heightAt(x,z)*state.exaggeration;
+            return [[x,y,z],[x,y+(v.targetHeight??0),z]];
+          });
+          camera.fit(points,{bearing:.45,tilt:.88,insets:{left:24,right:24,top:238,bottom:200},minDistance:45});
+          camera.update(); invalidate();
+          const box=points.map(p=>camera.project(...p));
+          const xs=box.map(p=>p.x), ys=box.map(p=>p.y);
+          return {viewport:[camera.state.width,camera.state.height],projected:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],distance:camera.state.distance};
+        },v);
+        await map.waitForFunction(()=>V3DMap.stats().busy===0 && !V3DMap.state.flight);
+        await map.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+        single(v,imageReceipt(out,v.id+'.jpg',await map.screenshot({type:'jpeg',quality:90}),v.panels[0]),{camera:mapCamera});
+      }
       await map.close();
 
       /* One sheet a hole, at most 1,560 px a side: a reader shrinks a larger picture before it looks, and the first
@@ -218,7 +292,7 @@ async function main() {
          in front of another, so each green complex has its own panel now). */
       const sheet = await browser.newPage({ viewport: { width: 1560, height: 1560 }, deviceScaleFactor: 1 });
       for (const n of holes) {
-        const id = sheetId(routing.slug, n), photo = photoFor(routings.map(r => r.build), id);
+        const id=sheetId(routing.slug,n), photo=photos.get(id).file;
         const img = (bytes, type) => `data:${type};base64,${bytes.toString('base64')}`;
         const panel = (title, src) => `<figure><figcaption>${title}</figcaption>${src ? `<img src="${src}">` : '<div class="none">inget foto med konturer för hålet</div>'}</figure>`;
         await sheet.setContent(`<!doctype html><meta charset="utf-8"><style>
@@ -246,23 +320,37 @@ async function main() {
             </div>
           </div>
         </main>`, { waitUntil: 'load' });
-        const bytes = await sheet.screenshot({ type: 'jpeg', quality: 86 });
-        fs.writeFileSync(path.join(out, `${id}.jpg`), bytes);
-        sheets.push({ id, slug: routing.slug, hole: n, file: `${id}.jpg`, sha256: sha256(bytes), photo: photo ? path.relative(ROOT, photo).split(path.sep).join('/') : null });
+        const rectangles=await sheet.evaluate(displayedPanels);
+        const bytes = await sheet.screenshot({ type: 'jpeg', quality: 86 }), composite=decodeReviewImage(bytes);
+        const plan=views.find(v=>v.id===id), approach=views.find(v=>v.id===id+'-approach'), shot=shots.get(n);
+        if(rectangles.length!==plan.panels.length)throw Error(id+': an expected image is absent from the composite');
+        const panels=plan.panels.map((role,i)=>{
+          const {file,...source}=photos.get(id);
+          const native=role==='photo'?fs.readFileSync(file):shot[role==='approach'?'green':role];
+          const receipt=imageReceipt(out,id+'-'+role+(role==='photo'?'.png':'.jpg'),native,role);
+          const onSheet=displayedPanelProof(composite,decodeReviewImage(native),rectangles[i]);
+          return {...receipt,onSheet,...(role==='photo'?{source}:{})};
+        });
+        sheets.push({id,plan,...imageReceipt(out,id+'.jpg',bytes,'summary'),panels});
+        const {onSheet,...nativeApproach}=panels.find(p=>p.role==='approach');
+        single(approach,nativeApproach,{camera:shot.camera});
       }
       await sheet.close();
-      console.log(`${routing.slug}: ${holes.length} holes drawn in both modes (${sheets.filter(s => s.slug === routing.slug && s.photo).length} with the photo)`);
+      console.log(`${routing.slug}: ${holes.length} holes drawn in both modes with their source photographs`);
     }
+    if(!only && !problems.length)cases=await collectCases(ROOT,base,out,candidate);
   } finally {
     await browser.close();
     server?.kill();
   }
   const published = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/courses/v2-index.json'), 'utf8')).courses.filter(c => c.groundId === groundId);
-  const report = { schemaVersion: 1, groundId, drawnOn: new Date().toISOString().slice(0, 10), gpu: GPU, seconds: Math.round((Date.now() - started) / 1000),
+  const report = { schemaVersion: 2, candidate, served, cases, groundId, drawnOn: new Date().toISOString().slice(0, 10), gpu: GPU, seconds: Math.round((Date.now() - started) / 1000),
     courses: published.map(c => c.slug).sort(), sheets, problems };
+  if(!only) problems.push(...reviewReportProblems(report,expected,out));
   fs.writeFileSync(path.join(out, 'report.json'), `${JSON.stringify(report, null, 1)}\n`);
   console.log(`${sheets.length} sheets in ${report.seconds} s: ${path.relative(ROOT, out)}${problems.length ? `\n${problems.length} problems:\n  ${problems.slice(0, 12).join('\n  ')}` : ''}`);
-  if (problems.length) process.exitCode = 1;
+  if(problems.length) throw Error(problems.join('\n'));
+  if(!only)fs.writeFileSync(path.join(archive,'current.json'),JSON.stringify({directory:path.basename(out)})+'\n');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

@@ -13,7 +13,7 @@ import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
 import { checkNewCourses } from './check-new.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
-import { admitAdvisory, admitReviewed, answer, recordVerdicts, visualReviewPath } from './visual-review.mjs';
+import { admitAdvisory, admitReviewed, answer, recordVerdicts, verifyHistoricalReview, verdictProblems, visualReviewPath } from './visual-review.mjs';
 import { main } from './cli.mjs';
 
 function repo(t) { const r = emptyRepository(); t.after(() => tidy(r)); return r; }
@@ -291,18 +291,20 @@ test('the reviewer\'s verdict admits a ground on its own: every hole looked at, 
   const report = { groundId: w.groundId, drawnOn: '2026-11-27', gpu: true, sheets: ids.map((id, i) => ({ id, sha256: String(i % 10).repeat(64) })) };
   const verdicts = { reviewer: 'test model (agent), blind look', reviewedOn: '2026-11-27', sheets: ids, looked: Object.fromEntries(ids.map(id => [id, 4])),
     doubts: { [ids[0]]: 'The green in Lätt 3D sits west of where Detaljerad 3D draws it.' }, cannotTell: {} };
-  let record = recordVerdicts({ groundId: w.groundId, graph, report, verdicts });
+  let record=recordVerdicts({groundId:w.groundId,graph,report,verdicts,historical:true});
   const write = () => writeJson(root, visualReviewPath(w.groundId), record);
   write();
-  const errors = () => admitReviewed(root, w, { publicRoot }).errors.join('; ');
+  const errors = () => verifyHistoricalReview(root,w,{publicRoot}).errors.join('; ');
   assert.match(errors(), /needs a resolution or a fault/);
   assert.match(errors(), /open release item release-review needs its reason/);
   assert.throws(() => answer(record, ids[0], 'fault', 'too short'), /sentence/);
   record = answer(record, ids[0], 'fault', 'The map draws the green 3 m west; map-course.mjs placeAll is the place to look.');
   record.open['release-review'] = 'The full fourteen-gate review is replaced by this visual review.';
   write();
-  const admitted = admitAdvisory(root, w, { publicRoot });
-  assert.deepEqual(admitted.errors, []); assert.equal(admitted.ready, true); assert.equal(admitted.admittedBy, 'reviewer');
+  assert.match(admitReviewed(root,w,{publicRoot}).errors.join('\n'),/historical visual review lacks candidate-bound/);
+  const admitted=verifyHistoricalReview(root,w,{publicRoot});
+  assert.deepEqual(admitted.errors,[]); assert.equal(admitted.validHistory,true);
+  assert.equal(admitAdvisory(root,w,{publicRoot}).ready,false);
   assert.ok(admitted.byteVerification.chunks > 469);
   for (const [change, reason] of [
     [r => { r.looked = r.looked.slice(1); }, /was not looked at/],
@@ -312,8 +314,186 @@ test('the reviewer\'s verdict admits a ground on its own: every hole looked at, 
     [r => { r.doubts[ids[0]].resolution = 'And it stands after all, as the photo shows.'; }, /not both/],
   ]) { const saved = structuredClone(record); change(record); write(); assert.match(errors(), reason); record = saved; }
   /* a look taken again keeps the answer on a sheet that did not change, and not on one that did */
-  const again = recordVerdicts({ groundId: w.groundId, graph, report, verdicts, previous: record });
+  const again = recordVerdicts({ groundId: w.groundId, graph, report, verdicts, previous: record, historical:true });
   assert.ok(again.doubts[ids[0]].fault);
-  const redrawn = recordVerdicts({ groundId: w.groundId, graph, report: { ...report, sheets: report.sheets.map((s, i) => (i ? s : { ...s, sha256: 'f'.repeat(64) })) }, verdicts, previous: record });
+  const redrawn = recordVerdicts({ groundId: w.groundId, graph, report: { ...report, sheets: report.sheets.map((s, i) => (i ? s : { ...s, sha256: 'f'.repeat(64) })) }, verdicts, previous: record, historical:true });
   assert.equal(redrawn.doubts[ids[0]].fault, null);
+});
+
+import { identity, reviewCandidate } from './visual-candidate.mjs';
+import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
+import { caseProblems, renderCasesFor } from './render-cases.mjs';
+import { PNG } from 'playwright-core/lib/utilsBundle';
+import { crownCoverage, dryMutation, waterRuns } from '../../tools/course-render-coverage.mjs';
+const hash64='a'.repeat(64);
+
+function testCases(candidate){
+  const groups={};
+  for(const name of renderCasesFor(candidate.ground)){
+    const views=name==='pine-ditch'?['ground','approach','overhead','side']:name==='shot-plan'?
+      ['recorded-west-pine','recorded-east-pine','current-west-pine','current-east-pine']:['ground','approach','overhead'];
+    const files={}, coverage={};
+    for(const view of views) {
+      coverage[view]={instances:[['trees-pine2-crown-t0',2]],tree:{key:'tall'},interior:1300,pixels:20000,fraction:.065,mutatedInterior:0};
+      for(const suffix of ['','-repeat','-without-crown','-mask'])files[view+suffix+'.png']=hash64;
+    }
+    const wet={columns:100,wet:100,longestDry:0},gap={columns:100,wet:72,longestDry:28},dry={columns:30,wet:0,longestDry:30};
+    if(name==='pine-ditch'){coverage['ditch-draped']=[wet,wet,dry];coverage['ditch-undraped']=[gap,gap,dry];}
+    if(name==='stadium-island'){coverage.island=[wet,wet,dry];coverage.islandGap=[gap,wet,dry];}
+    if(name==='pine-ditch')for(const file of ['ditch-draped.png','ditch-undraped.png'])files[file]=hash64;
+    if(name==='stadium-island')files['bro-h17-island.png']=hash64;
+    groups[name]={files,coverage,metadataSha256:hash64};
+  }
+  return {candidateDigest:identity(candidate),groups};
+}
+function syntheticCapture(expected){
+  const {candidate,views}=expected;
+  const image=(file,role,width,height)=>({role,file,sha256:hash64,width,height,colours:100,lumaDeviation:20.3});
+  const sheets=views.map(plan=>{
+    const {id,kind}=plan;
+    const w=kind==='hole'?1560:plan.width??(kind==='map'?824:1280),h=kind==='hole'?1560:plan.height??(kind==='map'?1830:720);
+    const panels=plan.panels.map(role=>({...image(kind==='hole'?id+'-'+role+(role==='photo'?'.png':'.jpg'):id+'.jpg',role,
+      role==='map'?824:role==='detailed-mobile-emulation'?412:1280,role==='map'?1830:role==='detailed-mobile-emulation'?915:720),
+      ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
+      ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
+    return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
+      camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
+  });
+  return {schemaVersion:2,groundId:candidate.ground,gpu:true,candidate,served:{candidateDigest:identity(candidate),rendererBuild:hash64,base:'http://localhost/'},cases:testCases(candidate),problems:[],sheets};
+}
+test('Both real routing plans require full-resolution approaches, source photos, every campus, winter and mobile controls',()=>{
+  for(const [ground,holes] of [['tjusta',18],['bro-hof',36]]){
+    const expected=reviewCandidate(process.cwd(),ground), report=syntheticCapture(expected);
+    assert.deepEqual(reviewReportProblems(report,expected),[]);
+    assert.equal(expected.views.filter(v=>v.kind==='approach').length,holes);
+    for(const k of ['winter-campus','winter-play','winter-crowns','phone-low','map','detailed'])assert.ok(expected.views.some(v=>v.kind===k));
+    for(const [edit,message] of [
+      [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.kind==='approach'),1),/missing or duplicate required release view/],
+      [r=>r.sheets.find(s=>s.plan.kind==='hole').panels.pop(),/missing required panel/],
+      [r=>delete r.sheets[0].panels.at(-1).onSheet,/missing displayed panel proof/],
+      [r=>r.sheets.find(s=>s.plan.kind==='approach').width=700,/undersized/],
+      [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
+      [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
+      [r=>r.sheets[0].panels.at(-1).source.coverage=.2,/source photograph/],
+      [r=>r.sheets[0].panels.at(-1).source.windows[0].captured=['2020-04-04'],/source photograph/],
+      [r=>r.sheets.find(s=>s.plan.kind==='winter-campus').winter=false,/winter setting/],
+      [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
+      [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.id.includes('-site-range-map')),1),/missing or duplicate/],
+      [r=>r.served.candidateDigest='0'.repeat(64),/another served candidate/],
+      [r=>r.candidate.mapRevision='0'.repeat(64),/another served candidate/],
+    ]){
+      const changed=structuredClone(report);edit(changed);assert.match(reviewReportProblems(changed,expected).join('\n'),message);
+    }
+    const verdicts={reviewer:'independent fixture reviewer',reviewedOn:'2026-12-06',manifestSha256:reviewManifestDigest(report),sheets:report.sheets.map(s=>s.id),looked:Object.fromEntries(report.sheets.map(s=>[s.id,s.panels.length])),doubts:{},cannotTell:{}};
+    verifyBlindLook(report,verdicts);
+    verdicts.looked[report.sheets[0].id]=1;
+    assert.throws(()=>verifyBlindLook(report,verdicts),/every panel/);
+    const first=Object.keys(report.cases.groups)[0],c=report.cases.groups[first].coverage;
+    c.ground.interior=0;
+    assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/insufficient visible crown/);
+    if(ground==='tjusta')c['ditch-draped'][1].longestDry=34;
+    else c.island[2].wet=29;
+    assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/dry interval|dry island/);
+  }
+});
+test('Preflight decodes the observed image and rejects changed bytes or a flat placeholder',t=>{
+  const dir=repo(t), image=new PNG({width:200,height:200});
+  for(let i=0;i<image.data.length;i+=4)image.data.set([((i/4)%200),Math.floor(i/800),i%255,255],i);
+  const bytes=PNG.sync.write(image), ref=imageReceipt(dir,'view.png',bytes,'fixture');
+  assert.deepEqual(imageProblems(ref,dir),[]);
+  fs.appendFileSync(safePath(dir,'view.png'),'changed bytes');assert.match(imageProblems(ref,dir).join(),/changed picture/);
+  assert.throws(()=>imageReceipt(dir,'flat.png',PNG.sync.write(new PNG({width:200,height:200})),'fixture'),/blank/);
+});
+test('Dropping the observed crown and cutting a wet ribbon fail separately while a dry neighbouring interval stays dry',()=>{
+  const base=new PNG({width:75,height:50}),hidden=new PNG({width:75,height:50});
+  for(let i=0;i<base.data.length;i+=4){base.data.set([60,99,32,255],i);hidden.data.set([60,99,32,255],i);}
+  for(let x=20;x<52;x++)for(let y=10;y<32;y++)base.data.set([30,42,18,255],4*(y*75+x));
+  const observation={pixels:Array.from({length:9},(_,i)=>({x:36,y:32-Math.floor(i/3)*11}))};
+  assert.ok(crownCoverage(base,base,hidden,observation).interior>300);
+  assert.equal(crownCoverage(hidden,hidden,hidden,observation).interior,0);
+  for(let x=0;x<55;x++)base.data.set([81,131,152,255],4*(38*75+x));
+  const windows=[[0,54,34,41],[58,74,34,41]];
+  assert.deepEqual(waterRuns(base,windows).map(w=>w.wet),[55,0]);
+  assert.deepEqual(waterRuns(dryMutation(base,15,28,34,41),windows).map(w=>w.wet),[41,0]);
+});
+
+import { readVectors, visualPlayerEntry } from './visual-candidate.mjs';
+import { rendererAffectsRoute, visualEditDigest } from './visual-impact.mjs';
+
+test('release selection scopes the measured-mat renderer to its ground and preserves a matching prepared refresh', () => {
+  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+  const player=readJson(root,'apps/golf/public/courses/index.json').courses;
+  const scenery=slug=>readVectors(fs.readFileSync(safePath(root,'apps/golf/public/'+player.find(c=>c.slug===slug).packUrl))).scenery;
+  const tjusta=scenery('tjusta'), angso=scenery('angso');
+  const file='apps/golf/src/main.js', change='39a80b16f172f65b0ebde0927db14d57cbed28223ab921dd35b689d89e6a5fa0';
+  // The range stage promotes a set of actual mat centre points. This test begins with
+  // those grounds' real player vectors and enables that one placement on Tjusta only.
+  const measured=structuredClone(tjusta);
+  measured.rangeFacilities.placement='mat-centres';
+  assert.equal(rendererAffectsRoute(file,change,()=>[tjusta,measured]),true);
+  assert.equal(rendererAffectsRoute(file,change,()=>[angso,angso]),false);
+  assert.equal(rendererAffectsRoute(file,'unclassified-shared-edit',()=>[angso,angso]),true);
+  const delta='@@ -8,3 +8,3 @@\n before\n-deleted\n+added\n after\n';
+  assert.equal(visualEditDigest(delta),visualEditDigest(delta.replaceAll('8,3','96,3')));
+  assert.notEqual(visualEditDigest(delta),visualEditDigest(delta+'@@ -99 +99 @@\n-old shader\n+new shader\n'));
+  const old=player.find(c=>c.slug==='angso'), refreshed=structuredClone(old);
+  refreshed.preparedWater.identity='0'.repeat(64);
+  assert.deepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
+  refreshed.preparedWater.sha256='b'.repeat(64);
+  assert.notDeepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
+});
+
+test('CI rechecks an existing advisory routing when its rendered metadata changes and leaves its neighbour alone', t => {
+  const root=repo(t),tjusta='tjusta',bro='bro-hof';
+  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+  const routes=[{slug:'tjusta',groundId:tjusta},{slug:'bro-hof-stadium',groundId:bro}];
+  const player={courses:routes.map(r=>({slug:r.slug,sha256:hash64,preparedWater:{url:'water.bin',sha256:hash64,identity:hash64}}))};
+  writeJson(root,'apps/golf/public/courses/v2-index.json',{courses:routes});
+  writeJson(root,'apps/golf/public/courses/index.json',player);
+  for(const entry of routes){
+    const w=workflowTemplate({groundId:entry.groundId,name:entry.groundId,courses:[{slug:entry.slug,holes:18}],bbox:[16,59,16.1,59.1]});
+    w.releasePolicy='advisory';writeJson(root,'course-workflows/'+w.groundId+'/workflow.json',w);
+  }
+  git('init','-q');git('config','user.name','Test');git('config','user.email','test@example.invalid');git('add','apps/golf/public/courses','course-workflows');
+  git('-c','commit.gpgsign=false','commit','-qm','base');const base=git('rev-parse','HEAD');
+  const check=()=>checkNewCourses(root,base,{checkAcceptance:(_,w)=>({groundId:w.groundId,ready:true,errors:[]})}).grounds.map(g=>g.groundId);
+  player.courses[1].preparedWater.identity='b'.repeat(64);
+  writeJson(root,'apps/golf/public/courses/index.json',player);assert.deepEqual(check(),[]);
+  player.courses[0].preparedWater.sha256='c'.repeat(64);
+  writeJson(root,'apps/golf/public/courses/index.json',player);assert.deepEqual(check(),[tjusta]);
+});
+
+test('a later blind look cannot erase an actionable fault on either ground by redrawing the sheet', () => {
+  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+  for(const ground of ['tjusta','bro-hof']){
+    const expected=reviewCandidate(root,ground),report=syntheticCapture(expected);
+    const previous=readJson(root,visualReviewPath(ground)), w=readJson(root,'course-workflows/'+ground+'/workflow.json');
+    const graph={courses:expected.candidate.routes.map(r=>({slug:r.slug,groundManifest:{sha256:expected.candidate.groundSha256}}))};
+    const sheet=ground==='tjusta'?'tjusta-h13':'bro-hof-stadium-h17';
+    previous.doubts[sheet]={reason:'The visible crown appears sparse in this native approach.',fault:'An actionable rendering fault must be examined at the original pose.',resolution:null};
+    const verdicts={reviewer:'independent fixture reviewer',reviewedOn:'2026-12-06',manifestSha256:reviewManifestDigest(report),sheets:report.sheets.map(s=>s.id),looked:Object.fromEntries(report.sheets.map(s=>[s.id,s.panels.length])),doubts:{},cannotTell:{}};
+    const next=recordVerdicts({groundId:ground,graph,report,verdicts,previous});
+    const key='doubts@'+sheet;
+    assert.equal(next.carried[key].previousSheetSha256,previous.drawn.sheets[sheet]);
+    assert.match(verdictProblems(root,w,next).join('\n'),/actionable visual fault/);
+    const file='course-workflows/'+ground+'/visual-case-baseline.json';
+    answer(next,key,'resolution','The fixed camera and measured crown now document the observation.');
+    assert.match(verdictProblems(root,w,next).join('\n'),/requires current, named evidence/);
+    next.carried[key].evidence={path:file,sha256:fileDigest(root,file)};
+    assert.ok(!verdictProblems(root,w,next).some(e=>e.startsWith(sheet+':')));
+  }
+});
+
+test('native images must actually be visible inside a nonblank composite sheet',()=>{
+  const native=new PNG({width:220,height:160}), sheet=new PNG({width:330,height:240});
+  for(let y=0;y<240;y++)for(let x=0;x<330;x++)sheet.data.set([x%255,y%255,99,255],4*(y*330+x));
+  for(let y=0;y<160;y++)for(let x=0;x<220;x++){
+    const color=[60+Math.round(x/8),90+Math.round(x/8),50+Math.round(y/8),255];
+    native.data.set(color,4*(y*220+x));sheet.data.set(color,4*((y+25)*330+x+35));
+  }
+  const rectangle=[35,25,220,160];
+  assert.equal(displayedPanelProof(sheet,native,rectangle).matched,81);
+  assert.throws(()=>displayedPanelProof(sheet,native,[290,25,220,160]),/clipped/);
+  for(let y=25;y<185;y++)for(let x=35;x<255;x++)sheet.data.set([74,104,60,255],4*(y*330+x));
+  assert.throws(()=>displayedPanelProof(sheet,native,rectangle),/native pixels differ/);
 });
