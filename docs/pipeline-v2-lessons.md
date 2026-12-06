@@ -174,3 +174,13 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
+- **Count the features actually shown to each reviewer.** The default sheets omitted all 37
+  Tjusta fairway pieces and 48 Bro Hof fairway and waste polygons. A targeted enlargement
+  could show them, yet the record could certify a full look without one. Bring the traced
+  inventory, rendered panels and both reviewers' counts together at stage 3. Record the
+  dates and sheet identity. An old review without that evidence is due for a new look.
+  Keep the earlier verdict as history and repeat the inspection only where proof is missing.
+  The first full replay produced 106 Tjusta, 182 Stadium and 167 Castle panels for each
+  look. The blind Tjusta reviewer questioned the patch beside the first tee but missed
+  the measured indentation on the main fairway. A visual look and a measured boundary
+  residual answer different questions.

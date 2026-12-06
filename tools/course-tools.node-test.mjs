@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { pinnedFiles, pinProduction } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
+import { looksOwed } from '../packages/course-geo/mapping/ring-review.mjs';
 import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course-rebuild.mjs';
 import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
@@ -108,10 +109,17 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   const render = (blind, only) => [blind ? 'blind' : 'scored', only ? only.join(',') : 'every ring'];
   const four = ['a', 'b', 'c', 'd'];
   assert.deepEqual(sheetCommands([{ ids: four, first: four, second: null }], render), [['scored', 'every ring'], ['blind', 'every ring']], 'a ground looked at for the first time');
-  assert.deepEqual(sheetCommands([{ ids: four, first: [], second: [] }, { ids: ['e'], first: [], second: null }], render), [], 'every ring stands as it was looked at');
+  assert.deepEqual(sheetCommands([{ ids: four, first: [], second: [] }], render), [], 'both reviewers saw the unchanged features');
+  assert.deepEqual(sheetCommands([{ ids: four, first: [], second: [] }, { ids: ['e'], first: [], second: null }], render), [['blind', 'e']], 'a recorded first look cannot stand in for the missing blind look');
   assert.deepEqual(sheetCommands([{ ids: four, first: ['b'], second: ['c'] }], render), [['scored', 'b'], ['blind', 'c,b']], 'the second reviewer has not seen what this trace moved either');
   assert.deepEqual(sheetCommands([{ ids: four, first: ['b'], second: null }, { ids: ['e', 'f'], first: [], second: [] }], render), [['scored', 'b'], ['blind', 'a,b,c,d']], 'no second look yet: all of that build, blind');
-  assert.deepEqual(commandsOf(full.find(step => step.id === 'sheets')), [], 'Bro Hof\'s rings stand as they were looked at');
+  const owed = ['brohofbuild', 'brohofcastlebuild'].map(build => looksOwed(build));
+  const expected = sheetCommands(owed, (blind, only) => ({ blind, only }));
+  const sheets = commandsOf(full.find(step => step.id === 'sheets'));
+  assert.deepEqual(sheets.map(args => ({
+    blind: args.includes('--blind'),
+    only: args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null,
+  })), expected, 'both Bro Hof routings participate in each look they still owe');
   assert.match(full.find(step => step.id === 'roofs').commands[0].join(' '), /rebind-roof-colours\.mjs --ground bro-hof --slug bro-hof-stadium --write$/);
   assert.match(full.find(step => step.id === 'layers').commands[0].join(' '), /packages\/course-geo\/mapping\/build-layers\.py --config brohofbuild\/mapping\/trace-config\.json$/,
     'one layer builder for every ground: a ground brings its layer decisions, not a copy of the script');
@@ -361,8 +369,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.ok(grounds().length >= 11 && grounds().includes('bro-hof'));
   const levels = ['broken', 'todo', 'owner', 'known', 'ok'];
   const broHof = await examine('bro-hof');
-  assert.deepEqual(broHof.filter(finding => finding.level === 'broken' || finding.level === 'todo').map(finding => `${finding.about}: ${finding.text}`), [],
-    'Bro Hof is the ground built with every step: nothing in it may be broken or left to do without the owner');
+  const missingReceipts = ['brohofbuild', 'brohofcastlebuild']
+    .filter(build => JSON.parse(fs.readFileSync(path.join(ROOT, build, 'mapping/ring-review.json'))).schemaVersion === 2)
+    .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
+  assert.deepEqual(broHof.filter(finding => finding.level === 'broken' || finding.level === 'todo').map(finding => `${finding.about}: ${finding.text}`), missingReceipts,
+    'the doctor identifies each dated review that lacks rendered evidence');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -464,6 +475,22 @@ test('the reviewer that releases a course looks blind: its own Claude, outside t
   assert.ok(blindFolderProblems(path.join(ROOT, 'tools', 'x')).some(problem => /CLAUDE\.md/.test(problem)), 'a folder inside the repository is refused: its CLAUDE.md would reach the reviewer');
   const brief = briefOf(fs.readFileSync(path.join(ROOT, '.claude/agents/course-reviewer.md'), 'utf8'));
   assert.ok(!brief.startsWith('---') && /verdicts|doubts/.test(brief) && /stop/.test(brief), 'the brief is the agent\'s, without its header, and still tells it to stop when it is not blind');
+});
+
+test('the isolated ring reviewer receives the actual blind JPEGs from this capture', async t => {
+  const { blindRingSheets } = await import('./course-review-run.mjs');
+  const folder = temporary(t), manifest = path.join(folder, 'manifest.json');
+  const sheet = { file: 'fairway-1.jpg', sha256: sha('original image'), panels: [{ id: 'fairway-1' }] };
+  put(folder, sheet.file, 'original image');
+  const capture = { schemaVersion: 1, blind: true, sheets: [sheet] };
+  const write = data => fs.writeFileSync(manifest, JSON.stringify(data));
+  write(capture);
+  assert.equal(blindRingSheets(manifest).digest, sha(JSON.stringify(capture)));
+  write({ ...capture, blind: false });
+  assert.throws(() => blindRingSheets(manifest), /blind/);
+  write(capture);
+  put(folder, sheet.file, 'different image');
+  assert.throws(() => blindRingSheets(manifest), /changed blind sheet/);
 });
 
 test('the rehearsal runs what the pull request\'s pipelines run, and says what it leaves out and why', () => {

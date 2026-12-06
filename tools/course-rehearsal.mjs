@@ -53,6 +53,9 @@ export function rehearsalPlan({ groundId = null, main = ROOT, baseSha = '<the ba
     step('hole-controls', 'every course\'s per-hole source controls', pixi('packages/course-geo/acquisition/plan-hole-source-controls.mjs')),
     step('synthetic', 'the synthetic v2 graph', node('packages/course-v2/check-synthetic.mjs')),
     { ...step('suite', 'the whole suite: vitest and every node test file', pnpm('test')), retry: true },
+    step('mapping-tests', 'the surface sheet renderer on a synthetic orthophoto', {
+      run: 'pixi', args: ['run', '--manifest-path', path.join(main, TOOLCHAIN, 'pixi.toml'), '--frozen', '-e', 'mapping', 'python', '-m', 'unittest', 'discover', '-s', 'packages/course-geo/mapping'],
+    }),
     step('renderer', 'the isolated renderer proof', node('packages/course-v2/check-renderer-build.mjs')),
     step('build', 'the player, and its isolated v2 debug chunk', pnpm('--filter', '@banvy/golf', 'build'), node('packages/course-v2/check-app-build.mjs')),
     step('prepared', 'the prepared data against the build', node('tools/check-prepared-startup.mjs', '--public', 'apps/golf/dist')),
@@ -69,7 +72,11 @@ export function rehearsalPlan({ groundId = null, main = ROOT, baseSha = '<the ba
 }
 
 /** A step's command as it is typed, for the plan and the logs. */
-export const shown = command => `${command.run === 'pixi' ? 'pixi run node' : command.run} ${(command.run === 'pixi' ? command.args.slice(5) : command.args).join(' ')}`;
+export function shown(command) {
+  if (command.run !== 'pixi') return [command.run, ...command.args].join(' ');
+  if (command.args[4] === 'node') return ['pixi run node', ...command.args.slice(5)].join(' ');
+  return ['pixi run --manifest-path packages/course-geo/toolchain/pixi.toml', ...command.args.slice(3)].join(' ');
+}
 
 function execute(command, cwd, log) {
   return new Promise(resolve => {
