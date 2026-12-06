@@ -37,9 +37,23 @@ export const sheetId = (slug, hole) => `${slug}-h${String(hole).padStart(2, '0')
    pixels there and a green a pale ring (the 5th, 7th and 11th, the second blind review of 6 December). */
 export const APPROACH_MOST_METRES = 80;
 
-function setCaptureGuide(enabled) {
-  if (V3D.caddie().strategyOn !== enabled) document.getElementById('strategyBtn').click();
+export function setCaptureGuide(enabled) {
+  if (V3D.caddie().strategyOn === enabled) return null;
+  document.getElementById('strategyBtn').click();
   if (V3D.caddie().strategyOn !== enabled) throw Error('Could not set the shot guide for this capture');
+  return document.getElementById('toast')?.textContent || null;
+}
+
+export function captureGuideNoticeGone(message) {
+  const toast = document.getElementById('toast');
+  return !toast || toast.textContent !== message ||
+    (!toast.classList.contains('show') && getComputedStyle(toast).opacity === '0');
+}
+
+async function waitForGuideNotice(page, message) {
+  // The photographer clicked the real button. Let only that acknowledgement
+  // fade before the native picture. Any later app notice remains visible.
+  if (message) await page.waitForFunction(captureGuideNoticeGone, message, { polling: 50, timeout: 10000 });
 }
 
 function setApproachCamera({camera: [x,z], pin: [px,pz]}) {
@@ -216,9 +230,9 @@ async function main() {
         for (const [view, cam] of [['tee', 'tee'], ['top', 'top'], ['green', 'green']]) {
           await detailed.evaluate(([hole, mode]) => { window.V3D.goHole(hole, true, true); window.V3D.setCam(mode, true); }, [n, cam]);
           const approach = view === 'green' && approachOnPlay(plans.get(n).line);
-          await detailed.evaluate(setCaptureGuide, !approach);
+          const guideNotice = await detailed.evaluate(setCaptureGuide, !approach);
           if (approach) await detailed.evaluate(setApproachCamera, approach);
-          await settle();
+          await Promise.all([settle(), waitForGuideNotice(detailed, guideNotice)]);
           if(approach)shots.get(n).camera={...approach,tee:plans.get(n).tee,surveyedPin:plans.get(n).pin,distance:Math.hypot(approach.camera[0]-approach.pin[0],approach.camera[1]-approach.pin[1]),fromShotPlan:true,shotGuide:await detailed.evaluate(()=>V3D.caddie().strategyOn)};
           shots.get(n)[view] = await detailed.locator('body > canvas').screenshot({ type: 'jpeg', quality: 88 });
         }
@@ -251,11 +265,11 @@ async function main() {
         single(v,imageReceipt(out,v.id+'.jpg',await phone.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),{...mobile,shotGuide:await phone.evaluate(()=>V3D.caddie().strategyOn)});
         const near=views.find(view=>view.slug===routing.slug && view.kind==='phone-low-approach');
         const camera=shots.get(near.hole).camera;
-        await phone.evaluate(setCaptureGuide,false);
+        const guideNotice = await phone.evaluate(setCaptureGuide,false);
         await phone.evaluate(setApproachCamera,camera);
         const first=await phone.evaluate(()=>V3D.frame());
         await phone.waitForFunction(f=>V3D.frame()>=f+4 && V3D.settled() && !V3D.v2Terrain().adapter?.stream?.loadingTiles,first);
-        await phone.evaluate(()=>V3D.prepareCapture());
+        await Promise.all([phone.evaluate(()=>V3D.prepareCapture()),waitForGuideNotice(phone,guideNotice)]);
         const framing=await phone.evaluate(n=>{
           const h=V3D.HOLES[n-1],project=([x,z])=>V3D.project(x,V3D.terrainH(x,z),z);
           return {shotGuide:V3D.caddie().strategyOn,viewport:[innerWidth,innerHeight],flag:V3D.flagScreen(n),

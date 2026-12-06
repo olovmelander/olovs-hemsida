@@ -854,6 +854,30 @@ test('a blocked default tee never masquerades as an approach; a playable alterna
   }finally{delete globalThis.V3D;}
 });
 
+test('release pictures wait for their own guide notice and preserve other real player notices', async () => {
+  const {setCaptureGuide, captureGuideNoticeGone} = await import('./course-review-pictures.mjs');
+  let enabled = true, showing = false, opacity = '0';
+  const toast = {textContent:'Course loading',classList:{contains:() => showing}};
+  const button = {click() { enabled = !enabled; showing = true; toast.textContent = 'Spellinje av'; }};
+  globalThis.V3D = {caddie:() => ({strategyOn:enabled})};
+  globalThis.document = {getElementById:id => id === 'strategyBtn' ? button : toast};
+  globalThis.getComputedStyle = () => ({opacity});
+  try {
+    assert.equal(setCaptureGuide(true), null);
+    assert.equal(toast.textContent, 'Course loading');
+    const message = setCaptureGuide(false);
+    assert.equal(message, 'Spellinje av');
+    assert.equal(captureGuideNoticeGone(message), false); // first fade-in frame
+    showing = false; opacity = '.4';
+    assert.equal(captureGuideNoticeGone(message), false); // still fading out
+    opacity = '0';
+    assert.equal(captureGuideNoticeGone(message), true);
+    showing = true; opacity = '1'; toast.textContent = 'Connection lost';
+    assert.equal(captureGuideNoticeGone(message), true);
+    assert.equal(toast.textContent, 'Connection lost');
+  } finally { delete globalThis.V3D; delete globalThis.document; delete globalThis.getComputedStyle; }
+});
+
 /* Actual ground and GPK1 bytes, including the id-less packs published before
    the crossing gate. All mutations stay in memory. */
 function drawingFixture(slug) {
