@@ -233,6 +233,8 @@ or an owner decision. An unpublished ground keeps an explicit missing candidate 
 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
+Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
@@ -255,3 +257,13 @@ sent the user back to its passing pre-bake check. Classify the absent or stale G
 using the same pack and ground evidence as the phased quality gate. Point to first pictures,
 the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
+
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
