@@ -224,6 +224,13 @@ one change with one bake:
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)
 
+- **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
+independent survey controls. The map bake verified the number of campus parts without establishing who
+operates each building. Reference qualification now reports those outstanding source and facility facts
+alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
+manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
+or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
@@ -234,3 +241,7 @@ check independently rejects missing or stale products. On the previous served re
 and Castle both verified all four prepared product families. Removing only Stadium's existing water from
 a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
 still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
+
+Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
+
+A shared visual change reopened qualification on all twelve grounds. For eight of them the initial instruction to take release pictures ended immediately at a missing production profile. The release check and Course Doctor now report the profile or dated photo pin that the camera needs before a GPU is reserved. The photographer uses the same prerequisite, and a ground with its sources ready still proceeds to the blind review.
