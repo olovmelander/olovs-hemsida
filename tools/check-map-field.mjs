@@ -797,22 +797,27 @@ expect(detailed.includes(`bana=${SLUG}`) && detailed.includes('karta=0'), `the 3
 await phone.goto(detailed, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
 expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3D)), 'the 3D button opens the detailed course on a phone, and stays there');
-await phone.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'domcontentloaded' });
-if (GPU) await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-// The first link above boots the real detailed engine. This historical URL must select that same mode and course.
-await phone.locator('#bootMode').filter({ hasText: 'Detaljerad 3D' }).waitFor({ state: 'attached' });
-const legacyCourse = new URLSearchParams(new URL(await phone.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
-expect(!(await isMap(phone)) && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
+await phone.close();
+// Open the historical bookmark independently of the first engine's WebGL context and ongoing terrain requests.
+const bookmark = await context.newPage();
+await bookmark.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'commit' });
+await bookmark.locator('#bootMode:not([hidden])').waitFor({ state: 'attached', timeout: 60000 });
+if (GPU) await bookmark.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
+const legacyCourse = new URLSearchParams(new URL(await bookmark.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
+expect(!(await isMap(bookmark)) && await bookmark.locator('#bootMode').textContent() === 'Detaljerad 3D'
+  && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
   'a direct detailed link selects the same detailed course on a phone');
+await bookmark.close();
 /* Since 27 November the start menu is one lobby of clubs, and a club opens its own page in
    the golfer's last mode, else the device's (Lätt 3D on a phone, checked on a fresh phone
    below). This phone has just used the detailed course. */
-await phone.goto(BASE, { waitUntil: 'domcontentloaded' });
-await phone.locator('#home .home-club').first().click({ timeout: 60000 });
-await phone.locator('#courseSheet[open]').waitFor();
-expect(await phone.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
-  && await phone.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
-await phone.close();
+const lobby = await context.newPage();
+await lobby.goto(BASE, { waitUntil: 'domcontentloaded' });
+await lobby.locator('#home .home-club').first().click({ timeout: 60000 });
+await lobby.locator('#courseSheet[open]').waitFor();
+expect(await lobby.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
+  && await lobby.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
+await lobby.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
   ...phoneScreen,
