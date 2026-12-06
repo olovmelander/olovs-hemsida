@@ -1022,11 +1022,13 @@ expect(golferProblems.length === 0, `the whole round without a console error${go
 await roundContext.close();
 
 const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const desktop = await desktopContext.newPage();
-await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
-await desktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(desktop)), 'a computer still opens the detailed course');
+const detailedDesktop = await desktopContext.newPage();
+await detailedDesktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
+await detailedDesktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
+expect(!(await isMap(detailedDesktop)), 'a computer still opens the detailed course');
+await detailedDesktop.close();
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
+const desktop = await desktopContext.newPage();
 await desktop.goto(BASE, { waitUntil: 'domcontentloaded' });
 await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
 await desktop.locator('#courseSheet[open]').waitFor();
