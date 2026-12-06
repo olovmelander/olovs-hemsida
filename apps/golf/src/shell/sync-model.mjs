@@ -32,6 +32,7 @@ const emptyMeta = () => ({
   userId: null,
   lastSyncedAt: 0,
   handicapUpdatedAt: 0,
+  hcpProfileUpdatedAt: 0,
   bagUpdatedAt: 0,
   roundUpdatedAt: {},
   roundDeletedAt: {},
@@ -48,6 +49,7 @@ export function readSyncMeta(storage) {
     userId: typeof raw.userId === 'string' ? raw.userId : null,
     lastSyncedAt: Number(raw.lastSyncedAt) || 0,
     handicapUpdatedAt: Number(raw.handicapUpdatedAt) || 0,
+    hcpProfileUpdatedAt: Number(raw.hcpProfileUpdatedAt) || 0,
     bagUpdatedAt: Number(raw.bagUpdatedAt) || 0,
     roundUpdatedAt: raw.roundUpdatedAt && typeof raw.roundUpdatedAt === 'object' ? { ...raw.roundUpdatedAt } : {},
     roundDeletedAt: raw.roundDeletedAt && typeof raw.roundDeletedAt === 'object' ? { ...raw.roundDeletedAt } : {},
@@ -63,6 +65,14 @@ export function writeSyncMeta(storage, meta) {
 export function markHandicapDirty(storage, at = Date.now()) {
   const meta = readSyncMeta(storage);
   meta.handicapUpdatedAt = Math.max(at, meta.handicapUpdatedAt + 1);
+  meta.dirty = true;
+  writeSyncMeta(storage, meta);
+  return meta;
+}
+
+export function markHcpProfileDirty(storage, at = Date.now()) {
+  const meta = readSyncMeta(storage);
+  meta.hcpProfileUpdatedAt = Math.max(at, meta.hcpProfileUpdatedAt + 1);
   meta.dirty = true;
   writeSyncMeta(storage, meta);
   return meta;
@@ -120,7 +130,7 @@ function restoredMeta(storage, at, keys, previous) {
   const restored = key => !keys || keys.includes(key);
   const hasBefore = key => Object.hasOwn(previous, key);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  for (const [field, key] of [['handicap', MAP_KEYS.handicap], ['bag', BAG_KEY]]) {
+  for (const [field, key] of [['handicap', MAP_KEYS.handicap], ['hcpProfile', MAP_KEYS.hcpProfile], ['bag', BAG_KEY]]) {
     if (!restored(key) || readText(storage, key, null) === (hasBefore(key) ? previous[key] : null)) continue;
     const stamp = field + 'UpdatedAt';
     meta[stamp] = Math.max(at, meta[stamp] + 1);
@@ -175,7 +185,7 @@ export function markRestoredDataDirty(storage, at = Date.now(), keys = null, pre
   return next;
 }
 
-const personalKeys = new Set([MAP_KEYS.rounds, MAP_KEYS.shots, MAP_KEYS.handicap, BAG_KEY, SYNC_META_KEY, 'banvy-map-diary-v1', 'banvy-play-rounds-v1']);
+const personalKeys = new Set([MAP_KEYS.rounds, MAP_KEYS.shots, MAP_KEYS.handicap, MAP_KEYS.hcpProfile, BAG_KEY, SYNC_META_KEY, 'banvy-map-diary-v1', 'banvy-play-rounds-v1']);
 const personalPrefixes = [`${ROUND_KEY}:`, `${HOLE_KEY}:`, 'banvy-map-gps-v1:', 'banvy-live-owner-v1:', 'banvy-play-checkpoint-v1:', 'banvy-play-ntp-v1:', 'banvy_sim_pending_v1:'];
 const isPersonalKey = key => personalKeys.has(key) || personalPrefixes.some(prefix => key?.startsWith(prefix));
 const accountCacheKey = userId => 'banvy_sync_cache_v1:' + (userId ? 'user:' + encodeURIComponent(userId) : 'guest');
@@ -260,9 +270,12 @@ export function selectSyncUser(storage, userId, previousUserId = readSyncMeta(st
 }
 
 export function writePlayerProfile(storage, field, value, at = Date.now(), writeValue = null) {
-  if (field !== 'handicap' && field !== 'bag') throw new Error('Okänt spelarval.');
-  const key = field === 'handicap' ? MAP_KEYS.handicap : BAG_KEY;
-  const text = value === null ? null : field === 'bag' ? JSON.stringify({ version: 3, clubs: value }) : String(value);
+  if (field !== 'handicap' && field !== 'bag' && field !== 'hcpProfile') throw new Error('Okänt spelarval.');
+  const key = field === 'handicap' ? MAP_KEYS.handicap : field === 'hcpProfile' ? MAP_KEYS.hcpProfile : BAG_KEY;
+  const text = value === null ? null
+    : field === 'bag' ? JSON.stringify({ version: 3, clubs: value })
+    : field === 'hcpProfile' ? JSON.stringify(value)
+    : String(value);
   if (storage && storage.getItem(key) === text) return false;
   const meta = readSyncMeta(storage);
   const stamp = field + 'UpdatedAt';
@@ -300,6 +313,16 @@ function readRawHandicap(storage) {
   return Number.isFinite(n) ? Math.round(n) : null;
 }
 
+function readRawHcpProfile(storage) {
+  const text = readText(storage, MAP_KEYS.hcpProfile, null);
+  if (!text) return null;
+  try {
+    const parsed = JSON.parse(text);
+    if (parsed && typeof parsed === 'object') return parsed;
+  } catch { /* ignore damaged profile */ }
+  return null;
+}
+
 /* Assemble the client payload for POST /api/sync.
    Legacy local data created before cloud sync existed gets timestamp 1 (or
    record.endedAt for rounds) so it uploads cleanly to a fresh account without
@@ -307,11 +330,14 @@ function readRawHandicap(storage) {
 export function buildSyncPayload(storage) {
   const meta = readSyncMeta(storage);
   const handicap = readRawHandicap(storage);
+  const hcpProfile = readRawHcpProfile(storage);
   const bag = readRawBag(storage);
 
   const profile = {
     handicap,
     handicapUpdatedAt: meta.handicapUpdatedAt || (handicap !== null ? 1 : 0),
+    hcpProfile,
+    hcpProfileUpdatedAt: meta.hcpProfileUpdatedAt || (hcpProfile !== null ? 1 : 0),
     bag,
     bagUpdatedAt: meta.bagUpdatedAt || (bag !== null ? 1 : 0),
   };
@@ -400,7 +426,7 @@ const revision = entry => Math.max(entry?.updatedAt || 0, entry?.deletedAt || 0)
 function reconcileReply(response, sent, current, dirty) {
   let pending = false;
   const profile = { ...response.profile };
-  for (const field of ['handicap', 'bag']) {
+  for (const field of ['handicap', 'hcpProfile', 'bag']) {
     const stamp = field + 'UpdatedAt';
     if (current.profile[stamp] <= sent.profile[stamp]) continue;
     // A different tab may already have applied a newer canonical response.
@@ -437,11 +463,14 @@ export function applySyncResponse(storage, response, userId, sent = null) {
   const { profile, rounds, shotSets, pending = false } = sent ? reconcileReply(response, sent, buildSyncPayload(storage), readSyncMeta(storage).dirty) : response;
   const nextMeta = {
     ...emptyMeta(), userId, lastSyncedAt: Number(response.syncedAt) || Date.now(),
-    handicapUpdatedAt: Number(profile.handicapUpdatedAt) || 0, bagUpdatedAt: Number(profile.bagUpdatedAt) || 0,
+    handicapUpdatedAt: Number(profile.handicapUpdatedAt) || 0,
+    hcpProfileUpdatedAt: Number(profile.hcpProfileUpdatedAt) || 0,
+    bagUpdatedAt: Number(profile.bagUpdatedAt) || 0,
     dirty: pending,
   };
   const changes = new Map();
   if (nextMeta.handicapUpdatedAt) changes.set(MAP_KEYS.handicap, profile.handicap == null ? null : String(profile.handicap));
+  if (nextMeta.hcpProfileUpdatedAt) changes.set(MAP_KEYS.hcpProfile, profile.hcpProfile == null ? null : JSON.stringify(profile.hcpProfile));
   if (nextMeta.bagUpdatedAt) changes.set(BAG_KEY, profile.bag ? JSON.stringify({ version: profile.bag.version ?? 3, clubs: profile.bag.clubs }) : null);
 
   const activeRounds = [];

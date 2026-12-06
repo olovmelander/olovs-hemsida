@@ -286,7 +286,7 @@ function validBackupValue(key, raw) {
   else if (key === PLAY_KEYS.rounds) validate = log => log?.version === 1 && Array.isArray(log.rounds) && log.rounds.every(validPlayRound);
   else if (key.startsWith(ROUND_KEY + ':')) validate = round => round?.version === 1 && object(round.scores)
     && Object.entries(round.scores).every(([n, score]) => positive(Number(n)) && validScore(score));
-  else if (key === SETTINGS_KEY || key === MAP_KEYS.display) validate = object;
+  else if (key === SETTINGS_KEY || key === MAP_KEYS.display || key === MAP_KEYS.hcpProfile) validate = object;
   else return true;
   try { return validate(JSON.parse(raw)); } catch { return false; }
 }
@@ -529,6 +529,7 @@ export const MAP_KEYS = Object.freeze({
   rings: 'banvy-map-rings-v1',
   quality: 'banvy-map-quality-v1',
   handicap: 'banvy-map-handicap-v1',
+  hcpProfile: 'banvy-map-hcp-profile-v1',
   rounds: 'banvy-map-rounds-v1',
   shots: 'banvy-map-shots-v1',
 });

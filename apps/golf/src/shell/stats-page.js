@@ -21,8 +21,10 @@ import { parseRounds } from '../map/map-rounds.mjs';
 import { parseHistory, shotReviewText } from '../map/map-shots.mjs';
 import { puttCoverage, puttCoverageText, scoreName } from '../map/map-score.mjs';
 import { BAG_KEY, MAP_KEYS, readText } from './settings-store.mjs';
-import { getCloudState, signInWithGoogle, subscribeCloud } from './cloud.mjs';
-import { fetchCourseLeaderboard, fetchCourseStats } from './social-api.mjs';
+import { getCloudState, savePlayerProfile, signInWithGoogle, subscribeCloud, syncNow } from './cloud.mjs';
+import { createSharedRound, fetchCourseLeaderboard, fetchCourseStats, listSharedRounds, revokeSharedRound } from './social-api.mjs';
+import { MIN_GOLF_URL, formatRating, minGolfSummary, parseHcpProfile, whsIndexTrend } from './course-ratings.mjs';
+import { benchmarkPresets, compareToBenchmark, estimateStrokesGained, resolveCurrentHcp } from './hcp-benchmark.mjs';
 import { reliveUrl } from './router.js';
 import { exampleData, exampleSocialData, inkOn, kindOf, perHole, PERIODS, playerStats, SCORE_KINDS } from './stats-model.mjs';
 
@@ -88,23 +90,24 @@ function niceStep(range) {
   for (const step of [1, 2, 5, 10, 20, 50]) if (range / step <= 5) return step;
   return 100;
 }
-function drawTrend(host, rows, { metric = 'score', selectedRound, onPoint, onPickRound = null } = {}) {
+function drawTrend(host, rows, { metric = 'score', whsPoints = [], selectedRound, onPoint, onPickRound = null } = {}) {
   const isPoints = metric === 'points';
-  const list = isPoints ? rows.filter(r => Number.isFinite(r.points)) : rows;
+  const isWhs = metric === 'whs';
+  const list = isWhs ? whsPoints : isPoints ? rows.filter(r => Number.isFinite(r.points)) : rows;
   if (!list.length) {
-    host.innerHTML = '<p class="st-muted">Inga rundor med Stableford-poäng i det här urvalet.</p>';
+    host.innerHTML = `<p class="st-muted">${isWhs ? 'Inga slopade 18-hålsrundor i det här urvalet.' : 'Inga rundor med Stableford-poäng i det här urvalet.'}</p>`;
     return;
   }
   const card = host.closest('.st-card');
   const tip = tipFor(card);
   const W = Math.max(280, host.clientWidth), H = W < 520 ? 210 : 250;
   const pad = { l: 44, r: 62, t: 22, b: 30 };
-  const valOf = row => (isPoints ? row.points : row.perEighteen);
-  const rollOf = row => (isPoints ? row.rollingPoints : row.rolling);
+  const valOf = row => (isWhs ? row.differential : isPoints ? row.points : row.perEighteen);
+  const rollOf = row => (isWhs ? row.index : isPoints ? row.rollingPoints : row.rolling);
   const values = list.map(valOf);
   const rolls = list.map(rollOf).filter(Number.isFinite);
-  let lo = isPoints ? Math.min(36, ...values, ...rolls) : Math.min(0, ...values, ...rolls);
-  let hi = isPoints ? Math.max(36, ...values, ...rolls) : Math.max(0, ...values, ...rolls);
+  let lo = isWhs ? Math.min(...values, ...rolls) : isPoints ? Math.min(36, ...values, ...rolls) : Math.min(0, ...values, ...rolls);
+  let hi = isWhs ? Math.max(...values, ...rolls) : isPoints ? Math.max(36, ...values, ...rolls) : Math.max(0, ...values, ...rolls);
   if (hi - lo < 4) { hi += 2; lo -= 2; }
   const step = niceStep(hi - lo);
   lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
@@ -117,19 +120,19 @@ function drawTrend(host, rows, { metric = 'score', selectedRound, onPoint, onPic
   const bestIndex = values.indexOf(bestVal);
   const last = list.length - 1;
   const line = list.map((row, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(valOf(row)).toFixed(1)}`).join('');
-  const rollLine = list.length >= 3 && list.every(row => Number.isFinite(rollOf(row)))
+  const rollLine = list.length >= (isWhs ? 2 : 3) && list.every(row => Number.isFinite(rollOf(row)))
     ? list.map((row, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(rollOf(row)).toFixed(1)}`).join('')
     : '';
   const area = `${line}L${x(last).toFixed(1)} ${pad.t + plotH}L${x(0).toFixed(1)} ${pad.t + plotH}Z`;
   const labelDates = list.length > 1 ? [0, last, ...(list.length > 6 ? [Math.round(last / 2)] : [])] : [0];
-  const refValue = isPoints ? 36 : 0;
-  const fmtTick = v => (isPoints ? `${v} p` : (v === 0 ? 'Par' : signedInt(v)));
-  const fmtVal = v => (isPoints ? `${Math.round(v)} p` : signed(v));
+  const refValue = isWhs ? null : isPoints ? 36 : 0;
+  const fmtTick = v => (isWhs ? dec(v, 0) : isPoints ? `${v} p` : (v === 0 ? 'Par' : signedInt(v)));
+  const fmtVal = v => (isWhs ? dec(v, 1) : isPoints ? `${Math.round(v)} p` : signed(v));
 
   host.innerHTML = `<svg class="st-svg" id="statsTrendChart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img"
-      aria-label="${isPoints ? 'Stableford-poäng per runda' : 'Resultat per 18 hål mot par'}, ${list.length} rundor. Senaste ${fmtVal(values[last])}, ${isPoints ? 'högsta' : 'lägsta'} ${fmtVal(values[bestIndex])}. Piltangenterna går runda för runda, Enter öppnar scorekortet.">
+      aria-label="${isWhs ? 'WHS rundindex och Banvy-index' : isPoints ? 'Stableford-poäng per runda' : 'Resultat per 18 hål mot par'}, ${list.length} rundor. Senaste ${fmtVal(values[last])}, ${isPoints ? 'högsta' : 'lägsta'} ${fmtVal(values[bestIndex])}. Piltangenterna går runda för runda, Enter öppnar scorekortet.">
     <defs><linearGradient id="stWash" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fd07a" stop-opacity=".15"/><stop offset="1" stop-color="#5fd07a" stop-opacity="0"/></linearGradient></defs>
-    ${ticks.map(v => `<line class="${v === refValue ? 'st-zero' : 'st-grid'}" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/>
+    ${ticks.map(v => `<line class="${refValue !== null && v === refValue ? 'st-zero' : 'st-grid'}" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/>
       <text class="st-axis" x="${pad.l - 10}" y="${y(v) + 4}" text-anchor="end">${fmtTick(v)}</text>`).join('')}
     ${labelDates.map(i => `<text class="st-axis" x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 && list.length > 1 ? 'start' : i === last && list.length > 1 ? 'end' : 'middle'}">${esc(dateText(list[i].date))}</text>`).join('')}
     <path d="${area}" fill="url(#stWash)"/>
@@ -153,14 +156,21 @@ function drawTrend(host, rows, { metric = 'score', selectedRound, onPoint, onPic
     cross.setAttribute('x1', x(at)); cross.setAttribute('x2', x(at)); cross.setAttribute('visibility', 'visible');
     svg.querySelectorAll('.st-dot').forEach((dot, k) => dot.classList.toggle('is-on', k === at));
     const hostBox = host.getBoundingClientRect(), cardBox = card.getBoundingClientRect();
-    const headline = isPoints ? `${row.points} poäng` : `${signed(row.perEighteen)} per 18 hål`;
-    const rollNote = list.length >= 3 && Number.isFinite(roll)
-      ? `5-rundors snitt ${isPoints ? `${dec(roll, 1)} p` : signed(roll)}`
-      : null;
+    const headline = isWhs
+      ? `Rundindex ${dec(row.differential, 1)}`
+      : isPoints ? `${row.points} poäng` : `${signed(row.perEighteen)} per 18 hål`;
+    const subLine = isWhs
+      ? `Just. WHS ${row.adjustedGross} · Tee ${row.tee ?? '–'} (CR ${dec(row.cr, 1)} / ${row.slope})`
+      : `${row.strokes} slag på ${row.holes} hål (${signedInt(row.toPar)})${!isPoints && row.points !== null ? ` · ${row.points} p` : ''}`;
+    const rollNote = isWhs && Number.isFinite(roll)
+      ? `Banvy-index ${dec(roll, 1)}${row.provisional ? ' (preliminärt)' : ''}`
+      : list.length >= 3 && Number.isFinite(roll)
+        ? `5-rundors snitt ${isPoints ? `${dec(roll, 1)} p` : signed(roll)}`
+        : null;
     tip.show([
       [headline],
       [`${row.courseName ?? row.course} · ${dateText(row.date)}`],
-      [`${row.strokes} slag på ${row.holes} hål (${signedInt(row.toPar)})${!isPoints && row.points !== null ? ` · ${row.points} p` : ''}`],
+      [subLine],
       ...(rollNote ? [[rollNote]] : []),
       ...(onPickRound ? [[touchPoint === at ? 'Tryck igen för scorekort' : 'Öppna scorekort med klick eller Enter']] : []),
     ], hostBox.left - cardBox.left + x(at), hostBox.top - cardBox.top + y(valOf(row)));
@@ -380,7 +390,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   el.setAttribute('aria-labelledby', 'statsTitle');
   const defaultView = () => ({
     tab: 'mine',
-    period: 'all', course: 'all', example: false, trendMetric: 'score', trendRound: null, roundId: null, view: {},
+    period: 'all', course: 'all', example: false, trendMetric: 'score', trendRound: null, roundId: null, benchHcp: null, view: {},
     boardScope: 'friends', boardMetric: 'stroke', boardPeriod: 'season', boardHoles: 'full', boardCourse: null,
   });
   const state = defaultView();
@@ -388,7 +398,29 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   const pendingBenchmarks = new Set();
   const liveBoards = new Map();
   const pendingBoards = new Set();
+  const shareTokens = new Map();
+  let sharesLoadedFor = null;
+  let sharesLoading = false;
   let exampleSocialCache = null;
+
+  function ensureUserShares() {
+    const uid = getCloudState().user?.id ?? null;
+    if (!uid || state.example) return;
+    if (sharesLoadedFor === uid || sharesLoading) return;
+    sharesLoading = true;
+    listSharedRounds().then(res => {
+      sharesLoading = false;
+      if (getCloudState().user?.id !== uid) return;
+      sharesLoadedFor = uid;
+      shareTokens.clear();
+      if (res.ok && Array.isArray(res.data?.shares)) {
+        for (const s of res.data.shares) {
+          if (!s.hole) shareTokens.set(`${s.course}|${s.roundId}`, s.token);
+        }
+        if (!el.hidden) render();
+      }
+    });
+  }
 
   function ensureCourseBenchmark(slug, period = 'all') {
     if (!slug || slug === 'all' || state.example) return null;
@@ -740,9 +772,34 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     }
 
     const trendRows = stat.trend.filter(row => Number.isFinite(row.perEighteen));
+    const hcpProfile = state.example
+      ? { exact: 16.4, gender: 'men', targetHcp: null }
+      : parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
+    const rawHcpText = state.example ? '18' : readText(storage(), MAP_KEYS.handicap, '');
+    const playingHcp = rawHcpText !== '' && Number.isFinite(Number(rawHcpText)) ? Number(rawHcpText) : null;
+    const filteredRecords = stat.history.map(s => s.record);
+    const whsTrend = whsIndexTrend(filteredRecords, { gender: hcpProfile.gender });
     const hasPoints = trendRows.some(row => Number.isFinite(row.points));
     const hasPointsTrend = trendRows.filter(row => Number.isFinite(row.points)).length >= 2;
+    const hasWhsTrend = whsTrend.count >= 2;
     if (state.trendMetric === 'points' && !hasPointsTrend) state.trendMetric = 'score';
+    if (state.trendMetric === 'whs' && !hasWhsTrend) state.trendMetric = 'score';
+    if (!state.example) ensureUserShares();
+
+    /* Handicap benchmarking & transparent estimated Strokes Gained */
+    const currentHcp = resolveCurrentHcp({
+      exactHcp: hcpProfile.exact ?? whsTrend.currentIndex,
+      playingHcp,
+      avgToPar18: stat.average,
+    });
+    const benchOptions = benchmarkPresets(currentHcp);
+    const activeBenchHcp = Number.isFinite(state.benchHcp)
+      ? state.benchHcp
+      : (Number.isFinite(hcpProfile.targetHcp) && !state.example ? hcpProfile.targetHcp : benchOptions[0].hcp);
+    const filteredShots = stat.sessions.flatMap(s => s.shots || []);
+    const benchComparison = stat.rounds && Number.isFinite(stat.average) ? compareToBenchmark(stat, activeBenchHcp) : null;
+    const sgEstimate = stat.rounds && Number.isFinite(stat.average) ? estimateStrokesGained(stat, activeBenchHcp, { shots: filteredShots, rounds: filteredRecords }) : null;
+    const activeBenchLabel = activeBenchHcp % 1 ? dec(activeBenchHcp, 1) : String(activeBenchHcp);
 
     /* Sparkline oriented identically to Utveckling: higher over-par is up, lower/better is down. */
     const spark = trendRows.slice(-12).map(row => row.perEighteen);
@@ -854,19 +911,27 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
           <header class="st-card-head">
             <div>
               <h2>Utveckling</h2>
-              <p>${state.trendMetric === 'points' ? 'Stableford-poäng, runda för runda' : 'Resultat mot par per 18 hål, runda för runda'}</p>
+              <p>${state.trendMetric === 'whs'
+                ? `WHS rundindex & Banvy-index (${whsTrend.currentIndex !== null ? `nu ${dec(whsTrend.currentIndex, 1)}` : '–'} · ersätter inte Min Golf)`
+                : state.trendMetric === 'points' ? 'Stableford-poäng, runda för runda' : 'Resultat mot par per 18 hål, runda för runda'}</p>
             </div>
             <div class="st-head-actions">
-              ${hasPointsTrend && !showTable('trend') ? `<div class="st-mini-seg" role="group" aria-label="Mått">
+              ${(hasPointsTrend || hasWhsTrend) && !showTable('trend') ? `<div class="st-mini-seg" role="group" aria-label="Mått">
                 <button type="button" id="statsTrendScore" data-trend-metric="score" aria-pressed="${state.trendMetric === 'score'}">Mot par</button>
-                <button type="button" id="statsTrendPoints" data-trend-metric="points" aria-pressed="${state.trendMetric === 'points'}">Poäng</button>
+                ${hasPointsTrend ? `<button type="button" id="statsTrendPoints" data-trend-metric="points" aria-pressed="${state.trendMetric === 'points'}">Poäng</button>` : ''}
+                ${hasWhsTrend ? `<button type="button" id="statsTrendWhs" data-trend-metric="whs" aria-pressed="${state.trendMetric === 'whs'}">WHS</button>` : ''}
               </div>` : ''}
               ${tableToggle('trend')}
             </div>
           </header>
-          ${showTable('trend') ? `<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Datum</th><th>Bana</th><th>Slag</th><th>Hål</th><th>Mot par</th><th>Per 18</th>${hasPoints ? '<th>Poäng</th>' : ''}</tr></thead><tbody>
-            ${[...trendRows].reverse().map(row => `<tr><td>${esc(dateText(row.date))}</td><td>${esc(row.courseName ?? row.course)}</td><td>${row.strokes}</td><td>${row.holes}</td><td>${signedInt(row.toPar)}</td><td>${signed(row.perEighteen)}</td>${hasPoints ? `<td>${row.points ?? '–'}</td>` : ''}</tr>`).join('')}</tbody></table></div>`
-            : `${trendRows.length >= 3 ? '<ul class="st-legend st-trend-legend"><li><i class="lg-solid"></i>Runda</li><li><i class="lg-dash"></i>5-rundors snitt</li></ul>' : ''}<div class="st-plot" data-plot="trend"></div>`}
+          ${showTable('trend') ? (state.trendMetric === 'whs' && hasWhsTrend
+            ? `<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Datum</th><th>Bana</th><th>Tee</th><th>Just. WHS</th><th>Rundindex</th><th>Banvy-index</th></tr></thead><tbody>
+                ${[...whsTrend.points].reverse().map(p => `<tr><td>${esc(dateText(p.date))}</td><td>${esc(p.courseName)}</td><td>${esc(p.tee ?? '–')}</td><td>${p.adjustedGross}</td><td>${dec(p.differential, 1)}</td><td>${dec(p.index, 1)}</td></tr>`).join('')}</tbody></table></div>`
+            : `<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Datum</th><th>Bana</th><th>Slag</th><th>Hål</th><th>Mot par</th><th>Per 18</th>${hasPoints ? '<th>Poäng</th>' : ''}</tr></thead><tbody>
+                ${[...trendRows].reverse().map(row => `<tr><td>${esc(dateText(row.date))}</td><td>${esc(row.courseName ?? row.course)}</td><td>${row.strokes}</td><td>${row.holes}</td><td>${signedInt(row.toPar)}</td><td>${signed(row.perEighteen)}</td>${hasPoints ? `<td>${row.points ?? '–'}</td>` : ''}</tr>`).join('')}</tbody></table></div>`)
+            : `${state.trendMetric === 'whs'
+              ? '<ul class="st-legend st-trend-legend"><li><i class="lg-solid"></i>Rundindex (diff)</li><li><i class="lg-dash"></i>Banvy WHS-index</li></ul>'
+              : trendRows.length >= 3 ? '<ul class="st-legend st-trend-legend"><li><i class="lg-solid"></i>Runda</li><li><i class="lg-dash"></i>5-rundors snitt</li></ul>' : ''}<div class="st-plot" data-plot="trend"></div>`}
         </div>` : ''}
         ${showDistribution ? `<div class="st-card st-chart" data-card="dist">
           <header class="st-card-head"><div><h2>Var slagen hamnar</h2><p>Alla ${kindsTotal} spelade hål, från eagle till dubbelbogey</p></div>${tableToggle('dist')}</header>
@@ -880,7 +945,71 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
         </div>` : ''}
       </section>` : ''}
 
-      <section class="st-grid-3" id="st-game">
+      ${sgEstimate && benchComparison ? `<section class="st-bench-section" id="st-game" aria-label="Handicapjämförelse och Strokes Gained">
+        <div class="st-bench-head">
+          <div>
+            <h2 class="st-h2">Jämför med handicap &amp; Strokes Gained</h2>
+            <p class="st-muted">Se var du vinner och tappar slag mot ditt nuvarande handicap eller ditt nästa mål.</p>
+          </div>
+          <div class="st-mini-seg st-bench-seg" role="group" aria-label="Välj jämförelsehandicap">
+            ${benchOptions.map(opt => `<button type="button" data-bench-hcp="${opt.hcp}" aria-pressed="${Math.abs(activeBenchHcp - opt.hcp) < 0.05}">${esc(opt.label)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="st-grid-2">
+          <div class="st-card st-sg-card">
+            <header class="st-card-head">
+              <div>
+                <h3>Uppskattad Strokes Gained</h3>
+                <p>Vunna och förlorade slag per 18 hål mot HCP ${esc(activeBenchLabel)}</p>
+              </div>
+              <span class="st-sg-total ${sgEstimate.total >= 0 ? 'is-pos' : 'is-neg'}">${signed(sgEstimate.total, 1)}</span>
+            </header>
+            <div class="st-sg-bars" role="list" aria-label="Strokes Gained per kategori">
+              ${(() => {
+                const maxAbs = Math.max(2.5, ...sgEstimate.categories.map(c => Math.abs(c.value)));
+                return sgEstimate.categories.map(cat => {
+                  const pctW = Math.min(50, (Math.abs(cat.value) / maxAbs) * 50);
+                  const pos = cat.value >= 0;
+                  return `<div class="st-sg-row" role="listitem">
+                    <span class="st-sg-label">${esc(cat.label)}</span>
+                    <div class="st-sg-track" aria-hidden="true">
+                      <span class="st-sg-zero"></span>
+                      <i class="st-sg-fill ${pos ? 'is-pos' : 'is-neg'}" style="${pos ? `left:50%;width:${pctW.toFixed(1)}%` : `right:50%;width:${pctW.toFixed(1)}%`}"></i>
+                    </div>
+                    <b class="st-sg-val ${pos ? 'is-pos' : 'is-neg'}">${signed(cat.value, 1)}</b>
+                  </div>`;
+                }).join('');
+              })()}
+            </div>
+            <div class="st-sg-summary">
+              ${sgEstimate.strengthText ? `<p class="st-sg-note is-strength">${esc(sgEstimate.strengthText)}</p>` : ''}
+              <p class="st-sg-note is-focus">${esc(sgEstimate.focusText)}</p>
+              <p class="st-sg-footnote">${esc(sgEstimate.sourceNote)}</p>
+            </div>
+          </div>
+          <div class="st-card st-bench-card">
+            <header class="st-card-head">
+              <div>
+                <h3>Nyckeltal mot HCP ${esc(activeBenchLabel)}</h3>
+                <p>Dina värden jämfört med snittet för HCP ${esc(activeBenchLabel)}</p>
+              </div>
+            </header>
+            <div class="st-table-wrap">
+              <table class="st-table st-bench-table">
+                <thead><tr><th>Mått</th><th>Du</th><th>HCP ${esc(activeBenchLabel)}</th><th>Nivå</th></tr></thead>
+                <tbody>${benchComparison.rows.map(r => `<tr>
+                  <td>${esc(r.label)}</td>
+                  <td><b>${esc(r.actualText)}</b></td>
+                  <td>${esc(r.targetText)}</td>
+                  <td><span class="st-bench-pill is-${r.status}">${r.status === 'strong' ? 'Starkare' : r.status === 'focus' ? 'Fokus' : 'I nivå'}</span></td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>` : ''}
+
+      <section class="st-grid-3"${sgEstimate && benchComparison ? '' : ' id="st-game"'}>
         ${!stat.fairways.tried && !stat.putts.holes && !stat.penalties ? `<div class="st-card st-game-empty"><h2 class="st-h2">Spelstatistik</h2><p class="st-muted">Fyll i puttar och fairwayträff på scorekortet för att följa ditt spel.</p></div>` : ''}
         ${stat.fairways.tried ? `<div class="st-card">
           <header class="st-card-head"><div><h2>Från tee</h2><p>Par 4 och 5, ${stat.fairways.tried} utslag</p></div></header>
@@ -958,16 +1087,35 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
             const date = record.date || record.endedAt;
             const row = roundRow(record);
             const reviews = shots.map(shot => ({ shot, text: shotReviewText(shot, clubName) })).filter(r => r.text);
-            return `<details class="st-round" data-round-key="${esc(`${record.course}|${record.id}`)}">
+            const mg = session.saved ? minGolfSummary(record, { gender: record.ratingGender || hcpProfile.gender }) : null;
+            const roundKeyStr = `${record.course}|${record.id}`;
+            const existingToken = !state.example ? shareTokens.get(roundKeyStr) : null;
+            return `<details class="st-round" data-round-key="${esc(roundKeyStr)}">
               <summary id="statsRound-${esc(record.course)}-${esc(record.id)}">
                 <span class="sr-date"><b>${esc(String(new Date(date).getDate()))}</b><small>${esc(new Date(date).toLocaleDateString('sv-SE', { month: 'short' }).replace('.', ''))}</small></span>
-                <span class="sr-name"><b>${esc(courseNameOf(record))}</b><small>${row ? esc(scoreMeta(row)) : `${session.saved ? 'Ingen hålscore' : 'Endast slaglogg'} · ${shotCountText(shots)}`}${row?.points != null ? ` · ${row.points} p` : ''}</small></span>
+                <span class="sr-name"><b>${esc(courseNameOf(record))}</b><small>${row ? esc(scoreMeta(row)) : `${session.saved ? 'Ingen hålscore' : 'Endast slaglogg'} · ${shotCountText(shots)}`}${mg?.net != null ? ` · Netto ${mg.net}` : ''}${row?.points != null ? ` · ${row.points} p` : ''}</small></span>
                 ${row ? `<span class="sr-score"><b>${row.strokes}</b><small>${row.toPar == null ? 'Par saknas' : signedInt(row.toPar)}</small></span>` : '<span></span>'}
               </summary>
               <div class="sr-card">${row || record.holes?.length ? scorecard(record) : '<p class="st-muted">Ingen hålscore sparad.</p>'}
+                ${mg && mg.played >= 9 ? `<details class="st-mingolf">
+                  <summary><span>Klar för Min Golf</span><span class="st-mingolf-pill">WHS ${mg.adjustedGross}${mg.differential !== null ? ` · diff ${dec(mg.differential, 1)}` : ''}</span></summary>
+                  <div class="st-mingolf-grid">
+                    ${mg.net !== null ? `<div><span>Netto</span><b>${mg.net} (${signedInt(mg.netToPar)})</b></div>` : ''}
+                    <div><span>Just. bruttoscore</span><b>${mg.adjustedGross}</b></div>
+                    ${mg.points !== null ? `<div><span>Poängbogey</span><b>${mg.points} p</b></div>` : ''}
+                    ${mg.differential !== null ? `<div><span>Rundindex (diff)</span><b>${dec(mg.differential, 1)}</b></div>` : ''}
+                    ${mg.rating ? `<div><span>Slopetabell</span><b>${esc(formatRating(mg.rating))}</b></div>` : ''}
+                  </div>
+                  <div class="st-mingolf-actions">
+                    <button type="button" class="st-ghost" data-copy-mingolf="${esc(roundKeyStr)}">Kopiera för Min Golf</button>
+                    <a class="st-ghost" href="${MIN_GOLF_URL}" target="_blank" rel="noopener noreferrer">Öppna Min Golf ↗</a>
+                  </div>
+                  <p class="st-sg-footnote">Kontrollera mot klubbens slopetabell i Min Golf vid officiell handicapregistrering.</p>
+                </details>` : ''}
                 ${reviews.length ? `<h3>Planerat och spelat</h3><ol class="sr-reviews">${reviews.map(({shot, text}) => `<li><b>Hål ${esc(shot.hole)} · ${esc(clubName(shot.club))}</b> ${esc(text)}</li>`).join('')}</ol>` : ''}
                 <div class="sr-actions">
-                  ${session.saved ? `<button type="button" class="st-ghost sr-share" data-share-round="${esc(`${record.course}|${record.id}`)}">Dela rundan som bild</button>` : ''}
+                  ${session.saved ? `<button type="button" class="st-ghost sr-share" data-share-round="${esc(roundKeyStr)}">Dela rundan som bild</button>` : ''}
+                  ${session.saved && !state.example && cloud.user ? `<button type="button" class="st-ghost" data-share-link="${esc(roundKeyStr)}">${existingToken ? 'Kopiera delningslänk' : canReplay(session) ? 'Skapa 3D-delningslänk' : 'Skapa webblänk'}</button>${existingToken ? `<button type="button" class="st-ghost st-revoke-link" data-revoke-link="${esc(existingToken)}" data-revoke-key="${esc(roundKeyStr)}">Ta bort länk</button>` : ''}` : ''}
                   ${onCourse && courses.some(c => c.slug === record.course) ? `<button type="button" class="st-ghost" id="statsPlay-${esc(record.course)}-${esc(record.id)}" data-play-course="${esc(record.course)}">Spela banan igen →</button>` : ''}
                   ${replayLink(session, 'card')}
                 </div>
@@ -982,6 +1130,101 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       if (onLeaveExample) onLeaveExample();
       else { state.example = false; render(); changed(); }
     });
+    for (const btn of body.querySelectorAll('[data-bench-hcp]')) {
+      btn.addEventListener('click', () => {
+        const nextHcp = Number(btn.dataset.benchHcp);
+        if (!Number.isFinite(nextHcp)) return;
+        state.benchHcp = nextHcp;
+        if (!state.example) {
+          const prof = parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
+          const isCurrent = Math.abs(nextHcp - currentHcp) < 0.05;
+          savePlayerProfile('hcpProfile', { ...prof, targetHcp: isCurrent ? null : Math.round(nextHcp) });
+        }
+        const y = el.scrollTop;
+        render();
+        el.scrollTop = y;
+        changed();
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-copy-mingolf]')) {
+      btn.addEventListener('click', async () => {
+        const [course, id] = btn.dataset.copyMingolf.split('|');
+        const record = data.rounds.find(r => r.course === course && String(r.id) === id);
+        if (!record) return;
+        const mg = minGolfSummary(record, { gender: record.ratingGender || hcpProfile.gender });
+        if (!mg) return;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard?.writeText(mg.copyText);
+          btn.textContent = 'Kopierat för Min Golf ✓';
+        } catch {
+          btn.textContent = 'Kunde inte kopiera';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-share-link]')) {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.shareLink;
+        const [course, id] = key.split('|');
+        const record = data.rounds.find(r => r.course === course && String(r.id) === id);
+        if (!record || !getCloudState().user) return;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Skapar länk…';
+        try {
+          let token = shareTokens.get(key);
+          if (!token) {
+            await syncNow();
+            const res = await createSharedRound({ course: record.course, roundId: Number(record.id) });
+            if (!res.ok) {
+              btn.textContent = res.error || 'Kunde inte skapa länk';
+              btn.disabled = false;
+              setTimeout(() => { btn.textContent = orig; }, 2800);
+              return;
+            }
+            token = res.data.token;
+            shareTokens.set(key, token);
+          }
+          const shareUrl = `${location.origin}${BASE}#delad/${encodeURIComponent(token)}`;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: `${courseNameOf(record)} · Banvy`, text: `Kolla in min runda på ${courseNameOf(record)}`, url: shareUrl });
+              const y = el.scrollTop;
+              render();
+              el.scrollTop = y;
+              return;
+            } catch (err) {
+              if (err?.name === 'AbortError') { btn.disabled = false; btn.textContent = orig; return; }
+            }
+          }
+          await navigator.clipboard?.writeText(shareUrl);
+          btn.disabled = false;
+          btn.textContent = 'Delningslänk kopierad ✓';
+          setTimeout(() => { const y = el.scrollTop; render(); el.scrollTop = y; }, 1600);
+        } catch {
+          btn.disabled = false;
+          btn.textContent = 'Kunde inte skapa länk';
+          setTimeout(() => { btn.textContent = orig; }, 2400);
+        }
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-revoke-link]')) {
+      btn.addEventListener('click', async () => {
+        const token = btn.dataset.revokeLink;
+        const key = btn.dataset.revokeKey;
+        btn.disabled = true;
+        const res = await revokeSharedRound(token);
+        if (res.ok) {
+          shareTokens.delete(key);
+          const y = el.scrollTop;
+          render();
+          el.scrollTop = y;
+        } else {
+          btn.disabled = false;
+        }
+      });
+    }
     for (const btn of body.querySelectorAll('[data-trend-metric]')) {
       btn.addEventListener('click', () => {
         if (state.trendMetric === btn.dataset.trendMetric) return;
@@ -1022,9 +1265,9 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
 
     const plot = body.querySelector('[data-plot="trend"]');
     const draw = () => {
-      if (plot && plot.isConnected && trendRows.length) {
+      if (plot && plot.isConnected && (trendRows.length || whsTrend.points.length)) {
         drawTrend(plot, trendRows, {
-          metric: state.trendMetric, selectedRound: state.trendRound,
+          metric: state.trendMetric, whsPoints: whsTrend.points, selectedRound: state.trendRound,
           onPoint: row => { state.trendRound = `${row.course}|${row.id}`; },
           onPickRound: row => visitRound(row.course, row.id),
         });
@@ -1456,7 +1699,8 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       base.roundId = saved.roundId ?? null;
       base.example = saved.example === true;
       base.trendRound = typeof saved.trendRound === 'string' ? saved.trendRound : null;
-      base.trendMetric = saved.trendMetric === 'points' ? 'points' : 'score';
+      base.trendMetric = ['points', 'whs'].includes(saved.trendMetric) ? saved.trendMetric : 'score';
+      base.benchHcp = Number.isFinite(saved.benchHcp) ? saved.benchHcp : null;
       base.view = { ...saved.view };
       base.boardScope = saved.boardScope === 'public' ? 'public' : 'friends';
       base.boardMetric = saved.boardMetric === 'stableford' ? 'stableford' : 'stroke';

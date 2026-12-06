@@ -193,6 +193,7 @@ export async function rotateInviteCode(db, user, now = Date.now()) {
    Explicitly removes child rows as defense in depth alongside ON DELETE CASCADE. */
 export async function deleteAccount(db, userId, userEmail = null) {
   const statements = [
+    db.prepare('DELETE FROM shared_rounds WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM shots WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM round_shot_sets WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM round_holes WHERE user_id = ?').bind(userId),

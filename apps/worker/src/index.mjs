@@ -27,6 +27,7 @@ import {
 } from './friends.mjs';
 import { getCourseLeaderboard, getCourseStats } from './course-stats.mjs';
 import { compareFriends } from './compare.mjs';
+import { createShareLink, getSharedRound, listFriendsActivity, listUserShares, revokeShareLink } from './sharing.mjs';
 
 const app = new Hono();
 
@@ -262,6 +263,48 @@ app.delete('/api/friends/:userId/block', async c => {
   if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
   if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
   const result = await unblockPlayer(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.get('/api/friends/activity', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const data = await listFriendsActivity(c.env.DB, session.user.id);
+  return c.json(data, 200, NO_STORE);
+});
+
+app.get('/api/shared/:token', async c => {
+  const result = await getSharedRound(c.env.DB, c.req.param('token'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 404, NO_STORE);
+  return c.json(result.shared, 200, NO_STORE);
+});
+
+app.get('/api/shared-rounds', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const shares = await listUserShares(c.env.DB, session.user.id);
+  return c.json({ shares }, 200, NO_STORE);
+});
+
+app.post('/api/shared-rounds', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  let body;
+  try { body = await c.req.json(); } catch { return c.json({ error: 'Ogiltig JSON.' }, 400, NO_STORE); }
+  const result = await createShareLink(c.env.DB, session.user, body);
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.delete('/api/shared-rounds/:token', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await revokeShareLink(c.env.DB, session.user.id, c.req.param('token'));
   if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
   return c.json(result, 200, NO_STORE);
 });

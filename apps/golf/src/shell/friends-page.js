@@ -16,6 +16,7 @@ import {
   declineFriend,
   fetchFriendComparison,
   fetchFriends,
+  fetchFriendsActivity,
   previewInvite,
   removeFriend,
   rotateInvite,
@@ -120,6 +121,7 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     compareError: '',
     compareLoading: false,
     data: null,
+    activity: null,
     loading: false,
     error: '',
     searchQuery: '',
@@ -158,15 +160,16 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     view.loading = true;
     view.error = '';
     if (!hadData) render();
-    const res = await fetchFriends();
+    const [res, actRes] = await Promise.all([fetchFriends(), fetchFriendsActivity()]);
     if (seq !== loadSeq || view.example) return;
     view.loading = false;
+    if (actRes.ok) view.activity = actRes.data;
     if (res.ok) {
-      const prevJson = hadData ? JSON.stringify(view.data) : '';
+      const prevJson = hadData ? JSON.stringify({ data: view.data, activity: view.activity }) : '';
       view.data = res.data;
       view.error = '';
       if (view.compareHandle) { loadComparison(); return; }
-      if (!hadData || JSON.stringify(res.data) !== prevJson) render();
+      if (!hadData || JSON.stringify({ data: res.data, activity: view.activity }) !== prevJson) render();
     } else {
       view.error = res.error || 'Kunde inte hämta vänlistan.';
       render();
@@ -285,11 +288,37 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
       return;
     }
     const friends = social.friends || [];
+    const exCourse = social.courses?.[0];
+    const exCourseName = exCourse ? courseName(exCourse.slug) : 'Ängsö GK';
+    const exLive = friends[0] ? [{
+      player: friends[0],
+      course: exCourse?.slug || 'angso',
+      playingHole: 11,
+      holesPlayed: 10,
+      strokes: 43,
+      updatedAt: Date.now() - 2 * 60000,
+      scores: [
+        { n: 1, strokes: 4 }, { n: 2, strokes: 5 }, { n: 3, strokes: 3 }, { n: 4, strokes: 5 }, { n: 5, strokes: 4 },
+        { n: 6, strokes: 4 }, { n: 7, strokes: 5 }, { n: 8, strokes: 4 }, { n: 9, strokes: 4 }, { n: 10, strokes: 5 },
+      ],
+    }] : [];
+    const exFeed = friends.slice(0, 3).map((f, idx) => ({
+      player: f,
+      course: exCourse?.slug || 'angso',
+      courseName: exCourseName,
+      date: new Date(Date.now() - (idx + 1) * 3 * 86400000).toISOString().slice(0, 10),
+      holesPlayed: 18,
+      strokes: 79 + idx * 4,
+      toPar: 7 + idx * 4,
+      points: 37 - idx * 2,
+      shareToken: null,
+    }));
     body.innerHTML = `
       <div class="fr-banner" role="note">
-        <span><b>Exempel.</b> Så här ser vänlistan och head-to-head-jämförelsen ut när du har lagt till spelkompisar.</span>
+        <span><b>Exempel.</b> Så här ser vänlistan, liveföljning, senaste rundor och head-to-head ut när du har lagt till spelkompisar.</span>
         <button class="set-link" type="button" data-hide-example>Dölj exemplet</button>
       </div>
+      ${renderActivitySections({ live: exLive, feed: exFeed }, true)}
       <section class="fr-card">
         <div class="fr-card-head">
           <div>
@@ -573,6 +602,74 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     }
   }
 
+  function relativeMinutes(ts) {
+    const mins = Math.max(0, Math.round((Date.now() - Number(ts || 0)) / 60000));
+    if (mins < 1) return 'just nu';
+    if (mins < 60) return `${mins} min sedan`;
+    return `${Math.round(mins / 60)} tim sedan`;
+  }
+
+  function shortDate(date) {
+    const d = new Date(date);
+    if (!Number.isFinite(d.getTime())) return String(date || '');
+    return d.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' }).replace('.', '');
+  }
+
+  function renderActivitySections(activity, isExample = false) {
+    const live = activity?.live || [];
+    const feed = activity?.feed || [];
+    if (!live.length && !feed.length) return '';
+    const liveHtml = live.length ? `<section class="fr-card fr-live-card">
+      <div class="fr-card-head">
+        <div>
+          <h2><span class="fr-live-dot" aria-hidden="true"></span>Live på banan nu (${live.length})</h2>
+          <p class="fr-muted">Vänner som valt att visa sitt scorekort live under rundan.</p>
+        </div>
+        ${!isExample ? '<button class="set-link" type="button" data-refresh-activity>Uppdatera</button>' : ''}
+      </div>
+      <div class="fr-live-list">${live.map(item => `<details class="fr-live-item">
+        <summary>
+          <div class="fr-person">
+            ${avatarHtml(item.player)}
+            <div class="fr-person-meta">
+              <b>${esc(item.player.displayName)}</b>
+              <small>${esc(courseName(item.course))} · Hål ${item.playingHole} · ${item.holesPlayed} spelade · ${esc(relativeMinutes(item.updatedAt))}</small>
+            </div>
+          </div>
+          <span class="fr-live-score"><b>${item.strokes || '–'}</b><small>slag</small></span>
+        </summary>
+        ${item.scores?.length ? `<div class="fr-live-holes">${item.scores.map(h => `<span><small>H${h.n}</small><b>${h.picked ? '×' : h.strokes}</b></span>`).join('')}</div>` : ''}
+      </details>`).join('')}</div>
+    </section>` : '';
+
+    const feedHtml = feed.length ? `<section class="fr-card fr-feed-card">
+      <div class="fr-card-head">
+        <div>
+          <h2>Senaste rundor från vänner</h2>
+          <p class="fr-muted">Avslutade rundor från dina vänner de senaste 90 dagarna.</p>
+        </div>
+      </div>
+      <ul class="fr-list">${feed.slice(0, 8).map(item => `<li class="fr-row fr-feed-row">
+        <div class="fr-person">
+          ${avatarHtml(item.player)}
+          <div class="fr-person-meta">
+            <b>${esc(item.player.displayName)} · ${esc(courseName(item.course) || item.courseName)}</b>
+            <small>${esc(shortDate(item.date))} · ${item.holesPlayed} hål${item.tee ? ` · Tee ${esc(item.tee)}` : ''}${item.points != null ? ` · ${item.points} p` : ''}</small>
+          </div>
+        </div>
+        <div class="fr-feed-right">
+          <span class="fr-feed-score"><b>${item.strokes}</b><small>${item.toPar === 0 ? '±0' : `${item.toPar > 0 ? '+' : '−'}${Math.abs(item.toPar)}`}</small></span>
+          <div class="fr-actions">
+            ${item.shareToken ? `<a class="set-primary" href="#delad/${encodeURIComponent(item.shareToken)}">Se i 3D →</a>` : ''}
+            ${item.player.handle ? `<button class="set-link" type="button" data-open-compare="${esc(item.player.handle)}">Jämför</button>` : ''}
+          </div>
+        </div>
+      </li>`).join('')}</ul>
+    </section>` : '';
+
+    return `${liveHtml}${feedHtml}`;
+  }
+
   function render() {
     const cloud = getCloudState();
     const titleEl = el.querySelector('#friendsTitle');
@@ -612,6 +709,7 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     const myLink = me?.inviteCode ? inviteUrl(me.inviteCode) : '';
 
     body.innerHTML = `${inviteHtml}
+      ${renderActivitySections(view.activity, false)}
       <section class="fr-grid-2">
         <div class="fr-card">
           <div class="fr-card-head">
@@ -702,6 +800,7 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
 
     bindInviteEvents();
     renderSearchResults();
+    body.querySelector('[data-refresh-activity]')?.addEventListener('click', () => loadFriendsList());
 
     body.querySelector('[data-copy-invite]')?.addEventListener('click', async () => {
       try {

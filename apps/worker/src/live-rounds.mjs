@@ -13,7 +13,7 @@ export function liveMutation(input) {
       || typeof input.operation !== 'string' || !token.test(input.operation)
       || !Number.isSafeInteger(input.revision) || input.revision < 0
       || !['save', 'offer', 'claim', 'end', 'dismiss'].includes(input.action)) return null;
-  if (['claim', 'end', 'dismiss'].includes(input.action)) return { ...input, snapshot: null };
+  if (['claim', 'end', 'dismiss'].includes(input.action)) return { ...input, shareWithFriends: Boolean(input.shareWithFriends), snapshot: null };
   const snap = input.snapshot, card = snap?.card;
   if (!card || card.version !== 1 || card.id !== input.id || !Number.isSafeInteger(card.begunAt) || card.begunAt <= 0
       || card.endedAt || !holeNumber(card.playingHole)
@@ -23,12 +23,12 @@ export function liveMutation(input) {
       || !Array.isArray(snap.shots) || snap.shots.length > MAX_SHOTS_PER_ROUND) return null;
   const set = normalizeShotSetEntry({ course: input.course, roundId: input.id, shots: snap.shots });
   if (!set || set.shots.length !== snap.shots.length || snap.shots.some(s => s.course !== input.course || s.round !== input.id)) return null;
-  return { ...input, snapshot: { card, tee: snap.tee, shots: set.shots } };
+  return { ...input, shareWithFriends: Boolean(input.shareWithFriends ?? snap.shareWithFriends), snapshot: { card, tee: snap.tee, shots: set.shots } };
 }
 
 function publicRow(row) {
   return row && { course: row.course, id: row.round_id, revision: row.revision, device: row.writer,
-    status: row.status, updatedAt: row.updated_at, snapshot: JSON.parse(row.snapshot) };
+    status: row.status, shareWithFriends: Boolean(row.share_with_friends), updatedAt: row.updated_at, snapshot: JSON.parse(row.snapshot) };
 }
 
 export async function listLiveRounds(db, user) {
@@ -40,15 +40,16 @@ export async function listLiveRounds(db, user) {
 // recover an acknowledgement lost on the way back to the recording phone.
 export async function changeLiveRound(db, user, input, now = Date.now()) {
   const { course, id, device, revision, action, operation } = input;
+  const share = input.shareWithFriends ? 1 : 0;
   const key = [user, course, id];
   const snapshot = JSON.stringify(input.snapshot);
   if (revision === 0 && action === 'save') {
-    await db.prepare("INSERT INTO live_rounds (user_id,course,round_id,writer,revision,status,snapshot,updated_at,last_operation) VALUES (?,?,?,?,1,'recording',?,?,?) ON CONFLICT DO NOTHING")
-      .bind(...key, device, snapshot, now, operation).run();
+    await db.prepare("INSERT INTO live_rounds (user_id,course,round_id,writer,revision,status,snapshot,share_with_friends,updated_at,last_operation) VALUES (?,?,?,?,1,'recording',?,?,?,?) ON CONFLICT DO NOTHING")
+      .bind(...key, device, snapshot, share, now, operation).run();
   } else if (action === 'dismiss') {
     // The golfer takes a round off the list from any of their devices: one begun and never
     // played, or one offered and never taken. It must still be the revision they were shown.
-    await db.prepare("UPDATE live_rounds SET snapshot=NULL,status='ended',revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND status IN ('recording','offered')")
+    await db.prepare("UPDATE live_rounds SET snapshot=NULL,status='ended',share_with_friends=0,revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND status IN ('recording','offered')")
       .bind(now, operation, ...key, revision).run();
   } else if (action === 'claim') {
     await db.prepare("UPDATE live_rounds SET writer=?,revision=revision+1,status='recording',updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND status='offered'")
@@ -57,8 +58,8 @@ export async function changeLiveRound(db, user, input, now = Date.now()) {
     const status = { save: 'recording', offer: 'offered', end: 'ended' }[action];
     // The scorecard can legitimately reopen on the same phone. Its next save
     // must still match the exact ended revision and original writer.
-    await db.prepare("UPDATE live_rounds SET snapshot=?,status=?,revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND writer=? AND (status='recording' OR (status='ended' AND ?='save'))")
-      .bind(action === 'end' ? null : snapshot, status, now, operation, ...key, revision, device, action).run();
+    await db.prepare("UPDATE live_rounds SET snapshot=?,status=?,share_with_friends=?,revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND writer=? AND (status='recording' OR (status='ended' AND ?='save'))")
+      .bind(action === 'end' ? null : snapshot, status, action === 'end' ? 0 : share, now, operation, ...key, revision, device, action).run();
   }
   const row = await db.prepare('SELECT * FROM live_rounds WHERE user_id=? AND course=? AND round_id=?').bind(...key).first();
   const ours = row?.last_operation === operation && (action === 'dismiss' || row?.writer === device);
