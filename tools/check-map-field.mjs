@@ -10,14 +10,37 @@
  * tools/goldens/map/field/ (ignored). */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { pointAlongLine } from '../apps/golf/src/engine/caddie.js';
 import { polyLen, ringSD } from '../apps/golf/src/engine/geom.js';
 import { browserArgs, browserExecutable } from './browser-args.mjs';
+import { beginCourseCheck } from './course-field-evidence.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
 const BASE = flag('url', 'http://localhost:8620/'), SLUG = flag('slug', 'veckefjarden');
+const evidenceDir = flag('evidence-dir', null);
+const scenario = flag('scenario', null);
+if (scenario && !['round', 'offline'].includes(scenario)) throw new Error('unknown field scenario ' + scenario);
+if (evidenceDir && (scenario || args.includes('--guidance-only'))) throw new Error('recording field readiness requires the complete round and offline tours');
+if (!scenario && !args.includes('--guidance-only')) {
+  const receipt = await beginCourseCheck({ dir: evidenceDir, kind: 'field', url: BASE, slugs: [SLUG] });
+  const problems = [];
+  for (const name of ['round', 'offline']) {
+    const child = spawn(process.execPath, [process.argv[1], '--scenario', name, '--slug', SLUG, '--url', BASE, ...(args.includes('--trace') ? ['--trace'] : [])],
+      { stdio: ['ignore', 'pipe', 'inherit'] });
+    const result = new Promise((resolve, reject) => { child.once('error', reject); child.once('close', resolve); });
+    for await (const line of createInterface({ input: child.stdout })) {
+      console.log(line);
+      if (line.startsWith('FAIL ')) problems.push(`${name}: ${line.slice(5)}`);
+    }
+    if (await result !== 0 && !problems.some(p => p.startsWith(name + ':'))) problems.push(name + ': browser scenario stopped before completion');
+  }
+  await receipt?.finish(problems);
+  process.exit(problems.length ? 1 : 0);
+}
 const OUT = path.resolve('tools/goldens/map/field');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -77,7 +100,11 @@ const problems = [];
 /* This harness also runs against the static dist server, where the cloud
    account module probes for an optional Worker once on startup. */
 const localHealth = new URL('/api/health', BASE);
+let offline = false;
 function consoleFailure(message) {
+  const url = message.location().url;
+  if (offline && /ERR_INTERNET_DISCONNECTED/.test(message.text()) &&
+    [localHealth.href, new URL('/registerSW.js', BASE).href, 'https://api.open-meteo.com'].some(resource => url === resource || url.startsWith(resource + '/'))) return false;
   const staticProbe = ['127.0.0.1', 'localhost'].includes(localHealth.hostname)
     && message.location().url === localHealth.href && /404|ERR_INTERNET_DISCONNECTED/.test(message.text());
   return message.type() === 'error' && !staticProbe;
@@ -91,7 +118,7 @@ page.on('pageerror', error => {
   if (args.includes('--trace')) console.log(error);
 });
 const refused = [];
-page.on('requestfailed', request => refused.push(request.url()));
+page.on('requestfailed', request => refused.push(`${request.failure()?.errorText} ${request.url()}`));
 
 await page.goto(`${BASE}?bana=${SLUG}&karta=1&hal=3`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => globalThis.V3DMap);
@@ -131,10 +158,10 @@ const fixCoordinates = async point => page.evaluate(([x, z]) => {
   }
   return [lat, lon];
 }, point);
-const toLatLon = (share, side = 0) => fixCoordinates([
-  walk.tee[0] + (walk.green[0] - walk.tee[0]) * share + side,
-  walk.tee[1] + (walk.green[1] - walk.tee[1]) * share,
-]);
+const playedLine = [walk.playedTee, ...walk.line.slice(1)];
+const routeLength = polyLen(playedLine);
+const routePoint = share => pointAlongLine(playedLine, share * routeLength);
+const toLatLon = share => fixCoordinates(routePoint(share));
 async function onPoint(point) {
   const coords = await fixCoordinates(point);
   await page.evaluate(([lat, lon]) => V3DMap.fix(lat, lon, 5), coords);
@@ -156,10 +183,10 @@ function outsideGreen(margin) {
 }
 const approach = outsideGreen(2);
 
-const expected = async share => page.evaluate(([from, to, t]) => {
-  const x = from[0] + (to[0] - from[0]) * t, z = from[1] + (to[1] - from[1]) * t;
-  return Math.hypot(to[0] - x, to[1] - z);
-}, [walk.tee, walk.green, share]);
+const expected = share => {
+  const [x, z] = routePoint(share);
+  return Math.hypot(walk.green[0] - x, walk.green[1] - z);
+};
 
 const fixAt = async share => {
   const [lat, lon] = await toLatLon(share);
@@ -206,6 +233,10 @@ async function checkGuidance(mode, message) {
 
 await note(page, 'before fix');
 const shotsBeforeGuidance = await page.evaluate(() => V3DMap.shots().length);
+if (scenario === 'offline') {
+  await checkSavedCourse();
+  await finishRun();
+}
 await fixAt(0.25);
 await note(page, 'fix 1');
 const strip = () => page.evaluate(() => {
@@ -231,7 +262,7 @@ const late = await midNumber(), wantLate = await expected(0.75);
    walk used for measuring the two green numbers can cross rough on a dogleg. */
 if (SLUG === 'upsala') {
   // This point is 7.9 m inside mapped water on Upsala's third hole.
-  await fixAt(0.92);
+  await standAt(walk.tee.map((v, i) => v + (walk.green[i] - v) * 0.92));
   const wet = await guidance();
   expect(wet.status === 'blocked' && wet.target === null && wet.legs.length === 0 && wet.dot == null,
     'a GPS fix in the mapped water has no invented target, route or club recommendation');
@@ -538,6 +569,10 @@ async function logShot() {
   await page.waitForTimeout(250);
 }
 expect(await page.isVisible('[data-wheel]'), 'the club wheel is always on screen');
+// Start far enough back for two measured strokes and a walk from the second lock to the green.
+const startOfShot = routePoint(0.5);
+const endOfShot = routePoint(0.75);
+await standAt(startOfShot);
 await page.evaluate(() => V3DMap.invalidate());
 await page.waitForTimeout(900);
 const rested = await wheelState();
@@ -555,12 +590,14 @@ expect(await page.isVisible('[data-same]') && (await wheelState()).count === log
 await page.click('[data-same-out]');
 const retaken = await page.evaluate(() => V3DMap.shots().slice(-2).map(shot => shot.outcome));
 expect(retaken[0] === 'out' && retaken[1] === 'open', 'out of bounds goes again from the same spot, a stroke on');
-await fixAt(0.9);
+const expectedShot = Math.hypot(endOfShot[0] - startOfShot[0], endOfShot[1] - startOfShot[1]);
+await standAt(endOfShot);
 await page.waitForTimeout(400);
 expect(/\d+ m/.test(await page.textContent('[data-wheel-hint]')), `the shot's length counts up on the walk: ${await page.textContent('[data-wheel-hint]')}`);
 await logShot();
 const landed = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { outcome: shot.outcome, metres: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
-expect(landed.outcome === 'played' && landed.metres > 20, `the next lock ends the shot, at ${Math.round(landed.metres)} m`);
+expect(landed.outcome === 'played' && expectedShot > 20 && Math.abs(landed.metres - expectedShot) < 1,
+  `the next lock ends the shot, at ${landed.metres.toFixed(1)} m between fixes ${expectedShot.toFixed(1)} m apart`);
 expect(/\d+ m/.test(await page.textContent('[data-locked-text]')), `and the player sees what it did: ${await page.textContent('[data-locked-text]')}`);
 /* The wrong club, found out later. */
 const logRow = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { club: shot.club, length: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
@@ -593,7 +630,13 @@ const greenCentre = await page.evaluate(() => V3DMap.course.holes[V3DMap.state.h
 await onPoint(greenCentre);
 await page.waitForTimeout(900);
 const onGreen = await wheelState();
-expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter', 'on the green the wheel turns to the putter by itself');
+const greenFix = await page.evaluate(() => {
+  const { course, state } = V3DMap, { origin, source, status, mode, target, recommendedClub } = state.guidance;
+  return { viewed: state.hole, played: state.playing, approximate: course.greensApproximate, player: state.player?.point,
+    origin, source, status, mode, target, recommended: recommendedClub?.id, shots: V3DMap.shots().slice(-1) };
+});
+expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter',
+  `on the green the wheel turns to the putter by itself (${JSON.stringify({ greenCentre, ...greenFix })})`);
 await logShot();
 expect(await page.isVisible('[data-prompt]'), 'the putter asks for the putts');
 await page.reload({ waitUntil: 'domcontentloaded' });
@@ -712,11 +755,6 @@ const restored = await page.evaluate(() => V3DMap.stats());
 expect(restored.patches > 0 && restored.patches < 120, `the map redraws after a lost context (${restored.patches} patches)`);
 const view = restored.camera;
 expect(['x', 'y', 'z', 'distance', 'bearing', 'tilt'].every(key => Number.isFinite(view[key])), `the camera survives it ${JSON.stringify(view)}`);
-
-/* ---- no signal ---- */
-await pickView('course');
-await settled(page);
-await checkSavedCourse();
 
 /* ---- a tab lost in the pocket ---- */
 await context.grantPermissions(['geolocation']);
@@ -978,11 +1016,6 @@ await finishRun();
 
 async function finishRun() {
   console.log(refused.length ? `requests refused: ${[...new Set(refused)].slice(0, 8).join(' ')}` : 'no requests refused');
-  /* The service worker is already active offline. The shell can reopen without
-     its registration loader, a network forecast or the optional cloud probe. */
-  const harmless = refused.length > 0 && refused.every(url =>
-    url.endsWith('/registerSW.js') || url.includes('api.open-meteo.com') || url === localHealth.href);
-  if (harmless) problems.splice(0, problems.length, ...problems.filter(text => !text.includes('ERR_INTERNET_DISCONNECTED')));
   expect(!problems.length, `no console errors${problems.length ? `: ${problems.slice(0, 4).join(' | ')}` : ''}`);
   await browser.close();
   process.exit(failures.length ? 1 : 0);
@@ -996,18 +1029,17 @@ async function checkSavedCourse() {
   await saved;
   const held = await page.evaluate(async () => (await (await caches.open('banvy-map-offline-v1')).keys()).length);
   expect(held > 20, `the course is saved (${held} files)`);
-  const worker = await page.evaluate(async () => {
-    const registration = await navigator.serviceWorker?.ready;
-    return Boolean(registration?.active);
-  });
+  const worker = await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.getRegistration())?.active),
+    null, { timeout: 15000 }).then(() => true, () => false);
   if (worker) {
     await page.waitForTimeout(1500);
+    offline = true;
     await context.setOffline(true);
     await page.goto(`${BASE}?bana=${SLUG}&karta=1&hal=9`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => globalThis.V3DMap, null, { timeout: 30000 });
     await settled(page);
-    const offline = await page.evaluate(() => V3DMap.stats());
-    expect(offline.failures === 0 && offline.metreTiles > 0, `a saved course opens with no signal, on 1 m tiles (${offline.metreTiles} tiles, ${offline.failures} failures)`);
+    const stats = await page.evaluate(() => V3DMap.stats());
+    expect(stats.failures === 0 && stats.metreTiles > 0, `a saved course opens with no signal, on 1 m tiles (${stats.metreTiles} tiles, ${stats.failures} failures)`);
     await page.evaluate(() => V3DMap.goHole(3, { fly: false }));
     if (await page.evaluate(() => V3DMap.state.playing !== 3)) {
       await page.click('[data-hole-text]');
@@ -1022,5 +1054,7 @@ async function checkSavedCourse() {
       'walking offline recalculates guidance and preserves the shot log');
     await shot(page, 'offline');
     await context.setOffline(false);
-  } else console.log('skip offline check: no service worker on this server');
+    offline = false;
+  } else if (scenario === 'offline') expect(false, 'the complete field check requires the offline service worker');
+  else console.log('skip offline check: no service worker on this server');
 }
