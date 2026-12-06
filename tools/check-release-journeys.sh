@@ -11,6 +11,7 @@ cleanup() {
   rm -rf "$workdir"
 }
 trap cleanup EXIT
+node --test "$root/tools/gallery-admission.browser-test.mjs"
 cd "$root/apps/worker"
 wrangler="$PWD/node_modules/wrangler/bin/wrangler.js"
 port=${BANVY_TEST_PORT:-8787}
