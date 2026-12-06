@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
 
       - uses: pnpm/action-setup@v4
 
@@ -41,6 +41,15 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Require course evidence since the live Worker release
+        id: course-review
+        if: github.event_name != 'pull_request'
+        run: |
+          base=$(node tools/deployed-course-base.mjs)
+          echo "Checking course evidence from $base to $GITHUB_SHA"
+          node packages/course-workflow/cli.mjs check-new --base-ref "$base"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
 
       - name: Run application and Worker unit tests
         run: pnpm exec vitest run --maxWorkers 2 --testTimeout 30000
@@ -67,6 +76,16 @@ jobs:
         if: github.event_name != 'pull_request'
         run: node tools/check-worker-tree-admission.mjs --record
 
+      - name: Recheck course evidence if the live release moved during browser tests
+        if: github.event_name != 'pull_request'
+        env:
+          REVIEWED_BASE: ${{ steps.course-review.outputs.base }}
+        run: |
+          live=$(node tools/deployed-course-base.mjs)
+          if [[ "$live" != "$REVIEWED_BASE" ]]; then
+            node packages/course-workflow/cli.mjs check-new --base-ref "$live"
+          fi
+
       - name: Apply D1 migrations
         if: github.event_name != 'pull_request'
         working-directory: apps/worker
@@ -81,9 +100,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm exec wrangler deploy
+        run: pnpm exec wrangler deploy --var "COURSE_RELEASE_SHA:$GITHUB_SHA"
       - name: Verify public Worker health and deployed asset identity
         if: github.event_name != 'pull_request'
+        env:
+          EXPECTED_COURSE_RELEASE_SHA: ${{ github.sha }}
         run: node tools/check-release-assets.mjs https://banvy.olovmelander.workers.dev/ --placement-record
 
       - name: Verify old bookmarks and policy pages on the public site

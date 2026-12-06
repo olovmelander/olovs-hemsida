@@ -300,3 +300,13 @@ retain their full before-to-after range and a merge group retains its group base
 [PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
 [PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
 and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
+
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)

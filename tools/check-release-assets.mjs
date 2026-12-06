@@ -28,6 +28,8 @@ async function get(path) {
 async function verify() {
   const health = await (await get('api/health')).json();
   assert.equal(health.ok, true, 'Worker health');
+  if (process.env.EXPECTED_COURSE_RELEASE_SHA)
+    assert.equal(health.courseReleaseSha, process.env.EXPECTED_COURSE_RELEASE_SHA, 'Worker serves the admitted course release');
   if (!['localhost', '127.0.0.1'].includes(base.hostname)) assert.equal(health.devAuth, false, 'Public development login is disabled');
   const html = await (await get('./')).text();
   assert.equal(entry(html), expectedEntry, 'Hub serves the candidate entry');
