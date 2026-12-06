@@ -488,6 +488,7 @@ For an apparent bump on a fairway outline, use the independent edge stations to 
 | --- | --- |
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
 | Pine canopy in the approach and original camera | The existing normal, repeat and removed-crown images must show needles across the width and height of each identified crown's visible area. A small isolated tuft fails. |
+| Bare trees in the winter release pictures | The native temporal camera inspects the actual broadleaf billboard materials in the playing area and distance. An opaque batch fails the capture and names the tree group. The existing summer and multisample paths keep their original coverage. |
 | Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Check a gallery view that still draws a picture | Run `BANVY_GPU=1 node tools/gfx-gallery.mjs --base <origin> --views <view-id>` for Detailed or `BANVY_GPU=1 node tools/map-gallery.mjs --url <origin>/ --views <view-id>` for Lätt. Each writes its failed view and error URL in the labelled `gallery.json`. An HTTP failure, browser console error or page exception fails either command. A loopback static server can return 404 on its own `GET /api/health` probe. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
