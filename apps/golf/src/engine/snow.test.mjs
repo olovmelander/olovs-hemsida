@@ -42,8 +42,48 @@ describe('winter (snow.mjs)', () => {
     /* the snow is the brightest thing on the ground, and still under white */
     expect(Math.max(...SNOW.albedo)).toBeLessThan(0.95);
     expect(SNOW.albedo[2]).toBeGreaterThan(SNOW.albedo[0]);
-    /* a crown holds it on its tops alone */
+    /* thick cover still starts on the crown tops */
     expect(SNOW.crown.facing[0]).toBeGreaterThanOrEqual(0.5);
+  });
+  it('dusts upward needles on the inspected spruce while shaded boughs, undersides and the top keep their own light', () => {
+    // Sample the material expression itself at the measured needle normals.
+    // Evaluate its red channel at constant inputs without requiring a GPU.
+    function red(node) {
+      if (node.isConstNode || node.isUniformNode) return typeof node.value === 'number' ? node.value : node.value.x;
+      const a = red(node.aNode), b = red(node.bNode);
+      if (node.op === '+') return a + b;
+      if (node.op === '*') return a * b;
+      if (node.method === 'max') return Math.max(a, b);
+      const c = red(node.cNode);
+      if (node.method === 'mix') return a * (1 - c) + b * c;
+      if (node.method === 'smoothstep') {
+        const u = Math.max(0, Math.min(1, (c - a) / (b - a)));
+        return u * u * (3 - 2 * u);
+      }
+      throw Error('Unsupported snow material operation ' + (node.op ?? node.method));
+    }
+    const sample = (key, up, light = 1, dab = 0) => red(snowOnCrown({
+      colour: vec3(.05), normal: { y: float(up) }, key, light: float(light), dabs: float(dab),
+    }));
+    const previous = paintedSnow.value;
+    paintedSnow.value = 1;
+    try {
+      for (const key of SNOW.conifers) {
+        for (const up of [-.7, -.01, 0, .1]) expect(sample(key, up, 1, .07)).toBeCloseTo(.05, 8);
+        const lower = sample(key, .44);
+        expect(sample(key, .28)).toBeGreaterThan(.05);
+        expect(lower).toBeGreaterThan(sample(key, .28));
+        expect(lower).toBeLessThan(.05 + (.8 - .05) * .11);
+        expect(sample(key, .44, .25)).toBeLessThan(lower);
+        expect(sample(key, .97)).toBeCloseTo(.05 * .4 + .8 * .6, 8);
+      }
+      paintedSnow.value = 0;
+      expect(sample('gran', .44)).toBeCloseTo(.05, 8);
+    } finally { paintedSnow.value = previous; }
+    const mesh = fs.readFileSync(new URL('./ghibli-foliage-material.mjs', import.meta.url), 'utf8');
+    const impostor = fs.readFileSync(new URL('./tree-impostor.mjs', import.meta.url), 'utf8');
+    expect(mesh).toMatch(/m\.colorNode=paintedFoliageColour\(\{key,normal:lightNormal/);
+    expect(impostor).toMatch(/paintedFoliageColour\(\{key:atlas\.foliage\.key,normal:nWorld/);
   });
   it('draws nothing with ?snow=0: every colour passes through unchanged', () => {
     setSnowDrawn(false);
