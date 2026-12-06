@@ -1364,6 +1364,12 @@
       "featureId": "tjusta-fairway-01-1",
       "finding": "uncertain",
       "reason": "The western fairway terminal and north controls are visible. A worn track follows part of the southern flank on the April 2021 flight, and the present southern cut is indistinct against this track near E669290. The native read of the northwestern flank near the lone tree also found a pair of track-like lines closely following the mowing. The alternative visual reading and four rejected spectral stations are retained.",
+      "onCourseEvidence": {
+        "record": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+        "observationGroups": [
+          "hole-01"
+        ]
+      },
       "next": "Walk the southern cut in season or obtain a dated grounds mowing survey.",
       "sources": [
         "orto-o2-2025",
@@ -1452,6 +1458,13 @@
       "featureId": "tjusta-fairway-09-2",
       "finding": "uncertain",
       "reason": "At the northwest flank the June transition spans 1.5–2.5 m and lacks a visible mowing line. Two independent visual readings place its centre around E669063–64. In two stations the spectral bracket instead returned its western limit. The older flights support the shape, while crowns obscure the eastern flank.",
+      "onCourseEvidence": {
+        "record": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+        "observationGroups": [
+          "hole-09-2-upper-west",
+          "hole-09-tee-and-sign"
+        ]
+      },
       "next": "Measure the current cut at the northwest flank and under the eastern crowns.",
       "sources": [
         "orto-o2-2025",
@@ -1551,6 +1564,12 @@
       "featureId": "tjusta-fairway-15-2",
       "finding": "uncertain",
       "reason": "A diagonal access track crosses short-looking mown ground between a tee and the ditch. On the July 2019, May 2023 and June 2025 flights the darker sector and weeds have different extents. A separately maintained playing fairway on this side of the ditch cannot be confirmed.",
+      "onCourseEvidence": {
+        "record": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+        "observationGroups": [
+          "hole-15-2"
+        ]
+      },
       "next": "Confirm whether this patch is mown as fairway, with the current mowing map and the ditch-side terminals.",
       "sources": [
         "orto-o2-2025",

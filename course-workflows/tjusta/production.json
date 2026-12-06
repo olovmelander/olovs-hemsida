@@ -48,7 +48,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "3663694f10c139217901526ef1c871361c00220070ae45682fc5fdd29a8f32cc"
+        "sha256": "4ee5b3eca8d682c639c78f97c24bb3c8daccbf0c6a6100b3cf5618483fb4304c"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -85,7 +85,7 @@
       "sidecars": {
         "landcover": {
           "path": "tjustabuild/landcover.json",
-          "sha256": "625a3ea12659c91b68183d203f738d855a7989141168b06b0983d6e4a1cc69a4"
+          "sha256": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c"
         }
       }
     }
@@ -93,11 +93,11 @@
   "mappingEvidence": [
     {
       "path": "tjustabuild/mapping/decisions.json",
-      "sha256": "f6275e6d3b0c94f6f2f36bb4462c98506e308ca660c475f2bbeee60105f5bf0a"
+      "sha256": "346688ad4918a41866010e0930fa9f9e869e16d96e8b9d8157a2ccef71a5ff27"
     },
     {
       "path": "tjustabuild/mapping/sand-decisions.json",
-      "sha256": "7f9bb64593c5c0999625585502b110a33b1003d7d2f1f099c763cd9af3883f37"
+      "sha256": "46827832871003f1ab28361e41233fa4a7481ac28582831980044aff8363b8df"
     },
     {
       "path": "tjustabuild/mapping/layer-decisions.json",
@@ -105,7 +105,7 @@
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
-      "sha256": "80dd89abfdd56d1f6cf331ca08f1fbbce5bc699c141a4c6c4380248326bfa42b"
+      "sha256": "e0af8f63cc4a6eb5842b1006d591ca0b7e0f57fcb1154cb896dd13e5aa8f59bd"
     },
     {
       "path": "tjustabuild/mapping/guide-plates.json",
@@ -114,6 +114,46 @@
     {
       "path": "tjustabuild/reference/club-scorecard.json",
       "sha256": "65ac97c876abc3135fd03948a8bc6856bb61bf4085263d7b98f114659d9945c1"
+    },
+    {
+      "path": "tjustabuild/mapping/fairway-edges.json",
+      "sha256": "8ef060b551dbde5b0378992db8ffb85671a66599e8752240fac6720240e189f6"
+    },
+    {
+      "path": "tjustabuild/mapping/fairway-identities.json",
+      "sha256": "8e3ce03bc9c63af4d5469079ed376367a218e163a0e34e88040b9ff4ca43ce3a"
+    },
+    {
+      "path": "tjustabuild/mapping/ring-review.json",
+      "sha256": "ae5f922719ab8d4a7a79df8edf593856d039a675999cac314ae0f04e5215722b"
+    },
+    {
+      "path": "tjustabuild/mapping/sand-audit.json",
+      "sha256": "2c82f6e6953a494ecd3381d5b144ec4c85dd50ed1be7eb1e1a198f18ed20271c"
+    },
+    {
+      "path": "tjustabuild/mapping/deck-ground.json",
+      "sha256": "e9871f02a2f7b13bba885be8c39de2d37c3c1e9033cdb28c7705c85dc9d24b87"
+    },
+    {
+      "path": "tjustabuild/mapping/crossing-review.json",
+      "sha256": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be"
+    },
+    {
+      "path": "tjustabuild/mapping/reviewed-stream-banks.geojson",
+      "sha256": "64649b81566cdc4966fe8599f283d3172d41c00094bbf5e701663f48621a5e59"
+    },
+    {
+      "path": "tjustabuild/facilities/inventory.json",
+      "sha256": "2e7fdcd60490bcce5d39558b90a7ee848b0d0c74a83927f62abaaee6b449b81a"
+    },
+    {
+      "path": "tjustabuild/facilities/photo-review.json",
+      "sha256": "2cdc22c973c9a8bd8fbde9bca8cb16a688ce888a885e98bbefacde5d5b0b1ed9"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "sha256": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80"
     }
   ],
   "review": {
