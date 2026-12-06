@@ -253,6 +253,8 @@ On the north edge of the first fairway, the published outline ran 5.23–6.02 m 
 
 The ground heights at those six stations were identical on the published and rebuilt grounds across all 198 samples. At half-metre intervals the largest native height change was 4.5 cm. The one-metre detailed mesh differed from the native height by at most 0.9 cm and the coarsest tested map mesh by 5.5 cm. [Native and rendered terrain cross-sections](../../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json)
 
+At the driving range, the original mowing polygon extended across 308.05 m² of the surveyed ditch. The corrected edge leaves all 141 interior ditch stations on vegetated ground in both modes. The two end stations blend into rough. [Matched in-game views of the range](images/tjusta-range-west-edge.jpg) · [Player classifications](../../course-workflows/tjusta/range-field-player-check.json)
+
 The published Tjusta baseline used course revision `5a35e6ccb7a5` and ground `bfa6f9771aea`. The 6 December capture archived all 18 holes and the campus from checkout `77c545f4`. Its cameras, season and targeted measurements are recorded alongside the baseline. [Visual baseline](../../course-workflows/tjusta/visual-case-baseline.json)
 
 On the production workstation, `output/tjusta-reference-comparison/before/` holds the published-generation pictures and `rebuilt-before-bake/` holds the rebuilt ones. The comparison directory also contains paired hole 1 and 15 views and contact sheets for the approaches, tees, overheads and campus. The display switches `?roofs=palette` and `?houses=before` isolate the roof-colour and house-kit effects within a single build.
