@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { assertWorkflow } from './standard.mjs';
 import { readJson, safePath } from './io.mjs';
+import { changedVisualGrounds } from './visual-impact.mjs';
 import { releaseCheck } from './release.mjs';
 import { admitAdvisory } from './visual-review.mjs';
 
@@ -15,7 +16,15 @@ export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, ch
   const old = new Map(previous.courses.map(c => [c.slug, c.groundId]));
   const required = new Set(current.courses.filter(c => !old.has(c.slug) || old.get(c.slug) !== c.groundId).map(c => c.groundId));
   const results = [], mandatory = new Set();
-  const oldPlayerSlugs = new Set(previousPlayer.courses.map(c => c.slug));
+  const bySlug=new Map(previousPlayer.courses.map(c=>[c.slug,c]));
+  const oldPlayerSlugs = new Set(bySlug.keys());
+  const oldEntries=new Map(previous.courses.map(e=>[e.slug,e]));
+  for(const entry of current.courses){
+    const before=oldEntries.get(entry.slug), meta=currentPlayer.courses.find(c=>c.slug===entry.slug);
+    if(!before||before.manifest?.sha256!==entry.manifest?.sha256 || bySlug.get(entry.slug)?.sha256!==meta?.sha256)required.add(entry.groundId);
+  }
+  for(const entry of previous.courses)if(!current.courses.some(c=>c.slug===entry.slug) && current.courses.some(c=>c.groundId===entry.groundId))required.add(entry.groundId);
+  for(const ground of changedVisualGrounds(root,baseRef,current,currentPlayer,previousPlayer))required.add(ground);
   for (const c of currentPlayer.courses.filter(c => !oldPlayerSlugs.has(c.slug))) {
     const entry = current.courses.find(e => e.slug === c.slug);
     if (entry) required.add(entry.groundId);

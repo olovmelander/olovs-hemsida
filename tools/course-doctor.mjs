@@ -270,9 +270,9 @@ export function releaseFindings(groundId, root = ROOT) {
     say('ok', 'release', `on the reviewer's verdict of ${record.reviewedOn}: ${record.looked.length} holes looked at in both modes, ${answered.length} doubts answered${faults.length ? `, ${faults.length} written down as faults` : ''}`);
     for (const [id, item] of Object.entries({ ...record.doubts, ...record.cannotTell })) if (item.fault) say('known', 'review', `${id}: ${item.fault}`);
   } else {
-    const stale = admitted.errors.some(error => /another generation|not drawn/.test(error));
+    const stale = admitted.errors.some(error => /another generation|not drawn|historical visual review|missing required|different camera|stale render comparisons/.test(error));
     say('broken', 'release', `the reviewer's verdict does not admit it: ${admitted.errors.slice(0, 3).join('; ')}${admitted.errors.length > 3 ? ` (+${admitted.errors.length - 3})` : ''}`,
-      stale ? pictures : `node packages/course-workflow/visual-review.mjs --ground ${groundId}   (then --resolve or --fault each doubt, --open each open item)`);
+      stale ? `node tools/course-rebuild.mjs --ground ${groundId} --from pictures --to verdict --dry-run` : `node packages/course-workflow/visual-review.mjs --ground ${groundId}   (then --resolve or --fault each doubt, --open each open item)`);
   }
   return out;
 }

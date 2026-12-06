@@ -91,10 +91,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   and green with algae in 2025. The map lights its relief twice as steep and from the screen's top left as well
   as by the sun, and the cut's far bank, facing back down the hole, takes the darkest shade any slope takes there
   (0.62 of the rough beside it). The water in it is blue at every zoom now; the bank beside it stays dark.
-- **Two pines by the 13th green lose their needles from 15 m up.** Seen from the review's approach, level with
-  their crowns, two Scots pines left of the green draw their wood alone; from the ground and from above they are
-  whole. No switch of the trees' drawing changes it, and the painted catalogue does the same: the cause is in the
-  player's trees and is not found (the release reviewer, 6 December; a stated fault of the visual review).
+- **The two pines at the 13th green look sparse from the approach.** The December 6 reviewer saw wood where needles were expected. On the exact 15 m-high approach, hiding each crown separately exposed 5,156 and 598 stable needle pixels at the original distance. Both crowns also appeared at the capped 80 m distance. A fresh blind view must assess their appearance on the replacement candidate. [Cameras, thresholds and native image digests](../../course-workflows/tjusta/visual-case-baseline.json)
 - **The range's targets are the engine's, not the club's.** The photos of 2019 and 2021 show four targets in the
   range field, at about 50, 100 and 150 m from the tee line (two at 150); the engine plants its own flags along the
   field. The mats are its generic bays, one every 3 m along the measured line; their number on the photo is

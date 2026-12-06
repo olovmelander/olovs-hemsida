@@ -92,12 +92,22 @@
   "bro-hof-castle-h17": {
    "reason": "Lätt 3D: the water right of the line, from mid-hole down toward the tee, is covered in white speckled noise that looks like a garbled texture rather than water; Detaljerad 3D ovanifrån also has a straight thin black stripe running diagonally across the fairway at the lower right.",
    "resolution": null,
-   "fault": "Lätt 3D: the white speckles are the map's sun glitter on the ripples (apps/golf/src/map/map-gl.mjs) in a view across the water toward the sun; at the hole view's zoom they read as static, and every blind look has doubted them (Castle 17, Stadium 9 and 15). Tone the glitter down at hole-view zooms in map-gl.mjs, as Detaljerad 3D's glint from above became a field of sparkles (water-road.mjs glintAbove). The straight dark strip at the lower right of the view from above is no fault: unprojected from the sheet it runs from (-713, 454) to (-646, 395) along the driving range's east tee pad (range-tee-east, traced from the 2025 photo), outside the hole, and is the range's artificial-turf mat line with a ball pile in each of its 30 bays (the campus model's BroHof-RangeMatLine, from the 2021 and 2025 photos); the striped ground beside it is the range's field, not a fairway."
+   "fault": "Lätt 3D: the white speckles are the map's sun glitter on the ripples (apps/golf/src/map/map-gl.mjs) in a view across the water toward the sun; at the hole view's zoom they read as static, and every blind look has doubted them (Castle 17, Stadium 9 and 15). Tone the glitter down at hole-view zooms in map-gl.mjs, as Detaljerad 3D's glint from above became a field of sparkles (water-road.mjs glintAbove). The straight dark strip at the lower right of the view from above is no fault: unprojected from the sheet it runs from (-713, 454) to (-646, 395) along the driving range's east tee pad (range-tee-east, traced from the 2025 photo), outside the hole, and is the range's artificial-turf mat line with a ball pile in each of its 30 bays (the campus model's BroHof-RangeMatLine, from the 2021 and 2025 photos); the striped ground beside it is the range's field, not a fairway.",
+   "disposition": {
+    "kind": "superseded",
+    "source": "docs/course-map-mode.md",
+    "next": "Preserve the sharp sun glitter the owner compared on a phone on 6 December 2026."
+   }
   },
   "bro-hof-stadium-h15": {
    "reason": "Lätt 3D: the water at the bottom of the panel, by the tee, shows the same white speckled noise instead of clean water.",
    "resolution": null,
-   "fault": "Lätt 3D: the white speckles are the map's sun glitter on the ripples (apps/golf/src/map/map-gl.mjs) in a view across the water toward the sun; at the hole view's zoom they read as static, and every blind look has doubted them (Castle 17, Stadium 9 and 15). Tone the glitter down at hole-view zooms in map-gl.mjs, as Detaljerad 3D's glint from above became a field of sparkles (water-road.mjs glintAbove)."
+   "fault": "Lätt 3D: the white speckles are the map's sun glitter on the ripples (apps/golf/src/map/map-gl.mjs) in a view across the water toward the sun; at the hole view's zoom they read as static, and every blind look has doubted them (Castle 17, Stadium 9 and 15). Tone the glitter down at hole-view zooms in map-gl.mjs, as Detaljerad 3D's glint from above became a field of sparkles (water-road.mjs glintAbove).",
+   "disposition": {
+    "kind": "superseded",
+    "source": "docs/course-map-mode.md",
+    "next": "Preserve the sharp sun glitter the owner compared on a phone on 6 December 2026."
+   }
   },
   "bro-hof-castle-h01": {
    "reason": "Lätt 3D: the hole bar says Par 5 · 518 m, but the green reads 475/461/447 m (Spelas 467 m) from the tee drawn, about 57 m short of the stated length.",

@@ -184,3 +184,5 @@ one change with one bake:
   look. The blind Tjusta reviewer questioned the patch beside the first tee but missed
   the measured indentation on the main fairway. A visual look and a measured boundary
   residual answer different questions.
+
+- **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)

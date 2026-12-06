@@ -70,12 +70,22 @@
   "tjusta-h11": {
    "reason": "Detaljerad 3D inspel: a large smooth grey dome, not sand-coloured and unlike any bunker, tree or rock elsewhere, sits in the bottom-centre foreground of the fairway, and the green is shown only as a thin white ring with no readable surface or flag.",
    "resolution": null,
-   "fault": "The grey dome is the 11th's fairway bunker (tjusta-bunker-11-1), 20 m ahead of the camera: it was built after the April 2021 laser, so its sand lies on the old ground, a crest rising from 13.6 to 14.0 m with no bowl, and from 15 m above it reads as a smooth dome. Already a stated fault of the ring review; it stays until a newer laser flight or a modelled bowl. The green as a thin ring is the 115 m approach at two-thirds scale; it reads at the picture's own size."
+   "fault": "The grey dome is the 11th's fairway bunker (tjusta-bunker-11-1), 20 m ahead of the camera: it was built after the April 2021 laser, so its sand lies on the old ground, a crest rising from 13.6 to 14.0 m with no bowl, and from 15 m above it reads as a smooth dome. Already a stated fault of the ring review; it stays until a newer laser flight or a modelled bowl. The green as a thin ring is the 115 m approach at two-thirds scale; it reads at the picture's own size.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "tjustabuild/mapping/sand-decisions.json",
+    "next": "Obtain a surveyed bunker bowl or a laser terrain flight after construction for tjusta-bunker-11-1 on hole 11."
+   }
   },
   "tjusta-h13": {
    "reason": "Detaljerad 3D inspel: two tall trees left of the green (left foreground and left-centre) are bare brown trunks and branches with no foliage, unlike every other tree on the course, so they read as broken or missing their leaves.",
    "resolution": null,
-   "fault": "Two Scots pines (about 18 m) left of the 13th green draw their wood without their needles from the review's approach, 15 m up and level with their crowns, while from the ground and from above they draw whole. Switching off the drawn tier, the bands, the near-tree raise, the distant-hero swap, the sun through the crown, the coverage cut and the leaf normals changes nothing, the painted catalogue does the same, the tier is not culled and its crowns are two-sided: the cause is open, and it lies in the player's trees, not in Tjusta's records."
+   "fault": "Two Scots pines (about 18 m) left of the 13th green draw their wood without their needles from the review's approach, 15 m up and level with their crowns, while from the ground and from above they draw whole. Switching off the drawn tier, the bands, the near-tree raise, the distant-hero swap, the sun through the crown, the coverage cut and the leaf normals changes nothing, the painted catalogue does the same, the tier is not culled and its crowns are two-sided: the cause is open, and it lies in the player's trees, not in Tjusta's records.",
+   "disposition": {
+    "kind": "actionable",
+    "source": "tools/course-render-repro.mjs",
+    "next": "Review the two pine instances from the original approach and the same camera at ground height; resolve the visual report against candidate-bound evidence."
+   }
   }
  },
  "cannotTell": {

@@ -372,7 +372,8 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const missingReceipts = ['brohofbuild', 'brohofcastlebuild']
     .filter(build => JSON.parse(fs.readFileSync(path.join(ROOT, build, 'mapping/ring-review.json'))).schemaVersion === 2)
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
-  assert.deepEqual(broHof.filter(finding => finding.level === 'broken' || finding.level === 'todo').map(finding => `${finding.about}: ${finding.text}`), missingReceipts,
+  assert.ok(broHof.some(f=>f.about==='release' && f.level==='broken' && f.text.includes('historical visual review lacks candidate-bound')));
+  assert.deepEqual(broHof.filter(finding => finding.about!=='release' && (finding.level === 'broken' || finding.level === 'todo')).map(finding => `${finding.about}: ${finding.text}`), missingReceipts,
     'the doctor identifies each dated review that lacks rendered evidence');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
@@ -543,7 +544,7 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const draw = (command, cwd) => {
     runs.push({ command, cwd });
     const out = command[command.indexOf('--out') + 1];
-    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')) }));
+    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1] }));
   };
   const first = ensureOverlays('demo', root, draw);
   assert.equal(first.status, 'drawn');
@@ -554,8 +555,13 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   put(root, `${review}/review.json`, '{"trace":2}');
   const second = ensureOverlays('demo', root, draw);
   assert.equal(second.status, 'drawn');
-  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}`);
+  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}`);
   assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
+  put(root,'geo/acquisition.json','{"year":2025}');
+  assert.throws(()=>ensureOverlays('demo',root,draw),/changed source acquisition/);
+  plan.command[plan.command.indexOf('--acquisition-sha256')+1]=sha('{"year":2025}');
+  put(root,`${review}/source-overlay-plan.json`,JSON.stringify(plan));
+  assert.notEqual(ensureOverlays('demo',root,draw).out,second.out);
   assert.equal(ensureOverlays('other', root).status, 'no-plan');
 });
 
@@ -569,4 +575,17 @@ test('the review\'s approach stands on the shot plan, as far from the pin as the
   assert.deepEqual(approachOnPlay([[0, 0], [0, 500]]), { camera: [0, 420], pin: [0, 500] });
   assert.equal(approachOnPlay([[0, 0]]), null);
   assert.equal(approachOnPlay(undefined), null);
+});
+
+test('a blocked default tee never masquerades as an approach; a playable alternate must reach the surveyed pin', async () => {
+  const {approachPlanForHole}=await import('./course-review-pictures.mjs');
+  const pin=[20,60], valid={status:'playable',line:[[0,0],pin]}, blocked={status:'blocked',line:[[0,0]]};
+  globalThis.V3D={HOLES:[{pin,tees:{marks:[{},{}]}}],strategyCheck(_,tee){return tee===1?valid:blocked;}};
+  try{
+    assert.deepEqual(approachPlanForHole(1),{line:valid.line,tee:1,pin});
+    globalThis.V3D.strategyCheck=()=>({status:'playable',line:[[0,0],[32,50]]});
+    assert.throws(()=>approachPlanForHole(1),/no playable approach to its surveyed pin/);
+    globalThis.V3D.strategyCheck=()=>valid;
+    assert.equal(approachPlanForHole(1).tee,'player-default');
+  }finally{delete globalThis.V3D;}
 });
