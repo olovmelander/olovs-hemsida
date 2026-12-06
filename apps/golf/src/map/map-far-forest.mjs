@@ -222,7 +222,7 @@ export function createFarBlocker({ buildings = [], lines = [] }, { cellMetres = 
    two bits a sample, no row filters, its levels in the transparency chunk. Read as
    it is packed, a megabyte, and inflated off the main thread; a picture written any
    other way is refused, and the map keeps its painted canopy past the 1 m tiles. */
-export async function readForestPicture(bytes) {
+export function palettePicture(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (!signature.every((byte, k) => bytes[k] === byte)) throw new Error('not a PNG');
@@ -241,7 +241,10 @@ export async function readForestPicture(bytes) {
     at += length + 12;
   }
   if (!width || !levels || !data.length) throw new Error('a picture without its size, levels or samples');
-  const inflated = new Uint8Array(await new Response(new Blob(data).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  return { width, height, bits, levels, data };
+}
+
+export function paletteSamples({ width, height, bits, levels }, inflated) {
   const stride = Math.ceil(width * bits / 8) + 1;
   if (inflated.length < stride * height) throw new Error('a picture cut short');
   for (let row = 0; row < height; row++) if (inflated[row * stride] !== 0) throw new Error('a filtered row');
@@ -255,6 +258,12 @@ export async function readForestPicture(bytes) {
       return levels[(inflated[row * stride + 1 + ((column * bits) >> 3)] >> shift) & mask] ?? 0;
     },
   };
+}
+
+export async function readForestPicture(bytes) {
+  const picture = palettePicture(bytes);
+  const inflated = new Uint8Array(await new Response(new Blob(picture.data).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  return paletteSamples(picture, inflated);
 }
 
 /* The picture's cover at a point in the map's world, from its nearest sample: 0 to 1. */

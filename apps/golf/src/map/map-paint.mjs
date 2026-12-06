@@ -57,6 +57,7 @@ export const MAP_COLOURS = Object.freeze({
   roof: '#6c655c',
   solar: '#2c3a4a',
   mat: '#4f7d52',
+  rangeMarker: '#45473c',
   hedge: '#35592b',
   fence: 'rgba(40,40,36,.55)',
   wire: 'rgba(30,32,34,.5)',
@@ -356,6 +357,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     pitches: f.pitches.map(item => ({ ...shape(item.ring, ringPath(item.ring)), court: item.court })),
     pistes: polygons(f.pistes),
     mats: polygons(f.mats),
+    rangeMarkers: polygons(f.rangeMarkers ?? []),
     paved: polygons(f.paved),
     bareGround: polygons(f.bareGround),
     courts: polygons(f.courts),
@@ -372,7 +374,10 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     otherBunkers: polygons(f.otherBunkers, 3),
     tees: polygons(course.holes.flatMap(hole => hole.teePads), 4),
     greens: polygons(course.holes.map(hole => hole.green.ring), 8),
-    bunkers: polygons(course.holes.flatMap(hole => hole.bunkers), 3),
+    bunkers: course.holes.flatMap(hole => hole.bunkers.map((ring, i) => {
+      const islands = hole.bunkerIslands?.[i];
+      return shape(ring, islands?.length ? islandedPath([ring, ...islands]) : ringPath(ring), 3);
+    })),
   };
   const unreachedWater = layers.water.filter(item => !item.reached);
   let allWater = null;
@@ -559,6 +564,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       fill(layers.bareGround, MAP_COLOURS.rock);
       fill(layers.courts, MAP_COLOURS.court);
       fill(layers.mats, MAP_COLOURS.mat);
+      fill(layers.rangeMarkers, MAP_COLOURS.rangeMarker);
 
       for (const set of [layers.otherTees, layers.tees]) {
         stroke(set, MAP_COLOURS.semiRough, () => 3);

@@ -156,7 +156,7 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 85758,
+      "coordinatePairCount": 85818,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
@@ -195,9 +195,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 85758,
+          "coordinatePairCount": 85818,
           "directFrameDelta": {
-            "count": 85758,
+            "count": 85818,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -216,7 +216,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 85758,
+              "count": 85818,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -230,9 +230,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 85758,
+          "coordinatePairCount": 85818,
           "directFrameDelta": {
-            "count": 85758,
+            "count": 85818,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -251,7 +251,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 85758,
+              "count": 85818,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -267,16 +267,16 @@
       },
       "report": {
         "path": "geo_data/course-v2/bro-hof/migration/residual-report.json",
-        "sha256": "5e64603397c25fd7c9004c36a0ff4bbeb5bed332aef21b7819d9f7c0e7f9a804"
+        "sha256": "6e1522c0370413d57edbb6f6edfcf7d692bad1b8486e26b6b25e7981435fed44"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/bro-hof/migration/course-model.epsg3006.json",
-          "sha256": "1722d74b2887fb70ab7beb35c249347e4c188eebfa4db63642c0038ce0483f92"
+          "sha256": "0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9"
         },
         {
           "path": "geo_data/course-v2/bro-hof/migration/castle-model.epsg3006.json",
-          "sha256": "1dcdc32c823c0940526e83809fa06bc3b98592383c82e63ee9c4bed81abc816e"
+          "sha256": "d03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042"
         }
       ]
     },
@@ -963,7 +963,7 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 17193,
+      "coordinatePairCount": 17217,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
@@ -1002,9 +1002,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 17193,
+          "coordinatePairCount": 17217,
           "directFrameDelta": {
-            "count": 17193,
+            "count": 17217,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1023,7 +1023,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 17193,
+              "count": 17217,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1037,9 +1037,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 17193,
+          "coordinatePairCount": 17217,
           "directFrameDelta": {
-            "count": 17193,
+            "count": 17217,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1058,7 +1058,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 17193,
+              "count": 17217,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1074,12 +1074,12 @@
       },
       "report": {
         "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-        "sha256": "2aac49251d5e811a60f17f93eee989b034738e7bcbbbc224919a5c9f17714b61"
+        "sha256": "1287fab64f521b5135c7082110e0635a16b99a91e1e2680d4a2ad15a2bc0f74e"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-          "sha256": "ee554bcb384c39fd6dd828db6594414b4571e51a50620bdf25c47be797f37dde"
+          "sha256": "9c8dbb8f0df25ae9d8baf0a4a51446535d23467df1e90feeda832c6052fa99bc"
         }
       ]
     },

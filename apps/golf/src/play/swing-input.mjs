@@ -173,7 +173,7 @@ export function createSwingPad({ parent, method = 'drag', onMethod, onBack, onSt
     <div class="pl-swing-stage">
       <div class="pl-pad" aria-hidden="true">
         <div class="pl-pad-fill"></div><i class="pl-center-rail"></i>
-        <i class="pl-mark" style="--at:.5"></i><i class="pl-mark" style="--at:.75"></i><i class="pl-mark full" style="--at:1"></i>
+        <i class="pl-mark" style="--at:.5" data-pct="50"></i><i class="pl-mark" style="--at:.75" data-pct="75"></i><i class="pl-mark full" style="--at:1" data-pct="100"></i>
         <i class="pl-target"></i><div class="pl-knob"></div><div class="pl-line"></div></div>
     </div>
     <div class="pl-meter" aria-hidden="true"><div class="pl-meter-fill"></div><i class="pl-meter-zone"></i><i class="pl-meter-sweet"></i><i class="pl-meter-target"></i><i class="pl-meter-marker"></i></div>
