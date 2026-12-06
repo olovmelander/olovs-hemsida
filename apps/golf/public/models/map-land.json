@@ -251,14 +251,14 @@
   },
   "tjusta": {
    "water": {
-    "file": "models/map-land/tjusta-water-7bbc25d04b065b22.png",
-    "sha256": "7bbc25d04b065b225366cbadfae2d307522e99c720bb57ed61e512582acb5945",
-    "bytes": 11384
+    "file": "models/map-land/tjusta-water-0288e0f58040cd8f.png",
+    "sha256": "0288e0f58040cd8f2033b0c0d068216d395d1b6f0c00ec891bd4cf9d8f115a5a",
+    "bytes": 11348
    },
    "forest": {
-    "file": "models/map-land/tjusta-forest-493c99d79e8c0701.png",
-    "sha256": "493c99d79e8c070123cc72d23339494584bd275e1b8e66dbcbc376f6a4aa9c20",
-    "bytes": 115111
+    "file": "models/map-land/tjusta-forest-e5224e3973d7d138.png",
+    "sha256": "e5224e3973d7d13894837cce24a0b56de854336815c4487f36175881ec7517b9",
+    "bytes": 165076
    },
    "width": 2049,
    "height": 2049,
@@ -266,24 +266,30 @@
    "x0": -8192,
    "z0": -8192,
    "dry": [],
+   "surveyedWaterSources": {
+    "tjusta": {
+     "surroundings": "a163664702d9c91cf1fb538e2e4a699140bc61cf0bababf59965b09aa527da63",
+     "landcover": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c"
+    }
+   },
    "shores": {
     "picture": {
-     "file": "models/map-land/tjusta-shores-f2a3767f313518d2.png",
-     "sha256": "f2a3767f313518d2bf3ce9e59cc2c989a32ad1e1bcd3abfbdc12fb968ab4df93",
-     "bytes": 4541
+     "file": "models/map-land/tjusta-shores-71e05bff117a5c45.png",
+     "sha256": "71e05bff117a5c45fd295703c98993f700d5559a8601375da6212e1fbf7356dc",
+     "bytes": 4532
     },
     "lakes": {
-     "file": "models/map-land/tjusta-shores-ee709112abf3e5f9.json",
-     "sha256": "ee709112abf3e5f995f6087a9be4ce667bd5563a8dce7387e0c46e7b45d4c4fc",
-     "bytes": 5529
+     "file": "models/map-land/tjusta-shores-8732c38faf93c99a.json",
+     "sha256": "8732c38faf93c99a4d749ce3d154a66dd7460cac27f3c5adb598e56936c181ec",
+     "bytes": 5314
     },
     "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "tjusta": "e1d711dbaaafba6dd3cb72710f48895995617069c2870f4c316a950e74b74ffd"
+     "tjusta": "0a1c3f9a147cef265446cd4576ed169b384fba73d17e96baf53259cdce8fa0e1"
     }
    },
    "ground": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad",
-   "terrain": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e"
+   "terrain": "bfe483b25daa0d3ba0607045da424878b3ac351ffa2bd851153b8b1b290a8ef4"
   },
   "tortuna": {
    "water": {
