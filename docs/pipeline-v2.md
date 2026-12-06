@@ -80,7 +80,7 @@ used up their unseen sample. Plan a ground as four sittings instead:
 | 1. Sources and outlines | 0 to 3 | CPU | every ring has been looked at and the look is recorded |
 | 2. A first course | 4 to 6 | CPU, then a short GPU look | the first pictures are clean, with automatic trees |
 | 3. Trees | 7 | CPU, half a day or more | the benchmark is scored, and the owner has decided if it missed |
-| Release of a ground with a retained placement gate | 7, 9 | CPU, during admission | The active benchmark, its frozen decision and the candidate's publication authority must agree. Local staging can still produce pictures. Before migrations and Worker deployment, `node tools/check-worker-tree-admission.mjs` compares the built assets with the live course, its serving indexes and previously deployed placement decisions. |
+| Release of a ground with a retained placement gate | 7, 9 | CPU, during admission | The active benchmark and publication authority must agree. The served individual tree positions must match the reviewed table and meet the decision's precision and recall against the frozen evaluation windows. Local staging can still produce pictures. Before migrations and Worker deployment, `node tools/check-worker-tree-admission.mjs` compares the built assets with the live course, its serving indexes and previously deployed placement decisions. |
 | 4. Release | 8 and 9 | one GPU sitting | four green pipelines and a look at the live site |
 
 Sitting 3 can come after a first release: a ground is complete with automatic trees, and placed trees are an
