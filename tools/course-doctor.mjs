@@ -127,9 +127,13 @@ export function waterFindings(facts) {
 
 /** One ground's findings: [{ level, about, text, run? }]. Reading only; `facts` is groundFacts(groundId). `water` also
  * measures the water levels, which the one-line-a-ground list leaves out to stay quick. */
-export async function examine(groundId, facts = groundFacts(groundId), { water = false, verifyLand = false } = {}) {
+export async function examine(groundId, facts = groundFacts(groundId), { water = false, verifyLand = false, reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
+  for (const blocker of facts.release.blockers) {
+    out.push({ about: 'sources', feature: blocker.id, level: 'known', status: 'needs-data', blocking: reference,
+      text: blocker.description, evidence: `geo_data/course-v2/${groundId}/source-manifest.json`, run: blocker.exitGate });
+  }
 
   // the card and the tables
   if (!exists(groundCardPath(groundId))) say('todo', 'card', 'no ground card: its facts live only in the tables', `write ${groundCardPath(groundId)} (copy bro-hof's), then node packages/course-workflow/ground-card.mjs --ground ${groundId}`);
@@ -530,14 +534,10 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
     } else {
       const facts = groundFacts(groundId);
       candidate = facts.generation;
-      findings = await examine(groundId, facts, { water: reviewingRelease, verifyLand: reviewingRelease });
+      findings = await examine(groundId, facts, { water: reviewingRelease, verifyLand: reviewingRelease, reference });
       if (scope === 'outlines' && !facts.routings.some(r => r.review))
         findings.push({ about: 'ring review', level: 'todo', text: 'no current review of the published outlines', run: `node tools/course-rebuild.mjs --ground ${groundId} --dry-run` });
       if (reviewingRelease) {
-        for (const blocker of facts.release.blockers) {
-          findings.push({ about: 'sources', feature: blocker.id, level: 'known', status: 'needs-data', blocking: reference,
-            text: blocker.description, evidence: `geo_data/course-v2/${groundId}/source-manifest.json`, run: blocker.exitGate });
-        }
         findings.push(...crossingFindings(groundId, facts.quality.summary?.crossings), ...drawFindings(groundId, facts.quality.summary));
         const slugs = facts.routings.map(r => r.slug);
         const revisions = courseSourceRevisions(ROOT, slugs);
@@ -562,7 +562,9 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
     const about = scope === 'trees' || scope === 'crossings' ? scope : scope === 'map' ? 'phone map' : 'workflow';
     findings.push({ about, level: 'broken', text: `cannot inspect ${groundId}: ${error.message}`, run: `node tools/course-doctor.mjs --ground ${groundId} --ready ${scope}` });
   }
-  const rows = findings.map(f => readinessFinding(groundId, f)).sort((a, b) => Number(b.blocking) - Number(a.blocking) || a.stage - b.stage || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const external = row => row.status === 'needs-data' || row.status === 'owner-decision';
+  const rows = findings.map(f => readinessFinding(groundId, f)).sort((a, b) => Number(b.blocking) - Number(a.blocking)
+    || Number(external(a)) - Number(external(b)) || a.stage - b.stage || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
   return { groundId, scope, candidate, ready: rows.every(f => !f.blocking), next: rows.find(f => f.blocking) ?? null, findings: rows };
 }
 

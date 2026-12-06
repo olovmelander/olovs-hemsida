@@ -809,6 +809,9 @@ test('reference readiness includes outstanding sources, facilities, crossings an
     const crossing = await inspectReadiness(id, 'crossings'), map = await inspectReadiness(id, 'map');
     const release = await inspectReadiness(id, 'reference');
     assert.equal(release.ready, false);
+    if (release.findings.some(f => f.blocking && f.level === 'broken')) {
+      assert.ok(!['needs-data', 'owner-decision'].includes(release.next.status), 'lead with work the builder can do');
+    }
     const source = release.findings.filter(f => f.about === 'sources' && f.status === 'needs-data');
     assert.ok(source.some(f => f.feature === 'canonical-control-pending'), id);
     assert.ok(source.every(f => f.blocking && f.stage === 1 && f.evidence && f.run));
