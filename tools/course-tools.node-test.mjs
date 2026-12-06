@@ -37,6 +37,7 @@ import { draftAcceptance, openItems } from '../packages/course-workflow/acceptan
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
+import { reviewCandidate, reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
 import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,6 +48,29 @@ function temporary(t) {
   return dir;
 }
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
+
+test('an absent native photo profile or source pin points to the first repair before a GPU capture', t => {
+  const dir = temporary(t);
+  const absent = releaseFindings('angso', dir, null)[0];
+  assert.equal(absent.stage, 5);
+  assert.equal(absent.evidence, 'course-workflows/angso/production.json');
+  assert.match(absent.run, /course-rebuild.*angso --dry-run/);
+  assert.throws(() => reviewCandidate(dir, 'angso'), /Missing course-workflows\/angso\/production.json/);
+  for (const ground of ['tjusta', 'bro-hof']) {
+    assert.ok(reviewPhotoInput(ROOT, ground).bytes.length > 0);
+    assert.match(releaseFindings(ground, ROOT, null)[0].run, /course-review-run.*--record/);
+  }
+  const ground = 'demo', profile = 'course-workflows/demo/production.json', file = 'geo_data/photo.json';
+  put(dir, profile, '{}');
+  assert.match(releaseFindings(ground, dir, null)[0].text, /Missing review.acquisition/);
+  put(dir, profile, JSON.stringify({ review: { acquisition: { path: file, sha256: sha('original') } } }));
+  assert.equal(releaseFindings(ground, dir, null)[0].evidence, file);
+  put(dir, file, 'replacement');
+  assert.match(releaseFindings(ground, dir, null)[0].run, /pin-production.*--check/);
+  put(dir, file, 'original');
+  assert.equal(reviewPhotoInput(dir, ground).bytes.toString(), 'original');
+});
+
 
 test('first pictures defer only a changed, validated pack and ground; final review checks the baked routing', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-pending-bake-'));

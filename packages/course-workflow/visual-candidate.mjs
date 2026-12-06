@@ -124,7 +124,33 @@ export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) 
     views.push({ id: ground + '-' + kind, slug, hole: controlHole, kind, panels: [kind] });
   return views;
 }
+/** Inputs needed before a builder can start the release camera. */
+export function reviewPhotoInput(root, ground) {
+  const profile = `course-workflows/${ground}/production.json`;
+  if (!fs.existsSync(safePath(root, profile))) {
+    return { stage: 5, evidence: profile, problem: `Missing ${profile}. Add the ground's production profile with its dated review imagery before drawing release pictures.`,
+      run: `node tools/course-rebuild.mjs --ground ${ground} --dry-run` };
+  }
+  const pinned = read(safePath(root, profile)).review?.acquisition;
+  const acquire = 'pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping python packages/course-geo/intake/acquire-ortho-windows.py --help';
+  if (!pinned?.path) {
+    return { stage: 1, evidence: profile, problem: `Missing review.acquisition in ${profile}. Select the dated orthophoto windows and record their acquisition path and checksum.`, run: acquire };
+  }
+  const file = safePath(root, pinned.path);
+  if (!fs.existsSync(file)) {
+    return { stage: 1, evidence: pinned.path, problem: `Missing pinned orthophoto acquisition ${pinned.path}. Restore the recorded source windows and metadata.`, run: acquire };
+  }
+  const bytes = fs.readFileSync(file);
+  if (sha(bytes) !== pinned.sha256) {
+    return { stage: 1, evidence: pinned.path, problem: `Changed orthophoto acquisition ${pinned.path}. Verify the source change before updating its pin in ${profile}.`,
+      run: `node packages/course-workflow/pin-production.mjs --ground ${ground} --check` };
+  }
+  return { pinned, bytes };
+}
+
 export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
+  const photo = reviewPhotoInput(root, ground);
+  if (photo.problem) throw Error(photo.problem + ' ' + photo.run);
   const graph = loadGround(root, ground, publicRoot),
     pub = path.resolve(root, publicRoot);
   const routes = graph.courses
@@ -147,11 +173,7 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
     root,
     routes.map((r) => r.slug)
   );
-  const production = read(path.join(root, 'course-workflows', ground, 'production.json'));
-  const pinned = production.review?.acquisition;
-  if (!pinned?.path) throw Error('missing pinned orthophoto acquisition for ' + ground);
-  const acquisition = fs.readFileSync(safePath(root, pinned.path));
-  if (sha(acquisition) !== pinned.sha256) throw Error('changed orthophoto acquisition for ' + ground);
+  const { pinned, bytes: acquisition } = photo;
   const photoWindows = JSON.parse(acquisition).windows.map((w) => ({
     id: w.id,
     sha256: w.sha256,
