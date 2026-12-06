@@ -65,6 +65,7 @@
    "kind": "range_bay_line",
    "parent": "driving-range",
    "matInventory": "tjustabuild/facilities/inventory.json",
+   "matFootprintSurvey": "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json",
    "sourceId": "orto-o2-2025",
    "dividers": false
   },

@@ -15,7 +15,7 @@ import { createMapFrame } from './map-frames.mjs';
 import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
 import { clubRecord } from './map-club-buildings.mjs';
-import { tjustaMatLine } from '../engine/tjusta-mat-line.mjs';
+import { measuredMatLine } from '../engine/range-mat-line.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
@@ -119,7 +119,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   }));
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
-  const photographedMats = tjustaMatLine(ground.groundId, scenery.rangeFacilities);
+  const photographedMats = measuredMatLine(scenery.rangeFacilities);
   const lines = items => (items ?? [])
     .filter(item => validRing(item?.line, 2))
     .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,

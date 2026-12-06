@@ -10,7 +10,7 @@ import { parseChunkEnvelope } from '../../../../packages/course-v2/chunk.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { nearestHole } from '../engine/caddie.js';
 import { inRing, ringSD } from '../engine/geom.js';
-import { matLineFaces, tjustaMatLine } from '../engine/tjusta-mat-line.mjs';
+import { matLineFaces, measuredMatLine } from '../engine/range-mat-line.mjs';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
 import treeCatalogues from '../../public/models/map-trees.json';
 import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
@@ -1293,7 +1293,7 @@ describe('what covers the ground', () => {
     const survey = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json'), 'utf8'));
     const { easting, northing } = MAP_GROUND_FRAMES.tjusta.legacyOriginEpsg3006;
     const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
-    const layout = tjustaMatLine('tjusta', range);
+    const layout = measuredMatLine(range);
     const slope = (x, z) => 12 + x * 0.13 - z * 0.21;
     const faces = matLineFaces(layout, slope);
     const footprint = face => face.corners.map(([x, , z]) => course.frame.toWorld(x, z));
@@ -1311,8 +1311,8 @@ describe('what covers the ground', () => {
       const [[x0, z0], [x1, z1], [x2, z2]] = ring;
       expect((x0 + x2) / 2).toBeCloseTo(range.bays[i][0], 8);
       expect((z0 + z2) / 2).toBeCloseTo(range.bays[i][1], 8);
-      expect(easting + (x0 + x2) / 2).toBeCloseTo(survey.centresSouthToNorth[i][0], 2);
-      expect(northing - (z0 + z2) / 2).toBeCloseTo(survey.centresSouthToNorth[i][1], 2);
+      expect(easting + (x0 + x2) / 2).toBeCloseTo(survey.centres[i][0], 2);
+      expect(northing - (z0 + z2) / 2).toBeCloseTo(survey.centres[i][1], 2);
       expect(Math.hypot(x1-x0, z1-z0)).toBeCloseTo(survey.modelMetres.matAlong, 8);
       expect(Math.hypot(x2-x1, z2-z1)).toBeCloseTo(survey.modelMetres.matAcross, 8);
       for (const [x, y, z] of pads[i].corners) expect(y - slope(x, z)).toBeCloseTo(0.075, 8);
@@ -1324,7 +1324,12 @@ describe('what covers the ground', () => {
       const beyondCentre = ([px, pz]) => outward * ((px-x) * (x1-x0) + (pz-z) * (z1-z0)) / 1.6;
       expect(Math.max(...end.map(beyondCentre)) - Math.max(...layout.mats[i].map(beyondCentre))).toBeCloseTo(survey.modelMetres.terminalMargin, 8);
     }
-    expect(tjustaMatLine('bro-hof', range)).toBeNull();
+    const legacy = { ...range };
+    delete legacy.matFootprint;
+    expect(measuredMatLine(legacy)).toBeNull();
+    const groundWithoutMatSurvey = courseFor('tjusta', vectors => { vectors.scenery = { ...candidate.scenery, rangeFacilities: legacy }; });
+    expect(groundWithoutMatSurvey.features.mats[0]).toEqual([[-1.2,-1.2],[1.2,-1.2],[1.2,1.2],[-1.2,1.2]].map(([x,z]) =>
+      course.frame.toWorld(range.bays[0][0] + x, range.bays[0][1] + z)));
   });
 
   it('paints the three surviving dark range-field marks separately from short-game turf', () => {

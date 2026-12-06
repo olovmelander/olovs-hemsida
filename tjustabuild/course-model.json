@@ -68378,6 +68378,15 @@
       ],
       "placement": "mat-centres",
       "dividers": false,
+      "matFootprint": {
+        "matAlong": 1.6,
+        "matAcross": 1.3,
+        "pavingAcross": 1.4,
+        "terminalMargin": 0.16,
+        "pavingLift": 0.035,
+        "backingHeight": 0.04,
+        "survey": "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json"
+      },
       "prov": "orto-o2-2025",
       "evidence": "Counted the distinguishable green mats on both 2025 and 2023 orthophotos. Each centre digitized individually in 2025."
     },

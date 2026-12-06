@@ -463,7 +463,7 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   const holes = Array.from({ length: 9 }, (_, i) => ({ number: i + 1, par: i % 3 === 0 ? 3 : i % 3 === 1 ? 4 : 5, index: i * 2 + 1, lengths: { club: 130 + i * 25 } }));
   const card = { par: { front: 36, total: 36 }, tees: [{ id: 'club', name: 'Club', total: holes.reduce((s, h) => s + h.lengths.club, 0) }], holes };
   const at = h => -100 + h.number * 10;
-  const build = (mark, placement) => compileGridCourse({
+  const build = (mark, placement, bayProperties = { bayPitch: 3 }) => compileGridCourse({
     groundId: 'g', slug: 'g-one', frame, card,
     guideNotes: { schemaVersion: 1, holes: holes.map(h => ({ n: h.number, name: `Hole ${h.number}`, note: 'Synthetic unit test hole description.', basis: 'unit-test' })) },
     routesGeoJson: { type: 'FeatureCollection', crs, features: holes.map(h => ({ type: 'Feature', id: `r${h.number}`, properties: { hole: h.number }, geometry: { type: 'LineString', coordinates: [[E(at(h)), N(-50)], [E(at(h)), N(100)]] } })) },
@@ -472,7 +472,7 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
       { type: 'Feature', id: `t${h.number}`, properties: { kind: 'tee', hole: h.number, teeIds: ['club'], teeMarks: { club: [E(at(h) + mark), N(-48)] } }, geometry: { type: 'Polygon', coordinates: [rect(at(h) - 4, -55, at(h) + 4, -45)] } },
     ]) },
     facilitiesGeoJson: { type: 'FeatureCollection', crs, features: [{ type: 'Feature', id: 'rf', properties: { kind: 'range_fairway' }, geometry: { type: 'Polygon', coordinates: [rect(20, 20, 60, 40)] } },
-      { type: 'Feature', id: 'bays', properties: { kind: 'range_bay_line', bayPitch: 3 }, geometry: { type: 'LineString', coordinates: [[E(20), N(10)], [E(30), N(10)], [E(32), N(10)]] } }] },
+      { type: 'Feature', id: 'bays', properties: { kind: 'range_bay_line', ...bayProperties }, geometry: { type: 'LineString', coordinates: [[E(20), N(10)], [E(30), N(10)], [E(32), N(10)]] } }] },
     contextGeoJson: { type: 'FeatureCollection', crs, features: [
       { type: 'Feature', id: 'tagged-drain', properties: { tags: { waterway: 'drain', width: '4.4' } },
         geometry: { type: 'LineString', coordinates: [[E(45), N(20)], [E(55), N(20)]] } },
@@ -499,6 +499,16 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   // a range's bay line becomes its bays, one every pitch along the line and across its bends, and is no mapped feature
   assert.deepEqual(model.scenery.rangeFacilities.bays.map(([x]) => x), [20, 23, 26, 29, 32]);
   assert.equal(model.scenery.rangeFacilities.bayPitch, 3);
+  assert.equal('matFootprint' in model.scenery.rangeFacilities, false);
+  const matFootprint = { matAlong: 1.8, matAcross: 1.4, pavingAcross: 2, terminalMargin: 0, pavingLift: 0.02, backingHeight: 0, survey: 'reference/range.json' };
+  const stations = { placement: 'mat-centres', centreEvidence: 'individual surveyed stations', dividers: false };
+  assert.equal('matFootprint' in build(1.5, {}, stations).model.scenery.rangeFacilities, false);
+  assert.deepEqual(build(1.5, {}, { ...stations, matFootprint }).model.scenery.rangeFacilities.matFootprint, matFootprint);
+  assert.throws(() => build(1.5, {}, { bayPitch: 3, matFootprint }), /matFootprint requires individual mat centres/);
+  for (const [field, value] of [['matAlong', 0], ['matAcross', '1'], ['pavingAcross', 1], ['terminalMargin', -1],
+    ['pavingLift', null], ['backingHeight', undefined], ['survey', '']]) {
+    assert.throws(() => build(1.5, {}, { ...stations, matFootprint: { ...matFootprint, [field]: value } }), /bays: matFootprint/);
+  }
   assert.ok(!model.scenery.mappedFeatures.some(f => f.kind === 'range_bay_line'));
   assert.throws(() => build(9, {}), /reviewed mark lies outside its platform/);
   assert.equal(build(1.5, {}).model.infra.objectPlacement, 'mapped-only');

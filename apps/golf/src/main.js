@@ -2,7 +2,7 @@ import { createBagEditor } from './ui/bag-editor.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
 import { RANGE_POLE_COLOUR, rangePoleFaces } from './engine/range-poles.mjs';
-import { matLineFaces, tjustaMatLine } from './engine/tjusta-mat-line.mjs';
+import { matLineFaces, measuredMatLine } from './engine/range-mat-line.mjs';
 
 /* ===========================================================================
    Ängsö Golfklubb — a course on a Mälaren peninsula at Stora Bodarna.
@@ -8852,11 +8852,12 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
   const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
     facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);
   stats.authoredRangeFacilities = !!((SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded') || authoredMats);
-  const photographedMats = tjustaMatLine(CMETA.slug, RF);
+  const photographedMats = measuredMatLine(RF);
   if (photographedMats && !stats.authoredRangeFacilities) {
     const colours = { paving: C.hard.map(v => v * 1.18), mat: L(0x2c5a2b), edge: L(0x323535) };
     for (const { surface, corners } of matLineFaces(photographedMats, terrainH)) quad(...corners, colours[surface]);
-  } else if (RF && RF.bays && RF.bays.length >= 2 && !stats.authoredRangeFacilities) {
+  }
+  if (RF?.bays?.length >= 2 && !stats.authoredRangeFacilities && (!photographedMats || RF.dividers !== false)) {
     const MAT = L(0x2c5a2b), DIV = L(0xe8e6df), DIVCAP = L(0x2f6f3a), KERB = L(0x8d8a82), STEEL = L(0x4a4d50);
     const STRIP = C.hard.map(v => v * 1.18);
     const pitch = RF.bayPitch || 3;
@@ -8874,7 +8875,7 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
       if ((fieldC[0] - p[0]) * nx + (fieldC[1] - p[1]) * nz < 0) { nx = -nx; nz = -nz; }
       return { p, ux, uz, nx, nz, y: terrainH(p[0], p[1]) + 0.05 };
     };
-    for (let i = 0; i < TL.length - 1; i++) {
+    for (let i = 0; !photographedMats && i < TL.length - 1; i++) {
       const a = side(i), b = side(i + 1);
       const A = (bb, yy) => [a.p[0] + a.nx * bb, yy ?? a.y, a.p[1] + a.nz * bb];
       const Bq = (bb, yy) => [b.p[0] + b.nx * bb, yy ?? b.y, b.p[1] + b.nz * bb];
@@ -8886,7 +8887,7 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
     for (let i = 0; i < TL.length; i++) {
       const { p, ux, uz, nx, nz, y } = side(i);
       const M4 = (a, bb, yy) => [p[0] + ux * a + nx * bb, yy ?? y + 0.03, p[1] + uz * a + nz * bb];
-      if (measured || i < TL.length - 1) {
+      if (!photographedMats && (measured || i < TL.length - 1)) {
         /* the mat, and a white tee-marker line at its front edge */
         const back = measured ? -0.9 : -0.1, front = back + 1.8;
         quad(M4(-0.9, back), M4(0.9, back), M4(0.9, front), M4(-0.9, front), MAT);

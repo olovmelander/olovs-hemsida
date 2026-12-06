@@ -25,7 +25,8 @@
       "dateBasis": "Filed July 2020. Capture date unknown. The foreground shows dark-backed green mats, intermittent exposed pale paving and gravel behind."
     }
   ],
-  "centresSouthToNorth": [
+  "centreOrder": "South to north",
+  "centres": [
     [669081.81, 6611538.56], [669083.69, 6611541.94], [669085.06, 6611544.56],
     [669086.44, 6611547.44], [669087.56, 6611549.81], [669088.81, 6611552.44],
     [669090.06, 6611555.81], [669090.81, 6611558.19], [669091.56, 6611561.19],
@@ -34,6 +35,6 @@
   ],
   "method": "June mat centres digitized individually and checked visually on the May image. Sample the June RGB raster in 4 cm increments with nearest-neighbour sampling, along the local line between adjacent centres and perpendicular to it. Within each profile retain the contiguous green pad at the centre using blue minus red. At a 0 DN threshold the median two signed edges are [-0.74, 0.90] m along the line and [-0.66, 0.58] m across. At 2 DN they are [-0.70, 0.78] and [-0.54, 0.58] m. Behind some southern mats, the grassy margin has similar colour.",
   "paving": "At each of the fourteen intervening midpoints, find the mean visible-channel intensity halfway between its central pale pixel and the median of the outermost 0.4 m of a 2 m cross-line profile on each side. The median signed pale core edges are [-0.48, 0.60] m. The outermost edge is diffuse. Both flights show the pale band reaching the end mats.",
-  "modelMetres": { "matAlong": 1.6, "matAcross": 1.3, "pavingAcross": 1.4, "terminalMargin": 0.16, "backingHeight": 0.04 },
-  "limits": "The footprints and margins are approximate at native image scale. The terminal margin is one June pixel and the backing thickness is an estimate from the ground view. No raised rear kerb is visible. The 15 surveyed centres supply the orientation of the curved line."
+  "modelMetres": { "matAlong": 1.6, "matAcross": 1.3, "pavingAcross": 1.4, "terminalMargin": 0.16, "pavingLift": 0.035, "backingHeight": 0.04 },
+  "limits": "The footprints and margins are approximate at native image scale. The terminal margin is one June pixel and the backing thickness is an estimate from the ground view. The 35 mm paving lift clears the sampled terrain in the renderer. No raised rear kerb is visible. The 15 surveyed centres supply the orientation of the curved line."
 }

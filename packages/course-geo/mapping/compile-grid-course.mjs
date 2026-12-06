@@ -20,6 +20,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { applyReviewedStreams } from './reviewed-streams.mjs';
+import { matFootprintProblem } from '../../../apps/golf/src/engine/range-mat-line.mjs';
 import { centroid, pointInPoly, polyArea, polyLen, quantizeHF } from '../../../geobuild/lib.mjs';
 import { validateOrthoRing } from '../../../geobuild/mapping/apply-ortho-review.mjs';
 import { verifyScorecard } from '../intake/verify-scorecard.mjs';
@@ -426,12 +427,17 @@ export function compileGridCourse({
         if (f.geometry.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${f.id}: a bay line is a LineString`);
         const pitch = Number.isFinite(p.bayPitch) && p.bayPitch > 1 ? p.bayPitch : 3;
         const line = f.geometry.coordinates.map(local);
+        if ('matFootprint' in p) {
+          const issue = p.placement !== 'mat-centres' ? 'requires individual mat centres' : matFootprintProblem(p.matFootprint);
+          if (issue) throw new Error(`${f.id}: matFootprint ${issue}`);
+        }
         if (p.placement === 'mat-centres') {
           if (!p.centreEvidence || typeof p.dividers !== 'boolean' || line.some(([x,z],i) =>
             !Number.isFinite(x) || !Number.isFinite(z) || (i && Math.hypot(x-line[i-1][0], z-line[i-1][1]) < 0.5)))
             throw new Error(`${f.id}: individual mat centres need separate locations and equipment evidence`);
           scenery.rangeFacilities = { ...(scenery.rangeFacilities || {}), bays: line, placement: p.placement,
-            dividers: p.dividers, ...(p.authoredPart ? { authoredPart: p.authoredPart } : {}), prov: p.sourceId, evidence: p.centreEvidence };
+            dividers: p.dividers, ...(p.authoredPart ? { authoredPart: p.authoredPart } : {}),
+            ...(p.matFootprint ? { matFootprint: p.matFootprint } : {}), prov: p.sourceId, evidence: p.centreEvidence };
           continue;
         }
         const bays = [line[0]];
