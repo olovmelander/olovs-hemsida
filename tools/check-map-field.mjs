@@ -105,14 +105,21 @@ const localHealth = new URL('/api/health', BASE);
 let offline = false;
 function consoleFailure(message) {
   const url = message.location().url;
+  if (message.type() !== 'error') return null;
+  if (url.startsWith('https://api.open-meteo.com/v1/forecast?')
+    && /^Failed to load resource: the server responded with a status of 429\b/.test(message.text())) {
+    console.log('Open-Meteo limited live weather (HTTP 429); the map uses its saved reading when available.');
+    return null;
+  }
   if (offline && /ERR_INTERNET_DISCONNECTED/.test(message.text()) &&
     [localHealth.href, new URL('/registerSW.js', BASE).href, 'https://api.open-meteo.com'].some(resource => url === resource || url.startsWith(resource + '/'))) return false;
   const staticProbe = ['127.0.0.1', 'localhost'].includes(localHealth.hostname)
     && message.location().url === localHealth.href && /404|ERR_INTERNET_DISCONNECTED/.test(message.text());
-  return message.type() === 'error' && !staticProbe;
+  return staticProbe ? null : `${message.text()} (${url.split('?')[0]})`;
 }
 page.on('console', message => {
-  if (consoleFailure(message)) problems.push(message.text());
+  const failure = consoleFailure(message);
+  if (failure) problems.push(failure);
   if (args.includes('--trace') && ['error', 'warning'].includes(message.type())) console.log(message.text(), message.location().url);
 });
 page.on('pageerror', error => {
@@ -898,7 +905,10 @@ const roundContext = await browser.newContext({
 });
 const golfer = await roundContext.newPage();
 const golferProblems = [];
-golfer.on('console', message => { if (consoleFailure(message)) golferProblems.push(message.text()); });
+golfer.on('console', message => {
+  const failure = consoleFailure(message);
+  if (failure) golferProblems.push(failure);
+});
 golfer.on('pageerror', error => golferProblems.push(error.message));
 /* Since 7-8 November the bare route is the start menu: standing at a course, with the
    position allowed, it offers that course's round, and the map's list leads with it. */
@@ -1112,17 +1122,21 @@ await detailedBoot(desktop, 'a plain course link on a computer');
 if (!GPU) await desktop.evaluate(() => window.V3D?.harness().renderer.setAnimationLoop(null));
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 async function openDesktopClub(url) {
-  await desktop.goto(url, { waitUntil: 'domcontentloaded' });
+  const started = Date.now();
   const first = desktop.locator('#home:visible .home-club:visible').first();
   try {
+    // On the hosted software renderer a real Stadium frame took 157 s. Wait for
+    // the replacement document, then prove the action the golfer actually needs.
+    await desktop.goto(url, { waitUntil: 'commit', timeout: 90000 });
     await first.click({ timeout: 60000 });
     await desktop.locator('#courseSheet[open]').waitFor();
+    console.log(`Desktop club chooser opened ${url} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
   } catch (cause) {
     const state = await desktop.evaluate(() => ({
       url: location.href, ready: document.readyState, visibility: document.visibilityState,
       hub: document.body.classList.contains('hub'), clubs: document.querySelectorAll('#home .home-club').length,
       sheet: !!document.querySelector('#courseSheet[open]'),
-    }));
+    })).catch(() => ({ url: desktop.url() }));
     throw new Error(`Desktop could not choose a club after opening ${url}: ${JSON.stringify(state)}`, { cause });
   }
 }

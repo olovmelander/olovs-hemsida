@@ -99,6 +99,23 @@ try {
   assert.equal(dropped, true);
   assert.equal(await source.page.evaluate(key => localStorage.getItem(key), cardKey), null);
   const receiverRoutes = [];
+  const receiverRequests = [];
+  const debuggerSession = await target.context.newCDPSession(target.page);
+  await Promise.all([debuggerSession.send('Page.enable'), debuggerSession.send('Network.enable')]);
+  debuggerSession.on('Page.frameRequestedNavigation', ({ url, reason }) => {
+    const destination = new URL(url);
+    receiverRequests.push({ requested: destination.pathname + destination.search, reason });
+  });
+  debuggerSession.on('Network.requestWillBeSent', event => {
+    if (event.type !== 'Document') return;
+    const url = new URL(event.request.url);
+    const origin = event.initiator.stack?.callFrames?.slice(0, 3).map(frame => {
+      const filename = new URL(frame.url || base).pathname.split('/').pop();
+      return `${filename}:${frame.lineNumber + 1}:${frame.columnNumber + 1}`;
+    });
+    receiverRequests.push({ path: url.pathname + url.search, initiator: event.initiator.type,
+      redirectedFromStatus: event.redirectResponse?.status, origin });
+  });
   target.page.on('framenavigated', frame => {
     if (frame === target.page.mainFrame()) {
       const url = new URL(frame.url());
@@ -132,7 +149,7 @@ try {
         saved: summary(saved), opened: summary(map?.round()), shots: map?.shots().length,
       };
     }, { cardKey, id }).catch(error => ({ snapshotError: error.message }));
-    throw new Error('The receiving device did not reopen hole 10. ' + JSON.stringify({ receiverRoutes, snapshot, errors }), { cause });
+    throw new Error('The receiving device did not reopen hole 10. ' + JSON.stringify({ receiverRoutes, receiverRequests, snapshot, errors }), { cause });
   }
   await target.page.locator('[data-desk-tab="score"]:visible, [data-score]:visible').first().click();
   await target.page.locator('[data-stroke-key="6"]').click();
