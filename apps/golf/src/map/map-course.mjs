@@ -42,6 +42,7 @@ export const MAP_KNOWS = Object.freeze({
   notDrawn: Object.freeze({
     'infra.preserveMappedBoundaries': 'a flag for the detailed course', 'infra.bridgePlacement': 'a placement policy', 'infra.objectPlacement': 'a placement policy',
     'infra.vegetationPlacement': 'a placement policy', 'infra.terrainPlacement': 'a placement policy',
+    'infra.wayfindingPlacement': 'controls automatic physical signs in the detailed view; the map draws its navigation from the route',
     'scenery.retiredSourceFeatures': 'traces withdrawn by review', 'scenery.ownerRingHashes': 'checksums of the rings the owner approved',
   }),
 });
