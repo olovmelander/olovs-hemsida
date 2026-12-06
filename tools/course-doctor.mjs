@@ -134,10 +134,7 @@ export function waterFindings(facts) {
 export async function examine(groundId, facts = groundFacts(groundId), { water = false, verifyLand = false, reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
-  for (const blocker of facts.release.blockers) {
-    out.push({ about: 'sources', feature: blocker.id, level: 'known', status: 'needs-data', blocking: reference,
-      text: blocker.description, evidence: `geo_data/course-v2/${groundId}/source-manifest.json`, run: blocker.exitGate });
-  }
+  out.push(...sourceFindings(groundId, facts.release.blockers, reference));
 
   // the card and the tables
   if (!exists(groundCardPath(groundId))) say('todo', 'card', 'no ground card: its facts live only in the tables', `write ${groundCardPath(groundId)} (copy bro-hof's), then node packages/course-workflow/ground-card.mjs --ground ${groundId}`);
@@ -316,7 +313,7 @@ export function fairwayFindings(routing, report, { reference = false } = {}) {
 
 /** Lätt 3D, the phone map, draws what the detailed course draws, from the same records, for a phone (the owner,
  * 27 November 2026: one source, each mode drawn for its device). Its frame of the ground, its pictures of water and
- * forest and its copy of the club's own buildings are each baked from records the pipeline republishes, so each can
+ * forest and campus geometry are each baked from records the pipeline republishes, so each can
  * fall behind them: the rebuild's map-land and map-buildings steps bake them again. */
 export function mapFindings(groundId, root = ROOT, { verifyLand = false } = {}) {
   const pub = path.join(root, 'apps/golf/public');
@@ -505,6 +502,13 @@ const readyScopes = {
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
 
+function sourceFindings(groundId, blockers, reference) {
+  return blockers.map(blocker => ({
+    about: 'sources', feature: blocker.id, level: 'known', status: 'needs-data', blocking: reference,
+    text: blocker.description, evidence: `geo_data/course-v2/${groundId}/source-manifest.json`, run: blocker.exitGate,
+  }));
+}
+
 function crossingFindings(groundId, report) {
   const about = 'crossings';
   if (!report) return [{ about, level: 'todo', text: 'No photographed crossing inventory is linked to this builder.',
@@ -582,10 +586,13 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       findings = crossingFindings(groundId, groundCrossings(routings.map(r => r.build))?.report);
     } else if (!published) {
       findings = buildingFindings(groundId);
-      if (reviewingRelease) findings.push({ about: 'release', level: 'todo', text: 'No published candidate to verify against the served assets, blind review and public journeys.',
-        run: `node tools/course-rebuild.mjs --ground ${groundId} --dry-run` });
-    }
-    else if (['map', 'trees', 'facilities'].includes(scope)) {
+      if (reviewingRelease) {
+        const manifest = `geo_data/course-v2/${groundId}/source-manifest.json`;
+        if (exists(manifest)) findings.push(...sourceFindings(groundId, (json(manifest).blockers ?? []).filter(b => b.severity === 'release-blocking'), reference));
+        findings.push({ about: 'release', level: 'todo', text: 'No published candidate to verify against the served assets, blind review and public journeys.',
+          run: `node tools/course-rebuild.mjs --ground ${groundId} --dry-run` });
+      }
+    } else if (['map', 'trees', 'facilities'].includes(scope)) {
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });

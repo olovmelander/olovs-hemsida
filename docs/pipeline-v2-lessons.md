@@ -328,6 +328,13 @@ its type and position uncertainty. For reference-course qualification the doctor
 source gate and each unresolved facility fact, including the missing observation. An old release reason can
 describe what was known at that sitting.
 
+- **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
+independent survey controls. The map bake verified the number of campus parts without establishing who
+operates each building. Reference qualification now reports those outstanding source and facility facts
+alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
+manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
+or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 A dark winter patch can belong to a bank, a crown or an overlay. Replay the exact camera on the same device, suppress one draw group at a time and project the suspect pixels back to measured ground or geometry. On Tjusta this isolated the 13th's steep banks, one spruce's lower needles, a tactical guide and three unmeasured next-tee signs. A second low-detail phone approach separately verifies both the green and actual flag cloth. [Tjusta camera controls](courses/tjusta-walkthrough.md#what-the-player-and-the-camera-saw-on-6-december)

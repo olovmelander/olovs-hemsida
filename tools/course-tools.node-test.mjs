@@ -1093,12 +1093,20 @@ test('reference readiness includes outstanding sources, facilities, crossings an
     if (release.findings.some(f => f.blocking && f.level === 'broken')) {
       assert.ok(!['needs-data', 'owner-decision'].includes(release.next.status), 'lead with work the builder can do');
     }
-    const source = release.findings.filter(f => f.about === 'sources' && f.status === 'needs-data');
-    assert.ok(source.some(f => f.feature === 'canonical-control-pending'), id);
-    assert.ok(source.every(f => f.blocking && f.stage === 1 && f.evidence && f.run));
+    const manifestFile = `geo_data/course-v2/${id}/source-manifest.json`;
+    const source = release.findings.filter(row => row.about === 'sources' && row.status === 'needs-data');
+    const blockers = JSON.parse(fs.readFileSync(path.join(ROOT, manifestFile), 'utf8')).blockers.filter(b => b.severity === 'release-blocking');
+    assert.equal(new Set(source.map(row => row.feature)).size, source.length);
+    assert.ok(source.some(row => row.feature === 'canonical-control-pending'), id);
+    for (const blocker of blockers) {
+      const row = source.find(f => f.feature === blocker.id);
+      assert.ok(row.blocking && row.stage === 1 && row.evidence === manifestFile && row.run === blocker.exitGate, blocker.id);
+    }
     const facilities = release.findings.filter(f => f.about === 'facilities' && f.status === 'needs-data');
     assert.ok(facilities.some(f => f.text.includes('range') && f.blocking), id);
     assert.ok(release.findings.some(f => f.about === 'field') && release.findings.some(f => f.about === 'live'));
+    assert.ok(facilities.every(row => row.blocking && row.evidence));
+    assert.ok(map.findings.some(row => row.about === 'map buildings' && row.text.includes('mapped campus parts match')));
     assert.ok(crossing.candidate && crossing.candidate === map.candidate && map.candidate === release.candidate);
     for (const [result, about, stage] of [[crossing, 'crossings', 4], [map, 'draw inputs', 5]]) {
       const finding = result.findings.filter(f => f.about === about);
@@ -1111,6 +1119,17 @@ test('reference readiness includes outstanding sources, facilities, crossings an
       if (id === 'bro-hof') assert.ok(finding.some(f => f.blocking && f.run && f.text.includes('bridge-stadium-13-east-path')));
     }
     if (id === 'bro-hof') assert.ok(crossing.findings.some(f => f.text.includes('649315.2,6599396')));
+  }
+});
+
+test('an unpublished ground keeps its release and reference evidence outstanding', async () => {
+  for (const scope of ['release', 'reference']) {
+    const report = await inspectReadiness('tjusta', scope, { published: false });
+    assert.equal(report.candidate, null);
+    assert.ok(report.findings.some(f => f.about === 'release' && f.blocking && f.text.includes('No published candidate')));
+    const control = report.findings.find(f => f.feature === 'canonical-control-pending');
+    assert.equal(control.blocking, scope === 'reference');
+    assert.ok(control.evidence && control.run);
   }
 });
 
