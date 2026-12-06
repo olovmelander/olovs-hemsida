@@ -19,12 +19,12 @@
  * (engine/water-reach.mjs), read here on the 1 m tiles by the same rule and level
  * (map-shores-bake.mjs): its wet ground and the bank beside it, one sheet per ground.
  *
- *   node tools/bake-map-land.mjs
+ *   node tools/bake-map-land.mjs [--ground <id>] [--check | --force]
  *
  * Rerun it when a ground's terrain or stands are republished, a layout's pack is, or
  * the reach's rules change: map.test.mjs and map-shores.test.mjs compare each record
  * with the ground, packs and rules it was read from, so a stale one fails. It writes
- * apps/golf/public/models/map-land/ and map-land.json, replacing the set. */
+ * new content-addressed pictures, then updates the selected ground's row atomically. */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,9 +40,9 @@ import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
 import { decodeTileHeights, sampleTile } from '../apps/golf/src/map/map-height.mjs';
 import { buildTileTree } from '../apps/golf/src/map/map-lod.mjs';
 import { bakeShores, packShores, shoreRuleHash } from './map-shores-bake.mjs';
+import { atomicBytes, currentLand, landInputs, publishLand } from './map-land-inputs.mjs';
 
 const PUBLIC = path.resolve('apps/golf/public');
-const OUT = path.join(PUBLIC, 'models/map-land');
 const json = file => JSON.parse(fs.readFileSync(path.join(PUBLIC, file), 'utf8'));
 const chunkOf = reference => {
   const envelope = parseChunkEnvelope(fs.readFileSync(path.join(PUBLIC, reference.url)));
@@ -236,20 +236,34 @@ for (const entry of json('courses/v2-index.json').courses) {
   if (!seen.has(entry.groundId)) seen.set(entry.groundId, []);
   seen.get(entry.groundId).push(entry);
 }
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
+const args = process.argv.slice(2), which = args.indexOf('--ground'), requested = which < 0 ? null : args[which + 1];
+if (which >= 0 && !seen.has(requested)) throw new Error(`Unknown map-land ground: ${requested ?? '(missing)'}`);
+if (args.includes('--check') && args.includes('--force')) throw new Error('Choose --check or --force');
+const catalogFile = path.join(PUBLIC, 'models/map-land.json'), receiptsDir = path.resolve('tools/map-land-receipts');
+const catalog = fs.existsSync(catalogFile) ? JSON.parse(fs.readFileSync(catalogFile)) : { grounds: {} };
+const retired = requested ? [] : Object.keys(catalog.grounds).filter(id => !seen.has(id));
+if (retired.length && args.includes('--check')) throw new Error(`map-land still names retired grounds: ${retired.join(', ')}`);
+const changes = [];
 
 const publish = (name, bytes, extension = 'png') => {
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const file = `models/map-land/${name}-${sha256.slice(0, 16)}.${extension}`;
-  fs.writeFileSync(path.join(PUBLIC, file), bytes);
+  atomicBytes(path.join(PUBLIC, file), bytes);
   return { file, sha256, bytes: bytes.length };
 };
 
-const grounds = {};
 for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b))) {
+  if (requested && requested !== groundId) continue;
   const groundManifest = json(entries[0].manifest.url).groundManifest;
   const ground = json(groundManifest.url);
+  const inputs = landInputs({ root: process.cwd(), publicRoot: PUBLIC, groundId, entries, layouts, ground, groundRef: groundManifest });
+  const receiptFile = path.join(receiptsDir, groundId + '.json');
+  const receipt = fs.existsSync(receiptFile) ? JSON.parse(fs.readFileSync(receiptFile)) : null;
+  if (!args.includes('--force') && currentLand(PUBLIC, catalog.grounds[groundId], inputs, receipt)) {
+    console.log(`${groundId}: map-land inputs and published pictures verified`);
+    continue;
+  }
+  if (args.includes('--check')) throw new Error(`${groundId}: stale map-land inputs or pictures. Run node tools/bake-map-land.mjs --ground ${groundId}`);
   const tiles = ground.tiles.filter(tile => tile.lod === RING_LOD).map(tile => {
     const { header, payload } = chunkOf(tile.layers.terrain);
     return { bounds: tile.bounds, grid: header.grid, payload };
@@ -345,7 +359,7 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     const outside = reached.reduce((sum, lake) => sum + lake.outsideWetSquareMetres, 0);
     console.log(`${groundId.padEnd(15)} shores: ${reached.length} lakes, ${(outside / 10000).toFixed(2)} ha past their rings, ${sheet.width} x ${sheet.height}, ${((shores.picture.bytes + shores.lakes.bytes) / 1024).toFixed(0)} KB, ${((Date.now() - shoreStarted) / 1000).toFixed(1)} s`);
   }
-  grounds[groundId] = {
+  const row = {
     water,
     forest: wood,
     width,
@@ -358,6 +372,7 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     ground: ground.frame.fingerprint,
     terrain: groundManifest.sha256,
   };
+  changes.push({ id: groundId, row, inputs });
   console.log(`${groundId.padEnd(15)} water ${hectares(wetCells).padStart(6)} ha (${hectares(filled)} ha of seams${dry.size ? `, ${[...dry.values()].map(item => item.landHectares).join('+')} ha of land inside an outline` : ''}) ${(water.bytes / 1024).toFixed(0)} KB  forest: laser ${hectares(measured)} ha, land cover ${hectares(recorded)} ha, by rule ${hectares(guessed)} ha, ${(wood.bytes / 1024).toFixed(0)} KB`);
 }
-fs.writeFileSync(path.join(PUBLIC, 'models/map-land.json'), `${JSON.stringify({ version: 1, lod: RING_LOD, grounds }, null, 1)}\n`);
+await publishLand({ catalogFile, rows: changes, receiptsDir, lod: RING_LOD, retired });

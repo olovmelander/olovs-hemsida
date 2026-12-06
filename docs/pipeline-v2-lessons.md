@@ -261,3 +261,18 @@ one change with one bake:
 
 - **Date the evidence at the disputed feature.** Tjusta's DTM tile contains a 2025 update, but the per-area source polygons put every square metre of six new bunkers in the April 2021 survey. The independent June 2025 stereo model is catalogued; reading its raster requires a separate product entitlement. Six cross-sections through the first fairway show gradual native and published heights under the lateral mapping fault. [Source lineage](../geo_data/course-v2/tjusta/acquisition/bunker-survey.json)
 - **Score current crowns in a harvested stand.** Two logged Tjusta plots supplied 41 of the first tree detector's 52 extra crowns. A latest-photo filter removed 27 extras on the spent training windows without losing a match. On seven different holes it removed one extra and one true crown, reaching 90.8% precision and 72.5% recall. Both failed rounds stay available with dated images, disjoint reference windows, hashes and the exact gate. [Tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
+
+### Cost of the Tjusta bridge rerun, 6 December 2026
+
+The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
+detailed and 93 s map). Recomputing Tjusta's 27 shores, water and forest from the same published inputs with
+`bake-map-land.mjs --ground tjusta --force` took 1.291 s. Running it again verified the inputs and existing
+pictures in 0.208 s. The separate `--check` took 0.209 s. The generated catalogue and its 42 files across 12
+grounds kept their checked-in bytes. The rebuild still runs the inexpensive club building bake.
+
+On this candidate `gpu-pass.mjs --only tjusta --dry-run` gives the detailed gallery two Tjusta cameras and
+the Puttom green control (3 of 17), and the map six Tjusta cameras and the same control (7 of 43). In the
+archived bridge run the three selected detailed views accounted for 39.85 s between consecutive screenshots;
+the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
+full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
+courses still requires the full bake and galleries.

@@ -14,14 +14,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
+import { courseGalleryViews } from './course-gallery-views.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
 const has = name => args.includes(`--${name}`);
 const LABEL = flag('label', 'map'), URL_BASE = flag('url', 'http://localhost:8631/');
 const OUT = path.resolve('tools/goldens/map', LABEL);
-fs.mkdirSync(OUT, { recursive: true });
-if (!GPU) console.warn('WARN: BANVY_GPU is not 1; pictures are SwiftShader\'s');
 
 /* do: a function body run in the page once the map is up. */
 export const VIEWS = [
@@ -80,7 +79,14 @@ const EXTRA_VIEWS = [
 ];
 
 const only = flag('views', null)?.split(',');
-const views = [...VIEWS, ...EXTRA_VIEWS].filter(view => !only || only.includes(view.id));
+const selected = courseGalleryViews([...VIEWS, ...EXTRA_VIEWS], flag('course', null)?.split(','),
+  ['puttom-h5', 'visby-h5', 'angso-h3'], slug => ({ id: `${slug}-h1`, slug, hole: 1 }),
+  new Set(JSON.parse(fs.readFileSync('apps/golf/public/courses/index.json')).courses.map(c => c.slug)));
+const views = selected.filter(view => !only || only.includes(view.id));
+if (has('list')) { console.log(JSON.stringify(views.map(v => v.id))); process.exit(0); }
+if (!views.length) throw new Error('No matching map gallery views');
+fs.mkdirSync(OUT, { recursive: true });
+if (!GPU) console.warn('WARN: BANVY_GPU is not 1; pictures are SwiftShader\'s');
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 const viewport = has('landscape') ? { width: 915, height: 412 } : { width: 412, height: 915 };
 const results = [];
