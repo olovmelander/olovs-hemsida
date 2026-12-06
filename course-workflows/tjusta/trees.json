@@ -180,7 +180,7 @@
     {
       "decidedOn": "2026-12-06",
       "status": "retain-placement-gate",
-      "decision": "The owner delegated the threshold decision. Retain at least 90% precision and 90% recall on independent unseen crowns. Hold the incumbent and grant no exception for these two failed placement trials.",
+      "decision": "The owner delegated the threshold decision. Retain at least 90% precision and 90% recall on independent unseen crowns. Keep the published population and grant no exception for these two failed placement trials.",
       "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md",
       "benchmarks": [
         {
@@ -193,7 +193,8 @@
           "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark-r2.json",
           "sha256": "e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71"
         }
-      ]
+      ],
+      "next": "Obtain a current canopy-height survey that resolves lower crowns, or develop a different detector using the spent calibration plots. The latest unseen sample found only 6 of 15 crowns at 3–8 m. Freeze the next method before scoring new, geographically disjoint unseen plots."
     }
   ],
   "geometryDir": "geo_data/course-v2/tjusta"

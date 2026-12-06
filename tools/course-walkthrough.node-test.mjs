@@ -70,3 +70,18 @@ test('the first pictures include the practice ground, which no hole\'s view show
   assert.match(plan, /# 5\. The practice ground\./);
   assert.match(plan, /\?bana=tjusta&hal=1 {3}V3D\.setView\(-?\d+, \d+, -?\d+, -?\d+, 0, -?\d+\) {3}\/\/ 1 range, 5 practice greens/);
 });
+
+test('Doctor shows the retained decision and remedy only for the exact failed placement benchmark', async () => {
+  const { treeFacts } = await import('./course-walkthrough.mjs');
+  const { treeFinding } = await import('./course-doctor.mjs');
+  const facts = treeFacts('tjusta');
+  const current = treeFinding('tjusta', facts);
+  assert.equal(current.level, 'broken');
+  assert.match(current.text, /90% precision and 90% recall.*no exception/);
+  assert.equal(current.decision.benchmark.sha256, 'e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71');
+  assert.match(current.next, /6 of 15 crowns at 3–8 m.*new, geographically disjoint unseen plots/);
+  assert.match(current.run, /--stage benchmark --gate$/);
+  const uncovered = treeFinding('tjusta', { ...facts, retainedGate: null });
+  assert.equal(uncovered.decision, undefined);
+  assert.equal(uncovered.next, undefined);
+});

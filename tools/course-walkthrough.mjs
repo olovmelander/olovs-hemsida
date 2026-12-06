@@ -195,6 +195,7 @@ export function treeFacts(groundId, root = ROOT, ground = null) {
     held: summary?.candidates?.byDecision?.hold ?? null, before: summary?.today?.total ?? null,
     round: ctx.round.id, score, gate: score ? report.gate.status === 'PASS' : null,
     benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null,
+    retainedGate: report?.verdict.retainedGate ? { ...report.verdict.retainedGate, benchmark: report.benchmark } : null,
     history: history ? { record: productionFile, note: history } : null,
     acceptedTrees: config.historicalTreeAcceptance && previouslyAccepted(root, groundId, 'apps/golf/public', 'apps/golf/public', config.historicalTreeAcceptance)
       ? config.historicalTreeAcceptance.path : null,
