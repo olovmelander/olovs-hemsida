@@ -762,10 +762,24 @@ test('photographic crossing inventory detects unreviewed and absent decks before
   assert.match(crossingReview(bro).errors.join('\n'), /w1110441172.*unresolved/);
 });
 
-test('named crossing and draw readiness returns the photographed controls and missing Bro Hof deck at their owning stages', async () => {
+test('reference readiness includes outstanding sources, facilities, crossings and drawing evidence on both grounds', async () => {
   for (const id of ['tjusta', 'bro-hof']) {
     const crossing = await inspectReadiness(id, 'crossings'), map = await inspectReadiness(id, 'map');
-    const release = await inspectReadiness(id, 'release');
+    const release = await inspectReadiness(id, 'reference');
+    assert.equal(release.ready, false);
+    const manifestFile = `geo_data/course-v2/${id}/source-manifest.json`;
+    const source = release.findings.filter(row => row.about === 'sources' && row.status === 'needs-data');
+    const blockers = JSON.parse(fs.readFileSync(path.join(ROOT, manifestFile), 'utf8')).blockers.filter(b => b.severity === 'release-blocking');
+    assert.ok(source.some(row => row.feature === 'canonical-control-pending'), id);
+    for (const blocker of blockers) {
+      const row = source.find(f => f.feature === blocker.id);
+      assert.ok(row.blocking && row.stage === 1 && row.evidence === manifestFile && row.run === blocker.exitGate, blocker.id);
+    }
+    const limited = release.findings.filter(row => row.about === 'facilities' && row.status === 'needs-data');
+    assert.ok(limited.length && limited.every(row => row.blocking && row.evidence));
+    assert.ok(release.next.blocking && !['needs-data', 'owner-decision'].includes(release.next.status),
+      'lead with work the builder can do while external evidence is outstanding');
+    assert.ok(map.findings.some(row => row.about === 'map buildings' && row.text.includes('mapped campus parts match')));
     assert.ok(crossing.candidate && crossing.candidate === map.candidate && map.candidate === release.candidate);
     for (const [result, about, stage] of [[crossing, 'crossings', 4], [map, 'draw inputs', 5]]) {
       const finding = result.findings.filter(f => f.about === about);
@@ -775,6 +789,17 @@ test('named crossing and draw readiness returns the photographed controls and mi
       if (id === 'bro-hof') assert.ok(finding.some(f => f.blocking && f.run && f.text.includes('bridge-stadium-13-east-path')));
     }
     if (id === 'bro-hof') assert.ok(crossing.findings.some(f => f.text.includes('649315.2,6599396')));
+  }
+});
+
+test('an unpublished ground keeps its release and reference evidence outstanding', async () => {
+  for (const scope of ['release', 'reference']) {
+    const report = await inspectReadiness('tjusta', scope, { published: false });
+    assert.equal(report.candidate, null);
+    assert.ok(report.findings.some(f => f.about === 'release' && f.blocking && f.text.includes('No published candidate')));
+    const control = report.findings.find(f => f.feature === 'canonical-control-pending');
+    assert.equal(control.blocking, scope === 'reference');
+    assert.ok(control.evidence && control.run);
   }
 });
 

@@ -223,3 +223,10 @@ one change with one bake:
 - **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)
+
+- **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
+independent survey controls. The map bake verified the number of campus parts without establishing who
+operates each building. Reference qualification now reports those outstanding source and facility facts
+alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
+manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
+or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
