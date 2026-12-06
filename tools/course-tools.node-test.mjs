@@ -116,6 +116,10 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.deepEqual(sheetCommands([{ ids: four, first: [], second: [] }, { ids: ['e'], first: [], second: null }], render), [['blind', 'e']], 'a recorded first look cannot stand in for the missing blind look');
   assert.deepEqual(sheetCommands([{ ids: four, first: ['b'], second: ['c'] }], render), [['scored', 'b'], ['blind', 'c,b']], 'the second reviewer has not seen what this trace moved either');
   assert.deepEqual(sheetCommands([{ ids: four, first: ['b'], second: null }, { ids: ['e', 'f'], first: [], second: [] }], render), [['scored', 'b'], ['blind', 'a,b,c,d']], 'no second look yet: all of that build, blind');
+  const sandCommand = options => rebuildPlan('tjusta', options).find(step => step.id === 'sand').commands[0];
+  assert.deepEqual(sandCommand({}).slice(-4), ['--compare', 'tjustabuild/cache/ortho/2021/overview-2021.tif', '--compare-captured', '2021-04-18']);
+  assert.deepEqual(sandCommand({ compare: ['survey.tif'], compareCaptured: '2024-08-03' }).slice(-4),
+    ['--compare', 'survey.tif', '--compare-captured', '2024-08-03']);
   const owed = ['brohofbuild', 'brohofcastlebuild'].map(build => looksOwed(build));
   const expected = sheetCommands(owed, (blind, only) => ({ blind, only }));
   const sheets = commandsOf(full.find(step => step.id === 'sheets'));

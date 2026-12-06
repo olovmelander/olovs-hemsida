@@ -521,6 +521,7 @@ Each row is a fault that happened, and what stands in its way now.
 | A bunker that was never drawn; a ring drawn by hand on ground that is not sand | `audit-sand.py`: each area and ring it names needs a verdict | 3 |
 | Find the earliest stage that needs work | `node tools/course-doctor.mjs --ground <id> --ready outlines\|trees\|map\|release --json` returns the generation, findings and next action. Omit the ground for the fleet. A failed or missing required result exits 1. | 0–9 |
 | Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
+| Keep the dates of the comparison flights on an ordinary rebuild | Set `reviewComparisons.sheets` and `reviewComparisons.sand` in the trace configuration. Each records its capture date and private rasters. Both ring reviewers see the date below each image. An explicit `--compare` overrides the stored flight for that run. | 3 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |
 | A tee or green in water, a tee on ground at a water's own level | the build's tests; `check-course-quality.mjs` | 4, 5 |
 | Ground in a pack that the phone map does not paint | `MAP_KNOWS` and its test on every pack | 5 |

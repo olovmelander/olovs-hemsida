@@ -105,14 +105,16 @@ def tile(ring, neighbours, sources, detailed, blind):
     view = rectangle(*bounds)
     nearby = [other['geometry'] for other in neighbours if other is not ring and view.intersects(other['geometry'])]
     convert = lambda p: pixel(p, bounds, width, height)
-    out = Image.new('RGB', (width * len(sources) + 2 * (len(sources) - 1), height + 18))
-    for k, imagery in enumerate(sources):
+    out = Image.new('RGB', (width * len(sources) + 2 * (len(sources) - 1), height + 36))
+    for k, (imagery, captured) in enumerate(sources):
         im = crop(imagery, bounds, width, height)
         draw = ImageDraw.Draw(im)
         for other in nearby:
             draw_feature(draw, other, convert, (120, 200, 255), 1)
         draw_feature(draw, geometry, convert, 'white', 2)
         out.paste(im, (k * (width + 2), 0))
+        ImageDraw.Draw(out).text((k * (width + 2) + 3, height + 19), captured or 'Date unknown',
+                                 fill='white', font=font(12))
     label = ring['id']
     if geometry.geom_type == 'Point':
         label += ' (point)'
@@ -173,7 +175,7 @@ def main():
     photos = [([args.photo_root / p for p in cfg['imagery']['rasters']], cfg['imagery'].get('captured'))]
     if args.compare:
         photos.append(([p if p.exists() else args.photo_root / p for p in args.compare], args.compare_captured))
-    sources = [ReviewImagery(paths) for paths, _ in photos]
+    sources = [(ReviewImagery(paths), captured) for paths, captured in photos]
     out = args.out.resolve() if args.out else ROOT / Path(cfg['courses'][0]['outDir']).parent / 'cache' / ('ring-sheets-blind' if args.blind else 'ring-sheets')
     out.mkdir(parents=True, exist_ok=True)
     manifest = dict(schemaVersion=1, blind=args.blind, surfaces={}, photos=[], sheets=[])

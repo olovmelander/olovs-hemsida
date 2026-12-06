@@ -210,3 +210,9 @@ one change with one bake:
   previous build leaves the corresponding release finding open. The fleet
   diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
   readiness check additionally verifies the selected routing's map and prepared bytes.
+
+- Both Tjusta ring readers queried the order of the years when only the private
+  manifest identified the dates. Label the actual image halves and store the
+  separate comparison flight for the sand audit. April 2021 shows grass at six
+  of the fourteen current bunkers, including both on 7 and both on 13. A normal
+  rebuild must carry that comparison forward.

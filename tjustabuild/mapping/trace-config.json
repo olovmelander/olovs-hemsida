@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "groundId": "tjusta",
+  "reviewComparisons": {
+    "sand": {"captured": "2021-04-18", "rasters": ["tjustabuild/cache/ortho/2021/overview-2021.tif"]},
+    "sheets": {"captured": "2023-05-10", "rasters": ["tjustabuild/cache/ortho/2023/course-2023.tif"]}
+  },
   "box": [
     668500,
     6610400,

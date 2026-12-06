@@ -53,7 +53,17 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
   const builds = [...new Set(routings.map(r => r.build))];
   const config = builds.map(b => `${b}/mapping/trace-config.json`).find(has) ?? null;
   // an older ground's configuration points the looks at its exported outlines; it has no decisions to trace
-  const traced = config !== null && JSON.parse(fs.readFileSync(path.join(root, config), 'utf8')).courses.some(course => course.decisions);
+  const traceConfig = config && JSON.parse(fs.readFileSync(path.join(root, config), 'utf8'));
+  const traced = traceConfig?.courses.some(course => course.decisions);
+  const comparisonArgs = stage => {
+    const saved = traceConfig?.reviewComparisons?.[stage];
+    if (!compare.length && !saved) return [];
+    if (!compare.length && (!saved.rasters?.length || !/^\d{4}-\d{2}-\d{2}$/.test(saved.captured)))
+      throw new Error(`${config}: the ${stage} comparison needs dated source rasters`);
+    const rasters = compare.length ? compare : saved.rasters;
+    const captured = compare.length ? compareCaptured : saved.captured;
+    return ['--compare', ...rasters, ...(captured ? ['--compare-captured', captured] : [])];
+  };
   // one layer builder for every ground: what a ground brings is its layer decisions, beside its trace configuration
   const layers = config !== null && has(`${path.posix.dirname(config)}/layer-decisions.json`);
   const node = (...args) => [process.execPath, ...args], python = (...args) => [PIXI, ...TOOLCHAIN.slice(0, 3), '-e', 'mapping', '--frozen', 'python', ...args];
@@ -69,12 +79,12 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       step('decisions', 'the decision files can be traced', when(traced, [node('packages/course-geo/mapping/check-decisions.mjs', '--config', config)])),
       step('trace', 'greens, tees, fairways, bunkers and waste areas from the photo', when(traced, [python('packages/course-geo/mapping/trace-course-surfaces.py', '--config', config, '--cache', `${path.posix.dirname(path.posix.dirname(config))}/cache/mapping`)])),
       step('decks', 'every tee deck against the terrain under it', [node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--record')]),
-      step('sand', 'the sand on the photo against the model, both ways', [python('packages/course-geo/mapping/audit-sand.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []), ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []))]),
+      step('sand', 'the sand on the photo against the model, both ways', [python('packages/course-geo/mapping/audit-sand.py', '--config', config, ...comparisonArgs('sand'))]),
       // which rings are drawn is known only once the trace before it has run, so this step's commands are asked for late
       step('sheets', 'the rings that are new or moved since they were looked at, on the photo, and again blind for a second reviewer',
         () => sheetCommands(builds.filter(b => has(`${b}/mapping/playing-surfaces.geojson`)).map(looksOwed),
-          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []),
-            ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
+          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...comparisonArgs('sheets'),
+            ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
         ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check')),
