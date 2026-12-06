@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { holeStrokes, reliveRound, recordedRounds, MAP_ROUNDS_KEY, MAP_SHOTS_KEY } from './relive-model.mjs';
+import { holeStrokes, reliveFromLiveSnapshot, reliveRound, recordedRounds, MAP_ROUNDS_KEY, MAP_SHOTS_KEY } from './relive-model.mjs';
 
 const memory = data => ({ getItem: k => data[k] ?? null });
 const id = p => p.slice();
@@ -48,6 +48,11 @@ describe('a recorded hole', () => {
     expect(uncertain.measuredOutcome).toBe(false);
     const [unknown] = holeStrokes([{ ...measured, to: null }], convert, [0, 200]);
     expect(unknown).toMatchObject({ measuredOutcome: false, to: null, holed: false });
+  });
+  it('carries recorded weather onto full strokes for 3D replay wind/conditions', () => {
+    const wx = { windMs: 5.2, windFromDeg: 225, tempC: 15, code: 2 };
+    const [play] = holeStrokes([shot(1, 'driver', [0, 0], [0, 210], { weather: wx })], id, [0, 350]);
+    expect(play.weather).toEqual(wx);
   });
 });
 
@@ -118,5 +123,86 @@ describe('an example round', async () => {
     expect(a.holes.every(h => h.plays.at(-1).holed)).toBe(true);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
     expect(exampleRound(example, 'nope', { holes })).toBeNull();
+  });
+});
+
+describe('a live friend snapshot', () => {
+  it('builds earlier played holes, tags a trailing open shot as pending, and computes live totals', () => {
+    const snap = {
+      course: 'angso',
+      roundId: 42,
+      tee: 1,
+      card: {
+        version: 1,
+        id: 42,
+        begunAt: Date.UTC(2026, 7, 15, 8, 30),
+        playingHole: 2,
+        scores: { 1: { strokes: 4, putts: 2 } },
+      },
+      shots: [
+        shot(1, 'driver', [0, 0], [0, 210], { at: 1000 }),
+        shot(1, 'iron-8', [0, 210], [0, 340], { at: 1500 }),
+        shot(1, 'putter', [0, 340], null, { putt: true, at: 1900 }),
+        shot(1, 'putter', [0, 340], null, { putt: true, at: 1950 }),
+        shot(2, 'driver', [10, 0], [10, 220], { at: 2500 }),
+        shot(2, 'iron-7', [10, 220], null, { at: 3000, outcome: 'open' }),
+      ],
+    };
+    const model = reliveFromLiveSnapshot(snap, {
+      toCourse: id,
+      cupOf: n => (n === 1 ? [0, 345] : [10, 360]),
+      teePointOf: n => [n * 10, 0],
+      parOf: () => 4,
+      teeNameOf: t => (t === 1 ? 'Gul' : null),
+      courseName: 'Ängsö GK',
+      holeCount: 18,
+    });
+    expect(model.live).toBe(true);
+    expect(model.playingHole).toBe(2);
+    expect(model.tee).toBe('Gul');
+    expect(model.date).toBe('2026-08-15');
+    expect(model.totals).toEqual({ played: 1, strokes: 4, par: 4, toPar: 0 });
+    expect(model.holes.map(h => h.n)).toEqual([1, 2]);
+    expect(model.holes[0].plays).toHaveLength(4);
+    expect(model.holes[0].plays.at(-1).holed).toBe(true);
+    expect(model.holes[1].plays).toHaveLength(2);
+    expect(model.holes[1].plays[0].to).toEqual([10, 220]);
+    expect(model.holes[1].plays[0].pending).toBeUndefined();
+    expect(model.holes[1].plays[1].pending).toBe(true);
+    expect(model.holes[1].plays[1].to).toBeNull();
+  });
+
+  it('synthesizes a tee standby anchor when playingHole has 0 logged shots (new tee or score-only)', () => {
+    const snap = {
+      course: 'angso',
+      roundId: 43,
+      tee: 0,
+      card: {
+        version: 1,
+        id: 43,
+        begunAt: Date.UTC(2026, 7, 15, 9, 0),
+        playingHole: 3,
+        scores: { 1: { strokes: 5, putts: 2 }, 2: { strokes: 3, putts: 1 } },
+      },
+      shots: [],
+    };
+    const model = reliveFromLiveSnapshot(snap, {
+      toCourse: id,
+      cupOf: () => [0, 150],
+      teePointOf: () => [5, 5],
+      parOf: n => (n === 3 ? 3 : 4),
+      holeCount: 18,
+    });
+    expect(model.holes.map(h => h.n)).toEqual([1, 2, 3]);
+    expect(model.holes[0].plays).toEqual([]);
+    expect(model.holes[2].plays).toHaveLength(1);
+    expect(model.holes[2].plays[0]).toMatchObject({
+      club: 'iron-7',
+      from: [5, 5],
+      to: null,
+      pending: true,
+      standby: true,
+    });
+    expect(model.totals).toEqual({ played: 2, strokes: 8, par: 8, toPar: 0 });
   });
 });

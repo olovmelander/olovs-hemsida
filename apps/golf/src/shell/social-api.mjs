@@ -79,6 +79,11 @@ export function fetchFriendComparison(userId, { course = 'all', period = 'all' }
 
 /* ------------------------------------ Friends activity & shareable 3D rounds */
 export const fetchFriendsActivity = () => apiJson('/friends/activity', { requireUser: true });
+export function fetchFriendLiveRound(userId, course, roundId, since = null) {
+  const suffix = since != null && since !== '' ? `?since=${encodeURIComponent(since)}` : '';
+  // Cookie-authenticated directly so standalone 3D viewer links work outside hub.js.
+  return apiJson(`/friends/${encodeURIComponent(userId)}/live/${encodeURIComponent(course)}/${encodeURIComponent(roundId)}${suffix}`);
+}
 export const listSharedRounds = () => apiJson('/shared-rounds', { requireUser: true });
 export const createSharedRound = ({ course, roundId, hole = null }) =>
   apiJson('/shared-rounds', { method: 'POST', body: { course, roundId, hole }, requireUser: true });

@@ -71,3 +71,23 @@ it('lets any device of the account take a round off the list, once, at the revis
   expect((await send({ ...change(deviceB, 1, 'dismiss'), id: 44 })).accepted).toBe(false);
   expect(await listLiveRounds(db, 'v')).toHaveLength(1);
 });
+
+it('preserves share_with_friends on round end for 24h catch-up, but clears it on dismiss or toggle-off', async () => {
+  const db = database();
+  const send = input => changeLiveRound(db, 'u', liveMutation(input));
+  const saved = await send({ ...change(deviceA, 0, 'save'), shareWithFriends: true });
+  expect(saved.row.shareWithFriends).toBe(true);
+
+  // Ending the round (even with snapshot: null from offline reconcile) preserves shareWithFriends
+  const ended = await send({ ...change(deviceA, 1, 'end', null), shareWithFriends: false });
+  expect(ended.accepted).toBe(true);
+  expect(ended.row.status).toBe('ended');
+  expect(ended.row.shareWithFriends).toBe(true);
+
+  // Dismissing an abandoned round clears shareWithFriends
+  const s2 = await send({ ...change(deviceA, 0, 'save'), id: 45, shareWithFriends: true, snapshot: { ...snap, card: { ...snap.card, id: 45 }, shots: [] } });
+  expect(s2.row.shareWithFriends).toBe(true);
+  const dismissed = await send({ ...change(deviceB, 1, 'dismiss', null), id: 45 });
+  expect(dismissed.accepted).toBe(true);
+  expect(dismissed.row.shareWithFriends).toBe(false);
+});
