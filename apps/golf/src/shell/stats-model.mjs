@@ -538,4 +538,296 @@ export function exampleData({ courses, bag, now = Date.now(), seed = 7 }) {
   return { rounds, shots };
 }
 
+export function exampleSocialData({ courses, bag, rounds = [], shots = [], now = Date.now(), seed = 19 }) {
+  const random = rng(seed);
+  const eighteens = courses.filter(c => c.status !== 'mapping' && c.holes === FULL).slice(0, 3);
+  if (!eighteens.length) return null;
+
+  const myAll = playerStats({ rounds, shots, bag, courses, now });
+  const myClubMap = clubStats(shots);
+
+  const friendsSpec = [
+    { userId: 'ex-erik', displayName: 'Erik Lind', handle: 'erik_l', handicap: 11, skillOffset: -3.2, fw: 0.56, gir: 0.44, putts: 1.94, scramble: 0.34, pts: 35.4, distMult: 1.09, publicOptIn: true },
+    { userId: 'ex-sara', displayName: 'Sara Holm', handle: 'sara_holm', handicap: 15, skillOffset: -1.1, fw: 0.67, gir: 0.39, putts: 1.82, scramble: 0.42, pts: 36.8, distMult: 0.91, publicOptIn: true },
+    { userId: 'ex-johan', displayName: 'Johan Berg', handle: 'johanb', handicap: 21, skillOffset: 4.3, fw: 0.43, gir: 0.24, putts: 2.08, scramble: 0.21, pts: 37.9, distMult: 1.03, publicOptIn: false },
+  ];
+  const publicExtras = [
+    { userId: 'ex-maja', displayName: 'Maja Ek', handle: 'maja_ek', handicap: 6, skillOffset: -7.5, pts: 37 },
+    { userId: 'ex-anders', displayName: 'Anders Nyström', handle: 'anders_n', handicap: 9, skillOffset: -5.2, pts: 38 },
+    { userId: 'ex-linnea', displayName: 'Linnéa Strand', handle: 'linnea_s', handicap: 13, skillOffset: -2.0, pts: 36 },
+    { userId: 'ex-viktor', displayName: 'Viktor Åkerman', handle: 'viktor_a', handicap: 16, skillOffset: 1.4, pts: 35 },
+    { userId: 'ex-kalle', displayName: 'Kalle Sund', handle: 'kalle_sund', handicap: 22, skillOffset: 5.5, pts: 34 },
+  ];
+
+  const myBaseAvg = myAll.average ?? 14.2;
+  const courseStatsBySlug = {};
+  const friendRoundsByCourse = new Map();
+
+  for (let cIdx = 0; cIdx < eighteens.length; cIdx++) {
+    const course = eighteens[cIdx];
+    const pars = parsFor(course.par, FULL);
+    const uniquePlayers = 31 + cIdx * 9;
+    const totalRounds = 86 + cIdx * 24;
+
+    const holes = pars.map((par, i) => {
+      const bias = ((i * 5 + cIdx * 3) % 7) * 0.14 - 0.18;
+      const avgToPar = Math.round((0.68 + bias + (random() - 0.5) * 0.22) * 100) / 100;
+      const avgStrokes = par + avgToPar;
+      const fwRate = par >= 4 ? Math.max(0.32, Math.min(0.72, 0.52 - bias * 0.35 + (random() - 0.5) * 0.08)) : null;
+      const girRate = Math.max(0.18, Math.min(0.58, 0.35 - bias * 0.3 + (random() - 0.5) * 0.08));
+      const avgPutts = Math.round((1.94 + (random() - 0.5) * 0.16) * 100) / 100;
+      return {
+        holeN: i + 1,
+        par,
+        rounds: totalRounds,
+        avgStrokes,
+        avgToPar,
+        best: Math.max(par === 3 ? 1 : 2, par - (random() < 0.35 ? 2 : 1)),
+        distribution: {
+          better: Math.round(totalRounds * 0.01),
+          birdie: Math.round(totalRounds * Math.max(0.04, 0.11 - bias * 0.12)),
+          par: Math.round(totalRounds * 0.34),
+          bogey: Math.round(totalRounds * 0.36),
+          double: Math.round(totalRounds * Math.max(0.08, 0.18 + bias * 0.15)),
+        },
+        fairwayRate: fwRate,
+        girRate,
+        avgPutts,
+        difficultyRank: 1,
+      };
+    });
+    const ranked = [...holes].sort((a, b) => b.avgToPar - a.avgToPar || a.holeN - b.holeN);
+    ranked.forEach((h, idx) => { h.difficultyRank = idx + 1; });
+    const avgToParPer18 = sum(holes.map(h => h.avgToPar));
+    const fwHoles = holes.filter(h => h.fairwayRate != null);
+
+    courseStatsBySlug[course.slug] = {
+      ok: true,
+      courseSlug: course.slug,
+      period: 'all',
+      tee: null,
+      enoughData: true,
+      minPlayers: 3,
+      uniquePlayers,
+      totalRounds,
+      tees: ['58', '54', '49'],
+      summary: {
+        fullRounds: Math.round(totalRounds * 0.84),
+        avgToParPer18,
+        bestToParFull: -2 + cIdx,
+        avgPoints: 33.4 + cIdx * 0.6,
+        fairwayRate: mean(fwHoles.map(h => h.fairwayRate)),
+        girRate: mean(holes.map(h => h.girRate)),
+        puttsPerGreen: mean(holes.map(h => h.avgPutts)),
+        hardestHole: { holeN: ranked[0].holeN, par: ranked[0].par, avgToPar: ranked[0].avgToPar },
+        easiestHole: { holeN: ranked.at(-1).holeN, par: ranked.at(-1).par, avgToPar: ranked.at(-1).avgToPar },
+      },
+      holes,
+    };
+
+    for (const f of friendsSpec) {
+      const fAvg = myBaseAvg + f.skillOffset + (cIdx - 1) * 1.1;
+      const fBest = Math.round(fAvg - 3.4 - random() * 2.2);
+      const fPoints = Math.round(f.pts + (random() - 0.3) * 4);
+      const holeToPars = holes.map(h => Math.round((h.avgToPar + f.skillOffset / 18 + (random() - 0.5) * 0.45) * 100) / 100);
+      friendRoundsByCourse.set(`${f.userId}|${course.slug}`, {
+        rounds: 4 + ((cIdx + f.handicap) % 5),
+        avg: fAvg,
+        best: fBest,
+        bestStrokes: course.par + fBest,
+        bestPoints: fPoints,
+        date: new Date(now - (4 + cIdx * 7 + (f.handicap % 6)) * DAY_MS).toISOString().slice(0, 10),
+        tee: f.userId === 'ex-sara' ? '54' : '58',
+        holeToPars,
+      });
+    }
+  }
+
+  function assignTiedRanks(list, metric) {
+    let prev = null, rank = 0;
+    return list.map((e, i) => {
+      const k = metric === 'stableford' ? `${e.points}` : `${e.toPar}|${e.strokes}`;
+      if (k !== prev) { prev = k; rank = i + 1; }
+      return { ...e, rank };
+    });
+  }
+
+  function getLeaderboard({ slug, scope = 'friends', metric = 'stroke', period = 'season', holes = 'full' }) {
+    const course = eighteens.find(c => c.slug === slug) || eighteens[0];
+    const isNine = holes === '9';
+    const holeCount = isNine ? 9 : FULL;
+    const ninePar = Math.round(course.par / 2);
+    const scaleStroke = toPar18 => (isNine ? Math.round(toPar18 / 2) : toPar18);
+    const scalePts = pts18 => (isNine ? Math.round(pts18 / 2) : pts18);
+    const myCourseRounds = rounds.filter(r => r.course === course.slug);
+    const myBestStroke = myCourseRounds.reduce((b, r) => (!b || r.totals.toPar < b.totals.toPar ? r : b), null);
+    const myBestPts = myCourseRounds.reduce((b, r) => (!b || (r.totals.points ?? -1) > (b.totals.points ?? -1) ? r : b), null);
+    const myPick = metric === 'stableford' ? (myBestPts || myBestStroke) : myBestStroke;
+    const periodBoost = period === 'all' ? -1 : 0;
+
+    const myToPar = myPick ? scaleStroke(myPick.totals.toPar) : null;
+    const myEntryBase = myPick ? {
+      userId: 'ex-me', displayName: 'Du (Exempel)', handle: 'du_exempel', image: null,
+      isSelf: true, isPublic: false, roundId: myPick.id, playedDate: myPick.date, tee: '58',
+      handicap: 18, holeCount, holesPlayed: holeCount, holesScored: holeCount,
+      strokes: (isNine ? ninePar : course.par) + myToPar, toPar: myToPar,
+      points: myPick.totals.points != null ? scalePts(myPick.totals.points) : null,
+    } : null;
+
+    const sortEntries = list => list.sort((a, b) => (
+      metric === 'stableford'
+        ? (b.points - a.points) || (a.toPar - b.toPar)
+        : (a.toPar - b.toPar) || (a.strokes - b.strokes)
+    ));
+
+    if (scope === 'friends') {
+      const entries = [];
+      if (myEntryBase) entries.push(myEntryBase);
+      for (const f of friendsSpec) {
+        const rec = friendRoundsByCourse.get(`${f.userId}|${course.slug}`);
+        if (!rec) continue;
+        const toPar = scaleStroke(rec.best + periodBoost);
+        entries.push({
+          userId: f.userId, displayName: f.displayName, handle: f.handle, image: null,
+          isSelf: false, isPublic: f.publicOptIn, roundId: 500, playedDate: rec.date, tee: rec.tee,
+          handicap: f.handicap, holeCount, holesPlayed: holeCount, holesScored: holeCount,
+          strokes: (isNine ? ninePar : course.par) + toPar, toPar,
+          points: scalePts(rec.bestPoints + (period === 'all' ? 2 : 0)),
+        });
+      }
+      const ranked = assignTiedRanks(sortEntries(entries), metric);
+      return { ok: true, courseSlug: course.slug, scope, metric, period, holes, entries: ranked, myEntry: ranked.find(e => e.isSelf) ?? null };
+    }
+
+    const pub = [];
+    for (const f of friendsSpec.filter(x => x.publicOptIn)) {
+      const rec = friendRoundsByCourse.get(`${f.userId}|${course.slug}`);
+      if (!rec) continue;
+      const toPar = scaleStroke(rec.best + periodBoost);
+      pub.push({
+        userId: f.userId, displayName: f.displayName, handle: f.handle, image: null,
+        isSelf: false, isPublic: true, roundId: 500, playedDate: rec.date, tee: rec.tee,
+        handicap: f.handicap, holeCount, holesPlayed: holeCount, holesScored: holeCount,
+        strokes: (isNine ? ninePar : course.par) + toPar, toPar,
+        points: scalePts(rec.bestPoints + (period === 'all' ? 2 : 0)),
+      });
+    }
+    const cOffset = eighteens.indexOf(course);
+    publicExtras.forEach((p, idx) => {
+      const toPar = scaleStroke(Math.round(myBaseAvg + p.skillOffset - 3 + (cOffset % 2) + periodBoost));
+      pub.push({
+        userId: p.userId, displayName: p.displayName, handle: p.handle, image: null,
+        isSelf: false, isPublic: true, roundId: 700 + idx,
+        playedDate: new Date(now - (3 + idx * 5 + cOffset * 4) * DAY_MS).toISOString().slice(0, 10),
+        tee: idx % 2 === 0 ? '58' : '54', handicap: p.handicap, holeCount, holesPlayed: holeCount, holesScored: holeCount,
+        strokes: (isNine ? ninePar : course.par) + toPar, toPar,
+        points: scalePts(p.pts + (period === 'all' ? 2 : 0) + (idx === 0 ? 1 : 0)),
+      });
+    });
+    const ranked = assignTiedRanks(sortEntries(pub), metric);
+    let myEntry = null;
+    if (myEntryBase) {
+      const ahead = ranked.filter(e => (metric === 'stableford' ? e.points > myEntryBase.points : e.toPar < myEntryBase.toPar)).length;
+      myEntry = { ...myEntryBase, rank: ahead + 1 };
+    }
+    return { ok: true, courseSlug: course.slug, scope, metric, period, holes, entries: ranked, myEntry };
+  }
+
+  function getComparison({ friendId, course = 'all', period = 'all' }) {
+    const f = friendsSpec.find(x => x.userId === friendId) || friendsSpec[0];
+    const mySlice = playerStats({ rounds, shots, bag, courses, filter: { course, period }, now });
+    const sharedCourses = eighteens.map(c => {
+      const myC = myAll.courses.find(x => x.slug === c.slug);
+      const frC = friendRoundsByCourse.get(`${f.userId}|${c.slug}`);
+      return {
+        courseSlug: c.slug,
+        myRounds: myC?.rounds ?? 0,
+        myAvg: myC?.average ?? null,
+        myBest: myC?.best?.perEighteen ?? null,
+        friendRounds: frC?.rounds ?? 0,
+        friendAvg: frC?.avg ?? null,
+        friendBest: frC?.best ?? null,
+      };
+    });
+
+    const selectedCourse = course !== 'all' && courseStatsBySlug[course] ? course : null;
+    const friendCourseRec = selectedCourse ? friendRoundsByCourse.get(`${f.userId}|${selectedCourse}`) : null;
+    const friendAvg = friendCourseRec ? friendCourseRec.avg : mean(sharedCourses.map(c => c.friendAvg).filter(Number.isFinite));
+    const friendBest = friendCourseRec ? friendCourseRec.best : Math.min(...sharedCourses.map(c => c.friendBest).filter(Number.isFinite));
+    const friendRoundsTotal = friendCourseRec ? friendCourseRec.rounds : sum(sharedCourses.map(c => c.friendRounds));
+
+    let holes = [];
+    if (selectedCourse) {
+      const myHoles = new Map((mySlice.byHoleNumber || []).map(h => [h.n, h]));
+      const cStats = courseStatsBySlug[selectedCourse];
+      holes = cStats.holes.map((ch, idx) => ({
+        holeN: ch.holeN,
+        par: ch.par,
+        myToPar: myHoles.get(ch.holeN)?.toPar ?? null,
+        friendToPar: friendCourseRec?.holeToPars[idx] ?? null,
+        courseToPar: ch.avgToPar,
+      }));
+    }
+
+    const bagClubs = bag.filter(c => c.carry > 0);
+    const clubs = bagClubs.map(c => {
+      const mine = myClubMap.get(c.id);
+      if (!mine?.known) return null;
+      return {
+        club: c.name,
+        myTypical: mine.typical,
+        myShots: mine.shots,
+        friendTypical: Math.round(mine.typical * f.distMult),
+        friendShots: Math.max(6, Math.round(mine.shots * 0.9)),
+      };
+    }).filter(Boolean).sort((a, b) => Math.max(b.myTypical, b.friendTypical) - Math.max(a.myTypical, a.friendTypical));
+
+    return {
+      ok: true,
+      course: selectedCourse ?? 'all',
+      period,
+      me: {
+        player: { userId: 'ex-me', displayName: 'Du (Exempel)', handle: 'du_exempel', image: null, handicap: 18 },
+        stats: {
+          rounds: mySlice.rounds,
+          avgToParPer18: mySlice.average,
+          bestToParPer18: mySlice.best?.perEighteen ?? null,
+          fairwayRate: mySlice.fairways.tried ? mySlice.fairways.hit / mySlice.fairways.tried : null,
+          girRate: mySlice.greens.tried ? mySlice.greens.hit / mySlice.greens.tried : null,
+          puttsPerGreen: mySlice.putts.perGreen,
+          scramblingRate: mySlice.greens.scrambling?.rate ?? null,
+          avgPoints: mySlice.points,
+        },
+      },
+      friend: {
+        player: { userId: f.userId, displayName: f.displayName, handle: f.handle, image: null, handicap: f.handicap },
+        stats: {
+          rounds: friendRoundsTotal,
+          avgToParPer18: friendAvg,
+          bestToParPer18: friendBest,
+          fairwayRate: f.fw,
+          girRate: f.gir,
+          puttsPerGreen: f.putts,
+          scramblingRate: f.scramble,
+          avgPoints: f.pts,
+        },
+      },
+      sharedCourses,
+      holes,
+      clubs,
+    };
+  }
+
+  return {
+    courses: eighteens.map(c => ({ slug: c.slug, name: c.name })),
+    courseStats: courseStatsBySlug,
+    friends: friendsSpec.map(f => ({
+      userId: f.userId, displayName: f.displayName, handle: f.handle, image: null, handicap: f.handicap,
+      roundsCount: sum(eighteens.map(c => friendRoundsByCourse.get(`${f.userId}|${c.slug}`)?.rounds ?? 0)),
+    })),
+    getLeaderboard,
+    getComparison,
+  };
+}
+
 export const LEAST_CLUB_SHOTS = LEAST_SHOTS;

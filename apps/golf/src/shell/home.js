@@ -41,7 +41,7 @@ function pillLabel(course) {
   return full.replace(/^The\s+/i, '').replace(/\s+Course$/i, '').trim() || full;
 }
 
-export function buildHome({ courses, onMode, onSettings, onAccount = null, onStats, onResume, onPlan = null, onNearby = null, onClub = null, onLayout = null }) {
+export function buildHome({ courses, onMode, onSettings, onAccount = null, onStats, onFriends = null, onResume, onPlan = null, onNearby = null, onClub = null, onLayout = null }) {
   const phone = isPhone();
   let playable = [];
 
@@ -78,6 +78,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         <div class="lobby-top-end">
           <nav class="lobby-top-nav" aria-label="Huvudnavigering">
             <a class="lobby-nav-link" href="#statistik" data-nav="stats">Statistik</a>
+            <a class="lobby-nav-link" href="#vanner" data-nav="friends">Vänner</a>
             <a class="lobby-nav-link" href="#installningar" data-nav="settings">Inställningar</a>
           </nav>
 
@@ -680,6 +681,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       if (navLink.dataset.nav === 'stats') onStats?.();
+      else if (navLink.dataset.nav === 'friends') onFriends?.();
       else if (navLink.dataset.nav === 'settings') onSettings?.();
     });
   }
@@ -840,8 +842,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   const accountBtn = el.querySelector('[data-account]');
   accountBtn.addEventListener('click', () => (onAccount ? onAccount() : onSettings()));
   subscribeCloud(cloud => {
-    accountBtn.hidden = !cloud.available;
-    if (!cloud.available) return;
+    const showAccount = cloud.available || Boolean(cloud.user);
+    accountBtn.hidden = !showAccount;
+    if (!showAccount) return;
     if (cloud.user) {
       const firstName = (cloud.user.name || cloud.user.email || 'Konto').trim().split(/\s+/)[0];
       const initial = firstName.charAt(0).toUpperCase() || 'G';

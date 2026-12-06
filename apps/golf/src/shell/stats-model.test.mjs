@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_BAG } from '../engine/caddie.js';
 import { closeHole, lockShot } from '../map/map-shots.mjs';
 import { keepRound, roundRecord } from '../map/map-rounds.mjs';
-import { bestScorecard, exampleData, inkOn, insights, kindOf, perEighteen, playerStats, SCORE_KINDS, selectRounds } from './stats-model.mjs';
+import { bestScorecard, exampleData, exampleSocialData, inkOn, insights, kindOf, perEighteen, playerStats, SCORE_KINDS, selectRounds } from './stats-model.mjs';
 
 const DAY = 86400000;
 const NOW = Date.parse('2026-11-07T12:00:00Z');
@@ -249,6 +249,30 @@ describe('the example', () => {
   });
   it('is kept the way the map keeps a round', () => {
     expect(keepRound([], example.rounds[0])).toHaveLength(1);
+  });
+  it('produces matching example course stats, leaderboards, and cross-player comparisons', () => {
+    const social = exampleSocialData({ courses, bag: DEFAULT_BAG, ...example, now: NOW });
+    expect(social.courses.map(c => c.slug)).toEqual(['a', 'b', 'd']);
+    expect(social.courseStats.a.enoughData).toBe(true);
+    expect(social.courseStats.a.holes).toHaveLength(18);
+    expect(social.friends).toHaveLength(3);
+
+    const friendsLb = social.getLeaderboard({ slug: 'a', scope: 'friends', metric: 'stroke', period: 'season' });
+    expect(friendsLb.entries.length).toBe(4);
+    expect(friendsLb.entries.some(e => e.isSelf)).toBe(true);
+
+    const pubLb = social.getLeaderboard({ slug: 'a', scope: 'public', metric: 'stableford', period: 'all' });
+    expect(pubLb.entries.length).toBeGreaterThanOrEqual(5);
+    expect(pubLb.myEntry?.isPublic).toBe(false);
+
+    const nineLb = social.getLeaderboard({ slug: 'a', scope: 'friends', metric: 'stroke', period: 'season', holes: '9' });
+    expect(nineLb.holes).toBe('9');
+    expect(nineLb.entries.every(e => e.holeCount === 9)).toBe(true);
+
+    const cmp = social.getComparison({ friendId: social.friends[0].userId, course: 'a', period: 'all' });
+    expect(cmp.sharedCourses).toHaveLength(3);
+    expect(cmp.holes).toHaveLength(18);
+    expect(cmp.clubs.length).toBeGreaterThanOrEqual(5);
   });
 });
 

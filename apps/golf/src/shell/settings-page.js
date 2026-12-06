@@ -29,7 +29,8 @@ import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
 import { parseBag } from '../engine/caddie.js';
 import { clubAssetKey, clubIcon, clubKind } from '../engine/club-design.mjs';
-import { notifyLocalChange, savePlayerProfile, signInDevLocal, signInWithGoogle, signOutCloud, subscribeCloud, syncNow } from './cloud.mjs';
+import { deleteAccountCloud, notifyLocalChange, savePlayerProfile, signInDevLocal, signInWithGoogle, signOutCloud, subscribeCloud, syncNow } from './cloud.mjs';
+import { fetchProfile, updateProfile } from './social-api.mjs';
 
 const storage = () => { try { return localStorage; } catch { return null; } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -106,9 +107,16 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     <div class="set-top">
       <div class="hub-top set-top-in">
         <button class="hub-back" type="button" data-back aria-label="Tillbaka">${BACK}<span>Tillbaka</span></button>
-        <h1 class="set-title" id="settingsTitle" tabindex="-1">Inställningar</h1>
-        <a class="hub-icon-btn hub-home-link" id="settingsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
-        <span class="set-saved" data-saved role="status" aria-live="polite"></span>
+        <div class="set-heading">
+          <h1 class="set-title" id="settingsTitle" tabindex="-1">Inställningar</h1>
+          <span class="set-saved" data-saved role="status" aria-live="polite"></span>
+        </div>
+        <nav class="hub-top-nav" aria-label="Huvudnavigering">
+          <a class="hub-nav-link" id="settingsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
+          <a class="hub-nav-link" data-hub-tab href="#statistik">Statistik</a>
+          <a class="hub-nav-link" data-hub-tab href="#vanner">Vänner</a>
+          <a class="hub-nav-link" data-hub-tab aria-current="page" href="#installningar">Inställningar</a>
+        </nav>
       </div>
     </div>
     <div class="set-inner">
@@ -636,6 +644,113 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   /* ---------------------------------------------------------------- account */
   const accountPanel = $('[data-account-panel]');
   const dataSub = $('[data-data-sub]');
+  let socialProfile = null;
+  let profileUserId = null;
+  let profileLoading = false;
+  let profileError = '';
+  let deleteOpen = false;
+
+  async function loadSocialProfile(userId, force = false) {
+    if (!userId) { socialProfile = null; profileUserId = null; profileError = ''; return; }
+    if (!force && profileUserId === userId && (socialProfile || profileLoading)) return;
+    profileUserId = userId;
+    profileLoading = true;
+    profileError = '';
+    const res = await fetchProfile();
+    if (profileUserId !== userId) return;
+    profileLoading = false;
+    if (res.ok && res.data?.profile) {
+      socialProfile = res.data.profile;
+      profileError = '';
+    } else if (res.status !== 0) {
+      profileError = res.error || '';
+    }
+    renderProfileSection();
+  }
+
+  function renderProfileSection() {
+    const slot = accountPanel.querySelector('[data-social-profile]');
+    if (!slot) return;
+    if (profileLoading && !socialProfile) {
+      slot.innerHTML = '<div class="set-row"><p class="set-account-note">Hämtar spelarprofil…</p></div>';
+      return;
+    }
+    if (!socialProfile) {
+      slot.innerHTML = profileError ? `<div class="set-row"><p class="set-account-err">${esc(profileError)}</p></div>` : '';
+      return;
+    }
+    const p = socialProfile;
+    slot.innerHTML = `
+      <form class="set-row is-stacked set-profile-form" data-profile-form novalidate>
+        <div class="set-label">
+          <b>Spelarprofil &amp; topplistor</b>
+          <small>Ditt visningsnamn och @användarnamn visas för vänner och om du väljer att synas på publika topplistor. Din e-postadress visas aldrig.</small>
+        </div>
+        <div class="set-profile-fields">
+          <label class="set-field">
+            <span>Visningsnamn</span>
+            <input type="text" maxlength="32" autocomplete="nickname" data-prof-name value="${esc(p.displayName)}">
+          </label>
+          <label class="set-field">
+            <span>Användarnamn</span>
+            <span class="set-handle-wrap"><i>@</i><input type="text" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" data-prof-handle value="${esc(p.handle || '')}"></span>
+          </label>
+        </div>
+        <p class="set-account-err" role="alert" data-prof-err></p>
+        <div class="set-inline">
+          <button class="set-primary" type="submit" data-prof-save>Spara profil</button>
+          <a class="set-link" href="#vanner">Vänner &amp; inbjudningslänk →</a>
+        </div>
+      </form>
+      <label class="set-row set-switch" for="sw-prof-public">
+        <span class="set-label"><b>Visa mig på publika topplistor</b><small>Avstängt som standard. Dina vänner ser dig alltid på vänners topplistor.</small></span>
+        <input id="sw-prof-public" type="checkbox" role="switch" data-prof-toggle="publicLeaderboards"${p.publicLeaderboards ? ' checked' : ''}>
+      </label>
+      ${p.hasGoogleImage ? `<label class="set-row set-switch" for="sw-prof-avatar">
+        <span class="set-label"><b>Visa profilbild</b><small>Visar din Google-bild för vänner och på publika topplistor.</small></span>
+        <input id="sw-prof-avatar" type="checkbox" role="switch" data-prof-toggle="showAvatar"${p.showAvatar ? ' checked' : ''}>
+      </label>` : ''}
+      <label class="set-row set-switch" for="sw-prof-stats">
+        <span class="set-label"><b>Bidra till anonym banstatistik</b><small>Dina rundor ingår i bansnitt och hålsvårighet utan att ditt namn visas.</small></span>
+        <input id="sw-prof-stats" type="checkbox" role="switch" data-prof-toggle="contributeCourseStats"${p.contributeCourseStats ? ' checked' : ''}>
+      </label>`;
+
+    const form = slot.querySelector('[data-profile-form]');
+    const errEl = slot.querySelector('[data-prof-err]');
+    const saveBtn = slot.querySelector('[data-prof-save]');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      errEl.textContent = '';
+      const displayName = slot.querySelector('[data-prof-name]').value;
+      const handle = slot.querySelector('[data-prof-handle]').value;
+      saveBtn.disabled = true;
+      const res = await updateProfile({ displayName, handle });
+      saveBtn.disabled = false;
+      if (!res.ok) {
+        errEl.textContent = res.error || 'Kunde inte spara profilen.';
+        return;
+      }
+      socialProfile = res.data.profile;
+      renderProfileSection();
+      saved('Profil sparad');
+    });
+    for (const toggle of slot.querySelectorAll('[data-prof-toggle]')) {
+      toggle.addEventListener('change', async () => {
+        const key = toggle.dataset.profToggle;
+        const checked = toggle.checked;
+        toggle.disabled = true;
+        const res = await updateProfile({ [key]: checked });
+        toggle.disabled = false;
+        if (!res.ok) {
+          toggle.checked = !checked;
+          saved(res.error || 'Kunde inte spara valet', false);
+          return;
+        }
+        socialProfile = res.data.profile;
+        saved('Sparat');
+      });
+    }
+  }
 
   function syncStatusText(cloud) {
     if (cloud.syncing) return { text: 'Synkar…', cls: ' is-syncing' };
@@ -652,6 +767,9 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     const owner = cloud.user?.id ?? null;
     if (owner !== backupOwner) {
       backupOwner = owner;
+      deleteOpen = false;
+      socialProfile = null;
+      profileUserId = null;
       closeBackup();
       $('[data-backup-undo]').hidden = !hasBackupUndo(storage());
     }
@@ -682,7 +800,34 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
           ${cloud.error ? `<p class="set-account-err" role="alert">${esc(cloud.error)}</p>` : ''}
           <div class="set-inline">
             <button class="set-primary" type="button" data-sync-now${cloud.syncing ? ' disabled' : ''}>${cloud.syncing ? 'Synkar…' : 'Synka nu'}</button>
-            <button class="set-danger" type="button" data-sign-out>Logga ut</button>
+            <button class="set-link" type="button" data-sign-out>Logga ut</button>
+          </div>
+        </div>
+        <div data-social-profile></div>
+        <div class="set-row is-stacked set-delete-row">
+          <div class="set-label">
+            <b>Radera konto</b>
+            <small>Tar permanent bort ditt konto, alla synkade rundor, GPS-slag, din profil och dina vänskapskopplingar från Banvys databas.</small>
+          </div>
+          <button class="set-danger" type="button" data-delete-open${deleteOpen ? ' hidden' : ''}>Radera konto…</button>
+          <div class="set-confirm set-delete-box" data-delete-box${deleteOpen ? '' : ' hidden'} role="alert">
+            <p>Detta går inte att ångra. Vill du behålla en egen kopia av dina rundor och slag kan du spara en säkerhetskopia först.</p>
+            <div class="set-inline">
+              <button class="set-link" type="button" data-delete-backup>Spara säkerhetskopia först</button>
+            </div>
+            <label class="set-check">
+              <input type="checkbox" data-delete-local checked>
+              <span>Rensa även rundor och slag i den här webbläsaren</span>
+            </label>
+            <label class="set-field">
+              <span>Skriv <b>RADERA</b> för att bekräfta</span>
+              <input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RADERA" data-delete-confirm>
+            </label>
+            <p class="set-account-err" role="alert" data-delete-err></p>
+            <div class="set-inline">
+              <button class="set-danger is-armed" type="button" data-delete-submit disabled>Radera mitt konto permanent</button>
+              <button class="set-link" type="button" data-delete-cancel>Avbryt</button>
+            </div>
           </div>
         </div>`;
       accountPanel.querySelector('[data-sync-now]')?.addEventListener('click', async () => {
@@ -693,6 +838,52 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
         const result = await signOutCloud();
         if (result.ok) saved('Utloggad');
       });
+
+      const delOpenBtn = accountPanel.querySelector('[data-delete-open]');
+      const delBox = accountPanel.querySelector('[data-delete-box]');
+      const delInput = accountPanel.querySelector('[data-delete-confirm]');
+      const delSubmit = accountPanel.querySelector('[data-delete-submit]');
+      const delCancel = accountPanel.querySelector('[data-delete-cancel]');
+      const delErr = accountPanel.querySelector('[data-delete-err]');
+      const delLocal = accountPanel.querySelector('[data-delete-local]');
+      accountPanel.querySelector('[data-delete-backup]')?.addEventListener('click', () => $('[data-backup-save]')?.click());
+      delOpenBtn?.addEventListener('click', () => {
+        deleteOpen = true;
+        delOpenBtn.hidden = true;
+        delBox.hidden = false;
+        delInput.focus();
+      });
+      delCancel?.addEventListener('click', () => {
+        deleteOpen = false;
+        delBox.hidden = true;
+        delOpenBtn.hidden = false;
+        delInput.value = '';
+        delSubmit.disabled = true;
+        delErr.textContent = '';
+      });
+      delInput?.addEventListener('input', () => {
+        delSubmit.disabled = delInput.value.trim().toUpperCase() !== 'RADERA';
+        delErr.textContent = '';
+      });
+      delSubmit?.addEventListener('click', async () => {
+        delSubmit.disabled = true;
+        delErr.textContent = '';
+        const res = await deleteAccountCloud({
+          confirm: delInput.value.trim().toUpperCase(),
+          clearLocalData: Boolean(delLocal?.checked),
+        });
+        if (!res.ok) {
+          delErr.textContent = res.error || 'Kontot kunde inte raderas.';
+          delSubmit.disabled = delInput.value.trim().toUpperCase() !== 'RADERA';
+          return;
+        }
+        deleteOpen = false;
+        sync();
+        saved('Kontot har raderats');
+      });
+
+      renderProfileSection();
+      if (!cloud.offline) loadSocialProfile(cloud.user.id);
       return;
     }
 

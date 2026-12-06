@@ -109,3 +109,35 @@ it('preserves the existing owner on a temporary session-service error', async ()
   expect(cloud.getCloudState()).toMatchObject({ user: { id: 'alice' }, error: expect.stringContaining('verifieras') });
   expect(readSyncMeta(localStorage).userId).toBe('alice');
 });
+
+it('deletes the cloud account and purges local state only after server confirmation', async () => {
+  let deleteOk = false;
+  const requests = [];
+  vi.stubGlobal('fetch', async (url, options = {}) => {
+    if (url.endsWith('/health')) return json({ ok: true });
+    if (url.endsWith('/get-session')) return json({ user: { id: 'alice', name: 'Alice', email: 'a@example.com' } });
+    if (url.endsWith('/account')) {
+      requests.push({ method: options.method, headers: options.headers, body: JSON.parse(options.body) });
+      return deleteOk ? json({ deleted: true }) : json({ error: 'Skriv RADERA' }, 400);
+    }
+    return json({ ...JSON.parse(options.body), syncedAt: 10 });
+  });
+  const cloud = await import('./cloud.mjs');
+  await cloud.initCloud();
+  cloud.savePlayerProfile('handicap', 14);
+  const events = [];
+  window.addEventListener('banvy-account-changed', e => events.push(e.detail));
+
+  const rejected = await cloud.deleteAccountCloud({ confirm: 'WRONG' });
+  expect(rejected).toMatchObject({ ok: false, error: 'Skriv RADERA' });
+  expect(cloud.getCloudState().user.id).toBe('alice');
+  expect(localStorage.getItem(MAP_KEYS.handicap)).toBe('14');
+
+  deleteOk = true;
+  const deleted = await cloud.deleteAccountCloud({ confirm: 'RADERA', clearLocalData: true });
+  expect(deleted).toEqual({ ok: true });
+  expect(requests[1]).toMatchObject({ method: 'DELETE', headers: expect.objectContaining({ 'X-Banvy-User': 'alice' }), body: { confirm: 'RADERA' } });
+  expect(cloud.getCloudState().user).toBeNull();
+  expect(localStorage.getItem(MAP_KEYS.handicap)).toBeNull();
+  expect(events.at(-1)).toMatchObject({ previousUserId: 'alice', userId: null, deleted: true });
+});

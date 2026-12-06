@@ -465,6 +465,8 @@ root.innerHTML = `
       <a class="map-row map-row-next" data-live-transfer href="${hubUrl('overlamna')}" hidden>Byt enhet för rundan</a>
       <button class="map-row map-row-next" data-clubs-open><span>Mina klubbor</span><span class="map-row-value" data-clubs-count></span></button>
       <a class="map-row map-row-next" href="${hubUrl('statistik')}"><span>Statistik</span><span class="map-row-value">Hela ditt spel</span></a>
+      <a class="map-row map-row-next" href="${hubUrl(`statistik/banor/${encodeURIComponent(slug)}`)}"><span>Topplista &amp; banstatistik</span><span class="map-row-value">Den här banan</span></a>
+      <a class="map-row map-row-next" href="${hubUrl('vanner')}"><span>Vänner</span><span class="map-row-value">Jämför spel</span></a>
       <a class="map-row map-row-next" data-course-stats style="display:none" href="${hubUrl('statistik')}"><span data-course-stats-name></span><span class="map-row-value" data-course-stats-count></span></a>
     </div>
     <div class="map-menu-pane" data-menu-pane="visning" role="tabpanel" hidden>

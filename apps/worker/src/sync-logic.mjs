@@ -43,9 +43,41 @@ export function normalizeBag(bag) {
   return { version: Number.isInteger(bag.version) ? bag.version : 3, clubs };
 }
 
+const FAIRWAY_VALUES = new Set(['hit', 'left', 'right']);
+
+export function extractRoundHoles(record) {
+  const rawHoles = Array.isArray(record?.holes) ? record.holes : [];
+  const pars = Array.isArray(record?.pars) ? record.pars : [];
+  const byNumber = new Map();
+  for (const h of rawHoles) {
+    if (!h || typeof h !== 'object') continue;
+    const holeN = Number(h.n);
+    if (!Number.isInteger(holeN) || holeN < 1 || holeN > 36) continue;
+    const picked = h.picked === true ? 1 : 0;
+    const rawPar = Number.isFinite(Number(h.par)) ? Math.round(Number(h.par))
+      : Number.isFinite(Number(pars[holeN - 1])) ? Math.round(Number(pars[holeN - 1])) : null;
+    const par = rawPar !== null && rawPar >= 1 && rawPar <= 12 ? rawPar : null;
+    const rawStrokes = !picked && h.strokes !== null && h.strokes !== undefined && h.strokes !== '' && Number.isFinite(Number(h.strokes))
+      ? Math.floor(Number(h.strokes)) : null;
+    const strokes = rawStrokes !== null && rawStrokes >= 1 && rawStrokes <= 99 ? rawStrokes : null;
+    const rawPutts = !picked && h.putts !== null && h.putts !== undefined && h.putts !== '' && Number.isFinite(Number(h.putts))
+      ? Math.floor(Number(h.putts)) : null;
+    const putts = rawPutts !== null && rawPutts >= 0 && rawPutts <= 99 ? rawPutts : null;
+    const fairway = typeof h.fairway === 'string' && FAIRWAY_VALUES.has(h.fairway) ? h.fairway : null;
+    const gir = !picked && strokes !== null && putts !== null && par !== null
+      ? (strokes - putts <= par - 2 ? 1 : 0) : null;
+    byNumber.set(holeN, { holeN, par, strokes, putts, fairway, picked, gir });
+  }
+  return [...byNumber.values()].sort((a, b) => a.holeN - b.holeN);
+}
+
 export function extractRoundColumns(record) {
   const holes = Array.isArray(record.holes) ? record.holes : [];
+  const normalizedHoles = extractRoundHoles(record);
   const totals = record.totals && typeof record.totals === 'object' ? record.totals : {};
+  const holesScored = normalizedHoles.filter(h => !h.picked && h.strokes !== null).length;
+  const pickedHoles = normalizedHoles.filter(h => h.picked === 1).length;
+  const parPlayed = normalizedHoles.reduce((sum, h) => sum + (!h.picked && h.strokes !== null && h.par !== null ? h.par : 0), 0);
   return {
     courseName: String(record.courseName || record.course || '').slice(0, 120),
     playedDate: String(record.date || '').slice(0, 32),
@@ -54,6 +86,9 @@ export function extractRoundColumns(record) {
     handicap: normalizeHandicap(record.handicap),
     holeCount: nonNegInt(record.holeCount, holes.length || 18),
     holesPlayed: nonNegInt(totals.played, holes.length),
+    holesScored,
+    pickedHoles,
+    parPlayed: parPlayed || nonNegInt(totals.par, 0),
     strokes: nonNegInt(totals.strokes, 0),
     toPar: Number.isFinite(Number(totals.toPar)) ? Math.round(Number(totals.toPar)) : 0,
     points: totals.points === null || totals.points === undefined || !Number.isFinite(Number(totals.points))
