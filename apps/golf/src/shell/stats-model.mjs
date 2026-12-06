@@ -527,10 +527,12 @@ export function exampleData({ courses, bag, now = Date.now(), seed = 7 }) {
       }
     }
     const handicap = 18;
+    const tee = course.tees?.names?.[course.tees?.def ?? 0] ?? 'Gul';
     const round = { handicap, scores };
     rounds.push({
       id, course: course.slug, courseName: course.name, date: day.toISOString().slice(0, 10), endedAt: day.getTime() + 4.2 * 3600000,
-      tee: null, handicap, holeCount: FULL, pars,
+      tee, handicap, exactHandicap: 16.4, ratingGender: 'men', holeCount: FULL, pars,
+      holeIndices: holeList.map(hole => hole.index),
       holes: holeList.map(hole => ({ n: hole.n, par: hole.par, ...scores[hole.n] })),
       totals: roundTotals(round, holeList),
     });

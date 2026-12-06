@@ -6,6 +6,7 @@
    its course. Its shots stay in the shot log, under the same round id. */
 import { clubStats, isMeasured, isPutt, shotLength } from './map-shots.mjs';
 import { puttCoverage, puttCoverageText, roundTotals, scoredHolesText, scoreName } from './map-score.mjs';
+import { normalizeHcpProfile, teeRating } from '../shell/course-ratings.mjs';
 
 export const ROUNDS_VERSION = 1;
 const MAX_STORED_ROUNDS = 300;
@@ -61,7 +62,12 @@ export const dropRound = (rounds, record) => rounds.filter(each => !(each.id ===
 export const dropRoundShots = (shots, record) => shots.filter(shot => !(shot.round === record.id && shot.course === record.course));
 
 /* A round as it is kept. Holes the player never reached stay out of it. */
-export function roundRecord(round, course, { tee = null, at = Date.now() } = {}) {
+export function roundRecord(round, course, { tee = null, at = Date.now(), hcpProfile = null } = {}) {
+  const prof = hcpProfile ? normalizeHcpProfile(hcpProfile) : null;
+  const rating = tee ? teeRating(course.slug, tee, prof?.gender || 'men') : null;
+  const holeIndices = course.holes.some(h => Number.isFinite(h.index))
+    ? course.holes.map(h => (Number.isFinite(h.index) ? h.index : null))
+    : null;
   return {
     id: round.id,
     course: course.slug,
@@ -70,6 +76,10 @@ export function roundRecord(round, course, { tee = null, at = Date.now() } = {})
     endedAt: at,
     tee,
     handicap: Number.isFinite(round.handicap) ? round.handicap : null,
+    ...(prof?.exact !== null && prof?.exact !== undefined ? { exactHandicap: prof.exact } : {}),
+    ...(prof ? { ratingGender: prof.gender } : {}),
+    ...(rating ? { cr: rating.cr, slope: rating.slope } : {}),
+    ...(holeIndices ? { holeIndices } : {}),
     holeCount: course.holes.length,
     pars: course.holes.map(hole => hole.par),
     holes: course.holes.filter(hole => scored(round.scores[hole.n])).map(hole => {

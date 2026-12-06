@@ -115,6 +115,8 @@ export function assessRehearsal({ root, ground, commit, tree, dirty, required, r
   else if (!data) issue = 'no clean rehearsal for commit ' + commit.slice(0, 12);
   else if (data.schema !== 1 || data.tree !== tree || !/^[0-9a-f]{40,64}$/.test(data.base ?? '') || data.base === data.commit) issue = 'wrong checkout tree or missing integration base distinct from the tested commit';
   else if (data.status !== 'passed') issue = (data.status === 'failed' ? 'failed at ' + data.failedStep : 'incomplete at ' + (data.activeStep ?? 'checkout')) + (data.reason ? ': ' + data.reason : '');
+  else if (!['started', 'finished'].every(key => data.checkout?.[key]?.commit === commit && data.checkout[key].tree === tree))
+    issue = 'missing or mismatched observed checkout commit and tree at the start or end of the rehearsal';
   else {
     const dir = path.dirname(current.file);
     const missing = required.filter(id => !data.steps?.some(step => step.id === id && step.ok === true));

@@ -32,6 +32,7 @@ const TITLES = {
   settings: 'Inställningar · Banvy',
   stats: 'Statistik · Banvy',
   friends: 'Vänner · Banvy',
+  shared: 'Delad runda · Banvy',
   play: 'Simulator · Banvy',
 };
 
@@ -159,7 +160,7 @@ try {
     previousUrl: nav?.currentEntry ? nav.entries().find(entry => entry.index === nav.currentEntry.index - 1)?.url ?? null : undefined,
   })) patchHistory({ hubFrom: document.referrer });
 
-  let current = null, settings = null, stats = null, friends = null, sequence = 0, cleanBag = false;
+  let current = null, settings = null, stats = null, friends = null, shared = null, sequence = 0, cleanBag = false;
   let displayedHash = null;
   let lastShownKey = null;
   const routeUrl = route => route ? '#' + route : location.pathname + location.search;
@@ -366,7 +367,22 @@ try {
     return friends;
   };
 
-  const PAGES = { installningar: 'settings', statistik: 'stats', vanner: 'friends' };
+  const getShared = async () => {
+    if (shared) return shared;
+    const { buildSharedRound } = await import('./shell/shared-round-page.js');
+    if (shared) return shared;
+    shared = buildSharedRound({
+      courses,
+      onBack: () => openHome(),
+      onCourse: slug => openCourse(slug, 'map'),
+    });
+    shared.hidden = true;
+    keepPlace(shared);
+    document.body.append(shared);
+    return shared;
+  };
+
+  const PAGES = { installningar: 'settings', statistik: 'stats', vanner: 'friends', delad: 'shared' };
   function catalogueNotice(screen) {
     if (catalogueFailed && !screen.querySelector('.hub-catalogue-error')) {
       const notice = document.createElement('aside');
@@ -456,12 +472,13 @@ try {
     if (!toBag && cleanBag) { cleanBag = false; patchHistory({ bagDraft: null }); }
     if (sheet.isOpen()) sheet.close();
     const isCoursesTab = key === 'stats' && detail === 'banor';
-    if (isClubRoute || isCoursesTab || key === 'friends' || (key === 'stats' && query.get('exempel') === '1')) await catalogueReady;
+    if (isClubRoute || isCoursesTab || key === 'friends' || key === 'shared' || (key === 'stats' && query.get('exempel') === '1')) await catalogueReady;
     if (version !== sequence) return;
 
     const screen = key === 'settings' ? await getSettings()
       : key === 'stats' ? await getStats()
       : key === 'friends' ? await getFriends()
+      : key === 'shared' ? await getShared()
       : getHome();
     if (version !== sequence) return;
 
@@ -489,6 +506,8 @@ try {
         compareHandle: detail ? decodeURIComponent(detail) : null,
         example: query.get('exempel') === '1',
       });
+    } else if (key === 'shared') {
+      screen.open(detail ? decodeURIComponent(detail) : '');
     } else if (key === 'home') {
       if (entry.lobby) screen.restoreLobby(entry.lobby);
       screen.refresh();
@@ -497,7 +516,7 @@ try {
 
     const swap = () => {
       if (version !== sequence) return;
-      for (const other of [home, settings, stats, friends]) if (other && other !== screen) other.hidden = true;
+      for (const other of [home, settings, stats, friends, shared]) if (other && other !== screen) other.hidden = true;
       screen.hidden = false;
       screen.classList.remove('leaving');
       if (current !== screen) screen.scrollTop = 0;

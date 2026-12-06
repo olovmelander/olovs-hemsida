@@ -12,8 +12,10 @@ import { isPhone } from '../shell/map-default.mjs';
 import { distanceText } from '../shell/nearest-course.mjs';
 import { clubIdFor, clubLayouts, layoutLabel } from '../shell/course-clubs.mjs';
 import { detailedUrl, hubUrl, mapUrl, playUrl, reliveUrl } from '../shell/router.js';
-import { MODES, rememberLaunch } from '../shell/settings-store.mjs';
-import { getCloudState, initCloud, notifyLocalChange, savePlayerProfile } from '../shell/cloud.mjs';
+import { MAP_KEYS, MODES, rememberLaunch } from '../shell/settings-store.mjs';
+import { getCloudState, initCloud, notifyLocalChange, savePlayerProfile, syncNow } from '../shell/cloud.mjs';
+import { formatExactHcp, formatRating, parseHcpProfile, resolvePlayingHandicap } from '../shell/course-ratings.mjs';
+import { createSharedRound } from '../shell/social-api.mjs';
 import { liveFrozen, liveGuardChange, publishLive } from '../shell/live-rounds.mjs';
 import { frustumPlanes, selectPatches } from './map-lod.mjs';
 import { createCamera, createFlight, fitWithFlagRoom, EYE_FOV_DEGREES, MAX_DISTANCE, MAX_EYE_FOV_DEGREES, MAX_TILT, MIN_DISTANCE, MIN_EYE_FOV_DEGREES, MIN_TILT } from './map-camera.mjs';
@@ -379,6 +381,7 @@ root.innerHTML = `
     <div class="map-actions">
       <button class="map-action map-action-next" data-round-new>Ny runda</button>
       <button class="map-action" data-round-share>Dela rundan</button>
+      <button class="map-action" data-round-share-link hidden>Dela 3D-länk</button>
       <a class="map-action" href="${hubUrl('statistik')}" data-round-stats>Se statistik</a>
       <a class="map-action" data-round-relive hidden>Återupplev i 3D</a>
       <button class="map-action map-action-quiet" data-round-drop hidden>Ta bort rundan</button>
@@ -400,6 +403,8 @@ root.innerHTML = `
       <div class="map-chips" data-start-tees></div>
     </div>
     <div class="map-stepper map-handicap"><span>Spelhandicap</span><button data-start-less aria-label="Sänk spelhandicap">−</button><output data-start-handicap>Ingen</output><button data-start-more aria-label="Höj spelhandicap">+</button></div>
+    <p class="map-shots-hint map-start-hcp-note" data-start-hcp-note hidden></p>
+    <label class="map-row" data-start-share-live hidden><span>Visa live för vänner<small>Låt vänner följa scorekortet under rundan</small></span><input type="checkbox" role="switch" data-start-share-live-input></label>
     <button class="map-action" data-start-download>Spara för offline</button>
     <button class="map-action map-action-next map-start-go" data-start-go>Starta rundan</button>
     <button class="map-note-more map-start-look" data-close>Bara titta på banan</button>
@@ -483,6 +488,7 @@ root.innerHTML = `
     </div>
     <div class="map-menu-pane" data-menu-pane="runda" role="tabpanel">
       <label class="map-row" data-menu-gps-row><span>GPS på banan<small data-menu-gps-sub>Följer din position under rundan</small></span><input type="checkbox" role="switch" data-menu-gps></label>
+      <label class="map-row" data-menu-share-live hidden><span>Visa live för vänner<small>Vänner kan följa ditt scorekort i realtid</small></span><input type="checkbox" role="switch" data-menu-share-live-input></label>
       <div data-tee-section>
         <h3>Tee</h3>
         <div class="map-chips" data-tees></div>
@@ -568,9 +574,9 @@ const ui = {
   scoreWord: $('[data-score-word]'), scoreSum: $('[data-score-sum]'), card: $('[data-card]'), handicap: $('[data-handicap]'),
   scoreUndo: $('[data-score-undo]'), scoreUndoText: $('[data-score-undo-text]'), scoreUndoBtn: $('[data-score-undo-btn]'),
   pickUp: $('[data-pick-up]'), endRound: $('[data-end-round]'), hazards: $('[data-hazards]'),
-  roundSheet: $('[data-round-sheet]'), roundTitle: $('[data-round-title]'), roundBody: $('[data-round-body]'), roundBack: $('[data-round-back]'), roundNew: $('[data-round-new]'), roundDrop: $('[data-round-drop]'), lockedEnd: $('[data-locked-end]'),
+  roundSheet: $('[data-round-sheet]'), roundTitle: $('[data-round-title]'), roundBody: $('[data-round-body]'), roundBack: $('[data-round-back]'), roundNew: $('[data-round-new]'), roundDrop: $('[data-round-drop]'), roundShareLink: $('[data-round-share-link]'), lockedEnd: $('[data-locked-end]'),
   roundsSheet: $('[data-rounds-sheet]'), roundsBody: $('[data-rounds-body]'), roundsCount: $('[data-rounds-count]'),
-  startSheet: $('[data-start-sheet]'), startTitle: $('[data-start-title]'), startFacts: $('[data-start-facts]'), startTeeSection: $('[data-start-tee-section]'), startTees: $('[data-start-tees]'), startHandicap: $('[data-start-handicap]'),
+  startSheet: $('[data-start-sheet]'), startTitle: $('[data-start-title]'), startFacts: $('[data-start-facts]'), startTeeSection: $('[data-start-tee-section]'), startTees: $('[data-start-tees]'), startHandicap: $('[data-start-handicap]'), startHcpNote: $('[data-start-hcp-note]'), startShareLiveRow: $('[data-start-share-live]'), startShareLiveInput: $('[data-start-share-live-input]'), menuShareLiveRow: $('[data-menu-share-live]'), menuShareLiveInput: $('[data-menu-share-live-input]'),
   historySection: $('[data-history-section]'), history: $('[data-history]'),
   sun: $('[data-sun]'), large: $('[data-large]'), left: $('[data-left]'),
   wind: $('[data-wind]'), windArrow: $('[data-wind-arrow]'), windSpeed: $('[data-wind-speed]'),
@@ -2523,7 +2529,10 @@ async function start() {
   function refreshMenu() {
     const homeNote = $('[data-home-note]');
     if (homeNote) homeNote.textContent = roundUnderWay() ? 'Rundan sparas' : 'Startsida';
-    $('[data-live-transfer]').hidden = !(getCloudState().user && roundUnderWay());
+    const showLive = Boolean(getCloudState().user && roundUnderWay());
+    $('[data-live-transfer]').hidden = !showLive;
+    if (ui.menuShareLiveRow) ui.menuShareLiveRow.hidden = !showLive;
+    if (ui.menuShareLiveInput) ui.menuShareLiveInput.checked = Boolean(round.shareLive);
     const hasHole = state.mode === 'hole';
     ui.menuTitle.textContent = course.name;
     const showDiary = params.get('debug') === '1' || savedText('banvy:dev-overlay', '') === '1';
@@ -2628,7 +2637,8 @@ async function start() {
     round = { ...newRound(), handicap };
   }
   round.id ??= Date.now();
-  const thisRecord = () => roundRecord(round, course, { tee: teeName(), at: round.endedAt ?? Date.now() });
+  const readHcpProfile = () => parseHcpProfile(savedText(MAP_KEYS.hcpProfile, ''));
+  const thisRecord = () => roundRecord(round, course, { tee: teeName(), at: round.endedAt ?? Date.now(), hcpProfile: readHcpProfile() });
   const saveRound = () => {
     if (leaveTransferred()) return;
     if (roundUnderWay()) {
@@ -3028,6 +3038,12 @@ async function start() {
     const located = record.course && shots.some(s => s.course === record.course && s.round === record.id && Array.isArray(s.from));
     relive.hidden = !located || record.id === round.id && !record.endedAt;
     if (located) relive.href = `${BASE}${reliveUrl(record.course, record.id, { fromMap: course.slug })}`;
+    if (ui.roundShareLink) {
+      const canLink = Boolean(getCloudState().user) && !(record.id === round.id && !record.endedAt);
+      ui.roundShareLink.hidden = !canLink;
+      ui.roundShareLink.disabled = false;
+      ui.roundShareLink.textContent = located ? 'Dela 3D-länk' : 'Dela webblänk';
+    }
     renderRound(ui.roundBody, {
       record,
       summary: roundSummary(record, shots),
@@ -3079,6 +3095,39 @@ async function start() {
     diary.add('round-dropped');
     panels.back();
   };
+  if (ui.roundShareLink) ui.roundShareLink.onclick = async () => {
+    const record = state.roundShown;
+    if (!record || !getCloudState().user) return;
+    ui.roundShareLink.disabled = true;
+    ui.roundShareLink.textContent = 'Skapar länk…';
+    try {
+      await syncNow();
+      const res = await createSharedRound({ course: record.course, roundId: record.id });
+      if (!res.ok) {
+        status(res.error || 'Kunde inte skapa delningslänk');
+        ui.roundShareLink.disabled = false;
+        ui.roundShareLink.textContent = 'Dela 3D-länk';
+        return;
+      }
+      const shareUrl = `${location.origin}${BASE}#delad/${encodeURIComponent(res.data.token)}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${record.courseName} · Banvy`, text: `Kolla in min runda på ${record.courseName}`, url: shareUrl });
+          ui.roundShareLink.disabled = false;
+          ui.roundShareLink.textContent = 'Delad ✓';
+          return;
+        } catch (err) { if (err?.name === 'AbortError') { ui.roundShareLink.disabled = false; ui.roundShareLink.textContent = 'Dela 3D-länk'; return; } }
+      }
+      await navigator.clipboard?.writeText(shareUrl);
+      status('Delningslänk kopierad');
+      ui.roundShareLink.disabled = false;
+      ui.roundShareLink.textContent = 'Länk kopierad ✓';
+    } catch {
+      status('Kunde inte skapa delningslänk');
+      ui.roundShareLink.disabled = false;
+      ui.roundShareLink.textContent = 'Dela 3D-länk';
+    }
+  };
   $('[data-round-share]').onclick = async () => {
     const record = state.roundShown, text = roundText(record, roundSummary(record, shots), dateText(record.date));
     /* the round as its picture, with its words beside it (shell/round-card.mjs); the
@@ -3128,7 +3177,22 @@ async function start() {
      time. Starting from this tap also lets the phone ask for the position. */
   let startSetup;
   function openStart(number = 1, options) {
-    startSetup = { from: number, hole: number, tee: state.tee, handicap: round.handicap };
+    const tees = course.tees?.names ?? [];
+    const res = resolvePlayingHandicap({
+      slug: course.slug,
+      teeName: tees[state.tee],
+      hcpProfile: readHcpProfile(),
+      fallbackHandicap: round.handicap,
+      holesToPlay: course.holes.length === 9 ? 9 : 18,
+    });
+    startSetup = {
+      from: number,
+      hole: number,
+      tee: state.tee,
+      handicap: res.auto ? res.handicap : round.handicap,
+      hcpManual: false,
+      shareLive: Boolean(round.shareLive),
+    };
     showSheet(ui.startSheet, options);
   }
   function restoreStartSetup(draft) {
@@ -3138,16 +3202,28 @@ async function start() {
     const tee = Number.isInteger(draft?.tee) && draft.tee >= 0 && draft.tee < (course.tees?.names?.length ?? 0) ? draft.tee : state.tee;
     const handicap = draft?.handicap === null || Number.isFinite(draft?.handicap) && draft.handicap >= MIN_HANDICAP && draft.handicap <= MAX_HANDICAP
       ? draft.handicap : round.handicap;
-    return { from, hole, tee, handicap };
+    return { from, hole, tee, handicap, hcpManual: Boolean(draft?.hcpManual), shareLive: Boolean(draft?.shareLive) };
   }
   function refreshStart() {
     const length = courseLength(course.holes, startSetup.tee);
     ui.startTitle.textContent = course.name;
     const offered = [...new Set([1, 10, startSetup.from])].filter(number => number <= course.holes.length).sort((a, b) => a - b);
     $('[data-start-hole-section]').hidden = offered.length < 2;
+    const tees = course.tees?.names ?? [];
     function choice(label, value, field, attribute) {
       const button = chip(label, value === startSetup[field], () => {
         startSetup[field] = value;
+        if (field === 'tee') {
+          startSetup.hcpManual = false;
+          const res = resolvePlayingHandicap({
+            slug: course.slug,
+            teeName: tees[value],
+            hcpProfile: readHcpProfile(),
+            fallbackHandicap: round.handicap,
+            holesToPlay: course.holes.length === 9 ? 9 : 18,
+          });
+          if (res.auto) startSetup.handicap = res.handicap;
+        }
         panels.update({ setup: { ...startSetup } });
         refreshStart();
         ui.startSheet.querySelector(`[${attribute}="${value}"]`)?.focus({ preventScroll: true });
@@ -3157,15 +3233,45 @@ async function start() {
     }
     $('[data-start-holes]').replaceChildren(...offered.map(number => choice(`Hål ${number}`, number, 'hole', 'data-start-hole')));
     ui.startFacts.textContent = [`${course.holes.length} hål`, `par ${course.par}`, length ? `${length.toLocaleString('sv-SE')} m` : null].filter(Boolean).join(' · ');
-    const tees = course.tees?.names ?? [];
     ui.startTeeSection.hidden = tees.length < 2;
     ui.startTees.replaceChildren(...tees.map((name, index) => choice(name, index, 'tee', 'data-start-tee')));
     ui.startHandicap.textContent = Number.isFinite(startSetup.handicap) ? String(startSetup.handicap) : 'Ingen';
+    const resolved = resolvePlayingHandicap({
+      slug: course.slug,
+      teeName: tees[startSetup.tee],
+      hcpProfile: readHcpProfile(),
+      fallbackHandicap: startSetup.handicap,
+      holesToPlay: course.holes.length === 9 ? 9 : 18,
+    });
+    if (ui.startHcpNote) {
+      if (resolved.auto && !startSetup.hcpManual) {
+        ui.startHcpNote.textContent = `Auto från HCP ${formatExactHcp(resolved.exact)} · ${formatRating(resolved.rating)}`;
+        ui.startHcpNote.hidden = false;
+      } else if (resolved.rating) {
+        ui.startHcpNote.textContent = formatRating(resolved.rating);
+        ui.startHcpNote.hidden = false;
+      } else {
+        ui.startHcpNote.hidden = true;
+      }
+    }
+    const signedIn = Boolean(getCloudState().user);
+    if (ui.startShareLiveRow) ui.startShareLiveRow.hidden = !signedIn;
+    if (ui.startShareLiveInput) ui.startShareLiveInput.checked = Boolean(startSetup.shareLive);
   }
   const stepStartHandicap = step => {
+    startSetup.hcpManual = true;
     startSetup.handicap = clamp(Number.isFinite(startSetup.handicap) ? startSetup.handicap + step : 18, MIN_HANDICAP, MAX_HANDICAP);
     panels.update({ setup: { ...startSetup } });
     refreshStart();
+  };
+  if (ui.startShareLiveInput) ui.startShareLiveInput.onchange = () => {
+    startSetup.shareLive = ui.startShareLiveInput.checked;
+    panels.update({ setup: { ...startSetup } });
+  };
+  if (ui.menuShareLiveInput) ui.menuShareLiveInput.onchange = () => {
+    round.shareLive = ui.menuShareLiveInput.checked;
+    saveRound();
+    status(round.shareLive ? 'Vänner kan nu följa rundan live' : 'Livevisning för vänner avstängd', 2400, true);
   };
   $('[data-start-more]').onclick = () => stepStartHandicap(1);
   $('[data-start-less]').onclick = () => stepStartHandicap(-1);
@@ -3176,6 +3282,7 @@ async function start() {
     }
     if (round.endedAt) freshRound();
     round.handicap = startSetup.handicap;
+    round.shareLive = Boolean(startSetup.shareLive);
     state.tee = startSetup.tee;
     remember(`${TEE_KEY}:${course.slug}`, String(state.tee));
     round.begunAt = Date.now();
@@ -3822,6 +3929,7 @@ async function start() {
     markUndo();
     diary.add('lock', [h.n, club.id, Math.round(accuracy)]);
     shots = lockShot(shots, { hole: h.n, club, point, accuracy, at: Date.now(), lie, rise,
+      toGreen: h.green?.c ? Math.hypot(point[0] - h.green.c[0], point[1] - h.green.c[1]) : null,
       farthest: reachOf(before && bag.find(each => each.id === before.club)), meta: { course: course.slug, round: round.id },
       aim: state.playing === state.hole ? shotAim(state.guidance, club) : null });
     saveShots();

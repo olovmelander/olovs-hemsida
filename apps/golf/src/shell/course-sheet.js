@@ -22,6 +22,7 @@ import { COURSE_LOCATIONS } from './course-places.mjs';
 import { loadScorecard } from './course-scorecard.mjs';
 import { hubUrl } from './router.js';
 import { clubLayouts, layoutLabel } from './course-clubs.mjs';
+import { formatExactHcp, formatRating, parseHcpProfile, resolvePlayingHandicap } from './course-ratings.mjs';
 import { courseWeather, weatherLine } from './course-weather.mjs';
 
 const BASE = import.meta.env.BASE_URL;
@@ -238,8 +239,19 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     const past = history(c.slug);
     mine = past?.holes?.length ? { holes: new Map(past.holes.map(h => [h.n, h])), rounds: past.rounds } : null;
     const settings = readSettings(storage());
+    const hcpProfile = parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
     const hcpText = readText(storage(), MAP_KEYS.handicap, '');
-    if (plan.handicap === undefined) plan.handicap = hcpText !== '' && Number.isFinite(Number(hcpText)) ? Number(hcpText) : null;
+    const storedFallbackHcp = hcpText !== '' && Number.isFinite(Number(hcpText)) ? Number(hcpText) : null;
+    const resolvedInitial = resolvePlayingHandicap({
+      slug: c.slug,
+      teeName: tees[plan.tee],
+      hcpProfile,
+      fallbackHandicap: storedFallbackHcp,
+      holesToPlay: c.holes === 9 ? 9 : 18,
+    });
+    let hcpManualOverride = false;
+    if (plan.handicap === undefined) plan.handicap = resolvedInitial.handicap;
+    else if (resolvedInitial.auto) plan.handicap = resolvedInitial.handicap;
     plan.light = plan.light ?? settings.light;
     const lightTile = (key, label, sky) => `<label class="cs-light${key === NOW_LIGHT.player ? ' is-now' : ''}">
       <input type="radio" id="csLight-${key}" name="cs-light" value="${key}"${plan.light === key ? ' checked' : ''}>
@@ -324,6 +336,7 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
                   <input type="number" id="csHandicap" inputmode="numeric" min="${MIN_HANDICAP}" max="${MAX_HANDICAP}" step="1" data-hcp aria-label="Spelhandicap" placeholder="–" value="${plan.handicap ?? ''}">
                   <button type="button" data-hcp-step="1" aria-label="Höj spelhandicap">+</button>
                 </div>
+                <p class="cs-hcp-note" data-hcp-note></p>
               </fieldset>
             </div>
 
@@ -471,13 +484,44 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
     });
 
     const hcp = dialog.querySelector('[data-hcp]');
+    const hcpNote = dialog.querySelector('[data-hcp-note]');
     const clampHcp = n => Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, Math.round(n)));
+    function syncAutoHandicap(force = false) {
+      const freshProfile = parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
+      const res = resolvePlayingHandicap({
+        slug: c.slug,
+        teeName: tees[plan.tee],
+        hcpProfile: freshProfile,
+        fallbackHandicap: storedFallbackHcp,
+        holesToPlay: c.holes === 9 ? 9 : 18,
+      });
+      if ((force || !hcpManualOverride) && res.auto) {
+        plan.handicap = res.handicap;
+        hcp.value = res.handicap ?? '';
+      }
+      if (!hcpNote) return;
+      if (res.auto && !hcpManualOverride) {
+        hcpNote.textContent = `Auto från HCP ${formatExactHcp(res.exact)} · ${formatRating(res.rating)}`;
+      } else if (res.rating) {
+        hcpNote.textContent = `${formatRating(res.rating)}${freshProfile.exact === null ? ' · ange exakt HCP i Inställningar för auto' : ''}`;
+      } else {
+        hcpNote.textContent = '';
+      }
+    }
+    syncAutoHandicap(false);
     for (const btn of dialog.querySelectorAll('[data-hcp-step]')) btn.addEventListener('click', () => {
+      hcpManualOverride = true;
       plan.handicap = clampHcp((plan.handicap ?? 18) + Number(btn.dataset.hcpStep));
       hcp.value = String(plan.handicap);
+      syncAutoHandicap(false);
       onEdit?.();
     });
-    hcp.addEventListener('change', () => { plan.handicap = hcp.value.trim() === '' ? null : clampHcp(Number(hcp.value)); hcp.value = plan.handicap ?? ''; });
+    hcp.addEventListener('change', () => {
+      hcpManualOverride = true;
+      plan.handicap = hcp.value.trim() === '' ? null : clampHcp(Number(hcp.value));
+      hcp.value = plan.handicap ?? '';
+      syncAutoHandicap(false);
+    });
     dialog.querySelector('form').addEventListener('submit', e => e.preventDefault());
     dialog.querySelector('form').addEventListener('change', e => {
       const { name, value } = e.target;
@@ -487,7 +531,7 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
         reflect();
         paintCard();
       }
-      if (name === 'cs-tee') { plan.tee = Number(value); paintCard(); }
+      if (name === 'cs-tee') { plan.tee = Number(value); hcpManualOverride = false; syncAutoHandicap(true); paintCard(); }
       if (name === 'cs-hole') { plan.hole = Number(value); showHole(plan.hole); reflectHolePicker(); }
       if (name === 'cs-format') {
         plan.format = value;
