@@ -27,6 +27,26 @@ export function normalizeHandicap(value) {
   return Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, Math.round(n)));
 }
 
+export function normalizeHcpProfile(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  let exact = null;
+  if (raw.exact !== null && raw.exact !== undefined && raw.exact !== '') {
+    const n = Number(typeof raw.exact === 'string' ? raw.exact.trim().replace(',', '.') : raw.exact);
+    if (Number.isFinite(n)) {
+      exact = Math.round(Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, n)) * 10) / 10;
+    }
+  }
+  const gender = raw.gender === 'women' ? 'women' : 'men';
+  let targetHcp = null;
+  if (raw.targetHcp !== null && raw.targetHcp !== undefined && raw.targetHcp !== '') {
+    const t = Number(typeof raw.targetHcp === 'string' ? raw.targetHcp.trim().replace(',', '.') : raw.targetHcp);
+    if (Number.isFinite(t)) {
+      targetHcp = Math.max(0, Math.min(MAX_HANDICAP, Math.round(t)));
+    }
+  }
+  return { exact, gender, targetHcp };
+}
+
 export function normalizeBag(bag) {
   if (bag === null || bag === undefined) return null;
   if (typeof bag !== 'object' || !Array.isArray(bag.clubs)) return null;
@@ -184,6 +204,8 @@ export function validateSyncPayload(body) {
   const profile = {
     handicap: normalizeHandicap(rawProfile.handicap),
     handicapUpdatedAt: nonNegInt(rawProfile.handicapUpdatedAt, 0),
+    hcpProfile: normalizeHcpProfile(rawProfile.hcpProfile),
+    hcpProfileUpdatedAt: nonNegInt(rawProfile.hcpProfileUpdatedAt, 0),
     bag: normalizeBag(rawProfile.bag),
     bagUpdatedAt: nonNegInt(rawProfile.bagUpdatedAt, 0),
   };
@@ -214,11 +236,14 @@ const versionOf = item => Math.max(item?.updatedAt || 0, item?.deletedAt || 0);
    profile field, per round, and per round shot set). Returns both the canonical
    merged state and only the dirty slices that need writing back to D1. */
 export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
-  const existingProfile = serverState.profile || {
+  const existingProfile = {
     handicap: null,
     handicapUpdatedAt: 0,
+    hcpProfile: null,
+    hcpProfileUpdatedAt: 0,
     bag: null,
     bagUpdatedAt: 0,
+    ...(serverState.profile || {}),
   };
 
   const mergedProfile = { ...existingProfile };
@@ -227,6 +252,11 @@ export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
   if (clientPayload.profile.handicapUpdatedAt > existingProfile.handicapUpdatedAt) {
     mergedProfile.handicap = clientPayload.profile.handicap;
     mergedProfile.handicapUpdatedAt = clientPayload.profile.handicapUpdatedAt;
+    dirtyProfile = true;
+  }
+  if ((clientPayload.profile.hcpProfileUpdatedAt || 0) > (existingProfile.hcpProfileUpdatedAt || 0)) {
+    mergedProfile.hcpProfile = clientPayload.profile.hcpProfile ?? null;
+    mergedProfile.hcpProfileUpdatedAt = clientPayload.profile.hcpProfileUpdatedAt;
     dirtyProfile = true;
   }
   if (clientPayload.profile.bagUpdatedAt > existingProfile.bagUpdatedAt) {

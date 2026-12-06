@@ -256,7 +256,11 @@ alongside the candidate's actual draw checks and public evidence. Each source ro
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
 
-### First pictures of the unprepared candidate, 6 December 2026
+The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
+
+Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
+### Timing the hosted field tour, 6 December 2026
 
 In [the Stadium field tour](https://github.com/olovmelander/olovs-hemsida/actions/runs/47699683743),
 the hosted software renderer completed the phone and desktop Detailed frames in 119 and 241 seconds.
@@ -264,6 +268,10 @@ Chromium then took over 90 seconds to begin the next desktop document. For the s
 the tour closes Chromium and reopens the actual visitor’s saved profile state before clicking both club modes.
 A local D1 replay started in map mode, drew the desktop Detailed frame in 67 seconds, and reopened the
 two club choices in 0.8 and 0.9 seconds. Hardware still exercises the same-tab return.
+
+The full hosted release job on the verified field change took 48 min 10 s. Stadium?s round and offline circuit used 11 min 04 s, Tjusta?s 7 min 31 s and Veckefj?rden?s 9 min 02 s. Within those circuits, the real phone and desktop Detailed first frames took 79/134 s, 59/84 s and 83/105 s respectively. These are elapsed runner times. The subsequent application revision changed the map and club controls and needs its own circuit. [Timed release run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47705462410)
+
+### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
 quality step stopped before the first pictures on the missing detailed water preparation. On the same
@@ -274,11 +282,40 @@ and Castle both verified all four prepared product families. Removing only Stadi
 a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
 still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
 
-Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
+Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the diagnostic. The later stage-8 fix gives validated missing products a producing action. [Doctor regression](../tools/course-tools.node-test.mjs)
 
 A shared visual change reopened qualification on all twelve grounds. For eight of them the initial instruction to take release pictures ended immediately at a missing production profile. The release check and Course Doctor now report the profile or dated photo pin that the camera needs before a GPU is reserved. The photographer uses the same prerequisite, and a ground with its sources ready still proceeds to the blind review.
 
 The 6 December fleet boot reported successful WebGPU and WebGL2 frames at HI and LO. The elapsed steps were 677 and 397 seconds. Its report recorded the course names and URLs but lacked the identity of the served player, pack and prepared products. The normal boot now captures those identities before and after the run. The reference Doctor also requires the exact clean rehearsal, its step logs and current generated documentation.
+
+A newly promoted Tjusta pack passed its source and pre-bake draw checks while Course Doctor still
+sent the user back to its passing pre-bake check. Classify the absent or stale GPU result once,
+using the same pack and ground evidence as the phased quality gate. Point to first pictures,
+the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
+[Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
+
+**6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+
+GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
+from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
+`949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
+course imagery. Replaying both immutable checkouts and PR 259 selected 12 grounds with the stale event
+and zero with the tested first parent. The actual change on main (`1af5db18`) still selected all 12.
+PR admission verifies the submitted head is the second parent, then compares with the first. Pushes
+retain their full before-to-after range and a merge group retains its group base.
+[PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
+[PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
+and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
+
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
 
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 

@@ -14,6 +14,7 @@ import { reviewErrors, releaseCheck } from './release.mjs';
 import { workerTreeAdmission } from '../../tools/check-worker-tree-admission.mjs';
 import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
 import { checkNewCourses } from './check-new.mjs';
+import { comparisonBase } from './comparison-base.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
 import { admitAdvisory, admitReviewed, answer, recordVerdicts, verifyHistoricalReview, verdictProblems, visualReviewPath } from './visual-review.mjs';
 import { main } from './cli.mjs';
@@ -322,6 +323,45 @@ test('candidate identity and build receipts survive promotion without retaining 
   writeJson(root, w.sourceManifest, source);
   assert.ok(releaseCheck(root, w, { publicRoot: 'apps/golf/public' }).errors.some(e => e.includes('independent control')));
 });
+test('PR admission compares the actual merge with its base while pushes and grouped changes retain their full range', t => {
+  const root = repo(t);
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const commit = message => { git('add', '.'); git('commit', '-qm', message); return git('rev-parse', 'HEAD'); };
+  const course = { slug: 'fixture', groundId: 'fixture' };
+  const pack = character => writeJson(root, 'apps/golf/public/courses/index.json', {
+    courses: [{ slug: course.slug, sha256: character.repeat(64) }],
+  });
+  git('init', '-q', '-b', 'main');
+  git('config', 'user.name', 'Course test'); git('config', 'user.email', 'course@example.invalid');
+  writeJson(root, 'apps/golf/public/courses/v2-index.json', { courses: [course] });
+  pack('a');
+  const old = commit('original pack');
+  git('switch', '-qc', 'method');
+  fs.writeFileSync(path.join(root, 'method.txt'), 'updated method');
+  const method = commit('method change');
+  git('switch', '-q', 'main');
+  pack('b');
+  const current = commit('new pack on main');
+  git('merge', '-q', '--no-ff', 'method', '-m', 'test merge');
+  const event = { pull_request: { base: { sha: old }, head: { sha: method } } };
+  assert.equal(checkNewCourses(root, old).ready, false, 'the stale payload wrongly charges main’s pack to the PR');
+  assert.equal(comparisonBase(root, 'pull_request', event), current);
+  assert.deepEqual(checkNewCourses(root, current), { ready: true, grounds: [] });
+  assert.equal(comparisonBase(root, 'push', { before: old }), old);
+  assert.equal(comparisonBase(root, 'merge_group', { merge_group: { base_sha: old } }), old);
+  assert.equal(comparisonBase(root, 'workflow_dispatch', {}), current);
+  assert.equal(comparisonBase(root, 'push', { before: '0'.repeat(40) }), current);
+  assert.throws(() => comparisonBase(root, 'pull_request', { pull_request: { head: { sha: old } } }), /second parent/);
+  assert.throws(() => comparisonBase(root, 'merge_group', {}), /no comparison base/);
+  git('switch', '-qc', 'visible', current);
+  pack('c');
+  const changed = commit('genuine visible change in the PR');
+  git('switch', '--detach', '-q', current);
+  git('merge', '-q', '--no-ff', 'visible', '-m', 'visible merge');
+  const selected = comparisonBase(root, 'pull_request', { pull_request: { head: { sha: changed } } });
+  assert.deepEqual(checkNewCourses(root, selected).grounds.map(g => [g.groundId, g.ready]), [['fixture', false]]);
+});
+
 test('CI requires new-course reviews and preserves mandatory policy from the base commit', t => {
   const root = repo(t);
   const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -462,7 +502,7 @@ function syntheticCapture(expected){
     const panels=plan.panels.map(role=>({...image(kind==='hole'?id+'-'+role+(role==='photo'?'.png':'.jpg'):id+'.jpg',role,
       role==='map'?824:role==='detailed-mobile-emulation'?412:1280,role==='map'?1830:role==='detailed-mobile-emulation'?915:720),
       ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
-      ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
+      ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,rendererSha256:candidate.photo.rendererSha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
       camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
   });
@@ -482,6 +522,7 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
       [r=>r.sheets[0].panels.at(-1).source.coverage=.2,/source photograph/],
+      [r=>r.sheets[0].panels.at(-1).source.rendererSha256='0'.repeat(64),/source photograph/],
       [r=>r.sheets[0].panels.at(-1).source.windows[0].captured=['2020-04-04'],/source photograph/],
       [r=>r.sheets.find(s=>s.plan.kind==='winter-campus').winter=false,/winter setting/],
       [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
@@ -526,6 +567,17 @@ test('Dropping the observed crown and cutting a wet ribbon fail separately while
 
 import { readVectors, visualPlayerEntry } from './visual-candidate.mjs';
 import { rendererAffectsRoute, visualEditDigest } from './visual-impact.mjs';
+
+test('only the reviewed session-response edit omits new course pictures', () => {
+  const cloud = 'apps/golf/src/shell/cloud.mjs';
+  const sessionRepair = 'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2';
+  const rollback = '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533';
+  assert.equal(rendererAffectsRoute(cloud, sessionRepair), false);
+  assert.equal(rendererAffectsRoute(cloud, rollback), false);
+  const extraUI = visualEditDigest('@@ -1 +1 @@\n-status.hidden = true;\n+status.hidden = false;\n');
+  assert.equal(rendererAffectsRoute(cloud, extraUI), true);
+  assert.equal(rendererAffectsRoute('apps/golf/src/map/map-session.js', sessionRepair), true);
+});
 
 test('release selection scopes the measured-mat renderer to its ground and preserves a matching prepared refresh', () => {
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
@@ -581,7 +633,12 @@ test('Worker deployment compares the built course with live serving state on eve
   await assert.rejects(workerTreeAdmission(root, pub, file => file === list ? null : live(file)), /indexes are incomplete/);
   const workflow = fs.readFileSync(safePath(root, '.github/workflows/cloudflare.yml'), 'utf8');
   const guard = workflow.indexOf('node tools/check-worker-tree-admission.mjs --record');
-  assert.ok(guard > 0 && guard < workflow.indexOf('wrangler d1 migrations apply') && guard < workflow.indexOf('wrangler deploy'));
+  const firstLiveCheck = workflow.indexOf('base=$(node tools/deployed-course-base.mjs)');
+  const finalLiveCheck = workflow.indexOf('live=$(node tools/deployed-course-base.mjs)');
+  const migrate = workflow.indexOf('wrangler d1 migrations apply');
+  const deploy = workflow.indexOf('wrangler deploy');
+  assert.ok(firstLiveCheck > 0 && firstLiveCheck < guard && guard < finalLiveCheck && finalLiveCheck < migrate && migrate < deploy);
+  assert.match(workflow.slice(deploy), /EXPECTED_COURSE_RELEASE_SHA: [^\n]+\n\s+run: node tools\/check-release-assets\.mjs [^\n]+ --placement-record/);
 });
 
 test('CI preserves a retained placement decision across commits without rechecking unrelated automatic grounds', t => {

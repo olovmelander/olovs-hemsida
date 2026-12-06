@@ -77,15 +77,9 @@ export function holeStrokes(shots, toCourse, cup, { scored = true } = {}) {
   return strokes;
 }
 
-/**
- * The whole round, ready to play: its holes in the order they were played.
- * Returns null when the round is not stored. Holes without any located shot
- * are kept with an empty stroke list (shown, not played).
- */
-export function reliveRound(storage, slug, roundId, { toCourse, cupOf, parOf = () => null, holeCount = 18 }) {
-  const id = Number(roundId);
-  const archive = parseRounds(storage?.getItem(MAP_ROUNDS_KEY) ?? 'null').find(r => r.course === slug && Number(r.id) === id);
-  const shots = parseHistory(storage?.getItem(MAP_SHOTS_KEY) ?? 'null').filter(s => s.course === slug && Number(s.round) === id);
+/* Reconstruct a playable 3D relive round from an explicit record + shot list
+   (shared between local storage rounds and publicly shared 3D round links). */
+export function reliveFromRecord(archive, shots, slug, { toCourse, cupOf, parOf = () => null, holeCount = 18 }) {
   if (!archive && !shots.length) return null;
   const date = new Date(shots.find(s => Number.isFinite(s.at))?.at ?? NaN);
   const record = archive ?? { holes: [], holeCount, date: Number.isFinite(+date) ? date.toISOString().slice(0, 10) : '' };
@@ -105,7 +99,20 @@ export function reliveRound(storage, slug, roundId, { toCourse, cupOf, parOf = (
     n: card.n, par: card.par, strokes: card.strokes, putts: card.putts, picked: Boolean(card.picked),
     plays: holeStrokes(byHole.get(card.n) ?? [], toCourse, cupOf(card.n), { scored: Number.isFinite(card.strokes) && !card.picked }),
   }));
-  return { id, slug, courseName: record.courseName, date: record.date, tee: record.tee, totals: record.totals ?? null, holes };
+  return { id: record.id ?? null, slug, courseName: record.courseName, date: record.date, tee: record.tee, totals: record.totals ?? null, holes };
+}
+
+/**
+ * The whole round, ready to play: its holes in the order they were played.
+ * Returns null when the round is not stored. Holes without any located shot
+ * are kept with an empty stroke list (shown, not played).
+ */
+export function reliveRound(storage, slug, roundId, { toCourse, cupOf, parOf = () => null, holeCount = 18 }) {
+  const id = Number(roundId);
+  const archive = parseRounds(storage?.getItem(MAP_ROUNDS_KEY) ?? 'null').find(r => r.course === slug && Number(r.id) === id);
+  const shots = parseHistory(storage?.getItem(MAP_SHOTS_KEY) ?? 'null').filter(s => s.course === slug && Number(s.round) === id);
+  const built = reliveFromRecord(archive, shots, slug, { toCourse, cupOf, parOf, holeCount });
+  return built ? { ...built, id } : null;
 }
 
 /* ------------------------------------------------------------------ examples

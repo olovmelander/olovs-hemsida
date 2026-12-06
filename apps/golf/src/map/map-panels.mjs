@@ -5,6 +5,7 @@
    seeing the drawing, and every drawing has one colour and no legend to learn. */
 import { LEAST_SHOTS, shotReviewText } from './map-shots.mjs';
 import { puttCoverage, puttCoverageLabel, scoredHolesText } from './map-score.mjs';
+import { MIN_GOLF_URL, formatRating, minGolfSummary } from '../shell/course-ratings.mjs';
 
 const node = (tag, className, text) => {
   const made = document.createElement(tag);
@@ -87,12 +88,17 @@ export function renderRound(element, { record, summary, clubName, onHole = null 
   const picked = record.holes.filter(hole => hole.picked).length;
   const parts = [];
   const hero = node('div', 'map-hero');
+  const mg = minGolfSummary(record);
   hero.append(node('b', '', totals.strokes ? String(totals.strokes) : '–'));
   const heroWords = node('span');
   const points = Number.isFinite(totals.points) && (coverage.holes || picked) ? `${totals.points} poäng` : null;
-  heroWords.append(node('strong', '', totals.strokes ? toParText(totals.toPar) : ''), node('small', '', [scoredHolesText(coverage.holes, summary.of, picked), points].filter(Boolean).join(' · ')));
+  const netText = mg?.net !== null && mg?.net !== undefined ? `Netto ${mg.net} (${toParText(mg.netToPar)})` : null;
+  heroWords.append(
+    node('strong', '', totals.strokes ? toParText(totals.toPar) : ''),
+    node('small', '', [scoredHolesText(coverage.holes, summary.of, picked), netText, points].filter(Boolean).join(' · ')),
+  );
   hero.append(heroWords);
-  parts.push(hero, node('p', 'map-round-when', [dateText(record.date), record.tee ? `tee ${record.tee}` : null].filter(Boolean).join(' · ')));
+  parts.push(hero, node('p', 'map-round-when', [dateText(record.date), record.tee ? `tee ${record.tee}` : null, mg?.rating ? formatRating(mg.rating) : null].filter(Boolean).join(' · ')));
   const tiles = node('div', 'map-tiles');
   tiles.append(
     tile(String(coverage.total ?? '–'), puttCoverageLabel(coverage)),
@@ -110,6 +116,45 @@ export function renderRound(element, { record, summary, clubName, onHole = null 
   globalThis.requestAnimationFrame?.(() => card.querySelectorAll('.map-card-part').forEach(markCardOverflow));
   parts.push(card);
   if (onHole && shownHalves.flat().some(hole => !scoredOn(hole))) parts.push(node('p', 'map-shots-hint', 'Saknas ett resultat? Tryck på hålet.'));
+  if (mg && mg.played >= 9) {
+    const details = document.createElement('details');
+    details.className = 'map-mingolf';
+    const sum = document.createElement('summary');
+    sum.textContent = 'Klar för Min Golf';
+    const badge = node('span', 'map-mingolf-badge', `WHS ${mg.adjustedGross}${mg.differential !== null ? ` · index ${number(mg.differential, 1)}` : ''}`);
+    sum.append(badge);
+    details.append(sum);
+    const list = node('ul', 'map-facts');
+    list.append(factRow('Justerad bruttoscore (WHS)', String(mg.adjustedGross)));
+    if (mg.net !== null) list.append(factRow('Netto', `${mg.net} (${toParText(mg.netToPar)})`));
+    if (mg.points !== null) list.append(factRow('Poängbogey', `${mg.points} p`));
+    if (mg.differential !== null) list.append(factRow('Rundindex (diff)', number(mg.differential, 1)));
+    if (mg.cappedCount || mg.pickedCount) {
+      list.append(factRow('Justerade hål (netto dubbelbogey)', String(mg.cappedCount + mg.pickedCount)));
+    }
+    details.append(list);
+    const row = node('div', 'map-mingolf-actions');
+    const copyBtn = node('button', 'map-action', 'Kopiera för Min Golf');
+    copyBtn.type = 'button';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard?.writeText(mg.copyText);
+        copyBtn.textContent = 'Kopierat ✓';
+        setTimeout(() => { copyBtn.textContent = 'Kopiera för Min Golf'; }, 2200);
+      } catch {
+        copyBtn.textContent = 'Kunde inte kopiera';
+        setTimeout(() => { copyBtn.textContent = 'Kopiera för Min Golf'; }, 2200);
+      }
+    });
+    const openLink = node('a', 'map-action map-action-quiet', 'Öppna Min Golf ↗');
+    openLink.href = MIN_GOLF_URL;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    row.append(copyBtn, openLink);
+    details.append(row);
+    details.append(node('p', 'map-shots-hint', 'Kontrollera alltid mot klubbens slopetabell i Min Golf vid officiell handicapregistrering.'));
+    parts.push(details);
+  }
   const highlights = node('ul', 'map-facts');
   if (bestHole) highlights.append(factRow(`Bästa hålet`, `${bestHole.name} på ${bestHole.n}`));
   if (longest) highlights.append(factRow('Längsta slaget', `${clubName(longest.club)} ${Math.round(longest.metres)} m`));

@@ -64,6 +64,9 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
    when a passed validation identifies the exact promoted pack and ground, and their identity differs from
    the released catalogue. The report names each pending routing and keeps its full-quality result red.
+   Course Doctor assigns a validated missing bake to stage 8. Its next command draws the first pictures.
+   The following commands run the affected GPU pass and verify its exact products with `--phase after-bake`.
+   A changed or unverified source remains a source-stage finding.
    Draw the first pictures, run the GPU pass, and review the resulting candidate. The rebuild's `verdict` step
    runs `--phase after-bake` against the published assets before admitting the visual verdict. Each selected
    routing must have its exact pack, startup, water (or verified unsupported receipt), tints, vista and scatter.
@@ -366,6 +369,10 @@ the putting surface, its collar and the rough then stand apart, and a spring pho
 colour. A green whose rim a shadow or an approach hides is drawn by hand as an oval or a closed curve, with what
 it was read from. A kept bunker's `trimMetres` (in the sand decisions) takes a bare patch off its lip the same way.
 
+The putting edge has its own check during outline review and again on the compiled model and both packed player boundaries during quality. On a native, dated photograph, identify the putting surface and the adjacent collar before looking at the traced ring. At each unmistakable station record one point on each turf type. The cut must fall between that pair. Register the survey with the routing's `greenEdgeEvidence`. The comparison flight and tracing tile must match their acquisition receipts. Record shadowed sectors separately with the observation needed to resolve them.
+
+Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
+
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
 strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or a fairway will not settle.
@@ -455,6 +462,7 @@ For an apparent bump on a fairway outline, use the independent edge stations to 
 | Do | Tool |
 | --- | --- |
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
+| Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Check a gallery view that still draws a picture | Run `BANVY_GPU=1 node tools/gfx-gallery.mjs --base <origin> --views <view-id>` for Detailed or `BANVY_GPU=1 node tools/map-gallery.mjs --url <origin>/ --views <view-id>` for Lätt. Each writes its failed view and error URL in the labelled `gallery.json`. An HTTP failure, browser console error or page exception fails either command. A loopback static server can return 404 on its own `GET /api/health` probe. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
@@ -546,6 +554,8 @@ Each row is a fault that happened, and what stands in its way now.
 
 | Fault | Caught by | Stage |
 | --- | --- | --- |
+| A PR asks for review of changes already on main | In the tested pull-request merge, verify the second parent equals the submitted head. Run `node packages/course-workflow/cli.mjs check-new --base-ref <first-parent-sha>` to reproduce its actual review scope. | 8 |
+| A tool-only push would publish an earlier player whose visual review failed | Before Cloudflare runs the browser journeys, read the public Worker revision with `node tools/deployed-course-base.mjs` and run `node packages/course-workflow/cli.mjs check-new --base-ref <live-commit>`. A changed live revision is checked again before migrations. The public smoke verifies the admitted commit and the served assets. | 9 |
 | An outline off the photo (an old OSM sketch, a deck since rebuilt) | ring sheets and the recorded review | 3 |
 | A tee far from its card length | the card column of the walkthrough and the trace report | 3 |
 | A decision file that cannot be traced (a card tee without a deck, an OSM id that is gone) | `check-decisions.mjs` | 3 |
@@ -557,7 +567,7 @@ Each row is a fault that happened, and what stands in its way now.
 | Find the earliest stage that needs work | `node tools/course-doctor.mjs --ground <id> --ready outlines\|crossings\|facilities\|trees\|map\|release\|reference --json` returns the generation, findings and next action. Omit the ground for the fleet. A failed or missing required result exits 1. | 0–9 |
 | Qualify a reference course | `node tools/course-doctor.mjs --ground <id> --ready reference --json` checks the same candidate, draw, review and public-journey evidence as release. Open source survey gates and unresolved facility facts also block reference qualification. Each row points to its source and next observation. The first actionable repair is listed before work that needs external evidence. | 1–9 |
 | Verify hardware boot coverage | On the current build, run `BANVY_GPU=1 node tools/gpu-pass.mjs --only <routing>[,<routing>] --steps boot-hi,boot-lo`. The reference Doctor matches the served player and prepared routing to the real WebGPU and WebGL2 results for both quality settings. Each result includes the actual adapter, routing, quality lock and rendered frames. | 8 |
-| Verify the final checkout and documentation | Run `node tools/course-rehearsal.mjs --ground <id> --ref HEAD --base origin/main` on the release commit. The reference Doctor checks the complete step list and individual log hashes, reports the first failed step, and compares the ground walkthrough and catalogue with their current generated content. The normal tools write their evidence under ignored output. | 6–9 |
+| Verify the final checkout and documentation | Run `node tools/course-rehearsal.mjs --ground <id> --ref HEAD --base origin/main` on the release commit. Simultaneous runs reserve separate short checkout paths. The actual checkout root, commit and tree are checked at the start and end. The reference Doctor checks the complete step list and individual log hashes, reports the first failed step, and compares the ground walkthrough and catalogue with their current generated content. The normal tools write their evidence under ignored output. | 6–9 |
 | Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
 | Decide which round tours to run on a release | `course-field-evidence.mjs --changed-from <commit>` reads pack, manifest, map-land and map-building changes, selects every routing on an affected ground and adds a different ground as a control. Shared map changes replay Tjusta and Bro Hof Stadium. Round and offline scenarios start in separate browser processes. | 9 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |

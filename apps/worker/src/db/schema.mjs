@@ -1,4 +1,4 @@
-/* Drizzle SQLite schema for Cloudflare D1, matching migrations/0001..0003.
+/* Drizzle SQLite schema for Cloudflare D1, matching migrations/0001..0004.
    Better Auth reads user/session/account/verification through drizzleAdapter. */
 import { integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -52,6 +52,8 @@ export const playerProfile = sqliteTable('player_profile', {
   userId: text('user_id').primaryKey().references(() => user.id, { onDelete: 'cascade' }),
   handicap: integer('handicap'),
   handicapUpdatedAt: integer('handicap_updated_at').notNull().default(0),
+  hcpProfileJson: text('hcp_profile_json'),
+  hcpProfileUpdatedAt: integer('hcp_profile_updated_at').notNull().default(0),
   bagJson: text('bag_json'),
   bagUpdatedAt: integer('bag_updated_at').notNull().default(0),
   displayName: text('display_name'),

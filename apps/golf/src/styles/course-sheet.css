@@ -662,3 +662,10 @@
   .cs[open], .cs[open]::backdrop { animation: none; }
   .cs-slides i { transition: none; }
 }
+.cs-hcp-note {
+  margin: var(--bv-space-1) 0 0;
+  color: var(--bv-ink-2);
+  font-size: var(--bv-type-caption);
+  line-height: 1.35;
+}
+.cs-hcp-note:empty { display: none; }

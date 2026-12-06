@@ -30,6 +30,8 @@ function pairRole(path) {
   // A hashed pre-review route is immutable evidence in the original local
   // frame, not the adopted route. Projecting it would invalidate its checksum.
   if (keys.join('.') === 'holes.routingReview.originalLine') return 'metadata';
+  // Each cross section contains the local [x, z] positions of its two measured banks.
+  if (keys.join('.') === 'streams.reviewedBanks') return 'coordinate';
   if (keys.some(key => GEOMETRY_KEYS.has(key))) return 'coordinate';
   return 'unknown';
 }

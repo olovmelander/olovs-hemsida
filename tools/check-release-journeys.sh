@@ -51,7 +51,11 @@ node tools/check-map-hud.mjs --manual-card --far-card --url "$origin/" --quality
 echo '::endgroup::'
 
 if [ -n "${RUNNER_TEMP:-}" ]; then
-  base="${FIELD_BASE_COMMIT:-$(git rev-parse HEAD^)}"
+  if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
+    base=$(node packages/course-workflow/comparison-base.mjs)
+  else
+    base="${FIELD_BASE_COMMIT:-$(git rev-parse HEAD^)}"
+  fi
   if [[ "$base" =~ ^0+$ ]]; then base=$(git rev-parse HEAD^); fi
   if ! git cat-file -e "$base^{commit}" 2>/dev/null; then git fetch --depth 1 --no-tags origin "$base"; fi
   node tools/course-field-evidence.mjs --changed-from "$base" > "$RUNNER_TEMP/field-courses.json"
