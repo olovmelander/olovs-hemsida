@@ -71,6 +71,10 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
   assert.match(check().join('\n'),/hall-east-opening: missing mesh/);
   parts.delete('machine-hall/falu');
   assert.match(check().join('\n'),/hall-red-cladding: missing mesh/);
+  parts.delete('grey-hall/facade_sectional');
+  assert.match(check().join('\n'),/cross-hall-north-sectional: missing mesh/);
+  parts.delete('range-shelter/facade_board');
+  assert.match(check().join('\n'),/range-mat-side-distance-board: missing mesh/);
   const s=inv.geometry.find(x=>x.id==='shelter-divider-under-roof');
   const partition=parts.get(s.part);
   partition.push(...Array(3).fill(point(s.frame,-3.3,-1.34,21.6)));

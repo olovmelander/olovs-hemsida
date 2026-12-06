@@ -16,8 +16,8 @@ pnpm exec vitest run apps/golf/src/engine/scenery/tjusta.test.mjs
 
 The build needs the acquired 1 m terrain (`packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings`),
 because walls, posts and the stair stand on the ground under them. It uses Blender's data API only, in its own
-scene, and no textures: 5 facilities, 1,878 triangles, 124 kB, 18 plain materials (the brightest, the window
-frames, at 0.73 linear luminance, under the glow's 0.86). Two builds give the same bytes. The mesh helper is the
+scene. Five texture-free facilities use 1,946 triangles, 136 kB and 28 materials.
+The brightest sign mark has linear luminance 0.793, below the validation ceiling of 0.82. The mesh helper is the
 facility pipeline's own ([campus_mesh.py](../../tools/facility-pipeline/campus_mesh.py)), first used here.
 
 ## How the levels were read
@@ -51,8 +51,8 @@ the published generation was accepted on, so it joins at the next generation.
 | The canopy on the west wall | A flat roof at 24.15, 9.6 m long. | | Its depth (3.6 m) and its four posts. |
 | The terrace | The deck's floor 22.26 and its rail 23.32, 15 m long and 3.5 m deep before the building; the building behind it: ridge 26.58, eaves 23.86. | A timber deck on posts with carts under it, a slatted rail, the low black-roofed building behind, a stair at the west end. | The posts' spacing, the stair's steps, the two noticeboards under the deck. |
 | The machine hall (`w48232860`) | Ridge 31.54 and both eaves 26.09, each a line through the returns; 62.6 m long, 22.4 m wide. | The 8 April 2025 view from the 9th green shows red vertical cladding below the dark south eave and across the east gable. Two grey sliding leaves flank an open dark entrance. The white bale stacks and adjoining farmyard match the June orthophoto. | Board spacing, dimensions of the east entrance, north doors and west gable. |
-| The grey hall (`w189730445`) | Ridge 30.2 (three returns); the east eave 22.9. | A gabled hall and a cross hall at its east end whose roofs meet in two valleys (orthophotos of 2025 and 2019). | The main eaves (26.0, from four returns between 25.8 and 26.4); every wall; the doors. |
-| The range shelter (`w293867832`) | The roof's high edge 21.7; ground 17.3. | Two open bays lined in white under a single-pitch black roof, red ends, a band of frosted panes at the back. | The roof's low edge (20.45) and the bays' depth. |
+| The cross hall (`w189730445`) | Ridge 30.2 and east eave 22.9. | The original October range photograph shows the red north cross-gable, a broad grey sectional door and a pale eave band above the red long wall. The tall stakes across the door stand on a separate wheeled timber trailer. | The main eaves at 26.0, door dimensions and remaining walls. |
+| The range shelter (`w293867832`) | High roof edge 21.7, ground 17.3. | Two open bays lined in white, red ends and translucent rear panes. The mat-side end has a green service door and a white board with eight coloured distance marks. | Low roof edge, bay depth and board dimensions. |
 
 Photographs used for reference only, never as textures or published assets: the club's own pictures of the
 clubhouse, the 18th across the pond, the entrance side and the range shelter, kept in the private
@@ -74,6 +74,10 @@ yt-dlp -f 136 -o tjustabuild/cache/club-sources/tjusta-h9-round.mp4 'https://www
 ffmpeg -ss 1005 -i tjustabuild/cache/club-sources/tjusta-h9-round.mp4 -an -vframes 1 -q:v 2 -threads 1 tjustabuild/cache/club-sources/machine-hall-h9-2025-04-08.jpg
 node tools/facility-pipeline/facility-stage.mjs --ground tjusta --prepare
 ```
+
+The 28 October 2025 photograph locates the fixed range diagram and the cross hall in the same frame. Both Tjusta buildings carry these photographed sides into Lätt 3D. A separate inclined target with a through-hole stands on the grass in front of the bays. Terrain intersections from the camera fit place its October footing near E669069/N6611548, with a broader search corridor in the source receipt. June 2025, May 2023 and April 2021 show mown grass there. The dated photo does not reveal a span of netting. [Original club photograph](https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg) [Registration and source hashes](../../geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json)
+
+To replay the two October comparisons, download the native `P1492702.jpg` to the private cache and verify the source digest in the inventory. Use Pillow to crop the two inventory `nativeCrop` rectangles, with origin at the top left, and save RGB PNGs to the corresponding `file` paths. The normal facilities stage checks the byte hashes before rendering.
 
 ## What the first build got wrong
 

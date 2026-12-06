@@ -47,7 +47,18 @@ MATERIALS = {
     'sheet_roof': (linear(0x666d73), 0.5),       # the grey hall's roof
     'sheet_white': (linear(0xd9d8cf), 0.7),
     'bay_frame': (linear(0x9b9988), 0.85),       # exposed rails against the cream lining
-    'frosted': (linear(0xe4ddbb), 0.65),         # warm rear lights in the dated field-side photograph      # the shelter's lining
+    'frosted': (linear(0xe4ddbb), 0.65),         # warm rear lights in the dated field-side photograph
+    # These exposed facade faces also pass through the lightweight bake.
+    'facade_cladding': (linear(0x853c31), 0.91),
+    'facade_sectional': (linear(0x858d90), 0.79),
+    'facade_band': (linear(0xb2aaa0), 0.84),
+    'facade_board': (linear(0xdcdedc), 0.88),
+    'facade_amber': (linear(0xb88a18), 0.85),
+    'facade_orange': (linear(0xaf572e), 0.85),
+    'facade_red': (linear(0x993c36), 0.85),
+    'facade_blue': (linear(0x28567b), 0.85),
+    'facade_green_door': (linear(0x35594f), 0.70),
+    'facade_white': (linear(0xe7e7db), 0.85),
 }
 
 
@@ -246,7 +257,20 @@ def grey_hall():
     w_top, e_top = eave + rise * 0.4, 22.9 + (ridge - 22.9) / (c_e - cu) * 0.4
     section = [(c_w + 0.4, z0), (c_e - 0.4, z0), (c_e - 0.4, e_top - 0.02), (cu, ridge - 0.03), (c_w + 0.4, w_top - 0.02)]
     m.gable('sheet_grey', section, v_s, 'v', -1)
-    m.gable('sheet_grey', section, v_n, 'v', 1)
+    # The 28 October view from the range identifies the north cross-gable.
+    m.gable('facade_cladding', section, v_n, 'v', 1)
+    north = (0, 1)
+    sill = ground(*f.grid(cu, v_n + 0.8)) + 0.06
+    door_width, door_height = 8.6, 4.7
+    left, right = cu - door_width / 2, cu + door_width / 2
+    m.panel('trim', (left-0.18,v_n), (right+0.18,v_n), sill, sill+door_height+0.18, north)
+    m.panel('facade_sectional', (left,v_n), (right,v_n), sill, sill+door_height, north, 0.065)
+    for k in range(1, 5):
+        h = sill + k * door_height / 5
+        m.panel('bay_frame', (left,v_n), (right,v_n), h, h + 0.04, north, 0.08)
+    # The adjoining long north-facing wall shows a red lower face and a pale strip at the eave.
+    m.panel('facade_cladding', (u0,half), (c_w+0.4,half), z0, eave-0.85, north)
+    m.panel('facade_band', (u0,half), (c_w+0.4,half), eave-0.85, eave-0.04, north)
     m.wall('sheet_grey', (c_e - 0.4, v_s), (c_e - 0.4, v_n), z0, e_top - 0.02, (1, 0))
     m.wall('sheet_grey', (c_w + 0.4, v_s), (c_w + 0.4, -half), z0, w_top - 0.02, (-1, 0))
     for u in (-12.0, 0.0):                                     # doors to the yard (estimated)
@@ -267,10 +291,23 @@ def range_shelter():
     m.roof('roof_black', [(back - 0.3, low - 0.06), (front + 0.5, high + 0.1)], u0 - 0.25, u1 + 0.25, 'u', 'trim', 0.2)
     wall_at = lambda v: low + (high - low) * (v - back) / (front - back)
     for u, s in ((u0, -1), (u1, 1)):                            # the red ends, white inside
-        m.gable('falu', [(back, z0), (front, z0), (front, wall_at(front) - 0.05), (back, wall_at(back) - 0.05)], u, 'u', s)
+        m.gable('facade_cladding' if s > 0 else 'falu', [(back, z0), (front, z0), (front, wall_at(front) - 0.05), (back, wall_at(back) - 0.05)], u, 'u', s)
         m.gable('sheet_white', [(back + 0.05, gf), (front - 0.05, gf), (front - 0.05, wall_at(front) - 0.1), (back + 0.05, wall_at(back) - 0.1)], u - s * 0.06, 'u', -s)
     m.wall('falu', (u0, back), (u1, back), z0, wall_at(back) - 0.05, (0, -1))
     m.wall('sheet_white', (u0 + 0.06, back + 0.06), (u1 - 0.06, back + 0.06), gf, wall_at(back) - 0.1, (0, 1))
+    # Dated north-end view: a green service door and a white range-distance diagram.
+    # Eight colour marks are legible. Individual numerals are too small to transcribe.
+    m.panel('facade_green_door', (u1,-0.98), (u1,-0.03), gf+0.08, gf+2.10, (1,0))
+    sign_low, sign_high = gf + 0.70, gf + 3.17
+    sign_left, sign_right = 0.15, 2.67
+    m.panel('facade_board', (u1,sign_left), (u1,sign_right), sign_low, sign_high, (1,0))
+    for height, columns, mat in (
+            (0.80, (0.18,0.82), 'facade_amber'), (0.67, (0.50,), 'facade_orange'),
+            (0.54, (0.18,0.82), 'facade_red'), (0.42, (0.50,), 'facade_blue'),
+            (0.29, (0.18,0.82), 'facade_white')):
+        for column in columns:
+            centre = (u1, sign_left + (sign_right-sign_left)*column, sign_low + (sign_high-sign_low)*height)
+            m.disc(mat, centre, 0.095, (1,0), proud=0.06, n=8)
     mid = (u0 + u1) / 2
     for s in (-1, 1):                                             # the wall between the two bays, under the roof's slope
         m.gable('sheet_white', [(back + 0.06, gf), (front - 0.3, gf), (front - 0.3, wall_at(front - 0.3) - 0.14), (back + 0.06, wall_at(back + 0.06) - 0.14)], mid + s * 0.06, 'u', s)
@@ -329,12 +366,14 @@ def main():
         evidence=dict(levels=f'{laser}: ridge 31.54, eaves 26.09', plan='ridge and both eaves fitted through the laser returns',
                       walls='8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening',
                       estimated='north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway'))
-    add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
+    add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], mapFacades=True, anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
         evidence=dict(levels=f'{laser}: ridge 30.2 (three returns), east eave 22.9; the main eaves 26.0 from four returns', plan='orthophotos of 2025 and 2019: a gabled hall and a cross hall whose roofs meet in two valleys',
-                      estimated='the eaves of the main hall, every wall, the doors'))
-    add(range_shelter, id='range-shelter', node='Tjusta-RangeShelter', sources=['w293867832'], anchor=(-3.3, 1.6), corners=[(-8.6, -1.4), (2.0, -1.4), (2.0, 4.6), (-8.6, 4.6)],
+                      north='28 October 2025 range photograph: red north cross-gable around a grey sectional door, a red long wall and pale fascia',
+                      estimated='main eave level, door dimensions and panel divisions; remaining sides and openings'))
+    add(range_shelter, id='range-shelter', node='Tjusta-RangeShelter', sources=['w293867832'], mapFacades=True, anchor=(-3.3, 1.6), corners=[(-8.6, -1.4), (2.0, -1.4), (2.0, 4.6), (-8.6, 4.6)],
         evidence=dict(levels=f'{laser}: the roof\'s high edge 21.7, ground 17.3', plan='laser returns of the high edge; orthophoto 2025-06-14',
-                      order="the club's photograph (reference only): two open bays lined in white under a single-pitch black roof, red ends", estimated='the low edge of the roof, the depth of the bays'))
+                        order="Two open bays lined in white, black single-pitch roof, red ends. The 28 October 2025 north end carries a green door and a white distance board with eight colour marks.",
+                        estimated='low roof edge, bay depth, service door and sign dimensions; diagram numerals unresolved'))
     write_campus(args.out, ground_id='tjusta', course_slugs=['tjusta'], origin=ORIGIN, scene_name='BanvyTjustaCampus',
                  materials=MATERIALS, facilities=built, terrain=ground)
 

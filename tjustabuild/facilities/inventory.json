@@ -74,6 +74,36 @@
       "captured": "2025-04-08",
       "dateBasis": "Round date on the filmed scorecard. The 16:45 frame faces north-west from the 9th green. The hall, white bale stacks and adjoining farmyard match the 14 June 2025 orthophoto. Source encoding and frame hashes are in acquisition/on-course-footage.json.",
       "source": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s"
+    },
+    {
+      "id": "shelter-north-october",
+      "file": "tjustabuild/cache/club-sources/shelter-north-october.png",
+      "sha256": "2b14cd7f49ee19d6b0986c7d6754b237786fbeca04cfb70efecd08832970cf86",
+      "captured": "2025-10-28",
+      "dateBasis": "Original camera EXIF and publisher. Native public original 6000×4000, source pixels restricted to this crop. See course-v2/tjusta/acquisition/range-facilities-2025-10.json.",
+      "source": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg",
+      "sourceSha256": "029621a0b2fbe9cc0b434f328347c0e97dd4daa5f022b083d30de5f0ea10808a",
+      "nativeCrop": [
+        2570,
+        2130,
+        3280,
+        2760
+      ]
+    },
+    {
+      "id": "cross-hall-north-october",
+      "file": "tjustabuild/cache/club-sources/cross-hall-north-october.png",
+      "sha256": "b2dfad324771acc040b8c0d34d6cf01ebd1a3943f55f6162ba295cfb66d72a5d",
+      "captured": "2025-10-28",
+      "dateBasis": "Original camera EXIF and publisher. Native public original 6000×4000, source pixels restricted to this crop. See course-v2/tjusta/acquisition/range-facilities-2025-10.json.",
+      "source": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg",
+      "sourceSha256": "029621a0b2fbe9cc0b434f328347c0e97dd4daa5f022b083d30de5f0ea10808a",
+      "nativeCrop": [
+        1770,
+        2070,
+        2790,
+        2560
+      ]
     }
   ],
   "buildings": [
@@ -166,8 +196,8 @@
       "levels": "Laser 2021-04-17: ridge 30.20 from three returns, east eave 22.90; main eaves 26.00 estimated from four returns.",
       "facades": {
         "north": {
-          "status": "estimated",
-          "detail": "Walls and doors estimated. Cross-hall valleys are visible in 2019 and 2025 orthophotos."
+          "status": "from-photo",
+          "view": "cross-hall-north-october"
         },
         "east": {
           "status": "estimated",
@@ -193,8 +223,8 @@
       "levels": "Laser 2021-04-17: high roof edge 21.70, ground 17.30. Low edge 20.45 estimated.",
       "facades": {
         "north": {
-          "status": "estimated",
-          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+          "status": "from-photo",
+          "view": "shelter-north-october"
         },
         "east": {
           "status": "estimated",
@@ -240,6 +270,22 @@
       "elevation": 0.045,
       "photo": "hall-from-hole-09",
       "detail": "Trace the red south wall below its dark eaves and the red east gable around two grey sliding leaves and an open dark entrance. The H9 camera field includes the silo and white bales to their right."
+    },
+    {
+      "id": "shelter-north-october",
+      "facility": "range-shelter",
+      "bearing": 339,
+      "elevation": 0.055,
+      "photo": "shelter-north-october",
+      "detail": "Mounted board on red mat-side end. Paired amber marks, central orange, paired red, central blue and paired pale marks, beside the green service door."
+    },
+    {
+      "id": "cross-hall-north-october",
+      "facility": "grey-hall",
+      "bearing": 333,
+      "elevation": 0.055,
+      "photo": "cross-hall-north-october",
+      "detail": "Red north cross-gable enclosing one grey horizontally sectioned door. The upright stakes in front belong to a wheeled log trailer. Pale upper band above red wall to its right."
     }
   ],
   "unresolvedFootprints": [
@@ -373,7 +419,7 @@
       }
     ],
     "nets": "unresolved",
-    "boards": "unresolved",
+    "boards": "Identified colour-coded range-distance board on north end of the shelter, photographed 2025-10-28. One inclined, perforated freestanding target was visible in the field in October; its position in other seasons is unresolved.",
     "targets": "Three dark field marks mapped at historical locations 1, 3 and 4; separately three mown short-game circles located of four described by the club.",
     "practiceAreaBoundsM2": {
       "practice-green-range": [
@@ -475,7 +521,8 @@
           "reason": "The early bright object and shadow are absent in the two recent crops. Surrounding 14 m of the field reads as turf. Relocation elsewhere is unverified."
         }
       ]
-    }
+    },
+    "officialPhotoSurvey": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json"
   },
   "limitations": [
     {
@@ -488,13 +535,13 @@
       "id": "yard-and-halls",
       "finding": "The same operator runs the club and farm businesses. No source assigns every yard structure to the golf operation.",
       "source": "https://tjustagolf.se/om-banan/",
-      "needs": "A published site plan or independently identifiable photograph of yard-facing sides, hall uses, doors and weakly measured grey-hall eaves."
+      "needs": "Other sides, machine-hall uses and legal ownership and independently measured cross-hall eaves."
     },
     {
       "id": "current-range",
-      "finding": "Three dark marks persist in the 2023 and 2025 field imagery at older target locations. The fourth historical site is clear in both recent crops. Board shape, height, labels, purpose and nets lack a dated identifiable ground photograph.",
+      "finding": "Three dark marks persist in the May 2023 and June 2025 field imagery. The fourth historical site is clear. The October photograph identifies the shelter distance board and a separate inclined field target, whose October sightline misses all three aerial marks. An intervening net span is unresolved.",
       "source": "https://tjustagolf.se/ovningsomraden/",
-      "needs": "A dated field-facing photograph showing target form and any signage or nets, and a distinct location for the fourth short-game circle."
+      "needs": "A second registered field view or current aerial acquisition that identifies the freestanding target or attachments between the three poles."
     }
   ],
   "geometry": [
@@ -735,6 +782,84 @@
           [
             26,
             26.4
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "cross-hall-north-sectional",
+      "part": "grey-hall/facade_sectional",
+      "frame": [
+        669181.4,
+        6611329.07,
+        106.45
+      ],
+      "required": [
+        [
+          [
+            11.8,
+            12.0
+          ],
+          [
+            10.05,
+            10.08
+          ],
+          [
+            18,
+            30
+          ]
+        ],
+        [
+          [
+            20.4,
+            20.6
+          ],
+          [
+            10.05,
+            10.08
+          ],
+          [
+            18,
+            30
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "range-mat-side-distance-board",
+      "part": "range-shelter/facade_board",
+      "frame": [
+        669081.47,
+        6611532.75,
+        23.1
+      ],
+      "required": [
+        [
+          [
+            2.03,
+            2.06
+          ],
+          [
+            0.14,
+            0.16
+          ],
+          [
+            17.5,
+            19
+          ]
+        ],
+        [
+          [
+            2.03,
+            2.06
+          ],
+          [
+            2.65,
+            2.69
+          ],
+          [
+            19,
+            22
           ]
         ]
       ]

@@ -99,6 +99,26 @@ describe('the baked records', () => {
     expect(hall.wall).toEqual([138, 58, 46]);
   });
 
+  it('places the photographed range board and second hall frontage outside the coarse walls', () => {
+    const { buildings } = JSON.parse(read(index.grounds.tjusta.file));
+    const hall = buildings.find(b => b.id === 'grey-hall');
+    const shelter = buildings.find(b => b.id === 'range-shelter');
+    const facade = (b, colour) => b.facades.filter(([i]) => String(b.palette[i]) === String(colour));
+    // The hall's photographed side is the negative-U grid edge. A recessed
+    // board or door can be present in the file but hidden by that map wall.
+    for (const colour of [[133,60,49], [133,141,144], [178,170,160]]) {
+      const faces = facade(hall, colour);
+      expect(faces.length).toBeGreaterThan(0);
+      expect(faces.every(([,nu,,...points]) => nu < -.99 && points.every(([u]) => u < 0))).toBe(true);
+    }
+    const backing = facade(shelter, [220,222,220])[0][3][0];
+    for (const colour of [[184,138,24],[175,87,46],[153,60,54],[40,86,123],[231,231,219]]) {
+      const marks = facade(shelter, colour);
+      expect(marks.length).toBeGreaterThan(0);
+      expect(marks.every(([,nu,,...points]) => nu > .99 && points.every(([u]) => u > backing))).toBe(true);
+    }
+  });
+
   it('cover every ground whose club buildings are modelled', () => {
     const modelled = fs.readdirSync(path.join(PUBLIC, 'models'))
       .filter(name => fs.existsSync(path.join(PUBLIC, 'models', name, 'facilities-v1.json')));

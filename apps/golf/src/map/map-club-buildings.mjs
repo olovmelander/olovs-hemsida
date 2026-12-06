@@ -155,6 +155,9 @@ export function raiseClubBuilding(building, heightAt) {
       }
     }
   }
+  for (const [tint, nu, nv, a, b, c] of building.facades ?? []) {
+    face(a, b, c, palette[tint].map(value => value / 255), [nu, nv]);
+  }
   return new Float32Array(out);
 }
 
