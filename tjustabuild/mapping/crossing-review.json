@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "reviewedOn": "2026-12-06",
+ "imagery": [
+  {
+   "captured": "2025-06-14",
+   "files": [
+    {
+     "file": "south-w-2025.tif",
+     "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a"
+    },
+    {
+     "file": "south-e-2025.tif",
+     "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26"
+    },
+    {
+     "file": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+    },
+    {
+     "file": "mid-e-2025.tif",
+     "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+    },
+    {
+     "file": "north-w-2025.tif",
+     "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+    },
+    {
+     "file": "north-e-2025.tif",
+     "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+    },
+    {
+     "file": "overview-2025.tif",
+     "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+    }
+   ]
+  },
+  {
+   "captured": "2023-05-10",
+   "files": [
+    {
+     "file": "course-2023.tif",
+     "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    }
+   ]
+  }
+ ],
+ "scope": "EPSG:3006 trace box, mapped waterway intersections with both playing routes and road, path and cart access. The named ground inventory also includes photographed spans away from line intersections.",
+ "inventorySource": "Owner's 6 December hole 7 report and the three-flight ditch walk recorded in this file, checked again against the two dated photographs.",
+ "crossings": [
+  {
+   "way": "tjusta-route-13",
+   "channel": "w34627498",
+   "at": [
+    668648.3,
+    6610561.9
+   ],
+   "disposition": "open-channel",
+   "reason": "Channel and reed margin below the tee. No transverse deck on either photograph."
+  },
+  {
+   "way": "tjusta-route-13",
+   "channel": "w34627498",
+   "at": [
+    668682.9,
+    6610544.8
+   ],
+   "disposition": "open-channel",
+   "reason": "Open bend at the other side of the same hole. The dark water remains continuous."
+  },
+  {
+   "way": "tjusta-route-08",
+   "channel": "w293867826",
+   "at": [
+    669252.7,
+    6610687.1
+   ],
+   "disposition": "no-structure",
+   "reason": "Vegetated channel ends in short grass here, visible in both years. No crossing deck. A dry photograph does not establish year-round flow."
+  },
+  {
+   "way": "tjusta-route-07",
+   "channel": "w293867846",
+   "at": [
+    669384.4,
+    6610817.1
+   ],
+   "disposition": "bridge",
+   "reason": "Deck stands about 6 m east of the line of play on the same drain. The continuous pale slab and its shadow occur in both years. The owner identified this crossing.",
+   "bridgeId": "bridge-07-drain"
+  },
+  {
+   "way": "tjusta-route-15",
+   "channel": "w293867846",
+   "at": [
+    669321.3,
+    6610805
+   ],
+   "disposition": "no-structure",
+   "reason": "Drought colour on the fairway in 2025 and continuous ground in May 2023. No deck visible at the mapped line. The below-ground condition is unknown."
+  },
+  {
+   "way": "w48232838",
+   "channel": "w293871049",
+   "at": [
+    669422.4,
+    6610476.4
+   ],
+   "disposition": "culvert",
+   "reason": "Continuous gravel roadway over the ditch. Banks meet the road edges. The earlier three-season ditch walk identified a road culvert. Bore material and size unknown."
+  },
+  {
+   "way": "w41131353",
+   "channel": "w1116909371",
+   "at": [
+    668924.4,
+    6611777.5
+   ],
+   "disposition": "culvert",
+   "reason": "Continuous road with a visible mouth on the south side. OSM identifies a culvert on the same waterway."
+  },
+  {
+   "way": "w544531460",
+   "channel": "w1116909603",
+   "at": [
+    668587.9,
+    6611525
+   ],
+   "disposition": "culvert",
+   "reason": "Continuous road between two cut ends. OSM identifies a culvert on the same waterway."
+  }
+ ],
+ "inventory": [
+  {
+   "id": "bridge-07-drain",
+   "at": [
+    669390.3,
+    6610816.0
+   ],
+   "style": "concrete_bridge",
+   "width": 2.4,
+   "reason": "Neutral straight slab and its shadow across the cut, independently visible on both flights. The owner identified hole 7."
+  }
+ ]
+}

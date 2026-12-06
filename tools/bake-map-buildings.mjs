@@ -259,11 +259,11 @@ function groundFrames() {
 const sourceRecord = file => ({ path: path.relative(ROOT, file).split(path.sep).join('/'), sha256: sha256(fs.readFileSync(file)) });
 
 /* A facility receipt and its GLB: the detailed course's own list of what it draws. */
-function facilityReceipt(groundId, { ground, frame }) {
-  const receiptFile = path.join(PUBLIC, `models/${groundId}/facilities-v1.json`);
+export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC) {
+  const receiptFile = path.join(publicRoot, `models/${groundId}/facilities-v1.json`);
   if (!fs.existsSync(receiptFile)) return null;
   const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
-  const glbFile = path.join(PUBLIC, receipt.asset.url);
+  const glbFile = path.join(publicRoot, receipt.asset.url);
   const glb = readGlb(glbFile);
   const { easting: groundEasting, northing: groundNorthing } = ground.frame.origin;
   const cf = typeof receipt.coordinateFrame === 'string' ? { kind: receipt.coordinateFrame } : receipt.coordinateFrame;

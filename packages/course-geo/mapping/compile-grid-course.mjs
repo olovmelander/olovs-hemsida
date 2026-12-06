@@ -550,6 +550,7 @@ export function compileGridCourse({
   const mPerLon = +(111320 * Math.cos(frame.latitude * Math.PI / 180)).toFixed(2);
   const model = {
     version: 1,
+    drawRecordVersion: 1,
     origin: { lat: frame.latitude, lon: frame.longitude },
     mPerLat: 111320,
     mPerLon,

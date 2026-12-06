@@ -11,10 +11,10 @@ import { MAP_OFFLINE_CACHE, packIdentity, savedCourseStatus } from './map-offlin
 import { inflate } from '../engine/codec.js';
 import { decodeLandcover } from '../engine/landcover.mjs';
 import { resolvePublishedGraph } from '../engine/v2-graph-source.mjs';
-import { fetchLandcover, fetchPack, fetchSidecar, packRequestUrl } from '../loader/pack.js';
 import { createMapFrame } from './map-frames.mjs';
 import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
+import { clubRecord } from './map-club-buildings.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
@@ -113,13 +113,15 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     fairways: rings(hole.fairway?.rings),
     teePads: rings(hole.tees?.pads),
     bunkers: rings(hole.bunkers),
+    bunkerIslands: (hole.bunkers ?? []).filter(b => validRing(ringOf(b))).map(b => (b.innerRings ?? []).filter(r => validRing(r)).map(placeAll)),
     tileIds: course.holes?.find(entry => entry.number === hole.n)?.tileIds ?? [],
   }));
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
   const lines = items => (items ?? [])
     .filter(item => validRing(item?.line, 2))
-    .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null }));
+    .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
+      ...(item.id ? { id: item.id } : {}) }));
   const far = validSurroundings(surroundings);
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
@@ -153,9 +155,9 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     rock: rings(veg.rock),
     water: [...(vectors.water ?? []), ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
-      .map(item => ({ ring: placeAll(item.ring), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),
+      .map(item => ({ ring: placeAll(item.ring), ...(item.id ? { id: item.id } : {}), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),
         /* the islands the outline holds, land as the detailed course draws them (Malaren's at Bro Hof) */
-        islands: (item.innerRings ?? []).filter(validRing).map(placeAll),
+        islands: (item.innerRings ?? []).filter(ring => validRing(ring)).map(placeAll),
         /* a pack's own body, known by its outline as the shores were baked from it */
         shoreKey: vectors.water?.includes(item) ? { points: item.ring.length, first: item.ring[0] } : null })),
     streams: lines(vectors.streams),
@@ -229,6 +231,8 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const heights = ground.tiles.filter(tile => playedTiles.has(tile.id)).map(tile => tile.bounds);
   return {
     slug: meta.slug,
+    treePlacementInputs: { pack: meta.sha256, ground: course.groundManifest?.sha256, mown: meta.mownSurface?.sha256 ?? null,
+      landcover: meta.landcover?.sha256 ?? null, campus: clubRecord(ground.groundId)?.sources?.find(s => s.path.endsWith('/facilities-v1.json'))?.sha256 ?? null },
     name: meta.name,
     club: meta.club ?? meta.name,
     par: meta.par,
@@ -255,6 +259,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
 }
 
 export async function loadMapCourse(slug, { deferAppearance = false, savedCopy = false } = {}) {
+  const { fetchLandcover, fetchPack, fetchSidecar, packRequestUrl } = await import('../loader/pack.js');
   const base = import.meta.env.BASE_URL;
   // A saved layout has its own pair of mutable roots; saving another course
   // from a newer publication cannot redirect it to unsaved geometry offline.
@@ -305,6 +310,8 @@ export async function loadMapCourse(slug, { deferAppearance = false, savedCopy =
   ]);
   const vectors = JSON.parse(new TextDecoder().decode(await inflate(pack.sv)));
   const result = buildMapCourse({ meta, geo: pack.H.GEO, vectors, ground: graph.ground, course: graph.course, surroundings });
+  const placements = import.meta.glob('../../public/models/map-tree-placement/*.json', { import: 'default', eager: true });
+  result.treePlacementRecord = placements[`../../public/models/map-tree-placement/${slug}.json`];
   const published = [meta.landcover, meta.mownSurface, meta.surroundings].filter(Boolean);
   result.offlineRoots = [
     { href: packIndex, index: 'pack', identity: packIdentity(meta) },
