@@ -132,6 +132,14 @@ are drawn, and that the boot is clean. In software, re-baking the broadleaves'
 impostors took 27-130 s. It does not establish how they look on the owner's GPU, at high
 quality or on WebGPU. Review them there with `tools/gfx-gallery.mjs --light vinter`.
 
+## Tjusta camera controls, 6 December 2026
+
+A reviewer flagged a steep change from white foliage to dark green within the foreground conifer of Tjusta's campus picture. At the original 1280 × 720 camera, switching off spruce geometry removed both regions. Four projected sample rays crossed the same spruce instance. In local ground coordinates its trunk stood at x = −49.27 m and z = −115.54 m. The outer lower hits had interpolated upward components of 0.28 and 0.44, compared with 0.85 and 0.97 near the top. Individual geometry hits can cross transparent parts of a sprig card. The species exclusion provides the independent visible-pixel control.
+
+In the simulated winter light, upward-tilted conifer needles now receive up to 10.8% snow, while the top retains its original 60% maximum. The shader uses the same lit snow colour for both. Horizontal and downward normals receive zero from the new layer. The near mesh and distant impostor share the material calculation for spruce, pine and dwarf pine, including on both Bro Hof layouts. In a native SwiftShader capture of the same view, the mean of the three 8-bit RGB channels changed from 47.3 to 58.7 in 24,286 lower-crown pixels and from 156.2 to 157.2 in 3,440 upper-crown pixels. The masks select pixels that changed by over 28 in at least one channel when spruce geometry was hidden. These are rendered appearance measurements. The case does not measure real snowfall at the site. [Shader regression](../apps/golf/src/engine/snow.test.mjs)
+
+Keeping trees hidden left the dark edge features on the ground. Projecting the pixels back to the height grid gave 31–33° on the campus bank, 43–56° on the left of the winter 13th tee view and 28–30° on the right. On the 13th, disabling only the slope threshold in a private control browser reduced the fraction of pixels below RGB mean 140 from 25.2% to 7.3% on the left and from 3.4% to zero on the right. This isolates terrain snow coverage from tree geometry. The production terrain keeps its slope response. The archived full-resolution source is review candidate `9a8c4e4b8fb5`.
+
 ## Deploy
 
 Merged on 6 November (#128). The first Pages deployment of that commit timed out

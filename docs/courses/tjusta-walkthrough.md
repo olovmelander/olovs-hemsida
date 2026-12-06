@@ -236,6 +236,14 @@ BANVY_GPU=1 node tools/gpu-pass.mjs --only tjusta --from boot-hi
 The GPU and browser lines are the owner's to start (in PowerShell: `$env:BANVY_GPU=1` first).
 <!-- /generated:checks -->
 
+### What the player and the camera saw on 6 December
+
+At 412 × 915 in low detail, the first tee showed the actual 198 m three-wood plan. The pin projected at x = 547 px and every measured green vertex fell outside the screen. The release gallery retains that opening view and adds a phone approach with the same device settings. The approach must contain the projected flag cloth and green. Switching off the player's tactical guide removed the target circles on the 1st, 16th and 17th approaches and the pale green ribbon on the winter 13th tee. The clean and player views share their ground geometry. [Camera and framing checks](../../packages/course-workflow/visual-proof.mjs)
+
+Three apparent stakes on 6, 12 and 15 matched the projected tops and bases of the detailed renderer's next-tee signs. Their positions came from the green radius and bearing to the next tee. Tjusta now uses measured locations for physical wayfinding. The sources leave the locations of real signs unresolved. [Three pixel and ground controls](../../geo_data/course-v2/tjusta/acquisition/wayfinding-review.json)
+
+In the winter campus view, toggling the entire spruce draw isolated the white tip and green lower branches on the same tree. A thin layer of snow on upward-tilted needles brightened the lower sample from 47.3 to 58.7 on a 0–255 RGB scale. The top sample changed from 156.2 to 157.2. Hiding every tree and its shadow left the dark edge features visible. The 13th's left edge crossed banks of 43–56°, the right 28–30°. Altering only whether slopes hold snow brightened those patches. [Winter capture measurements and material controls](../visual-winter-2026-11-06.md#tjusta-camera-controls-6-december-2026)
+
 ## Before and after
 
 The published Tjusta baseline used course revision `5a35e6ccb7a5` and ground `bfa6f9771aea`. The 6 December capture archived all 18 holes and the campus from checkout `77c545f4`. Its cameras, season and targeted measurements are recorded alongside the baseline. [Visual baseline](../../course-workflows/tjusta/visual-case-baseline.json)
