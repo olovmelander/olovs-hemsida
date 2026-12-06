@@ -37,7 +37,7 @@ export function decodeTileHeights(payload, grid, datum = 0) {
   /* A hole in a tile must not reach the shader as NaN, which blanks the patch.
      The tile's lowest ground is a floor nobody reads a distance from. */
   if (missing) for (let i = 0; i < count; i++) if (missing[i]) heights[i] = min;
-  return { heights, width, height, min, max, missing, heightScaleMetres };
+  return { heights, width, height, min, max, missing };
 }
 
 const encodeSlope = slope => {
