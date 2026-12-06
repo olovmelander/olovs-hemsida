@@ -1,4 +1,4 @@
-/* Drizzle SQLite schema for Cloudflare D1, matching migrations/0001_initial.sql.
+/* Drizzle SQLite schema for Cloudflare D1, matching migrations/0001..0003.
    Better Auth reads user/session/account/verification through drizzleAdapter. */
 import { integer, primaryKey, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -54,6 +54,12 @@ export const playerProfile = sqliteTable('player_profile', {
   handicapUpdatedAt: integer('handicap_updated_at').notNull().default(0),
   bagJson: text('bag_json'),
   bagUpdatedAt: integer('bag_updated_at').notNull().default(0),
+  displayName: text('display_name'),
+  handle: text('handle'),
+  inviteCode: text('invite_code'),
+  publicLeaderboards: integer('public_leaderboards').notNull().default(0),
+  showAvatar: integer('show_avatar').notNull().default(1),
+  contributeCourseStats: integer('contribute_course_stats').notNull().default(1),
   updatedAt: integer('updated_at').notNull(),
 });
 
@@ -68,6 +74,9 @@ export const rounds = sqliteTable('rounds', {
   handicap: integer('handicap'),
   holeCount: integer('hole_count').notNull().default(18),
   holesPlayed: integer('holes_played').notNull().default(0),
+  holesScored: integer('holes_scored').notNull().default(0),
+  pickedHoles: integer('picked_holes').notNull().default(0),
+  parPlayed: integer('par_played').notNull().default(0),
   strokes: integer('strokes').notNull().default(0),
   toPar: integer('to_par').notNull().default(0),
   points: integer('points'),
@@ -81,6 +90,33 @@ export const rounds = sqliteTable('rounds', {
   deletedAt: integer('deleted_at'),
 }, table => [
   primaryKey({ columns: [table.userId, table.courseSlug, table.roundId] }),
+]);
+
+export const roundHoles = sqliteTable('round_holes', {
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  courseSlug: text('course_slug').notNull(),
+  roundId: integer('round_id').notNull(),
+  holeN: integer('hole_n').notNull(),
+  par: integer('par'),
+  strokes: integer('strokes'),
+  putts: integer('putts'),
+  fairway: text('fairway'),
+  picked: integer('picked').notNull().default(0),
+  gir: integer('gir'),
+}, table => [
+  primaryKey({ columns: [table.userId, table.courseSlug, table.roundId, table.holeN] }),
+]);
+
+export const friendships = sqliteTable('friendships', {
+  userLow: text('user_low').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  userHigh: text('user_high').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  requesterId: text('requester_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  status: text('status').notNull(),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+  acceptedAt: integer('accepted_at'),
+}, table => [
+  primaryKey({ columns: [table.userLow, table.userHigh] }),
 ]);
 
 export const roundShotSets = sqliteTable('round_shot_sets', {

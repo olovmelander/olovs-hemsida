@@ -1,15 +1,32 @@
 /* Banvy Cloudflare Worker entrypoint.
-   - /api/health      : lightweight capability check (Google OAuth / dev mode)
-   - /api/auth/*      : Better Auth (Google OAuth + session management in D1)
-   - /api/dev-login   : localhost-only test golfer login when ALLOW_DEV_AUTH=true
-   - /api/sync        : authenticated offline-first round/shot/bag/handicap sync
-   - /api/player      : authenticated summary of the signed-in golfer's cloud data
-   - everything else  : served by Cloudflare Static Assets (apps/golf/dist) */
+   - /api/health         : lightweight capability check (Google OAuth / dev mode)
+   - /api/auth/*         : Better Auth (Google OAuth + session management in D1)
+   - /api/dev-login      : localhost-only test golfer login when ALLOW_DEV_AUTH=true
+   - /api/profile        : authenticated social profile (@handle, display name, privacy)
+   - /api/account        : authenticated permanent self-service account deletion
+   - /api/sync           : authenticated offline-first round/shot/bag/handicap sync
+   - /api/active-rounds  : authenticated single-writer live round sync & handoff
+   - /api/player         : authenticated summary of the signed-in golfer's cloud data
+   - everything else     : served by Cloudflare Static Assets (apps/golf/dist) */
 import { Hono } from 'hono';
-import { createAuth, isGoogleConfigured, isLocalDevAuthEnabled, resolveBaseURL } from './auth.mjs';
+import { createAuth, isGoogleConfigured, isLocalDevAuthEnabled, isTrustedOrigin, resolveBaseURL } from './auth.mjs';
 import { mergeSyncState, validateSyncPayload } from './sync-logic.mjs';
 import { loadUserState, persistDirtyState } from './sync-repo.mjs';
 import { changeLiveRound, listLiveRounds, liveMutation } from './live-rounds.mjs';
+import { DELETE_CONFIRM_WORD, deleteAccount, ensureSocialProfile, rotateInviteCode, updateSocialProfile } from './account.mjs';
+import {
+  acceptFriendRequest,
+  acceptInviteCode,
+  blockPlayer,
+  declineOrRemoveFriend,
+  listFriends,
+  previewInviteCode,
+  requestFriendByHandle,
+  searchPlayersByHandle,
+  unblockPlayer,
+} from './friends.mjs';
+import { getCourseLeaderboard, getCourseStats } from './course-stats.mjs';
+import { compareFriends } from './compare.mjs';
 
 const app = new Hono();
 
@@ -92,6 +109,197 @@ app.post('/api/active-rounds', async c => {
   return c.json(result, result.accepted ? 200 : 409);
 });
 
+app.get('/api/profile', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const profile = await ensureSocialProfile(c.env.DB, session.user);
+  return c.json({ profile }, 200, NO_STORE);
+});
+
+app.patch('/api/profile', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  let body;
+  try { body = await c.req.json(); } catch { return c.json({ error: 'Ogiltig JSON.' }, 400, NO_STORE); }
+  const result = await updateSocialProfile(c.env.DB, session.user, body);
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json({ profile: result.profile }, 200, NO_STORE);
+});
+
+app.post('/api/profile/rotate-invite', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await rotateInviteCode(c.env.DB, session.user);
+  if (!result.ok) return c.json({ error: result.error }, result.status || 500, NO_STORE);
+  return c.json({ inviteCode: result.inviteCode }, 200, NO_STORE);
+});
+
+app.delete('/api/account', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  let body;
+  try { body = await c.req.json(); } catch { return c.json({ error: 'Ogiltig begäran.' }, 400, NO_STORE); }
+  if (String(body?.confirm || '').trim().toUpperCase() !== DELETE_CONFIRM_WORD) {
+    return c.json({ error: `Skriv ${DELETE_CONFIRM_WORD} för att bekräfta.` }, 400, NO_STORE);
+  }
+
+  // Ask Better Auth to produce expired Set-Cookie headers before deleting the user row.
+  const clearCookies = [];
+  try {
+    const auth = createAuth(c.env, c.req.raw);
+    const baseURL = resolveBaseURL(c.env, c.req.raw);
+    const cookie = c.req.header('cookie') || '';
+    const signOutRes = await auth.handler(new Request(`${baseURL}/api/auth/sign-out`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: baseURL, ...(cookie ? { Cookie: cookie } : {}) },
+      body: '{}',
+    }));
+    const list = typeof signOutRes.headers.getSetCookie === 'function'
+      ? signOutRes.headers.getSetCookie()
+      : (signOutRes.headers.get('set-cookie') ? [signOutRes.headers.get('set-cookie')] : []);
+    clearCookies.push(...list);
+  } catch { /* deleting the session & user row below still invalidates the token server-side */ }
+
+  await deleteAccount(c.env.DB, session.user.id, session.user.email);
+  const headers = new Headers({ 'Content-Type': 'application/json', ...NO_STORE });
+  for (const cookie of clearCookies) headers.append('Set-Cookie', cookie);
+  return new Response(JSON.stringify({ deleted: true }), { status: 200, headers });
+});
+
+app.get('/api/friends', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const data = await listFriends(c.env.DB, session.user);
+  return c.json(data, 200, NO_STORE);
+});
+
+app.get('/api/friends/search', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const q = c.req.query('q') || '';
+  const players = await searchPlayersByHandle(c.env.DB, session.user.id, q);
+  return c.json({ players }, 200, NO_STORE);
+});
+
+app.post('/api/friends/request', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  let body;
+  try { body = await c.req.json(); } catch { return c.json({ error: 'Ogiltig JSON.' }, 400, NO_STORE); }
+  const result = await requestFriendByHandle(c.env.DB, session.user, body?.handle);
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.get('/api/friends/invite/:code', async c => {
+  const session = await requireSession(c);
+  const result = await previewInviteCode(c.env.DB, c.req.param('code'), session?.user?.id ?? null);
+  if (!result.ok) return c.json({ error: result.error }, result.status || 404, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.post('/api/friends/invite/:code/accept', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await acceptInviteCode(c.env.DB, session.user, c.req.param('code'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.post('/api/friends/:userId/accept', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await acceptFriendRequest(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.post('/api/friends/:userId/decline', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await declineOrRemoveFriend(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.delete('/api/friends/:userId', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await declineOrRemoveFriend(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.post('/api/friends/:userId/block', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await blockPlayer(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.delete('/api/friends/:userId/block', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  if (c.req.header('X-Banvy-User') !== session.user.id) return c.json({ error: 'Kontot har bytts.' }, 409, NO_STORE);
+  if (!isTrustedOrigin(c.env, c.req.raw)) return c.json({ error: 'Otillåten källa.' }, 403, NO_STORE);
+  const result = await unblockPlayer(c.env.DB, session.user.id, c.req.param('userId'));
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.get('/api/friends/:userId/compare', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const result = await compareFriends(c.env.DB, session.user.id, c.req.param('userId'), {
+    course: c.req.query('course') || 'all',
+    period: c.req.query('period') || 'all',
+  });
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.get('/api/courses/:slug/stats', async c => {
+  const result = await getCourseStats(c.env.DB, c.req.param('slug'), {
+    period: c.req.query('period') || 'all',
+    tee: c.req.query('tee') || '',
+  });
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
+app.get('/api/courses/:slug/leaderboard', async c => {
+  const session = await requireSession(c);
+  const result = await getCourseLeaderboard(c.env.DB, c.req.param('slug'), {
+    viewerId: session?.user?.id ?? null,
+    scope: c.req.query('scope') || 'public',
+    metric: c.req.query('metric') || 'stroke',
+    period: c.req.query('period') || 'season',
+    holes: c.req.query('holes') || 'full',
+    tee: c.req.query('tee') || '',
+  });
+  if (!result.ok) return c.json({ error: result.error }, result.status || 400, NO_STORE);
+  return c.json(result, 200, NO_STORE);
+});
+
 app.get('/api/player', async c => {
   const session = await requireSession(c);
   if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
@@ -133,6 +341,7 @@ app.post('/api/sync', async c => {
   }
 
   const now = Date.now();
+  await ensureSocialProfile(c.env.DB, session.user, now);
   const serverState = await loadUserState(c.env.DB, session.user.id);
   const { syncedAt, dirty } = mergeSyncState(serverState, parsed.payload, now);
 

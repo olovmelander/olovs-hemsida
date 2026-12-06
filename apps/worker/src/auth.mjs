@@ -40,8 +40,7 @@ export function resolveBaseURL(env, request) {
   return url.origin;
 }
 
-export function createAuth(env, request) {
-  const db = drizzle(env.DB, { schema });
+export function trustedOriginsFor(env, request) {
   const baseURL = resolveBaseURL(env, request);
   const requestOrigin = new URL(request.url).origin;
   const trustedOrigins = new Set([baseURL, requestOrigin]);
@@ -51,6 +50,19 @@ export function createAuth(env, request) {
     trustedOrigins.add('http://localhost:8787');
     trustedOrigins.add('http://127.0.0.1:8787');
   }
+  return trustedOrigins;
+}
+
+export function isTrustedOrigin(env, request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  return trustedOriginsFor(env, request).has(origin);
+}
+
+export function createAuth(env, request) {
+  const db = drizzle(env.DB, { schema });
+  const baseURL = resolveBaseURL(env, request);
+  const trustedOrigins = trustedOriginsFor(env, request);
 
   const socialProviders = {};
   if (isGoogleConfigured(env)) {

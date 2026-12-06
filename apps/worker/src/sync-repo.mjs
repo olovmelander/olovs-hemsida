@@ -1,5 +1,5 @@
-/* D1 persistence for Banvy player profiles, rounds, and shot sets. */
-import { extractRoundColumns, roundKey, shotDistanceMetres } from './sync-logic.mjs';
+/* D1 persistence for Banvy player profiles, rounds, round holes, and shot sets. */
+import { extractRoundColumns, extractRoundHoles, roundKey, shotDistanceMetres } from './sync-logic.mjs';
 
 function safeJson(text, fallback = null) {
   if (!text) return fallback;
@@ -102,16 +102,47 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
 
   for (const r of dirty.rounds || []) {
     const statements = group(roundKey(r.course, r.id));
+    const id = [userId, r.course, r.id];
+    const currentRoundWins = `SELECT 1 FROM rounds
+      WHERE user_id = ? AND course_slug = ? AND round_id = ? AND updated_at >= ?`;
+    const roundGuard = [...id, r.updatedAt];
+
+    // Update child round_holes before advancing rounds.updated_at so the pre-transaction
+    // revision check guards both writes identically under concurrent out-of-order syncs.
+    statements.push(
+      db.prepare(`DELETE FROM round_holes
+        WHERE user_id = ? AND course_slug = ? AND round_id = ?
+        AND NOT EXISTS (${currentRoundWins})`).bind(...id, ...roundGuard),
+    );
+
     if (r.deletedAt) {
       statements.push(
         db.prepare(`
           INSERT INTO rounds (
             user_id, course_slug, round_id, course_name, played_date, ended_at, tee, handicap,
-            hole_count, holes_played, strokes, to_par, points, putts,
+            hole_count, holes_played, holes_scored, picked_holes, par_played, strokes, to_par, points, putts,
             fairways_hit, fairways_tried, greens_hit, greens_tried,
             record_json, updated_at, deleted_at
-          ) VALUES (?, ?, ?, '', '', NULL, NULL, NULL, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, '{}', ?, ?)
+          ) VALUES (?, ?, ?, '', '', NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 0, '{}', ?, ?)
           ON CONFLICT(user_id, course_slug, round_id) DO UPDATE SET
+            course_name = '',
+            played_date = '',
+            ended_at = NULL,
+            tee = NULL,
+            handicap = NULL,
+            hole_count = 0,
+            holes_played = 0,
+            holes_scored = 0,
+            picked_holes = 0,
+            par_played = 0,
+            strokes = 0,
+            to_par = 0,
+            points = NULL,
+            putts = 0,
+            fairways_hit = 0,
+            fairways_tried = 0,
+            greens_hit = 0,
+            greens_tried = 0,
             record_json = '{}',
             updated_at = excluded.updated_at,
             deleted_at = excluded.deleted_at
@@ -120,14 +151,33 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
       );
     } else {
       const cols = extractRoundColumns(r.record);
+      const holes = extractRoundHoles(r.record);
+      if (holes.length) {
+        statements.push(
+          db.prepare(`
+            INSERT INTO round_holes (
+              user_id, course_slug, round_id, hole_n, par, strokes, putts, fairway, picked, gir
+            )
+            SELECT ?, ?, ?,
+              value ->> '$.holeN',
+              value ->> '$.par',
+              value ->> '$.strokes',
+              value ->> '$.putts',
+              value ->> '$.fairway',
+              COALESCE(value ->> '$.picked', 0),
+              value ->> '$.gir'
+            FROM json_each(?) WHERE NOT EXISTS (${currentRoundWins})
+          `).bind(...id, JSON.stringify(holes), ...roundGuard),
+        );
+      }
       statements.push(
         db.prepare(`
           INSERT INTO rounds (
             user_id, course_slug, round_id, course_name, played_date, ended_at, tee, handicap,
-            hole_count, holes_played, strokes, to_par, points, putts,
+            hole_count, holes_played, holes_scored, picked_holes, par_played, strokes, to_par, points, putts,
             fairways_hit, fairways_tried, greens_hit, greens_tried,
             record_json, updated_at, deleted_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
           ON CONFLICT(user_id, course_slug, round_id) DO UPDATE SET
             course_name = excluded.course_name,
             played_date = excluded.played_date,
@@ -136,6 +186,9 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
             handicap = excluded.handicap,
             hole_count = excluded.hole_count,
             holes_played = excluded.holes_played,
+            holes_scored = excluded.holes_scored,
+            picked_holes = excluded.picked_holes,
+            par_played = excluded.par_played,
             strokes = excluded.strokes,
             to_par = excluded.to_par,
             points = excluded.points,
@@ -159,6 +212,9 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
           cols.handicap,
           cols.holeCount,
           cols.holesPlayed,
+          cols.holesScored,
+          cols.pickedHoles,
+          cols.parPlayed,
           cols.strokes,
           cols.toPar,
           cols.points,

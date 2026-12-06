@@ -31,12 +31,14 @@ const TITLES = {
   map: 'Lätt 3D · Banvy',
   settings: 'Inställningar · Banvy',
   stats: 'Statistik · Banvy',
+  friends: 'Vänner · Banvy',
   play: 'Simulator · Banvy',
 };
 
 const TAB_ICONS = {
   home: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5l10 3.5L5 12"/><path d="M4 20h16"/></svg>',
   stats: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg>',
+  friends: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3.3 2.8-4.8 5.5-4.8s4.7 1.5 5.5 4.8"/><circle cx="16.8" cy="9.2" r="2.5"/><path d="M16.5 14.8c2 .3 3.4 1.5 4 4.2"/></svg>',
   settings: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.8 3.6-5.6 7-5.6s6 1.8 7 5.6"/></svg>',
 };
 
@@ -106,7 +108,7 @@ try {
     },
   });
 
-  /* Persistent mobile 3-tab bottom bar (Klubbar · Statistik · Inställningar) */
+  /* Persistent mobile 4-tab bottom bar (Klubbar · Statistik · Vänner · Inställningar) */
   const tabBar = document.createElement('nav');
   tabBar.id = 'hubTabBar';
   tabBar.className = 'hub-tabbar';
@@ -114,6 +116,7 @@ try {
   tabBar.innerHTML = `
     <a class="htb-item" href="#" data-tab="home">${TAB_ICONS.home}<span>Klubbar</span></a>
     <a class="htb-item" href="#statistik" data-tab="stats">${TAB_ICONS.stats}<span>Statistik</span></a>
+    <a class="htb-item" href="#vanner" data-tab="friends">${TAB_ICONS.friends}<span>Vänner</span></a>
     <a class="htb-item" href="#installningar" data-tab="settings">${TAB_ICONS.settings}<span>Inställningar</span></a>`;
   document.body.append(tabBar);
   tabBar.addEventListener('click', e => {
@@ -123,8 +126,9 @@ try {
     if (link.getAttribute('aria-current') === 'page' && !location.hash.split('?')[0].includes('/')) return;
     const t = link.dataset.tab;
     if (t === 'home') openHome();
-    else if (t === 'stats') go('statistik');
-    else if (t === 'settings') go('installningar');
+    else if (t === 'stats') switchTopTab('statistik');
+    else if (t === 'friends') switchTopTab('vanner');
+    else if (t === 'settings') switchTopTab('installningar');
   });
 
   function syncTabBar(key, dialogOpen) {
@@ -150,9 +154,12 @@ try {
     previousUrl: nav?.currentEntry ? nav.entries().find(entry => entry.index === nav.currentEntry.index - 1)?.url ?? null : undefined,
   })) patchHistory({ hubFrom: document.referrer });
 
-  let current = null, settings = null, stats = null, sequence = 0, cleanBag = false;
+  let current = null, settings = null, stats = null, friends = null, sequence = 0, cleanBag = false;
   let displayedHash = null;
+  let lastShownKey = null;
   const routeUrl = route => route ? '#' + route : location.pathname + location.search;
+  const normalizedHash = route => (route ? '#' + route : '');
+  const shownKey = () => `${location.href}|${history.state?.hubFrom ?? ''}|${history.state?.hubHomeSteps ?? ''}`;
 
   function rememberScreen() {
     if (!current) return;
@@ -176,25 +183,61 @@ try {
     }, { passive: true });
   }
   function go(route, extra = {}) {
+    const nextHash = normalizedHash(route);
+    if (nextHash === location.hash) return;
+    // Going straight back to the exact route behind us pops instead of stacking a ping-pong loop.
+    if (typeof history.state?.hubFrom === 'string' && history.state.hubFrom === nextHash) {
+      history.back();
+      return;
+    }
     rememberScreen();
     const from = location.hash;
-    history.pushState({ hubFrom: from, ...extra }, '', routeUrl(route));
+    const prevSteps = history.state?.hubHomeSteps;
+    const hubHomeSteps = Number.isInteger(prevSteps) ? prevSteps + 1 : undefined;
+    history.pushState({ hubFrom: from, ...(hubHomeSteps !== undefined ? { hubHomeSteps } : {}), ...extra }, '', routeUrl(route));
     show();
+  }
+  function replace(route, extra = {}) {
+    const prev = history.state ?? {};
+    const nextState = {};
+    if (typeof prev.hubFrom === 'string') nextState.hubFrom = prev.hubFrom;
+    if (Number.isInteger(prev.hubHomeSteps)) nextState.hubHomeSteps = prev.hubHomeSteps;
+    const merged = { ...nextState, ...extra };
+    if (merged.hubFrom == null) delete merged.hubFrom;
+    history.replaceState(merged, '', routeUrl(route));
+    show();
+  }
+  function switchTopTab(route) {
+    const nextHash = normalizedHash(route);
+    if (nextHash === location.hash) return;
+    if (current === home) { go(route); return; }
+    if (typeof history.state?.hubFrom === 'string' && history.state.hubFrom === nextHash) {
+      history.back();
+      return;
+    }
+    replace(route);
   }
   const openClub = (id, mode) => go(`klubb/${encodeURIComponent(id)}${MODES[mode] ? `?lage=${MODES[mode].route}` : ''}`, { overHome: true });
   const openCourse = (slug, mode) => go(clubRoute(slug, mode), { overHome: current === home });
 
   function back() {
     if (typeof history.state?.hubFrom === 'string') { history.back(); return; }
-    history.replaceState(null, '', routeUrl(parentHubRoute(location.hash)));
+    const parent = parentHubRoute(location.hash);
+    if (parent === '' && Number.isInteger(history.state?.hubHomeSteps) && history.state.hubHomeSteps > 0) {
+      history.go(-history.state.hubHomeSteps);
+      return;
+    }
+    history.replaceState(parent === '' ? { hubHomeSteps: 0 } : null, '', routeUrl(parent));
     show();
   }
   function openHome() {
     if (!location.hash || location.hash === '#') return;
+    const steps = history.state?.hubHomeSteps;
+    if (Number.isInteger(steps) && steps > 0) { history.go(-steps); return; }
     const from = history.state?.hubFrom;
     if (from === '' || from === '#') history.back();
-    else if (from == null) { history.replaceState(null, '', routeUrl('')); show(); }
-    else go('');
+    else if (from == null) { history.replaceState({ hubHomeSteps: 0 }, '', routeUrl('')); show(); }
+    else go('', { hubHomeSteps: 0 });
   }
 
   let home = null;
@@ -209,6 +252,7 @@ try {
       onSettings: () => go('installningar'),
       onAccount: () => go('installningar/konto'),
       onStats: () => go('statistik'),
+      onFriends: () => go('vanner'),
       onPlan: openCourse,
       onNearby: id => openClub(id, 'map'),
       onClub: (id, mode) => openClub(id, mode),
@@ -229,7 +273,7 @@ try {
     if (settings) return settings;
     settings = buildSettings({
       courses, onBack: back,
-      onSection: section => { if (location.hash === '#installningar/' + section) settings.focusSection(section); else go('installningar/' + section); },
+      onSection: section => { if (location.hash === '#installningar/' + section) settings.focusSection(section); else replace('installningar/' + section); },
       onBag: () => go('installningar/bag', { bagDraft: history.state?.bagDraft, bagOwner: history.state?.bagOwner }),
       onBagDraft: draft => { if (location.hash === '#installningar/bag') patchHistory({ bagDraft: draft, bagOwner: getCloudState().user?.id ?? null }); },
       onBagClosed: () => {
@@ -248,10 +292,25 @@ try {
     if (stats) return stats;
     stats = buildStats({
       courses, onBack: back, onPlay: () => openHome(), onCourse: slug => openCourse(slug, 'map'),
-      onLeaveExample: () => go('statistik'),
+      onEnterExample: () => replace(stats?.currentTab?.() === 'courses' ? 'statistik/banor?exempel=1' : 'statistik?exempel=1'),
+      onLeaveExample: () => {
+        const target = stats?.currentTab?.() === 'courses' ? 'statistik/banor' : 'statistik';
+        const from = history.state?.hubFrom;
+        replace(target, typeof from === 'string' && from.startsWith('#statistik') && from.includes('exempel=1') ? { hubFrom: null } : {});
+      },
+      onStatsTab: (tab, slug = null, example = false) => {
+        const base = tab === 'courses'
+          ? (slug && slug !== 'all' ? `statistik/banor/${encodeURIComponent(slug)}` : 'statistik/banor')
+          : (slug && slug !== 'all' ? `statistik/${encodeURIComponent(slug)}` : 'statistik');
+        const target = base + (example ? '?exempel=1' : '');
+        if (location.hash === '#' + target) return;
+        replace(target);
+      },
       onRound: (course, id, example) => {
         const path = roundStatsRoute(course, id, example);
-        if (location.hash === '#' + path) stats.revealCourse();
+        if (location.hash === '#' + path) { stats.revealCourse(); return; }
+        const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
+        if (parts[0] === 'statistik' && parts[1] !== 'banor' && parts.length >= 3) replace(path);
         else go(path);
       },
       onFiltersOpen: () => {
@@ -272,7 +331,37 @@ try {
     return stats;
   };
 
-  const PAGES = { installningar: 'settings', statistik: 'stats' };
+  const getFriends = async () => {
+    if (friends) return friends;
+    const { buildFriends } = await import('./shell/friends-page.js');
+    if (friends) return friends;
+    friends = buildFriends({
+      courses,
+      onBack: back,
+      onCompare: (handle, example = false, { replace: shouldReplace = false } = {}) => {
+        const route = `vanner/${encodeURIComponent(handle)}${example ? '?exempel=1' : ''}`;
+        if (shouldReplace) replace(route);
+        else go(route);
+      },
+      onList: (example = false) => {
+        const route = `vanner${example ? '?exempel=1' : ''}`;
+        if (history.state?.hubFrom === '#' + route) history.back();
+        else replace(route);
+      },
+      onToggleExample: on => {
+        const route = on ? 'vanner?exempel=1' : 'vanner';
+        const from = history.state?.hubFrom;
+        replace(route, !on && typeof from === 'string' && from.startsWith('#vanner') && from.includes('exempel=1') ? { hubFrom: null } : {});
+      },
+      onCourse: slug => openCourse(slug, 'map'),
+    });
+    friends.hidden = true;
+    keepPlace(friends);
+    document.body.append(friends);
+    return friends;
+  };
+
+  const PAGES = { installningar: 'settings', statistik: 'stats', vanner: 'friends' };
   function catalogueNotice(screen) {
     if (catalogueFailed && !screen.querySelector('.hub-catalogue-error')) {
       const notice = document.createElement('aside');
@@ -301,6 +390,10 @@ try {
 
   async function show() {
     const version = ++sequence;
+    if ((!location.hash || location.hash === '#') && history.state?.hubHomeSteps == null && typeof history.state?.hubFrom !== 'string') {
+      patchHistory({ hubHomeSteps: 0 });
+    }
+    lastShownKey = shownKey();
     const entry = history.state ?? {};
     const hash = location.hash;
     const [path, search] = hash.replace(/^#\/?/, '').split('?');
@@ -357,19 +450,40 @@ try {
     }
     if (!toBag && cleanBag) { cleanBag = false; patchHistory({ bagDraft: null }); }
     if (sheet.isOpen()) sheet.close();
-    if (isClubRoute || (key === 'stats' && query.get('exempel') === '1')) await catalogueReady;
+    const isCoursesTab = key === 'stats' && detail === 'banor';
+    if (isClubRoute || isCoursesTab || key === 'friends' || (key === 'stats' && query.get('exempel') === '1')) await catalogueReady;
     if (version !== sequence) return;
 
     const screen = key === 'settings' ? await getSettings()
       : key === 'stats' ? await getStats()
+      : key === 'friends' ? await getFriends()
       : getHome();
     if (version !== sequence) return;
 
-    const course = key === 'stats' && detail ? detail : null;
+    const course = key === 'stats' && detail && !isCoursesTab ? decodeURIComponent(detail) : null;
     if (key === 'stats') {
       const example = query.get('exempel') === '1';
-      if ((course || example) && !statsView) screen.showCourse(course || 'all', third || null, example);
-      else screen.restore(statsView ?? null);
+      if (isCoursesTab) {
+        const slug = third ? decodeURIComponent(third) : null;
+        if (statsView?.tab === 'courses' && (!slug || statsView.boardCourse === slug) && statsView.example === example) {
+          screen.restore(statsView);
+        } else {
+          screen.showCourses(slug, example);
+        }
+      } else {
+        const mineStatsView = statsView && statsView.tab !== 'courses' && statsView.example === example ? statsView : null;
+        if ((course || example) && !mineStatsView) {
+          screen.showCourse(course || 'all', third ? decodeURIComponent(third) : null, example);
+        } else {
+          screen.restore(mineStatsView);
+        }
+      }
+    } else if (key === 'friends') {
+      screen.open({
+        inviteCode: query.get('bjud') || null,
+        compareHandle: detail ? decodeURIComponent(detail) : null,
+        example: query.get('exempel') === '1',
+      });
     } else if (key === 'home') {
       if (entry.lobby) screen.restoreLobby(entry.lobby);
       screen.refresh();
@@ -378,7 +492,7 @@ try {
 
     const swap = () => {
       if (version !== sequence) return;
-      for (const other of [home, settings, stats]) if (other && other !== screen) other.hidden = true;
+      for (const other of [home, settings, stats, friends]) if (other && other !== screen) other.hidden = true;
       screen.hidden = false;
       screen.classList.remove('leaving');
       if (current !== screen) screen.scrollTop = 0;
@@ -392,7 +506,7 @@ try {
       await transition.updateCallbackDone.catch(() => {});
     } else swap();
     if (version !== sequence) return;
-    document.title = TITLES[key];
+    document.title = isCoursesTab ? 'Banor & topplistor · Banvy' : TITLES[key];
     document.documentElement.classList.add('hub-ready');
     if (!first && !isClubRoute) (screen.querySelector('h1[tabindex]') || screen.querySelector('h1'))?.focus({ preventScroll: true });
     if (Number.isFinite(entry.scroll) && !toBag) screen.scrollTop = entry.scroll;
@@ -414,7 +528,10 @@ try {
           guideHole: query.has('guide') ? Number(query.get('guide')) : entry.setup?.guideHole ?? null,
           tab: query.get('tab') || entry.setup?.tab || null,
         })}`;
-        if (location.hash !== nextHash) history.replaceState(entry, '', nextHash);
+        if (location.hash !== nextHash) {
+          history.replaceState(entry, '', nextHash);
+          lastShownKey = shownKey();
+        }
         sheet.open(slug, mode, {
           ...entry.setup,
           mode,
@@ -458,9 +575,18 @@ try {
     if (!target.hash || target.origin !== base.origin || ![base.pathname, base.pathname + 'index.html'].includes(target.pathname)) return;
     if (target.search && target.search !== location.search) return;
     event.preventDefault();
-    if (target.hash !== location.hash) go(target.hash.slice(1));
+    if (target.hash !== location.hash) {
+      if (link.hasAttribute('data-hub-tab')) switchTopTab(target.hash.slice(1));
+      else if (link.hasAttribute('data-hub-replace')) replace(target.hash.slice(1));
+      else go(target.hash.slice(1));
+    }
   });
-  addEventListener('hashchange', show);
+  const onHistoryMove = () => {
+    if (shownKey() === lastShownKey) return;
+    show();
+  };
+  addEventListener('popstate', onHistoryMove);
+  addEventListener('hashchange', onHistoryMove);
   addEventListener('pagehide', rememberScreen);
   addEventListener('pageshow', e => { if (e.persisted) show(); });
   addEventListener('banvy-account-changed', e => {
@@ -471,11 +597,12 @@ try {
   });
   catalogueReady.then(() => {
     if (current === stats && stats) {
-      const [, course] = location.hash.slice(1).split('?')[0].split('/');
+      const [, detailPart] = location.hash.slice(1).split('?')[0].split('/');
       stats.restore(stats.snapshot());
-      if (course && history.state?.stats?.owner !== (getCloudState().user?.id ?? null)) stats.revealCourse();
+      if (detailPart && detailPart !== 'banor' && history.state?.stats?.owner !== (getCloudState().user?.id ?? null)) stats.revealCourse();
     }
     if (current === settings && settings) settings.refresh();
+    if (current === friends && friends) friends.refresh();
     if (current === home && home) home.refresh();
     if (current) catalogueNotice(current);
   });
