@@ -257,4 +257,11 @@ At the driving range, the original mowing polygon extended across 308.05 m² of 
 
 The published Tjusta baseline used course revision `5a35e6ccb7a5` and ground `bfa6f9771aea`. The 6 December capture archived all 18 holes and the campus from checkout `77c545f4`. Its cameras, season and targeted measurements are recorded alongside the baseline. [Visual baseline](../../course-workflows/tjusta/visual-case-baseline.json)
 
-On the production workstation, `output/tjusta-reference-comparison/before/` holds the published-generation pictures and `rebuilt-before-bake/` holds the rebuilt ones. The comparison directory also contains paired hole 1 and 15 views and contact sheets for the approaches, tees, overheads and campus. The display switches `?roofs=palette` and `?houses=before` isolate the roof-colour and house-kit effects within a single build.
+The rebuilt candidate has 63 review sheets and 135 native panels. The two overview series below use only the game’s renders. The full matched set, including the approaches and campus, is retained locally in `output/tjusta-reference-comparison/final/`. The independent reviewer also received the dated source panels in its private archive.
+
+| Hole | Detaljerad 3D | Lätt 3D |
+| --- | --- | --- |
+| 1 | [Published and rebuilt overhead](images/tjusta-h01-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h01-map-comparison.jpg) |
+| 15 | [Published and rebuilt overhead](images/tjusta-h15-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h15-map-comparison.jpg) |
+
+Both-mode overviews cover [holes 1–6](images/tjusta-holes-01-06.jpg), [holes 7–12](images/tjusta-holes-07-12.jpg) and [holes 13–18](images/tjusta-holes-13-18.jpg).
