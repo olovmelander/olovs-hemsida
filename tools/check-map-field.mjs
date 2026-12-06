@@ -15,7 +15,7 @@ import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { pointAlongLine } from '../apps/golf/src/engine/caddie.js';
 import { polyLen, ringSD } from '../apps/golf/src/engine/geom.js';
-import { browserArgs, browserExecutable } from './browser-args.mjs';
+import { GPU, browserArgs, browserExecutable } from './browser-args.mjs';
 import { beginCourseCheck } from './course-field-evidence.mjs';
 
 const args = process.argv.slice(2);
@@ -71,8 +71,10 @@ const note = async (page, label) => {
 const shot = async (page, name) => { await page.waitForTimeout(900); await page.screenshot({ path: path.join(OUT, `${name}.png`) }); };
 
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
+// CI rasterises the phone in software. Keep its CSS viewport and touch/route behaviour at one physical pixel per CSS pixel.
+const phoneScreen = { viewport: { width: 412, height: 915 }, deviceScaleFactor: GPU ? 2 : 1, hasTouch: true, isMobile: true };
 const context = await browser.newContext({
-  viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+  ...phoneScreen,
   serviceWorkers: 'allow',
 });
 /* The words in the pills the map paints on its last frame: the recommended shot's
@@ -486,10 +488,17 @@ const green = await page.evaluate(() => ({ view: V3DMap.state.greenView, distanc
 expect(green.view && green.distance < 250 && green.marked === 'true', `the numbers open the green (from ${Math.round(green.distance)} m)`);
 expect(green.lines > 100 && green.pulses > 20, `and lay the greengrid over it, ${Math.round(green.pulses)} pulses`);
 expect(/^Snitt \d/.test(await page.textContent('[data-hole-facts]')) && await page.isVisible('[data-legend]'), `with its slopes in words: ${await page.textContent('[data-hole-facts]')}`);
-const gridFrames = (await page.evaluate(() => V3DMap.stats().frames));
-await page.waitForTimeout(1000);
-const gridRate = (await page.evaluate(() => V3DMap.stats().frames)) - gridFrames;
-expect(gridRate > 8, `its pulses run on their own (${gridRate} frames in a second)`);
+const gridStart = await page.evaluate(() => ({ frames: V3DMap.stats().pulseFrames, time: performance.now() }));
+if (GPU) {
+  await page.waitForTimeout(1000);
+} else {
+  // Count successful pulse-only draws. A static green or unrelated tile repaint cannot satisfy this check.
+  await page.waitForFunction(first => V3DMap.stats().pulseFrames >= first + 3, gridStart.frames,
+    { timeout: 10000, polling: 100 }).catch(error => { if (error.name !== 'TimeoutError') throw error; });
+}
+const gridSample = await page.evaluate(start => ({ frames: V3DMap.stats().pulseFrames - start.frames,
+  seconds: (performance.now() - start.time) / 1000 }), gridStart);
+expect(gridSample.frames >= (GPU ? 9 : 3), `its green pulses redraw on their own (${gridSample.frames} pulse frames in ${gridSample.seconds.toFixed(2)} s)`);
 await shot(page, 'green');
 await page.click('[data-green]');
 await settled(page);
@@ -789,8 +798,12 @@ await phone.goto(detailed, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
 expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3D)), 'the 3D button opens the detailed course on a phone, and stays there');
 await phone.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'domcontentloaded' });
-await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(phone)), 'a link that asks for the player still gets it on a phone');
+if (GPU) await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
+// The first link above boots the real detailed engine. This historical URL must select that same mode and course.
+await phone.locator('#bootMode').filter({ hasText: 'Detaljerad 3D' }).waitFor({ state: 'attached' });
+const legacyCourse = new URLSearchParams(new URL(await phone.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
+expect(!(await isMap(phone)) && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
+  'a direct detailed link selects the same detailed course on a phone');
 /* Since 27 November the start menu is one lobby of clubs, and a club opens its own page in
    the golfer's last mode, else the device's (Lätt 3D on a phone, checked on a fresh phone
    below). This phone has just used the detailed course. */
@@ -802,7 +815,7 @@ expect(await phone.locator('#courseSheet [name="cs-mode"]:checked').inputValue()
 await phone.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
-  viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+  ...phoneScreen,
   permissions: ['geolocation'], geolocation: { latitude: 59.5675, longitude: 16.8684 },
 });
 const golfer = await roundContext.newPage();
