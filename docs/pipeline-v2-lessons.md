@@ -258,6 +258,13 @@ or an owner decision. An unpublished ground keeps an explicit missing candidate 
 
 ### First pictures of the unprepared candidate, 6 December 2026
 
+In [the Stadium field tour](https://github.com/olovmelander/olovs-hemsida/actions/runs/47699683743),
+the hosted software renderer completed the phone and desktop Detailed frames in 119 and 241 seconds.
+Chromium then took over 90 seconds to begin the next desktop document. For the software catalogue check,
+the tour closes Chromium and reopens the actual visitor’s saved profile state before clicking both club modes.
+A local D1 replay started in map mode, drew the desktop Detailed frame in 67 seconds, and reopened the
+two club choices in 0.8 and 0.9 seconds. Hardware still exercises the same-tab return.
+
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
 quality step stopped before the first pictures on the missing detailed water preparation. On the same
 source, the preliminary gate verifies the pack, course and ground bytes against the passed validation, lists
