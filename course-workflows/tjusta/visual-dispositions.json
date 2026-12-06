@@ -57,6 +57,13 @@
       "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
       "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
       "observation": "Practice/chipping green centre: there are no cups or flags. Without a photograph of the facility, I cannot tell whether targets are missing. No dated photograph exists for any site sheet, so photo agreement cannot be checked for facilities."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "No flags or cups are visible on the practice putting green in the foreground; it cannot be told whether they are missing or are only too small to see."
     }
   ]
 }

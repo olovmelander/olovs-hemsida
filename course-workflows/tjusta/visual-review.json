@@ -7767,10 +7767,14 @@
   },
   "doubts@tjusta-h02": {
    "reason": "Phone map panel header: holes 2-18 all show 'Förhandsvisning · Par N' without hole length or index, while hole 1 shows 'Par 4 · 400 m · Index 5'. The scorecard data for holes 2-18 appears unfinished.",
-   "resolution": null,
+   "resolution": "All 51 preview states on holes 2–18, at 320, 412 and 568 px, show the selected tee’s card figures. Switching previews retains the active scoring hole. This candidate’s panel and regenerated phone comparison identify the corrected header.",
    "fault": null,
    "sheet": "tjusta-h02",
-   "previousSheetSha256": "0474b2c706f9648fefe0c5efd734879ebd64628d4013a2c1611fb06f8b4b5f47"
+   "previousSheetSha256": "0474b2c706f9648fefe0c5efd734879ebd64628d4013a2c1611fb06f8b4b5f47",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/map-preview-scorecard.json",
+    "sha256": "f6a612dcc3782f046041cac10cee45e2bdcbae419975ddcd654117654cf0c759"
+   }
   },
   "cannotTell-41f339d86142@tjusta-site-practice-green-range-detailed": {
    "reason": "Practice putting green (centre ellipse): there are no cups or flags. These images cannot show whether the real practice green should have target flags.",
@@ -7941,8 +7945,12 @@
  "doubts": {
   "tjusta-h07": {
    "reason": "In the phone-map panel, the ditch that crosses between the two fairway segments (about 40% of the way from green to tee) is drawn as a near-black band across the hole, while only its ends at the sides are blue; the photograph shows a continuous water/ditch line there, so the crossing reads as a black area rather than water.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Suppressing terrain lighting raised the shaded bank’s darkest green by 25–38 levels across six stations. The mapped 2.4 m concrete deck spans a real incision. Its ditch is present, and dated flights show vegetation over its centre. Instantaneous exposed-water width is unmeasured.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks.json",
+    "sha256": "605f93d389628a52fb29fea7f2a884de7fa02ff950dd1971ce15408f7745510a"
+   }
   },
   "tjusta-h13": {
    "reason": "In the phone-map panel, the stream beside the line of play from the tee to about the 111 m mark is rendered as a broad blue river band several times wider than the narrow ditch traced in the photograph and the thin stream shown in the detailed approach; the water boundary width is inconsistent between the phone map, the detailed renderer and the photograph.",
@@ -7961,23 +7969,39 @@
   },
   "tjusta-site-chipping-target-1-map": {
    "reason": "Thin meandering dotted/dashed lines run across the turf all over the frame (around and between the two chipping greens); they look like a texture or contour-stitching artifact and are not present in the detailed view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Hiding the map terrain contours at this exact phone camera removed the fine marks. 11,316 turf pixels changed beyond five RGB levels across the frame. The repeated baseline had zero. The same green, flag and camera remained in place.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-site-chipping-target-2-map": {
    "reason": "Thin meandering dotted/dashed lines cross the turf above, beside and below the chipping green; they look like a texture artifact with no counterpart in the detailed view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Hiding the map terrain contours at this exact phone camera removed the fine marks. 10,348 turf pixels changed beyond five RGB levels across the frame. The repeated baseline had zero. The same green, flag and camera remained in place.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-site-chipping-target-3-map": {
    "reason": "Thin meandering dotted/dashed lines cross the turf beside and below the chipping green (lower right in particular); they look like a texture artifact with no counterpart in the detailed view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Hiding the map terrain contours at this exact phone camera removed the fine marks. 4,956 turf pixels changed beyond five RGB levels across the frame. The repeated baseline had zero. The same green, flag and camera remained in place.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-site-practice-green-range-map": {
    "reason": "A small thin white bracket/stick-shaped piece of geometry lies on the turf near the bottom-left (next to the Meny button), with no matching object in the detailed practice-green view; faint dotted lines also cross the upper green.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The white mark is target 3’s pennant and pole with its shadow. The 27 near-white and 57 dark signature pixels disappeared when only this flag was hidden, and returned when restored. The upper-green lines respond to the terrain-contour layer.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Several bare broadleaf shrubs and trees (the shrub cluster upper centre behind the grey hall, and along the forest edge at the top) are rendered as flat, solid brown or beige silhouettes without branch structure, so they read as cut-out cards rather than bare crowns; a dark blurred smudge also floats on the snow at the left edge about one third down.",
@@ -7988,13 +8012,21 @@
  "cannotTell": {
   "tjusta-phone-low": {
    "reason": "At the target green about 190 m away (centre of the frame), no flag can be seen and the green is distinguishable from the fairway only by a thin white ring; the image cannot show whether the flag is missing or only too small at this distance and quality.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The 190 m label and ring designate the suggested first shot. Hiding the guide changed 394 pixels inside the ring window, versus zero on repeat. Hole 1’s cloth projects at x=547 outside this 412 px opening. Its measured 80 m approach displays a 5.7 × 9.0 px flag.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/tee-and-crossing-camera-controls.json",
+    "sha256": "c302d1b8442e579707afc08333d2e9f361b07cd3bc083664affd1e6b3b463905"
+   }
   },
   "tjusta-winter-play": {
    "reason": "Dark grey blurred patches sit on the snow at the far left edge and the far right edge near the horizon; it cannot be told whether these are clipped foliage near the camera or a rendering artifact.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The left patch includes a foreground tree. With trees hidden, changing only the slope response changed 831 pixels and reduced its dark fraction to zero. At the right bank removing all trees and sun shadows changed zero pixels over threshold, while the slope response changed 629. The rays land on surveyed ground.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-bank-camera-recheck.json",
+    "sha256": "8c00bedad7ef6a02b77026cf02333df2eebf7b63520e0a778adc3cae86282f9a"
+   }
   },
   "tjusta-site-grey-hall-detailed": {
    "reason": "The grey hall has red long walls with a grey near gable and a red far gable carrying a grey door; there is no photograph of the facility, so it cannot be told whether this mixed cladding is accurate or a material assignment error.",
@@ -8019,12 +8051,21 @@
   "tjusta-site-practice-green-range-detailed": {
    "reason": "No flags or cups are visible on the practice putting green in the foreground; it cannot be told whether they are missing or are only too small to see.",
    "resolution": null,
-   "fault": null
+   "fault": "The fetched club photographs and practice map locate the short-game area and three flags. Current cup locations on the separate practice green remain unverified.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "tjusta-site-chipping-target-1-map": {
    "reason": "The sand bunker to the right of chipping target 1 in the detailed view does not appear in the map frame; it cannot be told whether it lies just outside the tighter map framing or is missing.",
-   "resolution": null,
-   "fault": null
+   "resolution": "All 35 photographed bunker vertices project between x=1013 and 1556 in the 824 px map photograph. The entire bunker lies beyond the right edge of that camera.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-h02": {
    "reason": "In the overhead detailed panel, a thin blue water line runs along the left field edge, where the photograph traces only a tan drainage line labelled as unconfirmed open water; it cannot be told whether rendering it as water is correct.",
@@ -8033,23 +8074,39 @@
   },
   "tjusta-h08": {
    "reason": "In the detailed tee panel, the stream that crosses the hole at about 130 m (shown in the phone map and the photograph) cannot be seen; it cannot be told whether low camera angle and rough hide it.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The photographed crossing projects near (640,390), 136.42 m from this camera. Sampling the loaded terrain every 0.25 m found 187 samples over the sight line by at least 0.025 m, up to 1.73 m above it. The ditch cannot be visible directly from that tee camera.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/tee-and-crossing-camera-controls.json",
+    "sha256": "c302d1b8442e579707afc08333d2e9f361b07cd3bc083664affd1e6b3b463905"
+   }
   },
   "tjusta-h09-approach": {
    "reason": "The approach view shows open rough with no hole-9 fairway in front of the camera, while the phone map shows a wooded belt between the end of the fairway and the green; it cannot be told whether the camera position and the vegetation on that line agree with the photograph.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The approach starts 37.19 m from the nearest fairway edge. The first 69.26 m are outside green and fairway, followed by 10.74 m on the green. Its 81 stations have zero map forest opacity, zero crown-disk intersections, and at most 0.07 m of canopy within 5 m in the native 2021 survey. The wider 15 m corridor contains trees up to 23.74 m.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-h11-approach": {
    "reason": "The pond just west of the green (bottom-left of the photograph, right of the green in the phone map) is not visible to the right of the green in the approach; it cannot be told whether terrain hides it.",
-   "resolution": null,
-   "fault": null
+   "resolution": "All 3,410 vertices of the real pond project to x=1487–3324 outside the 1280 px approach frame. Its nearest projected point is 207 px beyond the right edge.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-h15": {
    "reason": "In the phone-map panel, the blue ditch crossing the hole at about 188 m is drawn on both sides but is absent where the line of play crosses it; it cannot be told whether this is a real culvert/crossing (a path crosses there in the photograph) or a gap in the water geometry.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The bank survey and four dates confirm a 15.32 m separation between two mapped ways followed by 24 m of turf. All eight interior stations are dry in the player, and three adjoining wet sections remain. The photographic check cannot identify an underground connection.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks.json",
+    "sha256": "605f93d389628a52fb29fea7f2a884de7fa02ff950dd1971ce15408f7745510a"
+   }
   },
   "tjusta-h17": {
    "reason": "The photograph shows a ring-shaped mound or collar around the green, but the approach and the map show a flat green; the relative elevation of the green cannot be judged from these images.",
@@ -8057,5 +8114,11 @@
    "fault": null
   }
  },
- "open": {}
+ "open": {
+  "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
+  "canonical-frame": "Distributed on-course controls are still needed to approve the national survey alignment on the playing ground.",
+  "release-review": "The blind review and the placement gate for this replacement remain open. No owner acceptance was issued.",
+  "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
+  "surface-intake-pending": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements. Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
+ }
 }
