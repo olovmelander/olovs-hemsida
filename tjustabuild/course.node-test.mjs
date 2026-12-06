@@ -153,13 +153,13 @@ test('each hole keeps its reviewed fairway pieces and signed retirements along i
   const area = ring => Math.abs(polyArea(ring));
   const decisions = read('./mapping/decisions.json').retiredFairways;
   const retired = new Map(surfaces.provenance.retiredFairways.map(({ featureId, ...record }) => [featureId, record]));
-  const keptByHole = [[1], [1], [], [2], [2,3], [], [2,3], [1], [2], [1], [1,2], [1], [1], [1,2], [1,2], [1], [], [1]];
-  const entirelyRetired = { 3: [1,2], 6: [1], 17: [1,2,3] };
+  const keptByHole = [[1], [1], [], [2], [2,3], [], [2,3], [1], [2], [1], [1,2], [1], [1], [1,2], [1], [1], [], [1]];
+  const retiredByHole = { 3: [1,2], 6: [1], 15: [2], 17: [1,2,3] };
   for (const hole of model.holes) {
     const id = piece => `tjusta-fairway-${String(hole.n).padStart(2, '0')}-${piece}`;
     const own = surfaces.features.filter(f => f.properties.kind === 'fairway' && f.properties.hole === hole.n);
     assert.deepEqual(own.map(f => f.id).sort(), keptByHole[hole.n - 1].map(id), `hole ${hole.n}: reviewed playing turf`);
-    for (const piece of entirelyRetired[hole.n] ?? []) {
+    for (const piece of retiredByHole[hole.n] ?? []) {
       const row = decisions[id(piece)];
       assert.ok(row?.reviewer && row.reason && row.sources?.length && /^[0-9a-f]{64}$/.test(row.seedSha256), id(piece));
       const emitted = retired.get(id(piece));

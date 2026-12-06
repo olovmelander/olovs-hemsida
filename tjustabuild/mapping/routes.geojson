@@ -479,6 +479,47 @@
     "previousSeedSha256": "82af3c6cacaa692e841e3679ccad6aea0308fef12f84ed87530b239da9671db6"
    },
    {
+    "featureId": "tjusta-fairway-15-2",
+    "seedSha256": "63f4b0c109b4c514aba7561d8114507bf917e127816856318fffc3ed3feb6ccf",
+    "footprintIdentitySha256": "c5f7393285d87ff1b921a8f817cd2d9406e6d97ce42291669f2ff287f5a2b12a",
+    "reviewer": "Independent original-club-photo readings by reference and facilities reviewers, 6 December 2026; checked against dated vertical photography and two filmed rounds.",
+    "reason": "Two independent readings of the original 20 October 2025 club DJI image locate the striped oval on 07-3 and the broad uphill striped landing on 15-1. The proposed separate 15-2 footprint crosses a continuous less-striped corridor. The diagonal line follows a worn wheel track beside the rough/rock island; neither end closes a fairway. Three summer/spring orthophotos and two on-course films also failed to separate this piece from its surroundings.",
+    "next": "Leave the corridor without a separate playing fairway. Other seasons remain unverified. A dated mowing plan or independently located photo showing two cut edges and endcaps could reopen the decision.",
+    "sources": [
+     {
+      "sourceId": "tjusta-club-dji-11369",
+      "captured": "2025-10-20",
+      "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "tile": "mid-e-2025.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr23",
+      "captured": "2023-05-10",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "tile": "course-2023.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr19",
+      "captured": "2019-07-20",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "tile": "course-2019.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json"
+     },
+     {
+      "manifest": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "observationGroup": "hole-15-2"
+     }
+    ]
+   },
+   {
     "featureId": "tjusta-fairway-16-2",
     "seedSha256": "f84603cbaeb16028181b08a8dae6db96c09c500d80de2f6e37fa2aadd3985f00",
     "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",

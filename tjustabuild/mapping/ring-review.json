@@ -2,7 +2,7 @@
  "schemaVersion": 3,
  "slug": "tjusta",
  "reviewedOn": "2026-12-06",
- "reviewer": "claude-opus-5-5 (agent), first look",
+ "reviewer": "Codex source and geometry reviewer, named first ring sitting",
  "photo": "d336840d3ab94290",
  "seen": {
   "tjusta-bunker-01-1": [669458.15, 6611601.84, 97.91, 45.47, 669451.36, 6611594.72, 669465.73, 6611610.24],
@@ -36,7 +36,6 @@
   "tjusta-fairway-14-1": [669135.48, 6610612.54, 2026.78, 209.25, 669094.84, 6610592.04, 669175.52, 6610641.24],
   "tjusta-fairway-14-2": [669256.09, 6610606.22, 5151.15, 451.17, 669154.85, 6610582.38, 669364.01, 6610628.29],
   "tjusta-fairway-15-1": [669292.35, 6610880.69, 5025.98, 368.32, 669253.38, 6610811.68, 669332.91, 6610968.34],
-  "tjusta-fairway-15-2": [669332.27, 6610760.98, 1594.14, 185.17, 669308.26, 6610719.89, 669353.12, 6610794.17],
   "tjusta-fairway-16-1": [669177.26, 6611120.94, 4363.37, 456.58, 669152.13, 6611026.57, 669225.56, 6611223.34],
   "tjusta-fairway-18-1": [669267.57, 6611421.37, 7590.49, 539.64, 669140.79, 6611376.37, 669350.21, 6611474.77],
   "tjusta-green-01": [669468.58, 6611615.58, 299.9, 61.99, 669458.27, 6611606.34, 669479, 6611624.58],
@@ -353,16 +352,6 @@
        "shape": "ZZZZbiUxCEU31LpiNl5LlP1vo+U8A47yVzqy4DIWX19fEVvV4OtfBDMpwfb3vw9W7A+VhMbQyIsdmoPz2uAFtsIGv0ZYsIoGSD6UHKqFEx4H086E9OuNrRcTSp3RtUx7BawcGmPxxQzlwoKUDw5DeGFFFCbsCsYCfLEtrDaSVzbtY08HryvbGF7YCXaxblC5dIZfgbpApdulY1fHrihd57VPEVwxjzt/PtEcLA9eg3nwGtOSD9bBVQQ3SGGbTLlBZbAMXtnYY3D64KLHTVPaD96D1+DH4+TPYWXktOJg98FFo5G0gZh08BPg6porIXheV0/KBq/B1ZSysGKwDObRRkUdopOktqHTZQdHY3oKEPVaoD4e6cbN+5dsvnXhRD762Bo/+qQeG2wc7quD5YncYFcH+YzjwdcyKXg/jfAxnTvx2Ei99Hh5SvuxkWmw/NM2mYQlg9fFa4GeYLZcLHB5CvbJU4bCbaquV5/nk9UFjYv9F77UEq06IXypzUL0vOuT0hi78a705bssgmr8U2NaJBg3IWrg8hhSVUwVZNvQmoxUBlXkccOWPWslJmxZ8MpdJPp1IKoAi2o0Dm7NS8A3lPODqOIuRUTjntvl2DdCMax+nb9wic6A8dguJbnA3jiGZsNdljOhLbr7IBM+kT80rOn2UeFPsWww3demk72c9rWAtRHrRjgN3i4VedMUz75JqX9MLod3MIys0Xh2eHJ3de5JahKkhtHmt7Y2+G4+PtUovO4fnbYE9ClY1p7M2fhrNv4ZggfXxj+bisdIbdUzPI2jqrAXQWKUaOGErcGWfRd0jxx8dW/69bq27V6Qx2XcA4UIW0cg99lCf3qYiRPR+urfzSQyf5TFfT8p/JkaK+yT1sj722WSmGDCwIX3/I2DsKwvth718+++d5XqHHJWJWPS8zmnkt5LTmNKZoTQwX337TuRP7g3pW6IN5Yyonlvjh+XqwSq34FiUplZ+HOAfn//Bw=="
       },
       {
-       "id": "tjusta-fairway-07-3",
-       "kind": "fairway",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.4,
-       "pixels": [180, 276],
-       "bounds": [669350.205, 6610701.409999999, 669422.205, 6610811.81],
-       "seen": [669388.51, 6610762.54, 2473.52, 226.17, 669366.84, 6610708.6, 669405.57, 6610804.62],
-       "shape": "bdVbbgMxCAXQDVVX5g1ribr/bVSTGGxV+T0iDMaYvF4v9xIP0I87rUhH+u/PW2OB9MPBoGxmrB3tCrJmwYrNCzZJFKs+bH4lcdSOVseq5kTtT+qCyuZcYP+wOGiYIbyZINSsqPwwG2qiDa0K70IywDsHM4oPmwyzNifWjqYC+2HbLaFAdnQJaJdNTy+bFbTPvgp0NGxrIjp1GcSHL+32PTqZA8WTWXdqXQvpw1XNDLIp70QzTIf9ivY+OmFJM8H76M8PD/eQkKBOIb6HgQwSF3fqM38Pd0coIXZSd/t4wS7WfUgmXHWojVpdrMORXzntO8fX3D06/wqpO3fORK0rt/mw0NVWG/abT7Rfp/ST268Cu93MiCtJHJVzv6u/KFC+OA/7NTtHv0wUy+yAN8fhPMyjfn2QL77Kk86hWJNDsfbVyLr6pHNyMeSwzR1IQfOw9TJaqDjMO1oFZSd3vz1jlF6VyFmLwzLT4HkNoHT/QpD3IXeOCMwH1zzIvLdLzcsrnwf5cGuCe59VYl/M87OzLvbY5HtFNHsPWS5CDStSNwu4F2gxoqMVNNHP0xz22asJruF+vM/Knk+eCZEodA4+OcLhOvXFMM8oPD2Yv5SF5GmIdLQ/IdO9WbcesypL584f5n3nJbBodmQzzYZ6c1/YWfD//2R/f/8A"
-      },
-      {
        "id": "tjusta-fairway-08-1",
        "kind": "fairway",
        "geometryType": "Polygon",
@@ -407,26 +396,6 @@
        "bounds": [669087.7799999999, 6610584.840000001, 669182.58, 6610648.44],
        "seen": [669135.48, 6610612.54, 2026.78, 209.25, 669094.84, 6610592.04, 669175.52, 6610641.24],
        "shape": "bZZbbiUxCEQ3FJV4Y9YSZf/bGPWNgR7N/B5ZGIpydX9/f0cUByH5K4IpjCH28/XBXigdzN74IP1iwpHGiTyDpRbTLaIFn9oBuUX0QKeIoy5N6MK40JGvo54XMyQWi/xiOTjTtE3TkrAXntOBqaGQe6M4fLAgfDAN5q1h0C5tBW+sONw4YDx4ZDLrGR/aM5rCdDA1FoV1Iy2SCNIuE1Q3J4w4gzMv5sLxxV2YD4oHz7I4ETrYBtvWZvQkzPCl3KXpJQfBum06oLvxp6dum2zswYlqTYnHkRzoPojGeezTNVXhCsI2F1Id0O2DdZZIFbDrJibUaezQuxc6o9OD+fZB2x6V4dwrKeYdffCtTQ57FZErNikyFnsXERzbBvkOSYw5nPBf+bwK8c/oXrkvlAhHL4658COqDd6FaW/Gy6f0ZzNnsM4eAzyUdL1AebGhxiKPEwfn2um6+qHSO+fYw7pJwQXt9l6efCyng+eNioJj8ZxO6Bk8NpPa0XXzUJ/r/4MNFYOpH7oeuC9uSYxAe1rn/fNszLZte+qt2JMhtjhWErPdb0Jb1yeIzhhq9usEW5/lK81c15UT4zaBQbEh54Gmr1QNmhhhWrVD+jA/Tmya0H7TgnMan0lV1r0wqs36vGpvRVJgfTpX7LRe+5MuM0zaxIgwvBVJh+TE3CR2+iaXwV+HO0EDrwu7Pcm1SBqs4/1Ae8bUDdBC6g4Try+b7Oh8+9B4qXraDM83c4I1Yj+PB6fNEDb4+Uq/VlOLTwsV3G/v8wdQu9+//xd+fv4A"
-      },
-      {
-       "id": "tjusta-fairway-15-1",
-       "kind": "fairway",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.4,
-       "pixels": [234, 427],
-       "bounds": [669246.345, 6610804.609999999, 669339.9450000001, 6610975.41],
-       "seen": [669292.35, 6610880.69, 5025.98, 368.32, 669253.38, 6610811.68, 669332.91, 6610968.34],
-       "shape": "ZZZZiiA5DEQv1ATWauksRd//GoO7tCTMX/IwshxaIn9+ftyTTeH2x51OOsH8759fLLi38IHcxZK/2AJJHxyDST9Bijp8QitSCguyqcMqD03ciRygiqwOkcYJocKyWfvZ0weei6Oynpc441RyomBd7BVBGCcaK0h/MTPUFlsFocDt7NxAlR3xMuZfdhx3Mnak/8MRiaG3ZY4I0OQc6LMGbYk80WcJ1PTO++IajBeXcHEVRxZzY8K9H5yDzydIiRSesDn9KlH4Qlv9aziNFdE4zgQxWUmDQXXaDmKw4RZWxxnsuJWgKrIziehmim97RE4mKji0OLQw4fYrU1CSiGznpbbanOA565BSmz95ZCDrja8/Kms5Zx5DgqDGNPoRw6Ixd+89TNJYYI0Jt6nhLPWJ4TAenNXtQgc3JhHxxgGrp5ODO23mFoQupGOwIu68UftGvtAqASVycE6jMc1eETm4lR/LNJoITSKs4Dm9irDBafGVwhdXFydNydIXd/+9eLlXdstLbCacM5EqozYHeJpSuzJso6oRaGktgDCGycrXLWL6uU+R9US7M6cPe73FAvqpAZfY9nq8seAuttw61tYKPzO+D5867QSaqhPcB4csbkGcP7HPTJ47pJ9DOXPqsUrRRZYml2EtFTlod1cPu5BBq77XId1SpIs/9X2T1duStl1JejdHMPwzCeVgET52ICcWJ2QG2KaL843hjiRVJrmG98Zdy1POAfcCTEesI0Q7UBJOjKfMhgnHKU/hxJnlmnAdI9yd673SUgPtYs8IdJx3nELQMNZ4LyPG//c6art6fwsy5hbw/lvQqcwzt5qlfJ9jWNI7Kj2m0Z71tqd7TMH4/ZXY4rnyjHoeOHcxdSZ3yvv+F1wGj63b7Y2bLsiO/b9/or9//wM="
-      },
-      {
-       "id": "tjusta-fairway-15-2",
-       "kind": "fairway",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.4,
-       "pixels": [180, 221],
-       "bounds": [669294.69, 6610712.829999999, 669366.69, 6610801.2299999995],
-       "seen": [669332.27, 6610760.98, 1594.14, 185.17, 669308.26, 6610719.89, 669353.12, 6610794.17],
-       "shape": "XZjZjSA3DEQTWhQknmIsg8k/DaPXIkv274PA5lmi+ufnJ6JUNsz/ROyVZdjx++dfvGA5eDXeBauLFdX0wPfQOI0T7oNNGgdi6B7qiP6gILOxIWOwDlacxhuljQVVg82JdzuyUPPJDSXWMbLav1MMZhXqxngOKolVBu85fca/k1Ah9j4dsE2serHDjFjaiMHiwTfIo7AktjYisCKOG+TZcCWuPr3gTzhyT2chlPg6kgdRT0rs4kQ68yfn4sDZT1pvAtNxkrhuStL+Uxu5/qUy3fsLYfB6Tp+2LU+3CtbtqdzYpNpuL+ynd9q/KOx8WurSAxH2X7sXCTnEcYOJgAabeN2MhLM02xDXkbBnbHzqG4rqbtiBJYP5ycBpTwQ5QSaiBsvgA29PNnKMFHyoNv00oL/YBmRPq8aCdygikKEz06LjshebTBR5nfDDAMVgxDLYccviyW4Xn7b2QMzhwL7uuVNFJOC3gd3YexKoNqKo0b6cGF2xlLhT6jLdJAerTW+2jXAafT3BHOS1YQUdI4V9jdh5ClDT7ZaUMymcNhIcaV0jF+YI0mgbhmj/dGPdtJoijVjbtOAIcVfM9si+CvYdL1uoQ9zJtsVhVJlka2HPF3VEWJ8B08+pi5OJUpv6akCLuBOlziZRG83+TnT+1NGHlRqnjrgxqmBMxJRXn4HRmPLqwnHicxteiteSJkjXJr2Wvx6aUK4PkrxN9MBuHBKQJD43R+K8G/VrrIu/kSJujZRPpi62BW03BIe0ztAZAduTo08IuoYmsLaxeBGYzt0oC2PD5oqRxWyYQ657++vvxoF9Bo9WWGLvMTJTZ0m3F3yiOcgct6f1rEZwZOO0g75acESocM45EoXN4T3SLsY+9T3rkzi72nlPfUrVo/HJibLsm3jKfjhILiN9Xzsp8fFpycmrs01rYlGsmqaewfVvHZsJeHGHqM9V7DK5/ubs8a5HQJ0F+5xuHLzmXUZvNFn1LyE9/d8m9aSvTxfVyTclbiGLWCla+RjpZJsghfU9LWbKHecru1A+nVgfrX2MrEeZDxutc2IJf/pv5P3ASXu1+BrU2cPFC8VI270v3OdwnxUOHofDFeLEvXi7QUh7SXJ/RqZPBtZEF5N+z2egY+bck1poPqLln34RNy3koxXFbWOWELN5s8SmwpnNnRbyJEMnwG9xCuKW8HjiVkhvMs7l0PiwiHj08GugwdPVjx5GcgM2weYuOaua7RncqKdpNrSX16fgaxaIb6Ut4l6LH2Ffw7jzaE0XpL5636lL4970He6vOYX9G75+DwSrpTWNkMkR0pp99ns9zPXHJ1IW/MEd9lnPpZaz5p7Nffa7Wft1I3wPaMxmfYQF+C7zNqLckHxk9hiXL7XJ9HFeMWp9lx+nGH6LRNuIJ386aT3JBVilm/0cvhK+/YIPz2k93X0dncIZ79Y4Xe8eXnxFb/a6nBHO2s/+y921hA90mXWlhE0t0S1Wysfy38Vj8KyX3+LBPwL1PAh65r6/Cs/rwWwwd+j//5r4/f0H"
       },
       {
        "id": "tjusta-fairway-16-1",
@@ -1231,6 +1200,84 @@
      ]
     }
    ]
+  },
+  {
+   "manifestSha256": "3c051e3b529395d5240950e32cbf13e42bb514a39da00d7b9bd4c8a7f72f6ec6",
+   "blind": false,
+   "reviewer": "Codex source and geometry reviewer, named first ring sitting",
+   "reviewedOn": "2026-12-06",
+   "photos": [
+    {
+     "captured": "2025-06-14",
+     "files": [
+      {
+       "file": "south-w-2025.tif",
+       "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a"
+      },
+      {
+       "file": "south-e-2025.tif",
+       "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26"
+      },
+      {
+       "file": "mid-w-2025.tif",
+       "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+      },
+      {
+       "file": "mid-e-2025.tif",
+       "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+      },
+      {
+       "file": "north-w-2025.tif",
+       "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+      },
+      {
+       "file": "north-e-2025.tif",
+       "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+      },
+      {
+       "file": "overview-2025.tif",
+       "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+      }
+     ]
+    },
+    {
+     "captured": "2023-05-10",
+     "files": [
+      {
+       "file": "course-2023.tif",
+       "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "tjusta-fairway-ed596d34ca092ccb.jpg",
+     "sha256": "ed596d34ca092ccba47133834eb6a83e5eb003f5097cbf0575d3d654f3d9197d",
+     "panels": [
+      {
+       "id": "tjusta-fairway-07-3",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.25,
+       "pixels": [211, 441],
+       "bounds": [669359.83, 6610701.484999999, 669412.58, 6610811.734999999],
+       "seen": [669388.51, 6610762.54, 2473.52, 226.17, 669366.84, 6610708.6, 669405.57, 6610804.62],
+       "shape": "bdVbbgMxCAXQDVVX5g1ribr/bVSTGGxV+T0iDMaYvF4v9xIP0I87rUhH+u/PW2OB9MPBoGxmrB3tCrJmwYrNCzZJFKs+bH4lcdSOVseq5kTtT+qCyuZcYP+wOGiYIbyZINSsqPwwG2qiDa0K70IywDsHM4oPmwyzNifWjqYC+2HbLaFAdnQJaJdNTy+bFbTPvgp0NGxrIjp1GcSHL+32PTqZA8WTWXdqXQvpw1XNDLIp70QzTIf9ivY+OmFJM8H76M8PD/eQkKBOIb6HgQwSF3fqM38Pd0coIXZSd/t4wS7WfUgmXHWojVpdrMORXzntO8fX3D06/wqpO3fORK0rt/mw0NVWG/abT7Rfp/ST268Cu93MiCtJHJVzv6u/KFC+OA/7NTtHv0wUy+yAN8fhPMyjfn2QL77Kk86hWJNDsfbVyLr6pHNyMeSwzR1IQfOw9TJaqDjMO1oFZSd3vz1jlF6VyFmLwzLT4HkNoHT/QpD3IXeOCMwH1zzIvLdLzcsrnwf5cGuCe59VYl/M87OzLvbY5HtFNHsPWS5CDStSNwu4F2gxoqMVNNHP0xz22asJruF+vM/Knk+eCZEodA4+OcLhOvXFMM8oPD2Yv5SF5GmIdLQ/IdO9WbcesypL584f5n3nJbBodmQzzYZ6c1/YWfD//2R/f/8A"
+      },
+      {
+       "id": "tjusta-fairway-15-1",
+       "kind": "fairway",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.25,
+       "pixels": [375, 683],
+       "bounds": [669246.27, 6610804.635, 669340.02, 6610975.385],
+       "seen": [669292.35, 6610880.69, 5025.98, 368.32, 669253.38, 6610811.68, 669332.91, 6610968.34],
+       "shape": "ZZZZiiA5DEQv1ATWauksRd//GoO7tCTMX/IwshxaIn9+ftyTTeH2x51OOsH8759fLLi38IHcxZK/2AJJHxyDST9Bijp8QitSCguyqcMqD03ciRygiqwOkcYJocKyWfvZ0weei6Oynpc441RyomBd7BVBGCcaK0h/MTPUFlsFocDt7NxAlR3xMuZfdhx3Mnak/8MRiaG3ZY4I0OQc6LMGbYk80WcJ1PTO++IajBeXcHEVRxZzY8K9H5yDzydIiRSesDn9KlH4Qlv9aziNFdE4zgQxWUmDQXXaDmKw4RZWxxnsuJWgKrIziehmim97RE4mKji0OLQw4fYrU1CSiGznpbbanOA565BSmz95ZCDrja8/Kms5Zx5DgqDGNPoRw6Ixd+89TNJYYI0Jt6nhLPWJ4TAenNXtQgc3JhHxxgGrp5ODO23mFoQupGOwIu68UftGvtAqASVycE6jMc1eETm4lR/LNJoITSKs4Dm9irDBafGVwhdXFydNydIXd/+9eLlXdstLbCacM5EqozYHeJpSuzJso6oRaGktgDCGycrXLWL6uU+R9US7M6cPe73FAvqpAZfY9nq8seAuttw61tYKPzO+D5867QSaqhPcB4csbkGcP7HPTJ47pJ9DOXPqsUrRRZYml2EtFTlod1cPu5BBq77XId1SpIs/9X2T1duStl1JejdHMPwzCeVgET52ICcWJ2QG2KaL843hjiRVJrmG98Zdy1POAfcCTEesI0Q7UBJOjKfMhgnHKU/hxJnlmnAdI9yd673SUgPtYs8IdJx3nELQMNZ4LyPG//c6art6fwsy5hbw/lvQqcwzt5qlfJ9jWNI7Kj2m0Z71tqd7TMH4/ZXY4rnyjHoeOHcxdSZ3yvv+F1wGj63b7Y2bLsiO/b9/or9//wM="
+      }
+     ]
+    }
+   ]
   }
  ],
  "doubts": {
@@ -1302,7 +1349,9 @@
  },
  "cannotTell": {
   "tjusta-tee-04-2": "The ring sits on a faint paler patch on the 2025 photo and in deep tree shadow on the 2023 photo, so I cannot confirm a deck edge on either.",
-  "tjusta-fairway-11-1": "The right-hand (east) edge and the south end run through long pine shadows on both 2025-06-14 and 2023-05-10, so I cannot see where the fairway cut meets the semi-rough there; the left edge looks right."
+  "tjusta-fairway-11-1": "The right-hand (east) edge and the south end run through long pine shadows on both 2025-06-14 and 2023-05-10, so I cannot see where the fairway cut meets the semi-rough there; the left edge looks right.",
+  "tjusta-fairway-07-3": "Both photos show the bounded oval with longitudinal mowing. Near its narrow southern tip beside the bunker, pale turf grades into worn approach grass, especially in June. I cannot place the short apron transition precisely from these panels.",
+  "tjusta-fairway-15-1": "Both dates show a broad continuous uphill landing. Its northwest end near the green and its western band next to the rock have gradual changes in colour and mowing; the exact mowing edge there is less clear than the extent of the main fairway."
  },
  "cannotTellAnswers": {
   "tjusta-tee-04-2": {
@@ -1312,6 +1361,14 @@
   "tjusta-fairway-11-1": {
    "resolution": null,
    "fault": "June and May cast long pine shadows across the eastern bank and southern turn. The earlier square join at N6611025 was removed at the source. July 2019 supplies the direction of the lower bank and June RGBI locates the northern terminal. The lower east flank is interpreted within about 4 m. A current mowing survey under the trees is needed for its exact extent."
+  },
+  "tjusta-fairway-07-3": {
+   "resolution": null,
+   "fault": "The June and May source panels and the October drone locate the oval. The June and July vertical surveys do not resolve its precise southern blend at the bunker. Measure the current apron cut beside the approach bunker and green; the October oblique only certifies the whole feature."
+  },
+  "tjusta-fairway-15-1": {
+   "resolution": null,
+   "fault": "June ortho, May ortho and the original October DJI identify the broad uphill landing; the registered photo has local positional uncertainty of up to 5.61 m. The existing dated fairway edge notes retain the western intermediate band and independent terminal stations. A current mowing-width transect beside the rock would locate the exact inner cut."
   }
  },
  "redrawn": [
@@ -1403,7 +1460,8 @@
    "tjusta-tee-09-1": "Tree crowns and shadow cover the ring on both photos, and a paler mown lane is only partly visible along its west side.",
    "tjusta-tee-12-2": "Tree shadow covers most of the ring on both photos, and only a small pale patch at one end is visible.",
    "tjusta-fairway-18-1": "Fairway and surrounding semi-rough have almost the same tone on both photos at this sheet's scale, so the mowing edge round the pond and along the south side cannot be confirmed.",
-   "tjusta-fairway-11-1": "The east edge runs through long tree-crown shadows on both photos, so the mowing edge against the trees can't be seen; the west edge is a smooth, even capsule shape, and the change from short turf to semi-rough there is too faint at this panel resolution to confirm it."
+   "tjusta-fairway-11-1": "The east edge runs through long tree-crown shadows on both photos, so the mowing edge against the trees can't be seen; the west edge is a smooth, even capsule shape, and the change from short turf to semi-rough there is too faint at this panel resolution to confirm it.",
+   "tjusta-fairway-15-1": "Along the right (east) edge from about mid-length down to the lower bend, the turf outside the line is as pale as the fairway on 2025-06-14 and as green on 2023-05-10, with no clear mowing edge or semi-rough band at this resolution, so I cannot confirm the line follows the cut rather than a stripe or the neighbouring short turf; the left edge and the upper end look consistent with the greener semi-rough being left out."
   },
   "cannotTellAnswers": {
    "tjusta-tee-04-2": {
@@ -1425,6 +1483,10 @@
    "tjusta-fairway-11-1": {
     "resolution": null,
     "fault": "The dated high-resolution 2019 flight shows the direction of this long cut. The June 2025 terminal has four independent stations; the June and May photos used on the sheet both lose the lower east bank in crown shadows, and the west bank is faint at panel scale. The east and south are estimated within roughly 4 m. A current ground survey is required there."
+   },
+   "tjusta-fairway-15-1": {
+    "resolution": null,
+    "fault": "Native June 2025, May 2023 and July 2019 crops show a continuing east mowing/vegetation transition around E669323 N6610860 and E669316 N6610875, where the model follows the edge of a darker band. The narrow dark growth and adjacent pale turf vary between flights. The four measured lower-terminal references are farther south at N6610827–33. The exact playing cut up to the middle bend still needs a current ground transect along the eastern edge."
    }
   },
   "evidence": [
@@ -1685,16 +1747,6 @@
         "shape": "ZZZZbiUxCEU31LpiNl5LlP1vo+U8A47yVzqy4DIWX19fEVvV4OtfBDMpwfb3vw9W7A+VhMbQyIsdmoPz2uAFtsIGv0ZYsIoGSD6UHKqFEx4H086E9OuNrRcTSp3RtUx7BawcGmPxxQzlwoKUDw5DeGFFFCbsCsYCfLEtrDaSVzbtY08HryvbGF7YCXaxblC5dIZfgbpApdulY1fHrihd57VPEVwxjzt/PtEcLA9eg3nwGtOSD9bBVQQ3SGGbTLlBZbAMXtnYY3D64KLHTVPaD96D1+DH4+TPYWXktOJg98FFo5G0gZh08BPg6porIXheV0/KBq/B1ZSysGKwDObRRkUdopOktqHTZQdHY3oKEPVaoD4e6cbN+5dsvnXhRD762Bo/+qQeG2wc7quD5YncYFcH+YzjwdcyKXg/jfAxnTvx2Ei99Hh5SvuxkWmw/NM2mYQlg9fFa4GeYLZcLHB5CvbJU4bCbaquV5/nk9UFjYv9F77UEq06IXypzUL0vOuT0hi78a705bssgmr8U2NaJBg3IWrg8hhSVUwVZNvQmoxUBlXkccOWPWslJmxZ8MpdJPp1IKoAi2o0Dm7NS8A3lPODqOIuRUTjntvl2DdCMax+nb9wic6A8dguJbnA3jiGZsNdljOhLbr7IBM+kT80rOn2UeFPsWww3demk72c9rWAtRHrRjgN3i4VedMUz75JqX9MLod3MIys0Xh2eHJ3de5JahKkhtHmt7Y2+G4+PtUovO4fnbYE9ClY1p7M2fhrNv4ZggfXxj+bisdIbdUzPI2jqrAXQWKUaOGErcGWfRd0jxx8dW/69bq27V6Qx2XcA4UIW0cg99lCf3qYiRPR+urfzSQyf5TFfT8p/JkaK+yT1sj722WSmGDCwIX3/I2DsKwvth718+++d5XqHHJWJWPS8zmnkt5LTmNKZoTQwX337TuRP7g3pW6IN5Yyonlvjh+XqwSq34FiUplZ+HOAfn//Bw=="
        },
        {
-        "id": "tjusta-fairway-07-3",
-        "kind": "fairway",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.4,
-        "pixels": [180, 276],
-        "bounds": [669350.205, 6610701.409999999, 669422.205, 6610811.81],
-        "seen": [669388.51, 6610762.54, 2473.52, 226.17, 669366.84, 6610708.6, 669405.57, 6610804.62],
-        "shape": "bdVbbgMxCAXQDVVX5g1ribr/bVSTGGxV+T0iDMaYvF4v9xIP0I87rUhH+u/PW2OB9MPBoGxmrB3tCrJmwYrNCzZJFKs+bH4lcdSOVseq5kTtT+qCyuZcYP+wOGiYIbyZINSsqPwwG2qiDa0K70IywDsHM4oPmwyzNifWjqYC+2HbLaFAdnQJaJdNTy+bFbTPvgp0NGxrIjp1GcSHL+32PTqZA8WTWXdqXQvpw1XNDLIp70QzTIf9ivY+OmFJM8H76M8PD/eQkKBOIb6HgQwSF3fqM38Pd0coIXZSd/t4wS7WfUgmXHWojVpdrMORXzntO8fX3D06/wqpO3fORK0rt/mw0NVWG/abT7Rfp/ST268Cu93MiCtJHJVzv6u/KFC+OA/7NTtHv0wUy+yAN8fhPMyjfn2QL77Kk86hWJNDsfbVyLr6pHNyMeSwzR1IQfOw9TJaqDjMO1oFZSd3vz1jlF6VyFmLwzLT4HkNoHT/QpD3IXeOCMwH1zzIvLdLzcsrnwf5cGuCe59VYl/M87OzLvbY5HtFNHsPWS5CDStSNwu4F2gxoqMVNNHP0xz22asJruF+vM/Knk+eCZEodA4+OcLhOvXFMM8oPD2Yv5SF5GmIdLQ/IdO9WbcesypL584f5n3nJbBodmQzzYZ6c1/YWfD//2R/f/8A"
-       },
-       {
         "id": "tjusta-fairway-08-1",
         "kind": "fairway",
         "geometryType": "Polygon",
@@ -1739,26 +1791,6 @@
         "bounds": [669087.7799999999, 6610584.840000001, 669182.58, 6610648.44],
         "seen": [669135.48, 6610612.54, 2026.78, 209.25, 669094.84, 6610592.04, 669175.52, 6610641.24],
         "shape": "bZZbbiUxCEQ3FJV4Y9YSZf/bGPWNgR7N/B5ZGIpydX9/f0cUByH5K4IpjCH28/XBXigdzN74IP1iwpHGiTyDpRbTLaIFn9oBuUX0QKeIoy5N6MK40JGvo54XMyQWi/xiOTjTtE3TkrAXntOBqaGQe6M4fLAgfDAN5q1h0C5tBW+sONw4YDx4ZDLrGR/aM5rCdDA1FoV1Iy2SCNIuE1Q3J4w4gzMv5sLxxV2YD4oHz7I4ETrYBtvWZvQkzPCl3KXpJQfBum06oLvxp6dum2zswYlqTYnHkRzoPojGeezTNVXhCsI2F1Id0O2DdZZIFbDrJibUaezQuxc6o9OD+fZB2x6V4dwrKeYdffCtTQ57FZErNikyFnsXERzbBvkOSYw5nPBf+bwK8c/oXrkvlAhHL4658COqDd6FaW/Gy6f0ZzNnsM4eAzyUdL1AebGhxiKPEwfn2um6+qHSO+fYw7pJwQXt9l6efCyng+eNioJj8ZxO6Bk8NpPa0XXzUJ/r/4MNFYOpH7oeuC9uSYxAe1rn/fNszLZte+qt2JMhtjhWErPdb0Jb1yeIzhhq9usEW5/lK81c15UT4zaBQbEh54Gmr1QNmhhhWrVD+jA/Tmya0H7TgnMan0lV1r0wqs36vGpvRVJgfTpX7LRe+5MuM0zaxIgwvBVJh+TE3CR2+iaXwV+HO0EDrwu7Pcm1SBqs4/1Ae8bUDdBC6g4Try+b7Oh8+9B4qXraDM83c4I1Yj+PB6fNEDb4+Uq/VlOLTwsV3G/v8wdQu9+//xd+fv4A"
-       },
-       {
-        "id": "tjusta-fairway-15-1",
-        "kind": "fairway",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.4,
-        "pixels": [234, 427],
-        "bounds": [669246.345, 6610804.609999999, 669339.9450000001, 6610975.41],
-        "seen": [669292.35, 6610880.69, 5025.98, 368.32, 669253.38, 6610811.68, 669332.91, 6610968.34],
-        "shape": "ZZZZiiA5DEQv1ATWauksRd//GoO7tCTMX/IwshxaIn9+ftyTTeH2x51OOsH8759fLLi38IHcxZK/2AJJHxyDST9Bijp8QitSCguyqcMqD03ciRygiqwOkcYJocKyWfvZ0weei6Oynpc441RyomBd7BVBGCcaK0h/MTPUFlsFocDt7NxAlR3xMuZfdhx3Mnak/8MRiaG3ZY4I0OQc6LMGbYk80WcJ1PTO++IajBeXcHEVRxZzY8K9H5yDzydIiRSesDn9KlH4Qlv9aziNFdE4zgQxWUmDQXXaDmKw4RZWxxnsuJWgKrIziehmim97RE4mKji0OLQw4fYrU1CSiGznpbbanOA565BSmz95ZCDrja8/Kms5Zx5DgqDGNPoRw6Ixd+89TNJYYI0Jt6nhLPWJ4TAenNXtQgc3JhHxxgGrp5ODO23mFoQupGOwIu68UftGvtAqASVycE6jMc1eETm4lR/LNJoITSKs4Dm9irDBafGVwhdXFydNydIXd/+9eLlXdstLbCacM5EqozYHeJpSuzJso6oRaGktgDCGycrXLWL6uU+R9US7M6cPe73FAvqpAZfY9nq8seAuttw61tYKPzO+D5867QSaqhPcB4csbkGcP7HPTJ47pJ9DOXPqsUrRRZYml2EtFTlod1cPu5BBq77XId1SpIs/9X2T1duStl1JejdHMPwzCeVgET52ICcWJ2QG2KaL843hjiRVJrmG98Zdy1POAfcCTEesI0Q7UBJOjKfMhgnHKU/hxJnlmnAdI9yd673SUgPtYs8IdJx3nELQMNZ4LyPG//c6art6fwsy5hbw/lvQqcwzt5qlfJ9jWNI7Kj2m0Z71tqd7TMH4/ZXY4rnyjHoeOHcxdSZ3yvv+F1wGj63b7Y2bLsiO/b9/or9//wM="
-       },
-       {
-        "id": "tjusta-fairway-15-2",
-        "kind": "fairway",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.4,
-        "pixels": [180, 221],
-        "bounds": [669294.69, 6610712.829999999, 669366.69, 6610801.2299999995],
-        "seen": [669332.27, 6610760.98, 1594.14, 185.17, 669308.26, 6610719.89, 669353.12, 6610794.17],
-        "shape": "XZjZjSA3DEQTWhQknmIsg8k/DaPXIkv274PA5lmi+ufnJ6JUNsz/ROyVZdjx++dfvGA5eDXeBauLFdX0wPfQOI0T7oNNGgdi6B7qiP6gILOxIWOwDlacxhuljQVVg82JdzuyUPPJDSXWMbLav1MMZhXqxngOKolVBu85fca/k1Ah9j4dsE2serHDjFjaiMHiwTfIo7AktjYisCKOG+TZcCWuPr3gTzhyT2chlPg6kgdRT0rs4kQ68yfn4sDZT1pvAtNxkrhuStL+Uxu5/qUy3fsLYfB6Tp+2LU+3CtbtqdzYpNpuL+ynd9q/KOx8WurSAxH2X7sXCTnEcYOJgAabeN2MhLM02xDXkbBnbHzqG4rqbtiBJYP5ycBpTwQ5QSaiBsvgA29PNnKMFHyoNv00oL/YBmRPq8aCdygikKEz06LjshebTBR5nfDDAMVgxDLYccviyW4Xn7b2QMzhwL7uuVNFJOC3gd3YexKoNqKo0b6cGF2xlLhT6jLdJAerTW+2jXAafT3BHOS1YQUdI4V9jdh5ClDT7ZaUMymcNhIcaV0jF+YI0mgbhmj/dGPdtJoijVjbtOAIcVfM9si+CvYdL1uoQ9zJtsVhVJlka2HPF3VEWJ8B08+pi5OJUpv6akCLuBOlziZRG83+TnT+1NGHlRqnjrgxqmBMxJRXn4HRmPLqwnHicxteiteSJkjXJr2Wvx6aUK4PkrxN9MBuHBKQJD43R+K8G/VrrIu/kSJujZRPpi62BW03BIe0ztAZAduTo08IuoYmsLaxeBGYzt0oC2PD5oqRxWyYQ657++vvxoF9Bo9WWGLvMTJTZ0m3F3yiOcgct6f1rEZwZOO0g75acESocM45EoXN4T3SLsY+9T3rkzi72nlPfUrVo/HJibLsm3jKfjhILiN9Xzsp8fFpycmrs01rYlGsmqaewfVvHZsJeHGHqM9V7DK5/ubs8a5HQJ0F+5xuHLzmXUZvNFn1LyE9/d8m9aSvTxfVyTclbiGLWCla+RjpZJsghfU9LWbKHecru1A+nVgfrX2MrEeZDxutc2IJf/pv5P3ASXu1+BrU2cPFC8VI270v3OdwnxUOHofDFeLEvXi7QUh7SXJ/RqZPBtZEF5N+z2egY+bck1poPqLln34RNy3koxXFbWOWELN5s8SmwpnNnRbyJEMnwG9xCuKW8HjiVkhvMs7l0PiwiHj08GugwdPVjx5GcgM2weYuOaua7RncqKdpNrSX16fgaxaIb6Ut4l6LH2Ffw7jzaE0XpL5636lL4970He6vOYX9G75+DwSrpTWNkMkR0pp99ns9zPXHJ1IW/MEd9lnPpZaz5p7Nffa7Wft1I3wPaMxmfYQF+C7zNqLckHxk9hiXL7XJ9HFeMWp9lx+nGH6LRNuIJ386aT3JBVilm/0cvhK+/YIPz2k93X0dncIZ79Y4Xe8eXnxFb/a6nBHO2s/+y921hA90mXWlhE0t0S1Wysfy38Vj8KyX3+LBPwL1PAh65r6/Cs/rwWwwd+j//5r4/f0H"
        },
        {
         "id": "tjusta-fairway-16-1",
@@ -2559,6 +2591,84 @@
         "bounds": [669147.8049999999, 6610575.335, 669371.0549999999, 6610635.335],
         "seen": [669256.09, 6610606.22, 5151.15, 451.17, 669154.85, 6610582.38, 669364.01, 6610628.29],
         "shape": "bZdZjl0xCEQ3FJUM2AxribL/bUR+uRS3O/17ZAFmcvn379/uJZE49ctdlovB959f/3DA48GK8saOcGIb/DBB6XemiNPMkMmjfdId/oSwNlwab6z9YEFlY4H8w6cSxx58HCcebDh9+hxYPlgQTTeqbSzY0Dz/aBbO+7A/OCEylqVxYA/Npg55RdcO80BoOjr5JzeSphM12NqIL2wnXj55qg7bEMxqYe853QmJ3cm+WO1rtT7sO1JYTv1pVCdFEbAgnhZImDIy7etFQYt4dwi5oElM2ynQIGaDpn7BnYzr54VpZP+Mz8/Yf8bxM86fcb2vQ1zrZyw/Y/2Cuwxlb8yS15dbBk9/uWUSO5RVbxbQw06QnttKqP3fkFVQIT6PEV0LksThjWUGZqOqsULa9mGT6DKIEG/avq1M3HnSdbCcOGnbe4V8prFpYCmp8nCS7SSbSXR2ma5CBXFnT2XNprg+GssMf4D0DgqpdRRiKNJDupGDg/ggg5gpFZ9FlhDiQBrxeEykEI/LQhQxXepCBDFdqiBmd9KlKsKI6VINIcR0qa/dVOxf1THMVL+ZNQs22N3qT/OqGRusZKpizmvPy6BWmOeCfbQ3x6KUL5TuYHeUTrxHuafvoHYcx6Gkq22cYs9c3HG4cqmX9euisbh+y5B9ODakiKNP56SzNlbHkYWyMdL5qMOpvbiNVEKCRuQ5bUvYkLXhp3FiN76z92BZcCfuNWbTNPeFN2l8uk/9boGnCLalZ9xX4XjjxDkUMJ1XO4atD96oaJzdIy7B589c4I9LyW4Gu0V4YOH01d3wyBJdLNilMThoeGPJg5Xb7Z5+auC6uW4utsejzhr7xNFGHPsMtsFJvLo0/pmIvvnpGnxO2ytP8j+26m64Rrwj0YQ3zlc3JLYR90a1tXpNXiP9out9ZGpcsgEFtok5IBnww5z026NR8I7bWBxt1amK3dMbq1vYVaib1HfXUYoqRE/02rudwMNn4TzuxKE9Hdux+vQrONu8+BXVfRWdPhX7zhSvNdgFFJ0lpIahLanvhu3eEEWHq8L+EsXu7OjqrXIxbyHcQRcv4kSNWp9XbpiT8Um9eHelxbGMmBtZDpX9/QZ00LK/4M7QneoXphHFOmO7cyzyxq+Xec0fpU2swoq5DPVBtsa4uNXVRza80sHT/gVTOZw3Lrrcg5Wq/Kqd9fpXUe3oXF0RdCmTVuOP5OouFsHY/lelvU6P/MtJ1MZucV6vWx4IhaH3I3pxUQEeaLt0KsArRG1wvmTr7usEFo3obPAAA5H5gcYrkDU/0ODjIB9t8N9ev9qcoxTQFspXLMkYaZmbjjm8Xp+EDF6mXl+KnI2QNG2teD4ZYXzKLfbaH/dzcybbFPK5cDYxI4kavF+/7+9f+D9//gI="
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "manifestSha256": "201c4b7ae8206135ecb8dc800980752b72fb49b949433d1dbd60fa6d9100378e",
+    "blind": true,
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-06",
+    "photos": [
+     {
+      "captured": "2025-06-14",
+      "files": [
+       {
+        "file": "south-w-2025.tif",
+        "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a"
+       },
+       {
+        "file": "south-e-2025.tif",
+        "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26"
+       },
+       {
+        "file": "mid-w-2025.tif",
+        "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+       },
+       {
+        "file": "mid-e-2025.tif",
+        "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+       },
+       {
+        "file": "north-w-2025.tif",
+        "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+       },
+       {
+        "file": "north-e-2025.tif",
+        "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+       },
+       {
+        "file": "overview-2025.tif",
+        "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+       }
+      ]
+     },
+     {
+      "captured": "2023-05-10",
+      "files": [
+       {
+        "file": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "tjusta-fairway-b7cabdb6fa7833bb.jpg",
+      "sha256": "b7cabdb6fa7833bb1789efacd60b32e54c6e7f665ef9caf2e9c77613a0be0edb",
+      "panels": [
+       {
+        "id": "tjusta-fairway-07-3",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.25,
+        "pixels": [211, 441],
+        "bounds": [669359.83, 6610701.484999999, 669412.58, 6610811.734999999],
+        "seen": [669388.51, 6610762.54, 2473.52, 226.17, 669366.84, 6610708.6, 669405.57, 6610804.62],
+        "shape": "bdVbbgMxCAXQDVVX5g1ribr/bVSTGGxV+T0iDMaYvF4v9xIP0I87rUhH+u/PW2OB9MPBoGxmrB3tCrJmwYrNCzZJFKs+bH4lcdSOVseq5kTtT+qCyuZcYP+wOGiYIbyZINSsqPwwG2qiDa0K70IywDsHM4oPmwyzNifWjqYC+2HbLaFAdnQJaJdNTy+bFbTPvgp0NGxrIjp1GcSHL+32PTqZA8WTWXdqXQvpw1XNDLIp70QzTIf9ivY+OmFJM8H76M8PD/eQkKBOIb6HgQwSF3fqM38Pd0coIXZSd/t4wS7WfUgmXHWojVpdrMORXzntO8fX3D06/wqpO3fORK0rt/mw0NVWG/abT7Rfp/ST268Cu93MiCtJHJVzv6u/KFC+OA/7NTtHv0wUy+yAN8fhPMyjfn2QL77Kk86hWJNDsfbVyLr6pHNyMeSwzR1IQfOw9TJaqDjMO1oFZSd3vz1jlF6VyFmLwzLT4HkNoHT/QpD3IXeOCMwH1zzIvLdLzcsrnwf5cGuCe59VYl/M87OzLvbY5HtFNHsPWS5CDStSNwu4F2gxoqMVNNHP0xz22asJruF+vM/Knk+eCZEodA4+OcLhOvXFMM8oPD2Yv5SF5GmIdLQ/IdO9WbcesypL584f5n3nJbBodmQzzYZ6c1/YWfD//2R/f/8A"
+       },
+       {
+        "id": "tjusta-fairway-15-1",
+        "kind": "fairway",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.25,
+        "pixels": [375, 683],
+        "bounds": [669246.27, 6610804.635, 669340.02, 6610975.385],
+        "seen": [669292.35, 6610880.69, 5025.98, 368.32, 669253.38, 6610811.68, 669332.91, 6610968.34],
+        "shape": "ZZZZiiA5DEQv1ATWauksRd//GoO7tCTMX/IwshxaIn9+ftyTTeH2x51OOsH8759fLLi38IHcxZK/2AJJHxyDST9Bijp8QitSCguyqcMqD03ciRygiqwOkcYJocKyWfvZ0weei6Oynpc441RyomBd7BVBGCcaK0h/MTPUFlsFocDt7NxAlR3xMuZfdhx3Mnak/8MRiaG3ZY4I0OQc6LMGbYk80WcJ1PTO++IajBeXcHEVRxZzY8K9H5yDzydIiRSesDn9KlH4Qlv9aziNFdE4zgQxWUmDQXXaDmKw4RZWxxnsuJWgKrIziehmim97RE4mKji0OLQw4fYrU1CSiGznpbbanOA565BSmz95ZCDrja8/Kms5Zx5DgqDGNPoRw6Ixd+89TNJYYI0Jt6nhLPWJ4TAenNXtQgc3JhHxxgGrp5ODO23mFoQupGOwIu68UftGvtAqASVycE6jMc1eETm4lR/LNJoITSKs4Dm9irDBafGVwhdXFydNydIXd/+9eLlXdstLbCacM5EqozYHeJpSuzJso6oRaGktgDCGycrXLWL6uU+R9US7M6cPe73FAvqpAZfY9nq8seAuttw61tYKPzO+D5867QSaqhPcB4csbkGcP7HPTJ47pJ9DOXPqsUrRRZYml2EtFTlod1cPu5BBq77XId1SpIs/9X2T1duStl1JejdHMPwzCeVgET52ICcWJ2QG2KaL843hjiRVJrmG98Zdy1POAfcCTEesI0Q7UBJOjKfMhgnHKU/hxJnlmnAdI9yd673SUgPtYs8IdJx3nELQMNZ4LyPG//c6art6fwsy5hbw/lvQqcwzt5qlfJ9jWNI7Kj2m0Z71tqd7TMH4/ZXY4rnyjHoeOHcxdSZ3yvv+F1wGj63b7Y2bLsiO/b9/or9//wM="
        }
       ]
      }

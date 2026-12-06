@@ -1563,19 +1563,36 @@
     {
       "featureId": "tjusta-fairway-15-2",
       "finding": "uncertain",
-      "reason": "A diagonal access track crosses short-looking mown ground between a tee and the ditch. On the July 2019, May 2023 and June 2025 flights the darker sector and weeds have different extents. A separately maintained playing fairway on this side of the ditch cannot be confirmed.",
+      "reason": "Two independent readings of the original 20 October 2025 club DJI image locate the striped oval on 07-3 and the broad uphill striped landing on 15-1. The proposed separate 15-2 footprint crosses a continuous less-striped corridor. The diagonal line follows a worn wheel track beside the rough/rock island; neither end closes a fairway. Three summer/spring orthophotos and two on-course films also failed to separate this piece from its surroundings.",
       "onCourseEvidence": {
         "record": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
         "observationGroups": [
           "hole-15-2"
         ]
       },
-      "next": "Confirm whether this patch is mown as fairway, with the current mowing map and the ditch-side terminals.",
+      "next": "Leave the corridor without a separate playing fairway. Other seasons remain unverified. A dated mowing plan or independently located photo showing two cut edges and endcaps could reopen the decision.",
       "sources": [
         "orto-o2-2025",
         "orto-o2-2023",
-        "orto-o2-2019"
-      ]
+        "orto-o2-2019",
+        "tjusta-club-dji-11369"
+      ],
+      "disposition": "retire-as-playing-fairway",
+      "priorReading": {
+        "reason": "A diagonal access track crosses short-looking mown ground between a tee and the ditch. On the July 2019, May 2023 and June 2025 flights the darker sector and weeds have different extents. A separately maintained playing fairway on this side of the ditch cannot be confirmed.",
+        "next": "Confirm whether this patch is mown as fairway, with the current mowing map and the ditch-side terminals.",
+        "sources": [
+          "orto-o2-2025",
+          "orto-o2-2023",
+          "orto-o2-2019"
+        ]
+      },
+      "droneSource": {
+        "sourceId": "tjusta-club-dji-11369",
+        "captured": "2025-10-20",
+        "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+        "manifest": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json"
+      }
     },
     {
       "featureId": "tjusta-fairway-16-1",

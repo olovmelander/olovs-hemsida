@@ -28,7 +28,7 @@ import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-re
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
-import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
+import { assessFairwayEdges, fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { courseCheckIdentity, fieldCheckRoutings, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
@@ -446,14 +446,22 @@ test('the doctor distinguishes an unreadable photographed boundary from a missin
   const route = { build: 'tjustabuild', slug: 'tjusta' };
   const report = fairwayEdgeAssessment(path.join(ROOT, route.build), { requireMeasured: true });
   const rows = fairwayFindings(route, report, { reference: true });
-  const ids = ['tjusta-fairway-09-2', 'tjusta-fairway-15-2'];
-  for (const id of ids) {
-    const finding = rows.find(row => row.feature === id);
-    assert.equal(finding.status, 'needs-data');
-    assert.equal(finding.blocking, true);
-    assert.ok(finding.next && finding.sources.includes('orto-o2-2025'));
-  }
-  assert.ok(rows.some(row => row.text.includes('106 stations across 18 of 20')));
+  const unreadable = 'tjusta-fairway-09-2', landing = 'tjusta-fairway-15-1', retired = 'tjusta-fairway-15-2';
+  const finding = rows.find(row => row.feature === unreadable);
+  assert.equal(finding.status, 'needs-data');
+  assert.equal(finding.blocking, true);
+  assert.ok(finding.next && finding.sources.includes('orto-o2-2025'));
+  assert.ok(report.retirements.some(decision => decision.featureId === retired));
+  assert.ok(!rows.some(row => row.feature === retired && row.status === 'needs-data'));
+  assert.ok(rows.some(row => row.text.includes('106 stations across 18 of 19')));
+  const routingFile = file => JSON.parse(fs.readFileSync(path.join(ROOT, route.build, 'mapping', file), 'utf8'));
+  const damaged = routingFile('fairway-edges.json');
+  damaged.arcs = damaged.arcs.filter(arc => arc.featureId !== landing);
+  damaged.uncertain = damaged.uncertain.filter(note => note.featureId !== unreadable);
+  damaged.uncertain.find(note => note.featureId === landing).sources = ['absent-flight'];
+  const missing = assessFairwayEdges(routingFile('playing-surfaces.geojson'), damaged, { requireMeasured: true });
+  assert.equal(missing.status, 'failed');
+  assert.deepEqual(fairwayFindings(route, missing, { reference: true }).find(row => row.level === 'todo').features.sort(), [unreadable, landing]);
   assert.ok(!rows.some(row => row.level === 'todo'));
   const omitted = fairwayEdgeAssessment(path.join(ROOT, 'brohofcastlebuild'), { requireMeasured: true });
   assert.ok(fairwayFindings({ build: 'brohofcastlebuild', slug: 'bro-hof-castle' }, omitted)

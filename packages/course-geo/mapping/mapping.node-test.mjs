@@ -593,8 +593,10 @@ test('fairway evidence distinguishes a missing registered set, unsupported layou
   fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'sampled');
   const limited = JSON.parse(fs.readFileSync(canonical));
-  const left = 'tjusta-fairway-09-2', right = 'tjusta-fairway-15-2';
+  const left = 'tjusta-fairway-09-2', right = 'tjusta-fairway-15-1';
   limited.uncertain = limited.uncertain.filter(note => note.featureId !== left);
+  assert.ok(limited.arcs.some(arc => arc.featureId === right), 'the nearby uphill landing has a measured cut');
+  limited.arcs = limited.arcs.filter(arc => arc.featureId !== right);
   limited.uncertain.find(note => note.featureId === right).sources = ['absent-flight'];
   fs.writeFileSync(canonical, JSON.stringify(limited));
   const incomplete = fairwayEdgeAssessment(empty, strict);
@@ -612,6 +614,14 @@ test('fairway evidence distinguishes a missing registered set, unsupported layou
   const current = fairwayEdgeAssessment(path.join(ROOT, 'tjustabuild'));
   assert.ok(current.features.find(f => f.id === 'tjusta-fairway-08-1'));
   const currentSurfaces = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
+  const droneRetirement = 'tjusta-fairway-15-2';
+  assert.ok(current.retirements.some(r => r.featureId === droneRetirement));
+  assert.ok(current.features.find(f => f.id === 'tjusta-fairway-15-1' && f.coverage === 'measured'));
+  assert.ok(current.features.find(f => f.id === 'tjusta-fairway-07-3' && f.coverage === 'measured'));
+  const unsigned = structuredClone(currentSurfaces);
+  unsigned.provenance.retiredFairways = unsigned.provenance.retiredFairways.filter(r => r.featureId !== droneRetirement);
+  assert.match(assessFairwayEdges(unsigned, JSON.parse(fs.readFileSync(canonical)), strict).errors.join(' '),
+    /Incomplete disposition for tjusta-fairway-15-2/);
   const fairways = currentSurfaces.features.filter(f => f.properties.kind === 'fairway');
   assert.equal(current.features.length, fairways.length);
   const fairwayHoles = new Set(fairways.map(f => f.properties.hole));
