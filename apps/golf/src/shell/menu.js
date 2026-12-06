@@ -179,8 +179,8 @@ export function buildNavDrawer({ courses, current, onBackToStart, onSwitchCourse
         <details class="nd-shortcuts-details">
           <summary class="nd-h">Ljus & atmosfär</summary>
           <div class="nd-lights">
-            <button class="nd-light" type="button" data-preset="nu" title="Solen och vädret just nu"><i style="background:${NOW_SKY}"></i><span>Nu</span></button>
-            ${LIGHTS.map(light => `<button class="nd-light" type="button" data-preset="${light.preset}"><i style="background:linear-gradient(180deg, ${light.sky[0]} 0%, ${light.sky[1]} 64%, ${light.sky[2]} 100%)"></i><span>${light.label}</span></button>`).join('')}
+            <button class="nd-light" type="button" data-preset="nu" aria-pressed="false" title="Solen och vädret just nu"><i style="background:${NOW_SKY}"></i><span>Nu</span></button>
+            ${LIGHTS.map(light => `<button class="nd-light" type="button" data-preset="${light.preset}" aria-pressed="false"><i style="background:linear-gradient(180deg, ${light.sky[0]} 0%, ${light.sky[1]} 64%, ${light.sky[2]} 100%)"></i><span>${light.label}</span></button>`).join('')}
           </div>
         </details>
 
@@ -323,7 +323,11 @@ export function buildNavDrawer({ courses, current, onBackToStart, onSwitchCourse
     isOpen: () => drawer.classList.contains('open'),
     updateActiveCam: () => {},
     updateActivePreset: preset => {
-      drawer.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
+      drawer.querySelectorAll('[data-preset]').forEach(b => {
+        const active = b.dataset.preset === preset;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
     },
   };
 }

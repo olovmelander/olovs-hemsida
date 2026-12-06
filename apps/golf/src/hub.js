@@ -123,7 +123,12 @@ try {
     const link = e.target.closest('[data-tab]');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    if (link.getAttribute('aria-current') === 'page' && !location.hash.split('?')[0].includes('/')) return;
+    const rawRoute = location.hash.slice(1).split('?')[0].replace(/^\/+/, '');
+    const currentIsRoot = (link.dataset.tab === 'home' && rawRoute === '')
+      || (link.dataset.tab === 'stats' && rawRoute === 'statistik')
+      || (link.dataset.tab === 'friends' && rawRoute === 'vanner')
+      || (link.dataset.tab === 'settings' && rawRoute === 'installningar');
+    if (link.getAttribute('aria-current') === 'page' && currentIsRoot) return;
     const t = link.dataset.tab;
     if (t === 'home') openHome();
     else if (t === 'stats') switchTopTab('statistik');
