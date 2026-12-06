@@ -99,6 +99,23 @@ function execute(command, cwd, log) {
 
 const git = (args, cwd = ROOT) => { const run = spawnSync('git', args, { cwd, encoding: 'utf8' }); if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr.trim()}`); return run.stdout.trim(); };
 
+// The parent is shared by every checkout. mkdtemp reserves the name atomically.
+export function reserveRehearsalPaths(home, output, stamp) {
+  const parent = path.join(home, '.claude/worktrees');
+  fs.mkdirSync(parent, { recursive: true });
+  const worktree = fs.mkdtempSync(path.join(parent, 'rh-'));
+  const logs = path.join(output, stamp + '-' + path.basename(worktree));
+  fs.mkdirSync(logs, { recursive: true });
+  return { worktree, logs };
+}
+
+export function actualRehearsalCheckout(worktree, expectedCommit, expectedTree) {
+  const [top, commit, tree] = git(['rev-parse', '--show-toplevel', 'HEAD', 'HEAD^{tree}'], worktree).split(/\r?\n/);
+  if (path.relative(fs.realpathSync(top), fs.realpathSync(worktree)) || commit !== expectedCommit || tree !== expectedTree)
+    throw Error(`Rehearsal expected its own checkout of ${expectedCommit} at ${worktree}, found ${commit} in ${top}`);
+  return { commit, tree };
+}
+
 export function failedRehearsalReason(step, output, ground) {
   if (step === 'check-new') {
     try {
@@ -134,9 +151,7 @@ async function main() {
   const dirty = git(['status', '--porcelain', '--untracked-files=no']);
   if (dirty) console.log(`Note: ${dirty.split('\n').length} tracked files have uncommitted changes. They are not in the rehearsal, which is of ${commit.slice(0, 8)}.\n`);
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  // a short name: the installed packages lie deep, and Windows stops a path at 260 characters
-  const worktree = path.join(home, '.claude/worktrees', `rh-${stamp.slice(5, 19).replaceAll('-', '')}`), logs = path.join(ROOT, 'output/course-rehearsal', stamp);
-  fs.mkdirSync(logs, { recursive: true });
+  const { worktree, logs } = reserveRehearsalPaths(home, path.join(ROOT, 'output/course-rehearsal'), stamp);
   const receipt = { schema: 1, started: Date.now(), commit, tree: git(['rev-parse', commit + '^{tree}']), base: baseSha,
     ground: groundId, plan: plan.map(step => step.id), steps: [], status: 'running', activeStep: 'checkout' };
   const save = () => writeExecution(path.join(logs, 'receipt.json'), receipt);
@@ -146,6 +161,8 @@ async function main() {
   };
   process.once('uncaughtExceptionMonitor', stopped);
   git(['worktree', 'add', '--detach', worktree, commit]);
+  receipt.checkout = { directory: path.basename(worktree), started: actualRehearsalCheckout(worktree, commit, receipt.tree) };
+  save();
   // the PROJ grid is fetched data, not a private cache: CI fetches it, a worktree is given the main checkout's
   const grid = path.join(home, TOOLCHAIN, '.cache/proj');
   if (fs.existsSync(grid)) fs.cpSync(grid, path.join(worktree, TOOLCHAIN, '.cache/proj'), { recursive: true });
@@ -177,6 +194,8 @@ async function main() {
     console.log(code ? `FAILED${again ? ' twice' : ''} (${seconds} s)` : again ? `ok on its second run (${seconds} s): the first failed, see ${path.relative(ROOT, log)}` : `ok (${seconds} s)`);
     if (code) { failed = { step, log }; break; }
   }
+  receipt.activeStep = 'checkout verification';
+  receipt.checkout.finished = actualRehearsalCheckout(worktree, commit, receipt.tree);
   receipt.status = failed ? 'failed' : 'passed';
   receipt.finished = Date.now();
   delete receipt.activeStep;

@@ -335,6 +335,8 @@ alongside the candidate's actual draw checks and public evidence. Each source ro
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
 
+Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 A dark winter patch can belong to a bank, a crown or an overlay. Replay the exact camera on the same device, suppress one draw group at a time and project the suspect pixels back to measured ground or geometry. On Tjusta this isolated the 13th's steep banks, one spruce's lower needles, a tactical guide and three unmeasured next-tee signs. A second low-detail phone approach separately verifies both the green and actual flag cloth. [Tjusta camera controls](courses/tjusta-walkthrough.md#what-the-player-and-the-camera-saw-on-6-december)
