@@ -19,6 +19,7 @@ import { chromium } from 'playwright-core';
 import { decodePNG, encodePNG } from '../geobuild/png.mjs';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
 import { courseGalleryViews } from './course-gallery-views.mjs';
+import { watchGalleryErrors } from './gallery-page-errors.mjs';
 
 export const GALLERY = [
   { id: 'puttom-h1-tee-kvall', slug: 'puttom', hole: 1, vy: 'tee', ljus: 'kvall' },
@@ -100,11 +101,9 @@ for (const view of views) {
   const started = Date.now();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   page.setDefaultTimeout(300000);
-  const errors = [];
-  page.on('pageerror', e => errors.push(String(e).split('\n')[0].slice(0, 300)));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text().split('\n')[0].slice(0, 300)); });
+  const recordErrors = watchGalleryErrors(page, BASE);
   const url = `${BASE}/?bana=${view.slug}&hal=${view.hole}&vy=${view.vy}&ljus=${view.ljus}&q=${flag('quality', 'hi')}&qualitylock=1&det=1&gputime=1${args.includes('--gl') ? '&gl=1' : ''}${QUERY ? '&' + QUERY : ''}`;
-  const row = { ...view, url, errors };
+  const row = { ...view, url };
   try {
     await page.goto(url, { waitUntil: 'load' });
     await page.waitForSelector('#boot.done');
@@ -126,9 +125,10 @@ for (const view of views) {
       return { backend: V.stats.backend, gpuMs: ms.length ? +ms[ms.length >> 1].toFixed(2) : null, draws: r.drawCalls, tris: r.triangles };
     }));
   } catch (error) { row.fail = String(error).split('\n')[0]; }
+  recordErrors(row);
   row.elapsedMs = Date.now() - started;
   report.views.push(row);
-  console.log(`${row.fail ? 'FAIL' : 'ok  '} ${view.id.padEnd(30)} ${row.backend ?? ''} gpu ${row.gpuMs ?? '-'} ms  draws ${row.draws ?? '-'}${errors.length ? '  ERR ' + errors[0] : ''}${row.fail ? '  ' + row.fail : ''}`);
+  console.log(`${row.fail ? 'FAIL' : 'ok  '} ${view.id.padEnd(30)} ${row.backend ?? ''} gpu ${row.gpuMs ?? '-'} ms  draws ${row.draws ?? '-'}${row.fail ? '  ' + row.fail : ''}`);
   await page.close();
 }
 await browser.close();
