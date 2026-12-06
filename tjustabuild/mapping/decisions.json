@@ -8299,7 +8299,7 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "Whole-perimeter reading of the June 2025 and July 2019 aerial colour photographs; the May 2023 flight was independently available for confirmation. Upper striped fairway band in the middle of the overview: it starts as a rounded lobe at the lower left (about x 155-245, y 440-485), runs diagonally up-right, then east as a band about 60-80 px wide, and ends short of the green at the right edge (about x 780-800, y 250-300). The landing surface is separate from the tee pads (for example the small pad at about x 60-90, y 520-545) and is reached across semi-rough. 2025 (June): the lighter first-cut band is visible against a wider pale semi-rough band. That semi-rough band is bounded by a stronger outer line against the dark heather/rough to the south (y about 380-500) and the rough to the north. Landmarks: the lone tree at about (255,387) sits inside the lower-left part of the fairway, and the tree clump at about (290-320,425-440) sits just outside its south-east edge. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation.",
+   "reason": "Whole-perimeter reading of the June 2025 and July 2019 aerial colour photographs; the May 2023 flight was independently available for confirmation. Upper striped fairway band in the middle of the overview: it starts as a rounded lobe at the lower left (about x 155-245, y 440-485), runs diagonally up-right, then east as a band about 60-80 px wide, and ends short of the green at the right edge (about x 780-800, y 250-300). The landing surface is separate from the tee pads (for example the small pad at about x 60-90, y 520-545) and is reached across semi-rough. 2025 (June): the lighter first-cut band is visible against a wider pale semi-rough band. That semi-rough band is bounded by a stronger outer line against the dark heather/rough to the south (y about 380-500) and the rough to the north. Landmarks: the lone tree at about (255,387) sits inside the lower-left part of the fairway, and the tree clump at about (290-320,425-440) sits just outside its south-east edge. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation. At E669298 the northern join made a 0.79 m right-angle step across a continuous edge visible in June 2025 and July 2019. The two measured northern edges cross near E669291.47 N6611615.70. On the south, retain the small feature visible in June and July and join its east shoulder at E669301, where the independent arcs differ by 0.03 m. The May 2023 photograph has less contrast across the northern margin.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
@@ -8508,10 +8508,18 @@
     ]
    ],
    "applyWithinBounds": [
-    669100,
-    6611450,
-    669298,
-    6611660
+    [
+     669100,
+     6611450,
+     669291.47,
+     6611660
+    ],
+    [
+     669291.47,
+     6611450,
+     669301,
+     6611600
+    ]
    ],
    "previousSeedSha256": "0428b18342fea4bfad490bace40419047143ebefb5e90eef8265fdfddb6ecc00"
   },
@@ -10352,7 +10360,7 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "June 2025 shows the rounded west terminal south of the track and ends its pale first cut against the green collar to the east. The July 2019 terminal and continuous striped edge north of the pond identify the inside of the wider semi-rough apron. The later flight determines the current southern taper. The existing photo fit already identifies the west terminal and flanks west of the long rough island. Apply the replacement to the east, where the class mask covered most of the green and its apron. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation. The northern edge of this eastward reach follows the smooth boundary between the pale mowing bands and darker rough in June and July. The abrupt 3.99 m step at E669246 cut across that continuous edge. The eastern observation begins where both interpretations meet near E669225. This retains the distinct central bend and the western and far-southern controls.",
+   "reason": "June 2025 shows the rounded west terminal south of the track and ends its pale first cut against the green collar to the east. The July 2019 terminal and continuous striped edge north of the pond identify the inside of the wider semi-rough apron. The later flight determines the current southern taper. The existing photo fit already identifies the west terminal and flanks west of the long rough island. Apply the replacement to the east, where the class mask covered most of the green and its apron. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation. The northern edge of this eastward reach follows the smooth boundary between the pale mowing bands and darker rough in June and July. The abrupt 3.99 m step at E669246 cut across that continuous edge. The eastern observation begins where both interpretations meet near E669225. This retains the distinct central bend and the western and far-southern controls. The former E669176 window joined the southern cut with a 1.82 m vertical step and made a 0.83 m notch on the northern bank. The southern mowing edge continues gently through June 2025, May 2023 and July 2019. On June the interior stripes make a single-column brightness peak unreliable. Retain the source-fitted southern edge to its meeting with the neighbouring fit at E669185.30 N6610583.67. On the north both arcs meet at E669182.21 N6610616.03 on the smooth grass margin. Neither crossover certifies a centimetre-precise physical mowing line.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
@@ -10605,8 +10613,14 @@
     [
      669130,
      6610500,
-     669176,
+     669182.21,
      6610710
+    ],
+    [
+     669182.21,
+     6610500,
+     669185.3,
+     6610600
     ],
     [
      669225,
