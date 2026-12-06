@@ -205,7 +205,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   const slugs = (facts.quality.summary?.courses ?? []).map(row => row.slug);
   const preparation = await preparationForPictures({ groundId }, slugs);
   out.push(...preparationFindings(groundId, preparation));
-  const owned = preparationMissingErrors(preparation);
+  const owned = preparationDrawErrors(preparation);
   for (const message of facts.quality.errorMessages) {
     if (owned.has(message)) continue;
     const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
@@ -494,8 +494,9 @@ function crossingFindings(groundId, report) {
     : report.errors.map(text => ({ about, level: 'broken', evidence, text, run }));
 }
 
-function preparationMissingErrors({ pending, unvalidated }) {
-  return new Set([...pending, ...unvalidated].map(({ slug }) => slug + ': ' + MISSING_WATER_PREPARATION));
+function preparationDrawErrors({ pending, unvalidated, stale }) {
+  const absent = [...pending, ...unvalidated].map(({ slug }) => slug + ': ' + MISSING_WATER_PREPARATION);
+  return new Set([...absent, ...stale.filter(row => row.drawError).map(row => row.slug + ': ' + row.drawError)]);
 }
 
 export function preparationFindings(groundId, { pending, stale, unvalidated }, root = ROOT) {
@@ -530,7 +531,7 @@ function drawFindings(groundId, summary) {
   return (summary?.courses ?? []).flatMap(({ slug, drawProof: proof }) => {
     const evidence = `apps/golf/public/courses/${slug}/pack.bin`;
     if (!proof) return [{ about, level: 'todo', text: `${slug}: the source-to-draw comparison is missing for this builder`, evidence, run }];
-    const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION);
+    const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION && text !== proof.water?.preparationIssue);
     if (!errors.length && proof.errors.length) return [];
     return errors.length ? errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
       : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree`, evidence, run }];

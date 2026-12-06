@@ -37,7 +37,7 @@ import { validateFacilityManifest } from './facility-pipeline/validate-facility-
 import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { MISSING_WATER_PREPARATION, routingDrawProof } from './course-draw-proof.mjs';
+import { MISSING_WATER_PREPARATION, registeredWaterBytes, routingDrawProof } from './course-draw-proof.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -412,8 +412,12 @@ export async function preparationForPictures({ groundId, publicRoot = path.join(
       const course = readJson(path.join(publicRoot, entry.manifest.url));
       const revision = revisions[slug];
       const identity = await preparedWaterIdentity({ meta, groundSha256: course.groundManifest.sha256, revision });
+      const reasons = [];
       if (ref.identity !== identity || (!meta.preparedWater && ref.revision !== revision))
-        stale.push({ slug, message: slug + ': registered detailed water preparation belongs to different inputs' });
+        reasons.push('registered detailed water preparation belongs to different inputs');
+      const drawError = meta.preparedWater && registeredWaterBytes(publicRoot, ref).error;
+      if (drawError) reasons.push(drawError);
+      if (reasons.length) stale.push({ slug, message: slug + ': ' + reasons.join('. '), ...(drawError ? { drawError } : {}) });
       continue;
     }
     released ??= releasedCourses(repoRoot, slugs);
@@ -428,7 +432,7 @@ export async function preparationForPictures({ groundId, publicRoot = path.join(
 }
 
 export function preliminaryResult(report, pending, deferred, extra) {
-  const blockingErrors = [...report.errors.filter(error => !deferred.has(error)), ...extra];
+  const blockingErrors = [...new Set([...report.errors.filter(error => !deferred.has(error)), ...extra])];
   return { ...report, phase: 'before-bake', ok: report.ok && !pending.length && !extra.length,
     readyForFirstPictures: !blockingErrors.length, pending, blockingErrors };
 }
