@@ -68,6 +68,17 @@ export function checkInventory(inv, manifest, parts, layer, models) {
   const frame = manifest.coordinateFrame;
   const station = layer.features.filter(f=>f.properties.kind==='range_bay_line');
   const equipment = inv.equipment;
+  const poles = equipment.poles ?? [];
+  const poleIds = unique(poles,'range pole');
+  for (const f of layer.features.filter(f=>f.properties.kind==='range_pole')) {
+    if (!poleIds.has(f.id)) errors.push('unlisted range pole in mapped layer: '+f.id);
+  }
+  for (const pole of poles) {
+    const f=features.get(pole.id);
+    if (!equipment.poleSurvey || f?.properties.kind!=='range_pole' || f?.geometry.type!=='Point' ||
+      !eq(f.geometry.coordinates,pole.centre) || f.properties.heightMetres!==pole.heightMetres ||
+      f.properties.sourceId!==equipment.poleSurvey) errors.push('range pole differs from measured inventory: '+pole.id);
+  }
   if (!equipment.baysBasis || !equipment.nets || !equipment.boards || !equipment.targets ||
     !Array.isArray(equipment.matCentres) || equipment.matCentres.length!==equipment.bays || station.length!==1 ||
     station[0]?.properties?.placement!=='mat-centres' || !eq(station[0]?.geometry.coordinates,equipment.matCentres))
@@ -91,6 +102,13 @@ export function checkInventory(inv, manifest, parts, layer, models) {
       if (bounds && (squareMetres<bounds[0] || squareMetres>bounds[1])) errors.push(slug+': '+id+' area '+squareMetres.toFixed(1)+' m² exceeds the photo-measured range '+bounds.join('–'));
     }
     const bays=scenery.rangeFacilities;
+    const compiledPoles=bays?.poles??[];
+    if (compiledPoles.length!==poles.length) errors.push(slug+': wrong number of range poles');
+    for (const pole of poles) {
+      const row=compiledPoles.find(x=>x.id===pole.id);
+      if (!row || !eq(row.c,offset([pole.centre],frame)[0]) || row.height!==pole.heightMetres ||
+          row.sourceId!==equipment.poleSurvey) errors.push(slug+': compiled range pole differs from survey '+pole.id);
+    }
     if (bays?.placement!=='mat-centres' || !cornersMatch(offset(equipment.matCentres,frame),bays?.bays??[]) ||
       bays.dividers!==station[0]?.properties.dividers || bays.authoredPart!==station[0]?.properties.authoredPart)
       errors.push(slug+': both modes need the individually placed mats from the inventory');
@@ -133,6 +151,11 @@ export function facilityReadiness(ground, { root=ROOT, privateRoot=process.env.C
     if (!ctx) return {configured:false,ok:false,errors:['no facilities inventory on the ground card'],findings:[{level:'todo',about:'facilities',text:'Inventory and ground builder need a source-backed disposition.',run}]};
     if (!fs.existsSync(ctx.builder)) throw Error('missing ground builder '+ctx.builder);
     const inv=json(ctx.inventory);
+    if (inv.equipment.poleSurvey) {
+      const survey=json(path.join(root,inv.equipment.poleSurvey)).rangePoleSurvey;
+      const measured=survey?.poles.map(({id,centre,heightMetres})=>({id,centre,heightMetres}));
+      if (!eq(measured,inv.equipment.poles)) errors.push('range pole inventory differs from its surveyed footing and height receipt');
+    }
     for (const survey of inv.surveys) {
       const file=path.join(root,survey.file);
       if (!fs.existsSync(file) || sha(file)!==survey.sha256 || !survey.captured) errors.push('missing or stale measured levels: '+survey.file);

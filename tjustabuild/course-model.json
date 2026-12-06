@@ -76190,6 +76190,35 @@
       }
     ],
     "rangeFacilities": {
+      "poles": [
+        {
+          "id": "range-pole-south",
+          "c": [
+            -41.5,
+            -284.5
+          ],
+          "height": 5.5,
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json"
+        },
+        {
+          "id": "range-pole-middle",
+          "c": [
+            -35.5,
+            -307.5
+          ],
+          "height": 6,
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json"
+        },
+        {
+          "id": "range-pole-north",
+          "c": [
+            -29.5,
+            -330.5
+          ],
+          "height": 5.5,
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json"
+        }
+      ],
       "bays": [
         [
           -48.69,

@@ -1,6 +1,7 @@
 import { createBagEditor } from './ui/bag-editor.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
+import { RANGE_POLE_COLOUR, rangePoleFaces } from './engine/range-poles.mjs';
 
 /* ===========================================================================
    Ängsö Golfklubb — a course on a Mälaren peninsula at Stora Bodarna.
@@ -8839,7 +8840,13 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
      net on its poles along the sides the trace names. The net is its own
      mesh because it is see-through; everything else joins the batch. */
   const RF = M.scenery.rangeFacilities;
-  stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, nets: (RF.nets || []).length,
+  for (const { c, height } of RF?.poles ?? []) {
+    const ground = terrainH(...c);
+    for (const { corners } of rangePoleFaces(c, height)) {
+      quad(...corners.map(([x, up, z]) => [x, ground + up, z]), L(RANGE_POLE_COLOUR));
+    }
+  }
+  stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, poles: (RF.poles || []).length, nets: (RF.nets || []).length,
     netHeight: RF.netHeight ?? null, netPostPitch: RF.netPostPitch ?? null } : null;
   const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
     facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);

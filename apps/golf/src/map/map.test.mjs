@@ -16,7 +16,7 @@ import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
 import { createCamera, createFlight, EYE_FOV_DEGREES } from './map-camera.mjs';
 import { createDetailTexture } from './map-detail.mjs';
 import { bakeHillShade, SHADE_SIZE, shadeKey, SHADOW_REACH } from './map-horizon.mjs';
-import { HOUSE_FLOATS, raiseHouses } from './map-houses.mjs';
+import { HOUSE_FLOATS, raiseHouses, raiseRangePoles } from './map-houses.mjs';
 import { hitGreen, newRound, parseRound, roundTotals, scoreName, stablefordPoints, strokeKeys, strokesReceived } from './map-score.mjs';
 import { buildMapCourse, validSurroundings, MAP_KNOWS } from './map-course.mjs';
 import { createTeeWatch, nextHole, TEE_DWELL_MS } from './map-follow.mjs';
@@ -1290,6 +1290,19 @@ describe('what covers the ground', () => {
     const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
     expect(course.features.rangeMarkers).toHaveLength(3);
     expect(course.features.mats).toHaveLength(15);
+    const poles = course.features.rangePoles;
+    expect(poles.map(pole => [pole.id, pole.height])).toEqual([
+      ['range-pole-south', 5.5], ['range-pole-middle', 6], ['range-pole-north', 5.5],
+    ]);
+    for (const { id, c, height } of poles) {
+      expect(course.features.poles).toContainEqual(c);
+      const mesh = raiseRangePoles([{ id, c, height }], () => 17);
+      const vertices = Array.from({ length: mesh.length / HOUSE_FLOATS }, (_, i) => mesh.slice(i * HOUSE_FLOATS, (i + 1) * HOUSE_FLOATS));
+      expect(vertices).toHaveLength(48);
+      expect(Math.max(...vertices.map(v => v[1]))).toBe(height);
+      expect(vertices.every(v => v[3] === 17 && Math.hypot(v[0] - c[0], v[2] - c[1]) < 0.1)).toBe(true);
+    }
+    expect(course.features.nets).toHaveLength(0);
     expect(course.features.rangeMarkers.every(r => r.length === 8)).toBe(true);
   });
 

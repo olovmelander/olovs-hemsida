@@ -743,6 +743,7 @@ async function start() {
     awaitingAppearance: true,
     rules,
     structures: course.features.structures,
+    rangePoles: course.features.rangePoles,
     onChange: invalidate,
   });
   if (MEASURED_ROOFS) {

@@ -45,6 +45,10 @@ test('Lost traced target, missing facade association and the old oversize puttin
   assert.match(check().join('\n'),/missing traced practice_green chipping-target-1/);
   models[0].model.scenery.mappedFeatures.find(f=>f.id==='field-marker-3').material='turf';
   assert.match(check().join('\n'),/wrong material for field-marker-3/);
+  models[0].model.scenery.rangeFacilities.poles[0].height++;
+  assert.match(check().join('\n'),/compiled range pole differs from survey range-pole-south/);
+  layer.features.find(f=>f.id==='range-pole-north').geometry.coordinates[0]++;
+  assert.match(check().join('\n'),/range pole differs from measured inventory: range-pole-north/);
   models[0].model.scenery.rangeFacilities.bays.pop();
   assert.match(check().join('\n'),/both modes need the individually placed mats/);
 });

@@ -65,6 +65,8 @@ The current source inventory and per-side verdicts are in `inventory.json` and `
 
 Four bright objects and their shadows occur in the range field in July 2019 and April 2021. Three of the four sites have smaller dark marks in May 2023 and June 2025. The June outlines cover about 1.6 × 1.3, 0.6 × 0.6 and 0.6 × 0.5 m, including any shadow. The field layer keeps their dark footprints. The second site's current disposition, equipment shape, height, markings and nets are unknown. This field inventory is separate from the mown circles on the short-game area.
 
+The 8 April 2025 round shows bare upright poles and a picnic table behind the outdoor mats at 01:03. Shadows rotate between the May 2023 and June 2025 flights. Their axes intersect at three footings along the east gravel edge. Terrain-corrected shadow lengths give estimated heights of 5.5, 6 and 5.5 m from south to north. The detailed and lightweight courses use those same three positions. The table lacks a unique match in the June image. The dated frames, shadow lengths and uncertainties are recorded in [the acquisition receipt](../../geo_data/course-v2/tjusta/acquisition/on-course-footage.json).
+
 ## What the first build got wrong
 
 - The cross wing's roofs were first run 2.2 m into the barn, and their eaves stuck out across the barn's north

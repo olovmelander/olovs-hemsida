@@ -186,6 +186,11 @@ def add_facility(spec, poly, st):
 for spec in dec['facilities']:
     if 'matInventory' in spec:
         equipment = tt.load_json(ROOT / spec['matInventory'])['equipment']
+        for pole in equipment.get('poles', []):
+            facilities.append({'type': 'Feature', 'id': pole['id'],
+                               'properties': {'kind': 'range_pole', 'parentFacilityId': spec.get('parent'),
+                                              'sourceId': equipment['poleSurvey'], 'heightMetres': pole['heightMetres']},
+                               'geometry': {'type': 'Point', 'coordinates': pole['centre']}})
         spec = {**spec, 'line': equipment['matCentres'], 'placement': 'mat-centres', 'centreEvidence': equipment['baysBasis']}
     if 'line' in spec:
         # a line facility (the range's bay line) is kept as given: it is a reading off the photo, not an edge to snap

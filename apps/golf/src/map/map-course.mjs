@@ -203,11 +203,13 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     powerLines: power.flatMap(each => lines(each?.lines)),
     masts: [...power.flatMap(each => (each?.towers ?? [])), ...(far?.towers ?? []).map(item => item.c),
       ...(infra.mappedPoints ?? []).filter(item => item.tags?.man_made === 'mast').map(item => item.c)].filter(isPoint).map(place),
-    poles: power.flatMap(each => (each?.poles ?? []).filter(isPoint)).map(place),
+    poles: [...power.flatMap(each => each?.poles ?? []), ...(scenery.rangeFacilities?.poles ?? []).map(pole => pole.c)]
+      .filter(isPoint).map(place),
     pitches: [...(infra.pitches ?? []), ...(far?.sports ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), court: /tennis|padel/.test(item.sport ?? '') || item.kind === 'track' })),
     pistes: rings(far?.pistes),
     rangeMarkers: rings(rangeMarkers),
+    rangePoles: (scenery.rangeFacilities?.poles ?? []).map(({ id, c, height }) => ({ id, c: place(c), height })),
     mats: rings([...traced.mats, ...(scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) => [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]])]),
     paved: rings(traced.paved),
     bareGround: rings(traced.bare),

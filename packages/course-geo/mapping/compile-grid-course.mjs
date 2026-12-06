@@ -412,6 +412,16 @@ export function compileGridCourse({
       /* A range's tee line, as a line: the engine lays a strip, a mat in every bay and a divider between bays along it
          (scenery.rangeFacilities.bays), and the phone map draws a mat at each bay. Kept as points one bay apart, so both
          read the same bays. */
+      if (p.kind === 'range_pole') {
+        const c = f.geometry.coordinates;
+        if (f.geometry.type !== 'Point' || !Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite) ||
+            !p.sourceId || !Number.isFinite(p.heightMetres) || p.heightMetres <= 0) {
+          throw new Error(`${f.id}: a range pole needs a measured position, height and source`);
+        }
+        const range = scenery.rangeFacilities ??= {};
+        (range.poles ??= []).push({ id: f.id, c: local(c), height: p.heightMetres, sourceId: p.sourceId });
+        continue;
+      }
       if (p.kind === 'range_bay_line') {
         if (f.geometry.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${f.id}: a bay line is a LineString`);
         const pitch = Number.isFinite(p.bayPitch) && p.bayPitch > 1 ? p.bayPitch : 3;

@@ -78,6 +78,57 @@
   },
   {
    "type": "Feature",
+   "id": "range-pole-south",
+   "properties": {
+    "kind": "range_pole",
+    "parentFacilityId": "driving-range",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+    "heightMetres": 5.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669089,
+     6611535
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "range-pole-middle",
+   "properties": {
+    "kind": "range_pole",
+    "parentFacilityId": "driving-range",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+    "heightMetres": 6
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669095,
+     6611558
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "range-pole-north",
+   "properties": {
+    "kind": "range_pole",
+    "parentFacilityId": "driving-range",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+    "heightMetres": 5.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669101,
+     6611581
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "range-bay-line",
    "properties": {
     "kind": "range_bay_line",
