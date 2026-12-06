@@ -751,20 +751,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       return;
     }
     if (resumeSlot.querySelector('[data-near]')) return;
-    if (!last) { resumeSlot.innerHTML = ''; return; }
-    const { course, mode } = last;
-    resumeSlot.innerHTML = `
-      <button class="home-resume" type="button" data-resume data-club-id="${esc(clubIdFor(course.slug))}">
-        <span class="hr-thumb" style="background-image:url('${poster(course.slug)}')" aria-hidden="true"></span>
-        <span class="hr-text">
-          <span class="hr-kicker">Senast öppnad · ${MODES[mode].label}</span>
-          <span class="hr-name">${esc(courseCaption(course))}</span>
-        </span>
-        <span class="hr-go" aria-hidden="true">${ARROW}</span>
-      </button>`;
-    const btn = resumeSlot.querySelector('[data-resume]');
-    btn.setAttribute('aria-label', `Öppna ${layoutLabel(course)} i ${MODES[mode].label}`);
-    btn.addEventListener('click', () => onResume(course.slug, mode));
+    resumeSlot.innerHTML = '';
   }
 
   /* The sheet of this device's own GPS round: end it and keep it (when holes are played), or remove it. */

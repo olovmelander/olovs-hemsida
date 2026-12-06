@@ -8,6 +8,7 @@ import '../styles/friends.css';
 import { parseBag } from '../engine/caddie.js';
 import { groupCourses, layoutLabel } from './course-clubs.mjs';
 import { getCloudState, signInDevLocal, signInWithGoogle, subscribeCloud } from './cloud.mjs';
+import { liveReliveUrl, reliveUrl } from './router.js';
 import { exampleData, exampleSocialData } from './stats-model.mjs';
 import {
   acceptFriend,
@@ -100,13 +101,16 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     if (!exampleCache || exampleCache.firstSlug !== first18) {
       const bag = parseBag(null);
       const ex = exampleData({ courses, bag });
+      const sampleRound = ex.rounds.find(r => r.course === first18) || ex.rounds[0] || null;
       exampleCache = {
         firstSlug: first18,
+        sampleRoundId: sampleRound?.id ?? null,
         social: exampleSocialData({ courses, bag, ...ex }),
       };
     }
     return exampleCache.social;
   }
+  const hasDetailed3D = slug => courses.some(c => c.slug === slug && c.status !== 'mapping');
   const canShowExample = () => courses.some(c => c.holes === 18 && c.status !== 'mapping');
 
   const view = {
@@ -163,9 +167,9 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     const [res, actRes] = await Promise.all([fetchFriends(), fetchFriendsActivity()]);
     if (seq !== loadSeq || view.example) return;
     view.loading = false;
+    const prevJson = hadData ? JSON.stringify({ data: view.data, activity: view.activity }) : '';
     if (actRes.ok) view.activity = actRes.data;
     if (res.ok) {
-      const prevJson = hadData ? JSON.stringify({ data: view.data, activity: view.activity }) : '';
       view.data = res.data;
       view.error = '';
       if (view.compareHandle) { loadComparison(); return; }
@@ -293,9 +297,11 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
     const exLive = friends[0] ? [{
       player: friends[0],
       course: exCourse?.slug || 'angso',
+      roundId: exampleCache?.sampleRoundId || 1,
       playingHole: 11,
       holesPlayed: 10,
       strokes: 43,
+      shotCount: 24,
       updatedAt: Date.now() - 2 * 60000,
       scores: [
         { n: 1, strokes: 4 }, { n: 2, strokes: 5 }, { n: 3, strokes: 3 }, { n: 4, strokes: 5 }, { n: 5, strokes: 4 },
@@ -623,23 +629,33 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
       <div class="fr-card-head">
         <div>
           <h2><span class="fr-live-dot" aria-hidden="true"></span>Live på banan nu (${live.length})</h2>
-          <p class="fr-muted">Vänner som valt att visa sitt scorekort live under rundan.</p>
+          <p class="fr-muted">Vänner som delar scorekort och slag live i 3D under rundan.</p>
         </div>
         ${!isExample ? '<button class="set-link" type="button" data-refresh-activity>Uppdatera</button>' : ''}
       </div>
-      <div class="fr-live-list">${live.map(item => `<details class="fr-live-item">
-        <summary>
-          <div class="fr-person">
-            ${avatarHtml(item.player)}
-            <div class="fr-person-meta">
-              <b>${esc(item.player.displayName)}</b>
-              <small>${esc(courseName(item.course))} · Hål ${item.playingHole} · ${item.holesPlayed} spelade · ${esc(relativeMinutes(item.updatedAt))}</small>
+      <div class="fr-live-list">${live.map(item => {
+        const canWatch3D = hasDetailed3D(item.course);
+        const watchHref = !canWatch3D ? ''
+          : isExample ? (exampleCache?.sampleRoundId ? reliveUrl(item.course, exampleCache.sampleRoundId, { example: true }) : '')
+          : (item.player?.userId && item.roundId ? liveReliveUrl(item.course, item.player.userId, item.roundId, { hole: item.playingHole }) : '');
+        const shotsNote = item.shotCount > 0 ? ` · ${item.shotCount} slag i 3D` : '';
+        return `<div class="fr-live-item">
+          <div class="fr-live-head">
+            <div class="fr-person">
+              ${avatarHtml(item.player)}
+              <div class="fr-person-meta">
+                <b>${esc(item.player.displayName)}</b>
+                <small>${esc(courseName(item.course))} · Hål ${item.playingHole} · ${item.holesPlayed} spelade${shotsNote} · ${esc(relativeMinutes(item.updatedAt))}</small>
+              </div>
+            </div>
+            <div class="fr-live-right">
+              <span class="fr-live-score"><b>${item.strokes || '–'}</b><small>slag</small></span>
+              ${watchHref ? `<a class="set-primary" href="${esc(watchHref)}">Följ i 3D →</a>` : ''}
             </div>
           </div>
-          <span class="fr-live-score"><b>${item.strokes || '–'}</b><small>slag</small></span>
-        </summary>
-        ${item.scores?.length ? `<div class="fr-live-holes">${item.scores.map(h => `<span><small>H${h.n}</small><b>${h.picked ? '×' : h.strokes}</b></span>`).join('')}</div>` : ''}
-      </details>`).join('')}</div>
+          ${item.scores?.length ? `<div class="fr-live-holes">${item.scores.map(h => `<span><small>H${h.n}</small><b>${h.picked ? '×' : h.strokes}</b></span>`).join('')}</div>` : ''}
+        </div>`;
+      }).join('')}</div>
     </section>` : '';
 
     const feedHtml = feed.length ? `<section class="fr-card fr-feed-card">
@@ -649,22 +665,28 @@ export function buildFriends({ courses, onBack, onCompare, onList, onToggleExamp
           <p class="fr-muted">Avslutade rundor från dina vänner de senaste 90 dagarna.</p>
         </div>
       </div>
-      <ul class="fr-list">${feed.slice(0, 8).map(item => `<li class="fr-row fr-feed-row">
-        <div class="fr-person">
-          ${avatarHtml(item.player)}
-          <div class="fr-person-meta">
-            <b>${esc(item.player.displayName)} · ${esc(courseName(item.course) || item.courseName)}</b>
-            <small>${esc(shortDate(item.date))} · ${item.holesPlayed} hål${item.tee ? ` · Tee ${esc(item.tee)}` : ''}${item.points != null ? ` · ${item.points} p` : ''}</small>
+      <ul class="fr-list">${feed.slice(0, 8).map(item => {
+        const canLiveReplay = !isExample && !item.shareToken && item.liveReplay && hasDetailed3D(item.course) && item.player?.userId && item.roundId;
+        const replayHref = item.shareToken
+          ? `#delad/${encodeURIComponent(item.shareToken)}`
+          : canLiveReplay ? liveReliveUrl(item.course, item.player.userId, item.roundId) : '';
+        return `<li class="fr-row fr-feed-row">
+          <div class="fr-person">
+            ${avatarHtml(item.player)}
+            <div class="fr-person-meta">
+              <b>${esc(item.player.displayName)} · ${esc(courseName(item.course) || item.courseName)}</b>
+              <small>${esc(shortDate(item.date))} · ${item.holesPlayed} hål${item.tee ? ` · Tee ${esc(item.tee)}` : ''}${item.points != null ? ` · ${item.points} p` : ''}${canLiveReplay ? ' · 3D i 24 tim' : ''}</small>
+            </div>
           </div>
-        </div>
-        <div class="fr-feed-right">
-          <span class="fr-feed-score"><b>${item.strokes}</b><small>${item.toPar === 0 ? '±0' : `${item.toPar > 0 ? '+' : '−'}${Math.abs(item.toPar)}`}</small></span>
-          <div class="fr-actions">
-            ${item.shareToken ? `<a class="set-primary" href="#delad/${encodeURIComponent(item.shareToken)}">Se i 3D →</a>` : ''}
-            ${item.player.handle ? `<button class="set-link" type="button" data-open-compare="${esc(item.player.handle)}">Jämför</button>` : ''}
+          <div class="fr-feed-right">
+            <span class="fr-feed-score"><b>${item.strokes}</b><small>${item.toPar === 0 ? '±0' : `${item.toPar > 0 ? '+' : '−'}${Math.abs(item.toPar)}`}</small></span>
+            <div class="fr-actions">
+              ${replayHref ? `<a class="set-primary" href="${esc(replayHref)}">Se i 3D →</a>` : ''}
+              ${item.player.handle ? `<button class="set-link" type="button" data-open-compare="${esc(item.player.handle)}">Jämför</button>` : ''}
+            </div>
           </div>
-        </div>
-      </li>`).join('')}</ul>
+        </li>`;
+      }).join('')}</ul>
     </section>` : '';
 
     return `${liveHtml}${feedHtml}`;

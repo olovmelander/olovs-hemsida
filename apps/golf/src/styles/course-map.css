@@ -1253,7 +1253,37 @@ a.map-row-next { text-decoration: none; }
 }
 .map-action[hidden] { display: none; }
 .map-action:disabled { opacity: .7; }
-.map-action-quiet { background: none; color: var(--over); }
+.map-action-quiet {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: none;
+  color: var(--over);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.map-action-quiet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bv-danger);
+  opacity: 0.36;
+  transform: scaleX(var(--hold-p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.map-action-quiet.is-armed {
+  border: 1px solid var(--bv-danger);
+  color: var(--bv-ink-1);
+  background: var(--bv-surface-3);
+  touch-action: none;
+}
+.map-action-quiet.is-holding {
+  border: 1px solid var(--bv-danger);
+  color: var(--bv-ink-1);
+}
 .map-download { width: 100%; }
 
 #boot.map-load-failed :is(.boot-logo, #bar, .status-pulse) { display: none; }
