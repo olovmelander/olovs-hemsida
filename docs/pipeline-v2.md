@@ -563,6 +563,7 @@ Each row is a fault that happened, and what stands in its way now.
 | Trees placed worse than they should be | the held-out benchmark | 7 |
 | Prepared data that no longer matches the code | `check-prepared-startup.mjs`, `check-prepared-water.mjs` | 8 |
 | A shader over the varying limit, a console error at start | `check-gpu-clean-boot.mjs` (in the GPU pass) | 8 |
+| An older ground is sent to take native review pictures before it has a production profile or a dated photo pin | The photographer, release check and Course Doctor name the missing input. The doctor identifies the production profile at stage 5 or the acquisition at stage 1. | 1, 5, 6 |
 | A check that needs a private file | the rehearsal in a clean worktree | 8 |
 | A walkthrough that has gone stale | its test | always |
 

@@ -50,6 +50,7 @@ import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.
 import { checkGroundQuality } from './check-course-quality.mjs';
 import { MISSING_WATER_PREPARATION } from './course-draw-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
+import { reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const exists = file => fs.existsSync(path.join(ROOT, file));
@@ -361,10 +362,14 @@ export function treeFinding(groundId, tree) {
 
 export function releaseFindings(groundId, root = ROOT, admission = undefined) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
-  const pictures = `BANVY_GPU=1 node tools/course-review-pictures.mjs --ground ${groundId}, then the course-reviewer agent on the sheets, then node packages/course-workflow/visual-review.mjs --ground ${groundId} --record <verdicts.json>`;
+  const pictures = `BANVY_GPU=1 node tools/course-review-pictures.mjs --ground ${groundId}, then node tools/course-review-run.mjs --ground ${groundId} --record`;
   const admitted = admission === undefined ? currentVisualAdmission(root, JSON.parse(fs.readFileSync(path.join(root, `course-workflows/${groundId}/workflow.json`), 'utf8'))) : admission;
-  if (!admitted) {
-    say('todo', 'release', 'no reviewer\'s verdict: draw every hole in both modes and have the course-reviewer look', pictures);
+  if (!admitted?.ready) {
+    const photo = reviewPhotoInput(root, groundId);
+    if (photo.problem) out.push({ level: 'todo', about: 'release', stage: photo.stage, text: photo.problem, evidence: photo.evidence, run: photo.run });
+  }
+  if (!admitted?.review) {
+    if (!out.length) say('todo', 'release', "No reviewer's verdict. Draw every native view in both modes and record the independent review.", pictures);
     return out;
   }
   const record=admitted.review;
