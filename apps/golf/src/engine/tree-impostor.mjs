@@ -21,11 +21,13 @@ import {
   Fn, float, vec2, vec3, vec4, color, uv, attribute, varying, texture, cameraPosition, uniform,
   cameraProjectionMatrix, cameraWorldMatrix,
   normalize, abs, floor, fract, select, dot, pow, saturate, sin, cos, smoothstep,
+  interleavedGradientNoise, screenCoordinate,
   transformNormalToView, positionWorld, positionGeometry, normalWorldGeometry,
 } from 'three/tsl';
 import { treeFadeMask, createFadeAttribute } from './tree-fade.mjs';
 import { paintedFoliageColour, foliageLight, foliageSurfacePigment, foliageFacingSun, leafNormal, crownSunToward, IMPOSTOR_BACK_EDGE } from './ghibli-foliage-material.mjs';
 import { coverOpaqueBackdrop } from './msaa-coverage.mjs';
+import { isBroadleaf } from './snow.mjs';
 
 /** The harness's debug switch for materials built with `debug: true`:
  *  0 view-space normal, 1 dot(normal, view) in world, 2 the same in the
@@ -392,10 +394,13 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
   }
   crownAlbedo.dispose(); trunkAlbedo.dispose(); crownNormal.dispose(); trunkNormal.dispose();
 
-  if (into) return into;
+  if (into) {
+    into.bare.value = bare ? 1 : 0;
+    return into;
+  }
   return Object.freeze({
     albedo: albedoTarget.texture, normal: normalTarget.texture,
-    targets: [albedoTarget, normalTarget],
+    targets: [albedoTarget, normalTarget], bare: uniform(bare ? 1 : 0),
     framesPerSide, frameSize, size, radius, centreY, height, trunkColor: trunkBase,
     foliage: foliage ? { key: foliage.key, realistic: foliage.realistic === true,
       woodland: foliage.woodland === true, playingHeight: foliage.playingHeight === true, meshTier: foliage.meshTier } : null,
@@ -414,7 +419,7 @@ const enableImpostorCoverage = coverOpaqueBackdrop;
  * crossfades (`fade`), `aFade` (engine/tree-fade.mjs). The quad's own `uv`
  * runs 0..1.
  */
-export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn = float(0), roughness = 0.92, debug = null, fade = false, backLight = true, sunlit = null, canopy = false, crownSun = null } = {}) {
+export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn = float(0), roughness = 0.92, debug = null, fade = false, temporalCoverage = false, backLight = true, sunlit = null, canopy = false, crownSun = null } = {}) {
   const material = atlas.foliage ? new THREE.MeshBasicNodeMaterial() : new THREE.MeshStandardNodeMaterial({ roughness, metalness: 0, flatShading: false });
   const n = atlas.framesPerSide;
   const cell = 1 / n;
@@ -545,6 +550,13 @@ export function createImpostorMaterial(atlas, { crownBase, sunDirection, autumn 
     // Colour has already sampled both atlases before this discard. Keep
     // empty texels out of the depth buffer, including single-sample capture.
     coverage.lessThanEqual(0.001).discard();
+    // Temporal AA renders the scene with one sample. Without a coverage test
+    // even a mip texel with a sliver of wood becomes a whole opaque pixel.
+    // Quantise the bare atlas spatially, keeping the projected share of wood.
+    if (temporalCoverage && atlas.foliage && isBroadleaf(atlas.foliage.key)) {
+      const threshold = interleavedGradientNoise(screenCoordinate.xy);
+      atlas.bare.greaterThan(0.5).and(coverage.lessThanEqual(threshold)).discard();
+    }
     if (fade) treeFadeMask().not().discard();
     return coverage;
   })();
