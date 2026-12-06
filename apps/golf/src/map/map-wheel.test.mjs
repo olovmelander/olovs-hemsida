@@ -122,4 +122,18 @@ describe('a club wheel following a new target', () => {
     emit('pointerup');
     expect(onChoose).toHaveBeenCalledExactlyOnceWith(bag[1]);
   });
+
+  it('invokes onTapSelected only when tapping the already-selected center club', () => {
+    const onTapSelected = vi.fn();
+    const { wheel, list, emit } = setup({ holdToLock: false, onTapSelected });
+    wheel.rest('iron', { reclaim: true });
+    // Tap adjacent club (wedge) -> scrolls to wedge, does not fire onTapSelected
+    emit('pointerdown', { target: list.children[bag.length + 2], clientX: 5, clientY: 5 });
+    emit('pointerup');
+    expect(onTapSelected).not.toHaveBeenCalled();
+    // Tap wedge again now that it is centered -> fires onTapSelected
+    emit('pointerdown', { target: list.children[bag.length + 2], clientX: 5, clientY: 5 });
+    emit('pointerup');
+    expect(onTapSelected).toHaveBeenCalledExactlyOnceWith(bag[2]);
+  });
 });
