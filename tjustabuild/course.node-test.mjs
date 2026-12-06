@@ -5,6 +5,9 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { pointInPoly, polyArea, polyLen } from '../geobuild/lib.mjs';
 import { verifyScorecard } from '../packages/course-geo/intake/verify-scorecard.mjs';
+import { fileURLToPath } from 'node:url';
+import { makeLocalProjector } from '../packages/course-geo/mapping/compile-grid-course.mjs';
+import { groundRangeMowingSurveys, ringOverlapArea, surveyedRangeBedErrors } from '../tools/course-range-bed.mjs';
 
 const read = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 const TEES = ['gul', 'rod'];
@@ -226,4 +229,38 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   assert.equal(model.scenery.rangeFacilities.placement, 'mat-centres');
   assert.equal(model.scenery.rangeFacilities.dividers, false);
   assert.equal(model.water.length, 29);
+});
+
+test('the published range edge retains the dry verge and leaves the surveyed vegetated bed exposed', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const [survey] = groundRangeMowingSurveys(root, 'tjusta', ['tjustabuild']);
+  const local = makeLocalProjector(read('./mapping/course-input.json').frame);
+  const field = model.scenery.range[0];
+  const channel = model.streams.find(s => s.id === survey.fieldOverlapControl.streamId);
+  assert.equal(channel.reviewedBanks.length, 143);
+  assert.deepEqual(surveyedRangeBedErrors(model, survey), []);
+  for (const { outsideMowing, insideMowing } of survey.controlStations) {
+    assert.equal(pointInPoly(...local(outsideMowing), field), false);
+    assert.equal(pointInPoly(...local(insideMowing), field), true);
+  }
+  const join = local(survey.retainedNorthJoin);
+  const stop = field.findIndex(([x, z]) => Math.hypot(x - join[0], z - join[1]) < .02);
+  assert.ok(stop > 0);
+  const old = [...field.slice(0, stop + 1), local(survey.originalNorthwestCorner)];
+  const broken = { ...model, scenery: { ...model.scenery, range: [old] } };
+  assert.match(surveyedRangeBedErrors(broken, survey).join(' '), /range-boundary-channel: range field 1 paints 308\.0[0-9] m/);
+  const mown = { ...survey, fieldOverlapControl: { ...survey.fieldOverlapControl, disposition: 'observed-mown' } };
+  assert.deepEqual(surveyedRangeBedErrors(broken, mown), []);
+  assert.match(surveyedRangeBedErrors(broken, { ...mown, observation: '' })[0], /needs its source/);
+  // Sharing a bank is legal. A narrow band crossing between measured sections has real area.
+  const square = [[0,0],[4,0],[4,4],[0,4]];
+  assert.equal(ringOverlapArea(square, [[4,0],[5,0],[5,4],[4,4]]), 0);
+  assert.ok(Math.abs(ringOverlapArea(square, [[1,-1],[1.1,-1],[1.1,5],[1,5]]) - .4) < 1e-8);
+  assert.deepEqual(groundRangeMowingSurveys(root, 'bro-hof', ['brohofbuild','brohofcastlebuild']), []);
+  for (const ground of ['brohofbuild','brohofcastlebuild']) {
+    const bro = read('../' + ground + '/course-model.json');
+    assert.equal(bro.scenery.range[0].length, 26);
+    assert.ok(bro.vegetation.wetland.length);
+    assert.equal(ringOverlapArea(bro.scenery.range[0], bro.vegetation.wetland[0]), 0);
+  }
 });

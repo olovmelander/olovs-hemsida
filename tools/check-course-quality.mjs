@@ -38,6 +38,7 @@ import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { MISSING_WATER_PREPARATION, routingDrawProof } from './course-draw-proof.mjs';
+import { groundRangeMowingSurveys, surveyedRangeBedErrors } from './course-range-bed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -132,6 +133,8 @@ export function checkGroundQuality({
   const firstCourse = readJson(path.join(publicRoot, entries[0].manifest.url));
   const reviewed = groundCrossings(entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build), repoRoot);
   const crossing = reviewed?.inputs, crossings = reviewed?.report;
+  const mowingSurveys = groundRangeMowingSurveys(repoRoot, groundId,
+    entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build));
   if (crossings) errors.push(...crossings.errors);
   const traceFile = path.join(repoRoot, tracedWaterPath(groundId));
   const traced = crossing && fs.existsSync(traceFile) ? readJson(traceFile) : null;
@@ -167,6 +170,9 @@ export function checkGroundQuality({
       continue;
     }
     const { vectors, header } = readPackVectors(path.join(publicRoot, packEntry.packUrl));
+    for (const survey of mowingSurveys) {
+      errors.push(...surveyedRangeBedErrors(vectors, survey).map(message => entry.slug + ': ' + message));
+    }
     let draw = null;
     if (crossing) {
       const buildDir = path.join(repoRoot, packEntry.build);

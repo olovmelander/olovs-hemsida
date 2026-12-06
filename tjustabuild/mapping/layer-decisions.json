@@ -11,7 +11,7 @@
   {
    "id": "driving-range",
    "kind": "range_field",
-   "why": "the mown field between the ditch, the wood and the scrub, hit westwards from the mat strip",
+   "why": "The west mowing edge follows the photographed range-side verge of w1116909370 across the June 2025, May 2023 and April 2021 flights. The dry verge and vegetated channel start outside the cut. The remaining boundaries retain the reviewed field footprint.",
    "reach": 0,
    "ring": [
     [
@@ -55,10 +55,55 @@
      6611726
     ],
     [
-     668900,
-     6611730
+     668954.36,
+     6611726.61
+    ],
+    [
+     668941.95,
+     6611727.32
+    ],
+    [
+     668933.14,
+     6611727.09
+    ],
+    [
+     668928.03,
+     6611726.05
+    ],
+    [
+     668924.99,
+     6611725.0
+    ],
+    [
+     668922.26,
+     6611723.28
+    ],
+    [
+     668917.65,
+     6611719.38
+    ],
+    [
+     668908.61,
+     6611710.25
+    ],
+    [
+     668902.53,
+     6611702.74
+    ],
+    [
+     668897.82,
+     6611694.76
+    ],
+    [
+     668885.36,
+     6611669.17
+    ],
+    [
+     668867.25,
+     6611634.0
     ]
-   ]
+   ],
+   "mowingEdgeSurvey": "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json"
   },
   {
    "id": "range-bay-line",
