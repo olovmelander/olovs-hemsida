@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "reviewedOn": "2026-12-06",
+  "coordinateSystem": "EPSG:3006 metres. Original-image pixels are (column, row) from the upper left.",
+  "sources": [
+    {
+      "id": "tjusta-club-dji-11369",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155202_0210_D.jpg",
+      "publicMediaId": 11369,
+      "recorded": "2025-10-20T15:52:02",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-23T10:57:31",
+      "pixels": [
+        4032,
+        2268
+      ],
+      "bytes": 7206840,
+      "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+      "cameraTags": {
+        "GpsLatitude": 59.599748793,
+        "GpsLongitude": 18.004008421,
+        "AbsoluteAltitude": 134.363,
+        "RelativeAltitude": 101.5,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": -64.1,
+        "GimbalPitchDegree": -14.2
+      },
+      "scope": "Primary oblique. Worn track, two distinct striped playing surfaces, rough island, footbridge and bunker visible."
+    },
+    {
+      "id": "tjusta-club-dji-4002",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155157_0208_D.jpg",
+      "publicMediaId": 4002,
+      "recorded": "2025-10-20T15:51:57",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-21T16:10:24",
+      "pixels": [
+        4032,
+        2268
+      ],
+      "bytes": 6499275,
+      "sha256": "ab92ec5f3efc4f397a6a1252f57bc66c36f9661512b16c2248db856b61b20de9",
+      "cameraTags": {
+        "GpsLatitude": 59.599746862,
+        "GpsLongitude": 18.004011764,
+        "AbsoluteAltitude": 134.463,
+        "RelativeAltitude": 101.6,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": -124.0,
+        "GimbalPitchDegree": -16.2
+      },
+      "scope": "Five seconds earlier at the same airborne position. Faces southwest toward water and greens. Corroborates terrain context; does not expose a closed 15-2 cut."
+    },
+    {
+      "id": "tjusta-club-dji-4045",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020154948_0193_D.jpg",
+      "publicMediaId": 4045,
+      "recorded": "2025-10-20T15:49:48",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-22T08:51:43",
+      "pixels": [
+        2150,
+        3822
+      ],
+      "bytes": 6209879,
+      "sha256": "4d9d916c6896ea2e3111c51e9bec4b038a5e7ed6d37ebf0260f9aba602e30a75",
+      "cameraTags": {
+        "GpsLatitude": 59.600297798,
+        "GpsLongitude": 18.001663643,
+        "AbsoluteAltitude": 79.863,
+        "RelativeAltitude": 47.0,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": 164.7,
+        "GimbalPitchDegree": -59.9
+      },
+      "scope": "Southward near-vertical portrait centered on a green, its bunker and water. The candidate fairway lies outside the usable foreground."
+    },
+    {
+      "id": "tjusta-club-dji-4047",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155039_0198_D.jpg",
+      "publicMediaId": 4047,
+      "recorded": "2025-10-20T15:50:39",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-22T08:52:02",
+      "pixels": [
+        2268,
+        4032
+      ],
+      "bytes": 7316217,
+      "sha256": "5eb6ee0e40dbeeb61b2b76c46b41fe8cb69ba89f23c6356954a2f569ee910d47",
+      "cameraTags": {
+        "GpsLatitude": 59.599802322,
+        "GpsLongitude": 18.001799485,
+        "AbsoluteAltitude": 66.663,
+        "RelativeAltitude": 33.8,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": -158.8,
+        "GimbalPitchDegree": -23.9
+      },
+      "scope": "South-southwest portrait of a green next to water. The candidate fairway lies outside the usable foreground."
+    }
+  ],
+  "registration": {
+    "groundReference": {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "asset": "tjustabuild/cache/ortho/2025/overview-2025.tif",
+      "approximatePixelM": 0.32,
+      "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+    },
+    "groundHeights": {
+      "terrainConfig": "tjustabuild/mapping/trace-config.json#terrain",
+      "datum": "RH2000",
+      "gridM": 1,
+      "sha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb"
+    },
+    "rawAircraftPosition3006": [
+      669538.53,
+      6610672.2
+    ],
+    "method": "Read colour original at full size without course rings. Match physical objects on the June ortho and terrain-projected October image using an unmarked 0.25 m grid. Convert readings to original native pixels. Fit a local terrain-aware pinhole using robust least squares to six object groups and eight points. The held-out-object fits drop both ends together when the object has two controls. The disputed surface was never a control. Image identification and ring overlay took place in this order.",
+    "pinhole": {
+      "principalPointPx": [
+        2016,
+        1134
+      ],
+      "parameters": [
+        "horizontal offset east m",
+        "horizontal offset north m",
+        "local camera height m RH2000",
+        "grid yaw deg clockwise from north",
+        "pitch deg upward from horizontal",
+        "roll deg clockwise in the image plane",
+        "focal length px"
+      ],
+      "initial": [
+        0.199049729,
+        5.41227797,
+        91.4996829,
+        -51.8715163,
+        -8.59634265,
+        -2.45591032,
+        2789.16816
+      ],
+      "fitted": [
+        -8.99776,
+        0.98255,
+        106.33329,
+        -49.27814,
+        -12.75469,
+        -1.01673,
+        2786.44098
+      ],
+      "objective": "Minimize east/north-derived pixel x,y residuals plus E-offset/3, N-offset/3, (height-114)/10, roll/2, (focalPixels-2700)/130 with soft L1 loss (scale 3). Bilinear native terrain height. Fitted nuisance parameters describe this local registration only. Direct EXIF projection misses the bridge by roughly 70 m."
+    },
+    "controls": [
+      {
+        "object": "bridge",
+        "landmark": "south-east threshold centre",
+        "epsg3006": [
+          669391.07,
+          6610810.89
+        ],
+        "originalPixel": [
+          2214.7,
+          1742.2
+        ],
+        "fitPx": 2.6,
+        "fitM": 0.45,
+        "leaveObjectOutPx": 22.3,
+        "leaveObjectOutM": 5.04
+      },
+      {
+        "object": "bridge",
+        "landmark": "north-west threshold centre",
+        "epsg3006": [
+          669389.11,
+          6610820.54
+        ],
+        "originalPixel": [
+          2283.0,
+          1695.7
+        ],
+        "fitPx": 0.9,
+        "fitM": 0.11,
+        "leaveObjectOutPx": 17.2,
+        "leaveObjectOutM": 2.34
+      },
+      {
+        "object": "island",
+        "landmark": "north tip",
+        "epsg3006": [
+          669355.18,
+          6610756.79
+        ],
+        "originalPixel": [
+          1330.4,
+          1789.9
+        ],
+        "fitPx": 8.8,
+        "fitM": 1.56,
+        "leaveObjectOutPx": 11.9,
+        "leaveObjectOutM": 2.24
+      },
+      {
+        "object": "island",
+        "landmark": "south tip",
+        "epsg3006": [
+          669358.57,
+          6610732.5
+        ],
+        "originalPixel": [
+          1025.5,
+          1939.6
+        ],
+        "fitPx": 5.8,
+        "fitM": 0.78,
+        "leaveObjectOutPx": 7.3,
+        "leaveObjectOutM": 1.03
+      },
+      {
+        "object": "track",
+        "landmark": "bend by tee centreline",
+        "epsg3006": [
+          669345.89,
+          6610702.32
+        ],
+        "originalPixel": [
+          468.5,
+          2026.8
+        ],
+        "fitPx": 2.9,
+        "fitM": 0.29,
+        "leaveObjectOutPx": 10.0,
+        "leaveObjectOutM": 1.26
+      },
+      {
+        "object": "rough-islet",
+        "landmark": "southern island top edge",
+        "epsg3006": [
+          669331.43,
+          6610693.21
+        ],
+        "originalPixel": [
+          258.4,
+          2009.9
+        ],
+        "fitPx": 19.3,
+        "fitM": 2.99,
+        "leaveObjectOutPx": 30.7,
+        "leaveObjectOutM": 3.9
+      },
+      {
+        "object": "tee",
+        "landmark": "pad centre",
+        "epsg3006": [
+          669334.11,
+          6610708.75
+        ],
+        "originalPixel": [
+          541.7,
+          1891.0
+        ],
+        "fitPx": 25.8,
+        "fitM": 3.55,
+        "leaveObjectOutPx": 35.8,
+        "leaveObjectOutM": 5.61
+      },
+      {
+        "object": "fairway-east",
+        "landmark": "west shoulder of neighbouring striped patch",
+        "epsg3006": [
+          669366.79,
+          6610792.86
+        ],
+        "originalPixel": [
+          1824.7,
+          1716.4
+        ],
+        "fitPx": 4.4,
+        "fitM": 0.65,
+        "leaveObjectOutPx": 12.7,
+        "leaveObjectOutM": 2.0
+      }
+    ],
+    "heldOutRangeM": [
+      1.03,
+      5.61
+    ],
+    "heldOutMedianM": 2.29,
+    "distantIdentityCheck": {
+      "feature": "tjusta-bunker-07-1",
+      "description": "Silhouette centre estimated on the full frame across both visibly bright sand and the dark western portion. This isolated bunker is north of the local controls and was excluded from every fit.",
+      "observedOriginalPixel": [
+        2752,
+        1290
+      ],
+      "mappedCentroid3006": [
+        669350.78,
+        6610930.12
+      ],
+      "predictedOriginalPixel": [
+        2709.1,
+        1306.9
+      ],
+      "residualPx": 46.1,
+      "backProjectedM": 9.54
+    },
+    "precisionLimit": "Geographic attribution of a broad feature only. Local leave-one-object-out errors reach 5.61 m; they do not justify a sub-metre replacement arc or distant extrapolation."
+  },
+  "observations": [
+    {
+      "reader": "First source reader",
+      "blindSequence": "Read full native unmarked original, then matched physical objects to June, then overlaid the disputed identity.",
+      "findings": "A worn tan diagonal track runs past a separate rock/tussock island, through relatively uniform unstriped turf. The track is the visible longitudinal edge claimed by 15-2. Neither end shows a return edge, nor is there an independently visible opposing cut enclosing that strip. Farther east an oval mow and alternating stripes are unmistakable. The broader uphill landing also has separately readable stripes and bounds."
+    },
+    {
+      "reader": "Independent second source reader",
+      "blindSequence": "Read the original and registered bridge, solitary bunker and elongated island before comparing three mapped outlines. Reported interpretation separately.",
+      "findings": "The near-side striped polygon corresponds to 07-3 and the broad uphill striped polygon to 15-1. The putative third narrow diagonal strip follows track wear with no separate enclosing turf edge."
+    }
+  ],
+  "features": [
+    {
+      "id": "tjusta-fairway-15-2",
+      "decision": "Retire the separate fairway identity.",
+      "historicalApproximateBounds3006": [
+        669308.26,
+        6610719.89,
+        669353.12,
+        6610794.17
+      ],
+      "reason": "The June mapping lacked independently demonstrated turf edges on this strip; the registered 20 October photo distinguishes a track through unstriped ground from both neighbouring striped mowing surfaces. This fixes a positive assignment; alternate land use and other seasons remain unclassified."
+    },
+    {
+      "id": "tjusta-fairway-07-3",
+      "decision": "Retain as a positive whole-feature control.",
+      "reason": "Strongly striped foreground oval east of the track and rock/tussock island. Its west shoulder is locally registered."
+    },
+    {
+      "id": "tjusta-fairway-15-1",
+      "decision": "Retain as a positive whole-feature control.",
+      "reason": "Separately visible broad striped uphill landing north of the track."
+    },
+    {
+      "id": "tjusta-fairway-09-2",
+      "decision": "No new edge evidence.",
+      "reason": "The second reader extrapolated the four northwest stations at E669063/N6611091–97 to roughly (2102,782)…(2122,779), and E669079/N6611121 to (2254,781). All are inside the canopy silhouette. These locations are far outside the local fit and the underlying turf is obscured."
+    }
+  ]
+}
