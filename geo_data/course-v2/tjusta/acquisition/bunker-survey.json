@@ -100,6 +100,7 @@
   },
   "municipalSurvey": {
     "authority": "Sigtuna kommun",
+    "coverageCheck": "municipal-elevation-coverage.json",
     "url": "https://www.sigtuna.se/kommun-och-politik/fakta-om-oss/kartor/kart--och-mattjanster.html",
     "orderUrl": "https://e-bmf.sigtuna.se/oversikt/overview/64",
     "description": "The authority supplies terrain TIN and LAS on order in SWEREF 99 18 00, RH 2000. A post-construction capture and coverage of the six locations have not been verified."
