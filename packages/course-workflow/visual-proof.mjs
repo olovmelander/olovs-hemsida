@@ -226,6 +226,8 @@ export function reviewReportProblems(report, { candidate, views }, dir) {
         p.role === 'photo' &&
         (!digest.test(p.source?.acquisitionSha256) ||
           p.source.acquisitionSha256 !== candidate.photo.acquisition.sha256 ||
+          !digest.test(p.source?.rendererSha256) ||
+          p.source.rendererSha256 !== candidate.photo.rendererSha256 ||
           !digest.test(p.source?.reviewSha256) ||
           !(p.source?.coverage >= 0.95) ||
           p.source?.sha256 !== p.sha256 ||
