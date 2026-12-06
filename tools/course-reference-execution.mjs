@@ -56,15 +56,16 @@ function receipts(dir, nested = false) {
     .filter(file => fs.existsSync(file)).sort().reverse().map(file => ({ file, data: read(file) }));
 }
 
-export function assessBoots({ root, slugs, identity, revisions, reports, tool }) {
+export function assessBoots({ root, slugs, identity, revisions, reports, legacy = [], tool }) {
   const rows = [];
   for (const slug of slugs) for (const quality of ['hi', 'lo']) for (const backend of ['webgpu', 'webgl2']) {
     const feature = [slug, quality, backend].join('/');
-    const run = 'BANVY_GPU=1 node tools/gpu-pass.mjs --only ' + slugs.join(',') + ' --steps boot-hi,boot-lo';
+    const run = 'BANVY_GPU=1 node tools/gpu-pass.mjs --only ' + slugs.join(',') + ' --base-ref HEAD --steps boot-hi,boot-lo';
     const current = reports.find(({ data }) => data.quality === quality && data.courses?.includes(slug) && data.backends?.includes(backend));
     const observed = current?.data;
     let problem;
-    if (!observed) problem = 'no candidate-bound boot';
+    const old = !observed && legacy.find(report => report.quality === quality && report.data.rows?.some(row => row.slug === slug && row.backend === backend));
+    if (!observed) problem = old ? 'legacy boot report has no served player or candidate identity' : 'no candidate-bound boot';
     else if (observed.status !== 'complete') problem = 'boot run ' + observed.status + (observed.error ? ': ' + observed.error : '');
     else if (observed.gpu !== true || observed.schema !== 1 || observed.tool !== tool) problem = 'unbound, software or outdated diagnostic';
     else if (!isDeepStrictEqual(observed.candidate?.player, identity.player) ||
@@ -74,7 +75,7 @@ export function assessBoots({ root, slugs, identity, revisions, reports, tool })
       problem = actual.length === 1 ? bootRowProblem(actual[0], quality, backend) : 'missing or duplicated boot result';
     }
     rows.push({ about: 'GPU boots', feature, level: problem ? 'broken' : 'ok', text: feature + ': ' + (problem || '30 clean frames on the requested hardware backend'),
-      evidence: current ? path.relative(root, current.file) : bootDir, ...(problem ? { run } : {}) });
+      evidence: current || old ? path.relative(root, (current || old).file) : bootDir, ...(problem ? { run } : {}) });
   }
   return rows;
 }
@@ -91,8 +92,14 @@ export async function localBootIdentity(root, slugs, builtOnly = false) {
 
 export async function gpuReferenceFindings(root, slugs, revisions) {
   try {
+    const legacy = ['hi', 'lo'].flatMap(quality => {
+      const file = path.join(root, 'output/gpu-pass', 'boot-' + quality + '.json');
+      if (!fs.existsSync(file)) return [];
+      const data = read(file);
+      return data.candidate ? [] : [{ file, quality, data }];
+    });
     return assessBoots({ root, slugs, revisions, identity: await localBootIdentity(root, slugs),
-      reports: receipts(path.join(root, bootDir)), tool: hash(fs.readFileSync(path.join(root, 'tools/check-gpu-clean-boot.mjs'))) });
+      reports: receipts(path.join(root, bootDir)), legacy, tool: hash(fs.readFileSync(path.join(root, 'tools/check-gpu-clean-boot.mjs'))) });
   } catch (error) {
     return [{ about: 'GPU boots', level: 'broken', text: 'Cannot verify GPU boot evidence: ' + error.message,
       run: 'corepack pnpm --filter @banvy/golf build', evidence: bootDir }];

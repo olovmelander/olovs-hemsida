@@ -502,7 +502,7 @@ function readinessFinding(groundId, finding) {
 }
 
 /** Structured diagnostics leave all plotting, GPU work, publication and owner decisions to their producing steps. */
-export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot } = {}) {
+export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot, catalogue = catalogueTable } = {}) {
   if (!Object.hasOwn(readyScopes, scope)) throw new Error(`unknown readiness scope ${scope}; use ${Object.keys(readyScopes).join(', ')}`);
   const reference = scope === 'reference';
   const reviewingRelease = reference || scope === 'release';
@@ -542,7 +542,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
         if (reference) {
           findings.push(...await gpuReferenceFindings(ROOT, slugs, revisions));
           findings.push(await rehearsalReferenceFinding(ROOT, groundId, rehearsalPlan().map(step => step.id), slugs));
-          findings.push(documentFinding(ROOT, 'docs/pipeline-v2.md', () => new Map([['catalogue', catalogueTable()]]), 'catalogue',
+          findings.push(documentFinding(ROOT, 'docs/pipeline-v2.md', () => new Map([['catalogue', catalogue()]]), 'catalogue',
             'node tools/course-walkthrough.mjs --catalogue'));
         }
         try {
@@ -578,7 +578,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (argv.includes('--ready')) {
     const value = flag('ready'), scope = !value || value.startsWith('--') ? 'release' : value;
     const all = [];
-    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR, privateRoot: flag('private-root') ?? undefined }));
+    let catalogueBody;
+    const catalogue = () => catalogueBody ??= catalogueTable();
+    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR, privateRoot: flag('private-root') ?? undefined, catalogue }));
     if (argv.includes('--json')) console.log(JSON.stringify(groundId ? all[0] : all, null, 2));
     else for (const result of all) {
       const limited = result.findings.filter(f => f.status === 'needs-data').length;
