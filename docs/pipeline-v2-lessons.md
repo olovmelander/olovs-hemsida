@@ -267,3 +267,5 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+A winter atlas can contain bare branches while the player draws solid crowns. At Tjusta’s clubhouse the birch and oak atlases contained zero leaf texels after the season switched. Yet the single-sample temporal camera drew 2,559 wood pixels in one patch, against 145 in a four-sample control. Compositing the filtered wood over opaque terrain reduced the temporal count to 233 and retained visible twigs. At Bro Hof Stadium hole 3 the same check reduced the broadleaf contribution from 14,929 pixels to 4,394. The winter capture inspects materials on the actual near and distant batches. See the [native comparison](courses/images/tjusta-winter-bare-branches.jpg).
