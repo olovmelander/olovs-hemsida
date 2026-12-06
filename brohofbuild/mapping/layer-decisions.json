@@ -16,6 +16,7 @@
   {"id":"ortho-creek-stadium-05","at":[649716,6598603]}
  ],
  "facilities": [
+  {"id":"range-mat-stations","kind":"range_bay_line","parent":"driving-range","matInventory":"brohofbuild/facilities/inventory.json","sourceId":"orto-o2-2021","dividers":false,"authoredPart":"range-mat-line"},
   {"id":"driving-range","kind":"range_field","ring":[[648172,6598352],[648196,6598372],[648232,6598396],[648262,6598404],[648300,6598402],[648350,6598404],[648382,6598398],[648398,6598404],[648424,6598392],[648432,6598352],[648434,6598300],[648432,6598262],[648410,6598232],[648444,6598188],[648452,6598176],[648430,6598146],[648404,6598122],[648376,6598106],[648344,6598102],[648314,6598104],[648302,6598132],[648276,6598150],[648244,6598186],[648212,6598232],[648186,6598282],[648172,6598316],[648172,6598352]],"reach":0},
   {"id":"putting-course","kind":"practice_green","material":"putting-turf","seed":[648740,6598060],"cap":110,"close":5,"reach":1.5,"parent":"the-putting-course"},
   {"id":"practice-green-first-tee","kind":"practice_green","material":"putting-turf","seed":[648697,6598203],"cap":26},

@@ -50,6 +50,7 @@ function countMeshTriangles(json) {
 export function validateFacilityManifest({
   manifestPath,
   publicRoot = path.join(ROOT, 'apps/golf/public'),
+  candidateGlb = null,
   maxLinearLuminance = DEFAULT_MAX_LUMINANCE,
   maxTriangles = DEFAULT_MAX_TRIANGLES,
 }) {
@@ -67,7 +68,7 @@ export function validateFacilityManifest({
     errors.push('manifest.facilities must be a non-empty array');
   }
 
-  const glbPath = path.resolve(publicRoot, manifest.asset.url);
+  const glbPath = candidateGlb ?? path.resolve(publicRoot, manifest.asset.url);
   if (!fs.existsSync(glbPath)) {
     errors.push(`GLB asset not found at ${glbPath}`);
     return { valid: false, errors, warnings, summary: null };

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex facility reviewer, individual CPU source/model comparisons",
+  "reviewedOn": "2026-12-06",
+  "views": [
+    {
+      "id": "castle-entrance",
+      "photoSha256": "634815fe7ff3c6f34780545a34bd7dfb6e0361e19a136fe71e68ab1811ca8e2e",
+      "modelSha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
+      "sheetSha256": "7435e88e80b73c7244663b1103e8e27568ae141484a17933b24eab59c16b6fca",
+      "outcome": "qualified",
+      "observation": "The low wings, central porch, row of arched upper openings, clock and tower agree with the north-end photograph.",
+      "limitation": "Avenue trees obscure the extremes of the wings. The spire above the measured 38.9 m datum and the south facade remain estimates."
+    },
+    {
+      "id": "gate-entrance",
+      "photoSha256": "634815fe7ff3c6f34780545a34bd7dfb6e0361e19a136fe71e68ab1811ca8e2e",
+      "modelSha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
+      "sheetSha256": "c08288c0478912ebb3913fac4f6b5b91b47a1e80f85f8eb2690f8f3f87d78c42",
+      "outcome": "qualified",
+      "observation": "The central pair of ball-topped piers, smaller side piers, tapering walls and iron gates line up along the northern avenue in both panels.",
+      "limitation": "The royal crest and fine iron ornament are simplified. The plain preview omits the avenue grade, trees and path."
+    }
+  ]
+}
