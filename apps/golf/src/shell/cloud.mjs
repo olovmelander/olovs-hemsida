@@ -70,8 +70,8 @@ async function fetchJson(path, options = {}) {
     ...options,
   });
   const ct = res.headers.get('content-type') || '';
-  const data = ct.includes('application/json') ? await res.json().catch(() => null) : null;
-  return { ok: res.ok, status: res.status, data, isJson: ct.includes('application/json') };
+  const data = ct.includes('application/json') ? await res.json().catch(() => undefined) : undefined;
+  return { ok: res.ok, status: res.status, data, isJson: data !== undefined };
 }
 
 let initPromise = null;
@@ -161,10 +161,13 @@ export function initCloud(force = false, refreshFromUser = null) {
 
       const session = await fetchJson('/auth/get-session');
       if (request !== sessionRequest) return getCloudState();
-      if ((session.ok && session.isJson) || session.status === 401) {
-        const source = session.data?.user;
+      const source = session.data?.user;
+      const signedIn = session.ok && typeof source?.id === 'string' && source.id.length > 0;
+      // Better Auth returns JSON null for a guest. An unreadable body during navigation cannot confirm logout.
+      const signedOut = session.status === 401 || (session.ok && session.data === null);
+      if (signedIn || signedOut) {
         try {
-          useIdentity(source?.id ? { id: source.id, name: source.name ?? '', email: source.email ?? '', image: source.image ?? null } : null);
+          useIdentity(signedIn ? { id: source.id, name: source.name ?? '', email: source.email ?? '', image: source.image ?? null } : null);
           state.error = null;
         } catch (error) {
           // Do not expose or upload the outgoing player's data under the new account.
