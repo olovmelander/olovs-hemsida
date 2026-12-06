@@ -787,6 +787,28 @@ expect(await page.getAttribute('[data-gps]', 'aria-pressed') === 'true', 'and wi
 
 /* ---- what a course link opens ---- */
 const isMap = target => target.evaluate(() => document.body.classList.contains('course-map'));
+async function detailedBoot(tab, entry) {
+  const started = Date.now();
+  // The detailed boot gate allows seven minutes for a cold software renderer. Prove real terrain
+  // progress within the original two minutes, then wait for the renderer's first completed frame.
+  const budget = GPU ? 120000 : 420000;
+  try {
+    await tab.waitForFunction(() => parseFloat(document.querySelector('#bar i')?.style.width) >= 16 ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null, { timeout: 120000 });
+    await tab.waitForFunction(() => globalThis.V3D && document.querySelector('#boot.done') ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null,
+    { timeout: Math.max(1, budget - (Date.now() - started)) });
+  } catch (cause) {
+    const state = await tab.evaluate(() => ({
+      mode: document.querySelector('#bootMode')?.textContent,
+      phase: document.querySelector('#bmsg')?.textContent,
+      progress: document.querySelector('#bar i')?.style.width,
+    }));
+    throw new Error(`${entry} on ${SLUG} did not finish its detailed first frame: ${JSON.stringify(state)}`, { cause });
+  }
+  const ready = await tab.evaluate(() => Boolean(globalThis.V3D && document.querySelector('#boot.done') && !globalThis.V3DMap));
+  expect(ready, `${entry} renders the detailed course's first frame (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+}
 const phone = await context.newPage();
 await phone.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || Boolean(globalThis.V3D), null, { timeout: 60000 });
@@ -795,14 +817,13 @@ await phone.waitForSelector('[data-full][href]', { state: 'attached', timeout: 6
 const detailed = new URL(await phone.getAttribute('[data-full]', 'href'), BASE).href;
 expect(detailed.includes(`bana=${SLUG}`) && detailed.includes('karta=0'), `the 3D button says so: ${detailed}`);
 await phone.goto(detailed, { waitUntil: 'domcontentloaded' });
-await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3D)), 'the 3D button opens the detailed course on a phone, and stays there');
+await detailedBoot(phone, 'the 3D button on a phone');
 await phone.close();
 // Open the historical bookmark independently of the first engine's WebGL context and ongoing terrain requests.
 const bookmark = await context.newPage();
 await bookmark.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'commit' });
 await bookmark.locator('#bootMode:not([hidden])').waitFor({ state: 'attached', timeout: 60000 });
-if (GPU) await bookmark.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
+if (GPU) await detailedBoot(bookmark, 'the direct detailed link on a phone');
 const legacyCourse = new URLSearchParams(new URL(await bookmark.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
 expect(!(await isMap(bookmark)) && await bookmark.locator('#bootMode').textContent() === 'Detaljerad 3D'
   && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
@@ -817,7 +838,7 @@ await lobby.locator('#home .home-club').first().click({ timeout: 60000 });
 await lobby.locator('#courseSheet[open]').waitFor();
 expect(await lobby.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
   && await lobby.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
-await lobby.close();
+await context.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
   ...phoneScreen,
@@ -1024,8 +1045,7 @@ await roundContext.close();
 const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
 const detailedDesktop = await desktopContext.newPage();
 await detailedDesktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
-await detailedDesktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(detailedDesktop)), 'a computer still opens the detailed course');
+await detailedBoot(detailedDesktop, 'a plain course link on a computer');
 await detailedDesktop.close();
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 const desktop = await desktopContext.newPage();

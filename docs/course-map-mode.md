@@ -604,7 +604,10 @@ checks for at least nine completed green-pulse draws in one second and opens bot
 links through the real engine. On SwiftShader it renders at device pixel ratio 1 and allows
 ten seconds for three completed pulse draws. It boots the engine through the 3D button,
 then verifies the historical detailed URL selects the same course and mode. Both paths
-require zero idle frames and exercise the saved course offline.
+require zero idle frames and exercise the saved course offline. The phone's 3D button
+and a plain desktop course link must draw an actual detailed first frame. Both must
+reach terrain construction in two minutes. A cold software renderer gets the same
+seven-minute total budget as the detailed boot check. The hardware budget is two minutes.
 
 The timing tool is the phone proxy of `docs/load-times-2026-11-04.md` (4x CPU, 20 Mbps,
 80 ms) on this GPU. On Veckefjärden, 5 November: first picture 4.0 s cold and 2.5 s on
