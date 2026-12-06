@@ -12,7 +12,7 @@ import { nearestHole } from '../engine/caddie.js';
 import { inRing, ringSD } from '../engine/geom.js';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
 import treeCatalogues from '../../public/models/map-trees.json';
-import { softened } from './map-paint.mjs';
+import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
 import { createCamera, createFlight, EYE_FOV_DEGREES } from './map-camera.mjs';
 import { createDetailTexture } from './map-detail.mjs';
 import { bakeHillShade, SHADE_SIZE, shadeKey, SHADOW_REACH } from './map-horizon.mjs';
@@ -1292,6 +1292,27 @@ describe('what covers the ground', () => {
     expect(courseFor('lidingo').features.outOfBounds.length).toBe(6);
     expect(courseFor('upsala').features.bridges.length).toBe(4);
     expect(courseFor('ribbingsfors').features.clearfells.length).toBeGreaterThan(0);
+  });
+
+  it('keeps a bridge\'s deck dry: its water is cut from the mask after every water is painted', () => {
+    const text = fs.readFileSync(path.join(HERE, 'map-paint.mjs'), 'utf8');
+    const mask = text.slice(text.indexOf('function paintMask'), text.indexOf('return maskCanvas'));
+    expect(mask.indexOf('layers.bridgeLines')).toBeGreaterThan(mask.lastIndexOf('layers.streams'));
+    expect(mask.indexOf('layers.bridges')).toBeGreaterThan(mask.lastIndexOf('wetGround'));
+    expect(mask).toMatch(/globalCompositeOperation = 'multiply'[\s\S]*'#0ff'[\s\S]*globalCompositeOperation = 'source-over'/);
+    const [bridge] = courseFor('tjusta').features.bridgeLines;
+    expect(bridge.width).toBe(2.4);
+  });
+
+  it('keeps a ditch water at every zoom: its stroke in the mask is never under STREAM_MASK_TEXELS', () => {
+    const text = fs.readFileSync(path.join(HERE, 'map-paint.mjs'), 'utf8');
+    const mask = text.slice(text.indexOf('function paintMask'), text.indexOf('return maskCanvas'));
+    expect(mask).toMatch(/for \(const item of layers\.streams\) \{[^}]*lineWidth = Math\.max\(item\.width, STREAM_MASK_TEXELS \/ scale\)/);
+    /* three quarters of a texel at least wherever the line falls, which water x 1.4 draws whole */
+    expect(STREAM_MASK_TEXELS / 2 * 1.4).toBeGreaterThanOrEqual(1);
+    /* Tjusta's 7th: a 1 m drain, half a texel of a 512 m tile's mask */
+    const drain = courseFor('tjusta').features.streams.find(item => item.kind === 'drain' && item.width === 1);
+    expect(drain).toBeTruthy();
   });
 
   it('refuses a surroundings record the simulator would refuse', () => {

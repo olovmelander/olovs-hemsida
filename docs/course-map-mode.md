@@ -345,6 +345,10 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   turf, blue sand and white forest. Forest is the three at once because a filtered
   blend of two pure colours still splits back into its two classes.
 - Water's depth comes from a wide mip of that mask: shallows by the shore, deep beyond.
+- A bridge's deck is cut from the mask's water last, whatever was painted under it (`paintMask`,
+  6 December): Tjusta's 7th drew its drain's water over the deck. Only the red channel is cleared.
+- A ditch is at least `STREAM_MASK_TEXELS` (1.5) of its tile's mask texels wide in the water mask, as the colour
+  layer's lines keep a least width: a 1 m drain on a 2 m texel was half water, a dark streak (6 December).
 - The sun's glint is one sharp lobe (260) on the fine and broad ripples, so a lake toward
   the sun sparkles at every zoom. On 5 December its lobe was widened where a pixel could not
   show the fine ripples (`GLINT_SPREAD`), after Bro Hof's blind review read the sparkles at a

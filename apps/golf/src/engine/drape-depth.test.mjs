@@ -26,6 +26,17 @@ describe('what lies on the ground stays on it at a distance', () => {
     expect(m.positionNode).toBeNull();
     expect(m.userData.drapeDepth).toBe(true);
   });
+  it('moves the water of a ditch from nearer than a road, by the same allowance', () => {
+    const [near, far] = DRAPE_DEPTH.waterFrom;
+    expect(near).toBeLessThan(DRAPE_DEPTH.from[0]);
+    /* at 80 m, from the 12th's approach: a road is not moved yet, the ditch's water by more than its hand of depth */
+    expect(drapeDepthMetres(80, 0.2, { pixelAngle, from: DRAPE_DEPTH.waterFrom }) * 0.2).toBeGreaterThan(0.18);
+    expect(drapeDepthMetres(far, 0.5, { pixelAngle, from: DRAPE_DEPTH.waterFrom })).toBeCloseTo(drapeDepthMetres(far, 0.5, { pixelAngle, from: [0, 1e-9] }), 9);
+    const m = drapeOverDrawnTerrain(new MeshStandardNodeMaterial(), { from: DRAPE_DEPTH.waterFrom });
+    expect(m.vertexNode).toBeTruthy();
+    const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
+    expect(main).toContain("drapeOverDrawnTerrain(makeWater({ showBed: M.infra.terrainPlacement !== 'measured-only' }), { from: DRAPE_DEPTH.waterFrom })");
+  });
   it('is on every surface draped on the terrain in main.js, ?drape=before the before', () => {
     const main = fs.readFileSync(new URL('../main.js', import.meta.url), 'utf8');
     expect(main).toContain("const DRAPE_DEPTH_ON = new URLSearchParams(location.search).get('drape') !== 'before';");

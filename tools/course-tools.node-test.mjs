@@ -101,6 +101,8 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   const full = rebuildPlan('bro-hof');
   assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(full.find(step => step.id === 'review').gate);
+  assert.ok(full.find(step => step.id === 'review').commands.some(command => command.join(' ').endsWith('deck-ground.mjs --config brohofbuild/mapping/trace-config.json --check')),
+    'a ring redrawn after the decks were measured is found before the look, not in CI');
   // the water after the compile: a body's record is keyed on the ring its builder made, read from the compiled model
   // the sheets hold the rings a look still owes, and no others
   const render = (blind, only) => [blind ? 'blind' : 'scored', only ? only.join(',') : 'every ring'];
@@ -528,4 +530,16 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}`);
   assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
   assert.equal(ensureOverlays('other', root).status, 'no-plan');
+});
+
+test('the review\'s approach stands on the shot plan, as far from the pin as the app\'s approach does, and never past 80 m', async () => {
+  const { approachOnPlay } = await import('./course-review-pictures.mjs');
+  /* a straight hole: 64 m short of the pin, on its line */
+  assert.deepEqual(approachOnPlay([[0, 0], [0, 200]]), { camera: [0, 136], pin: [0, 200] });
+  /* a dogleg of 400 m: 80 m back along the plan (104 m is past the most), round the corner, not across the wood inside it */
+  assert.deepEqual(approachOnPlay([[0, 0], [0, 350], [50, 350]]), { camera: [0, 320], pin: [50, 350] });
+  /* never further than the sheet can show a flag from */
+  assert.deepEqual(approachOnPlay([[0, 0], [0, 500]]), { camera: [0, 420], pin: [0, 500] });
+  assert.equal(approachOnPlay([[0, 0]]), null);
+  assert.equal(approachOnPlay(undefined), null);
 });

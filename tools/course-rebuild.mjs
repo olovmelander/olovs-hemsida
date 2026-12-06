@@ -73,8 +73,10 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       step('sheets', 'the rings that are new or moved since they were looked at, on the photo, and again blind for a second reviewer',
         () => sheetCommands(builds.filter(b => has(`${b}/mapping/playing-surfaces.geojson`)).map(looksOwed),
           (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
-      step('review', 'the look at every ring is recorded for these outlines', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
-        node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0])],
+      // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
+      step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
+        node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0]),
+        node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--check')],
         { gate: 'Look at the sheets the step before drew (only the rings that are new or moved are on them) and at the decks it named, record the look '
           + '(ring-review.mjs --build <build> --record --reviewer "<who, on what>"), give the blind sheets to a second reviewer '
           + '(.claude/agents/ring-reviewer.md; ring-review.mjs --second: answers already given to its doubts on rings that did not move are kept), '

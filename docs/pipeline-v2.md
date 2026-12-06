@@ -161,7 +161,7 @@ and `layer-decisions.json` (practice areas, walls, bridges, plates, cart rows). 
 | Where no club map gives the routing: put a guide's hole plates on the photo and read each plate's tee and flag in SWEREF 99 TM | `$PX -e mapping python packages/course-geo/mapping/register-guide-plates.py --config <build>/mapping/trace-config.json --plates '<dir>/h{hole:02d}.webp' --out <build>/mapping/guide-plates.json` |
 | Check that the decision files can be traced (every card tee has a deck, every OSM id exists, nothing leaves the box) | `node packages/course-geo/mapping/check-decisions.mjs --config <build>/mapping/trace-config.json` |
 | Trace | `$PX -e mapping python packages/course-geo/mapping/trace-course-surfaces.py --config <build>/mapping/trace-config.json --cache <build>/cache/mapping` |
-| Measure the terrain under every tee deck | `node packages/course-geo/mapping/deck-ground.mjs --config <build>/mapping/trace-config.json --record` (`--around <ring id>` prints the heights round one) |
+| Measure the terrain under every tee deck | `node packages/course-geo/mapping/deck-ground.mjs --config <build>/mapping/trace-config.json --record` (`--around <ring id>` prints the heights round one; `--check`, in the rebuild's `review` step, fails when a ring was redrawn after the decks were measured: then `--from decks`) |
 | Read the photo round every hole against the model's sand, both ways | `$PX -e mapping python packages/course-geo/mapping/audit-sand.py --config <build>/mapping/trace-config.json --compare <leaf-off photo>` |
 | Say what each thing it named is | `node packages/course-geo/mapping/sand-audit.mjs --build <build> --verdict id="what it is"` or `--fault id="what is wrong, and what will put it right"` |
 | Water, facilities, infrastructure, from the ground's `layer-decisions.json` | `mapping/prepare-osm-context.py`, then `$PX -e mapping python packages/course-geo/mapping/build-layers.py --config <build>/mapping/trace-config.json` (one builder for every ground: a ground brings decisions, not a script) |
@@ -358,8 +358,10 @@ bake.
 A short GPU sitting, before any bake. Since 27 November 2026 the look that releases a course is the
 course-reviewer's, not the owner's (the owner's decision: the reviewer's verdict alone releases a
 course): `tools/course-review-pictures.mjs --ground <ground>` draws every hole of every routing in
-Detaljerad 3D from the tee and from above, in Lätt 3D's view of the hole and on the photo with its
-outlines; `tools/course-review-run.mjs` has `.claude/agents/course-reviewer.md` look at every sheet blind,
+Detaljerad 3D from the tee, from above and on the approach (from the fairway the course's own shot plan
+plays, so a dogleg's approach is not drawn through the wood it bends round, and from at most 80 m, so a flag
+still shows on the sheet), in Lätt 3D's view of the hole
+and on the photo with its outlines; `tools/course-review-run.mjs` has `.claude/agents/course-reviewer.md` look at every sheet blind,
 as its own headless Claude in a folder outside the repository (a session inside it is given CLAUDE.md and
 the project's memory, which name the known faults: the first reviewer asked saw them and stopped);
 `visual-review.mjs --record`

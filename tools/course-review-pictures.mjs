@@ -4,7 +4,8 @@
    The owner's decision (27 November 2026): a course is released on the automated reviewer's verdict alone. This
    draws what that reviewer looks at: one sheet a hole, for every hole of every routing of the ground, with
      - Detaljerad 3D from the tee, from above and on the approach to the green (the desktop's player, high quality,
-       the day's light: the green complex close enough to judge its bunkers and its edge), and
+       the day's light: the green complex close enough to judge its bunkers and its edge, from the fairway the
+       course's own shot plan plays: approachOnPlay), and
      - Lätt 3D's view of the hole (the phone map), and
      - the photo with the traced outlines, where the mapping stage drew one (render-source-overlays.py).
    The two modes draw the same records with two renderers, so a fault in either shows as a disagreement; whether
@@ -36,6 +37,27 @@ const args = process.argv.slice(2);
 const flag = name => { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : undefined; };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const sheetId = (slug, hole) => `${slug}-h${String(hole).padStart(2, '0')}`;
+
+/* Where the approach is drawn from: on the course's own shot plan (V3D.strategyCheck's line, the landings the
+   caddie plays round the trees, ending at the pin), as far from the pin as the app's approach camera stands (24 m
+   behind the point 80% along the hole), measured back along the plan. The app's camera stands on the hole's line,
+   which on a dogleg runs through the wood the hole is played round: the blind review of Tjusta (6 December) doubted
+   the 8th's approach, where only trees showed, and could not tell whether the 11th's pond was there. Never further
+   than APPROACH_MOST_METRES: the sheet shows this view at two thirds of its size, and from 115 m a flag was three
+   pixels there and a green a pale ring (the 5th, 7th and 11th, the second blind review of 6 December). */
+export const APPROACH_MOST_METRES = 80;
+export function approachOnPlay(line) {
+  if (!(line?.length >= 2)) return null;
+  const length = line.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0);
+  const pin = line[line.length - 1];
+  let left = Math.min(0.2 * length + 24, APPROACH_MOST_METRES);
+  for (let i = line.length - 1; i > 0; i--) {
+    const a = line[i], b = line[i - 1], run = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (left <= run) return { camera: [a[0] + (b[0] - a[0]) * left / run, a[1] + (b[1] - a[1]) * left / run], pin };
+    left -= run;
+  }
+  return { camera: [...line[0]], pin };
+}
 
 /* The photo of a hole with its outlines, if the mapping stage drew one under one of the ground's builds: the newest.
    A ground's routings can build in folders of their own while its photos are drawn under the first. */
@@ -161,6 +183,11 @@ async function main() {
       for (const n of holes) {
         for (const [view, cam] of [['tee', 'tee'], ['top', 'top'], ['green', 'green']]) {
           await detailed.evaluate(([hole, mode]) => { window.V3D.goHole(hole, true, true); window.V3D.setCam(mode, true); }, [n, cam]);
+          const approach = view === 'green' && approachOnPlay(await detailed.evaluate(hole => window.V3D.strategyCheck(hole).line, n));
+          if (approach) await detailed.evaluate(([[x, z], [px, pz]]) => {
+            const V = window.V3D;
+            V.setView(x, V.probeH(x, z) + 15, z, px, V.probeH(px, pz) + 1.5, pz);
+          }, [approach.camera, approach.pin]);
           await settle();
           shots.get(n)[view] = await detailed.locator('body > canvas').screenshot({ type: 'jpeg', quality: 88 });
         }

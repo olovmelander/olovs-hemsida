@@ -63587,7 +63587,25 @@
       }
     ],
     "piers": [],
-    "bridges": [],
+    "bridges": [
+      {
+        "id": "bridge-07-drain",
+        "line": [
+          [
+            259.1,
+            429.9
+          ],
+          [
+            260.6,
+            439.1
+          ]
+        ],
+        "w": 2.4,
+        "kind": "concrete_bridge",
+        "waterId": null,
+        "provenance": "orthophoto-2025"
+      }
+    ],
     "bulkheads": [],
     "basins": [],
     "pitches": [],

@@ -4,29 +4,29 @@
  "courses": [
   "tjusta"
  ],
- "groundManifestSha256": "5f164e56d81bc64d689f64a5adeb634c8090c4c2d830e91fb24e0e8017e3d9a6",
+ "groundManifestSha256": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e",
  "drawn": {
   "drawnOn": "2026-12-06",
   "gpu": true,
   "sheets": {
-   "tjusta-h01": "cdb4393e082815ac320edd8e910f72717dcbbea6b2af4e1e388b92b62ba9901d",
-   "tjusta-h02": "086f4d78ad4063a6c8be7775bb839fa71d3c409ba133f0abcf6800d6da365b30",
-   "tjusta-h03": "54a2bae19cccad13254eaca1666ebd5c98242300bbae5c81d709e928edcc2ae8",
-   "tjusta-h04": "4cf9aae6977a0caf0a19a186d8d064ab1157c7e4dc20ea8093671ff6e129838b",
-   "tjusta-h05": "fccca38ac1d2020e7672cdae11aa426335c066d4ac9ac0700944de82b11756b2",
-   "tjusta-h06": "f1cf0e911ef64f5fcefce08b279ede05d78394d0d7474ad60a7ec1cefb60e68e",
-   "tjusta-h07": "c3ab778e4f7ca97b1cbf554bd0fe359f3a90025181e008792dcc2171c8fc8b3f",
-   "tjusta-h08": "9c03ca1db41206b936c6a9b2f6612033817481f1b64e560b002d1fdafc4a4ec5",
-   "tjusta-h09": "86315f600f1f6fa737c8a5163a24c86e6fd296d1708b934c9c7f8fdb669db1da",
-   "tjusta-h10": "df74675d7d400219b2a2a88e09b1ff73b100e9d6bf398be2c53e337f3c4c224e",
-   "tjusta-h11": "8edc72b3093f8b7951ed3ed96d18b5f0b3aacde3890c97d802a4157cb5d63efb",
-   "tjusta-h12": "905d2d4414031e5b247599911bdc9c156f23aa8d96a5f0ebfabb7f30393e3767",
-   "tjusta-h13": "32cb1c804eb740685e1b9d4a08529721aa076c77b752db8c638dd07bc1afea2d",
-   "tjusta-h14": "0b367d9a189c9c06df241c6688b29b5c85d330732cffcce7a3d02529dd376742",
-   "tjusta-h15": "7ef7d441c8206bef7f4718e6d43e704cb89c73a3ff6f6ef35bd07982aa43c1de",
-   "tjusta-h16": "4e14034dd7eaf7e04e4b1dc9021aafab623e6017dd26a11db28796b52ba448db",
-   "tjusta-h17": "4095cbfc6fd6887764bc5e063a3cc82fcdb7181e182b667520581bbb1c0e5449",
-   "tjusta-h18": "b7e52dd7368da527c04db5d2aded2e1f50dd894f01f07958a064957d3e1f8077"
+   "tjusta-h01": "01e456a56f2a6ab9f372629b33860526fffde5330b070ef73659d466187c445f",
+   "tjusta-h02": "1d2d0353334ff0db2d000ccfef0a35417bc06390d4aa0ed292dcb95b731d773a",
+   "tjusta-h03": "d0e8ca43e9627c1a38e897a540bcfe11e05407fefbce81db355a8a3770e855a2",
+   "tjusta-h04": "27901500c4f38f067faad996f149bb19dce3c52f4faf03403cb6c217cd1330ed",
+   "tjusta-h05": "95bc7f31e2212450750bb4c14410c9494bb805c8c08bedf7a2cb372d95ba4cb3",
+   "tjusta-h06": "c16286caef610be3aaa0432ba298a18c9b91fd453a3d7b40f8fa4cfc3f041e22",
+   "tjusta-h07": "2fc53c27b8412e839f6970f84f72d73b5081e709ae181357c4477f5bb68b11d9",
+   "tjusta-h08": "98e758aef281c9ac11a54e24a9e8c5da6425989f2ab97f11f6f730dc27c21971",
+   "tjusta-h09": "4be376269ae39918e62dd0b5117634b3808b554b79df28e1f78b6ce3377b1cf9",
+   "tjusta-h10": "cf1b92951e0c288d7c0f3c5d38b0179ed84962f9fc33a3f4d24e5458371bf0fc",
+   "tjusta-h11": "d16b20179c9726d1b5f5a58fdb02f96f430b715a7125e545a22d747b5e13e9bf",
+   "tjusta-h12": "e509f7aa53576e6bbb798dd0daab1e39b431e9a9e177819b32b34d55de776f40",
+   "tjusta-h13": "55d4c7a082b083c1e4400fb7900bf2f5a9bf4db5c154f438aca79ed1cec4bc9c",
+   "tjusta-h14": "32352367375f75f7f0f6f1f2efddbc3414a84eb9e8f2714fde56d80651480cfb",
+   "tjusta-h15": "14d680b847e9f5c973f70311a40e782e07e03c452d362099f703e6632b7d96bf",
+   "tjusta-h16": "3f8b6d00fb2368fc07a3b79e88da70c604c9b7029d922504f55bf228293dca6e",
+   "tjusta-h17": "54ba7d7e66e851a1ca8af91415f35b11cf59c6fb35ba58c8f19cce872df9a5ef",
+   "tjusta-h18": "07272fd238f65dbb731ef487c632ad3b720e59566a893d7f170ffa897625b29d"
   }
  },
  "reviewer": "claude-opus-5-5 (agent), blind look at every hole in both modes",
@@ -52,41 +52,36 @@
   "tjusta-h18"
  ],
  "doubts": {
-  "tjusta-h03": {
-   "reason": "Detaljerad 3D, inspel mot greenen: a large dark, coarse-looking pine stands right in front of the camera and fills the left half of the frame, crowding the green and its 'Green · 133 m' label to the right edge of the view.",
-   "resolution": "The pine in front of the approach camera stands where the photo and the overhead view put the stand of pines west of the 3rd's mown approach; the green, its label and the approach are in the frame, and the other panels show the green whole. A camera standing among real trees on a short hole is the picture tool's framing, not a fault of the course.",
+  "tjusta-h02": {
+   "reason": "Detaljerad 3D inspel: the ditch on the left is a flat, saturated blue band that stops abruptly level with the green, while the photo, the top-down view and Lätt 3D all carry it on past the green.",
+   "resolution": "The ditch's water ends 45 m past the pin, where its mapped line (w49482240) ends and where the laser's cut ends: 0.67 m deep 3 m before its end, under 0.1 m six metres on, its floor rising 0.8 m. Lätt 3D and the photo's traced line end at the same place, about 40 m past the green; from the approach, 15 m up, that point foreshortens to level with the green. The water is blue because it mirrors the sky, as every ditch's does.",
    "fault": null
   },
   "tjusta-h05": {
-   "reason": "Detaljerad 3D, inspel mot greenen: the green barely shows, as a faint pale oval by a lone small tree in the distance with no flag that can be seen, so the approach reads flat and washed out and you cannot tell where the target is.",
-   "resolution": "The approach camera stands well short of the green on this 436 m par 5; the green is the pale oval at the centre of the frame, where Lätt 3D and the overhead view put it, with the road behind it as on the photo, and at that distance in the day's haze its flag is a few pixels. Nothing is missing from the course.",
+   "reason": "Detaljerad 3D inspel: the view reads flat and washed out; the green is only a faint pale ring hardly separable from the fairway and no flag can be made out.",
+   "resolution": "The 5th's green and flag read plainly at the picture's own size (1280 by 720): the camera stands 114 m short of the pin and 15 m up, and the sheet shows that view at two thirds, where the flag is three pixels and the green a pale ring. The tee and top views show the green. From the next sitting the review draws the approach from at most 80 m (APPROACH_MOST_METRES in tools/course-review-pictures.mjs, with its test).",
    "fault": null
   },
   "tjusta-h07": {
-   "reason": "Lätt 3D, hålet: the ditch that crosses the fairway roughly 120 m short of the green is drawn as a dark, almost black band with a thin blue line, unlike the clean thin blue ditch in Detaljerad 3D from above and the other ditches in Lätt 3D.",
-   "resolution": null,
-   "fault": "In Lätt 3D the ditch across the 7th fairway about 120 m short of the green lies on a dark, nearly black band, while the detailed course and the map's other ditches draw a thin blue line. Not yet traced to its cause: look at the map's water and forest pictures there (bake-map-land.mjs) and at how the map paints a ditch crossing a fairway."
-  },
-  "tjusta-h08": {
-   "reason": "Detaljerad 3D, inspel mot greenen: neither the green nor the flag is visible, because a pine in the middle of the frame and a wall of broadleaf trees on the right hide the dogleg, so the approach view shows only fairway and trees.",
-   "resolution": "The 8th plays left of a wood: its fairway and Lätt 3D's dashed play line bend round it, while the approach camera stands on the straight tee-to-green line and looks through that wood's edge, trees the photo shows there. The green and its flag show in Lätt 3D and from above. The course is right; the picture tool should stand its approach camera on the play line.",
+   "reason": "Lätt 3D: the stream crossing the fairway about 100 m short of the green is drawn as a dark, near-black band across the fairway (blue only in the rough to the right), while Detaljerad 3D from above draws it as blue water; and in Detaljerad 3D inspel the green itself cannot be picked out next to the bunker and pond, with no flag visible.",
+   "resolution": "Lätt 3D: the band was the drain's water at half strength, a 1 m drain on a tile whose mask texel is 2 m, drawn as a dark streak over the cut's shaded bank. The mask now keeps a ditch at 1.5 texels at least (STREAM_MASK_TEXELS in map-paint.mjs, with its test), and on this build the drain is blue across the fairway at the hole's zoom, the bridge's deck on it; the dark strip beside it is the far bank of a 1.5 m deep cut, shaded as the map shades all relief. Detaljerad 3D: green, flag, bunker and pond read plainly at the picture's own size; from 125 m the sheet's two-thirds scale leaves the flag three pixels, and the approach is drawn from at most 80 m from the next sitting.",
    "fault": null
   },
-  "tjusta-h12": {
-   "reason": "Detaljerad 3D, inspel mot greenen: the ditch behind the green is drawn as a row of separate blue dashes with gaps of grass between them, while Detaljerad 3D from above and Lätt 3D show it as one continuous ditch.",
+  "tjusta-h11": {
+   "reason": "Detaljerad 3D inspel: a large smooth grey dome, not sand-coloured and unlike any bunker, tree or rock elsewhere, sits in the bottom-centre foreground of the fairway, and the green is shown only as a thin white ring with no readable surface or flag.",
    "resolution": null,
-   "fault": "Seen from the fairway, the ditch behind the 12th green breaks into dashes, while from above and in Lätt 3D it is one ditch. Its water stands in the channel cut (stream-water.mjs); where the channel's bank rises above that water at a grazing view the water is hidden. Fix: measure the ribbon's level against the cut there and lift or widen it where a stretch drops out."
+   "fault": "The grey dome is the 11th's fairway bunker (tjusta-bunker-11-1), 20 m ahead of the camera: it was built after the April 2021 laser, so its sand lies on the old ground, a crest rising from 13.6 to 14.0 m with no bowl, and from 15 m above it reads as a smooth dome. Already a stated fault of the ring review; it stays until a newer laser flight or a modelled bowl. The green as a thin ring is the 115 m approach at two-thirds scale; it reads at the picture's own size."
+  },
+  "tjusta-h13": {
+   "reason": "Detaljerad 3D inspel: two tall trees left of the green (left foreground and left-centre) are bare brown trunks and branches with no foliage, unlike every other tree on the course, so they read as broken or missing their leaves.",
+   "resolution": null,
+   "fault": "Two Scots pines (about 18 m) left of the 13th green draw their wood without their needles from the review's approach, 15 m up and level with their crowns, while from the ground and from above they draw whole. Switching off the drawn tier, the bands, the near-tree raise, the distant-hero swap, the sun through the crown, the coverage cut and the leaf normals changes nothing, the painted catalogue does the same, the tier is not culled and its crowns are two-sided: the cause is open, and it lies in the player's trees, not in Tjusta's records."
   }
  },
  "cannotTell": {
-  "tjusta-h11": {
-   "reason": "Detaljerad 3D, inspel mot greenen: the pond that Lätt 3D and the photo place beside and behind the green does not appear, and I cannot tell from this angle whether it is hidden by the ground or missing.",
-   "resolution": null,
-   "fault": "The pond right of and behind the 11th green shows in Lätt 3D, from above and on the photo, but not in the approach view, which looks at the green across its right side. Whether the ground hides it or the detailed course drops its sheet there is not measured: compare the pond's level with the ground between the camera and the pond, and draw a nearer view."
-  },
-  "tjusta-h14": {
-   "reason": "Detaljerad 3D ovanifrån and Lätt 3D draw a long body of open blue water beside the hole where the photo's traced blue area looks like dark, vegetated marsh, and I cannot tell from the photo whether that ground is open water.",
-   "resolution": "The long body beside the 14th is pond tjusta-w19 (1.3 ha), open water by every measure the pipeline has: the laser's level water plate covers 96% of it (the laser returns nothing from open water), it is water on all four photo years (2019-2025), and its traced outline passed the agent's look and a blind second look on its own sheet with the near infrared. The photo's dark brown is the water's floating plants and shade.",
+  "tjusta-h04": {
+   "reason": "I cannot tell whether the first ~100 m of the tee shot is open: Detaljerad 3D from the tee shows a clear corridor to the fairway, but in Lätt 3D the hole line from the tee runs through what looks like dense wood, and the tilted phone view does not let me separate trees beside the corridor from trees in it.",
+   "resolution": "The first 160 m of the 4th's shot plan pass under no crown: on the placements both modes plant, the nearest crown's edge is 5.5 m from the line by the tee (a birch) and 7 to 23 m from it beyond, as the tee view shows. In Lätt 3D's tilted phone view the trees beside the corridor stand up over it, so the corridor reads closed from there; it is not.",
    "fault": null
   }
  },
@@ -95,6 +90,6 @@
   "canonical-frame": "The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.",
   "release-review": "The 14-gate release review does not exist: no phone timings, no per-hole review by a person, no offline or rollback rehearsal on this candidate.",
   "routing-unconfirmed": "The club publishes no hole map and no hole-by-hole card. The routing is read from four photo years and the laser's tee decks against the card Golf i Sverige and Caddee print alike, and from Golf i Sverige's hole plates registered on the photo (16 of 18 fit; the two par 3s were read by eye). The red tees of holes 4 and 18 are on no plate. Nobody who has played the course has confirmed it.",
-  "surface-intake-pending": "All 18 holes were traced on the 2025 orthophoto with three more photo years beside it; every ring has the agent's look and a blind second look, and every doubt is answered (six bunkers and the 18th tee's extension are newer than the 2021 laser, stated faults). On 6 December the fairways were traced again, split from the semi-rough and snapped to the 2025 mown edge, and the 37 rings that moved were looked at again both ways. The 10th green's front shows on no photo. The owner has not reviewed the outlines."
+  "surface-intake-pending": "All 18 holes were traced on the 2025 orthophoto with three more photo years beside it; every ring has the agent's look and a blind second look, and every doubt is answered (six bunkers and the 18th tee's extension are newer than the 2021 laser, stated faults). On 6 December the fairways were traced again, split from the semi-rough and snapped to the 2025 mown edge, and the 37 rings that moved were looked at again both ways. On 6 December the owner reported the 7th's bridge, which is drawn from the three photo years; every other place a ditch crosses a hole's line was looked at and has none. The 10th green's front shows on no photo. The owner has not reviewed the outlines."
  }
 }

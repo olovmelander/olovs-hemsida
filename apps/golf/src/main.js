@@ -141,7 +141,7 @@ import { createContactAO } from './engine/contact-ao.mjs';
 import { createWorldVelocity } from './engine/temporal-aa.mjs';
 import { createWireMesh } from './engine/wires.mjs';
 import { followTerrain } from './engine/power-route.mjs';
-import { drapeOverDrawnTerrain } from './engine/drape-depth.mjs';
+import { DRAPE_DEPTH, drapeOverDrawnTerrain } from './engine/drape-depth.mjs';
 import { mergeLakeSheets, createLakeMist } from './engine/lake-mist.mjs';
 import { createBirds } from './engine/birds.mjs';
 import { createButterflies } from './engine/butterflies.mjs';
@@ -4726,7 +4726,12 @@ if (new URLSearchParams(location.search).get('ditches') !== '0' && M.streams?.le
     g.setAttribute('aDepth', new THREE.Float32BufferAttribute(new Float32Array(count).fill(1.5), 1));
     g.setIndex(new THREE.BufferAttribute(ribbons.indices, 1));
     g.computeVertexNormals();
-    const m = new THREE.Mesh(g, waterMat);
+    /* the lakes' water, its depth moved toward the eye as the roads' is, from nearer (DRAPE_DEPTH.waterFrom): the
+       ground drawn round a ditch is coarser than its 1 m data and stood over its water, which broke a ditch seen
+       from 80 m into dashes (Tjusta's 12th, the blind review of 6 December). ?ditchdrape=0 is the before. */
+    const ditchWater = new URLSearchParams(location.search).get('ditchdrape') === '0' ? waterMat
+      : drapeOverDrawnTerrain(makeWater({ showBed: M.infra.terrainPlacement !== 'measured-only' }), { from: DRAPE_DEPTH.waterFrom });
+    const m = new THREE.Mesh(g, ditchWater);
     m.name = 'stream-water';
     m.renderOrder = 6;
     m.userData.tag = 'water-stream';
