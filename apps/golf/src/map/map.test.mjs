@@ -9,6 +9,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { parseChunkEnvelope } from '../../../../packages/course-v2/chunk.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { nearestHole } from '../engine/caddie.js';
+import { buildGroundSurfaceFeatures } from '../engine/surface-features.mjs';
+import { SURFACE } from '../engine/surface.js';
 import { fitLine } from '../engine/exact-class-sdf.mjs';
 import { inRing, ringSD } from '../engine/geom.js';
 import { matLineFaces, measuredMatLine } from '../engine/range-mat-line.mjs';
@@ -102,7 +104,27 @@ describe('core transport in the walking map', () => {
     expect(hits[0].rings[0]).toEqual(expected);
   });
 
-  it('uses the parking surface assigned by the pack and preserves the photographed junction', () => {
+  it('paints the surveyed Tjusta hardstanding in both modes with the machine hall cut out', () => {
+    const model = JSON.parse(fs.readFileSync(path.join(PUBLIC, '../../../tjustabuild/course-model.json'), 'utf8'));
+    const survey = 'geo_data/course-v2/tjusta/acquisition/campus-hardstanding.json';
+    const measured = model.scenery.mappedFeatures.filter(f => f.sourceId === survey);
+    expect(measured).toHaveLength(3);
+    const detailed = buildGroundSurfaceFeatures({ holes: model.holes, model });
+    const map = courseFor('tjusta', vectors => {
+      vectors.scenery.mappedFeatures = model.scenery.mappedFeatures;
+    });
+    for (const feature of measured) {
+      expect(detailed.find(f => f.sourceId === feature.id)).toMatchObject({
+        surface: SURFACE.GRAVEL, polygons: [{ rings: feature.rings }],
+      });
+      const rings = feature.rings.map(ring => ring.map(p => map.frame.toWorld(...p)));
+      const calls = paintTiles(map, [rings[0][0]])[0].colour;
+      expect(calls.some(c => c.method === 'fill' && c.rule === 'evenodd' && c.colour === MAP_COLOURS.gravel
+        && JSON.stringify(c.rings) === JSON.stringify(rings))).toBe(true);
+    }
+  });
+
+  it('uses the parking surface assigned by the pack', () => {
     const make = surface => {
       let lot;
       const course = courseFor('tjusta', vectors => {
