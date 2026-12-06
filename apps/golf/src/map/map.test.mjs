@@ -1296,17 +1296,40 @@ describe('what covers the ground', () => {
     const layout = measuredMatLine(range);
     const slope = (x, z) => 12 + x * 0.13 - z * 0.21;
     const faces = matLineFaces(layout, slope);
-    const footprint = face => face.corners.map(([x, , z]) => course.frame.toWorld(x, z));
-    const pads = faces.filter(f => f.surface === 'mat'), supports = faces.filter(f => f.surface === 'paving');
-    expect(pads).toHaveLength(15);
-    expect(course.features.mats).toEqual(pads.map(footprint));
-    for (const support of supports) {
-      expect(course.features.paved).toContainEqual(footprint(support));
-      const [[x0,, z0], , , [x3,, z3]] = support.corners;
+    const footprint = ring => ring.map(([x, z]) => course.frame.toWorld(x, z));
+    expect(course.features.mats).toEqual(layout.mats.map(footprint));
+    expect(layout.mats).toHaveLength(15);
+    expect(layout.paving).toHaveLength(31);
+    for (const ring of layout.paving) {
+      expect(course.features.paved).toContainEqual(footprint(ring));
+      const [[x0, z0], , , [x3, z3]] = ring;
       expect(Math.hypot(x3 - x0, z3 - z0)).toBeCloseTo(survey.modelMetres.pavingAcross, 8);
     }
-    expect(faces.filter(f => f.surface === 'edge')).toHaveLength(4 * pads.length);
-    expect(Math.max(...faces.flatMap(f => f.corners.map(([x, y, z]) => y - slope(x, z))))).toBeCloseTo(0.075, 8);
+    const area = ring => Math.abs(ring.reduce((sum, [x, z], i) => {
+      const [x1, z1] = ring[(i + 1) % ring.length];
+      return sum + x * z1 - x1 * z;
+    }, 0)) / 2;
+    const painted = { mat: 0, paving: 0 };
+    let sideLength = 0;
+    for (const { surface, corners } of faces) {
+      if (surface === 'edge') {
+        const [lowA, lowB, highB, highA] = corners;
+        expect(highB[1] - lowB[1]).toBeCloseTo(survey.modelMetres.backingHeight, 8);
+        expect(highA[1] - lowA[1]).toBeCloseTo(survey.modelMetres.backingHeight, 8);
+        sideLength += Math.hypot(lowB[0] - lowA[0], lowB[2] - lowA[2]);
+        continue;
+      }
+      const ring = corners.map(([x, , z]) => [x, z]);
+      painted[surface] += area(ring);
+      for (const [i, [x, y, z]] of corners.entries()) {
+        const [nx, nz] = ring[(i + 1) % ring.length];
+        expect(Math.hypot(nx - x, nz - z)).toBeLessThanOrEqual(0.400001);
+        expect(y - slope(x, z)).toBeCloseTo(surface === 'mat' ? 0.075 : 0.035, 8);
+      }
+    }
+    expect(painted.mat).toBeCloseTo(15 * survey.modelMetres.matAlong * survey.modelMetres.matAcross, 6);
+    expect(painted.paving).toBeCloseTo(layout.paving.reduce((sum, ring) => sum + area(ring), 0), 6);
+    expect(sideLength).toBeCloseTo(15 * 2 * (survey.modelMetres.matAlong + survey.modelMetres.matAcross), 6);
     for (const [i, ring] of layout.mats.entries()) {
       const [[x0, z0], [x1, z1], [x2, z2]] = ring;
       expect((x0 + x2) / 2).toBeCloseTo(range.bays[i][0], 8);
@@ -1315,7 +1338,6 @@ describe('what covers the ground', () => {
       expect(northing - (z0 + z2) / 2).toBeCloseTo(survey.centres[i][1], 2);
       expect(Math.hypot(x1-x0, z1-z0)).toBeCloseTo(survey.modelMetres.matAlong, 8);
       expect(Math.hypot(x2-x1, z2-z1)).toBeCloseTo(survey.modelMetres.matAcross, 8);
-      for (const [x, y, z] of pads[i].corners) expect(y - slope(x, z)).toBeCloseTo(0.075, 8);
     }
     // Both terminal corners must sit behind a real end cap, even on the first and last station.
     for (const [i, end, outward] of [[0, layout.paving[0], -1], [14, layout.paving.at(-1), 1]]) {
@@ -1330,6 +1352,40 @@ describe('what covers the ground', () => {
     const groundWithoutMatSurvey = courseFor('tjusta', vectors => { vectors.scenery = { ...candidate.scenery, rangeFacilities: legacy }; });
     expect(groundWithoutMatSurvey.features.mats[0]).toEqual([[-1.2,-1.2],[1.2,-1.2],[1.2,1.2],[-1.2,1.2]].map(([x,z]) =>
       course.frame.toWorld(range.bays[0][0] + x, range.bays[0][1] + z)));
+  });
+
+  it('keeps the photographed paving above the real 1 m terrain rise at Tjusta?s tenth outdoor mat', () => {
+    const model = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
+    const layout = measuredMatLine(model.scenery.rangeFacilities);
+    const ring = layout.paving[19];
+    // Native Tjusta level 0, SHA-256 1440dad3?55aecb. Columns x=-40..-36, rows z=-316..-312.
+    const hills = [
+      [17.201, 17.268, 17.316, 17.302, 17.288],
+      [17.185, 17.271, 17.347, 17.288, 17.278],
+      [17.164, 17.265, 17.343, 17.258, 17.265],
+      [17.130, 17.204, 17.240, 17.205, 17.210],
+      [17.100, 17.128, 17.151, 17.158, 17.157],
+    ];
+    const height = (x, z) => {
+      const ix = Math.floor(x), iz = Math.floor(z);
+      const mix = (a, b, t) => a + (b - a) * t;
+      const row = dz => mix(hills[iz + 316 + dz][ix + 40], hills[iz + 316 + dz][ix + 41], x - ix);
+      return mix(row(0), row(1), z - iz);
+    };
+    const clearance = faces => {
+      let lowest = Infinity;
+      for (const { corners: [a, b, c] } of faces) {
+        for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20 - i; j++) {
+          const [x, y, z] = a.map((v, k) => v + (b[k] - v) * i / 20 + (c[k] - v) * j / 20);
+          lowest = Math.min(lowest, y - height(x, z));
+        }
+      }
+      return lowest;
+    };
+    const oldCorners = ring.map(([x, z]) => [x, height(x, z) + layout.pavingLift, z]);
+    const oldFaces = [[0, 1, 2], [0, 2, 3]].map(ids => ({ corners: ids.map(i => oldCorners[i]) }));
+    expect(clearance(oldFaces)).toBeLessThan(-0.035);
+    expect(clearance(matLineFaces({ ...layout, paving: [ring], mats: [] }, height))).toBeGreaterThan(0.014);
   });
 
   it('paints the three surviving dark range-field marks separately from short-game turf', () => {

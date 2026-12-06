@@ -1,3 +1,5 @@
+import { subdivideSurface } from './subdivide-surface.mjs';
+
 /** Old packs can omit a footprint. A measured footprint carries its dimensions in metres and the survey that supports them. */
 export function matFootprintProblem(footprint) {
   if (!footprint || typeof footprint.survey !== 'string' || !footprint.survey.trim()) return 'a survey is required';
@@ -31,17 +33,29 @@ export function measuredMatLine(range) {
   return { mats, paving, pavingLift, backingHeight };
 }
 
-/** Sample each corner of the curved strip and each pad against the drawn terrain. */
+/** The terrain can rise several centimetres inside a single paved panel. Use the same
+ * shared-edge subdivision as the Norrfällsviken range so adjacent panels still meet. */
 export function matLineFaces(layout, heightAt) {
-  const lift = (ring, height) => ring.map(([x, z]) => [x, heightAt(x, z) + height, z]);
-  const faces = layout.paving.map(ring => ({ surface: 'paving', corners: lift(ring, layout.pavingLift) }));
-  for (const ring of layout.mats) {
-    const base = lift(ring, layout.pavingLift), top = lift(ring, layout.pavingLift + layout.backingHeight);
-    faces.push({ surface: 'mat', corners: top });
-    for (let i = 0; layout.backingHeight && i < ring.length; i++) {
-      const next = (i + 1) % ring.length;
-      faces.push({ surface: 'edge', corners: [base[i], base[next], top[next], top[i]] });
+  const faces = [];
+  function addSurface(ring, surface, lift, backing = 0) {
+    const mesh = subdivideSurface(ring, [[0, 1, 2], [0, 2, 3]], 0.4);
+    const top = mesh.vertices.map(([x, z]) => [x, heightAt(x, z) + lift, z]);
+    const boundary = new Map();
+    for (const triangle of mesh.faces) {
+      faces.push({ surface, corners: triangle.map(i => top[i]) });
+      if (!backing) continue;
+      for (let i = 0; i < 3; i++) {
+        const a = triangle[i], b = triangle[(i + 1) % 3];
+        const key = Math.min(a, b) * top.length + Math.max(a, b);
+        if (boundary.has(key)) boundary.delete(key);
+        else boundary.set(key, [top[a], top[b]]);
+      }
+    }
+    for (const [a, b] of boundary.values()) {
+      faces.push({ surface: 'edge', corners: [[a[0], a[1] - backing, a[2]], [b[0], b[1] - backing, b[2]], b, a] });
     }
   }
+  for (const ring of layout.paving) addSurface(ring, 'paving', layout.pavingLift);
+  for (const ring of layout.mats) addSurface(ring, 'mat', layout.pavingLift + layout.backingHeight, layout.backingHeight);
   return faces;
 }

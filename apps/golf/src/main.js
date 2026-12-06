@@ -4918,7 +4918,9 @@ if (COASTAL_WATER?.indices.length) {
   stats.draws++;
 }
 
-const mappedDeckFootprints = new Grid();
+const grassExclusions = new Grid();
+const photographedMats = measuredMatLine(M.scenery.rangeFacilities);
+for (const ring of photographedMats?.paving ?? []) grassExclusions.add(ring, ringBBox(ring), 0);
 /* Confirmed bridge decks use their observed footprints and end axes. Only the
    horizontal geometry is mapped: elevation, deck thickness and the neutral
    material below are rendering estimates. Unmeasured rails are left undetailed. */
@@ -4978,7 +4980,7 @@ const mappedDeckFootprints = new Grid();
         quad(lift(pA0), lift(pB0), lift(pB1), lift(pA1), deckTop);
       }
     }
-    mappedDeckFootprints.add(ring, ringBBox(ring), 0);
+    grassExclusions.add(ring, ringBBox(ring), 0);
     // Grain runs across the deck and along its edge boards. These UVs
     // follow the existing local span; they never feed back into a vertex.
     for (let i = deckStart; i < V.length; i += 3) {
@@ -7234,8 +7236,8 @@ if (NEAR_GRASS_ON && M.infra.vegetationPlacement !== 'measured-only' && groundAt
     ground: { relief: GROUND_RELIEF_ON, wear: GROUND_WEAR_ON, grain: TURF_GRAIN_ON, gloss: SURFACE_GLOSS },
     groundAt: (x, z) => {
       const h = terrainH(x, z);
-      const underDeck = stats.mappedBridges > 0 && mappedDeckFootprints.at(x, z).some(ring => inRing(x, z, ring));
-      return { h, grass: Number.isFinite(h) && !underDeck && !wetAt(x, z, h) };
+      const covered = grassExclusions.list.length > 0 && grassExclusions.at(x, z).some(ring => inRing(x, z, ring));
+      return { h, grass: Number.isFinite(h) && !covered && !wetAt(x, z, h) };
     },
   });
   scene.add(nearGrass.mesh);
@@ -8852,10 +8854,12 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
   const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
     facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);
   stats.authoredRangeFacilities = !!((SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded') || authoredMats);
-  const photographedMats = measuredMatLine(RF);
   if (photographedMats && !stats.authoredRangeFacilities) {
     const colours = { paving: C.hard.map(v => v * 1.18), mat: L(0x2c5a2b), edge: L(0x323535) };
-    for (const { surface, corners } of matLineFaces(photographedMats, terrainH)) quad(...corners, colours[surface]);
+    for (const { surface, corners } of matLineFaces(photographedMats, terrainH)) {
+      if (corners.length === 3) tri(...corners, colours[surface]);
+      else quad(...corners, colours[surface]);
+    }
   }
   if (RF?.bays?.length >= 2 && !stats.authoredRangeFacilities && (!photographedMats || RF.dividers !== false)) {
     const MAT = L(0x2c5a2b), DIV = L(0xe8e6df), DIVCAP = L(0x2f6f3a), KERB = L(0x8d8a82), STEEL = L(0x4a4d50);
