@@ -12,11 +12,22 @@ otherwise; nothing is warped to reach a card length.
 """
 import argparse
 import hashlib
+import inspect
 import json
+import os
+import platform
 import math
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
+
+# BLAS reads its thread environment when NumPy/SciPy load. Changing the reduction
+# order after a cold L-BFGS fit moved 19 Tjusta cells across a class threshold
+# and changed the component count at hole 14. Configure the normal CLI before import.
+if __name__ == '__main__':
+    for variable in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'BLIS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+        os.environ[variable] = '1'
 
 import numpy as np
 from rasterio.features import rasterize
@@ -38,6 +49,20 @@ def sha(path):
         for block in iter(lambda: f.read(1 << 20), b''):
             h.update(block)
     return h.hexdigest()
+
+
+def classifier_cache_identity():
+    # Fingerprint only the code involved in classifying pixels. Changes in later
+    # edge fitting, reporting or publishing do not incur a fresh classifier fit.
+    return dict(blasThreads=1, latticeMetres=TURF_RES, system=platform.system(), machine=platform.machine(),
+                versions={name: version(name) for name in ('numpy', 'scipy', 'shapely', 'rasterio')},
+                routines=[hashlib.sha256(inspect.getsource(fn).encode()).hexdigest()
+                          for fn in (train_turf, line_labels, flights_agree)])
+
+
+def labelled_line_inputs(holes):
+    # Hole number and card par select the positive sample strips in line_labels.
+    return [[number, par, list(line.coords)] for number, par, line in holes]
 
 
 def osm_index(path):
@@ -476,7 +501,7 @@ def main():
     train = [g for tags, g in osm.values() if tags.get('golf') == 'hole']
     raster_sha = {Path(p).name: sha(p) for p in cfg['imagery']['rasters']}
     # The slow, decision-free steps are cached on exactly what they read.
-    keyed = [raster_sha, sha(cfg['osm']), box, sha(Path(__file__).parent / 'turf_tracing.py')]
+    keyed = [classifier_cache_identity(), raster_sha, sha(cfg['osm']), box, sha(Path(__file__).parent / 'turf_tracing.py')]
     if not train:
         # Then the classifier reads the decisions' lines, so they belong in its cache key. They are taken to 10 m: the
         # training reads 55-60 m round each line, and a tee moved a few metres (or a reason reworded) must not
@@ -564,7 +589,7 @@ def main():
             # sixth of the line ground at Tjusta).
             holes = [(n, par, LineString([(round(x / 2) * 2, round(y / 2) * 2) for x, y in line.coords])) for n, par, line in decision_holes(cfg['courses'], osm)]
             labels = line_labels(holes, fw.get('skipHoles', []))
-            frules['lines'] = [[list(p) for p in line.coords] for _, _, line in holes]
+            frules['lines'] = labelled_line_inputs(holes)
         fkey = hashlib.sha256(json.dumps([key, fshas[0] if len(flights) == 1 and not frules else [fshas, frules]]).encode()).hexdigest()[:16]
         fcached = args.cache / f'fairways-{fkey}.npz' if args.cache else None
         if fcached and fcached.exists():
