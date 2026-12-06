@@ -4,7 +4,7 @@ import { ensureSocialProfile } from './account.mjs';
 import { persistDirtyState } from './sync-repo.mjs';
 import { changeLiveRound, liveMutation } from './live-rounds.mjs';
 import { acceptFriendRequest, requestFriendByHandle } from './friends.mjs';
-import { createShareLink, getSharedRound, listFriendsActivity, listUserShares, revokeShareLink } from './sharing.mjs';
+import { LIVE_CATCHUP_MS, createShareLink, getFriendLiveRound, getSharedRound, listFriendsActivity, listUserShares, revokeShareLink } from './sharing.mjs';
 
 const sampleRound = (id = 1001, endedAt = 5000) => ({
   course: 'angso',
@@ -105,15 +105,104 @@ describe('shareable 3D rounds, live friend spectating & friend feed', () => {
     expect(actU2.live[0].player.displayName).toBe('Olov');
     expect(actU2.live[0].playingHole).toBe(7);
     expect(actU2.live[0].strokes).toBe(4);
+    expect(actU2.live[0].shotCount).toBe(1);
     expect(JSON.stringify(actU2.live[0])).not.toContain('[12,34]'); // raw GPS omitted
 
     expect(actU2.feed).toHaveLength(1);
     expect(actU2.feed[0].courseName).toBe('Ängsö GK');
     expect(actU2.feed[0].shareToken).toBe(shared.token);
+    expect(actU2.feed[0].liveReplay).toBe(false);
 
     // Non-friend sees nothing
     const actU3 = await listFriendsActivity(db, 'u3', now);
     expect(actU3.live).toEqual([]);
     expect(actU3.feed).toEqual([]);
+  });
+
+  it('serves live 3D snapshots with since fast-path, strict friend privacy, ending grace state, and 24h catch-up', async () => {
+    const db = createTestDb();
+    const now = 1_000_000;
+    const u1 = seedTestUser(db, 'u1', 'Olov', 'o@example.com');
+    const u2 = seedTestUser(db, 'u2', 'Anna', 'a@example.com');
+    const u3 = seedTestUser(db, 'u3', 'Främling', 's@example.com');
+    const p1 = await ensureSocialProfile(db, u1, 10);
+    await ensureSocialProfile(db, u2, 10);
+    await ensureSocialProfile(db, u3, 10);
+    await requestFriendByHandle(db, u2, p1.handle, 20);
+    await acceptFriendRequest(db, u1.id, u2.id, 30);
+
+    const liveSnap = {
+      card: { version: 1, id: 3003, begunAt: now - 5000, playingHole: 4, handicap: 14, scores: { 1: { strokes: 4, putts: 2 } } },
+      tee: 1,
+      shots: [{ course: 'angso', round: 3003, hole: 1, club: 'driver', at: now - 4000, from: [10, 20], to: [10, 220] }],
+    };
+    await changeLiveRound(db, 'u1', liveMutation({
+      course: 'angso', id: 3003, revision: 0, device: 'device-phone-0000001',
+      action: 'save', shareWithFriends: true, snapshot: liveSnap, operation: 'op-live-0000000001',
+    }), now - 1000);
+
+    // Non-friend is rejected with 403
+    const denied = await getFriendLiveRound(db, 'u3', 'u1', { course: 'angso', roundId: 3003 }, now);
+    expect(denied.ok).toBe(false);
+    expect(denied.status).toBe(403);
+
+    // Accepted friend gets full active snapshot + shots
+    const live = await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003 }, now);
+    expect(live.ok).toBe(true);
+    expect(live.unchanged).toBe(false);
+    expect(live.status).toBe('recording');
+    expect(live.revision).toBe(1);
+    expect(live.shots).toHaveLength(1);
+    expect(live.player.displayName).toBe('Olov');
+    expect(JSON.stringify(live)).not.toContain('o@example.com');
+
+    // ?since=<revision> fast-path omits payload
+    const same = await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003, since: 1 }, now);
+    expect(same.ok).toBe(true);
+    expect(same.unchanged).toBe(true);
+    expect(same.shots).toBeUndefined();
+
+    // Toggling shareWithFriends OFF immediately hides it from friends (while owner can still view)
+    await changeLiveRound(db, 'u1', liveMutation({
+      course: 'angso', id: 3003, revision: 1, device: 'device-phone-0000001',
+      action: 'save', shareWithFriends: false, snapshot: liveSnap, operation: 'op-live-0000000002',
+    }), now - 500);
+    expect((await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003 }, now)).status).toBe(404);
+    expect((await getFriendLiveRound(db, 'u1', 'u1', { course: 'angso', roundId: 3003 }, now)).ok).toBe(true);
+
+    // Re-enable sharing and end the round -> transient 'ending' state before /api/sync lands
+    await changeLiveRound(db, 'u1', liveMutation({
+      course: 'angso', id: 3003, revision: 2, device: 'device-phone-0000001',
+      action: 'save', shareWithFriends: true, snapshot: liveSnap, operation: 'op-live-0000000003',
+    }), now - 200);
+    await changeLiveRound(db, 'u1', liveMutation({
+      course: 'angso', id: 3003, revision: 3, device: 'device-phone-0000001',
+      action: 'end', shareWithFriends: false, snapshot: null, operation: 'op-live-0000000004',
+    }), now);
+
+    const ending = await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003, since: 3 }, now + 500);
+    expect(ending.ok).toBe(true);
+    expect(ending.status).toBe('ending');
+
+    // Once /api/sync persists the finished round + shots, friend gets full 24h catch-up + liveReplay flag in feed
+    await persistDirtyState(db, 'u1', { rounds: [sampleRound(3003, now + 1000)], shotSets: [sampleShotSet(3003, now + 1000)] }, now + 1000);
+    const finished = await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003, since: 3 }, now + 2000);
+    expect(finished.ok).toBe(true);
+    expect(finished.status).toBe('ended');
+    expect(finished.record.id).toBe(3003);
+    expect(finished.shots).toHaveLength(1);
+
+    const feedAct = await listFriendsActivity(db, 'u2', now + 2000);
+    expect(feedAct.live).toHaveLength(0);
+    expect(feedAct.feed).toHaveLength(1);
+    expect(feedAct.feed[0].liveReplay).toBe(true);
+
+    // After 24 hours, both the catch-up endpoint and feed liveReplay expire cleanly
+    const after24h = now + 1000 + LIVE_CATCHUP_MS + 1000;
+    const expired = await getFriendLiveRound(db, 'u2', 'u1', { course: 'angso', roundId: 3003 }, after24h);
+    expect(expired.ok).toBe(false);
+    expect(expired.status).toBe(404);
+    const expiredAct = await listFriendsActivity(db, 'u2', after24h);
+    expect(expiredAct.feed[0].liveReplay).toBe(false);
   });
 });
