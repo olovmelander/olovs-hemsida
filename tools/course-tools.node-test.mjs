@@ -591,16 +591,64 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.ok(!older.some(finding => finding.about === 'ring review' || finding.about === 'sand'), 'no record is asked of a ground that never had the step');
 });
 
-test('the first quality finding names the failed input, including a real unprepared course', async () => {
+test('Doctor sends missing and stale baked products to the producing stage and keeps source validation separate', async t => {
+  const { preparationForPictures } = await import('./check-course-quality.mjs');
+  const { preparationFindings } = await import('./course-doctor.mjs');
+  const pub = path.join(ROOT, 'apps/golf/public');
+  const slugs = ['bro-hof-stadium', 'bro-hof-castle'];
+  const copy = temporary(t);
+  const read = f => JSON.parse(fs.readFileSync(path.join(pub, f), 'utf8'));
+  const player = read('courses/index.json'), graph = read('courses/v2-index.json');
+  for (const { manifest } of graph.courses.filter(c => slugs.includes(c.slug)))
+    put(copy, manifest.url, fs.readFileSync(path.join(pub, manifest.url)));
+  put(copy, 'courses/v2-index.json', JSON.stringify(graph));
+  const [stadium, castle] = slugs.map(slug => player.courses.find(c => c.slug === slug));
+  // A checkout undergoing a shared shader edit can legitimately have stale live Bro bakes.
+  // Start with the two real pack/ground pairs and their correct registrations in this private catalogue.
+  const { courseSourceRevisions } = await import('./course-source-revision.mjs');
+  const { preparedWaterIdentity } = await import('../apps/golf/src/engine/prepared-water.mjs');
+  const revisions = courseSourceRevisions(ROOT, slugs);
+  for (const meta of [stadium, castle]) {
+    const { manifest } = graph.courses.find(c => c.slug === meta.slug);
+    const groundSha256 = read(manifest.url).groundManifest.sha256;
+    const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
+    ref.identity = await preparedWaterIdentity({ meta, groundSha256, revision: revisions[meta.slug] });
+    if (!meta.preparedWater) ref.revision = revisions[meta.slug];
+  }
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const healthy = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+  assert.deepEqual(preparationFindings('bro-hof', healthy), []);
+  (stadium.preparedWater ?? stadium.preparedWaterUnsupported).identity = '0'.repeat(64);
+  delete castle.preparedWater;
+  delete castle.preparedWaterUnsupported;
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const altered = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs);
+  assert.equal(altered.stale[0].slug, stadium.slug);
+  assert.equal(altered.unvalidated[0].releasedInputs, true);
+  const [restore] = preparationFindings('bro-hof', altered);
+  assert.equal(restore.stage, 8);
+  assert.match(restore.run, /gpu-pass.*--only bro-hof-stadium,bro-hof-castle/);
+  assert.deepEqual(restore.after, ['node tools/check-course-quality.mjs --ground bro-hof --phase after-bake']);
+
+  const current = { ...healthy, pending: [{ slug: 'tjusta', packSha256: 'fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371' }] };
+  const [capture] = preparationFindings('tjusta', current);
+  assert.equal(capture.stage, 8);
+  assert.equal(capture.run, 'node tools/course-review-pictures.mjs --ground tjusta');
+  assert.deepEqual(capture.after, ['node tools/gpu-pass.mjs --only tjusta', 'node tools/check-course-quality.mjs --ground tjusta --phase after-bake']);
+  const [unvalidated] = preparationFindings('tjusta', { ...healthy, unvalidated: [{ slug: 'tjusta', message: 'validation differs' }] });
+  assert.equal(unvalidated.stage, 5);
+  assert.match(unvalidated.run, /configure --to promote/);
+});
+
+test('the first quality finding describes an independent draw fault', async () => {
   const { groundFacts } = await import('./course-walkthrough.mjs');
   const facts = groundFacts('tjusta');
-  const message = 'tjusta: published detailed water preparation missing';
-  // Replay the error from the first validated pack after its real water bake is present.
+  const message = 'tjusta: mapped and detailed geometry disagree at a dry island';
   const quality = { ...facts.quality, errorMessages: [message], errors: 1 };
   const failed = (await examine('tjusta', { ...facts, quality })).find(f => f.about === 'quality gate');
   assert.equal(failed.level, 'broken');
   assert.equal(failed.text, message);
-  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
+  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta');
   const range = 'tjusta: range-boundary-channel: range field 1 paints 308.05 m² of its surveyed exposed bed (source geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json)';
   const overlap = (await examine('tjusta', { ...facts, quality: { ...quality, errorMessages: [range] } })).find(f => f.about === 'quality gate');
   assert.equal(overlap.text, range);

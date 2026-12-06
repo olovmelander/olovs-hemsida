@@ -382,3 +382,9 @@ At Tjusta the range shelter's lower bay cleared the native 1 m height field at 2
 On the 13th at Tjusta, the native approach clipped 61% of the foreground pine's needles. Shifting the frame at the same camera position exposed the full crown and separated its dark foliage from the forest behind it. The original positive pixel count would also accept one isolated tuft. Check the horizontal and vertical spread of the stable needle pixels across the visible crown window as well as their area. All twenty measurements in five genuine captures passed with the existing pictures. The partial-crown regression fails. [Source and optical measurements](https://github.com/olovmelander/olovs-hemsida/blob/c61097df/geo_data/course-v2/tjusta/acquisition/hole-13-pine-coverage.json)
 
 On Tjusta 1 and 14 the measured fit could pass its stations and still attach to the old outline with a short rectangular step beyond them. Inspect both ends of a partial fit on the dated photograph. Where the supported curves overlap, their join must fall within the working grid resolution. This removed three false turns while preserving the separately inspected diffuse cut on 10. [Measured joins](courses/tjusta-walkthrough.md#before-and-after)
+
+A newly promoted Tjusta pack passed its source and pre-bake draw checks while Course Doctor still
+sent the user back to its passing pre-bake check. Classify the absent or stale GPU result once,
+using the same pack and ground evidence as the phased quality gate. Point to first pictures,
+the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
+[Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
