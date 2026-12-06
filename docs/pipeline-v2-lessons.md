@@ -304,6 +304,10 @@ the same spatial samples as the old 16 GiB cache. Generate that extent with the 
 On the tenth fairway, a rectangular review window introduced a 4.15 m straight join across the photographed
 bank. The same operation introduced joins of 10.03 m on the eleventh and 3.99 m on the fourteenth.
 Check the splice against the source boundary and join the two outlines where the photographed banks meet.
+The later all-ring inspection found a 1.82 m right-angle step on fourteen and a 0.79 m step on one.
+Both fell inside the original two-metre interpretation uncertainty. Use the fit-grid spacing to check
+the join itself. Two observers may disagree on the position of a mowing edge while still seeing that
+the edge runs continuously past the survey window. [Dated local observations](../tjustabuild/mapping/decisions.json)
 The rebuilt outlines passed 106 dated stations on 29 arcs. On eleven, three independent June stations placed
 the near collar within 0.70 m and a separate approach point remained 9.26 m inside. Future shared traces use
 the continuous photo fit by default. Review requires dated controls when the route has playing fairways.

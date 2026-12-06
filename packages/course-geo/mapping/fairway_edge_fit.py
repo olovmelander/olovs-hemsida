@@ -11,6 +11,9 @@ from shapely.ops import linemerge, split, unary_union
 import turf_tracing as tt
 
 
+FIT_PIXEL_METRES = 0.32
+
+
 def _continuous_path(cost, offsets, spacing):
     # Two passes allow the closed contour to settle before the retained circuit.
     count, width = cost.shape
@@ -31,7 +34,7 @@ def _continuous_path(cost, offsets, spacing):
 
 
 def _gradient(image, polygon, guide, normals, spacing):
-    resolution = 0.32
+    resolution = FIT_PIXEL_METRES
     raw, transform, have = image.read(*polygon.buffer(27).bounds, resolution)
     def blur(values, metres):
         return nd.gaussian_filter(values, metres / resolution)
@@ -73,7 +76,7 @@ def match_fairway_footprint(poly, hole, footprints, seen):
 
 
 def splice_reviewed_outline(prior, observed, extent, uncertainty):
-    """Reject long new edges made only by the rectangular limit of a partial observation."""
+    """Require the two fitted boundaries to meet within one fit pixel at a partial observation."""
     if prior.equals_exact(observed, 0):
         return prior
     joined = prior.difference(extent).union(observed.intersection(extent))
@@ -83,10 +86,11 @@ def splice_reviewed_outline(prior, observed, extent, uncertainty):
     if parts:
         connected = linemerge(parts)
         longest = max(getattr(connected, 'geoms', [connected]), key=lambda g: g.length)
-        if longest.length > uncertainty:
+        if longest.length > min(uncertainty, FIT_PIXEL_METRES):
             where = longest.interpolate(.5, normalized=True)
             raise ValueError(f'rectangular fairway splice adds an unsupported {longest.length:.2f} m connector '
-                             f'near ({where.x:.2f}, {where.y:.2f}); photographic uncertainty is {uncertainty:g} m')
+                             f'near ({where.x:.2f}, {where.y:.2f}); move the join into the photographed '
+                             f'overlap (fit pixel {FIT_PIXEL_METRES:g} m, photographic uncertainty {uncertainty:g} m)')
     return joined
 
 
@@ -112,7 +116,7 @@ def fit_reviewed_outline(seed, decision, image, protected=None):
         raise ValueError('photo adjustment must be positive and within the recorded interpretation uncertainty')
     # A second search from the already displaced ring can leave its original observation window.
     passes = 1 if 'maxPhotoAdjustmentMetres' in decision else 2
-    found, stats = tt.refine_ring(image, perimeter, reach, ds=.75, res=.32, inside_m=1,
+    found, stats = tt.refine_ring(image, perimeter, reach, ds=.75, res=FIT_PIXEL_METRES, inside_m=1,
                                   gap_m=1, outside_m=3, smooth_m=1, stiffness=1.2, passes=passes)
     separation = stats.get('dPrime', 0)
     if found is None or not np.isfinite(separation) or separation < .8:

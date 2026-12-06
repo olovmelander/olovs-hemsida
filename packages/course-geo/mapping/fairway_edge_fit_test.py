@@ -78,10 +78,28 @@ class FitTests(unittest.TestCase):
         square = box(0, 0, 12, 12)
         fitted = box(0, 0, 12, 13)
         self.assertTrue(splice_reviewed_outline(square, fitted, box(0, -2, 16, 18), .5).equals(fitted))
-        # A sub-metre uncertainty controls even a straight-looking join, and long supported edges are free.
-        self.assertTrue(splice_reviewed_outline(square, fitted, box(6, -2, 18, 18), 1.1).is_valid)
+        # A seam below one fit pixel may survive; a tighter recorded uncertainty still wins.
+        close = box(0, 0, 12, 12.22)
+        self.assertTrue(splice_reviewed_outline(square, close, box(6, -2, 18, 18), 1.1).is_valid)
+        with self.assertRaisesRegex(ValueError, 'unsupported 0.22'):
+            splice_reviewed_outline(square, close, box(6, -2, 18, 18), .1)
         with self.assertRaisesRegex(ValueError, 'unsupported 1.00'):
             splice_reviewed_outline(square, fitted, box(6, -2, 18, 18), .5)
+
+    def test_tjusta_fourteenth_joins_at_the_meeting_of_two_measured_southern_edges(self):
+        # Native EPSG:3006 coordinates relative to E669170 N6610580. Turf is north of these two lines.
+        cap = [(18, 10), (3, 10)]
+        retained = Polygon([(3, 1.061), (3.70, 1.35), (4.61, 1.76), (5.52, 2.18), (6.44, 2.57),
+                            (7.37, 2.92), (8.32, 3.21), (9.29, 3.43), (10.28, 3.57), (11.27, 3.64),
+                            (12.27, 3.66), (13.27, 3.67), (18, 3.67), *cap])
+        observed = Polygon([(3, 4.182), (4.69, 4.23), (7.68, 4.16), (18, 3.497), *cap])
+        with self.assertRaisesRegex(ValueError, 'unsupported 1.82'):
+            splice_reviewed_outline(retained, observed, box(0, -2, 6, 12), 2)
+        window = box(0, -2, 15.30, 12)
+        repaired = splice_reviewed_outline(retained, observed, window, 2)
+        self.assertTrue(repaired.difference(window).equals(retained.difference(window)))
+        measured_side = box(0, -2, 15.29, 12)
+        self.assertLess(repaired.symmetric_difference(observed).intersection(measured_side).area, 1e-12)
 
     def test_terminal_preserves_the_other_banks_and_rejects_bad_landmarks(self):
         seed = Polygon([(0, 0), (50, 0), (70, -5), (140, 0), (140, 40), (85, 39), (10, 40)])
