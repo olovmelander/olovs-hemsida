@@ -593,7 +593,27 @@ expect(first.count === logged + 1 && first.open.club === rested.chosen, 'Logga s
 expect(await page.isVisible('[data-locked]'), 'and says so');
 await page.click('[data-locked-undo]');
 expect((await wheelState()).count === logged, 'Ångra takes it back');
+await page.click('[data-club-grid-btn]');
+const grid = page.locator('[data-club-grid]');
+const gridClubs = grid.locator('.map-club-grid-item');
+const wheelBag = await wheelList.evaluate(list => new Set([...list.children].map(row => row.dataset.club)).size);
+expect(await gridClubs.count() === wheelBag && await grid.locator('.is-putter').count() === 1
+  && await grid.locator('[aria-pressed="true"]').count() === 1,
+  'Alla klubbor opens the full bag with one current club and a separate putter');
+const choice = grid.locator('.map-club-grid-item:not(.is-putter)[aria-pressed="false"]').first();
+const choiceName = await choice.locator('b').textContent();
+const choiceBox = await choice.boundingBox();
+await choice.click();
+const selected = await wheelState();
+expect(!await grid.isVisible() && selected.chosen !== rested.chosen && selected.count === logged
+  && choiceBox.width >= 44 && choiceBox.height >= 44, 'a thumb-sized grid choice changes the wheel without logging a shot');
+await page.click('[data-club-grid-btn]');
+expect(await grid.locator('[aria-pressed="true"] b').textContent() === choiceName, 'the grid remembers the club the player picked');
+await page.keyboard.press('Escape');
+expect(!await grid.isVisible() && await page.locator('[data-club-grid-btn]').evaluate(b => b === document.activeElement),
+  'Escape closes the club grid and returns keyboard focus');
 await logShot();
+expect((await wheelState()).open.club === selected.chosen, 'Logga slag records the club chosen from the grid');
 await logShot();
 expect(await page.isVisible('[data-same]') && (await wheelState()).count === logged + 1, 'a second Logga on the same spot asks what happened');
 await page.click('[data-same-out]');
@@ -609,6 +629,32 @@ expect(landed.outcome === 'played' && expectedShot > 20 && Math.abs(landed.metre
   `the next lock ends the shot, at ${landed.metres.toFixed(1)} m between fixes ${expectedShot.toFixed(1)} m apart`);
 expect(/\d+ m/.test(await page.textContent('[data-locked-text]')), `and the player sees what it did: ${await page.textContent('[data-locked-text]')}`);
 /* The wrong club, found out later. */
+const penaltyShots = () => page.evaluate(() => JSON.parse(localStorage.getItem('banvy-map-shots-v1')).shots
+  .filter(shot => shot.round === V3DMap.round().id && shot.hole === V3DMap.state.playing)
+  .map(({ at, club, from, to, outcome, penalty = 0 }) => ({ at, club, from, to, outcome, penalty })));
+const beforeDrop = await penaltyShots();
+const previous = beforeDrop.at(-2);
+const expectedPenalties = (shots, target, amount) => shots.map(shot => shot.at === target.at
+  ? { ...shot, penalty: shot.penalty + amount } : shot);
+await page.click('[data-drop-toggle]');
+const drop = page.locator('[data-drop-panel]');
+expect(await drop.isVisible() && /Gäller slag/.test(await drop.locator('[data-drop-summary]').textContent())
+  && await drop.locator('[data-drop-one]').evaluate(b => b === document.activeElement),
+  'the one-tap Slag & dropp card opens on the playing hole with Dropp / Vatten focused');
+await drop.locator('[data-drop-one]').click();
+expect(!await drop.isVisible() && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 1)),
+  'a water drop at the new ball adds one to the preceding played stroke and preserves the open stroke and GPS geometry');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'Ta bort plikt removes just that penalty');
+await drop.locator('[data-drop-two]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 2)),
+  'the fairway drop records two penalty strokes on the same saved shot');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+await page.keyboard.press('Escape');
+expect(!await drop.isVisible() && await page.locator('[data-drop-toggle]').evaluate(b => b === document.activeElement)
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'closing the card returns focus and preserves the restored shot record');
 const logRow = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { club: shot.club, length: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
 await page.click('[data-hole-text]');
 await page.waitForSelector('[data-shots] button.map-shot');
@@ -654,6 +700,12 @@ await settled(page);
 expect(await page.isVisible('[data-putts-key="2"]')
   && await page.getAttribute('[data-prompt]', 'data-asked') === String(played), 'reload restores the pending putt count for the played hole');
 await onPoint(greenCentre);
+const beforePuttPenalty = await penaltyShots();
+const lastApproach = beforePuttPenalty.findLast(shot => shot.club !== 'putter' && shot.outcome !== 'out');
+await page.click('[data-prompt-penalty]');
+expect(await page.isVisible('[data-putts-key="2"]') && /plikt/.test(await page.textContent('[data-prompt-title]'))
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforePuttPenalty, lastApproach, 1)),
+  'the restored putting prompt adds one to the last approach, keeps the putter untouched and stays open for the putt count');
 await page.click('[data-putts-key="2"]');
 const written = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(written.score.putts === 2 && written.score.strokes === card.par + 1, `and the score entered by hand stays: ${written.score.strokes}, with the log at ${written.tally}`);
@@ -787,6 +839,28 @@ expect(await page.getAttribute('[data-gps]', 'aria-pressed') === 'true', 'and wi
 
 /* ---- what a course link opens ---- */
 const isMap = target => target.evaluate(() => document.body.classList.contains('course-map'));
+async function detailedBoot(tab, entry) {
+  const started = Date.now();
+  // The detailed boot gate allows seven minutes for a cold software renderer. Prove real terrain
+  // progress within the original two minutes, then wait for the renderer's first completed frame.
+  const budget = GPU ? 120000 : 420000;
+  try {
+    await tab.waitForFunction(() => parseFloat(document.querySelector('#bar i')?.style.width) >= 16 ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null, { timeout: 120000 });
+    await tab.waitForFunction(() => globalThis.V3D && document.querySelector('#boot.done') ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null,
+    { timeout: Math.max(1, budget - (Date.now() - started)) });
+  } catch (cause) {
+    const state = await tab.evaluate(() => ({
+      mode: document.querySelector('#bootMode')?.textContent,
+      phase: document.querySelector('#bmsg')?.textContent,
+      progress: document.querySelector('#bar i')?.style.width,
+    }));
+    throw new Error(`${entry} on ${SLUG} did not finish its detailed first frame: ${JSON.stringify(state)}`, { cause });
+  }
+  const ready = await tab.evaluate(() => Boolean(globalThis.V3D && document.querySelector('#boot.done') && !globalThis.V3DMap));
+  expect(ready, `${entry} renders the detailed course's first frame (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+}
 const phone = await context.newPage();
 await phone.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || Boolean(globalThis.V3D), null, { timeout: 60000 });
@@ -795,14 +869,13 @@ await phone.waitForSelector('[data-full][href]', { state: 'attached', timeout: 6
 const detailed = new URL(await phone.getAttribute('[data-full]', 'href'), BASE).href;
 expect(detailed.includes(`bana=${SLUG}`) && detailed.includes('karta=0'), `the 3D button says so: ${detailed}`);
 await phone.goto(detailed, { waitUntil: 'domcontentloaded' });
-await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3D)), 'the 3D button opens the detailed course on a phone, and stays there');
+await detailedBoot(phone, 'the 3D button on a phone');
 await phone.close();
 // Open the historical bookmark independently of the first engine's WebGL context and ongoing terrain requests.
 const bookmark = await context.newPage();
 await bookmark.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'commit' });
 await bookmark.locator('#bootMode:not([hidden])').waitFor({ state: 'attached', timeout: 60000 });
-if (GPU) await bookmark.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
+if (GPU) await detailedBoot(bookmark, 'the direct detailed link on a phone');
 const legacyCourse = new URLSearchParams(new URL(await bookmark.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
 expect(!(await isMap(bookmark)) && await bookmark.locator('#bootMode').textContent() === 'Detaljerad 3D'
   && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
@@ -817,7 +890,7 @@ await lobby.locator('#home .home-club').first().click({ timeout: 60000 });
 await lobby.locator('#courseSheet[open]').waitFor();
 expect(await lobby.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
   && await lobby.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
-await lobby.close();
+await context.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
   ...phoneScreen,
@@ -973,9 +1046,18 @@ const panel = () => golfer.evaluate(() => { const { backgroundColor, color } = g
 await golfer.click('[data-menu-tab="visning"]');
 /* Since 27 November Skärmläge is Dag, Auto or Natt, at the head of Meny. */
 await golfer.locator('[data-sun-mode="dag"]').click();
-await golfer.waitForTimeout(350);
+// The panel transitions its ink and background on painted frames; a busy software renderer can paint after the tap has returned.
+const daylight = await golfer.waitForFunction(() => {
+  const choice = document.querySelector('[data-sun-mode="dag"]');
+  const style = getComputedStyle(document.querySelector('.map-green'));
+  return choice.getAttribute('aria-pressed') === 'true'
+    && style.backgroundColor === 'rgb(255, 255, 255)' && style.color === 'rgb(0, 0, 0)';
+}, null, { timeout: 10000, polling: 100 }).then(() => true, error => {
+  if (error.name !== 'TimeoutError') throw error;
+  return false;
+});
 const sunny = await panel();
-expect(sunny.backgroundColor === 'rgb(255, 255, 255)' && sunny.color === 'rgb(0, 0, 0)', 'Solläge is black on white');
+expect(daylight, `Solläge is black on white (${sunny.color} on ${sunny.backgroundColor}, ${sunny.classes})`);
 await golfer.locator('[data-left]').click();
 await golfer.waitForTimeout(100);
 expect((await panel()).left < 60, 'the wheel goes to the other hand');
@@ -1022,21 +1104,34 @@ expect(golferProblems.length === 0, `the whole round without a console error${go
 await roundContext.close();
 
 const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const detailedDesktop = await desktopContext.newPage();
-await detailedDesktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
-await detailedDesktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(detailedDesktop)), 'a computer still opens the detailed course');
-await detailedDesktop.close();
-/* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 const desktop = await desktopContext.newPage();
-await desktop.goto(BASE, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
-expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'every club\'s page on a computer offers Lätt 3D');
+await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
+await detailedBoot(desktop, 'a plain course link on a computer');
+// The actual desktop frame has drawn. Return in the visitor's tab. On software
+// stop submitting frames for the outgoing course while the new document loads.
+if (!GPU) await desktop.evaluate(() => window.V3D?.harness().renderer.setAnimationLoop(null));
+/* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
+async function openDesktopClub(url) {
+  await desktop.goto(url, { waitUntil: 'domcontentloaded' });
+  const first = desktop.locator('#home:visible .home-club:visible').first();
+  try {
+    await first.click({ timeout: 60000 });
+    await desktop.locator('#courseSheet[open]').waitFor();
+  } catch (cause) {
+    const state = await desktop.evaluate(() => ({
+      url: location.href, ready: document.readyState, visibility: document.visibilityState,
+      hub: document.body.classList.contains('hub'), clubs: document.querySelectorAll('#home .home-club').length,
+      sheet: !!document.querySelector('#courseSheet[open]'),
+    }));
+    throw new Error(`Desktop could not choose a club after opening ${url}: ${JSON.stringify(state)}`, { cause });
+  }
+}
+await openDesktopClub(BASE);
+expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1 &&
+  await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed',
+  'every club\'s page on a computer offers Lätt 3D and remembers the detailed visit');
 /* Since 27 November #karta leads to the one lobby, and a club chosen there opens in Lätt 3D. */
-await desktop.goto(`${BASE}#karta`, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
+await openDesktopClub(`${BASE}#karta`);
 expect(await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'map' && /lage=karta/.test(desktop.url()),
   'the catalogue keeps the selected mode visible while choosing a club');
 await desktopContext.close();
