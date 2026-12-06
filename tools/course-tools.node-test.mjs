@@ -513,6 +513,11 @@ test('the first quality finding names the failed input, including a real unprepa
   assert.equal(failed.level, 'broken');
   assert.equal(failed.text, message);
   assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
+  const range = 'tjusta: range-boundary-channel: range field 1 paints 308.05 m² of its surveyed exposed bed (source geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json)';
+  const overlap = (await examine('tjusta', { ...facts, quality: { ...quality, errorMessages: [range] } })).find(f => f.about === 'quality gate');
+  assert.equal(overlap.text, range);
+  assert.equal(overlap.run, 'node tools/course-rebuild.mjs --ground tjusta --from layers --to compile');
+
 });
 
 test('white stakes never rule a shot onto a hole\'s own fairway or green out, as Spela reads them', async () => {

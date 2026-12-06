@@ -2,12 +2,15 @@
    The 1 m terrain is a private cache, so nothing here recompiles; `compile-grid-course.mjs` does. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { pointInPoly, polyArea, polyLen } from '../geobuild/lib.mjs';
 import { verifyScorecard } from '../packages/course-geo/intake/verify-scorecard.mjs';
 import { fileURLToPath } from 'node:url';
 import { makeLocalProjector } from '../packages/course-geo/mapping/compile-grid-course.mjs';
-import { groundRangeMowingSurveys, ringOverlapArea, surveyedRangeBedErrors } from '../tools/course-range-bed.mjs';
+import { groundRangeMowingSurveys, ringOverlapArea, surveyedRangeBedErrors } from '../packages/course-geo/mapping/range-bed.mjs';
 
 const read = rel => JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8'));
 const TEES = ['gul', 'rod'];
@@ -238,7 +241,7 @@ test('the published range edge retains the dry verge and leaves the surveyed veg
   const field = model.scenery.range[0];
   const channel = model.streams.find(s => s.id === survey.fieldOverlapControl.streamId);
   assert.equal(channel.reviewedBanks.length, 143);
-  assert.deepEqual(surveyedRangeBedErrors(model, survey), []);
+  assert.deepEqual(surveyedRangeBedErrors(model, [survey]), []);
   for (const { outsideMowing, insideMowing } of survey.controlStations) {
     assert.equal(pointInPoly(...local(outsideMowing), field), false);
     assert.equal(pointInPoly(...local(insideMowing), field), true);
@@ -248,10 +251,12 @@ test('the published range edge retains the dry verge and leaves the surveyed veg
   assert.ok(stop > 0);
   const old = [...field.slice(0, stop + 1), local(survey.originalNorthwestCorner)];
   const broken = { ...model, scenery: { ...model.scenery, range: [old] } };
-  assert.match(surveyedRangeBedErrors(broken, survey).join(' '), /range-boundary-channel: range field 1 paints 308\.0[0-9] m/);
-  const mown = { ...survey, fieldOverlapControl: { ...survey.fieldOverlapControl, disposition: 'observed-mown' } };
-  assert.deepEqual(surveyedRangeBedErrors(broken, mown), []);
-  assert.match(surveyedRangeBedErrors(broken, { ...mown, observation: '' })[0], /needs its source/);
+  assert.match(surveyedRangeBedErrors(broken, [survey]).join(' '), /range-boundary-channel: range field 1 paints 308\.0[0-9] m/);
+  assert.match(surveyedRangeBedErrors(broken).join(' '), /308\.0[0-9] m/);
+  const mown = { ...survey, fieldOverlapControl: { ...survey.fieldOverlapControl, disposition: 'observed-mown',
+    captured: '2025-06-14', source: 'labelled mown-drain fixture', observation: 'Mowing continues across this test reach.' } };
+  assert.deepEqual(surveyedRangeBedErrors(broken, [mown]), []);
+  assert.match(surveyedRangeBedErrors(broken, [{ ...mown, fieldOverlapControl: { ...mown.fieldOverlapControl, source: '' } }])[0], /dated source/);
   // Sharing a bank is legal. A narrow band crossing between measured sections has real area.
   const square = [[0,0],[4,0],[4,4],[0,4]];
   assert.equal(ringOverlapArea(square, [[4,0],[5,0],[5,4],[4,4]]), 0);
@@ -262,5 +267,43 @@ test('the published range edge retains the dry verge and leaves the surveyed veg
     assert.equal(bro.scenery.range[0].length, 26);
     assert.ok(bro.vegetation.wetland.length);
     assert.equal(ringOverlapArea(bro.scenery.range[0], bro.vegetation.wetland[0]), 0);
+  }
+});
+
+test('the normal compiler stops before replacing the previous model when a range covers the surveyed bed', t => {
+  const root = fileURLToPath(new URL('../', import.meta.url)), mapping = path.join(root, 'tjustabuild/mapping');
+  const dir = mkdtempSync(path.join(tmpdir(), 'banvy-range-compile-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const config = read('./mapping/course-input.json');
+  for (const key of ['card','guideNotes','routes','surfaces','siblingSurfaces','water','infrastructure','context','reviewedStreams','farBuildings']) {
+    if (config[key]) config[key] = path.resolve(mapping, config[key]);
+  }
+  writeFileSync(path.join(dir, 'terrain.f32'), Buffer.alloc(1025 ** 2 * 4));
+  Object.assign(config, { facilities: 'facilities.geojson', outDir: 'result', hf0SpanMetres: 32, vistaTerrain: null,
+    fineTerrain: { path: 'terrain.f32', side: 1025, spacing: 4, x0: -2048, z0: -2048 } });
+  const put = (file, value) => writeFileSync(path.join(dir, file), JSON.stringify(value));
+  const run = () => spawnSync(process.execPath, [path.join(root, 'packages/course-geo/mapping/compile-grid-course.mjs'),
+    '--config', path.join(dir,'course-input.json')], { encoding: 'utf8' });
+  const output = () => ['course-model.json','card.json','heightfields.json'].map(file => readFileSync(path.join(dir,'result',file)));
+  const facilities = read('./mapping/facilities.geojson'), decisions = read('./mapping/layer-decisions.json');
+  put('course-input.json',config); put('facilities.geojson',facilities); put('layer-decisions.json',decisions);
+  const good = run();
+  assert.equal(good.status, 0, good.stderr);
+  const prior = output();
+  const field = facilities.features.find(f => f.id === 'driving-range');
+  const decision = decisions.facilities.find(f => f.id === field.id);
+  const survey = read('../' + decision.mowingEdgeSurvey);
+  const ring = field.geometry.coordinates[0];
+  const join = ring.findIndex(p => p[0] === survey.retainedNorthJoin[0] && p[1] === survey.retainedNorthJoin[1]);
+  assert.ok(join > 0);
+  field.geometry.coordinates = [[...ring.slice(0, join+1), survey.originalNorthwestCorner,ring[0]]];
+  put('facilities.geojson',facilities);
+  for (const withDeclaration of [true,false]) {
+    if (!withDeclaration) { delete decision.mowingEdgeSurvey; put('layer-decisions.json',decisions); }
+    const blocked = run();
+    assert.equal(blocked.status, 1);
+    assert.match(blocked.stderr, /range-boundary-channel: range field 1 paints 308\.0[0-9] m/);
+    if (withDeclaration) assert.match(blocked.stderr, /range-field-west-edge\.json/);
+    assert.deepEqual(output(), prior);
   }
 });

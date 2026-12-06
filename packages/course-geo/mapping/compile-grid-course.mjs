@@ -20,6 +20,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { applyReviewedStreams } from './reviewed-streams.mjs';
+import { rangeMowingSurveys, surveyedRangeBedErrors } from './range-bed.mjs';
 import { matFootprintProblem } from '../../../apps/golf/src/engine/range-mat-line.mjs';
 import { centroid, pointInPoly, polyArea, polyLen, quantizeHF } from '../../../geobuild/lib.mjs';
 import { validateOrthoRing } from '../../../geobuild/mapping/apply-ortho-review.mjs';
@@ -175,6 +176,7 @@ export function compileGridCourse({
   infrastructureGeoJson = null,
   contextGeoJson = null,
   reviewedStreamsGeoJson = null,
+  mowingSurveys = [],
   fineTerrain, // { float32, side, spacing, x0, z0, sha256 }
   vistaTerrain = null, // { float32, side, spacing, x0, z0, sha256 }
   defaultTeeIndex = 1,
@@ -620,6 +622,8 @@ export function compileGridCourse({
 
   // Hard guard: refuse to emit if ANY EPSG:3006 coordinate leaked into the local model
   assertNoEpsg3006Leakage(model);
+  const mowingErrors = surveyedRangeBedErrors(model, mowingSurveys);
+  if (mowingErrors.length) throw Error(slug + ': ' + mowingErrors.join(' / '));
 
   // Build GPK1 compatibility HF0 (4 m) + HF1 (vista) directly from measured Float32 arrays
   const hf0Span = Math.min(hf0SpanMetres, (fineTerrain.side - 1) * fineTerrain.spacing);
@@ -703,6 +707,8 @@ function main() {
     surfacesGeoJson: readJson(rel(cfg.surfaces)),
     siblingSurfacesGeoJson: cfg.siblingSurfaces ? readJson(rel(cfg.siblingSurfaces)) : null,
     facilitiesGeoJson: cfg.facilities ? readJson(rel(cfg.facilities)) : null,
+    mowingSurveys: cfg.facilities ? rangeMowingSurveys(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'),
+      cfg.groundId, [path.join(path.dirname(rel(cfg.facilities)), 'layer-decisions.json')]) : [],
     waterGeoJson: cfg.water ? readJson(rel(cfg.water)) : null,
     infrastructureGeoJson: cfg.infrastructure ? readJson(rel(cfg.infrastructure)) : null,
     contextGeoJson: cfg.context ? readJson(rel(cfg.context)) : null,

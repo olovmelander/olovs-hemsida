@@ -207,7 +207,10 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   for (const message of facts.quality.errorMessages) {
     const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
     const missingWater = message.endsWith(': ' + MISSING_WATER_PREPARATION);
-    say('broken', 'quality gate', message, missingWater ? command + ' --phase before-bake' : command);
+    const rerun = message.includes('of its surveyed exposed bed (source ')
+      ? `node tools/course-rebuild.mjs --ground ${groundId} --from layers --to compile`
+      : missingWater ? command + ' --phase before-bake' : command;
+    say('broken', 'quality gate', message, rerun);
   }
   if (!facts.quality.errors) say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
   for (const x of facts.routings) {
