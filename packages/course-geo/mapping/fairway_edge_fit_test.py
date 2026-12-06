@@ -9,7 +9,7 @@ from shapely.affinity import translate
 from shapely.geometry import LineString, Point, Polygon, box, shape
 
 import turf_tracing as tt
-from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions, validate_terminal_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_terminal_comparison
 
 
 class Photo:
@@ -60,6 +60,28 @@ class FitTests(unittest.TestCase):
             fit_reviewed_outline(seed, observation, Photo(no_data=True))
         with self.assertRaisesRegex(ValueError, 'same fairway'):
             fit_reviewed_outline(box(180, 0, 230, 40), observation, TexturedPhoto())
+
+    def test_reject_unsupported_rectangular_edges_seen_at_tjusta_10_and_11(self):
+        # Four-metre native geometry clips around each historical extent limit, relative to local origins.
+        # H11 E668643 N6611023, east bank at N6611025. H10 E668743 N6611317, north bank at E668745.
+        east_prior = Polygon([(10.74, 4), (9.42, 1.91), (7.94, 0), (0, 0), (0, 4)])
+        east_observed = Polygon([(18.96, 0), (0, 0), (0, 4), (20.07, 4)])
+        north_prior = Polygon([(0, 3.32), (2.16, 4.10), (4, 4.63), (4, 0), (0, 0)])
+        north_observed = Polygon([(2.01, 8.20), (3.43, 8.68), (4, 8.78), (4, 0), (0, 0), (0, 7.31)])
+        for old, fitted, window, length in [
+                (east_prior, east_observed, box(-1, 2, 23, 8), '10.0'),
+                (north_prior, north_observed, box(2, -2, 8, 14), '4.1')]:
+            with self.assertRaisesRegex(ValueError, 'unsupported ' + length):
+                splice_reviewed_outline(old, fitted, window, 2)
+            self.assertTrue(splice_reviewed_outline(old, old, window, 2).equals(old))
+        # A true straight mowing boundary on the edge of a review window is already present in an input.
+        square = box(0, 0, 12, 12)
+        fitted = box(0, 0, 12, 13)
+        self.assertTrue(splice_reviewed_outline(square, fitted, box(0, -2, 16, 18), .5).equals(fitted))
+        # A sub-metre uncertainty controls even a straight-looking join, and long supported edges are free.
+        self.assertTrue(splice_reviewed_outline(square, fitted, box(6, -2, 18, 18), 1.1).is_valid)
+        with self.assertRaisesRegex(ValueError, 'unsupported 1.00'):
+            splice_reviewed_outline(square, fitted, box(6, -2, 18, 18), .5)
 
     def test_terminal_preserves_the_other_banks_and_rejects_bad_landmarks(self):
         seed = Polygon([(0, 0), (50, 0), (70, -5), (140, 0), (140, 40), (85, 39), (10, 40)])
@@ -114,6 +136,10 @@ class FitTests(unittest.TestCase):
         validate_decisions([observation], padded, survey['sourceId'], survey['captured'], survey['sources'])
         with self.assertRaisesRegex(ValueError, 'seed changed'):
             validate_decisions([observation], translate(padded, xoff=.1), survey['sourceId'], survey['captured'], survey['sources'])
+        window = box(648800, 6598320, 648880, 6598350)
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            splice_reviewed_outline(original, padded, window, arc['limitMetres'])
+        self.assertTrue(splice_reviewed_outline(original, original, window, arc['limitMetres']).equals_exact(original, 0))
         repaired = cut_reviewed_terminal(padded, observation, photo)
         control = box(648819, 6598300, 648869, 6598350)
         self.assertTrue(original.difference(control).equals(repaired.difference(control)))

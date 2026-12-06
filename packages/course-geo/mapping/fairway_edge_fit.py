@@ -6,7 +6,7 @@ import numpy as np
 from scipy import ndimage as nd
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
-from shapely.ops import split, unary_union
+from shapely.ops import linemerge, split, unary_union
 
 import turf_tracing as tt
 
@@ -72,6 +72,24 @@ def match_fairway_footprint(poly, hole, footprints, seen):
     return matches[0]
 
 
+def splice_reviewed_outline(prior, observed, extent, uncertainty):
+    """Reject long new edges made only by the rectangular limit of a partial observation."""
+    if prior.equals_exact(observed, 0):
+        return prior
+    joined = prior.difference(extent).union(observed.intersection(extent))
+    at_limit = joined.boundary.intersection(extent.boundary)
+    artificial = at_limit.difference(prior.boundary.union(observed.boundary))
+    parts = [g for g in getattr(artificial, 'geoms', [artificial]) if g.geom_type == 'LineString' and g.length > 0]
+    if parts:
+        connected = linemerge(parts)
+        longest = max(getattr(connected, 'geoms', [connected]), key=lambda g: g.length)
+        if longest.length > uncertainty:
+            where = longest.interpolate(.5, normalized=True)
+            raise ValueError(f'rectangular fairway splice adds an unsupported {longest.length:.2f} m connector '
+                             f'near ({where.x:.2f}, {where.y:.2f}); photographic uncertainty is {uncertainty:g} m')
+    return joined
+
+
 def fit_reviewed_outline(seed, decision, image, protected=None):
     """Reacquire a misclassified component from a dated whole-perimeter observation."""
     points = np.asarray(decision.get('points', []), dtype=float)
@@ -111,7 +129,7 @@ def fit_reviewed_outline(seed, decision, image, protected=None):
         if any(not prior.intersects(area) or not found.intersects(area) for area in areas):
             raise ValueError('reviewed fairway section misses the observed feature')
         extent = unary_union(areas)
-        found = prior.difference(extent).union(found.intersection(extent))
+        found = splice_reviewed_outline(prior, found, extent, uncertainty)
     if protected is not None:
         found = found.difference(protected.difference(seed))
     if found.geom_type != 'Polygon' or not found.is_valid or found.interiors:

@@ -9959,7 +9959,7 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "The photograph clearly shows a rounded tip beyond the pond and below the bare oval on both summer dates. The straight strip running farther east toward the access road continues past the mowing terminal. Keep the existing west approach outside the separately visible reach.",
+   "reason": "The photograph clearly shows a rounded tip beyond the pond and below the bare oval on both summer dates. The straight strip running farther east toward the access road continues past the mowing terminal. Keep the existing west approach outside the separately visible reach. The continuous June north bank bends northeast from the ditch and runs across the long upper side with short grass to its south. In July the stripes turn through the same reach. The former rectangular limit at E668745 connected unequal northings with an artificial 4.14 m north-south edge. Keep the photographed north bank through to the common reach near E668779; the lower edge meets its independently observed line below the bend near E668748.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
@@ -10117,10 +10117,18 @@
    ],
    "previousSeedSha256": "ffe335b6908039f85015e0133233115757b717ca46675aa3e6811591d07ca191",
    "applyWithinBounds": [
-    668745,
-    6611110,
-    668950,
-    6611420
+    [
+     668779,
+     6611110,
+     668950,
+     6611420
+    ],
+    [
+     668748,
+     6611110,
+     668779,
+     6611312
+    ]
    ]
   },
   "tjusta-fairway-11-1": {
@@ -10304,7 +10312,7 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "June 2025 shows the rounded west terminal south of the track and ends its pale first cut against the green collar to the east. The July 2019 terminal and continuous striped edge north of the pond identify the inside of the wider semi-rough apron. The later flight determines the current southern taper. The existing photo fit already identifies the west terminal and flanks west of the long rough island. Apply the replacement to the east, where the class mask covered most of the green and its apron. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation.",
+   "reason": "June 2025 shows the rounded west terminal south of the track and ends its pale first cut against the green collar to the east. The July 2019 terminal and continuous striped edge north of the pond identify the inside of the wider semi-rough apron. The later flight determines the current southern taper. The existing photo fit already identifies the west terminal and flanks west of the long rough island. Apply the replacement to the east, where the class mask covered most of the green and its apron. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation. The northern edge of this eastward reach follows the smooth boundary between the pale mowing bands and darker rough in June and July. The abrupt 3.99 m step at E669246 cut across that continuous edge. The eastern observation begins where both interpretations meet near E669225. This retains the distinct central bend and the western and far-southern controls.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
@@ -10561,7 +10569,7 @@
      6610710
     ],
     [
-     669246,
+     669225,
      6610500,
      669420,
      6610710
@@ -11051,8 +11059,8 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reviewer": "Codex, separate native-scale SWEREF99 TM grid reading of June 2025, May 2023 and July 2019, 6 December 2026",
-   "reason": "On 14 June 2025 the light inside cut bends east out of the landing area. A darker parallel strip lies to its south; beyond the visible near lip the curved bands surround the putting green. The striped July 2019 photograph corroborates the approach and the collar. Terminate the approach where it meets the northwest lip; do not extend it around the southern or far end of the green.",
+   "reviewer": "Codex, native source digitisation using 1.3 m-wide transverse strips at independent 2.25 m station spacing, June 2025, May 2023 and July 2019, 6 December 2026",
+   "reason": "June 2025 and July 2019 show the west-facing outer edge of the lighter green surround as a distinct arc. At northings 6610707.50, 6610709.75, 6610712.00, 6610714.25 and 6610716.50 the June four-band transects locate that arc at eastings 668684.3, 668683.9, 668684.3, 668684.5 and 668685.7. July offers the same outer bright transition within 0.3 m at those stations. The putting edge is farther east. The dark colour change running diagonally across the approach is a separate internal band. Keep the existing banks on the broad approach and stop only at the near surround, without taking in its far and southern bands. The north connection above N6610719 is interpreted within two metres; cloudless flights still show different stripe directions and shade.",
    "playingSide": [
     668675,
     6610718
@@ -11063,76 +11071,60 @@
    ],
    "points": [
     [
-     668597,
-     6610753
-    ],
-    [
-     668606,
-     6610747
-    ],
-    [
-     668611,
-     6610742
-    ],
-    [
-     668618,
-     6610735.1
-    ],
-    [
-     668625,
-     6610730.5
-    ],
-    [
-     668631,
-     6610727
-    ],
-    [
-     668638,
-     6610724
-    ],
-    [
-     668647.5,
-     6610721.3
-    ],
-    [
-     668656,
-     6610719.8
-    ],
-    [
-     668665,
-     6610717.7
-    ],
-    [
-     668672.7,
-     6610715.8
-    ],
-    [
-     668677,
-     6610714.7
-    ],
-    [
      668681,
-     6610713.1
+     6610694
     ],
     [
-     668682.1,
-     6610715.4
+     668683.7,
+     6610700.2
+    ],
+    [
+     668686.1,
+     6610703.7
+    ],
+    [
+     668685.8,
+     6610705.25
+    ],
+    [
+     668684.3,
+     6610707.5
+    ],
+    [
+     668683.9,
+     6610709.75
+    ],
+    [
+     668684.3,
+     6610712.0
     ],
     [
      668684.5,
-     6610718.7
+     6610714.25
     ],
     [
-     668687.7,
-     6610720.1
+     668685.7,
+     6610716.5
     ],
     [
-     668690.5,
-     6610720.8
+     668686.7,
+     6610718.75
     ],
     [
-     668695,
-     6610727
+     668689.2,
+     6610720.4
+    ],
+    [
+     668692.1,
+     6610721.5
+    ],
+    [
+     668695.6,
+     6610723.2
+    ],
+    [
+     668698,
+     6610729
     ]
    ]
   },
