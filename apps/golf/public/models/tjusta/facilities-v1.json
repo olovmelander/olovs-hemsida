@@ -100,7 +100,8 @@
     "plan": "ridge and eave lines fitted through the laser returns; orthophotos of 2025, 2023, 2021 and 2019",
     "front": "the club's photograph of the north front (private cache, reference only): door, vents, dock, the wing's windows and porch",
     "estimated": "the east wall and its doors, the south gable and annex door, every wall no photograph shows"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "clubhouse-terrace",
@@ -201,7 +202,8 @@
     "plan": "ridge and both eaves fitted through the laser returns",
     "walls": "8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening",
     "estimated": "north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway"
-   }
+   },
+   "mapSourceMesh": true
   },
   {
    "id": "grey-hall",
@@ -261,7 +263,7 @@
     "north": "28 October 2025 range photograph: red north cross-gable around a grey sectional door, a red long wall and pale fascia",
     "estimated": "main eave level, door dimensions and panel divisions; remaining sides and openings"
    },
-   "mapFacades": true
+   "mapSourceMesh": true
   },
   {
    "id": "range-shelter",
