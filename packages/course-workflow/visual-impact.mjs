@@ -8,11 +8,18 @@ import { importClosure, safePath, digest } from './io.mjs';
 import { identity, readVectors, groundTreeSet, visualPlayerEntry } from './visual-candidate.mjs';
 
 const rangeFile='apps/golf/src/main.js';
+const sessionFile='apps/golf/src/shell/cloud.mjs';
 // The measured-mat edit and its rollback, including three lines of unchanged context.
 // A different edit in the same file adds a hunk and sends the shared renderer for review.
 const measuredMatChanges=new Set([
   '39a80b16f172f65b0ebde0927db14d57cbed28223ab921dd35b689d89e6a5fa0',
   '6426f809091f7aa95a935d8bd0cb15db9663e797c8acf1ed3b5dc181622f0e64'
+]);
+// The reviewed session-body repair and its reverse only interpret Better Auth's response.
+// The reference receipt still binds the complete served map player. Any extra hunk is an unknown edit.
+const sessionResponseChanges = new Set([
+  'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2',
+  '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533',
 ]);
 export function visualEditDigest(patch){
   const text=patch.replaceAll('\r\n','\n'), start=text.indexOf('@@ ');
@@ -30,6 +37,7 @@ export function measuredRange(scenery) {
   );
 }
 export function rendererAffectsRoute(file, change, getScenery) {
+  if (file === sessionFile && sessionResponseChanges.has(change)) return false;
   return file!==rangeFile || !measuredMatChanges.has(change) || getScenery().some(measuredRange);
 }
 export function changedVisualGrounds(root, base, current, player, oldPlayer) {
@@ -135,7 +143,9 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
     // A formerly imported source can be removed from the current graph; the
     // importing file also changes, handling that removal with its own scope.
     if (!shared && !Object.values(parts.own).some((files) => files.includes(file))) continue;
-    const change=file===rangeFile ? visualEditDigest(git(['diff','--no-ext-diff','--unified=3',base,'--',file])) : null;
+    const change = file === rangeFile || file === sessionFile
+      ? visualEditDigest(git(['diff','--no-ext-diff','--unified=3',base,'--',file]))
+      : null;
     for (const [slug, ground] of grounds) {
       if (!shared && !parts.own[slug]?.includes(file)) continue;
       if (

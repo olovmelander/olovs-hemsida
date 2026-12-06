@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { assessBoots, assessRehearsal, gpuBootIdentity } from './course-reference-execution.mjs';
+import { documentFinding } from './course-walkthrough.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -24,7 +26,7 @@ import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { looksOwed } from '../packages/course-geo/mapping/ring-review.mjs';
 import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course-rebuild.mjs';
-import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
+import { NOT_REHEARSED, failedRehearsalReason, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
@@ -42,6 +44,68 @@ import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = text => createHash('sha256').update(text).digest('hex');
+
+test('reference boots require both qualities and actual backends for Tjusta and both Bro Hof routings', async () => {
+  const slugs = ['tjusta', 'bro-hof-stadium', 'bro-hof-castle'];
+  const versions = Object.fromEntries(slugs.map(slug => [slug, sha(slug)]));
+  const files = { 'index.html': '<script type="module" src="/assets/main-test.js"></script><link rel="stylesheet" href="/assets/test.css">',
+    '/assets/main-test.js': 'test player', '/assets/test.css': 'test stylesheet', 'course-startup-build.json': JSON.stringify({ revisions: versions }) };
+  const reader = file => files[file] ?? fs.readFileSync(path.join(ROOT, 'apps/golf/public', file), 'utf8');
+  const identity = await gpuBootIdentity(reader, slugs);
+  const reports = ['hi', 'lo'].map(quality => ({ file: quality + '.json', data: { schema: 1, gpu: true, tool: 'checker',
+    courses: slugs, quality, status: 'complete', backends: ['webgpu', 'webgl2'], candidate: identity,
+    rows: slugs.flatMap(slug => ['webgpu', 'webgl2'].map(backend => ({ slug, actualSlug: slug, backend, active: backend, quality,
+      qualityLocked: true, frames: 31, ok: true, bootSeconds: 2, errors: [], adapter: { name: 'test physical adapter' }, vertexOutputs: { max: 13 } }))) } }));
+  const inspect = (list = reports, target = identity) => assessBoots({ root: ROOT, slugs, revisions: versions, identity: target, reports: list, tool: 'checker' });
+  assert.equal(inspect().filter(row => row.level === 'ok').length, 12);
+  const partial = structuredClone(reports[0]);
+  partial.data.courses = ['tjusta']; partial.data.backends = ['webgl2'];
+  assert.equal(inspect([partial]).filter(row => row.level === 'ok').length, 1);
+  partial.data.rows.find(row => row.slug === 'tjusta' && row.backend === 'webgl2').adapter.name = 'ANGLE SwiftShader';
+  assert.match(inspect([partial, ...reports]).find(row => row.feature === 'tjusta/hi/webgl2').text, /software/);
+  partial.data.status = 'running';
+  assert.match(inspect([partial, ...reports]).find(row => row.feature === 'tjusta/hi/webgl2').text, /running/);
+  files['/assets/test.css'] = 'updated stylesheet';
+  assert.equal(inspect(reports, await gpuBootIdentity(reader, slugs)).filter(row => row.level === 'ok').length, 0);
+  const older = structuredClone(identity); older.routes['bro-hof-castle'].pack = sha('previous Castle pack');
+  assert.equal(inspect(reports, older).filter(row => row.level !== 'ok').length, 4);
+});
+
+test('reference rehearsal and generated documentation reject partial, stale, failed and changed evidence', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-execution-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const commit = 'a'.repeat(40), base = 'b'.repeat(40), tree = 'c'.repeat(40);
+  const required = rehearsalPlan().map(step => step.id);
+  const steps = required.map(id => {
+    const log = id + '.log'; fs.writeFileSync(path.join(root, log), 'passed ' + id);
+    return { id, ok: true, log, sha256: sha('passed ' + id) };
+  });
+  const identity = { player: { '/assets/main-test.js': sha('example') }, routes: { tjusta: { pack: sha('example pack') } } };
+  const data = { schema: 1, commit, base, tree, ground: null, status: 'passed', steps, built: identity };
+  const inspect = (data, dirty = '') => assessRehearsal({ root, commit, tree, dirty, ground: 'tjusta', required,
+    reports: [{ file: path.join(root, 'receipt.json'), data }], identity });
+  assert.equal(inspect(data).level, 'ok');
+  assert.match(inspect({ ...data, steps: steps.slice(1) }).text, /install/);
+  assert.match(inspect({ ...data, status: 'failed', failedStep: 'check-new' }).text, /failed at check-new/);
+  const failure = '$ node check-new\n' + JSON.stringify({ grounds: [
+    { groundId: 'bro-hof', ready: false, errors: ['needs new review'] },
+    { groundId: 'tjusta', ready: false, errors: ['review refers to the previous candidate'] },
+  ] });
+  assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
+  assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
+  assert.match(inspect(data, 'working edits').text, /working candidate/);
+  assert.match(inspect({ ...data, built: { ...identity, player: {} } }).text, /different player/);
+  fs.appendFileSync(path.join(root, 'suite.log'), 'altered');
+  assert.match(inspect(data).text, /changed rehearsal log for suite/);
+  const file = 'walkthrough.md', generated = () => new Map([['status', 'today']]);
+  const doc = () => documentFinding(root, file, generated, 'walkthrough', 'refresh walkthrough');
+  fs.writeFileSync(path.join(root, file), '<!-- generated:status -->\ntoday\n<!-- /generated:status -->');
+  assert.equal(doc().level, 'ok');
+  fs.writeFileSync(path.join(root, file), '<!-- generated:status -->\nyesterday\n<!-- /generated:status -->');
+  assert.equal(doc().level, 'broken');
+  fs.writeFileSync(path.join(root, file), '_To write: sources\n<!-- generated:status -->\ntoday\n<!-- /generated:status -->');
+  assert.match(doc().text, /placeholder/);
+});
 function temporary(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'course-tools-'));
   t.after(() => tidy(dir));
@@ -490,16 +554,79 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.ok(!older.some(finding => finding.about === 'ring review' || finding.about === 'sand'), 'no record is asked of a ground that never had the step');
 });
 
-test('the first quality finding names the failed input, including a real unprepared course', async () => {
+test('Doctor sends missing and stale baked products to the producing stage and keeps source validation separate', async t => {
+  const { preparationForPictures } = await import('./check-course-quality.mjs');
+  const { preparationFindings } = await import('./course-doctor.mjs');
+  const pub = path.join(ROOT, 'apps/golf/public');
+  const slugs = ['bro-hof-stadium', 'bro-hof-castle'];
+  const copy = temporary(t);
+  const read = f => JSON.parse(fs.readFileSync(path.join(pub, f), 'utf8'));
+  const player = read('courses/index.json'), graph = read('courses/v2-index.json');
+  for (const { manifest } of graph.courses.filter(c => slugs.includes(c.slug)))
+    put(copy, manifest.url, fs.readFileSync(path.join(pub, manifest.url)));
+  put(copy, 'courses/v2-index.json', JSON.stringify(graph));
+  const [stadium, castle] = slugs.map(slug => player.courses.find(c => c.slug === slug));
+  // A checkout undergoing a shared shader edit can legitimately have stale live Bro bakes.
+  // Start with the two real pack/ground pairs and their correct registrations in this private catalogue.
+  const { courseSourceRevisions } = await import('./course-source-revision.mjs');
+  const { preparedWaterIdentity } = await import('../apps/golf/src/engine/prepared-water.mjs');
+  const revisions = courseSourceRevisions(ROOT, slugs);
+  for (const meta of [stadium, castle]) {
+    const { manifest } = graph.courses.find(c => c.slug === meta.slug);
+    const groundSha256 = read(manifest.url).groundManifest.sha256;
+    const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
+    if (meta.preparedWater) put(copy, ref.url, fs.readFileSync(path.join(pub, ref.url)));
+    ref.identity = await preparedWaterIdentity({ meta, groundSha256, revision: revisions[meta.slug] });
+    if (!meta.preparedWater) ref.revision = revisions[meta.slug];
+  }
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const healthy = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+  assert.deepEqual(preparationFindings('bro-hof', healthy), []);
+  const { preparedWaterDrawProof } = await import('./course-draw-proof.mjs');
+  const bytesPath = path.join(copy, stadium.preparedWater.url);
+  const bytes = fs.readFileSync(bytesPath);
+  fs.rmSync(bytesPath);
+  for (const reason of ['file missing', 'bytes changed']) {
+    const draw = preparedWaterDrawProof({ meta: stadium, publicRoot: copy });
+    assert.match(draw.preparationIssue, new RegExp(reason));
+    const broken = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+    assert.equal(broken.stale[0].drawError, draw.errors[0]);
+    assert.match(preparationFindings('bro-hof', broken)[0].run, /gpu-pass.*--only bro-hof-stadium$/);
+    fs.writeFileSync(bytesPath, Buffer.from('broken'));
+  }
+  fs.writeFileSync(bytesPath, bytes);
+  (stadium.preparedWater ?? stadium.preparedWaterUnsupported).identity = '0'.repeat(64);
+  delete castle.preparedWater;
+  delete castle.preparedWaterUnsupported;
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const altered = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs);
+  assert.equal(altered.stale[0].slug, stadium.slug);
+  assert.equal(altered.unvalidated[0].releasedInputs, true);
+  const [restore] = preparationFindings('bro-hof', altered);
+  assert.equal(restore.stage, 8);
+  assert.match(restore.run, /gpu-pass.*--only bro-hof-stadium,bro-hof-castle/);
+  assert.deepEqual(restore.after, ['node tools/check-course-quality.mjs --ground bro-hof --phase after-bake']);
+
+  const current = { ...healthy, pending: [{ slug: 'tjusta', packSha256: 'fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371' }] };
+  const [capture] = preparationFindings('tjusta', current);
+  assert.equal(capture.stage, 8);
+  assert.equal(capture.run, 'node tools/course-review-pictures.mjs --ground tjusta');
+  assert.deepEqual(capture.after, ['node tools/gpu-pass.mjs --only tjusta', 'node tools/check-course-quality.mjs --ground tjusta --phase after-bake']);
+  const [unvalidated] = preparationFindings('tjusta', { ...healthy, unvalidated: [{ slug: 'tjusta', message: 'validation differs' }] });
+  assert.equal(unvalidated.stage, 5);
+  assert.match(unvalidated.run, /configure --to promote/);
+});
+
+test('the first quality finding describes an independent draw fault', async () => {
   const { groundFacts } = await import('./course-walkthrough.mjs');
   const facts = groundFacts('tjusta');
-  const message = 'tjusta: published detailed water preparation missing';
-  // Replay the error from the first validated pack after its real water bake is present.
+  const message = 'tjusta: mapped and detailed geometry disagree at a dry island';
   const quality = { ...facts.quality, errorMessages: [message], errors: 1 };
   const failed = (await examine('tjusta', { ...facts, quality })).find(f => f.about === 'quality gate');
   assert.equal(failed.level, 'broken');
   assert.equal(failed.text, message);
-  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
+  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta');
+
 });
 
 test('white stakes never rule a shot onto a hole\'s own fairway or green out, as Spela reads them', async () => {

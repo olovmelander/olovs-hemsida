@@ -127,6 +127,14 @@ try {
   // Reload as soon as the transferred card is readable, even during the first terrain draw.
   await wait(target.page, () => globalThis.V3DMap?.round().scores[10]?.strokes === 5);
   await assertReceivedCard(target.page, id, playingTee);
+  const sessionUrl = new URL('/api/auth/get-session', base).href;
+  const receiverUser = (await (await target.context.request.get(sessionUrl)).json()).user.id;
+  let interruptedUser;
+  await target.page.route(sessionUrl, async route => {
+    const confirmed = await route.fetch();
+    interruptedUser = (await confirmed.json()).user.id;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"user":' });
+  }, { times: 1 });
   await target.page.reload();
   try {
     await wait(target.page, () => {
@@ -135,6 +143,7 @@ try {
         map.stats().frames > 0 && document.querySelector('#boot')?.classList.contains('done');
     });
     await assertReceivedCard(target.page, id, playingTee);
+    assert.equal(interruptedUser, receiverUser, 'the interrupted response came from the same signed-in golfer');
   } catch (cause) {
     const snapshot = await target.page.evaluate(({ cardKey, id }) => {
       const saved = JSON.parse(localStorage.getItem(cardKey));
@@ -176,6 +185,19 @@ try {
   await target.page.locator('[data-live-rounds] [role=status]').filter({ hasText: /Ingen synkad runda/ }).waitFor();
   assert.equal(await target.page.evaluate(key => JSON.parse(localStorage.getItem(key))?.scores[10]?.strokes, cardKey), 6);
   console.log('A round is taken off the account from another device, with an undo; the recording device keeps its card.');
+  // A real account change on the same device must still close the old map and hide its card.
+  await target.page.goto(new URL('?bana=upsala&karta=1&runda=fortsatt', base).href);
+  await wait(target.page, () => globalThis.V3DMap?.round().scores[10]?.strokes === 6);
+  const newLogin = await target.context.request.post(new URL('/api/dev-login', base).href, {
+    data: { email: 'next-' + email },
+  });
+  assert.equal(newLogin.status(), 200);
+  const nextUser = (await (await target.context.request.get(sessionUrl)).json()).user.id;
+  assert.notEqual(nextUser, receiverUser);
+  await target.page.evaluate(() => dispatchEvent(new Event('online')));
+  await target.page.waitForURL(new URL('/', base).href);
+  assert.equal(await target.page.evaluate(key => localStorage.getItem(key), cardKey), null);
+  console.log('An incomplete session response retained the recording golfer. A confirmed switch closed the map and isolated the previous card.');
   assert.deepEqual(errors, []);
   console.log('A confirmed handoff survives a dropped response. The receiving device resumes the same hole, card and GPS shot once, then becomes the sole writer.');
 } finally {

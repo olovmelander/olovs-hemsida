@@ -37,7 +37,7 @@ import { validateFacilityManifest } from './facility-pipeline/validate-facility-
 import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { MISSING_WATER_PREPARATION, routingDrawProof } from './course-draw-proof.mjs';
+import { MISSING_WATER_PREPARATION, registeredWaterBytes, routingDrawProof } from './course-draw-proof.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -332,10 +332,10 @@ export function checkGroundQuality({
 // to the passed validation, and compare them to the last released course on this branch's base.
 export function validatedNewPreparation({ repoRoot, publicRoot, groundId, meta, entry, released }) {
   if (!released || meta.preparedWater || meta.preparedWaterUnsupported) return false;
-  const previous = released.courses.find(c => c.slug === meta.slug);
-  const oldGround = released.grounds.get(meta.slug);
+  const previous = released.courses.find(course => course.slug === meta.slug);
+  if (previous && !released.grounds.get(meta.slug)) return false;
+  if (matchesReleasedPreparationInputs(released, publicRoot, meta, entry)) return false;
   const course = readJson(path.join(publicRoot, entry.manifest.url));
-  if (previous && (!oldGround || (previous.sha256 === meta.sha256 && oldGround === course.groundManifest.sha256))) return false;
   const workflowFile = path.join(repoRoot, 'course-workflows', groundId, 'workflow.json');
   const recordFile = path.join(repoRoot, 'course-workflows', groundId, 'build-records', 'validate.json');
   if (!fs.existsSync(workflowFile) || !fs.existsSync(recordFile)) return false;
@@ -351,6 +351,13 @@ export function validatedNewPreparation({ repoRoot, publicRoot, groundId, meta, 
     return validation.candidateFiles?.[workflow.publicRoot + '/' + ref.url] === ref.sha256 &&
       fs.existsSync(file) && digest(fs.readFileSync(file)) === ref.sha256;
   });
+}
+
+function matchesReleasedPreparationInputs(released, publicRoot, meta, entry) {
+  const prior = released?.courses.find(course => course.slug === meta.slug);
+  if (!prior || prior.sha256 !== meta.sha256) return false;
+  const course = readJson(path.join(publicRoot, entry.manifest.url));
+  return released.grounds.get(meta.slug) === course.groundManifest.sha256;
 }
 
 function releasedCourses(repoRoot, slugs) {
@@ -384,34 +391,48 @@ export async function phasedGroundQuality({ groundId, publicRoot = path.join(ROO
     }
     return { ...report, phase, ok: report.errors.length === 0 };
   }
+  const { pending, stale, unvalidated } = await preparationForPictures({ groundId, publicRoot, repoRoot }, slugs, revisions);
+  const deferred = new Set(pending.map(({ slug }) => slug + ': ' + MISSING_WATER_PREPARATION));
+  return preliminaryResult(report, pending, deferred, [...stale, ...unvalidated].map(issue => issue.message));
+}
+
+export async function preparationForPictures({ groundId, publicRoot = path.join(ROOT, 'apps/golf/public'), repoRoot = ROOT }, slugs,
+  revisions = null) {
+  const pending = [], stale = [], unvalidated = [];
+  if (!slugs.length) return { pending, stale, unvalidated };
+  revisions ??= courseSourceRevisions(repoRoot, slugs);
   const graph = readJson(path.join(publicRoot, 'courses/v2-index.json')).courses;
   const player = readJson(path.join(publicRoot, 'courses/index.json')).courses;
-  const pending = [], deferred = new Set(), extra = [];
   let released;
-  for (const row of report.summary?.courses ?? []) {
-    const meta = player.find(entry => entry.slug === row.slug), entry = graph.find(e => e.slug === row.slug);
+  for (const slug of slugs) {
+    const meta = player.find(entry => entry.slug === slug), entry = graph.find(e => e.slug === slug);
+    if (!meta || !entry?.manifest?.url || !fs.existsSync(path.join(publicRoot, entry.manifest.url))) continue; // Registration failures belong to source quality.
     const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
     if (ref) {
       const course = readJson(path.join(publicRoot, entry.manifest.url));
-      const revision = revisions[row.slug];
+      const revision = revisions[slug];
       const identity = await preparedWaterIdentity({ meta, groundSha256: course.groundManifest.sha256, revision });
+      const reasons = [];
       if (ref.identity !== identity || (!meta.preparedWater && ref.revision !== revision))
-        extra.push(row.slug + ': registered detailed water preparation belongs to different inputs');
+        reasons.push('registered detailed water preparation belongs to different inputs');
+      const drawError = meta.preparedWater && registeredWaterBytes(publicRoot, ref).error;
+      if (drawError) reasons.push(drawError);
+      if (reasons.length) stale.push({ slug, message: slug + ': ' + reasons.join('. '), ...(drawError ? { drawError } : {}) });
       continue;
     }
     released ??= releasedCourses(repoRoot, slugs);
     if (!validatedNewPreparation({ repoRoot, publicRoot, groundId, meta, entry, released })) {
-      extra.push(row.slug + ': missing detailed water preparation without a matching newly validated pack and ground');
+      unvalidated.push({ slug, releasedInputs: matchesReleasedPreparationInputs(released, publicRoot, meta, entry),
+        message: slug + ': missing detailed water preparation without a matching newly validated pack and ground' });
       continue;
     }
-    pending.push({ slug: row.slug, packSha256: meta.sha256, product: 'detailed water' });
-    deferred.add(row.slug + ': ' + MISSING_WATER_PREPARATION);
+    pending.push({ slug, packSha256: meta.sha256, product: 'detailed water' });
   }
-  return preliminaryResult(report, pending, deferred, extra);
+  return { pending, stale, unvalidated };
 }
 
 export function preliminaryResult(report, pending, deferred, extra) {
-  const blockingErrors = [...report.errors.filter(error => !deferred.has(error)), ...extra];
+  const blockingErrors = [...new Set([...report.errors.filter(error => !deferred.has(error)), ...extra])];
   return { ...report, phase: 'before-bake', ok: report.ok && !pending.length && !extra.length,
     readyForFirstPictures: !blockingErrors.length, pending, blockingErrors };
 }
