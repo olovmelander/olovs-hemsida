@@ -27,7 +27,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,326 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
-- **Release:** admitted on the blind review of 2026-12-06.
+- **Release:** blind review blocked (open release item source-snapshot needs its reason).
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.

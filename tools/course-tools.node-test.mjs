@@ -497,6 +497,17 @@ test('an unreadable tree record fails the fleet CLI and leaves the next ground i
   assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
 });
 
+test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-facilities-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const id of ['tjusta', 'bro-hof']) {
+    const report = await inspectReadiness(id, 'facilities', { privateRoot: tmp });
+    assert.equal(report.ready, false);
+    assert.ok(report.findings.some(f => f.status === 'needs-data' && f.evidence));
+    assert.ok(report.findings.some(f => f.stage === 4 && f.blocking && f.run));
+  }
+});
+
 test('public evidence binds each routing and the independent smoke control to the built player', async t => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-public-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
