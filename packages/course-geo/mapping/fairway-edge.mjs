@@ -58,6 +58,7 @@ function measure(arc, ring) {
 
 function checkArc(arc, sources) {
   if (!arc || !arc.id || !arc.featureId || !['north', 'south', 'east', 'west'].includes(arc.side)
+    || !['single-transect', 'median-of-five-transects'].includes(arc.method ?? 'single-transect')
     || !['calibration', 'preserve', 'held-out'].includes(arc.role) || !sources[arc.tile]
     || !Number.isFinite(arc.limitMetres) || arc.limitMetres <= 0 || !Array.isArray(arc.stations) || !arc.stations.length)
     throw Error('Invalid fairway reference arc ' + (arc?.id ?? '(unnamed)'));

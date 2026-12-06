@@ -7,12 +7,12 @@
   "easting",
   "northing"
  ],
- "reviewedOn": "2026-11-26",
- "reviewer": "Claude Opus 5.5 (agent), on the 2025-06-14 0.16 m and 2021-04-18 leaf-off RGBI orthophotos, the 1 m laser terrain and the par-72 card",
+ "reviewedOn": "2026-12-06",
+ "reviewer": "November source tracing with the 6 December 2026 independent tee, green, sand and fairway surveys. Individual decisions identify their observers and dated sources.",
  "greenOpenMetres": 3,
  "greenInsetMetres": 2.5,
  "greenReachMetres": 2,
- "note": "No club hole map exists online; the routing is read from the photos against the card, the local rules and the club's photos (make-decisions.mjs says how). Each pad is a level deck of the terrain and each green a component of the turf model, both from the tracer's own detectors. Tees with a card residual over 5 m are named in the walkthrough. The owner is asked to confirm the routing.",
+ "note": "The routing uses the scorecard, dated aerial photography and independently registered reference diagrams. Sixteen of the eighteen diagrams registered to the site. Holes 3 and 12 remain photo-based. Ring decisions and tee-marker assignments record the visible ground and the remaining uncertainties.",
  "holes": {
   "1": {
    "why": "From the decks by the car park east-north-east along the field, Kimstavägen on the left (OB, local rule 1b).",
@@ -7788,68 +7788,132 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "The broad east-west fairway is visibly striped to its rounded south side on both June 2025 and July 2019, beyond the old fairway. Its northwest end is separate from the green and extends to the short-turf edge on the east side of the access cut. Individual northern cross-sections near the pale forest margin show indistinct separation between the first cut and semi-rough. That part remains an explicit source uncertainty.",
+   "reason": "The broad east-west fairway is visibly striped to its rounded south side on both June 2025 and July 2019, beyond the old fairway. Its northwest end is separate from the green and extends to the short-turf edge on the east side of the access cut. Individual northern cross-sections near the pale forest margin show indistinct separation between the first cut and semi-rough. That part remains an explicit source uncertainty. The terminal or flank was independently reread on a native June RGBI window and checked against the registered July flight, with the model hidden during digitisation. The two summer photographs show several parallel mowing bands on the north side. The independently digitised first-cut line and the native-scale source reading agree closely along the rounded west shoulder. Limit the spectral adjustment to two native 0.16 m pixels to keep it on this band. The broader photographic interpretation uncertainty still applies.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
-     669100.375,
-     6610680.588
+     669100.2,
+     6610667.156
     ],
     [
-     669102.037,
-     6610685.338
+     669098.8,
+     6610669.8
     ],
     [
-     669104.412,
-     6610689.612
+     669098.178,
+     6610672.133
     ],
     [
-     669107.025,
-     6610694.6
+     669098.178,
+     6610674.467
     ],
     [
-     669110.35,
-     6610698.875
+     669098.489,
+     6610677.733
     ],
     [
-     669113.438,
-     6610698.638
+     669099.267,
+     6610680.844
     ],
     [
-     669117.95,
-     6610696.737
+     669100.667,
+     6610683.8
     ],
     [
-     669123.65,
-     6610694.362
+     669102.222,
+     6610686.911
     ],
     [
-     669129.825,
-     6610692.463
+     669104.089,
+     6610689.711
     ],
     [
-     669135.762,
-     6610690.8
+     669106.111,
+     6610692.044
     ],
     [
-     669142.412,
-     6610690.325
+     669107.667,
+     6610693.444
     ],
     [
-     669150.012,
-     6610690.088
+     669109.378,
+     6610694.222
     ],
     [
-     669159.037,
-     6610690.8
+     669111.556,
+     6610694.378
     ],
     [
-     669167.588,
-     6610691.275
+     669113.422,
+     6610694.067
     ],
     [
-     669177.088,
-     6610691.75
+     669115.6,
+     6610692.978
+    ],
+    [
+     669117.778,
+     6610691.733
+    ],
+    [
+     669120.267,
+     6610690.178
+    ],
+    [
+     669123.533,
+     6610688.311
+    ],
+    [
+     669126.956,
+     6610686.6
+    ],
+    [
+     669130.844,
+     6610685.044
+    ],
+    [
+     669134.889,
+     6610683.956
+    ],
+    [
+     669138.778,
+     6610683.022
+    ],
+    [
+     669142.511,
+     6610682.556
+    ],
+    [
+     669146.711,
+     6610682.556
+    ],
+    [
+     669151.222,
+     6610682.867
+    ],
+    [
+     669156.2,
+     6610683.333
+    ],
+    [
+     669161.178,
+     6610683.644
+    ],
+    [
+     669165.844,
+     6610683.956
+    ],
+    [
+     669170.511,
+     6610683.956
+    ],
+    [
+     669174.711,
+     6610683.8
+    ],
+    [
+     669177.2,
+     6610683.644
     ],
     [
      669187.062,
@@ -7958,21 +8022,10 @@
     [
      669102.037,
      6610663.013
-    ],
-    [
-     669099.662,
-     6610666.338
-    ],
-    [
-     669098.713,
-     6610670.375
-    ],
-    [
-     669098.713,
-     6610675.125
     ]
    ],
-   "previousSeedSha256": "18fde637552a611e930cf37bbf41573dcbdf48fbbcb85238fc6fd7f4b2c694d4"
+   "previousSeedSha256": "18fde637552a611e930cf37bbf41573dcbdf48fbbcb85238fc6fd7f4b2c694d4",
+   "maxPhotoAdjustmentMetres": 0.32
   },
   "tjusta-fairway-18-1": {
    "sourceId": "orto-o2-2025",

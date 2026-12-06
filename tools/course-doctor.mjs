@@ -275,7 +275,8 @@ export function fairwayFindings(routing, report) {
   });
   const structural = report.errors.filter(message => !report.arcs.some(arc => arc.status === 'failed' && message.includes(arc.id)));
   if (structural.length) failed.push({ ...common, level: 'broken', text: structural.join('; ') });
-  const unsampled = report.features.filter(f => f.status === 'unmeasured');
+  const sampled = new Set(report.arcs.map(arc => arc.featureId));
+  const unsampled = report.features.filter(f => !sampled.has(f.id));
   if (unsampled.length) failed.push({ ...common, level: 'todo', text: `${unsampled.length} fairway pieces lack independent reference arcs`, features: unsampled.map(f => f.id) });
   for (const piece of report.features.filter(f => f.uncertain?.length)) {
     failed.push({ ...common, level: 'known', status: 'needs-data', feature: piece.id, hole: piece.hole,

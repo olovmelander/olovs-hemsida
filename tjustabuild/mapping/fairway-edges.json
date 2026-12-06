@@ -4,7 +4,7 @@
   "captured": "2025-06-14",
   "sourceId": "orto-o2-2025",
   "observation": "The dated RGBI reference at each station is the largest four-band difference between adjacent 1.25 m flanks in the survey bracket. The original arcs use one transect. New source-only survey arcs take the median of five parallel transects, one metre apart. Surveyors froze brackets with the model hidden; the fitter never reads these stations.",
-  "holdoutSelection": "For held-out arcs start at 57% along the route, view 120 m of the dated photograph with no model, freeze the selected four stations and brackets before comparing either outline.",
+  "holdoutSelection": "Keep calibration and adjacent controls fixed. For independent flanks, choose a source-only window before fitting and identify the first cut on dated photographs. For terminals, provide matched 48 m windows from June 2025, July 2019 and May 2023, independently of the author. Where first-cut identity was disputed, a fresh reader received native photographs with transverse station lines only. Preserve both readings and measure only the identified boundary.",
   "sources": {
     "north-w-2025.tif": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
     "mid-e-2025.tif": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
@@ -496,6 +496,608 @@
       ],
       "method": "median-of-five-transects",
       "selection": "Independent source-only reading of the June 2025 and May 2023 photographs with the model hidden and brackets frozen before scoring. A separate observer read the wider July 2019 flight to distinguish short turf from longer mown ground."
+    },
+    {
+      "id": "02-1-terminal-south",
+      "featureId": "tjusta-fairway-02-1",
+      "role": "held-out",
+      "side": "south",
+      "tile": "north-e-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669494,
+          "bracket": [
+            6611761.5,
+            6611766.5
+          ],
+          "cut": 6611763.625
+        },
+        {
+          "station": 669496,
+          "bracket": [
+            6611761.5,
+            6611766.5
+          ],
+          "cut": 6611763.375
+        },
+        {
+          "station": 669498,
+          "bracket": [
+            6611761.5,
+            6611766.5
+          ],
+          "cut": 6611763.375
+        },
+        {
+          "station": 669500,
+          "bracket": [
+            6611761.5,
+            6611766.5
+          ],
+          "cut": 6611763.375
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "05-3-terminal-north",
+      "featureId": "tjusta-fairway-05-3",
+      "role": "held-out",
+      "side": "north",
+      "tile": "north-e-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669444,
+          "bracket": [
+            6611347.5,
+            6611351.5
+          ],
+          "cut": 6611349.375
+        },
+        {
+          "station": 669446,
+          "bracket": [
+            6611347.5,
+            6611351.5
+          ],
+          "cut": 6611349.375
+        },
+        {
+          "station": 669448,
+          "bracket": [
+            6611347.5,
+            6611351.5
+          ],
+          "cut": 6611348.625
+        },
+        {
+          "station": 669450,
+          "bracket": [
+            6611347.5,
+            6611351.5
+          ],
+          "cut": 6611348.375
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "10-1-terminal-east",
+      "featureId": "tjusta-fairway-10-1",
+      "role": "held-out",
+      "side": "east",
+      "tile": "north-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6611296,
+          "bracket": [
+            668832.5,
+            668836.5
+          ],
+          "cut": 668835.375
+        },
+        {
+          "station": 6611298,
+          "bracket": [
+            668832.5,
+            668836.5
+          ],
+          "cut": 668835.375
+        },
+        {
+          "station": 6611300,
+          "bracket": [
+            668832.5,
+            668836.5
+          ],
+          "cut": 668834.875
+        },
+        {
+          "station": 6611302,
+          "bracket": [
+            668832.5,
+            668836.5
+          ],
+          "cut": 668834.625
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "11-1-terminal-north",
+      "featureId": "tjusta-fairway-11-1",
+      "role": "held-out",
+      "side": "north",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 668650,
+          "bracket": [
+            6611054.5,
+            6611058.5
+          ],
+          "cut": 6611055.875
+        },
+        {
+          "station": 668652,
+          "bracket": [
+            6611054.5,
+            6611058.5
+          ],
+          "cut": 6611055.875
+        },
+        {
+          "station": 668654,
+          "bracket": [
+            6611054.5,
+            6611058.5
+          ],
+          "cut": 6611055.625
+        },
+        {
+          "station": 668656,
+          "bracket": [
+            6611054.5,
+            6611058.5
+          ],
+          "cut": 6611055.625
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "12-1-terminal-south",
+      "featureId": "tjusta-fairway-12-1",
+      "role": "held-out",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 668670,
+          "bracket": [
+            6610633.5,
+            6610637.5
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668672,
+          "bracket": [
+            6610633.5,
+            6610637.5
+          ],
+          "cut": 6610635.375
+        },
+        {
+          "station": 668674,
+          "bracket": [
+            6610633.5,
+            6610637.5
+          ],
+          "cut": 6610635.125
+        },
+        {
+          "station": 668676,
+          "bracket": [
+            6610633.5,
+            6610637.5
+          ],
+          "cut": 6610635.375
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "13-1-terminal-north",
+      "featureId": "tjusta-fairway-13-1",
+      "role": "held-out",
+      "side": "north",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 668738,
+          "bracket": [
+            6610551.5,
+            6610556
+          ],
+          "cut": 6610554.125
+        },
+        {
+          "station": 668740,
+          "bracket": [
+            6610551.5,
+            6610556
+          ],
+          "cut": 6610554.125
+        },
+        {
+          "station": 668742,
+          "bracket": [
+            6610551.5,
+            6610556
+          ],
+          "cut": 6610553.625
+        },
+        {
+          "station": 668744,
+          "bracket": [
+            6610551.5,
+            6610555.5
+          ],
+          "cut": 6610553.125
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "15-1-terminal-east",
+      "featureId": "tjusta-fairway-15-1",
+      "role": "held-out",
+      "side": "east",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610827,
+          "bracket": [
+            669331,
+            669335.5
+          ],
+          "cut": 669332.875
+        },
+        {
+          "station": 6610829,
+          "bracket": [
+            669331,
+            669335.5
+          ],
+          "cut": 669333.125
+        },
+        {
+          "station": 6610831,
+          "bracket": [
+            669331,
+            669335.5
+          ],
+          "cut": 669333.125
+        },
+        {
+          "station": 6610833,
+          "bracket": [
+            669330.5,
+            669335
+          ],
+          "cut": 669332.875
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "18-1-terminal-east",
+      "featureId": "tjusta-fairway-18-1",
+      "role": "held-out",
+      "side": "east",
+      "tile": "north-e-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6611450,
+          "bracket": [
+            669348.0,
+            669352.5
+          ],
+          "cut": 669349.625
+        },
+        {
+          "station": 6611452,
+          "bracket": [
+            669348.0,
+            669352.5
+          ],
+          "cut": 669349.875
+        },
+        {
+          "station": 6611454,
+          "bracket": [
+            669348.5,
+            669353.0
+          ],
+          "cut": 669350.125
+        },
+        {
+          "station": 6611456,
+          "bracket": [
+            669348.5,
+            669352.5
+          ],
+          "cut": 669350.375
+        }
+      ],
+      "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "07-3-independent-native",
+      "featureId": "tjusta-fairway-07-3",
+      "role": "held-out",
+      "side": "north",
+      "tile": "mid-e-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669380,
+          "bracket": [
+            6610801.2,
+            6610804.2
+          ],
+          "cut": 6610801.575
+        },
+        {
+          "station": 669382,
+          "bracket": [
+            6610801.5,
+            6610804.5
+          ],
+          "cut": 6610802.125
+        },
+        {
+          "station": 669384,
+          "bracket": [
+            6610801.9,
+            6610804.9
+          ],
+          "cut": 6610804.775
+        },
+        {
+          "station": 669386,
+          "bracket": [
+            6610802.1,
+            6610805.1
+          ],
+          "cut": 6610803.225
+        }
+      ],
+      "selection": "A fresh reader located the outer side of the final clean-up mowing pass along the four fixed source transects. The map and previous brackets were hidden. The primary numerical measurement is the median of five RGBI transects in the independently identified bracket.",
+      "visualReadings": [
+        6610802.7,
+        6610803.0,
+        6610803.4,
+        6610803.6
+      ]
+    },
+    {
+      "id": "14-2-independent-native",
+      "featureId": "tjusta-fairway-14-2",
+      "role": "held-out",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610585,
+          "bracket": [
+            669156.2,
+            669159.2
+          ],
+          "cut": 669157.825
+        },
+        {
+          "station": 6610587,
+          "bracket": [
+            669154.5,
+            669157.5
+          ],
+          "cut": 669155.125
+        },
+        {
+          "station": 6610589,
+          "bracket": [
+            669153.6,
+            669156.6
+          ],
+          "cut": 669154.975
+        },
+        {
+          "station": 6610591,
+          "bracket": [
+            669153.5,
+            669156.5
+          ],
+          "cut": 669154.625
+        }
+      ],
+      "selection": "A fresh reader located the outer side of the final clean-up mowing pass along the four fixed source transects. The map and previous brackets were hidden. The primary numerical measurement is the median of five RGBI transects in the independently identified bracket.",
+      "visualReadings": [
+        669157.7,
+        669156.0,
+        669155.1,
+        669155.0
+      ]
+    },
+    {
+      "id": "08-1-independent-native",
+      "featureId": "tjusta-fairway-08-1",
+      "side": "north",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669108,
+          "bracket": [
+            6610692.1,
+            6610695.1
+          ],
+          "cut": 6610694.725
+        },
+        {
+          "station": 669111,
+          "bracket": [
+            6610692.8,
+            6610695.8
+          ],
+          "cut": 6610694.425
+        },
+        {
+          "station": 669114,
+          "bracket": [
+            6610692.2,
+            6610695.2
+          ],
+          "cut": 6610693.825
+        },
+        {
+          "station": 669117,
+          "bracket": [
+            6610691.2,
+            6610694.2
+          ],
+          "cut": 6610692.575
+        }
+      ],
+      "method": "median-of-five-transects",
+      "visualReadings": [
+        6610693.6,
+        6610694.3,
+        6610693.7,
+        6610692.7
+      ],
+      "selection": "A fresh reader located the outer side of the final clean-up mowing pass along the four fixed source transects. The map and previous brackets were hidden. The primary numerical measurement is the median of five RGBI transects in the independently identified bracket."
+    },
+    {
+      "id": "11-2-independent-native",
+      "featureId": "tjusta-fairway-11-2",
+      "side": "west",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610826,
+          "bracket": [
+            668597.6,
+            668600.6
+          ],
+          "cut": 668599.975
+        },
+        {
+          "station": 6610829,
+          "bracket": [
+            668596.9,
+            668599.9
+          ],
+          "cut": 668599.025
+        },
+        {
+          "station": 6610832,
+          "bracket": [
+            668596.2,
+            668599.2
+          ],
+          "cut": 668598.325
+        },
+        {
+          "station": 6610835,
+          "bracket": [
+            668595.5,
+            668598.5
+          ],
+          "cut": 668597.625
+        }
+      ],
+      "method": "median-of-five-transects",
+      "visualReadings": [
+        668599.1,
+        668598.4,
+        668597.7,
+        668597.0
+      ],
+      "selection": "A fresh reader located the outer side of the final clean-up mowing pass along the four fixed source transects. The map and previous brackets were hidden. The primary numerical measurement is the median of five RGBI transects in the independently identified bracket."
+    },
+    {
+      "id": "14-2-south-independent-native",
+      "featureId": "tjusta-fairway-14-2",
+      "side": "south",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 669268,
+          "bracket": [
+            6610591.7,
+            6610594.7
+          ],
+          "cut": 6610593.575
+        },
+        {
+          "station": 669271,
+          "bracket": [
+            6610591.8,
+            6610594.8
+          ],
+          "cut": 6610593.675
+        },
+        {
+          "station": 669274,
+          "bracket": [
+            6610591.8,
+            6610594.8
+          ],
+          "cut": 6610593.925
+        },
+        {
+          "station": 669277,
+          "bracket": [
+            6610591.9,
+            6610594.9
+          ],
+          "cut": 6610593.525
+        }
+      ],
+      "method": "median-of-five-transects",
+      "visualReadings": [
+        6610593.2,
+        6610593.3,
+        6610593.3,
+        6610593.4
+      ],
+      "selection": "A fresh reader located the outer side of the final clean-up mowing pass along the four fixed source transects. The map and previous brackets were hidden. The primary numerical measurement is the median of five RGBI transects in the independently identified bracket."
     }
   ],
   "uncertain": [
@@ -632,7 +1234,7 @@
     {
       "featureId": "tjusta-fairway-01-1",
       "finding": "uncertain",
-      "reason": "The western fairway terminal and north controls are visible. A worn track follows part of the southern flank on the April 2021 flight, and the present southern cut is indistinct against this track near E669290.",
+      "reason": "The western fairway terminal and north controls are visible. A worn track follows part of the southern flank on the April 2021 flight, and the present southern cut is indistinct against this track near E669290. The native read of the northwestern flank near the lone tree also found a pair of track-like lines closely following the mowing. The alternative visual reading and four rejected spectral stations are retained.",
       "next": "Walk the southern cut in season or obtain a dated grounds mowing survey.",
       "sources": [
         "orto-o2-2025",
@@ -709,8 +1311,8 @@
     {
       "featureId": "tjusta-fairway-08-1",
       "finding": "uncertain",
-      "reason": "The independent observer placed the northern stripe end within the pale band below the forest. The second perimeter observer could follow the southern and western first cut, but could not distinguish a current height-of-cut line from the remaining bands at the north and east. The photographed transition is preserved as an unresolved reading.",
-      "next": "Locate the northern and eastern first cut in a dated summer mowing survey.",
+      "reason": "A registered 112 m June view and a separate native transect read locate the rounded northwest first cut below the forest and the outside of its dark mowing band. Farther east the stripes fade beside the lone tree and no current eastern terminal is independently measurable.",
+      "next": "Survey the eastern terminal near the lone tree and the ditch-side corner.",
       "sources": [
         "orto-o2-2025",
         "orto-o2-2023",
@@ -797,8 +1399,8 @@
     {
       "featureId": "tjusta-fairway-14-2",
       "finding": "uncertain",
-      "reason": "A line within the southern striped band is reproducible on all three dates. The wide views show the short-to-intermediate turf transition in a different position. The precise current edge on this short southern reach remains an open observation.",
-      "next": "Survey the southern first cut above the pond opposite the central rough island.",
+      "reason": "A native-scale reread separates the actual southern short-turf edge from the interior band selected in the wider source window. At the west terminal the path and changing cleanup arc overlap, with several metres of mowing change between the three flights.",
+      "next": "Confirm the current terminal where it meets the path and distinguish the apron at the green.",
       "sources": [
         "orto-o2-2025",
         "orto-o2-2023",
@@ -895,6 +1497,84 @@
         6610623.125,
         6610623.125,
         6610622.625
+      ],
+      "02-1-terminal-south": [
+        6611765.875,
+        6611764.875,
+        6611763.375,
+        6611761.625
+      ],
+      "05-3-terminal-north": [
+        6611349.875,
+        6611349.375,
+        6611349.125,
+        6611349.125
+      ],
+      "10-1-terminal-east": [
+        668835.125,
+        668835.625,
+        668835.625,
+        668835.625
+      ],
+      "11-1-terminal-north": [
+        6611055.875,
+        6611056.375,
+        6611056.875,
+        6611056.875
+      ],
+      "12-1-terminal-south": [
+        6610634.625,
+        6610634.625,
+        6610634.875,
+        6610634.625
+      ],
+      "13-1-terminal-north": [
+        6610551.875,
+        6610551.875,
+        6610555.625,
+        6610553.375
+      ],
+      "15-1-terminal-east": [
+        669333.625,
+        669333.875,
+        669333.625,
+        669333.375
+      ],
+      "18-1-terminal-east": [
+        669351.125,
+        669351.125,
+        669352.625,
+        669350.875
+      ],
+      "07-3-independent-native": [
+        6610802.325,
+        6610802.875,
+        6610803.775,
+        6610803.975
+      ],
+      "14-2-independent-native": [
+        669158.325,
+        669155.625,
+        669153.725,
+        669153.625
+      ],
+      "08-1-independent-native": [
+        6610693.225,
+        6610694.175,
+        6610694.325,
+        6610693.575
+      ],
+      "11-2-independent-native": [
+        668598.475,
+        668597.025,
+        668597.325,
+        668596.375
+      ],
+      "14-2-south-independent-native": [
+        6610593.075,
+        6610593.425,
+        6610593.425,
+        6610593.025
       ]
     },
     "registration": {
@@ -1840,6 +2520,537 @@
         ]
       },
       "reason": "The station series follows a narrow tonal line outside the inner striped face on the July 2019 flight. June shows a broad transition into longer mown turf beside the rocks, and the two readings disagree over which line is the first cut. A local current height-of-cut survey is needed."
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-01-1",
+      "disposition": "repeat on prepared native source transects",
+      "reason": "2025: a sharp thin tonal line runs from about E198 N550 to E244 N593; the pale fairway lies SE of it and the ringed semirough NW. 2019: the same diagonal pale/grey interface is about 1-3 m further north-west near the centre (about N575 at E220). 2023: a faint diagonal stripe edge at about N575-576. Brackets are skewed north to allow for that shift. The edge is diagonal, not axis-aligned, so treat it as lower confidence.",
+      "side": "north",
+      "id": "01-1-terminal-north",
+      "stations": [
+        {
+          "station": 669216,
+          "bracket": [
+            6611567,
+            6611572
+          ],
+          "cut": 6611568.875
+        },
+        {
+          "station": 669218,
+          "bracket": [
+            6611569,
+            6611574
+          ],
+          "cut": 6611569.875
+        },
+        {
+          "station": 669220,
+          "bracket": [
+            6611571,
+            6611576
+          ],
+          "cut": 6611573.875
+        },
+        {
+          "station": 669222,
+          "bracket": [
+            6611573,
+            6611578
+          ],
+          "cut": 6611575.625
+        }
+      ],
+      "secondary": {
+        "2019": [
+          6611568.625,
+          6611570.875,
+          6611572.375,
+          6611573.125
+        ],
+        "2023": [
+          6611569.375,
+          6611569.375,
+          6611573.375,
+          6611575.125
+        ]
+      }
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-07-2",
+      "disposition": "cannot identify a current terminal to station precision",
+      "reason": "2019 shows a clear rectangular pale fairway (west edge about E360, east edge about E386, square south terminal about N828). In 2025 the turf south of about N830 matches the rough and no continuous first-cut/semirough interface can be traced. The only strong lines are the curved track and the far east flank (about E385-389, 15 m from centre). 2023 shows no terminal at all. With no visible first cut on the current image, no edge is reported.",
+      "next": "Get higher-resolution or later-season 2025/2026 imagery, or a field check, to confirm whether the 2019 south terminal at about N6610828 (E669364-384) is still mowed. Otherwise consider the east flank at about E669386 as a fallback once the stripes there are confirmed."
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-07-3",
+      "disposition": "repeat on prepared native source transects",
+      "reason": "2025 edge near N6610803.5. 2019 shows the same rounded terminal with its flat top near N6610802; 2023 has a softer edge near N6610800.5-801. The boundary has crept about 1-3 m north over time, so the brackets allow room on both sides.",
+      "side": "north",
+      "id": "07-3-terminal-north",
+      "stations": [
+        {
+          "station": 669380,
+          "bracket": [
+            6610801.5,
+            6610805.5
+          ],
+          "cut": 6610805.375
+        },
+        {
+          "station": 669382,
+          "bracket": [
+            6610801.5,
+            6610805.5
+          ],
+          "cut": 6610805.375
+        },
+        {
+          "station": 669384,
+          "bracket": [
+            6610801.5,
+            6610805.5
+          ],
+          "cut": 6610805.375
+        },
+        {
+          "station": 669386,
+          "bracket": [
+            6610801.5,
+            6610805.5
+          ],
+          "cut": 6610804.875
+        }
+      ],
+      "secondary": {
+        "2019": [
+          6610801.625,
+          6610801.625,
+          6610802.125,
+          6610804.375
+        ],
+        "2023": [
+          6610802.375,
+          6610802.875,
+          6610803.375,
+          6610804.125
+        ]
+      }
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-09-2",
+      "disposition": "repeat on prepared native source transects",
+      "reason": "In 2025 the edge is diffuse, with a lighter short-turf patch topping out near N6611120.5. 2019 shows a crisp rounded terminal with its top near N6611121. 2023 has no distinct terminal. The edge is weak in the current image, so the brackets use the full 5 m width.",
+      "side": "north",
+      "id": "09-2-terminal-north",
+      "stations": [
+        {
+          "station": 669077,
+          "bracket": [
+            6611118,
+            6611123
+          ],
+          "cut": 6611122.875
+        },
+        {
+          "station": 669079,
+          "bracket": [
+            6611118,
+            6611123
+          ],
+          "cut": 6611122.875
+        },
+        {
+          "station": 669081,
+          "bracket": [
+            6611118,
+            6611123
+          ],
+          "cut": 6611122.125
+        },
+        {
+          "station": 669083,
+          "bracket": [
+            6611118,
+            6611123
+          ],
+          "cut": 6611121.625
+        }
+      ],
+      "secondary": {
+        "2019": [
+          6611119.625,
+          6611119.625,
+          6611122.875,
+          6611122.375
+        ],
+        "2023": [
+          6611120.375,
+          6611121.125,
+          6611121.125,
+          6611121.125
+        ]
+      }
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-14-2",
+      "disposition": "repeat on prepared native source transects",
+      "reason": "THE BOUNDARY HAS MOVED. In 2025 the west edge is at about E669155. In 2019 the striped fairway terminal has the same shape and path junction but its west edge is at about E669160.5, about 5 m further east. In 2023 the lighter fairway oval begins at about E669151.5, inside a darker semirough band, about 3.5 m west of the current edge. The terminal position has shifted between dates. 2023 is the closest match and confirms that the edge faces west and its N-S section lies at about N6610586-591. The path and the pond margin are not the cut edge.",
+      "side": "west",
+      "id": "14-2-terminal-west",
+      "stations": [
+        {
+          "station": 6610585,
+          "bracket": [
+            669153.5,
+            669158.5
+          ],
+          "cut": 669155.625
+        },
+        {
+          "station": 6610587,
+          "bracket": [
+            669153,
+            669157.5
+          ],
+          "cut": 669155.125
+        },
+        {
+          "station": 6610589,
+          "bracket": [
+            669153,
+            669157
+          ],
+          "cut": 669154.875
+        },
+        {
+          "station": 6610591,
+          "bracket": [
+            669153,
+            669157.5
+          ],
+          "cut": 669154.625
+        }
+      ],
+      "secondary": {
+        "2019": [
+          669156.875,
+          669153.875,
+          669153.375,
+          669155.875
+        ],
+        "2023": [
+          669158.375,
+          669153.125,
+          669153.125,
+          669153.375
+        ]
+      }
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-15-2",
+      "disposition": "cannot identify a current terminal to station precision",
+      "reason": "In 2025 this strip is worn bare soil/path, not turf. In 2019 the same position is a uniform pale mown strip, and in 2023 the pattern is different again (dark green bands further west). Turf on both sides of the strip shows mowing stripes, so the strip is a path or apron between two cut surfaces rather than a first-cut/semirough interface. A faint second line west of it (about E669304 to E669316) cannot be identified as a cut edge either. The feature is also diagonal, not near-axis-aligned.",
+      "next": "Needs a ground check or higher-resolution imagery to tell whether the fairway's true west first-cut edge is the path or the faint line west of it; do not use the bare-soil path."
+    },
+    {
+      "round": "terminals",
+      "featureId": "tjusta-fairway-16-1",
+      "disposition": "cannot identify a current terminal to station precision",
+      "reason": "2019 shows a clear terminal, and 2023 shows a faint matching rounded outline (south edge around N6611028) with a path curving down its east side. In 2025 the scene is a mottled, uniformly mown green with faint north-south stripes. There is no visible terminal or first-cut edge at the 2019/2023 position; the only curved boundary is a different feature near the SE (around E669172-669185, N6611008-6611013). The cut boundary has either moved or the area is now mown as one surface.",
+      "next": "Confirm the current mowing layout on site or with newer imagery before placing stations; the 2019/2023 terminal does not appear in 2025."
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-01-1",
+      "side": "north",
+      "bounds": [
+        669195,
+        6611548,
+        669243,
+        6611596
+      ],
+      "stations": [
+        669216,
+        669218,
+        669220,
+        669222
+      ],
+      "firstCutIdentifiable": false,
+      "reason": "On the June 14 2025 photo (which sets the current positions), no fairway-to-semi-rough mowing edge can be told apart at transects E 669216, 669218, 669220 and 669222 (pixel columns 350, 378, 406 and 434). Two linear features cross the transects, and neither is that edge. (1) In the north, near N ~6611595, there is the edge of the dark woody vegetation with white rocks in it. This is an outer-rough or vegetation edge, not a mown cut, and it runs into the map's top border, so a +/-1.5 m bracket would fall outside the bounds. (2) Further south, near N ~6611565-6611573 depending on the transect, there is a straight diagonal line running SW-NE. On June it looks like a pair of parallel tracks, which suggests a vehicle path or track rather than the end of a clean-up pass. Its straight, constant heading across the whole 48 m tile also does not fit a shaped fairway edge. Between these two features, the striped and fairy-ringed band shows only a gradual change in colour and texture. There is no sharp step in mowing height and no rough strip that ends at a consistent place, so any position would come from averaged colour, not from a cut I can see. The imagery looks resampled and blurred to roughly 0.3-0.5 m in effect, and I had no tool to zoom into it, so sub-metre reading is not supported. I am also not confident which surface is the short fairway: the band with fairy rings, or the lighter SE area with the tree. With that unresolved, a north-flank edge cannot be assigned.",
+      "comparison": "July 20 2019: the same straight diagonal line shows up as a bright, sharp, path-like stripe in about the same position (to within ~1 m by eye). The surface to the SE is cream-coloured from drought and the band is grey-green with fairy rings. The area to the NW is a brown field with a rounded edge, not woodland. May 10 2023: the diagonal line is a darker straight line in about the same position, and the NW area is pale bare ground. The diagonal feature stays put across all three dates, which fits a fixed path or track. The NW vegetation or ground boundary changes shape and position between dates (several metres). In none of the three years can a distinct mowing edge between fairway and semi-rough be seen at the transects, so no relative change in the cut can be measured.",
+      "independentVisualCoordinates": [],
+      "readerUncertaintyMetres": null
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-07-3",
+      "side": "north",
+      "bounds": [
+        669359,
+        6610781,
+        669407,
+        6610829
+      ],
+      "stations": [
+        669380,
+        669382,
+        669384,
+        669386
+      ],
+      "firstCutIdentifiable": true,
+      "reason": "June 14 2025 photo: the north edge of the striped fairway shows as a continuous arc. It is the outer edge of a lighter perimeter clean-up band about one mower wide. The same band can be followed from the west flank (x~669367-669369, rising from N~6610793) east through the transects to about E669395, where it bends south. At the transects (x = 669380/382/384/386, pixel columns 350/378/406/434) the arc lies at about pixel rows 425/420/415/412, which converts to N = 829 - (row-56)/14 as listed in cuts. The edge rises gently toward the east. North of it is unstriped, patchy semi-rough. The darker vegetation patches near N~6610805-6610808 and the ditch/bridge near N~6610810-6610817 are separate features, and I did not use them. Contrast at the transects is low. The edge is a faint tonal step at roughly 14 px/m, not a sharp line, so I could not measure it to better than about 1 m. Each value is bracketed +/-1.5 m (for example 6610801.2 to 6610804.2 at transect 1). I cannot rule out that the light arc line is partly a worn cart track that follows the cut edge.",
+      "comparison": "July 20 2019: the fairway was a squarer block. Its north edge ran nearly straight at about pixel row 455-460 (N~6610800.1-6610800.5), roughly 2.5-3 m south of the 2025 edge. May 10 2023: the outline was already a curved arc similar to 2025, but at about pixel rows 440-450 (N~6610800.9-6610801.6), roughly 1.5-2 m south of 2025. So the mowing line has crept north over time (about 2.5-3 m since 2019 and about 1.5-2 m since 2023). The June 2025 positions are the ones reported.",
+      "independentVisualCoordinates": [
+        6610802.7,
+        6610803.0,
+        6610803.4,
+        6610803.6
+      ],
+      "readerUncertaintyMetres": 1.5,
+      "numericArc": "07-3-independent-native"
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-09-2",
+      "side": "north",
+      "bounds": [
+        669056,
+        6611098,
+        669104,
+        6611146
+      ],
+      "stations": [
+        669077,
+        669079,
+        669081,
+        669083
+      ],
+      "firstCutIdentifiable": false,
+      "reason": "The transects run north-south at E 669077, 669079, 669081 and 669083, so the crossing axis is northing. In the 14 June 2025 photo the light, striped fairway can be followed north to about N 6611119-6611122. Above that line, at all four stations, it runs into the low shrub crown and its dark shadow, which starts at about N 6611122-6611124 and covers E 669076-669084. I could not see a separate fairway-to-semi-rough mowing line between the fairway and that crown. The band at N ~6611119-6611123 is a light yellow-green with no clear change in stripe or texture. The only change in tone there matches the edge of the crown and shadow, which is a vegetation and shade edge, not the edge of the cut. The photo is visibly resampled and blurry (detail is coarser than the 14 px/m grid), so a sub-metre reading is not supported. The fairway's west edge is visible (a diagonal line from about E 669072 N 6611116 to E 669076 N 6611121), but it cannot be followed across E 669077-669083 to where it meets the transects. Writing down a cut position would mean reporting the shade or vegetation edge, or a colour average, as the mowing edge.",
+      "comparison": "July 2019: the fairway end has a similar rounded shape. The west edge is sharper, but the north end again blends into a brownish worn or semi-rough band at the base of the shrub, at about N 6611119-6611123. No separate cut line crosses the transects. May 2023: striping is weak and the fairway tone blends into the surrounding semi-rough, so no edge can be read at the transects. A relative change between the years cannot be measured with the stated +/-1.5 m confidence. All three dates are consistent with the fairway ending roughly at the shrub base, about N 6611120-6611123, but this is an estimate of where the fairway area ends, not a measured mowing edge.",
+      "independentVisualCoordinates": [],
+      "readerUncertaintyMetres": null
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-14-2",
+      "side": "west",
+      "bounds": [
+        669131,
+        6610564,
+        669179,
+        6610612
+      ],
+      "stations": [
+        6610585,
+        6610587,
+        6610589,
+        6610591
+      ],
+      "firstCutIdentifiable": true,
+      "reason": "June 14 2025 photo: the short, lighter, smooth-striped fairway has a rounded west end, and its outer clean-up pass shows as a continuous tonal and texture step against the darker, coarser-striped semi-rough. The step runs unbroken from N ~6610592 down to the south-west corner curve. Pixel mapping: E = 669131 + (x-56)/14, N = 6610612 - (y-56)/14. Edge crossings read along easting (crossing axis) at transect rows y=434/406/378/350 px (N 6610585/587/589/591): x about 430/408/393/392 px. Transect 1 (N 6610585) lies on the curving south-west corner, where the edge runs oblique to the transect, so it is the least certain. I did not use the water, reed margin, path/track or interior stripe lines as the edge. These values are visual estimates on the native 14 px/m raster with no further enhancement, so they are not sub-decimetre values.",
+      "comparison": "July 20 2019: the fairway west end was much further east (edge about E 669162.0/669160.7/669160.4/669160.7 at transects 1-4), roughly 4-6 m east of the 2025 line. May 10 2023: the edge was further west (about E 669151.6/669151.6/669152.0/669153.8), roughly 2-6 m west of the 2025 line, and its boundary is blurrier because of uneven spring colour. Only the June 2025 positions are reported as current.",
+      "independentVisualCoordinates": [
+        669157.7,
+        669156.0,
+        669155.1,
+        669155.0
+      ],
+      "readerUncertaintyMetres": 1.5,
+      "numericArc": "14-2-independent-native"
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-08-1",
+      "side": "north",
+      "bounds": [
+        669088,
+        6610673,
+        669136,
+        6610721
+      ],
+      "stations": [
+        669108,
+        669111,
+        669114,
+        669117
+      ],
+      "firstCutIdentifiable": true,
+      "reason": "June 14 2025 photo: the striped short fairway has a clear arc-shaped north edge where it meets a darker, uniform mown semi-rough band (roughly N 694-697). North of that is the brown/tan outer rough and then the tree shade. Converting from the frame: the 14 px/m scale is confirmed by the 721 to 675 ticks. Transects at E 669108/111/114/117 = image x 336/378/420/462. The edge is at about y 445/430/438/452, which gives N = 721 - (y-56)/14 ≈ 693.6/694.3/693.7/692.7, plus 6610000. The edge falls toward the east, following the curve of the fairway. The blur in the image is about 1 m, so these are tone-transition readings, not a sharp line. At transect 1 the reading is close to the fairway's northwest corner, where it turns south-west, so it is the least certain.",
+      "comparison": "July 20 2019: the stripes are fainter and the fairway/semi-rough transition is more diffuse. It appears in about the same place (N ~693-695), with no clear shift beyond about 1 m. May 10 2023: the arc is visible at about the same position (N ~693-694 at transects 1-3). At transect 4 it may be about 0.5-1 m further south. Neither difference is larger than the reading uncertainty, so I report no significant change.",
+      "independentVisualCoordinates": [
+        6610693.6,
+        6610694.3,
+        6610693.7,
+        6610692.7
+      ],
+      "readerUncertaintyMetres": 1.5,
+      "numericArc": "08-1-independent-native"
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-11-2",
+      "side": "west",
+      "bounds": [
+        668562,
+        6610806,
+        668610,
+        6610854
+      ],
+      "stations": [
+        6610826,
+        6610829,
+        6610832,
+        6610835
+      ],
+      "firstCutIdentifiable": true,
+      "reason": "Cuts are eastings (the crossing axis) at northings 6610826, 6610829, 6610832 and 6610835. Brackets of +/-1.5 m: [668597.6-668600.6], [668596.9-668599.9], [668596.2-668599.2], [668595.5-668598.5]. June 14 2025 photo: a thin, continuous dark line runs straight from about E 668592.8 at the top edge (N 6610854) to about E 668600.1 at N 6610818. West of it is a band about 8-10 m wide of lengthwise-striped, slightly coarser semi-rough. East of it is uniform, smoother fairway turf. I read the line where it crosses each transect row (image y 448/406/364/322 at 14 px/m). The tree and scrub edge at about E 668585-668587 is a vegetation edge and was rejected. The pale streaks inside the semi-rough band are interior stripes and were rejected. Positions were read by eye from the displayed raster. No pixel-level tooling was used, so the realistic precision is about 1 m, not sub-decimetre.",
+      "comparison": "July 20 2019: the semi-rough/fairway contrast edge is softer and curved. It sits about 3-4 m further west at the transects (roughly E 668594-668596), so the fairway has since been narrowed or the semi-rough widened on this flank. May 10 2023: heavy fairway striping and an operator/mower near N 6610823 hide any distinct semi-rough band. Turf runs right to the scrub edge, and the strongest dark stripe sits near E 668592-668595. That is an interior stripe, so no reliable 2023 edge can be stated; at most it does not contradict 2025.",
+      "independentVisualCoordinates": [
+        668599.1,
+        668598.4,
+        668597.7,
+        668597.0
+      ],
+      "readerUncertaintyMetres": 1.0,
+      "numericArc": "11-2-independent-native"
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-15-1",
+      "side": "west",
+      "bounds": [
+        669233,
+        6610856,
+        669281,
+        6610904
+      ],
+      "stations": [
+        6610876,
+        6610879,
+        6610882,
+        6610885
+      ],
+      "firstCutIdentifiable": false,
+      "reason": "On the June 14 2025 photo, the fairway/semi-rough mowing edge cannot be told apart from other lines at any of the four transects (N 6610876, 6610879, 6610882, 6610885; image rows y=448, 406, 364, 322). One edge is clear: the outer edge of the mown area, where tall green vegetation meets mown turf. It sits at about x=425, 418, 412, 408 px, which is E ~669259.4, 669258.9, 669258.4, 669258.1. That is the rough/vegetation edge, not the playable fairway edge. East of it there are at least two candidate lines. (a) A thin pale curved line about 1 m inside the vegetation edge. (b) Darker curved and dotted stripe lines about 8-11 m further east (x ~540-580 px, E ~669268-669271), where the paler striped turf begins. The rough measurement I could make does not show which line has a change in cutting height and which is only an interior stripe or a change in direction. The white rock pile near the 6610876 transect and the overall colour of the bands are not enough to fix the edge. The candidates are up to ~10 m apart, so a ±1.5 m bracket around any one of them would be invented precision.",
+      "comparison": "July 20 2019: the outer mown/vegetation edge is in about the same place (x ~405-420 px, within ~1 m). A curved boundary between a greener band and the paler striped fairway is clearer there, at roughly E ~669266-669270 near the transects. It cannot be carried over to June 2025 as the current position. May 10 2023: the surrounding rough is dry and pale, so the mown area's outer edge stands out (about the same position, within ~1 m). The inner band boundary is a vague darker/lighter colour change and does not settle the June question. No reliable relative change of the playable edge can be measured.",
+      "independentVisualCoordinates": [],
+      "readerUncertaintyMetres": null
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-16-1",
+      "side": "west",
+      "bounds": [
+        669137,
+        6611120,
+        669185,
+        6611168
+      ],
+      "stations": [
+        6611140,
+        6611143,
+        6611146,
+        6611149
+      ],
+      "firstCutIdentifiable": false,
+      "reason": "On the June 14 2025 photo the fairway/semi-rough cut edge cannot be placed to +/-1.5 m on transects 6611140, 6611143, 6611146 and 6611149. Two possible edges are visible, and they are about 3-5 m apart. (1) A sharp, almost north-south change in tone near E ~669163.5-669164.0 (image x ~425-435 px). It is the east side of a darker band with dark patches between E ~669159 and 669164. This looks like the contact between the longer outer rough or semi-rough and the next mown zone, not the end of the fairway's last clean-up pass. (2) A faint curving boundary further east, near E ~669168.5 at N6611149 and ~669166.5 at N6611140 (x ~500 px down to ~470 px). It has the same shape as the clear fairway curve in the July 2019 photo. In June it has very little contrast at the transect rows, it runs parallel to the diagonal mowing stripes so it cannot be told apart from an interior stripe, and the faint orange transect dashes sit on top of it. No continuous cut line, height-of-cut texture change or shadow step can be followed to each transect line. The judgement would rest only on average colour, which the brief says is not enough. I am not reporting coordinates because I cannot see the precision that would require.",
+      "comparison": "July 20 2019: the fairway edge is a clear curve, roughly E ~669168.7 at N6611149 down to ~669166.4 at N6611140, with the vertically striped semi-rough to the west. That matches June candidate (2) to within about 1 m, but in 2019 the sharp June step at E ~669164 does not appear as an edge. May 10 2023: the curve is faint and shows mainly north of N6611150 (about x 520-560 px). At the four transects the 2023 turf is nearly uniform, so no reliable change against 2025 can be measured. Any change between the years appears to be under ~1-2 m, which is within what the images can resolve.",
+      "independentVisualCoordinates": [],
+      "readerUncertaintyMetres": 3
+    },
+    {
+      "round": "native transects",
+      "featureId": "tjusta-fairway-14-2",
+      "side": "south",
+      "bounds": [
+        669248,
+        6610566,
+        669296,
+        6610614
+      ],
+      "stations": [
+        669268,
+        669271,
+        669274,
+        669277
+      ],
+      "firstCutIdentifiable": true,
+      "reason": "June 14 2025 photo: the striped fairway, with diagonal light/dark mowing bands, ends at a sharp, continuous, nearly east-west dark line (the outer clean-up pass) at about pixel row y=345-347, which is northing ~593.2-593.4. The line runs straight across all four transects (E 669268/271/274/277) with only a slight tilt, rising to the east. South of it the semi-rough is mown but longer, with a different coarse texture and no fairway striping. That is a different edge from the dry sandy band at about 580-583, the diagonal path at about 575-580 and the outer vegetation below. Interior stripes north of the line are diagonal and do not match the edge's orientation, so they were not used. The line is a physical cut, not a colour gradient. Brackets are +/-1.5 m per transect: [593.2-1.5, 593.2+1.5], [593.3+/-1.5], [593.3+/-1.5], [593.4+/-1.5].",
+      "comparison": "May 10 2023: the same fairway/semi-rough edge sits at practically the same place (~593.3-593.5, dark fairway north, lighter semi-rough south). The change is under 0.5 m, within reading error. July 20 2019: striping carries further south and the fairway/semi-rough edge is much less distinct. The most likely candidate is a darker line near ~589-590, which would mean the fairway reached about 3-4 m further south in 2019 than now. This is low confidence, and the 2019 image was not used for the current positions.",
+      "independentVisualCoordinates": [
+        6610593.2,
+        6610593.3,
+        6610593.3,
+        6610593.4
+      ],
+      "readerUncertaintyMetres": 0.5,
+      "numericArc": "14-2-south-independent-native"
+    }
+  ],
+  "otherComparisons": [
+    {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "cutAtSameStations": {
+        "02-1-terminal-south": [
+          6611761.625,
+          6611761.625,
+          6611761.625,
+          6611761.625
+        ],
+        "05-3-terminal-north": [
+          6611349.125,
+          6611349.125,
+          6611348.875,
+          6611348.875
+        ],
+        "10-1-terminal-east": [
+          668835.625,
+          668834.125,
+          668835.125,
+          668834.875
+        ],
+        "11-1-terminal-north": [
+          6611056.875,
+          6611056.625,
+          6611057.375,
+          6611057.375
+        ],
+        "12-1-terminal-south": [
+          6610635.125,
+          6610635.125,
+          6610635.375,
+          6610634.125
+        ],
+        "13-1-terminal-north": [
+          6610554.375,
+          6610554.375,
+          6610552.625,
+          6610552.625
+        ],
+        "15-1-terminal-east": [
+          669333.375,
+          669333.375,
+          669333.125,
+          669332.875
+        ],
+        "18-1-terminal-east": [
+          669349.125,
+          669348.875,
+          669349.375,
+          669350.125
+        ]
+      }
     }
   ]
 }

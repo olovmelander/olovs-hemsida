@@ -89,8 +89,13 @@ def fit_reviewed_outline(seed, decision, image, protected=None):
     _, _, have = image.read(*perimeter.buffer(uncertainty + 5).bounds, .5)
     if not have.all():
         raise ValueError('incomplete photo coverage around the reviewed perimeter')
-    found, stats = tt.refine_ring(image, perimeter, uncertainty, ds=.75, res=.32, inside_m=1,
-                                  gap_m=1, outside_m=3, smooth_m=1, stiffness=1.2)
+    reach = decision.get('maxPhotoAdjustmentMetres', uncertainty)
+    if not isinstance(reach, (float, int)) or not np.isfinite(reach) or not 0 < reach <= uncertainty:
+        raise ValueError('photo adjustment must be positive and within the recorded interpretation uncertainty')
+    # A second search from the already displaced ring can leave its original observation window.
+    passes = 1 if 'maxPhotoAdjustmentMetres' in decision else 2
+    found, stats = tt.refine_ring(image, perimeter, reach, ds=.75, res=.32, inside_m=1,
+                                  gap_m=1, outside_m=3, smooth_m=1, stiffness=1.2, passes=passes)
     separation = stats.get('dPrime', 0)
     if found is None or not np.isfinite(separation) or separation < .8:
         raise ValueError('reviewed perimeter has insufficient photographic separation')

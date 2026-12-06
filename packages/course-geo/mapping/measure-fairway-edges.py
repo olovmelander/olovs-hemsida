@@ -88,10 +88,11 @@ def main():
         cuts = cuts_on_arc(images[arc['tile']], arc)
         failures += sum(abs(value - s['cut']) > .001 for value, s in zip(cuts, arc['stations']))
         print(arc['id'], ' '.join(f'{v:.3f}' for v in cuts))
-    repeat = evidence.get('comparison')
-    if repeat:
-        flight = next(f for f in config['fairways']['flights'] if f['sourceId'] == repeat['sourceId'])
-        if flight['captured'] != repeat['captured']:
+    comparisons = [evidence['comparison']] if evidence.get('comparison') else []
+    for repeat in comparisons + evidence.get('otherComparisons', []):
+        flights = [*config['fairways']['flights'], *config.get('reviewComparisons', {}).values()]
+        flight = next((f for f in flights if f.get('sourceId') == repeat['sourceId']), None)
+        if not flight or flight['captured'] != repeat['captured']:
             raise SystemExit('secondary photo capture date changed')
         tile = next(args.source_root / p for p in flight['rasters'] if Path(p).name == repeat['tile'])
         with tile.open('rb') as stream:
@@ -104,8 +105,10 @@ def main():
                 cuts = cuts_on_arc(second, arc)
                 failures += int(len(cuts) != len(expected) or not np.allclose(cuts, expected, rtol=0, atol=.001))
                 print(repeat['captured'], arc['id'], ' '.join(f'{v:.3f}' for v in cuts))
+        settings = repeat.get('registration')
+        if not settings:
+            continue
         mosaic = Imagery([args.source_root / p for p in source['rasters']])
-        settings = repeat['registration']
         for control in settings['controls']:
             de, dn, score = registration(mosaic, second, control['at'], settings)
             print('fixed junction', control['at'], f'E {de:+.2f} N {dn:+.2f} correlation {score:.3f}')
