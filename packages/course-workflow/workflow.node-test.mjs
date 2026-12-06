@@ -11,6 +11,7 @@ import { safePath, writeJson, readJson, fileDigest, importClosure, codeInventory
 import { plan, runThrough, runStage } from './runner.mjs';
 import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
+import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
 import { checkNewCourses } from './check-new.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
 import { admitAdvisory, admitReviewed, answer, recordVerdicts, verifyHistoricalReview, verdictProblems, visualReviewPath } from './visual-review.mjs';
@@ -154,6 +155,85 @@ test('failed adapters and absent outputs never receive a successful receipt', t 
   fs.writeFileSync(safePath(root, 'course-workflows/new-ground/.run-lock'), '');
   assert.throws(() => runStage(root, w, 'sources'), /EEXIST/);
 });
+test('a retained tree gate blocks final admission even with a fully qualified mandatory candidate', t => {
+  const tree = treeRecord({ id: 'tree-fixture-ground-000001', groundId: 'fixture-ground', easting: 600010, northing: 6600010,
+    candidate: { heightMetres: 5, radiusMetres: 2 }, baseHeightRH2000: 20, sourceId: 'fixture-laser', capturedAt: '2021-04-17',
+    truthZone: 'A', confidence: 0.9, subtype: 'broadleaf', typeConfidence: 0.95, play: 'near' });
+  const root = repo(t), { w } = buildCandidateFixture(root, { objects: [tree] });
+  assert.equal(releaseCheck(root, w).ready, true);
+  const from = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const source = readJson(from, 'course-workflows/tjusta/trees.json');
+  const config = JSON.parse(JSON.stringify(source).replaceAll('tjusta', w.groundId));
+  const file = `course-workflows/${w.groundId}/trees.json`;
+  writeJson(root, file, config);
+  const original = source.ownerDecisions[0].benchmarks.find(item => item.round === source.activeRound);
+  const target = config.ownerDecisions[0].benchmarks.find(item => item.round === config.activeRound);
+  fs.mkdirSync(path.dirname(safePath(root, target.path)), { recursive: true });
+  fs.copyFileSync(safePath(from, original.path), safePath(root, target.path));
+  const report = releaseCheck(root, w);
+  assert.equal(report.ready, false);
+  assert.equal(report.reviewReady, false);
+  assert.equal(report.errors.length, 1);
+  assert.match(report.errors[0], /tree release blocked.*precision 0.908, recall 0.725 on 109 unseen crowns/);
+  assert.ok(admitAdvisory(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  assert.ok(admitAccepted(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  assert.ok(!admitReviewed(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  fs.appendFileSync(safePath(root, target.path), ' ');
+  assert.match(releaseCheck(root, w).errors.join('\n'), /benchmark differs from the retained decision/);
+  fs.unlinkSync(safePath(root, target.path));
+  assert.match(releaseCheck(root, w).errors.join('\n'), /tree release evidence:.*benchmark-r2/);
+
+  // A new synthetic round on a disjoint window can clear the hold while keeping both original scores.
+  const dir = config.reviewDir;
+  for (const pin of source.ownerDecisions[0].benchmarks) {
+    const suffix = source.rounds.find(round => round.id === pin.round).sampleSuffix;
+    for (const name of [`benchmark${suffix}.json`, `reference-windows${suffix}.json`]) {
+      fs.copyFileSync(safePath(from, `${source.reviewDir}/${name}`), safePath(root, `${dir}/${name}`));
+    }
+  }
+  const round = { ...config.rounds.at(-1), id: 'r3', methodName: 'r3-detector', sampleSuffix: '-r3' };
+  config.rounds.push(round);
+  config.activeRound = round.id;
+  config.publication.scope = [600000, 6600000, 600040, 6600040];
+  writeJson(root, file, config);
+  const save = (name, value) => {
+    const rel = `${dir}/${name}`;
+    writeJson(root, rel, value);
+    return fileDigest(root, rel);
+  };
+  const mark = box => {
+    const hashes = {
+      windows: save('reference-windows-r3.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
+      annotations: save('reference-annotations-r3.json', { fixture: 'synthetic independent markings' }),
+      reference: save('reference-r3.geojson', { features: Array.from({ length: 40 }, (_, i) => ({ properties: { heightMetres: 5, window: 'new' }, geometry: { type: 'Point', coordinates: [box[0] + i, box[1] + 1] } })) }),
+    };
+    const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
+    const detectorLockSha256 = save('detector-lock-r3.json', { referenceLockSha256: referenceLock });
+    save('benchmark-r3.json', { round: 'r3', referenceLock: hashes, detectorLockSha256, results: { 'r3-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } } });
+  };
+  mark(readJson(root, `${dir}/reference-windows-r2.json`).windows[0].bbox);
+  assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
+  mark([600000, 6600000, 600040, 6600040]);
+  const production = `course-workflows/${w.groundId}/production.json`;
+  writeJson(root, production, { vegetation: {} });
+  assert.match(releaseCheck(root, w).errors.join('\n'), /still uses automatic planting/);
+  const candidates = { path: `${dir}/candidates.csv` };
+  fs.writeFileSync(safePath(root, candidates.path), 'id,decision,play,easting,northing,objectHeightMetres,radiusMetres,type\ntree-fixture-ground-000001,retain,near,600010,6600010,5,2,broadleaf\n');
+  candidates.sha256 = fileDigest(root, candidates.path);
+  save('pipeline/candidates.json', { result: { round: 'r3' }, outputs: [candidates] });
+  writeJson(root, production, { vegetation: { reviewed: { candidates, scope: [600000, 6600000, 600040, 6600040] } } });
+  const qualified = releaseCheck(root, w);
+  assert.deepEqual(qualified.errors, []);
+  assert.equal(qualified.ready, true);
+  fs.writeFileSync(safePath(root, candidates.path), fs.readFileSync(safePath(root, candidates.path), 'utf8').replace('600010,6600010', '600020,6600010'));
+  candidates.sha256 = fileDigest(root, candidates.path);
+  save('pipeline/candidates.json', { result: { round: 'r3' }, outputs: [candidates] });
+  writeJson(root, production, { vegetation: { reviewed: { candidates, scope: [600000, 6600000, 600040, 6600040] } } });
+  assert.match(releaseCheck(root, w).errors.join('\n'), /released tree.*differs from its reviewed coordinates/);
+  fs.appendFileSync(safePath(root, candidates.path), 'another-tree,placed\n');
+  assert.match(releaseCheck(root, w).errors.join('\n'), /differ from the reviewed candidates/);
+});
+
 test('complete synthetic candidate passes release; stale reviews, corrupt bytes and regressions fail', t => {
   const root = repo(t), fixture = buildCandidateFixture(root), { w, review, candidateDigest } = fixture;
   assert.deepEqual(reviewErrors(root, w, review, candidateDigest), []);
@@ -467,6 +547,24 @@ test('release selection scopes the measured-mat renderer to its ground and prese
   assert.deepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
   refreshed.preparedWater.sha256='b'.repeat(64);
   assert.notDeepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
+});
+
+test('CI preserves a retained placement decision across commits without rechecking unrelated automatic grounds', t => {
+  const root = repo(t);
+  const file = 'course-workflows/example/trees.json';
+  const decision = { status: 'retain-placement-gate', decidedOn: '2026-12-06' };
+  writeJson(root, 'apps/golf/public/courses/index.json', { courses: [] });
+  writeJson(root, 'apps/golf/public/courses/v2-index.json', { courses: [] });
+  writeJson(root, file, { ownerDecisions: [decision] });
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  git('init', '-q'); git('add', 'apps', 'course-workflows');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'retained policy');
+  const base = git('rev-parse', 'HEAD');
+  assert.deepEqual(checkNewCourses(root, base), { ready: true, grounds: [] });
+  writeJson(root, file, { ownerDecisions: [] });
+  assert.match(checkNewCourses(root, base).grounds[0].errors[0], /keep the recorded placement decision/);
+  fs.unlinkSync(safePath(root, file));
+  assert.equal(checkNewCourses(root, base).ready, false);
 });
 
 test('CI rechecks an existing advisory routing when its rendered metadata changes and leaves its neighbour alone', t => {
