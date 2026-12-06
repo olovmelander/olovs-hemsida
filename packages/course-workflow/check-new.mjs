@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { assertWorkflow } from './standard.mjs';
 import { readJson, safePath } from './io.mjs';
 import { changedVisualGrounds } from './visual-impact.mjs';
+import { retainedPlacements, preservesPlacements } from './tree-admission.mjs';
 import { releaseCheck } from './release.mjs';
 import { admitAdvisory } from './visual-review.mjs';
 
@@ -19,10 +20,10 @@ export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, ch
   // Removing a retained decision alone must not unblock the next candidate on a later commit.
   const changedTreeFiles = execFileSync('git', ['diff', '--name-only', '--no-renames', '--diff-filter=MD', baseRef, '--', 'course-workflows/*/trees.json'], { cwd: root, encoding: 'utf8' }).trim();
   for (const file of changedTreeFiles.split('\n').filter(Boolean)) {
-    const prior = baseRead(file).ownerDecisions?.filter(d => d.status === 'retain-placement-gate') ?? [];
+    const prior = retainedPlacements(baseRead(file));
     if (!prior.length) continue;
-    const decisions = fs.existsSync(safePath(root, file)) ? readJson(root, file).ownerDecisions ?? [] : [];
-    if (prior.some(old => !decisions.some(d => d.status === old.status && d.decidedOn === old.decidedOn))) {
+    const decisions = fs.existsSync(safePath(root, file)) ? retainedPlacements(readJson(root, file)) : [];
+    if (!preservesPlacements(prior, decisions)) {
       results.push({ groundId: file.split('/')[1], ready: false, errors: [`${file}: keep the recorded placement decision when adding a later benchmark or its publication authority`] });
     }
   }

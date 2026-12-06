@@ -7,6 +7,16 @@ import { digest, readJson, safePath } from './io.mjs';
 import { publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
 import { parseCandidateCsv, REVIEWED_PLACED_DECISIONS } from '../course-v2/vegetation/compile-vegetation.mjs';
 
+export function retainedPlacements(config) {
+  return (config?.ownerDecisions ?? []).filter(item => item.status === 'retain-placement-gate')
+    .map(item => ({ decidedOn: item.decidedOn, benchmarks: item.benchmarks ?? [] }));
+}
+
+export function preservesPlacements(previous, current) {
+  return previous.every(old => current.some(now => now.decidedOn === old.decidedOn &&
+    old.benchmarks.every(pin => now.benchmarks.some(p => p.round === pin.round && p.path === pin.path && p.sha256 === pin.sha256))));
+}
+
 function verifyReleasedTrees(ctx, candidateRoot, reviewed) {
   if (!isDeepStrictEqual(reviewed.scope, ctx.config.publication.scope)) throw Error('the released placement area differs from the scored publication scope');
   const rows = parseCandidateCsv(fs.readFileSync(safePath(ctx.root, reviewed.candidates.path), 'utf8'))
@@ -21,7 +31,7 @@ function verifyReleasedTrees(ctx, candidateRoot, reviewed) {
     const subtype = row.species || (row.type === 'unknown' ? null : row.type);
     const fields = ['easting', 'northing', 'objectHeightMetres', 'radiusMetres'];
     if (!record || record.play !== row.play || record.subtype !== subtype ||
-        fields.some(key => !Number.isFinite(row[key]) || Math.abs(row[key] - record[key]) > 0.001)) {
+        fields.some(key => !Number.isFinite(row[key]) || !Number.isFinite(record[key]) || Math.abs(row[key] - record[key]) > 0.001)) {
       throw Error(`released tree ${row.id} differs from its reviewed coordinates, size or classification`);
     }
     actual.delete(row.id);
@@ -44,6 +54,11 @@ function verifyReleaseSample(ctx, report, retained) {
     throw Error('the passing score or exception must match the frozen detector and independently marked source sample');
   }
   const unseen = reference.windows.windows.filter(w => w.role === ctx.round.evaluationRole);
+  const surveyed = new Set(unseen.map(window => window.id));
+  const marked = reference.crowns.filter(crown => crown.scored && surveyed.has(crown.window));
+  if (marked.length !== report.gate.measured.scored || (reference.windows.groundId && reference.windows.groundId !== ctx.groundId)) {
+    throw Error('the measured sample does not match the independent scored trees or ground');
+  }
   const spent = reference.windows.windows.filter(w => w.role !== ctx.round.evaluationRole);
   const earlier = new Set(ctx.config.rounds.slice(0, ctx.config.rounds.findIndex(r => r.id === ctx.round.id)).map(r => r.id));
   for (const pin of retained.flatMap(decision => decision.benchmarks ?? [])) {
@@ -67,7 +82,7 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
   try {
     if (!fs.existsSync(safePath(root, file))) return [];
     const config = readJson(root, file);
-    const retained = config.ownerDecisions?.filter(item => item.status === 'retain-placement-gate') ?? [];
+    const retained = retainedPlacements(config);
     if (!retained.length) return [];
     const ctx = loadGroundConfig(root, groundId);
     const publicRoot = ctx.config.published.publicDir;

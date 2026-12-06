@@ -31,7 +31,9 @@ async function verify() {
   if (!['localhost', '127.0.0.1'].includes(base.hostname)) assert.equal(health.devAuth, false, 'Public development login is disabled');
   const html = await (await get('./')).text();
   assert.equal(entry(html), expectedEntry, 'Hub serves the candidate entry');
-  for (const asset of [expectedEntry, 'sw.js', 'courses/index.json', 'courses/v2-index.json', 'course-startup-build.json', startup]) {
+  const assets = [expectedEntry, 'sw.js', 'courses/index.json', 'courses/v2-index.json', 'course-startup-build.json', startup];
+  if (process.argv.includes('--placement-record')) assets.push('course-placement-release.json');
+  for (const asset of assets) {
     const path = asset.replace(/^\/+/, '');
     const [expected, remote] = await Promise.all([readFile(new URL(path, dist)), get(path)]);
     assert.equal(sha(Buffer.from(await remote.arrayBuffer())), sha(expected), path);
