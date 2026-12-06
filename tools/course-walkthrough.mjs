@@ -16,8 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readChunk } from '../packages/course-v2/chunk-node.mjs';
-import { digest } from '../packages/course-workflow/io.mjs';
+import { readObjectRecords } from './course-tree-draw-proof.mjs';
 import { inspectGround, loadGround } from '../packages/course-workflow/audit.mjs';
 import { checkGroundQuality } from './check-course-quality.mjs';
 import { secondLookSummary } from '../packages/course-geo/mapping/ring-review.mjs';
@@ -168,13 +167,11 @@ function routingFacts(row, quality) {
 
 // The reviewed importer marks each placed tree as near play or in woodland.
 function publishedReviewCount(root, ground) {
+  const publicRoot = path.join(root, 'apps/golf/public');
   let count = 0;
   for (const tile of ground.tiles) {
-    const ref = tile.layers.objects;
-    if (tile.lod !== 0 || !ref) continue;
-    const bytes = fs.readFileSync(path.join(root, 'apps/golf/public', ref.url));
-    if (bytes.length !== ref.bytes || digest(bytes) !== ref.sha256) throw Error('Published object chunk differs from its manifest: ' + ref.url);
-    count += readChunk(bytes).content.records.filter(record =>
+    if (tile.lod !== 0 || !tile.layers.objects) continue;
+    count += readObjectRecords(publicRoot, tile).filter(record =>
       record.class === 'tree' && (record.play === 'near' || record.play === 'woodland')).length;
   }
   return count;

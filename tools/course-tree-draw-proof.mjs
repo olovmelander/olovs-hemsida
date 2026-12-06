@@ -33,6 +33,11 @@ function layer(publicRoot, ref, id) {
   if (header.id !== id || header.kind !== ref.kind) throw new Error(`${ref.url}: wrong tile or layer`);
   return { header, payload: codec === 'deflate-raw' ? zlib.inflateRawSync(encodedPayload) : encodedPayload };
 }
+
+export function readObjectRecords(publicRoot, tile) {
+  const objects = layer(publicRoot, tile.layers.objects, tile.id);
+  return objects ? JSON.parse(objects.payload).records : [];
+}
 const played = new Set([SURFACE.GREEN, SURFACE.FRINGE, SURFACE.TEE, SURFACE.SAND, SURFACE.WASTE,
   SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.PATH, SURFACE.ASPHALT, SURFACE.GRAVEL, SURFACE.DIRT]);
 const className = new Map(Object.entries(SURFACE).map(([name, value]) => [value, name.toLowerCase()]));
@@ -90,8 +95,8 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       }
       return nearest;
     };
-    const o = layer(publicRoot, t.layers.objects, t.id), s = layer(publicRoot, t.layers.stands, t.id);
-    const objects = o ? JSON.parse(o.payload).records : [], stand = s ? { payload: s.payload, section: s.header.standField } : null;
+    const objects = readObjectRecords(publicRoot, t), s = layer(publicRoot, t.layers.stands, t.id);
+    const stand = s ? { payload: s.payload, section: s.header.standField } : null;
     const objectAt = new Map(objects.filter(o => o.class === 'tree').map(o => [key(o.easting - easting, northing - o.northing), o.id]));
     const input = { tiles: [{ id: t.id, bounds: t.bounds, objects, stands: stand && decodeStandField(stand.payload, stand.section) }] };
     const placement = { mapper: { toWorld: (e, n) => [e - easting, northing - n] }, groundHeightAt: heightAtWorld, excludeAt: exclude,
