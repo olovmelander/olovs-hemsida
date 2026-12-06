@@ -29,14 +29,14 @@
     "maximumBaselineDifferenceMetres": 0.011
   },
   "vegetation": {
-    "directory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation",
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core",
     "campaigns": {
       "path": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
       "sha256": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757"
     },
     "evidence": {
       "path": "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json",
-      "sha256": "7cc21e3216118488037e4079be74b9ac1ff3426fb99ae8e2476112b58135c07f"
+      "sha256": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8"
     },
     "reviewMode": "machine-v1",
     "observedOn": "2026-11-26",

@@ -286,3 +286,10 @@ three-flight comparison. Preserve a point on the genuine approach and exclude a 
 mown rear strip in the trace and both rendered modes. Only three of Tjusta?s twenty fairway components
 overlapped their own putting surface. The loader can also identify the source of the trees it actually
 draws. Tjusta?s held-out sitting measured a candidate while all its published placements were still automatic.
+
+
+The full laser mosaic covered 16,384 m at Tjusta. The 256 finest tiles occupy a 4,096 m square. Comparing all
+16 original file hashes, every retained float and every discarded cell proved the cropped 1 GiB cache carries
+the same spatial samples as the old 16 GiB cache. Generate that extent with the canopy builder?s
+`--tight-grid` option. Preserve the crop receipt when replacing an older production cache.
+[Measured core](../geo_data/course-v2/tjusta/vegetation/canopy-grid-2026-12-06.json)
