@@ -337,6 +337,9 @@ test('a rebuild serves a ground before it has a production profile, and an older
   put(root, 'apps/golf/public/courses/v2-index.json', json({ courses: [{ slug: 'elsewhere', groundId: 'elsewhere' }] }));
   assert.deepEqual(groundRoutings('new-ground', root), { routings: [{ slug: 'new-main', build: 'newbuild' }, { slug: 'new-nine', build: 'newninebuild' }], hasProfile: false, hasCard: true, published: false });
   const fresh = rebuildPlan('new-ground', { root });
+  const edges = fresh.find(step => step.id === 'review').commands.filter(command => command.some(arg => arg.endsWith('/fairway-edge.mjs')));
+  assert.ok(edges.find(command => command.includes('newbuild')).includes('--require-measured'));
+  assert.ok(!edges.find(command => command.includes('newninebuild')).includes('--require-measured'));
   assert.deepEqual(ids(fresh), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'compile', 'inventory'], 'no stages, no quality gate: nothing is published yet');
   assert.ok(fresh.find(step => step.id === 'trace').commands[0].includes('newbuild/mapping/trace-config.json'));
   assert.ok(!fresh[0].commands[0].includes('--check'), 'a ground that is in no table yet is not failed for it before it can trace');
@@ -554,6 +557,25 @@ test('real rounds name a place only where enough good shots agree, and say how l
   assert.ok(query.includes('PARTITION BY user_id'), 'the first shot of a hole is found a round at a time');
   const columns = query.slice(0, query.indexOf('FROM (')); // what the extract hands over; the inner query may read more to find a hole's first shot
   assert.ok(columns.length > 80 && !/user_id|round_id|played_date|club|\bat\b|record_json/i.test(columns), 'the extract names no player, round, time or club');
+});
+
+test('the doctor names the missing pieces and the flight/next observation for documented source limitations', () => {
+  const route = { build: 'brohofcastlebuild', slug: 'bro-hof-castle' };
+  const report = fairwayEdgeAssessment(path.join(ROOT, route.build), { requireMeasured: true });
+  const rows = fairwayFindings(route, report);
+  assert.ok(rows.find(row => row.level === 'todo').features.includes('castle-fairway-02-1'));
+  assert.ok(rows.some(row => row.level === 'ok' && row.text.includes('of 20 fairway pieces')));
+  assert.ok(!rows.some(row => row.level === 'broken'), 'missing coverage appears once as actionable work');
+  const piece = report.features.find(f => f.coverage === 'missing');
+  piece.coverage = 'source-limited';
+  piece.uncertain = [{ reason: 'Unreadable mowing in this test fixture', next: 'Inspect a clear flight', sources: ['orto-o2-2025'] }];
+  const strict = fairwayFindings(route, report, { reference: true });
+  const limit = strict.find(row => row.feature === piece.id);
+  assert.equal(limit.status, 'needs-data');
+  assert.equal(limit.blocking, true);
+  assert.equal(limit.next, 'Inspect a clear flight');
+  assert.deepEqual(limit.sources, ['orto-o2-2025']);
+  assert.ok(!strict.find(row => row.level === 'todo').features.includes(piece.id));
 });
 
 test('the doctor reads a ground\'s records once and sorts what it finds, worst first', async () => {

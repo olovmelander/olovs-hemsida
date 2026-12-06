@@ -577,7 +577,7 @@ def main():
         k = piece_counts[identity] = piece_counts.get(identity, 0) + 1
         fid = f"{c['prefix']}-fairway-{hn:02d}-{k}"
         poly = Polygon(poly.exterior)
-        if c.get('fairwayEdgeEvidence') and c.get('fitFairwayEdges', True):
+        if c.get('fitFairwayEdges', True):
             # Start at the final, centimetre-rounded polygon. All checks see the same geometry the compiler reads.
             poly = shape(tt.feature(fid, 'fairway', poly)['geometry'])
             retirement = c['out']['dec'].get('retiredFairways', {}).get(fid)
@@ -638,10 +638,11 @@ def main():
     # Write every layout before the diagnostic exit, including those sharing a classifier with a failing layout.
     status = 0
     for c in courses:
-        if c.get('fairwayEdgeEvidence'):
+        evidence = Path(c.get('fairwayEdgeEvidence') or Path(c['outDir']) / 'fairway-edges.json')
+        if c.get('fairwayEdgeEvidence') or evidence.is_file():
             checked = subprocess.run(['node', str(Path(__file__).with_name('fairway-edge.mjs')), '--check',
                                       '--surfaces', str(Path(c['outDir']) / 'playing-surfaces.geojson'),
-                                      '--evidence', c['fairwayEdgeEvidence']])
+                                      '--evidence', str(evidence)])
             status = max(status, checked.returncode)
     if status:
         raise SystemExit(status)

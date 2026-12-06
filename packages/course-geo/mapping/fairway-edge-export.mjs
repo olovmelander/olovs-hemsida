@@ -6,11 +6,11 @@ import { pathToFileURL } from 'node:url';
 import { readPack, inflateStream } from '../../course-pack/lib.mjs';
 import { softened } from '../../../apps/golf/src/map/softened-ring.mjs';
 import { smoothMownEdges } from '../../../apps/golf/src/engine/ring-smoothing.mjs';
-import { assessFairwayEdges } from './fairway-edge.mjs';
+import { assessFairwayEdges, fairwayEdgeAssessment, fairwayReference } from './fairway-edge.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-export function checkExportedFairways(surfaces, frame, model, vectors, evidence) {
+export function checkExportedFairways(surfaces, frame, model, vectors, evidence, options = {}) {
   const report = { vertices: 0, maximumVertexErrorMetres: 0, representations: {}, errors: [] };
   const features = surfaces.features.filter(f => f.properties.kind === 'fairway');
   const projected = { detailed: [], light: [] };
@@ -49,24 +49,30 @@ export function checkExportedFairways(surfaces, frame, model, vectors, evidence)
   if (expectedHoles.size || model.holes.length !== vectors.holes.length) report.errors.push('Model and pack routing differ');
   if (evidence) {
     for (const [mode, rings] of Object.entries(projected)) {
-      const result = assessFairwayEdges({ ...surfaces, features: rings }, evidence);
-      report.representations[mode] = { status: result.status, arcs: result.arcs };
+      const result = assessFairwayEdges({ ...surfaces, features: rings }, evidence, options);
+      report.representations[mode] = { status: result.status, arcs: result.arcs, turfControls: result.turfControls };
       report.errors.push(...result.errors.map(e => mode + ': ' + e));
     }
   }
-  report.status = report.errors.length ? 'failed' : evidence ? 'sampled' : 'unmeasured';
+  report.status = report.errors.length ? 'failed' : report.representations.detailed?.status ?? 'unmeasured';
   return report;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const { values: v } = parseArgs({ options: { build: { type: 'string' }, surfaces: { type: 'string' },
-    model: { type: 'string' }, pack: { type: 'string' }, check: { type: 'boolean' }, json: { type: 'boolean' } } });
+    model: { type: 'string' }, pack: { type: 'string' }, evidence: { type: 'string' }, 'require-measured': { type: 'boolean' },
+    check: { type: 'boolean' }, json: { type: 'boolean' } } });
   if (!v.build || !v.pack) throw Error('Supply --build <directory> and --pack <pack.bin>. Optionally override --surfaces and --model.');
-  const mapping = path.join(v.build, 'mapping'), evidencePath = path.join(mapping, 'fairway-edges.json');
-  const evidence = fs.existsSync(evidencePath) ? read(evidencePath) : null;
+  const mapping = path.join(v.build, 'mapping'), reference = fairwayReference(v.build, v.evidence);
+  const evidence = fs.existsSync(reference.file) ? read(reference.file) : null;
   const vectors = JSON.parse(inflateStream(readPack(fs.readFileSync(v.pack)).sv));
   const result = checkExportedFairways(read(v.surfaces ?? path.join(mapping, 'playing-surfaces.geojson')), read(path.join(mapping, 'course-input.json')).frame,
-    read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence);
+    read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence, { requireMeasured: v['require-measured'] });
+  if (!evidence && (reference.registered || v['require-measured'])) {
+    const coverage = fairwayEdgeAssessment(v.build, { surfacesPath: v.surfaces, evidencePath: v.evidence, requireMeasured: v['require-measured'] });
+    result.errors.push(...coverage.errors);
+    result.status = result.errors.length ? 'failed' : coverage.status;
+  }
   if (v.json) console.log(JSON.stringify(result, null, 2));
   else {
     console.log(`Exported fairways ${result.status}. ${result.vertices} vertices, greatest pack displacement ${result.maximumVertexErrorMetres.toFixed(5)} m.`);
