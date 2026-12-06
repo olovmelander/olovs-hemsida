@@ -24,7 +24,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 26 creeks and ditches, 1 bridge. Generation `bfa6f9771aea`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1), Tjusta Gård 10 (1), Tjusta Gård 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 0 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
-- **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
+- **Trees:** placed one by one (review-2026-12-06); on unseen trees precision 0.651, recall 0.851, F1 0.738: the 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,276 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
 - **Release:** on the owner's acceptance of 2026-11-26, with 5 items open:
