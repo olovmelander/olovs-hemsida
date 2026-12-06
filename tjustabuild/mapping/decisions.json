@@ -8488,7 +8488,7 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "Whole-perimeter reading of the June 2025 and July 2019 aerial colour photographs; the May 2023 flight was independently available for confirmation. Elongated first-cut fairway in the middle of the frame, about 174 to 715 in y. It has a rounded north cap near (460,175) and a rounded south (greenside) end near (310,715). The landing fairway is a separate patch from the tee. The rectangular tee pad near (452,65) connects to it only by a narrow mown strip and track at about x 460-490. The green sits south of the fairway end near (315,780), separated by a rough band and a crossing path at about y 730. 2025 (June): the lighter, finer first-cut surface stands out from the coarser semi-rough band that surrounds it. Landmarks: the pond on the east side (its west shore runs from about (455,350) to (405,770)); the oval green with its concentric apron to the west near (230,260); and the wooded mound island near (220,410).",
+   "reason": "Whole-perimeter reading of the June 2025 and July 2019 aerial colour photographs; the May 2023 flight was independently available for confirmation. Elongated first-cut fairway in the middle of the frame, about 174 to 715 in y. It has a rounded north cap near (460,175) and a rounded south (greenside) end near (310,715). The landing fairway is a separate patch from the tee. The rectangular tee pad near (452,65) connects to it only by a narrow mown strip and track at about x 460-490. The green sits south of the fairway end near (315,780), separated by a rough band and a crossing path at about y 730. 2025 (June): the lighter, finer first-cut surface stands out from the coarser semi-rough band that surrounds it. Landmarks: the pond on the east side (its west shore runs from about (455,350) to (405,770)); the oval green with its concentric apron to the west near (230,260); and the wooded mound island near (220,410). The finer, paler inner cut is the pond-side boundary. Six June transects from northing 6611390 to 6611440 put it 7.6 to 12.8 m inland of the former outline. The July 2019 strip corroborates the separation from the intermittently light shoreline. The north pinch narrows and the two edges become difficult to discriminate.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
     [
@@ -8536,36 +8536,84 @@
      6611474.125
     ],
     [
-     669483.838,
-     6611467.662
+     669482.5,
+     6611466.1
     ],
     [
-     669481.488,
-     6611458.85
+     669479.2,
+     6611461.1
     ],
     [
-     669479.431,
-     6611447.1
+     669476.8,
+     6611456.2
     ],
     [
-     669477.081,
-     6611433.881
+     669474.5,
+     6611450.3
     ],
     [
-     669474.144,
-     6611420.662
+     669472.4,
+     6611445.3
     ],
     [
-     669470.325,
-     6611405.975
+     669470.8,
+     6611440
     ],
     [
-     669466.213,
-     6611391.287
+     669468.8,
+     6611435.1
     ],
     [
-     669462.394,
-     6611376.6
+     669466.9,
+     6611430
+    ],
+    [
+     669464.8,
+     6611425
+    ],
+    [
+     669463.1,
+     6611420
+    ],
+    [
+     669461.5,
+     6611415.1
+    ],
+    [
+     669460.8,
+     6611410
+    ],
+    [
+     669460,
+     6611405.1
+    ],
+    [
+     669459.7,
+     6611400
+    ],
+    [
+     669459.6,
+     6611395.1
+    ],
+    [
+     669459.4,
+     6611390
+    ],
+    [
+     669459.6,
+     6611385
+    ],
+    [
+     669459.8,
+     6611380
+    ],
+    [
+     669460,
+     6611376.5
+    ],
+    [
+     669459.1,
+     6611372.8
     ],
     [
      669458.869,
@@ -10087,14 +10135,10 @@
     "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
-   "boundaryInterpretationUncertaintyMetres": 2,
-   "reason": "The rounded first cut begins well south of the tee in both summer photographs. The June striped face and adjacent drainage bank distinguish the short turf from its approach path. Restrict this decision to the northern terminal and west side of this visible reach.",
+   "boundaryInterpretationUncertaintyMetres": 4,
+   "reason": "June 2025 and July 2019 show the long mowing direction beside the west drainage bank and under alternating open reaches and tree shadows on the east. The former rectangular review splice changed easting by about ten metres along a single line of constant northing (6611025), which crosses short grass. Follow the continuous mowing direction between the visible reaches instead. Keep the rounded north terminal. Tree crowns and shadow obscure parts of the lower eastern bank from N6610925 to 6611020; four metres is an interpretation allowance, not a measured position under the trees. The southern fragment limit follows the earlier photographed footprint.",
    "reviewer": "Codex, native scale grid review of separate 2019, 2023 and 2025 photographs on 6 December 2026",
    "points": [
-    [
-     668607.325,
-     6610943.725
-    ],
     [
      668610.9,
      6610961.325
@@ -10176,33 +10220,76 @@
      6610958.3
     ],
     [
-     668634.55,
-     6610941.8
+     668637.3,
+     6610949.4
     ],
     [
-     668629.325,
-     6610928.875
+     668634.4,
+     6610941.6
     ],
     [
-     668622.45,
-     6610919.25
+     668631.7,
+     6610934.6
     ],
     [
-     668611.175,
-     6610916.225
+     668629.2,
+     6610929.9
     ],
     [
-     668602.925,
-     6610922.0
+     668626.2,
+     6610925.5
+    ],
+    [
+     668621.8,
+     6610921.4
+    ],
+    [
+     668617.3,
+     6610918.8
+    ],
+    [
+     668613.4,
+     6610917.9
+    ],
+    [
+     668609.2,
+     6610918.2
+    ],
+    [
+     668604.7,
+     6610919.1
+    ],
+    [
+     668600.4,
+     6610921.3
+    ],
+    [
+     668597.8,
+     6610924.7
+    ],
+    [
+     668597.0,
+     6610929.2
+    ],
+    [
+     668598.0,
+     6610934.7
+    ],
+    [
+     668600.1,
+     6610940.5
+    ],
+    [
+     668603.1,
+     6610947.3
+    ],
+    [
+     668606.6,
+     6610955
     ]
    ],
    "previousSeedSha256": "5200045ad6076b39b98bc29df65d3bbd5484518c52b0e2d2058066a67582e6aa",
-   "applyWithinBounds": [
-    668490,
-    6611025,
-    668760,
-    6611140
-   ]
+   "maxPhotoAdjustmentMetres": 0.7
   },
   "tjusta-fairway-14-2": {
    "sourceId": "orto-o2-2025",
@@ -10838,6 +10925,286 @@
     ]
    ],
    "previousSeedSha256": "c088aa165c60ffc517dcc451ee06261dfece52303b260e931bc69b28e6a0982f"
+  }
+ },
+ "reviewedFairwayTerminals": {
+  "tjusta-fairway-10-1": {
+   "sourceId": "orto-o2-2025",
+   "captured": "2025-06-14",
+   "tile": "north-w-2025.tif",
+   "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+   "seedSha256": "e283c2bb7f8f8f56006d17c1c67cb23465c375a82a3e897a9c2434ec8d271c87",
+   "crosscheck": {
+    "sourceId": "orto-o2-2019",
+    "captured": "2019-07-20",
+    "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+    "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+   },
+   "boundaryInterpretationUncertaintyMetres": 2,
+   "reviewer": "Codex, separate native-scale SWEREF99 TM grid reading of June 2025, May 2023 and July 2019, 6 December 2026",
+   "reason": "The short approach turns southwest between the ditch-side strip and the pond-side semi-rough. It ends at the near (northeast) face of the putting green. The rounded rear cut and brighter southwest run beyond the green are separate surfaces. The 2019 stripes show the approaching lane independently. Tree shadow hides the precise southeast apron transition.",
+   "playingSide": [
+    668719,
+    6611254
+   ],
+   "excludedSide": [
+    668693,
+    6611217
+   ],
+   "points": [
+    [
+     668716,
+     6611327
+    ],
+    [
+     668731,
+     6611316
+    ],
+    [
+     668724,
+     6611310
+    ],
+    [
+     668720,
+     6611303
+    ],
+    [
+     668717,
+     6611294
+    ],
+    [
+     668714.7,
+     6611285
+    ],
+    [
+     668712,
+     6611272
+    ],
+    [
+     668709.6,
+     6611261
+    ],
+    [
+     668708.1,
+     6611251
+    ],
+    [
+     668707.1,
+     6611244
+    ],
+    [
+     668707.1,
+     6611240.5
+    ],
+    [
+     668710.1,
+     6611240.5
+    ],
+    [
+     668714.3,
+     6611240.1
+    ],
+    [
+     668717.8,
+     6611239
+    ],
+    [
+     668719.7,
+     6611238.3
+    ],
+    [
+     668721.6,
+     6611246
+    ],
+    [
+     668724.2,
+     6611256
+    ],
+    [
+     668727.1,
+     6611269
+    ],
+    [
+     668730.4,
+     6611277
+    ],
+    [
+     668736,
+     6611281
+    ],
+    [
+     668751,
+     6611282
+    ]
+   ]
+  },
+  "tjusta-fairway-11-2": {
+   "sourceId": "orto-o2-2025",
+   "captured": "2025-06-14",
+   "tile": "mid-w-2025.tif",
+   "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+   "seedSha256": "4a1b063ef57b09cacbb050ac11ce465a6196d79506c801c6e353740047c2bcdc",
+   "crosscheck": {
+    "sourceId": "orto-o2-2019",
+    "captured": "2019-07-20",
+    "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+    "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+   },
+   "boundaryInterpretationUncertaintyMetres": 2,
+   "reviewer": "Codex, separate native-scale SWEREF99 TM grid reading of June 2025, May 2023 and July 2019, 6 December 2026",
+   "reason": "On 14 June 2025 the light inside cut bends east out of the landing area. A darker parallel strip lies to its south; beyond the visible near lip the curved bands surround the putting green. The striped July 2019 photograph corroborates the approach and the collar. Terminate the approach where it meets the northwest lip; do not extend it around the southern or far end of the green.",
+   "playingSide": [
+    668675,
+    6610718
+   ],
+   "excludedSide": [
+    668708,
+    6610694
+   ],
+   "points": [
+    [
+     668597,
+     6610753
+    ],
+    [
+     668606,
+     6610747
+    ],
+    [
+     668611,
+     6610742
+    ],
+    [
+     668618,
+     6610735.1
+    ],
+    [
+     668625,
+     6610730.5
+    ],
+    [
+     668631,
+     6610727
+    ],
+    [
+     668638,
+     6610724
+    ],
+    [
+     668647.5,
+     6610721.3
+    ],
+    [
+     668656,
+     6610719.8
+    ],
+    [
+     668665,
+     6610717.7
+    ],
+    [
+     668672.7,
+     6610715.8
+    ],
+    [
+     668677,
+     6610714.7
+    ],
+    [
+     668681,
+     6610713.1
+    ],
+    [
+     668682.1,
+     6610715.4
+    ],
+    [
+     668684.5,
+     6610718.7
+    ],
+    [
+     668687.7,
+     6610720.1
+    ],
+    [
+     668690.5,
+     6610720.8
+    ],
+    [
+     668695,
+     6610727
+    ]
+   ]
+  },
+  "tjusta-fairway-12-1": {
+   "sourceId": "orto-o2-2025",
+   "captured": "2025-06-14",
+   "tile": "mid-w-2025.tif",
+   "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+   "seedSha256": "36723949cecb443aebf02d63de8bc5d6ea8eb10c4de6300d64f9d23785a74d98",
+   "crosscheck": {
+    "sourceId": "orto-o2-2019",
+    "captured": "2019-07-20",
+    "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+    "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+   },
+   "boundaryInterpretationUncertaintyMetres": 3,
+   "reviewer": "Codex, separate native-scale SWEREF99 TM grid reading of June 2025, May 2023 and July 2019, 6 December 2026",
+   "reason": "The southeast approach opens beside the pond. June 2025 shows the collar wrapping all the way around the putting green; July 2019 resolves concentric alternating mowing bands to the west and south. Stop the approach at that contact, retaining its southeastern entry. The precise meeting of the broader fringe and the fairway is diffuse in June, especially just south of the pond.",
+   "playingSide": [
+    668615,
+    6610621
+   ],
+   "excludedSide": [
+    668598,
+    6610627
+   ],
+   "points": [
+    [
+     668592,
+     6610608
+    ],
+    [
+     668595,
+     6610615.6
+    ],
+    [
+     668599,
+     6610618.2
+    ],
+    [
+     668603.4,
+     6610621.5
+    ],
+    [
+     668607,
+     6610625.9
+    ],
+    [
+     668609.2,
+     6610630.5
+    ],
+    [
+     668610.1,
+     6610635.5
+    ],
+    [
+     668609.8,
+     6610639.9
+    ],
+    [
+     668608.3,
+     6610644.1
+    ],
+    [
+     668607.5,
+     6610648.1
+    ],
+    [
+     668610,
+     6610654
+    ]
+   ]
   }
  }
 }

@@ -38,7 +38,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions, validate_terminal_comparison
 
 TURF_RES = 0.4
 
@@ -667,7 +667,9 @@ def main():
             decision = c['out']['dec'].get('reviewedFairwayEdges', {})
             reviewed = decision.get(fid, [])
             perimeter = c['out']['dec'].get('reviewedFairwayOutlines', {}).get(fid)
-            validate_decisions([*reviewed, *([perimeter] if perimeter else [])], poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
+            terminal = c['out']['dec'].get('reviewedFairwayTerminals', {}).get(fid)
+            observations = [*reviewed, *(d for d in (perimeter, terminal) if d)]
+            validate_decisions(observations, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
             seed_digest = seed_hash(poly)
             if perimeter:
                 check = perimeter['crosscheck']
@@ -676,6 +678,11 @@ def main():
                 poly, fit = fit_reviewed_outline(poly, perimeter, imagery, protected)
             else:
                 poly, fit = fit_edge(poly, imagery, protected, reviewed)
+            if terminal:
+                comparisons = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+                validate_terminal_comparison(terminal.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
+                poly = cut_reviewed_terminal(poly, terminal, imagery)
+                fit = {**fit, 'reviewedTerminal': {k: terminal[k] for k in ('sourceId', 'captured', 'tile', 'sha256', 'crosscheck', 'playingSide', 'excludedSide')}}
             st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}
         c['out']['features'].append(tt.feature(fid, 'fairway', poly, hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
@@ -727,7 +734,8 @@ def main():
         tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'trace-report.json', dict(schemaVersion=1, slug=c['slug'], classifierAccuracy=dict(zip(('green', 'fairway', 'otherGrass'), [round(a, 4) for a in acc])),
                                                        provenance=course_provenance, rows=out['report']))
-        reviewed_ids = set(out['dec'].get('reviewedFairwayEdges', {})) | set(out['dec'].get('reviewedFairwayOutlines', {}))
+        reviewed_ids = {fid for group in ('reviewedFairwayEdges', 'reviewedFairwayOutlines', 'reviewedFairwayTerminals')
+                        for fid in out['dec'].get(group, {})}
         unmatched = reviewed_ids - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
         if unmatched:
             raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')

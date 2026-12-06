@@ -1,11 +1,15 @@
-"""Photo-fit regressions on synthetic geometry with metre coordinates and unsigned RGBI."""
+"""Photo-fit regressions using synthetic RGBI and a labelled copy of a measured Bro Hof bank."""
+import hashlib
+import json
+from pathlib import Path
 import unittest
 
 import numpy as np
-from shapely.geometry import Point, Polygon, box
+from shapely.affinity import translate
+from shapely.geometry import LineString, Point, Polygon, box, shape
 
 import turf_tracing as tt
-from fairway_edge_fit import fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions, validate_terminal_comparison
 
 
 class Photo:
@@ -56,6 +60,68 @@ class FitTests(unittest.TestCase):
             fit_reviewed_outline(seed, observation, Photo(no_data=True))
         with self.assertRaisesRegex(ValueError, 'same fairway'):
             fit_reviewed_outline(box(180, 0, 230, 40), observation, TexturedPhoto())
+
+    def test_terminal_preserves_the_other_banks_and_rejects_bad_landmarks(self):
+        seed = Polygon([(0, 0), (50, 0), (70, -5), (140, 0), (140, 40), (85, 39), (10, 40)])
+        observation = {'points': [(115, -3), (110, 20), (117, 50)], 'reason': 'the rear band surrounds the green',
+                       'reviewer': 'test', 'playingSide': (50, 20), 'excludedSide': (130, 20),
+                       'boundaryInterpretationUncertaintyMetres': 1.5}
+        result = cut_reviewed_terminal(seed, observation, Photo())
+        self.assertTrue(result.contains(Point(50, 20)))
+        self.assertFalse(result.covers(Point(130, 20)))
+        control = box(-10, -10, 65, 50)
+        self.assertEqual(seed.intersection(control), result.intersection(control))
+        for bad in [{'excludedSide': (90, 20)}, {'playingSide': (200, 200)}, {'points': [(85, -8), (90, 1), (88, 3)]}]:
+            with self.assertRaisesRegex(ValueError, 'landmarks'):
+                cut_reviewed_terminal(seed, {**observation, **bad}, Photo())
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            cut_reviewed_terminal(seed, observation, Photo(no_data=True))
+
+    def test_terminal_comparison_requires_its_registered_date_and_actual_bytes(self):
+        flight = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'rasters': ['private/2019.tif']}
+        check = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'path': 'private/2019.tif', 'sha256': 'a' * 64}
+        digest = {'private/2019.tif': 'a' * 64}.__getitem__
+        validate_terminal_comparison(check, [flight], '2025-06-14', digest)
+        for change in [{'captured': '2021-04-18'}, {'path': 'private/other.tif'}, {'sha256': 'b' * 64}, {'sourceId': 'other'}]:
+            with self.assertRaisesRegex(ValueError, 'comparison flight'):
+                validate_terminal_comparison({**check, **change}, [flight], '2025-06-14', digest)
+        with self.assertRaisesRegex(ValueError, 'comparison flight'):
+            validate_terminal_comparison(check, [flight], check['captured'], digest)
+
+    def test_labelled_stadium_1_copy_retains_its_other_banks(self):
+        # The four stations were surveyed blind to this fault injection on 2025-06-14.
+        # Running from a checkout with the private tile also verifies its bytes and actual coverage.
+        mapping = Path(__file__).resolve().parents[3] / 'brohofbuild/mapping'
+        survey = json.loads((mapping / 'fairway-edges.json').read_text(encoding='utf8'))
+        arc = next(a for a in survey['arcs'] if a['id'] == '1-east-open')
+        features = json.loads((mapping / 'playing-surfaces.geojson').read_text(encoding='utf8'))['features']
+        original = shape(next(f['geometry'] for f in features if f['id'] == arc['featureId']))
+        stations = [(s['cut'], s['station']) for s in arc['stations']]
+        band = Polygon([(x - 5, y) for x, y in stations] + [(x + 7, y) for x, y in reversed(stations)])
+        padded = original.union(band)
+        observation = {'sourceId': survey['sourceId'], 'captured': survey['captured'], 'tile': arc['tile'],
+                       'sha256': survey['sources'][arc['tile']], 'seedSha256': seed_hash(padded),
+                       'reviewer': 'labelled method control', 'reason': '7 m artificial extension on a copy',
+                       'boundaryInterpretationUncertaintyMetres': 1, 'playingSide': (648832, 6598320),
+                       'excludedSide': (648842, 6598320), 'points': [(stations[0][0] + 10, stations[0][1] - .5),
+                                                                    *stations, (stations[-1][0] + 10, stations[-1][1] + .5)]}
+        photo = Photo()
+        tile_path = Path('brohofbuild/cache/ortho/2025') / arc['tile']
+        if tile_path.exists():
+            with tile_path.open('rb') as raster:
+                self.assertEqual(hashlib.file_digest(raster, 'sha256').hexdigest(), observation['sha256'])
+            photo = tt.Imagery([tile_path])
+        validate_decisions([observation], padded, survey['sourceId'], survey['captured'], survey['sources'])
+        with self.assertRaisesRegex(ValueError, 'seed changed'):
+            validate_decisions([observation], translate(padded, xoff=.1), survey['sourceId'], survey['captured'], survey['sources'])
+        repaired = cut_reviewed_terminal(padded, observation, photo)
+        control = box(648819, 6598300, 648869, 6598350)
+        self.assertTrue(original.difference(control).equals(repaired.difference(control)))
+        for x, y in stations:
+            transect = LineString([(x - 10, y), (x + 12, y)])
+            self.assertLessEqual(abs(original.intersection(transect).bounds[2] - x), arc['limitMetres'])
+            self.assertAlmostEqual(padded.intersection(transect).bounds[2] - x, 7)
+            self.assertLess(abs(repaired.intersection(transect).bounds[2] - x), .01)
 
     def test_interior_bite_and_protected_strip(self):
         bitten = Polygon([(0, 0), (140, 0), (140, 40), (92, 40), (80, 36), (74, 29),
