@@ -605,6 +605,10 @@ test('native putting/collar stations reject the archived 427 m2 green and pass e
   }
   assert.equal(greenEdgeAssessment(path.join(ROOT, 'brohofcastlebuild')).status, 'unmeasured');
   assert.equal(assessGreenEdges(surfaces, { ...evidence, sha256: '0'.repeat(64) }).status, 'failed');
+  const staleTile = { tile: 'mid-e-2025.tif', captured: evidence.captured, sha256: '0'.repeat(64) };
+  assert.equal(assessGreenEdges(surfaces, { ...evidence, additionalTiles: [staleTile] }).status, 'failed');
+  const elsewhere = { ...evidence, arcs: evidence.arcs.map(a => ({ ...a, tile: 'unverified.tif' })) };
+  assert.equal(assessGreenEdges(surfaces, elsewhere).status, 'failed');
   const model = JSON.parse(fs.readFileSync(path.join(ROOT,'tjustabuild/course-model.json')));
   const frame = JSON.parse(fs.readFileSync(path.join(dir,'course-input.json'))).frame;
   const vectors = structuredClone(model);
