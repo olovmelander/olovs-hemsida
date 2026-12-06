@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-12-06T17:41:41.765Z",
-  "finishedAt": "2026-12-06T17:41:43.354Z",
+  "startedAt": "2026-12-06T18:23:37.215Z",
+  "finishedAt": "2026-12-06T18:23:39.834Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -14,9 +14,11 @@
   ],
   "inputsBefore": {
     "course-workflows/tjusta/intake-plan.json": "030861b5f9e3a1f687cd73e9d634b79897b856894498fea87a3011c53ed12787",
-    "course-workflows/tjusta/production.json": "e048ba15d96c2396dab9e1264eb449496abd62df6efd84fd34ec617c44e580de",
+    "course-workflows/tjusta/production.json": "55875bb85026472a87f11702cea8a28b27c2209cd6504934a05c281f65c71465",
     "geo_data/course-v2/source-catalog.json": "e54968afb59f7103b11132321e682ee2c760bc6830727e2f15ca1533f3397c9d",
+    "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e",
     "geo_data/course-v2/tjusta/acquisition/d2-discovery.json": "aa71d622e9c00423d127b9c88b5cbde38e6b2c38c32bc7da0d1e928145622b17",
+    "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json": "aa0eae40aa717be5b53003dee161a045214c02e75d4a3e2b703f1bc417720a24",
     "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738",
     "geo_data/course-v2/tjusta/acquisition/ground-rings.json": "43445533482a0bae9efe3221e04d73c9e464ff855cf5b3be72fdc1067494dd6e",
     "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json": "fbc5295467eb94859b29ebbce9c50f2c9d65bdfe8f1d86c632bfbc8fffcab070",
@@ -24,11 +26,13 @@
     "geo_data/course-v2/tjusta/acquisition/on-course-footage.json": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80",
     "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json": "9f915190ef5c8e935f2c72790ffd1672ce0665789ac64136b24846b2a9f94c30",
     "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json": "be8bab7c33a8844667772f19dd6db8f046f3ca478b90d35ee41cfc706606b525",
+    "geo_data/course-v2/tjusta/acquisition/practice-flags.json": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c",
     "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json": "ad41030bfeadd27ef0b91e57a9b544b306b8b57fe0d73d94a16b26a6c938c97b",
-    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "07549f615fc58e3de16d4ac140caf9ab85f41a7db9f37cb82407cc0dd2012526",
-    "geo_data/course-v2/tjusta/migration/residual-report.json": "67c130ce076e34e36d0f482f272e04dd5e9a79cdb501560e02e275de05cb64a6",
-    "geo_data/course-v2/tjusta/source-manifest.json": "81e23a7df659f5db4f78447fcea60a406ff9194f86d604635383b3cba6e0c18e",
+    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "a574631cd680001cbd2b6af1db5e029079e8ab5c4a75933c5d76065a96418e77",
+    "geo_data/course-v2/tjusta/migration/residual-report.json": "98fadb416e07e85b57abb39a5267d4a2b568c775aa54963e1eb3cb04e832b43e",
+    "geo_data/course-v2/tjusta/source-manifest.json": "a6d630836a0f80ca4a2b2dbbe8497b5f3a73cc2ddd0f405c9c12413346ac8c01",
     "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8",
+    "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0",
     "geo_data/course-v2/tjusta/water/water-decisions.json": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l1.f32": "31a5677a4a8915dc7b0b559de6d67cfca92b62ef616476ada352f4cec88a1da6",
@@ -46,8 +50,8 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json": "12b928a5b9442225c530afbc7853d98cd88129e3572acfb0f9772372a938afa0",
     "tjustabuild/card.json": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5",
-    "tjustabuild/course-model.json": "3004482801bf84bd88d7cd828669ded32bd3cd632cb72dbeeba58b2c5a302b0b",
-    "tjustabuild/facilities/inventory.json": "7885fc5c9f221e90b43726f7ae53ec22ea3828745e3720ccf55ed34a5218556d",
+    "tjustabuild/course-model.json": "64ebe3f3d0c04379266cc7d423b93d51b4ac13d03c029bde101e1c990d9611b8",
+    "tjustabuild/facilities/inventory.json": "24e41fb9b445c9f895033fb4b027b260286c4143f6cc8ef86b8236c8dfea5769",
     "tjustabuild/facilities/photo-review.json": "484c80129f7b147e239deca94bebbe0c83e1caa8b2610ffc7a49980bc7c30061",
     "tjustabuild/heightfields.json": "814bc438c0f23696a3334a374ab8a829ad7dc757b1e559dc862abbf44e887ec1",
     "tjustabuild/landcover.json": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c",
@@ -59,7 +63,7 @@
     "tjustabuild/mapping/guide-plates.json": "65a9764f098e08a1e5e34220c8e409de58ed6f2f50808797e89e8910b31c572f",
     "tjustabuild/mapping/layer-decisions.json": "1e139b3eecc4d1ed9844632b34a378eeff373982eb14d00da3e60f965a20dec6",
     "tjustabuild/mapping/reviewed-roads.json": "bd021967b0f89ef7fc7c7072a298ae711ee763cf8120881c57c2f0e64ad32c96",
-    "tjustabuild/mapping/reviewed-stream-banks.geojson": "64649b81566cdc4966fe8599f283d3172d41c00094bbf5e701663f48621a5e59",
+    "tjustabuild/mapping/reviewed-stream-banks.geojson": "35da8115720facca27b2f48b262ce64a069d81819b000649e3ae3f4389296e88",
     "tjustabuild/mapping/ring-review.json": "67c33ed8274062739b47bad99566f466773e27f96ae1d89175520c887fa840bb",
     "tjustabuild/mapping/sand-audit.json": "a631696e7bfe41e4b7f2ce42cab1f2be392c1dd43fc35c129191eb7eb574bfd0",
     "tjustabuild/mapping/sand-decisions.json": "46827832871003f1ab28361e41233fa4a7481ac28582831980044aff8363b8df",
@@ -68,8 +72,8 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "814d314c1ee03fbf68d6caf59b6ed4b7602d09d7f73f760c5be1f992a55bb3c8",
+  "fingerprint": "848d6a4193f4219e9bb2d725c5579c22dc2cfcdd23e4f59d5de03709c03699e5",
   "outputs": {
-    "output/course-workflow/tjusta/stages/sources/sources.json": "2fc99e747f3f3d51dc9814c44a5a7ce8656fe4d7ebce7e02ca403d2c1024a4ee"
+    "output/course-workflow/tjusta/stages/sources/sources.json": "3e31d99eb0b3c26faf60d4dfa04808e79dd9b6acd986458bba2cab0c98168d74"
   }
 }
