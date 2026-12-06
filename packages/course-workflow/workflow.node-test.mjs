@@ -11,6 +11,7 @@ import { safePath, writeJson, readJson, fileDigest, importClosure, codeInventory
 import { plan, runThrough, runStage } from './runner.mjs';
 import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
+import { workerTreeAdmission } from '../../tools/check-worker-tree-admission.mjs';
 import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
 import { checkNewCourses } from './check-new.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
@@ -205,7 +206,7 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
     const hashes = {
       windows: save('reference-windows-r3.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
       annotations: save('reference-annotations-r3.json', { fixture: 'synthetic independent markings' }),
-      reference: save('reference-r3.geojson', { features: Array.from({ length: 40 }, (_, i) => ({ properties: { heightMetres: 5, window: 'new' }, geometry: { type: 'Point', coordinates: [box[0] + i, box[1] + 1] } })) }),
+      reference: save('reference-r3.geojson', { features: Array.from({ length: 40 }, (_, i) => ({ properties: { heightMetres: 5, window: 'new', scored: true }, geometry: { type: 'Point', coordinates: [box[0] + i, box[1] + 1] } })) }),
     };
     const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
     const detectorLockSha256 = save('detector-lock-r3.json', { referenceLockSha256: referenceLock });
@@ -549,10 +550,44 @@ test('release selection scopes the measured-mat renderer to its ground and prese
   assert.notDeepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
 });
 
+test('Worker deployment compares the built course with live serving state on every push or dispatch', async () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), pub = 'apps/golf/public';
+  const list = 'courses/v2-index.json', state = 'course-placement-release.json';
+  const stored = new Map();
+  const live = async file => {
+    if (stored.has(file)) return stored.get(file);
+    if (file === state) return null;
+    const path = `${pub}/${file}`;
+    return fs.existsSync(safePath(root, path)) ? readJson(root, path) : null;
+  };
+  const original = await live(list);
+  const same = await workerTreeAdmission(root, pub, live);
+  assert.equal(same.ready, true);
+  assert.equal(same.grounds.find(row => row.groundId === 'tjusta').status, 'unchanged-live-generation');
+  stored.set(state, same.state);
+  const before = structuredClone(original);
+  before.courses.find(c => c.groundId === 'tjusta').manifest.sha256 = 'f'.repeat(64);
+  stored.set(list, before);
+  // The earlier failed push leaves the Worker untouched. A subsequent UI-only change sees the same mismatch.
+  for (const trigger of ['course push', 'later docs push', 'manual or multicommit deployment']) {
+    const result = await workerTreeAdmission(root, pub, live);
+    assert.equal(result.ready, false, trigger);
+    assert.match(result.errors.join('\n'), /tjusta tree release blocked.*0.908, recall 0.725/);
+  }
+  stored.set(list, original);
+  stored.set(state, { version: 1, grounds: { ...same.state.grounds, previous: [{ decidedOn: '2026-12-05', benchmarks: [] }] } });
+  assert.match((await workerTreeAdmission(root, pub, live)).errors.join('\n'), /previous: retain the previously deployed/);
+  assert.equal((await workerTreeAdmission(root, pub, async () => null)).ready, false, 'first deployment requires its own qualifying evidence');
+  await assert.rejects(workerTreeAdmission(root, pub, file => file === list ? null : live(file)), /indexes are incomplete/);
+  const workflow = fs.readFileSync(safePath(root, '.github/workflows/cloudflare.yml'), 'utf8');
+  const guard = workflow.indexOf('node tools/check-worker-tree-admission.mjs --record');
+  assert.ok(guard > 0 && guard < workflow.indexOf('wrangler d1 migrations apply') && guard < workflow.indexOf('wrangler deploy'));
+});
+
 test('CI preserves a retained placement decision across commits without rechecking unrelated automatic grounds', t => {
   const root = repo(t);
   const file = 'course-workflows/example/trees.json';
-  const decision = { status: 'retain-placement-gate', decidedOn: '2026-12-06' };
+  const decision = { status: 'retain-placement-gate', decidedOn: '2026-12-06', benchmarks: [{ round: 'r1', path: 'historic.json', sha256: '3'.repeat(64) }] };
   writeJson(root, 'apps/golf/public/courses/index.json', { courses: [] });
   writeJson(root, 'apps/golf/public/courses/v2-index.json', { courses: [] });
   writeJson(root, file, { ownerDecisions: [decision] });
@@ -561,6 +596,8 @@ test('CI preserves a retained placement decision across commits without rechecki
   git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'retained policy');
   const base = git('rev-parse', 'HEAD');
   assert.deepEqual(checkNewCourses(root, base), { ready: true, grounds: [] });
+  writeJson(root, file, { ownerDecisions: [{ ...decision, benchmarks: [] }] });
+  assert.equal(checkNewCourses(root, base).ready, false);
   writeJson(root, file, { ownerDecisions: [] });
   assert.match(checkNewCourses(root, base).grounds[0].errors[0], /keep the recorded placement decision/);
   fs.unlinkSync(safePath(root, file));

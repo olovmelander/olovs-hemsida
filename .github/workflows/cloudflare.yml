@@ -61,6 +61,10 @@ jobs:
           FIELD_BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash tools/check-release-journeys.sh
 
+      - name: Check retained course placement against the currently deployed Worker
+        if: github.event_name != 'pull_request'
+        run: node tools/check-worker-tree-admission.mjs --record
+
       - name: Apply D1 migrations
         if: github.event_name != 'pull_request'
         working-directory: apps/worker
@@ -78,7 +82,7 @@ jobs:
         run: pnpm exec wrangler deploy
       - name: Verify public Worker health and deployed asset identity
         if: github.event_name != 'pull_request'
-        run: node tools/check-release-assets.mjs https://banvy.olovmelander.workers.dev/
+        run: node tools/check-release-assets.mjs https://banvy.olovmelander.workers.dev/ --placement-record
 
       - name: Verify old bookmarks and policy pages on the public site
         if: github.event_name != 'pull_request'
