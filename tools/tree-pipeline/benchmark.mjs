@@ -952,10 +952,13 @@ export function gateReport(ctx) {
   const published = ctx.round.publishes ? ctx.config.rounds.find(r => r.id === ctx.round.publishes) : null;
   const gate = evaluateGate(benchmark, published ? { ...ctx.round, methodName: published.comparedAs || published.methodName } : ctx.round);
   const exception = gate.status === 'PASS' ? null : ownerExceptionFor(ctx.config, gate, benchmarkSha256);
-  const verdict = publicationVerdict(gate, exception);
+  const benchmarkRef = { path: ctx.rel(file), sha256: benchmarkSha256 };
+  const retain = ctx.config.ownerDecisions?.find(d => d.status === 'retain-placement-gate' &&
+    d.benchmarks?.some(b => b.round === gate.round && b.path === benchmarkRef.path && b.sha256 === benchmarkRef.sha256));
+  const verdict = publicationVerdict(gate, exception, retain);
   const stale = gate.status === 'PASS' || exception ? [] : staleExceptions(ctx.config, gate, benchmarkSha256);
   const pending = gate.status === 'PASS' || exception ? null : pendingApprovalFor(ctx.config, gate, benchmarkSha256);
-  return { gate, verdict, pending, benchmark: { path: ctx.rel(file), sha256: benchmarkSha256 }, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
+  return { gate, verdict, pending, benchmark: benchmarkRef, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
 }
 
 export async function run(ctx, options) {

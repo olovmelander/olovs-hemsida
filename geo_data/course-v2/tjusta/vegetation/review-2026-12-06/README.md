@@ -1,6 +1,6 @@
 # Tjusta tree and height review, 6 December 2026
 
-Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. The sitting records measurements for a future build and has no owner exception or promoted tree generation.
+Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. On 6 December 2026 the owner delegated the threshold decision. The project keeps the existing minimum of 90% precision and 90% recall on a fresh unseen sample. Both trials remain failed and the published population stays in place. The decision pins the two measured benchmarks and grants neither trial a publication exception. [Decision record](../../../../../course-workflows/tjusta/trees.json)
 
 | Unseen sample | Method | Matched / reference | Extra | Precision | Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
