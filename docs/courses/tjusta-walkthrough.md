@@ -292,3 +292,5 @@ The rebuilt candidate has 63 review sheets and 135 native panels. The two overvi
 | 15 | [Published and rebuilt overhead](images/tjusta-h15-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h15-map-comparison.jpg) |
 
 Both-mode overviews cover [holes 1–6](images/tjusta-holes-01-06.jpg), [holes 7–12](images/tjusta-holes-07-12.jpg) and [holes 13–18](images/tjusta-holes-13-18.jpg).
+
+The Lätt 3D contour near the southern join on hole 14 traced the edges of three adjoining 1 m cells. At E669174.5–669177.5, N6610583.5–6610585.5, nine original laser-grid posts span 13.748744–13.754793 m RH2000. All nine encode to 13.75 m in the map. At the same 36 m camera, the largest connected contour mark across the join fell from 254 to 15 pixels. The three crops show the previous renderer, the corrected renderer and contours switched off, in that order. Each original pixel is shown twice its size. [Actual map pixels](images/tjusta-h14-map-contour.png)
