@@ -55,6 +55,13 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
+   After promotion, the rebuild's `quality` step uses `check-course-quality.mjs --ground <id> --phase before-bake`.
+   Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
+   when a passed validation identifies the exact promoted pack and ground, and their identity differs from
+   the released catalogue. The report names each pending routing and keeps its full-quality result red.
+   Draw the first pictures, run the GPU pass, and review the resulting candidate. The rebuild's `verdict` step
+   runs `--phase after-bake` against the published assets before admitting the visual verdict. Each selected
+   routing must have its exact pack, startup, water (or verified unsupported receipt), tints, vista and scatter.
 5. **What CI runs, run first, in a clean checkout.** This machine has private caches CI does not, so a check
    that passes here can still fail there.
 6. **Say what is not right.** A course is accepted on its walkthrough, whose numbers are generated and whose
@@ -378,6 +385,7 @@ With automatic trees, so that everything else can be looked at.
 | Register the ground | the rebuild's `register` step, after `promote`, runs all of this with no hand step, the phone map's frame (`MAP_GROUND_FRAMES`) among the tables. `ground-card.mjs --ground <ground> --apply` adds the card's row to every table the ground is missing from (ten files; it adds at a table's end, never changes a row, and waits with the scenery registry until the scenery module is written), then `ground-card.mjs --ground <ground> --check` and `node tools/sync-course-registries.mjs --check`. A new club changes the start menu's list and the Sverigekarta's groups: on a served build run `tools/check-chooser-ui.mjs` and `tools/check-lobby-scale.mjs` |
 | Scenery: roofs, sand, buildings, species, water, campus | `geobuild/facilities/roof-colours.py`, `<build>/facilities/build_campus.py` on `tools/facility-pipeline/campus_mesh.py` (frames, faces that know which way they look, roofs, the export), `tools/facility-pipeline/*` |
 | A building's own axes, eaves and roof levels from the laser, before modelling it | `node tools/facility-pipeline/measure-building.mjs --points <points.json> --context <context.geojson> --building <id>` |
+| The doctor reports a failed quality check | Each error names the affected routing and the input or check that failed. For missing detailed water, its first diagnostic command tests whether the candidate qualifies for first pictures before its bake. The final gate remains strict. |
 | Campus and practice evidence before publishing | With the ground card's facilities inventory and builder, `node tools/course-rebuild.mjs --ground <ground> --from facilities --to facilities` builds locally, pairs the photographed sides with the candidate on the CPU, and gates copying on a recorded look. See [the facility stage](../tools/facility-pipeline/README.md). |
 | Read the facility evidence without opening Blender | `node tools/course-doctor.mjs --ground <ground> --ready facilities --private-root <checkout>` verifies the same candidate, photographs and comparison receipt. The result lists unresolved equipment positions and building use separately. |
 | The campus model as pictures, on the CPU | `blender --background --factory-startup --python tools/facility-pipeline/preview-facility-glb.py -- --manifest <facilities-v1.json> --out <dir>` |
@@ -535,7 +543,8 @@ Each row is a fault that happened, and what stands in its way now.
 | What the person who traced cannot see in their own work | the blind second look, whose doubts bind | 3 |
 | A hole rebuilt after the terrain was flown, which the terrain's one date hides | the ground's age: bunkers without a bowl (`deck-ground.mjs`) and bunkers that were grass on the older photo (`audit-sand.py --compare`) | 3 |
 | A bunker that was never drawn; a ring drawn by hand on ground that is not sand | `audit-sand.py`: each area and ring it names needs a verdict | 3 |
-| Find the earliest stage that needs work | `node tools/course-doctor.mjs --ground <id> --ready outlines\|crossings\|trees\|map\|release --json` returns the generation, findings and next action. Omit the ground for the fleet. A failed or missing required result exits 1. | 0–9 |
+| Find the earliest stage that needs work | `node tools/course-doctor.mjs --ground <id> --ready outlines\|crossings\|facilities\|trees\|map\|release\|reference --json` returns the generation, findings and next action. Omit the ground for the fleet. A failed or missing required result exits 1. | 0–9 |
+| Qualify a reference course | `node tools/course-doctor.mjs --ground <id> --ready reference --json` checks the same candidate, draw, review and public-journey evidence as release. Open source survey gates and unresolved facility facts also block reference qualification. Each row points to its source and next observation. The first actionable repair is listed before work that needs external evidence. | 1–9 |
 | Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
 | Decide which round tours to run on a release | `course-field-evidence.mjs --changed-from <commit>` reads pack, manifest, map-land and map-building changes, selects every routing on an affected ground and adds a different ground as a control. Shared map changes replay Tjusta and Bro Hof Stadium. Round and offline scenarios start in separate browser processes. | 9 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |
@@ -555,6 +564,7 @@ Each row is a fault that happened, and what stands in its way now.
 | Trees placed worse than they should be | the held-out benchmark | 7 |
 | Prepared data that no longer matches the code | `check-prepared-startup.mjs`, `check-prepared-water.mjs` | 8 |
 | A shader over the varying limit, a console error at start | `check-gpu-clean-boot.mjs` (in the GPU pass) | 8 |
+| An older ground is sent to take native review pictures before it has a production profile or a dated photo pin | The photographer, release check and Course Doctor name the missing input. The doctor identifies the production profile at stage 5 or the acquisition at stage 1. | 1, 5, 6 |
 | A check that needs a private file | the rehearsal in a clean worktree | 8 |
 | A walkthrough that has gone stale | its test | always |
 

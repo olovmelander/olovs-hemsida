@@ -189,10 +189,12 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
 /* This is the detailed boot's recorded post-measurement input, including its
    actual lake levels and island exclusions. The map shore atlas has a different
    level record. Their agreement cannot be inferred from using one source pack. */
+export const MISSING_WATER_PREPARATION = 'published detailed water preparation missing';
+
 export function preparedWaterDrawProof({ meta, vectors, publicRoot, pictures, frame, heightAt }) {
   const ref = meta.preparedWater;
   if (!ref && meta.preparedWaterUnsupported) return { errors: [], status: 'published live-water fallback', lakes: null };
-  if (!ref) return { errors: ['published detailed water preparation missing'], lakes: 0 };
+  if (!ref) return { errors: [MISSING_WATER_PREPARATION], status: 'missing preparation', lakes: 0 };
   const compressed = fs.readFileSync(path.join(publicRoot, ref.url));
   if (createHash('sha256').update(compressed).digest('hex') !== ref.sha256) return { errors: ['detailed water bytes changed'], lakes: 0 };
   const prepared = decodePreparedWater(zlib.inflateRawSync(compressed), ref.identity);

@@ -239,7 +239,7 @@ export function groundFacts(groundId) {
     roofs: roofs ? { measured: roofs.buildings.filter(b => b.roof).length } : null,
     facilities: facilities ? { parts: facilities.facilities.map(f => f.id), bytes: facilities.asset.bytes,
       triangles: sum(facilities.facilities.map(f => f.triangles ?? 0)) || facilities.triangles || report.summary?.facilities?.triangles || null } : null,
-    sand, age, trees: treeFacts(groundId), quality: { errors: report.errors.length, warnings: report.warnings.length,
+    sand, age, trees: treeFacts(groundId), quality: { errors: report.errors.length, errorMessages: report.errors, warnings: report.warnings.length,
       unplaced: quality.filter(line => !/ h\d+:/.test(line)), summary: report.summary },
     release: { policy: workflow?.releasePolicy ?? null, acceptance, visual: currentVisualAdmission(ROOT, workflow),
       blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
