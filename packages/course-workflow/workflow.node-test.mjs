@@ -633,7 +633,12 @@ test('Worker deployment compares the built course with live serving state on eve
   await assert.rejects(workerTreeAdmission(root, pub, file => file === list ? null : live(file)), /indexes are incomplete/);
   const workflow = fs.readFileSync(safePath(root, '.github/workflows/cloudflare.yml'), 'utf8');
   const guard = workflow.indexOf('node tools/check-worker-tree-admission.mjs --record');
-  assert.ok(guard > 0 && guard < workflow.indexOf('wrangler d1 migrations apply') && guard < workflow.indexOf('wrangler deploy'));
+  const firstLiveCheck = workflow.indexOf('base=$(node tools/deployed-course-base.mjs)');
+  const finalLiveCheck = workflow.indexOf('live=$(node tools/deployed-course-base.mjs)');
+  const migrate = workflow.indexOf('wrangler d1 migrations apply');
+  const deploy = workflow.indexOf('wrangler deploy');
+  assert.ok(firstLiveCheck > 0 && firstLiveCheck < guard && guard < finalLiveCheck && finalLiveCheck < migrate && migrate < deploy);
+  assert.match(workflow.slice(deploy), /EXPECTED_COURSE_RELEASE_SHA: [^\n]+\n\s+run: node tools\/check-release-assets\.mjs [^\n]+ --placement-record/);
 });
 
 test('CI preserves a retained placement decision across commits without rechecking unrelated automatic grounds', t => {
