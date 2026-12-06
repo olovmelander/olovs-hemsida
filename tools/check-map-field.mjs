@@ -994,9 +994,18 @@ const panel = () => golfer.evaluate(() => { const { backgroundColor, color } = g
 await golfer.click('[data-menu-tab="visning"]');
 /* Since 27 November Skärmläge is Dag, Auto or Natt, at the head of Meny. */
 await golfer.locator('[data-sun-mode="dag"]').click();
-await golfer.waitForTimeout(350);
+// The panel transitions its ink and background on painted frames; a busy software renderer can paint after the tap has returned.
+const daylight = await golfer.waitForFunction(() => {
+  const choice = document.querySelector('[data-sun-mode="dag"]');
+  const style = getComputedStyle(document.querySelector('.map-green'));
+  return choice.getAttribute('aria-pressed') === 'true'
+    && style.backgroundColor === 'rgb(255, 255, 255)' && style.color === 'rgb(0, 0, 0)';
+}, null, { timeout: 10000, polling: 100 }).then(() => true, error => {
+  if (error.name !== 'TimeoutError') throw error;
+  return false;
+});
 const sunny = await panel();
-expect(sunny.backgroundColor === 'rgb(255, 255, 255)' && sunny.color === 'rgb(0, 0, 0)', 'Solläge is black on white');
+expect(daylight, `Solläge is black on white (${sunny.color} on ${sunny.backgroundColor}, ${sunny.classes})`);
 await golfer.locator('[data-left]').click();
 await golfer.waitForTimeout(100);
 expect((await panel()).left < 60, 'the wheel goes to the other hand');
