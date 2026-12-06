@@ -72,10 +72,22 @@ try {
   console.log('Cancelling during loading restores the filtered Statistics overview.');
 
   await stats.locator('.st-latest [data-jump-round]').click();
-  await action.scrollIntoViewIfNeeded();
-  await action.focus();
-  const scroll = await stats.evaluate(el => el.scrollTop);
+  // The overview also owns a copy of the replay link. Wait for navigation to
+  // open the destination scorecard and focus its summary before using its link.
+  await page.waitForFunction(({ hash, id }) => {
+    const details = document.getElementById(id)?.closest('details');
+    return location.hash === hash && details?.open && details.querySelector('summary') === document.activeElement;
+  }, { hash: originalHash, id: replayId });
+  // Capture what the player actually sees at activation, after the browser
+  // scrolls its target into view and before the route hides the scorecard.
+  await stats.evaluate((stats, id) => {
+    stats.addEventListener('pointerdown', event => {
+      if (event.target.closest('#' + id)) sessionStorage.setItem('replay-test-scroll', String(stats.scrollTop));
+    }, { capture: true, once: true });
+  }, replayId);
   await action.click();
+  const scroll = await page.evaluate(() => Number(sessionStorage.getItem('replay-test-scroll')));
+  assert.ok(scroll > 0, 'the player scrolled down to the scorecard replay');
   await ready();
   await page.getByRole('button', { name: 'Pausa', exact: true }).click();
   await menuButton.click();
@@ -104,7 +116,8 @@ try {
   await page.waitForFunction(id => document.activeElement?.id === id, replayId);
   assert.equal(new URL(page.url()).hash, originalHash);
   assert.equal(await action.evaluate(el => el.closest('details').open), true);
-  assert.ok(Math.abs(await stats.evaluate(el => el.scrollTop) - scroll) <= 2);
+  const restoredScroll = await stats.evaluate(el => el.scrollTop);
+  assert.ok(Math.abs(restoredScroll - scroll) <= 2, `restored scorecard at ${restoredScroll}px, clicked at ${scroll}px`);
   console.log('Menu Back, Forward and Escape preserve pause and focus. Reloading the menu still returns to the open scorecard and scroll position.');
 
   await action.click();

@@ -575,6 +575,8 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-cam-group{padding:2px}
   .pl-cam-group .pl-btn{min-width:40px;min-height:40px;padding:0 7px}
   .pl-cond{width:118px}
+  .pl-map-slot{grid-column:1;grid-row:2;justify-self:start}
+  .pl-cond-mini{grid-column:2;grid-row:2;justify-self:end}
   .pl-map,.pl-map.small,.pl-map:not(.small){width:100px;height:clamp(74px,24dvh,104px);max-height:none}
   .pl-map:not(.small){width:132px;height:clamp(92px,30dvh,132px)}
   .pl-swing{bottom:max(5px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right))}
