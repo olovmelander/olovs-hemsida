@@ -40,6 +40,14 @@ The first search tested 1,648 selections across 16 typed, finer broadleaf and ph
 
 No selection met both thresholds. R1 and R2 keep their original held-out scores. The follow-up produced no third detector lock, newly scored geographic window, owner decision or publication. Two independent executions reproduced every photo box, both result summaries and the recorded hashes. [CPU replay](../../../../../tjustabuild/reference/low-tree-study/README.md)
 
+### Newer canopy observations and stereo
+
+Skogsstyrelsen’s four intersecting cells all date to April 2021. NASA’s 2025–26 passes add 92 finite 100 m canopy-height observations. Three segment centrelines cross parts of two reference plots. Their spatial support cannot distinguish individual stems. [Coverage, measured values and access](../../acquisition/current-canopy-coverage.json)
+
+A five-model U-Net used native June RGB and near infrared. Across 1,200 settings its strongest result on the 339 spent reference crowns was 290 matched, 51 extra and 49 missed. Choosing a setting on the other 17 primary holes produced 286 matched, 50 extra and 53 missed. [Measurement and replay](multispectral-crown-feasibility.json)
+
+National aerial camera previews covered all 22 plots in pairs. Each preview pixel represents about 3 m. Their best median absolute disagreement with the reference crown heights was 5.2 m. None of the 720 stereo and laser configurations reached either 90% requirement. The full 15 cm RGBI originals and orientation for strip 27, frames 3504, 3505 and 3506, are available by licence. These three frames cover every prior plot in stereo and provide an actionable source for a new calibration. [Frame IDs, coverage and terms](../../acquisition/stereo-canopy-sources.json) · [CPU replay](../../../../../tjustabuild/reference/stereo-tree-study/README.md)
+
 ### Repeat the measurement
 
 The public JSON files include source and detector hashes. Native aerials, COPC and full rasters stay in the private cache. From the repository root, an authorized source machine can restore those inputs and reproduce either locked score.
