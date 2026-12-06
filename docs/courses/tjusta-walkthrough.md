@@ -247,6 +247,10 @@ In the winter campus view, toggling the entire spruce draw isolated the white ti
 
 ## Before and after
 
+On the north edge of the first fairway, the published outline ran 5.23–6.02 m inside the June 2025 cut at three stations. The greatest residual at those stations is now 1.06 m. The three stations along the neighbouring curve stay within 0.26 m. The figure uses ground coordinates and equal metre scales. [Six station measurements](../../tjustabuild/mapping/fairway-edges.json)
+
+![Published and rebuilt outlines against the six measured mowing cuts on hole 1](images/tjusta-hole-1-fairway-edge.png)
+
 The published Tjusta baseline used course revision `5a35e6ccb7a5` and ground `bfa6f9771aea`. The 6 December capture archived all 18 holes and the campus from checkout `77c545f4`. Its cameras, season and targeted measurements are recorded alongside the baseline. [Visual baseline](../../course-workflows/tjusta/visual-case-baseline.json)
 
 On the production workstation, `output/tjusta-reference-comparison/before/` holds the published-generation pictures and `rebuilt-before-bake/` holds the rebuilt ones. The comparison directory also contains paired hole 1 and 15 views and contact sheets for the approaches, tees, overheads and campus. The display switches `?roofs=palette` and `?houses=before` isolate the roof-colour and house-kit effects within a single build.
