@@ -3090,13 +3090,13 @@
    },
    "photos": 5,
    "scorecard": {
-    "url": "courses/tjusta/scorecard-8fe0ae3fbe7430c7ada68688984a071362b1eb6332f98d3e5b6ac4d54d06b8ba.json",
+    "url": "courses/tjusta/scorecard-b432a6c8a5ca5abb83e8bc2aa6348031dcd21a43dda096f308421169a6668426.json",
     "bytes": 3308,
-    "sha256": "8fe0ae3fbe7430c7ada68688984a071362b1eb6332f98d3e5b6ac4d54d06b8ba"
+    "sha256": "b432a6c8a5ca5abb83e8bc2aa6348031dcd21a43dda096f308421169a6668426"
    },
    "packUrl": "courses/tjusta/pack.bin",
-   "bytes": 732569,
-   "sha256": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+   "bytes": 745962,
+   "sha256": "2b1088db2b02af17eb622fd7db17badbe41998b90a138059cf68c45ac047652f",
    "landcover": {
     "url": "courses/tjusta/landcover.json",
     "bytes": 253779,
@@ -3108,179 +3108,9 @@
     "sha256": "a163664702d9c91cf1fb538e2e4a699140bc61cf0bababf59965b09aa527da63"
    },
    "startup": {
-    "url": "grounds/tjusta/startup/manifest-57224a0b189897f973ceb723aff03d62ab56609d0f15c09b177e7103eedc7d65.json",
+    "url": "grounds/tjusta/startup/manifest-fb8e15a1a2990c779f633a7a733027e70f04cf413e23fb06ff685c8b4fa511fe.json",
     "bytes": 155482,
-    "sha256": "57224a0b189897f973ceb723aff03d62ab56609d0f15c09b177e7103eedc7d65"
-   },
-   "preparedWater": {
-    "identity": "77fe39ee3093902a81be8b78faac9847c429595d3a8e2ddc386d8cc9ce28d592",
-    "url": "courses/tjusta/prepared/water-f956e2ec2baa2b834761c55a404947edc3a32f6ff939a96379a9616d96330a9b.bin",
-    "bytes": 451396,
-    "decodedBytes": 63214569,
-    "sha256": "f956e2ec2baa2b834761c55a404947edc3a32f6ff939a96379a9616d96330a9b",
-    "decodedSha256": "e2e298123209865ce93a87128baf00e0b9e364149a22c6ea284433b4b695a5e8"
-   },
-   "preparedTint": {
-    "painted-hi": {
-     "identity": "2063f96d00994d2e455fa33add3ddf195b48f1b2c8e909977fe3fe5a58a3fb63",
-     "url": "courses/tjusta/prepared/tint-888a5ba0ad11ab79c055416b89966c278311a1a691887a1e99d788fe9e450b6a.bin",
-     "bytes": 1566283,
-     "decodedBytes": 2929576,
-     "sha256": "888a5ba0ad11ab79c055416b89966c278311a1a691887a1e99d788fe9e450b6a",
-     "decodedSha256": "2fa0e5471b6e612748227d4c2921de196fb60c5acd7531a4890792560403bd68",
-     "layers": [
-      {
-       "n": 513,
-       "dx": 6,
-       "bounds": {
-        "x0": -1539,
-        "z0": -1563,
-        "x1": 1539,
-        "z1": 1515
-       },
-       "offset": 0,
-       "bytes": 1052676
-      },
-      {
-       "n": 685,
-       "dx": 24,
-       "bounds": {
-        "x0": -8220,
-        "z0": -8220,
-        "x1": 8220,
-        "z1": 8220
-       },
-       "offset": 1052676,
-       "bytes": 1876900
-      }
-     ]
-    },
-    "painted-lo": {
-     "identity": "5b81464b4d2a0e7d8332d920b4286d2a374e9aa8a8578a16f81cf4685f01ff65",
-     "url": "courses/tjusta/prepared/tint-888a5ba0ad11ab79c055416b89966c278311a1a691887a1e99d788fe9e450b6a.bin",
-     "bytes": 1566283,
-     "decodedBytes": 2929576,
-     "sha256": "888a5ba0ad11ab79c055416b89966c278311a1a691887a1e99d788fe9e450b6a",
-     "decodedSha256": "2fa0e5471b6e612748227d4c2921de196fb60c5acd7531a4890792560403bd68",
-     "layers": [
-      {
-       "n": 513,
-       "dx": 6,
-       "bounds": {
-        "x0": -1539,
-        "z0": -1563,
-        "x1": 1539,
-        "z1": 1515
-       },
-       "offset": 0,
-       "bytes": 1052676
-      },
-      {
-       "n": 685,
-       "dx": 24,
-       "bounds": {
-        "x0": -8220,
-        "z0": -8220,
-        "x1": 8220,
-        "z1": 8220
-       },
-       "offset": 1052676,
-       "bytes": 1876900
-      }
-     ]
-    }
-   },
-   "preparedVista": {
-    "vista-hi": {
-     "identity": "bdb49b1e29b806113653adc4a1284057a6c6f876c7749fd83e37d2465d32204b",
-     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":29605,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
-     "url": "courses/tjusta/prepared/vista-4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a.bin",
-     "bytes": 10023,
-     "decodedBytes": 16200,
-     "sha256": "4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a",
-     "decodedSha256": "a1349430cf836c204b59cec244dd63dd7c782f0cd5c9e15344ad80cf1a789688",
-     "candidates": 129600,
-     "digest": "b8a32db20c87f47ea5fec6747adf60a4299102753415de5149f4e2dd99686668",
-     "skipped": 13032,
-     "points": 65819
-    },
-    "vista-lo": {
-     "identity": "0e87185d8a94e30831562ce0d3f478e6c752f853b0e4910461a1314671246dbb",
-     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":16221,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
-     "url": "courses/tjusta/prepared/vista-4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c.bin",
-     "bytes": 5723,
-     "decodedBytes": 8321,
-     "sha256": "4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c",
-     "decodedSha256": "9805a3956a5d23f1e4190331e060a0d0abece60e979a2392e1ebbe84fa235fbe",
-     "candidates": 66564,
-     "digest": "d68961fd063744cad3d03b21f69e17c4ea17aa229716c891a8d7e2e918cbfc02",
-     "skipped": 6626,
-     "points": 33748
-    }
-   },
-   "preparedScatter": {
-    "scatter-hi": {
-     "identity": "1e0d6e67ab1d414e15b94a102c51c5760a8cdb5de21d401a48bf9c00be778936",
-     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
-     "url": "courses/tjusta/prepared/scatter-7df3650998e7a6a949a24f7e75fdc824bf9ab67f94bca0d73e415b3564b851e7.bin",
-     "bytes": 19530,
-     "decodedBytes": 1144002,
-     "sha256": "7df3650998e7a6a949a24f7e75fdc824bf9ab67f94bca0d73e415b3564b851e7",
-     "decodedSha256": "6df4c7f2214fe17846dbf11aa6fc9b9d46a82845c35da2de63733f4b4e035182",
-     "sections": {
-      "reeds": {
-       "candidates": 5832225,
-       "offset": 0,
-       "digest": "d0a50fb07941ea83ead1badc4c2402471a4712c0ec6e88e2ff15b24760262cd5",
-       "extra": {}
-      },
-      "cover": {
-       "candidates": 624100,
-       "offset": 729029,
-       "digest": "b5082488f207f6459d34438934137db1c54b5904f2e4842e03a7ae649ff5e887",
-       "extra": {
-        "facilityExcludedClutter": 0
-       }
-      },
-      "edge": {
-       "candidates": 2695680,
-       "offset": 807042,
-       "digest": "935c0f1e80000b12021f4dd0ea80001dd495055bf39a1f19b13d9890fe565d94",
-       "extra": {}
-      }
-     }
-    },
-    "scatter-lo": {
-     "identity": "669fa808fb80ea9d40e7c7ae681418cadd2d0a1b4609737017c1c55f6fc770f5",
-     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
-     "url": "courses/tjusta/prepared/scatter-87ec24f113dfa98914296b2ab6270f04aee460237e75c454c9f37767c03de8b9.bin",
-     "bytes": 18399,
-     "decodedBytes": 1144002,
-     "sha256": "87ec24f113dfa98914296b2ab6270f04aee460237e75c454c9f37767c03de8b9",
-     "decodedSha256": "3b19e3212dde3fc0769c4bd34710671c2acf3196a13110bcef4e579c29f261eb",
-     "sections": {
-      "reeds": {
-       "candidates": 5832225,
-       "offset": 0,
-       "digest": "f2ff684c5a95264d5bebaabd338e9a3fb111c12a3a31f6e8b7ba1f08f8cd53ce",
-       "extra": {}
-      },
-      "cover": {
-       "candidates": 624100,
-       "offset": 729029,
-       "digest": "4aebcb477f38f2e4dff38e68f84dabba4aad7722c7c6b63e692c03a6e55e61b7",
-       "extra": {
-        "facilityExcludedClutter": 0
-       }
-      },
-      "edge": {
-       "candidates": 2695680,
-       "offset": 807042,
-       "digest": "532400a0fb437f3af022677f9ce53fa6753106bdde5dfd8aebf08a04c0301b32",
-       "extra": {}
-      }
-     }
-    }
+    "sha256": "fb8e15a1a2990c779f633a7a733027e70f04cf413e23fb06ff685c8b4fa511fe"
    }
   }
  ]

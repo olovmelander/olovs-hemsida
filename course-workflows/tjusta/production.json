@@ -48,7 +48,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "90af8fb3f9df29a4cb8e54b839e8aadb246e05df7f9276fc911b68527f454300"
+        "sha256": "fd6916761c8d4fc84b63a5bc13290e9b23646a33173ab68c6366ad091383603e"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -101,7 +101,7 @@
     },
     {
       "path": "tjustabuild/mapping/layer-decisions.json",
-      "sha256": "6b5ab5a005a55e09f4061cf43b6642e63973f1f806d161e2db046b3b4b4a937a"
+      "sha256": "33923548ad9aaf03f69a66878dcb0df61e0ad8f278a7602c113a3ec18ae08ebc"
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
@@ -141,7 +141,7 @@
     },
     {
       "path": "tjustabuild/mapping/reviewed-stream-banks.geojson",
-      "sha256": "2564c9bce3af3baa7c34f58c9f0b61124d0f597c37440e1d198855da10c5b778"
+      "sha256": "07723aa19d2ea305e52e8c5ccd4d57c196c04b75197cddc81b359bd5b3854c3d"
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
@@ -189,7 +189,7 @@
     },
     {
       "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-      "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
+      "sha256": "ebfedeb2595bc0e1cddfd43468e2b2d6abff87ee77e8f53130a5112b0fde79c8"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",
@@ -225,7 +225,7 @@
     "notes": "Imagery source pixels and captures stay local. Empty or unknown categories require review; counts never approve geography.",
     "acquisition": {
       "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
-      "sha256": "9f915190ef5c8e935f2c72790ffd1672ce0665789ac64136b24846b2a9f94c30"
+      "sha256": "818398b86d8ffdbaa06084fb795194ce0573f6f268be8b36fd4a0a7f446aba28"
     }
   }
 }

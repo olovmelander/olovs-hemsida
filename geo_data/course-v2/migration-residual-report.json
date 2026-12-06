@@ -963,7 +963,7 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 16240,
+      "coordinatePairCount": 18228,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
@@ -1002,14 +1002,14 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 16240,
+          "coordinatePairCount": 18228,
           "directFrameDelta": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -1023,12 +1023,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 16240,
+              "count": 18228,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.00002,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
@@ -1037,14 +1037,14 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 16240,
+          "coordinatePairCount": 18228,
           "directFrameDelta": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -1058,12 +1058,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 16240,
+              "count": 18228,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.00002,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
@@ -1074,12 +1074,12 @@
       },
       "report": {
         "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-        "sha256": "b06e8e05c12aa5f855e048a6e67a532c805c276ae1238df1ed27cfb631811d63"
+        "sha256": "2490c0b12f0e7caddd0e2406d2d06f56bb626ce8638540678a74392996562611"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-          "sha256": "8e332eb72c76f4c47978c3f00c9a729cfa70cc53701930b3c6003bbe02caaa69"
+          "sha256": "d2acb6f9452a8f1d37f9e969b7c23794b9f79a38439b651afa427bab820bf6f7"
         }
       ]
     },

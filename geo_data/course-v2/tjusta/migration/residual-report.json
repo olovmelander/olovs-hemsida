@@ -22,7 +22,7 @@
   "independentControlAnchors": 0,
   "canonicalOriginPromoted": false,
   "aggregate": {
-    "coordinatePairCount": 16240,
+    "coordinatePairCount": 18228,
     "outsideCourseVicinity5km": 0,
     "scopes": {
       "playingGeometry": {
@@ -61,14 +61,14 @@
         }
       },
       "courseVicinity5km": {
-        "coordinatePairCount": 16240,
+        "coordinatePairCount": 18228,
         "directFrameDelta": {
-          "count": 16240,
+          "count": 18228,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.00002,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
@@ -82,12 +82,12 @@
             "z": 0
           },
           "residuals": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -96,14 +96,14 @@
         }
       },
       "allInventoriedGeometry": {
-        "coordinatePairCount": 16240,
+        "coordinatePairCount": 18228,
         "directFrameDelta": {
-          "count": 16240,
+          "count": 18228,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.00002,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
@@ -117,12 +117,12 @@
             "z": 0
           },
           "residuals": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -136,13 +136,13 @@
     {
       "source": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "90af8fb3f9df29a4cb8e54b839e8aadb246e05df7f9276fc911b68527f454300"
+        "sha256": "fd6916761c8d4fc84b63a5bc13290e9b23646a33173ab68c6366ad091383603e"
       },
       "output": {
         "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-        "sha256": "8e332eb72c76f4c47978c3f00c9a729cfa70cc53701930b3c6003bbe02caaa69"
+        "sha256": "d2acb6f9452a8f1d37f9e969b7c23794b9f79a38439b651afa427bab820bf6f7"
       },
-      "coordinatePairCount": 16240,
+      "coordinatePairCount": 18228,
       "ignoredMetadataPairCount": 18,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].ring.[]": 313,
@@ -166,27 +166,27 @@
         "scenery.bunkers.[].[]": 35,
         "scenery.fairways.[].[]": 33,
         "scenery.mappedFeatures.[].practiceFlag.c": 3,
-        "scenery.mappedFeatures.[].rings.[].[]": 161,
+        "scenery.mappedFeatures.[].rings.[].[]": 351,
         "scenery.practiceGreens.[].[]": 137,
         "scenery.range.[].[]": 22,
         "scenery.rangeFacilities.bays.[]": 15,
         "scenery.rangeFacilities.poles.[].c": 3,
-        "streams.[].line.[]": 796,
-        "streams.[].reviewedBanks.[].[]": 1196,
+        "streams.[].line.[]": 1192,
+        "streams.[].reviewedBanks.[].[]": 1988,
         "vegetation.forest.[].[]": 986,
         "vegetation.scrub.[].[]": 76,
-        "vegetation.wetland.[].[]": 508,
+        "vegetation.wetland.[].[]": 1118,
         "vegetation.wood.[].[]": 727,
         "water.[].innerRings.[].[]": 41,
         "water.[].ring.[]": 891
       },
       "directFrameDelta": {
-        "count": 16240,
+        "count": 18228,
         "biasMetres": {
           "x": 0,
           "z": 0
         },
-        "rmseMetres": 0.00002,
+        "rmseMetres": 0.000019,
         "p50Metres": 0,
         "p95Metres": 0,
         "p99Metres": 0,
@@ -200,12 +200,12 @@
           "z": 0
         },
         "residuals": {
-          "count": 16240,
+          "count": 18228,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.00002,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
@@ -249,14 +249,14 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 16240,
+          "coordinatePairCount": 18228,
           "directFrameDelta": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -270,12 +270,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 16240,
+              "count": 18228,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.00002,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
@@ -284,14 +284,14 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 16240,
+          "coordinatePairCount": 18228,
           "directFrameDelta": {
-            "count": 16240,
+            "count": 18228,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00002,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -305,12 +305,12 @@
               "z": 0
             },
             "residuals": {
-              "count": 16240,
+              "count": 18228,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.00002,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
