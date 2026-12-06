@@ -300,3 +300,8 @@ Check the splice against the source boundary and join the two outlines where the
 The rebuilt outlines passed 106 dated stations on 29 arcs. On eleven, three independent June stations placed
 the near collar within 0.70 m and a separate approach point remained 9.26 m inside. Future shared traces use
 the continuous photo fit by default. Review requires dated controls when the route has playing fairways.
+
+The canopy crop changed its private directory name. The sources stage found the files, while the vegetation
+stage’s old directory-name filter missed the four CHM rasters and their four sidecars. The stage now reads
+the directory from the same production profile that selects the rasters. Doctor reports a measured tree
+benchmark below the threshold as failed, and reports a missing benchmark separately.
