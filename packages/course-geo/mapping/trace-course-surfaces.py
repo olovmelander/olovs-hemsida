@@ -664,7 +664,7 @@ def main():
         tag = f"{s['hole']:02d}" if s['hole'] is not None else 'p'
         source = {'start': 'reviewed-sand-ring', 'reviewedBoundary': s['reviewedBoundary']} if 'reviewedBoundary' in s else {'start': 'extracted-sand'}
         c['out']['features'].append(tt.feature(f"{c['prefix']}-{kind.replace('_', '-')}-{tag}-{i}", kind, s['polygon'], hole=s['hole'],
-                                               sourceId=ctx['imageId'], material=s.get('material'), **source))
+                                               sourceId=ctx['imageId'], **source, material=s.get('material')))
     provenance = dict(imagery=cfg['imagery']['sourceId'], imagerySha256=raster_sha,
                       terrainSha256=t['sha256'], osmSha256=sha(cfg['osm']), tool='packages/course-geo/mapping/trace-course-surfaces.py')
     if fw:
