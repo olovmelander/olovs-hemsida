@@ -10,7 +10,7 @@ import { resolveV2AssetUrl } from '../../../../packages/course-v2/runtime/http.m
 import { bakeTileRelief, decodeTileHeights, sampleTile } from './map-height.mjs';
 import { boxInFrustum, buildTileTree, forestInView, TILE_SAMPLES } from './map-lod.mjs';
 import { bakeHillShade, shadeKey } from './map-horizon.mjs';
-import { raiseHouses, raiseRangePoles } from './map-houses.mjs';
+import { raiseHouses, raiseRangePoles, raisePracticeFlags } from './map-houses.mjs';
 import { buildingCentre, raiseClubBuilding, replacedBy } from './map-club-buildings.mjs';
 import { roofFor } from './map-roof-colours.mjs';
 import { createFarBlocker, createFarSample, farForestCells, FAR_FOREST, pictureSampler, plantFarCell, readForestPicture } from './map-far-forest.mjs';
@@ -67,7 +67,7 @@ export async function fetchTileBytes(url, { signal } = {}) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-export function createTileStore({ ground, baseHref, renderer, painter, rules, structures = [], rangePoles = [], awaitingAppearance = false, onChange }) {
+export function createTileStore({ ground, baseHref, renderer, painter, rules, structures = [], rangePoles = [], practiceFlags = [], awaitingAppearance = false, onChange }) {
   const { nodes, root } = buildTileTree(ground);
   const datum = ground.frame.origin.heightRH2000;
   const pending = new Map();      /* wanted, by node id, this view's order */
@@ -111,10 +111,11 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     const cells = new Map();
     const add = ([x, z], kind, item) => {
       const i = Math.floor(x / HOUSE_CELL_METRES), j = Math.floor(z / HOUSE_CELL_METRES), key = `${i},${j}`;
-      if (!cells.has(key)) cells.set(key, { x0: i * HOUSE_CELL_METRES, z0: j * HOUSE_CELL_METRES, size: HOUSE_CELL_METRES, structures: [], buildings: [], poles: [], gpu: null, groundLod: Infinity });
+      if (!cells.has(key)) cells.set(key, { x0: i * HOUSE_CELL_METRES, z0: j * HOUSE_CELL_METRES, size: HOUSE_CELL_METRES, structures: [], buildings: [], poles: [], flags: [], gpu: null, groundLod: Infinity });
       cells.get(key)[kind].push(item);
     };
     for (const pole of rangePoles) add(pole.c, 'poles', pole);
+    for (const flag of practiceFlags) add(flag.c, 'flags', flag);
     for (const structure of structures) {
       if (replaced(structure)) continue;
       const roof = roofs ? roofFor(roofs, structure) : null;
@@ -128,6 +129,7 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
     const parts = [];
     if (cell.structures.length) parts.push(raiseHouses(cell.structures, heightAtPoint));
     if (cell.poles.length) parts.push(raiseRangePoles(cell.poles, heightAtPoint));
+    if (cell.flags.length) parts.push(raisePracticeFlags(cell.flags, heightAtPoint));
     for (const building of cell.buildings) parts.push(raiseClubBuilding(building, heightAtPoint, datum));
     const length = parts.reduce((sum, part) => sum + part.length, 0);
     if (cell.gpu) renderer.releaseHouses(cell.gpu);

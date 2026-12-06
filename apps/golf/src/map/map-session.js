@@ -746,6 +746,7 @@ async function start() {
     rules,
     structures: course.features.structures,
     rangePoles: course.features.rangePoles,
+    practiceFlags: course.features.practiceFlags,
     onChange: invalidate,
   });
   if (MEASURED_ROOFS) {

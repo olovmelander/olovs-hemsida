@@ -13,11 +13,13 @@ import { inRing, ringSD } from '../engine/geom.js';
 import { matLineFaces, measuredMatLine } from '../engine/range-mat-line.mjs';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
 import treeCatalogues from '../../public/models/map-trees.json';
-import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
+import { paintTiles } from '../../../../tools/course-paint-calls.mjs';
+import { RANGE_PASS_METRES, rangeMowing } from '../engine/range-mowing.mjs';
+import { MAP_COLOURS, softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
 import { createCamera, createFlight, EYE_FOV_DEGREES } from './map-camera.mjs';
 import { createDetailTexture } from './map-detail.mjs';
 import { bakeHillShade, SHADE_SIZE, shadeKey, SHADOW_REACH } from './map-horizon.mjs';
-import { HOUSE_FLOATS, raiseHouses, raiseRangePoles } from './map-houses.mjs';
+import { HOUSE_FLOATS, raiseHouses, raiseRangePoles, raisePracticeFlags } from './map-houses.mjs';
 import { hitGreen, newRound, parseRound, roundTotals, scoreName, stablefordPoints, strokeKeys, strokesReceived } from './map-score.mjs';
 import { buildMapCourse, validSurroundings, MAP_KNOWS } from './map-course.mjs';
 import { MAP_GROUND_FRAMES } from './map-frames.mjs';
@@ -1398,7 +1400,7 @@ describe('what covers the ground', () => {
       ['range-pole-south', 5.5], ['range-pole-middle', 6], ['range-pole-north', 5.5],
     ]);
     for (const { id, c, height } of poles) {
-      expect(course.features.poles).toContainEqual(c);
+      expect(course.features.poles).not.toContainEqual(c);
       const mesh = raiseRangePoles([{ id, c, height }], () => 17);
       const vertices = Array.from({ length: mesh.length / HOUSE_FLOATS }, (_, i) => mesh.slice(i * HOUSE_FLOATS, (i + 1) * HOUSE_FLOATS));
       expect(vertices).toHaveLength(48);
@@ -1408,6 +1410,58 @@ describe('what covers the ground', () => {
     expect(course.features.nets).toHaveLength(0);
     expect(course.features.rangeMarkers.every(r => r.length === 8)).toBe(true);
   });
+
+  it('raises a pennant only at the separately sourced centres, retaining the two unflagged practice greens', () => {
+    const inv = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/facilities/inventory.json')));
+    const { frame, features } = courseFor('tjusta', vectors => {
+      for (const { id, targetId, centre: [e, n] } of inv.equipment.practiceFlags) {
+        const surface = vectors.scenery.mappedFeatures.find(target => target.id === targetId);
+        surface.practiceFlag = { id, sourceId: inv.equipment.practiceFlagSurvey, c: [e - 669130.5, 6611250.5 - n] };
+      }
+    });
+    expect(features.practiceFlags.map(f => f.targetId)).toEqual(['chipping-target-1', 'chipping-target-2', 'chipping-target-3']);
+    for (const flag of features.practiceFlags) {
+      const survey = inv.equipment.practiceFlags.find(f => f.id === flag.id), p = frame.toPack(...flag.c);
+      expect(669130.5 + p[0]).toBeCloseTo(survey.centre[0], 5);
+      expect(6611250.5 - p[1]).toBeCloseTo(survey.centre[1], 5);
+      const vertices = raisePracticeFlags([flag], () => 17);
+      expect(vertices.length / HOUSE_FLOATS).toBe(54);
+      expect(vertices[3]).toBe(17);
+      expect(raisePracticeFlags([flag], () => null)).toHaveLength(0);
+    }
+  });
+
+  it.each([['tjusta', 5], ['bro-hof-stadium', 15], ['bro-hof-castle', 15]])(
+    '%s paints each practice cut once, without the played-green collar, and mows its photographed range', (slug, expected) => {
+      const course = courseFor(slug);
+      const features = course.features;
+      expect(features.practiceGreens).toHaveLength(expected);
+      const [range] = features.range;
+      const { vectors } = packFor(packs.find(p => p.slug === slug));
+      const ranges = rangeMowing(vectors.scenery, vectors.infra.buildings);
+      expect(Math.abs(range.axis[0] * ranges[0].axis[0] + range.axis[1] * ranges[0].axis[1])).toBeCloseTo(1);
+      const points = [range.ring[0], ...features.practiceGreens.map(r => r[0][0]), course.holes[0].green.ring[0]];
+      const tiles = paintTiles(course, points);
+      const calls = tiles.flatMap(t => t.colour), mask = tiles.flatMap(t => t.mask);
+      const painted = (calls, rings) => calls.filter(c => JSON.stringify(c.rings) === JSON.stringify(rings));
+      for (const rings of features.practiceGreens) {
+        expect(painted(calls, rings).filter(c => c.colour === MAP_COLOURS.green).length).toBeGreaterThan(0);
+        expect(painted(calls, rings).some(c => c.method === 'stroke')).toBe(false);
+        expect(painted(mask, rings).some(c => c.colour === '#0f0')).toBe(true);
+      }
+      expect(painted(calls, [course.holes[0].green.ring]).some(c => c.colour === MAP_COLOURS.collar)).toBe(true);
+      expect(painted(calls, [range.ring]).some(c => c.colour === MAP_COLOURS.fairway)).toBe(true);
+      expect(painted(mask, [range.ring]).some(c => c.colour === '#0f0')).toBe(true);
+      const passes = calls.find(c => c.colour === MAP_COLOURS.fairwayStripe && c.width === RANGE_PASS_METRES &&
+        JSON.stringify(c.clipRings) === JSON.stringify([range.ring]));
+      expect(passes.rings.length).toBeGreaterThan(4);
+      const [[a, b], [c]] = passes.rings;
+      const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz);
+      expect(Math.abs(dx * range.axis[0] + dz * range.axis[1]) / length).toBeCloseTo(1);
+      expect(Math.abs((c[1]-a[1])*dx - (c[0]-a[0])*dz) / length).toBeCloseTo(2 * RANGE_PASS_METRES);
+      if (slug === 'tjusta') expect(range.axis[0]).toBeLessThan(-0.9);
+      else expect(features.practiceFlags).toHaveLength(0);
+    });
 
   it('draws what stands on the ground beside the course', () => {
     const veckefjarden = courseFor('veckefjarden');

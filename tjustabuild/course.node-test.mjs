@@ -207,6 +207,14 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   assert.equal(model.scenery.range.length, 1);
   // the putting green, the chipping green and the short-game area's three target circles
   assert.equal(model.scenery.practiceGreens.length, 5);
+  const targetFlags = model.scenery.mappedFeatures.filter(f => f.practiceFlag);
+  const measuredFlags = read('./facilities/inventory.json').equipment.practiceFlags;
+  assert.deepEqual(targetFlags.map(f => f.id), ['chipping-target-1', 'chipping-target-2', 'chipping-target-3']);
+  for (const { id, targetId, centre } of measuredFlags) {
+    const flag = targetFlags.find(f => f.id === targetId).practiceFlag;
+    assert.equal(flag.id, id);
+    assert.deepEqual(flag.c, [+(centre[0]-669130.5).toFixed(2), +(6611250.5-centre[1]).toFixed(2)]);
+  }
   const fieldMarkers = model.scenery.mappedFeatures.filter(f => f.kind === 'range_target_surface');
   assert.deepEqual(fieldMarkers.map(f => f.id), ['field-marker-1', 'field-marker-3', 'field-marker-4']);
   assert.ok(fieldMarkers.every(f => f.material === 'dark-marker'));

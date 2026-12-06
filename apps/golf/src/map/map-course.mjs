@@ -15,11 +15,13 @@ import { createMapFrame } from './map-frames.mjs';
 import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
 import { clubRecord } from './map-club-buildings.mjs';
+import { rangeMowing } from '../engine/range-mowing.mjs';
+import { isTurfRangeTarget } from '../engine/surface-features.mjs';
 import { measuredMatLine } from '../engine/range-mat-line.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
-  practice_green: 'otherGreens', practice_bunker: 'otherBunkers', range_bunker: 'otherBunkers',
+  practice_bunker: 'otherBunkers', range_bunker: 'otherBunkers',
   mown_approach: 'otherFairways', range_tee_pad: 'otherTees', range_mat: 'mats', range_target_surface: 'grass',
   paved_path: 'paved', terrace: 'paved', non_turf_island: 'bare', sports_court: 'courts',
   clubhouse_roof_section: 'roofs', roof_solar: 'solar',
@@ -32,11 +34,11 @@ const ISLANDED_SURFACES = Object.freeze({ waste_sand: 'wasteAreas', hardstanding
    list under `infra` or `scenery`, that is not here fails the test until it is painted, or named under
    `notDrawn` with the reason it is not ground. */
 export const MAP_KNOWS = Object.freeze({
-  mappedKinds: Object.freeze([...Object.keys(TRACED_SURFACES), ...Object.keys(ISLANDED_SURFACES), 'ditch']),
+  mappedKinds: Object.freeze([...Object.keys(TRACED_SURFACES), ...Object.keys(ISLANDED_SURFACES), 'practice_green', 'ditch']),
   infra: Object.freeze(['paths', 'tracks', 'roads', 'buildings', 'farB', 'parking', 'piers', 'landuse', 'reserves', 'power', 'basins', 'pitches',
     'railway', 'mappedPoints', 'barriers', 'bridges', 'drainage', 'bulkheads']),
   scenery: Object.freeze(['range', 'greens', 'tees', 'fairways', 'bunkers', 'grass', 'practiceGreens', 'mappedFeatures', 'sourceFeatures',
-    'rangeFacilities', 'cartPark', 'cartParks', 'woodlandContext']),
+    'rangeFacilities', 'rangeTee', 'cartPark', 'cartParks', 'woodlandContext']),
   notDrawn: Object.freeze({
     'infra.preserveMappedBoundaries': 'a flag for the detailed course', 'infra.bridgePlacement': 'a placement policy', 'infra.objectPlacement': 'a placement policy',
     'infra.vegetationPlacement': 'a placement policy', 'infra.terrainPlacement': 'a placement policy',
@@ -132,10 +134,21 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
   const traced = Object.fromEntries(Object.values(TRACED_SURFACES).map(name => [name, []]));
-  const rangeMarkers = [];
+  const rangeMarkers = [], practice = new Map();
+  // Older packs list the same outer ring under practiceGreens and mappedFeatures.
+  // The mapped polygon also carries its islands; keep that representation.
+  for (const item of scenery.practiceGreens ?? []) {
+    const ring = ringOf(item);
+    if (validRing(ring)) practice.set(JSON.stringify(ring), [ring]);
+  }
   const tracedLines = [], islanded = Object.fromEntries(Object.values(ISLANDED_SURFACES).map(name => [name, []]));
   const named = (scenery.sourceFeatures ?? []).filter(item => TRACED_SOURCES[item.id]).map(item => ({ ...item, kind: TRACED_SOURCES[item.id] }));
   for (const item of [...(scenery.mappedFeatures ?? []), ...named]) {
+    if (item.kind === 'practice_green' || isTurfRangeTarget(item)) {
+      const outlines = (item.rings ?? [item.ring]).filter(ring => validRing(ring));
+      if (outlines.length) practice.set(JSON.stringify(outlines[0]), outlines);
+      continue;
+    }
     if (item.kind === 'ditch') tracedLines.push(item);
     const islands = islanded[ISLANDED_SURFACES[item.kind]];
     if (islands) {
@@ -180,10 +193,17 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
       .filter(({ item }) => validRing(item?.ring))
       .map(({ item, index }) => ({ ring: placeAll(item.ring), height: Number.isFinite(item.h) ? item.h : null, id: typeof item.id === 'string' ? item.id : null,
         index, check: index === null ? null : ringCheck(item.ring) })),
-    range: rings(scenery.range),
+    range: rangeMowing(scenery, infra.buildings).map(({ ring, axis }) => {
+      const origin = place(ring[0]), tip = place([ring[0][0] + axis[0], ring[0][1] + axis[1]]);
+      return { ring: placeAll(ring), axis: [tip[0] - origin[0], tip[1] - origin[1]] };
+    }),
+    practiceGreens: [...practice.values()].map(group => group.map(placeAll)),
+    practiceFlags: (scenery.mappedFeatures ?? []).filter(f => isPoint(f.practiceFlag?.c)).map(f => ({
+      id: f.practiceFlag.id, c: place(f.practiceFlag.c), targetId: f.id,
+    })),
     /* The other layouts on a shared ground are real grass on the same land, and
        a short layout's bunkers are only here: the 9-hole records carry none. */
-    otherGreens: rings([...(scenery.greens ?? []), ...(scenery.practiceGreens ?? []), ...traced.otherGreens]),
+    otherGreens: rings((scenery.greens ?? []).filter(item => !practice.has(JSON.stringify(ringOf(item))))),
     otherFairways: rings([...(scenery.fairways ?? []), ...traced.otherFairways]),
     otherTees: rings([...(scenery.tees ?? []), ...traced.otherTees]),
     otherBunkers: rings([...(scenery.bunkers ?? []), ...traced.otherBunkers]),
@@ -205,7 +225,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     powerLines: power.flatMap(each => lines(each?.lines)),
     masts: [...power.flatMap(each => (each?.towers ?? [])), ...(far?.towers ?? []).map(item => item.c),
       ...(infra.mappedPoints ?? []).filter(item => item.tags?.man_made === 'mast').map(item => item.c)].filter(isPoint).map(place),
-    poles: [...power.flatMap(each => each?.poles ?? []), ...(scenery.rangeFacilities?.poles ?? []).map(pole => pole.c)]
+    poles: power.flatMap(each => each?.poles ?? [])
       .filter(isPoint).map(place),
     pitches: [...(infra.pitches ?? []), ...(far?.sports ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), court: /tennis|padel/.test(item.sport ?? '') || item.kind === 'track' })),

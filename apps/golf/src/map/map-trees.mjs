@@ -63,11 +63,12 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
   /* The same test main.js makes before a measured tree may stand: nothing on a
      played surface, by the course's own outlines, or on ground measured as mown. */
   const played = [...course.holes.flatMap(hole => [...hole.fairways, hole.green.ring, ...hole.teePads, ...hole.bunkers]),
-    ...course.features.otherFairways, ...course.features.otherGreens, ...course.features.otherTees, ...course.features.otherBunkers]
-    .map(ring => {
+    ...course.features.otherFairways, ...course.features.otherGreens, ...course.features.otherTees, ...course.features.otherBunkers];
+  const playedSurfaces = [...played.map(ring => [ring]), ...(course.features.practiceGreens ?? [])]
+    .map(([ring, ...islands]) => {
       let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
       for (const [x, z] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-      return { ring, x0, z0, x1, z1 };
+      return { ring, islands, x0, z0, x1, z1 };
     });
 
   const species = ({ r, x, z, h }) => {
@@ -95,11 +96,11 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
     excludeFor(node) {
       const omitted = corrections?.[node.id];
       const absent = omitted?.length ? new Set(omitted.map(([x, z]) => `${x},${z}`)) : null;
-      const near = played.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
+      const near = playedSurfaces.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
         && item.z1 >= node.z0 - 2 && item.z0 <= node.z0 + node.size + 2);
       return (x, z) => {
         if (absent?.has(`${Math.fround(x)},${Math.fround(z)}`)) return true;
-        for (const item of near) if (ringSD(x, z, item.ring) < 1.2) return true;
+        for (const item of near) if (ringSD(x, z, item.ring) < 1.2 && !item.islands.some(inner => ringSD(x, z, inner) < -1.2)) return true;
         if (mownAt) {
           const [px, pz] = course.frame.toPack(x, z);
           return mownAt(px, pz) === 1;

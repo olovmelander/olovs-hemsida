@@ -408,11 +408,19 @@ export function compileGridCourse({
 
   // Facilities (range, practice greens, Puttingbanan, courtyard paving, etc.)
   if (facilitiesGeoJson) {
+    const practiceFlags = [];
     for (const f of requireEpsg3006Collection(facilitiesGeoJson, 'facilities')) {
       const p = f.properties || {};
       /* A range's tee line, as a line: the engine lays a strip, a mat in every bay and a divider between bays along it
          (scenery.rangeFacilities.bays), and the phone map draws a mat at each bay. Kept as points one bay apart, so both
          read the same bays. */
+      if (p.kind === 'practice_flag') {
+        const c = f.geometry.coordinates;
+        if (f.geometry.type !== 'Point' || !Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite) ||
+            !f.id || !p.parentFacilityId || !p.sourceId) throw new Error(f.id + ': practice flag needs an observed centre, target and source');
+        practiceFlags.push({ id: f.id, targetId: p.parentFacilityId, c: local(c), sourceId: p.sourceId });
+        continue;
+      }
       if (p.kind === 'range_pole') {
         const c = f.geometry.coordinates;
         if (f.geometry.type !== 'Point' || !Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite) ||
@@ -473,6 +481,12 @@ export function compileGridCourse({
           }
         }
       }
+    }
+    for (const { id, targetId, c, sourceId } of practiceFlags) {
+      const target = scenery.mappedFeatures.find(feature => feature.id === targetId && feature.kind === 'practice_green');
+      if (!target || target.practiceFlag || !pointInPoly(...c, target.rings[0]) || target.rings.slice(1).some(island => pointInPoly(...c, island)))
+        throw new Error(id + ': practice flag must belong to one photographed target and lie on its turf');
+      target.practiceFlag = { id, c, sourceId };
     }
   }
 

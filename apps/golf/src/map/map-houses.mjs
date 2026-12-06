@@ -5,22 +5,25 @@
    under dark roofs. A tile's houses share one buffer. */
 /* x, height above its ground, z, ground, normal, colour, and which foot it takes:
    0 a house raised from its footprint, 1 a club's own modelled building (map-gl.mjs). */
-import { RANGE_POLE_COLOUR, rangePoleFaces } from '../engine/range-poles.mjs';
+import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from '../engine/range-poles.mjs';
 
 export const HOUSE_FLOATS = 11;
 
-export function raiseRangePoles(poles, heightAt) {
-  const colour = [16, 8, 0].map(shift => ((RANGE_POLE_COLOUR >> shift) & 255) / 255);
+function raisedEquipment(items, heightAt, facesFor) {
   const out = [];
-  for (const { c, height } of poles) {
-    const ground = heightAt(...c);
+  for (const item of items) {
+    const ground = heightAt(...item.c);
     if (!Number.isFinite(ground)) continue;
-    for (const { corners, normal } of rangePoleFaces(c, height)) {
-      for (const i of [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ground, ...normal, ...colour, 1);
+    for (const { corners, normal, colour: hex = RANGE_POLE_COLOUR } of facesFor(item)) {
+      const colour = [16, 8, 0].map(shift => ((hex >> shift) & 255) / 255);
+      for (const i of corners.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ground, ...normal, ...colour, 1);
     }
   }
   return new Float32Array(out);
 }
+export const raiseRangePoles = (poles, heightAt) => raisedEquipment(poles, heightAt, ({ c, height }) => rangePoleFaces(c, height));
+export const raisePracticeFlags = (flags, heightAt) => raisedEquipment(flags, heightAt, ({ c }) => practiceFlagFaces(c));
+
 const DEFAULT_HEIGHT = 5.4;
 
 /* A wall's foot, by the detailed course's rule (engine/building-paint.mjs BUILDING_PAINT:

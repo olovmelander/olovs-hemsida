@@ -68,6 +68,17 @@ export function checkInventory(inv, manifest, parts, layer, models) {
   const frame = manifest.coordinateFrame;
   const station = layer.features.filter(f=>f.properties.kind==='range_bay_line');
   const equipment = inv.equipment;
+  const flags = equipment.practiceFlags ?? [];
+  const flagIds = unique(flags, 'practice flag');
+  for (const f of layer.features.filter(f => f.properties.kind === 'practice_flag')) {
+    if (!flagIds.has(f.id)) errors.push('unlisted practice flag in mapped layer: ' + f.id);
+  }
+  for (const flag of flags) {
+    const f = features.get(flag.id);
+    if (!equipment.practiceFlagSurvey || f?.properties.kind !== 'practice_flag' || f?.geometry.type !== 'Point' ||
+        !eq(f.geometry.coordinates, flag.centre) || f.properties.parentFacilityId !== flag.targetId ||
+        f.properties.sourceId !== equipment.practiceFlagSurvey) errors.push('practice flag differs from its surveyed target: ' + flag.id);
+  }
   const poles = equipment.poles ?? [];
   const poleIds = unique(poles,'range pole');
   for (const f of layer.features.filter(f=>f.properties.kind==='range_pole')) {
@@ -102,6 +113,13 @@ export function checkInventory(inv, manifest, parts, layer, models) {
       if (bounds && (squareMetres<bounds[0] || squareMetres>bounds[1])) errors.push(slug+': '+id+' area '+squareMetres.toFixed(1)+' m² exceeds the photo-measured range '+bounds.join('–'));
     }
     const bays=scenery.rangeFacilities;
+    const flagged = (scenery.mappedFeatures ?? []).filter(f => f.practiceFlag);
+    if (flagged.length !== flags.length) errors.push(slug + ': wrong number of practice flags');
+    for (const flag of flags) {
+      const point = flagged.find(f => f.id === flag.targetId && f.kind === 'practice_green')?.practiceFlag;
+      if (point?.id !== flag.id || point.sourceId !== equipment.practiceFlagSurvey || !eq(point.c, offset([flag.centre],frame)[0]))
+        errors.push(slug + ': compiled practice flag differs from survey ' + flag.id);
+    }
     const compiledPoles=bays?.poles??[];
     if (compiledPoles.length!==poles.length) errors.push(slug+': wrong number of range poles');
     for (const pole of poles) {

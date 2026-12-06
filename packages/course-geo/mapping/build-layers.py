@@ -186,6 +186,11 @@ def add_facility(spec, poly, st):
 for spec in dec['facilities']:
     if 'matInventory' in spec:
         equipment = tt.load_json(ROOT / spec['matInventory'])['equipment']
+        for flag in equipment.get('practiceFlags', []):
+            facilities.append({'type': 'Feature', 'id': flag['id'],
+                               'properties': {'kind': 'practice_flag', 'parentFacilityId': flag['targetId'],
+                                              'sourceId': equipment['practiceFlagSurvey']},
+                               'geometry': {'type': 'Point', 'coordinates': flag['centre']}})
         for pole in equipment.get('poles', []):
             facilities.append({'type': 'Feature', 'id': pole['id'],
                                'properties': {'kind': 'range_pole', 'parentFacilityId': spec.get('parent'),

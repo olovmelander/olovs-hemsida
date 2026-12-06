@@ -1,7 +1,8 @@
 import { createBagEditor } from './ui/bag-editor.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
-import { RANGE_POLE_COLOUR, rangePoleFaces } from './engine/range-poles.mjs';
+import { rangeMowing } from './engine/range-mowing.mjs';
+import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from './engine/range-poles.mjs';
 import { matLineFaces, measuredMatLine } from './engine/range-mat-line.mjs';
 
 /* ===========================================================================
@@ -3403,34 +3404,7 @@ const under = (R, by) => ({ x0: R.x0 + by, x1: R.x1 - by, z0: R.z0 + by, z1: R.z
      DRAW comes from here. `?edges=pair` is every course as it was: the A/B
      control and the way back. */
   const exactEdges = requestedSurfaceEdges(location.search) === 'exact' && TERRAIN_PREVIEW.ready;
-  /* WHICH WAY A RANGE IS MOWN: away from its tee line. The tee end is measured
-     where a course has one (scenery.rangeTee), else it is the end you walk to from
-     the clubhouse -- the rule the target flags already use -- and with neither,
-     the field's own long axis. The sign does not matter to a mowing pass. */
-  const rangeMowing = (M.scenery.range || []).map(entry => {
-    const ring = entry?.ring || entry;
-    if (!(ring?.length >= 3)) return null;
-    const cen = centroidOf(ring);
-    let from = M.scenery.rangeTee || null;
-    if (!from) {
-      const B = M.infra.buildings || [];
-      const cb = B.find(q => q.amenity === 'clubhouse') || B.find(q => q.name && /golfklubb|klubbhus/i.test(q.name));
-      if (cb?.ring?.length) {
-        const ref = centroidOf(cb.ring);
-        let bd = Infinity;
-        for (const p of ring) { const d = hyp(p, ref); if (d < bd) { bd = d; from = p; } }
-      }
-    }
-    let axis = from ? [cen[0] - from[0], cen[1] - from[1]] : null;
-    if (!axis || Math.hypot(axis[0], axis[1]) < 20) {
-      let sxx = 0, szz = 0, sxz = 0;
-      for (const p of ring) { const dx = p[0] - cen[0], dz = p[1] - cen[1]; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; }
-      const angle = 0.5 * Math.atan2(2 * sxz, sxx - szz);
-      axis = [Math.cos(angle), Math.sin(angle)];
-    }
-    return { ring, axis };
-  }).filter(Boolean);
-  groundAtlas = createGroundAtlas({ CORE, HOLES, features, res: 1, ranges: rangeMowing,
+  groundAtlas = createGroundAtlas({ CORE, HOLES, features, res: 1, ranges: rangeMowing(M.scenery, M.infra.buildings),
     canopyFloor: SCENERY?.canopyFloor ? M.cover : null,
     edges: exactEdges ? 'exact' : 'pair',
     /* the shorelines AS DRAWN (curved above), for the damp bank beside them */
@@ -8847,6 +8821,15 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
     const ground = terrainH(...c);
     for (const { corners } of rangePoleFaces(c, height)) {
       quad(...corners.map(([x, up, z]) => [x, ground + up, z]), L(RANGE_POLE_COLOUR));
+    }
+  }
+  for (const target of M.scenery.mappedFeatures ?? []) {
+    if (!target.practiceFlag) continue;
+    const c = target.practiceFlag.c, ground = terrainH(...c);
+    for (const { corners, colour } of practiceFlagFaces(c)) {
+      const vertices = corners.map(([x, up, z]) => [x, ground + up, z]);
+      if (vertices.length === 3) tri(...vertices, L(colour));
+      else quad(...vertices, L(colour));
     }
   }
   stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, poles: (RF.poles || []).length, nets: (RF.nets || []).length,

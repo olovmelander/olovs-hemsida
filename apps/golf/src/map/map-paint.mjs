@@ -9,6 +9,7 @@
 import { softened } from './softened-ring.mjs';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { drawShores, shoreSprites } from './map-shores.mjs';
+import { RANGE_PASS_METRES, RANGE_TONE } from '../engine/range-mowing.mjs';
 import { canopyAlpha } from './map-trees.mjs';
 
 /* A third of a metre to the pixel on the 1 m tiles, where a green's edge and a
@@ -132,6 +133,19 @@ export { softened };
 const shape = (points, path, pad = 0) => ({ path, ...box(points, pad) });
 const polygons = (rings, pad = 0) => rings.map(ring => shape(ring, ringPath(ring), pad));
 const islanded = groups => groups.map(rings => shape(rings[0], islandedPath(rings)));
+
+function rangePasses({ ring, axis }) {
+  const item = shape(ring, ringPath(ring)), passes = new Path2D();
+  const length = Math.hypot(...axis), dx = axis[0] / length, dz = axis[1] / length;
+  const along = ring.map(([x, z]) => dx * x + dz * z);
+  const across = ring.map(([x, z]) => -dz * x + dx * z);
+  const start = Math.min(...along), end = Math.max(...along), step = RANGE_PASS_METRES * 2;
+  for (let band = Math.floor(Math.min(...across) / step) * step; band <= Math.max(...across) + RANGE_PASS_METRES; band += step) {
+    passes.moveTo(dx * start - dz * band, dz * start + dx * band);
+    passes.lineTo(dx * end - dz * band, dz * end + dx * band);
+  }
+  return { ...item, passes };
+}
 
 /* A wood seen from above, from the trees themselves: each stamp is a real crown's
    view from overhead, over its own shadow, on a dark floor. It repeats, so a whole
@@ -324,7 +338,8 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     forest: polygons(f.forest),
     scrub: polygons(f.scrub),
     wetland: polygons(f.wetland),
-    range: polygons(f.range),
+    range: f.range.map(rangePasses),
+    practiceGreens: islanded(f.practiceGreens ?? []),
     grass: polygons(f.grass),
     openSand: polygons(f.openSand),
     wasteAreas: islanded(f.wasteAreas ?? []),
@@ -388,7 +403,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     }
     return allWater;
   };
-  const mown = [...holes.flatMap(hole => hole.rings), ...layers.otherFairways, ...layers.otherTees, ...layers.otherGreens, ...layers.tees, ...layers.greens];
+  const mown = [...layers.range, ...layers.practiceGreens, ...holes.flatMap(hole => hole.rings), ...layers.otherFairways, ...layers.otherTees, ...layers.otherGreens, ...layers.tees, ...layers.greens];
 
   function paintMask(node, canopySource) {
     const scale = MASK_SIZE / node.size;
@@ -532,7 +547,19 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       fill(layers.pistes, MAP_COLOURS.piste);
       for (const item of layers.pitches) if (touches(item)) { ctx.fillStyle = item.court ? MAP_COLOURS.court : MAP_COLOURS.pitch; ctx.fill(item.path, 'evenodd'); }
       fill(layers.grass, MAP_COLOURS.semiRough);
-      fill(layers.range, MAP_COLOURS.semiRough);
+      fill(layers.range, MAP_COLOURS.fairway);
+      if (node.lod <= 2) {
+        for (const range of layers.range) {
+          if (!touches(range)) continue;
+          ctx.save();
+          ctx.clip(range.path, 'evenodd');
+          ctx.strokeStyle = MAP_COLOURS.fairwayStripe;
+          ctx.globalAlpha = RANGE_TONE;
+          ctx.lineWidth = RANGE_PASS_METRES;
+          ctx.stroke(range.passes);
+          ctx.restore();
+        }
+      }
       stroke(layers.otherFairways, MAP_COLOURS.semiRough, () => 18);
       fill(layers.otherFairways, MAP_COLOURS.fairway);
 
@@ -576,9 +603,10 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
         stroke(set, MAP_COLOURS.collar, () => 5);
         fill(set, MAP_COLOURS.green);
       }
+      fill(layers.practiceGreens, MAP_COLOURS.green);
       /* A green is cut both ways: a fine check only the 1 m tiles can show. */
       if (node.lod === 0) {
-        for (const set of [layers.otherGreens, layers.greens]) {
+        for (const set of [layers.otherGreens, layers.greens, layers.practiceGreens]) {
           for (const item of set) {
             if (!touches(item)) continue;
             ctx.save();
