@@ -549,7 +549,7 @@ test('fairway turf controls preserve the approach and exclude a confirmed collar
   const before = structuredClone(surfaces);
   for (const f of before.features) if (historic[f.id]) f.geometry.coordinates = [historic[f.id]];
   const wrapped = assessFairwayEdges(before, evidence);
-  assert.equal(wrapped.turfControls.filter(c => c.insideClearanceMetres > 0 && c.outsideClearanceMetres < 0).length, 3);
+  assert.equal(wrapped.turfControls.filter(c => c.role === 'calibration' && c.insideClearanceMetres > 0 && c.outsideClearanceMetres < 0).length, 3);
 
   const corrected = assessFairwayEdges(surfaces, evidence);
   assert.equal(corrected.turfControls.filter(c => c.status === 'passed').length, evidence.turfControls.length);
@@ -573,8 +573,23 @@ test('fairway evidence distinguishes a missing registered set, unsupported layou
   const empty = tempDir(t);
   assert.equal(fairwayEdgeAssessment(empty).status, 'unmeasured');
   fs.mkdirSync(path.join(empty, 'mapping'));
+  const strict = { requireMeasured: true };
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  const collection = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
+  const surfacesPath = path.join(empty, 'mapping/playing-surfaces.geojson');
+  fs.writeFileSync(surfacesPath, JSON.stringify(collection));
+  assert.match(fairwayEdgeAssessment(empty, strict).errors.join(' '), /traced fairway pieces lack independent dated measurements/);
+  const canonical = path.join(empty, 'mapping/fairway-edges.json');
+  fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'sampled');
+  fs.rmSync(canonical);
+  fs.writeFileSync(surfacesPath, JSON.stringify({ ...collection, features: [] }));
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  fs.writeFileSync(surfacesPath, JSON.stringify({ ...collection, features: collection.features.filter(f => f.properties.kind === 'green') }));
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'no-fairways');
   fs.writeFileSync(path.join(empty, 'mapping/trace-config.json'), JSON.stringify({ courses: [
     { outDir: path.basename(empty) + '/mapping', fairwayEdgeEvidence: 'missing.json' }] }));
+  fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
   assert.equal(fairwayEdgeAssessment(empty).status, 'failed');
   const current = fairwayEdgeAssessment(path.join(ROOT, 'tjustabuild'));
   assert.ok(current.features.find(f => f.id === 'tjusta-fairway-08-1'));

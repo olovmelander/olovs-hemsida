@@ -1186,6 +1186,47 @@
         }
       ],
       "selection": "Independent source-only terminal or flank review. The June 2025, July 2019 and May 2023 windows have the same 48 m extent. Brackets were frozen before scoring, independently of the perimeter author."
+    },
+    {
+      "id": "11-2-eastern-terminal-native",
+      "featureId": "tjusta-fairway-11-2",
+      "role": "held-out",
+      "side": "east",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6610708,
+          "bracket": [
+            668683.0,
+            668686.5
+          ],
+          "cut": 668684.375
+        },
+        {
+          "station": 6610712,
+          "bracket": [
+            668682.5,
+            668685.5
+          ],
+          "cut": 668684.375
+        },
+        {
+          "station": 6610716,
+          "bracket": [
+            668683.5,
+            668686.5
+          ],
+          "cut": 668686.125
+        }
+      ],
+      "visualReadings": [
+        668684.5,
+        668683.9,
+        668684.7
+      ],
+      "selection": "A separate interpreter read 64 m plots at 15 pixels/metre on all three flights with the model and earlier interpretations hidden. Use the end of the approach stripes at the outer edge of the separately mown surround. The northernmost transect has no unambiguous crossing."
     }
   ],
   "uncertain": [
@@ -1675,6 +1716,11 @@
         669178.625,
         669179.625,
         669180.125
+      ],
+      "11-2-eastern-terminal-native": [
+        668683.125,
+        668684.125,
+        668685.875
       ]
     },
     "registration": {
@@ -3281,6 +3327,63 @@
         ]
       },
       "numericArc": "16-1-additional-west"
+    },
+    {
+      "round": "independent approach/surround transects",
+      "featureId": "tjusta-fairway-11-2",
+      "numericArc": "11-2-eastern-terminal-native",
+      "dates": [
+        "2025-06-14",
+        "2023-05-10",
+        "2019-07-20"
+      ],
+      "bounds": [
+        668647,
+        6610684,
+        668711,
+        6610748
+      ],
+      "northings": [
+        {
+          "n": 6610720,
+          "cutEasting": null,
+          "range": null,
+          "playingSide": "west",
+          "reason": "2025: On this transect the north edge of the striped fairway turns into the darker rough/tree-shade band at about E668683-668690. The lighter greenside surround only begins further east, near its upper-left curve at about E668686-668692. These edges run almost parallel to the transect and meet the rough boundary here, so there is no separate fairway-to-surround mowing seam that can be measured. Left null rather than interpolated."
+        },
+        {
+          "n": 6610716,
+          "cutEasting": 668684.7,
+          "range": [
+            668683.5,
+            668686.5
+          ],
+          "playingSide": "west",
+          "reason": "2025: West of here the fairway has ESE-oriented directional stripes. These end against a lighter, separately mown band that curves around the green (the outer edge of the surround). That edge crosses at about pixel x 625-630. The putting green/collar edge is further east at about E668688-668690 and is not the boundary reported here. The seam is soft but visible as an arc, not just a colour change."
+        },
+        {
+          "n": 6610712,
+          "cutEasting": 668683.9,
+          "range": [
+            668682.5,
+            668685.5
+          ],
+          "playingSide": "west",
+          "reason": "2025: Clearest crossing. The darker striped fairway (stripes running ESE, partly darkened by shade/moisture around E668674-668682) ends at the westmost point of the surround arc, about pixel x 610-620. East of it is the uniform lighter surround up to the collar at about E668687.5."
+        },
+        {
+          "n": 6610708,
+          "cutEasting": 668684.5,
+          "range": [
+            668683.0,
+            668686.5
+          ],
+          "playingSide": "west",
+          "reason": "2025: South of the green the surround arc curves back east. The fairway stripes end against the lighter surround at about pixel x 620-630. Tree shadow starts south of about N6610703 but does not reach this transect. The edge is fainter than at N6610712, so the interval is wider."
+        }
+      ],
+      "comparison": "2019-07-20: Strong, high-contrast diagonal fairway stripes run ESE and end against a distinct curved surround ring at almost the same position, about E668683-668685 across N6610708-6610716. The surround outline and the shape of the green match 2025, so the layout looks stable. This was used only as a check, not as the source of the 2025 values. 2023-05-10: The image is softer, with a spring-season tone, and the stripes are weak. A surround arc is faintly visible, perhaps slightly further west (about E668682-668684 at N6610712-6610716), but it cannot be told apart from blur reliably. It is consistent with 2025 within about 1-2 m. None of the three dates shows a measurable fairway/surround seam at N6610720.",
+      "reason": "The boundary was identified as the outer edge of the separately mown surround ring, where the directional fairway striping from the W/NW stops. It was kept separate from the inner putting green/collar edge, which is about 3-5 m further east. Values are read from the 2025 image (x = 62 + (E-668647)*15 px). Older dates were used only to compare and corroborate. Accuracy is about ±1.5 m because the seam is soft in the 2025 image."
     }
   ],
   "otherComparisons": [
@@ -3349,6 +3452,11 @@
           669179.625,
           669179.875,
           669181.125
+        ],
+        "11-2-eastern-terminal-native": [
+          668683.875,
+          668683.875,
+          668685.375
         ]
       }
     }
@@ -3366,7 +3474,8 @@
         668693,
         6611217
       ],
-      "observation": "The northeastern approach is short grass. Southwest of the putting surface a separate darker rear strip is visible on the registered 2025, 2023 and 2019 photographs."
+      "observation": "The northeastern approach is short grass. Southwest of the putting surface a separate darker rear strip is visible on the registered 2025, 2023 and 2019 photographs.",
+      "role": "calibration"
     },
     {
       "id": "11-2-approach-and-collar",
@@ -3380,7 +3489,8 @@
         668708,
         6610694
       ],
-      "observation": "The northwest approach is short grass. The southeast point is on the collar behind the putting surface on the three registered flights."
+      "observation": "The northwest approach is short grass. The southeast point is on the collar behind the putting surface on the three registered flights.",
+      "role": "calibration"
     },
     {
       "id": "12-1-approach-and-collar",
@@ -3394,7 +3504,74 @@
         668598,
         6610627
       ],
-      "observation": "The southeastern approach is short grass. The southern point lies in the separate rear collar, particularly clear on the concentric July 2019 mowing cuts and corroborated in June 2025 and May 2023."
+      "observation": "The southeastern approach is short grass. The southern point lies in the separate rear collar, particularly clear on the concentric July 2019 mowing cuts and corroborated in June 2025 and May 2023.",
+      "role": "calibration"
+    },
+    {
+      "featureId": "tjusta-fairway-10-1",
+      "tile": "north-w-2025.tif",
+      "id": "10-approach-independent",
+      "role": "held-out",
+      "inside": [
+        668714.3,
+        6611250.8
+      ],
+      "outside": null,
+      "observation": "Observed 2025-06-14 (checked against Jul 2019 and May 2023). Play runs north to south: the fairway narrows southward between the ditch on the west and the pond on the east. It reaches the oval green, which runs NE to SW, at about [668700, 6611220]. The inside point is at plot px (540,300). It sits in the straight-striped fairway band about 13.5 m north of the green's north edge and shows as fairway in all three flights (2019 light stripe band, 2023 mown green, 2025 light stripe band). No outside point is given. Tree shadow covers the turf behind (south of) and east of the green in all three flights. On the west side, the 2019 stripes show the mown turf running on past the green as part of the fairway mowing. The edge of the longer rough near the ditch is about 7-9 m from the putting surface and moves between flights, so any point there would sit on a borderline at the limit of the 3-8 m window.",
+      "comparison": "Inside: straight, parallel fairway mowing stripes seen in 2019 and 2025. Outside: none can be supported. The narrow collar ring around the green (about 1 m) is too thin to pick a point off the boundary. The only clearly longer grass, the pale dormant rough in May 2023 and the rougher texture in 2019/2025, starts about 7-9 m out by the ditch. The judgement is based on mowing pattern and texture, not colour alone.",
+      "approximateUncertaintyMetres": 2,
+      "bounds": [
+        668655,
+        6611170,
+        668765,
+        6611280
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-11-2",
+      "tile": "mid-w-2025.tif",
+      "id": "11-approach-independent",
+      "role": "held-out",
+      "inside": [
+        668674.9,
+        6610712.0
+      ],
+      "outside": [
+        668718.75,
+        6610702.0
+      ],
+      "observation": "Observed 2025-06-14 (checked against Jul 2019 and May 2023). Play runs west to east: the straight-striped fairway narrows from the west edge of the plot to the peanut-shaped green at about [668690-668715, 6610700-6610715]. The inside point is at px (305,450). It is in the fairway band about 12.5 m west of the green's west edge and shows fairway stripes in 2019 and 2025 and mown fairway in 2023. The outside point is at px (656,530). It is behind the green to the east, about 5.5 m past the putting surface and outside its narrow collar ring. It lies inside a separately mown surround that follows the green's outline, mown in rings that match its shape (clearest in 2019, also seen in 2023 and 2025). The outer edge of that surround is about 4 m further east.",
+      "comparison": "Inside: straight, parallel fairway stripes running along the line of play. Outside: a surround mown in rings that follow the green's outline, a different mowing unit with its own pattern and edge in all three flights. The two are told apart by mowing pattern and boundaries, not colour alone. The surround's outer edge is about 0-2 m closer to the green in 2025 than in 2019/2023.",
+      "approximateUncertaintyMetres": 2,
+      "bounds": [
+        668645,
+        6610650,
+        668755,
+        6610760
+      ]
+    },
+    {
+      "featureId": "tjusta-fairway-12-1",
+      "tile": "mid-w-2025.tif",
+      "id": "12-approach-independent",
+      "role": "held-out",
+      "inside": [
+        668618.6,
+        6610629.5
+      ],
+      "outside": [
+        668568.5,
+        6610638.9
+      ],
+      "observation": "Observed 2025-06-14 (checked against Jul 2019 and May 2023). Play runs from the east/south-east toward the west: the diagonally striped fairway (2019) narrows between the pond tip and the rough triangle to the south. It reaches the oval green at about [668570-668600, 6610625-6610650]. The inside point is at px (735,590). It is in the fairway about 16-17 m east-south-east of the green edge and about 7 m from the pond tip. In 2019 it lies in the straight diagonal fairway stripes, past the ringed surround, and it is mown fairway in 2023 and 2025. The outside point is at px (334,515). It is behind the green to the west, about 4.5 m from the putting surface and outside the collar ring. It lies inside the wide surround, which is mown in rings that follow the green's outline (very clear in 2019, visible in 2025). In May 2023 the surround is still mown turf, while the rough beyond its outer edge (about 5 m further west) is pale and dormant.",
+      "comparison": "Inside: straight, diagonal fairway stripes coming from the east. Outside: a separate surround unit mown in rings that follow the green's outline, with a sharp outer edge against unmown rough. It is distinct from both the putting surface and the fairway by mowing pattern in all three flights. The fairway point is near the outer reach of the ringed mowing in 2019, which adds about 1-2 m of uncertainty to the class edge but not to the point itself.",
+      "approximateUncertaintyMetres": 2,
+      "bounds": [
+        668535,
+        6610585,
+        668645,
+        6610695
+      ]
     }
   ]
 }

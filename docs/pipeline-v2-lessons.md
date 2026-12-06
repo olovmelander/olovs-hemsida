@@ -283,13 +283,20 @@ courses still requires the full bake and galleries.
 On Tjusta 10, 11 and 12 a fairway enclosed 92%, 100% and 99% of its own green. Drawing the green over it hid
 most of the overlap, but the fairway still painted the rear collar. The two dated ring looks prompted a
 three-flight comparison. Preserve a point on the genuine approach and exclude a point on the separately
-mown rear strip in the trace and both rendered modes. Only three of Tjusta?s twenty fairway components
+mown rear strip in the trace and both rendered modes. Only three of Tjusta’s twenty fairway components
 overlapped their own putting surface. The loader can also identify the source of the trees it actually
-draws. Tjusta?s held-out sitting measured a candidate while all its published placements were still automatic.
+draws. Tjusta’s held-out sitting measured a candidate while all its published placements were still automatic.
 
 
 The full laser mosaic covered 16,384 m at Tjusta. The 256 finest tiles occupy a 4,096 m square. Comparing all
 16 original file hashes, every retained float and every discarded cell proved the cropped 1 GiB cache carries
-the same spatial samples as the old 16 GiB cache. Generate that extent with the canopy builder?s
+the same spatial samples as the old 16 GiB cache. Generate that extent with the canopy builder’s
 `--tight-grid` option. Preserve the crop receipt when replacing an older production cache.
 [Measured core](../geo_data/course-v2/tjusta/vegetation/canopy-grid-2026-12-06.json)
+
+On the tenth fairway, a rectangular review window introduced a 4.15 m straight join across the photographed
+bank. The same operation introduced joins of 10.03 m on the eleventh and 3.99 m on the fourteenth.
+Check the splice against the source boundary and join the two outlines where the photographed banks meet.
+The rebuilt outlines passed 106 dated stations on 29 arcs. On eleven, three independent June stations placed
+the near collar within 0.70 m and a separate approach point remained 9.26 m inside. Future shared traces use
+the continuous photo fit by default. Review requires dated controls when the route has playing fairways.

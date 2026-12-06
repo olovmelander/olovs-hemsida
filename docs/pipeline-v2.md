@@ -327,15 +327,18 @@ showed; a ground that sets none is traced as Bro Hof was:
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
-Dated mowing controls live in each routing’s `mapping/fairway-edges.json`. Set `fairwayEdgeEvidence` on the routing
-to fit continuous RGBI and texture profiles through the finished mower-smoothed ring. The final centimetre-rounded
-polygon must pass every readable reference station at trace and review. A routing can use `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
+The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed ring by default.
+It reads dated controls from the routing’s `mapping/fairway-edges.json`. A routing can name a different evidence
+file with `fairwayEdgeEvidence`. Draft tracing can run before a survey exists. Review and export require the dated
+controls for a shared-tracer routing with playing fairways. The final centimetre-rounded polygon must pass every
+readable reference station. Set `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
 --build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
 and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
 needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
 
 A visually confirmed approach and collar can also supply a pair of interior control points.
-Each `turfControls` entry names the feature, dated tile, observed short-turf point, excluded point and reason.
+Each `turfControls` entry names the feature, dated tile, the observed inside or outside points and the reason.
+Keep an obscured side unscored and record what prevented identification.
 The trace and both exported mode boundaries must retain the approach and leave the excluded turf clear of
 every playing fairway. Course Doctor identifies the hole, feature and measured distance when either point fails.
 

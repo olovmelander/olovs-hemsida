@@ -109,18 +109,19 @@ export function assessFairwayEdges(surfaces, evidence) {
     for (const control of evidence.turfControls ?? []) {
       const { id, featureId, tile, inside, outside, observation } = control;
       const ring = rings.get(featureId);
-      if (!id || ids.has(id) || !ring || !evidence.sources[tile] || !observation?.trim()
-        || ![inside, outside].every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
+      const points = [inside, outside].filter(p => p != null);
+      if (!id || ids.has(id) || !ring || !evidence.sources[tile] || !observation?.trim() || !points.length
+        || !points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
         throw Error('Invalid fairway turf control ' + id);
       ids.add(id);
       // The approach must survive in this ring. No playing fairway may paint the surveyed collar.
-      const insideClearance = -polySD(...inside, ring);
-      const outsideClearance = Math.min(...Array.from(rings.values(), other => polySD(...outside, other)));
-      const passed = insideClearance > 0 && outsideClearance > 0;
-      turfControls.push({ id, featureId, tile, inside, outside, observation, status: passed ? 'passed' : 'failed',
-        insideClearanceMetres: round(insideClearance), outsideClearanceMetres: round(outsideClearance) });
-      if (insideClearance <= 0) errors.push(featureId + ' / ' + id + ' misses observed fairway turf');
-      if (outsideClearance <= 0) errors.push(featureId + ' / ' + id + ' paints observed non-fairway turf');
+      const insideClearance = inside ? -polySD(...inside, ring) : null;
+      const outsideClearance = outside ? Math.min(...Array.from(rings.values(), other => polySD(...outside, other))) : null;
+      const passed = [insideClearance, outsideClearance].every(d => d === null || d > 0);
+      turfControls.push({ id, featureId, tile, role: control.role, inside, outside, observation, status: passed ? 'passed' : 'failed',
+        insideClearanceMetres: inside ? round(insideClearance) : null, outsideClearanceMetres: outside ? round(outsideClearance) : null });
+      if (inside && insideClearance <= 0) errors.push(featureId + ' / ' + id + ' misses observed fairway turf');
+      if (outside && outsideClearance <= 0) errors.push(featureId + ' / ' + id + ' paints observed non-fairway turf');
     }
     const retired = new Set();
     for (const decision of surfaces.provenance.retiredFairways ?? []) {
@@ -149,23 +150,38 @@ export function assessFairwayEdges(surfaces, evidence) {
   return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, turfControls, errors };
 }
 
-/** A missing configured evidence file fails. Layouts without a reference set report unmeasured. */
+export function fairwayReference(buildDir, override) {
+  if (override) return { file: override, registered: true };
+  const mapping = path.join(buildDir, 'mapping');
+  let config = path.join(mapping, 'trace-config.json');
+  if (!fs.existsSync(config) && fs.existsSync(path.join(mapping, 'course-input.json'))) {
+    const sibling = read(path.join(mapping, 'course-input.json')).siblingSurfaces;
+    if (sibling) config = path.join(path.dirname(path.resolve(mapping, sibling)), 'trace-config.json');
+  }
+  const configured = fs.existsSync(config) && read(config).courses?.find(c =>
+    c.outDir && path.basename(path.dirname(c.outDir)) === path.basename(path.resolve(buildDir)))?.fairwayEdgeEvidence;
+  return configured ? { file: path.resolve(path.dirname(path.resolve(buildDir)), configured), registered: true }
+    : { file: path.join(mapping, 'fairway-edges.json'), registered: false };
+}
+
+/** Allow draft inspection without a survey. A traced routing must pass its dated survey at review. */
 export function fairwayEdgeAssessment(buildDir, options = {}) {
   try {
     const mapping = path.join(buildDir, 'mapping');
-    let configPath = path.join(mapping, 'trace-config.json');
-    let evidencePath = options.evidencePath ?? path.join(mapping, 'fairway-edges.json');
-    if (!options.evidencePath && !fs.existsSync(evidencePath)) {
-      if (!fs.existsSync(configPath) && fs.existsSync(path.join(mapping, 'course-input.json'))) {
-        const sibling = read(path.join(mapping, 'course-input.json')).siblingSurfaces;
-        if (sibling) configPath = path.join(path.dirname(path.resolve(mapping, sibling)), 'trace-config.json');
-      }
-      const configured = fs.existsSync(configPath) && read(configPath).courses?.find(c =>
-        path.basename(path.dirname(c.outDir)) === path.basename(path.resolve(buildDir)))?.fairwayEdgeEvidence;
-      if (!configured) return { status: 'unmeasured', features: [], arcs: [], holes: [], errors: [] };
-      evidencePath = path.resolve(path.dirname(path.resolve(buildDir)), configured);
+    const reference = fairwayReference(buildDir, options.evidencePath);
+    if (!reference.registered && !fs.existsSync(reference.file)) {
+      const empty = { features: [], arcs: [], holes: [], errors: [] };
+      if (!options.requireMeasured) return { ...empty, status: 'unmeasured' };
+      const surfaces = read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson'));
+      if (surfaces.type !== 'FeatureCollection' || surfaces.crs?.properties?.name !== 'EPSG:3006'
+        || !Array.isArray(surfaces.features) || !surfaces.features.every(f => f?.properties?.kind && f.geometry?.type === 'Polygon')
+        || !surfaces.features.some(f => f.properties.kind === 'green' && f.geometry.coordinates?.[0]?.length >= 4))
+        throw Error('A projected playing-surface collection with a green is required to establish fairway coverage');
+      const pieces = surfaces.features.filter(f => f.properties.kind === 'fairway');
+      if (pieces.length) throw Error(`${pieces.length} traced fairway pieces lack independent dated measurements at ${reference.file}`);
+      return { ...empty, status: 'no-fairways' };
     }
-    return assessFairwayEdges(read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson')), read(evidencePath));
+    return assessFairwayEdges(read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson')), read(reference.file));
   } catch (error) {
     return { status: 'failed', features: [], arcs: [], holes: [], errors: [error.message] };
   }
@@ -173,9 +189,9 @@ export function fairwayEdgeAssessment(buildDir, options = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const { values } = parseArgs({ options: { build: { type: 'string' }, surfaces: { type: 'string' },
-    evidence: { type: 'string' }, check: { type: 'boolean' }, json: { type: 'boolean' } } });
+    evidence: { type: 'string' }, check: { type: 'boolean' }, 'require-measured': { type: 'boolean' }, json: { type: 'boolean' } } });
   if (!values.build && !(values.surfaces && values.evidence)) throw Error('Supply --build <directory> or --surfaces <GeoJSON> --evidence <JSON>');
-  const report = fairwayEdgeAssessment(values.build ?? '.', { surfacesPath: values.surfaces, evidencePath: values.evidence });
+  const report = fairwayEdgeAssessment(values.build ?? '.', { surfacesPath: values.surfaces, evidencePath: values.evidence, requireMeasured: values['require-measured'] });
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log(`Fairway edges ${report.status}. ${report.arcs.length} dated arcs across ${report.features.length} fairway pieces.`);

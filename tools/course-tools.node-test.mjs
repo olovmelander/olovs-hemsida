@@ -172,6 +172,9 @@ test('a rebuild serves a ground before it has a production profile, and an older
   const fresh = rebuildPlan('new-ground', { root });
   assert.deepEqual(ids(fresh), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'compile', 'inventory'], 'no stages, no quality gate: nothing is published yet');
   assert.ok(fresh.find(step => step.id === 'trace').commands[0].includes('newbuild/mapping/trace-config.json'));
+  const edgeChecks = fresh.find(step => step.id === 'review').commands.filter(command => command.some(arg => arg.endsWith('/fairway-edge.mjs')));
+  assert.ok(edgeChecks.find(command => command.includes('newbuild')).includes('--require-measured'));
+  assert.ok(!edgeChecks.find(command => command.includes('newninebuild')).includes('--require-measured'));
   assert.ok(!fresh[0].commands[0].includes('--check'), 'a ground that is in no table yet is not failed for it before it can trace');
   assert.ok(rebuildPlan('angso')[0].commands[0].includes('--check'), 'a published ground is held to its tables');
   assert.deepEqual(ids(rebuildPlan('new-ground', { root, to: 'review' })).at(-1), 'review');

@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { readPack, inflateStream } from '../../course-pack/lib.mjs';
 import { softened } from '../../../apps/golf/src/map/softened-ring.mjs';
 import { smoothMownEdges } from '../../../apps/golf/src/engine/ring-smoothing.mjs';
-import { assessFairwayEdges } from './fairway-edge.mjs';
+import { assessFairwayEdges, fairwayEdgeAssessment, fairwayReference } from './fairway-edge.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -60,13 +60,19 @@ export function checkExportedFairways(surfaces, frame, model, vectors, evidence)
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const { values: v } = parseArgs({ options: { build: { type: 'string' }, surfaces: { type: 'string' },
-    model: { type: 'string' }, pack: { type: 'string' }, check: { type: 'boolean' }, json: { type: 'boolean' } } });
+    model: { type: 'string' }, pack: { type: 'string' }, evidence: { type: 'string' }, 'require-measured': { type: 'boolean' },
+    check: { type: 'boolean' }, json: { type: 'boolean' } } });
   if (!v.build || !v.pack) throw Error('Supply --build <directory> and --pack <pack.bin>. Optionally override --surfaces and --model.');
-  const mapping = path.join(v.build, 'mapping'), evidencePath = path.join(mapping, 'fairway-edges.json');
-  const evidence = fs.existsSync(evidencePath) ? read(evidencePath) : null;
+  const mapping = path.join(v.build, 'mapping'), reference = fairwayReference(v.build, v.evidence);
+  const evidence = reference.registered || fs.existsSync(reference.file) ? read(reference.file) : null;
   const vectors = JSON.parse(inflateStream(readPack(fs.readFileSync(v.pack)).sv));
   const result = checkExportedFairways(read(v.surfaces ?? path.join(mapping, 'playing-surfaces.geojson')), read(path.join(mapping, 'course-input.json')).frame,
     read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence);
+  if (!evidence && v['require-measured']) {
+    const coverage = fairwayEdgeAssessment(v.build, { surfacesPath: v.surfaces, requireMeasured: true });
+    result.errors.push(...coverage.errors);
+    result.status = result.errors.length ? 'failed' : coverage.status;
+  }
   if (v.json) console.log(JSON.stringify(result, null, 2));
   else {
     console.log(`Exported fairways ${result.status}. ${result.vertices} vertices, greatest pack displacement ${result.maximumVertexErrorMetres.toFixed(5)} m.`);

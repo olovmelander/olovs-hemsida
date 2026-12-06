@@ -147,7 +147,8 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   if (!home) say('known', 'outlines', 'built with its own older builder: no decision files, no ring sheets, no deck or sand measurement');
   else {
     // An older ground's outlines exported for the looks (export-model-surfaces.mjs) are its own builder's, not decisions.
-    if (isExported(home)) {
+    const exported = isExported(home);
+    if (exported) {
       const stale = exportErrors(home);
       say(stale.length ? 'broken' : 'known', 'outlines', stale.length ? stale.join('; ')
         : 'built with its own older builder; its published outlines are exported for the looks (ring sheets, decks, sand)',
@@ -157,7 +158,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
-      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build))));
+      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported })));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
         evidence: `${x.build}/mapping/ring-review.json`, run: `node packages/course-geo/mapping/ring-review.mjs --build ${x.build}` });
@@ -265,6 +266,7 @@ export function fairwayFindings(routing, report) {
   const common = { about: 'fairway edges', routing: routing.slug, evidence: `${routing.build}/mapping/fairway-edges.json`,
     run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --json` };
   if (report.status === 'unmeasured') return [{ ...common, level: 'todo', text: `${routing.slug}: no independent fairway boundary measurements` }];
+  if (report.status === 'no-fairways') return [{ ...common, level: 'ok', text: `${routing.slug}: the traced playing surfaces contain no fairways` }];
   const failed = report.arcs.filter(arc => arc.status === 'failed').map(arc => {
     const feature = report.features.find(f => f.id === arc.featureId);
     const residuals = arc.samples.map(s => s.normalErrorMetres).filter(Number.isFinite);
@@ -277,8 +279,8 @@ export function fairwayFindings(routing, report) {
   for (const control of wrongTurf) {
     const hole = report.features.find(f => f.id === control.featureId)?.hole;
     const offsets = [];
-    if (control.insideClearanceMetres <= 0) offsets.push(`the observed approach is ${-control.insideClearanceMetres} m outside`);
-    if (control.outsideClearanceMetres <= 0) offsets.push(`the observed non-fairway turf is ${-control.outsideClearanceMetres} m inside`);
+    if (control.inside && control.insideClearanceMetres <= 0) offsets.push(`the observed approach is ${-control.insideClearanceMetres} m outside`);
+    if (control.outside && control.outsideClearanceMetres <= 0) offsets.push(`the observed non-fairway turf is ${-control.outsideClearanceMetres} m inside`);
     failed.push({ ...common, level: 'broken', hole, feature: control.featureId, observed: control,
       expected: 'Keep the photographed approach and exclude the surveyed non-fairway turf.',
       text: `${routing.slug} hole ${hole}: ${offsets.join(' and ')} the fairway. ${control.observation}` });
