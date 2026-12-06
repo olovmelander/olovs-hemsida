@@ -462,7 +462,7 @@ function syntheticCapture(expected){
     const panels=plan.panels.map(role=>({...image(kind==='hole'?id+'-'+role+(role==='photo'?'.png':'.jpg'):id+'.jpg',role,
       role==='map'?824:role==='detailed-mobile-emulation'?412:1280,role==='map'?1830:role==='detailed-mobile-emulation'?915:720),
       ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
-      ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
+      ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,rendererSha256:candidate.photo.rendererSha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
       camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
   });
@@ -482,6 +482,7 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
       [r=>r.sheets[0].panels.at(-1).source.coverage=.2,/source photograph/],
+      [r=>r.sheets[0].panels.at(-1).source.rendererSha256='0'.repeat(64),/source photograph/],
       [r=>r.sheets[0].panels.at(-1).source.windows[0].captured=['2020-04-04'],/source photograph/],
       [r=>r.sheets.find(s=>s.plan.kind==='winter-campus').winter=false,/winter setting/],
       [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
@@ -526,6 +527,17 @@ test('Dropping the observed crown and cutting a wet ribbon fail separately while
 
 import { readVectors, visualPlayerEntry } from './visual-candidate.mjs';
 import { rendererAffectsRoute, visualEditDigest } from './visual-impact.mjs';
+
+test('only the reviewed session-response edit omits new course pictures', () => {
+  const cloud = 'apps/golf/src/shell/cloud.mjs';
+  const sessionRepair = 'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2';
+  const rollback = '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533';
+  assert.equal(rendererAffectsRoute(cloud, sessionRepair), false);
+  assert.equal(rendererAffectsRoute(cloud, rollback), false);
+  const extraUI = visualEditDigest('@@ -1 +1 @@\n-status.hidden = true;\n+status.hidden = false;\n');
+  assert.equal(rendererAffectsRoute(cloud, extraUI), true);
+  assert.equal(rendererAffectsRoute('apps/golf/src/map/map-session.js', sessionRepair), true);
+});
 
 test('release selection scopes the measured-mat renderer to its ground and preserves a matching prepared refresh', () => {
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
