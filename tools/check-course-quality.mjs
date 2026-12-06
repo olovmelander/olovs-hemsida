@@ -17,7 +17,7 @@
  *     and no white run crosses a hole's line of play, which that rule takes as in bounds.
  *
  * Usage:
- *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public] [--phase before-bake|after-bake] [--phase before-bake|after-bake]
+ *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public] [--phase before-bake|after-bake]
  */
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
