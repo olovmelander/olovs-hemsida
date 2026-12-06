@@ -386,7 +386,12 @@ test('repository inventory plans Laserdata and tree-height controls for every ho
        Measured hole by hole against the preceding committed migration: no other
        hole on any course moves, and uniqueGroundWindowCount stays 367 because
        neighbours still reach those windows. */
-    requestedWindowReferences: 1279,
+    /* Comparing all 252 holes with the published inventory identified only Tjusta 14.
+       The earlier fairway reached E669393.48. The rebuilt green is the easternmost
+       playing surface at E669387.50. Its 48 m buffer ends west of E669440, so the
+       two eastern window references drop out (6 -> 4). Both windows still serve
+       neighbouring holes. */
+    requestedWindowReferences: 1277,
     groundsWithDiscovery: plan.grounds.filter(ground =>
       ground.discoveryState === 'checksummed-snapshot-available').length,
     productionEnabled: false,
