@@ -554,16 +554,79 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.ok(!older.some(finding => finding.about === 'ring review' || finding.about === 'sand'), 'no record is asked of a ground that never had the step');
 });
 
-test('the first quality finding names the failed input, including a real unprepared course', async () => {
+test('Doctor sends missing and stale baked products to the producing stage and keeps source validation separate', async t => {
+  const { preparationForPictures } = await import('./check-course-quality.mjs');
+  const { preparationFindings } = await import('./course-doctor.mjs');
+  const pub = path.join(ROOT, 'apps/golf/public');
+  const slugs = ['bro-hof-stadium', 'bro-hof-castle'];
+  const copy = temporary(t);
+  const read = f => JSON.parse(fs.readFileSync(path.join(pub, f), 'utf8'));
+  const player = read('courses/index.json'), graph = read('courses/v2-index.json');
+  for (const { manifest } of graph.courses.filter(c => slugs.includes(c.slug)))
+    put(copy, manifest.url, fs.readFileSync(path.join(pub, manifest.url)));
+  put(copy, 'courses/v2-index.json', JSON.stringify(graph));
+  const [stadium, castle] = slugs.map(slug => player.courses.find(c => c.slug === slug));
+  // A checkout undergoing a shared shader edit can legitimately have stale live Bro bakes.
+  // Start with the two real pack/ground pairs and their correct registrations in this private catalogue.
+  const { courseSourceRevisions } = await import('./course-source-revision.mjs');
+  const { preparedWaterIdentity } = await import('../apps/golf/src/engine/prepared-water.mjs');
+  const revisions = courseSourceRevisions(ROOT, slugs);
+  for (const meta of [stadium, castle]) {
+    const { manifest } = graph.courses.find(c => c.slug === meta.slug);
+    const groundSha256 = read(manifest.url).groundManifest.sha256;
+    const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
+    if (meta.preparedWater) put(copy, ref.url, fs.readFileSync(path.join(pub, ref.url)));
+    ref.identity = await preparedWaterIdentity({ meta, groundSha256, revision: revisions[meta.slug] });
+    if (!meta.preparedWater) ref.revision = revisions[meta.slug];
+  }
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const healthy = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+  assert.deepEqual(preparationFindings('bro-hof', healthy), []);
+  const { preparedWaterDrawProof } = await import('./course-draw-proof.mjs');
+  const bytesPath = path.join(copy, stadium.preparedWater.url);
+  const bytes = fs.readFileSync(bytesPath);
+  fs.rmSync(bytesPath);
+  for (const reason of ['file missing', 'bytes changed']) {
+    const draw = preparedWaterDrawProof({ meta: stadium, publicRoot: copy });
+    assert.match(draw.preparationIssue, new RegExp(reason));
+    const broken = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+    assert.equal(broken.stale[0].drawError, draw.errors[0]);
+    assert.match(preparationFindings('bro-hof', broken)[0].run, /gpu-pass.*--only bro-hof-stadium$/);
+    fs.writeFileSync(bytesPath, Buffer.from('broken'));
+  }
+  fs.writeFileSync(bytesPath, bytes);
+  (stadium.preparedWater ?? stadium.preparedWaterUnsupported).identity = '0'.repeat(64);
+  delete castle.preparedWater;
+  delete castle.preparedWaterUnsupported;
+  put(copy, 'courses/index.json', JSON.stringify(player));
+  const altered = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs);
+  assert.equal(altered.stale[0].slug, stadium.slug);
+  assert.equal(altered.unvalidated[0].releasedInputs, true);
+  const [restore] = preparationFindings('bro-hof', altered);
+  assert.equal(restore.stage, 8);
+  assert.match(restore.run, /gpu-pass.*--only bro-hof-stadium,bro-hof-castle/);
+  assert.deepEqual(restore.after, ['node tools/check-course-quality.mjs --ground bro-hof --phase after-bake']);
+
+  const current = { ...healthy, pending: [{ slug: 'tjusta', packSha256: 'fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371' }] };
+  const [capture] = preparationFindings('tjusta', current);
+  assert.equal(capture.stage, 8);
+  assert.equal(capture.run, 'node tools/course-review-pictures.mjs --ground tjusta');
+  assert.deepEqual(capture.after, ['node tools/gpu-pass.mjs --only tjusta', 'node tools/check-course-quality.mjs --ground tjusta --phase after-bake']);
+  const [unvalidated] = preparationFindings('tjusta', { ...healthy, unvalidated: [{ slug: 'tjusta', message: 'validation differs' }] });
+  assert.equal(unvalidated.stage, 5);
+  assert.match(unvalidated.run, /configure --to promote/);
+});
+
+test('the first quality finding describes an independent draw fault', async () => {
   const { groundFacts } = await import('./course-walkthrough.mjs');
   const facts = groundFacts('tjusta');
-  const message = 'tjusta: published detailed water preparation missing';
-  // Replay the error from the first validated pack after its real water bake is present.
+  const message = 'tjusta: mapped and detailed geometry disagree at a dry island';
   const quality = { ...facts.quality, errorMessages: [message], errors: 1 };
   const failed = (await examine('tjusta', { ...facts, quality })).find(f => f.about === 'quality gate');
   assert.equal(failed.level, 'broken');
   assert.equal(failed.text, message);
-  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
+  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta');
+
 });
 
 test('white stakes never rule a shot onto a hole\'s own fairway or green out, as Spela reads them', async () => {
@@ -838,6 +901,8 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const review = 'output/course-workflow/demo/stages/mapping/review';
   put(root, `${review}/review.json`, '{"trace":1}');
   put(root, 'geo/acquisition.json', '{}');
+  const renderer = 'packages/course-workflow/render-source-overlays.py';
+  put(root, renderer, 'first renderer');
   const plan = { status: 'not-run', sourceDirectory: 'demobuild/cache/ortho/2025', command: ['python', 'packages/course-workflow/render-source-overlays.py',
     '--review', `${review}/review.json`, '--acquisition', 'geo/acquisition.json', '--acquisition-sha256', sha('{}'),
     '--source-dir', 'demobuild/cache/ortho/2025', '--out', 'demobuild/cache/ortho/2025/cache/overlays'] };
@@ -848,7 +913,7 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const draw = (command, cwd) => {
     runs.push({ command, cwd });
     const out = command[command.indexOf('--out') + 1];
-    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1] }));
+    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1], rendererSha256: sha(fs.readFileSync(command[0], 'utf8')) }));
   };
   const first = ensureOverlays('demo', root, draw);
   assert.equal(first.status, 'drawn');
@@ -859,8 +924,13 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   put(root, `${review}/review.json`, '{"trace":2}');
   const second = ensureOverlays('demo', root, draw);
   assert.equal(second.status, 'drawn');
-  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}`);
+  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}-${sha('first renderer').slice(0,12)}`);
   assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
+  put(root, renderer, 'corrected palette');
+  const recoloured = ensureOverlays('demo', root, draw);
+  assert.equal(recoloured.status, 'drawn');
+  assert.notEqual(recoloured.out, second.out);
+  assert.equal(ensureOverlays('demo', root, () => assert.fail('same corrected palette')).out, recoloured.out);
   put(root,'geo/acquisition.json','{"year":2025}');
   assert.throws(()=>ensureOverlays('demo',root,draw),/changed source acquisition/);
   plan.command[plan.command.indexOf('--acquisition-sha256')+1]=sha('{"year":2025}');
