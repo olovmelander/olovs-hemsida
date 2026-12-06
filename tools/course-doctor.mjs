@@ -563,7 +563,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
         const revisions = courseSourceRevisions(ROOT, slugs);
         if (reference) {
           findings.push(...await gpuReferenceFindings(ROOT, slugs, revisions));
-          findings.push(rehearsalReferenceFinding(ROOT, groundId, rehearsalPlan().map(step => step.id)));
+          findings.push(await rehearsalReferenceFinding(ROOT, groundId, rehearsalPlan().map(step => step.id), slugs));
           findings.push(documentFinding(ROOT, 'docs/pipeline-v2.md', () => new Map([['catalogue', catalogueTable()]]), 'catalogue',
             'node tools/course-walkthrough.mjs --catalogue'));
         }
