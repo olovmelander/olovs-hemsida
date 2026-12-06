@@ -419,3 +419,13 @@ A phone map can apply two water treatments to the same bank. At Tjusta 13, five 
 The same access road looked angular on the phone and curved in Detailed at Tjusta?s clubhouse. Detailed fitted a curve through the way?s surveyed vertices; the phone painted the straight chords and gave every road and parking area the same dark surface. At the machine hall the centrelines differed by over 2 m. Check the transport fit, width and material used by the final map painter against the detailed model. Tjusta?s access and Bro Hof?s tagged asphalt and gravel roads exercise the check; sharp junctions and the distant road policy stay intact.
 
 A winter atlas can contain bare branches while the player draws solid crowns. At Tjusta’s clubhouse the birch and oak atlases contained zero leaf texels after the season switched. Yet the single-sample temporal camera drew 2,559 wood pixels in one patch, against 145 in a four-sample control. Compositing the filtered wood over opaque terrain reduced the temporal count to 233 and retained visible twigs. At Bro Hof Stadium hole 3 the same check reduced the broadleaf contribution from 14,929 pixels to 4,394. The winter capture inspects materials on the actual near and distant batches. See the [native comparison](courses/images/tjusta-winter-bare-branches.jpg).
+
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)

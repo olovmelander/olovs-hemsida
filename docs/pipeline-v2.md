@@ -581,6 +581,7 @@ Each row is a fault that happened, and what stands in its way now.
 
 | Fault | Caught by | Stage |
 | --- | --- | --- |
+| A tool-only push would publish an earlier player whose visual review failed | Before Cloudflare runs the browser journeys, read the public Worker revision with `node tools/deployed-course-base.mjs` and run `node packages/course-workflow/cli.mjs check-new --base-ref <live-commit>`. A changed live revision is checked again before migrations. The public smoke verifies the admitted commit and the served assets. | 9 |
 | An outline off the photo (an old OSM sketch, a deck since rebuilt) | ring sheets and the recorded review | 3 |
 | A tee far from its card length | the card column of the walkthrough and the trace report | 3 |
 | A decision file that cannot be traced (a card tee without a deck, an OSM id that is gone) | `check-decisions.mjs` | 3 |
