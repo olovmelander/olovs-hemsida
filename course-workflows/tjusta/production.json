@@ -56,7 +56,7 @@
       },
       "card": {
         "path": "tjustabuild/card.json",
-        "sha256": "794051184589b9bd901cb662a030360f57e9d6615768bc5b7576c8d58cb5b931"
+        "sha256": "c708dcc61d432f0bb9b498de529e6838b34037965a24918f49ad7ee281f231a1"
       },
       "cover": null,
       "strokeIndexStatus": "unverified",
@@ -113,7 +113,7 @@
     },
     {
       "path": "tjustabuild/reference/club-scorecard.json",
-      "sha256": "65ac97c876abc3135fd03948a8bc6856bb61bf4085263d7b98f114659d9945c1"
+      "sha256": "5949327cbd3188c3741cd440978fb154fc9db8118ab4f52768610c20af919c22"
     },
     {
       "path": "tjustabuild/mapping/fairway-edges.json",
@@ -145,15 +145,31 @@
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
-      "sha256": "2e7fdcd60490bcce5d39558b90a7ee848b0d0c74a83927f62abaaee6b449b81a"
+      "sha256": "0a1e74107eca82ca3e7e396cb9418d35889109aa60f42079dc09abea456d8b54"
     },
     {
       "path": "tjustabuild/facilities/photo-review.json",
-      "sha256": "2cdc22c973c9a8bd8fbde9bca8cb16a688ce888a885e98bbefacde5d5b0b1ed9"
+      "sha256": "d0a1011919fe805e244caa440e4cb08b87202a2486c150c56cf563f012b98a4c"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
       "sha256": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80"
+    },
+    {
+      "path": "tjustabuild/reference/club-archive-2026-12-06.json",
+      "sha256": "c4e3492e4bbcb964c23691a7bd88af4fb22da380959b86a8c4551cbeedc60906"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json",
+      "sha256": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
+      "sha256": "7d2aeb9727c15172b7b5cfb6c3a0731f6fceb42cbe79188167881eb02b9041bf"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/water/water-decisions.json",
+      "sha256": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628"
     }
   ],
   "review": {
@@ -173,7 +189,7 @@
     "notes": "Imagery source pixels and captures stay local. Empty or unknown categories require review; counts never approve geography.",
     "acquisition": {
       "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
-      "sha256": "3cef7bd241bd1cf19c5c5469e0f22fff46c601a4ac9a061e8374e72891162d6a"
+      "sha256": "9f915190ef5c8e935f2c72790ffd1672ce0665789ac64136b24846b2a9f94c30"
     }
   }
 }
