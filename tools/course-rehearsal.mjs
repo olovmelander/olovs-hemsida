@@ -99,6 +99,18 @@ function execute(command, cwd, log) {
 
 const git = (args, cwd = ROOT) => { const run = spawnSync('git', args, { cwd, encoding: 'utf8' }); if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr.trim()}`); return run.stdout.trim(); };
 
+export function failedRehearsalReason(step, output, ground) {
+  if (step === 'check-new') {
+    try {
+      const report = JSON.parse(output.slice(output.indexOf('\n{') + 1));
+      const blocked = report.grounds.filter(item => !item.ready);
+      const first = blocked.find(item => item.groundId === ground) ?? blocked[0];
+      if (first?.errors?.length) return first.groundId + ': ' + first.errors[0] + ' (' + blocked.length + ' rejected grounds, see log)';
+    } catch { /* A crashed command can produce plain text instead of its JSON result. */ }
+  }
+  return output.split(/\r?\n/).find(line => /Error(?:\s*\[.*?\])?:|failed:|^not ok |^\s*×|^FAIL\b/i.test(line))?.trim().slice(0, 360);
+}
+
 async function main() {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground'), ref = flag('ref') ?? 'HEAD', base = flag('base') ?? 'origin/main', only = (flag('only') ?? '').split(',').filter(Boolean);
@@ -159,7 +171,7 @@ async function main() {
       sha256: createHash('sha256').update(bytes).digest('hex') });
     if (code) {
       receipt.failedStep = step.id;
-      receipt.reason = bytes.toString('utf8').split(/\r?\n/).filter(line => /fail|error|blocking|required/i.test(line)).at(-1)?.slice(0, 360);
+      receipt.reason = failedRehearsalReason(step.id, bytes.toString('utf8'), groundId);
     }
     save();
     console.log(code ? `FAILED${again ? ' twice' : ''} (${seconds} s)` : again ? `ok on its second run (${seconds} s): the first failed, see ${path.relative(ROOT, log)}` : `ok (${seconds} s)`);

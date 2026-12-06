@@ -26,7 +26,7 @@ import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { looksOwed } from '../packages/course-geo/mapping/ring-review.mjs';
 import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course-rebuild.mjs';
-import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
+import { NOT_REHEARSED, failedRehearsalReason, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
@@ -87,6 +87,11 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
   assert.equal(inspect(data).level, 'ok');
   assert.match(inspect({ ...data, steps: steps.slice(1) }).text, /install/);
   assert.match(inspect({ ...data, status: 'failed', failedStep: 'check-new' }).text, /failed at check-new/);
+  const failure = '$ node check-new\n' + JSON.stringify({ grounds: [
+    { groundId: 'bro-hof', ready: false, errors: ['needs new review'] },
+    { groundId: 'tjusta', ready: false, errors: ['review refers to the previous candidate'] },
+  ] });
+  assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
   assert.match(inspect({ ...data, built: { ...identity, player: {} } }).text, /different player/);
