@@ -273,7 +273,7 @@ try {
     if (settings) return settings;
     settings = buildSettings({
       courses, onBack: back,
-      onSection: section => { if (location.hash === '#installningar/' + section) settings.focusSection(section); else replace('installningar/' + section); },
+      onSection: section => { if (location.hash === '#installningar/' + section) settings.focusSection(section); else go('installningar/' + section); },
       onBag: () => go('installningar/bag', { bagDraft: history.state?.bagDraft, bagOwner: history.state?.bagOwner }),
       onBagDraft: draft => { if (location.hash === '#installningar/bag') patchHistory({ bagDraft: draft, bagOwner: getCloudState().user?.id ?? null }); },
       onBagClosed: () => {
