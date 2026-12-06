@@ -3,8 +3,11 @@
 Tjusta Golfklubb's one eighteen runs round a working farm at Tjusta Gård, Rosersberg, south-east of Arlanda: half
 of it over open fields with ponds and ditches, half through spruce wood, home to a red barn that is the clubhouse.
 It was built on 26 November 2026 with [pipeline v2](../pipeline-v2.md) from the sources in
-[its dossier](tjusta-source-research.md); the club publishes no hole map, so the routing is read from four photo
-years, the laser and a guide's hole plates, and nobody who has played it has looked at it yet.
+[its dossier](tjusta-source-research.md). Four aerial surveys and the laser locate the playing surfaces.
+The club’s archived maps and filmed rounds confirm how all 18 holes connect. All 18 tee labels and greens
+on its 2023 map are closest to their matching routes. The five green locations withheld from the fit
+were 10.6 m RMS from the measured routes. The older scorecard reverse independently identifies all 18 greens.
+[Measured map controls](../../tjustabuild/reference/club-archive-2026-12-06.json)
 
 <!-- generated:summary -->
 ## What is there
@@ -48,9 +51,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 
 ## What is known not to be right
 
-- **The routing is not the club's word.** Golf i Sverige's hole plates fit the photo on 16 holes and the two
-  par 3s were read by eye; the card is the one Golf i Sverige and Caddee print alike, and its stroke indexes are
-  unverified. A club map, a printed card or the owner's rounds (`tools/rounds-evidence.mjs`) would settle it.
+- **The par-72 scorecards disagree on twelve stroke indexes.** Golf GameBook in a filmed round on 8 April 2025 agrees with Hole19 on all 18 indexes. The adopted Golf i Sverige/Caddee card gives different indexes on 1, 2, 5, 7, 8, 9, 12, 13, 14, 15, 16 and 17. The club archive locates the course and includes its older par-71 printed card. Its current WHS poster confirms par 72 and the ratings. A current per-hole club card would settle the disputed stroke allocations. [Club archive and comparison](../../tjustabuild/reference/club-archive-2026-12-06.json)
 - **Five candidate tee marks differ from the card by more than 5 m.** Of the 36 rated tee-to-green routes, the residuals over 5 m are 4 Röd −8.9 m, 11 Gul +6.2 m, 16 Gul −8.2 m, 18 Gul −6.9 m and 18 Röd −13.9 m. Hole 16’s back tee lies under crowns. The club plates and published card constrain the hole, but do not locate the grass deck or fix the route by themselves.
 - **The 10th green's front is a guess.** Its rim shows round the north end and the north-west side; the mown
   tongue runs on as the approach with no rim across it, and the east side lies in the wood's shadow on all four

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* Tjusta's routing decisions, written as data with their reasons.
 
-   node tjustabuild/mapping/make-decisions.mjs      writes tjustabuild/mapping/decisions.json
+   node tjustabuild/mapping/make-decisions.mjs --out <new-file>     reproduces the November 2026 seed decisions
 
-   The club publishes no hole map, and OSM has the course's outline, 19 greens and 6 tees from Bing
+   The November intake had not located the club's archived map. OSM has the course's outline, 19 greens and 6 tees from Bing
    (about 2012) but no hole ways. The routing was first read on the 2025-06-14 photo and the
    2021-04-18 leaf-off photo against the par-72 card and the club's local rules (2023, valid from
    2025): out of bounds left of the road on 1, left of the service road on 6 and of the road on 7,
@@ -169,7 +169,9 @@ const out = {
     green: h.green,
   }])),
 };
-const file = path.join(ROOT, 'tjustabuild/mapping/decisions.json');
+const target = process.argv[2] === '--out' && process.argv.length === 4 ? process.argv[3] : null;
+if (!target) throw new Error('Supply --out <new-file> to reproduce the November seeds. The active reviewed decisions are in tjustabuild/mapping/decisions.json.');
+const file = path.resolve(target);
 fs.mkdirSync(path.dirname(file), { recursive: true });
-fs.writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
+fs.writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`, { flag: 'wx' });
 console.log(`wrote ${path.relative(ROOT, file)}: ${Object.keys(holes).length} holes, ${Object.values(holes).reduce((s, h) => s + h.pads.length, 0)} pads`);

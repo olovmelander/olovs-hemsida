@@ -291,7 +291,7 @@
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The club publishes no hole-by-hole card and no hole map."
+      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The 6 December archive search found the club-hosted 18-hole map, 18 hole guides, and an older printed scorecard. The par-72 round and the guides differ on twelve stroke indexes. Sources and dates are in tjustabuild/reference/club-archive-2026-12-06.json."
     }
   ],
   "artifacts": [
@@ -411,14 +411,14 @@
     {
       "id": "routing-unconfirmed",
       "severity": "release-blocking",
-      "description": "The club publishes no hole map and no hole-by-hole card: the routing is read from four photo years and the laser's tee decks against the par-72 card Golf i Sverige and Caddee print alike, the local rules, and Golf i Sverige's 18 hole plates registered on the photo (16 fit; the two par 3s were read by eye). The red tees of holes 4 and 18 are on no plate.",
-      "exitGate": "The owner, the club or a recorded round confirms the hole order and the tees."
+      "description": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The dated par-72 round differs from the adopted guides on twelve stroke indexes.",
+      "exitGate": "Establish the disputed stroke indexes from a current club-issued hole-by-hole card and the disputed tee positions from a dated photograph or survey of the marks."
     },
     {
       "id": "surface-intake-pending",
       "severity": "release-blocking",
-      "description": "The traced surfaces have their recorded ring review and a blind second look with every doubt answered (26 November 2026); the owner's paired overlay review of all 18 holes is still to come. Seven outlines are stated faults: six bunkers and the 18th tee's extension are newer than the laser's ground.",
-      "exitGate": "Complete paired RGBI source-overlay review and owner acceptance."
+      "description": "Both dated-photo looks cover the current 89 polygons on all 18 holes. The 20 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements.",
+      "exitGate": "Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
     },
     {
       "id": "media-rights-review",

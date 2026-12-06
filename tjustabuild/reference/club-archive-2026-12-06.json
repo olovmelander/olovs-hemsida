@@ -1,0 +1,675 @@
+{
+  "groundId": "tjusta",
+  "reviewedOn": "2026-12-06",
+  "sourceIndex": "https://tjustagolf.se/wp-json/wp/v2/media",
+  "artworkUse": "Reference only. Dates from the club media catalogue indicate upload unless separately attributed.",
+  "officialHistoricCard": {
+    "id": 689,
+    "url": "https://tjustagolf.se/wp-content/uploads/2020/07/stort-scorekort-18-hålsbanan.jpg",
+    "wpDate": "2020-07-14T18:41:06",
+    "sha256": "95b6e32b47c4433a3107015832e24f62bda615ed409615ed120f17c5476c1eff",
+    "edition": "July 2020, before the August par-72 rating. Only Gul and Röd appear.",
+    "strokeIndex": [
+      3,
+      9,
+      11,
+      17,
+      13,
+      15,
+      7,
+      5,
+      1,
+      6,
+      2,
+      16,
+      18,
+      8,
+      4,
+      10,
+      14,
+      12
+    ],
+    "gulMetres": [
+      400,
+      370,
+      133,
+      257,
+      436,
+      127,
+      505,
+      310,
+      393,
+      346,
+      500,
+      130,
+      323,
+      365,
+      332,
+      350,
+      180,
+      376
+    ],
+    "rodMetres": [
+      355,
+      318,
+      128,
+      201,
+      374,
+      127,
+      424,
+      262,
+      335,
+      281,
+      425,
+      105,
+      257,
+      323,
+      280,
+      290,
+      120,
+      300
+    ],
+    "par": [
+      4,
+      4,
+      3,
+      4,
+      5,
+      3,
+      5,
+      4,
+      4,
+      4,
+      5,
+      3,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4
+    ]
+  },
+  "officialOverview": [
+    {
+      "id": 684,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/oversikt1.jpg",
+      "wpDate": "2020-07-14T18:38:46",
+      "sha256": "8952d239f8b06bca3d92fd101618d77b2e0b3febfd269cbb29c23a2617069d4d",
+      "registration": {
+        "image": "native older scorecard reverse",
+        "pixelSize": [
+          552,
+          773
+        ],
+        "routeSha256": "ddf670600833c24ffd7ee2c0f4f6aa0692878ab4d0b3c8cd6830c0c6e64639b1",
+        "coordinates": "Each row gives hole, tee x/y and green x/y in pixels, from the top left. Multiply [x,y,1] by pixelToSweref to obtain EPSG:3006 easting and northing.",
+        "pixelToSweref": [
+          [
+            2.5664599961778647,
+            0.12360997012879173
+          ],
+          [
+            0.12478061070282319,
+            -2.587643369765505
+          ],
+          [
+            668389.1200458602,
+            6612383.768187403
+          ]
+        ],
+        "controls": [
+          [
+            1,
+            275.33,
+            361.33,
+            395.33,
+            313.33
+          ],
+          [
+            2,
+            394.67,
+            276.67,
+            460.67,
+            167.33
+          ],
+          [
+            3,
+            470.67,
+            150.0,
+            480.0,
+            192.67
+          ],
+          [
+            4,
+            501.33,
+            210.0,
+            432.67,
+            298.67
+          ],
+          [
+            5,
+            414.67,
+            326.67,
+            405.33,
+            468.0
+          ],
+          [
+            6,
+            391.33,
+            492.67,
+            365.33,
+            460.0
+          ],
+          [
+            7,
+            344.67,
+            491.33,
+            364.0,
+            670.67
+          ],
+          [
+            8,
+            333.33,
+            684.0,
+            238.67,
+            660.67
+          ],
+          [
+            9,
+            256.0,
+            601.33,
+            270.0,
+            472.67
+          ],
+          [
+            10,
+            208.67,
+            448.0,
+            104.67,
+            454.67
+          ],
+          [
+            11,
+            98.0,
+            490.67,
+            93.33,
+            649.33
+          ],
+          [
+            12,
+            103.33,
+            658.0,
+            52.67,
+            668.0
+          ],
+          [
+            13,
+            49.33,
+            694.0,
+            149.33,
+            730.67
+          ],
+          [
+            14,
+            208.67,
+            720.0,
+            345.33,
+            703.33
+          ],
+          [
+            15,
+            333.33,
+            684.0,
+            306.67,
+            566.0
+          ],
+          [
+            16,
+            275.33,
+            580.0,
+            310.0,
+            466.0
+          ],
+          [
+            17,
+            340.0,
+            413.33,
+            382.0,
+            359.33
+          ],
+          [
+            18,
+            396.67,
+            333.33,
+            266.0,
+            383.33
+          ]
+        ],
+        "training": "Fitted on thirteen green centres. All tee markers and the five named greens were withheld.",
+        "withheldGreens": [
+          1,
+          3,
+          9,
+          12,
+          15
+        ],
+        "withheldGreenRmsMetres": 24.1,
+        "ambiguousTeeGlyphs": [
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "id": 2398,
+      "url": "https://tjustagolf.se/wp-content/uploads/2023/04/Karta_Tjusta_Golf-scaled.jpg",
+      "wpDate": "2023-04-12T17:35:33",
+      "sha256": "bf653de0b0f7998fa9636eb20bbe139bfdc7c7237fa25d0016843fa4dea5ff86",
+      "registration": {
+        "image": "2023 illustrated map resized to 1400 pixels wide",
+        "pixelSize": [
+          1400,
+          939
+        ],
+        "routeSha256": "ddf670600833c24ffd7ee2c0f4f6aa0692878ab4d0b3c8cd6830c0c6e64639b1",
+        "coordinates": "Each row gives hole, tee x/y and green x/y in pixels, from the top left. Multiply [x,y,1] by pixelToSweref to obtain EPSG:3006 easting and northing.",
+        "pixelToSweref": [
+          [
+            0.30467994519756914,
+            1.3364937601704423
+          ],
+          [
+            1.334428640115297,
+            -0.29597787091698335
+          ],
+          [
+            668178.8451602325,
+            6610515.25406673
+          ]
+        ],
+        "controls": [
+          [
+            1,
+            835,
+            524,
+            993,
+            740
+          ],
+          [
+            2,
+            1043,
+            708,
+            1272,
+            767
+          ],
+          [
+            3,
+            1337,
+            784,
+            1254,
+            831
+          ],
+          [
+            4,
+            1228,
+            856,
+            1048,
+            783
+          ],
+          [
+            5,
+            996,
+            775,
+            684,
+            812
+          ],
+          [
+            6,
+            652,
+            814,
+            707,
+            737
+          ],
+          [
+            7,
+            658,
+            713,
+            320,
+            844
+          ],
+          [
+            8,
+            284,
+            820,
+            288,
+            607
+          ],
+          [
+            9,
+            384,
+            615,
+            652,
+            576
+          ],
+          [
+            10,
+            649,
+            439,
+            593,
+            266
+          ],
+          [
+            11,
+            545,
+            253,
+            212,
+            337
+          ],
+          [
+            12,
+            192,
+            360,
+            151,
+            267
+          ],
+          [
+            13,
+            118,
+            266,
+            97,
+            505
+          ],
+          [
+            14,
+            165,
+            582,
+            262,
+            836
+          ],
+          [
+            15,
+            309,
+            819,
+            498,
+            690
+          ],
+          [
+            16,
+            441,
+            650,
+            679,
+            642
+          ],
+          [
+            17,
+            775,
+            677,
+            901,
+            727
+          ],
+          [
+            18,
+            933,
+            720,
+            802,
+            529
+          ]
+        ],
+        "training": "Fitted on thirteen green centres. All tee markers and the five named greens were withheld.",
+        "withheldGreens": [
+          1,
+          3,
+          9,
+          12,
+          15
+        ],
+        "withheldGreenRmsMetres": 10.6,
+        "ambiguousTeeGlyphs": []
+      }
+    },
+    {
+      "id": 2401,
+      "url": "https://tjustagolf.se/wp-content/uploads/2023/04/Karta_Tjusta_Golf-1-scaled.jpg",
+      "wpDate": "2023-04-12T17:52:58",
+      "sha256": "98ab6522a5f57cc3f85fa96e98cce89c166ecdad290ddeb84ee442741cc71104"
+    }
+  ],
+  "officialHoleGuides": [
+    {
+      "hole": 1,
+      "id": 468,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-1.jpg",
+      "wpDate": "2020-07-14T12:02:24",
+      "sha256": "56732e6458b16c4aa398d191aa9240c37a36747a0e4e1f806fb2115a166b05f5"
+    },
+    {
+      "hole": 2,
+      "id": 475,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-21.jpg",
+      "wpDate": "2020-07-14T12:12:02",
+      "sha256": "5b9192e47f5ce90f9eb15022b3d30b022d6b95b151ea0ac2da60dd5927076dc1"
+    },
+    {
+      "hole": 3,
+      "id": 493,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-3.jpg",
+      "wpDate": "2020-07-14T12:27:14",
+      "sha256": "876f5bb1ab87eb5dd586e4dfa07d4e839506214caf787c486b4f2987688e8be7"
+    },
+    {
+      "hole": 4,
+      "id": 499,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-4.jpg",
+      "wpDate": "2020-07-14T12:30:45",
+      "sha256": "2693c4f55b19d61e16011a48aaaaf8826a16330101d2520db96f75c722e733ec"
+    },
+    {
+      "hole": 5,
+      "id": 505,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-5.jpg",
+      "wpDate": "2020-07-14T12:33:10",
+      "sha256": "552c5519e6ba2ff1e96cce88d8f71b35b0dad546b5741b7310e1fc0332ef48cf"
+    },
+    {
+      "hole": 6,
+      "id": 512,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-6.jpg",
+      "wpDate": "2020-07-14T12:37:33",
+      "sha256": "66982384e4fbf1f44e72be4e1814e04baeff73e137210d71b089fbf60e2dfce4"
+    },
+    {
+      "hole": 7,
+      "id": 518,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-7.jpg",
+      "wpDate": "2020-07-14T12:41:05",
+      "sha256": "d4c6bf1d5c19417293540efe48f16679a1a200c076a6841645487a5826edfa69"
+    },
+    {
+      "hole": 8,
+      "id": 524,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-8.jpg",
+      "wpDate": "2020-07-14T12:45:01",
+      "sha256": "eb50400e8d9e9e5bd99aa4d9c1df524cc7cf941f19295e75f8822bbce1a0efc7"
+    },
+    {
+      "hole": 9,
+      "id": 530,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-9.jpg",
+      "wpDate": "2020-07-14T12:47:20",
+      "sha256": "5a401a804f17e6c775f682640ba5f83c0289f7637e1208d7b3e1a398f6c9fc57"
+    },
+    {
+      "hole": 10,
+      "id": 537,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-10.jpg",
+      "wpDate": "2020-07-14T12:49:40",
+      "sha256": "91a3a7130acd083d6c83f25c3d8d192ec7b83669747f43ea8aa84631cc38d4f9"
+    },
+    {
+      "hole": 11,
+      "id": 544,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-11.jpg",
+      "wpDate": "2020-07-14T12:52:28",
+      "sha256": "3f832f263bb79153b62716b6142686932d51b2b5238a6b7bc065e95044b630d3"
+    },
+    {
+      "hole": 12,
+      "id": 551,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-12.jpg",
+      "wpDate": "2020-07-14T12:54:27",
+      "sha256": "49b93fe3112cffacd0224a209eec8970124dfd7102445362f27babe0f98c03c3"
+    },
+    {
+      "hole": 13,
+      "id": 559,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-13.jpg",
+      "wpDate": "2020-07-14T12:56:30",
+      "sha256": "7f31632f6aa0d23d0a17572b147c95f26b25018857c503f66b41d8f1d32fdbaa"
+    },
+    {
+      "hole": 14,
+      "id": 566,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-14.jpg",
+      "wpDate": "2020-07-14T12:58:36",
+      "sha256": "69b3b15dd815892818b0ea8957c51fc6948b3884a7edcb0218378db330cd18f9"
+    },
+    {
+      "hole": 15,
+      "id": 573,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-15.jpg",
+      "wpDate": "2020-07-14T13:00:40",
+      "sha256": "f80ff42142836617f61ddd259c48df22c85e545d8287c7ac58961ca4e5941396"
+    },
+    {
+      "hole": 16,
+      "id": 580,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-16.jpg",
+      "wpDate": "2020-07-14T13:02:46",
+      "sha256": "f2b14772bacef5a362c0610ec27f64ed3bfbdcabcf4f86b79fc6194bd0643623"
+    },
+    {
+      "hole": 17,
+      "id": 587,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-17.jpg",
+      "wpDate": "2020-07-14T13:04:55",
+      "sha256": "15fd3516ddc00bfdcddf4afb3a2129076d953bf1026703a6e4285c1dc88c8d42"
+    },
+    {
+      "hole": 18,
+      "id": 594,
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/hol-18.jpg",
+      "wpDate": "2020-07-14T13:06:56",
+      "sha256": "53672929144cecb0ee54b1c4bc4f4a0c9a6aee93df858dfb979560c06e1b41c7"
+    }
+  ],
+  "firstTeeSign": {
+    "id": 221,
+    "url": "https://tjustagolf.se/wp-content/uploads/2020/07/IMG_8460.jpg",
+    "wpDate": "2020-07-01T11:39:53",
+    "sha256": "a71d6e9280f75571e9342a9b1497378e45f4654adee5a25adb49d140e3699aad",
+    "observed": "Hole 1, par 4, Gul 400 m, Röd 355 m, index 3 on the sign from the July 2020 upload."
+  },
+  "ratingPoster": {
+    "url": "https://tjustagolf.se/wp-content/uploads/2026/04/POSTER-2.png",
+    "sha256": "58064fa046cacb0b0dab7a862752323b9c792fd065a2fbd27664a6e4bb5d2ac4",
+    "observed": "Club-hosted SGF/WHS poster confirms par 72 and Gul men 71.2/127. It does not list per-hole stroke indexes."
+  },
+  "datedRound": {
+    "source": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=1899s",
+    "dateOnCard": "2025-04-08",
+    "card": "Golf GameBook, Tjusta Golfklubb, Gul, course rating 71.2 and slope 127. Only course facts transcribed.",
+    "frames": [
+      {
+        "seconds": 1040,
+        "sha256": "052cebf4d43584f59924e50b2332b43f41cf314f588b14458ee93a9bf5317945"
+      },
+      {
+        "seconds": 1899,
+        "sha256": "68848894506af0b59012f55ad7f84fc0d3533ff74773c521d63bdeaf8f295032"
+      }
+    ],
+    "par": [
+      4,
+      4,
+      3,
+      4,
+      5,
+      3,
+      5,
+      4,
+      4,
+      4,
+      5,
+      3,
+      4,
+      4,
+      4,
+      5,
+      3,
+      4
+    ],
+    "strokeIndex": [
+      11,
+      7,
+      15,
+      13,
+      3,
+      17,
+      1,
+      9,
+      5,
+      8,
+      2,
+      16,
+      12,
+      6,
+      14,
+      4,
+      18,
+      10
+    ]
+  },
+  "comparison": {
+    "guideVsRoundDisagreementHoles": [
+      1,
+      2,
+      5,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "guideVsHistoricTeeLengthDifferences": [
+      {
+        "hole": 6,
+        "tee": "rod",
+        "historic": 127,
+        "guide": 121
+      },
+      {
+        "hole": 16,
+        "tee": "gul",
+        "historic": 350,
+        "guide": 395
+      },
+      {
+        "hole": 16,
+        "tee": "rod",
+        "historic": 290,
+        "guide": 350
+      }
+    ],
+    "finding": "The present guide matches 33 of the 36 historical Gul/Röd distances. The filmed par-72 card agrees with Hole19 on every stroke index and differs from the par-72 guides on 12 of 18. Retain the adopted guide values with disputed indexes named pending a current club-issued per-hole card.",
+    "mapObservations": [
+      "On the 2023 illustration all 18 independently located tee labels and all 18 greens are nearest to the corresponding course endpoints. The 2020 scorecard reverse confirms 18 greens. Holes 8 and 15 share a small indistinct tee glyph in the older drawing. The maps identify corridors at their measured map scale.",
+      "The retired 01-2 triangle lies four metres from the yellow tee, with its centre 13.9 m behind the tee along the initial playing direction. The main fairway begins 95.9 m along the route. The separate oval by the car park registers on the chipping apron, 61.7 m to the side. The illustration establishes the practice area and tee-side location. The precise use of the triangle remains unmeasured.",
+      "Both illustrated maps support the third and twelfth par-3 routings. The ninth shows a short approach to the green. The approach is clear on the 2019 flight and its upper-west edge is obscured on more recent flights. The older hole 15 guide illustrates a wedge before the ditch. The later overview shows a thinner strip. Tracks and mixed turf obscure the current fairway cut there."
+    ]
+  }
+}

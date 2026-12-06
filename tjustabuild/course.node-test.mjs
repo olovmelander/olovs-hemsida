@@ -30,6 +30,13 @@ test('the card is the guide publishers\' par-72 card, cell by cell, in the model
   });
   assert.equal(model.holes.reduce((s, h) => s + h.par, 0), 72);
   assert.deepEqual(card.tees.map(t => t.total), [5878, 4959]);
+  const archive = read('./reference/club-archive-2026-12-06.json');
+  const played = archive.datedRound;
+  assert.deepEqual(played.par, model.holes.map(h => h.par));
+  assert.deepEqual(played.strokeIndex, read('./reference/club-scorecard-hole19.json').holes.map(h => h.index));
+  assert.deepEqual(card.holes.filter((h, i) => h.index !== played.strokeIndex[i]).map(h => h.number),
+    archive.comparison.guideVsRoundDisagreementHoles);
+  assert.equal(archive.comparison.guideVsRoundDisagreementHoles.length, 12);
 });
 
 test('every colour stands on a named platform, at the card\'s own distance, and the route starts there', () => {
@@ -105,6 +112,36 @@ test('every hole runs from the tee to the green the guide plate shows', () => {
     const d = Math.min(...green.map(p => Math.hypot(p[0] - plate.flag[0], p[1] - plate.flag[1])));
     assert.ok(pointInPoly(plate.flag[0], plate.flag[1], green) || d < 6, `hole ${hole.n}: the plate's flag is ${d.toFixed(1)} m off its green`);
     assert.ok(Math.hypot(route[0][0] - plate.tee[0], route[0][1] - plate.tee[1]) < 14, `hole ${hole.n}: the yellow tee is far from the plate's`);
+  }
+});
+
+test('the club overviews identify the tee and green for all 18 corridors, including both short par 3s', () => {
+  const maps = read('./reference/club-archive-2026-12-06.json').officialOverview.filter(m => m.registration);
+  assert.deepEqual(maps.map(m => m.id).sort(), [2398, 684]);
+  const lines = [...routes.features].sort((a, b) => a.properties.hole - b.properties.hole);
+  for (const { id, registration } of maps) {
+    const { pixelToSweref: matrix, withheldGreens, controls } = registration;
+    assert.deepEqual(controls.map(c => c[0]), lines.map(l => l.properties.hole));
+    const heldoutDistances = [];
+    for (const [hole, tx, ty, gx, gy] of controls) {
+      for (const [x, y, endpoint] of [[gx, gy, -1], [tx, ty, 0]]) {
+        const [e, n] = matrix[2].map((origin, i) => origin + x * matrix[0][i] + y * matrix[1][i]);
+        const distances = lines.map(l => {
+          const point = l.geometry.coordinates.at(endpoint);
+          return Math.hypot(e - point[0], n - point[1]);
+        });
+        const nearest = distances.indexOf(Math.min(...distances)) + 1;
+        if (endpoint === 0 && registration.ambiguousTeeGlyphs.includes(hole)) {
+          assert.ok(registration.ambiguousTeeGlyphs.includes(nearest), `map ${id}, shared tee ${hole}`);
+        } else {
+          assert.equal(nearest, hole, `club map ${id}, hole ${hole} ${endpoint === 0 ? 'tee' : 'green'}`);
+        }
+        if (endpoint === -1 && withheldGreens.includes(hole)) heldoutDistances.push(distances[hole - 1]);
+      }
+    }
+    assert.equal(heldoutDistances.length, 5);
+    const rms = Math.hypot(...heldoutDistances) / Math.sqrt(heldoutDistances.length);
+    assert.ok(Math.abs(rms - registration.withheldGreenRmsMetres) < 0.1, `map ${id} held-out green RMS ${rms}`);
   }
 });
 
