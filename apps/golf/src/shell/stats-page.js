@@ -22,8 +22,9 @@ import { parseHistory, shotReviewText } from '../map/map-shots.mjs';
 import { puttCoverage, puttCoverageText, scoreName } from '../map/map-score.mjs';
 import { BAG_KEY, MAP_KEYS, readText } from './settings-store.mjs';
 import { getCloudState, signInWithGoogle, subscribeCloud } from './cloud.mjs';
+import { fetchCourseLeaderboard, fetchCourseStats } from './social-api.mjs';
 import { reliveUrl } from './router.js';
-import { exampleData, inkOn, kindOf, PERIODS, playerStats, SCORE_KINDS } from './stats-model.mjs';
+import { exampleData, exampleSocialData, inkOn, kindOf, perHole, PERIODS, playerStats, SCORE_KINDS } from './stats-model.mjs';
 
 const BASE = import.meta.env.BASE_URL;
 const storage = () => { try { return localStorage; } catch { return null; } };
@@ -287,8 +288,9 @@ function clubRows(clubs) {
 }
 
 /* ---------------------------------------------------------- hole by hole */
-function holeChart(holes) {
+function holeChart(holes, communityHoles = null) {
   if (!holes.length) return '<p class="st-muted">Par saknas för de sparade hålen.</p>';
+  const commByN = communityHoles ? new Map(communityHoles.map(h => [h.holeN, h])) : null;
   const maxUp = Math.max(0, ...holes.map(h => h.toPar)), maxDown = Math.max(0, ...holes.map(h => -h.toPar));
   const span = Math.max(0.5, maxUp + maxDown);
   const upShare = Math.max(0.12, maxUp / span), downShare = Math.max(0.06, maxDown / span);
@@ -302,7 +304,14 @@ function holeChart(holes) {
       const up = h.toPar >= 0;
       const marked = h === worst || (h === best && best !== worst);
       const label = marked ? `<em style="bottom:${up ? `calc(${(share * 100).toFixed(1)}% + 4px)` : '4px'}">${signed(h.toPar, 1)}</em>` : '';
-      return `<button type="button" class="shb-col" data-tip="${esc(JSON.stringify([`Hål ${h.n} · ${signed(h.toPar, 2)}`, `Par ${h.par} · snitt ${dec(h.average, 2)} · bästa ${h.best}`, `${h.rounds} ${h.rounds === 1 ? 'runda' : 'rundor'}${h.putts !== null ? ` · ${dec(h.putts, 1)} puttar` : ''}${h.fairway !== null ? ` · fairway ${Math.round(h.fairway * 100)}\u00a0%` : ''}`]))}"
+      const comm = commByN?.get(h.n);
+      const tipLines = [
+        `Hål ${h.n} · ${signed(h.toPar, 2)}`,
+        `Par ${h.par} · snitt ${dec(h.average, 2)} · bästa ${h.best}`,
+        `${h.rounds} ${h.rounds === 1 ? 'runda' : 'rundor'}${h.putts !== null ? ` · ${dec(h.putts, 1)} puttar` : ''}${h.fairway !== null ? ` · fairway ${Math.round(h.fairway * 100)}\u00a0%` : ''}`,
+        ...(comm ? [`Bansnitt ${signed(comm.avgToPar, 2)} (svårighet #${comm.difficultyRank})`] : []),
+      ];
+      return `<button type="button" class="shb-col" data-tip="${esc(JSON.stringify(tipLines))}"
         aria-label="${esc(`Hål ${h.n}, par ${h.par}: ${signed(h.toPar, 2)} i snitt`)}">
         <span class="shb-half is-up">${up ? `<i style="height:${(share * 100).toFixed(1)}%;background:${colour(h.toPar)}"></i>` : ''}${label}</span>
         <span class="shb-half is-down">${!up ? `<i style="height:${(share * 100).toFixed(1)}%;background:${colour(h.toPar)}"></i>` : ''}</span>
@@ -363,17 +372,70 @@ function deltaBadge(value, { unit = '', digits = 1, higherIsBetter = true, thres
 }
 
 /* =============================================================== the page */
-export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, onLeaveExample, onFiltersOpen, onFiltersClose }) {
+export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, onEnterExample = null, onLeaveExample, onStatsTab = null, onFiltersOpen, onFiltersClose }) {
   const el = document.createElement('div');
   el.id = 'stats';
   el.className = 'hub-screen';
   el.setAttribute('role', 'main');
   el.setAttribute('aria-labelledby', 'statsTitle');
-  const defaultView = () => ({ period: 'all', course: 'all', example: false, trendMetric: 'score', trendRound: null, roundId: null, view: {} });
+  const defaultView = () => ({
+    tab: 'mine',
+    period: 'all', course: 'all', example: false, trendMetric: 'score', trendRound: null, roundId: null, view: {},
+    boardScope: 'friends', boardMetric: 'stroke', boardPeriod: 'season', boardHoles: 'full', boardCourse: null,
+  });
   const state = defaultView();
+  const courseBenchmarks = new Map();
+  const pendingBenchmarks = new Set();
+  const liveBoards = new Map();
+  const pendingBoards = new Set();
+  let exampleSocialCache = null;
+
+  function ensureCourseBenchmark(slug, period = 'all') {
+    if (!slug || slug === 'all' || state.example) return null;
+    const key = `${slug}|${period}`;
+    if (courseBenchmarks.has(key)) return courseBenchmarks.get(key);
+    const cloud = getCloudState();
+    if (!cloud.available || cloud.offline) return null;
+    if (!pendingBenchmarks.has(key)) {
+      pendingBenchmarks.add(key);
+      fetchCourseStats(slug, { period }).then(res => {
+        pendingBenchmarks.delete(key);
+        if (!res.ok) return;
+        courseBenchmarks.set(key, res.data);
+        if (!state.example && !el.hidden) render();
+      });
+    }
+    return null;
+  }
+  function ensureLiveBoard(slug, scope, metric, period, holes = 'full') {
+    if (!slug || state.example) return null;
+    const cloud = getCloudState();
+    if (!cloud.available || cloud.offline) return null;
+    if (scope === 'friends' && !cloud.user) return { ok: false, status: 401, error: 'Logga in för att se vänners topplista.' };
+    const key = `${cloud.user?.id || 'guest'}|${slug}|${scope}|${metric}|${period}|${holes}`;
+    if (liveBoards.has(key)) return liveBoards.get(key);
+    if (!pendingBoards.has(key)) {
+      pendingBoards.add(key);
+      fetchCourseLeaderboard(slug, { scope, metric, period, holes }).then(res => {
+        pendingBoards.delete(key);
+        liveBoards.set(key, res);
+        if (!state.example && !el.hidden) render();
+      });
+    }
+    return { loading: true };
+  }
   const changed = () => el.dispatchEvent(new Event('stats-view-change', { bubbles: true }));
   const poster = slug => (courses.some(c => c.slug === slug) ? `${BASE}courses/${slug}/hero-1.webp` : '');
   const backdropUrl = slug => (courses.some(c => c.slug === slug) ? `${BASE}courses/${slug}/backdrop.webp` : '');
+  function buildCourseLabeler() {
+    const siblingNames = new Map();
+    for (const club of groupCourses(courses)) {
+      if (club.courses.length > 1) {
+        for (const layout of club.courses) siblingNames.set(layout.slug, `${club.name} · ${layoutLabel(layout)}`);
+      }
+    }
+    return (slug, fallback) => siblingNames.get(slug) || fallback || courses.find(c => c.slug === slug)?.name || slug;
+  }
 
   el.innerHTML = `
     <header class="set-top st-top">
@@ -383,11 +445,22 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
           <h1 class="set-title" id="statsTitle" tabindex="-1">Statistik</h1>
           <span class="st-sub" data-sub></span>
         </div>
-        <a class="hub-icon-btn hub-home-link" id="statsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
+        <nav class="hub-top-nav" aria-label="Huvudnavigering">
+          <a class="hub-nav-link" id="statsHome" data-hub-home href="${import.meta.env.BASE_URL}">Klubbar</a>
+          <a class="hub-nav-link" data-hub-tab aria-current="page" href="#statistik">Statistik</a>
+          <a class="hub-nav-link" data-hub-tab href="#vanner">Vänner</a>
+          <a class="hub-nav-link" data-hub-tab href="#installningar">Inställningar</a>
+        </nav>
         <button class="st-filter-toggle" type="button" id="statsFilters" data-filter-toggle aria-haspopup="dialog" aria-expanded="false" aria-controls="st-filter-dialog" hidden>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
           <span class="st-filter-label">Filter</span><span data-filter-count hidden></span>
         </button>
+      </div>
+      <div class="st-page-tabs-wrap">
+        <div class="st-page-tabs" role="tablist" aria-label="Statistikvy">
+          <button type="button" role="tab" id="stTabMine" data-stats-tab="mine" aria-selected="true">Mitt spel</button>
+          <button type="button" role="tab" id="stTabCourses" data-stats-tab="courses" aria-selected="false">Banor &amp; topplistor</button>
+        </div>
       </div>
       <div class="st-toolbar" hidden>
         <div data-inline-filters>
@@ -414,6 +487,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   // replay launcher as the control to restore on this Statistics entry.
   body.addEventListener('click', event => event.target.closest('a[data-relive-round]')?.focus({ preventScroll: true }));
   const header = el.querySelector('.st-top');
+  const pageTabs = [...header.querySelectorAll('[data-stats-tab]')];
   const toolbar = header.querySelector('.st-toolbar');
   const nav = header.querySelector('.st-tabs');
   const jumpButtons = [...nav.querySelectorAll('[data-jump]')];
@@ -422,8 +496,40 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   const toggle = header.querySelector('[data-filter-toggle]');
   const dialog = el.querySelector('[data-filter-dialog]');
   const reset = dialog.querySelector('[data-filter-reset]');
-  const compact = matchMedia('(max-width: 767px), (orientation: landscape) and (max-width: 960px) and (max-height: 500px)');
+  const compact = matchMedia('(max-width: 768px), (orientation: landscape) and (max-width: 960px) and (max-height: 500px)');
   el.querySelector('[data-back]').addEventListener('click', onBack);
+
+  function switchStatsTab(nextTab, slug = null) {
+    if (nextTab === state.tab && (!slug || (nextTab === 'courses' ? state.boardCourse === slug : state.course === slug))) return;
+    if (onStatsTab) {
+      const targetSlug = slug ?? (nextTab === 'courses'
+        ? (state.course !== 'all' ? state.course : state.boardCourse)
+        : (state.course !== 'all' ? state.course : null));
+      onStatsTab(nextTab, targetSlug, state.example);
+    } else {
+      state.tab = nextTab;
+      if (nextTab === 'courses' && slug) state.boardCourse = slug;
+      el.scrollTop = 0;
+      render();
+      changed();
+    }
+  }
+  for (const btn of pageTabs) {
+    btn.addEventListener('click', () => switchStatsTab(btn.dataset.statsTab));
+  }
+  header.querySelector('.st-page-tabs')?.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const idx = pageTabs.findIndex(b => b.dataset.statsTab === state.tab);
+    const next = pageTabs[(idx + (e.key === 'ArrowRight' ? 1 : pageTabs.length - 1)) % pageTabs.length];
+    next.focus();
+    switchStatsTab(next.dataset.statsTab);
+  });
+  function syncPageTabs() {
+    for (const btn of pageTabs) {
+      btn.setAttribute('aria-selected', String(btn.dataset.statsTab === state.tab));
+    }
+  }
 
   function setFiltersOpen(open) {
     if (open && !toggle.hidden && compact.matches) {
@@ -471,13 +577,23 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   function read() {
     if (state.example) {
       const bag = parseBag(null);
-      return courses.some(course => course.holes === 18 && course.status !== 'mapping')
-        ? { ...exampleData({ courses, bag }), bag } : { rounds: [], shots: [], bag };
+      if (!courses.some(course => course.holes === 18 && course.status !== 'mapping')) {
+        return { rounds: [], shots: [], bag, social: null };
+      }
+      const ex = exampleData({ courses, bag });
+      if (!exampleSocialCache || exampleSocialCache.firstSlug !== ex.rounds[0]?.course) {
+        exampleSocialCache = {
+          firstSlug: ex.rounds[0]?.course,
+          social: exampleSocialData({ courses, bag, ...ex }),
+        };
+      }
+      return { ...ex, bag, social: exampleSocialCache.social };
     }
     return {
       rounds: parseRounds(readText(storage(), MAP_KEYS.rounds, null)),
       shots: parseHistory(readText(storage(), MAP_KEYS.shots, null)),
       bag: parseBag(readText(storage(), BAG_KEY, null)),
+      social: null,
     };
   }
 
@@ -521,7 +637,10 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
         </div>
       </section>`;
     body.querySelector('[data-play]').addEventListener('click', () => onPlay());
-    body.querySelector('[data-example]')?.addEventListener('click', () => { state.example = true; render(); changed(); });
+    body.querySelector('[data-example]')?.addEventListener('click', () => {
+      if (onEnterExample) onEnterExample();
+      else { state.example = true; render(); changed(); }
+    });
     body.querySelector('[data-cloud-signin]')?.addEventListener('click', () => signInWithGoogle(`${location.pathname}${location.search}#statistik`));
   }
 
@@ -587,13 +706,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       playerStats({ ...data, courses, filter: { period: state.period, course: state.course } });
     const sub = el.querySelector('[data-sub]');
     const period = PERIODS.find(p => p.key === state.period);
-    const siblingNames = new Map();
-    for (const club of groupCourses(courses)) {
-      if (club.courses.length > 1) {
-        for (const layout of club.courses) siblingNames.set(layout.slug, `${club.name} · ${layoutLabel(layout)}`);
-      }
-    }
-    const courseLabel = (slug, fallback) => siblingNames.get(slug) || fallback || slug;
+    const courseLabel = buildCourseLabeler();
     const selectedCourse = all.playedCourses.find(c => c.slug === state.course);
     const applied = [state.period !== 'all' && period?.label, state.course !== 'all' && courseLabel(state.course, selectedCourse?.name)].filter(Boolean);
     const historyLabel = `${all.history.length} ${all.history.length === 1 ? 'sparad runda' : 'sparade rundor'} · ${all.playedCourses.length} ${all.playedCourses.length === 1 ? 'bana' : 'banor'}`;
@@ -684,13 +797,22 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     const showDistribution = kindsTotal >= 2;
     const courseNameOf = record => courseLabel(record.course, record.courseName || all.playedCourses.find(c => c.slug === record.course)?.name);
     const insightCard = item => `<article class="st-insight is-${item.tone}"><div class="si-head"><span class="si-icon" aria-hidden="true">${TONE_ICON[item.tone]}</span><h3>${esc(item.title)}</h3></div><p>${esc(item.text)}</p></article>`;
-    const jumps = JUMP_SECTIONS.filter(s => stat.rounds || s.id === 'st-overview' || s.id === 'st-clubs' || (s.id === 'st-rounds' && stat.sessions.length));
 
     const scramble = stat.greens.scrambling;
     const scramblePct = scramble.opportunities ? pct(scramble.saved, scramble.opportunities) : '–';
+    const cloud = getCloudState();
+    const exSocial = state.example ? data.social : null;
+
+    const jumps = JUMP_SECTIONS.filter(s => stat.rounds || s.id === 'st-overview' || s.id === 'st-clubs' || (s.id === 'st-rounds' && stat.sessions.length));
+
+    const holeBenchmark = state.course !== 'all'
+      ? (state.example ? exSocial?.courseStats?.[state.course] : ensureCourseBenchmark(state.course, 'all'))
+      : null;
+    const commHoles = holeBenchmark?.enoughData ? holeBenchmark.holes : null;
+    const commMap = commHoles ? new Map(commHoles.map(h => [h.holeN, h])) : null;
 
     body.innerHTML = `
-      ${state.example ? `<div class="st-banner" role="note"><span><b>Exempel.</b> Så här ser statistiken ut efter 16 rundor. Det är inte dina siffror.</span><button class="st-ghost" type="button" data-hide-example>Dölj exemplet</button></div>` : ''}
+      ${state.example ? `<div class="st-banner" role="note"><span><b>Exempel.</b> Så här ser din personliga statistik ut efter 16 rundor. Prova även <b>Banor &amp; topplistor</b> ovan eller <b>Vänner</b> för fler exempel.</span><button class="st-ghost" type="button" data-hide-example>Dölj exemplet</button></div>` : ''}
       <section class="st-leading" id="st-overview" aria-label="Översikt">
         ${latest ? `<article class="st-card st-latest${lastHole ? ' is-single-hole' : ''}" aria-label="Senaste rundan">
           <div class="sl-main"><span class="sl-thumb" style="${poster(latest.record.course) ? `background-image:url('${poster(latest.record.course)}')` : ''}" aria-hidden="true"></span>
@@ -802,13 +924,15 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       </section>
 
       ${stat.rounds ? `<section class="st-card st-holes" id="st-holes" data-card="holes" aria-labelledby="stHolesH">
-        <header class="st-card-head"><div><h2 id="stHolesH">Hål för hål</h2><p>${stat.byHoleNumber ? `Ditt snitt mot par på varje hål, ${esc(all.playedCourses.find(c => c.slug === state.course)?.name ?? '')}` : 'Välj en bana för att se vilka hål som kostar mest'}</p></div>${stat.byHoleNumber ? tableToggle('holes') : ''}</header>
+        <header class="st-card-head"><div><h2 id="stHolesH">Hål för hål</h2><p>${stat.byHoleNumber ? `Ditt snitt mot par på varje hål, ${esc(all.playedCourses.find(c => c.slug === state.course)?.name ?? '')}${holeBenchmark?.enoughData && holeBenchmark.summary?.avgToParPer18 != null ? ` · Bansnitt ${signed(holeBenchmark.summary.avgToParPer18)} / 18 (${holeBenchmark.totalRounds} rundor)` : ''}` : 'Välj en bana för att se vilka hål som kostar mest'}</p></div>${stat.byHoleNumber ? tableToggle('holes') : ''}</header>
         ${!stat.byHoleNumber ? `<div class="st-pick">${all.playedCourses.map(c => `<button type="button" class="st-ghost" data-pick-course="${esc(c.slug)}">${esc(courseLabel(c.slug, c.name))}</button>`).join('')}</div>`
-          : showTable('holes') ? `<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Hål</th><th>Par</th><th>Snitt</th><th>Mot par</th><th>Bästa</th><th>Puttar</th><th>Fairway</th><th>Rundor</th></tr></thead><tbody>
-            ${stat.byHoleNumber.map(h => `<tr><td>${h.n}</td><td>${h.par}</td><td>${dec(h.average, 2)}</td><td>${signed(h.toPar, 2)}</td><td>${h.best}</td><td>${h.putts !== null ? dec(h.putts, 1) : '–'}</td><td>${h.fairway !== null ? `${Math.round(h.fairway * 100)}\u00a0%` : '–'}</td><td>${h.rounds}</td></tr>`).join('')}</tbody></table></div>`
-          : holeChart(stat.byHoleNumber)}
-        ${stat.byHoleNumber && onCourse && courses.some(c => c.slug === state.course) ? `<div class="st-holes-foot">
-          <button type="button" class="st-ghost" id="statsPlayCourse" data-play-course="${esc(state.course)}">Spela ${esc(courses.find(c => c.slug === state.course).name)} <span aria-hidden="true">→</span></button>
+          : showTable('holes') ? `<div class="st-table-wrap"><table class="st-table"><thead><tr><th>Hål</th><th>Par</th><th>Snitt</th><th>Mot par</th>${commMap ? '<th>Bansnitt</th>' : ''}<th>Bästa</th><th>Puttar</th><th>Fairway</th><th>Rundor</th></tr></thead><tbody>
+            ${stat.byHoleNumber.map(h => { const ch = commMap?.get(h.n); return `<tr><td>${h.n}</td><td>${h.par}</td><td>${dec(h.average, 2)}</td><td>${signed(h.toPar, 2)}</td>${commMap ? `<td>${ch ? signed(ch.avgToPar, 2) : '–'}</td>` : ''}<td>${h.best}</td><td>${h.putts !== null ? dec(h.putts, 1) : '–'}</td><td>${h.fairway !== null ? `${Math.round(h.fairway * 100)}\u00a0%` : '–'}</td><td>${h.rounds}</td></tr>`; }).join('')}</tbody></table></div>`
+          : holeChart(stat.byHoleNumber, commHoles)}
+        ${stat.byHoleNumber && courses.some(c => c.slug === state.course) ? `<div class="st-holes-foot">
+          ${onCourse ? `<button type="button" class="st-ghost" id="statsPlayCourse" data-play-course="${esc(state.course)}">Spela ${esc(courses.find(c => c.slug === state.course).name)} <span aria-hidden="true">→</span></button>` : ''}
+          <button type="button" class="st-ghost" data-open-course-board="${esc(state.course)}">Topplista &amp; banstatistik <span aria-hidden="true">→</span></button>
+          ${(cloud.user || state.example) ? `<a class="st-ghost" href="#vanner${state.example ? '?exempel=1' : ''}">Jämför med vän <span aria-hidden="true">→</span></a>` : ''}
         </div>` : ''}
       </section>
 
@@ -851,7 +975,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
 
     showSections(jumps);
     body.querySelector('[data-hide-example]')?.addEventListener('click', () => {
-      if (onLeaveExample && new URLSearchParams(location.hash.split('?')[1]).get('exempel') === '1') onLeaveExample();
+      if (onLeaveExample) onLeaveExample();
       else { state.example = false; render(); changed(); }
     });
     for (const btn of body.querySelectorAll('[data-trend-metric]')) {
@@ -935,6 +1059,9 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
         }, () => tip.hide());
       }
     }
+    for (const btn of body.querySelectorAll('[data-open-course-board]')) {
+      btn.addEventListener('click', () => switchStatsTab('courses', btn.dataset.openCourseBoard));
+    }
     for (const btn of body.querySelectorAll('[data-play-course]')) btn.addEventListener('click', () => onCourse?.(btn.dataset.playCourse));
     for (const btn of body.querySelectorAll('[data-pick-course]')) btn.addEventListener('click', () => {
       state.course = btn.dataset.pickCourse;
@@ -944,6 +1071,288 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       (body.querySelector('[data-card="holes"]') || body.querySelector('#st-clubs'))?.scrollIntoView({ block: 'start', behavior: REDUCED ? 'auto' : 'smooth' });
     });
     observe(draw);
+  }
+
+  /* ------------------------------------------------ Banor & topplistor */
+  function renderCoursesPage(data) {
+    const cloud = getCloudState();
+    const courseLabel = buildCourseLabeler();
+    const all = playerStats({ ...data, courses });
+    const exSocial = state.example ? data.social : null;
+    toolbar.hidden = toggle.hidden = nav.hidden = true;
+    if (dialog.open) dialog.close();
+
+    const playable = courses.filter(c => c.status !== 'mapping');
+    const canShowExample = playable.some(c => c.holes === 18);
+    const playedSlugs = new Set(all.playedCourses.map(c => c.slug));
+
+    const quickCourses = state.example
+      ? (exSocial?.courses || [])
+      : (all.playedCourses.length
+        ? all.playedCourses.slice(0, 6)
+        : playable.slice(0, 5).map(c => ({ slug: c.slug, name: c.name })));
+
+    const validInMode = slug => {
+      if (!slug) return false;
+      return state.example ? quickCourses.some(c => c.slug === slug) : playable.some(c => c.slug === slug);
+    };
+    const activeSlug = validInMode(state.boardCourse)
+      ? state.boardCourse
+      : (quickCourses[0]?.slug ?? playable[0]?.slug ?? null);
+    state.boardCourse = activeSlug;
+
+    const courseObj = courses.find(c => c.slug === activeSlug) || null;
+    const activeName = activeSlug ? courseLabel(activeSlug, courseObj?.name) : 'Banor & topplistor';
+    const sub = el.querySelector('[data-sub]');
+    sub.textContent = state.example ? `Exempel · ${activeName}` : activeName;
+    sub.title = sub.textContent;
+    sub.classList.toggle('is-example', state.example);
+
+    if (!activeSlug) {
+      body.innerHTML = `<section class="st-card st-none"><h2>Inga spelbara banor laddade</h2><p>Ladda om sidan eller välj en bana från Klubbar.</p></section>`;
+      return;
+    }
+
+    const isEighteen = (courseObj?.holes ?? 18) >= 18;
+    const effectiveHoles = isEighteen ? state.boardHoles : 'full';
+    const effectiveScope = !state.example && !cloud.user && state.boardScope === 'friends' ? 'public' : state.boardScope;
+
+    const boardStats = state.example
+      ? exSocial?.courseStats?.[activeSlug]
+      : ensureCourseBenchmark(activeSlug, state.boardPeriod);
+    const boardRes = state.example
+      ? { ok: true, data: exSocial?.getLeaderboard({ slug: activeSlug, scope: effectiveScope, metric: state.boardMetric, period: state.boardPeriod, holes: effectiveHoles }) }
+      : ensureLiveBoard(activeSlug, effectiveScope, state.boardMetric, state.boardPeriod, effectiveHoles);
+
+    const pctVal = v => (v == null ? '–' : `${Math.round(v * 100)}\u00a0%`);
+    const rankClass = r => (r === 1 ? ' is-gold' : r === 2 ? ' is-silver' : r === 3 ? ' is-bronze' : '');
+    const avatarBadge = p => (p?.image
+      ? `<img class="st-lb-avatar" src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">`
+      : `<span class="st-lb-avatar" aria-hidden="true">${esc((p?.displayName || p?.handle || 'G').trim().charAt(0).toUpperCase() || 'G')}</span>`);
+    const exFriendHandles = new Set((exSocial?.friends || []).map(f => f.handle));
+
+    const allSorted = [...playable].sort((a, b) => courseLabel(a.slug, a.name).localeCompare(courseLabel(b.slug, b.name), 'sv'));
+    const selectMarkup = !state.example && allSorted.length > 1
+      ? `<label class="st-course-picker-select"><span class="st-field-label">Välj bana</span>
+          <span class="st-select"><select data-board-select>
+            ${all.playedCourses.length ? `<optgroup label="Dina spelade banor">${all.playedCourses.map(c => `<option value="${esc(c.slug)}"${c.slug === activeSlug ? ' selected' : ''}>${esc(courseLabel(c.slug, c.name))}</option>`).join('')}</optgroup>` : ''}
+            <optgroup label="Alla banor i Banvy">${allSorted.filter(c => !playedSlugs.has(c.slug)).map(c => `<option value="${esc(c.slug)}"${c.slug === activeSlug ? ' selected' : ''}>${esc(courseLabel(c.slug, c.name))}</option>`).join('')}</optgroup>
+          </select></span></label>`
+      : '';
+
+    const lbHtml = (() => {
+      if (!state.example && (!cloud.available || cloud.offline)) {
+        return `<p class="st-muted">${cloud.offline ? 'Anslut till nätet för att hämta topplistor.' : 'Topplistor kräver Banvys molntjänst.'}</p>`;
+      }
+      if (!boardRes || boardRes.loading) return '<p class="st-muted">Hämtar topplista…</p>';
+      if (!boardRes.ok || !boardRes.data) {
+        return `<p class="st-muted">${esc(boardRes.error || 'Kunde inte hämta topplistan.')}${boardRes.status === 401 ? ' <a class="st-inline-link" href="#installningar/konto">Logga in →</a>' : ''}</p>`;
+      }
+      const { entries = [], myEntry = null, metric } = boardRes.data;
+      const rowHtml = e => {
+        const canCompare = !e.isSelf && e.handle && (effectiveScope === 'friends' || (state.example && exFriendHandles.has(e.handle)));
+        return `<li class="st-lb-row${e.isSelf ? ' is-self' : ''}">
+          <span class="st-lb-rank${rankClass(e.rank)}">#${e.rank}</span>
+          ${avatarBadge(e)}
+          <span class="st-lb-who"><b>${esc(e.displayName)}${e.isSelf ? ' <em>Du</em>' : ''}</b>
+            <small>${e.handle ? `@${esc(e.handle)}` : ''}${e.playedDate ? ` · ${esc(dateText(e.playedDate))}` : ''}${e.tee ? ` · Tee ${esc(e.tee)}` : ''}${e.handicap != null ? ` · HCP ${e.handicap}` : ''}</small></span>
+          ${canCompare ? `<a class="st-lb-cmp" href="#vanner/${encodeURIComponent(e.handle)}${state.example ? '?exempel=1' : ''}">Jämför →</a>` : ''}
+          <span class="st-lb-score">${metric === 'stableford'
+            ? `<b>${e.points} p</b><small>${e.strokes} slag (${signedInt(e.toPar)})</small>`
+            : `<b>${signedInt(e.toPar)}</b><small>${e.strokes} slag${e.points != null ? ` · ${e.points} p` : ''}</small>`}</span>
+        </li>`;
+      };
+      const listHtml = entries.length
+        ? `<ol class="st-lb-list">${entries.map(rowHtml).join('')}</ol>`
+        : `<p class="st-muted">${effectiveScope === 'friends'
+          ? 'Inga kvalificerade vänrundor på den här banan ännu. <a class="st-inline-link" href="#vanner">Bjud in vänner →</a>'
+          : 'Inga publika kvalificerade rundor på den här banan ännu.'}</p>`;
+      const privateHtml = effectiveScope === 'public' && myEntry && !myEntry.isPublic
+        ? `<div class="st-lb-private">
+            <div class="st-lb-private-head"><span>Din placering (endast synlig för dig · publik topplista avstängd)</span>
+              ${state.example ? '<span class="st-muted">Valfritt i Inställningar</span>' : '<a class="st-inline-link" href="#installningar/konto">Aktivera publikt →</a>'}</div>
+            <ol class="st-lb-list">${rowHtml(myEntry)}</ol>
+          </div>` : '';
+      return `${listHtml}${privateHtml}`;
+    })();
+
+    const courseStatsHtml = (() => {
+      if (!state.example && (!cloud.available || cloud.offline)) {
+        return `<p class="st-muted">${cloud.offline ? 'Anslut till nätet för att se anonym banstatistik.' : 'Banstatistik kräver Banvys molntjänst.'}</p>`;
+      }
+      if (!boardStats) return '<p class="st-muted">Hämtar anonym banstatistik…</p>';
+      if (!boardStats.enoughData || !boardStats.summary) {
+        return `<p class="st-muted">Anonym banstatistik visas när minst ${boardStats.minPlayers} spelare registrerat rundor här (${boardStats.uniquePlayers} av ${boardStats.minPlayers} hittills).${canShowExample && !state.example ? ' <button type="button" class="st-inline-link" data-show-example>Se exempel med full bandata →</button>' : ''}</p>`;
+      }
+      const s = boardStats.summary;
+      const myCourseHoles = new Map(perHole(data.rounds.filter(r => r.course === activeSlug)).map(h => [h.n, h]));
+      const hasMine = myCourseHoles.size > 0;
+      return `<div class="st-cstats-kpis is-wide">
+          <div><span>Bansnitt / 18</span><b>${s.avgToParPer18 != null ? signed(s.avgToParPer18) : '–'}</b></div>
+          <div><span>Bästa fulla</span><b>${s.bestToParFull != null ? signedInt(s.bestToParFull) : '–'}</b></div>
+          <div><span>Fairway</span><b>${pctVal(s.fairwayRate)}</b></div>
+          <div><span>GIR</span><b>${pctVal(s.girRate)}</b></div>
+          <div><span>Puttar / gr</span><b>${s.puttsPerGreen != null ? dec(s.puttsPerGreen, 2) : '–'}</b></div>
+          <div><span>Stableford</span><b>${s.avgPoints != null ? `${dec(s.avgPoints, 1)} p` : '–'}</b></div>
+        </div>
+        ${s.hardestHole ? `<div class="st-cstats-extremes">
+          <div class="is-hard"><span>Svåraste hål</span><b>Hål ${s.hardestHole.holeN} · Par ${s.hardestHole.par}</b><small>Bansnitt ${signed(s.hardestHole.avgToPar, 2)} mot par</small></div>
+          ${s.easiestHole && s.easiestHole.holeN !== s.hardestHole.holeN ? `<div class="is-easy"><span>Snällaste hål</span><b>Hål ${s.easiestHole.holeN} · Par ${s.easiestHole.par}</b><small>Bansnitt ${signed(s.easiestHole.avgToPar, 2)} mot par</small></div>` : ''}
+        </div>` : ''}
+        ${boardStats.holes?.length ? `<div class="st-table-wrap is-full"><table class="st-table">
+          <thead><tr><th>Hål</th><th>Par</th><th>Bansnitt</th>${hasMine ? '<th>Du</th><th>Diff</th>' : ''}<th title="Svårighetsranking">Svår.</th><th>Birdie+</th><th>GIR</th><th>FW</th></tr></thead>
+          <tbody>${boardStats.holes.map(h => {
+            const mine = myCourseHoles.get(h.holeN);
+            const diff = mine ? mine.toPar - h.avgToPar : null;
+            const better = diff != null && diff < -0.05;
+            const worse = diff != null && diff > 0.05;
+            const birdiePct = h.rounds && h.distribution
+              ? `${Math.round((100 * ((h.distribution.better || 0) + (h.distribution.birdie || 0))) / h.rounds)}\u00a0%`
+              : '–';
+            return `<tr>
+              <td><b>${h.holeN}</b></td>
+              <td>${h.par}</td>
+              <td>${signed(h.avgToPar, 2)}</td>
+              ${hasMine ? `<td class="${better ? 'is-good' : worse ? 'is-bad' : ''}">${mine ? signed(mine.toPar, 2) : '–'}</td><td class="${better ? 'is-good' : worse ? 'is-bad' : ''}">${diff != null ? signed(diff, 2) : '–'}</td>` : ''}
+              <td>#${h.difficultyRank}</td>
+              <td>${birdiePct}</td>
+              <td>${pctVal(h.girRate)}</td>
+              <td>${pctVal(h.fairwayRate)}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table></div>` : ''}`;
+    })();
+
+    const bg = backdropUrl(activeSlug);
+    const metaBits = [
+      courseObj?.par ? `Par ${courseObj.par}` : null,
+      courseObj?.holes ? `${courseObj.holes} hål` : null,
+      boardStats?.enoughData ? `${boardStats.totalRounds} rundor · ${boardStats.uniquePlayers} spelare` : null,
+    ].filter(Boolean).join(' · ');
+
+    body.innerHTML = `
+      ${state.example ? `<div class="st-banner" role="note"><span><b>Exempel.</b> Så här ser topplistor och anonym banstatistik ut när många spelare har loggat rundor.</span><button class="st-ghost" type="button" data-hide-example>Dölj exemplet</button></div>` : ''}
+      <section class="st-courses-page" aria-label="Banor och topplistor">
+        <article class="st-card st-course-hero${bg ? ' is-course-bg' : ''}"${bg ? ` style="--hero-bg:url('${bg}')"` : ''}>
+          <div class="st-course-hero-top">
+            <div class="st-course-hero-info">
+              <p class="st-label">Banor &amp; topplistor${state.example ? ' · Exempel' : ''}</p>
+              <h2>${esc(activeName)}</h2>
+              ${metaBits ? `<p class="st-muted">${esc(metaBits)}</p>` : ''}
+            </div>
+            <div class="st-course-hero-actions">
+              ${onCourse && courseObj ? `<button type="button" class="st-view is-accent" data-play-course="${esc(activeSlug)}">Spela banan →</button>` : ''}
+              ${!state.example && canShowExample ? `<button type="button" class="st-view" data-show-example>Visa exempel</button>` : ''}
+            </div>
+          </div>
+          ${quickCourses.length > 1 || selectMarkup ? `<div class="st-course-selector">
+            ${quickCourses.length > 1 ? `<div class="st-course-pills" role="group" aria-label="Välj bana">
+              ${quickCourses.map(c => `<button type="button" class="st-chip${c.slug === activeSlug ? ' is-on' : ''}" data-board-course="${esc(c.slug)}">${esc(courseLabel(c.slug, c.name))}</button>`).join('')}
+            </div>` : ''}
+            ${selectMarkup}
+          </div>` : ''}
+        </article>
+
+        <article class="st-card" id="st-course-leaderboard">
+          <header class="st-card-head">
+            <div>
+              <h2>Topplista · ${esc(activeName)}</h2>
+              <p>${effectiveScope === 'friends' ? 'Du och dina vänner · bästa kvalificerade rundan per spelare' : 'Spelare som valt att synas publikt · bästa kvalificerade rundan per spelare'}</p>
+            </div>
+            <div class="st-head-actions">
+              <a class="st-view" href="#vanner${state.example ? '?exempel=1' : ''}">Jämför med vänner →</a>
+            </div>
+          </header>
+          <div class="st-board-controls">
+            <div class="st-mini-seg" role="group" aria-label="Urval">
+              <button type="button" data-board-scope="friends" aria-pressed="${effectiveScope === 'friends'}">Vänner</button>
+              <button type="button" data-board-scope="public" aria-pressed="${effectiveScope === 'public'}">Publik</button>
+            </div>
+            <div class="st-mini-seg" role="group" aria-label="Mått">
+              <button type="button" data-board-metric="stroke" aria-pressed="${state.boardMetric === 'stroke'}">Mot par</button>
+              <button type="button" data-board-metric="stableford" aria-pressed="${state.boardMetric === 'stableford'}">Poäng</button>
+            </div>
+            <div class="st-mini-seg" role="group" aria-label="Period">
+              <button type="button" data-board-period="season" aria-pressed="${state.boardPeriod === 'season'}">I år</button>
+              <button type="button" data-board-period="all" aria-pressed="${state.boardPeriod === 'all'}">Allt</button>
+            </div>
+            ${isEighteen ? `<div class="st-mini-seg" role="group" aria-label="Antal hål">
+              <button type="button" data-board-holes="full" aria-pressed="${effectiveHoles === 'full'}">18 hål</button>
+              <button type="button" data-board-holes="9" aria-pressed="${effectiveHoles === '9'}">9 hål</button>
+            </div>` : ''}
+          </div>
+          ${lbHtml}
+        </article>
+
+        <article class="st-card" id="st-course-stats">
+          <header class="st-card-head">
+            <div>
+              <h2>Anonym banstatistik · ${esc(activeName)}</h2>
+              <p>${boardStats?.enoughData ? `${boardStats.totalRounds} rundor · ${boardStats.uniquePlayers} spelare · aggregerat utan personnamn` : 'Aggregeras anonymt per bana och hål (minst 3 unika spelare)'}</p>
+            </div>
+          </header>
+          ${courseStatsHtml}
+        </article>
+      </section>`;
+
+    body.querySelector('[data-hide-example]')?.addEventListener('click', () => {
+      if (onLeaveExample) onLeaveExample();
+      else { state.example = false; render(); changed(); }
+    });
+    for (const btn of body.querySelectorAll('[data-show-example]')) {
+      btn.addEventListener('click', () => {
+        if (onEnterExample) onEnterExample();
+        else if (onStatsTab) onStatsTab('courses', null, true);
+        else { state.example = true; render(); changed(); }
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-play-course]')) {
+      btn.addEventListener('click', () => onCourse?.(btn.dataset.playCourse));
+    }
+    for (const btn of body.querySelectorAll('[data-board-course]')) {
+      btn.addEventListener('click', () => {
+        const nextSlug = btn.dataset.boardCourse;
+        if (nextSlug === state.boardCourse) return;
+        state.boardCourse = nextSlug;
+        if (onStatsTab) onStatsTab('courses', nextSlug, state.example);
+        else { render(); changed(); }
+      });
+    }
+    body.querySelector('[data-board-select]')?.addEventListener('change', e => {
+      const nextSlug = e.target.value;
+      state.boardCourse = nextSlug;
+      if (onStatsTab) onStatsTab('courses', nextSlug, state.example);
+      else { render(); changed(); }
+    });
+    const reRenderKeepScroll = () => { const y = el.scrollTop; render(); el.scrollTop = y; changed(); };
+    for (const btn of body.querySelectorAll('[data-board-scope]')) {
+      btn.addEventListener('click', () => {
+        if (state.boardScope === btn.dataset.boardScope) return;
+        state.boardScope = btn.dataset.boardScope;
+        reRenderKeepScroll();
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-board-metric]')) {
+      btn.addEventListener('click', () => {
+        if (state.boardMetric === btn.dataset.boardMetric) return;
+        state.boardMetric = btn.dataset.boardMetric;
+        reRenderKeepScroll();
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-board-period]')) {
+      btn.addEventListener('click', () => {
+        if (state.boardPeriod === btn.dataset.boardPeriod) return;
+        state.boardPeriod = btn.dataset.boardPeriod;
+        reRenderKeepScroll();
+      });
+    }
+    for (const btn of body.querySelectorAll('[data-board-holes]')) {
+      btn.addEventListener('click', () => {
+        if (state.boardHoles === btn.dataset.boardHoles) return;
+        state.boardHoles = btn.dataset.boardHoles;
+        reRenderKeepScroll();
+      });
+    }
   }
 
   function showSections(sections) {
@@ -987,6 +1396,17 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     if (event.target.matches('.st-round')) changed();
   }, true);
   function render(opened) {
+    syncPageTabs();
+    const data = read();
+    if (state.tab === 'courses') {
+      renderCoursesPage(data);
+      if (!REDUCED) {
+        body.classList.remove('is-entering');
+        void body.offsetWidth;
+        body.classList.add('is-entering');
+      }
+      return;
+    }
     // A directly linked scorecard may arrive after the first account sync.
     // Open it once when it appears; later refreshes respect a manual collapse.
     const key = state.roundId == null ? null : `${state.course}|${state.roundId}`;
@@ -994,7 +1414,6 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     const pendingRound = matched && opened === undefined && !body.querySelector(matched);
     opened ??= openedRounds();
     const focusId = body.contains(document.activeElement) ? document.activeElement.id : '';
-    const data = read();
     if (!data.rounds.length && !data.shots.length && !state.example) renderEmpty();
     else renderStats(data);
     if (matched) {
@@ -1021,11 +1440,13 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     }
   }
 
+  el.currentTab = () => state.tab;
   el.snapshot = () => ({ ...state, view: { ...state.view }, opened: openedRounds(), endSection: endSection?.dataset.jump ?? null, owner: getCloudState().user?.id ?? null });
   el.restore = saved => {
     const base = defaultView();
     const sameOwner = saved && saved.owner === (getCloudState().user?.id ?? null);
     if (sameOwner) {
+      base.tab = saved.tab === 'courses' ? 'courses' : 'mine';
       base.period = PERIODS.find(period => period.key === saved.period)?.key ?? base.period;
       base.course = saved.course || base.course;
       base.roundId = saved.roundId ?? null;
@@ -1033,6 +1454,11 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
       base.trendRound = typeof saved.trendRound === 'string' ? saved.trendRound : null;
       base.trendMetric = saved.trendMetric === 'points' ? 'points' : 'score';
       base.view = { ...saved.view };
+      base.boardScope = saved.boardScope === 'public' ? 'public' : 'friends';
+      base.boardMetric = saved.boardMetric === 'stableford' ? 'stableford' : 'stroke';
+      base.boardPeriod = saved.boardPeriod === 'all' ? 'all' : 'season';
+      base.boardHoles = saved.boardHoles === '9' ? '9' : 'full';
+      base.boardCourse = typeof saved.boardCourse === 'string' ? saved.boardCourse : null;
     }
     Object.assign(state, base);
     previousScrollTop = 0;
@@ -1048,13 +1474,19 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   });
   addEventListener('banvy-sync-changed', event => { if (!event.detail?.accountChanged) render(); });
   subscribeCloud(() => {
+    if (state.tab === 'courses' && !state.example && !el.hidden) { render(); return; }
     const data = read();
     if (!data.rounds.length && !data.shots.length && !state.example) render();
   });
   el.showCourse = (slug, roundId = null, example = false) => {
-    Object.assign(state, defaultView(), { course: slug, roundId, example });
+    Object.assign(state, defaultView(), { tab: 'mine', course: slug, roundId, example });
     endSection = null;
     render(roundId == null ? [] : [`${slug}|${roundId}`]);
+  };
+  el.showCourses = (slug = null, example = false) => {
+    Object.assign(state, defaultView(), { tab: 'courses', boardCourse: slug, example });
+    endSection = null;
+    render([]);
   };
   el.revealCourse = () => {
     requestAnimationFrame(() => {

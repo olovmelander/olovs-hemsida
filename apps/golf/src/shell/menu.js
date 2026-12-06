@@ -136,6 +136,16 @@ export function buildNavDrawer({ courses, current, onBackToStart, onSwitchCourse
             <span class="nd-row-text"><b>Statistik</b><small>Dina rundor, slag och klubbor</small></span>
             <span class="nd-row-go" aria-hidden="true">${ICONS.chevronRight(16, 2.4)}</span>
           </a>
+          <a class="nd-row" id="dCourseBoard" href="${hubUrl(`statistik/banor/${encodeURIComponent(course.slug)}`)}">
+            <span class="nd-row-icon">${svg('<path d="M6 19h12"/><path d="M8 19v-5h3v5M13 19V9h3v10"/><path d="M9.5 11V6l5-2v4"/>', 18)}</span>
+            <span class="nd-row-text"><b>Topplista &amp; banstatistik</b><small>Vänner, publik lista och bansnitt på ${esc(course.name)}</small></span>
+            <span class="nd-row-go" aria-hidden="true">${ICONS.chevronRight(16, 2.4)}</span>
+          </a>
+          <a class="nd-row" href="${hubUrl('vanner')}">
+            <span class="nd-row-icon">${svg('<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.8-3.1 2.7-4.6 5.5-4.6s4.7 1.5 5.5 4.6"/><circle cx="16.5" cy="9.2" r="2.3"/><path d="M16.2 14.8c1.9.3 3.2 1.4 3.8 4"/>', 18)}</span>
+            <span class="nd-row-text"><b>Vänner</b><small>Bjud in och jämför spel</small></span>
+            <span class="nd-row-go" aria-hidden="true">${ICONS.chevronRight(16, 2.4)}</span>
+          </a>
           ${played ? `<a class="nd-row" id="dCourseStats" href="${hubUrl(`statistik/${encodeURIComponent(course.slug)}`)}">
             <span class="nd-row-icon">${svg('<path d="M5 21V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/>', 18)}</span>
             <span class="nd-row-text"><b>${esc(course.name)}, hål för hål</b><small>${played === 1 ? 'Din runda här' : `Dina ${played} rundor här`}</small></span>

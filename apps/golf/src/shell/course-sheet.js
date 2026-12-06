@@ -1,4 +1,5 @@
-import { savePlayerProfile } from './cloud.mjs';
+import { getCloudState, savePlayerProfile } from './cloud.mjs';
+import { fetchCourseLeaderboard, fetchCourseStats } from './social-api.mjs';
 import { readPlayCheckpoint } from '../play/play-rules.mjs';
 /* ===========================================================================
    Club & Course View (shell/course-sheet.js).
@@ -54,6 +55,8 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
   let restoreScroll = 0, restoreFocus = '';
   let expanded = [];
   let activeTab = 'card';
+  let boardState = { scope: 'public', metric: 'stroke', period: 'season', holes: 'full' };
+  let boardSeq = 0;
   let course = null, plan = null, card = null, guideShown = false, mine = null, activeRound = null, checkpoint = null, guideHole = 1;
 
   function history(slug) {
@@ -83,7 +86,131 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       pane.hidden = pane.dataset.csPane !== activeTab;
     }
     if (activeTab === 'guide') showHole(guideHole, false);
+    if (activeTab === 'board') loadCourseBoard();
     if (notify) onEdit?.();
+  }
+
+  async function loadCourseBoard() {
+    const pane = dialog.querySelector('[data-cs-board]');
+    if (!pane || !course) return;
+    const cloud = getCloudState();
+    const slug = course.slug;
+    const seq = ++boardSeq;
+    const isEighteen = (course.holes || 18) >= 18;
+    if (!isEighteen && boardState.holes === '9') boardState.holes = 'full';
+    if (!cloud.user && boardState.scope === 'friends') boardState.scope = 'public';
+
+    const dec1 = (v, d = 1) => v.toFixed(d).replace('.', ',');
+    const sgn = (v, d = 1) => (Math.abs(v) < 0.5 * 10 ** -d ? '±0' : `${v > 0 ? '+' : '−'}${dec1(Math.abs(v), d)}`);
+    const sgnInt = v => (v === 0 ? '±0' : `${v > 0 ? '+' : '−'}${Math.abs(v)}`);
+    const pct = v => (v == null ? '–' : `${Math.round(v * 100)}\u00a0%`);
+
+    pane.innerHTML = `<div class="cs-board-controls">
+      <div class="seg cs-board-seg" role="radiogroup" aria-label="Urval">
+        <label class="seg-opt"><input type="radio" name="cs-lb-scope" value="friends"${boardState.scope === 'friends' ? ' checked' : ''}><span>Vänner</span></label>
+        <label class="seg-opt"><input type="radio" name="cs-lb-scope" value="public"${boardState.scope === 'public' ? ' checked' : ''}><span>Publik</span></label>
+      </div>
+      <div class="seg cs-board-seg" role="radiogroup" aria-label="Poängform">
+        <label class="seg-opt"><input type="radio" name="cs-lb-metric" value="stroke"${boardState.metric === 'stroke' ? ' checked' : ''}><span>Mot par</span></label>
+        <label class="seg-opt"><input type="radio" name="cs-lb-metric" value="stableford"${boardState.metric === 'stableford' ? ' checked' : ''}><span>Poäng</span></label>
+      </div>
+      <div class="seg cs-board-seg" role="radiogroup" aria-label="Period">
+        <label class="seg-opt"><input type="radio" name="cs-lb-period" value="season"${boardState.period === 'season' ? ' checked' : ''}><span>I år</span></label>
+        <label class="seg-opt"><input type="radio" name="cs-lb-period" value="all"${boardState.period === 'all' ? ' checked' : ''}><span>Allt</span></label>
+      </div>
+      ${isEighteen ? `<div class="seg cs-board-seg" role="radiogroup" aria-label="Antal hål">
+        <label class="seg-opt"><input type="radio" name="cs-lb-holes" value="full"${boardState.holes === 'full' ? ' checked' : ''}><span>18 hål</span></label>
+        <label class="seg-opt"><input type="radio" name="cs-lb-holes" value="9"${boardState.holes === '9' ? ' checked' : ''}><span>9 hål</span></label>
+      </div>` : ''}
+    </div>
+    <div class="cs-board-body" data-cs-board-body><p class="cs-card-note">Hämtar topplista och banstatistik…</p></div>`;
+
+    for (const input of pane.querySelectorAll('input[type="radio"]')) {
+      input.addEventListener('change', () => {
+        if (input.name === 'cs-lb-scope') boardState.scope = input.value;
+        else if (input.name === 'cs-lb-metric') boardState.metric = input.value;
+        else if (input.name === 'cs-lb-period') boardState.period = input.value;
+        else if (input.name === 'cs-lb-holes') boardState.holes = input.value;
+        loadCourseBoard();
+      });
+    }
+
+    const target = pane.querySelector('[data-cs-board-body]');
+    if (!cloud.available || cloud.offline) {
+      target.innerHTML = `<p class="cs-card-note">${cloud.offline ? 'Anslut till nätet för att se topplistor och banstatistik.' : 'Topplistor och banstatistik kräver Banvys molntjänst.'}</p>`;
+      return;
+    }
+
+    const [lbRes, stRes] = await Promise.all([
+      boardState.scope === 'friends' && !cloud.user
+        ? Promise.resolve({ ok: false, status: 401, error: 'Logga in för att se vänners topplista.' })
+        : fetchCourseLeaderboard(slug, boardState),
+      fetchCourseStats(slug, { period: boardState.period }),
+    ]);
+    if (seq !== boardSeq || course?.slug !== slug) return;
+
+    const lbHtml = (() => {
+      if (!lbRes.ok) {
+        const loginLink = lbRes.status === 401 ? ` <a class="cs-past-more" href="${hubUrl('installningar/konto')}">Logga in →</a>` : '';
+        return `<p class="cs-card-note">${esc(lbRes.error || 'Kunde inte hämta topplistan.')}${loginLink}</p>`;
+      }
+      const { entries = [], myEntry = null, metric } = lbRes.data;
+      const fmtScore = e => (metric === 'stableford'
+        ? `<b>${e.points} p</b><small>${e.strokes} slag</small>`
+        : `<b>${sgnInt(e.toPar)}</b><small>${e.strokes} slag</small>`);
+      const rowHtml = (e, extra = '') => `<li class="cs-lb-row${e.isSelf ? ' is-self' : ''}${extra ? ` ${extra}` : ''}">
+        <span class="cs-lb-rank">#${e.rank}</span>
+        <span class="cs-lb-who"><b>${esc(e.displayName)}</b><small>${e.handle ? `@${esc(e.handle)}` : ''}${e.playedDate ? ` · ${esc(e.playedDate)}` : ''}${e.tee ? ` · Tee ${esc(e.tee)}` : ''}</small></span>
+        <span class="cs-lb-score">${fmtScore(e)}</span>
+      </li>`;
+      const topEntries = entries.slice(0, 5);
+      const list = topEntries.length
+        ? `<ol class="cs-lb-list">${topEntries.map(e => rowHtml(e)).join('')}</ol>${entries.length > 5 ? `<p class="cs-card-note">Visar topp 5 av ${entries.length} spelare.</p>` : ''}`
+        : `<p class="cs-card-note">${boardState.scope === 'friends'
+          ? 'Inga kvalificerade vänrundor här än. <a class="cs-past-more" href="' + hubUrl('vanner') + '">Bjud in vänner →</a>'
+          : 'Inga publika kvalificerade rundor här ännu.'}</p>`;
+      const myBelowTop = myEntry && !topEntries.some(e => e.isSelf) && (boardState.scope === 'friends' || myEntry.isPublic);
+      const privateNote = boardState.scope === 'public' && myEntry && !myEntry.isPublic
+        ? `<div class="cs-lb-private">
+            <span class="cs-lb-private-lbl">Din bästa runda (endast synlig för dig)</span>
+            <ol class="cs-lb-list">${rowHtml(myEntry)}</ol>
+            <a class="cs-past-more" href="${hubUrl('installningar/konto')}">Aktivera publika topplistor i Inställningar →</a>
+          </div>`
+        : myBelowTop
+          ? `<div class="cs-lb-private"><span class="cs-lb-private-lbl">Din placering</span><ol class="cs-lb-list">${rowHtml(myEntry)}</ol></div>`
+          : (boardState.scope === 'public' && cloud.user && !entries.some(e => e.isSelf) && !myEntry
+            ? `<p class="cs-card-note">Spela en komplett runda utan strukna hål (eller med handicap för poäng) för att kvala in.</p>`
+            : '');
+      return `${list}${privateNote}`;
+    })();
+
+    const statsHtml = (() => {
+      if (!stRes.ok) return '';
+      const d = stRes.data;
+      if (!d.enoughData || !d.summary) {
+        return `<div class="cs-cstats">
+          <h3>Anonym banstatistik</h3>
+          <p class="cs-card-note">Bansnitt visas när minst ${d.minPlayers} spelare registrerat rundor här (${d.uniquePlayers} av ${d.minPlayers} hittills).</p>
+        </div>`;
+      }
+      const s = d.summary;
+      return `<div class="cs-cstats">
+        <h3>Anonym banstatistik <small>· ${d.totalRounds} rundor · ${d.uniquePlayers} spelare</small></h3>
+        <div class="cs-past">
+          <div><span>Snitt / 18</span><b>${s.avgToParPer18 != null ? sgn(s.avgToParPer18) : '–'}</b></div>
+          <div><span>Fairway</span><b>${pct(s.fairwayRate)}</b></div>
+          <div><span>GIR</span><b>${pct(s.girRate)}</b></div>
+          <div><span>Puttar / gr</span><b>${s.puttsPerGreen != null ? dec1(s.puttsPerGreen, 2) : '–'}</b></div>
+        </div>
+        ${s.hardestHole ? `<p class="cs-card-note">Svåraste hål: <b>Hål ${s.hardestHole.holeN}</b> (par ${s.hardestHole.par}, ${sgn(s.hardestHole.avgToPar, 2)})${s.easiestHole && s.easiestHole.holeN !== s.hardestHole.holeN ? ` · Snällast: <b>Hål ${s.easiestHole.holeN}</b> (${sgn(s.easiestHole.avgToPar, 2)})` : ''}</p>` : ''}
+      </div>`;
+    })();
+
+    const fullBoardLink = `<div class="cs-board-foot">
+      <a class="cs-ghost cs-board-more" href="${hubUrl(`statistik/banor/${encodeURIComponent(slug)}`)}">Öppna full banstatistik &amp; topplista →</a>
+    </div>`;
+
+    target.innerHTML = `${lbHtml}${statsHtml}${fullBoardLink}`;
   }
 
   function render() {
@@ -254,6 +381,7 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
               <div class="cs-tabs" role="tablist" aria-label="Visa om banan">
                 <button type="button" role="tab" id="csCardTitle" data-cs-tab="card" aria-controls="csPaneCard" aria-selected="true">Scorekort</button>
                 <button type="button" role="tab" id="csGuideTitle" data-cs-tab="guide" aria-controls="csPaneGuide" aria-selected="false" data-guide-wrap hidden>Banguide</button>
+                <button type="button" role="tab" id="csBoardTitle" data-cs-tab="board" aria-controls="csPaneBoard" aria-selected="false">Topplista</button>
                 <button type="button" role="tab" id="csInfoTitle" data-cs-tab="info" aria-controls="csPaneInfo" aria-selected="false">Om &amp; historik</button>
               </div>
 
@@ -270,6 +398,10 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
                   </div>
                 </div>
                 <ol class="cs-guide" data-guide tabindex="0" aria-label="Hålen ett i taget"></ol>
+              </div>
+
+              <div class="cs-pane" id="csPaneBoard" role="tabpanel" aria-labelledby="csBoardTitle" data-cs-pane="board" hidden>
+                <div class="cs-section-body" data-cs-board></div>
               </div>
 
               <div class="cs-pane" id="csPaneInfo" role="tabpanel" aria-labelledby="csInfoTitle" data-cs-pane="info" hidden>
@@ -782,7 +914,7 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       restoreScroll = Math.max(0, Number(draft.scroll) || 0);
       restoreFocus = draft.focusId || '';
       expanded = Array.isArray(draft.expanded) ? draft.expanded : [];
-      activeTab = ['card', 'guide', 'info'].includes(draft.tab) ? draft.tab : draft.guideHole ? 'guide' : 'card';
+      activeTab = ['card', 'guide', 'info', 'board'].includes(draft.tab) ? draft.tab : draft.guideHole ? 'guide' : 'card';
       render();
       dialog.showModal();
       const opener = draft.focusId ? dialog.querySelector('#' + CSS.escape(draft.focusId)) : null;

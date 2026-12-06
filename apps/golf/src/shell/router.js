@@ -161,9 +161,11 @@ export function parentHubRoute(hash) {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'klubb' && parts.length >= 2) return '';
   if (parts[1] === 'klubb' && parts.length === 3) return parts[0];
+  if (parts[0] === 'statistik' && parts[1] === 'banor') return '';
+  if (parts[0] === 'installningar' && parts.length === 2 && parts[1] !== 'bag') return '';
   parts.pop();
   const parent = parts.join('/');
-  return parts[0] === 'statistik' && query.get('exempel') === '1' ? parent + '?exempel=1' : parent;
+  return (parts[0] === 'statistik' || parts[0] === 'vanner') && query.get('exempel') === '1' ? parent + '?exempel=1' : parent;
 }
 
 /* Only offer browser Back across documents for a course within this app's

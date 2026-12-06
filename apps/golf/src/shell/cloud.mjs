@@ -7,6 +7,7 @@
 import {
   applySyncResponse,
   buildSyncPayload,
+  purgeAccountData,
   selectSyncUser,
   writePlayerProfile,
   markBagDirty,
@@ -240,6 +241,43 @@ export async function signOutCloud() {
     return { ok: true };
   } catch (error) {
     state.error = error instanceof TypeError ? 'Utloggningen kunde inte bekräftas. Kontrollera anslutningen och försök igen.' : error.message;
+    emit();
+    return { ok: false, error: state.error };
+  }
+}
+
+export async function deleteAccountCloud({ confirm, clearLocalData = true } = {}) {
+  const userId = state.user?.id;
+  if (!userId) return { ok: false, error: 'Du är inte inloggad.' };
+  const generation = identityRevision;
+  clearTimeout(syncTimer);
+  try {
+    const res = await fetchJson('/account', {
+      method: 'DELETE',
+      headers: { 'X-Banvy-User': userId },
+      body: JSON.stringify({ confirm }),
+    });
+    if (!res.ok || res.data?.deleted !== true) {
+      const message = res.data?.error || 'Kontot kunde inte raderas. Kontrollera anslutningen och försök igen.';
+      state.error = message;
+      emit();
+      return { ok: false, error: message };
+    }
+    if (generation !== identityRevision) return { ok: false, reason: 'account-changed' };
+    sessionRequest++;
+    identityRevision++;
+    const st = storage();
+    const cacheReplaced = st ? purgeAccountData(st, userId, { clearLocalData, identityKey: CACHED_USER_KEY }) : false;
+    state.user = null;
+    state.dirty = false;
+    state.lastSyncedAt = 0;
+    state.error = null;
+    announce('banvy-account-changed', { previousUserId: userId, userId: null, cacheReplaced, deleted: true });
+    announce('banvy-sync-changed', { accountChanged: true, deleted: true });
+    emit();
+    return { ok: true };
+  } catch {
+    state.error = 'Kontot kunde inte raderas. Kontrollera anslutningen och försök igen.';
     emit();
     return { ok: false, error: state.error };
   }
