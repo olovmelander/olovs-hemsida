@@ -16,7 +16,7 @@ pnpm exec vitest run apps/golf/src/engine/scenery/tjusta.test.mjs
 
 The build needs the acquired 1 m terrain (`packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings`),
 because walls, posts and the stair stand on the ground under them. It uses Blender's data API only, in its own
-scene, and no textures: 5 facilities, 1,326 triangles, 93 kB, 17 plain materials (the brightest, the window
+scene, and no textures: 5 facilities, 1,878 triangles, 124 kB, 18 plain materials (the brightest, the window
 frames, at 0.73 linear luminance, under the glow's 0.86). Two builds give the same bytes. The mesh helper is the
 facility pipeline's own ([campus_mesh.py](../../tools/facility-pipeline/campus_mesh.py)), first used here.
 
@@ -50,7 +50,7 @@ the published generation was accepted on, so it joins at the next generation.
 | The annex on the south gable | Ridge 25.35, eaves 23.5; 5.1 m long, 8.6 m wide. | | Its door. |
 | The canopy on the west wall | A flat roof at 24.15, 9.6 m long. | | Its depth (3.6 m) and its four posts. |
 | The terrace | The deck's floor 22.26 and its rail 23.32, 15 m long and 3.5 m deep before the building; the building behind it: ridge 26.58, eaves 23.86. | A timber deck on posts with carts under it, a slatted rail, the low black-roofed building behind, a stair at the west end. | The posts' spacing, the stair's steps, the two noticeboards under the deck. |
-| The machine hall (`w48232860`) | Ridge 31.54 and both eaves 26.09, each a line through the returns; 62.6 m long, 22.4 m wide. | Dark walls, where the west gable leans into view on the orthophotos. | The three doors. |
+| The machine hall (`w48232860`) | Ridge 31.54 and both eaves 26.09, each a line through the returns; 62.6 m long, 22.4 m wide. | The 8 April 2025 view from the 9th green shows red vertical cladding below the dark south eave and across the east gable. Two grey sliding leaves flank an open dark entrance. The white bale stacks and adjoining farmyard match the June orthophoto. | Board spacing, dimensions of the east entrance, north doors and west gable. |
 | The grey hall (`w189730445`) | Ridge 30.2 (three returns); the east eave 22.9. | A gabled hall and a cross hall at its east end whose roofs meet in two valleys (orthophotos of 2025 and 2019). | The main eaves (26.0, from four returns between 25.8 and 26.4); every wall; the doors. |
 | The range shelter (`w293867832`) | The roof's high edge 21.7; ground 17.3. | Two open bays lined in white under a single-pitch black roof, red ends, a band of frosted panes at the back. | The roof's low edge (20.45) and the bays' depth. |
 
@@ -67,10 +67,17 @@ Four bright objects and their shadows occur in the range field in July 2019 and 
 
 The 8 April 2025 round shows bare upright poles and a picnic table behind the outdoor mats at 01:03. Shadows rotate between the May 2023 and June 2025 flights. Their axes intersect at three footings along the east gravel edge. Terrain-corrected shadow lengths give estimated heights of 5.5, 6 and 5.5 m from south to north. The detailed and lightweight courses use those same three positions. The table lacks a unique match in the June image. The dated frames, shadow lengths and uncertainties are recorded in [the acquisition receipt](../../geo_data/course-v2/tjusta/acquisition/on-course-footage.json).
 
+To rebuild the private hall comparison from the published round, download video format 136 to the private cache and extract the original 720p frame. Check the source and frame SHA-256 values against the acquisition receipt and facility inventory before running the normal stage.
+
+```sh
+yt-dlp -f 136 -o tjustabuild/cache/club-sources/tjusta-h9-round.mp4 'https://www.youtube.com/watch?v=urEq4xGfWoE'
+ffmpeg -ss 1005 -i tjustabuild/cache/club-sources/tjusta-h9-round.mp4 -an -vframes 1 -q:v 2 -threads 1 tjustabuild/cache/club-sources/machine-hall-h9-2025-04-08.jpg
+node tools/facility-pipeline/facility-stage.mjs --ground tjusta --prepare
+```
+
 ## What the first build got wrong
 
 - The cross wing's roofs were first run 2.2 m into the barn, and their eaves stuck out across the barn's north
   front. They now start at the barn's wall and climb its lower slope in two valleys.
 - The range shelter's dividing wall was a box and stood through the roof's low side. It follows the slope now.
-- The machine hall's walls were as dark as its roof, and from the 9th green it read as a void. The walls are the
-  blue-black the orthophoto shows, the roof stays black.
+- The first model inferred blue-black walls from an oblique roof edge. The filmed round shows red cladding on two faces. The detailed model adds the visible east entrance and the lightweight model inherits the red wall colour. The CPU camera compares the same two facades with the original and updated model. [Hole 9 at 16:45](https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s) [Comparison receipts](photo-review.json)

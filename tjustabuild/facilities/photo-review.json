@@ -6,8 +6,8 @@
     {
       "id": "barn-north",
       "photoSha256": "2a27e79f4d34a98b939e87da1e1d41c3f3fb1fa6c5339e01efd44d1aabdd2167",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "2962b9e472802a964bc92ea190e3d6f86f947e9d1bfa64189067e99b92dcfeb2",
+      "modelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552",
+      "sheetSha256": "6cdb8b1cf0c33478f2c1e16e10fc338d61df2cce950ba783df8d6937cbb49831",
       "outcome": "qualified",
       "observation": "North gable has the two round vents above its low door. The two lower roof wings terminate at the gambrel, and the windowed west wing and deck are on the correct side.",
       "limitation": "The photograph is oblique and the preview uses a level ground plane. Dock, roof patina, east wall, south annex and yard elevations are not verified by this view."
@@ -15,8 +15,8 @@
     {
       "id": "terrace-north",
       "photoSha256": "118469a5d4dd7c7ceb10c34a1b87ca00baa062fa99f43a7743a6badb944ec22f",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "ceaf916085d4ecfbe2cea2dd94026003506410fc9a55bf05a3521624e1b7878d",
+      "modelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552",
+      "sheetSha256": "b5e8e16db9879a83891d84b422e1a84edaffe5ab7253cbd196d6819153a2369d",
       "outcome": "qualified",
       "observation": "The deck and slatted rail run before the low roof on the right of the entrance wing. Open space under the deck and the end stair read in the model.",
       "limitation": "The right end, post spacing and landing are partly concealed by the trees in the photograph."
@@ -24,11 +24,22 @@
     {
       "id": "shelter-field",
       "photoSha256": "dd2c7a37048aef5dd5bc397c0bb4d50106493e54428ea6382795ee0eb392da2a",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "af076e04baa6f8f552fab0b3d4c3000a3a65947fa700e99258baf4f2d199b93f",
+      "modelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552",
+      "sheetSha256": "17f98bb39712978f813ff8c02fe71834776c28bc75169ec1aac4e206a566555a",
       "outcome": "qualified",
       "observation": "Two open bays sit under the single-pitch roof. The dividing wall now ends under the soffit. The revised rear frame and two translucent bands are visible on the same side as the dated club photograph.",
       "limitation": "Lighting, translucent material, exact mullion widths and occluded glazing adjacent to the partition are estimates. The rear exterior is unseen."
+    },
+    {
+      "id": "hall-from-hole-09",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552",
+      "sheetSha256": "a22ed34fff266e80f85c5bbb765ff52320ebeec783e951d3c643f142ae049393",
+      "outcome": "qualified",
+      "observation": "The formerly blue-black south wall now reads as red ribbed cladding under a dark roof. The red east gable surrounds grey sliding leaves and a dark central opening on the side nearest the bale stacks in the reference.",
+      "limitation": "The oblique film crops the far end of the hall. Aperture width, cladding spacing and colour under different lighting are estimates. North and west are unseen.",
+      "previousModelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
+      "previousSheetSha256": "024be8259c67e663a047b3cc175d8a672eaf737ccb0fe4ef32a474e10793ff8d"
     }
   ]
 }

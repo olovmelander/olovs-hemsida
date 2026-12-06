@@ -41,7 +41,8 @@ MATERIALS = {
     'deck': (linear(0x9a917f), 0.9),             # weathered timber
     'door_green': (linear(0x35594f), 0.6),
     'sign': (linear(0x2f6fb0), 0.5),
-    'sheet_dark': (linear(0x3b4350), 0.6),       # the black hall's walls: blue-black where the photo shows a gable
+    'sheet_dark': (linear(0x3b4350), 0.6),       # dark seams in the yard doors
+    'hall_opening': (linear(0x201e1c), 0.92),    # unlit interior visible between the east sliding leaves
     'sheet_grey': (linear(0x8d9498), 0.6),       # the grey hall's walls
     'sheet_roof': (linear(0x666d73), 0.5),       # the grey hall's roof
     'sheet_white': (linear(0xd9d8cf), 0.7),
@@ -200,13 +201,30 @@ def terrace():
 
 # ---------------------------------------------------------------------------------------------- the two halls
 
-def black_hall():
+def machine_hall():
     f = Frame(ORIGIN, 669109.23, 6611285.33, 106.91)
     m = Mesh(f)
     u0, u1, half = -33.7, 28.9, 11.2
     z0 = base(f, [(u0, -half), (u0, half), (u1, -half), (u1, half)])
-    block(m, 'sheet_dark', 'roof_black', 'trim', u0, u1, half, 26.09, 31.54, z0, 'u', over=0.43, verge=0.3)
-    # tall sliding doors toward the yard (estimated: no photograph shows this hall's walls from the ground)
+    eave, ridge = 26.09, 31.54
+    top = block(m, 'falu', 'roof_black', 'trim', u0, u1, half, eave, ridge, z0, 'u', over=0.43, verge=0.3)
+    # Hole 9, 8 April 2025: red vertical cladding on the long south wall and east gable.
+    # Their narrow seams are visible. Repetition and width are estimates from the oblique image.
+    for i in range(1, 202):
+        u = u0 + i * (u1 - u0) / 202
+        m.panel('falu_shade', (u, -half), (u + 0.035, -half), z0, top - 0.03, (0, -1), 0.014)
+    for i in range(1, 73):
+        v = -half + i * 2 * half / 73
+        h = ridge - (ridge - eave) * abs(v) / (half + 0.43)
+        m.panel('falu_shade', (u1, v), (u1, v + 0.035), z0, h - 0.08, (1, 0), 0.014)
+
+    # The east opening was partly open: two grey sliding leaves either side of a dark entrance.
+    sill = ground(*f.grid(u1 + 0.3, 0)) + 0.05
+    lintel = 26.9
+    m.panel('hall_opening', (u1, -3.5), (u1, 3.5), sill, lintel, (1, 0), 0.04)
+    for a, b in ((-7.5, -3.5), (3.5, 7.5)):
+        m.panel('trim', (u1, a), (u1, b), sill, lintel, (1, 0), 0.08)
+    # Three estimated doors on the unseen north (yard-facing) wall.
     for u in (-22.0, -4.0, 14.0):
         g = ground(*f.grid(u, half + 1.5))
         m.panel('trim', (u - 2.6, half), (u + 2.6, half), g + 0.05, g + 4.1, (0, 1), 0.05)
@@ -307,9 +325,10 @@ def main():
         corners=[(T_RIDGE_U - T_HALF, T_V0), (D_U1, T_V0), (D_U1, D_V1), (T_RIDGE_U - T_HALF, D_V1)],
         evidence=dict(levels=f'{laser}: deck floor 22.26, rail 23.32, building ridge 26.58, eaves 23.86', plan='laser returns of the floor and rail; orthophoto 2025-06-14',
                       order="the club's photographs (reference only): deck on posts before a low black-roofed building, stair at its west end", estimated='post spacing, the stair, the wall under the deck'))
-    add(black_hall, id='machine-hall', node='Tjusta-MachineHall', sources=['w48232860'], anchor=(0, 0), corners=[(-33.7, -11.2), (28.9, -11.2), (28.9, 11.2), (-33.7, 11.2)],
+    add(machine_hall, id='machine-hall', node='Tjusta-MachineHall', sources=['w48232860'], anchor=(0, 0), corners=[(-33.7, -11.2), (28.9, -11.2), (28.9, 11.2), (-33.7, 11.2)],
         evidence=dict(levels=f'{laser}: ridge 31.54, eaves 26.09', plan='ridge and both eaves fitted through the laser returns',
-                      walls='dark on the orthophotos where the west gable leans into view', estimated='the doors'))
+                      walls='8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening',
+                      estimated='north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway'))
     add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
         evidence=dict(levels=f'{laser}: ridge 30.2 (three returns), east eave 22.9; the main eaves 26.0 from four returns', plan='orthophotos of 2025 and 2019: a gabled hall and a cross hall whose roofs meet in two valleys',
                       estimated='the eaves of the main hall, every wall, the doors'))

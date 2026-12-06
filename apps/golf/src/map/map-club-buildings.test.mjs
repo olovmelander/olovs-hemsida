@@ -93,6 +93,12 @@ describe('the baked records', () => {
     }
   });
 
+  it('carries the red cladding observed from the ninth green into the lightweight Tjusta hall', () => {
+    const record = JSON.parse(read(index.grounds.tjusta.file));
+    const hall = record.buildings.find(building => building.id === 'machine-hall');
+    expect(hall.wall).toEqual([138, 58, 46]);
+  });
+
   it('cover every ground whose club buildings are modelled', () => {
     const modelled = fs.readdirSync(path.join(PUBLIC, 'models'))
       .filter(name => fs.existsSync(path.join(PUBLIC, 'models', name, 'facilities-v1.json')));

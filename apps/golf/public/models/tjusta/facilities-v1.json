@@ -12,9 +12,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/tjusta/facilities-04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d.glb",
-  "sha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-  "bytes": 92636
+  "url": "models/tjusta/facilities-a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552.glb",
+  "sha256": "a23978282c46415a59135f49205804457afdc38f84f4b2a0ed5c8a44a5cec552",
+  "bytes": 124428
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -194,12 +194,12 @@
     ]
    },
    "excludeVegetation": true,
-   "triangles": 38,
+   "triangles": 590,
    "evidence": {
     "levels": "Laserdata Skog 2021-04-17: ridge 31.54, eaves 26.09",
     "plan": "ridge and both eaves fitted through the laser returns",
-    "walls": "dark on the orthophotos where the west gable leans into view",
-    "estimated": "the doors"
+    "walls": "8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening",
+    "estimated": "north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway"
    }
   },
   {

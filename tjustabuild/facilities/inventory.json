@@ -66,6 +66,14 @@
       "captured": "2021-04-18",
       "dateBasis": "Lantmäteriet capture",
       "source": "geo_data/course-v2/tjusta/acquisition/orthophoto-leafoff-2021.json"
+    },
+    {
+      "id": "hall-from-hole-09",
+      "file": "tjustabuild/cache/club-sources/machine-hall-h9-2025-04-08.jpg",
+      "sha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "captured": "2025-04-08",
+      "dateBasis": "Round date on the filmed scorecard. The 16:45 frame faces north-west from the 9th green. The hall, white bale stacks and adjoining farmyard match the 14 June 2025 orthophoto. Source encoding and frame hashes are in acquisition/on-course-footage.json.",
+      "source": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s"
     }
   ],
   "buildings": [
@@ -132,19 +140,19 @@
       "facades": {
         "north": {
           "status": "estimated",
-          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+          "detail": "Yard wall colour extrapolated from the two visible red faces; the three door positions and dimensions are estimated."
         },
         "east": {
-          "status": "estimated",
-          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+          "status": "from-photo",
+          "view": "hall-from-hole-09"
         },
         "south": {
-          "status": "estimated",
-          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+          "status": "from-photo",
+          "view": "hall-from-hole-09"
         },
         "west": {
           "status": "estimated",
-          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+          "detail": "West gable colour extrapolated from the visible east gable; openings are unresolved."
         }
       }
     },
@@ -224,6 +232,14 @@
       "bearing": 293,
       "photo": "photo-course-view-2",
       "detail": "Check two open white bays, black single-pitch roof, central partition and back glazing."
+    },
+    {
+      "id": "hall-from-hole-09",
+      "facility": "machine-hall",
+      "bearing": 154,
+      "elevation": 0.045,
+      "photo": "hall-from-hole-09",
+      "detail": "Trace the red south wall below its dark eaves and the red east gable around two grey sliding leaves and an open dark entrance. The H9 camera field includes the silo and white bales to their right."
     }
   ],
   "unresolvedFootprints": [
@@ -331,9 +347,30 @@
     "dividers": "The ground photo shows flat pads between outdoor mats. No vertical divider is demonstrated.",
     "poleSurvey": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
     "poles": [
-      { "id": "range-pole-south", "centre": [669089, 6611535], "heightMetres": 5.5 },
-      { "id": "range-pole-middle", "centre": [669095, 6611558], "heightMetres": 6 },
-      { "id": "range-pole-north", "centre": [669101, 6611581], "heightMetres": 5.5 }
+      {
+        "id": "range-pole-south",
+        "centre": [
+          669089,
+          6611535
+        ],
+        "heightMetres": 5.5
+      },
+      {
+        "id": "range-pole-middle",
+        "centre": [
+          669095,
+          6611558
+        ],
+        "heightMetres": 6
+      },
+      {
+        "id": "range-pole-north",
+        "centre": [
+          669101,
+          6611581
+        ],
+        "heightMetres": 5.5
+      }
     ],
     "nets": "unresolved",
     "boards": "unresolved",
@@ -623,6 +660,84 @@
         "roof": "range-shelter/roof_black",
         "below": 0.04
       }
+    },
+    {
+      "id": "hall-east-opening",
+      "part": "machine-hall/hall_opening",
+      "frame": [
+        669109.23,
+        6611285.33,
+        106.91
+      ],
+      "required": [
+        [
+          [
+            28.9,
+            29
+          ],
+          [
+            -3.6,
+            -3.4
+          ],
+          [
+            26.8,
+            27
+          ]
+        ],
+        [
+          [
+            28.9,
+            29
+          ],
+          [
+            3.4,
+            3.6
+          ],
+          [
+            26.8,
+            27
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "hall-red-cladding",
+      "part": "machine-hall/falu",
+      "frame": [
+        669109.23,
+        6611285.33,
+        106.91
+      ],
+      "required": [
+        [
+          [
+            -33.8,
+            -33.6
+          ],
+          [
+            -11.3,
+            -11.1
+          ],
+          [
+            26.0,
+            26.4
+          ]
+        ],
+        [
+          [
+            28.8,
+            29
+          ],
+          [
+            11.1,
+            11.3
+          ],
+          [
+            26,
+            26.4
+          ]
+        ]
+      ]
     }
   ],
   "surveys": [
