@@ -33,7 +33,7 @@ import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './cour
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
-import { draftAcceptance } from '../packages/course-workflow/acceptance.mjs';
+import { draftAcceptance, openItems } from '../packages/course-workflow/acceptance.mjs';
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
@@ -114,7 +114,7 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(full.find(step => step.id === 'review').gate);
   assert.ok(full.find(step => step.id === 'review').commands.some(command => command.join(' ').endsWith('deck-ground.mjs --config brohofbuild/mapping/trace-config.json --check')),
     'a ring redrawn after the decks were measured is found before the look, not in CI');
@@ -142,7 +142,7 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.equal(full.find(step => step.id === 'compile').commands.length, 2, 'one compile a routing');
   assert.ok(!full.find(step => step.id === 'prune').commands[0].includes('--apply'), 'a rebuild never removes files by itself');
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
-  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'water', 'tests', 'inventory', 'pin']);
+  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
   const older = ids(rebuildPlan('johannesberg'));  // built before the shared tracer: no trace, no ring sheets, its own model inventory
@@ -288,11 +288,16 @@ test('a saved review becomes rows the release review accepts, and what was marke
 test('the acceptance record is drafted from what is open now, and cannot say less', () => {
   const w = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows/bro-hof/workflow.json'), 'utf8'));
   const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows/bro-hof/owner-acceptance.json'), 'utf8'));
-  const given = { acceptedOn: record.acceptedOn, basis: record.basis, reasons: record.open };
-  assert.deepEqual(draftAcceptance(ROOT, w, given), record, 'Bro Hof\'s record is what the tool writes');
+  const historical = { acceptedOn: record.acceptedOn, basis: record.basis, reasons: record.open };
+  const stale = openItems(ROOT, w, { publicRoot: 'apps/golf/public' }).items.includes('source-snapshot');
+  if (stale) assert.throws(() => draftAcceptance(ROOT, w, historical), /no reason given for open item source-snapshot/);
+  const reasons = stale ? { ...record.open, 'source-snapshot': 'Test draft only: the new source model awaits a reviewed generation.' } : record.open;
+  const given = { ...historical, reasons };
+  assert.deepEqual(draftAcceptance(ROOT, w, given), { ...record, open: reasons }, 'a new reason is required only when the source bytes differ');
+
   const [first, ...rest] = Object.keys(record.open);
   assert.throws(() => draftAcceptance(ROOT, w, { ...given, reasons: Object.fromEntries(rest.map(id => [id, record.open[id]])) }), new RegExp(`no reason given for open item ${first}`));
-  assert.throws(() => draftAcceptance(ROOT, w, { ...given, reasons: { ...record.open, 'tree-gate': 'not something the release check holds open' } }), /tree-gate is not open/);
+  assert.throws(() => draftAcceptance(ROOT, w, { ...given, reasons: { ...reasons, 'tree-gate': 'not something the release check holds open' } }), /tree-gate is not open/);
   assert.throws(() => draftAcceptance(ROOT, w, { ...given, basis: 'the owner said yes' }), /what the owner was asked/);
   assert.throws(() => draftAcceptance(ROOT, w, { ...given, acceptedOn: 'yesterday' }), /the date the owner decided/);
 });
@@ -384,6 +389,9 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.ok(grounds().length >= 11 && grounds().includes('bro-hof'));
   const levels = ['broken', 'todo', 'owner', 'known', 'ok'];
   const broHof = await examine('bro-hof');
+  const workflow = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows/bro-hof/workflow.json'), 'utf8'));
+  const stale = openItems(ROOT, workflow, { publicRoot: 'apps/golf/public' }).items.includes('source-snapshot');
+  const release = stale ? ["release: the reviewer's verdict does not admit it: open release item source-snapshot needs its reason"] : [];
   const quality = checkGroundQuality({ groundId: 'bro-hof' });
   assert.equal(broHof.find(f => f.about === 'quality gate').level, quality.ok ? 'ok' : 'broken',
     'the doctor must carry real canopy and crossing faults through to the ground status');
@@ -393,7 +401,7 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges].sort(), 'the doctor returns the named review and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -502,6 +510,17 @@ test('an unreadable tree record fails the fleet CLI and leaves the next ground i
   assert.equal(reports.length, grounds().length);
   assert.match(reports.find(r => r.groundId === 'bro-hof').next.text, /cannot inspect bro-hof/);
   assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
+});
+
+test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-facilities-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const id of ['tjusta', 'bro-hof']) {
+    const report = await inspectReadiness(id, 'facilities', { privateRoot: tmp });
+    assert.equal(report.ready, false);
+    assert.ok(report.findings.some(f => f.status === 'needs-data' && f.evidence));
+    assert.ok(report.findings.some(f => f.stage === 4 && f.blocking && f.run));
+  }
 });
 
 test('public evidence binds each routing and the independent smoke control to the built player', async t => {

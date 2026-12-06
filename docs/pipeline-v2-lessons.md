@@ -219,3 +219,5 @@ one change with one bake:
   previous build leaves the corresponding release finding open. The fleet
   diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
   readiness check additionally verifies the selected routing's map and prepared bytes.
+
+- **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)

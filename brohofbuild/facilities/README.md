@@ -18,6 +18,8 @@ because hedges, garden walls and the gate stand on the ground under them. It use
 in its own scene, and no textures: 22 facilities, 27,087 triangles, 1.5 MB, 27 plain materials (the brightest,
 the white flags, at 0.72 linear luminance, under the glow's 0.86).
 
+The card names this builder and its `inventory.json`. Both routings consume the same thirty outdoor mat locations. The count is from 2021 ball piles and the strip's endpoints appear in two orthophotos. Individual positions are estimated along that measured strip. The entrance-side CPU comparisons and their limits are recorded in `photo-review.json`.
+
 ## What is measured and what is not
 
 | Part | Measured | Estimated |

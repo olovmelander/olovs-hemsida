@@ -126,6 +126,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
   const traced = Object.fromEntries(Object.values(TRACED_SURFACES).map(name => [name, []]));
+  const rangeMarkers = [];
   const tracedLines = [], islanded = Object.fromEntries(Object.values(ISLANDED_SURFACES).map(name => [name, []]));
   const named = (scenery.sourceFeatures ?? []).filter(item => TRACED_SOURCES[item.id]).map(item => ({ ...item, kind: TRACED_SOURCES[item.id] }));
   for (const item of [...(scenery.mappedFeatures ?? []), ...named]) {
@@ -136,7 +137,8 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
       if (list.length) islands.push(list);
       continue;
     }
-    const layer = traced[TRACED_SURFACES[item.kind]];
+    const layer = item.kind === 'range_target_surface' && item.material === 'dark-marker'
+      ? rangeMarkers : traced[TRACED_SURFACES[item.kind]];
     if (layer) layer.push(...(item.rings ?? (item.ring ? [item.ring] : [])));
   }
   const power = [infra.power, far?.power];
@@ -201,6 +203,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     pitches: [...(infra.pitches ?? []), ...(far?.sports ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), court: /tennis|padel/.test(item.sport ?? '') || item.kind === 'track' })),
     pistes: rings(far?.pistes),
+    rangeMarkers: rings(rangeMarkers),
     mats: rings([...traced.mats, ...(scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) => [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]])]),
     paved: rings(traced.paved),
     bareGround: rings(traced.bare),

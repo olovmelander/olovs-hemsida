@@ -126,7 +126,7 @@ test('publishFacility names the GLB by its hash, drops the one it replaces and r
       const glb = buildMinimalGlb({ baseColorFactor: [tint, tint, tint, 1] }), sha256 = createHash('sha256').update(glb).digest('hex');
       fs.writeFileSync(path.join(from, 'facilities.glb'), glb);
       fs.writeFileSync(path.join(from, 'facilities-v1.json'), JSON.stringify({ schemaVersion: 1, groundId: 'demo',
-        asset: { url: `models/demo/facilities-${sha256}.glb`, sha256, bytes: glb.length }, facilities: [{}] }));
+        asset: { url: `models/demo/facilities-${sha256}.glb`, sha256, bytes: glb.length }, facilities: [{ id:'castle', nodeName:'Castle', groundAnchorLocal:[0,0], groundAnchorRh2000M:5 }] }));
       return sha256;
     };
     const first = write(0.5), listed = () => fs.readdirSync(path.join(publicRoot, 'models/demo')).sort();

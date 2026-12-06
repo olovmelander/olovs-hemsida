@@ -16,6 +16,7 @@ Each building is drawn in its own frame (u along its ridge, v to the left of it,
 laid out so the glTF exporter gives exactly the app's frame (tools/facility-pipeline/campus_mesh.py).
 """
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ sys.path.insert(0, str(ROOT / 'tools/facility-pipeline'))
 from campus_mesh import Frame, Mesh, Terrain, linear, write_campus  # noqa: E402
 
 ORIGIN = (669130.5, 6611250.5)
-TERRAIN = ROOT / 'packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings'
+TERRAIN = Path(os.environ.get('TJUSTA_TERRAIN') or ROOT / 'packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings')
 ground = None
 
 # sRGB colours read off the photographs, each under the glow's threshold; roughness
@@ -43,7 +44,9 @@ MATERIALS = {
     'sheet_dark': (linear(0x3b4350), 0.6),       # the black hall's walls: blue-black where the photo shows a gable
     'sheet_grey': (linear(0x8d9498), 0.6),       # the grey hall's walls
     'sheet_roof': (linear(0x666d73), 0.5),       # the grey hall's roof
-    'sheet_white': (linear(0xd9d8cf), 0.7),      # the shelter's lining
+    'sheet_white': (linear(0xd9d8cf), 0.7),
+    'bay_frame': (linear(0x9b9988), 0.85),       # exposed rails against the cream lining
+    'frosted': (linear(0xe4ddbb), 0.65),         # warm rear lights in the dated field-side photograph      # the shelter's lining
 }
 
 
@@ -254,8 +257,22 @@ def range_shelter():
     for s in (-1, 1):                                             # the wall between the two bays, under the roof's slope
         m.gable('sheet_white', [(back + 0.06, gf), (front - 0.3, gf), (front - 0.3, wall_at(front - 0.3) - 0.14), (back + 0.06, wall_at(back + 0.06) - 0.14)], mid + s * 0.06, 'u', s)
     m.wall('sheet_white', (mid - 0.06, front - 0.3), (mid + 0.06, front - 0.3), gf, wall_at(front - 0.3) - 0.14, (0, 1))
-    for a, b in ((u0 + 0.7, mid - 0.7), (mid + 0.7, u1 - 0.7)):   # the band of frosted panes in the back wall
-        m.panel('frame', (a, back + 0.06), (b, back + 0.06), gf + 1.75, gf + 2.35, (0, 1), 0.03)
+    # Club photo 2025-10-28, from the field: the cream soffit, timber frame and two translucent bands.
+    # The central partition hides the last opening on the north (left) side. Widths remain estimates.
+    m.face('sheet_white', [(u0, back, wall_at(back)-0.12), (u1, back, wall_at(back)-0.12),
+                           (u1, front, wall_at(front)-0.12), (u0, front, wall_at(front)-0.12)], (0, 0, -1))
+    rear = back + 0.06
+    for a, b, count in ((u0 + 0.65, mid - 0.55, 4), (mid + 0.35, u1 - 0.85, 6)):
+        m.panel('bay_frame', (a-0.045, rear), (b+0.045, rear), gf+1.97, gf+2.86, (0, 1), 0.05)
+        for k in range(count):
+            left = a + (b-a)*k/count
+            right = a + (b-a)*(k+1)/count
+            m.panel('frosted', (left+0.03, rear), (right-0.03, rear), gf+2.03, gf+2.80, (0, 1), 0.065)
+        for k in range(count+1):
+            at = a + (b-a)*k/count
+            m.panel('bay_frame', (at-0.035, rear), (at+0.035, rear), gf, gf+2.88, (0, 1), 0.08)
+    for z in (gf+0.88, gf+1.96):
+        m.panel('bay_frame', (u0+0.1, rear), (u1-0.1, rear), z, z+0.055, (0, 1), 0.095)
     m.box('concrete', u0, u1, back, front + 0.4, z0, gf + 0.03)
     return m, f
 

@@ -6,7 +6,7 @@
    node tools/course-doctor.mjs --machine            whether this machine can run the pipeline today
    node tools/course-doctor.mjs --private            the private data every ground depends on, which only this machine holds
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
-   node tools/course-doctor.mjs [--ground <id>] --ready outlines|crossings|trees|map|release [--json]
+   node tools/course-doctor.mjs [--ground <id>] --ready outlines|crossings|facilities|trees|map|release [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -40,6 +40,7 @@ import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
 import { readRecord as readTracedWater, waterRecordProblems } from './water-trace.mjs';
 import { hasModelledBuildings } from './bake-map-buildings.mjs';
+import { facilityReadiness } from './facility-pipeline/facility-stage.mjs';
 import { reachableInSimulator, shoreRuleHash } from './map-shores-bake.mjs';
 import { checkPreparedStartup } from './check-prepared-startup.mjs';
 import { courseSourceRevisions } from './course-source-revision.mjs';
@@ -440,7 +441,7 @@ function print(title, findings) {
 const stages = {
   workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
-  water: 4, 'traced water': 4, crossings: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
+  water: 4, 'traced water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
   walkthrough: 6, trees: 7, 'prepared data': 8, posters: 8, release: 8, review: 8,
   'full release review': 8, field: 9, live: 9,
@@ -448,7 +449,7 @@ const stages = {
 const readyScopes = {
   outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs']),
-  trees: new Set(['trees']), release: null,
+  facilities: new Set(['facilities']), trees: new Set(['trees']), release: null,
 };
 
 function crossingFindings(groundId, report) {
@@ -479,7 +480,7 @@ function readinessFinding(groundId, finding) {
 }
 
 /** Structured diagnostics leave all plotting, GPU work, publication and owner decisions to their producing steps. */
-export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR } = {}) {
+export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot } = {}) {
   if (!Object.hasOwn(readyScopes, scope)) throw new Error(`unknown readiness scope ${scope}; use ${Object.keys(readyScopes).join(', ')}`);
   let findings = [], candidate = null;
   try {
@@ -491,10 +492,11 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       }
       findings = crossingFindings(groundId, groundCrossings(routings.map(r => r.build))?.report);
     } else if (!published) findings = buildingFindings(groundId);
-    else if (scope === 'map' || scope === 'trees') {
+    else if (['map', 'trees', 'facilities'].includes(scope)) {
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
-      findings = scope === 'map' ? mapFindings(groundId, ROOT, { verifyLand: true }) : [treeFinding(groundId, treeFacts(groundId))];
+      if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
+      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId))];
       if (scope === 'map') findings.push(...drawFindings(groundId, checkGroundQuality({ groundId }).summary));
     } else {
       const facts = groundFacts(groundId);
@@ -516,6 +518,11 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
         findings.push(await publicCheckFinding({ dir: evidenceDir, kind: 'live', slugs, groundId, revisions }));
       }
     }
+    if (scope === 'facilities' || scope === 'release') {
+      const report = facilityReadiness(groundId, { privateRoot });
+      for (const f of report.findings) findings.push({ ...f, evidence: f.source ?? `course-workflows/${groundId}/ground.json`,
+        ...(f.level === 'known' ? { status: 'needs-data' } : {}) });
+    }
     if (readyScopes[scope]) findings = findings.filter(f => readyScopes[scope].has(f.about) || f.about === 'workflow');
     if (!findings.length) findings.push({ about: 'workflow', level: 'todo', text: `no ${scope} evidence for ${groundId}`, run: `node tools/course-rebuild.mjs --ground ${groundId} --dry-run` });
   } catch (error) {
@@ -532,10 +539,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (argv.includes('--ready')) {
     const value = flag('ready'), scope = !value || value.startsWith('--') ? 'release' : value;
     const all = [];
-    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR }));
+    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR, privateRoot: flag('private-root') ?? undefined }));
     if (argv.includes('--json')) console.log(JSON.stringify(groundId ? all[0] : all, null, 2));
     else for (const result of all) {
-      console.log(`\n${result.groundId}: ${result.scope} ${result.ready ? 'ready' : 'blocked'}`);
+      const limited = result.findings.filter(f => f.status === 'needs-data').length;
+      console.log(`\n${result.groundId}: ${result.scope} ${result.ready ? 'ready' : 'blocked'}${limited ? ', ' + limited + ' source limitations' : ''}`);
       for (const f of result.findings) console.log(`  ${f.status}  stage ${f.stage}  ${f.about}  ${f.text}${f.evidence ? '\n    ' + f.evidence : ''}`);
       if (result.next) console.log(`Next: ${result.next.about} — ${result.next.run ?? result.next.text}`);
     }

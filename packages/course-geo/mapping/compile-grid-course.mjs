@@ -414,6 +414,14 @@ export function compileGridCourse({
         if (f.geometry.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${f.id}: a bay line is a LineString`);
         const pitch = Number.isFinite(p.bayPitch) && p.bayPitch > 1 ? p.bayPitch : 3;
         const line = f.geometry.coordinates.map(local);
+        if (p.placement === 'mat-centres') {
+          if (!p.centreEvidence || typeof p.dividers !== 'boolean' || line.some(([x,z],i) =>
+            !Number.isFinite(x) || !Number.isFinite(z) || (i && Math.hypot(x-line[i-1][0], z-line[i-1][1]) < 0.5)))
+            throw new Error(`${f.id}: individual mat centres need separate locations and equipment evidence`);
+          scenery.rangeFacilities = { ...(scenery.rangeFacilities || {}), bays: line, placement: p.placement,
+            dividers: p.dividers, ...(p.authoredPart ? { authoredPart: p.authoredPart } : {}), prov: p.sourceId, evidence: p.centreEvidence };
+          continue;
+        }
         const bays = [line[0]];
         let carry = 0;
         for (let i = 1; i < line.length; i++) {
