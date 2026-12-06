@@ -92,6 +92,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
             ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
+        ...builds.map(b => node('packages/course-geo/mapping/green-edge.mjs', '--build', b, '--check')),
         ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check', ...fairwayOptions(b))),
         node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0]),
         node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--check')],
@@ -153,6 +154,8 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
+      ...when(config, routings.map(r => node('packages/course-geo/mapping/green-edge.mjs', '--build', r.build,
+        '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),

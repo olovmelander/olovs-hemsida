@@ -33,6 +33,7 @@ import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
+import { greenEdgeAssessment } from '../packages/course-geo/mapping/green-edge.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
@@ -163,6 +164,8 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
+      const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
+      out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
       out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported }), { reference }));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
@@ -270,6 +273,21 @@ export function sandAgeFindings(routing, before, build) {
     text: `${slug}: ${flat.length} without a measured bowl in the terrain${before ? ', ' + changed.length + ' changed since the ' + before.captured + ' photo' : ''}`,
     run: 'compare the marked bunker footprints against a newer dated terrain survey' });
   return findings;
+}
+
+export function greenEdgeFindings(routing, report) {
+  const { build, slug } = routing;
+  const common = { about: 'green edges', routing: slug, evidence: build + '/mapping/green-edges.json' };
+  const run = `node packages/course-geo/mapping/green-edge.mjs --build ${build} --pack apps/golf/public/courses/${slug}/pack.bin --check --json`;
+  if (report.status === 'unmeasured') return [{ ...common, level: 'known', blocking: false, text: slug + ' has no independently bracketed green/collar cuts.' }];
+  const failures = report.errors.map(text => ({ ...common, run, level: 'broken', status: 'failed', text,
+    next: 'Check the acquisition receipt and compare the affected green against the dated putting/collar pair before retracing or re-exporting.' }));
+  const traced = report.samples.filter(s => s.mode === 'trace');
+  const summary = report.status === 'sampled' ? [{ ...common, run, level: 'ok',
+    text: `${slug}: ${traced.length} photographed green/collar stations on ${[...new Set(traced.map(s => s.featureId))].join(', ')} passed. ${report.unmeasured.length} other greens have no measured stations.`,
+    observed: report.samples, unmeasuredFeatures: report.unmeasured }] : [];
+  return [...failures, ...summary, ...report.limits.map(l => ({ ...common, level: 'known', status: 'needs-data',
+    feature: l.featureId, text: `${l.featureId} ${l.arc}: ${l.reason}`, next: l.next, run: l.next }))];
 }
 
 export function fairwayFindings(routing, report, { reference = false } = {}) {
@@ -489,7 +507,7 @@ function print(title, findings) {
 
 // Named scopes use the same findings the overview prints. Stage numbers follow docs/pipeline-v2.md.
 const stages = {
-  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3,
+  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
   water: 4, 'traced water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
@@ -497,7 +515,7 @@ const stages = {
   'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
 };
 const readyScopes = {
-  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
+  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
