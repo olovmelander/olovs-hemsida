@@ -100,9 +100,10 @@ export function retakeShot(shots, { club, at, aim = null }) {
   const open = openShot(shots);
   if (!open) return shots;
   const next = { ...open, club: club.id, at, penalty: 0 };
+  delete next.inHazard;
   if (aim) next.aim = aim;
   else delete next.aim;
-  return [...shots.slice(0, -1), { ...open, outcome: 'out', penalty: 1 },
+  return [...shots.slice(0, -1), { ...open, outcome: 'out', penalty: 1, inHazard: false },
     next];
 }
 
@@ -133,6 +134,22 @@ export function addPenalty(shots, target = null, delta = 1) {
     if (shots[k].outcome === 'played') return apply(k);
   }
   return shots;
+}
+
+/* Which stroke on a hole a drop/penalty belongs to:
+   - While standing at the spot where the current open shot was just logged, the
+     penalty belongs to the previous played stroke that landed in the hazard.
+   - Once the golfer has walked out after hitting (or on the first stroke), it
+     belongs to the open stroke itself. */
+export function penaltyTargetShot(holeShots, { atCurrentSpot = false } = {}) {
+  const eligible = holeShots.filter(shot => !isPutt(shot) && shot.outcome !== 'out');
+  if (!eligible.length) return null;
+  const last = eligible.at(-1);
+  if (atCurrentSpot && last.outcome === 'open') {
+    const previous = eligible.at(-2);
+    if (previous?.outcome === 'played') return previous;
+  }
+  return last;
 }
 
 /* The hole is over. The last shot was a putt, or went in, or nobody locked its end:

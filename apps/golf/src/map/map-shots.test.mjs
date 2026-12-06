@@ -1,7 +1,7 @@
 /* The shot log: two fixes and a club make a shot, and the awkward cases stay honest. */
 import { describe, expect, it } from 'vitest';
 import {
-  addPenalty, beforePutterLock, changeClub, closeHole, clubStats, correctClub, holeTally, isMeasured, isPutter, learnedBag, lockShot, openShot, parseHistory, reachOf, reopenPuttOnlyScores, retakeShot, scoreAfterPutting, setPutts, shotAim, shotComparison, shotLength, shotReviewText, storeHistory, surfaceAt,
+  addPenalty, beforePutterLock, changeClub, closeHole, clubStats, correctClub, holeTally, isMeasured, isPutter, learnedBag, lockShot, openShot, parseHistory, penaltyTargetShot, reachOf, reopenPuttOnlyScores, retakeShot, scoreAfterPutting, setPutts, shotAim, shotComparison, shotLength, shotReviewText, storeHistory, surfaceAt,
 } from './map-shots.mjs';
 
 const seven = { id: 'iron-7', carry: 140 }, driver = { id: 'driver', carry: 210 }, putter = { id: 'putter', carry: 0 };
@@ -196,6 +196,32 @@ describe('the awkward shots', () => {
     const cleared = addPenalty(penalized, penalized[0], -1);
     expect(cleared[0].penalty).toBe(0);
     expect(cleared[0].inHazard).toBe(false);
+  });
+
+  it('supports pre-drop +1/+2 penalties before locking the next club and chooses the right target shot', () => {
+    // Shot 1 logged on tee, player walks to pond (not at current spot) -> targets Shot 1 (open)
+    let list = lock([], driver, [0, 0]);
+    const target1 = penaltyTargetShot(list, { atCurrentSpot: false });
+    expect(target1).toBe(list[0]);
+    // Local rule E-5 fairway drop (+2) before logging Shot 2
+    list = addPenalty(list, target1, 2);
+    expect(list[0]).toMatchObject({ penalty: 2, inHazard: true });
+    // Now lock Shot 2 from the drop spot -> Shot 1 closes with penalty=2, inHazard=true (excluded from clubStats)
+    list = lock(list, seven, [0, 175]);
+    expect(list[0]).toMatchObject({ outcome: 'played', penalty: 2, inHazard: true });
+    expect(isMeasured(list[0])).toBe(false);
+    expect(holeTally(list, 1)).toMatchObject({ strokes: 4, shots: 2, penalties: 2 });
+    // While still standing at Shot 2's spot, penaltyTargetShot targets Shot 1 (previous played)
+    expect(penaltyTargetShot(list, { atCurrentSpot: true })).toBe(list[0]);
+    // Once player walks away after hitting Shot 2, penaltyTargetShot targets Shot 2 (open)
+    expect(penaltyTargetShot(list, { atCurrentSpot: false })).toBe(list[1]);
+    // Retaking an open shot after an accidental pre-drop clears inHazard on the new open shot
+    const preDrop = addPenalty(lock([], driver, [0, 0]), null);
+    const flagged = addPenalty(preDrop, preDrop[0], 1);
+    const retaken = retakeShot(flagged, { club: driver, at: 2000 });
+    expect(retaken[0]).toMatchObject({ outcome: 'out', penalty: 1, inHazard: false });
+    expect(retaken[1].inHazard).toBeUndefined();
+    expect(retaken[1].penalty).toBe(0);
   });
 
   it('records zero putts cleanly when a hole is chipped in', () => {

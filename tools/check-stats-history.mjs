@@ -236,8 +236,6 @@ try {
       assert.ok(Math.abs(await dashboard.evaluate(el => el.scrollTop) - origin) <= 2, 'Back restores the overview position');
       assert.equal(await detail(4).getAttribute('open'), null);
       const chart = dashboard.locator('#statsTrendChart');
-      await chart.scrollIntoViewIfNeeded();
-      await chart.focus();
       await chart.press('ArrowLeft');
       const selectedPoint = await chart.locator('.st-dot').evaluateAll(dots => dots.findIndex(dot => dot.classList.contains('is-on')));
       await chart.press('Enter');
