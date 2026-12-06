@@ -6,7 +6,7 @@
    node tools/course-rebuild.mjs --ground <id> [--compare <older-photo.tif> --compare-captured <YYYY-MM-DD>]
 
    card  decisions  trace  decks  sand  sheets  review  layers  compile  facilities  tests  inventory  pin  configure  stages  promote
-   register  prune  roofs  quality  map-land  map-buildings  walkthrough  pictures  look  verdict
+   register  prune  roofs  map-land  map-buildings  quality  walkthrough  pictures  look  verdict
 
    Changing one tee deck means re-running most of this, and each step reads what the one before it wrote. At Bro
    Hof the order lived in a shell script outside the repository, and was run six times. Here it is derived from
@@ -137,14 +137,16 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     // step refuses when a footprint changed, and the roofs are then measured again (roof-colours.py).
     step('roofs', 'the measured roof colours, pinned to the republished pack', when((hasProfile || published) && has(`apps/golf/src/engine/scenery/${groundId}-roof-colours.json`),
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
+    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs', '--ground', groundId)])),
+    step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
+    // The correction record reads the current map-buildings campus identity.
+    // Rebuilding the campus map after this point would invalidate every measured exclusion.
     step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
-    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs', '--ground', groundId)])),
-    step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
     /* The release: every hole drawn in both modes on the GPU (a build of what is published must be in apps/golf/dist),
        the course-reviewer's blind look, run as its own Claude in a folder outside the repository so no CLAUDE.md or

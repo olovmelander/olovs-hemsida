@@ -164,7 +164,7 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'map-land', 'map-buildings', 'quality', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(full.find(step => step.id === 'review').gate);
   assert.ok(full.find(step => step.id === 'review').commands.some(command => command.join(' ').endsWith('deck-ground.mjs --config brohofbuild/mapping/trace-config.json --check')),
     'a ring redrawn after the decks were measured is found before the look, not in CI');
@@ -209,7 +209,7 @@ test('a rebuild serves a ground before it has a production profile, and an older
   // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
   assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'roofs', 'map-land', 'map-buildings', 'quality', 'walkthrough']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone
@@ -676,6 +676,11 @@ test('the rebuild bakes the phone map\'s pictures and the club\'s buildings afte
   const { rebuildPlan } = await import('./course-rebuild.mjs');
   const ids = rebuildPlan('tjusta').map(step => step.id);
   assert.ok(ids.indexOf('map-buildings') > ids.indexOf('map-land') && ids.indexOf('map-land') > ids.indexOf('promote'), ids.join(' '));
+  for (const id of ['tjusta', 'bro-hof']) {
+    const commands = rebuildPlan(id, { from:'map-buildings', to:'quality' }).flatMap(step=>step.commands.map(cmd=>cmd[1]));
+    assert.ok(commands.indexOf('tools/bake-map-tree-placement.mjs') > commands.indexOf('tools/bake-map-buildings.mjs'), id);
+    assert.ok(commands.indexOf('tools/check-course-quality.mjs') > commands.indexOf('tools/bake-map-tree-placement.mjs'), id);
+  }
 });
 
 test('the rebuild registers a promoted ground in every table, the phone map\'s frame among them, with no hand step', async () => {
@@ -855,6 +860,7 @@ test('photographic crossing inventory detects unreviewed and absent decks before
 });
 
 test('reference readiness includes outstanding sources, facilities, crossings and drawing evidence on both grounds', async () => {
+  const packs = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps/golf/public/courses/index.json'))).courses;
   for (const id of ['tjusta', 'bro-hof']) {
     const crossing = await inspectReadiness(id, 'crossings'), map = await inspectReadiness(id, 'map');
     const release = await inspectReadiness(id, 'reference');
@@ -873,7 +879,10 @@ test('reference readiness includes outstanding sources, facilities, crossings an
       const finding = result.findings.filter(f => f.about === about);
       assert.ok(finding.length && finding.every(f => f.stage === stage && f.evidence));
       assert.deepEqual(release.findings.filter(f => f.about === about), finding);
-      assert.equal(result.ready, id === 'tjusta');
+      const beforeTjustaWaterBake = id === 'tjusta' && about === 'draw inputs' && !packs.find(p=>p.slug==='tjusta').preparedWater;
+      if (beforeTjustaWaterBake) assert.deepEqual(finding.filter(f=>f.blocking).map(f=>f.text),
+        ['tjusta: published detailed water preparation missing']);
+      assert.equal(result.ready, id === 'tjusta' && !beforeTjustaWaterBake);
       if (id === 'bro-hof') assert.ok(finding.some(f => f.blocking && f.run && f.text.includes('bridge-stadium-13-east-path')));
     }
     if (id === 'bro-hof') assert.ok(crossing.findings.some(f => f.text.includes('649315.2,6599396')));
@@ -934,7 +943,9 @@ test('real club model replacements distinguish masses from site pieces and rejec
   const args = { ground: fix.ground, map: buildMapCourse(fix), heightAtWorld: () => 1, record, receipt, publicRoot };
   const good = buildingDrawProof(args);
   assert.deepEqual(good.errors, []);
-  assert.ok(good.nonBuildings.includes('clubhouse-terrace'));
+  assert.ok(good.masses.some(mass=>mass.id==='clubhouse-terrace'));
+  assert.ok(good.masses.some(mass=>mass.id==='range-shelter'));
+  assert.ok(!good.nonBuildings.includes('clubhouse-terrace'));
   record.buildings.find(b => b.id === 'clubhouse').origin[0] += 10;
   record.replaces.ids = record.replaces.ids.filter(id => id !== 'w48232863');
   assert.match(buildingDrawProof(args).errors.join('\n'), /clubhouse: map building shape or position differs/);
@@ -952,7 +963,7 @@ test('near-play tree comparison exposes a dropped actual GPU-input buffer and ac
   assert.ok(proof.mapCount > 3000 && proof.standThinned > 0);
   assert.deepEqual(proof.differences, []);
   assert.ok(Object.values(proof.byHole).every(h => h.recordSha256.length === 64 && h.mapRecordSha256 === h.recordSha256));
-  const stale = treeDrawProof({ ...args, placementRecord: { ...map.treePlacementRecord, inputs: { ...proof.inputs, pack: 'old' } } });
+  const stale = treeDrawProof({ ...args, placementRecord: { ...map.treePlacementRecord, inputs: { ...proof.inputs, campus: 'previous campus before map-buildings' } } });
   assert.ok(stale.differences.length > 0);
   assert.deepEqual(treePlacementRecord(stale), map.treePlacementRecord);
   let dropped = false;
