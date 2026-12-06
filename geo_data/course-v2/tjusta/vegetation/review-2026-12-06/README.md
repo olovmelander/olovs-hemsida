@@ -74,5 +74,3 @@ The six first-fairway cut stations cover 16 m in each transect, sampled every ha
 ```sh
 node tools/measure-fairway-sections.mjs --config tjustabuild/mapping/trace-config.json --controls tjustabuild/mapping/fairway-edges.json --feature tjusta-fairway-01-1 --raw-root . --out output/h1-sections.json
 ```
-
-The follow-up five-model RGB and near-infrared ensemble covered 22 previously scored windows. Across 1,200 settings its best result matched 290 crowns, with 51 extra and 49 missed. Choosing parameters on other holes gave 286 matched, 50 extra and 53 missed. NASA's newer canopy heights cover 100 m segments. The three segment lines intersecting these plots cannot locate individual crowns. The tested methods leave the original 90% precision and recall requirement unmet. [Multispectral measurements](multispectral-crown-feasibility.json) · [Dated canopy coverage](../../acquisition/current-canopy-coverage.json)
