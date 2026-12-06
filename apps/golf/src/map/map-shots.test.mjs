@@ -340,4 +340,20 @@ describe('the history', () => {
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory('{"version":99,"shots":[1]}')).toEqual([]);
   });
+
+  it('captures a compact weather snapshot on full shots and omits it on putts', () => {
+    const wx = { tempC: 14.46, windMs: 5.24, windFromDeg: 235.2, gustMs: 8.4, code: 2, precipMm: 0, cloudPct: 45, fetchedAt: 1700000000000, stale: false, source: 'open-meteo' };
+    const withDrive = lockShot([], { hole: 1, club: driver, point: [0, 0], accuracy: 4, at: 1000, weather: wx });
+    expect(withDrive[0].weather).toEqual({
+      windMs: 5.2,
+      windFromDeg: 235,
+      tempC: 14.5,
+      gustMs: 8.4,
+      code: 2,
+      cloudPct: 45,
+      observedAt: 1700000000000,
+    });
+    const withPutt = lockShot(withDrive, { hole: 1, club: putter, point: [0, 210], accuracy: 4, at: 2000, weather: wx });
+    expect(withPutt[1].weather).toBeUndefined();
+  });
 });

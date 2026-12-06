@@ -79,6 +79,7 @@ export function playUrl(slug, context) {
 /* Återupplev: a round the map kept, replayed on the detailed course */
 export const EXAMPLE_PREFIX = 'exempel-';
 export const SHARED_PREFIX = 'delad-';
+export const LIVE_PREFIX = 'live-';
 export function reliveUrl(slug, roundId, { example = false, fromStats = false, fromMap = null } = {}) {
   const id = example ? EXAMPLE_PREFIX + roundId : roundId;
   const source = fromMap ? '&fran=karta&kartbana=' + encodeURIComponent(fromMap) : fromStats ? '&fran=statistik' : '';
@@ -89,11 +90,16 @@ export function sharedReliveUrl(slug, token, { hole = null } = {}) {
   return `${detailedUrl(slug, { hole })}&aterupplev=${encodeURIComponent(SHARED_PREFIX + token)}`;
 }
 
+export function liveReliveUrl(slug, userId, roundId, { hole = null } = {}) {
+  return `${detailedUrl(slug, { hole })}&aterupplev=${encodeURIComponent(LIVE_PREFIX + roundId)}&spelare=${encodeURIComponent(userId)}`;
+}
+
 export function reliveId(value) {
   const key = String(value ?? '');
-  if (key.startsWith(EXAMPLE_PREFIX)) return { example: true, shared: false, id: key.slice(EXAMPLE_PREFIX.length) };
-  if (key.startsWith(SHARED_PREFIX)) return { example: false, shared: true, id: key.slice(SHARED_PREFIX.length) };
-  return { example: false, shared: false, id: key };
+  if (key.startsWith(EXAMPLE_PREFIX)) return { example: true, shared: false, live: false, id: key.slice(EXAMPLE_PREFIX.length) };
+  if (key.startsWith(SHARED_PREFIX)) return { example: false, shared: true, live: false, id: key.slice(SHARED_PREFIX.length) };
+  if (key.startsWith(LIVE_PREFIX)) return { example: false, shared: false, live: true, id: key.slice(LIVE_PREFIX.length) };
+  return { example: false, shared: false, live: false, id: key };
 }
 
 export function roundStatsRoute(slug, id, example = false) {
@@ -101,7 +107,8 @@ export function roundStatsRoute(slug, id, example = false) {
 }
 
 export function reliveStatsUrl(slug, roundId) {
-  const { id, example, shared } = reliveId(roundId);
+  const { id, example, shared, live } = reliveId(roundId);
+  if (live) return hubUrl('vanner');
   if (shared) return hubUrl(id ? `delad/${encodeURIComponent(id)}` : '');
   return hubUrl(id ? roundStatsRoute(slug, id, example) : 'statistik');
 }
