@@ -1,6 +1,6 @@
 # Tjusta tree and height review, 6 December 2026
 
-Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. On 6 December 2026 the owner delegated the threshold decision. The project keeps the existing minimum of 90% precision and 90% recall on a fresh unseen sample. Both trials remain failed and the published population stays in place. The decision pins the two measured benchmarks and grants neither trial a publication exception. [Decision record](../../../../../course-workflows/tjusta/trees.json)
+Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. On 6 December 2026 the owner delegated the threshold decision. The project keeps the existing minimum of 90% precision and 90% recall on a fresh unseen sample. Both trials remain failed. Future course builds retain the published automatic planting method. Changed surface masks can change the resulting population. The decision pins the two measured benchmarks and grants neither trial a publication exception. [Decision record](../../../../../course-workflows/tjusta/trees.json)
 
 | Unseen sample | Method | Matched / reference | Extra | Precision | Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -9,6 +9,8 @@ Both candidate populations failed the held-out placement gate. The incumbent on 
 | R2, 109 different trees | Published individual + stand trees | 51 / 109 | 31 | 62.2% | 46.8% |
 | R2 | Same typed detector | 80 / 109 | 9 | 89.9% | 73.4% |
 | R2 | Typed detector with June photo-presence check | 79 / 109 | 8 | 90.8% | 72.5% |
+
+The released baseline scored by both trials is ground `bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e`. Its finest tiles contain 9,185 tree object records and yield 54,897 possible stand representatives from the deterministic planting rule before played-surface rejection and display thinning. Zero records carry the reviewed near-play or woodland placement tags. These totals describe the indexed ground that the production Worker still served at 17:23 UTC on 6 December 2026. A later ground generation can have different counts while using the same planting method. [Population reconstruction](../../../../../tools/tree-pipeline/published-population.mjs)
 
 ### Evidence
 

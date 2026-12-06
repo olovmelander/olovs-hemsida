@@ -40,6 +40,12 @@ test('a tree sitting does not describe unpromoted candidates as published trees'
   assert.equal(tjusta.trees.gate, false);
   assert.match(blocks(tjusta).get('summary'), /published trees are automatic/);
   assert.equal(bro.trees.placed, 15199);
+  assert.equal(bro.trees.population.individualRecords, 17697);
+  assert.equal(bro.trees.population.potentialStandTrees, 41730);
+  assert.equal(tjusta.trees.population.scoredBaseline, 'grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json');
+  assert.match(tjusta.trees.population.manifest, new RegExp(tjusta.trees.population.sha256));
+  assert.ok(tjusta.trees.population.individualRecords > tjusta.trees.population.reviewed);
+  assert.ok(tjusta.trees.population.potentialStandTrees > 0);
   assert.match(blocks(bro).get('summary'), /15,199 placed one by one/);
 });
 

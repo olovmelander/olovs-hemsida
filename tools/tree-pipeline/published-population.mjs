@@ -8,7 +8,7 @@
    here, which only matters where a stand cell touches a played surface. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
+import { sha256Bytes, verifyChunkAsset } from '../../packages/course-v2/chunk-node.mjs';
 import { STAND_FLAG_EXCLUDED, STAND_FLAG_MEASURED, decodeStandField } from '../../packages/course-v2/stand-field.mjs';
 import { STAND_PLANTING, crownRadiusForHeight, hash01 } from '../../apps/golf/src/engine/v2-vegetation.mjs';
 
@@ -17,14 +17,19 @@ export function publishedGround(ctx, groundManifestUrl = null) {
   const publicDir = ctx.paths.publicDir;
   const rootIndex = JSON.parse(fs.readFileSync(path.join(publicDir, 'courses/v2-index.json'), 'utf8'));
   const entry = rootIndex.courses.find(course => course.groundId === ctx.groundId);
-  const course = JSON.parse(fs.readFileSync(path.join(publicDir, entry.manifest.url), 'utf8'));
+  const courseBytes = fs.readFileSync(path.join(publicDir, entry.manifest.url));
+  if (sha256Bytes(courseBytes) !== entry.manifest.sha256) throw Error(`Course manifest digest mismatch: ${entry.manifest.url}`);
+  const course = JSON.parse(courseBytes);
   const url = groundManifestUrl || course.groundManifest.url;
-  const ground = JSON.parse(fs.readFileSync(path.join(publicDir, url), 'utf8'));
-  return { publicDir, groundManifestUrl: url, ground };
+  const bytes = fs.readFileSync(path.join(publicDir, url));
+  const groundSha256 = sha256Bytes(bytes);
+  const expected = url === course.groundManifest.url ? course.groundManifest.sha256 : /-([0-9a-f]{64})\.json$/.exec(url)?.[1];
+  if (expected && groundSha256 !== expected) throw Error(`Ground manifest digest mismatch: ${url}`);
+  return { publicDir, groundManifestUrl: url, groundSha256, ground: JSON.parse(bytes) };
 }
 
 export function publishedPopulation(ctx, { bbox = null, groundManifestUrl: requested = null } = {}) {
-  const { publicDir, groundManifestUrl, ground } = publishedGround(ctx, requested);
+  const { publicDir, groundManifestUrl, groundSha256, ground } = publishedGround(ctx, requested);
   const inside = (e, n) => !bbox || (e >= bbox[0] && e < bbox[2] && n >= bbox[1] && n < bbox[3]);
   const records = [];
   const standTrees = [];
@@ -32,11 +37,11 @@ export function publishedPopulation(ctx, { bbox = null, groundManifestUrl: reque
     const b = tile.bounds;
     if (bbox && (b.maxEasting <= bbox[0] || b.minEasting >= bbox[2] || b.maxNorthing <= bbox[1] || b.minNorthing >= bbox[3])) continue;
     if (tile.layers.objects) {
-      const chunk = readChunk(fs.readFileSync(path.join(publicDir, tile.layers.objects.url)));
+      const chunk = verifyChunkAsset(tile.layers.objects, fs.readFileSync(path.join(publicDir, tile.layers.objects.url)));
       for (const record of chunk.content.records) if (record.class === 'tree' && inside(record.easting, record.northing)) records.push({ ...record, tile: tile.id });
     }
     if (tile.layers.stands) {
-      const chunk = readChunk(fs.readFileSync(path.join(publicDir, tile.layers.stands.url)));
+      const chunk = verifyChunkAsset(tile.layers.stands, fs.readFileSync(path.join(publicDir, tile.layers.stands.url)));
       const field = decodeStandField(chunk.payload, chunk.header.standField);
       const P = STAND_PLANTING;
       const area = field.cellMetres * field.cellMetres;
@@ -64,5 +69,5 @@ export function publishedPopulation(ctx, { bbox = null, groundManifestUrl: reque
       }
     }
   }
-  return { groundManifestUrl, records, standTrees };
+  return { groundManifestUrl, groundSha256, records, standTrees };
 }
