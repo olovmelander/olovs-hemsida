@@ -593,7 +593,27 @@ expect(first.count === logged + 1 && first.open.club === rested.chosen, 'Logga s
 expect(await page.isVisible('[data-locked]'), 'and says so');
 await page.click('[data-locked-undo]');
 expect((await wheelState()).count === logged, 'Ångra takes it back');
+await page.click('[data-club-grid-btn]');
+const grid = page.locator('[data-club-grid]');
+const gridClubs = grid.locator('.map-club-grid-item');
+const wheelBag = await wheelList.evaluate(list => new Set([...list.children].map(row => row.dataset.club)).size);
+expect(await gridClubs.count() === wheelBag && await grid.locator('.is-putter').count() === 1
+  && await grid.locator('[aria-pressed="true"]').count() === 1,
+  'Alla klubbor opens the full bag with one current club and a separate putter');
+const choice = grid.locator('.map-club-grid-item:not(.is-putter)[aria-pressed="false"]').first();
+const choiceName = await choice.locator('b').textContent();
+const choiceBox = await choice.boundingBox();
+await choice.click();
+const selected = await wheelState();
+expect(!await grid.isVisible() && selected.chosen !== rested.chosen && selected.count === logged
+  && choiceBox.width >= 44 && choiceBox.height >= 44, 'a thumb-sized grid choice changes the wheel without logging a shot');
+await page.click('[data-club-grid-btn]');
+expect(await grid.locator('[aria-pressed="true"] b').textContent() === choiceName, 'the grid remembers the club the player picked');
+await page.keyboard.press('Escape');
+expect(!await grid.isVisible() && await page.locator('[data-club-grid-btn]').evaluate(b => b === document.activeElement),
+  'Escape closes the club grid and returns keyboard focus');
 await logShot();
+expect((await wheelState()).open.club === selected.chosen, 'Logga slag records the club chosen from the grid');
 await logShot();
 expect(await page.isVisible('[data-same]') && (await wheelState()).count === logged + 1, 'a second Logga on the same spot asks what happened');
 await page.click('[data-same-out]');
@@ -609,6 +629,32 @@ expect(landed.outcome === 'played' && expectedShot > 20 && Math.abs(landed.metre
   `the next lock ends the shot, at ${landed.metres.toFixed(1)} m between fixes ${expectedShot.toFixed(1)} m apart`);
 expect(/\d+ m/.test(await page.textContent('[data-locked-text]')), `and the player sees what it did: ${await page.textContent('[data-locked-text]')}`);
 /* The wrong club, found out later. */
+const penaltyShots = () => page.evaluate(() => JSON.parse(localStorage.getItem('banvy-map-shots-v1')).shots
+  .filter(shot => shot.round === V3DMap.round().id && shot.hole === V3DMap.state.playing)
+  .map(({ at, club, from, to, outcome, penalty = 0 }) => ({ at, club, from, to, outcome, penalty })));
+const beforeDrop = await penaltyShots();
+const previous = beforeDrop.at(-2);
+const expectedPenalties = (shots, target, amount) => shots.map(shot => shot.at === target.at
+  ? { ...shot, penalty: shot.penalty + amount } : shot);
+await page.click('[data-drop-toggle]');
+const drop = page.locator('[data-drop-panel]');
+expect(await drop.isVisible() && /Gäller slag/.test(await drop.locator('[data-drop-summary]').textContent())
+  && await drop.locator('[data-drop-one]').evaluate(b => b === document.activeElement),
+  'the one-tap Slag & dropp card opens on the playing hole with Dropp / Vatten focused');
+await drop.locator('[data-drop-one]').click();
+expect(!await drop.isVisible() && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 1)),
+  'a water drop at the new ball adds one to the preceding played stroke and preserves the open stroke and GPS geometry');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'Ta bort plikt removes just that penalty');
+await drop.locator('[data-drop-two]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 2)),
+  'the fairway drop records two penalty strokes on the same saved shot');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+await page.keyboard.press('Escape');
+expect(!await drop.isVisible() && await page.locator('[data-drop-toggle]').evaluate(b => b === document.activeElement)
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'closing the card returns focus and preserves the restored shot record');
 const logRow = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { club: shot.club, length: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
 await page.click('[data-hole-text]');
 await page.waitForSelector('[data-shots] button.map-shot');
@@ -654,6 +700,12 @@ await settled(page);
 expect(await page.isVisible('[data-putts-key="2"]')
   && await page.getAttribute('[data-prompt]', 'data-asked') === String(played), 'reload restores the pending putt count for the played hole');
 await onPoint(greenCentre);
+const beforePuttPenalty = await penaltyShots();
+const lastApproach = beforePuttPenalty.findLast(shot => shot.club !== 'putter' && shot.outcome !== 'out');
+await page.click('[data-prompt-penalty]');
+expect(await page.isVisible('[data-putts-key="2"]') && /plikt/.test(await page.textContent('[data-prompt-title]'))
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforePuttPenalty, lastApproach, 1)),
+  'the restored putting prompt adds one to the last approach, keeps the putter untouched and stays open for the putt count');
 await page.click('[data-putts-key="2"]');
 const written = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(written.score.putts === 2 && written.score.strokes === card.par + 1, `and the score entered by hand stays: ${written.score.strokes}, with the log at ${written.tally}`);
