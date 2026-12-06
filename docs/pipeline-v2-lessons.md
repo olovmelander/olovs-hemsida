@@ -305,3 +305,10 @@ The canopy crop changed its private directory name. The sources stage found the 
 stage’s old directory-name filter missed the four CHM rasters and their four sidecars. The stage now reads
 the directory from the same production profile that selects the rasters. Doctor reports a measured tree
 benchmark below the threshold as failed, and reports a missing benchmark separately.
+
+The original Tjusta source dossier said no club map or independent survey controls were available. The club
+archive contained two identifiable overviews and Lantmäteriet had five suitable survey marks nearby.
+Register the drawings with some greens held out. Compare the terrain with the surveyed monument, recording
+its type and position uncertainty. For reference-course qualification the doctor now shows each outstanding
+source gate and each unresolved facility fact, including the missing observation. An old release reason can
+describe what was known at that sitting.

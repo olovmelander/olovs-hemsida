@@ -30,6 +30,13 @@ derivatives are committed.
 - **Terrain:** `build-ground-rings.mjs --ground tjusta` (2026-11-26): seven levels, LOD0 9.7-62.7 m RH 2000,
   every sample finite. The record's date (2025-06-14) is the mosaic's newest patch; the items' flights run
   from 2021-03-23 to 2025-06-14.
+- **Independent checks, December 2026.** The national geodetic archive identifies three levelled rock
+  marks in the course area and two surrounding GNSS stations. The ground differs from the GNSS monument
+  heights by −0.20 and −0.19 m. The nearby marks have 4 m horizontal uncertainty. The Kimsta and Kvarntorpet
+  road junctions are identifiable in both the leaf-off and summer images. Three published offsets to these
+  two junctions differ from the interpreted road centres by 1.3–3.3 m. These results bound the present
+  checks. The precision and distribution still fall short of approving the entire playing frame.
+  [Survey stations and measurement method](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
 - **Laser:** one leaf-off campaign, 21c038 (2021-04-17), four COPC tiles, 55.2 M points, 1.48-2.24
   returns/m². Pinned without Skogsstyrelsen's scan-area layer.
 - **Water:** 29 break-geometry polygons in the square, 11.4-30.0 m RH 2000: the farm pond on 18, the west pond (10, 12),

@@ -69,8 +69,9 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
   the laser's. The barn's north front, its west wing and the terrace follow the club's photographs. The 8 April 2025
   ground view from the 9th green locates the long machine hall beside the bale stacks. Its south wall and east gable
   have red vertical cladding, with grey sliding doors on the gable. The detailed and lightweight courses use the same
-  red. The yard faces, other hall and legal uses still need evidence. The grey hall's main eaves rest on four returns.
-  [Hole 9 at 16:45](https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s) [Facility comparisons](../../tjustabuild/facilities/photo-review.json)
+  red. The club's October 2025 range photo also locates the second hall's red north gable and pale sectional
+  door. Six source/model comparisons now cover the campus. The yard faces, uses of eight mapped
+  buildings and the second hall’s eaves still need evidence. [Hole 9 at 16:45](https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s) [October range photo](https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg) [Facility comparisons](../../tjustabuild/facilities/photo-review.json)
 - **Wet width and duration remain uncertain in the shaded drains.** The December review sampled all 26 original way parts and each route crossing. The candidate measures both banks every 2 m over the 686 m reach past 12 and across 13. At the section closest to 12 the June wet width is 4.72 m. Holes 7 and 15 retain different evidence: four surveys locate the bridge on 7, while the first 24 m of the channel by 15 had turf at the flight dates. The short untraced branch, seasonal levels and vegetated channel on 8 remain uncertain. [Reviewed reaches](../../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
 - **The 7th's drain lies in a dark cut in Lätt 3D.** The cut is 1.5 m deep and about 10 m between its lips
   (Detaljerad 3D stands on the same 1 m ground, to the centimetre), its bottom reed-filled in 2019, dry in 2023
@@ -83,10 +84,16 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
   sites. The fourth site reads as turf. The candidate locates the three visible footprints and fifteen individual
   outdoor mats. The April 2025 film shows a picnic table and upright poles at the mat line. Three pole footings
   were located on the May 2023 and June 2025 flights. Their shadow-derived heights are about 5.5, 6 and 5.5 m.
+  The club's October ground photo shows the shelter’s eight-colour distance board. A second inclined board has
+  one circular opening and two legs. The camera locates it within a small area of mown turf, where three
+  aerial flights show no persistent footing. The span between the range poles is unresolved. [October camera and equipment survey](../../geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json)
   The range-field marks still lack verified dimensions, labels or purpose. The H9 restaurant board was a separate
   movable sign. [Mat line at 01:03](https://www.youtube.com/watch?v=urEq4xGfWoE&t=63s) [H9 signs at 00:24](https://www.youtube.com/watch?v=U1EApJQVjgQ&t=24s)
-- **No independent control.** The frame is Lantmäteriet's own grid and heights; no surveyed point has been held
-  against it.
+- **Five independent survey marks now check the ground height.** At Vreta and Järnberget the terrain is
+  0.20 m and 0.19 m below the two surveyed marks in rock. The three closer levelling marks differ by
+  0.83, 0.67 and 0.04 m and have 4 m horizontal uncertainty. Three surveyed directions to two identifiable
+  road junctions locate the road centres within 1.3–3.3 m on the photos. Approval of sub-metre alignment
+  still needs survey points distributed across the playing ground. [Station records and residuals](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
 
 The H4 round shows a red cup on a lower terrace and a yellow cup at the upper striking mat. The camera lacks fixed surveyed corners for the proposed 04-2. At H11 the golfer plays beside a yellow marker with a mat just ahead, pine bank on the left and field on the right. At H12 both coloured cups stand together on one mat in the season-ending video. Another view shows a taped-off turf area ahead. These observations locate historical playing setups. The concealed permanent tee edges still need independent measurements. [H4 at 06:52](https://www.youtube.com/watch?v=urEq4xGfWoE&t=412s) [H11 at 03:59](https://www.youtube.com/watch?v=2H3m1FarwVI&t=239s) [H12 at 06:40](https://www.youtube.com/watch?v=2H3m1FarwVI&t=400s) [H12 forward turf at 01:45](https://www.youtube.com/watch?v=U1EApJQVjgQ&t=105s)
 

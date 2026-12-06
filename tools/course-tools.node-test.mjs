@@ -804,10 +804,17 @@ test('photographic crossing inventory detects unreviewed and absent decks before
   assert.match(crossingReview(bro).errors.join('\n'), /w1110441172.*unresolved/);
 });
 
-test('named crossing and draw readiness returns the photographed controls and missing Bro Hof deck at their owning stages', async () => {
+test('reference readiness includes outstanding sources, facilities, crossings and drawing evidence on both grounds', async () => {
   for (const id of ['tjusta', 'bro-hof']) {
     const crossing = await inspectReadiness(id, 'crossings'), map = await inspectReadiness(id, 'map');
-    const release = await inspectReadiness(id, 'release');
+    const release = await inspectReadiness(id, 'reference');
+    assert.equal(release.ready, false);
+    const source = release.findings.filter(f => f.about === 'sources' && f.status === 'needs-data');
+    assert.ok(source.some(f => f.feature === 'canonical-control-pending'), id);
+    assert.ok(source.every(f => f.blocking && f.stage === 1 && f.evidence && f.run));
+    const facilities = release.findings.filter(f => f.about === 'facilities' && f.status === 'needs-data');
+    assert.ok(facilities.some(f => f.text.includes('range') && f.blocking), id);
+    assert.ok(release.findings.some(f => f.about === 'field') && release.findings.some(f => f.about === 'live'));
     assert.ok(crossing.candidate && crossing.candidate === map.candidate && map.candidate === release.candidate);
     for (const [result, about, stage] of [[crossing, 'crossings', 4], [map, 'draw inputs', 5]]) {
       const finding = result.findings.filter(f => f.about === about);

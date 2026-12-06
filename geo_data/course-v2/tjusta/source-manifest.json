@@ -20,7 +20,7 @@
     },
     "metresPerLatitude": 111320,
     "metresPerLongitude": 56323.13,
-    "heightReference": "Absolute RH 2000 from Lantmäteriet native 1 m DTM; independent local controls pending",
+    "heightReference": "National 1 m terrain in RH 2000, checked against five independent archived survey marks. Distributed on-course plan/height validation is pending.",
     "frame": "local metres from EPSG:3006; east +x, north -z; origin E669130.5 N6611250.5; heights RH 2000",
     "projectedOriginEpsg3006": {
       "easting": 669130.5,
@@ -121,13 +121,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2025-06-14",
-      "checksum": "3cef7bd241bd1cf19c5c5469e0f22fff46c601a4ac9a061e8374e72891162d6a",
+      "checksum": "9f915190ef5c8e935f2c72790ffd1672ce0665789ac64136b24846b2a9f94c30",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2025 (2025-06-14T07:14-07:20Z, native 0.16 m 4-band RGBI): six 0.16 m windows over the 18 holes and one 0.32 m overview (tjustabuild/run-ortho-intake.mjs). Raw GeoTIFFs stay in ignored tjustabuild/cache/ortho/2025/."
+      "notes": "orto-o2-2025 (2025-06-14T07:14-07:20Z, native 0.16 m 4-band RGBI): six 0.16 m windows over the 18 holes and one 0.32 m overview (tjustabuild/run-ortho-intake.mjs). Raw GeoTIFFs stay in ignored tjustabuild/cache/ortho/2025/. The northern seasonal pond (W28) has its own complete 0.16 m window. The annular W29 pond also has a complete 0.16 m shore window."
     },
     {
       "id": "imagery-lm-ortho-2021-leafoff",
@@ -148,13 +148,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2021-04-18",
-      "checksum": "2260f82696ecb185c24c2fbd1e017e596a3436313e2a3a4282c674f073f20a34",
+      "checksum": "3e9522d89bf9b66791e6e576a83c2164d03d3106f473463d0bbe831ce01b265c",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2021 (2021-04-18, leaf-off spring RGBI, the day after the laser flight): one 0.32 m overview of the course box. The mown turf stands out green and striped against the dry ground: the routing was first read from it, it is one of the three flights whose agreement draws the fairways, and the fairways' edges are measured on it. Kept in ignored tjustabuild/cache/ortho/2021/."
+      "notes": "orto-o2-2021 (2021-04-18, leaf-off spring RGBI, the day after the laser flight): one 0.32 m overview of the course box. The mown turf stands out green and striped against the dry ground: the routing was first read from it, it is one of the three flights whose agreement draws the fairways, and the fairways' edges are measured on it. Kept in ignored tjustabuild/cache/ortho/2021/. The northern seasonal pond (W28) has its own complete 0.16 m window. The annular W29 pond also has a complete 0.16 m shore window."
     },
     {
       "id": "imagery-lm-ortho-2023",
@@ -175,13 +175,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2023-05-10",
-      "checksum": "00d84d48aaefb24fc8f434b9f47c83847e5b6a00ba61c62f9efd52adce5ae870",
+      "checksum": "6b836da3d674db99933c58b03c3e8d25b00cf46695c52e05876b09f8054c68e4",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2023 (2023-05-10, the grass started and the rough not): one 0.25 m window over the 18 holes. One of the three flights whose agreement draws the fairways, and the photo that showed the 4th hole's yellow tee deck. Kept in ignored tjustabuild/cache/ortho/2023/."
+      "notes": "orto-o2-2023 (2023-05-10, the grass started and the rough not): one 0.25 m window over the 18 holes. One of the three flights whose agreement draws the fairways, and the photo that showed the 4th hole's yellow tee deck. Kept in ignored tjustabuild/cache/ortho/2023/. The northern seasonal pond (W28) has its own complete 0.16 m window."
     },
     {
       "id": "imagery-lm-ortho-2019",
@@ -202,13 +202,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2019-07-20",
-      "checksum": "724de44ef50d61802fa00e10e0d8cc0d399f48797a32163dd3d8ba1c84ae924a",
+      "checksum": "9aa2611a7292cfd8846a45cdb5cd96038dd80a67736791583c11787bcc0aea9f",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2019 (2019-07-20, an ordinary summer): one 0.25 m window over the 18 holes. Looked at beside the other three years for the tees on 4 and 18; tried for the fairways and left out, since it added nothing to the three later flights. Kept in ignored tjustabuild/cache/ortho/2019/."
+      "notes": "orto-o2-2019 (2019-07-20, an ordinary summer): one 0.25 m window over the 18 holes. Looked at beside the other three years for the tees on 4 and 18; tried for the fairways and left out, since it added nothing to the three later flights. Kept in ignored tjustabuild/cache/ortho/2019/. The northern seasonal pond (W28) has its own complete 0.16 m window."
     },
     {
       "id": "laser-lm-skog",
@@ -292,6 +292,27 @@
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
       "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The 6 December archive search found the club-hosted 18-hole map, 18 hole guides, and an older printed scorecard. The par-72 round and the guides differ on twelve stroke indexes. Sources and dates are in tjustabuild/reference/club-archive-2026-12-06.json."
+    },
+    {
+      "id": "geodetic-archive-2026-12-06",
+      "productId": "lantmateriet-geodetic-archive",
+      "roles": [
+        "control"
+      ],
+      "lifecycle": "acquired",
+      "use": "supporting",
+      "sourceUri": "https://stompunkt.lantmateriet.se/",
+      "localPath": "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json",
+      "bboxWgs84": null,
+      "acquiredAt": "2026-12-06",
+      "capturedAt": null,
+      "checksum": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738",
+      "checksumReason": null,
+      "replacementSourceId": null,
+      "accuracyTier": "unrated",
+      "horizontalAccuracyMetres": null,
+      "verticalAccuracyMetres": null,
+      "notes": "Three local levelled rock marks with 4 m plan uncertainty and two surrounding GNSS stations. Dates, monument types, uncertainties and per-station production-ground differences are recorded individually."
     }
   ],
   "artifacts": [
@@ -405,8 +426,8 @@
     {
       "id": "canonical-control-pending",
       "severity": "release-blocking",
-      "description": "Independent horizontal and RH 2000 ground control points are not yet acquired.",
-      "exitGate": "Acquire independent controls and approve residuals."
+      "description": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces.",
+      "exitGate": "Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations."
     },
     {
       "id": "routing-unconfirmed",
