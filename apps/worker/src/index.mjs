@@ -43,6 +43,7 @@ app.get('/api/health', c => {
     ok: true,
     google: isGoogleConfigured(c.env),
     devAuth: isLocalDevAuthEnabled(c.env, c.req.raw),
+    courseReleaseSha: c.env.COURSE_RELEASE_SHA ?? null,
   }, 200, NO_STORE);
 });
 

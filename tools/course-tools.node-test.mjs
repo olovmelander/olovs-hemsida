@@ -901,11 +901,11 @@ test('the rehearsal runs what the pull request\'s pipelines run, and says what i
   // a Pixi task stands for a command of the toolchain's folder; the rehearsal runs that command from the repository root
   const tasks = Object.fromEntries([...fs.readFileSync(path.join(ROOT, 'packages/course-geo/toolchain/pixi.toml'), 'utf8').matchAll(/^([\w-]+) = (?:"|\{ cmd = ")node (--test )?\.\.\/([^"]+)"/gm)]
     .map(([, name, isTest, rest]) => [name, `pixi run node ${isTest ?? ''}packages/course-geo/${rest}`]));
-  const shell = /^(if \[|fi$|then$|BASE_SHA=\$\(git rev-parse HEAD\^\)$)/;
+  const resolveBase = 'BASE_SHA=$(node packages/course-workflow/comparison-base.mjs)';
   const unknown = [];
   for (const file of ['.github/workflows/course-geo.yml', '.github/workflows/course-workflow.yml']) {
     for (const command of workflowCommands(file)) {
-      if (shell.test(command) || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
+      if (command === resolveBase || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
       const task = /^pixi run (?:--manifest-path \S+ )?--frozen ([\w-]+)$/.exec(command)?.[1];
       if (task && rehearsed.has(tasks[task])) continue;
       // a list of test files that the suite holds as well is rehearsed with the suite
