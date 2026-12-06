@@ -44,6 +44,7 @@ import { writeReceipt } from './receipts.mjs';
 import { buildingMask, buildingRings, playGeometry } from './geometry.mjs';
 import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_PRECISION, SPLIT_DEFAULTS, SPLIT_SEARCH, SPLIT_TUNE_GRID, centresNear, combinations, confirmedFromPrepared, loadPhotoCrowns, photoCentres, splitFromPrepared, typicalCrownRadius } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
+import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 3) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -813,7 +814,56 @@ function classifyTypes(ctx) {
 
 /* ---------- scoring ---------- */
 
+// Fixed typed geometry. Learn the leaf-on foliage test only on old or declared
+// calibration windows. Keep the starting detector's calibration recall.
+function tunePhotoPresence(ctx, reference) {
+  const parentPath = lockPathOf(ctx, ctx.round.startFrom);
+  const parameters = JSON.parse(fs.readFileSync(parentPath)).selected.parameters;
+  const windows = reference.windows.windows.filter(w => w.role === 'calibration');
+  const ids = windows.map(w => w.id);
+  const chm = loadRaster(ctx, 'chm-pitfree-050');
+  const entries = prepareWindows(windows, chm, loadMosaic(ctx, ctx.leafOff.key));
+  const evidence = loadPresenceEvidence(ctx);
+  const predictions = new Map(entries.map(e => [e.window.id, typedPredictions(e, parameters)]));
+  const summary = rows => {
+    const { precision, recall, f1, tp, extra, missed } = scoreWindows(reference, rows, ids);
+    return { precision, recall, f1, tp, extra, missed };
+  };
+  const baseline = summary(predictions);
+  let best = baseline;
+  let selected = { displacementFraction: 1, ndvi: 0.12, minimumShare: 0 };
+  const search = { displacementFraction: [0.5, 0.75, 1], ndvi: [0.08, 0.12, 0.16], minimumShare: [0.1, 0.2, 0.3, 0.4, 0.5] };
+  for (const displacementFraction of search.displacementFraction) {
+    for (const ndvi of search.ndvi) {
+      const rule = { displacementFraction, ndvi };
+      const measured = new Map([...predictions].map(([id, rows]) =>
+        [id, rows.map(crown => ({ crown, share: crownPresence(evidence, crown, rule) }))]));
+      for (const minimumShare of search.minimumShare) {
+        const candidate = { ...rule, minimumShare };
+        const filtered = new Map([...measured].map(([id, rows]) =>
+          [id, rows.filter(row => meetsPresence(row.share, candidate)).map(row => row.crown)]));
+        const score = summary(filtered);
+        if (score.tp >= baseline.tp && score.extra < best.extra) { best = score; selected = candidate; }
+      }
+    }
+  }
+  return {
+    schemaVersion: 1, kind: 'detector-lock', detector: 'photo-presence', round: ctx.round.id, frozenAt: new Date().toISOString(),
+    method: 'Type-aware laser detector with subsequent relief-corrected leaf-on RGBI confirmation.',
+    selection: 'Minimize extras on calibration only while retaining the starting count of correctly matched crowns. Ties keep the earlier rule. No pruning if none improves.',
+    referenceLockSha256: reference.lockSha256, chmSha256: chm.sidecar.sha256, startLockSha256: sha(parentPath),
+    code: { ...codeHashes(ctx), 'tools/tree-pipeline/photo-presence.mjs': sha(path.join(ctx.root, 'tools/tree-pipeline/photo-presence.mjs')) },
+    inputs: evidence.identity, search, baseline, selected: { parameters, presence: selected, calibration: best },
+  };
+}
+
 function predictorFor(ctx, roundConfig, lock, { chm, entries, referee }) {
+  if (roundConfig.detector === 'photo-presence') {
+    const evidence = loadPresenceEvidence(ctx, lock.inputs);
+    const rule = lock.selected.presence;
+    return w => typedPredictions(entries.get(w.id), lock.selected.parameters)
+      .filter(crown => meetsPresence(crownPresence(evidence, crown, rule), rule));
+  }
   if (roundConfig.detector === 'fused') {
     const { record, field } = fusedInputs(ctx, roundConfig.id);
     if (record.sources[lock.selected.photo.source]?.all?.sha256 !== lock.selected.photo.allCrownsSha256) throw new Error('the photo crowns the fused lock names are not the ones photo-detect recorded');
@@ -920,7 +970,7 @@ export async function run(ctx, options) {
     if (step === 'tune') {
       assertHeldOutUnseen({ action: 'tune', existing: readJsonIf(benchmarkPath), roundId: ctx.round.id });
       const reference = loadReference(ctx);
-      const lock = ctx.round.detector === 'fused' ? tuneFused(ctx, reference) : ctx.round.detector === 'refined' ? tuneRefined(ctx, reference) : ctx.round.detector === 'typed' ? tuneTyped(ctx, reference) : tuneV2(ctx, reference);
+      const lock = ctx.round.detector === 'photo-presence' ? tunePhotoPresence(ctx, reference) : ctx.round.detector === 'fused' ? tuneFused(ctx, reference) : ctx.round.detector === 'refined' ? tuneRefined(ctx, reference) : ctx.round.detector === 'typed' ? tuneTyped(ctx, reference) : tuneV2(ctx, reference);
       fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
       writeReceipt(ctx, 'benchmark-tune', { inputs: [ctx.reviewFile(ctx.sampleFile('reference-lock')), path.join(ctx.paths.rasters, 'chm-pitfree-050.bin')], outputs: [lockPath], perRound: true, result: { detector: ctx.round.detector, calibration: lock.selected.calibration } });
       messages.push(`tuned ${ctx.round.detector} on calibration windows only: ${JSON.stringify(lock.selected.calibration)}`);

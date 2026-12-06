@@ -63,9 +63,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Some tee rings are the laser's platform, not the mown deck.** On 1, 6 and 16 the level platform is larger
   than the deck mown on it (16's lies under crowns on every photo); 9 Röd and 12 Röd are level platforms no
   photo year shows an edge of. The blind look doubted each, and each stands on the laser and the card alone.
-- **The trees are automatic.** No crown is placed or typed; the species are a rule by place (spruce and pine in
-  the woods, birch, alder and oak round the farm and the water), written from the leaf-off photo and not measured.
-  The tree pipeline's sitting, and its 90% gate, are still to come.
+- **The published tree population is automatic.** Its species are assigned by location. The 6 December sitting scored the incumbent and two alternative detectors on independent photo/laser references. The first detector achieved 65.1% precision and 85.1% recall; the second achieved 90.8% and 72.5% on seven new holes. The 90%/90% gate remains red. [Source windows, scores and reproduction](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
 - **The canopy rasters cover the whole 16 km ground, of which only the 4 km core is read.** They were built
   without `--tight-grid`: four campaigns of 16,384 cells a side, 16 GB in the private cache where Bro Hof's are
   1.5, and the tree stage takes 27 to 35 minutes for it (found on 27 November, when the stage was profiled). Not

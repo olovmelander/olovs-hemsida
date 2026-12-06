@@ -48,6 +48,7 @@ import { REFINE_DEFAULTS, detectTreesRefined, overSegmentedTops, suppressedTops 
 import { smoothChm } from '../../packages/course-v2/vegetation/pit-free-chm.mjs';
 import { detectTreesFused, loadPhotoCrowns, photoCentres } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
+import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
 import crypto from 'node:crypto';
 import { refereeFor, refereeInputs, subtypeRulePath } from './benchmark.mjs';
 import { crownSubtypeFeatures, packPixel, subtypeCall } from './subtype.mjs';
@@ -397,6 +398,16 @@ export function buildCandidates(ctx) {
     }
     return own || near;
   };
+  // Measure at the observed crown centre before any stem is moved onto the bank.
+  // Both detector crowns and later sparse-laser recoveries use the same test.
+  if (lock.selected.presence) {
+    const presence = loadPresenceEvidence(ctx, lock.inputs, m25);
+    for (const tree of trees) {
+      const share = crownPresence(presence, { easting: tree.easting, northing: tree.northing,
+        height: tree.heightMetres, radius: tree.radiusMetres }, lock.selected.presence);
+      tree.evidence.lockedPhotoPresence = { vegetatedShare: share, meetsRule: meetsPresence(share, lock.selected.presence) };
+    }
+  }
   const banked = [];
   for (const tree of trees) {
     const surface = tree.evidence.surface;
@@ -484,7 +495,9 @@ export function buildCandidates(ctx) {
     /* no vegetation at all in the presence photo's crown disc: every reference crown
        but one has a vegetated share above 0.7; roofs, vehicles, heaps and
        felled trees do not. Held until reviewed. */
-    if (!felled && !notTreeHeld && surface !== 'building' && !tree.evidence.fellingScreen && tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < 0.15) {
+    const sparsePhoto = tree.evidence.lockedPhotoPresence?.meetsRule === false ||
+      (tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < 0.15);
+    if (!felled && !notTreeHeld && surface !== 'building' && !tree.evidence.fellingScreen && sparsePhoto) {
       holds.push({ key: keyOf(tree.easting, tree.northing), kind: 'no-vegetation', easting: tree.easting, northing: tree.northing, heightMetres: tree.heightMetres, radiusMetres: tree.radiusMetres, verdict: held?.verdict ?? 'unreviewed' });
       if (held?.verdict === 'not-tree') notTreeHeld = `not a tree (hold review): ${held.note || ''}`;
       else if (held?.verdict === 'absent') notTreeHeld = `felled after ${laserYear} (hold review): ${held.note || ''}`;

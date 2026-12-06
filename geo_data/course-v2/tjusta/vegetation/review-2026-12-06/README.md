@@ -1,0 +1,48 @@
+# Tjusta tree and height review, 6 December 2026
+
+Both candidate populations failed the held-out placement gate. The incumbent on the same samples also falls short. The sitting records measurements for a future build and has no owner exception or promoted tree generation.
+
+| Unseen sample | Method | Matched / reference | Extra | Precision | Recall |
+| --- | --- | ---: | ---: | ---: | ---: |
+| R1, 114 trees | Published individual + stand trees | 48 / 114 | 26 | 64.9% | 42.1% |
+| R1 | Typed April laser detector | 97 / 114 | 52 | 65.1% | 85.1% |
+| R2, 109 different trees | Published individual + stand trees | 51 / 109 | 31 | 62.2% | 46.8% |
+| R2 | Same typed detector | 80 / 109 | 9 | 89.9% | 73.4% |
+| R2 | Typed detector with June photo-presence check | 79 / 109 | 8 | 90.8% | 72.5% |
+
+### Evidence
+
+The inner 2,048 m square has a 60 m halo, an April 2021 airborne survey (1.651 first returns/m²), April 2021 leaf-off RGBI and June 2025 leaf-on RGBI. Public terrain versus laser ground gave an absolute p95 of 0.105 m on 3,183,681 cells. The June image registered through April. Forty-one open-ground brightness patches yielded a median residual of 0.183 m and a p90 of 1.755 m. The canopy-displacement field accounts for the sideways shift of tree crowns in the images. [Source inventory](source-inventory.json) · [Canopy measurements](canopy-rasters.json) · [Registration](registration.json)
+
+The interpreter read both photos, the two colour infrared images, laser hillshade and relative-height panels without numbered candidate overlays. R1 froze fourteen source windows with 116 calibration and 114 scored held-out crowns. The second round used all 230 previously scored crowns as calibration. Its eight new plots were on seven other primary holes and at least 30 m from the previous windows. The radius was 4 m with one-to-one matching and a 3 m minimum laser height. Trees appearing after the laser may be too small in that survey to qualify even if the latest photo shows a crown. The reference is agent-led interpretation. Its ambiguous regions and limited subcanopy visibility remain material. [R1 window lock](reference-lock.json) · [R2 window lock](reference-lock-r2.json)
+
+R1 produced 26 extras in the thinned plot and 15 in the felled plot. Comparing April crowns with timber piles, bare extraction tracks and surviving June crowns supports a temporal cause. The R2 rule used a relief-adjusted disc on the June RGBI and held calibration recall fixed. During calibration extras fell from 71 to 44 with 210 correct matches both ways. On the separate sample it removed one true crown and one extra. The original logged parcel supplied no geographically independent repeat of the same logging operation. [First benchmark](benchmark.json) · [Second benchmark](benchmark-r2.json)
+
+R2 recalled 29/33 in closed forest, 28/42 on edges, 20/32 in groups and 2/2 isolated trees. The mixed edge by the sixteenth and the group by the sixth account for 19 of its 30 missed trees. At 3–8 m it found 6/15. On interpreter-labelled broadleaf it found 18/34, versus 58/68 conifers. In R1 the April conifer/broadleaf rule matched the interpreter on 94 held-out typed examples, which only measures already matched and typed crowns. The photos did not establish a publishable pine/spruce breakdown. [R2 measurements by plot and stratum](benchmark-r2.json) · [Type-rule sample](type-rule.json)
+
+### Repeat the measurement
+
+The public JSON files include source and detector hashes. Native aerials, COPC and full rasters stay in the private cache. From the repository root, an authorized source machine can restore those inputs and reproduce either locked score.
+
+```sh
+node --env-file=.env tools/tree-pipeline.mjs --ground tjusta --stage acquire --fetch
+node tools/tree-pipeline.mjs --ground tjusta --stage canopy
+node tools/tree-pipeline.mjs --ground tjusta --stage verify
+node tools/tree-pipeline.mjs --ground tjusta --stage verify --relief
+node tools/tree-pipeline.mjs --ground tjusta --round r1 --stage benchmark --score
+node tools/tree-pipeline.mjs --ground tjusta --round r1 --stage benchmark --gate
+node tools/tree-pipeline.mjs --ground tjusta --round r2 --stage benchmark --score
+node tools/tree-pipeline.mjs --ground tjusta --round r2 --stage benchmark --gate
+```
+
+Each gate exits 4 against its recorded result. Native review sheets can be regenerated with `--round r1 --stage reference --prepare --native` or `--round r2 --stage reference --prepare --native`. The two dated benchmark locks preserve the failed trials. A changed method needs fresh windows. A contemporary canopy elevation source or an independently benchmarked photo detector could address missing trees in a new sitting.
+
+### Surveyed terrain
+
+All six new bunker footprints fall entirely within April 2021 laser coverage according to the national bare-earth tile's per-area lineage. A June 2025 stereo surface model is catalogued. Tjusta's authorized raster requests returned 403, and passage over exposed sand would still have to be checked against stable surroundings. Sigtuna offers a survey-data service. Its exact coverage and a survey date after construction are unconfirmed. The bowl depths remain unresolved. [Six polygons and source digests](../../acquisition/bunker-survey.json)
+
+The six first-fairway cut stations cover 16 m in each transect, sampled every half metre. The finest published RH2000 triangles differ from the native bilinear heights by at most 0.009 m. The 2–16 m light-mode patch spacings differ by at most 0.055 m. Maximum native change per half metre is 0.046 m. This distinguishes the mapping error in the horizontal edge from the gradual slope at the sampled positions. Camera LOD, lighting and vertical exaggeration need a separate device view. [All 198 samples](../../acquisition/fairway-height-sections.json)
+
+```sh
+node tools/measure-fairway-sections.mjs --config tjustabuild/mapping/trace-config.json --controls tjustabuild/mapping/fairway-edges.json --feature tjusta-fairway-01-1 --raw-root . --out output/h1-sections.json
+```

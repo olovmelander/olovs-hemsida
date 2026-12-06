@@ -8,6 +8,7 @@ import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextSt
 import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
 import { poleLike } from './candidates.mjs';
+import { crownPresence, meetsPresence } from './photo-presence.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
@@ -740,4 +741,37 @@ test('two laser campaigns: no ground, height or canopy is averaged across the se
   const one = campaignSurfaces({ grid, ground1, points, parts: [parts[0]], readItems: [{ id: 'a', count: points.count }] });
   assert.equal(one.owner1, undefined);
   assert.deepEqual([...composeByOwner(Uint8Array.of(0, 1, 255), [Float32Array.of(1, 2, 3), Float32Array.of(4, 5, 6)], -9)], [1, 5, -9]);
+});
+
+test('the aerial surface height is compared with the registered ground terrain', async () => {
+  const { traceConfigForGround } = await import('./surface-models.mjs');
+  assert.equal(traceConfigForGround('tjusta'), 'tjustabuild/mapping/trace-config.json');
+  assert.equal(traceConfigForGround('bro-hof'), 'brohofbuild/mapping/trace-config.json');
+});
+
+test('leaf-on crown confirmation follows measured height displacement and preserves uncovered crowns', () => {
+  const size = 20;
+  const data = new Uint8Array(size * size * 4).fill(60);
+  for (let row = 0; row < size; row++) for (let column = 10; column < size; column++) {
+    data[(row * size + column) * 4 + 3] = 150;
+  }
+  const mosaic = { width: size, height: size, data, minEasting: 0, maxNorthing: size, pixelMetres: 1 };
+  const field = { bbox: [0, 0, size, size], blockMetres: size, columns: 1, rows: 1, blocks: [{kx: 0.4, ky: 0}] };
+  const evidence = { mosaic, field };
+  const crown = { easting: 7, northing: 10, height: 12, radius: 2 };
+  const rule = { displacementFraction: 1, ndvi: 0.08, minimumShare: 0.1 };
+  assert.equal(meetsPresence(crownPresence(evidence, crown, rule), rule), true);
+  assert.equal(meetsPresence(crownPresence(evidence, crown, { ...rule, displacementFraction: 0 }), rule), false);
+  assert.equal(meetsPresence(crownPresence(evidence, { ...crown, easting: 30 }, rule), rule), true);
+});
+
+test('both Tjusta tree samples retain failed gates and the second held-out holes are new', () => {
+  const ctx = loadGroundConfig(ROOT, 'tjusta');
+  const data = file => JSON.parse(fs.readFileSync(ctx.reviewFile(file)));
+  const oldHoles = new Set(data('reference-windows.json').windows.flatMap(window => window.holes));
+  for (const window of data('reference-windows-r2.json').windows.filter(w => w.role === 'unseen')) {
+    assert.ok(window.holes.every(hole => !oldHoles.has(hole)));
+  }
+  assert.equal(evaluateGate(data('benchmark.json'), ctx.roundOf('r1')).status, 'FAIL');
+  assert.equal(evaluateGate(data('benchmark-r2.json'), ctx.roundOf('r2')).status, 'FAIL');
 });

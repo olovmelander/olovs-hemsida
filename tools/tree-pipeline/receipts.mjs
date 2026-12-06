@@ -19,6 +19,7 @@ export const PIPELINE_CODE = Object.freeze([
   'tools/tree-pipeline/ortho-store.mjs',
   'tools/tree-pipeline/panels.mjs',
   'tools/tree-pipeline/crown-evidence.mjs',
+  'tools/tree-pipeline/photo-presence.mjs',
   'tools/tree-pipeline/published-population.mjs',
   'tools/tree-pipeline/geometry.mjs',
   'tools/tree-pipeline/acquire.mjs',

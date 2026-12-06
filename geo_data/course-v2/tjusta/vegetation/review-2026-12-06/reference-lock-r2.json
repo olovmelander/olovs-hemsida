@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "reference-lock",
+  "frozenAt": "2026-12-06T13:50:55.045Z",
+  "history": [],
+  "refreezeNote": null,
+  "interpreter": "Codex; independent source-only new-hole crowns and unchanged training data from round one.",
+  "evidence": "pit-free CHM 0.5 m (2021-04-17 laser), 2025-06-14 RGBI (CIR and natural colour), 2021-04-18 RGBI (leaf-off natural colour); numbered over-segmentation candidates only save typing positions",
+  "matchingRule": {
+    "declaredBeforeScoring": true,
+    "radiusMetres": 4,
+    "assignment": "one-to-one within the window; see the benchmark implementation"
+  },
+  "minimumScoredHeightMetres": 3,
+  "counts": {
+    "calibration": {
+      "scored": 230,
+      "window": 237,
+      "margin": 17,
+      "ambiguous": 1,
+      "smallUnder3m": 7
+    },
+    "unseen": {
+      "scored": 109,
+      "window": 110,
+      "margin": 9,
+      "ambiguous": 1,
+      "smallUnder3m": 1
+    }
+  },
+  "hashes": {
+    "windows": "04cd8c1af011a4a123314807bbd6a1be9d3f43aa2b09a6c194adbb0ed1455cc4",
+    "annotations": "340c96df4dc53fcfcb4b7cd17039dfd74c9e2f603f2dd7cd556d7e565f50fbd1",
+    "reference": "a2ec1963a1339244c01471c614f53950e8468c0c2504f7933de4b5dcf82a5cfb",
+    "chm": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+    "candidates": {
+      "farm": "410051efc82c81cad1a85093f94344930c01c5205f0891970c0af2595857bfe1",
+      "south-group": "dcc8d3a0f59dd4850eda00b09814d02b1cc1fbe4f233daad15aaebceeb834d59",
+      "rough-hedge": "f69eaa13ff7520ce5f4e6cf05c5897a0c814d86f89f9c4e044993c99d3e081fe",
+      "planting": "13b6639f4efe8b814da3683156fce7df1bb064058665bebd3eaeffaeb3212aa5",
+      "road": "34fccaeaf7bfd64992f64b41a5bd4050a099e519fc0e33233c8fa7f1785cb213",
+      "mixed": "2707b7cdab8098645d88216de1b5ac74a77ea0c471340c0c778d1acc09f17e82",
+      "north-edge": "ba590a2396bce3280265c852d82f564d1b2deacaa32c42c58378466a5f6ed4bd",
+      "east-edge": "641c9949f1230a9baf6c4ea74fc3a2dc27a1da14e520ae40a5ec6f9b43f327a6",
+      "closed-west": "4784c6ecf2aab7624f3fb1f0f849917cc763099b38d9fbbbf70c79c6787a0335",
+      "thinned": "3aae17ccdbdaa8ae6bdb63212bb766479b6cefa8fadbf269aae0cdf01506da9a",
+      "felled": "80c4ed65710080e6cf0d81d73bc0ce8fd63bf728a744d754592828b2b134ff33",
+      "first-tee": "f9c1e09531d3f40286a99c71e74c5152d4fa753a382db4c1442fa364c3a1d4ed",
+      "open-grass": "77907cb3057bfacae6dd75e9c3407fe15cbfde29fea1408b47878817229c69c1",
+      "standing-east": "ee70b61d2b2ac08d98b285853a6e80463635c6d934268d2597aced6ffaba4cb3",
+      "north-stand": "44e470fb5b927962b79d1aad586c672bef1fe351fd2aa66e4198881a53f7d010",
+      "range-side": "a0aca79954d7542396ed53fb471f8e101c710b5cd5cee825327d1df1c08e060a",
+      "gully": "3c01220c29e830e30dfd4f6264bcbdbea63770badc349773af4e437d43af8164",
+      "east-canopy": "d6456d48a953161d986d3f132a136d5303cd46b9af7d0cd930c3963582e9dea2",
+      "practice-yard": "5b1c08e90d3668eeef267e710a23b7937b4a426c6bcceec8989c5c6b949137b6",
+      "open-tee": "12777810e9fa1be5e15de8158e5e09b5cc46441742348ed974581dd640fca505",
+      "closed-eighth": "2fc4a73884c5be9cd161ce041f910336472397205a157629f6d93b8763a56e82",
+      "meadow-copse": "4c112e2cac9ffd848fa18b911808e316238e6177e3d372ca2969324cb7fdc679"
+    }
+  }
+}

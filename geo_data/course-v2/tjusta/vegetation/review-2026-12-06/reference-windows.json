@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "round": "r1",
+  "matchingRule": {
+    "declaredBeforeScoring": true,
+    "radiusMetres": 4,
+    "assignment": "one-to-one within the window; see the benchmark implementation"
+  },
+  "minimumScoredHeightMetres": 3,
+  "selection": "View source-only June 2025 RGB on twelve 100 m neighbourhoods from the detector-neutral strata suggestions, then choose plots without benchmark outputs. Include farm building negatives, mature mixed stands, clearing/recent thinning, planted groups, fairway edges and a road-side tree line. Calibration and evaluation use separate primary holes and non-overlapping plots. Use April 2021 colour, June 2025 colour and CIR and the laser height model for individual decisions. Record ambiguous/absent crowns explicitly. Before any detector tuning or scoring, the 12 source panels showed that plots provisionally selected as closed forest had been logged and the road-side isolated trees were mostly younger than the laser. Added two nonoverlapping held-out windows in the same detector-neutral neighbourhoods, one in standing closed forest and one on isolated trees in open grass. The original windows and their boundaries were retained.",
+  "windows": [
+    {
+      "id": "farm",
+      "role": "calibration",
+      "holes": [
+        "tjusta/9"
+      ],
+      "bbox": [
+        669146.5,
+        6611254.5,
+        669186.5,
+        6611294.5
+      ],
+      "setting": "farm"
+    },
+    {
+      "id": "south-group",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/13"
+      ],
+      "bbox": [
+        668558.5,
+        6610456.5,
+        668603.5,
+        6610501.5
+      ],
+      "setting": "south group"
+    },
+    {
+      "id": "rough-hedge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/14"
+      ],
+      "bbox": [
+        669333.5,
+        6610543.5,
+        669378.5,
+        6610581.5
+      ],
+      "setting": "rough hedge"
+    },
+    {
+      "id": "planting",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/12"
+      ],
+      "bbox": [
+        668535.5,
+        6610670.5,
+        668578.5,
+        6610712.5
+      ],
+      "setting": "planting"
+    },
+    {
+      "id": "road",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/4"
+      ],
+      "bbox": [
+        669534.5,
+        6611628.5,
+        669577.5,
+        6611664.5
+      ],
+      "setting": "road"
+    },
+    {
+      "id": "mixed",
+      "role": "calibration",
+      "holes": [
+        "tjusta/7"
+      ],
+      "bbox": [
+        669239.5,
+        6611054.5,
+        669279.5,
+        6611094.5
+      ],
+      "setting": "mixed"
+    },
+    {
+      "id": "north-edge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/3"
+      ],
+      "bbox": [
+        669628.5,
+        6612070.5,
+        669670.5,
+        6612112.5
+      ],
+      "setting": "north edge"
+    },
+    {
+      "id": "east-edge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/5"
+      ],
+      "bbox": [
+        669552.5,
+        6611475.5,
+        669592.5,
+        6611515.5
+      ],
+      "setting": "east edge"
+    },
+    {
+      "id": "closed-west",
+      "role": "calibration",
+      "holes": [
+        "tjusta/9"
+      ],
+      "bbox": [
+        668933.5,
+        6611049.5,
+        668973.5,
+        6611089.5
+      ],
+      "setting": "closed west"
+    },
+    {
+      "id": "thinned",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/11"
+      ],
+      "bbox": [
+        668741.5,
+        6610756.5,
+        668783.5,
+        6610799.5
+      ],
+      "setting": "thinned"
+    },
+    {
+      "id": "felled",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/10"
+      ],
+      "bbox": [
+        668839.5,
+        6611155.5,
+        668880.5,
+        6611195.5
+      ],
+      "setting": "felled"
+    },
+    {
+      "id": "first-tee",
+      "role": "calibration",
+      "holes": [
+        "tjusta/1"
+      ],
+      "bbox": [
+        669106.5,
+        6611541.5,
+        669134.5,
+        6611606.5
+      ],
+      "setting": "first tee"
+    },
+    {
+      "id": "open-grass",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/13"
+      ],
+      "bbox": [
+        668513.5,
+        6610450.5,
+        668547.5,
+        6610482.5
+      ],
+      "setting": "open grass"
+    },
+    {
+      "id": "standing-east",
+      "role": "evaluation",
+      "holes": [
+        "tjusta/11"
+      ],
+      "bbox": [
+        668772.5,
+        6610957.5,
+        668801.5,
+        6610998.5
+      ],
+      "setting": "standing east"
+    }
+  ]
+}

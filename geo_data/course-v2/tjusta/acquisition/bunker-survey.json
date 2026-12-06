@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "crs": "EPSG:3006",
+  "terrainDatum": "RH 2000",
+  "nationalDtm": {
+    "item": "661_66",
+    "catalogue": "https://api.lantmateriet.se/stac-hojd/v1/collections/dtm-cog/items/661_66",
+    "metadataUrl": "https://dl1.lantmateriet.se/hojd/pub/grid/mhm/66_6/m661_66_ursprung.json",
+    "metadataSha256": "119d520fb60f8b41f6eaf07c28cdec6402420070fff51c04e1e72576723d6724",
+    "method": "Intersect each entire reviewed sand polygon in tjustabuild/mapping/playing-surfaces.geojson with the official survey-origin polygons and divide intersection area by the sand area. The tile contains different capture years."
+  },
+  "bowls": {
+    "tjusta-bunker-07-1": {
+      "representativePoint": [
+        669350.9,
+        6610930.4
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    },
+    "tjusta-bunker-07-2": {
+      "representativePoint": [
+        669406.4,
+        6610719.5
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    },
+    "tjusta-bunker-11-1": {
+      "representativePoint": [
+        668648.6,
+        6610780.5
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    },
+    "tjusta-bunker-13-1": {
+      "representativePoint": [
+        668781.9,
+        6610521.9
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    },
+    "tjusta-bunker-13-2": {
+      "representativePoint": [
+        668774.4,
+        6610481.0
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    },
+    "tjusta-bunker-16-1": {
+      "representativePoint": [
+        669223.3,
+        6611221.2
+      ],
+      "rows": [
+        {
+          "date": "2021-04-17",
+          "method": "Luftburen laserskanning",
+          "areaShare": 1.0
+        }
+      ]
+    }
+  },
+  "photoSurface": {
+    "item": "2025_o2-661_66_0075",
+    "pin": "surface-models.json",
+    "captured": "2025-06-14",
+    "cellMetres": 0.25,
+    "access": "Authenticated raster open and a separately authenticated byte-range GET both returned HTTP 403. Product entitlement for Ythöjdmodell, från flygbilder is required to evaluate this candidate. Exposed sand needs usable stereo support and a comparison with stable surrounding ground before a depth can be adopted."
+  },
+  "municipalSurvey": {
+    "authority": "Sigtuna kommun",
+    "url": "https://www.sigtuna.se/kommun-och-politik/fakta-om-oss/kartor/kart--och-mattjanster.html",
+    "orderUrl": "https://e-bmf.sigtuna.se/oversikt/overview/64",
+    "description": "The authority supplies terrain TIN and LAS on order in SWEREF 99 18 00, RH 2000. A post-construction capture and coverage of the six locations have not been verified."
+  },
+  "outcome": "Keep the six measured plan outlines and their terrain faults open pending post-construction elevations. The available national bare-earth tile uses April 2021 laser at all six."
+}
