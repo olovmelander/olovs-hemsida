@@ -233,6 +233,8 @@ or an owner decision. An unpublished ground keeps an explicit missing candidate 
 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
+Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
 ### First pictures of the unprepared candidate, 6 December 2026
 
 The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
@@ -257,3 +259,14 @@ the applicable GPU pass and strict post-bake verification. Preserve independent 
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
 
 **6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+
+GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
+from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
+`949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
+course imagery. Replaying both immutable checkouts and PR 259 selected 12 grounds with the stale event
+and zero with the tested first parent. The actual change on main (`1af5db18`) still selected all 12.
+PR admission verifies the submitted head is the second parent, then compares with the first. Pushes
+retain their full before-to-after range and a merge group retains its group base.
+[PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
+[PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
+and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).

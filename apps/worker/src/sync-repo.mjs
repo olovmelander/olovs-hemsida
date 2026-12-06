@@ -9,7 +9,7 @@ function safeJson(text, fallback = null) {
 export async function loadUserState(db, userId) {
   const [profileRes, roundsRes, setsRes, shotsRes] = await db.batch([
     db.prepare(
-      'SELECT handicap, handicap_updated_at, bag_json, bag_updated_at FROM player_profile WHERE user_id = ?',
+      'SELECT handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at FROM player_profile WHERE user_id = ?',
     ).bind(userId),
     db.prepare(
       'SELECT course_slug, round_id, record_json, updated_at, deleted_at FROM rounds WHERE user_id = ? ORDER BY ended_at ASC, round_id ASC',
@@ -26,11 +26,15 @@ export async function loadUserState(db, userId) {
   const profile = row ? {
     handicap: row.handicap ?? null,
     handicapUpdatedAt: Number(row.handicap_updated_at) || 0,
+    hcpProfile: safeJson(row.hcp_profile_json, null),
+    hcpProfileUpdatedAt: Number(row.hcp_profile_updated_at) || 0,
     bag: safeJson(row.bag_json, null),
     bagUpdatedAt: Number(row.bag_updated_at) || 0,
   } : {
     handicap: null,
     handicapUpdatedAt: 0,
+    hcpProfile: null,
+    hcpProfileUpdatedAt: 0,
     bag: null,
     bagUpdatedAt: 0,
   };
@@ -81,11 +85,13 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
   if (dirty.profile) {
     group('profile').push(
       db.prepare(`
-        INSERT INTO player_profile (user_id, handicap, handicap_updated_at, bag_json, bag_updated_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO player_profile (user_id, handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id) DO UPDATE SET
           handicap = CASE WHEN excluded.handicap_updated_at > handicap_updated_at THEN excluded.handicap ELSE handicap END,
           handicap_updated_at = MAX(handicap_updated_at, excluded.handicap_updated_at),
+          hcp_profile_json = CASE WHEN excluded.hcp_profile_updated_at > hcp_profile_updated_at THEN excluded.hcp_profile_json ELSE hcp_profile_json END,
+          hcp_profile_updated_at = MAX(hcp_profile_updated_at, excluded.hcp_profile_updated_at),
           bag_json = CASE WHEN excluded.bag_updated_at > bag_updated_at THEN excluded.bag_json ELSE bag_json END,
           bag_updated_at = MAX(bag_updated_at, excluded.bag_updated_at),
           updated_at = MAX(updated_at, excluded.updated_at)
@@ -93,6 +99,8 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
         userId,
         dirty.profile.handicap,
         dirty.profile.handicapUpdatedAt,
+        dirty.profile.hcpProfile ? JSON.stringify(dirty.profile.hcpProfile) : null,
+        dirty.profile.hcpProfileUpdatedAt || 0,
         dirty.profile.bag ? JSON.stringify(dirty.profile.bag) : null,
         dirty.profile.bagUpdatedAt,
         now,

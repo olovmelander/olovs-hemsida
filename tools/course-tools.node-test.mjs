@@ -26,7 +26,7 @@ import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { looksOwed } from '../packages/course-geo/mapping/ring-review.mjs';
 import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course-rebuild.mjs';
-import { NOT_REHEARSED, failedRehearsalReason, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
+import { NOT_REHEARSED, actualRehearsalCheckout, reserveRehearsalPaths, failedRehearsalReason, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { buildingFindings, examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
@@ -71,6 +71,37 @@ test('reference boots require both qualities and actual backends for Tjusta and 
   assert.equal(inspect(reports, older).filter(row => row.level !== 'ok').length, 4);
 });
 
+test('simultaneous rehearsal reservations cannot inherit another checkout or its logs', t => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-rh-'));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: home, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  git('init', '--quiet');
+  const commit = message => {
+    git('-c', 'user.name=Rehearsal', '-c', 'user.email=test@example.invalid',
+      '-c', 'commit.gpgSign=false', 'commit', '--quiet', '--allow-empty', '-m', message);
+    return git('rev-parse', 'HEAD');
+  };
+  const first = commit('first');
+  fs.writeFileSync(path.join(home, 'ground'), 'second ground');
+  git('add', 'ground');
+  const second = commit('second');
+  const reserve = () => reserveRehearsalPaths(home, path.join(home, 'logs'), 'same-second');
+  const a = reserve(), b = reserve();
+  assert.notEqual(a.worktree, b.worktree);
+  assert.notEqual(a.logs, b.logs);
+  const firstTree = git('rev-parse', first + '^{tree}'), secondTree = git('rev-parse', second + '^{tree}');
+  assert.throws(() => actualRehearsalCheckout(a.worktree, second, secondTree), /expected its own checkout/);
+  git('worktree', 'add', '--quiet', '--detach', a.worktree, first);
+  git('worktree', 'add', '--quiet', '--detach', b.worktree, second);
+  assert.deepEqual(actualRehearsalCheckout(a.worktree, first, firstTree), { commit: first, tree: firstTree });
+  assert.deepEqual(actualRehearsalCheckout(b.worktree, second, secondTree), { commit: second, tree: secondTree });
+  assert.throws(() => actualRehearsalCheckout(b.worktree, first, firstTree), /expected its own checkout/);
+});
+
 test('reference rehearsal and generated documentation reject partial, stale, failed and changed evidence', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-execution-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -81,7 +112,7 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
     return { id, ok: true, log, sha256: sha('passed ' + id) };
   });
   const identity = { player: { '/assets/main-test.js': sha('example') }, routes: { tjusta: { pack: sha('example pack') } } };
-  const data = { schema: 1, commit, base, tree, ground: null, status: 'passed', steps, built: identity };
+  const data = { schema: 1, commit, base, tree, checkout: { started: { commit, tree }, finished: { commit, tree } }, ground: null, status: 'passed', steps, built: identity };
   const inspect = (data, dirty = '') => assessRehearsal({ root, commit, tree, dirty, ground: 'tjusta', required,
     reports: [{ file: path.join(root, 'receipt.json'), data }], identity });
   assert.equal(inspect(data).level, 'ok');
@@ -94,6 +125,8 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
   assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
+  assert.match(inspect({ ...data, checkout: undefined }).text, /observed checkout/);
+  assert.match(inspect({ ...data, checkout: { ...data.checkout, finished: { commit: base, tree } } }).text, /observed checkout/);
   assert.match(inspect({ ...data, built: { ...identity, player: {} } }).text, /different player/);
   fs.appendFileSync(path.join(root, 'suite.log'), 'altered');
   assert.match(inspect(data).text, /changed rehearsal log for suite/);
@@ -843,11 +876,11 @@ test('the rehearsal runs what the pull request\'s pipelines run, and says what i
   // a Pixi task stands for a command of the toolchain's folder; the rehearsal runs that command from the repository root
   const tasks = Object.fromEntries([...fs.readFileSync(path.join(ROOT, 'packages/course-geo/toolchain/pixi.toml'), 'utf8').matchAll(/^([\w-]+) = (?:"|\{ cmd = ")node (--test )?\.\.\/([^"]+)"/gm)]
     .map(([, name, isTest, rest]) => [name, `pixi run node ${isTest ?? ''}packages/course-geo/${rest}`]));
-  const shell = /^(if \[|fi$|then$|BASE_SHA=\$\(git rev-parse HEAD\^\)$)/;
+  const resolveBase = 'BASE_SHA=$(node packages/course-workflow/comparison-base.mjs)';
   const unknown = [];
   for (const file of ['.github/workflows/course-geo.yml', '.github/workflows/course-workflow.yml']) {
     for (const command of workflowCommands(file)) {
-      if (shell.test(command) || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
+      if (command === resolveBase || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
       const task = /^pixi run (?:--manifest-path \S+ )?--frozen ([\w-]+)$/.exec(command)?.[1];
       if (task && rehearsed.has(tasks[task])) continue;
       // a list of test files that the suite holds as well is rehearsed with the suite

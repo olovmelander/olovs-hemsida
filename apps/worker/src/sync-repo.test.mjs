@@ -8,6 +8,7 @@ function fixture() {
   sql.exec(readFileSync(new URL('../migrations/0001_initial.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0002_active_rounds.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0003_social_and_course_stats.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0004_hcp_and_sharing.sql', import.meta.url), 'utf8'));
   sql.exec("INSERT INTO user (id,name,email,created_at,updated_at) VALUES ('u','Golfer','u@example.com',1,1)");
   return {
     sql, sizes: [],
@@ -24,8 +25,8 @@ function fixture() {
   };
 }
 
-const profile = (hcp, hpRevision, bagRevision) => ({
-  handicap: hcp, handicapUpdatedAt: hpRevision, bag: { clubs: [{ id: 'iron', carry: bagRevision }] }, bagUpdatedAt: bagRevision,
+const profile = (hcp, hpRevision, bagRevision, hcpProfile = null, hcpProfileUpdatedAt = 0) => ({
+  handicap: hcp, handicapUpdatedAt: hpRevision, hcpProfile, hcpProfileUpdatedAt, bag: { clubs: [{ id: 'iron', carry: bagRevision }] }, bagUpdatedAt: bagRevision,
 });
 const set = (updatedAt, count, id = 8) => ({
   course: 'visby', roundId: id, updatedAt, deletedAt: null,
