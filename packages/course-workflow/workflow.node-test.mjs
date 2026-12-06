@@ -420,6 +420,17 @@ test('Dropping the observed crown and cutting a wet ribbon fail separately while
 import { readVectors, visualPlayerEntry } from './visual-candidate.mjs';
 import { rendererAffectsRoute, visualEditDigest } from './visual-impact.mjs';
 
+test('only the reviewed session-response edit omits new course pictures', () => {
+  const cloud = 'apps/golf/src/shell/cloud.mjs';
+  const sessionRepair = 'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2';
+  const rollback = '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533';
+  assert.equal(rendererAffectsRoute(cloud, sessionRepair), false);
+  assert.equal(rendererAffectsRoute(cloud, rollback), false);
+  const extraUI = visualEditDigest('@@ -1 +1 @@\n-status.hidden = true;\n+status.hidden = false;\n');
+  assert.equal(rendererAffectsRoute(cloud, extraUI), true);
+  assert.equal(rendererAffectsRoute('apps/golf/src/map/map-session.js', sessionRepair), true);
+});
+
 test('release selection scopes the measured-mat renderer to its ground and preserves a matching prepared refresh', () => {
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
   const player=readJson(root,'apps/golf/public/courses/index.json').courses;
