@@ -290,6 +290,8 @@ using the same pack and ground evidence as the phased quality gate. Point to fir
 the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
 
+**6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+
 GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
 from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
 `949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened

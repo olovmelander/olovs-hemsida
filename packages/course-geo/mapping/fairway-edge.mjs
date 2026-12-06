@@ -13,7 +13,7 @@ const quantile = (values, fraction) => {
   return round(sorted[Math.floor(position)] + (sorted[Math.ceil(position)] - sorted[Math.floor(position)]) * (position % 1));
 };
 
-function coordinateAt(ring, station, side) {
+export function coordinateAt(ring, station, side) {
   const along = ['north', 'south'].includes(side) ? 0 : 1;
   const cross = 1 - along;
   const crossings = [];
