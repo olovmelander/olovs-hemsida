@@ -267,7 +267,7 @@ export function groundFacts(groundId) {
     roofs: roofs ? { measured: roofs.buildings.filter(b => b.roof).length } : null,
     facilities: facilities ? { parts: facilities.facilities.map(f => f.id), bytes: facilities.asset.bytes,
       triangles: sum(facilities.facilities.map(f => f.triangles ?? 0)) || facilities.triangles || report.summary?.facilities?.triangles || null } : null,
-    sand, age, trees: treeFacts(groundId, ROOT), quality: { errors: report.errors.length, warnings: report.warnings.length,
+    sand, age, trees: treeFacts(groundId, ROOT), quality: { errors: report.errors.length, errorMessages: report.errors, warnings: report.warnings.length,
       unplaced: quality.filter(line => !/ h\d+:/.test(line)), summary: report.summary },
     release: { policy: workflow?.releasePolicy ?? null, acceptance, visual: currentVisualAdmission(ROOT, workflow),
       blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
@@ -342,7 +342,7 @@ function holesBlock(f) {
   const parts = f.routings.map(x => {
     const rows = x.holes.map(h => [h.n, h.name, h.par, h.index ?? '', h.back != null ? `${h.back} m` : '', h.decks, h.bunkers, h.water.join(', '),
       h.card != null ? metres(h.card) : '', h.flags.join('; '),
-      `${link('tee', x.slug, `hal=${h.n}&vy=tee`)} · ${link('green', x.slug, `hal=${h.n}&vy=green`)} · ${link('map', x.slug, `hal=${h.n}&karta=1`)}`]);
+      `${link('tee', x.slug, `hal=${h.n}&vy=tee`)} Â· ${link('green', x.slug, `hal=${h.n}&vy=green`)} Â· ${link('map', x.slug, `hal=${h.n}&karta=1`)}`]);
     return `### ${x.label}\n\n${table(['Hole', 'Name', 'Par', 'Index', 'Back tee', 'Decks', 'Bunkers', 'Beside it', 'Card', 'To look at', 'Open'], rows)}`;
   });
   return `## Hole by hole\n\n"Card" is the worst distance between a tee's mark and its card length. "To look at" lists what the checks flag;\nan empty cell is no promise that the hole is right.\n\n${parts.join('\n\n')}`;

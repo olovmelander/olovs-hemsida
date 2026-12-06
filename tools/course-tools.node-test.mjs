@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { checkGroundQuality } from './check-course-quality.mjs';
+import { validatedNewPreparation, preliminaryResult, checkGroundQuality } from './check-course-quality.mjs';
 import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { routingDrawProof, buildingDrawProof } from './course-draw-proof.mjs';
@@ -37,6 +37,7 @@ import { draftAcceptance, openItems } from '../packages/course-workflow/acceptan
 import { reviewErrors as releaseReviewErrors } from '../packages/course-workflow/release.mjs';
 import { reviewTemplate } from '../packages/course-workflow/standard.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
+import { reviewCandidate, reviewPhotoInput } from '../packages/course-workflow/visual-candidate.mjs';
 import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,6 +48,79 @@ function temporary(t) {
   return dir;
 }
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
+
+test('an absent native photo profile or source pin points to the first repair before a GPU capture', t => {
+  const dir = temporary(t);
+  const absent = releaseFindings('angso', dir, null)[0];
+  assert.equal(absent.stage, 5);
+  assert.equal(absent.evidence, 'course-workflows/angso/production.json');
+  assert.match(absent.run, /course-rebuild.*angso --dry-run/);
+  assert.throws(() => reviewCandidate(dir, 'angso'), /Missing course-workflows\/angso\/production.json/);
+  for (const ground of ['tjusta', 'bro-hof']) {
+    assert.ok(reviewPhotoInput(ROOT, ground).bytes.length > 0);
+    assert.match(releaseFindings(ground, ROOT, null)[0].run, /course-review-run.*--record/);
+  }
+  const ground = 'demo', profile = 'course-workflows/demo/production.json', file = 'geo_data/photo.json';
+  put(dir, profile, '{}');
+  assert.match(releaseFindings(ground, dir, null)[0].text, /Missing review.acquisition/);
+  put(dir, profile, JSON.stringify({ review: { acquisition: { path: file, sha256: sha('original') } } }));
+  assert.equal(releaseFindings(ground, dir, null)[0].evidence, file);
+  put(dir, file, 'replacement');
+  assert.match(releaseFindings(ground, dir, null)[0].run, /pin-production.*--check/);
+  put(dir, file, 'original');
+  assert.equal(reviewPhotoInput(dir, ground).bytes.toString(), 'original');
+});
+
+
+test('first pictures defer only a changed, validated pack and ground; final review checks the baked routing', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-pending-bake-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const bytes = value => Buffer.from(typeof value === 'string' ? value : JSON.stringify(value));
+  const take = data => createHash('sha256').update(bytes(data)).digest('hex');
+  const write = (file, data) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), bytes(data));
+  };
+  const pub = path.join(root, 'public'), relative = 'course-workflows/tjusta';
+  const real = fs.readFileSync(path.resolve('apps/golf/public/courses/bro-hof-stadium/pack.bin'));
+  const pack = { url: 'courses/tjusta/pack.bin', sha256: createHash('sha256').update(real).digest('hex') };
+  const ground = { url: 'grounds/tjusta/ground.json', sha256: take('ground') };
+  const course = { groundManifest: ground };
+  const entry = { manifest: { url: 'courses/tjusta/course.json', sha256: take(course) } };
+  const meta = { slug: 'tjusta', packUrl: pack.url, sha256: pack.sha256 };
+  write('public/' + ground.url, 'ground');
+  write('public/' + entry.manifest.url, course);
+  fs.mkdirSync(path.dirname(path.join(pub, pack.url)), { recursive: true });
+  fs.writeFileSync(path.join(pub, pack.url), real);
+  const proof = { groundId: 'tjusta', structuralMappingErrors: [], candidateFiles:
+    Object.fromEntries([pack, ground, entry.manifest].map(r => ['candidate/' + r.url, r.sha256])) };
+  const validationFile = 'stages/validate/validation.json';
+  write(validationFile, proof);
+  write(relative + '/workflow.json', { publicRoot: 'candidate', stages: { validate: { outputs: ['stages/validate'] } } });
+  write(relative + '/build-records/validate.json', { stage: 'validate', status: 'passed', outputs: { [validationFile]: take(proof) } });
+  const released = { courses: [{ slug: meta.slug, sha256: 'previous pack' }], grounds: new Map([[meta.slug, ground.sha256]]) };
+  const input = { repoRoot: root, publicRoot: pub, groundId: 'tjusta', meta, entry, released };
+  assert.equal(validatedNewPreparation(input), true);
+  assert.equal(validatedNewPreparation({ ...input, released: { ...released, courses: [meta] } }), false,
+    'deleting preparation from the same released pack and ground is a fault');
+  assert.equal(validatedNewPreparation({ ...input, meta: { ...meta, preparedWater: { identity: 'old' } } }), false);
+  assert.equal(validatedNewPreparation({ ...input, released: null }), false);
+  fs.appendFileSync(path.join(pub, pack.url), 'changed');
+  assert.equal(validatedNewPreparation(input), false, 'a stale catalogue hash does not identify the promoted bytes');
+  fs.writeFileSync(path.join(pub, pack.url), real);
+  write(validationFile, { ...proof, structuralMappingErrors: ['fault'] });
+  assert.equal(validatedNewPreparation(input), false, 'a replaced validation result is unadmitted');
+  const missing = 'tjusta: published detailed water preparation missing';
+  const isolate = errors => preliminaryResult({ ok: false, errors }, [{ slug: meta.slug }], new Set([missing]), []);
+  assert.equal(isolate([missing]).readyForFirstPictures, true);
+  assert.equal(isolate([missing]).ok, false);
+  assert.deepEqual(isolate([missing, 'bro-hof-castle: measured bridge missing']).blockingErrors, ['bro-hof-castle: measured bridge missing']);
+  assert.equal(isolate([missing, 'bad bytes']).readyForFirstPictures, false);
+  const early = rebuildPlan('tjusta', { from: 'quality', to: 'quality' })[0];
+  const final = rebuildPlan('tjusta', { from: 'verdict', to: 'verdict' })[0];
+  assert.ok(early.commands.some(cmd => cmd.includes('before-bake')));
+  assert.ok(final.commands[0].includes('after-bake') && final.commands[1].includes('--check'));
+});
 
 test('pinning moves only the checksums of files that changed, and names a file that is gone', t => {
   const root = temporary(t);
@@ -397,6 +471,7 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const quality = checkGroundQuality({ groundId: 'bro-hof' });
   assert.equal(broHof.find(f => f.about === 'quality gate').level, quality.ok ? 'ok' : 'broken',
     'the doctor must carry real canopy and crossing faults through to the ground status');
+  assert.deepEqual(broHof.filter(f => f.about === 'quality gate' && f.level === 'broken').map(f => f.text), quality.errors);
   const missingReceipts = ['brohofbuild', 'brohofcastlebuild']
     .filter(build => JSON.parse(fs.readFileSync(path.join(ROOT, build, 'mapping/ring-review.json'))).schemaVersion === 2)
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
@@ -417,6 +492,18 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const written = fs.existsSync(path.join(ROOT, 'docs/courses/ribbingsfors-walkthrough.md'));
   assert.ok(older.some(finding => finding.about === 'walkthrough' && finding.level === (written ? 'ok' : 'todo')), 'a walkthrough that is there and current holds; one that is missing is work to do');
   assert.ok(!older.some(finding => finding.about === 'ring review' || finding.about === 'sand'), 'no record is asked of a ground that never had the step');
+});
+
+test('the first quality finding names the failed input, including a real unprepared course', async () => {
+  const { groundFacts } = await import('./course-walkthrough.mjs');
+  const facts = groundFacts('tjusta');
+  const message = 'tjusta: published detailed water preparation missing';
+  // Replay the error from the first validated pack after its real water bake is present.
+  const quality = { ...facts.quality, errorMessages: [message], errors: 1 };
+  const failed = (await examine('tjusta', { ...facts, quality })).find(f => f.about === 'quality gate');
+  assert.equal(failed.level, 'broken');
+  assert.equal(failed.text, message);
+  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
 });
 
 test('white stakes never rule a shot onto a hole\'s own fairway or green out, as Spela reads them', async () => {
@@ -800,10 +887,24 @@ test('photographic crossing inventory detects unreviewed and absent decks before
   assert.match(crossingReview(bro).errors.join('\n'), /w1110441172.*unresolved/);
 });
 
-test('named crossing and draw readiness returns the photographed controls and missing Bro Hof deck at their owning stages', async () => {
+test('reference readiness includes outstanding sources, facilities, crossings and drawing evidence on both grounds', async () => {
   for (const id of ['tjusta', 'bro-hof']) {
     const crossing = await inspectReadiness(id, 'crossings'), map = await inspectReadiness(id, 'map');
-    const release = await inspectReadiness(id, 'release');
+    const release = await inspectReadiness(id, 'reference');
+    assert.equal(release.ready, false);
+    const manifestFile = `geo_data/course-v2/${id}/source-manifest.json`;
+    const source = release.findings.filter(row => row.about === 'sources' && row.status === 'needs-data');
+    const blockers = JSON.parse(fs.readFileSync(path.join(ROOT, manifestFile), 'utf8')).blockers.filter(b => b.severity === 'release-blocking');
+    assert.ok(source.some(row => row.feature === 'canonical-control-pending'), id);
+    for (const blocker of blockers) {
+      const row = source.find(f => f.feature === blocker.id);
+      assert.ok(row.blocking && row.stage === 1 && row.evidence === manifestFile && row.run === blocker.exitGate, blocker.id);
+    }
+    const limited = release.findings.filter(row => row.about === 'facilities' && row.status === 'needs-data');
+    assert.ok(limited.length && limited.every(row => row.blocking && row.evidence));
+    assert.ok(release.next.blocking && !['needs-data', 'owner-decision'].includes(release.next.status),
+      'lead with work the builder can do while external evidence is outstanding');
+    assert.ok(map.findings.some(row => row.about === 'map buildings' && row.text.includes('mapped campus parts match')));
     assert.ok(crossing.candidate && crossing.candidate === map.candidate && map.candidate === release.candidate);
     for (const [result, about, stage] of [[crossing, 'crossings', 4], [map, 'draw inputs', 5]]) {
       const finding = result.findings.filter(f => f.about === about);
@@ -813,6 +914,17 @@ test('named crossing and draw readiness returns the photographed controls and mi
       if (id === 'bro-hof') assert.ok(finding.some(f => f.blocking && f.run && f.text.includes('bridge-stadium-13-east-path')));
     }
     if (id === 'bro-hof') assert.ok(crossing.findings.some(f => f.text.includes('649315.2,6599396')));
+  }
+});
+
+test('an unpublished ground keeps its release and reference evidence outstanding', async () => {
+  for (const scope of ['release', 'reference']) {
+    const report = await inspectReadiness('tjusta', scope, { published: false });
+    assert.equal(report.candidate, null);
+    assert.ok(report.findings.some(f => f.about === 'release' && f.blocking && f.text.includes('No published candidate')));
+    const control = report.findings.find(f => f.feature === 'canonical-control-pending');
+    assert.equal(control.blocking, scope === 'reference');
+    assert.ok(control.evidence && control.run);
   }
 });
 

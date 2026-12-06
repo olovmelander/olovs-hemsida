@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { treeReleaseErrors } from './tree-admission.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { reviewCandidate, identity } from './visual-candidate.mjs';
+import { reviewCandidate, reviewPhotoInput, identity } from './visual-candidate.mjs';
 import { reviewReportProblems, verifyBlindLook } from './visual-proof.mjs';
 import { loadGround } from './audit.mjs';
 import { openItems } from './acceptance.mjs';
@@ -88,7 +88,12 @@ function inspectReview(root,w,publicRoot,historical,errors = []){
   let record = null, byteVerification = 'not-run';
   try {
     const file = visualReviewPath(w.groundId);
-    if (!fs.existsSync(safePath(root, file))) throw new Error('no reviewer\'s verdict: draw every hole (tools/course-review-pictures.mjs) and record the course-reviewer\'s look');
+    if (!fs.existsSync(safePath(root, file))) {
+      const photo = reviewPhotoInput(root, w.groundId);
+      const next = photo.problem ? photo.problem + ' ' + photo.run
+        : `Draw the native views with tools/course-review-pictures.mjs, then use node tools/course-review-run.mjs --ground ${w.groundId} --record.`;
+      throw new Error("no reviewer's verdict. " + next);
+    }
     record = readJson(root, file);
     errors.push(...verdictProblems(root, w, record, { publicRoot, historical }));
     if (!errors.length) byteVerification = verifyCandidateBytes(root, w, loadGround(root, w.groundId, publicRoot), publicRoot);
