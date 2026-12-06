@@ -20,16 +20,16 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
 | Waste areas | none |
 | Tee marks against the card | 36 marks, median 0.1 m, 31 within 5 m, worst 13.9 m (hole 18, rod) |
 | Outlines looked at ring by ring | 2026-12-06: 88 rings, 1 redrawn |
-| A second, blind look at them | 2026-12-06: 14 doubts, 5 stand, 9 kept as faults; 6 it could not judge |
+| A second, blind look at them | 2026-12-06: 14 doubts, 5 stand, 9 kept as faults; 7 it could not judge |
 | Tee decks on level ground in the terrain | 33 of 34 measured |
-| Posters, prepared data, scorecard | 5, 4 of 4, yes |
+| Posters, prepared data, scorecard | 5, 0 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 34 creeks and ditches, 1 bridge. Generation `9d8ebd940e45`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 34 creeks and ditches, 1 bridge. Generation `f438075a222f`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers built or reshaped since the 2021-04-18 photo, 2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker built or reshaped since the 2021-04-18 photo, 1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers built or reshaped since the 2021-04-18 photo, 2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker built or reshaped since the 2021-04-18 photo, 1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 1 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
-- **Trees:** published trees are automatic. Candidate review (review-2026-12-06). Ground 9d8ebd940e45 has 9,155 tree records (0 reviewed individual placements) and 54,934 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground bfa6f9771aea. r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
+- **Trees:** published trees are automatic. Candidate review (review-2026-12-06). Ground f438075a222f has 9,155 tree records (0 reviewed individual placements) and 54,934 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground bfa6f9771aea. r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 2,240 triangles.
-- **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
+- **Quality gate:** 1 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: tjusta: published detailed water preparation missing (error).
 - **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
