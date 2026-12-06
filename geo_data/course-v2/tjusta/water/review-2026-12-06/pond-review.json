@@ -718,6 +718,126 @@
      "tjusta-w28.png": "902c525955f860bac1860eb977b320b9500d6fc2e8a8850cba5a17ceff308500"
     }
    }
+  },
+  {
+   "stage": "after the hole 1 and 14 fairway joins were measured",
+   "second": {
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-06",
+    "sheets": [
+     "tjusta-w05.png",
+     "tjusta-w19.png"
+    ],
+    "looked": {
+     "tjusta-w05.png": 1,
+     "tjusta-w19.png": 1
+    },
+    "doubts": {
+     "tjusta-w05": "Years disagree: on the 2021 photo open water fills the whole south-east lobe of the pond down to the bank near the path, but the cyan line cuts across that water from the south tip to the small detached loop and up the east side; on the 2025 photo and near infrared that same lobe is pale, dry, bare bed (white/cyan in NIR, no water), so the 2025 line is plausible for 2025 but leaves out a lobe tens of metres wide that was water in 2021."
+    },
+    "cannotTell": {
+     "tjusta-w19": "Edge itself matches open water on all three panels, but the 2025 near infrared shows red (vegetation) patches inside the line, largest towards the east end, and pale floating mats on the 2025 photo, where the 2023 photo shows uniform open water; I cannot tell from these images whether that is floating/emergent vegetation on water (line correct) or ground that has become marsh. Also: the sheet is 2716 px wide and was shown to me downscaled to 2576 px, so sub-metre edge detail along the reed fringe on the north bank could not be checked at true native resolution."
+    },
+    "sheetSha256": {
+     "tjusta-w05.png": "c915131354488bbe1ccc2eb6a78861a43fae6ec3554399859c123d472e70200c",
+     "tjusta-w19.png": "76e33f00114cee38256e8d6299f96a0b4c9fe49a429197c5122312ee4064c620"
+    }
+   },
+   "individualPanels": {
+    "parentSha256": "76e33f00114cee38256e8d6299f96a0b4c9fe49a429197c5122312ee4064c620",
+    "cropRule": "Three 900 pixel panels copied without resampling, with two eight-pixel gutters excluded",
+    "sourceDimensions": "(2716, 441) 900",
+    "panelHashes": {
+     "panel-1.png": "6c1297cd4c2facbbb77a0fb28607a55d6db7b2ae343e60b53299da0cda2b3202",
+     "panel-2.png": "15b779f338f76edaee3d1898d8bb9e3140793f559f4ba02ef3c40dcef43d467d",
+     "panel-3.png": "9b33bcd2e420774eeac152408f3cd63c8c619a45ca4b9ac667b1e77051bf403e"
+    },
+    "verdict": {
+     "reviewer": "blind water shoreline reviewer (Claude, image-only review)",
+     "panels": [
+      {
+       "file": "panel-1.png",
+       "labels": [
+        "tjusta-w19",
+        "2025 photo"
+       ],
+       "type": "true colour aerial",
+       "season_impression": "growing season (green fields, trees in full leaf)",
+       "notes": "Only panel carrying the site label 'tjusta-w19'. Cyan shoreline polygon overlaid."
+      },
+      {
+       "file": "panel-2.png",
+       "labels": [
+        "2023 photo"
+       ],
+       "type": "true colour aerial",
+       "season_impression": "early spring / leaf-off (straw-coloured dead grass, mostly bare deciduous shrubs, conifers green)",
+       "notes": "No site label. Same cyan polygon at the same pixel position. Road, shed, buildings and conifer clumps line up with panel 1, so it looks like the same co-registered site."
+      },
+      {
+       "file": "panel-3.png",
+       "labels": [
+        "2025 near infrared"
+       ],
+       "type": "colour-infrared composite (vegetation shows red)",
+       "season_impression": "same 2025 growing season as panel 1",
+       "notes": "No site label. Same cyan polygon and same geometry as panel 1. Probably the same 2025 acquisition, so it is not an independent date."
+      }
+     ],
+     "doubts": [
+      "Only panel 1 is labelled 'tjusta-w19'. Panels 2 and 3 are assumed to show the same site only because the road, buildings and tree clumps match.",
+      "The cyan polygon is identical in all three panels. Its source, date and method are not given, so I can't tell which image (if any) it was digitised from.",
+      "The 2023 image is leaf-off/early spring and the 2025 images are mid-season. Differences between them may be seasonal (water level, vegetation phenology) rather than a change between years.",
+      "Panels 1 and 3 appear to come from the same 2025 flight, so there are really only two dates to compare, not three.",
+      "The panels are compressed at moderate resolution (~900 px wide), so edges a few pixels wide can't be resolved reliably.",
+      "Tree and shrub shadows along the north bank (strongest near the conifer clump at x≈620-720) hide the true water edge there in both years."
+     ],
+     "observations": [
+      {
+       "area": "overall shoreline",
+       "finding": "In 2023 the polygon follows the edge of the dark, uniform open water closely along the whole perimeter. In 2025 it still follows the outer limit of the dark, wet-looking surface, but much of the interior is no longer open water."
+      },
+      {
+       "area": "northern reed fringe",
+       "finding": "There is a band of pale whitish/straw material just outside the polygon along the north bank in both years, most prominent at x≈120-330 and, in 2023, continuing to x≈620. In 2023 it looks like dead, flattened reed or litter. In 2025 the same band is partly green, shows up red in the near-infrared panel (live vegetation) and keeps some whitish patches. The polygon runs along the inner (water-side) edge of this fringe and doesn't appear to cut into it. Whether water continues underneath the reed stand can't be seen."
+      },
+      {
+       "area": "northern shoreline crossings",
+       "finding": "I see no clear place where the polygon crosses open water into dry land. Near x≈620-760 on the north edge the line runs through tree and shrub shadow, so its exact position there can't be checked."
+      },
+      {
+       "area": "eastern interior",
+       "finding": "In 2023 the eastern lobe (x≈650-800) is uniformly dark open water. In 2025 the true-colour panel shows dark water with scattered greenish patches. In the near-infrared panel there are distinct red patches inside the polygon at about x≈690-790, y≈160-230, plus smaller ones in the north-east corner. These indicate live vegetation with strong infrared reflectance (floating-leaved or emergent plants) within the mapped water area in 2025."
+      },
+      {
+       "area": "central interior",
+       "finding": "In 2025 the true-colour panel shows extensive yellow-green patches (x≈330-650). In the near-infrared panel they appear pale grey/whitish rather than red. That suggests submerged vegetation, algal mats or floating plant material with weak infrared reflectance, not dense emergent reed. None of this is visible in 2023."
+      },
+      {
+       "area": "western end",
+       "finding": "At the western end (x≈100-130) the polygon sits on a narrow ditch/inlet line. Small red flecks inside the polygon near x≈260-280 in the near-infrared panel suggest some emergent plants there in 2025."
+      },
+      {
+       "area": "southern edge",
+       "finding": "There is a pale (whitish) litter band just outside the polygon in both years. The polygon follows the water edge, with a small notch near x≈720-750, y≈290 that matches the visible edge in both dates."
+      }
+     ],
+     "confirmedByDateComparison": [
+      "The polygon outline matches the open-water edge in the 2023 leaf-off image.",
+      "The outer edge of the wet surface hasn't moved visibly between 2023 and 2025 at this resolution.",
+      "In 2025 there is vegetation inside the polygon (central yellow-green patches and red near-infrared patches in the east) that is absent or not visible in the 2023 image.",
+      "The pale fringe outside the polygon on the north and south banks is present on both dates."
+     ],
+     "cannotTell": [
+      "Whether the 2025 interior vegetation is a lasting change (overgrowth or infilling) or just normal summer growth that wasn't visible in an early-spring 2023 image. This would need same-season imagery from more years.",
+      "What kind of plants are in the interior (submerged, floating-leaved, emergent reed, algae). This would need a field visit or higher-resolution/multispectral data.",
+      "Whether open water or saturated ground continues under the northern reed fringe or the tree shadows. This would need a field survey, LiDAR or imagery with a different sun angle.",
+      "Water depth and water level on each date. No gauge or elevation data are supplied.",
+      "Whether panels 2 and 3 really are 'tjusta-w19'. They have no site label, so this would need metadata confirmation.",
+      "When and from which source the cyan polygon was digitised."
+     ]
+    }
+   }
   }
  ],
  "dispositions": {

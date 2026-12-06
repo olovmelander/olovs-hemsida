@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "terrain",
   "status": "passed",
-  "startedAt": "2026-12-06T18:56:47.510Z",
-  "finishedAt": "2026-12-06T18:56:54.631Z",
+  "startedAt": "2026-12-06T20:48:56.070Z",
+  "finishedAt": "2026-12-06T20:49:02.228Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,8 +13,8 @@
     "terrain"
   ],
   "inputsBefore": {
-    "course-workflows/tjusta/production.json": "0cf3008c0ed02c887d3b15e7f3a017471fcf29b088938d117241a914ca79343c",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "1bc0e3260c2e06a04d745639bc2dad173c0ba909ca3877d2bba744e883b4d00f",
+    "course-workflows/tjusta/production.json": "732ceaed8dc3e808c1e62de397406b13d116ce3356cd397904f081250d498531",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "3ab4f4d8e3d96f9bf0f3e51d8c6d0f00e063c85ec2fa2a0c4f9aa496976e2519",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l1.f32": "31a5677a4a8915dc7b0b559de6d67cfca92b62ef616476ada352f4cec88a1da6",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l2.f32": "529435d1a5e19feb1010bbb7ebb8e42d62de3570b9c51ef174ebc1119636c50e",
@@ -23,7 +23,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l5.f32": "b0638ba1420ad4f62c3275bf76361d0b2ace83be2d811c5c7fc480a34578192f",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l6.f32": "8dfcb4abd8f48e96da16bd56c9184b9e451747861f70040473e9001aad2fc948"
   },
-  "fingerprint": "38d2408120396421051fc75a4609c579cbda5fcf8575a0b216e5caedc2c4ac81",
+  "fingerprint": "afd40491fb049d5ff497e819ec52d44122c1319a45a5df5377b3fab6f697e3ae",
   "outputs": {
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",

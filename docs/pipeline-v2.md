@@ -659,7 +659,7 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 1 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
+| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 1 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (capture belongs to another served candidate, renderer or view specification) |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

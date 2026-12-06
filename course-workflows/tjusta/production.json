@@ -48,7 +48,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "e014f5ccc4a2cfd0525ed65b1da44e742775e5690cc64ca43c221d956064321b"
+        "sha256": "e3531588a71e06ee59510ecd898d8be451cfdf5cea12eb3a4cd59a458b22930c"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -93,7 +93,7 @@
   "mappingEvidence": [
     {
       "path": "tjustabuild/mapping/decisions.json",
-      "sha256": "ca64b7a48fe51484ded0ae0a795de0b16730ed4b91bc36a8b96c12aa323fbeb5"
+      "sha256": "0a93fabfb6937d2af5a32c251cf476489f8f0f620a910d989eb38806e9eb0854"
     },
     {
       "path": "tjustabuild/mapping/sand-decisions.json",
@@ -105,7 +105,7 @@
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
-      "sha256": "e04daf18328b31f99fd794bf7a8a9e0b29370c7c78d0629913a4e21c95cd6c9e"
+      "sha256": "4146850d46de96065b5b2568f17d4411a1c76887e681195e1eb1583bcc01dad1"
     },
     {
       "path": "tjustabuild/mapping/guide-plates.json",
@@ -117,7 +117,7 @@
     },
     {
       "path": "tjustabuild/mapping/fairway-edges.json",
-      "sha256": "9f0155917a1f98cd7ab863bbf18e7baba3b8a4517da57ae10ea5e04c056734e0"
+      "sha256": "46f8164f086da6ee0fe33a348d3b8b5a60294e76967e0588a9b39e757cc4b769"
     },
     {
       "path": "tjustabuild/mapping/fairway-identities.json",
@@ -125,15 +125,15 @@
     },
     {
       "path": "tjustabuild/mapping/ring-review.json",
-      "sha256": "67c33ed8274062739b47bad99566f466773e27f96ae1d89175520c887fa840bb"
+      "sha256": "3033a2c644ae1fa5834b32d29713bc0637070cdee11302fee08f2a0571aeef51"
     },
     {
       "path": "tjustabuild/mapping/sand-audit.json",
-      "sha256": "a631696e7bfe41e4b7f2ce42cab1f2be392c1dd43fc35c129191eb7eb574bfd0"
+      "sha256": "63b10957e16832d1c2239943d2de4d704f797d53c9cc0c346495bda150384b53"
     },
     {
       "path": "tjustabuild/mapping/deck-ground.json",
-      "sha256": "bef4b243c6d3f97d6aed53a8eb7ce40655cd4cb9caf7550ac07acc612ba0638c"
+      "sha256": "ffccbdddb8708c392af0f63fb0ac02f5cbb7df53c3f48b540fcd75448b79e878"
     },
     {
       "path": "tjustabuild/mapping/crossing-review.json",
@@ -141,7 +141,7 @@
     },
     {
       "path": "tjustabuild/mapping/reviewed-stream-banks.geojson",
-      "sha256": "35da8115720facca27b2f48b262ce64a069d81819b000649e3ae3f4389296e88"
+      "sha256": "2564c9bce3af3baa7c34f58c9f0b61124d0f597c37440e1d198855da10c5b778"
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
@@ -189,7 +189,7 @@
     },
     {
       "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-      "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+      "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",

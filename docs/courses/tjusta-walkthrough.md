@@ -24,13 +24,13 @@ were 10.6 m RMS from the measured routes. The older scorecard reverse independen
 | Tee decks on level ground in the terrain | 33 of 34 measured |
 | Posters, prepared data, scorecard | 5, 0 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 32 creeks and ditches, 1 bridge. Generation `f5ee1650110a`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 34 creeks and ditches, 1 bridge. Generation `9d8ebd940e45`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers built or reshaped since the 2021-04-18 photo, 2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker built or reshaped since the 2021-04-18 photo, 1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers built or reshaped since the 2021-04-18 photo, 2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker built or reshaped since the 2021-04-18 photo, 1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 1 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
-- **Trees:** published trees are automatic. Candidate review (review-2026-12-06). Ground f5ee1650110a has 9,155 tree records (0 reviewed individual placements) and 54,934 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground bfa6f9771aea. r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
+- **Trees:** published trees are automatic. Candidate review (review-2026-12-06). Ground 9d8ebd940e45 has 9,155 tree records (0 reviewed individual placements) and 54,934 potential stand trees before played-surface rejection and display thinning. The benchmark baseline was ground bfa6f9771aea. r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 2,240 triangles.
 - **Quality gate:** 1 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: tjusta: published detailed water preparation missing (error).
-- **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13.
+- **Release:** blind review blocked (capture belongs to another served candidate, renderer or view specification).
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
@@ -265,6 +265,10 @@ In the winter campus view, toggling the entire spruce draw isolated the white ti
 On the north edge of the first fairway, the published outline ran 5.23–6.02 m inside the June 2025 cut at three stations. The greatest residual at those stations is now 1.06 m. The three stations along the neighbouring curve stay within 0.26 m. The figure uses ground coordinates and equal metre scales. [Six station measurements](../../tjustabuild/mapping/fairway-edges.json)
 
 ![Published and rebuilt outlines against the six measured mowing cuts on hole 1](images/tjusta-hole-1-fairway-edge.png)
+
+Opening every partial-fit join exposed two short steps and one notch on holes 1 and 14. The shifts to the photographed southern and northern edges changed 9.23 m² on 14 and 2.51 m² on 1. Both rings went back to the first and blind readers. The dashed and solid lines below are the actual outlines before and after the join repair. [Signed observations](../../tjustabuild/mapping/decisions.json)
+
+![Measured fairway joins on the first and fourteenth holes](images/tjusta-fairway-joins.png)
 
 The ground heights at those six stations were identical on the published and rebuilt grounds across all 198 samples. At half-metre intervals the largest native height change was 4.5 cm. The one-metre detailed mesh differed from the native height by at most 0.9 cm and the coarsest tested map mesh by 5.5 cm. [Native and rendered terrain cross-sections](../../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json)
 

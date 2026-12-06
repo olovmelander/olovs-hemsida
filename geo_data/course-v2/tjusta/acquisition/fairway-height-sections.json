@@ -6,13 +6,13 @@
   "crs": "EPSG:3006 / RH2000 metres",
   "sourceId": "orto-o2-2025",
   "orthoCaptured": "2025-06-14",
-  "controlSha256": "9f0155917a1f98cd7ab863bbf18e7baba3b8a4517da57ae10ea5e04c056734e0",
+  "controlSha256": "46f8164f086da6ee0fe33a348d3b8b5a60294e76967e0588a9b39e757cc4b769",
   "nativeSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
   "groundManifest": {
     "bytes": 492836,
     "mediaType": "application/vnd.banvy.ground-manifest-v2+json",
-    "sha256": "f5ee1650110a3c2982a791022af00ddc9a403c9bad09907681785be7089df7e1",
-    "url": "grounds/tjusta/ground-v2-f5ee1650110a3c2982a791022af00ddc9a403c9bad09907681785be7089df7e1.json"
+    "sha256": "9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af",
+    "url": "grounds/tjusta/ground-v2-9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af.json"
   },
   "chunks": {
     "l0/8/6": "60bb54c2c4443232837e9f2718a1fb2920d205ad88d4f5a0c69d09844bfd8034"
