@@ -26,6 +26,7 @@ import {
 import { treeFadeMask, createFadeAttribute } from './tree-fade.mjs';
 import { paintedFoliageColour, foliageLight, foliageSurfacePigment, foliageFacingSun, leafNormal, crownSunToward, IMPOSTOR_BACK_EDGE } from './ghibli-foliage-material.mjs';
 import { coverOpaqueBackdrop } from './msaa-coverage.mjs';
+import { isBroadleaf } from './snow.mjs';
 
 /** The harness's debug switch for materials built with `debug: true`:
  *  0 view-space normal, 1 dot(normal, view) in world, 2 the same in the
@@ -406,6 +407,36 @@ export function bakeImpostorAtlas(renderer, { crown, trunk, trunkColor, foliage 
 
 /* the impostor's coverage, shared with the mesh crowns' cards (msaa-coverage.mjs) */
 const enableImpostorCoverage = coverOpaqueBackdrop;
+
+/** Bare wood occupies only a fraction of a distant texel. The temporal scene
+ * pass has one sample, so alpha-to-coverage there makes every surviving texel
+ * opaque. Composite the filtered wood after opaque terrain and foliage. */
+export function setBareBranchBlending(material, bare) {
+  material.transparent = bare;
+  material.depthWrite = !bare;
+  if (bare) {
+    material.alphaToCoverage = false;
+    material.blending = THREE.NormalBlending;
+  } else {
+    enableImpostorCoverage(material);
+  }
+  material.needsUpdate = true;
+}
+
+/** Inspect the actual scene batches so a missed near or vista material fails
+ * the ordinary winter capture even when the underlying atlas was baked bare. */
+export function inspectBareBranchBlending(scene) {
+  let checked = 0;
+  const opaque = [];
+  scene.traverse(mesh => {
+    const material = mesh.material, key = material?.userData?.foliageKey;
+    if (!mesh.name.includes('impostor') || !key || !isBroadleaf(key)) return;
+    checked++;
+    if (!material.transparent || material.depthWrite || material.alphaToCoverage ||
+        material.blending !== THREE.NormalBlending) opaque.push(mesh.name);
+  });
+  return { checked, opaque };
+}
 
 /**
  * The impostor material: a lit billboard. Instances come from an
