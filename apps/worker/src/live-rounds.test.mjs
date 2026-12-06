@@ -11,6 +11,7 @@ function database() {
   const sql = new DatabaseSync(':memory:');
   sql.exec("CREATE TABLE user(id TEXT PRIMARY KEY); INSERT INTO user VALUES ('u'), ('v');");
   sql.exec(readFileSync(new URL('../migrations/0002_active_rounds.sql', import.meta.url), 'utf8'));
+  sql.exec('ALTER TABLE live_rounds ADD COLUMN share_with_friends INTEGER NOT NULL DEFAULT 0;');
   return { prepare: q => ({ bind: (...args) => ({
     run: () => sql.prepare(q).run(...args),
     first: () => sql.prepare(q).get(...args) ?? null,

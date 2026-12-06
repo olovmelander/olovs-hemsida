@@ -149,7 +149,7 @@ async function mutate(user, course, id, action, snapshot, revision, operation = 
   if (who() !== user || navigator.onLine === false) throw Error(retryMessage);
   const device = recordingDevice();
   const result = await json(user, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ course, id, device, revision, operation, action, snapshot }) });
+    body: JSON.stringify({ course, id, device, revision, operation, action, shareWithFriends: Boolean(snapshot?.card?.shareLive), snapshot }) });
   if (who() !== user) throw Error('Kontot har ändrats.');
   const row = result.row;
   if (row) {

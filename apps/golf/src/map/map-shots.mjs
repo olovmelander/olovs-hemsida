@@ -50,15 +50,41 @@ export function surfaceAt(point, hole, waters = []) {
 
 /* A lock at the ball: the shot under way ends here, and a new one starts. Returns a
    new list, and a shot left open on another hole never reaches this far. */
-export function lockShot(shots, { hole, club, point, accuracy, at, lie = null, rise = null, farthest = Infinity, meta = {}, aim = null }) {
+export function lockShot(shots, { hole, club, point, accuracy, at, lie = null, rise = null, farthest = Infinity, meta = {}, aim = null, toGreen = null }) {
   const list = shots.slice();
   const open = openShot(list);
+  const greenDist = Number.isFinite(toGreen) ? Math.round(toGreen) : null;
   if (open) {
     /* Further than the club goes: a lock was missed in between, and this is two shots. */
     const suspect = metresBetween(open.from, point) > farthest;
-    list[list.length - 1] = { ...open, to: point, toAccuracy: accuracy, toLie: lie, outcome: 'played', rise, suspect };
+    list[list.length - 1] = {
+      ...open,
+      to: point,
+      toAccuracy: accuracy,
+      toLie: lie,
+      ...(greenDist !== null ? { toToGreen: greenDist } : {}),
+      outcome: 'played',
+      rise,
+      suspect,
+    };
   }
-  list.push({ ...meta, hole, club: club.id, ...(isPutter(club) ? { putt: true } : aim ? { aim } : {}), at, from: point, fromAccuracy: accuracy, fromLie: lie, to: null, toAccuracy: null, toLie: null, outcome: 'open', penalty: 0, rise: null });
+  list.push({
+    ...meta,
+    hole,
+    club: club.id,
+    ...(isPutter(club) ? { putt: true } : aim ? { aim } : {}),
+    at,
+    from: point,
+    fromAccuracy: accuracy,
+    fromLie: lie,
+    ...(greenDist !== null ? { fromToGreen: greenDist } : {}),
+    to: null,
+    toAccuracy: null,
+    toLie: null,
+    outcome: 'open',
+    penalty: 0,
+    rise: null,
+  });
   return list;
 }
 

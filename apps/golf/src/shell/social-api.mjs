@@ -76,3 +76,13 @@ export function fetchFriendComparison(userId, { course = 'all', period = 'all' }
   const suffix = q.size ? `?${q}` : '';
   return apiJson(`/friends/${encodeURIComponent(userId)}/compare${suffix}`, { requireUser: true });
 }
+
+/* ------------------------------------ Friends activity & shareable 3D rounds */
+export const fetchFriendsActivity = () => apiJson('/friends/activity', { requireUser: true });
+export const listSharedRounds = () => apiJson('/shared-rounds', { requireUser: true });
+export const createSharedRound = ({ course, roundId, hole = null }) =>
+  apiJson('/shared-rounds', { method: 'POST', body: { course, roundId, hole }, requireUser: true });
+export const revokeSharedRound = token =>
+  apiJson(`/shared-rounds/${encodeURIComponent(token)}`, { method: 'DELETE', requireUser: true });
+export const fetchSharedRound = token =>
+  apiJson(`/shared/${encodeURIComponent(token)}`);
