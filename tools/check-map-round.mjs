@@ -325,7 +325,11 @@ try {
 
   await tap(page, '[data-menu]');
   await tap(page, '[data-menu-tab="bana"]');
-  await tap(page, '[data-menu-sheet] [data-home]');
+  const allClubs = page.locator('[data-menu-sheet] [data-home]');
+  await allClubs.tap();
+  assert.equal(await allClubs.locator('[data-home-note]').innerText(), 'Rundan sparas · tryck igen');
+  assert.equal((await round(page)).id, original.id);
+  await allClubs.tap();
   await page.locator('#home:visible').waitFor();
   const resume = page.locator('#home [data-resume]');
   await resume.waitFor();
