@@ -162,7 +162,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
-      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported })));
+      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported }), { reference }));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
         evidence: `${x.build}/mapping/ring-review.json`, run: `node packages/course-geo/mapping/ring-review.mjs --build ${x.build}` });
@@ -266,9 +266,9 @@ export function sandAgeFindings(routing, before, build) {
   return findings;
 }
 
-export function fairwayFindings(routing, report) {
+export function fairwayFindings(routing, report, { reference = false } = {}) {
   const common = { about: 'fairway edges', routing: routing.slug, evidence: `${routing.build}/mapping/fairway-edges.json`,
-    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --json` };
+    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --require-measured --json` };
   if (report.status === 'unmeasured') return [{ ...common, level: 'todo', text: `${routing.slug}: no independent fairway boundary measurements` }];
   if (report.status === 'no-fairways') return [{ ...common, level: 'ok', text: `${routing.slug}: the traced playing surfaces contain no fairways` }];
   const failed = report.arcs.filter(arc => arc.status === 'failed').map(arc => {
@@ -290,16 +290,18 @@ export function fairwayFindings(routing, report) {
       text: `${routing.slug} hole ${hole}: ${offsets.join(' and ')} the fairway. ${control.observation}` });
   }
   const diagnosed = [...report.arcs.filter(a => a.status === 'failed'), ...wrongTurf];
-  const structural = report.errors.filter(message => !diagnosed.some(check => message.includes(check.id)));
+  const structural = report.errors.filter(message => message !== report.coverageProblem && !diagnosed.some(check => message.includes(check.id)));
   if (structural.length) failed.push({ ...common, level: 'broken', text: structural.join('; ') });
   const sampled = new Set(report.arcs.map(arc => arc.featureId));
-  const unsampled = report.features.filter(f => !sampled.has(f.id));
-  if (unsampled.length) failed.push({ ...common, level: 'todo', text: `${unsampled.length} fairway pieces lack independent reference arcs`, features: unsampled.map(f => f.id) });
+  const missing = report.features.filter(f => !sampled.has(f.id) && f.coverage !== 'source-limited');
+  if (missing.length) failed.push({ ...common, level: 'todo', text: `${missing.length} fairway pieces still need an independent edge measurement or a dated explanation of what obscures the cut`, features: missing.map(f => f.id) });
   for (const piece of report.features.filter(f => f.uncertain?.length)) {
     failed.push({ ...common, level: 'known', status: 'needs-data', feature: piece.id, hole: piece.hole,
+      ...(piece.coverage === 'source-limited' ? { blocking: reference, sources: [...new Set(piece.uncertain.flatMap(note => note.sources ?? []))] } : {}),
       text: `${piece.id}: ${piece.uncertain.map(note => note.reason).join('; ')}`, next: piece.uncertain.map(note => note.next).join('; ') });
   }
-  if (!failed.length) failed.push({ ...common, level: 'ok', text: `${report.arcs.length} measured fairway arcs passed` });
+  if (report.arcs.length && !diagnosed.length && !structural.length) failed.push({ ...common, level: 'ok',
+    text: `${report.arcs.length} measured fairway arcs passed at ${report.arcs.reduce((n, arc) => n + arc.samples.length, 0)} stations across ${sampled.size} of ${report.features.length} fairway pieces` });
   return failed;
 }
 
@@ -580,7 +582,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const limited = result.findings.filter(f => f.status === 'needs-data').length;
       console.log(`\n${result.groundId}: ${result.scope} ${result.ready ? 'ready' : 'blocked'}${limited ? ', ' + limited + ' source limitations' : ''}`);
       for (const f of result.findings) console.log(`  ${f.status}  stage ${f.stage}  ${f.about}  ${f.text}${f.evidence ? '\n    ' + f.evidence : ''}`);
-      if (result.next) console.log(`Next: ${result.next.about} — ${result.next.run ?? result.next.text}`);
+      if (result.next) console.log(`Next: ${result.next.about} — ${result.next.next ?? result.next.run ?? result.next.text}`);
     }
     if (all.some(result => !result.ready)) process.exitCode = 1;
   } else if (argv.includes('--private')) {

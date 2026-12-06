@@ -10,7 +10,7 @@ import { assessFairwayEdges, fairwayEdgeAssessment, fairwayReference } from './f
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-export function checkExportedFairways(surfaces, frame, model, vectors, evidence) {
+export function checkExportedFairways(surfaces, frame, model, vectors, evidence, options = {}) {
   const report = { vertices: 0, maximumVertexErrorMetres: 0, representations: {}, errors: [] };
   const features = surfaces.features.filter(f => f.properties.kind === 'fairway');
   const projected = { detailed: [], light: [] };
@@ -49,7 +49,7 @@ export function checkExportedFairways(surfaces, frame, model, vectors, evidence)
   if (expectedHoles.size || model.holes.length !== vectors.holes.length) report.errors.push('Model and pack routing differ');
   if (evidence) {
     for (const [mode, rings] of Object.entries(projected)) {
-      const result = assessFairwayEdges({ ...surfaces, features: rings }, evidence);
+      const result = assessFairwayEdges({ ...surfaces, features: rings }, evidence, options);
       report.representations[mode] = { status: result.status, arcs: result.arcs, turfControls: result.turfControls };
       report.errors.push(...result.errors.map(e => mode + ': ' + e));
     }
@@ -67,7 +67,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const evidence = reference.registered || fs.existsSync(reference.file) ? read(reference.file) : null;
   const vectors = JSON.parse(inflateStream(readPack(fs.readFileSync(v.pack)).sv));
   const result = checkExportedFairways(read(v.surfaces ?? path.join(mapping, 'playing-surfaces.geojson')), read(path.join(mapping, 'course-input.json')).frame,
-    read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence);
+    read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence, { requireMeasured: v['require-measured'] });
   if (!evidence && v['require-measured']) {
     const coverage = fairwayEdgeAssessment(v.build, { surfacesPath: v.surfaces, requireMeasured: true });
     result.errors.push(...coverage.errors);

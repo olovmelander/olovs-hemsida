@@ -73,8 +73,9 @@ function checkArc(arc, sources) {
 }
 
 /** Pure check for mapping, doctor and production. Positive signed distance means outside the surveyed cut. */
-export function assessFairwayEdges(surfaces, evidence) {
+export function assessFairwayEdges(surfaces, evidence, { requireMeasured = false } = {}) {
   const errors = [], arcs = [], features = [], retirements = [], turfControls = [];
+  let coverageProblem;
   try {
     if (surfaces.crs?.properties?.name !== 'EPSG:3006' || evidence.crs !== 'EPSG:3006' || evidence.schemaVersion !== 1
       || !Array.isArray(evidence.arcs) || !evidence.arcs.length || !Array.isArray(evidence.uncertain)
@@ -84,6 +85,11 @@ export function assessFairwayEdges(surfaces, evidence) {
     for (const [file, hash] of Object.entries(evidence.sources)) {
       if (!/^[\da-f]{64}$/.test(hash) || surfaces.provenance?.imagerySha256?.[file] !== hash)
         throw Error('Fairway reference imagery changed or is missing: ' + file);
+    }
+    const datedFlights = new Set([evidence.sourceId]);
+    for (const flight of [evidence.comparison, ...(evidence.otherComparisons ?? [])]) {
+      if (flight?.sourceId && /^\d{4}-\d{2}-\d{2}$/.test(flight.captured) && /^[a-f0-9]{64}$/.test(flight.sha256))
+        datedFlights.add(flight.sourceId);
     }
     const rings = new Map();
     for (const f of surfaces.features.filter(f => f.properties.kind === 'fairway')) {
@@ -137,17 +143,26 @@ export function assessFairwayEdges(surfaces, evidence) {
     for (const feature of features) {
       const measured = arcs.filter(a => a.featureId === feature.id);
       const uncertain = evidence.uncertain.filter(note => note.featureId === feature.id);
+      const sourceLimit = uncertain.some(note => note.finding === 'uncertain' && Array.isArray(note.sources) &&
+        note.sources.length > 0 && note.sources.every(id => datedFlights.has(id)));
+      feature.coverage = measured.length ? 'measured' : sourceLimit ? 'source-limited' : 'missing';
       feature.sampledArcMetres = round(measured.reduce((sum, arc) => sum + arc.sampledArcMetres, 0));
       const wrongTurf = turfControls.some(c => c.featureId === feature.id && c.status === 'failed');
       feature.status = wrongTurf || measured.some(a => a.status === 'failed') ? 'failed' : uncertain.length ? 'uncertain' : measured.length ? 'sampled' : 'unmeasured';
       if (uncertain.length) feature.uncertain = uncertain;
+    }
+    const missing = features.filter(f => f.coverage === 'missing');
+    if (requireMeasured && missing.length) {
+      coverageProblem = 'Missing fairway reference arcs or dated source limitations: ' + missing.map(f => f.id).join(', ');
+      errors.push(coverageProblem);
     }
   } catch (error) {
     errors.push(error.message);
   }
   const holes = [...new Set(features.map(f => f.hole))].map(hole => ({ hole,
     sampledArcMetres: round(features.filter(f => f.hole === hole).reduce((sum, f) => sum + f.sampledArcMetres, 0)) }));
-  return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, turfControls, errors };
+  return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, turfControls, errors,
+    ...(coverageProblem ? { coverageProblem } : {}) };
 }
 
 export function fairwayReference(buildDir, override) {
@@ -181,7 +196,7 @@ export function fairwayEdgeAssessment(buildDir, options = {}) {
       if (pieces.length) throw Error(`${pieces.length} traced fairway pieces lack independent dated measurements at ${reference.file}`);
       return { ...empty, status: 'no-fairways' };
     }
-    return assessFairwayEdges(read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson')), read(reference.file));
+    return assessFairwayEdges(read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson')), read(reference.file), options);
   } catch (error) {
     return { status: 'failed', features: [], arcs: [], holes: [], errors: [error.message] };
   }

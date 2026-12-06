@@ -442,6 +442,24 @@ test('real rounds name a place only where enough good shots agree, and say how l
   assert.ok(columns.length > 80 && !/user_id|round_id|played_date|club|\bat\b|record_json/i.test(columns), 'the extract names no player, round, time or club');
 });
 
+test('the doctor distinguishes an unreadable photographed boundary from a missing fairway survey', () => {
+  const route = { build: 'tjustabuild', slug: 'tjusta' };
+  const report = fairwayEdgeAssessment(path.join(ROOT, route.build), { requireMeasured: true });
+  const rows = fairwayFindings(route, report, { reference: true });
+  const ids = ['tjusta-fairway-09-2', 'tjusta-fairway-15-2'];
+  for (const id of ids) {
+    const finding = rows.find(row => row.feature === id);
+    assert.equal(finding.status, 'needs-data');
+    assert.equal(finding.blocking, true);
+    assert.ok(finding.next && finding.sources.includes('orto-o2-2025'));
+  }
+  assert.ok(rows.some(row => row.text.includes('106 stations across 18 of 20')));
+  assert.ok(!rows.some(row => row.level === 'todo'));
+  const omitted = fairwayEdgeAssessment(path.join(ROOT, 'brohofcastlebuild'), { requireMeasured: true });
+  assert.ok(fairwayFindings({ build: 'brohofcastlebuild', slug: 'bro-hof-castle' }, omitted)
+    .some(row => row.level === 'todo' && row.features?.includes('castle-fairway-02-1')));
+});
+
 test('the doctor reads a ground\'s records once and sorts what it finds, worst first', async () => {
   assert.ok(grounds().length >= 11 && grounds().includes('bro-hof'));
   const levels = ['broken', 'todo', 'owner', 'known', 'ok'];

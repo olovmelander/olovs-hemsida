@@ -592,6 +592,14 @@ test('fairway evidence distinguishes a missing registered set, unsupported layou
   const canonical = path.join(empty, 'mapping/fairway-edges.json');
   fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'sampled');
+  const limited = JSON.parse(fs.readFileSync(canonical));
+  const left = 'tjusta-fairway-09-2', right = 'tjusta-fairway-15-2';
+  limited.uncertain = limited.uncertain.filter(note => note.featureId !== left);
+  limited.uncertain.find(note => note.featureId === right).sources = ['absent-flight'];
+  fs.writeFileSync(canonical, JSON.stringify(limited));
+  const incomplete = fairwayEdgeAssessment(empty, strict);
+  assert.equal(incomplete.status, 'failed');
+  assert.deepEqual(incomplete.features.filter(f => f.coverage === 'missing').map(f => f.id).sort(), [left, right]);
   fs.rmSync(canonical);
   fs.writeFileSync(surfacesPath, JSON.stringify({ ...collection, features: [] }));
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');

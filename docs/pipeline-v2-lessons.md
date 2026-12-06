@@ -326,3 +326,5 @@ check independently rejects missing or stale products. On the previous served re
 and Castle both verified all four prepared product families. Removing only Stadium's existing water from
 a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
 still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
+
+The strict fairway gate used to accept a partial set of measured pieces as soon as one evidence file existed. On the other hand, Course Doctor asked for an ordinary repeat measurement on Tjusta 9 and 15 even though their dated source limits had already been recorded. Removing either the local measurement or its dated disposition now fails review and both export representations. The doctor identifies the missing source or the specific observation that could settle the edge.
