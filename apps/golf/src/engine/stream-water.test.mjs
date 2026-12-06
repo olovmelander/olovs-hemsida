@@ -39,6 +39,19 @@ describe('water in the ditches', () => {
     expect(before.left + before.right).toBeGreaterThan(5);
   });
 
+  it('keeps a ditch whole over one sample read a little shallow, and not over a shallower stretch', () => {
+    /* the banks over x = 99-101 stand 0.2 m over the floor: one 2 m sample of the line, its floor level with the rest */
+    const low = (lo, hi) => (x, z) => (x > lo && x < hi ? Math.min(ground(x, z), 9.6 - 0.01 * x) : ground(x, z));
+    const dip = low(99, 101);
+    const whole = readChannel(line, 1.5, dip);
+    expect(whole.find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(true);
+    expect(whole.filter(s => s.x > 70 && s.x < 118).every(s => s.wet)).toBe(true);
+    /* over 3 samples it is a stretch the laser shows filled, and stays dry */
+    const filled = low(97, 103);
+    expect(readChannel(line, 1.5, filled).find(s => Math.abs(s.x - 98) < 0.5).wet).toBe(false);
+    expect(readChannel(line, 1.5, filled).find(s => Math.abs(s.x - 100) < 0.5).wet).toBe(false);
+  });
+
   it('leaves a ditch to the lake it runs into', () => {
     const wet = readChannel(line, 1.5, ground, {}, x => x < 20);
     expect(wet.filter(s => s.x < 19).every(s => !s.wet)).toBe(true);

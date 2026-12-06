@@ -7,5 +7,32 @@
   }
  },
  "status": "traced-awaiting-review",
- "features": []
+ "features": [
+  {
+   "type": "Feature",
+   "id": "bridge-07-drain",
+   "properties": {
+    "kind": "bridge",
+    "style": "concrete_bridge",
+    "width": 2.4,
+    "sourceId": "orto-o2-2025",
+    "provenance": "orthophoto-2025",
+    "observedYear": 2025,
+    "meanSnapMetres": 0.0
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669389.6,
+      6610820.6
+     ],
+     [
+      669391.1,
+      6610811.4
+     ]
+    ]
+   }
+  }
+ ]
 }

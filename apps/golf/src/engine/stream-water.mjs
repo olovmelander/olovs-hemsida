@@ -91,8 +91,17 @@ export function readChannel(line, width, heightAt, options = {}, inLake = null) 
     const crossing = s.floor - base > o.crossingMetres;
     const depth = Math.min(o.maximumDepthMetres, Math.max(o.minimumDepthMetres, o.depthShare * s.cut));
     s.surface = base + depth;
-    s.wet = Number.isFinite(s.floor) && Number.isFinite(s.cut) && s.cut >= o.minimumCutMetres && !crossing
-      && !(inLake && inLake(s.x, s.z));
+    s.held = Number.isFinite(s.floor) && Number.isFinite(s.cut) && !crossing && !(inLake && inLake(s.x, s.z));
+    s.wet = s.held && s.cut >= o.minimumCutMetres;
+  }
+  /* A lone sample between two wet ones, dry only because its cut reads a little under the line, is the same ditch: the
+     ground read at the rule's edge (behind Tjusta's 12th green a cut of 0.249 m broke the water in two, where every
+     photo shows it whole; the blind review, 6 December). A crossing, a lake's water and a shallower cut stay dry. */
+  const lone = samples.map((s, i) => !s.wet && s.held && s.cut >= o.minimumCutMetres / 2 && samples[i - 1]?.wet && samples[i + 1]?.wet);
+  for (let i = 0; i < samples.length; i++) {
+    const s = samples[i];
+    if (lone[i]) s.wet = true;
+    delete s.held;
     if (!s.wet) continue;
     /* across: to where the ground rises over the water, each side */
     const most = Number.isFinite(o.widthReachMetres) ? half + o.widthReachMetres : half + o.searchMetres + o.bankMetres;

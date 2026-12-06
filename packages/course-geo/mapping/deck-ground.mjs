@@ -152,9 +152,18 @@ export function deckGroundErrors(build) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
-  if (!flag('config')) throw new Error('usage: deck-ground.mjs --config <build>/mapping/trace-config.json [--record | --around <ring id> [--pad 8]]');
-  const config = json(flag('config')), heightAt = terrainReader(config.terrain);
+  if (!flag('config')) throw new Error('usage: deck-ground.mjs --config <build>/mapping/trace-config.json [--record | --check | --around <ring id> [--pad 8]]');
+  const config = json(flag('config'));
   const builds = config.courses.map(course => path.dirname(course.outDir).split(path.sep).join('/'));
+  /* The record holds its outlines' checksum: a ring redrawn after the decks were measured leaves it stale, and the
+     rebuild's review step asks here before the look (on 6 December only CI's deck test saw it, after a re-trace
+     resumed from the sand step) */
+  if (argv.includes('--check')) {
+    const errors = builds.flatMap(deckGroundErrors);
+    console.log(errors.length ? errors.join('\n') : `${builds.join(', ')}: the decks are measured for the outlines there are now`);
+    process.exit(errors.length ? 1 : 0);
+  }
+  const heightAt = terrainReader(config.terrain);
   if (flag('around')) {
     const id = flag('around'), pad = Number(flag('pad') ?? 8);
     const ring = builds.flatMap(b => json(`${b}/mapping/playing-surfaces.geojson`).features).find(f => f.id === id)?.geometry.coordinates[0];

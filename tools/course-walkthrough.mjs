@@ -244,7 +244,7 @@ function summaryBlock(f) {
   const t = f.trees, a = f.release.acceptance;
   const lines = [
     `- **Ground:** ${f.tiles} terrain tiles (terrain ${f.captured.terrainFlights ? `a mosaic of flights from ${f.captured.terrainFlights[0]} to ${f.captured.terrainFlights[1]}` : f.captured.terrain ?? 'undated'}, photo ${f.captured.imagery ?? 'undated'}, laser ${f.captured.canopy ?? 'undated'}), `
-      + `${f.lakes} lakes and ponds, ${f.streams} creeks and ditches, ${f.bridges} bridges${walls ? `, water edges: ${walls}` : ''}. Generation \`${f.generation.slice(0, 12)}\`.`,
+      + `${f.lakes} lakes and ponds, ${f.streams} creeks and ditches, ${f.bridges} ${f.bridges === 1 ? 'bridge' : 'bridges'}${walls ? `, water edges: ${walls}` : ''}. Generation \`${f.generation.slice(0, 12)}\`.`,
     t ? `- **Trees:** ${t.placed != null ? `${number(t.placed)} placed one by one` : 'placed one by one'} (${t.reviewId})`
       + (t.score ? `; on unseen trees precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}, F1 ${t.score.f1.toFixed(3)}: the ${TREE_GATE * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : '')
       + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '') + `. [Review](../../${t.reviewDir}/README.md).`

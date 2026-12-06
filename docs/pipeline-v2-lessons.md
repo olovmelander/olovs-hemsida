@@ -168,3 +168,9 @@ one change with one bake:
 - **A new club is a change to the start menu.** Tjusta, the twelfth club, stayed in Bro Hof's group on the
   Sverigekarta a step longer than any club before it, and showed that opening a group lost the keyboard under
   reduced motion. Only the Cloudflare pipeline's journeys saw it, after the merge.
+- **"None" in a decision note is a claim, and is looked for.** Tjusta's layer decisions said no hole had a bridge;
+  the owner found the 7th's, a 2.4 m concrete deck over its drain on the 2019, 2023 and 2025 photos alike
+  (6 December). Look at every place a mapped ditch or stream crosses a hole's line, in every photo year, before
+  writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
+  Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
+  lower one, with gravel tracks over culverts beside them).

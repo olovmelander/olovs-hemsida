@@ -4,7 +4,7 @@
  "horizontalCrs": "EPSG:3006",
  "reviewedOn": "2026-11-26",
  "reviewer": "Claude Opus 5.5 (agent), on the 2025-06-14 0.16 m RGBI orthophoto and the club's own pages and photos",
- "note": "The practice ground is the club's 'komplett övningsområde': a driving range west of Kimstavägen hit from a mat strip with nets by the car park, a putting green beside the range and a chipping green east of the road (the club: 'närspelsområde ... rakt fram vid första tee', 'puttingreen ... bredvid rangen'). The four shorter-cut target circles on the range are not drawn. No retaining walls, revetments or bridges on any hole on the 2025 photo; no cart paths in OSM. Every pond is in Lantmäteriet's break geometry, so no pond is added from the photo.",
+ "note": "The practice ground is the club's 'komplett övningsområde': a driving range west of Kimstavägen hit from a mat strip with nets by the car park, a putting green beside the range and a chipping green east of the road (the club: 'närspelsområde ... rakt fram vid första tee', 'puttingreen ... bredvid rangen'). The four shorter-cut target circles on the range are not drawn. No retaining walls or revetments on any hole on the 2025 photo; no cart paths in OSM. One bridge (owner report, 6 December 2026: 'a bridge that crosses water on hole 7'): a 2.4 m deck, 9.5 m long, across the 7th's drain about 120 m short of its green, in the same place on the 2019, 2023 and 2025 photos, a neutral pale grey (RGB 196/197/192 in 2019, 175/171/166 in 2025) with no warm cast, so drawn as a concrete slab, with its shadow over the cut west of it. Every other place a mapped ditch crosses a hole's line (the 8th, the 13th twice, the 15th) was looked at in the three years, and every mapped ditch within 150 m of a hole was walked for a deck bright across its channel in every year: the 7th's is the only one (the other hit is the gravel road's culvert). Every pond is in Lantmäteriet's break geometry, so no pond is added from the photo.",
  "cartPathWidth": 2.2,
  "newPonds": [],
  "facilities": [
@@ -721,6 +721,8 @@
  "walls": [],
  "boulders": [],
  "cartParks": [],
- "bridges": [],
+ "bridges": [
+  {"id":"bridge-07-drain","style":"concrete_bridge","width":2.4,"line":[[669389.6,6610820.6],[669391.1,6610811.4]]}
+ ],
  "mergeWater": []
 }

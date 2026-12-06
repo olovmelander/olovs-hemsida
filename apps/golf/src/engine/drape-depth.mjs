@@ -27,6 +27,10 @@ export const DRAPE_DEPTH = Object.freeze({
   minSine: 0.15, share: 0.06,
   /* from none at from[0] metres to all of it by from[1] */
   from: Object.freeze([60, 200]),
+  /* the ditches' water (stream-water.mjs) stands a hand over its floor in a cut a few metres wide, which the drawn
+     ground fills before a road's few centimetres are at risk: from Tjusta's 12th approach, 80-100 m off, it stood
+     over the water where the cut is shallowest, and the ditch read as dashes (the blind review, 6 December 2026) */
+  waterFrom: Object.freeze([20, 100]),
 });
 
 /** How far toward the eye a point `distance` metres off, seen `sine` steeply, has its depth moved (CPU, for tests). */
@@ -37,9 +41,9 @@ export function drapeDepthMetres(distance, sine, { pixelAngle, pixels = DRAPE_DE
   return Math.min(height / Math.max(Math.abs(sine), minSine), distance * share) * ramp;
 }
 
-/** Moves `material`'s depth (never its pixels) toward the eye as above. Returns the material. */
-export function drapeOverDrawnTerrain(material) {
-  const D = DRAPE_DEPTH;
+/** Moves `material`'s depth (never its pixels) toward the eye as above, from `from` (metres). Returns the material. */
+export function drapeOverDrawnTerrain(material, { from = DRAPE_DEPTH.from } = {}) {
+  const D = { ...DRAPE_DEPTH, from };
   material.vertexNode = Fn(() => {
     const world = modelWorldMatrix.mul(vec4(positionLocal, 1)).xyz;
     const toEye = cameraPosition.sub(world);

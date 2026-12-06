@@ -21,7 +21,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 | Tee decks on level ground in the terrain | 33 of 36 measured |
 | Posters, prepared data, scorecard | 5, 4 of 4, yes |
 
-- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 26 creeks and ditches, 0 bridges. Generation `5f164e56d81b`.
+- **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 26 creeks and ditches, 1 bridge. Generation `bfa6f9771aea`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1), Tjusta Gård 10 (1), Tjusta Gård 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 0 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
 - **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
@@ -56,7 +56,8 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **A green's edge is good to about a metre.** On the dry 2025 photo each putting surface ends in a pale band a
   metre wide, its last mowing pass; a ring may lie on either edge of it.
 - **The ground is older than the course in nine places.** Six bunkers (two on 7, one on 11, two on 13, one on 16)
-  were built after the April 2021 laser: they are flat sand with no bowl. The 4th hole's yellow deck was built
+  were built after the April 2021 laser: they are flat sand with no bowl (from the 11th's approach, 15 m up,
+  its fairway bunker reads as a grey dome on its crest: a stated fault of the visual review). The 4th hole's yellow deck was built
   after it too and slopes 6.3% in the terrain; the 18th yellow tee was lengthened and its south-west half lies on
   the old ground; 10 Röd is a mown platform the laser does not show level. Each is right when the terrain is renewed.
 - **Some tee rings are the laser's platform, not the mown deck.** On 1, 6 and 16 the level platform is larger
@@ -80,13 +81,20 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   the laser's. The barn's north front, its west wing and the terrace follow the club's photographs. No photograph
   shows the halls' walls or the barn's yard side from the ground: their colours and doors are estimates. The grey
   hall's main eaves rest on four returns. The other farm buildings are still the house kit's.
-- **The ditches were not checked one by one.** Water is drawn wherever the laser shows a cut channel (22 of 26),
-  as wide as the channel and as blue as a pond; whether each holds water in summer was not looked at.
-- **Three things the release reviewer saw are not explained yet** (its blind look of 6 December). In Lätt 3D the
-  ditch across the 7th fairway lies on a dark band; from the 12th fairway the ditch behind the green breaks into
-  dashes; and the pond behind the 11th green does not show in the approach view. Each is a stated fault in
-  `course-workflows/tjusta/visual-review.json`, with what to measure. The same look found that the approach
-  pictures of the doglegs (8, 11) stand on the straight tee-to-green line and look through the corner's wood.
+- **The ditches were not checked one by one, and their widths are not measured.** Water is drawn wherever the
+  laser shows a cut channel (22 of 26); whether each holds water in summer was not looked at. Every drain is an
+  OpenStreetMap way with no width, drawn a metre wide: the map strokes it so, and Detaljerad 3D keeps its water
+  within half a metre of that either side. Behind the 12th green the 2025 photo shows about 3 m of open water,
+  and the laser's flat water there (April 2021) is 6 m across.
+- **The 7th's drain lies in a dark cut in Lätt 3D.** The cut is 1.5 m deep and about 10 m between its lips
+  (Detaljerad 3D stands on the same 1 m ground, to the centimetre), its bottom reed-filled in 2019, dry in 2023
+  and green with algae in 2025. The map lights its relief twice as steep and from the screen's top left as well
+  as by the sun, and the cut's far bank, facing back down the hole, takes the darkest shade any slope takes there
+  (0.62 of the rough beside it). The water in it is blue at every zoom now; the bank beside it stays dark.
+- **Two pines by the 13th green lose their needles from 15 m up.** Seen from the review's approach, level with
+  their crowns, two Scots pines left of the green draw their wood alone; from the ground and from above they are
+  whole. No switch of the trees' drawing changes it, and the painted catalogue does the same: the cause is in the
+  player's trees and is not found (the release reviewer, 6 December; a stated fault of the visual review).
 - **The range's targets are the engine's, not the club's.** The photos of 2019 and 2021 show four targets in the
   range field, at about 50, 100 and 150 m from the tee line (two at 150); the engine plants its own flags along the
   field. The mats are its generic bays, one every 3 m along the measured line; their number on the photo is
@@ -151,7 +159,12 @@ is a check that did not exist; the last column says whether it exists now.
 | A bare patch on the lip of the 7th hole's bunker drawn as sand | the blind look | 3 | `trimMetres` in the sand decisions |
 | Every fairway took in the semi-rough round it, its edge wandering 5 to 15 m (the 7th's landing area most) | the owner, on a picture of the 7th (6 December) | 3, after release | `semiRough`, `edge` and `mowerRadiusMetres` in the trace config, and the tracer's test of the split, the snap and the mower. No check measures a fairway against its edge on the photo yet |
 | A pond on the 14th recorded as traced but not drawn: the water step had run before the model was compiled | the quality gate's water check | 4 | `course-rebuild.mjs` runs the water step after compile, and its test holds the order |
-| The 7th's ditch on a dark band in Lätt 3D, the 12th's ditch in dashes from its fairway, the 11th's pond missing from its approach | the release reviewer's blind look (6 December) | 8 | nothing yet: stated faults in the visual review |
+| The 12th's ditch in dashes from its fairway: 80-100 m off, the ground drawn round it is coarser than its 1 m data and stood over water a hand over its floor, and one sample whose cut read a millimetre short of the rule cut it in two | the release reviewer's blind look (6 December), then the approach drawn without the ground | 8 | the ditches' water drawn over that ground as the roads are (`DRAPE_DEPTH.waterFrom`), a lone shallow sample kept in its run (`stream-water.mjs`), and their tests. No check draws every ditch from its fairway |
+| The approach pictures of the doglegs (8, 11) stood on the straight tee-to-green line and looked through the corner's wood; the pond the reviewer missed beyond the 11th lies outside any approach's frame, 47 degrees left | the release reviewer's blind look (6 December) | 8 | the review camera stands on the course's own shot plan (`approachOnPlay` in `course-review-pictures.mjs`) and its test |
+| No bridge on the 7th: the layer decisions said no hole had one, and the 7th's drain is crossed by a 2.4 m concrete deck about 120 m short of its green, there on the 2019, 2023 and 2025 photos | the owner (6 December) | 3, after release | the bridge in the layer decisions (`bridge-07-drain`), drawn in both modes (Lätt 3D first drew the drain's water over its deck; the map now cuts every deck from its water mask, `paintMask` in `map-paint.mjs`, and its test); every other place a ditch crosses a hole's line (8, 13 twice, 15) looked at in the three years, and none has one. No check looks for a bridge; the pipeline's lessons say to look before writing that there is none |
+| The 7th's drain a near-black band across its fairway in Lätt 3D: a 1 m ditch on a tile whose water mask has 2 m texels was half water, drawn as a streak over the cut's shaded bank | the release reviewer's second blind look (6 December), then the map drawn at the hole's zoom | 8 | a ditch is at least 1.5 texels in the mask (`STREAM_MASK_TEXELS` in `map-paint.mjs`) and its test |
+| The approach pictures from 115 m and further: the sheet shows them at two thirds, a flag three pixels and a green a pale ring, so the reviewer doubted three greens that were there | the release reviewer's second blind look (6 December), then the pictures at their own size | 8 | the approach is drawn from at most 80 m (`APPROACH_MOST_METRES` in `course-review-pictures.mjs`) and its test, from the next sitting |
+| The deck record measured for the outlines the fairway re-trace replaced | CI's deck test, after the pull request (6 December) | 3 | `deck-ground.mjs --check` in the rebuild's review step |
 | A stage run lost to a lock left by a stopped run, and another to app files edited while it ran | the runner | 5 | the pipeline's rule ("do not edit a watched file while the six stages run"); nothing new |
 | No land cover: beyond the 1 m core the map's ground was 92% forest, Arlanda included | the map's test on each ground's forest picture | 5 | that test; `sidecars.landcover` in the production profile |
 | The clubhouse drawn as a block of flats, forty windows in two rows | the first GPU picture, held against the club's photograph | 6 | the authored campus (26 November), and its test: the barn's ridge stands at the laser's 33.69 m |
@@ -169,6 +182,9 @@ is a check that did not exist; the last column says whether it exists now.
   full release review yet, the owner chose owner acceptance, as for Bro Hof: Tjusta is admitted as advisory with
   five items named as open (`course-workflows/tjusta/owner-acceptance.json`): no independent control, the frame
   not approved, no 14-gate release review, the routing unconfirmed, the outlines not reviewed by the owner.
+
+- **6 December 2026:** the owner reported a bridge over the water on the 7th; it is drawn where the three photo
+  years put it, as a concrete deck, from its neutral grey (no planks resolve at 16 cm).
 
 Still the owner's: the routing and the red tees of 4 and 18, the 10th green's front, whether the automatic trees
 stay or wait for placed ones, and the posters (the five here were chosen by the agent from eight candidates).

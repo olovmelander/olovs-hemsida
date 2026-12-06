@@ -15,6 +15,9 @@ import { canopyAlpha } from './map-trees.mjs';
    tile is plenty further out. */
 export const paintSize = node => (node.lod === 0 ? 768 : 512);
 const MASK_SIZE = 256;
+/* the least width of a ditch in the water mask, in its texels: a 1.5 texel line holds three quarters of one wherever
+   it falls, which the ground's water term (water x 1.4) draws as whole water */
+export const STREAM_MASK_TEXELS = 1.5;
 /* The detailed course's before for its islands, read the same way. */
 const WHOLE_LAKES = typeof location !== 'undefined' && new URLSearchParams(location.search).get('waterislands') === '0';
 /* The lakes' shore field: metres a pixel at the finest, at most this many pixels a side,
@@ -424,11 +427,26 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     for (const set of [layers.water, layers.basins]) for (const item of set) if (touches(item)) maskCtx.fill(item.path, 'evenodd');
     maskCtx.strokeStyle = '#f00';
     maskCtx.lineCap = 'round';
+    /* A ditch is water at every zoom, as the colour layer's lines keep a least width: a 1 m one on a tile whose mask
+       texel is 2 m was half water, which the ground draws as a dark streak over the shaded bank (Tjusta's 7th, the
+       blind review of 6 December). At least STREAM_MASK_TEXELS keeps a texel of whole water in it. */
     for (const item of layers.streams) {
+      if (!touches(item)) continue;
+      maskCtx.lineWidth = Math.max(item.width, STREAM_MASK_TEXELS / scale);
+      maskCtx.stroke(item.path);
+    }
+    /* A bridge's deck is never water, whatever ran under it: the 7th's drain at Tjusta was drawn over its deck
+       (6 December). Multiplied by cyan, only the water channel is cleared; the others keep what lies there. */
+    maskCtx.globalCompositeOperation = 'multiply';
+    maskCtx.fillStyle = maskCtx.strokeStyle = '#0ff';
+    for (const item of layers.bridges) if (touches(item)) maskCtx.fill(item.path, 'evenodd');
+    maskCtx.lineCap = 'butt';
+    for (const item of layers.bridgeLines) {
       if (!touches(item)) continue;
       maskCtx.lineWidth = item.width;
       maskCtx.stroke(item.path);
     }
+    maskCtx.globalCompositeOperation = 'source-over';
     return maskCanvas;
   }
 

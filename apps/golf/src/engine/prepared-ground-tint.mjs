@@ -74,6 +74,8 @@ export function preparedTintAllowed(search) {
     'martallforms',
     // nor the tree shading and detail befores: the sun through a crown, and a model for what stands near the eye
     'crownsun', 'neartree',
+    // nor the ditches' water drawn over the coarser ground round it: its depth is drawn nearer the eye
+    'ditchdrape',
     // and the surface relief pilot, which the painted finish never read
     'surfaceRelief']);
   return [...params.keys()].every(key => displayOnly.has(key));
