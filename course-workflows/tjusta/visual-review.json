@@ -7667,15 +7667,14 @@
   },
   "doubts@tjusta-h13": {
    "reason": "Detaljerad 3D inspel: two tall trees left of the green (left foreground and left-centre) are bare brown trunks and branches with no foliage, unlike every other tree on the course, so they read as broken or missing their leaves.",
-   "resolution": null,
-   "fault": "Two Scots pines (about 18 m) left of the 13th green draw their wood without their needles from the review's approach, 15 m up and level with their crowns, while from the ground and from above they draw whole. Switching off the drawn tier, the bands, the near-tree raise, the distant-hero swap, the sun through the crown, the coverage cut and the leaf normals changes nothing, the painted catalogue does the same, the tier is not culled and its crowns are two-sided: the cause is open, and it lies in the player's trees, not in Tjusta's records.",
-   "disposition": {
-    "kind": "actionable",
-    "source": "tools/course-render-repro.mjs",
-    "next": "Review the two pine instances from the original approach and the same camera at ground height; resolve the visual report against candidate-bound evidence."
-   },
+   "resolution": "The western trunk is the measured 18.05 m pine at E668835.484 N6610527.011. At the native approach 61.37% of its needle pixels fall off the left edge. The shifted frame and isolated instance show the pads behind the orange branches. In view, their median RGB is 40/61/34 against 33/64/29 for the forest behind them. At both eye positions each of the two measured pines passed the normalized spread and area controls. Removing the crowns or retaining only a small tuft fails. The laser establishes the crown envelope; individual branch architecture remains unmeasured.",
+   "fault": null,
    "sheet": "tjusta-h13",
-   "previousSheetSha256": "55d4c7a082b083c1e4400fb7900bf2f5a9bf4db5c154f438aca79ed1cec4bc9c"
+   "previousSheetSha256": "55d4c7a082b083c1e4400fb7900bf2f5a9bf4db5c154f438aca79ed1cec4bc9c",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-13-pine-coverage.json",
+    "sha256": "9911e07ac83334821ad0b0198fa1fd0bc09ca9f6de46f3d6d01b54e7b670b3ac"
+   }
   },
   "doubts@tjusta-site-grey-hall-map": {
    "reason": "In the phone map panel the grey hall's walls are all pale grey (long wall at about x 110-490, y 870-1040 and gable wing at x 490-690), but the detailed views (tjusta-site-grey-hall-detailed, tjusta-site-clubhouse-detailed, tjusta-winter-campus) show the same long wall and front gable painted red, so the two renderers disagree on the facade colour.",
@@ -7817,7 +7816,7 @@
    "previousSheetSha256": "d07444c8711ed8e9ac0fb8386c0c84521b2bfcdcae4c90bbd170bf288d25d07c",
    "evidence": {
     "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
    }
   },
   "doubts@tjusta-h05-approach": {
@@ -7828,7 +7827,7 @@
    "previousSheetSha256": "ed93f3d11d183620013cbc359181f035190fad6a55a806f5ed2d649d6c2b61c5",
    "evidence": {
     "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
    }
   },
   "cannotTell@tjusta-site-chipping-target-1-detailed": {
@@ -8007,7 +8006,7 @@
    "previousSheetSha256": "d272df5fcc3dd17eb14a662fccb8ed121017be8d0971c48f2efe8c7ad93fe361",
    "evidence": {
     "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
    }
   },
   "cannotTell@tjusta-h15-approach": {
@@ -8029,7 +8028,7 @@
    "previousSheetSha256": "ff2b06c3616368adac7c73d0c6f5d40f182447a644e87620d9da3d03f97c638a",
    "evidence": {
     "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
    }
   },
   "cannotTell@tjusta-h15": {
@@ -8212,13 +8211,21 @@
   },
   "tjusta-h13-approach": {
    "reason": "Single approach panel: the tree at the far left foreground is a bare orange branch skeleton with only a few leaf tufts in an otherwise full summer scene, so its crown appears to be missing.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The western trunk is the measured 18.05 m pine at E668835.484 N6610527.011. At the native approach 61.37% of its needle pixels fall off the left edge. The shifted frame and isolated instance show the pads behind the orange branches. In view, their median RGB is 40/61/34 against 33/64/29 for the forest behind them. At both eye positions each of the two measured pines passed the normalized spread and area controls. Removing the crowns or retaining only a small tuft fails. The laser establishes the crown envelope; individual branch architecture remains unmeasured.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-13-pine-coverage.json",
+    "sha256": "9911e07ac83334821ad0b0198fa1fd0bc09ca9f6de46f3d6d01b54e7b670b3ac"
+   }
   },
   "tjusta-h13": {
    "reason": "Approach panel: the same tree at the left edge appears with bare orange branches and almost no crown in summer.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The western trunk is the measured 18.05 m pine at E668835.484 N6610527.011. At the native approach 61.37% of its needle pixels fall off the left edge. The shifted frame and isolated instance show the pads behind the orange branches. In view, their median RGB is 40/61/34 against 33/64/29 for the forest behind them. At both eye positions each of the two measured pines passed the normalized spread and area controls. Removing the crowns or retaining only a small tuft fails. The laser establishes the crown envelope; individual branch architecture remains unmeasured.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-13-pine-coverage.json",
+    "sha256": "9911e07ac83334821ad0b0198fa1fd0bc09ca9f6de46f3d6d01b54e7b670b3ac"
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Single panel: a dark, blurred diagonal smear sits on the snow at the far-left edge, about a third of the way down, where the summer view shows a small cluster of bushes.",
@@ -8246,7 +8253,7 @@
    "fault": null,
    "evidence": {
     "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
    }
   },
   "tjusta-site-practice-green-range-detailed": {
