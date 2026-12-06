@@ -106,16 +106,16 @@ canvas{display:block;position:fixed;inset:0}
 
 /* Unified Top-Center Hole & Tee Stepper Pill (#card) */
 #card{top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:4px 6px;display:flex;gap:4px;align-items:center;border-radius:var(--bv-radius-pill);min-height:48px}
-.card-step{display:grid;place-items:center;width:36px;height:38px;border:0;border-radius:var(--bv-radius-pill);background:transparent;color:var(--dim);font:700 var(--bv-type-title2)/1 var(--bv-font);cursor:pointer;transition:background var(--bv-dur-press),color var(--bv-dur-press);touch-action:manipulation}
+.card-step{flex:none;display:grid;place-items:center;width:36px;height:38px;border:0;border-radius:var(--bv-radius-pill);background:transparent;color:var(--dim);font:700 var(--bv-type-title2)/1 var(--bv-font);cursor:pointer;transition:background var(--bv-dur-press),color var(--bv-dur-press);touch-action:manipulation}
 .card-step:hover{background:var(--bv-surface-2);color:var(--ink)}
-.card-hole-trigger{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:2px 8px;border:0;border-radius:var(--bv-radius-pill);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background var(--bv-dur-press);touch-action:manipulation}
+.card-hole-trigger{display:inline-flex;align-items:center;gap:9px;min-width:0;min-height:38px;padding:2px 8px;border:0;border-radius:var(--bv-radius-pill);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background var(--bv-dur-press);touch-action:manipulation}
 .card-hole-trigger:hover{background:var(--bv-surface-2)}
-#card .no{font-size:var(--bv-type-title2);font-weight:800;line-height:1;min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
-#card .mid{display:flex;flex-direction:column;gap:1px;min-width:0}
+#card .no{flex:none;font-size:var(--bv-type-title2);font-weight:800;line-height:1;min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+#card .mid{display:flex;flex-direction:column;gap:1px;min-width:0;overflow:hidden}
 #card .nm{font-size:var(--bv-type-footnote);font-weight:650;white-space:nowrap;max-width:min(28vw,220px);overflow:hidden;text-overflow:ellipsis}
-#card .pi{font-size:var(--bv-type-caption);color:var(--dim);letter-spacing:.04em}
+#card .pi{font-size:var(--bv-type-caption);color:var(--dim);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #tees{display:none}
-.card-tee-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--bv-hairline-strong);border-radius:var(--bv-radius-pill);background:var(--bv-surface-2);color:var(--ink);font:650 var(--bv-type-footnote)/1 var(--bv-font);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background var(--bv-dur-press),border-color var(--bv-dur-press);touch-action:manipulation}
+.card-tee-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--bv-hairline-strong);border-radius:var(--bv-radius-pill);background:var(--bv-surface-2);color:var(--ink);font:650 var(--bv-type-footnote)/1 var(--bv-font);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:background var(--bv-dur-press),border-color var(--bv-dur-press);touch-action:manipulation}
 .card-tee-btn:hover,.card-tee-btn[aria-expanded="true"]{background:var(--bv-surface-3);border-color:var(--bv-selected-border)}
 .card-tee-dot{width:8px;height:8px;border-radius:var(--bv-radius-pill);box-shadow:inset 0 0 0 1px var(--bv-selected-border);flex:none}
 .card-tee-chev{font-size:var(--bv-type-caption);color:var(--dim)}
@@ -143,7 +143,7 @@ canvas{display:block;position:fixed;inset:0}
 .det-hole-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .det-hole-cell{min-height:42px;border:1px solid var(--bv-hairline);border-radius:var(--bv-radius-control);background:var(--bv-surface-2);color:var(--ink);font:700 var(--bv-type-footnote)/1 var(--bv-font);font-variant-numeric:tabular-nums;cursor:pointer}
 .det-hole-cell:hover{background:var(--bv-surface-3)}
-.det-hole-cell.is-active{background:var(--bv-action);border-color:transparent;color:var(--bv-on-action)}
+.det-hole-cell.is-active{background:var(--bv-surface-3);border-color:var(--bv-selected-border);color:var(--bv-ink-1)}
 .det-tee-list{display:grid;gap:5px}
 .det-tee-row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--bv-hairline);border-radius:var(--bv-radius-control);background:var(--bv-surface-2);color:var(--ink);font:600 var(--bv-type-body)/1 var(--bv-font);cursor:pointer;text-align:left}
 .det-tee-row span:last-child{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -198,7 +198,7 @@ body.hub .det-hud,body.course-map .det-hud,body.pl-on .det-hud,body.clean .det-h
 :root{
   --mini-floor:140px; --mini-cap:232px; --rail-natural:572px;
   --mini-size:clamp(var(--mini-floor),
-    min(calc(100dvh - 42px - var(--rail-natural)), calc(50vw - 351px)),
+    min(calc(100dvh - 92px - var(--rail-natural)), calc(50vw - 351px)),
     var(--mini-cap));
 }
 .grp{display:flex;gap:5px}
@@ -312,7 +312,7 @@ body.hub .det-hud,body.course-map .det-hud,body.pl-on .det-hud,body.clean .det-h
    being siblings. */
 #mini{bottom:14px;right:14px;width:var(--mini-size);height:var(--mini-size);padding:7px}
 @media(min-width:769px){
-  #rail{max-height:calc(100dvh - 42px - var(--mini-size));overflow-y:auto;overscroll-behavior:contain;
+  #rail{max-height:calc(100dvh - 92px - env(safe-area-inset-top) - var(--mini-size));overflow-y:auto;overscroll-behavior:contain;
     /* A scrollbar inside glass is louder than the panel it sits in. */
     scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 }
@@ -355,7 +355,7 @@ body.hub .det-hud,body.course-map .det-hud,body.pl-on .det-hud,body.clean .det-h
    screens (the start menu, the chooser and the settings), the bag editor the
    settings open, the boot cover and the toast, so no placeholder HUD shows
    through the glass or takes keyboard focus behind it. */
-body.hub>:not(#home):not(#chooser):not(#settings):not(#stats):not(#courseSheet):not(#hubTabBar):not(#bagDialog):not(#boot):not(#toast):not(script){display:none!important}
+body.hub>:not(#home):not(#chooser):not(#settings):not(#stats):not(#friends):not(#courseSheet):not(#hubTabBar):not(#bagDialog):not(#boot):not(#toast):not(script){display:none!important}
 
 /* ren vy: everything fades, the landscape stays. The ghost button brings it back. */
 .panel,#hint,#uiToggle,#courseNav,.holes-wrap,.mobile-hud-cluster,#gpsStatus{transition:opacity .35s}
@@ -598,11 +598,12 @@ body.gps-on #v2TerrainBadge{top:118px}
     right:calc(8px + env(safe-area-inset-right));max-width:none;justify-content:space-between;pointer-events:none}
   #gpsStatus>*{pointer-events:auto}
   .gps-pill{max-width:calc(100vw - 70px);min-height:44px;border-radius:22px}
+  .gps-action{width:36px;height:36px}
   .gps-locate{width:44px;height:44px}
   body.gps-on #v2TerrainBadge{top:calc(104px + env(safe-area-inset-top))}
 }
 
-#toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));
+#toast{position:fixed;left:50%;bottom:calc(108px + env(safe-area-inset-bottom));
   transform:translateX(-50%);z-index:40;padding:9px 14px;border-radius:11px;
   background:var(--glass);backdrop-filter:blur(22px) saturate(1.25);
   -webkit-backdrop-filter:blur(22px) saturate(1.25);border:1px solid var(--edge);
@@ -647,12 +648,14 @@ body.gps-on #v2TerrainBadge{top:118px}
   /* Top bar on mobile: 44x44 [≡] top-left + unified Hole & Tee Stepper Pill top-right */
   #card{top:calc(8px + env(safe-area-inset-top));left:calc(60px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));
     transform:none;justify-content:space-between;gap:2px;padding:3px 5px;min-height:44px;max-width:none}
-  .card-step{width:34px;height:38px}
-  .card-hole-trigger{padding:2px 4px;gap:6px;min-width:0;flex:1;justify-content:center}
+  .card-step{width:40px;height:42px}
+  .card-hole-trigger{min-height:42px;padding:2px 4px;gap:6px;min-width:0;flex:1;justify-content:center}
   #card .no{font-size:var(--bv-type-title3);min-width:20px}
   #card .nm{display:none}
-  #card .pi{font-size:var(--bv-type-caption);white-space:nowrap}
-  .card-tee-btn{padding:0 8px;min-height:36px;font-size:var(--bv-type-caption)}
+  #card .pi{font-size:var(--bv-type-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #card .pi-meta{display:none}
+  .card-tee-btn{padding:0 8px;min-height:40px;font-size:var(--bv-type-caption)}
+  .det-pop-close{width:42px;height:42px}
   .det-top-right{display:none}
   .det-cam-bar{bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:4px}
   .det-cam-seg button{min-height:40px;padding:0 9px;font-size:var(--bv-type-caption)}
@@ -681,6 +684,7 @@ body.gps-on #v2TerrainBadge{top:118px}
 @media(max-width:480px){
   #card .nm{display:none}
 }
+@media(pointer:coarse){.det-pop-close{width:42px;height:42px}.gps-action{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -948,7 +952,7 @@ body.gps-on #v2TerrainBadge{top:118px}
       <button class="btn" data-preset="winter" title="Vinter: låg januarisol, snö över banan, kala lövträd och frusna sjöar">Vinter</button>
     </div>
   </details>
-  <div class="lbl">Visning & Bana</div>
+  <div class="lbl">Visning & bana</div>
   <div class="grp">
     <button class="btn btn-toggle on" id="skyltBtn" title="Skyltar: av, hål, faciliteter (M)" aria-keyshortcuts="M"><span class="btn-toggle-dot"></span> Skyltar</button>
     <button class="btn btn-nav" id="bytBtn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg> Välj bana</button>
@@ -1060,7 +1064,7 @@ body.gps-on #v2TerrainBadge{top:118px}
         <div class="bag-list-foot">
           <button class="bag-add" id="bagAddBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Lägg till klubba</span></button>
           <button class="bag-reset" id="bagResetBtn" type="button">Återställ standardbag</button>
-          <p class="bag-local-note">Avstånden sparas bara på den här enheten.</p>
+          <p class="bag-local-note">Avstånden sparas på enheten och synkas när du är inloggad.</p>
         </div>
       </section>
       <section class="bag-detail" id="bagDetail" aria-labelledby="clubName">

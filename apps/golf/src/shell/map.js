@@ -27,11 +27,11 @@ export function createSwedenMap({ container, groups, current, lead = null, onPic
   const regionClubs = region => mapped.filter(group => region.regions.includes(COURSE_LOCATIONS[group.cover.slug].region));
   controls.innerHTML = `
     <div class="mrb-label">Fokusera region:</div>
-    <div class="mrb-btns">
-      <button class="mrb-btn active" data-region="sweden">Hela Sverige (${mapped.length})</button>
+    <div class="mrb-btns" role="group" aria-label="Fokusera region">
+      <button type="button" class="mrb-btn active" data-region="sweden" aria-pressed="true">Hela Sverige (${mapped.length})</button>
       ${MAP_REGIONS.map(region => {
         const count = regionClubs(region).length;
-        return count ? `<button class="mrb-btn" data-region="${region.id}">${region.label} (${count})</button>` : '';
+        return count ? `<button type="button" class="mrb-btn" data-region="${region.id}" aria-pressed="false">${region.label} (${count})</button>` : '';
       }).join('')}
     </div>
   `;
@@ -65,7 +65,7 @@ export function createSwedenMap({ container, groups, current, lead = null, onPic
      Worker caching one). The attribution below stays either way. */
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> bidragsgivare',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> bidragsgivare',
   }).addTo(map);
 
   const markers = {};
@@ -247,8 +247,12 @@ export function createSwedenMap({ container, groups, current, lead = null, onPic
   const regionBtns = controls.querySelectorAll('.mrb-btn');
   regionBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      regionBtns.forEach(b => b.classList.remove('active'));
+      regionBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       const reg = btn.dataset.region;
 
       if (reg === 'sweden') {
@@ -280,7 +284,11 @@ export function createSwedenMap({ container, groups, current, lead = null, onPic
     restore: ({ lat, lng, zoom, region }) => {
       if (![lat, lng, zoom].every(Number.isFinite)) return;
       map.setView([lat, lng], zoom, { animate: false });
-      regionBtns.forEach(b => b.classList.toggle('active', b.dataset.region === region));
+      regionBtns.forEach(b => {
+        const active = b.dataset.region === region;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
     },
     focusClub: (id, center = false) => {
       const marker = markers[id];

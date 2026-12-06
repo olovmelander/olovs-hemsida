@@ -242,12 +242,20 @@ async function checkHubHistory(browser) {
   const tabs = page.locator('#hubTabBar .htb-item');
   await tabs.first().waitFor();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  assert.equal(await tabs.count(), 3);
+  assert.deepEqual(await tabs.evaluateAll(items => items.map(item => [item.dataset.tab, item.getAttribute('href')])), [
+    ['home', '#'], ['stats', '#statistik'], ['friends', '#vanner'], ['settings', '#installningar'],
+  ], 'the bottom bar exposes each published top-level destination');
   const smallTabs = await tabs.evaluateAll(items => items.filter(item => {
     const rect = item.getBoundingClientRect();
-    return rect.height < 44 || rect.left < 0 || rect.right > innerWidth + 1;
+    return rect.width < 44 || rect.height < 44 || rect.left < 0 || rect.right > innerWidth + 1;
   }).map(item => item.innerText));
-  assert.deepEqual(smallTabs, [], 'all three mobile navigation tabs remain touch-sized at 360×608');
+  assert.deepEqual(smallTabs, [], 'every mobile navigation tab remains touch-sized at 360×608');
+  const friendsTab = tabs.filter({ hasText: 'Vänner' });
+  await friendsTab.click();
+  await page.locator('#friends:visible').waitFor();
+  assert.equal(await friendsTab.getAttribute('aria-current'), 'page');
+  await page.goBack();
+  await page.locator('#home:visible').waitFor();
   await page.setViewportSize({ width: 375, height: 667 });
   const search = page.locator('#homeClubQuery');
   const matchingClubs = () => page.locator('.home-club-card:visible .home-club').evaluateAll(cards => cards.map(card => card.dataset.club));
@@ -408,6 +416,9 @@ async function checkHubHistory(browser) {
     assert.equal(await selected.locator('[name="cs-mode"]:checked').inputValue(), mode === '3d' ? 'detailed' : 'play');
   }
   await wide.goto(base);
+  await wide.locator('#home [data-nav="friends"]').click();
+  await wide.locator('#friends:visible .hub-nav-link[aria-current="page"][href="#vanner"]').waitFor();
+  await wide.goBack();
   await wide.locator('#home [data-nav="stats"]').click();
   await wide.locator('#stats [data-play]').click();
   await wide.locator('#home:visible').waitFor();

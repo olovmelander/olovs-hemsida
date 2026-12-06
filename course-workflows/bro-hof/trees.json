@@ -203,6 +203,10 @@
     "compileOut": "output/course-workflow/bro-hof/reviewed-compile",
     "reviewStatement": "reviewed candidates, review-2026-11-24 round r1b (r1 with the castle's eight flagpoles, a lamp post and a pole decided not-tree, 2026-11-27): the type-aware laser detector (20C028 of 2020-11-06 west of E 650000, 21C031 of 2021-03-23 east of it), tuned with a reduced search on the calibration windows only. The 90% held-out gate is MISSED: on 166 unseen reference crowns P 0.784 / R 0.807 / F1 0.795; the machine-v1 first generation (records and stand trees) scores P 0.662 / R 0.530 / F1 0.589 on the same sample. Agent-led reference interpretation (Claude), not a survey; mostly conifers and separate crowns, closed leafless broadleaf stands are not measured. Crowns leaning over mapped water, paths, roads and played surfaces given a stem on the bank inside their own laser crown (holds.bank); 392 crowns the June 2025 photo does not show removed by a mechanical screen spot-checked by the agent; every felling-screened, pole-like, no-vegetation and on-building crown is held, unreviewed, and not placed; broadleaf only where the April 2021 crown is leafless and the June 2025 crown in leaf, not spot-checked; no GPU photo detector and no human review"
   },
+  "historicalTreeAcceptance": {
+    "path": "course-workflows/bro-hof/owner-acceptance.json",
+    "sha256": "ee5f8b8e4d6f0987ae8030843378e6eed096767cfe332a92506d48f129b11660"
+  },
   "ownerExceptions": [],
   "pendingOwnerApprovals": [],
   "ownerDecisions": [

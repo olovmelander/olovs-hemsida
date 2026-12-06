@@ -133,11 +133,16 @@ describe('hub returns', () => {
     expect(parentHubRoute('#statistik/upsala/42')).toBe('statistik/upsala');
     expect(parentHubRoute('#statistik/angso/1015?exempel=1')).toBe('statistik/angso?exempel=1');
     expect(parentHubRoute('#statistik/angso?exempel=1')).toBe('statistik?exempel=1');
+    expect(parentHubRoute('#statistik/banor/visby?exempel=1')).toBe('');
+    expect(parentHubRoute('#statistik/banor?exempel=1')).toBe('');
+    expect(parentHubRoute('#vanner/erik_l?exempel=1')).toBe('vanner?exempel=1');
+    expect(parentHubRoute('#vanner?exempel=1')).toBe('');
     expect(parentHubRoute('#statistik?exempel=1')).toBe('');
     expect(parentHubRoute('#statistik/upsala')).toBe('statistik');
     expect(parentHubRoute('#/karta/upsala?hal=10&tee=2')).toBe('karta');
     expect(parentHubRoute('#karta/klubb/bro-hof')).toBe('karta');
     expect(parentHubRoute('#installningar/bag')).toBe('installningar');
+    expect(parentHubRoute('#installningar/konto')).toBe('');
     expect(parentHubRoute('#statistik')).toBe('');
   });
 

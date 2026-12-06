@@ -22,14 +22,14 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const CONFIG_KIND = 'banvy-tree-pipeline-ground';
-export const DETECTORS = Object.freeze(['v2', 'typed', 'refined', 'fused']);
+export const DETECTORS = Object.freeze(['v2', 'typed', 'refined', 'fused', 'photo-presence']);
 export const configPath = groundId => `course-workflows/${groundId}/trees.json`;
 
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TOP_KEYS = ['$comment', 'schemaVersion', 'kind', 'groundId', 'courseSlugs', 'provider', 'reviewId', 'reviewDir', 'cacheDir', 'geometryDir',
   'window', 'laser', 'orthophotos', 'registration', 'published', 'playZone', 'rounds', 'activeRound', 'typeRule', 'holds', 'review',
-  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'photoDetect'];
+  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'historicalTreeAcceptance', 'photoDetect'];
 
 class ConfigProblems {
   constructor() { this.list = []; }
@@ -185,12 +185,13 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     p.check(typeof r.sampleSuffix === 'string' && /^(-[a-z0-9]+)?$/.test(r.sampleSuffix) && !rounds.slice(0, i).some(o => o.sampleSuffix === r.sampleSuffix),
       `${label}.sampleSuffix must be '' or -<word>, unique per round`);
     p.check(DETECTORS.includes(r.detector), `${label}.detector must be one of ${DETECTORS.join(', ')}`);
+    if (r.detector === 'photo-presence') p.check(rounds.find(o => o.id === r.startFrom)?.detector === 'typed', `${label}.startFrom must name an earlier typed detector`);
     if (r.startFrom !== undefined && r.startFrom !== null) {
       p.check(roundIds.includes(r.startFrom), `${label}.startFrom must name an earlier round`);
       const from = rounds.find(o => o.id === r.startFrom);
       if (from && r.detector === 'fused') p.check(from.detector === 'refined', `${label}.startFrom must be a refined round (a fused round keeps its laser lock and adds the photo crown detector)`);
       else if (from && r.detector === 'refined') p.check(from.detector === 'typed', `${label}.startFrom must be a typed round (a refined round keeps its typed settings and searches only the recovery)`);
-      else if (from) p.check(from.detector === 'v2', `${label}.startFrom must be a v2 round (its lock seeds the typed descent)`);
+      else if (from && r.detector !== 'photo-presence') p.check(from.detector === 'v2', `${label}.startFrom must be a v2 round (its lock seeds the typed descent)`);
     }
     p.check(typeof r.methodName === 'string' && r.methodName.length > 0, `${label}.methodName must name the round's detector in its benchmark`);
     p.check(Array.isArray(r.roles) && r.roles.includes('calibration') && r.roles.includes(r.evaluationRole), `${label}.roles must include calibration and the evaluation role`);
@@ -255,6 +256,11 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     p.check(typeof pub.reviewStatement === 'string' && pub.reviewStatement.length > 20, 'publication.reviewStatement must state the review');
   }
 
+  if (config.historicalTreeAcceptance !== undefined) {
+    const receipt = config.historicalTreeAcceptance;
+    p.check(isObject(receipt) && receipt.path === `course-workflows/${config.groundId}/owner-acceptance.json` &&
+      /^[0-9a-f]{64}$/.test(receipt.sha256 || ''), 'historicalTreeAcceptance must pin this ground’s existing owner acceptance');
+  }
   const exceptions = config.ownerExceptions ?? [];
   p.check(Array.isArray(exceptions), 'ownerExceptions must be a list (empty when none)');
   (Array.isArray(exceptions) ? exceptions : []).forEach((x, i) => {

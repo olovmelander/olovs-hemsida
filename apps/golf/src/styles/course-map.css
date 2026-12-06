@@ -157,6 +157,37 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
   font-size: var(--bv-type-footnote);
   letter-spacing: -.01em;
 }
+.map-log-fab.is-just-logged {
+  background: var(--bv-turf);
+  color: var(--bv-on-turf);
+}
+.map-club-all {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--bv-radius-pill);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--panel-border), var(--panel-shadow);
+  color: var(--ink-body);
+  font: inherit;
+  font-size: var(--bv-type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.map-club-all[hidden] { display: none; }
+.map-club-all[aria-expanded="true"] {
+  background: var(--bv-surface-3);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--bv-selected-border), var(--panel-shadow);
+}
+#courseMap.is-map-preview:not(.is-desktop):not(.has-map-target) .map-club-all { display: none; }
 /* The club wheel: right above Logga slag under the right thumb. */
 .map-wheel {
   --rows: 3;
@@ -445,7 +476,8 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
   white-space: nowrap;
   cursor: pointer;
 }
-.map-view-menu button[aria-pressed="true"] { background: var(--fill-on); color: var(--ink-on); font-weight: 700; }
+.map-view-menu button[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--ink); font-weight: 700; }
+.bv-dag .map-view-menu button[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-view-menu button:focus-visible, .map-view-toggle:focus-visible, .map-gps-pill:focus-visible, .map-menu-tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .map-gps-pill {
   display: inline-flex;
@@ -486,14 +518,183 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
 .map-locked button { flex: 1; min-height: 44px; padding: 0 10px; border: 0; border-radius: 11px; background: var(--fill-strong); color: inherit; font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .map-locked button.map-locked-close { flex: 0 0 44px; min-width: 44px; padding: 0; background: var(--fill); font-size: 20px; line-height: 1; }
 .map-locked button[hidden] { display: none; }
-.map-same { flex-wrap: wrap; padding: 8px 8px 8px; }
-.map-same b { flex: 1 0 100%; padding-left: 4px; font-size: 15px; color: var(--ink); }
-.map-same div { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.map-prompt { padding: 8px 10px 10px; border-radius: 14px; background: var(--panel-solid); box-shadow: inset 0 0 0 1px var(--panel-border), 0 6px 22px rgba(0, 0, 0, .35); }
+.map-same { flex-wrap: wrap; padding: 8px 10px 10px; }
+.map-same .map-prompt-head { width: 100%; margin-bottom: 6px; }
+.map-same .map-prompt-head b { padding-left: 2px; font-size: var(--bv-type-body); color: var(--ink); }
+.map-same .map-same-btns { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 480px) {
+  .map-same .map-same-btns { grid-template-columns: 1fr; }
+}
+.map-prompt { padding: 8px 10px 10px; border-radius: var(--bv-radius-control-touch); background: var(--panel-solid); box-shadow: inset 0 0 0 1px var(--panel-border), var(--bv-shadow-2); }
 .map-prompt[hidden] { display: none; }
 .map-prompt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.map-prompt-head b { flex: 1; font-size: 15px; font-weight: 700; }
-.map-prompt-head > button:not(.map-sheet-close) { border: 0; background: none; color: var(--link); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 0 6px; }
+.map-prompt-head b { flex: 1; font-size: var(--bv-type-body); font-weight: 700; }
+.map-prompt-head > button:not(.map-sheet-close) { border: 0; background: none; color: var(--link); font: inherit; font-size: var(--bv-type-footnote); font-weight: 600; cursor: pointer; min-height: var(--bv-hit); padding: 0 6px; }
+.map-prompt-extra { margin-top: 8px; display: flex; }
+.map-prompt-extra[hidden] { display: none; }
+.map-prompt-penalty {
+  flex: 1;
+  min-height: var(--bv-hit);
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--bv-radius-control);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--bv-type-footnote);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.map-drop-card, .map-club-grid-card {
+  width: 100%;
+  padding: 10px 12px 12px;
+  border-radius: var(--bv-radius-card);
+  background: var(--panel-solid);
+  box-shadow: inset 0 0 0 1px var(--panel-border), var(--bv-shadow-2);
+}
+.map-drop-card[hidden], .map-club-grid-card[hidden] { display: none; }
+.map-drop-summary {
+  margin: -2px 0 8px;
+  font-size: var(--bv-type-footnote);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.map-drop-actions {
+  display: grid;
+  gap: 6px;
+}
+.map-drop-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--bv-hit-comfort);
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--bv-radius-control);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.map-drop-btn[hidden] { display: none; }
+.map-drop-btn b { font-size: var(--bv-type-body); font-weight: 700; line-height: 1.15; }
+.map-drop-btn span { font-size: var(--bv-type-caption); color: var(--ink-soft); font-weight: 600; line-height: 1.2; }
+.map-drop-clubs { margin-top: 8px; }
+.map-drop-clubs[hidden] { display: none; }
+.map-drop-utils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.map-drop-utils button {
+  flex: 1 1 auto;
+  min-height: var(--bv-hit);
+  padding: 0 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--bv-radius-control);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--bv-type-footnote);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.map-drop-utils button[hidden] { display: none; }
+.map-drop-utils button[aria-expanded="true"] {
+  background: var(--bv-surface-3);
+  border-color: var(--bv-selected-border);
+}
+.map-club-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: min(40dvh, 276px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.map-club-grid::-webkit-scrollbar { display: none; }
+.map-club-grid-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+.map-club-grid-foot[hidden] { display: none; }
+.map-club-grid-foot .map-club-grid-item {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+@media (max-width: 480px) {
+  .map-club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.map-club-grid-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--bv-hit);
+  padding: 6px 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--bv-radius-control);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.map-club-grid-item b {
+  font-size: var(--bv-type-footnote);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.map-club-grid-item small {
+  font-size: var(--bv-type-caption);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.map-club-grid-item.is-suggested::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--bv-radius-pill);
+  background: var(--fill-on);
+}
+.map-club-grid-item[aria-pressed="true"] {
+  background: var(--bv-surface-3);
+  border-color: var(--bv-selected-border);
+}
+.map-club-grid-item[aria-pressed="true"] b { color: var(--accent); }
+.bv-dag .map-club-grid-item[aria-pressed="true"] {
+  background: var(--bv-ink-1);
+  border-color: var(--bv-ink-1);
+  color: var(--bv-surface-solid);
+}
+.bv-dag .map-club-grid-item[aria-pressed="true"] b,
+.bv-dag .map-club-grid-item[aria-pressed="true"] small { color: var(--bv-surface-solid); }
+.map-club-grid-item.is-putter { border-style: dashed; }
 .map-reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -642,9 +843,12 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
 .map-tool-primary:disabled { opacity: .45; cursor: default; }
 .map-tool[hidden] { display: none; }
 .map-tool.map-tool-aux { display: none; }
-.map-tool.map-tool-menu { min-width: 112px; height: 48px; padding: 0 16px; border-radius: var(--bv-radius-pill); }
+.map-tool.map-tool-menu { min-width: 96px; height: 48px; padding: 0 14px; border-radius: var(--bv-radius-pill); }
+.map-tool.map-tool-drop { min-width: 0; height: 48px; padding: 0 13px; border-radius: var(--bv-radius-pill); font-size: var(--bv-type-footnote); font-weight: 700; }
+.map-tool.map-tool-drop.has-penalty { box-shadow: inset 0 0 0 1.5px var(--bv-warn), var(--panel-shadow); }
+.bv-dag .map-tool.map-tool-drop.has-penalty { box-shadow: inset 0 0 0 2px var(--bv-over), var(--panel-shadow); }
 /* Flag Yellow = primary CTA; Turf Green = live/on; neutral elevated surface = selected/expanded. */
-.map-tool[aria-pressed="true"] { background: var(--bv-turf); color: var(--bv-on-action); }
+.map-tool[aria-pressed="true"] { background: var(--bv-turf); color: var(--bv-on-turf); }
 .map-tool[aria-expanded="true"] { background: var(--bv-surface-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--bv-selected-border), var(--panel-shadow); font-weight: 700; }
 #courseMap:not(.is-sun) .map-hole,
 #courseMap:not(.is-sun) .map-green,
@@ -655,9 +859,10 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
 #courseMap:not(.is-sun) .map-gps-pill:not([aria-pressed="true"]),
 #courseMap:not(.is-sun) .map-recentre,
 #courseMap:not(.is-sun) .map-view-toggle,
+#courseMap:not(.is-sun) .map-club-all,
 #courseMap:not(.is-sun) .map-status { backdrop-filter: blur(8px); }
 .map-tool:disabled { opacity: .5; }
-button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-visible, .map-chip:focus-visible, .map-action:focus-visible, .map-sheet-close:focus-visible, .map-wind:focus-visible, .map-stepper button:focus-visible, .map-card button:focus-visible, .map-green:focus-visible, .map-recentre:focus-visible, .map-locked button:focus-visible, .map-wheel-list:focus-visible, .map-row-next:focus-visible, .map-prompt-head button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.map-shot:focus-visible, .map-tool:focus-visible, .map-club-all:focus-visible, .map-club-grid-item:focus-visible, .map-drop-btn:focus-visible, .map-drop-utils button:focus-visible, .map-prompt-penalty:focus-visible, .map-hole button:focus-visible, .map-chip:focus-visible, .map-action:focus-visible, .map-sheet-close:focus-visible, .map-wind:focus-visible, .map-stepper button:focus-visible, .map-card button:focus-visible, .map-green:focus-visible, .map-recentre:focus-visible, .map-locked button:focus-visible, .map-wheel-list:focus-visible, .map-row-next:focus-visible, .map-prompt-head button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* A message's one home is the top of the bottom stack (.map-bottom), above whichever card is open there:
    the measurement, a prompt, the logged-shot bar, the dock. Placed by itself 68 px over the dock it was drawn
@@ -694,7 +899,8 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   .map-wheel-band { top: calc(50% - 22px); height: 44px; }
   .map-log-fab { min-height: 44px; height: 44px; }
   .map-bottom { bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); gap: 6px; }
-  .map-tool.map-tool-menu { height: 44px; }
+  .map-tool.map-tool-menu, .map-tool.map-tool-drop { height: 44px; }
+  .map-club-all { display: none; }
 }
 
 /* Crisp dim scrim behind any open sheet, hiding half-cut HUD widgets behind it. */
@@ -777,6 +983,9 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
+}
+.map-menu-quick-actions:has(> [hidden]) {
+  grid-template-columns: 1fr;
 }
 .map-quick-btn {
   min-height: 44px;
@@ -965,7 +1174,8 @@ button.map-shot[aria-expanded="true"]::after { margin-top: 3px; transform: rotat
   font-weight: 600;
   cursor: pointer;
 }
-.map-chip[aria-pressed="true"] { background: var(--fill-on); color: var(--ink-on); }
+.map-chip[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--ink); font-weight: 700; }
+.bv-dag .map-chip[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-holes .map-chip[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--bv-ink-1); font-weight: 800; }
 .bv-dag .map-holes .map-chip[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; min-width: 0; }
@@ -1179,6 +1389,8 @@ a.map-row-next { text-decoration: none; }
 [data-score-sheet] .map-sheet-head { margin-bottom: 4px; }
 [data-score-sheet] .map-keys-strokes .map-chip { min-height: 46px; }
 [data-score-sheet] .map-key-row { margin-top: 4px; }
+.map-score-shots { margin-top: 6px; padding: 0 2px; border-top: 1px solid var(--line); }
+.map-score-shots[hidden] { display: none; }
 [data-score-sheet] .map-action-next { margin-top: 6px; min-height: 44px; }
 [data-score-sheet] .map-score-word { margin-top: 3px; min-height: 0; }
 [data-score-sheet] .map-score-sum { margin-top: 4px; }
@@ -1208,6 +1420,7 @@ a.map-row-next { text-decoration: none; }
     padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
   }
   #courseMap .map-sheet::before { display: none; }
+  #courseMap.has-sheet .map-bottom .map-tools { opacity: 0; pointer-events: none; }
 }
 .map-start-facts { margin: 0 0 4px; color: var(--ink-soft); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .map-start .map-stepper { margin-top: 12px; }
@@ -1283,6 +1496,31 @@ a.map-row-next { text-decoration: none; }
 .is-sun .map-wheel.is-locked .map-wheel-band { border-color: #0b6b34; background: rgba(11, 107, 52, .2); }
 .is-sun .map-card-row + .map-card-row { border-top-color: var(--line); }
 .is-sun .map-dot.is-bunker { box-shadow: inset 0 0 0 1.5px #7a6a2e; }
+.is-sun .map-terrain-bar { background: linear-gradient(90deg, transparent, var(--bv-turf-text), transparent); }
+.is-sun .map-gps-dot[data-state="live"] { background: var(--bv-turf-text); }
+.is-sun .map-gps-dot[data-state="rough"],
+.is-sun .map-gps-dot[data-state="searching"] { background: var(--rough); }
+.is-sun .map-gps-dot[data-state="stale"] { box-shadow: inset 0 0 0 1.5px var(--rough); }
+.is-sun .map-gps-dot[data-state="denied"] { background: var(--bv-over); }
+.is-sun .map-light-chip[aria-pressed="true"] {
+  outline: 3px solid var(--bv-ink-1);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--bv-surface-solid);
+}
+.is-sun :is(.map-tool, .map-club-all, .map-club-grid-item, .map-drop-btn, .map-drop-utils button, .map-prompt-penalty, .map-chip, .map-action, .map-hole button, .map-view-toggle, .map-view-menu button, .map-menu-tabs button, .map-gps-pill, .map-recentre, .map-locked button, .map-green, .map-wind, .map-stepper button, .map-sheet-close, .map-row-next, .map-prompt-head button, .map-card button, button.map-shot, .map-hazard-btn, .map-score-undo button):active {
+  filter: none;
+  opacity: .84;
+}
+@media (hover: hover) and (pointer: fine) {
+  .is-sun :is(.map-tool:not(.map-tool-primary):not([aria-pressed="true"]), .map-club-all, .map-club-grid-item:not([aria-pressed="true"]), .map-drop-btn, .map-drop-utils button, .map-prompt-penalty, .map-chip:not([aria-pressed="true"]), .map-action:not(.map-action-next):not(.is-confirming), .map-hole button, .map-view-toggle:not([aria-expanded="true"]), .map-view-menu button:not([aria-pressed="true"]), .map-menu-tabs button:not([aria-selected="true"]), .map-desk-tabs button:not([aria-selected="true"]), .map-desk-back, .map-desk-collapse, .map-desk-open, .map-gps-pill:not([aria-pressed="true"]), .map-recentre, .map-locked button, .map-green, .map-wind, .map-stepper button, .map-sheet-close, .map-hazard-btn, .map-card-score button, .map-round-row):hover:not(:disabled) {
+    filter: none;
+    background: var(--bv-surface-card-hi);
+  }
+  .is-sun :is(.map-tool-primary:not(:disabled), .map-action-next, .map-chip[aria-pressed="true"], .map-view-menu button[aria-pressed="true"]):hover {
+    filter: none;
+    opacity: .88;
+  }
+}
 @media (orientation: landscape) and (max-height: 520px) {
   .is-sun .map-green b { font-size: 21px; }
   .is-sun .map-green-mid b { font-size: 34px; }
@@ -1298,6 +1536,8 @@ a.map-row-next { text-decoration: none; }
    the 15s shot-undo banner sits beside the club wheel so both stay visible with zero overlap. */
 #courseMap:has([data-prompt]:not([hidden])) .map-reading,
 #courseMap:has([data-same]:not([hidden])) .map-reading,
+#courseMap:has([data-drop-panel]:not([hidden])) .map-reading,
+#courseMap:has([data-club-grid]:not([hidden])) .map-reading,
 #courseMap.is-tight .map-locked:not([hidden]) ~ .map-reading { display: none; }
 @media (max-height: 700px) {
   .map-locked:not([hidden]) ~ .map-reading { display: none; }
@@ -1350,6 +1590,7 @@ a.map-row-next { text-decoration: none; }
 }
 .is-tight .map-locked:not(.map-same) { margin-right: calc(var(--side-width) + 8px); }
 .is-tight .map-wheel { --rows: 1; }
+.is-tight .map-club-all { display: none; }
 .is-tight .map-shot-main em { min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
 .is-tight [data-shot-detail] { overflow-wrap: anywhere; }
 .is-tight .map-locked:not(.map-same) { flex-wrap: wrap; padding: 6px; }
@@ -1670,6 +1911,9 @@ a.map-row-next { text-decoration: none; }
     font-weight: 700;
   }
 
+  #courseMap.is-desktop .map-backdrop { z-index: 15; }
+  #courseMap.is-desktop .map-sheet:not(.is-desk-docked) { z-index: 16; }
+
   /* Docked sheet body sits seamlessly under the rail header without dimming the 3D hole. */
   #courseMap.is-desktop.is-desk-open .map-sheet.is-desk-docked {
     position: absolute;
@@ -1747,6 +1991,8 @@ a.map-row-next { text-decoration: none; }
   #courseMap.is-desktop .map-reading,
   #courseMap.is-desktop .map-locked,
   #courseMap.is-desktop .map-prompt,
+  #courseMap.is-desktop .map-drop-card,
+  #courseMap.is-desktop .map-club-grid-card,
   #courseMap.is-desktop .map-legend {
     width: 100%;
     max-width: 560px;

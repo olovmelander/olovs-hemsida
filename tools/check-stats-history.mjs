@@ -65,6 +65,14 @@ async function headerLayout(page) {
 
 async function compactHeader(page, width, height) {
   await page.setViewportSize({ width, height });
+  await page.evaluate(() => { document.querySelector('#stats').scrollTop = 0; });
+  const switcher = page.getByRole('tablist', { name: 'Statistikvy' });
+  assert.equal(await switcher.getByRole('tab').count(), 2);
+  for (const button of await switcher.getByRole('tab').all()) {
+    const rect = await button.boundingBox();
+    assert.ok(rect && rect.width >= 40 && rect.height >= 40 && rect.y >= 0 && rect.y + rect.height <= height
+      && rect.x >= 0 && rect.x + rect.width <= width + 1, 'both statistics views stay reachable at the top of a compact screen');
+  }
   await page.evaluate(() => { document.querySelector('#stats').scrollTop = 400; });
   await page.waitForFunction(() => document.querySelector('#stats').scrollTop > 200);
   // The trend chart regenerates its SVG after a viewport resize.

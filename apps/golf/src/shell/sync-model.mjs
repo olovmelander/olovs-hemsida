@@ -176,7 +176,7 @@ export function markRestoredDataDirty(storage, at = Date.now(), keys = null, pre
 }
 
 const personalKeys = new Set([MAP_KEYS.rounds, MAP_KEYS.shots, MAP_KEYS.handicap, BAG_KEY, SYNC_META_KEY, 'banvy-map-diary-v1', 'banvy-play-rounds-v1']);
-const personalPrefixes = [`${ROUND_KEY}:`, `${HOLE_KEY}:`, 'banvy-map-gps-v1:', 'banvy-live-owner-v1:', 'banvy-play-checkpoint-v1:', 'banvy_sim_pending_v1:'];
+const personalPrefixes = [`${ROUND_KEY}:`, `${HOLE_KEY}:`, 'banvy-map-gps-v1:', 'banvy-live-owner-v1:', 'banvy-play-checkpoint-v1:', 'banvy-play-ntp-v1:', 'banvy_sim_pending_v1:'];
 const isPersonalKey = key => personalKeys.has(key) || personalPrefixes.some(prefix => key?.startsWith(prefix));
 const accountCacheKey = userId => 'banvy_sync_cache_v1:' + (userId ? 'user:' + encodeURIComponent(userId) : 'guest');
 
@@ -191,6 +191,35 @@ function playerEntries(storage) {
 
 export function clearUserSyncedData(storage) {
   replaceStoredValues(storage, playerEntries(storage).map(([key]) => [key, null]));
+}
+
+/* Remove a permanently deleted account's browser state without stashing it back
+   into the account cache. Optionally keeps a local offline copy as guest data. */
+export function purgeAccountData(storage, userId, { clearLocalData = true, identityKey = null } = {}) {
+  if (!storage) return false;
+  const changes = new Map();
+  if (identityKey) changes.set(identityKey, null);
+  if (userId) {
+    changes.set(accountCacheKey(userId), null);
+    changes.set('banvy_restore_undo_v1:user:' + userId, null);
+  }
+  if (clearLocalData) {
+    for (const [key] of playerEntries(storage)) changes.set(key, null);
+    const guestCache = storage.getItem(accountCacheKey(null));
+    if (guestCache !== null) {
+      try {
+        const incoming = JSON.parse(guestCache);
+        if (Array.isArray(incoming) && incoming.every(e => Array.isArray(e) && isPersonalKey(e[0]) && typeof e[1] === 'string')) {
+          for (const [key, value] of incoming) changes.set(key, value);
+          changes.set(accountCacheKey(null), null);
+        }
+      } catch { /* ignore damaged guest cache */ }
+    }
+  }
+  const existingMeta = changes.get(SYNC_META_KEY) ? JSON.parse(changes.get(SYNC_META_KEY)) : emptyMeta();
+  changes.set(SYNC_META_KEY, JSON.stringify({ ...existingMeta, userId: null, lastSyncedAt: 0, dirty: false }));
+  replaceStoredValues(storage, changes);
+  return clearLocalData;
 }
 
 /* Keep each previous player's unsent work for their return to this browser.
