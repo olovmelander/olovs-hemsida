@@ -149,9 +149,10 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   // the putting green, the chipping green and the short-game area's three target circles
   assert.equal(model.scenery.practiceGreens.length, 5);
   assert.deepEqual(model.scenery.mappedFeatures.map(f => f.kind).sort(), Array(5).fill('practice_green'));
-  // the mats: one bay every 3 m along the 43 m tee line (2025 photo)
+  // All fifteen outdoor mats are individually visible in the June 2025 orthophoto.
   const bays = model.scenery.rangeFacilities.bays;
-  assert.ok(bays.length >= 14 && bays.length <= 16, `${bays.length} bays`);
-  for (let i = 1; i < bays.length; i++) assert.ok(Math.abs(Math.hypot(bays[i][0] - bays[i - 1][0], bays[i][1] - bays[i - 1][1]) - 3) < 0.35);
+  assert.equal(bays.length, 15);
+  assert.equal(model.scenery.rangeFacilities.placement, 'mat-centres');
+  assert.equal(model.scenery.rangeFacilities.dividers, false);
   assert.equal(model.water.length, 29);
 });

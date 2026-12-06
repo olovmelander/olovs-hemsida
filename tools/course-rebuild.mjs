@@ -5,7 +5,7 @@
    node tools/course-rebuild.mjs --ground <id> --from compile --to quality  run a part of it
    node tools/course-rebuild.mjs --ground <id> [--compare <older-photo.tif> --compare-captured <YYYY-MM-DD>]
 
-   card  decisions  trace  decks  sand  sheets  review  layers  compile  tests  inventory  pin  configure  stages  promote
+   card  decisions  trace  decks  sand  sheets  review  layers  compile  facilities  tests  inventory  pin  configure  stages  promote
    register  prune  roofs  quality  map-land  map-buildings  walkthrough  pictures  look  verdict
 
    Changing one tee deck means re-running most of this, and each step reads what the one before it wrote. At Bro
@@ -27,6 +27,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
+import { facilityCommands } from './facility-pipeline/facility-stage.mjs';
 import { looksOwed } from '../packages/course-geo/mapping/ring-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,6 +85,8 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     ] : []),
     ...(layers ? [step('layers', 'water, facilities and infrastructure', [python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
     step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
+    step('facilities', 'the club campus and measured practice equipment, photographed sides reviewed before publishing',
+      facilityCommands(groundId,root), { gate: 'Inspect the private photo/model comparisons and record each photographed side before copying the campus.' }),
     /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026). After
        the compile: a body's record is keyed on the ring its builder made, read from the compiled model, and the layers
        cut the water round the outlines, so a trace again of the fairways moved a pond's seed after the water step had

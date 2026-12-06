@@ -184,11 +184,16 @@ def add_facility(spec, poly, st):
 
 
 for spec in dec['facilities']:
+    if 'matInventory' in spec:
+        equipment = tt.load_json(ROOT / spec['matInventory'])['equipment']
+        spec = {**spec, 'line': equipment['matCentres'], 'placement': 'mat-centres', 'centreEvidence': equipment['baysBasis']}
     if 'line' in spec:
         # a line facility (the range's bay line) is kept as given: it is a reading off the photo, not an edge to snap
         facilities.append({'type': 'Feature', 'id': spec['id'],
                            'properties': {'kind': spec['kind'], 'parentFacilityId': spec.get('parent'), 'bayPitch': spec.get('bayPitch'),
-                                          'sourceId': IMG, 'edge': dict(start='as given')},
+                                          **({'placement': spec['placement'], 'dividers': spec['dividers'], 'centreEvidence': spec['centreEvidence'],
+                                              **({'authoredPart': spec['authoredPart']} if spec.get('authoredPart') else {})} if spec.get('placement') == 'mat-centres' else {}),
+                                          'sourceId': spec.get('sourceId', IMG), 'edge': dict(start='as given')},
                            'geometry': {'type': 'LineString', 'coordinates': [[round(e, 2), round(n, 2)] for e, n in spec['line']]}})
         continue
     if 'osm' in spec:

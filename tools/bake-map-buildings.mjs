@@ -44,7 +44,7 @@ const linearToSrgb = rgb => rgb.slice(0, 3).map(c => Math.min(1, Math.max(0, toS
 const hexToSrgb = hex => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255].map(c => c / 255);
 
 /* ------------------------------------------------------------------ reading */
-function readGlb(file) {
+export function readGlb(file) {
   const bytes = fs.readFileSync(file);
   if (bytes.readUInt32LE(0) !== 0x46546c67) throw new Error(`${file}: not a GLB`);
   const jsonLength = bytes.readUInt32LE(12);

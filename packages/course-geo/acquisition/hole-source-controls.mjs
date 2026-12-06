@@ -27,9 +27,9 @@ export const COURSE_MODEL_PATHS = Object.freeze({
 // Keep the immutable migration candidates fail-closed even when CI has to
 // reconstruct a model from an already committed legacy course model.
 export const COURSE_MODEL_SHA256 = Object.freeze({
-  tjusta: 'ee554bcb384c39fd6dd828db6594414b4571e51a50620bdf25c47be797f37dde',
-  'bro-hof-stadium': '1722d74b2887fb70ab7beb35c249347e4c188eebfa4db63642c0038ce0483f92',
-  'bro-hof-castle': '1dcdc32c823c0940526e83809fa06bc3b98592383c82e63ee9c4bed81abc816e',
+  tjusta: '3ee4a121ea9556f28d086b9525548de234d529d3e3e2f8da1e9279ff19ee25db',
+  'bro-hof-stadium': '0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9',
+  'bro-hof-castle': 'd03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042',
   tortuna: 'de4db215cfb5a918566eb5cd7042b2b5376a3dd2061105d3a5b193585376cd2a',
   /* 2026-09-08: re-migrated through PROJ 9.5.1 (pyproj 3.7.2) four times. Hole
      16's fairway ring was re-synced from mapping/geometry.json, which the model

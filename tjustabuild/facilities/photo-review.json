@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex facility reviewer, individual CPU source/model comparisons",
+  "reviewedOn": "2026-12-06",
+  "views": [
+    {
+      "id": "barn-north",
+      "photoSha256": "2a27e79f4d34a98b939e87da1e1d41c3f3fb1fa6c5339e01efd44d1aabdd2167",
+      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
+      "sheetSha256": "2962b9e472802a964bc92ea190e3d6f86f947e9d1bfa64189067e99b92dcfeb2",
+      "outcome": "qualified",
+      "observation": "North gable has the two round vents above its low door. The two lower roof wings terminate at the gambrel, and the windowed west wing and deck are on the correct side.",
+      "limitation": "The photograph is oblique and the preview uses a level ground plane. Dock, roof patina, east wall, south annex and yard elevations are not verified by this view."
+    },
+    {
+      "id": "terrace-north",
+      "photoSha256": "118469a5d4dd7c7ceb10c34a1b87ca00baa062fa99f43a7743a6badb944ec22f",
+      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
+      "sheetSha256": "ceaf916085d4ecfbe2cea2dd94026003506410fc9a55bf05a3521624e1b7878d",
+      "outcome": "qualified",
+      "observation": "The deck and slatted rail run before the low roof on the right of the entrance wing. Open space under the deck and the end stair read in the model.",
+      "limitation": "The right end, post spacing and landing are partly concealed by the trees in the photograph."
+    },
+    {
+      "id": "shelter-field",
+      "photoSha256": "dd2c7a37048aef5dd5bc397c0bb4d50106493e54428ea6382795ee0eb392da2a",
+      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
+      "sheetSha256": "af076e04baa6f8f552fab0b3d4c3000a3a65947fa700e99258baf4f2d199b93f",
+      "outcome": "qualified",
+      "observation": "Two open bays sit under the single-pitch roof. The dividing wall now ends under the soffit. The revised rear frame and two translucent bands are visible on the same side as the dated club photograph.",
+      "limitation": "Lighting, translucent material, exact mullion widths and occluded glazing adjacent to the partition are estimates. The rear exterior is unseen."
+    }
+  ]
+}

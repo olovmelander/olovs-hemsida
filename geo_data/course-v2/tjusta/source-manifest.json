@@ -347,7 +347,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "tjustabuild/course-model.json",
-      "sha256": "a2165be4e8988e5021ef4d03683653fac76f3c4eb3845d7e9b4a47c0b6738385",
+      "sha256": "e1547bfa48ae1d230607cd080fe0027fa74f12d2f263c945732ecf15fc3e2964",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -366,7 +366,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-      "sha256": "ee554bcb384c39fd6dd828db6594414b4571e51a50620bdf25c47be797f37dde",
+      "sha256": "3ee4a121ea9556f28d086b9525548de234d529d3e3e2f8da1e9279ff19ee25db",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -385,7 +385,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-      "sha256": "2aac49251d5e811a60f17f93eee989b034738e7bcbbbc224919a5c9f17714b61",
+      "sha256": "31a90ae8755e259114965ac23f6969dc47528b1edd237de42a974ebeb010d45b",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",

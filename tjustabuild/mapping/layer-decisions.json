@@ -64,46 +64,9 @@
    "id": "range-bay-line",
    "kind": "range_bay_line",
    "parent": "driving-range",
-   "bayPitch": 3,
-   "why": "the tee line: a strip of gravel with green and white mats along its west edge, 43 m from the shelter north-north-east (2025 and 2023 photos). The line runs 0.8 m east of the mats' edge, so the engine's strip lies on the gravel and its mats where the photo has them; one bay every 3 m",
-   "line": [
-    [
-     669082.8,
-     6611539.4
-    ],
-    [
-     669084.8,
-     6611543.4
-    ],
-    [
-     669087.6,
-     6611549.8
-    ],
-    [
-     669090,
-     6611554.6
-    ],
-    [
-     669091.8,
-     6611559.8
-    ],
-    [
-     669092.8,
-     6611565.8
-    ],
-    [
-     669093.6,
-     6611569.8
-    ],
-    [
-     669094.4,
-     6611574.6
-    ],
-    [
-     669095.2,
-     6611581.8
-    ]
-   ]
+   "matInventory": "tjustabuild/facilities/inventory.json",
+   "sourceId": "orto-o2-2025",
+   "dividers": false
   },
   {
    "id": "practice-green-range",
@@ -722,7 +685,21 @@
  "boulders": [],
  "cartParks": [],
  "bridges": [
-  {"id":"bridge-07-drain","style":"concrete_bridge","width":2.4,"line":[[669389.6,6610820.6],[669391.1,6610811.4]]}
+  {
+   "id": "bridge-07-drain",
+   "style": "concrete_bridge",
+   "width": 2.4,
+   "line": [
+    [
+     669389.6,
+     6610820.6
+    ],
+    [
+     669391.1,
+     6610811.4
+    ]
+   ]
+  }
  ],
  "mergeWater": []
 }

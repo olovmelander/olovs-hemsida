@@ -16,7 +16,7 @@ pnpm exec vitest run apps/golf/src/engine/scenery/tjusta.test.mjs
 
 The build needs the acquired 1 m terrain (`packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings`),
 because walls, posts and the stair stand on the ground under them. It uses Blender's data API only, in its own
-scene, and no textures: 5 facilities, 1,276 triangles, 89 kB, 15 plain materials (the brightest, the window
+scene, and no textures: 5 facilities, 1,326 triangles, 93 kB, 17 plain materials (the brightest, the window
 frames, at 0.73 linear luminance, under the glow's 0.86). Two builds give the same bytes. The mesh helper is the
 facility pipeline's own ([campus_mesh.py](../../tools/facility-pipeline/campus_mesh.py)), first used here.
 
@@ -60,6 +60,8 @@ clubhouse, the 18th across the pond, the entrance side and the range shelter, ke
 
 Not modelled here: the long red-tiled stable (`w48232864`), the row house (`w48232870`), the farmhouse and the
 smaller houses west of the yard. The house kit draws those from their footprints and measured roof colours.
+
+The current source inventory and per-side verdicts are in `inventory.json` and `photo-review.json`. The two-bay shelter's field-side photograph was taken on 28 October 2025. It shows a light soffit, timber rails and translucent panels. Their widths are estimated. The club's practice-area photo shows an outdoor mat row on pads; the 2025 orthophoto resolves fifteen outdoor mats. The club describes four short-game circles beyond the putting area; only three are located in the dated imagery.
 
 ## What the first build got wrong
 
