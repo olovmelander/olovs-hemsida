@@ -5925,7 +5925,7 @@ const TREE_LOD = {
     const geo = createImpostorGeometry(capacity);
     const mat = createImpostorMaterial(atlas, {
       /* the authored birches turn to deep amber, so their impostors take the preset's gold darkened to match */
-      crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, fade: true,
+      crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, temporalCoverage: TEMPORAL_AA, debug: TREE_LOD.debug, fade: true,
       backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic,
       crownSun: CROWN_SUN_FITS.get(atlas) ?? null,
     });
@@ -6866,7 +6866,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     for (const [s, groups] of vistaForms.entries()) for (const [v, list] of groups.entries()) {
       if (!list.length) continue;
       const geo = createImpostorGeometry(list.length);
-      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
+      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, temporalCoverage: TEMPORAL_AA, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
       const posA = geo.getAttribute('aImpostorPos'), parA = geo.getAttribute('aImpostorParam');
       const form = GHIBLI.species[s].variants[v];
       const th = GHIBLI.summary.woodland ? form.templateHeight : SPECIES[s].templateHeight || 13;
