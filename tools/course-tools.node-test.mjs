@@ -489,7 +489,8 @@ test('named tree readiness reads the active benchmark and its actual authority',
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
   assert.equal(tjusta.ready, false);
   assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
-  assert.equal(tjusta.next.level, 'todo');
+  assert.equal(tjusta.next.level, 'broken');
+  assert.equal(tjusta.next.status, 'failed');
   assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
   assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, true);
@@ -501,7 +502,9 @@ test('named tree readiness reads the active benchmark and its actual authority',
   assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
   assert.equal(norr.ready, true);
   assert.match(norr.findings[0].text, /0\.938.*0\.938.*112.*gate met/);
-  assert.match(treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' }).text, /missing held-out score/);
+  const missing = treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' });
+  assert.equal(missing.level, 'todo');
+  assert.match(missing.text, /missing held-out score/);
   const age = sandAgeFindings({ slug: 'tjusta', build: 'tjustabuild', deckGround: { bunkers: { flat: [] } } }, null, 'tjustabuild');
   assert.equal(age[0].level, 'todo');
   assert.match(age[0].text, /not run/);
