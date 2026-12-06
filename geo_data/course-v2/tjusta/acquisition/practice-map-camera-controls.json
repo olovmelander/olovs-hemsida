@@ -1,0 +1,78 @@
+{
+  "ground": "tjusta",
+  "date": "2026-12-06",
+  "candidate": {
+    "pack": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+    "course": "fb946afbcc06356d61c146443a6c750cd2e59c1258383f9c573d14dd95e6714f",
+    "ground": "f5ee1650110a3c2982a791022af00ddc9a403c9bad09907681785be7089df7e1",
+    "review": "d35131fdfcfb28688372160780ddf04bfe6e8996e8966bd6d86b7b2a57161573",
+    "rendererBuild": "214993fc817f2c5e89c59b5ba7126932e08ed11ee873ba00bfdde9ffc42c5462",
+    "mapRevision": "27dcfafad2a9677384e3989eb9b6ea97486e95224a648a96f5a550b9dc4eafa0"
+  },
+  "renderer": "Chromium WebGL2 SwiftShader, 412 x 915 CSS pixels at device scale factor 2, using the served release build.",
+  "capture": "Each matching detailed camera sets the map bearing and tilt. Fit the release site corners using 24 px side, 238 px top and 200 px bottom insets and 45 m minimum distance. Repeat with the same camera and then toggle only V3DMap.state.contours and invalidate the view.",
+  "analysis": "Measure the unobscured window in device pixels [48,476,776,1430). A stable contour control pixel changes by at least 16 levels in one RGB channel between on/off and by less than two levels on repeat. No imagery from the source photographs is included.",
+  "sites": {
+    "chipping-target-2": {
+      "distanceMetres": 59.918688718472154,
+      "releaseDistanceMetres": 59.918702465952414,
+      "releaseViewport": [
+        412,
+        915
+      ],
+      "contoursOnAtCapture": true,
+      "stableContourControlPixels": 1756,
+      "controlPixelsOver15OnRepeat": 0,
+      "sourceImages": {
+        "practice-chipping-target-2-on.png": "c4567756076245c23718caa86f09615c2c4c0935fa14664e2d366c82d4f31312",
+        "practice-chipping-target-2-repeat.png": "4c09ae90539d77c6c5348ca1d0ab7355899314545d646baeccdf11288160c8e6",
+        "practice-chipping-target-2-off.png": "404e156765f96ff65760f14328dac1be2c8eb9c79e30709e16e838ae5ec234d1"
+      }
+    },
+    "practice-green-chipping": {
+      "distanceMetres": 154.31707243475685,
+      "releaseDistanceMetres": 154.31704947089804,
+      "releaseViewport": [
+        412,
+        915
+      ],
+      "contoursOnAtCapture": true,
+      "stableContourControlPixels": 7810,
+      "controlPixelsOver15OnRepeat": 0,
+      "sourceImages": {
+        "practice-practice-green-chipping-on.png": "740db84094b27d17226bfc578e9fc33793d4d4b74d98b318e6c1b4184e67014c",
+        "practice-practice-green-chipping-repeat.png": "740db84094b27d17226bfc578e9fc33793d4d4b74d98b318e6c1b4184e67014c",
+        "practice-practice-green-chipping-off.png": "4ccb48c1316c9d7cb26b569c99559d48cbe88992519f4ca41af928b761ba5e2a"
+      }
+    },
+    "chipping-target-1": {
+      "practiceBunkerVertices": 35,
+      "releaseViewportCss": [
+        412,
+        915
+      ],
+      "releaseBunkerBoundsCss": [
+        506.71,
+        413.28,
+        777.75,
+        672.76
+      ],
+      "releaseDistanceMetres": 60.8504709412842,
+      "controlDistanceMetres": 69.78998876651708,
+      "centredBunkerBoundsCss": [
+        90.43,
+        238.0,
+        321.57,
+        715.0
+      ],
+      "centredInteriorDevicePixels": 227381,
+      "centredMedianRgb": [
+        217,
+        218,
+        193
+      ],
+      "centredSourceImage": "89b7024bd0e6bd9ede7d568e146cc057457e509b2aa0980225e14392f346ca79",
+      "observation": "All 35 vertices are east of the release viewport. Centre the same physical ring to see the kidney-shaped sand and its grassy inner bank."
+    }
+  }
+}

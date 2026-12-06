@@ -8,6 +8,41 @@
       "source": "tjustabuild/mapping/sand-decisions.json",
       "next": "Obtain a surveyed bunker bowl or a laser terrain flight after construction for tjusta-bunker-11-1 on hole 11.",
       "observation": "Detaljerad 3D inspel: a large smooth grey dome, not sand-coloured and unlike any bunker, tree or rock elsewhere, sits in the bottom-centre foreground of the fairway, and the green is shown only as a thin white ring with no readable surface or flag."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "In the detailed panel the practice green has no visible cups or flags, and the images cannot show whether practice cups should be rendered."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "In the detailed panel the chipping practice green has no visible cup or flag, and the images cannot show whether one should be rendered."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation.",
+      "observation": "In the detailed panel the grey hall has a red long wall and a grey gable end, but the approaches in tjusta-h09-approach (x 490-690, y 210-260) and tjusta-h16-approach (x 0-275, y 270-335) show grey long walls. Without a photograph of the building the images cannot show whether the sides really differ in colour."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the putting green by the range.",
+      "observation": "Single panel: the practice putting green shows no hole flags or cup markers, and the images cannot show whether practice flags are expected here."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the separate chipping green.",
+      "observation": "Single panel: the inner chipping green has no flag or cup marker, and the images cannot show whether one is expected."
     }
   ]
 }

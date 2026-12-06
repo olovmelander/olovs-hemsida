@@ -7679,234 +7679,369 @@
   },
   "doubts@tjusta-site-grey-hall-map": {
    "reason": "In the phone map panel the grey hall's walls are all pale grey (long wall at about x 110-490, y 870-1040 and gable wing at x 490-690), but the detailed views (tjusta-site-grey-hall-detailed, tjusta-site-clubhouse-detailed, tjusta-winter-campus) show the same long wall and front gable painted red, so the two renderers disagree on the facade colour.",
-   "resolution": null,
+   "resolution": "The two earlier cameras viewed faces 125° apart. Both modes now draw the same measured source mesh from matched directions. The October photograph shows the red lower north face, its light band and the grey gable door.",
    "fault": null,
    "sheet": "tjusta-site-grey-hall-map",
-   "previousSheetSha256": "798c8ecebca596d8b7f77a01ff27d67f5867ed782639115d1e4b7d1c3f207a15"
+   "previousSheetSha256": "798c8ecebca596d8b7f77a01ff27d67f5867ed782639115d1e4b7d1c3f207a15",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "doubts@tjusta-site-machine-hall-map": {
    "reason": "In the phone map panel the bottom edge of the machine hall's red long wall is ragged and wavy (about x 130-720, y 990-1040), as if the terrain cuts through the wall base, while the detailed view shows a clean straight wall base.",
-   "resolution": null,
+   "resolution": "The simplified map walls previously had a varying foundation datum. Both modes now draw the same hall mesh and a level 21.011 m RH2000 wall foot. The 252 terrain samples along each long wall put the ground at least 0.273 m above the sill, so the visible lower edge still follows the local grade.",
    "fault": null,
    "sheet": "tjusta-site-machine-hall-map",
-   "previousSheetSha256": "82654bfa60a3c7b1138bc4dcf9f217a69f218a89221bb1ca502d6229ca2c105c"
+   "previousSheetSha256": "82654bfa60a3c7b1138bc4dcf9f217a69f218a89221bb1ca502d6229ca2c105c",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "doubts@tjusta-site-clubhouse-map": {
    "reason": "In the phone map panel the red wall of the machine hall at the bottom of the frame has a ragged, wavy lower edge (about x 160-600, y 1440-1520), so the terrain appears to cut into the wall.",
-   "resolution": null,
+   "resolution": "The simplified map walls previously had a varying foundation datum. Both modes now draw the same hall mesh and a level 21.011 m RH2000 wall foot. The 252 terrain samples along each long wall put the ground at least 0.273 m above the sill, so the visible lower edge still follows the local grade.",
    "fault": null,
    "sheet": "tjusta-site-clubhouse-map",
-   "previousSheetSha256": "f89fd8cffdf0bcb035c55f98fd6a82c077c18a82b3e93636ebc816f60c544461"
+   "previousSheetSha256": "f89fd8cffdf0bcb035c55f98fd6a82c077c18a82b3e93636ebc816f60c544461",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "doubts@tjusta-site-range-shelter-map": {
    "reason": "In the phone map panel the two range poles stand on hard-edged dark square patches (about x 465-535, y 235-275 and x 670-760, y 710-755) that read as black square texture artifacts, not soft shadows.",
-   "resolution": null,
+   "resolution": "The map painted a 1.6 m square power-pole symbol below each 18 cm upright. The symbol has been removed. The corrected view retains the poles and their narrow cast shadows.",
    "fault": null,
    "sheet": "tjusta-site-range-shelter-map",
-   "previousSheetSha256": "ee08b94e0ca8aaaec1cb9d95e6a931fa0613ccae2bf9dd629ce591a40e24eaf9"
+   "previousSheetSha256": "ee08b94e0ca8aaaec1cb9d95e6a931fa0613ccae2bf9dd629ce591a40e24eaf9",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-range-detailed": {
    "reason": "In the detailed view the blue watercourse along the range's lower boundary is a flat bright ribbon that breaks into disconnected pieces near the lower centre (gap around x 600-620, y 590-605, and a separate short piece at x 320-455, y 690-715).",
-   "resolution": null,
+   "resolution": "The lower-centre break projects to the surveyed range drain. Three dated flights show a vegetated bed bounded by 143 paired measurements over 284 m. The revised turf line leaves it exposed. A separate mapped channel enters the lower-left of this camera.",
    "fault": null,
    "sheet": "tjusta-site-range-detailed",
-   "previousSheetSha256": "52aa11d71aed261f821759094bfb60a3dfcfe3cfa12eb595570e2eeb20a9cd9a"
+   "previousSheetSha256": "52aa11d71aed261f821759094bfb60a3dfcfe3cfa12eb595570e2eeb20a9cd9a",
+   "evidence": {
+    "path": "course-workflows/tjusta/range-field-player-check.json",
+    "sha256": "bedf79a24a9116b187378c08416dbacebcd2c4b8255c7f37971f1777e3331e71"
+   }
   },
   "doubts@tjusta-site-range-map": {
    "reason": "In the phone map panel the range surface (about x 190-750, y 820-1150) is a faint uniform polygon with no mowing stripes and little contrast with the surrounding rough, whereas the detailed range view shows a strongly striped, clearly bounded range.",
-   "resolution": null,
+   "resolution": "Two dated flights show lengthwise mowing. The 15 measured mats establish the hitting direction and both renderers now draw passes normal to that line. Pass width and colour are visual estimates.",
    "fault": null,
    "sheet": "tjusta-site-range-map",
-   "previousSheetSha256": "3f09c84385f9f1976bac90f33d9d0dbd6679480979cee477e3793abbca158e9d"
+   "previousSheetSha256": "3f09c84385f9f1976bac90f33d9d0dbd6679480979cee477e3793abbca158e9d",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-practice-green-range-map": {
    "reason": "In the phone map panel the lower practice green has a distinct darker collar ring (about x 60-760, y 690-1260), but the detailed panel (tjusta-site-practice-green-range-detailed) shows the same central practice green with no collar, its edge running straight into rough.",
-   "resolution": null,
+   "resolution": "The map used to add semi-rough and a dark collar outside this practice cut. It now fills the measured polygon once, respecting its islands. The played greens still have their collars.",
    "fault": null,
    "sheet": "tjusta-site-practice-green-range-map",
-   "previousSheetSha256": "b67b9e9a71caf58ef2fc29743564f6df24671614e4bf5cf4e42d5c927b3d8c8d"
+   "previousSheetSha256": "b67b9e9a71caf58ef2fc29743564f6df24671614e4bf5cf4e42d5c927b3d8c8d",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-practice-green-chipping-map": {
    "reason": "In the phone map panel the chipping practice green has a wide dark collar ring between the putting surface and the lighter apron (about x 0-820, y 650-1320), while the detailed panel shows the green sitting directly in the light apron with no such ring.",
-   "resolution": null,
+   "resolution": "The map used to add semi-rough and a dark collar outside this practice cut. It now fills the measured polygon once, respecting its islands. The played greens still have their collars.",
    "fault": null,
    "sheet": "tjusta-site-practice-green-chipping-map",
-   "previousSheetSha256": "276d41db406de8b025e89cbc51b8ff00f73809971441dab8cfd73a1785da38ad"
+   "previousSheetSha256": "276d41db406de8b025e89cbc51b8ff00f73809971441dab8cfd73a1785da38ad",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-chipping-target-1-map": {
    "reason": "In the phone map panel chipping target 1 has a wide dark collar ring (about x 0-820, y 570-1390) around the light target, while the detailed panel shows only a mown circle set directly in the apron with no collar.",
-   "resolution": null,
+   "resolution": "The map used to add semi-rough and a dark collar outside this practice cut. It now fills the measured polygon once, respecting its islands. The played greens still have their collars.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-1-map",
-   "previousSheetSha256": "7744829c38752532a830b0d271159ef5990cfc64c7f0e59a3aa47069fd0c7859"
+   "previousSheetSha256": "7744829c38752532a830b0d271159ef5990cfc64c7f0e59a3aa47069fd0c7859",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-chipping-target-2-map": {
    "reason": "In the phone map panel chipping target 2 has a wide dark collar ring (about x 0-820, y 580-1300) around the light target, while the detailed panel shows only a mown circle set directly in the apron with no collar.",
-   "resolution": null,
+   "resolution": "The map used to add semi-rough and a dark collar outside this practice cut. It now fills the measured polygon once, respecting its islands. The played greens still have their collars.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-2-map",
-   "previousSheetSha256": "41d39c4ecb096289d537c4f3bfc04e2df86ef3143368e86f63f353bd2db2a592"
+   "previousSheetSha256": "41d39c4ecb096289d537c4f3bfc04e2df86ef3143368e86f63f353bd2db2a592",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-site-chipping-target-3-map": {
    "reason": "In the phone map panel both visible targets have wide dark collar rings (about y 140-520 and y 680-1220), while the detailed panel shows chipping target 3 as a mown circle set directly in the apron with no collar.",
-   "resolution": null,
+   "resolution": "The map used to add semi-rough and a dark collar outside this practice cut. It now fills the measured polygon once, respecting its islands. The played greens still have their collars.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-3-map",
-   "previousSheetSha256": "4129632f2735f875f6c61ad8a71904c3fd5c164ffefaea2545fd4c8144a78962"
+   "previousSheetSha256": "4129632f2735f875f6c61ad8a71904c3fd5c164ffefaea2545fd4c8144a78962",
+   "evidence": {
+    "path": "docs/course-visual-review.md",
+    "sha256": "cc4e6fd032185317ea08de4b6d681e75d08838193e0baf944cbf0970ca4abbd2"
+   }
   },
   "doubts@tjusta-winter-campus": {
    "reason": "In the winter view the large conifer at the bottom right (about x 1000-1180, y 540-720) has a fully green lower crown with no snow, while its upper crown and neighbouring crowns are snow-laden. There is also a dark blurred smudge at the far left edge (about x 10-45, y 215-270) that matches no object.",
-   "resolution": null,
+   "resolution": "Hiding the conifer isolated the green branches to the same tree as the snowy tip. The corrected winter material raised lower-branch luminance from 47.3 to 58.7 and the top from 156.2 to 157.2. The dark edge persisted with trees off and responded to the measured terrain slope.",
    "fault": null,
    "sheet": "tjusta-winter-campus",
-   "previousSheetSha256": "b74f3353fa0c641b2ce08b7af2a284885acd776fdbf363fb61e953a968e52202"
+   "previousSheetSha256": "b74f3353fa0c641b2ce08b7af2a284885acd776fdbf363fb61e953a968e52202",
+   "evidence": {
+    "path": "docs/visual-winter-2026-11-06.md",
+    "sha256": "0c8e5a791494fab576aea6c9be08c255fff140ae6ea3483fef738b1551454c34"
+   }
   },
   "doubts@tjusta-h02-approach": {
    "reason": "In the detailed approach the blue watercourse left of the green stops abruptly mid-field at about x 570, y 330. The overhead panel, the phone map panel and the traced photograph of tjusta-h02 all show the ditch continuing north past the green along the field edge.",
-   "resolution": null,
+   "resolution": "The old saturated blue strip followed w49482240. The northern endpoint and the reviewer’s approach pixels were projected onto the dated flights. The full 302.676 m line remains drainage context. Those flights provide no distinct open-water surface along it.",
    "fault": null,
    "sheet": "tjusta-h02-approach",
-   "previousSheetSha256": "d07444c8711ed8e9ac0fb8386c0c84521b2bfcdcae4c90bbd170bf288d25d07c"
+   "previousSheetSha256": "d07444c8711ed8e9ac0fb8386c0c84521b2bfcdcae4c90bbd170bf288d25d07c",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+   }
   },
   "doubts@tjusta-h05-approach": {
    "reason": "In the detailed approach the watercourse left of the green appears as two disconnected blue pieces (about x 0-170, y 410-460 and x 210-290, y 395-400), whereas the phone map panel of tjusta-h05 shows a continuous channel along the left side of the green.",
-   "resolution": null,
+   "resolution": "The two former blue pieces fall on a 96 m damp vegetated bed with 49 independently measured bank pairs. Both modes now draw that bed, which meets a six-metre dry crossing before the separate pond.",
    "fault": null,
    "sheet": "tjusta-h05-approach",
-   "previousSheetSha256": "ed93f3d11d183620013cbc359181f035190fad6a55a806f5ed2d649d6c2b61c5"
+   "previousSheetSha256": "ed93f3d11d183620013cbc359181f035190fad6a55a806f5ed2d649d6c2b61c5",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+   }
   },
   "cannotTell@tjusta-site-chipping-target-1-detailed": {
    "reason": "In the detailed panel no pin or flag is visible on the chipping target (centre, about x 420-875, y 285-490), and the images cannot show whether the target should carry a flag.",
-   "resolution": null,
+   "resolution": "The operator describes a flag at the centre of each short-game circle. Both modes now draw the flag at the measured centre of target 1. Its dimensions and off-white colour are documented estimates.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-1-detailed",
-   "previousSheetSha256": "7bfd91185a30112100d7329c3c6c26130138e0fb91322a901e381c12336d62ae"
+   "previousSheetSha256": "7bfd91185a30112100d7329c3c6c26130138e0fb91322a901e381c12336d62ae",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+   }
   },
   "cannotTell@tjusta-site-chipping-target-2-detailed": {
    "reason": "In the detailed panel no pin or flag is visible on the chipping target (centre, about x 400-865, y 275-495), and the images cannot show whether the target should carry a flag.",
-   "resolution": null,
+   "resolution": "The operator describes a flag at the centre of each short-game circle. Both modes now draw the flag at the measured centre of target 2. Its dimensions and off-white colour are documented estimates.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-2-detailed",
-   "previousSheetSha256": "93ebe1d949bb7f485141bc4fd23d55b8c0f4ac23be005a993ff8de4b7528d77a"
+   "previousSheetSha256": "93ebe1d949bb7f485141bc4fd23d55b8c0f4ac23be005a993ff8de4b7528d77a",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+   }
   },
   "cannotTell@tjusta-site-chipping-target-3-detailed": {
    "reason": "In the detailed panel no pin or flag is visible on the chipping target (centre, about x 420-855, y 275-475), and the images cannot show whether the target should carry a flag.",
-   "resolution": null,
+   "resolution": "The operator describes a flag at the centre of each short-game circle. Both modes now draw the flag at the measured centre of target 3. Its dimensions and off-white colour are documented estimates.",
    "fault": null,
    "sheet": "tjusta-site-chipping-target-3-detailed",
-   "previousSheetSha256": "d87f03b9febf928d42380af7e93163391bdd1fb339ab3ab0a6d014ba424b9e95"
+   "previousSheetSha256": "d87f03b9febf928d42380af7e93163391bdd1fb339ab3ab0a6d014ba424b9e95",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+   }
   },
   "cannotTell@tjusta-site-practice-green-range-detailed": {
    "reason": "In the detailed panel the practice green has no visible cups or flags, and the images cannot show whether practice cups should be rendered.",
    "resolution": null,
-   "fault": null,
+   "fault": "The dated sources identify the practice cut. Its seasonal cup count and locations remain unverified. A historical photograph shows a red practice flag without a repeatable position on this green.",
    "sheet": "tjusta-site-practice-green-range-detailed",
-   "previousSheetSha256": "4b0fa54db5458814d4163caebbcfb9781c842294c67de2993474e7878942a505"
+   "previousSheetSha256": "4b0fa54db5458814d4163caebbcfb9781c842294c67de2993474e7878942a505",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "cannotTell@tjusta-site-practice-green-chipping-detailed": {
    "reason": "In the detailed panel the chipping practice green has no visible cup or flag, and the images cannot show whether one should be rendered.",
    "resolution": null,
-   "fault": null,
+   "fault": "The dated sources identify the practice cut. Its seasonal cup count and locations remain unverified. A historical photograph shows a red practice flag without a repeatable position on this green.",
    "sheet": "tjusta-site-practice-green-chipping-detailed",
-   "previousSheetSha256": "48e79fefc043023af894d169f172efd57b3def78106008744248553f064b134c"
+   "previousSheetSha256": "48e79fefc043023af894d169f172efd57b3def78106008744248553f064b134c",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "cannotTell@tjusta-site-grey-hall-detailed": {
    "reason": "In the detailed panel the grey hall has a red long wall and a grey gable end, but the approaches in tjusta-h09-approach (x 490-690, y 210-260) and tjusta-h16-approach (x 0-275, y 270-335) show grey long walls. Without a photograph of the building the images cannot show whether the sides really differ in colour.",
    "resolution": null,
-   "fault": null,
+   "fault": "The north wall and the cross-gable are visible on the October photograph. The other long wall is still estimated grey. The old approach photographs do not establish its actual cladding colour.",
    "sheet": "tjusta-site-grey-hall-detailed",
-   "previousSheetSha256": "97772f2d5a9a61836a25dc6690d68a35e79f6b1061b0e516bb4d738aee6afaf2"
+   "previousSheetSha256": "97772f2d5a9a61836a25dc6690d68a35e79f6b1061b0e516bb4d738aee6afaf2",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation."
+   }
   },
   "cannotTell@tjusta-site-clubhouse-terrace-map": {
    "reason": "In the phone map panel the terrace annex roof (about x 190-680, y 790-1000) reads as a single uniform plane with no visible ridge, while the detailed terrace view shows a clear gable. The map lighting may be hiding the ridge.",
-   "resolution": null,
+   "resolution": "The map now draws both planes of the same terrace mesh as the detailed view. The measured ridge is 26.58 m RH2000, the eaves 23.86 m and the pitch 31.72°. The July club photograph shows that gable.",
    "fault": null,
    "sheet": "tjusta-site-clubhouse-terrace-map",
-   "previousSheetSha256": "c75aa1af715f37fe48d2fca514f02e3d48618ee92b4545c8c641e69e0bc07e4a"
+   "previousSheetSha256": "c75aa1af715f37fe48d2fca514f02e3d48618ee92b4545c8c641e69e0bc07e4a",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "cannotTell@tjusta-site-machine-hall-map": {
    "reason": "In the phone map panel no roof ridge is distinguishable on the machine hall (about x 110-720, y 820-1010), whereas the detailed view shows a pitched gable roof. The images cannot show whether the map geometry is flat or only flat-lit.",
-   "resolution": null,
+   "resolution": "Both modes now draw the same two machine-hall roof faces. The ridge is 31.54 m RH2000, the eaves 26.09 m and the pitch 25.11°. A dark face and viewing angle can hide the ridge line.",
    "fault": null,
    "sheet": "tjusta-site-machine-hall-map",
-   "previousSheetSha256": "82654bfa60a3c7b1138bc4dcf9f217a69f218a89221bb1ca502d6229ca2c105c"
+   "previousSheetSha256": "82654bfa60a3c7b1138bc4dcf9f217a69f218a89221bb1ca502d6229ca2c105c",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "cannotTell@tjusta-site-clubhouse-map": {
    "reason": "The open-sided canopy on posts at the far end of the long clubhouse in the detailed view (tjusta-site-clubhouse-detailed, about x 845-920, y 330-385) cannot be identified in the phone map panel.",
-   "resolution": null,
+   "resolution": "The earlier simplified phone mesh omitted the canopy. The matched phone and detailed cameras now show its 9.6 m roof at 24.15 m RH2000. Both modes draw the same supports. Their spacing and canopy depth are estimated.",
    "fault": null,
    "sheet": "tjusta-site-clubhouse-map",
-   "previousSheetSha256": "f89fd8cffdf0bcb035c55f98fd6a82c077c18a82b3e93636ebc816f60c544461"
+   "previousSheetSha256": "f89fd8cffdf0bcb035c55f98fd6a82c077c18a82b3e93636ebc816f60c544461",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+   }
   },
   "cannotTell@tjusta-winter-play": {
    "reason": "In the winter tee view a pale green strip runs down the centre of the tee (about x 625-655, y 430-560). It could be the aim guide or grass showing through the snow. Dark blurred shapes also sit at the left edge (about x 0-40, y 320-360) and the right edge (about x 1220-1280, y 335-345).",
-   "resolution": null,
+   "resolution": "Switching off the tactical guide removed the pale strip. The dark edge patches persisted with all trees and their shadows hidden. They are steep snow-poor banks, 43–56° at left and 28–30° at right in the measured terrain.",
    "fault": null,
    "sheet": "tjusta-winter-play",
-   "previousSheetSha256": "0215f60e496307de0aef501faee1c0550e8af68d348db81a672ad0409a976ada"
+   "previousSheetSha256": "0215f60e496307de0aef501faee1c0550e8af68d348db81a672ad0409a976ada",
+   "evidence": {
+    "path": "docs/visual-winter-2026-11-06.md",
+    "sha256": "0c8e5a791494fab576aea6c9be08c255fff140ae6ea3483fef738b1551454c34"
+   }
   },
   "cannotTell@tjusta-phone-low": {
    "reason": "In the low-quality phone emulation the green at the end of the mown area (about x 180-280, y 430-460) cannot be told apart from the fairway, and no flag is discernible.",
-   "resolution": null,
+   "resolution": "The stock low-detail phone view shows the 198 m three-wood plan from the tee. The surveyed green and flag lie outside that camera. The paired 80 m approach on the same device shows the full green and the flag cloth.",
    "fault": null,
    "sheet": "tjusta-phone-low",
-   "previousSheetSha256": "b641de7faefd38f3b32b419f4ed2ac402b6203aceb1f3e051db096c102652b8f"
+   "previousSheetSha256": "b641de7faefd38f3b32b419f4ed2ac402b6203aceb1f3e051db096c102652b8f",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/native-review-controls.json",
+    "sha256": "af503c4328fa8849dc79c443fdc9c55cb467361f0c072c5b2095713544d8a2dd"
+   }
   },
   "cannotTell@tjusta-h01-approach": {
    "reason": "In the detailed approach a thin bright ring encircles the green beyond its collar and passes behind the bunker (about x 505-775, y 345-422). The images cannot show whether this is an intended target overlay or a stray outline. The same ring appears on other approaches.",
-   "resolution": null,
+   "resolution": "On hole 1 the bright ring disappeared when the shot guide was switched off at the same camera. The clean approach retains the surveyed green and bunker geometry. The ring belongs to the tactical overlay.",
    "fault": null,
    "sheet": "tjusta-h01-approach",
-   "previousSheetSha256": "6b81733f6767b89fc474d20d2d0aed5d89fb460d0f9f9161890ae604cb15e49d"
+   "previousSheetSha256": "6b81733f6767b89fc474d20d2d0aed5d89fb460d0f9f9161890ae604cb15e49d",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/native-review-controls.json",
+    "sha256": "af503c4328fa8849dc79c443fdc9c55cb467361f0c072c5b2095713544d8a2dd"
+   }
   },
   "cannotTell@tjusta-h16-approach": {
    "reason": "In the detailed approach a thin bright ring extends well beyond the green collar into the rough (about x 515-765, y 335-415). The images cannot show whether it is an intended overlay.",
-   "resolution": null,
+   "resolution": "On hole 16 the bright ring disappeared when the shot guide was switched off at the same camera. The clean approach retains the surveyed green and bunker geometry. The ring belongs to the tactical overlay.",
    "fault": null,
    "sheet": "tjusta-h16-approach",
-   "previousSheetSha256": "3bcc364c234fe4f272220cc7a2472730c418b5640d527f5c147ecb3af9e1fe87"
+   "previousSheetSha256": "3bcc364c234fe4f272220cc7a2472730c418b5640d527f5c147ecb3af9e1fe87",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/native-review-controls.json",
+    "sha256": "af503c4328fa8849dc79c443fdc9c55cb467361f0c072c5b2095713544d8a2dd"
+   }
   },
   "cannotTell@tjusta-h17-approach": {
    "reason": "In the detailed approach a thin white ring encircles the green outside its collar (about x 480-800, y 335-448). The images cannot show whether it is an intended overlay.",
-   "resolution": null,
+   "resolution": "On hole 17 the bright ring disappeared when the shot guide was switched off at the same camera. The clean approach retains the surveyed green and bunker geometry. The ring belongs to the tactical overlay.",
    "fault": null,
    "sheet": "tjusta-h17-approach",
-   "previousSheetSha256": "14ee8533b48270482d42f7041c409b2893e69f2c8f5ba48294a7936746bc8202"
+   "previousSheetSha256": "14ee8533b48270482d42f7041c409b2893e69f2c8f5ba48294a7936746bc8202",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/native-review-controls.json",
+    "sha256": "af503c4328fa8849dc79c443fdc9c55cb467361f0c072c5b2095713544d8a2dd"
+   }
   },
   "cannotTell@tjusta-h06-approach": {
    "reason": "In the detailed approach a small dark stake stands in the rough left of the green (about x 335, y 360-378), and the images cannot show what object it represents.",
-   "resolution": null,
+   "resolution": "The original stake on hole 6 matches the projected top and base of the procedural next-tee sign. Tjusta now renders physical wayfinding only at surveyed positions. The sources do not locate a sign at this point.",
    "fault": null,
    "sheet": "tjusta-h06-approach",
-   "previousSheetSha256": "5f7940a8093549658e7d2bb86157f2505e98f5c99afcd7e69ea05b9fa45f5a17"
+   "previousSheetSha256": "5f7940a8093549658e7d2bb86157f2505e98f5c99afcd7e69ea05b9fa45f5a17",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/wayfinding-review.json",
+    "sha256": "b3e6edcbba1c02ad1a7ac4334c1401689f16727dbedae5c2401645c00a5e1a11"
+   }
   },
   "cannotTell@tjusta-h12-approach": {
    "reason": "In the detailed approach the ditch behind the green is rendered as a pale grey-white band (about x 0-1280, y 295-320) rather than blue water, and the images cannot show whether this is grazing-angle sky reflection or a water-shading fault. A small dark stake also stands left of the green (about x 387, y 345-360).",
-   "resolution": null,
+   "resolution": "The bright strip was isolated by hiding the surveyed stream at the same camera. At the sampled grazing angles it reflects the sky. The small stake matched the automatically generated next-tee sign identified in the separate wayfinding measurement. Tjusta now draws only measured physical signs.",
    "fault": null,
    "sheet": "tjusta-h12-approach",
-   "previousSheetSha256": "d272df5fcc3dd17eb14a662fccb8ed121017be8d0971c48f2efe8c7ad93fe361"
+   "previousSheetSha256": "d272df5fcc3dd17eb14a662fccb8ed121017be8d0971c48f2efe8c7ad93fe361",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+   }
   },
   "cannotTell@tjusta-h15-approach": {
    "reason": "In the detailed approach a small dark stake stands left of the green (about x 478, y 378-392), and the images cannot show what object it represents.",
-   "resolution": null,
+   "resolution": "The original stake on hole 15 matches the projected top and base of the procedural next-tee sign. Tjusta now renders physical wayfinding only at surveyed positions. The sources do not locate a sign at this point.",
    "fault": null,
    "sheet": "tjusta-h15-approach",
-   "previousSheetSha256": "cc2ead1a4aa5a156e07697d586c10d67f72dc7dbea6d11257c4033de1b7f334f"
+   "previousSheetSha256": "cc2ead1a4aa5a156e07697d586c10d67f72dc7dbea6d11257c4033de1b7f334f",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/wayfinding-review.json",
+    "sha256": "b3e6edcbba1c02ad1a7ac4334c1401689f16727dbedae5c2401645c00a5e1a11"
+   }
   },
   "cannotTell@tjusta-h11-approach": {
    "reason": "The phone map panel of tjusta-h11 shows a pond just right of the green, and the overhead panel and the traced photograph also show a pond beside the green. That pond is not discernible in the detailed approach, and the images cannot show whether it is hidden by terrain or missing.",
-   "resolution": null,
+   "resolution": "The nearest pond has 3,410 drawn mesh vertices. All of them project to x between 1,487 and 3,324 pixels, beyond the right edge of the 1,280-pixel approach. Its footprint appears on the overhead views.",
    "fault": null,
    "sheet": "tjusta-h11-approach",
-   "previousSheetSha256": "ff2b06c3616368adac7c73d0c6f5d40f182447a644e87620d9da3d03f97c638a"
+   "previousSheetSha256": "ff2b06c3616368adac7c73d0c6f5d40f182447a644e87620d9da3d03f97c638a",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+   }
   },
   "cannotTell@tjusta-h15": {
    "reason": "In the phone map panel the ditch crossing the hole has a gap where the line of play passes (about x 100-240, y 1085-1110), while the traced photograph shows a continuous ditch there. The images cannot show whether this is a culvert or a missing segment.",
-   "resolution": null,
+   "resolution": "The first 24 m of the mapped ditch is a turf crossing on the dated photographs. Nineteen sampled centreline stations from 3 to 21 m show no open water. The gap retains that dry ground while the channel continues as a mapped feature.",
    "fault": null,
    "sheet": "tjusta-h15",
-   "previousSheetSha256": "fe9f5c725f195d88c1836d19f477beb4ae0555dfee9a2d5e722d66bf06f937f0"
+   "previousSheetSha256": "fe9f5c725f195d88c1836d19f477beb4ae0555dfee9a2d5e722d66bf06f937f0",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/rendered-bend.json",
+    "sha256": "3856cb5a3a90f114ad5777286d424920b5c401e30c5af94489d24e6d302469c2"
+   }
   }
  },
  "groundId": "tjusta",
@@ -8063,8 +8198,12 @@
   },
   "tjusta-h15": {
    "reason": "Overhead and phone-map panels: the ditch crossing in front of the fairway is broken into two pieces with a gap right where the play line crosses, while the photograph's traced water runs continuously from the diagonal south-west ditch eastward across the play line.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The mapping stage coloured a documented dry drainage alignment as open water. The corrected review now projects the player pack and distinguishes the two. Ten sampled positions in the first 24 metres changed from blue to drainage tan. All ten positions downstream stayed blue. The wet reach starts at the headwall in both playing modes.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/release-overlay.json",
+    "sha256": "c662dced0c78ae5e30564fa38c8c6cef7fc130dcb2657bb95abd9499d58b72ba"
+   }
   },
   "tjusta-site-range-shelter-map": {
    "reason": "Single map panel: the shelter's floor slabs tilt down toward the viewer and stick out past the front of the walls as wedges, unlike the level floor in the detailed view. The parking lot behind the shelter is empty, while the detailed view of the same spot shows a full row of parked cars.",
@@ -8083,46 +8222,86 @@
   },
   "tjusta-winter-campus": {
    "reason": "Single panel: a dark, blurred diagonal smear sits on the snow at the far-left edge, about a third of the way down, where the summer view shows a small cluster of bushes.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The same campus view retains the dark strip when every tree and its shadow is hidden. Pixel rays reach the bank at 31–33 degrees. The terrain snow shader leaves this steep bank darker than the flatter grass around it.",
+   "fault": null,
+   "evidence": {
+    "path": "docs/visual-winter-2026-11-06.md",
+    "sha256": "0c8e5a791494fab576aea6c9be08c255fff140ae6ea3483fef738b1551454c34"
+   }
   },
   "tjusta-winter-play": {
    "reason": "Single panel: dark, blurred blobs sit on the snow at the far-left and far-right edges at horizon height, and look like dark smears rather than snow-covered bushes.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The same winter tee view retains these patches with all trees and their shadows hidden. At the two edges the rays hit 43–56 and 28–30 degree slopes. Turning off only slope-dependent snow reduced the dark-pixel fraction from 25.2% to 7.3% on the left and from 3.4% to zero on the right.",
+   "fault": null,
+   "evidence": {
+    "path": "docs/visual-winter-2026-11-06.md",
+    "sha256": "0c8e5a791494fab576aea6c9be08c255fff140ae6ea3483fef738b1551454c34"
+   }
   }
  },
  "cannotTell": {
   "tjusta-h11-approach": {
    "reason": "Single approach panel: the phone map shows a pond just right of the green, but no water is visible to the right of the green in this view. The images cannot show whether a rise or the camera framing hides it or whether it is missing in the detailed renderer.",
-   "resolution": null,
-   "fault": null
+   "resolution": "All 3,410 vertices of the real detailed pond mesh project at x=1,487–3,324 pixels in this 1,280-pixel approach. The entire mesh falls beyond the right edge. The overhead view includes its outline.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "fc91b5043fd871def799471ee9ae8c7ba069c28578217f222796d370289317f0"
+   }
   },
   "tjusta-site-practice-green-range-detailed": {
    "reason": "Single panel: the practice putting green shows no hole flags or cup markers, and the images cannot show whether practice flags are expected here.",
    "resolution": null,
-   "fault": null
+   "fault": "The club describes flagged targets and the course carries the three that can be located. The older ground-level photographs show practice pennants. Neither the 2023 nor the 2025 orthophoto establishes a repeatable cup location on the putting green by the range.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "A dated geolocated ground photograph or current club pin plan locating cups on the putting green by the range."
+   }
   },
   "tjusta-site-practice-green-chipping-detailed": {
    "reason": "Single panel: the inner chipping green has no flag or cup marker, and the images cannot show whether one is expected.",
    "resolution": null,
-   "fault": null
+   "fault": "The club describes flagged targets and the course carries the three that can be located. The older ground-level photographs show practice pennants. Neither the 2023 nor the 2025 orthophoto establishes a repeatable cup location on the separate chipping green.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "A dated geolocated ground photograph or current club pin plan locating cups on the separate chipping green."
+   }
   },
   "tjusta-site-chipping-target-1-map": {
    "reason": "Single map panel: the bunker to the right of chipping target 1 in the detailed view is outside this map frame, so its presence and shape in the map renderer cannot be confirmed.",
-   "resolution": null,
-   "fault": null
+   "resolution": "All 35 vertices of the practice bunker project at x=507–778 CSS pixels in the 412-pixel release view. Centring that ring on the same loaded map revealed sand across 227,381 interior pixels, with median RGB 217/218/193, and the grassy inner bank.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-map-camera-controls.json",
+    "sha256": "518fd0ac799abed9a9378d3fa8e02b4d488137124667ce55140f8371bd53b655"
+   }
   },
   "tjusta-site-chipping-target-2-map": {
    "reason": "Single map panel: doubled dotted wavy lines run across the grass near and onto the target green. The images cannot show whether they are intended terrain contours or seam or edge artefacts.",
-   "resolution": null,
-   "fault": null
+   "resolution": "At the release camera the lines on the second short-game target disappear when the map terrain contours are switched off. Repeating the original setting produced zero differences of 16 RGB levels within the terrain window. Switching off contours produced 1,756 stable differences at that threshold. The turf edge and the play surface remain visible in both controls.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-map-camera-controls.json",
+    "sha256": "518fd0ac799abed9a9378d3fa8e02b4d488137124667ce55140f8371bd53b655"
+   }
   },
   "tjusta-site-practice-green-chipping-map": {
    "reason": "Single map panel: a jagged dotted line crosses the putting surface from left to right. The images cannot show whether it is an intended contour or a surface seam.",
-   "resolution": null,
-   "fault": null
+   "resolution": "At the release camera the lines on the practice green disappear when the map terrain contours are switched off. Repeating the original setting produced zero differences of 16 RGB levels within the terrain window. Switching off contours produced 7,810 stable differences at that threshold. The turf edge and the play surface remain visible in both controls.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-map-camera-controls.json",
+    "sha256": "518fd0ac799abed9a9378d3fa8e02b4d488137124667ce55140f8371bd53b655"
+   }
   }
  },
- "open": {}
+ "open": {
+  "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
+  "canonical-frame": "Five national control marks support the RH 2000 datum. Precise horizontally distributed checkpoints on the playing ground and approval against those observations are still needed.",
+  "release-review": "The blind panel review and its evidence are recorded for this visual candidate. The separate required-workflow release review and an adequate independent tree-placement score are outstanding.",
+  "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
+  "surface-intake-pending": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements. Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
+ }
 }

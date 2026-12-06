@@ -1,0 +1,483 @@
+{
+  "ground": "tjusta",
+  "date": "2026-12-06",
+  "observedFault": "The hole 15 release sheet used the water colour through a drainage crossing in turf. The two field modes showed the source-supported break in open water.",
+  "oldReview": "36a934e87cc35274abc9d62b919e83b102a0b9e2d83747403400b504ba4454c2",
+  "oldPanel": "154a6d34dc0155d81f370e5573cdaf1e7f6246097ad58c13f63a88a099060d0b",
+  "correctedReview": "a240168b396b3441468f6e86d42fa9dc6776bb1441bb971e5efbb63942a57ab1",
+  "correctedPanel": "72ced0a3327f53d292be2f012367d438fa1133c7371b8355c5db05ad05d876b0",
+  "pack": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+  "measurement": "Sample 3 by 3 pixels at independently spaced metric positions along the two recorded alignments in the native 836 by 760 source panels. Counts are exact overlay colours in the right-hand half. The left-hand source stays private.",
+  "dryFirst24m": {
+    "identifier": "tjusta/stream/dry-crossing-15",
+    "correctedCategory": "infrastructure",
+    "samples": [
+      {
+        "metres": 3,
+        "grid": [
+          669320.62,
+          6610804.886
+        ],
+        "old": {
+          "pixel": [
+            645,
+            438
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            645,
+            438
+          ],
+          "water": 0,
+          "drainage": 4
+        }
+      },
+      {
+        "metres": 5,
+        "grid": [
+          669322.58,
+          6610805.284
+        ],
+        "old": {
+          "pixel": [
+            648,
+            438
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            648,
+            438
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 7,
+        "grid": [
+          669324.54,
+          6610805.681
+        ],
+        "old": {
+          "pixel": [
+            652,
+            437
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            652,
+            437
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 9,
+        "grid": [
+          669326.5,
+          6610806.079
+        ],
+        "old": {
+          "pixel": [
+            655,
+            436
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            655,
+            436
+          ],
+          "water": 0,
+          "drainage": 4
+        }
+      },
+      {
+        "metres": 11,
+        "grid": [
+          669328.461,
+          6610806.476
+        ],
+        "old": {
+          "pixel": [
+            658,
+            435
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            658,
+            435
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 13,
+        "grid": [
+          669330.421,
+          6610806.874
+        ],
+        "old": {
+          "pixel": [
+            662,
+            435
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            662,
+            435
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 15,
+        "grid": [
+          669332.381,
+          6610807.271
+        ],
+        "old": {
+          "pixel": [
+            665,
+            434
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            665,
+            434
+          ],
+          "water": 0,
+          "drainage": 4
+        }
+      },
+      {
+        "metres": 17,
+        "grid": [
+          669334.341,
+          6610807.669
+        ],
+        "old": {
+          "pixel": [
+            668,
+            433
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            668,
+            433
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 19,
+        "grid": [
+          669336.301,
+          6610808.066
+        ],
+        "old": {
+          "pixel": [
+            672,
+            433
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            672,
+            433
+          ],
+          "water": 0,
+          "drainage": 3
+        }
+      },
+      {
+        "metres": 21,
+        "grid": [
+          669338.261,
+          6610808.464
+        ],
+        "old": {
+          "pixel": [
+            675,
+            432
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            675,
+            432
+          ],
+          "water": 0,
+          "drainage": 4
+        }
+      }
+    ]
+  },
+  "openReachEast": {
+    "identifier": "tjusta/stream/w293867846-from-24",
+    "correctedCategory": "water",
+    "samples": [
+      {
+        "metres": 3,
+        "grid": [
+          669344.14,
+          6610809.656
+        ],
+        "old": {
+          "pixel": [
+            685,
+            430
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            685,
+            430
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 6,
+        "grid": [
+          669347.081,
+          6610810.251
+        ],
+        "old": {
+          "pixel": [
+            690,
+            429
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            690,
+            429
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 9,
+        "grid": [
+          669350.021,
+          6610810.847
+        ],
+        "old": {
+          "pixel": [
+            695,
+            428
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            695,
+            428
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 12,
+        "grid": [
+          669352.961,
+          6610811.443
+        ],
+        "old": {
+          "pixel": [
+            700,
+            427
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            700,
+            427
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 15,
+        "grid": [
+          669355.901,
+          6610812.038
+        ],
+        "old": {
+          "pixel": [
+            705,
+            426
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            705,
+            426
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 18,
+        "grid": [
+          669358.842,
+          6610812.634
+        ],
+        "old": {
+          "pixel": [
+            710,
+            425
+          ],
+          "water": 3,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            710,
+            425
+          ],
+          "water": 3,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 21,
+        "grid": [
+          669361.782,
+          6610813.229
+        ],
+        "old": {
+          "pixel": [
+            715,
+            424
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            715,
+            424
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 24,
+        "grid": [
+          669364.722,
+          6610813.825
+        ],
+        "old": {
+          "pixel": [
+            720,
+            423
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            720,
+            423
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 27,
+        "grid": [
+          669367.662,
+          6610814.421
+        ],
+        "old": {
+          "pixel": [
+            725,
+            422
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            725,
+            422
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      },
+      {
+        "metres": 30,
+        "grid": [
+          669370.603,
+          6610815.016
+        ],
+        "old": {
+          "pixel": [
+            730,
+            421
+          ],
+          "water": 4,
+          "drainage": 0
+        },
+        "corrected": {
+          "pixel": [
+            730,
+            421
+          ],
+          "water": 4,
+          "drainage": 0
+        }
+      }
+    ]
+  }
+}
