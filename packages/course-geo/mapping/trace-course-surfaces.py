@@ -27,7 +27,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import fit_edge, seed_hash, validate_decisions
+from fairway_edge_fit import fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions
 
 TURF_RES = 0.4
 
@@ -567,6 +567,16 @@ def main():
           if tags.get('highway') or tags.get('waterway') in ('ditch', 'drain') or tags.get('golf') == 'driving_range']])
     piece_counts = {}
     retired = {}
+    footprints = {}
+    seen = {c['slug']: {} for c in courses}
+    for c in courses:
+        if c.get('fairwayIdentities'):
+            survey = tt.load_json(c['fairwayIdentities'])
+            rows = {r['id']: (r['hole'], Polygon(r['footprint']), r['seedSha256']) for r in survey['pieces']}
+            if (survey['slug'] != c['slug'] or len(rows) != len(survey['pieces'])
+                    or not all(p.is_valid and p.area > 0 for _, p, _ in rows.values())):
+                raise ValueError(f"{c['slug']}: invalid fairway footprint inventory")
+            footprints[c['slug']] = rows
     for c, hn, poly, st in made:
         if mower:
             poly = tt.largest(tt.mower_smooth(poly, mower).difference(ctx['bunkerAvoid'])) or poly
@@ -577,6 +587,8 @@ def main():
         k = piece_counts[identity] = piece_counts.get(identity, 0) + 1
         fid = f"{c['prefix']}-fairway-{hn:02d}-{k}"
         poly = Polygon(poly.exterior)
+        if c['slug'] in footprints:
+            fid = match_fairway_footprint(poly, hn, footprints[c['slug']], seen[c['slug']])
         if c.get('fairwayEdgeEvidence') and c.get('fitFairwayEdges', True):
             # Start at the final, centimetre-rounded polygon. All checks see the same geometry the compiler reads.
             poly = shape(tt.feature(fid, 'fairway', poly)['geometry'])
@@ -590,9 +602,16 @@ def main():
                 continue
             decision = c['out']['dec'].get('reviewedFairwayEdges', {})
             reviewed = decision.get(fid, [])
-            validate_decisions(reviewed, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
+            perimeter = c['out']['dec'].get('reviewedFairwayOutlines', {}).get(fid)
+            validate_decisions([*reviewed, *([perimeter] if perimeter else [])], poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
             seed_digest = seed_hash(poly)
-            poly, fit = fit_edge(poly, imagery, protected, reviewed)
+            if perimeter:
+                check = perimeter['crosscheck']
+                if reviewed or check.get('captured') == cfg['imagery']['captured'] or sha(check['path']) != check.get('sha256'):
+                    raise ValueError(f'{fid}: the reviewed perimeter requires a distinct, matching comparison flight and no conflicting arcs')
+                poly, fit = fit_reviewed_outline(poly, perimeter, imagery, protected)
+            else:
+                poly, fit = fit_edge(poly, imagery, protected, reviewed)
             st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}
         c['out']['features'].append(tt.feature(fid, 'fairway', poly, hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
@@ -619,6 +638,21 @@ def main():
         out, where = c.pop('out'), Path(c['outDir'])
         course_provenance = dict(provenance)
         retirements = retired.get(c['slug'], [])
+        if c['slug'] in footprints:
+            course_provenance['fairwayIdentitiesSha256'] = sha(c['fairwayIdentities'])
+            # A better classifier can stop proposing a previously reviewed false fairway.
+            # Preserve the reason for its disappearance and keep its ID reserved.
+            for fid in sorted(footprints[c['slug']].keys() - seen[c['slug']].keys()):
+                record = out['dec'].get('retiredFairways', {}).get(fid, {})
+                if (record.get('seedSha256') != footprints[c['slug']][fid][2] or not record.get('reason')
+                        or not record.get('reviewer') or not record.get('sources')):
+                    raise ValueError(f'{fid}: the historical fairway disappeared without a matching source decision')
+                previous = footprints[c['slug']][fid][1]
+                absorbed = [key for key, polygon in seen[c['slug']].items()
+                            if polygon.intersection(previous).area > .5 * previous.area]
+                if any(key not in out['dec'].get('retiredFairways', {}) and key != record.get('mergedInto') for key in absorbed):
+                    raise ValueError(f'{fid}: the retired footprint was absorbed by an unreviewed playing fairway {absorbed}')
+                retirements.append({'featureId': fid, **record, 'noSeparateComponent': True, 'absorbedBy': absorbed})
         if {item['featureId'] for item in retirements} != set(out['dec'].get('retiredFairways', {})):
             raise ValueError(f"{c['slug']}: a reviewed fairway retirement did not match a seed")
         if retirements:
@@ -628,7 +662,8 @@ def main():
         tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'trace-report.json', dict(schemaVersion=1, slug=c['slug'], classifierAccuracy=dict(zip(('green', 'fairway', 'otherGrass'), [round(a, 4) for a in acc])),
                                                        provenance=course_provenance, rows=out['report']))
-        unmatched = set(out['dec'].get('reviewedFairwayEdges', {})) - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
+        reviewed_ids = set(out['dec'].get('reviewedFairwayEdges', {})) | set(out['dec'].get('reviewedFairwayOutlines', {}))
+        unmatched = reviewed_ids - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
         if unmatched:
             raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
         counts = {}

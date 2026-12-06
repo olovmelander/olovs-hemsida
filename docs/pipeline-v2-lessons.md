@@ -216,3 +216,9 @@ one change with one bake:
   separate comparison flight for the sand audit. April 2021 shows grass at six
   of the fourteen current bunkers, including both on 7 and both on 13. A normal
   rebuild must carry that comparison forward.
+
+- Changing tee and green training reduced Tjusta's 37 fairway proposals to 34.
+  The first proposal on hole 4 disappeared and the next inherited its number.
+  Match the physical footprint before applying a retirement or a survey. On 17,
+  the old rocky patch merged into a larger unsupported component. Record the
+  absorption and check whether the receiving piece would still paint it as fairway.

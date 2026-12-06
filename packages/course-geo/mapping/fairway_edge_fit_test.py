@@ -5,7 +5,7 @@ import numpy as np
 from shapely.geometry import Point, Polygon, box
 
 import turf_tracing as tt
-from fairway_edge_fit import fit_edge, seed_hash, validate_decisions
+from fairway_edge_fit import fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions
 
 
 class Photo:
@@ -21,6 +21,37 @@ class Photo:
 
 
 class FitTests(unittest.TestCase):
+    def test_one_missing_component_does_not_transfer_its_id_to_the_next_fairway(self):
+        pieces = {'04-1': (4, box(0, 0, 10, 10), 'a'), '04-2': (4, box(20, 0, 80, 20), 'b')}
+        seen = {}
+        self.assertEqual(match_fairway_footprint(box(19, -1, 80, 20), 4, pieces, seen), '04-2')
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            match_fairway_footprint(box(20, 0, 79, 20), 4, pieces, seen)
+        with self.assertRaisesRegex(ValueError, 'review'):
+            match_fairway_footprint(box(20, 0, 80, 20), 7, pieces, {})
+
+    def test_reacquire_a_rounded_terminal_without_moving_the_other_end(self):
+        class TexturedPhoto(Photo):
+            def read(self, *args):
+                bands, transform, have = super().read(*args)
+                y, x = np.indices(have.shape)
+                noise = np.rint(3 * np.sin(y * .43) + 2 * np.cos(x * .33)).astype('int16')
+                return (bands.astype('int16') + noise).astype('uint8'), transform, have
+
+        seed = box(-25, 0, 140, 40)
+        observation = {'points': [(0, 0), (140, 0), (140, 40), (0, 40)], 'reviewer': 'independent reading',
+                       'reason': 'the old terminal continues into the tee surround', 'crosscheck': {'captured': '2019-07-20'},
+                       'boundaryInterpretationUncertaintyMetres': 1.5, 'applyWithinBounds': [-40, -10, 52, 50]}
+        repaired, stats = fit_reviewed_outline(seed, observation, TexturedPhoto())
+        self.assertTrue(stats['reviewedPerimeter'])
+        self.assertLess(abs(repaired.bounds[0]), 1.5)
+        reference, _ = fit_edge(seed, TexturedPhoto())
+        self.assertEqual(repaired.intersection(box(60, -10, 150, 50)), reference.intersection(box(60, -10, 150, 50)))
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            fit_reviewed_outline(seed, observation, Photo(no_data=True))
+        with self.assertRaisesRegex(ValueError, 'same fairway'):
+            fit_reviewed_outline(box(180, 0, 230, 40), observation, TexturedPhoto())
+
     def test_interior_bite_and_protected_strip(self):
         bitten = Polygon([(0, 0), (140, 0), (140, 40), (92, 40), (80, 36), (74, 29),
                           (66, 28), (58, 33), (49, 40), (0, 40)])

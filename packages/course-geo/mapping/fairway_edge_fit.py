@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 from scipy import ndimage as nd
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 from shapely.geometry.polygon import orient
 
 import turf_tracing as tt
@@ -55,6 +55,61 @@ def _gradient(image, polygon, guide, normals, spacing):
 def seed_hash(poly):
     coords = json.dumps(tt.clean_rings(poly), separators=(',', ':')).encode('ascii')
     return hashlib.sha256(coords).hexdigest()
+
+
+def match_fairway_footprint(poly, hole, footprints, seen):
+    """Keep the identity of a mowing patch when a different component disappears or changes order."""
+    matches = []
+    for fid, (previous_hole, outline, _) in footprints.items():
+        if previous_hole == hole and outline.intersects(poly):
+            common = outline.intersection(poly).area
+            if common > .5 * (poly.area + outline.area - common):
+                matches.append(fid)
+    if len(matches) != 1 or matches[0] in seen:
+        raise ValueError(f'hole {hole} at {poly.centroid.wkt}: new, split or ambiguous fairway; review its footprint identity')
+    seen[matches[0]] = poly
+    return matches[0]
+
+
+def fit_reviewed_outline(seed, decision, image, protected=None):
+    """Reacquire a misclassified component from a dated whole-perimeter observation."""
+    points = np.asarray(decision.get('points', []), dtype=float)
+    if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 4 or not np.isfinite(points).all()
+            or not decision.get('reviewer') or not decision.get('reason') or not decision.get('crosscheck')):
+        raise ValueError('incomplete reviewed fairway perimeter')
+    perimeter = Polygon(points)
+    if not perimeter.is_valid or perimeter.area <= 0 or perimeter.intersection(seed).area < min(seed.area, perimeter.area) / 2:
+        raise ValueError('reviewed perimeter does not identify the same fairway')
+    uncertainty = decision['boundaryInterpretationUncertaintyMetres']
+    if not np.isfinite(uncertainty) or uncertainty <= 0:
+        raise ValueError('reviewed perimeter needs a positive photographic uncertainty')
+    # The source record can move a terminal well beyond the local reach of the old class mask.
+    # Search only around the newly observed line, at the uncertainty recorded for that observation.
+    _, _, have = image.read(*perimeter.buffer(uncertainty + 5).bounds, .5)
+    if not have.all():
+        raise ValueError('incomplete photo coverage around the reviewed perimeter')
+    found, stats = tt.refine_ring(image, perimeter, uncertainty, ds=.75, res=.32, inside_m=1,
+                                  gap_m=1, outside_m=3, smooth_m=1, stiffness=1.2)
+    separation = stats.get('dPrime', 0)
+    if found is None or not np.isfinite(separation) or separation < .8:
+        raise ValueError('reviewed perimeter has insufficient photographic separation')
+    if 'applyWithinBounds' in decision:
+        bounds = decision['applyWithinBounds']
+        if len(bounds) != 4 or not np.isfinite(bounds).all() or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+            raise ValueError('invalid geographic extent for the reviewed fairway section')
+        extent = box(*bounds)
+        prior, _ = fit_edge(seed, image, protected)
+        if not prior.intersects(extent) or not found.intersects(extent):
+            raise ValueError('reviewed fairway section misses the observed feature')
+        found = prior.difference(extent).union(found.intersection(extent))
+    if protected is not None:
+        found = found.difference(protected.difference(seed))
+    if found.geom_type != 'Polygon' or not found.is_valid or found.interiors:
+        raise ValueError('reviewed perimeter crosses protected surfaces or changes topology')
+    rounded = Polygon(tt.clean_rings(found)[0])
+    if not rounded.is_valid:
+        raise ValueError('reviewed perimeter intersects itself at published precision')
+    return rounded, {'reviewedPerimeter': True, 'photoFit': stats, 'boundaryInterpretationUncertaintyMetres': uncertainty}
 
 
 def validate_decisions(arcs, poly, source_id, captured, raster_sha):
