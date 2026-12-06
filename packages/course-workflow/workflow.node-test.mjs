@@ -157,10 +157,12 @@ test('failed adapters and absent outputs never receive a successful receipt', t 
   assert.throws(() => runStage(root, w, 'sources'), /EEXIST/);
 });
 test('a retained tree gate blocks final admission even with a fully qualified mandatory candidate', t => {
-  const tree = treeRecord({ id: 'tree-fixture-ground-000001', groundId: 'fixture-ground', easting: 600010, northing: 6600010,
+  const marks = Array.from({ length: 40 }, (_, i) => [600006 + (i % 8) * 11, 6600006 + Math.floor(i / 8) * 11]);
+  const trees = [...marks.slice(0, 39), [600094, 6600075]].map(([easting, northing], i) =>
+    treeRecord({ id: `tree-fixture-ground-${String(i + 1).padStart(6, '0')}`, groundId: 'fixture-ground', easting, northing,
     candidate: { heightMetres: 5, radiusMetres: 2 }, baseHeightRH2000: 20, sourceId: 'fixture-laser', capturedAt: '2021-04-17',
-    truthZone: 'A', confidence: 0.9, subtype: 'broadleaf', typeConfidence: 0.95, play: 'near' });
-  const root = repo(t), { w } = buildCandidateFixture(root, { objects: [tree] });
+    truthZone: 'A', confidence: 0.9, subtype: 'broadleaf', typeConfidence: 0.95, play: 'near' }));
+  const root = repo(t), { w } = buildCandidateFixture(root, { objects: trees });
   assert.equal(releaseCheck(root, w).ready, true);
   const from = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const source = readJson(from, 'course-workflows/tjusta/trees.json');
@@ -195,7 +197,7 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   const round = { ...config.rounds.at(-1), id: 'r3', methodName: 'r3-detector', sampleSuffix: '-r3' };
   config.rounds.push(round);
   config.activeRound = round.id;
-  config.publication.scope = [600000, 6600000, 600040, 6600040];
+  config.publication.scope = [600000, 6600000, 600100, 6600090];
   writeJson(root, file, config);
   const save = (name, value) => {
     const rel = `${dir}/${name}`;
@@ -206,7 +208,10 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
     const hashes = {
       windows: save('reference-windows-r3.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
       annotations: save('reference-annotations-r3.json', { fixture: 'synthetic independent markings' }),
-      reference: save('reference-r3.geojson', { features: Array.from({ length: 40 }, (_, i) => ({ properties: { heightMetres: 5, window: 'new', scored: true }, geometry: { type: 'Point', coordinates: [box[0] + i, box[1] + 1] } })) }),
+      reference: save('reference-r3.geojson', { features: marks.map(([easting, northing], i) => ({
+        properties: { id: `reference-${i}`, easting, northing, heightMetres: 5, window: 'new', scored: true },
+        geometry: { type: 'Point', coordinates: [easting, northing] },
+      })) }),
     };
     const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
     const detectorLockSha256 = save('detector-lock-r3.json', { referenceLockSha256: referenceLock });
@@ -214,22 +219,43 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   };
   mark(readJson(root, `${dir}/reference-windows-r2.json`).windows[0].bbox);
   assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
-  mark([600000, 6600000, 600040, 6600040]);
+  mark(config.publication.scope);
   const production = `course-workflows/${w.groundId}/production.json`;
   writeJson(root, production, { vegetation: {} });
   assert.match(releaseCheck(root, w).errors.join('\n'), /still uses automatic planting/);
-  const candidates = { path: `${dir}/candidates.csv` };
-  fs.writeFileSync(safePath(root, candidates.path), 'id,decision,play,easting,northing,objectHeightMetres,radiusMetres,type\ntree-fixture-ground-000001,retain,near,600010,6600010,5,2,broadleaf\n');
-  candidates.sha256 = fileDigest(root, candidates.path);
-  save('pipeline/candidates.json', { result: { round: 'r3' }, outputs: [candidates] });
-  writeJson(root, production, { vegetation: { reviewed: { candidates, scope: [600000, 6600000, 600040, 6600040] } } });
+  const publishRows = (targetRoot, objects) => {
+    const candidates = { path: `${dir}/candidates.csv` };
+    const header = 'id,decision,play,easting,northing,objectHeightMetres,radiusMetres,type';
+    const rows = objects.map(r => [r.id, 'retain', r.play, r.easting, r.northing, r.objectHeightMetres, r.radiusMetres, r.subtype].join(','));
+    fs.writeFileSync(safePath(targetRoot, candidates.path), [header, ...rows, ''].join('\n'));
+    candidates.sha256 = fileDigest(targetRoot, candidates.path);
+    writeJson(targetRoot, `${dir}/pipeline/candidates.json`, { result: { round: 'r3' }, outputs: [candidates] });
+    writeJson(targetRoot, production, { vegetation: { reviewed: { candidates, scope: config.publication.scope } } });
+    return candidates;
+  };
+  publishRows(root, trees);
   const qualified = releaseCheck(root, w);
   assert.deepEqual(qualified.errors, []);
   assert.equal(qualified.ready, true);
-  fs.writeFileSync(safePath(root, candidates.path), fs.readFileSync(safePath(root, candidates.path), 'utf8').replace('600010,6600010', '600020,6600010'));
-  candidates.sha256 = fileDigest(root, candidates.path);
-  save('pipeline/candidates.json', { result: { round: 'r3' }, outputs: [candidates] });
-  writeJson(root, production, { vegetation: { reviewed: { candidates, scope: [600000, 6600000, 600040, 6600040] } } });
+  const benchmarkName = 'benchmark-r3.json';
+  const passing = readJson(root, `${dir}/${benchmarkName}`);
+  const excepted = structuredClone(passing);
+  excepted.results['r3-detector'].unseen = { tp: 39, missed: 1, extra: 5, precision: 0.886, recall: 0.975 };
+  const exceptedSha = save(benchmarkName, excepted);
+  assert.match(releaseCheck(root, w).errors.join('\n'), /precision 0.886, recall 0.975/);
+  writeJson(root, file, { ...config, ownerExceptions: [{ gate: 'held-out-precision-recall', round: 'r3', decidedBy: 'owner',
+    decidedOn: '2026-12-06', record: 'synthetic exception for this fixture', decision: 'Accept the synthetic measured false positives in the fixture.',
+    benchmark: { path: `${dir}/${benchmarkName}`, sha256: exceptedSha }, measured: { precision: 0.886, recall: 0.975 } }] });
+  assert.deepEqual(releaseCheck(root, w).errors, []);
+  save(benchmarkName, passing);
+  writeJson(root, file, config);
+  const sparseRoot = repo(t);
+  const sparse = buildCandidateFixture(sparseRoot, { objects: trees.slice(0, 1) });
+  fs.cpSync(safePath(root, dir), safePath(sparseRoot, dir), { recursive: true });
+  writeJson(sparseRoot, file, config);
+  publishRows(sparseRoot, trees.slice(0, 1));
+  assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements score precision 1, recall 0.025.*1 matched, 0 extra, 39 missed/);
+  const candidates = publishRows(root, [{ ...trees[0], easting: trees[0].easting + 10 }, ...trees.slice(1)]);
   assert.match(releaseCheck(root, w).errors.join('\n'), /released tree.*differs from its reviewed coordinates/);
   fs.appendFileSync(safePath(root, candidates.path), 'another-tree,placed\n');
   assert.match(releaseCheck(root, w).errors.join('\n'), /differ from the reviewed candidates/);

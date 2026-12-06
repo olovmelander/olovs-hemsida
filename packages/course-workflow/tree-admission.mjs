@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { configPath, loadGroundConfig } from '../../tools/tree-pipeline/config.mjs';
-import { gateReport, loadReference } from '../../tools/tree-pipeline/benchmark.mjs';
+import { gateReport, loadReference, scoreWindows } from '../../tools/tree-pipeline/benchmark.mjs';
+import { HELD_OUT_GATE } from '../../tools/tree-pipeline/gate.mjs';
 import { previouslyAccepted, treePromotion } from '../../tools/tree-pipeline/promotion.mjs';
 import { digest, readJson, safePath } from './io.mjs';
 import { publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
@@ -17,7 +18,7 @@ export function preservesPlacements(previous, current) {
     old.benchmarks.every(pin => now.benchmarks.some(p => p.round === pin.round && p.path === pin.path && p.sha256 === pin.sha256))));
 }
 
-function verifyReleasedTrees(ctx, candidateRoot, reviewed) {
+function verifyReleasedTrees(ctx, candidateRoot, reviewed, reference, report) {
   if (!isDeepStrictEqual(reviewed.scope, ctx.config.publication.scope)) throw Error('the released placement area differs from the scored publication scope');
   const rows = parseCandidateCsv(fs.readFileSync(safePath(ctx.root, reviewed.candidates.path), 'utf8'))
     .filter(row => REVIEWED_PLACED_DECISIONS.includes(row.decision));
@@ -35,6 +36,17 @@ function verifyReleasedTrees(ctx, candidateRoot, reviewed) {
       throw Error(`released tree ${row.id} differs from its reviewed coordinates, size or classification`);
     }
     actual.delete(row.id);
+  }
+  const windows = reference.windows.windows.filter(window => window.role === ctx.round.evaluationRole);
+  const [west, south, east, north] = reviewed.scope;
+  if (windows.some(({ bbox }) => bbox[0] < west || bbox[1] < south || bbox[2] > east || bbox[3] > north)) {
+    throw Error('the evaluation windows extend outside the reviewed placement area');
+  }
+  const placements = population.records.map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }));
+  const score = scoreWindows(reference, new Map(windows.map(w => [w.id, placements])), windows.map(w => w.id));
+  const minimum = report.verdict.ownerException ? report.gate.measured : HELD_OUT_GATE;
+  if (!(score.precision >= minimum.precision && score.recall >= minimum.recall)) {
+    throw Error(`the released reviewed placements score precision ${score.precision}, recall ${score.recall} on the frozen sample (${score.tp} matched, ${score.extra} extra, ${score.missed} missed); publication requires ${minimum.precision} precision and ${minimum.recall} recall`);
   }
 }
 
@@ -74,6 +86,7 @@ function verifyReleaseSample(ctx, report, retained) {
   if (!unseen.length || unseen.some(window => spent.some(previous => overlaps(window.bbox, previous.bbox)))) {
     throw Error('the evaluation windows must be geographically disjoint from calibration and previously scored windows');
   }
+  return reference;
 }
 
 /** A recorded decision to retain the placement gate applies at release, including to automatic candidates. */
@@ -100,13 +113,13 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
       const remedy = report.verdict.retainedGate?.next ?? 'Freeze a new method and score new geographically disjoint unseen plots.';
       return [`${groundId} tree release blocked (${ctx.round.id}, ${measured}). ${report.verdict.note} ${remedy}`];
     }
-    verifyReleaseSample(ctx, report, retained);
+    const reference = verifyReleaseSample(ctx, report, retained);
     const { vegetation } = readJson(root, `course-workflows/${groundId}/production.json`);
     const promoted = treePromotion(root, groundId, { publicRoot, candidateRoot, vegetation });
     if (promoted.status === 'automatic') {
       return [`${groundId} tree release blocked: ${ctx.round.id} evaluates a detector, but this candidate still uses automatic planting. Stage the reviewed candidates covered by that benchmark.`];
     }
-    verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed);
+    verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report);
     return [];
   } catch (error) {
     return [`${groundId} tree release evidence: ${error.message}`];
