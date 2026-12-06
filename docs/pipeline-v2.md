@@ -55,7 +55,7 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
-   The command compares each routing's engine revision with its preparation at the branch's merge
+   The command compares each routing's current pack, terrain, surroundings and engine revision with its preparation at the branch's merge
    base (`--base-ref` defaults to `origin/main`). A shared engine change therefore covers every affected course,
    even after the current candidate has been baked. Each scoped gallery includes the affected views and one
    control from another ground. A shared map-code change runs the full map gallery. To see the exact camera

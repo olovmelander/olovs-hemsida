@@ -55,15 +55,16 @@ export function gpuPassPlan({ only = [], allMapViews = false, steps = [], from =
   return steps.length ? tail.filter(s => steps.includes(s.id)) : tail;
 }
 
-/* Compare the engine to the base's recorded preparation, even after this
-   candidate was already rebaked. A new pack or ground is intentionally held
-   fixed on the base side of the identity calculation. */
-export async function changedRevisions(courses, groundOf, revisions) {
+/* Compare the current pack, terrain, surroundings and renderer to what the base actually baked.
+   This still identifies the changed routing after its candidate bake has already succeeded. */
+export async function changedRevisions(courses, groundOf, revisions, baseline = courses) {
+  const previous = new Map(baseline.map(meta => [meta.slug, meta]));
   const changed = [];
   for (const meta of courses) {
     if (!revisions[meta.slug]) continue;
     const identity = await preparedWaterIdentity({ meta, groundSha256: groundOf(meta.slug), revision: revisions[meta.slug] });
-    if ((meta.preparedWater ?? meta.preparedWaterUnsupported)?.identity !== identity) changed.push(meta.slug);
+    const recorded = previous.get(meta.slug);
+    if ((recorded?.preparedWater ?? recorded?.preparedWaterUnsupported)?.identity !== identity) changed.push(meta.slug);
   }
   return changed;
 }
@@ -89,16 +90,15 @@ async function passScope(requested, baseRef) {
   catch { return { only: [], reason: `no common base available at ${baseRef}` }; }
   const historical = file => JSON.parse(git('show', base + ':' + file));
   const prefix = 'apps/golf/public/';
-  const catalogue = historical(prefix + 'courses/index.json').courses;
-  const graph = historical(prefix + 'courses/v2-index.json').courses;
+  const published = file => JSON.parse(fs.readFileSync(path.join(ROOT, prefix, file)));
+  const catalogue = published('courses/index.json').courses, entries = published('courses/v2-index.json').courses;
   const changed = await changedRevisions(catalogue, slug => {
-    const entry = graph.find(e => e.slug === slug);
-    return historical(prefix + entry.manifest.url).groundManifest.sha256;
-  }, revisions);
+    const entry = entries.find(e => e.slug === slug);
+    return published(entry.manifest.url).groundManifest.sha256;
+  }, revisions, historical(prefix + 'courses/index.json').courses);
   const affected = [...new Set([...requested, ...changed])];
   const mapPaths = git('diff', '--name-only', base, '--', 'apps/golf/src/map').split('\n');
   const frameDiff = mapPaths.includes('apps/golf/src/map/map-frames.mjs') ? git('diff', '-U0', base, '--', 'apps/golf/src/map/map-frames.mjs') : '';
-  const entries = JSON.parse(fs.readFileSync(path.join(ROOT, prefix, 'courses/v2-index.json'))).courses;
   const allMapViews = sharedMapEdit(mapPaths, frameDiff, new Set(entries.filter(c => affected.includes(c.slug)).map(c => c.groundId)));
   return { only: affected.length === Object.keys(revisions).length ? [] : affected, allMapViews };
 }

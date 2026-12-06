@@ -57,6 +57,13 @@ test('the committed preparation distinguishes one scenery change from a shared c
   const revisions = courseSourceRevisions(process.cwd());
   assert.deepEqual(await changedRevisions(courses, groundOf, revisions), []);
   assert.deepEqual(await changedRevisions(courses, groundOf, { ...revisions, tjusta: 'different' }), ['tjusta']);
+  // The actual earlier Tjusta pack was substituted while an independent Stadium change was selected.
+  const priorSha = 'cd0bbe632333ef64dc3c37a01774c9cf9dc56b4382e4a46909b2490dca2fb68f';
+  const geometryChanged = courses.map(c => c.slug === 'tjusta' ? { ...c, sha256: priorSha } : c);
+  assert.deepEqual(await changedRevisions(geometryChanged, groundOf, revisions, courses), ['tjusta']);
+  assert.deepEqual(await changedRevisions(courses, slug => slug === 'tjusta' ? priorSha : groundOf(slug), revisions, courses), ['tjusta']);
+  assert.deepEqual(await changedRevisions(courses, groundOf, revisions, courses.filter(c => c.slug !== 'tjusta')), ['tjusta']);
+
   assert.equal((await changedRevisions(courses, groundOf, Object.fromEntries(courses.map(c => [c.slug, 'different'])))).length, courses.length);
 });
 

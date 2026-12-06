@@ -238,3 +238,9 @@ archived bridge run the three selected detailed views accounted for 39.85 s betw
 the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
 full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
 courses still requires the full bake and galleries.
+
+A second scope test substituted the actual earlier 734,132-byte Tjusta pack for the released
+734,237-byte pack while requesting a Stadium pass. Comparing only the base's pack and terrain to
+its own receipt missed Tjusta. The pass now obtains each routing's pack, terrain and surroundings
+from the current catalogue and compares the resulting identity with the original prepared receipt.
+The corrected plan includes both Stadium and Tjusta. An unchanged Castle remains outside the bakes.
