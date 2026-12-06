@@ -90,6 +90,13 @@ try {
   await source.page.getByText(/Redo att tas över/).waitFor();
   assert.equal(dropped, true);
   assert.equal(await source.page.evaluate(key => localStorage.getItem(key), cardKey), null);
+  const receiverRoutes = [];
+  target.page.on('framenavigated', frame => {
+    if (frame === target.page.mainFrame()) {
+      const url = new URL(frame.url());
+      receiverRoutes.push(url.pathname + url.search + url.hash);
+    }
+  });
   await target.page.reload();
   await target.page.getByRole('button', { name: 'Fortsätt på denna enhet' }).click();
   await wait(target.page, () => globalThis.V3DMap?.round().scores[10]?.strokes === 5);
@@ -97,7 +104,18 @@ try {
   assert.equal(await target.page.evaluate(() => V3DMap.state.tee), playingTee);
   assert.equal(await target.page.evaluate(() => V3DMap.shots().length), 1);
   await target.page.reload();
-  await wait(target.page, () => globalThis.V3DMap?.round().playingHole === 10);
+  try {
+    await wait(target.page, () => globalThis.V3DMap?.round().playingHole === 10);
+  } catch (cause) {
+    const snapshot = await target.page.evaluate(({ cardKey, id }) => {
+      const saved = JSON.parse(localStorage.getItem(cardKey));
+      const round = globalThis.V3DMap?.round();
+      const summary = r => r && { sameRound: r.id === id, hole: r.playingHole, strokes: r.scores?.[10]?.strokes };
+      return { title: document.title, hidden: document.hidden, boot: document.querySelector('#bmsg')?.textContent,
+        saved: summary(saved), opened: summary(round), shots: globalThis.V3DMap?.shots().length };
+    }, { cardKey, id });
+    throw new Error('The receiving device did not reopen hole 10. ' + JSON.stringify({ receiverRoutes, snapshot, errors }), { cause });
+  }
   assert.equal(await target.page.evaluate(() => V3DMap.shots().length), 1);
   await target.page.locator('[data-desk-tab="score"]:visible, [data-score]:visible').first().click();
   await target.page.locator('[data-stroke-key="6"]').click();
