@@ -1,0 +1,615 @@
+{
+  "evidenceId": "approach-drains-2026-12-06",
+  "source": "Lantmäteriet dated orthophotos",
+  "scope": "The flagged release views were back-projected to national-grid positions. Two independent image readings used three primary and eight additional unlabeled windows on three dates, without proposed vectors or a water mask.",
+  "rasters": {
+    "april": {
+      "file": "2021/overview-2021.tif",
+      "date": "2021-04-18",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+    },
+    "may": {
+      "file": "2023/course-2023.tif",
+      "date": "2023-05-10",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    },
+    "west": {
+      "file": "2025/north-w-2025.tif",
+      "date": "2025-06-14",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+    },
+    "east": {
+      "file": "2025/north-e-2025.tif",
+      "date": "2025-06-14",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+    }
+  },
+  "method": "Along the original source way sample native band four every 0.125 m across each section. On each date, follow the contiguous dark bed nearest the interpreted seed, between its central brightness and the adjacent banks. At least two dated edges in a local five-section neighbourhood define the vegetated footprint. These widths describe the channel bed, not a surveyed water width or elevation.",
+  "reaches": [
+    {
+      "id": "tee-three-boundary",
+      "sourceWayId": "w49482240",
+      "sourceLineSha256": "6708b4a50bde66f7a8c5a65db5bca88c7828387ca80098caf863012ed9835c8b",
+      "fromMetres": 0,
+      "toMetres": 302.676,
+      "type": "no-distinct-open-water",
+      "note": "Grass and tree shadows cover the boundary beside the third tee. Farther southwest a narrow field furrow is possible. Three registered flights across the complete source way show no distinct open water. Retain the mapped alignment as contextual drainage."
+    },
+    {
+      "id": "fifth-approach-channel",
+      "sourceWayId": "w49482082",
+      "sourceLineSha256": "36c234a5eb1a6dd32a8508bfb37c23591e0014677cc9934612bd73b864b5beb4",
+      "fromMetres": 0,
+      "toMetres": 96,
+      "type": "vegetated-channel",
+      "note": "A continuous channel beside the farm track has a hooked southern end. Standing water is plausible in spring. Vegetation and deep shade cover the summer bed. Use damp ground for this reach.",
+      "sections": 49,
+      "searchCentres": [
+        [
+          0,
+          2.4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          8,
+          3.8
+        ],
+        [
+          12,
+          4.7
+        ],
+        [
+          20,
+          3.6
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          68,
+          3
+        ],
+        [
+          96,
+          3
+        ]
+      ],
+      "flights": [
+        "april",
+        "may",
+        "east"
+      ]
+    },
+    {
+      "id": "fifth-northern-crossing",
+      "sourceWayId": "w49482082",
+      "sourceLineSha256": "36c234a5eb1a6dd32a8508bfb37c23591e0014677cc9934612bd73b864b5beb4",
+      "fromMetres": 96,
+      "toMetres": 102,
+      "type": "no-distinct-open-water",
+      "note": "A transverse farm crossing separates the vegetated ditch from the pond to its north. The evidence cannot establish its underground construction."
+    },
+    {
+      "id": "range-boundary-channel",
+      "sourceWayId": "w1116909370",
+      "sourceLineSha256": "9118a59adb719c8db80c99e57223caa216cdd126c5e2e750c672c13f44a1575d",
+      "fromMetres": 0,
+      "toMetres": 284,
+      "type": "vegetated-channel",
+      "note": "A continuous agricultural drain south of the road has a vegetated bed. A June shadow from the eastern bank and occasional posts obscure the water surface. The road crossing remains dry.",
+      "sections": 143,
+      "searchCentres": [
+        [
+          0,
+          5
+        ],
+        [
+          16,
+          5.2
+        ],
+        [
+          26,
+          4.7
+        ],
+        [
+          46,
+          5.1
+        ],
+        [
+          56,
+          4.4
+        ],
+        [
+          66,
+          2.8
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          78,
+          -0.7
+        ],
+        [
+          86,
+          2.5
+        ],
+        [
+          102,
+          3.5
+        ],
+        [
+          130,
+          3.3
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          184,
+          1.3
+        ],
+        [
+          210,
+          1
+        ],
+        [
+          238,
+          -0.9
+        ],
+        [
+          266,
+          -1.7
+        ],
+        [
+          284,
+          -3
+        ]
+      ],
+      "flights": [
+        "april",
+        "may",
+        "west"
+      ]
+    }
+  ],
+  "nativeReleaseCameraObservations": {
+    "h02": {
+      "cam": {
+        "pos": [
+          437.7,
+          32.7,
+          -686.8
+        ],
+        "look": [
+          470.6,
+          18,
+          -759.7
+        ],
+        "mode": "green"
+      },
+      "probes": [
+        {
+          "pixel": [
+            568,
+            330
+          ],
+          "grid": [
+            669608.59,
+            6612053.55
+          ],
+          "way": "w49482240",
+          "chainage": 2.36
+        },
+        {
+          "pixel": [
+            579,
+            326
+          ],
+          "grid": [
+            669611.24,
+            6612055.91
+          ],
+          "way": "w49482240",
+          "chainage": 0
+        },
+        {
+          "pixel": [
+            590,
+            323
+          ],
+          "grid": [
+            669613.3,
+            6612056.47
+          ],
+          "way": "w49482240",
+          "chainage": 0
+        },
+        {
+          "pixel": [
+            607,
+            316
+          ],
+          "grid": [
+            669617.34,
+            6612059.28
+          ],
+          "way": "w49482240",
+          "chainage": 0
+        }
+      ]
+    },
+    "h05": {
+      "cam": {
+        "pos": [
+          323.6,
+          30.9,
+          -11.2
+        ],
+        "look": [
+          336.9,
+          18.8,
+          67.7
+        ],
+        "mode": "green"
+      },
+      "probes": [
+        {
+          "pixel": [
+            165,
+            410
+          ],
+          "grid": [
+            669510.47,
+            6611195.79
+          ],
+          "way": "w49482082",
+          "chainage": 16.4
+        },
+        {
+          "pixel": [
+            183,
+            406
+          ],
+          "grid": [
+            669509.99,
+            6611194.02
+          ],
+          "way": "w49482082",
+          "chainage": 14.65
+        },
+        {
+          "pixel": [
+            197,
+            401
+          ],
+          "grid": [
+            669509.82,
+            6611192.3
+          ],
+          "way": "w49482082",
+          "chainage": 12.94
+        },
+        {
+          "pixel": [
+            216,
+            398
+          ],
+          "grid": [
+            669509.27,
+            6611190.29
+          ],
+          "way": "w49482082",
+          "chainage": 8.93
+        },
+        {
+          "pixel": [
+            277,
+            397
+          ],
+          "grid": [
+            669505.24,
+            6611186.31
+          ],
+          "way": "w49482082",
+          "chainage": 3.26
+        }
+      ]
+    },
+    "range": {
+      "cam": {
+        "pos": [
+          -293.4,
+          152.6,
+          -616.7
+        ],
+        "look": [
+          -165.5,
+          14.8,
+          -383
+        ],
+        "mode": "tee"
+      },
+      "probes": [
+        {
+          "pixel": [
+            570,
+            620
+          ],
+          "grid": [
+            668918.52,
+            6611752.45
+          ],
+          "way": "w1116909370",
+          "chainage": 14.74
+        },
+        {
+          "pixel": [
+            600,
+            602
+          ],
+          "grid": [
+            668915.19,
+            6611744.43
+          ],
+          "way": "w1116909370",
+          "chainage": 23.41
+        },
+        {
+          "pixel": [
+            610,
+            598
+          ],
+          "grid": [
+            668913.45,
+            6611742.64
+          ],
+          "way": "w1116909370",
+          "chainage": 25.69
+        },
+        {
+          "pixel": [
+            620,
+            592
+          ],
+          "grid": [
+            668912.69,
+            6611739.18
+          ],
+          "way": "w1116909370",
+          "chainage": 29.2
+        },
+        {
+          "pixel": [
+            450,
+            691
+          ],
+          "grid": [
+            668929.0,
+            6611782.21
+          ],
+          "way": "w33918522",
+          "chainage": 1382.34
+        },
+        {
+          "pixel": [
+            480,
+            679
+          ],
+          "grid": [
+            668924.63,
+            6611777.58
+          ],
+          "way": "w33918522",
+          "chainage": 1385.31
+        },
+        {
+          "pixel": [
+            520,
+            650
+          ],
+          "grid": [
+            668923.31,
+            6611765.47
+          ],
+          "way": "w1116909370",
+          "chainage": 0.86
+        }
+      ]
+    },
+    "h11": {
+      "cam": {
+        "pos": [
+          -476.5,
+          29.4,
+          478.6
+        ],
+        "look": [
+          -430.8,
+          18.7,
+          544.3
+        ],
+        "mode": "green"
+      },
+      "probes": [],
+      "nearestPond": {
+        "id": "lm-water-661_66-7",
+        "meshVertices": 3410,
+        "onScreen": 0,
+        "viewportPixels": [
+          1280,
+          720
+        ],
+        "horizontalPixelBounds": [
+          1487.26,
+          3323.88
+        ],
+        "explanation": "The pond beside the twelfth green lies to the right of the eleventh approach camera. Its overhead footprint is visible."
+      }
+    },
+    "h12": {
+      "cam": {
+        "pos": [
+          -494.6,
+          27,
+          598.9
+        ],
+        "look": [
+          -543,
+          13.6,
+          611.3
+        ],
+        "mode": "green"
+      },
+      "probes": [
+        {
+          "pixel": [
+            250,
+            309
+          ],
+          "grid": [
+            668571.53,
+            6610596.48
+          ],
+          "way": "wet-reach-12-13",
+          "chainage": 546.65
+        },
+        {
+          "pixel": [
+            660,
+            306
+          ],
+          "grid": [
+            668555.47,
+            6610633.07
+          ],
+          "way": "wet-reach-12-13",
+          "chainage": 507.19
+        },
+        {
+          "pixel": [
+            920,
+            308
+          ],
+          "grid": [
+            668549.85,
+            6610659.14
+          ],
+          "way": "wet-reach-12-13",
+          "chainage": 480.52
+        }
+      ],
+      "controlledDraw": {
+        "areaPixels": [
+          1240,
+          25
+        ],
+        "absoluteChangeThreshold": 20,
+        "streamHiddenChangedPixels": 10167,
+        "pondsHiddenChangedPixels": 56,
+        "interpretation": "The bright horizontal strip is the surveyed stream viewed at a low angle. The separate photographic bank and dry-ground controls determine its extent."
+      }
+    }
+  },
+  "independentRead": {
+    "A": "No confident channel or open water. A possible field-edge ditch and a woodland linear object are unresolved. No road.",
+    "B": "Clear N-S ditch, probable water or deep shade, ending at a terminus about 30 m short of the road. No crossing under the road is visible. A parallel farm track runs beside it.",
+    "C": "Clear ditch in two reaches. It probably passes under the E-W road in a culvert near x of about 0.57-0.62. Water and shade cannot be told apart. The conifer shadows and tracks are not water."
+  },
+  "extendedImageRead": [
+    {
+      "window": "K",
+      "sourceWayId": "w49482240",
+      "chainage": 70,
+      "centreEpsg3006": [
+        669570.59,
+        6611997.56
+      ],
+      "widthMetres": 110,
+      "finding": "No drainage channel near the centre. The centre is maintained golf turf: an oval green, mown fairway stripes and one tree clump. The only linear feature is the diagonal edge of the arable field, with a narrow grass/scrub margin and a few trees, and it shows no incised bed. No water in any year (NIR bright for grass, mid-grey for the field). No interruption to describe."
+    },
+    {
+      "window": "P",
+      "sourceWayId": "w49482240",
+      "chainage": 155,
+      "centreEpsg3006": [
+        669520.97,
+        6611928.55
+      ],
+      "widthMetres": 120,
+      "finding": "No identifiable channel. The diagonal field-edge margin is rough grass with a mound or scrub patch, a few conifers and their shadows, next to golf fairway. The textured strip along the field edge might hide a shallow ditch, but no bed, banks or water show in any year, so I am not claiming one (low confidence either way). No open water."
+    },
+    {
+      "window": "W",
+      "sourceWayId": "w49482240",
+      "chainage": 260,
+      "centreEpsg3006": [
+        669459.63,
+        6611843.32
+      ],
+      "widthMetres": 125,
+      "finding": "A narrow dark straight line runs diagonally along the field boundary through the centre in 2021 and 2023. It may be a small field ditch or furrow, but this is uncertain. At the centre it is hidden under a tree clump and its shadows. It is visible again south-west of the trees toward the woodland. In 2025 the line is mostly lost in green vegetation and tree crowns. No open water in any year (no dark NIR signal apart from tree shadow). The central break is tree canopy and shadow, not a confirmed gap in the ditch."
+    },
+    {
+      "window": "G",
+      "sourceWayId": "w49482082",
+      "chainage": 98,
+      "centreEpsg3006": [
+        669509.72,
+        6611277.4
+      ],
+      "widthMetres": 65,
+      "finding": "A clear channel runs north–south just left of centre. To the north it widens into open water that is dark in both natural colour and NIR in 2021 and 2023. In 2025 the water is largely covered by vegetation in natural colour, but a dark NIR band still suggests some water. South of the widening, a narrow channel continues beside a gravel track, and in 2023 it is dark in NIR (likely water). At the centre in 2023, a light grey patch of bare soil/gravel crosses the channel where it narrows, matching a track running east. This looks like a fill or culvert crossing (culvert not visible). In 2021 the same spot is a narrow neck. In 2025 it is grassed or vegetated with a pale fence-like line along the east bank. A thin dark line, possibly a lateral ditch or a track/fence line (uncertain), runs south-east from the channel in all years."
+    },
+    {
+      "window": "T",
+      "sourceWayId": "w1116909370",
+      "chainage": 130,
+      "centreEpsg3006": [
+        668866.6,
+        6611649.4
+      ],
+      "widthMetres": 115,
+      "finding": "A continuous, well-defined diagonal ditch crosses the whole frame through the centre, with no central interruption. Near the top it bends where field margins meet; no separate branch is confirmed. The inset bed is dark from shade and vegetation in all years. There is no clearly identifiable open water surface: the dark NIR band matches shadow and wet vegetation. In 2025 the west bank is pale (bare or dry soil) and the bed is green-vegetated. Fence posts or markers appear in the field to the east."
+    },
+    {
+      "window": "V",
+      "sourceWayId": "w1116909370",
+      "chainage": 215,
+      "centreEpsg3006": [
+        668830.41,
+        6611572.49
+      ],
+      "widthMetres": 126,
+      "finding": "A continuous diagonal ditch runs through the centre with no central interruption. The bed is shaded and vegetated in 2021 and 2023 and densely green-vegetated in 2025. I see no clearly identifiable open water mid-frame. Near the bottom-left in 2025 there is a small dark patch that may be water, but this is uncertain. At the bottom, a tree-lined margin running east–west meets the ditch, which may be a junction or crossing, but it cannot be resolved at this scale."
+    },
+    {
+      "window": "Y",
+      "sourceWayId": "w1116909370",
+      "chainage": 297,
+      "centreEpsg3006": [
+        668789.0,
+        6611508.18
+      ],
+      "widthMetres": 130,
+      "finding": "Ditch junction near the centre: a diagonal ditch from the north-east meets an east–west ditch that runs off to the west. Both are dark in NIR in all years. In 2021 the east–west ditch has a pale bluish-grey band (possibly shallow water, ice or wet silt; uncertain). In 2023 that band is narrower and greyer. In 2025 it shows a brown, turbid-looking surface that is dark in NIR, the most convincing open water in this set. The diagonal ditch bed is shaded/vegetated and does not clearly show water. South-east of the junction is pale grass ground with trees and no visible channel continuation, so the drainage seems to turn west there. Whether the junction has a grass crossing or a culvert is uncertain."
+    },
+    {
+      "window": "M",
+      "sourceWayId": "w1116909370",
+      "chainage": 425,
+      "centreEpsg3006": [
+        668661.63,
+        6611514.97
+      ],
+      "widthMetres": 145,
+      "finding": "An east–west ditch runs just above the centre from near the road at top-left to a T-junction with a north–south ditch at the right edge. The north–south ditch continues south. A parallel ditch also runs beside the road at top-left. The east–west ditch is narrow with a shaded and vegetated inset bed, and no clearly identifiable open water. The north–south ditch is very dark in 2025 NIR, which could be water or deep shadow (uncertain). No central interruption is visible. The link with the roadside ditch at the west end is not clear."
+    }
+  ]
+}

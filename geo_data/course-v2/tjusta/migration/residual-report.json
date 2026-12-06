@@ -22,7 +22,7 @@
   "independentControlAnchors": 0,
   "canonicalOriginPromoted": false,
   "aggregate": {
-    "coordinatePairCount": 14912,
+    "coordinatePairCount": 15873,
     "outsideCourseVicinity5km": 0,
     "scopes": {
       "playingGeometry": {
@@ -61,9 +61,9 @@
         }
       },
       "courseVicinity5km": {
-        "coordinatePairCount": 14912,
+        "coordinatePairCount": 15873,
         "directFrameDelta": {
-          "count": 14912,
+          "count": 15873,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -82,7 +82,7 @@
             "z": 0
           },
           "residuals": {
-            "count": 14912,
+            "count": 15873,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -96,9 +96,9 @@
         }
       },
       "allInventoriedGeometry": {
-        "coordinatePairCount": 14912,
+        "coordinatePairCount": 15873,
         "directFrameDelta": {
-          "count": 14912,
+          "count": 15873,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -117,7 +117,7 @@
             "z": 0
           },
           "residuals": {
-            "count": 14912,
+            "count": 15873,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -136,13 +136,13 @@
     {
       "source": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "3004482801bf84bd88d7cd828669ded32bd3cd632cb72dbeeba58b2c5a302b0b"
+        "sha256": "64ebe3f3d0c04379266cc7d423b93d51b4ac13d03c029bde101e1c990d9611b8"
       },
       "output": {
         "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-        "sha256": "07549f615fc58e3de16d4ac140caf9ab85f41a7db9f37cb82407cc0dd2012526"
+        "sha256": "a574631cd680001cbd2b6af1db5e029079e8ab5c4a75933c5d76065a96418e77"
       },
-      "coordinatePairCount": 14912,
+      "coordinatePairCount": 15873,
       "ignoredMetadataPairCount": 18,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].ring.[]": 313,
@@ -164,21 +164,23 @@
         "infra.tracks.[].line.[]": 594,
         "scenery.bunkers.[].[]": 35,
         "scenery.fairways.[].[]": 33,
+        "scenery.mappedFeatures.[].practiceFlag.c": 3,
         "scenery.mappedFeatures.[].rings.[].[]": 161,
         "scenery.practiceGreens.[].[]": 137,
         "scenery.range.[].[]": 11,
         "scenery.rangeFacilities.bays.[]": 15,
         "scenery.rangeFacilities.poles.[].c": 3,
-        "streams.[].line.[]": 542,
-        "streams.[].reviewedBanks.[].[]": 688,
+        "streams.[].line.[]": 732,
+        "streams.[].reviewedBanks.[].[]": 1072,
         "vegetation.forest.[].[]": 986,
         "vegetation.scrub.[].[]": 76,
+        "vegetation.wetland.[].[]": 384,
         "vegetation.wood.[].[]": 727,
         "water.[].innerRings.[].[]": 41,
         "water.[].ring.[]": 891
       },
       "directFrameDelta": {
-        "count": 14912,
+        "count": 15873,
         "biasMetres": {
           "x": 0,
           "z": 0
@@ -197,7 +199,7 @@
           "z": 0
         },
         "residuals": {
-          "count": 14912,
+          "count": 15873,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -246,9 +248,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 14912,
+          "coordinatePairCount": 15873,
           "directFrameDelta": {
-            "count": 14912,
+            "count": 15873,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -267,7 +269,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 14912,
+              "count": 15873,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -281,9 +283,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 14912,
+          "coordinatePairCount": 15873,
           "directFrameDelta": {
-            "count": 14912,
+            "count": 15873,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -302,7 +304,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 14912,
+              "count": 15873,
               "biasMetres": {
                 "x": 0,
                 "z": 0

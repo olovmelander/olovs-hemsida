@@ -55,7 +55,8 @@ export function applyReviewedStreams(streams, features, local) {
         cursor = toMetres;
         continue;
       }
-      if (observation.type !== 'observed-open-water' || feature.geometry?.type !== 'MultiLineString' || feature.geometry.coordinates.length < 2) {
+      const vegetated = observation.type === 'vegetated-channel';
+      if ((!vegetated && observation.type !== 'observed-open-water') || feature.geometry?.type !== 'MultiLineString' || feature.geometry.coordinates.length < 2) {
         throw new Error(`Missing observed bank pairs in ${feature.id}`);
       }
       const banks = feature.geometry.coordinates.map(pair => {
@@ -66,7 +67,8 @@ export function applyReviewedStreams(streams, features, local) {
       if (widths.some(width => !(width > 0))) throw new Error(`Coincident banks in ${feature.id}`);
       const line = banks.map(([a, b]) => [+(0.5 * (a[0] + b[0])).toFixed(2), +(0.5 * (a[1] + b[1])).toFixed(2)]);
       result.push({ id: feature.id, kind: stream.kind, sourceWayId: stream.id, line,
-        w: +widths.toSorted((a, b) => a - b)[Math.floor(widths.length / 2)].toFixed(2), reviewedBanks: banks, observation });
+        w: +widths.toSorted((a, b) => a - b)[Math.floor(widths.length / 2)].toFixed(2), reviewedBanks: banks, observation,
+        ...(vegetated ? { contextOnly: true, waterSurfaceStatus: observation.type } : {}) });
       cursor = toMetres;
     }
     appendOriginal(length);

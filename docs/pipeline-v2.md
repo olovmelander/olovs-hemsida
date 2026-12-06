@@ -168,6 +168,8 @@ Greens, tees, fairways, bunkers and waste areas are traced from decisions. Each 
 (hole lines, tee decks by name, a seed per green, any ring a reviewer drew); the ground has `sand-decisions.json`
 and `layer-decisions.json` (practice areas, walls, bridges, plates, cart rows). Each entry says why.
 
+If dated imagery distinguishes vegetated drainage from open water, register the surveyed bank controls and private native rasters under `channelBedSurvey` in the routing's `mapping/course-input.json`. The compile step remeasures the registered sections before consuming the rings. A shifted section, stale flight or missing raster stops the rebuild. The two views use the same source footprint and observed surface. [Tjusta's wet, vegetated and dry controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
+
 On a ground with the shared layer builder, record water crossings in the adjacent `crossing-review.json`. Run
 `node packages/course-geo/mapping/crossing-review.mjs --config <build>/mapping/trace-config.json`.
 It intersects mapped channels with each routing and with roads, paths and cart paths inside the trace box.

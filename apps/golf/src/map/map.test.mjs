@@ -1289,6 +1289,26 @@ describe('what covers the ground', () => {
     expect(outlineOverLand('visby', [[1, 2], [3, 4], [5, 6]])).toBe(false);
   });
 
+  it('paints the two measured vegetated channel beds as wetland and the surveyed twelfth-hole channel as water', () => {
+    const map = courseFor('tjusta');
+    const { vectors } = packFor(packs.find(entry => entry.slug === 'tjusta'));
+    const waters = map.features.water.map(body => body.ring);
+    for (const id of ['fifth-approach-channel', 'range-boundary-channel', 'wet-reach-12-13']) {
+      const { reviewedBanks, contextOnly } = vectors.streams.find(stream => stream.id === id);
+      const ring = [...reviewedBanks.map(pair => pair[0]), ...reviewedBanks.map(pair => pair[1]).reverse()]
+        .map(([x, z]) => map.frame.toWorld(x, z));
+      if (id === 'wet-reach-12-13') {
+        expect(waters).toContainEqual(ring);
+      } else {
+        expect(contextOnly).toBe(true);
+        expect(map.features.wetland).toContainEqual(ring);
+        expect(waters).not.toContainEqual(ring);
+      }
+      expect(map.features.streams.some(line => line.id === id)).toBe(false);
+    }
+    expect(map.features.streams.some(line => line.id === 'tee-three-boundary')).toBe(false);
+  });
+
   it('draws the fifteen surveyed Tjusta mats on the same curved, fully supported strip in both modes', () => {
     const candidate = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
     const range = candidate.scenery.rangeFacilities;

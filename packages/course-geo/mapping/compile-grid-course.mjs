@@ -583,6 +583,13 @@ export function compileGridCourse({
   }
 
   const mPerLon = +(111320 * Math.cos(frame.latitude * Math.PI / 180)).toFixed(2);
+  const reviewedStreams = reviewedStreamsGeoJson
+    ? applyReviewedStreams(streams, requireEpsg3006Collection(reviewedStreamsGeoJson, 'stream banks'), local) : streams;
+  for (const stream of reviewedStreams) {
+    if (stream.waterSurfaceStatus !== 'vegetated-channel') continue;
+    const banks = stream.reviewedBanks;
+    vegetation.wetland.push([...banks.map(pair => pair[0]), ...banks.map(pair => pair[1]).reverse()]);
+  }
   const model = {
     version: 1,
     drawRecordVersion: 1,
@@ -593,7 +600,7 @@ export function compileGridCourse({
     seaLevel,
     holes,
     water,
-    streams: reviewedStreamsGeoJson ? applyReviewedStreams(streams, requireEpsg3006Collection(reviewedStreamsGeoJson, 'stream banks'), local) : streams,
+    streams: reviewedStreams,
     coast: [],
     vegetation,
     infra,

@@ -127,7 +127,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
       ...(item.id ? { id: item.id } : {}) }));
   const streams = vectors.streams ?? [];
-  const surveyedWater = streams.filter(stream => stream.reviewedBanks?.length >= 2).map(stream => ({
+  const surveyedWater = streams.filter(stream => !stream.contextOnly && stream.reviewedBanks?.length >= 2).map(stream => ({
     ring: [...stream.reviewedBanks.map(pair => pair[0]), ...stream.reviewedBanks.map(pair => pair[1]).reverse()],
   }));
   const far = validSurroundings(surroundings);

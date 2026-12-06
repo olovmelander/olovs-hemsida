@@ -18,6 +18,10 @@
  "infrastructure": "infrastructure.geojson",
  "context": "context.geojson",
  "reviewedStreams": "reviewed-stream-banks.geojson",
+ "channelBedSurvey": {
+  "controls": "../../geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+  "rasterDirectory": "../cache/ortho"
+ },
  "farBuildings": "far-buildings.json",
  "fineTerrain": {
   "path": "../../packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32",

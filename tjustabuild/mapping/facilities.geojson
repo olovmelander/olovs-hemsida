@@ -78,6 +78,54 @@
   },
   {
    "type": "Feature",
+   "id": "chipping-target-1-flag",
+   "properties": {
+    "kind": "practice_flag",
+    "parentFacilityId": "chipping-target-1",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669068.08,
+     6611672.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chipping-target-2-flag",
+   "properties": {
+    "kind": "practice_flag",
+    "parentFacilityId": "chipping-target-2",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669100.28,
+     6611663.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "chipping-target-3-flag",
+   "properties": {
+    "kind": "practice_flag",
+    "parentFacilityId": "chipping-target-3",
+    "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     669092.21,
+     6611646.71
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "range-pole-south",
    "properties": {
     "kind": "range_pole",

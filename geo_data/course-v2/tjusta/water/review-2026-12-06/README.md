@@ -44,12 +44,17 @@ Across the full 20–250 m band Fysingen's indexed forest over NMD open cells dr
 
 ## Reproduction
 
+The blind release views raised three further apparent breaks. At the second approach, three dates and four image windows show only grass, trees and a field-edge furrow beside the third tee. The 302.68 m mapped line carries context. At the fifth approach and beside the range, three flights agree on the vegetated bed. The candidate draws the 96 m and 284 m reaches as damp ground, using 49 and 143 measured sections respectively. Every section had readable edges on at least two dates. A farm crossing near chainage 98 m on the fifth interrupts the surface. The channel at the range road has grass and exposed headwalls on opposite sides. The imagery leaves current water levels and subsurface connections unresolved. The original surveyed water by 12 still reproduces across 344 sections to within 1 cm. [Sections, source hashes and independent image reads](approach-drains.json)
+
+The apparent missing pond on 11 is visible in the overhead. With the saved 1280 × 720 approach camera its 3,410 drawn mesh vertices project to x = 1,487–3,324. The bright strip across 12 is water. Hiding only streams changed 10,167 pixels in the recorded band, while hiding only pond geometry changed 56. [Camera and surface observations](approach-drains.json)
+
 Run these commands from the repository root in the registered source environment. The uncommitted source rasters stay under their configured cache roots. Use a staged checkout for pack publication.
 
 ```text
 pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/verify-drain-imagery.py --cache tjustabuild/cache/hydro-20261206/rgbi --fetch-missing
 pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/prepare-vista-water.py --cache tjustabuild/cache/water
 pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/verify-stream-banks.py --mosaic tjustabuild/cache/trees-2026-12-06/ortho/2025/mosaic-2025-032.json
+pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python packages/course-geo/mapping/verify_channel_beds.py --config tjustabuild/mapping/course-input.json
 node packages/course-geo/mapping/compile-grid-course.mjs --config tjustabuild/mapping/course-input.json
 node packages/course-pack/emit-pack.mjs tjustabuild <staged-course-directory> tjusta
 pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/prepare-shore-cover.py --fetch-missing

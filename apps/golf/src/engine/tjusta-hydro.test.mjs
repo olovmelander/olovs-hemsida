@@ -14,9 +14,24 @@ const wayIds = new Set(reviews.map(r => r.properties.sourceWayId));
 const ways = read('mapping/context.geojson').features.filter(f => wayIds.has(f.id))
   .map(f => ({ id: f.id, kind: f.properties.tags.waterway, w: 1, line: f.geometry.coordinates.map(local) }));
 const streams = applyReviewedStreams(ways, reviews, local);
-const observed = streams.find(s => s.reviewedBanks);
+const observed = streams.find(s => s.id === 'wet-reach-12-13');
 
 describe('observed stream reaches', () => {
+  it('keeps the photographed beds on five and the range as damp ground, and the head by the third tee dry', () => {
+    const model = read('course-model.json');
+    for (const [id, sections] of [['fifth-approach-channel', 49], ['range-boundary-channel', 143]]) {
+      const channel = streams.find(s => s.id === id);
+      expect(channel.reviewedBanks, id).toHaveLength(sections);
+      expect(channel.waterSurfaceStatus).toBe('vegetated-channel');
+      const ring = [...channel.reviewedBanks.map(pair => pair[0]), ...channel.reviewedBanks.map(pair => pair[1]).reverse()];
+      expect(model.vegetation.wetland).toContainEqual(ring);
+      expect(buildStreamWater([channel], () => 10).runs, id).toBe(0);
+    }
+    const boundary = streams.filter(s => s.sourceWayId === 'w49482240');
+    expect(boundary.map(s => s.id)).toEqual(['tee-three-boundary']);
+    expect(buildStreamWater(boundary, () => 10).runs).toBe(0);
+    expect(streams.find(s => s.id === 'fifth-northern-crossing').contextOnly).toBe(true);
+  });
   it('retains the rest of each source way and preserves the mapped bridge side of the seventh', () => {
     expect(streams.filter(s => s.sourceWayId === 'w34627498')).toHaveLength(3);
     const seventh = streams.filter(s => s.sourceWayId === 'w293867846');

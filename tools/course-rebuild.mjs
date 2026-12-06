@@ -106,8 +106,11 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).flatMap(b => {
       const file = `${b}/mapping/context-config.json`;
       const survey = has(file) && JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).reviewedRoads;
+      const input = `${b}/mapping/course-input.json`;
+      const banks = JSON.parse(fs.readFileSync(path.join(root, input), 'utf8')).channelBedSurvey;
       return [...(survey ? [python('packages/course-geo/mapping/prepare-osm-context.py', '--config', file)] : []),
-        node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`)];
+        ...(banks ? [python('packages/course-geo/mapping/verify_channel_beds.py', '--config', input)] : []),
+        node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', input)];
     })),
     step('facilities', 'the club campus and measured practice equipment, photographed sides reviewed before publishing',
       facilityCommands(groundId,root), { gate: 'Inspect the private photo/model comparisons and record each photographed side before copying the campus.' }),
