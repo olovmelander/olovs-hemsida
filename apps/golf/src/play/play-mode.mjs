@@ -45,7 +45,7 @@ import {
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { afterPlayerPanels, PLAY_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
 import { createPlayPersistence, recoverPlayWrites } from './play-persistence.mjs';
-import { conditionsFor, groundWith, strokeWind } from './conditions.mjs';
+import { conditionsFor, groundWith, strokeWind, GREEN_SPEEDS, GIMME_RANGES } from './conditions.mjs';
 import { createHoleMap } from './hole-map.mjs';
 import { createPlayWorld } from './play-world.mjs';
 import { createPlayCamera } from './play-camera.mjs';
@@ -95,18 +95,21 @@ function readSettings() {
     bigMap: s.bigMap,
     palette: PLAY_PALETTES.some(p => p.id === savedPal) ? savedPal : 'default',
     handed: savedHand === 'left' ? 'left' : 'right',
+    greenSpeed: GREEN_SPEEDS[s.greenSpeed] ? s.greenSpeed : 'standard',
+    gimme: GIMME_RANGES[s.gimme] ? s.gimme : 'short',
+    greenGrid: s.greenGrid !== false,
   };
 }
-function saveSettings({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed }) {
+function saveSettings({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed, greenSpeed, gimme, greenGrid }) {
   try {
     const store = getPlayStorage();
-    store?.setItem(PLAY_KEYS.settings, JSON.stringify({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed }));
+    store?.setItem(PLAY_KEYS.settings, JSON.stringify({ difficulty, method, sound, gallery, flyover, bigMap, palette, handed, greenSpeed, gimme, greenGrid }));
     if (palette) store?.setItem('banvy-play-palette', palette);
     if (handed) store?.setItem('banvy-play-handed', handed);
   } catch {}
 }
 
-const KEY_HELP = 'Trycksving: mellanslag · Sikta ← → · Klubba ↑ ↓ · Slag T · Form Q E · Höjd W S · Spinn Z X · Målvy F · Övningssving V · Byt hål K · Repris R · Kamera C · Green G';
+const KEY_HELP = 'Trycksving: mellanslag · Sikta ← → · Klubba/längd ↑ ↓ · Slag T · Form Q E · Höjd W S · Spinn Z X · Målvy F · Greengrid Y · Övningssving V · Byt hål K · Repris R · Kamera C · Green G';
 const PAD_HELP = 'Vänster spak siktar · höger spak svingar · LB RB klubba · X slag · ←→ form · ↑↓ höjd · LT RT spinn · Y kamera · Back repris';
 /* The lights, as the course's drawer shows them: Nu first, each as its own sky. */
 const NOW_SKY = 'conic-gradient(from 200deg, #294885, #8295ba, #d3b89a, #568bc6, #294885)';
@@ -201,6 +204,7 @@ async function startPlay(h, query) {
     onClearTarget: () => clearTarget(),
     onHolePicker: () => openMenu('holes'),
     onTargetZoom: () => toggleTargetZoom(),
+    onGridToggle: () => toggleGreenGrid(),
     onPracticeSwing: () => startPracticeSwing(),
     onMulligan: () => takeMulligan(),
     onPinToggle: () => togglePin(),
@@ -241,29 +245,102 @@ async function startPlay(h, query) {
   glow.needsUpdate = true; glow.colorSpace = THREE.SRGBColorSpace;
   const halo = new THREE.Sprite(new THREE.SpriteNodeMaterial({ map: glow, transparent: true, opacity: .8, depthWrite: false }));
   halo.renderOrder = 3; halo.visible = false; h.scene.add(halo);
-  const markerMaterial = new THREE.MeshBasicNodeMaterial({ color: '#f0a23a', transparent: true, opacity: .95, depthTest: false, depthWrite: false });
-  const marker = new THREE.Mesh(new THREE.RingGeometry(.75, 1.05, 48), markerMaterial);
-  marker.rotation.x = -Math.PI / 2; marker.renderOrder = 3; marker.visible = false; h.scene.add(marker);
-  // Where the ball may land: an ellipse across the aim (the swing's likely spread).
-  const spread = new THREE.Group();
-  const spreadFill = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicNodeMaterial({ color: '#f0a23a', transparent: true, opacity: .14, depthTest: false, depthWrite: false }));
-  const spreadEdge = new THREE.Mesh(new THREE.RingGeometry(.95, 1, 72), new THREE.MeshBasicNodeMaterial({ color: '#ffd28a', transparent: true, opacity: .75, depthTest: false, depthWrite: false }));
-  for (const m of [spreadFill, spreadEdge]) { m.rotation.x = -Math.PI / 2; m.renderOrder = 3; spread.add(m); }
-  spread.visible = false; h.scene.add(spread);
+  const depthSign = h.renderer?.reversedDepthBuffer === true ? 1 : -1;
+  const makeTerrainLoop = (segments, color, opacity) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((segments + 1) * 3), 3));
+    const mat = new THREE.LineBasicNodeMaterial({ color, transparent: true, opacity, depthWrite: false });
+    mat.polygonOffset = true;
+    mat.polygonOffsetFactor = depthSign * 6;
+    mat.polygonOffsetUnits = depthSign * 12;
+    const line = new THREE.Line(geo, mat);
+    line.renderOrder = 4; line.visible = false; line.frustumCulled = false;
+    h.scene.add(line);
+    return line;
+  };
+  const makeTerrainSegments = (segmentCount, color, opacity) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segmentCount * 2 * 3), 3));
+    const mat = new THREE.LineBasicNodeMaterial({ color, transparent: true, opacity, depthWrite: false });
+    mat.polygonOffset = true;
+    mat.polygonOffsetFactor = depthSign * 7;
+    mat.polygonOffsetUnits = depthSign * 14;
+    const line = new THREE.LineSegments(geo, mat);
+    line.renderOrder = 4; line.visible = false; line.frustumCulled = false;
+    h.scene.add(line);
+    return line;
+  };
+  const updateTerrainLoop = (line, cx, cz, rx, rz, yawAngle = 0, lift = 0.065) => {
+    const pos = line.geometry.attributes.position;
+    const arr = pos.array;
+    const segs = pos.count - 1;
+    const cy = heightAt(cx, cz);
+    const sinY = Math.sin(yawAngle), cosY = Math.cos(yawAngle);
+    line.position.set(cx, cy, cz);
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const lx = Math.cos(a) * rx, lz = Math.sin(a) * rz;
+      const wx = cx + lx * cosY + lz * sinY;
+      const wz = cz - lx * sinY + lz * cosY;
+      const k = i * 3;
+      arr[k] = wx - cx;
+      arr[k + 1] = heightAt(wx, wz) - cy + lift;
+      arr[k + 2] = wz - cz;
+    }
+    pos.needsUpdate = true;
+  };
+  const updateMarkerCross = (line, cx, cz, radius, lift = 0.065) => {
+    const pos = line.geometry.attributes.position;
+    const arr = pos.array;
+    const cy = heightAt(cx, cz);
+    line.position.set(cx, cy, cz);
+    const inner = radius * 0.62, outer = radius * 1.24;
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const x1 = cx + ca * inner, z1 = cz + sa * inner;
+      const x2 = cx + ca * outer, z2 = cz + sa * outer;
+      const k = i * 6;
+      arr[k] = x1 - cx; arr[k + 1] = heightAt(x1, z1) - cy + lift; arr[k + 2] = z1 - cz;
+      arr[k + 3] = x2 - cx; arr[k + 4] = heightAt(x2, z2) - cy + lift; arr[k + 5] = z2 - cz;
+    }
+    pos.needsUpdate = true;
+  };
+  const updateWindArrow = (line, x0, z0, x1, z1) => {
+    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
+    if (len < 1.5) { line.visible = false; return; }
+    const ux = dx / len, uz = dz / len, rx = -uz, rz = ux;
+    const head = Math.min(2.6, Math.max(0.9, len * 0.24));
+    const bx = x1 - ux * head, bz = z1 - uz * head;
+    const lx = bx + rx * head * 0.52, lz = bz + rz * head * 0.52;
+    const rxp = bx - rx * head * 0.52, rzp = bz - rz * head * 0.52;
+    const pos = line.geometry.attributes.position;
+    const arr = pos.array;
+    const y0 = heightAt(x0, z0) + 0.14, y1 = heightAt(x1, z1) + 0.14;
+    const yL = heightAt(lx, lz) + 0.14, yR = heightAt(rxp, rzp) + 0.14;
+    arr[0] = x0; arr[1] = y0; arr[2] = z0; arr[3] = x1; arr[4] = y1; arr[5] = z1;
+    arr[6] = x1; arr[7] = y1; arr[8] = z1; arr[9] = lx; arr[10] = yL; arr[11] = lz;
+    arr[12] = x1; arr[13] = y1; arr[14] = z1; arr[15] = rxp; arr[16] = yR; arr[17] = rzp;
+    pos.needsUpdate = true;
+    line.visible = true;
+  };
+  // Open terrain-conforming target reticle + crosshairs + dispersion contour (never covers the Detailed 3D green grid).
+  const marker = makeTerrainLoop(48, '#f6b654', 0.96);
+  const markerCross = makeTerrainSegments(4, '#ffe1a8', 0.88);
+  const spread = makeTerrainLoop(64, '#ffd28a', 0.68);
+  const windArrow = makeTerrainSegments(3, '#8de2ff', 0.85);
   const DOTS = 60;
   const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 8, 6), new THREE.MeshBasicNodeMaterial({ color: '#ffffff', transparent: true, opacity: .85, depthWrite: false }), DOTS);
   dots.renderOrder = 3; dots.count = 0; dots.frustumCulled = false; h.scene.add(dots);
   /* The run after the landing ring: flat discs along the ground to where the planned swing
-     stops, and a small ring there. A soft long club lands short and runs up to the pin;
-     without the run its ring alone read as a shot coming up short. */
+     stops, and a small terrain-conforming ring there. */
   const RUN_DOTS = 40;
-  const runMaterial = new THREE.MeshBasicNodeMaterial({ color: '#ffffff', transparent: true, opacity: .8, depthTest: false, depthWrite: false });
-  const runDots = new THREE.InstancedMesh(new THREE.CircleGeometry(.16, 16).rotateX(-Math.PI / 2), runMaterial, RUN_DOTS);
+  const runMaterial = new THREE.MeshBasicNodeMaterial({ color: '#ffffff', transparent: true, opacity: .78, depthTest: false, depthWrite: false });
+  const runDots = new THREE.InstancedMesh(new THREE.CircleGeometry(.14, 16).rotateX(-Math.PI / 2), runMaterial, RUN_DOTS);
   runDots.renderOrder = 3; runDots.count = 0; runDots.frustumCulled = false; h.scene.add(runDots);
-  const restMark = new THREE.Mesh(new THREE.RingGeometry(.42, .6, 40), runMaterial);
-  restMark.rotation.x = -Math.PI / 2; restMark.renderOrder = 3; restMark.visible = false; h.scene.add(restMark);
+  const restMark = makeTerrainLoop(36, '#ffffff', 0.8);
   const tracer = createRibbonTracer({ scene: h.scene, camera: h.camera });
-  const greenRead = createGreenRead({ scene: h.scene, heightAt });
+  const greenRead = createGreenRead({ scene: h.scene, heightAt, depthSign });
   hud.help(KEY_HELP);
   const holeMap = createHoleMap({
     parent: hud.mapSlot, surfaceAt: world.surfaceAt, heightAt, trees: world.trees,
@@ -289,10 +366,11 @@ async function startPlay(h, query) {
   let strokeFrom = [0, 0], pending = null, planned = 1, eventIdx = 0, clock = 0, teeSpot = null;
   let setup = { ...STOCK_SETUP }, quality = null, slope = null, nextPlugged = false;
   let backTween = null, last = null, replay = null, fly = null, bestShotReplay = null;
-  let targetDist = null, view = 'bakom', conditions = null, clean = false, mapMarks = null, flightMarks = [], mapClock = 0, menuTab = 'game';
+  let targetDist = null, puttAimDist = null, view = 'bakom', flightCamMode = 'broadcast', conditions = null, clean = false, mapMarks = null, flightMarks = [], mapClock = 0, menuTab = 'game';
   let practice = null, pluggedLie = false, pinIn = true, dropMode = false, practiceSwing = false;
   let heartbeatInfo = null, heartbeatPulseAt = 0, apexTime = 0, spinNudges = 0;
   let ntp = null;
+  const seenFlyovers = new Set();
   const _proj = new THREE.Vector3();
   let initializingPractice = directPractice || startChallenge;
   const club = () => bag[clubIndex];
@@ -318,6 +396,7 @@ async function startPlay(h, query) {
     },
     onStrike: input => strike(input),
     onCancel: () => { if (state === 'address') { golfer.paused = false; golfer.rate = 1; golfer.play(`Address${swingName()}`, { fade: .2 }); hud.power(''); } },
+    onTargetCross: () => { if (state === 'address') { audio.ui('tick'); pads.rumble(.16, 35); } },
   });
 
   golfer.onImpact = () => {
@@ -345,7 +424,8 @@ async function startPlay(h, query) {
   function refreshConditions() {
     const light = lightNow();
     conditions = conditionsFor({ preset: light.preset, wetness: GROUND_WETNESS[light.preset] ?? null,
-      snow: Boolean(globalThis.V3D?.winter?.().snow), weather: light.choice === 'nu' ? light.weather : null });
+      snow: Boolean(globalThis.V3D?.winter?.().snow), weather: light.choice === 'nu' ? light.weather : null,
+      greenSpeed: settings.greenSpeed });
     conditions.gustMs = Number.isFinite(light.weather?.gustMs) ? light.weather.gustMs : null;
     world.setGround(groundWith(conditions), conditions.plug);
     ballMaterial.color.set(conditions.ball);
@@ -401,6 +481,7 @@ async function startPlay(h, query) {
     yaw = Math.atan2(x - ball.x, z - ball.z);
     mood.nudgeGlance(.22);
     targetDist = d;
+    puttAimDist = null;
     if (!putting() && lie !== 'green') {
       // The caddie's club for the target, as it plays from this lie.
       const pick = suggestShot(bag, playsTo([x, z]).total / Math.max(.6, quality?.speed ?? 1), lie);
@@ -410,9 +491,44 @@ async function startPlay(h, query) {
     reAddress();
   }
   function clearTarget() {
-    if (targetDist == null) return;
+    if (targetDist == null && puttAimDist == null) return;
     targetDist = null;
+    puttAimDist = null;
     if (state === 'address') { plan(); showHud(); preview(); scheduleInputSave(); }
+  }
+  /** Adjust planned putt pace on the green (↑/↓) or target landing distance in Målvy (↑/↓). */
+  function adjustPuttDistance(deltaM) {
+    if (state !== 'address' || !putting()) return;
+    const base = puttAimDist ?? (planned * puttRange);
+    puttAimDist = clamp(Math.round((base + deltaM) * 10) / 10, 0.4, 42);
+    puttRange = puttRangeFor(Math.max(toCup(), puttAimDist));
+    audio.ui('tick');
+    plan(); showHud(); preview();
+  }
+  function adjustTargetDistance(deltaM) {
+    if (state !== 'address' || putting()) return;
+    const base = targetDist ?? Math.min(toCup(), reachOf());
+    const maxD = Math.max(toCup() + 30, (bag[0]?.carry || 240) * 1.15);
+    targetDist = clamp(Math.round(base + deltaM), 12, maxD);
+    // Automatically step club if target moves well outside the current club's natural window
+    const curReach = reachOf();
+    if (targetDist > curReach * 1.06 || targetDist < curReach * 0.48) {
+      const aimAt = targetPoint();
+      const pick = suggestShot(bag, playsTo(aimAt).total / Math.max(.6, quality?.speed ?? 1), lie);
+      const nextIdx = bag.indexOf(pick.club);
+      if (nextIdx >= 0 && nextIdx !== clubIndex) {
+        clubIndex = nextIdx;
+        setup = fitSetup(club(), { ...STOCK_SETUP, type: pick.type }, lie);
+        audio.ui('club');
+      } else {
+        audio.ui('tick');
+      }
+    } else {
+      audio.ui('tick');
+    }
+    stand();
+    frameView();
+    plan(); showHud(); preview(); showGreenRead(); scheduleInputSave();
   }
 
   /* -- the camera's views (Bakom, Målvy/Låg putt/Bakom hål, Översikt, Greenen, Fri) -- */
@@ -455,6 +571,15 @@ async function startPlay(h, query) {
     if (putting()) setView(view === 'lagputt' ? 'bakom' : 'lagputt');
     else setView(view === 'mal' ? 'bakom' : 'mal');
   }
+  function toggleGreenGrid() {
+    if (state !== 'address') return;
+    settings.greenGrid = !settings.greenGrid;
+    saveSettings(settings);
+    audio.ui('tick');
+    showGreenRead();
+    syncQuickBar();
+    hud.flash(settings.greenGrid ? 'Greengrid på' : 'Greengrid av', '', 1200);
+  }
   function startPracticeSwing() {
     if (state !== 'address') return;
     if (view !== 'bakom') { setView('bakom'); cam.snap(); }
@@ -491,8 +616,24 @@ async function startPlay(h, query) {
     address(true);
     practice.origin = position();
     practice.attempt = position();
+    practice.hits = [];
+    hud.practiceLab(null);
     audio.ui('tick');
     hud.banner('Ny träningspunkt', `${LIE_NAME[lie] || lie} · ${metres(toCup())} m till hål`, '', 2000);
+  }
+  function updatePracticeLab() {
+    if (!practice || !practice.hits.length) { hud.practiceLab(null); return; }
+    const hits = practice.hits;
+    const avgCarry = hits.reduce((s, x) => s + x.carry, 0) / hits.length;
+    const valid = hits.filter(x => x.miss != null);
+    let spreadR = null;
+    if (valid.length >= 2) {
+      const cx = valid.reduce((s, x) => s + x.pos[0], 0) / valid.length;
+      const cz = valid.reduce((s, x) => s + x.pos[1], 0) / valid.length;
+      spreadR = valid.reduce((s, x) => s + Math.hypot(x.pos[0] - cx, x.pos[1] - cz), 0) / valid.length;
+    }
+    const bestMiss = valid.length ? Math.min(...valid.map(x => x.miss)) : null;
+    hud.practiceLab({ count: practice.count, avgCarry, spreadR, bestMiss });
   }
   function takeMulligan() {
     if (!round.mulligans || practice || ntp || state !== 'address' || !last) return;
@@ -508,11 +649,22 @@ async function startPlay(h, query) {
     audio.ui('tick');
     hud.banner('Mulligan', 'Slaget ogiltigförklarat · slå om', '', 2000);
   }
+  function gridAvailableNow() {
+    if (state !== 'address' || clean) return false;
+    if (toCup() <= 32) return true;
+    if (view === 'mal' || view === 'green') {
+      const pt = view === 'mal' ? aimPoint() : new THREE.Vector3(cup[0], cup[2], cup[1]);
+      return Math.hypot(pt.x - cup[0], pt.z - cup[1]) <= 34 || world.surfaceAt(pt.x, pt.z) === 'green';
+    }
+    return false;
+  }
   function syncQuickBar() {
     const canMulligan = Boolean(round.mulligans && !practice && !ntp && state === 'address' && last && holeCard(round, round.current).shots.length > 0);
     hud.quick({
       putting: putting(),
       zoomActive: putting() ? view === 'lagputt' : view === 'mal',
+      gridAvailable: gridAvailableNow(),
+      gridOn: settings.greenGrid,
       pinIn,
       dropAvailable: Boolean(practice && !ntp && state === 'address'),
       dropActive: dropMode,
@@ -527,7 +679,12 @@ async function startPlay(h, query) {
 
   /* -- the hole map's marks ------------------------------------------------------------ */
   function updateMap(extra = {}) {
-    mapMarks = { ball: [ball.x, ball.z], pin: [cup[0], cup[1]], strokes: holeCard(round, round.current).shots, target: targetPoint(), ...extra };
+    mapMarks = {
+      ball: [ball.x, ball.z], pin: [cup[0], cup[1]], strokes: holeCard(round, round.current).shots, target: targetPoint(),
+      carryRadius: putting() ? null : reachOf(),
+      practiceHits: practice?.hits?.length ? practice.hits.map(x => x.pos) : null,
+      ...extra,
+    };
     holeMap.marks(mapMarks);
   }
 
@@ -592,7 +749,8 @@ async function startPlay(h, query) {
     // The goal: a set target, or the pin. Lätt plans for how it plays; otherwise the line is the flat distance and the chips say the rest.
     const goal = aimAt ? (easy ? playsTo(aimAt).total : targetDist) : (easy ? playsNow().total : toCup());
     if (c.cat === 'putter') {
-      planned = Math.min(1.1, goal / puttRange);
+      const puttGoal = puttAimDist ?? goal;
+      planned = clamp(puttGoal / puttRange, .04, 1.1);
     } else {
       const reach = Math.min(goal, c.carry * 1.3);
       const end = aimAt || [cup[0], cup[1]];
@@ -643,11 +801,11 @@ async function startPlay(h, query) {
       sideSlopeCm = (heightAt(mx - rx * 0.6, mz - rz * 0.6) - heightAt(mx + rx * 0.6, mz + rz * 0.6)) / 1.2 * toCup() * 55;
     }
     const caddie = state === 'address' ? caddieAdvice({
-      toPin: toCup(), plays: pl, windMs: ms, windWord, lie, quality, hazards, putt, sideSlopeCm, clubName: club().name,
+      plays: pl, lie, quality, putt, sideSlopeCm, stimp: conditions.stimp,
     }) : '';
     hud.shot({ toPin: toCup(), lie: LIE_NAME[lie] || lie, liePct: putt ? null : quality?.pct, slope: words,
       lieTitle: [quality?.label, words].filter(Boolean).join(' · '), plays, playsTitle, green, target, hazards,
-      cond: { label: conditions.label, note: conditions.note }, caddie,
+      cond: { label: conditions.label, note: conditions.note }, caddie, stimpLabel: conditions.stimpLabel,
       windMs: ms, windDeg: -rel, windWord,
       windLabel: `Vind ${ms.toFixed(1)} m/s, ${along}${gust > ms + 1.5 ? `, byar till ${Math.round(gust)} m/s` : ''}. Pilen visar vart vinden blåser; upp är mot målet.` });
     const shotType = fitSetup(club(), setup, lie).type;
@@ -657,17 +815,20 @@ async function startPlay(h, query) {
     syncQuickBar();
   }
   function showGreenRead() {
-    if (state !== 'address') { greenRead.hide(); return; }
+    if (state !== 'address' || clean || !settings.greenGrid) { greenRead.hide(); return; }
     const isGreen = (x, z) => world.surfaceAt(x, z) === 'green';
+    const ring = hole().green?.ring || null;
+    const pin = [cup[0], cup[1]];
+    const cacheKey = ring ? round.current : null;
     if (toCup() <= 32) {
-      greenRead.show({ from: [ball.x, ball.z], to: [cup[0], cup[1]], isGreen });
+      greenRead.show({ from: [ball.x, ball.z], to: pin, isGreen, ring, pin, cacheKey });
       return;
     }
-    // In Target Zoom (Målvy) or Green view, also show the 3D contour grid around the pin/landing zone!
+    // In Target Zoom (Målvy) or Green view, show the exact Detailed 3D green grid around the green/pin!
     if (view === 'mal' || view === 'green') {
       const pt = view === 'mal' ? aimPoint() : new THREE.Vector3(cup[0], cup[2], cup[1]);
       if (Math.hypot(pt.x - cup[0], pt.z - cup[1]) <= 34 || isGreen(pt.x, pt.z)) {
-        greenRead.show({ from: [pt.x, pt.z], to: [cup[0], cup[1]], isGreen, margin: 7 });
+        greenRead.show({ from: [pt.x, pt.z], to: pin, isGreen, ring, pin, cacheKey, margin: 7 });
         return;
       }
     }
@@ -696,6 +857,7 @@ async function startPlay(h, query) {
   function address(snap = false, savedPosition = null) {
     refreshConditions();
     targetDist = null;
+    puttAimDist = null;
     if (view === 'fri') h.controls.enabled = false;
     view = 'bakom'; hud.view('Bakom');
     if (savedPosition) nextPlugged = savedPosition.plugged === true;
@@ -764,7 +926,11 @@ async function startPlay(h, query) {
     if (state !== 'address') return;
     const prev = clubIndex;
     clubIndex = Math.max(0, Math.min(bag.length - 1, clubIndex + d));
-    if (clubIndex !== prev) audio.ui('club');
+    if (clubIndex !== prev) {
+      audio.ui('club');
+      puttAimDist = null;
+      if (practice?.hits?.length) { practice.hits = []; hud.practiceLab(null); }
+    }
     setup = setupForClub(setup, from, club(), lie);
     reAddress();
   }
@@ -809,12 +975,12 @@ async function startPlay(h, query) {
   }
   function preview() {
     const level = DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
-    marker.visible = false; dots.count = 0; spread.visible = false; runDots.count = 0; restMark.visible = false;
-    if (state !== 'address') return;
+    marker.visible = false; markerCross.visible = false; dots.count = 0; spread.visible = false; windArrow.visible = false; runDots.count = 0; restMark.visible = false;
+    if (state !== 'address') { hud.targetTag(null); return; }
     const putt = putting();
     // Svår shows nothing ahead: the map has only the aim line.
     const aimEnd = targetPoint() || [ball.x + Math.sin(yaw) * Math.min(toCup(), putt ? toCup() : reachOf()), ball.z + Math.cos(yaw) * Math.min(toCup(), putt ? toCup() : reachOf())];
-    if (level.preview === 'none' || clean) { updateMap({ aim: aimEnd }); return; }
+    if (level.preview === 'none' || clean) { hud.targetTag(null); updateMap({ aim: aimEnd }); return; }
     const base = { club: club(), power: planned, yaw, lie, difficulty: settings.difficulty, puttRange, setup, quality, slope, greenRoll: conditions.greenRoll };
     const windNow = level.preview === 'full' ? wind() : [0, 0];
     const result = simulateLaunch(launchFor(base), windNow);
@@ -830,26 +996,49 @@ async function startPlay(h, query) {
         lastDot = q; m.makeTranslation(q[1], heightAt(q[1], q[3]) + .02, q[3]); dots.setMatrixAt(k++, m);
       }
       dots.count = k; dots.instanceMatrix.needsUpdate = true;
+      // Show a crisp open terrain-conforming putt aim ring when the player dials putt pace with ↑/↓.
+      if (puttAimDist != null) {
+        const px = ball.x + Math.sin(yaw) * puttAimDist, pz = ball.z + Math.cos(yaw) * puttAimDist;
+        marker.material.color.set('#8ff2b0');
+        markerCross.material.color.set('#d8ffe5');
+        updateTerrainLoop(marker, px, pz, 0.28, 0.28, yaw, 0.05);
+        updateMarkerCross(markerCross, px, pz, 0.28, 0.05);
+        marker.visible = true;
+        markerCross.visible = true;
+      }
       updateMap({ aim: [result.rest[0], result.rest[2]], landing: [result.rest[0], result.rest[2]] });
       return;
     }
     const land = result.landing || result.rest;
-    marker.position.set(land[0], heightAt(land[0], land[2]) + .08, land[2]);
     const carry = Math.hypot(land[0] - ball.x, land[2] - ball.z);
-    marker.scale.setScalar(Math.max(1, carry / 60)); marker.visible = true;
+    const ringR = Math.max(0.85, carry / 56);
+    marker.material.color.set('#f6b654');
+    markerCross.material.color.set('#ffe1a8');
+    updateTerrainLoop(marker, land[0], land[2], ringR, ringR, yaw, 0.07);
+    updateMarkerCross(markerCross, land[0], land[2], ringR, 0.07);
+    marker.visible = true;
+    markerCross.visible = true;
+    // On Normal difficulty (where landing ring ignores wind), show a subtle wind-drift vector arrow!
+    const wVec = wind();
+    if (level.preview === 'line' && Math.hypot(wVec[0], wVec[1]) > 0.6) {
+      const withWind = simulateLaunch(launchFor(base), wVec);
+      const lw = withWind.landing || withWind.rest;
+      updateWindArrow(windArrow, land[0], land[2], lw[0], lw[2]);
+    }
     showRun(result, land, carry, m);
-    // The spread: a typical miss either way (a third of the pad's width), and the depth of a strike's pace.
+    // The spread: an open terrain-conforming dispersion ellipse (never obscures the Detailed 3D green grid underneath).
     const sigma = .3;
     const a = simulateLaunch(launchFor({ ...base, face: sigma, path: sigma }), windNow);
     const b = simulateLaunch(launchFor({ ...base, face: -sigma, path: -sigma }), windNow);
     const la = a.landing || a.rest, lb = b.landing || b.rest;
     const half = Math.max(1.2, Math.hypot(la[0] - lb[0], la[2] - lb[2]) / 2 + .6);
     const depth = Math.max(1.5, carry * .03 * (1 + (launchFor(base).error ?? .75)));
-    spread.position.set((la[0] + lb[0] + land[0]) / 3, heightAt(land[0], land[2]) + .06, (la[2] + lb[2] + land[2]) / 3);
-    spread.rotation.y = Math.atan2(land[0] - ball.x, land[2] - ball.z);
-    spread.scale.set(half, 1, depth); spread.visible = true;
+    const scx = (la[0] + lb[0] + land[0]) / 3, scz = (la[2] + lb[2] + land[2]) / 3;
+    const sYaw = Math.atan2(land[0] - ball.x, land[2] - ball.z);
+    updateTerrainLoop(spread, scx, scz, half, depth, sYaw, 0.055);
+    spread.visible = true;
     updateMap({ aim: [land[0], land[2]], landing: [land[0], land[2]],
-      spread: { centre: [spread.position.x, spread.position.z], dir: [Math.sin(spread.rotation.y), Math.cos(spread.rotation.y)], half, depth } });
+      spread: { centre: [scx, scz], dir: [Math.sin(sYaw), Math.cos(sYaw)], half, depth } });
     if (level.preview === 'full') {
       const air = result.path.filter(p => p[4] === 'air');
       const step = Math.max(1, Math.floor(air.length / DOTS));
@@ -859,7 +1048,7 @@ async function startPlay(h, query) {
     }
   }
   /** The run from the landing ring to where the planned swing stops: a disc every few metres
-      along the ball's own ground path (it follows the slopes), and a small ring at the stop. */
+      along the ball's own ground path (it follows the slopes), and a small terrain-conforming ring at the stop. */
   function showRun(result, land, carry, m) {
     const rest = result.rest;
     if (Math.hypot(rest[0] - land[0], rest[2] - land[2]) < 2.5) return;
@@ -877,10 +1066,10 @@ async function startPlay(h, query) {
       runDots.setMatrixAt(k++, m);
     }
     runDots.count = k; runDots.instanceMatrix.needsUpdate = true;
-    restMark.position.set(rest[0], heightAt(rest[0], rest[2]) + .08, rest[2]);
-    restMark.scale.setScalar(size); restMark.visible = true;
+    updateTerrainLoop(restMark, rest[0], rest[2], 0.52 * size, 0.52 * size, 0, 0.065);
+    restMark.visible = true;
   }
-  function hideAids() { marker.visible = false; dots.count = 0; spread.visible = false; runDots.count = 0; restMark.visible = false; greenRead.hide(); }
+  function hideAids() { marker.visible = false; markerCross.visible = false; dots.count = 0; spread.visible = false; windArrow.visible = false; runDots.count = 0; restMark.visible = false; greenRead.hide(); hud.targetTag(null); }
 
   /* -- the swing and the ball ----------------------------------------------- */
   /** From the backswing's top (or as far as it went) down through the ball. */
@@ -1110,13 +1299,17 @@ async function startPlay(h, query) {
       const aim = target != null
         ? [strokeFrom[0] + Math.sin(last.yaw) * target, strokeFrom[1] + Math.cos(last.yaw) * target] : cup;
       const miss = Math.hypot(restXZ[0] - aim[0], restXZ[1] - aim[1]);
+      const valid = shot.outcome !== 'water' && shot.outcome !== 'out';
+      practice.hits.push({ pos: restXZ, carry: shot.carry, miss: valid ? miss : null });
+      if (practice.hits.length > 10) practice.hits.shift();
       const outcome = { water: 'Vatten', out: 'Out of bounds', holed: 'I hål' }[shot.outcome] || `${metres(miss)} m från målet`;
       showStats(`Försök ${practice.count} · ${outcome}`);
-      hud.banner(`Försök ${practice.count} · ${outcome}`, `Carry ${metres(shot.carry)} m · totalt ${metres(shot.total)} m`, '', 3200);
+      hud.banner(`Försök ${practice.count} · ${outcome}`, `Carry ${metres(shot.carry)} m · totalt ${metres(shot.total)} m`, '', 2600);
       setBall(...practice.attempt.ball);
       tracer.reset();
       address(true, practice.attempt);
       hud.practice(practice.count);
+      updatePracticeLab();
       return;
     }
     nextPlugged = Boolean(shot.plugged);
@@ -1161,17 +1354,18 @@ async function startPlay(h, query) {
     };
     mood.recordShot(shotCtx);
     if (!putt && surface === 'green' && left <= 4.5 && (last?.distFrom ?? 0) >= 35) audio.gallery('approach');
-    if (surface === 'green' && left < .45) {
-      // A tap-in: it counts, and it goes in.
+    const gimmeM = GIMME_RANGES[settings.gimme]?.m ?? 0.5;
+    if (gimmeM > 0 && surface === 'green' && left <= gimmeM) {
+      // A tap-in / gimme: it counts, and it goes in.
       addStroke(round, { club: bag.at(-1).id, putt: true, from: restXZ, to: [cup[0], cup[1]], lie: 'green', result: 'holed', distance: left });
-      hud.banner('Inspel', `${left.toFixed(2)} m`, '', 1400);
+      hud.banner(left <= 0.55 ? 'Inspel' : 'Gimme', left < 1 ? `${Math.round(left * 100)} cm` : `${metres(left)} m`, 'good', 1400);
       card.holed = true; settled('holed');
-      return pause(1.1, () => { ballMesh.visible = false; finishHole(true); });
+      return pause(1.0, () => { ballMesh.visible = false; finishHole(true); });
     }
     if (card.strokes >= par + 5) {
       card.picked = true; settled('holed');
       hud.banner('Plockad', `${card.strokes} slag – nästa hål`, 'bad');
-      return pause(2, () => finishHole(false));
+      return pause(1.8, () => finishHole(false));
     }
     const name = shot.plugged ? 'Pluggad i bunkern' : LIE_NAME[surface] || surface;
     hud.banner(name, putt ? `${metres(left)} m kvar` : `${Math.round(shot.carry)} m i luften · ${Math.round(shot.total)} m totalt`,
@@ -1179,7 +1373,7 @@ async function startPlay(h, query) {
     const shotReaction = selectShotReaction(golfer, shotCtx);
     if (shotReaction) golfer.play(shotReaction, { fade: .22 });
     settled();
-    pause(shotReaction ? 2.2 : 1.9, nextShot);
+    pause(shotReaction ? 1.9 : 1.35, nextShot);
     if (shotReaction && !still && (shot.plugged || shotReaction === 'FistPump' || shotReaction === 'ReactRelieved')) {
       cam.reaction(golfer.root.position, golfer.root.rotation.y);
     }
@@ -1276,6 +1470,7 @@ async function startPlay(h, query) {
 
   /* -- the flyover ------------------------------------------------------------ */
   function startFlyover(n) {
+    seenFlyovers.add(n);
     const H = hole(), line = H.line || [[ball.x, ball.z], [cup[0], cup[1]]];
     fly = { t: 0, dur: flyoverSeconds(lineLength(line)), line, pin: cup.slice() };
     state = 'flyover';
@@ -1456,10 +1651,10 @@ async function startPlay(h, query) {
     if (state !== 'address' || practice) return;
     panels.close();
     if (!initializingPractice) checkpoint();
-    practice = { origin: position(), last, difficulty: settings.difficulty, count: 0, attempt: null };
+    practice = { origin: position(), last, difficulty: settings.difficulty, count: 0, attempt: null, hits: [] };
     last = null;
     dropMode = false; holeMap.setDropMode(false);
-    hud.replay(false); hud.stats(null); hud.practice(0, practiceExitLabel());
+    hud.replay(false); hud.stats(null); hud.practiceLab(null); hud.practice(0, practiceExitLabel());
     syncQuickBar();
     hud.banner('Träning från detta läge', 'Bollen återställs efter varje försök · använd Släpp boll för valfri punkt.', '', 3200);
   }
@@ -1483,7 +1678,7 @@ async function startPlay(h, query) {
     last = practice.last;
     settings.difficulty = practice.difficulty;
     practice = null;
-    hud.practice(null); hud.stats(null); hud.hideBanner();
+    hud.practice(null); hud.practiceLab(null); hud.stats(null); hud.hideBanner();
     if (directPractice && saved?.position.phase === 'holed') startHole(round.current, saved.position);
     else {
       setBall(...origin.ball);
@@ -1614,7 +1809,8 @@ async function startPlay(h, query) {
     strokeFrom = mark.c.slice();
     teeSpot = mark.c.slice();
     last = null; nextPlugged = false; hud.stats(null); hud.toggleGuide(false);
-    hud.telemetry(null); hud.apexTag(null); hud.heartbeat(false); hud.spinPad(false);
+    hud.telemetry(null); hud.apexTag(null); hud.targetTag(null); hud.heartbeat(false); hud.spinPad(false);
+    if (practice) { practice.hits = []; hud.practiceLab(null); }
     fx.clearMarks();
     tracer.reset(); flightMarks = [];
     audio.wind(Math.hypot(...wind()));
@@ -1632,7 +1828,7 @@ async function startPlay(h, query) {
       hud.banner('Rundan fortsätter', `Hål ${n} · slag ${holeCard(round, n).strokes + 1}`, '', 2200);
       return;
     }
-    if (settings.flyover && !still) startFlyover(n);
+    if (settings.flyover && !still && !seenFlyovers.has(n)) startFlyover(n);
     else hud.banner(`Hål ${n}`, `Par ${H.par}${H.name ? ` · ${H.name}` : ''}`, '', 2200);
   }
 
@@ -1691,6 +1887,8 @@ async function startPlay(h, query) {
       <section class="pl-menu" id="pl-panel-game" role="tabpanel" aria-labelledby="pl-tab-game" data-panel="game" ${tab === 'game' ? '' : 'hidden'}>
         <div class="pl-row"><span>Svårighet</span>${seg('difficulty', DIFFICULTY, settings.difficulty)}</div>
         <div class="pl-row"><span>Sving</span>${seg('method', SWING_METHODS, settings.method)}</div>
+        <div class="pl-row"><span>Greenhastighet</span>${seg('greenSpeed', GREEN_SPEEDS, settings.greenSpeed)}</div>
+        <div class="pl-row"><span>Gimme-cirkel</span>${seg('gimme', GIMME_RANGES, settings.gimme)}</div>
         <div class="pl-row"><span>Klädpalett</span><div class="pl-pal-row" role="group" aria-label="Klädpalett">${palButtons}</div></div>
         <div class="pl-row"><span>Spelhand</span>${seg('handed', HANDED_OPTS, settings.handed)}</div>
         <div class="pl-row"><span>Mulligan</span>${seg('mulligans', ON_OFF, round.mulligans ? 'on' : 'off')}</div>
@@ -1734,6 +1932,7 @@ async function startPlay(h, query) {
         if (key === 'method') pad.setMethod(value);
         if (key === 'sound') { audio.setEnabled(settings.sound); audio.wind(Math.hypot(...wind())); }
         if (key === 'gallery') audio.setGallery(settings.gallery);
+        if (key === 'greenSpeed') { refreshConditions(); if (state === 'address') { plan(); showHud(); preview(); } }
         if (key === 'handed' && state === 'address') reAddress();
         if (!practice && !ntp) { round.difficulty = settings.difficulty; if (state === 'address') checkpoint(); }
         if (state === 'address') { plan(); preview(); }
@@ -1755,6 +1954,8 @@ async function startPlay(h, query) {
         startHole(targetHole);
         practice.origin = position();
         practice.attempt = position();
+        practice.hits = [];
+        hud.practiceLab(null);
       } else {
         selectRoundHole(round, targetHole, h.holes.length);
         startHole(targetHole);
@@ -1845,8 +2046,20 @@ async function startPlay(h, query) {
       if (key === 'ArrowLeft') { nudgeFlightSpin('left'); e.preventDefault(); return; }
       if (key === 'ArrowRight') { nudgeFlightSpin('right'); e.preventDefault(); return; }
     }
+    if (state === 'flight' && lower === 'c') {
+      flightCamMode = flightCamMode === 'broadcast' ? 'follow' : 'broadcast';
+      audio.ui('tick');
+      hud.flash(flightCamMode === 'follow' ? 'Flyktkamera: Följ boll' : 'Flyktkamera: Broadcast', '', 1300);
+      e.preventDefault();
+      return;
+    }
     if (key === 'ArrowLeft' || key === 'ArrowRight') { turn((key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? .2 : 1)); e.preventDefault(); }
-    else if (key === 'ArrowUp' || key === 'ArrowDown') { changeClub(key === 'ArrowUp' ? -1 : 1); e.preventDefault(); }
+    else if (key === 'ArrowUp' || key === 'ArrowDown') {
+      if (state === 'address' && putting()) adjustPuttDistance((key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? .25 : .75));
+      else if (state === 'address' && view === 'mal') adjustTargetDistance((key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 1 : 5));
+      else changeClub(key === 'ArrowUp' ? -1 : 1);
+      e.preventDefault();
+    }
     else if (key === ' ') {
       e.preventDefault();
       if (state === 'flight') fast = fast > 1 ? 1 : 4;
@@ -1854,6 +2067,7 @@ async function startPlay(h, query) {
       else pad.key();
     } else if (lower === 'o') setOverview(view !== 'oversikt');
     else if (lower === 'f') toggleTargetZoom();
+    else if (lower === 'y') toggleGreenGrid();
     else if (lower === 'v') startPracticeSwing();
     else if (lower === 'i') togglePin();
     else if (lower === 'u') takeMulligan();
@@ -2011,7 +2225,10 @@ async function startPlay(h, query) {
           cam.heartbeat(ballMesh.position, pinVec, startVec);
           if (clock - heartbeatPulseAt >= 0.85) { heartbeatPulseAt = clock; audio.heartbeat(); }
         } else {
-          cam.flight(ballMesh.position, new THREE.Vector3(...s.v), { landing, start: startVec, progress: flightT / Math.max(.1, airTime), putt: putting() });
+          cam.flight(ballMesh.position, new THREE.Vector3(...s.v), {
+            landing, start: startVec, progress: flightT / Math.max(.1, airTime),
+            putt: putting(), trees: world.trees, mode: flightCamMode,
+          });
         }
         // Live TrackMan telemetry pill + projected Apex tag + Lätt arcade spin pad
         const liveDist = Math.hypot(s.p[1] - strokeFrom[0], s.p[3] - strokeFrom[1]);
@@ -2072,12 +2289,32 @@ async function startPlay(h, query) {
         cam.update(dt);
         tracer.update(h.renderer.domElement.clientHeight || innerHeight);
       }
+      // Floating projected yardage/elevation badge above landing ring in Målvy or when fine-tuning putt pace.
+      if (state === 'address' && !clean && marker.visible && (view === 'mal' || (putting() && puttAimDist != null))) {
+        const mx = marker.position.x, my = marker.position.y + (putting() ? 0.35 : 1.1), mz = marker.position.z;
+        _proj.set(mx, my, mz).project(h.camera);
+        if (_proj.z > -1 && _proj.z < 1) {
+          const dist = Math.hypot(mx - ball.x, mz - ball.z);
+          const dh = heightAt(mx, mz) - (ball.y - BALL.radius);
+          const pl = playsTo([mx, mz]);
+          const text = putting() ? `Puttmål ${metres(dist)} m` : `${Math.round(dist)} m`;
+          const sub = putting()
+            ? (Math.abs(dh) >= 0.02 ? `${dh > 0 ? '+' : '−'}${Math.round(Math.abs(dh) * 100)} cm · ↑↓` : 'Plant · ↑↓')
+            : `spelas ${Math.round(pl.total)} m · ${signed(dh)} m höjd · ↑↓`;
+          hud.targetTag({
+            x: (_proj.x * 0.5 + 0.5) * (h.renderer.domElement.clientWidth || innerWidth),
+            y: (-_proj.y * 0.5 + 0.5) * (h.renderer.domElement.clientHeight || innerHeight),
+            text, sub,
+          });
+        } else hud.targetTag(null);
+      } else hud.targetTag(null);
     },
     state: () => ({ state, hole: round.current, strokes: holeCard(round, round.current).strokes, ball: ball.toArray(), lie,
       club: club().id, yaw, toCup: toCup(), planned, setup: { ...setup }, quality, slope, plays: state === 'address' ? playsNow() : null,
       shot: shot ? { outcome: shot.outcome, carry: shot.carry, total: shot.total, plugged: shot.plugged, events: shot.events.map(e => e.surface || e.type) } : null,
-      greenArrows: greenRead.visible, round, view, targetDist, conditions, light: lightNow(), mapReady: holeMap.ready,
-      guideOpen: hud.guideOpen, clean, practice: practice ? { attempts: practice.count } : null,
+      greenArrows: greenRead.visible, greenGridOn: settings.greenGrid, greenSpeed: settings.greenSpeed, gimme: settings.gimme, flightCamMode,
+      round, view, targetDist, puttAimDist, conditions, light: lightNow(), mapReady: holeMap.ready,
+      guideOpen: hud.guideOpen, clean, practice: practice ? { attempts: practice.count, hits: practice.hits.length } : null,
       ntp: ntp ? { hole: ntp.holes[ntp.holeIdx], attempt: ntp.attempt, results: ntp.results.length } : null,
       palette: settings.palette, handed: settings.handed, pinIn, mulligans: Boolean(round.mulligans),
       // the landing ring where it stands (null when not drawn): for a harness
@@ -2086,6 +2323,9 @@ async function startPlay(h, query) {
     jumpHole(n) { if (state === 'address' && selectRoundHole(round, n, h.holes.length)) startHole(n); },
     setPalette(id) { settings.palette = id; applyGolferPalette(golfer, id); },
     setHanded(handed) { settings.handed = handed === 'left' ? 'left' : 'right'; if (state === 'address') reAddress(); },
+    toggleGreenGrid() { toggleGreenGrid(); },
+    setGreenSpeed(speed) { if (GREEN_SPEEDS[speed]) { settings.greenSpeed = speed; saveSettings(settings); refreshConditions(); if (state === 'address') { plan(); showHud(); preview(); } } },
+    setGimme(range) { if (GIMME_RANGES[range]) { settings.gimme = range; saveSettings(settings); } },
     practiceSwing() { startPracticeSwing(); },
     /** For a harness: swing without the pad. back/down (seconds) time the tempo. */
     swing(input = { power: 1, face: 0, path: 0 }) {
@@ -2111,8 +2351,7 @@ async function startPlay(h, query) {
       abort.abort(); pad.dispose(); holeMap.dispose(); hud.dispose(); golfer.dispose(); audio.dispose(); tracer.dispose(); greenRead.dispose();
       fx.dispose();
       glow.dispose();
-      for (const o of [ballMesh, marker, dots, halo, spreadFill, spreadEdge, runDots, restMark]) { o.parent?.remove(o); o.geometry.dispose(); o.material.dispose(); }
-      h.scene.remove(spread);
+      for (const o of [ballMesh, marker, markerCross, dots, halo, spread, windArrow, runDots, restMark]) { o.parent?.remove(o); o.geometry.dispose(); o.material.dispose(); }
       document.body.classList.remove('pl-on', 'pl-cinema'); h.controls.enabled = true;
     },
   };

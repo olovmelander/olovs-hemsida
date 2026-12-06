@@ -8,7 +8,7 @@ import {
 import { tempoOf, dragSwing, stickSwing } from './swing-input.mjs';
 import { deadZone, readPad } from './gamepad-input.mjs';
 import { flyoverPose, flyoverSeconds } from './flyover.mjs';
-import { greenArrows, slopeColour } from './green-read.mjs';
+import { greenArrows, slopeColour, tourSlopeColour, greenRingSD } from './green-read.mjs';
 
 const clubs = playBag(DEFAULT_BAG);
 const byCat = cat => clubs.find(c => c.cat === cat);
@@ -120,8 +120,18 @@ describe('the shot\'s setup', () => {
     const lh = slopeLie(x => -x * .1, 0, 0, 0, 'left');
     expect(rh.side).toBeGreaterThan(5);
     expect(lh.side).toBeLessThan(-5);
-    expect(caddieAdvice({ putt: true, plays: { dh: 0.14, total: 5.2 }, sideSlopeCm: -12 })).toContain('Uppför 14 cm');
-    expect(caddieAdvice({ lie: 'sand', windMs: 4.2, windWord: 'Motvind', plays: { wind: 9 }, toPin: 145, clubName: 'Järn 7' })).toContain('Bunkerslag');
+    expect(caddieAdvice({ putt: true, plays: { dh: 0.14, total: 5.2 }, sideSlopeCm: -12, stimp: 10.5 })).toContain('Stimp 10,5');
+    expect(caddieAdvice({ lie: 'sand', plays: { wind: 9 } })).toContain('Bunkerslag');
+    expect(caddieAdvice({ lie: 'rough', quality: { pct: 94, flier: true, label: 'Flier-läge' } })).toContain('Flier-läge');
+  });
+  it('models rough flier lies with hotter ball speed and lower stopping spin on irons', () => {
+    const flier = lieQuality('rough', () => 0.05);
+    expect(flier.flier).toBe(true);
+    const iron = byCat('iron7');
+    const regular = launchFor({ club: iron, power: 1, yaw: 0, lie: 'rough', quality: { speed: 0.94, spin: 0.88, launch: 1, error: 1.25 } });
+    const hot = launchFor({ club: iron, power: 1, yaw: 0, lie: 'rough', quality: flier });
+    expect(hot.speed).toBeGreaterThan(regular.speed * 1.05);
+    expect(hot.spinRpm).toBeLessThan(regular.spinRpm * 0.75);
   });
 });
 
@@ -235,5 +245,15 @@ describe('the green\'s read', () => {
     for (const a of arrows) { expect(a.dx).toBeCloseTo(-1, 5); expect(a.slope).toBeCloseTo(.02, 5); }
     expect(greenArrows({ heightAt: () => 0, isGreen: () => true, from: [0, 0], to: [4, 0] })).toHaveLength(0);
     expect(slopeColour(.05)[2]).toBeLessThan(slopeColour(.002)[2]);
+  });
+  it('matches Detailed 3D tour heatmap stops and signed distance to a green ring', () => {
+    const flat = tourSlopeColour(0.002), mid = tourSlopeColour(0.025), steep = tourSlopeColour(0.09);
+    expect(flat[2]).toBeGreaterThan(0.8);         // azure/cyan on flat
+    expect(mid[1]).toBeGreaterThan(0.85);         // emerald on gentle slope
+    expect(steep[0]).toBeGreaterThan(0.9);        // vivid crimson on steep slope
+    expect(steep[2]).toBeLessThan(0.25);
+    const sq = [[-5, -5], [5, -5], [5, 5], [-5, 5]];
+    expect(greenRingSD(0, 0, sq)).toBeCloseTo(-5, 5);
+    expect(greenRingSD(7, 0, sq)).toBeCloseTo(2, 5);
   });
 });

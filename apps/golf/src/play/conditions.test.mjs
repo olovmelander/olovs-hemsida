@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { launchState, simulateShot, BALL, puttSpeedFor, seeded } from './ball-physics.mjs';
-import { conditionsFor, groundWith, strokeWind, airDensity, LIGHT_DAY } from './conditions.mjs';
+import { conditionsFor, groundWith, strokeWind, airDensity, LIGHT_DAY, GREEN_SPEEDS, GIMME_RANGES } from './conditions.mjs';
 import { holeFrame, fitFrame } from './hole-map.mjs';
 import { createRound, holeCard, addStroke, receivedOn, pointsOn, roundStats } from './play-rules.mjs';
 import { launchFor, playBag } from './shot-model.mjs';
@@ -44,6 +44,17 @@ describe('the day\'s conditions', () => {
     const { velocity, spin } = launchState({ speed: L.speed, launchDeg: 0, yaw: 0, spinRpm: 0 });
     const roll = simulateShot(flat('green', c), { start: [0, BALL.radius, 0], velocity, spin, roll: true });
     expect(Math.abs(roll.total - 6)).toBeLessThan(.35);
+  });
+  it('scales green Stimp speed independently from fairway roll and exposes gimme presets', () => {
+    const soft = conditionsFor({ preset: 'golden', greenSpeed: 'soft' });
+    const tour = conditionsFor({ preset: 'golden', greenSpeed: 'tour' });
+    expect(tour.stimp).toBeGreaterThan(soft.stimp + 2.5);
+    expect(tour.stimpLabel).toMatch(/^Stimp \d+,\d$/);
+    expect(groundWith(tour)('green').roll).toBeLessThan(groundWith(soft)('green').roll);
+    expect(groundWith(tour)('fairway').roll).toBeCloseTo(groundWith(soft)('fairway').roll, 6);
+    expect(Object.keys(GREEN_SPEEDS)).toEqual(['soft', 'standard', 'tour']);
+    expect(GIMME_RANGES.off.m).toBe(0);
+    expect(GIMME_RANGES.medium.m).toBeGreaterThan(GIMME_RANGES.short.m);
   });
   it('a gust is drawn per stroke, never below the mean, and the same for the same seed', () => {
     const a = strokeWind([4, 0], { gustMs: 9 }, seeded(5)), b = strokeWind([4, 0], { gustMs: 9 }, seeded(5));

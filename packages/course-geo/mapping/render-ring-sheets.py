@@ -1,125 +1,211 @@
 #!/usr/bin/env python3
-"""Every traced ring against the photo, worst score first: the look a tracer cannot do for itself.
+"""Draw private review sheets of the actual playing-surface features, in every configured routing.
 
-    pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen \
-      python packages/course-geo/mapping/render-ring-sheets.py --config <build>/mapping/trace-config.json \
-        [--compare <older-photo.tif> ...] [--kinds tee,green,bunker] [--only <ring id>,...] [--out <dir>] [--blind]
+    python render-ring-sheets.py --config <build>/mapping/trace-config.json \
+      [--compare <older-photo.tif> ...] [--compare-captured YYYY-MM-DD] [--blind] \
+      [--only <id>,...] [--kinds <kind>,...] [--photo-root <checkout-with-caches>] [--out <dir>]
 
-A contact sheet holds 40 rings; each ring is shown on the tracing photo and, with --compare, on an older one
-beside it (a deck rebuilt or a pond filled between the two shows at once). Tees and greens are ordered by
-their edge score from trace-report.json, lowest first. --only draws the named rings large, with a 5 m grid (10, 25
-or 50 m on a large ring, so its lines stay 16 px apart: the label says which),
-twelve to a sheet: after a new trace, ring-review.mjs prints the command with the rings that moved, and only
-those need a look. The sheets are private (they are crops of the photo): they go under the build's cache, never
-into git.
-
---blind is for a second reviewer who has not seen the tracing: the rings come in hole order, and no score, no
-source and no tee colour is printed, so nothing on the sheet says which rings the first look doubted. It holds
-with --only as well.
-
-Look at every sheet, then record the look with `node packages/course-geo/mapping/ring-review.mjs`.
-A ring that is wrong is fixed in decisions.json and traced again, never here.
+The default includes every polygon, every island and hole, and the separate point tee marks. Each
+panel shows the current photo and any comparison side by side. The selected outline is white, other
+features pale blue. A point mark is a cross, not an inferred deck. Blind sheets show no scores or
+tee labels. The manifest identifies the sheets and source photos by their bytes, and the features
+and viewports actually drawn. Keep both the sheets and their manifest in the private cache.
 """
 import argparse
+from hashlib import sha256
+from io import BytesIO
 import json
 import math
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-import numpy as np
 from PIL import Image, ImageDraw
-from shapely.geometry import shape
+from shapely.geometry import box as rectangle, shape
 
-from photo_views import ROOT, Imagery, crop, draw_grid, font, largest, load_json, pixel
-
-
-def grid_step(width_m, size):
-    """A grid line every 5 m where they stay 16 px apart, a coarser one on a large ring: on a fairway's window, up to
-    340 m wide, a 5 m grid hid the line under it, and both blind looks of 6 December 2026 said so."""
-    return next((s for s in (5, 10, 25, 50) if s * size / width_m >= 16), 100)
+from photo_views import ROOT, Imagery, crop, font, load_json, pixel
 
 
-def tile(ring, neighbours, sources, size, grid, blind=False):
-    poly = ring['poly']
-    b = poly.bounds
-    half = max(14.0, math.hypot(b[2] - b[0], b[3] - b[1]) / 2 + 7)
-    c = (poly.centroid.x, poly.centroid.y)
-    box = (c[0] - half, c[1] - half, c[0] + half, c[1] + half)
-    px = lambda p: pixel(p, box, size)
-    out = Image.new('RGB', (size * len(sources) + 2 * (len(sources) - 1), size + 18), (0, 0, 0))
+def file_hash(path):
+    digest = sha256()
+    with path.open('rb') as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_atomic(path, data):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+        name = Path(tmp.name)
+    try:
+        name.replace(path)
+    finally:
+        name.unlink(missing_ok=True)
+
+
+def inventory(where, prefix):
+    scores = {}
+    report = where / 'trace-report.json'
+    for row in (load_json(report)['rows'] if report.exists() else []):
+        if 'dPrime' in row:
+            rid = row.get('id') or f"{prefix}-{row['kind']}-{row['hole']:02d}"
+            scores[rid] = (row['dPrime'], row.get('kept'))
+    surfaces = where / 'playing-surfaces.geojson'
+    raw = surfaces.read_bytes()
+    rings = {}
+    for feature in json.loads(raw)['features']:
+        rid, props = feature['id'], feature['properties']
+        geometry = shape(feature['geometry'])
+        point_tee = geometry.geom_type == 'Point' and props['kind'] in ('tee-mark', 'tee')
+        if not point_tee and geometry.geom_type not in ('Polygon', 'MultiPolygon'):
+            raise ValueError(f'{rid}: unsupported {props["kind"]} geometry {geometry.geom_type}')
+        if not rid or rid in rings or geometry.is_empty:
+            raise ValueError(f'{rid!r}: empty geometry or missing/duplicate feature identity')
+        rings[rid] = dict(id=rid, kind=props['kind'], hole=props.get('hole') or 0, geometry=geometry,
+                          tees=props.get('teeIds') or [], score=scores.get(rid))
+    return rings, sha256(raw).hexdigest()
+
+
+def viewport(geometry, detailed):
+    # Centre on the extent, not the centroid: an asymmetric waste area can extend off a centroid-based sheet.
+    west, south, east, north = geometry.bounds
+    span_x, span_y = east - west + 14, north - south + 14
+    scale = min(0.25 if detailed else 0.4, max(span_x, span_y) / 200)
+    scale = max(0.16, scale)
+    width = max(180, math.ceil(span_x / scale))
+    height = max(120, math.ceil(span_y / scale))
+    x, y = (east + west) / 2, (north + south) / 2
+    bounds = (x - width * scale / 2, y - height * scale / 2, x + width * scale / 2, y + height * scale / 2)
+    return width, height, bounds, scale
+
+
+def draw_feature(draw, geometry, convert, colour, weight):
+    if geometry.geom_type == 'Point':
+        x, y = convert(geometry.coords[0])
+        draw.line([(x - 5, y), (x + 5, y)], fill=colour, width=weight)
+        draw.line([(x, y - 5), (x, y + 5)], fill=colour, width=weight)
+        return
+    polygons = geometry.geoms if geometry.geom_type == 'MultiPolygon' else [geometry]
+    for polygon in polygons:
+        for edge in [polygon.exterior, *polygon.interiors]:
+            draw.line([convert(p) for p in edge.coords], fill=colour, width=weight)
+
+
+class ReviewImagery(Imagery):
+    def read(self, *args):
+        image, have = super().read(*args)
+        if not have.any():
+            raise ValueError(f'no photo coverage at {args[:4]} in {self.paths}')
+        return image, have
+
+
+def tile(ring, neighbours, sources, detailed, blind):
+    geometry = ring['geometry']
+    width, height, bounds, scale = viewport(geometry, detailed)
+    view = rectangle(*bounds)
+    nearby = [other['geometry'] for other in neighbours if other is not ring and view.intersects(other['geometry'])]
+    convert = lambda p: pixel(p, bounds, width, height)
+    out = Image.new('RGB', (width * len(sources) + 2 * (len(sources) - 1), height + 18))
     for k, imagery in enumerate(sources):
-        im = crop(imagery, box, size)
-        d = ImageDraw.Draw(im)
-        if grid:
-            draw_grid(d, box, size, grid_step(2 * half, size))
-        for other in neighbours:
-            if other is not ring and other['poly'].distance(poly) < half:
-                d.line([px(p) for p in other['poly'].exterior.coords], fill=(120, 200, 255), width=1)
-        d.line([px(p) for p in poly.exterior.coords], fill='white', width=2)
-        for interior in poly.interiors:
-            d.line([px(p) for p in interior.coords], fill='white', width=1)
-        out.paste(im, (k * (size + 2), 0))
-    label = f"{ring['id']}  {2 * half:.0f} m" if blind else f"{ring['id']} {'/'.join(ring['tees'])}  {ring['score']}  {2 * half:.0f} m"
-    if grid:
-        label += f"  grid {grid_step(2 * half, size)} m"
-    ImageDraw.Draw(out).text((3, size + 2), label, fill=(255, 235, 120), font=font(12))
-    return out
+        im = crop(imagery, bounds, width, height)
+        draw = ImageDraw.Draw(im)
+        for other in nearby:
+            draw_feature(draw, other, convert, (120, 200, 255), 1)
+        draw_feature(draw, geometry, convert, 'white', 2)
+        out.paste(im, (k * (width + 2), 0))
+    label = ring['id']
+    if geometry.geom_type == 'Point':
+        label += ' (point)'
+    if not blind:
+        label += ' ' + '/'.join(ring['tees'])
+        if ring['score']:
+            score, kept = ring['score']
+            label += f' dP {score}' + (f' kept {kept}' if kept else '')
+    label += f'  {width * scale:.0f} m'
+    ImageDraw.Draw(out).text((3, height + 2), label, fill=(255, 235, 120), font=font(12))
+    return out, dict(id=ring['id'], geometryType=geometry.geom_type, metresPerPixel=scale,
+                     bounds=list(bounds), pixels=[width, height])
 
 
-def sheet(tiles, cols, path):
-    w, h = tiles[0].size
-    out = Image.new('RGB', (cols * (w + 4), math.ceil(len(tiles) / cols) * (h + 4)), (30, 30, 30))
-    for i, t in enumerate(tiles):
-        out.paste(t, ((i % cols) * (w + 4), (i // cols) * (h + 4)))
-    out.save(path, quality=88)
-    return path
+def make_sheets(tiles, out, stem):
+    # Pack by actual dimensions. A long fairway retains its readable scale without enlarging all tee decks.
+    page, x, y, row_height = [], 0, 0, 0
+    def save_page():
+        picture = Image.new('RGB', (max(px + im.width for im, _, px, py in page),
+                                    max(py + im.height for im, _, px, py in page)), (30, 30, 30))
+        panels = []
+        for image, evidence, px, py in page:
+            picture.paste(image, (px, py))
+            panels.append(dict(evidence, at=[px, py]))
+        buf = BytesIO()
+        picture.save(buf, format='JPEG', quality=90)
+        data = buf.getvalue()
+        digest = sha256(data).hexdigest()
+        filename = f'{stem}-{digest[:16]}.jpg'
+        write_atomic(out / filename, data)
+        return dict(file=filename, sha256=digest, panels=panels)
+
+    for image, evidence in tiles:
+        if x and x + image.width > 1450:
+            x, y, row_height = 0, y + row_height + 4, 0
+        if page and y + image.height > 1250:
+            yield save_page()
+            page, x, y, row_height = [], 0, 0, 0
+        page.append((image, evidence, x, y))
+        x += image.width + 4
+        row_height = max(row_height, image.height)
+    if page:
+        yield save_page()
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--config', type=Path, required=True)
     ap.add_argument('--compare', type=Path, nargs='*', default=[])
-    ap.add_argument('--kinds', default='tee,green,bunker')
-    ap.add_argument('--only', default='')
+    ap.add_argument('--compare-captured')
+    ap.add_argument('--kinds', help='limit sheets to these comma-separated kinds')
+    ap.add_argument('--only', help='draw exactly these comma-separated feature IDs at an enlarged scale')
+    ap.add_argument('--photo-root', type=Path, default=ROOT, help='checkout holding the private raster paths from the config')
     ap.add_argument('--out', type=Path)
     ap.add_argument('--blind', action='store_true')
     args = ap.parse_args()
     cfg = load_json(args.config)
-    sources = [Imagery([ROOT / p for p in cfg['imagery']['rasters']])] + ([Imagery(args.compare)] if args.compare else [])
+    photos = [([args.photo_root / p for p in cfg['imagery']['rasters']], cfg['imagery'].get('captured'))]
+    if args.compare:
+        photos.append(([p if p.exists() else args.photo_root / p for p in args.compare], args.compare_captured))
+    sources = [ReviewImagery(paths) for paths, _ in photos]
     out = args.out.resolve() if args.out else ROOT / Path(cfg['courses'][0]['outDir']).parent / 'cache' / ('ring-sheets-blind' if args.blind else 'ring-sheets')
     out.mkdir(parents=True, exist_ok=True)
-    only = [s for s in args.only.split(',') if s]
-    written = []
+    manifest = dict(schemaVersion=1, blind=args.blind, surfaces={}, photos=[], sheets=[])
+    for paths, captured in photos:
+        manifest['photos'].append(dict(captured=captured, files=[dict(file=p.name, sha256=file_hash(p)) for p in paths]))
+
+    only = set(args.only.split(',')) if args.only is not None else None
+    kinds = set(args.kinds.split(',')) if args.kinds is not None else None
+    selected = set()
     for course in cfg['courses']:
-        where = ROOT / course['outDir']
-        scores = {}
-        # an older ground's exported outlines (export-model-surfaces.mjs) have no trace report, and so no scores
-        report = where / 'trace-report.json'
-        for row in (load_json(report)['rows'] if report.exists() else []):
-            rid = row.get('id') or f"{course['prefix']}-{row['kind']}-{row['hole']:02d}"
-            if 'dPrime' in row:
-                scores[rid] = (row['dPrime'], row.get('kept'))
-        rings = []
-        for f in load_json(where / 'playing-surfaces.geojson')['features']:
-            if f['geometry']['type'] not in ('Polygon', 'MultiPolygon'):
-                continue  # an exported tee mark that stands on no deck is a point, not a ring
-            p = f['properties']
-            score = scores.get(f['id'])
-            rings.append(dict(id=f['id'], kind=p['kind'], hole=p.get('hole') or 0, poly=largest(shape(f['geometry'])), tees=p.get('teeIds') or [],
-                              order=(score[0] if score else 99.0), score=(f"dP {score[0]}{' kept ' + score[1] if score[1] else ''}" if score else '')))
-        if only:
-            chosen = sorted((r for r in rings if r['id'] in only), key=lambda r: (r['kind'], r['hole'], r['id']) if args.blind else (r['order'], r['hole'], r['id']))
-            for k in range(0, len(chosen), 12):
-                tiles = [tile(r, rings, sources, 440, True, args.blind) for r in chosen[k:k + 12]]
-                written.append(sheet(tiles, 2 if len(sources) == 1 else 1, out / f"{course['prefix']}-zoom-{k // 12 + 1}.jpg"))
-            continue
-        for kind in args.kinds.split(','):
-            chosen = sorted((r for r in rings if r['kind'] == kind), key=lambda r: (r['hole'], r['id']) if args.blind else (r['order'], r['hole'], r['id']))
-            for k in range(0, len(chosen), 40):
-                tiles = [tile(r, rings, sources, 190, False, args.blind) for r in chosen[k:k + 40]]
-                written.append(sheet(tiles, 8 if len(sources) == 1 else 5, out / f"{course['prefix']}-{kind}-{k // 40 + 1}.jpg"))
-    # --out may name a folder outside the repository
-    shown = lambda p: str(p.relative_to(ROOT)).replace('\\', '/') if p.is_relative_to(ROOT) else str(p)
-    print(json.dumps(dict(sheets=[shown(p) for p in written]), indent=1))
+        rings, digest = inventory(ROOT / course['outDir'], course['prefix'])
+        manifest['surfaces'][course['slug']] = digest
+        groups = {}
+        for rid, ring in rings.items():
+            if (only is None or rid in only) and (kinds is None or ring['kind'] in kinds):
+                if rid in selected:
+                    raise ValueError(f'{rid}: duplicate across routings')
+                selected.add(rid)
+                kind = 'tee-mark' if ring['geometry'].geom_type == 'Point' else ring['kind']
+                groups.setdefault(kind, []).append(ring)
+        for kind, group in sorted(groups.items()):
+            group.sort(key=lambda r: (r['hole'], r['id']) if args.blind else
+                       (r['score'][0] if r['score'] else math.inf, r['hole'], r['id']))
+            tiles = (tile(ring, rings.values(), sources, only is not None, args.blind) for ring in group)
+            manifest['sheets'].extend(make_sheets(tiles, out, f"{course['prefix']}-{kind}"))
+    if only is not None and only != selected:
+        raise ValueError(f'not drawn: {", ".join(sorted(only - selected))}')
+    if not selected:
+        raise ValueError('no matching playing-surface features')
+    path = out / 'manifest.json'
+    write_atomic(path, (json.dumps(manifest, indent=1) + '\n').encode())
+    print(json.dumps(dict(manifest=str(path), sheets=[str(out / s['file']) for s in manifest['sheets']]), indent=1))
 
 
 if __name__ == '__main__':
