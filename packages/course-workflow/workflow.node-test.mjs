@@ -628,20 +628,27 @@ test('a later blind look cannot erase an actionable fault on either ground by re
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
   for(const ground of ['tjusta','bro-hof']){
     const expected=reviewCandidate(root,ground),report=syntheticCapture(expected);
-    const previous=readJson(root,visualReviewPath(ground)), w=readJson(root,'course-workflows/'+ground+'/workflow.json');
+    const published=readJson(root,visualReviewPath(ground)), w=readJson(root,'course-workflows/'+ground+'/workflow.json');
     const graph={courses:expected.candidate.routes.map(r=>({slug:r.slug,groundManifest:{sha256:expected.candidate.groundSha256}}))};
     const sheet=ground==='tjusta'?'tjusta-h13':'bro-hof-stadium-h17';
-    previous.doubts[sheet]={reason:'The visible crown appears sparse in this native approach.',fault:'An actionable rendering fault must be examined at the original pose.',resolution:null};
+    const originalKey='doubts@'+sheet;
+    const first={sheet,reason:'The first observer could not distinguish the older crown from its background.',previousSheetSha256:published.drawn.sheets[sheet],resolution:null,fault:'The original camera still requires a source comparison.'};
+    const second={reason:'The visible crown appears sparse in this native approach.',fault:'An actionable rendering fault must be examined at the original pose.',resolution:null};
+    const previous={drawn:published.drawn,doubts:{[sheet]:second},cannotTell:{},carried:{[originalKey]:first}};
     const verdicts={reviewer:'independent fixture reviewer',reviewedOn:'2026-12-06',manifestSha256:reviewManifestDigest(report),sheets:report.sheets.map(s=>s.id),looked:Object.fromEntries(report.sheets.map(s=>[s.id,s.panels.length])),doubts:{},cannotTell:{}};
     const next=recordVerdicts({groundId:ground,graph,report,verdicts,previous});
-    const key='doubts@'+sheet;
+    assert.deepEqual(next.carried[originalKey],first);
+    const key=Object.keys(next.carried).find(k=>next.carried[k].reason===second.reason);
+    assert.ok(key && key!==originalKey);
     assert.equal(next.carried[key].previousSheetSha256,previous.drawn.sheets[sheet]);
     assert.match(verdictProblems(root,w,next).join('\n'),/actionable visual fault/);
     const file='course-workflows/'+ground+'/visual-case-baseline.json';
     answer(next,key,'resolution','The fixed camera and measured crown now document the observation.');
     assert.match(verdictProblems(root,w,next).join('\n'),/requires current, named evidence/);
     next.carried[key].evidence={path:file,sha256:fileDigest(root,file)};
-    assert.ok(!verdictProblems(root,w,next).some(e=>e.startsWith(sheet+':')));
+    const remaining=verdictProblems(root,w,next).filter(e=>e.startsWith(sheet+':'));
+    assert.equal(remaining.length,1);
+    assert.ok(remaining[0].includes(first.fault));
   }
 });
 
