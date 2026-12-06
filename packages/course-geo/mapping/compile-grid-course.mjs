@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { applyReviewedStreams } from './reviewed-streams.mjs';
 import { centroid, pointInPoly, polyArea, polyLen, quantizeHF } from '../../../geobuild/lib.mjs';
 import { validateOrthoRing } from '../../../geobuild/mapping/apply-ortho-review.mjs';
 import { verifyScorecard } from '../intake/verify-scorecard.mjs';
@@ -172,6 +173,7 @@ export function compileGridCourse({
   waterGeoJson = null,
   infrastructureGeoJson = null,
   contextGeoJson = null,
+  reviewedStreamsGeoJson = null,
   fineTerrain, // { float32, side, spacing, x0, z0, sha256 }
   vistaTerrain = null, // { float32, side, spacing, x0, z0, sha256 }
   defaultTeeIndex = 1,
@@ -537,7 +539,7 @@ export function compileGridCourse({
           infra[group].push({ id, line, w: width, widthMetres: width, kind: t.highway, surface: t.surface || 'unknown', ...(t.name ? { name: t.name } : {}), ...(t.oneway === 'yes' ? { oneway: true } : {}) });
         }
         if (t.waterway && !['culvert', 'yes'].includes(t.tunnel) && !t.covered) {
-          streams.push({ id, line, w: Number.parseFloat(t.width) / 2 || 1, kind: t.waterway });
+          streams.push({ id, line, w: Number.parseFloat(t.width) || 1, kind: t.waterway });
         }
         if (['wall', 'fence', 'hedge', 'retaining_wall'].includes(t.barrier)) (infra.barriers ??= []).push({ id, line, kind: t.barrier === 'retaining_wall' ? 'wall' : t.barrier, sourceId: 'osm' });
         if (['line', 'minor_line'].includes(t.power)) infra.power.lines.push({ id, line, kind: t.power });
@@ -558,7 +560,7 @@ export function compileGridCourse({
     seaLevel,
     holes,
     water,
-    streams,
+    streams: reviewedStreamsGeoJson ? applyReviewedStreams(streams, requireEpsg3006Collection(reviewedStreamsGeoJson, 'stream banks'), local) : streams,
     coast: [],
     vegetation,
     infra,
@@ -664,6 +666,7 @@ function main() {
     waterGeoJson: cfg.water ? readJson(rel(cfg.water)) : null,
     infrastructureGeoJson: cfg.infrastructure ? readJson(rel(cfg.infrastructure)) : null,
     contextGeoJson: cfg.context ? readJson(rel(cfg.context)) : null,
+    reviewedStreamsGeoJson: cfg.reviewedStreams ? readJson(rel(cfg.reviewedStreams)) : null,
     fineTerrain: loadRawTerrain({ ...cfg.fineTerrain, path: rel(cfg.fineTerrain.path) }, cfg.frame),
     vistaTerrain: cfg.vistaTerrain ? loadRawTerrain({ ...cfg.vistaTerrain, path: rel(cfg.vistaTerrain.path) }, cfg.frame) : null,
     defaultTeeIndex: cfg.defaultTeeIndex ?? 1,

@@ -1,0 +1,88 @@
+import fs from 'node:fs';
+import { deflateSync } from 'node:zlib';
+import { applyVistaCover } from '../../../../tools/apply-vista-cover.mjs';
+import { describe, expect, it } from 'vitest';
+import { makeLocalProjector } from '../../../../packages/course-geo/mapping/compile-grid-course.mjs';
+import { applyReviewedStreams } from '../../../../packages/course-geo/mapping/reviewed-streams.mjs';
+import { buildStreamWater, readSurveyedChannel } from './stream-water.mjs';
+import { atSurveyedWaterLevel, visitSurveyedWater } from './surveyed-vista-water.mjs';
+
+const read = p => JSON.parse(fs.readFileSync(new URL('../../../../tjustabuild/' + p, import.meta.url)));
+const local = makeLocalProjector(read('mapping/course-input.json').frame);
+const reviews = read('mapping/reviewed-stream-banks.geojson').features;
+const wayIds = new Set(reviews.map(r => r.properties.sourceWayId));
+const ways = read('mapping/context.geojson').features.filter(f => wayIds.has(f.id))
+  .map(f => ({ id: f.id, kind: f.properties.tags.waterway, w: 1, line: f.geometry.coordinates.map(local) }));
+const streams = applyReviewedStreams(ways, reviews, local);
+const observed = streams.find(s => s.reviewedBanks);
+
+describe('observed stream reaches', () => {
+  it('retains the rest of each source way and preserves the mapped bridge side of the seventh', () => {
+    expect(streams.filter(s => s.sourceWayId === 'w34627498')).toHaveLength(3);
+    const seventh = streams.filter(s => s.sourceWayId === 'w293867846');
+    expect(seventh[0].contextOnly).toBe(true);
+    expect(seventh[1].line.at(-1)).toEqual(ways.find(w => w.id === 'w293867846').line.at(-1));
+    expect(streams.find(s => s.sourceWayId === 'w293875994-1').waterSurfaceStatus).toBe('no-distinct-open-water');
+    const changed = structuredClone(ways);
+    changed.find(s => s.id === 'w34627498').line[0][0] += .2;
+    expect(() => applyReviewedStreams(changed, reviews, local)).toThrow(/stale/);
+  });
+  it('places every strip edge on the observed bank and keeps excluded water and missing ground dry', () => {
+    const mesh = buildStreamWater([observed], () => 10);
+    expect(mesh.runs).toBe(1);
+    expect(mesh.metres).toBeGreaterThan(680);
+    for (let k = 0; k < observed.reviewedBanks.length; k++) {
+      const [a, b] = observed.reviewedBanks[k], i = 9 * k;
+      expect([mesh.positions[i], mesh.positions[i + 2], mesh.positions[i + 6], mesh.positions[i + 8]])
+        .toEqual([a[0], a[1], b[0], b[1]].map(v => expect.closeTo(v, 3)));
+    }
+    const pairs = observed.reviewedBanks.slice(0, 3);
+    expect(readSurveyedChannel(pairs, () => NaN).every(s => !s.wet)).toBe(true);
+    expect(readSurveyedChannel(pairs, () => 10, {}, () => true).every(s => !s.wet)).toBe(true);
+  });
+});
+
+describe('surveyed vista lakes', () => {
+  it('retains the official levels and all seven islands outside the played core', () => {
+    const bodies = read('surroundings.json').water;
+    expect(bodies.map(w => [w.surveyedBreak.sourceItem, w.surveyedBreak.sourceFid, w.level, w.innerRings.length]))
+      .toEqual([['660_66', 32, 2.52, 5], ['661_66', 116, 24.08, 2]]);
+    for (const body of bodies) {
+      expect(body.ring.every(([x, z]) => Math.max(Math.abs(x), Math.abs(z)) > 2048)).toBe(true);
+      expect(body.surveyedBreak.sha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+  });
+  it('visits just the signed footprint, excludes islands, and conditions wet cells on their level', () => {
+    const grid = { x0: 0, z0: 0, width: 7, height: 7, spacing: 1 };
+    const f = { level: 2, ring: [[1, 1], [6, 1], [6, 6], [1, 6]],
+      innerRings: [[[2, 2], [4, 2], [4, 4], [2, 4]]] };
+    const cells = new Map();
+    visitSurveyedWater(f, grid, (i, wet) => cells.set(i, wet));
+    expect(cells.size).toBe(0);
+    visitSurveyedWater({ ...f, surveyedBreak: { sourceFid: 3 } }, grid, (i, wet) => cells.set(i, wet));
+    expect(cells.size).toBe(25);
+    expect([...cells.values()].filter(Boolean)).toHaveLength(21);
+    expect(cells.get(2*7 + 2)).toBe(false);
+    expect(atSurveyedWaterLevel(2.49, 2)).toBe(true);
+    expect(atSurveyedWaterLevel(2.51, 2)).toBe(false);
+    expect(atSurveyedWaterLevel(NaN, 2)).toBe(false);
+  });
+});
+
+describe('surveyed dry shore land cover', () => {
+  it('uses the pinned sheet footprint and preserves open and canopy subtypes', () => {
+    const grid = { x0: 0, z0: 0, spacing: 10, width: 5, height: 2 };
+    const cells = Uint8Array.from([1, 1, 4, 5, 6, 2, 1, 3, 5, 4]);
+    const sheet = { x0: 10, z0: 0, cell: 10, nx: 3, nz: 2, enc: 'zlib+b64',
+      b64: deflateSync(Buffer.from([3, 2, 3, 0, 6, 4])).toString('base64') };
+    applyVistaCover(cells, grid, [sheet]);
+    expect([...cells]).toEqual([1, 3, 4, 5, 6, 2, 1, 6, 4, 4]);
+    expect(() => applyVistaCover(cells, grid, [{ ...sheet, nz: 3 }])).toThrow(/Truncated/);
+  });
+  it('covers the full displayed ground and identifies the two independent NMD sources', () => {
+    const data = read('mapping/vista-landcover.json');
+    expect(data.halfMetres).toBeGreaterThanOrEqual(8192);
+    expect(data.sheets.map(s => s.name)).toEqual(['Fysingen', 'Halmsjön']);
+    for (const sheet of data.sheets) expect(sheet.sha256).toMatch(/^[a-f0-9]{64}$/);
+  });
+});

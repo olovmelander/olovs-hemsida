@@ -536,7 +536,9 @@ if (SURR) {
      bench and shallows, a sea lays a plane across the whole world. */
   for (const w of SURR.water) {
     if (!Number.isFinite(w.level) || !Array.isArray(w.ring) || w.ring.length < 3) continue;
-    M.water.push({ id: w.id, name: w.name || null, ring: w.ring, level: w.level, isLake: false, isSea: false, kind: w.kind, surr: true });
+    M.water.push({ id: w.id, name: w.name || null, ring: w.ring, level: w.level, isLake: false, isSea: false, kind: w.kind, surr: true,
+      ...(w.surveyedBreak ? { surveyedBreak: true } : {}),
+      ...(WATER_ISLANDS_ON && w.innerRings?.length ? { innerRings: w.innerRings } : {}) });
     SURR_STATS.water++;
   }
   M.infra.landuse = (M.infra.landuse || []).concat(SURR.landuse.map(l => ({ ...l, surr: true })));
@@ -982,6 +984,7 @@ function reachWaters(bodies, heightAt, near = null) {
     for (const w of M.water) {
       if (w.stream || !w.ring?.length) continue;
       if (CONTINUOUS_OCEAN && w.isSea) { w.level=SEA_WORLD_LEVEL; continue; }
+      if (w.surveyedBreak) { w.exactShore = true; continue; }
       const reviewed = SCENERY?.reviewedWaterLevel?.(w, groundProbe, TERRAIN_PREVIEW.bridge.verticalDatumOffsetMetres);
       if (reviewed) {
         w.level = reviewed.level;
@@ -1213,7 +1216,7 @@ for (const r of M.scenery.bunkers) { const q = { ring: r, bb: ringBBox(r) }; BI.
 const MOWN_BANK_ON = new URLSearchParams(location.search).get('mownbanks') !== '0';
 const MOWN_BANKS = MOWN_BANK_ON && SCENERY?.mownBanks?.length ? mownBankWaters(M.water, SCENERY.mownBanks, inRingIndexed) : null;
 for (const w of M.water) { const q = { ring: w.ring, bb: ringBBox(w.ring), level: w.level, isLake: w.isLake, isSea: w.isSea, vegetatedBank: w.vegetatedBank,
-  ...(w.innerRings?.length ? { innerRings: w.innerRings } : {}), ...(MOWN_BANKS?.marked.has(w) ? { mownBank: MOWN_BANKS.marked.get(w) } : {}) }; WI.add(q, q.bb, 30); }
+  ...(w.surveyedBreak ? { surveyedBreak: true } : {}), ...(w.innerRings?.length ? { innerRings: w.innerRings } : {}), ...(MOWN_BANKS?.marked.has(w) ? { mownBank: MOWN_BANKS.marked.get(w) } : {}) }; WI.add(q, q.bb, 30); }
 for (const [k, rs] of Object.entries(M.veg))
   for (const r of rs) { const q = { ring: r, bb: ringBBox(r), kind: k }; VI.add(q, q.bb, 6); }
 for (const p of M.infra.paths.concat(M.infra.tracks)) {
@@ -3009,12 +3012,19 @@ const SHORE_BED = L(0x6e6650);
    two agree instead of meeting at a colour step. Terrain alone cannot rescue the
    class: a sweep of flatness and basin-floor tests over five coastal grounds
    found no setting that keeps the real water while dropping the false. */
-const farSurveyedWater = (x, z, h) => {
+const hasSurveyedVistaWater = Boolean(SURR?.water.some(body => body.surveyedBreak));
+const farSurveyedWater = (x, z, h, requireBreak) => {
+  if (requireBreak && !hasSurveyedVistaWater) return false;
   for (const w of WI.at(x, z)) {
-    if (w.stream) continue;
-    if (ringSD(x, z, w.ring) < 0 && h < w.level + 0.5) return true;
+    if (w.stream || (requireBreak && !w.surveyedBreak)) continue;
+    if (!inRingIndexed(x, z, w.ring)) continue;
+    if (w.innerRings?.some(ring => inRingIndexed(x, z, ring))) {
+      if (w.surveyedBreak) return false;
+      continue;
+    }
+    if (h < w.level + 0.5) return true;
   }
-  return typeof terrainV2.isFlatWaterAt === 'function' && terrainV2.isFlatWaterAt(x, z);
+  return !requireBreak && typeof terrainV2.isFlatWaterAt === 'function' && terrainV2.isFlatWaterAt(x, z);
 };
 function vistaGround(x, z, h, dx, Hf) {
   const sl = Math.hypot(Hf(x + dx, z) - h, Hf(x, z + dx) - h) / dx;
@@ -3032,9 +3042,9 @@ function vistaGround(x, z, h, dx, Hf) {
   const lc = landAt(x, z);
   const trees = isTreeClass(lc);
   /* the class alone never paints water; something that measured the ground must agree */
-  const wet = lc === LANDCOVER.WATER && farSurveyedWater(x, z, h);
+  const wet = farSurveyedWater(x, z, h, lc !== LANDCOVER.WATER);
   let base;
-  if (lc === LANDCOVER.UNKNOWN || (lc === LANDCOVER.WATER && !wet)) {
+  if (!wet && (lc === LANDCOVER.UNKNOWN || lc === LANDCOVER.WATER)) {
     const t = clampf((h - 24) / 150, 0, 1);
     base = C.forest.map((v, k) => lerp(lerp(v, C.rough[k], t * 0.5), C.rock[k], rocky * 0.8));
   } else if (wet) {

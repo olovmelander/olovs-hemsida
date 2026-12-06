@@ -276,3 +276,5 @@ archived bridge run the three selected detailed views accounted for 39.85 s betw
 the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
 full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
 courses still requires the full bake and galleries.
+
+- **Measure the wet banks separately from the ditch cut.** Behind Tjusta’s twelfth green, the April 2021 profile gives 6.05 m of dark open water and June 2025 gives 4.72 m. One generic metre displaced the whole channel. Observations from four flights also preserve the seventh’s concrete deck and establish a dry head at the fifteenth. Surveyed break geometry resolves the two distant lakes while retaining their seven islands. Southern Fysingen sat beyond the authored cover and the map painted 2,920 of 2,942 open shore cells as forest. Check the dry banks and the whole rendered extent as well as the water interior. [Water source and painter comparisons](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)

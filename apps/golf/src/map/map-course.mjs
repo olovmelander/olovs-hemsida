@@ -122,6 +122,10 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     .filter(item => validRing(item?.line, 2))
     .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
       ...(item.id ? { id: item.id } : {}) }));
+  const streams = vectors.streams ?? [];
+  const surveyedWater = streams.filter(stream => stream.reviewedBanks?.length >= 2).map(stream => ({
+    ring: [...stream.reviewedBanks.map(pair => pair[0]), ...stream.reviewedBanks.map(pair => pair[1]).reverse()],
+  }));
   const far = validSurroundings(surroundings);
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
@@ -153,14 +157,14 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     openSand: rings(veg.sand),
     ...islanded,
     rock: rings(veg.rock),
-    water: [...(vectors.water ?? []), ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
+    water: [...(vectors.water ?? []), ...surveyedWater, ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), ...(item.id ? { id: item.id } : {}), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),
         /* the islands the outline holds, land as the detailed course draws them (Malaren's at Bro Hof) */
         islands: (item.innerRings ?? []).filter(ring => validRing(ring)).map(placeAll),
         /* a pack's own body, known by its outline as the shores were baked from it */
         shoreKey: vectors.water?.includes(item) ? { points: item.ring.length, first: item.ring[0] } : null })),
-    streams: lines(vectors.streams),
+    streams: lines(streams.filter(stream => !stream.reviewedBanks?.length && stream.waterSurfaceStatus !== 'no-distinct-open-water')),
     roads: lines([...(infra.roads ?? []), ...(far?.roads ?? []).map(road => ({ ...road, w: ROAD_WIDTHS[road.kind] ?? 5 }))]),
     tracks: lines(infra.tracks),
     paths: lines(infra.paths),

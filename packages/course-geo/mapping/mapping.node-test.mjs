@@ -474,6 +474,8 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
     facilitiesGeoJson: { type: 'FeatureCollection', crs, features: [{ type: 'Feature', id: 'rf', properties: { kind: 'range_fairway' }, geometry: { type: 'Polygon', coordinates: [rect(20, 20, 60, 40)] } },
       { type: 'Feature', id: 'bays', properties: { kind: 'range_bay_line', bayPitch: 3 }, geometry: { type: 'LineString', coordinates: [[E(20), N(10)], [E(30), N(10)], [E(32), N(10)]] } }] },
     contextGeoJson: { type: 'FeatureCollection', crs, features: [
+      { type: 'Feature', id: 'tagged-drain', properties: { tags: { waterway: 'drain', width: '4.4' } },
+        geometry: { type: 'LineString', coordinates: [[E(45), N(20)], [E(55), N(20)]] } },
       { type: 'Feature', id: 'b1', properties: { tags: { building: 'semidetached_house', 'building:levels': '2' } }, geometry: { type: 'Polygon', coordinates: [rect(70, 70, 80, 80)] } },
       { type: 'Feature', id: 'p1', properties: { tags: { amenity: 'parking' } }, geometry: { type: 'Polygon', coordinates: [rect(90, 70, 110, 80)] } },
       { type: 'Feature', id: 's1', properties: { tags: { highway: 'service' } }, geometry: { type: 'LineString', coordinates: [[E(0), N(120)], [E(40), N(120)]] } },
@@ -492,6 +494,7 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   assert.deepEqual([model.infra.buildings[0].kind, model.infra.buildings[0].h], ['semidetached_house', 6.8]);
   assert.equal('cars' in model.infra.parking[0], false);
   assert.equal(model.infra.tracks[0].kind, 'service');
+  assert.equal(model.streams.find(stream => stream.id === 'tagged-drain').w, 4.4, 'both stream renderers take a full width in metres');
   assert.equal(model.scenery.fairways.length, 1);
   // a range's bay line becomes its bays, one every pitch along the line and across its bends, and is no mapped feature
   assert.deepEqual(model.scenery.rangeFacilities.bays.map(([x]) => x), [20, 23, 26, 29, 32]);

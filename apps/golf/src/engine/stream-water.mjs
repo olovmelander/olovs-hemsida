@@ -131,6 +131,27 @@ export function readChannel(line, width, heightAt, options = {}, inLake = null) 
   return samples;
 }
 
+/* A dated bank trace already fixes the wet extents in plan. Use the existing ground
+   and depth limits for the sheet elevation. A missing ground sample or another lake
+   still interrupts the sheet. No bed, surveyed water elevation or hydroperiod is inferred. */
+export function readSurveyedChannel(banks, heightAt, options = {}, inLake = null) {
+  const o = { ...STREAM_WATER, ...options };
+  const samples = banks.map(([a, b]) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], width = Math.hypot(dx, dz);
+    const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
+    const nx = dx / width, nz = dz / width;
+    const heights = [];
+    const steps = Math.max(2, Math.ceil(width / o.acrossStepMetres));
+    for (let k = 0; k <= steps; k++) heights.push(heightAt(a[0] + k / steps * dx, a[1] + k / steps * dz));
+    const wet = width > 0 && heights.every(Number.isFinite) && !(inLake && inLake(x, z));
+    const floor = Math.min(...heights);
+    return { x, z, nx, nz, floor, left: width / 2, right: width / 2, wet };
+  });
+  const floors = samples.map(s => s.wet ? s.floor : NaN);
+  for (let k = 0; k < samples.length; k++) samples[k].surface = median5(floors, k) + o.minimumDepthMetres;
+  return samples;
+}
+
 /**
  * One geometry for every stream: positions, aShore, aDepth and indices, strips of three
  * vertices across (bank, centre, bank) joined between wet neighbours. `heightAt` is the
@@ -141,8 +162,10 @@ export function buildStreamWater(streams, heightAt, options = {}, inLake = null)
   const positions = [], shore = [], depth = [], indices = [];
   let metres = 0, runs = 0;
   for (const stream of streams ?? []) {
-    if (!(stream?.line?.length >= 2)) continue;
-    const samples = readChannel(stream.line, stream.w ?? stream.widthMetres, heightAt, o, inLake);
+    if (!(stream?.line?.length >= 2) || stream.contextOnly) continue;
+    const surveyed = Boolean(stream.reviewedBanks?.length);
+    const samples = surveyed ? readSurveyedChannel(stream.reviewedBanks, heightAt, o, inLake)
+      : readChannel(stream.line, stream.w ?? stream.widthMetres, heightAt, o, inLake);
     let previous = -1;
     for (let k = 0; k < samples.length; k++) {
       const s = samples[k];
@@ -150,8 +173,9 @@ export function buildStreamWater(streams, heightAt, options = {}, inLake = null)
       const base = positions.length / 3;
       /* a run's two ends taper to nothing, so a ditch's water begins and ends, not cuts off */
       const end = previous < 0 || !samples[k + 1]?.wet;
-      const taper = end ? 0.35 : 1;
-      const left = s.left * taper + o.tuckMetres, right = s.right * taper + o.tuckMetres;
+      const taper = end && !surveyed ? 0.35 : 1;
+      const tuck = surveyed ? 0 : o.tuckMetres;
+      const left = s.left * taper + tuck, right = s.right * taper + tuck;
       positions.push(s.x - s.nx * left, s.surface, s.z - s.nz * left, s.x, s.surface, s.z, s.x + s.nx * right, s.surface, s.z + s.nz * right);
       shore.push(0, end ? 0 : Math.min(s.left, s.right) * o.fadeScale, 0);
       for (const [px, pz] of [[s.x - s.nx * left, s.z - s.nz * left], [s.x, s.z], [s.x + s.nx * right, s.z + s.nz * right]]) {
@@ -161,7 +185,7 @@ export function buildStreamWater(streams, heightAt, options = {}, inLake = null)
       if (previous >= 0) {
         indices.push(previous, base, previous + 1, previous + 1, base, base + 1);
         indices.push(previous + 1, base + 1, previous + 2, previous + 2, base + 1, base + 2);
-        metres += o.stepMetres;
+        metres += surveyed ? Math.hypot(s.x - samples[k - 1].x, s.z - samples[k - 1].z) : o.stepMetres;
       } else runs++;
       previous = base;
     }

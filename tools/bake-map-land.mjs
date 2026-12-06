@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
+import { atSurveyedWaterLevel, visitSurveyedWater } from '../apps/golf/src/engine/surveyed-vista-water.mjs';
 import { ringSD } from '../apps/golf/src/engine/geom.js';
 import { decodeLandcover, isTreeClass, LANDCOVER, landcoverSampler } from '../apps/golf/src/engine/landcover.mjs';
 import { detectFlatWater, mappedFields, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
@@ -285,14 +286,25 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
   const known = { raster: { x0, z0, spacing, width, height } };
   let cover = null;
   const shoreLayouts = [];
+  const surveyedWaterSources = {};
   for (const { slug } of entries) {
     const meta = layouts.find(course => course.slug === slug);
     const { header, vectors } = packVectors(meta);
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     const review = WATER_REVIEWS[slug] ? { ...WATER_REVIEWS[slug], datum: frame.verticalDatumOffsetMetres } : null;
     shoreLayouts.push({ slug, vectors, geo: header.GEO, review, pack: meta.sha256 });
+    if (far?.water?.some(water => water.surveyedBreak)) {
+      surveyedWaterSources[slug] = { surroundings: meta.surroundings.sha256, landcover: meta.landcover?.sha256 ?? null };
+    }
     for (const water of [...(vectors.water ?? []), ...(far?.water ?? [])]) {
       if (water.stream || !(water.ring?.length >= 3)) continue;
+      if (water.surveyedBreak) {
+        visitSurveyedWater(water, raster, (index, wet) => {
+          const elevation = raster.heights[index] + frame.verticalDatumOffsetMetres;
+          closed[index] = wet && atSurveyedWaterLevel(elevation, water.level) ? 1 : 0;
+        }, ([x, z]) => frame.toWorld(x, z));
+        continue;
+      }
       const outline = readOutline(water.ring, raster, closed, frame);
       if (outline) dry.set(outline.first.join(), outline);
     }
@@ -368,6 +380,7 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     x0,
     z0,
     dry: [...dry.values()],
+    ...(Object.keys(surveyedWaterSources).length ? { surveyedWaterSources } : {}),
     ...(shores ? { shores } : {}),
     ground: ground.frame.fingerprint,
     terrain: groundManifest.sha256,

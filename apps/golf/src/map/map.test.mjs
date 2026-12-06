@@ -1258,6 +1258,13 @@ describe('what covers the ground', () => {
       const ground = readJson(groundManifest.url);
       expect(record.terrain, `${groundId}: its terrain was republished, rerun tools/bake-map-land.mjs`).toBe(groundManifest.sha256);
       expect(record.ground).toBe(ground.frame.fingerprint);
+      for (const { slug } of index.filter(row => row.groundId === groundId)) {
+        const layout = packs.find(row => row.slug === slug);
+        const far = layout.surroundings && readJson(layout.surroundings.url);
+        if (!far?.water?.some(body => body.surveyedBreak)) continue;
+        expect(record.surveyedWaterSources?.[slug], `${slug}: re-bake the map after a survey or land-cover change`)
+          .toEqual({ surroundings: layout.surroundings.sha256, landcover: layout.landcover?.sha256 ?? null });
+      }
       for (const picture of [record.water, record.forest]) {
         const bytes = fs.readFileSync(path.join(PUBLIC, picture.file));
         expect(bytes.length).toBe(picture.bytes);

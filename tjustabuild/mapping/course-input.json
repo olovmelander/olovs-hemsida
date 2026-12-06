@@ -17,6 +17,7 @@
  "water": "water.geojson",
  "infrastructure": "infrastructure.geojson",
  "context": "context.geojson",
+ "reviewedStreams": "reviewed-stream-banks.geojson",
  "farBuildings": "far-buildings.json",
  "fineTerrain": {
   "path": "../../packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32",

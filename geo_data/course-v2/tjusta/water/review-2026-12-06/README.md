@@ -1,0 +1,60 @@
+# Tjusta water evidence, 6 December 2026
+
+The original 26 OSM way parts have no width tag. The old pack supplies a 1 m display width to both modes. We sampled 20%, 50% and 80% of every part, following the original way. Each 24 × 14 m window has a fresh Min karta RGB crop and separately fetched 2021 and 2025 RGBI data. The WMS service did not supply a capture date. The 156 dated crops identify their STAC item(s), capture time, resampling grid and SHA-256. The inventory records what each way supports, including seasonal water, obscuring trees, a separate pond, farm tracks and unreadable wet edges. Sparse sections cannot establish a full-way width or the number of months it holds water. [Way inventory](drains.json) · [Imagery and five exact route intersections plus bridge](sources.json).
+
+## Behind the 12th green and across 13
+
+The June 2025 flight shows continuous water through 686 m of source way `w34627498`. Its centre passes up to several metres from the original OSM line. It remains visible through two hole 13 route crossings. We traced a perpendicular pair of banks every 2 m. The 344 sections cover original arclength 394.062–1080.062 m and about 689 m on the corrected line. The unchanged OSM line enters the observed corridor at either end. A 2 m cadence is tied to the source way, so it need not be exactly 2 m on the corrected channel.
+
+Each section samples the registered 0.32 m June RGBI image every 0.125 m across the channel and takes the median along ±0.75 m. A reviewed channel seed selects the connected dark water region. The edge is the interpolated NIR crossing at 65; thresholds 55/75 bound the sensitivity in the control file. For April 2021 the review thresholds are 65/75/85. A ±4 m median limits single-section noise. Three June sections meet shadow or adjoining dark cover and use the adjacent measured bank transitions. April confirms local continuity. At +60 m a real branch joins the channel in both photos. The 5.41 m June transect there includes the junction. The candidate measures the trunk; the smaller side arm remains untraced. [Production bank pairs](../../../../../tjustabuild/mapping/reviewed-stream-banks.geojson) · [Ten dated profile comparisons](reach-comparison.json).
+
+At the nearest section to the green, the April apparent wet width is 6.05 m and the June width is 4.72 m. The mapped candidate spans 4.56 m with a centre 0.09 m from the June read. The previous terrain-limited ribbon spans 2.00 m there. The compiled candidate produces one continuous detailed strip and a 688-vertex wet polygon from the same source bank pairs in Lätt 3D. The level is a display estimate of 6 cm above the local median DTM floor. The profile report also counts the portion of the sheet above published 1 m ground. A dated photograph does not measure a channel water elevation or hydroperiod.
+
+We reviewed all five intersections between playing routes and drainage ways, plus the mapped deck on 7, on the 2019, 2021, 2023 and 2025 orthophotos. The 24 m head of `w293867846` through hole 15 is turf before the cut starts, with no distinct open surface on any flight. A deck crosses the same way at 73.66 m on hole 7 in every flight. The candidate preserves the open downstream cut, the concrete bridge and the relief responsible for the dark far bank. Hole 8 remains vegetated with an unmeasured surface width. A separate 38.52 m way on a distant pond bank crosses a path with no distinct second water surface in either 2021 or 2025. The pond remains in the model. The two dry/context spans carry their own source observation. The original source-way count remains 26.
+
+## Fysingen and Halmsjön
+
+The DTM break-geometry GPKGs already held both lakes beyond the played 4,096 m square. Fysingen is feature 32 in item `660_66`, with 2.52 m RH2000 and five islands. Halmsjön is feature 116 in `661_66`, with 24.08 m and two islands. A point inside each named lake identifies the feature. Both GPKG byte hashes match the acquisition catalogue. Independent national 2023 land-cover WMS versions V0.x and V2.x agree at all comparison cells. Each lake also has a separately fetched 500 × 500 m orthophoto. The dashboard comparison covers the 12.8 km land-cover sheet; Fysingen extends beyond it. [Survey and actual painter comparison](lake-comparison.json).
+
+| Independent 10 m water centres | Fysingen, 41,287 cells | Halmsjön, 3,358 cells |
+| --- | ---: | ---: |
+| Previously labelled water by the authored 12 m land-cover grid | 0 | 0 |
+| Candidate labelled water | 41,061 | 3,295 |
+| Previously painted wet by the 8 m map bake | 38,187 | 3,004 |
+| Candidate painted wet | 41,142 | 3,293 |
+| Previously painted forest on independent water | 2,854 | 346 |
+| Candidate painted forest on independent water | 77 | 33 |
+| Candidate forest farther than the 20 m interior threshold | 1 | 2 |
+
+The candidate changes 30,976 survey-covered cells against a paired run of the same contemporary classifier; zero changed outside the wet polygons. The actual map baker changes 6,941 wet cells, all inside the survey shells. The shoreline proximity rule changes some forest values up to 24 m beyond the outlines. No farther forest pixel changes against the paired run. Rebuilding the uncorrected 26 November authored grid with today's stand inputs separately changes 3,624 classifications. It is not part of the survey-only effect. The remaining cross-source disagreements occur mostly on the shore. Neither NMD nor a dark colour supplies a water elevation.
+
+### Dry shore and full lake extents
+
+The first survey-only comparison above uses the original 12.8 km sheet. Southern Fysingen continues into the map's fallback area. There, 2,920 of 2,942 unambiguously open national land-cover cells were painted as forest. Extending the classifier to 16.64 km reduced this to 754 but also dropped mapped forest agreement from 2,661 to 1,898 of 2,878 cells. The final candidate takes a broad cover reading in the 20–250 m band outside each surveyed exterior from Naturvårdsverket's 10 m NMD2023 v2.1 maps. The source centre and at least seven of its nine neighbours must agree. Shrub, clear-fell, marsh, ambiguous classes and the first 20 m of shore keep their optical reading. The NMD forest classes require only 10% canopy coverage. These cells supply a stand-level land class and cannot establish individual trees or species. The input pins the georeferenced source bytes and the official Appendix 5 palette. [National product specification](https://geodata.naturvardsverket.se/nedladdning/marktacke/NMD2023/Basskikt_v2_x/NMD2023_Produktbeskrivning_Basskikt_NMD2023_v2_x.pdf)
+
+Across the full 20–250 m band Fysingen's indexed forest over NMD open cells drops from 5,221 to 1,286 of 8,711. Halmsjön drops from 906 to 591 of 3,581. These comparisons measure agreement with the dry authoring source. As a separate check, we fetched 27 systematic dry-side orthophoto windows and read their 12 m centre squares before viewing predictions. Nine mixed or obscured windows remained unscored. The map agreed with the 18 interpretable photos at 15 before and 17 after; the authored classes improved from 14 to 16. S10 shows a separate wet pocket outside the reviewed lake, present on the map but classified as trees by the authored land cover. S24 shows a wooded centre that both final painters classify as open. We retain both discrepancies. [Photo controls, painter comparisons and full-lake counts](shore-comparison.json)
+
+| Entire named lake, independent NMD wet centres | Fysingen | Halmsjön |
+| --- | ---: | ---: |
+| Wet centres | 44,869 | 3,358 |
+| Previous → candidate authored water | 0 → 44,580 | 0 → 3,295 |
+| Previous → candidate prepared map water | 40,927 → 44,670 | 3,004 → 3,293 |
+| Previous → candidate prepared map forest on water | 3,106 → 102 | 346 → 33 |
+| Candidate map forest more than 20 m inside | 1 | 2 |
+
+## Reproduction
+
+Run these commands from the repository root in the registered source environment. The uncommitted source rasters stay under their configured cache roots. Use a staged checkout for pack publication.
+
+```text
+pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/verify-drain-imagery.py --cache tjustabuild/cache/hydro-20261206/rgbi --fetch-missing
+pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/prepare-vista-water.py --cache tjustabuild/cache/water
+pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/verify-stream-banks.py --mosaic tjustabuild/cache/trees-2026-12-06/ortho/2025/mosaic-2025-032.json
+node packages/course-geo/mapping/compile-grid-course.mjs --config tjustabuild/mapping/course-input.json
+node packages/course-pack/emit-pack.mjs tjustabuild <staged-course-directory> tjusta
+pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/prepare-shore-cover.py --fetch-missing
+node tools/build-landcover.mjs tjustabuild
+pnpm exec vitest run apps/golf/src/engine/tjusta-hydro.test.mjs apps/golf/src/engine/stream-water.test.mjs apps/golf/src/map/map.test.mjs
+```
+
+The normal layout manifest publishes the authored surroundings. The map bake reads that same published sidecar and the 8 m terrain cells. In a staged public tree run the usual manifest, map-land and prepared-water/scatter steps. After those bakes, run `pixi run --manifest-path packages/course-geo/toolchain/pixi.toml -e mapping --frozen python tjustabuild/verify-shore-cover.py --public <staged-public-directory> --fetch-missing`. The control checks the staged index, actual water/forest map PNGs, authored land-cover grid and independently downloaded image hashes. With a full local cache the fetch option is unnecessary. The GPU release views, bridge/water interaction and full field review remain release-stage checks. A national laser catalogue refresh returned only four April 2021 items over the course. [Spatial catalogue receipt](laser-catalogue-refresh.json) · [Provider index change](https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/rattning-av-laserdata-nedladdning-skog/).

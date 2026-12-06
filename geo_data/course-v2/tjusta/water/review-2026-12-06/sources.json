@@ -1,0 +1,2787 @@
+{
+  "observedOn": "2026-12-06",
+  "coordinateSystem": "EPSG:3006",
+  "datedStationImageGrid": {
+    "pixels": [
+      168,
+      98
+    ],
+    "widthMetres": 24,
+    "heightMetres": 14,
+    "axis": "x left-to-right along local (-north tangent, east tangent); image top follows the source way",
+    "centre": "pixels 83.5,48.5",
+    "source": "Lantmäteriet STAC Ortofoto RGBI native COGs, bilinear reprojection. PNG fourth channel is NIR."
+  },
+  "datedStations": [
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 1,
+      "sourceId": "o66125_6675_25_mr21",
+      "captured": "2021-04-18T09:10:44Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66125_6675_25_mr21.tif",
+      "sha256": "02d13e146abd2694a5fab7b121e09601c6bef0cf4f06c705c38f9cfc2b177fdf"
+    },
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 1,
+      "sourceId": "o66125_6675_25_mr25",
+      "captured": "2025-06-14T07:19:58Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66125_6675_25_mr25.tif",
+      "sha256": "dfeca95664aa843dd62ce2761e1c3d85a17bf873d7a4e8a6de0e404feb4c2b58"
+    },
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "cba2adf9e6b30bf688c3b21eaf86af09132e17008de094ed6fda18364234233e"
+    },
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "68e8435cbd61efd9d68a45c9a671678e0c96a912668b86c6b4b1036a68771280"
+    },
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "e89acbe22606a2caa1aca7d71bf2dcc437b8405fdbcb6b39f8c7fc9ec2cdd4b3"
+    },
+    {
+      "index": 1,
+      "id": "w33918522",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "297bc217281d7c98e2e94b1daa6e8e6c5752a55de3a818ebd4b8a377bc795028"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "22128c3c5ab6cb178939f658444dbf8a37db3bcf6643e70f25fc3a87fc2dc9e7"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "634b8048142750f1410774a0846f75ca5e727f16cc5a8b8da3f5f8a1f216612b"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "a6802657e233466354db713a0f878848aee1eb497b94ac55b32c14053c125e60"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "b49c1a31e2db107c1539ea0768f5f4c339c9a5f06bcedbba3cadda7806580523"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "a1934db5a5c5a6eb4993f9588bd7b6e42937daa2adfd13fa54c002de1a3caf74"
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "71c9c1cdbfd80d08dbc22324bd4eb569fb8658f98220ef4378c0a0de7fa94f8e"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "d4829bddaf38eaa5cd5091f2d231eb5dac41fb29851b72971c7c271038d1abf7"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "e9716807c1bccf33d99e65e5efb8559183d7fcc83180836a19e0b2ba0587a661"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 2,
+      "sourceId": [
+        "o66100_6675_25_mr21",
+        "o66075_6675_25_mr21"
+      ],
+      "captured": [
+        "2021-04-18T09:10:18Z",
+        "2021-04-18T09:09:52Z"
+      ],
+      "url": [
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif"
+      ],
+      "sha256": "165013c573540d663205f94589ce341773276dd188f34fa60b67ef2483d3dfb1"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 2,
+      "sourceId": [
+        "o66100_6675_25_mr25",
+        "o66075_6675_25_mr25"
+      ],
+      "captured": [
+        "2025-06-14T07:19:41Z",
+        "2025-06-14T07:19:25Z"
+      ],
+      "url": [
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif"
+      ],
+      "sha256": "8b493ec2b3abdbfe6b408e90aa83097125f9d753701a3916d2a586fb3c0f0fb9"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "26a1b556e5fa280f55e4cc83f5db1aae5eb188f7be63e93ecaf9fd2955635be0"
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "c0e87728f54b4d7ecdcf7aec583d85792ec4a7b2aa7f418b2d45be904a4434fa"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 1,
+      "sourceId": "o66100_6650_25_mr21",
+      "captured": "2021-04-18T09:25:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6650_25_mr21.tif",
+      "sha256": "1d23ac78146e1d91fb83f056736874076fb04118038f3bad0320381f4cc5912c"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 1,
+      "sourceId": "o66100_6650_25_mr25",
+      "captured": "2025-06-14T07:33:01Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6650_25_mr25.tif",
+      "sha256": "818218a99a5cb14036b10bdb73c6472cff1356136abed7ae988c8941276225e4"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "f7acd00c21257607175b91b2618e77981f59749e75c21c346d6fbc9eb4b4c95f"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "ac84de22f652f5b2ca88e0fac9537f22b083199977e7d600a341775c50e2af5b"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "77a4c816abc6b86f4cf0d0a9c58974d3b979e6da06666bd2b9491f7b3edaac16"
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "aaa95a0aa3dfdaf79d60a4cc9aa22d2c62f53205711c32813efa7a2d0915c333"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "23b112aac11b10d9d64da8b03edf4934d16aef2738b265cfd4feed161839cee8"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "6a915b0c36037a9b8d875183c6d1a727c8c2fd000790cdbaff0795d843f331b6"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "3fbc9dcda55241111c68372faa2f3131a36510827825c9161738751bf8937b69"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "f6765dda99e8158ffec8ebad1b6eb3133fb1c7d100dfd2f7048d3c8a05bbc5f7"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "2f0133e596c57675216f044f9ffad759c6ae881d4e8829c62de4aaa580989246"
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "9b753b7bef615e4a9dfeaa4a41a14be93d0f8f831b3f3048ba8152119039068e"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "fe14d54f7862d6af3c4adf7e20404a3e45113f8ba702807dea90b3626e269684"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "f141c0e073b9363c4f18837108fa24f6b92f9714a4cec2402572d5d9b590aaef"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "bd42602818804cca3056dab68e7b864522d6c8ea2890a3294ef02c31bffeb20b"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "ba328223d36ff57151a677789ee74d34836a1794344f08d4fc4c2bebde4036c1"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "7e47940ecc8c9dea3ec0b0bc083498bbcd8c7b4ef0fd8708b3bc50276974cd9d"
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "050d72d619503f5ac7d7c8438efd1f90d0b35f4bb5b57975761e151aaf906a7d"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "db878a47ddbbf064bb6ea11da182d8487704fbf1a649c5b49302830d25d2e15a"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "d6e29dd3299077c120c5ebd95f27ddf196e627a4bb2e3fea1ec97782744a918f"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "60d70c0deb9a47820a5899b90489f902f227828e338e971c5807e04d433a95e5"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "7e17a53e0fc751ac8c577fbc0767d529ab3ac1e67518a56a9a1da2f92cd82827"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "c2487036a56a5336f55daa8b9950d5e1772cc4991b429953b68b91f627705c20"
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "c59c3bbaca98dc355387c8a0bfd57fefa02ad71ce51361aa5c6a4c4a3d501293"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "e004dd6cce868bea19a4ad57023973d3d6c3c01669f96efec8ecbf4c4ec9933d"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "049a775efb04691c2a1e39b94b45a9830842744a0b97d0f824e5ad5888e5c3a8"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "584c1049f5c20544883d0e21812e274bb2d15ef21affc135d8c2eb507d53d871"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "6dd8c490f56e1b5e0a0c2b665bc922848d73d1f1bc908c8f4e80f0418b239af3"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "c681fde292fa57a1b45cb06ffeb2c0b398a10a2d7c31445f1f04ce0d18edfad8"
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "37ebb6ed77bb148e8c3d2fa4fe3a8b60d7abd7c4d889da44dce11c1be7aa41a7"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "27dfcbecfeeaabc5f42d22836c1a6d9aa4648fed1731164956edc1f0c4a5b116"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "01cd0cc45507c171bd7d62250abcc8fa92a140adc818bb9fedc57d55d70bea00"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "c7570abf454391aa837175b06508b944c6fe37055a0b59b260f9696ca77d3f22"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "e27c062700de62ef9dd8a573c4d34f26bd01dae63a08a0949ab2e03d4565380a"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "8bce452fae21ae13767e8cc289c9befc5a9feb61e5587a46c56e110005c2bab7"
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "8f7beeaf7b146c298425e7c1f73c6a3045a725751c6f502e903b1f78c6963c93"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 1,
+      "sourceId": "o66125_6675_25_mr21",
+      "captured": "2021-04-18T09:10:44Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66125_6675_25_mr21.tif",
+      "sha256": "016fe1911b9d4e0c86b1eceda65c4532b148e755425e7d58c9763df615d69e2c"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 1,
+      "sourceId": "o66125_6675_25_mr25",
+      "captured": "2025-06-14T07:19:58Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66125_6675_25_mr25.tif",
+      "sha256": "e046bb901f91f524af2a7142003405403aaf30ef706f1b28eb39cbc9ccb1418b"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 2,
+      "sourceId": "o66125_6675_25_mr21",
+      "captured": "2021-04-18T09:10:44Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66125_6675_25_mr21.tif",
+      "sha256": "e277b6b6d9f036875264f721d0cb019f21f6e004a1830162a0dabe13fe22f7db"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 2,
+      "sourceId": "o66125_6675_25_mr25",
+      "captured": "2025-06-14T07:19:58Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66125_6675_25_mr25.tif",
+      "sha256": "a8f72aa7bf90467d199f9f61b5590b7be8faf3fad80fc9a2577442e6028bc823"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "d54d7e289e208edfb771d3eae4a24023c3b41bfa1d61ce5f76622a1aa2b4d7f9"
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "71066535c51ff0dcf452d0de0f3d38b9f2727d159c0dc94b915b0f55aa886984"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "4939a45133e5b3b6c17e41733f7527b982f001190a57b144412c2e89f18606cd"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "0b2c1b30d64faf58404d892db001dbbcf2bb43f1f0b31d7697caa03b64f85016"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "02ca1bd2aafe85fa1c99c8ee62f2ed33d5a9c28f31dc513175ba2e7175be12c1"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "7d2d96b02a299e140147f79e02b097d53d5abbd630d640cc15cdf68b0b6d5754"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "f07d18da8b317f43b719651907c6cc8eacd8a113eb65b87c4e7dd32fa9b82434"
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "f0f1f7308881df8048d4899fef338d3842b51b3046d4a7f0e2d922d346776fcb"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 1,
+      "sourceId": "o66100_6700_25_mr21",
+      "captured": "2021-04-18T08:48:51Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif",
+      "sha256": "5929b80c87d1d0e7faee0b5ff7031812ad4de27515a7c94461af1ea602ace7a2"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 1,
+      "sourceId": "o66100_6700_25_mr25",
+      "captured": "2025-06-14T07:14:49Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif",
+      "sha256": "106d86149bf891c1914d0f70494cc65b751804a90993dc603cf39d54a1238ac8"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 2,
+      "sourceId": "o66100_6700_25_mr21",
+      "captured": "2021-04-18T08:48:51Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif",
+      "sha256": "369e41d53d657cff9a47f723204e870e3b728dcf2de067508c8863c826ecaec8"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 2,
+      "sourceId": "o66100_6700_25_mr25",
+      "captured": "2025-06-14T07:14:49Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif",
+      "sha256": "a3832d2f89c5b38e050872e23928a0841c3327aa9e1a2cf9422b0a0e0e4ccaf3"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 3,
+      "sourceId": "o66100_6700_25_mr21",
+      "captured": "2021-04-18T08:48:51Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif",
+      "sha256": "ba04e6e34bd45e08d7f0f7d86403881d68bb8651100d420d22c23590998b86e9"
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "station": 3,
+      "sourceId": "o66100_6700_25_mr25",
+      "captured": "2025-06-14T07:14:49Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif",
+      "sha256": "38428a1e3eaf0aa699ecc8302781bf05a43b645b12f44a491b6e1059912e26b9"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "5ecb4d741b5278465144fbdc919b900f6a590da3b08d2bd3b7f0f8e554bcb7b8"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "9afbea48b47bac76ace5c26af4c90d9a10de5614108f5adf718138163a006a98"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "df534705856fd4579fcc03af8be2705b49ed7ddb376c4a85e415297029d8954e"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "6e68e52edc899360f943de42313d7761a50f808f0ad89e0d351e3644caf3e534"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "abd2cda8f1ef8a272383af2b726dec7281a1f27ad9c528a28a1be1b4dcef3f5c"
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "2e6c5ca4f0435668de3683a2fded14996bdaea91270e907dc41f801cbe8e29af"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "0535696cafbaf070e2967a463f6b8026d4c2a7f393a2948120bdc2842cd98656"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "5604583c29e4a48830bb39b721a9d1e29bccddba2955a18e8824ef1d1d2b8b00"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "6ceb5f5002e1931424febfcb604e7615ec1f987cf07a46555db7257caa85cad6"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "6e37d1fe218b824a3a8ac29b6930c8389991e96b131b07ae6cb0a9eaf0a37721"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "e55068aad4923659ecb99d8bc1e23666f6e2f5e67b6c45394bd1fcd246a3ebc5"
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "5ff00d126f6fd70f432dade07d0264b8637f04666bd3b5103deba3cdc7898baa"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "6139f727c7b04b1090ce29d324cc2bf1ef6ada950b2fab29361b0d5e5745a14a"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "dfd87685356e697990bf85e81f09d68b1ed074b46ce0ec337055d38635d25875"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "2cacbc463a2e08d868ebbdc598bf6bc00c08405a8800cd18f003f5878acdee71"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "95733f44f08b47be09db862d48f6f96135ee245a0f6731bf14683ebc887686e0"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "8b2f6e4aa90258663f83931b9108f9f78e3196c60d54c365d9fc5831ed96c5d3"
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "5d49cb87b4d08e40340697318be88994039b2fe42fbf24fd0df9851098a90b71"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "26364df822cea5eb0498d4b128e2443342c135c725ce03f03c6e06c9569e3bc5"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "e075f06d8335241be56158e1f05c3b98d8eeeb09bba8f3da452d865fe7485d0b"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "565065128f9cada0534e1aedfaabed0e30b7cfd31f8dea6807e7931d9a17d891"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "2588594a09afb3835fcfbad21ca7cfc84bde77c043dd3333a0cdad86ec03f7ea"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "7796746f6fa275010ba860e720941e2a78c75cf813845d9df982f169e79125bb"
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "b99c93fb0682c7d20c189fc2d07340da21a73926a0e877c952e4e266a8b45110"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "af95bfb80f00816456efb884cf8d44b74f55a927faf0496e19bf6b2f27639e26"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "715c609e23f7b9be12ca394a0800151ad9d9b61e22667cce84061ea2c0d65ce3"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "80345d1fb5934aab017b400c5a7844f47ff294b516551e9c44c65c6f5b6a1419"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "7e5b1f09f765235a954bbb9c4f31c110dd8eb4ebcbf7edf4bd291fc36b209188"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "a59835579f6167fc10eba082bc2984d11bb33e4f6031de17c58dbf3012bb5e28"
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "fe883c77f30aa99e10db964f270f0baaa460bc8ef6020b1e28fd701304e4d684"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "3cb1f4906064ef80057abb70b836e6dd1ea0f51fadfa205fa87f1f8d82e9050a"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "c3d40b7094b245757eeaf2a6291e22975ab571403e76999d6b6b3b15a9c6213c"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "f78fb9733a2e46a17d5c8f7c0ae8fa1fd9ed2322b9460d180ae896ddf6f15e69"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "97c9b2c015f0e6f3067aaa2f57297c027b3b5d99383442bc5f781b19a4364587"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "69d9af4d40716630accdcf8f45f151e3643ebb8ada2f7cabc15f8d997ef707f6"
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "26b93492d891729c6dbef06369fbdc150171956a0aff78f802561dba78591c70"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "b5814b278cd44636bed08b6214104630698989c5c93a140d27c5369461009714"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "5946c27c6f2ddfe447842d5eed6c79031620ed0574b08aac18f5e4cc5d152e57"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "87299fa725e57abf47c54102f53ba4066fc5536fe44927f4a7770033737711ca"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "23a1696424fd2b2bc993615fc3e2a673f579ba7dbeeedd453e78c4c908d85f03"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "42cc96782395ec9dd4860fdf5e1c2109914280852fb2ac57a1b11cc7e3182d9f"
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "0f0bbd47b01d801b241f08efa52094b123e6ce0dac1cdf9ed7c645fb31ce78e6"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "b2360581e9e5633a6be172f66afbcec6a30618a847a183b4e9ec6c10b24f1472"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "7a91ced9aefdfdcfa81e676e2ead592af726facb5c3156c9829072ed9676964a"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "f57d20d49a8c70d18fe5867b1e2a71a0b530341b0e960bb99c7b3554e9ae8477"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "c4cb41d110a0965617c0c80f86b639535fd64e2d86cb8710613ba2c2cdc04382"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "a870704bdfff29891b0a7a85cca6703c218c1ec30d2afd624527638352d2d469"
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "e2046d3f8fe4ba1031060fab113f31dcf177ee962b2af1a4e76ed6aa315c134e"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "e1879eabd1ee4cf4d186fb2aff12426320a9b606e66ac14e93c68c3ced4136fc"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 1,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "2c7268f2be198b65af11eed0fcff9d39e6aa0c07d7e02a9f8a1e67c679b0ad40"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "df04fa662263ee9e270fd601f7cfe6392c6fe99e69213fbe9a0d01a3edb697e1"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 2,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "7373df1d463e3125b41b3117dac5fb41e24cd15431f0771cb6f69ad1803712bb"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr21",
+      "captured": "2021-04-18T09:09:52Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66075_6675_25_mr21.tif",
+      "sha256": "e4e591de0a952b81e7ab61c6ddbbd0e03003491deaddeabad16f30553bc4f38c"
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "station": 3,
+      "sourceId": "o66075_6675_25_mr25",
+      "captured": "2025-06-14T07:19:25Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66075_6675_25_mr25.tif",
+      "sha256": "fab1d2c778d0719a9d30fc776ef8624e6c4f6938bbdd54238774e24dc4eace15"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 1,
+      "sourceId": [
+        "o66100_6675_25_mr21",
+        "o66100_6700_25_mr21"
+      ],
+      "captured": [
+        "2021-04-18T09:10:18Z",
+        "2021-04-18T08:48:51Z"
+      ],
+      "url": [
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif"
+      ],
+      "sha256": "776e93571f9a36a23adc35fa56d6954f79c3c8210f00c12ee668fc4c969a2b4c"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 1,
+      "sourceId": [
+        "o66100_6675_25_mr25",
+        "o66100_6700_25_mr25"
+      ],
+      "captured": [
+        "2025-06-14T07:19:41Z",
+        "2025-06-14T07:14:49Z"
+      ],
+      "url": [
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+        "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif"
+      ],
+      "sha256": "dd94b463f91490d004eba2410cec4547aec61c082053aa90b3e220ef8e412e9c"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 2,
+      "sourceId": "o66100_6700_25_mr21",
+      "captured": "2021-04-18T08:48:51Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif",
+      "sha256": "32817ccd5b4ddfdcca11370bf3d9bb93ff8c7412bf6b7ba32a44a78b83b3bd2a"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 2,
+      "sourceId": "o66100_6700_25_mr25",
+      "captured": "2025-06-14T07:14:49Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif",
+      "sha256": "349b42f9d41417d15a3a88d1fd315d1296eeb4435cfa8c1a51ce011773856cb0"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 3,
+      "sourceId": "o66100_6700_25_mr21",
+      "captured": "2021-04-18T08:48:51Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6700_25_mr21.tif",
+      "sha256": "e168a1c9bddcf77674e491e0513af46751b0a03e1fc72ee6f5ef2e4bf1009c14"
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "station": 3,
+      "sourceId": "o66100_6700_25_mr25",
+      "captured": "2025-06-14T07:14:49Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6700_25_mr25.tif",
+      "sha256": "cf63708a8eadcd8d3891985661996c2ddc2d83983b27cd0c417f3f7f19df480a"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 1,
+      "sourceId": "o66100_6650_25_mr21",
+      "captured": "2021-04-18T09:25:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6650_25_mr21.tif",
+      "sha256": "f0c710474e5f93e86ea529bee415de458f3712c0f54cd36a0885e024ce732fb7"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 1,
+      "sourceId": "o66100_6650_25_mr25",
+      "captured": "2025-06-14T07:33:01Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6650_25_mr25.tif",
+      "sha256": "77ffa37e3816e829e76ccbd4cd1fa4b9967e20d8e728d6e18c39b571f8704625"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 2,
+      "sourceId": "o66100_6650_25_mr21",
+      "captured": "2021-04-18T09:25:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6650_25_mr21.tif",
+      "sha256": "c7bc61da14fa952585b7933e263060d279285c92aee9b2d68befcbf48f5ba2d6"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 2,
+      "sourceId": "o66100_6650_25_mr25",
+      "captured": "2025-06-14T07:33:01Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6650_25_mr25.tif",
+      "sha256": "27cb2a152a191ec7824a953b5d05625609b767be9d435a4759a0c51fff0d6b7f"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 3,
+      "sourceId": "o66100_6650_25_mr21",
+      "captured": "2021-04-18T09:25:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6650_25_mr21.tif",
+      "sha256": "4193640f34316b1af721a53d8826780838e2a76e884492db5e4808021a7941b6"
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "station": 3,
+      "sourceId": "o66100_6650_25_mr25",
+      "captured": "2025-06-14T07:33:01Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6650_25_mr25.tif",
+      "sha256": "acc0b1452e8106ebd8e7e7929ce71485a61b350924ee3d11e5b539e223464b19"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "550613c7f5e6e92d83d8708104e4282fed1ef3796d1da3be7e695e81c9ab9934"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "aa7d5513d1b350aba5cd8da0eb5433bf9850337e9763143ae104d68eafc722ac"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "3bca96852c4e439497dfbbee383e17fe3b25c5c0457a4caa8e9d95aa58a2803d"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "4d3c39577889e4960ee0c29c445106814fe22f043517a7d84de66ca1d0d76ef1"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "414d48992270b67cb808aeabec90a743aef856237a12f61984f2a45d64f9272c"
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "25f2b21811410b9378d3f0592eee941315398d78c7aa0bc643c44dbd0bb772e9"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "5f140f98272c2c15ce972d0429a5c89ecfafa47a4cb00e71fef25c179d9fe11c"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "0183881846a4cde2e66372d61157fea756a257eaf1b70cd08cc2b7a44c4099e0"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "aa29ba6644c4c551c2407b39ddeeb9c1489cb79207973303deae7a1affe73883"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "e1391a446f67b38683863da6c274c3ffddeec8963a696b91c592b87f0cd98b22"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "8437190c49d5de33b7c99db0a77caa726dd77787023dddb3ada8d212110fc5c8"
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "station": 3,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "caf57f1aedc9e58311d1fd73fcae6a275186aa156af0c9dad7b7bae44fff9a03"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "a38a863f78c1c9ac498f3e6563527d0823ba1a6e63ce737b28debb2ed543f6d3"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 1,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "8411d13d9840c832ab58030da05cb497485e6a8be0d8bdbd1f479e61a546bbc7"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr21",
+      "captured": "2021-04-18T09:10:18Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66100_6675_25_mr21.tif",
+      "sha256": "d7b6ce7b97cb7eeaea927f4f31ebd490ce4c9222ec583fe2dc688911a23fd19c"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 2,
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14T07:19:41Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66100_6675_25_mr25.tif",
+      "sha256": "5ec36aa04da3cbbd670d9eb17a3fd10fa1a6e277f17baf65109bccedc61278df"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 3,
+      "sourceId": "o66125_6675_25_mr21",
+      "captured": "2021-04-18T09:10:44Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2021_O2/o66125_6675_25_mr21.tif",
+      "sha256": "b80a4b287caa3ccebc32f01cb02e9764870f3c36bc9d0f54420dc5ef3c605251"
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "station": 3,
+      "sourceId": "o66125_6675_25_mr25",
+      "captured": "2025-06-14T07:19:58Z",
+      "url": "https://dl1.lantmateriet.se/bild/data/orto/se0_16m_sweref/2025_O2/o66125_6675_25_mr25.tif",
+      "sha256": "e063d48b37a89fbe9807e56a6df1522b99def9513133d8ea0774d2033d5fae6f"
+    }
+  ],
+  "undatedMinKartaSource": "Ortofoto_0.5; fetched December 6, 2026. Capture not supplied by WMS.",
+  "freshWms": [
+    {
+      "id": "w33918522",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669256.063%2C6612707.923%2C669296.063%2C6612747.923&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669256.063,
+        6612707.923,
+        669296.063,
+        6612747.923
+      ],
+      "sha256": "da50719bd962b1ae104e5f1eef78da954a8d75478c8ca45e21c8178fc7a57ddf"
+    },
+    {
+      "id": "w33918522",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669224.129%2C6612299.719%2C669264.129%2C6612339.719&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669224.129,
+        6612299.719,
+        669264.129,
+        6612339.719
+      ],
+      "sha256": "8d239e6613d43efd5b101e7b4200da5f0f9c30fbe34659eaf4757c8815f5781a"
+    },
+    {
+      "id": "w33918522",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669106.747%2C6611951.315%2C669146.747%2C6611991.315&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669106.747,
+        6611951.315,
+        669146.747,
+        6611991.315
+      ],
+      "sha256": "a6c7bb221b50aa621f94d59079e470856ef013d98e130645988cec3243bd8c7e"
+    },
+    {
+      "id": "w34627498",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668600.442%2C6611007.323%2C668640.442%2C6611047.323&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668600.442,
+        6611007.323,
+        668640.442,
+        6611047.323
+      ],
+      "sha256": "46bf1b88409bc37ca5e620a25829f8dd3c9dde19376a85c7351538f806f99e7b"
+    },
+    {
+      "id": "w34627498",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668726.234%2C6610380.164%2C668766.234%2C6610420.164&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668726.234,
+        6610380.164,
+        668766.234,
+        6610420.164
+      ],
+      "sha256": "af5a81c3de94e21e894e1e60de9e01cacd63da25b8bd38b457ee161dd9dffa0f"
+    },
+    {
+      "id": "w34627498",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668565.024%2C6609665.882%2C668605.024%2C6609705.882&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668565.024,
+        6609665.882,
+        668605.024,
+        6609705.882
+      ],
+      "sha256": "a93b1df7f661c1c737a58c3fb43a4679e29fb68df053e07e4fa2211b73b40b71"
+    },
+    {
+      "id": "w34627498",
+      "s": 3,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668533.449%2C6610697.423%2C668573.449%2C6610737.423&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668533.449,
+        6610697.423,
+        668573.449,
+        6610737.423
+      ],
+      "sha256": "badcc4950a32f4b8ce4e705536c68a4d2c328198237265214c0bdad84a87c2e6"
+    },
+    {
+      "id": "w34627498",
+      "s": 4,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668531.959%2C6610677.478%2C668571.959%2C6610717.478&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668531.959,
+        6610677.478,
+        668571.959,
+        6610717.478
+      ],
+      "sha256": "a6f70ef9d943cc612b56fb60a6362e7c8decf63a954a6a2b773b6fb75e8ff51d"
+    },
+    {
+      "id": "w34627498",
+      "s": 5,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668533.035%2C6610657.574%2C668573.035%2C6610697.574&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668533.035,
+        6610657.574,
+        668573.035,
+        6610697.574
+      ],
+      "sha256": "07b0bb015ff7311c94aad90261f53aedef152fa18702711cf8710fea5c1746bc"
+    },
+    {
+      "id": "w34627498",
+      "s": 6,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668535.148%2C6610637.686%2C668575.148%2C6610677.686&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668535.148,
+        6610637.686,
+        668575.148,
+        6610677.686
+      ],
+      "sha256": "0c035e638a2c69aaac374e1641574108aaa05645f66e91daf22146529525b3ad"
+    },
+    {
+      "id": "w34627498",
+      "s": 7,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668537.261%2C6610617.798%2C668577.261%2C6610657.798&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668537.261,
+        6610617.798,
+        668577.261,
+        6610657.798
+      ],
+      "sha256": "d148d9bf5cc136f9bb7a12feacc1de76b5f62570a0b9c3d08519bc5ecd3638e3"
+    },
+    {
+      "id": "w34627498",
+      "s": 8,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668539.522%2C6610597.93%2C668579.522%2C6610637.93&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668539.522,
+        6610597.93,
+        668579.522,
+        6610637.93
+      ],
+      "sha256": "8dfb3da65fa51bee270180d63ba013f1e723e611e8d616d028c0ea0573c52f1c"
+    },
+    {
+      "id": "w34627498",
+      "s": 9,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668542.814%2C6610578.203%2C668582.814%2C6610618.203&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668542.814,
+        6610578.203,
+        668582.814,
+        6610618.203
+      ],
+      "sha256": "469fe50ebe29f40b1d87ef878ed2624f74ac2c16e9199cd846dec038d4e42c19"
+    },
+    {
+      "id": "w34627498",
+      "s": 10,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668546.105%2C6610558.475%2C668586.105%2C6610598.475&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668546.105,
+        6610558.475,
+        668586.105,
+        6610598.475
+      ],
+      "sha256": "dc5b3bc43455ea456916b1918cd01c824a979c75dcdde02c83b0295d761ba636"
+    },
+    {
+      "id": "w34627498",
+      "s": 11,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668564.272%2C6610553.432%2C668604.272%2C6610593.432&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668564.272,
+        6610553.432,
+        668604.272,
+        6610593.432
+      ],
+      "sha256": "58070ec9b8d7ffa2e25b28ea1a7764268514f5ee66e7b6512042cdd8d1084a8d"
+    },
+    {
+      "id": "w34627498",
+      "s": 12,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668583.955%2C6610549.885%2C668623.955%2C6610589.885&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668583.955,
+        6610549.885,
+        668623.955,
+        6610589.885
+      ],
+      "sha256": "997c94b43dcd047fc87c9aa3801899d98bbf61847811573ac2478bd876964d34"
+    },
+    {
+      "id": "w48232432",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669447.419%2C6610110.314%2C669487.419%2C6610150.314&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669447.419,
+        6610110.314,
+        669487.419,
+        6610150.314
+      ],
+      "sha256": "aac24ab50ec5e5042fdb0183f5136d7e2a82fdc773e0ed6390191969ce9edec6"
+    },
+    {
+      "id": "w48232432",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669470.91%2C6609970.537%2C669510.91%2C6610010.537&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669470.91,
+        6609970.537,
+        669510.91,
+        6610010.537
+      ],
+      "sha256": "13e8b63be9e7b536e853fefb8cf38568243c002e0906d091087203f245aff0e1"
+    },
+    {
+      "id": "w48232432",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669515.377%2C6609835.984%2C669555.377%2C6609875.984&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669515.377,
+        6609835.984,
+        669555.377,
+        6609875.984
+      ],
+      "sha256": "851fd8500184969b22da1bb5acd0a4eea12b830be850e9e66a43cc0ec10971e0"
+    },
+    {
+      "id": "w49184706",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667330.133%2C6611731.293%2C667370.133%2C6611771.293&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667330.133,
+        6611731.293,
+        667370.133,
+        6611771.293
+      ],
+      "sha256": "dce98b6037d293c1d13f894340b00c38bed1fe1361099f64bb993ccfba38ec69"
+    },
+    {
+      "id": "w49184706",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667557.649%2C6611691.394%2C667597.649%2C6611731.394&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667557.649,
+        6611691.394,
+        667597.649,
+        6611731.394
+      ],
+      "sha256": "04c990308a551c141246c48ecab56d4cc190d6a055daff66f2d4a41022af274e"
+    },
+    {
+      "id": "w49184706",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667773.406%2C6611638.533%2C667813.406%2C6611678.533&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667773.406,
+        6611638.533,
+        667813.406,
+        6611678.533
+      ],
+      "sha256": "2a28989e2e4d73053853cfea4a3477b687eaee509e7c690b5e29e3a65812144c"
+    },
+    {
+      "id": "w49481708",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669536.915%2C6609763.47%2C669576.915%2C6609803.47&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669536.915,
+        6609763.47,
+        669576.915,
+        6609803.47
+      ],
+      "sha256": "25dab21d575106624b2b576c5a8196d70d228835bf687e1ddb13580023e0e398"
+    },
+    {
+      "id": "w49481708",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669528.028%2C6609726.924%2C669568.028%2C6609766.924&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669528.028,
+        6609726.924,
+        669568.028,
+        6609766.924
+      ],
+      "sha256": "a03e8938c17556bfaabe5c88b06d9f2e4823638defa7ae31eadf00b1ee688e2c"
+    },
+    {
+      "id": "w49481708",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669513.387%2C6609693.736%2C669553.387%2C6609733.736&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669513.387,
+        6609693.736,
+        669553.387,
+        6609733.736
+      ],
+      "sha256": "e17cf5db86b70ad9619dcd5e05b68d21464cbb7e41d09c4275ee306e5e2dced8"
+    },
+    {
+      "id": "w49482082",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669491.899%2C6611184.727%2C669531.899%2C6611224.727&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669491.899,
+        6611184.727,
+        669531.899,
+        6611224.727
+      ],
+      "sha256": "dd9239601119d885d4cdd4e02c7363659e321480f94223c44fc2fa4c51452bd8"
+    },
+    {
+      "id": "w49482082",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669490.763%2C6611222.652%2C669530.763%2C6611262.652&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669490.763,
+        6611222.652,
+        669530.763,
+        6611262.652
+      ],
+      "sha256": "2f1f1be7a24df532fcc3d2ade4bf5e2346b9c02b32c08843d941470a7d93ee8d"
+    },
+    {
+      "id": "w49482082",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669489.627%2C6611260.577%2C669529.627%2C6611300.577&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669489.627,
+        6611260.577,
+        669529.627,
+        6611300.577
+      ],
+      "sha256": "685d47f796dde77e48dc095700fdd940e7b51de9d41d9b28a3ded6e43245d0a2"
+    },
+    {
+      "id": "w49482082-4",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669497.61%2C6611386.318%2C669537.61%2C6611426.318&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669497.61,
+        6611386.318,
+        669537.61,
+        6611426.318
+      ],
+      "sha256": "1883a569e718f2701bf225d82809dde591ee9290abeb6004f341946dd0bcdb5e"
+    },
+    {
+      "id": "w49482082-4",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669499.38%2C6611405.515%2C669539.38%2C6611445.515&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669499.38,
+        6611405.515,
+        669539.38,
+        6611445.515
+      ],
+      "sha256": "dc9546d497301a94a4bc7b42e69943ee23bb9cd15131a76d7d68541d82d55c08"
+    },
+    {
+      "id": "w49482082-4",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669501.15%2C6611424.712%2C669541.15%2C6611464.712&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669501.15,
+        6611424.712,
+        669541.15,
+        6611464.712
+      ],
+      "sha256": "68e2dae67150a012a379c3a65b15056142c7ccf7d08367c9cf55e2635dc7d8ff"
+    },
+    {
+      "id": "w49482082-5",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669505.068%2C6611467.194%2C669545.068%2C6611507.194&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669505.068,
+        6611467.194,
+        669545.068,
+        6611507.194
+      ],
+      "sha256": "04e5cef0d2e2697c4d0b9080ac753ebae9ccb2cfc718a3b3b70eb9509ffd7167"
+    },
+    {
+      "id": "w49482082-5",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669509.01%2C6611509.965%2C669549.01%2C6611549.965&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669509.01,
+        6611509.965,
+        669549.01,
+        6611549.965
+      ],
+      "sha256": "f816be3ccd8cb8dc6349d07ebe4f30036e699a9d31914d24406c0d818ba6d94d"
+    },
+    {
+      "id": "w49482082-5",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669512.952%2C6611552.736%2C669552.952%2C6611592.736&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669512.952,
+        6611552.736,
+        669552.952,
+        6611592.736
+      ],
+      "sha256": "74968ace27d96a27179fab718d58c513f7117ba9ccea7cc6578dc1927b5d9132"
+    },
+    {
+      "id": "w49482222",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669436.984%2C6612316.542%2C669476.984%2C6612356.542&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669436.984,
+        6612316.542,
+        669476.984,
+        6612356.542
+      ],
+      "sha256": "fe5bc85b4971cb18a4b73dd150883d0de06735dfe7ee3fafbc47600fd09211db"
+    },
+    {
+      "id": "w49482222",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669571.57%2C6612281.58%2C669611.57%2C6612321.58&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669571.57,
+        6612281.58,
+        669611.57,
+        6612321.58
+      ],
+      "sha256": "0d2977936de8ff3c2b7e2588d0810f45bcaa3f0dd90d6d297217a56e69937237"
+    },
+    {
+      "id": "w49482222",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669706.156%2C6612246.618%2C669746.156%2C6612286.618&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669706.156,
+        6612246.618,
+        669746.156,
+        6612286.618
+      ],
+      "sha256": "486727ddaeefdaabaccf66523e63df3354c571e2ccdd4f54a8c5b306d4e940df"
+    },
+    {
+      "id": "w49482228",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669482.876%2C6612665.01%2C669522.876%2C6612705.01&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669482.876,
+        6612665.01,
+        669522.876,
+        6612705.01
+      ],
+      "sha256": "f2a0b22df1471b9a84804a1c53034d724f8d2774b66d926575fddd3a6f7b86fa"
+    },
+    {
+      "id": "w49482228",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669432.02%2C6612543.075%2C669472.02%2C6612583.075&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669432.02,
+        6612543.075,
+        669472.02,
+        6612583.075
+      ],
+      "sha256": "c2ea5ac2640858f1eea33d254cec7f7fe16f2615121e004946e2c51f879f3a74"
+    },
+    {
+      "id": "w49482228",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669381.164%2C6612421.14%2C669421.164%2C6612461.14&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669381.164,
+        6612421.14,
+        669421.164,
+        6612461.14
+      ],
+      "sha256": "7e72d46a68a4332c70af8ad21af3278cb03ad8ae74ea0cb4274982060f3b1815"
+    },
+    {
+      "id": "w49482240",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669556.119%2C6611985.242%2C669596.119%2C6612025.242&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669556.119,
+        6611985.242,
+        669596.119,
+        6612025.242
+      ],
+      "sha256": "0616c03edc6cead9fcd12364727c132fa1467f64eb7a74cdd9306f8f53eb155b"
+    },
+    {
+      "id": "w49482240",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669503.107%2C6611911.52%2C669543.107%2C6611951.52&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669503.107,
+        6611911.52,
+        669543.107,
+        6611951.52
+      ],
+      "sha256": "3fc766aa91f228083e38e8a289291fde87ae19ff3804120558d12f3161544b48"
+    },
+    {
+      "id": "w49482240",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669450.095%2C6611837.798%2C669490.095%2C6611877.798&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669450.095,
+        6611837.798,
+        669490.095,
+        6611877.798
+      ],
+      "sha256": "7bfd469e7e1395522610b7b80cb72e7c066bd72cf3777ff1a49ab9c7cf606af8"
+    },
+    {
+      "id": "w147911267",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=671144.394%2C6611398.674%2C671184.394%2C6611438.674&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        671144.394,
+        6611398.674,
+        671184.394,
+        6611438.674
+      ],
+      "sha256": "dd6aa0e85ed9fde4bfcf159fe107d281ef08f2735b6c344cf260786c147644e8"
+    },
+    {
+      "id": "w147911267",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=671135.235%2C6611378.775%2C671175.235%2C6611418.775&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        671135.235,
+        6611378.775,
+        671175.235,
+        6611418.775
+      ],
+      "sha256": "e4fc7282a6265ee7e95a8610f053d2e91c3d008373e40f8f7b58957c8dd34786"
+    },
+    {
+      "id": "w147911267",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=671126.076%2C6611358.876%2C671166.076%2C6611398.876&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        671126.076,
+        6611358.876,
+        671166.076,
+        6611398.876
+      ],
+      "sha256": "6bfe94cd6156bccd0728581e734aef10243af7b5e6b59721e2c9364fa6c70df8"
+    },
+    {
+      "id": "w293865740",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668094.67%2C6611607.765%2C668134.67%2C6611647.765&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668094.67,
+        6611607.765,
+        668134.67,
+        6611647.765
+      ],
+      "sha256": "6d8ef3e634ef2f8259c6ff2275d4818f5e7029ee139abfebf25b269b7f5f0eb1"
+    },
+    {
+      "id": "w293865740",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668137.912%2C6611814.015%2C668177.912%2C6611854.015&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668137.912,
+        6611814.015,
+        668177.912,
+        6611854.015
+      ],
+      "sha256": "90e334bc106fc6ce401170cae52d55a1d71399eb637f5a15a2b04df4db3d5f39"
+    },
+    {
+      "id": "w293865740",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668070.305%2C6612036.599%2C668110.305%2C6612076.599&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668070.305,
+        6612036.599,
+        668110.305,
+        6612076.599
+      ],
+      "sha256": "7b86d084a34c415d3a2aca89e9d0815ac8c20e6be94d493c530f02fe900506ca"
+    },
+    {
+      "id": "w293867826",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669175.191%2C6610616.698%2C669215.191%2C6610656.698&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669175.191,
+        6610616.698,
+        669215.191,
+        6610656.698
+      ],
+      "sha256": "f705b85f67025509ff023ea63524ba5de61d7180edb89872c207a266aaa86f35"
+    },
+    {
+      "id": "w293867826",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669234.627%2C6610669.019%2C669274.627%2C6610709.019&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669234.627,
+        6610669.019,
+        669274.627,
+        6610709.019
+      ],
+      "sha256": "a67d5a05d90c854661d56565bdf2e20463e04b2f2dda4e9f97112a423ee78eb2"
+    },
+    {
+      "id": "w293867826",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669249.616%2C6610746.215%2C669289.616%2C6610786.215&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669249.616,
+        6610746.215,
+        669289.616,
+        6610786.215
+      ],
+      "sha256": "6111a6e2b4fb08f67b989f2d6f55e573ffee9fbbf57c859cf5df7ef9e9a14d16"
+    },
+    {
+      "id": "w293867836",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668842.859%2C6610452.543%2C668882.859%2C6610492.543&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668842.859,
+        6610452.543,
+        668882.859,
+        6610492.543
+      ],
+      "sha256": "aecebf90d63cbd65d04d9a593a8bf39aed4c431fb0e2e9eb44bb7285b03d50d8"
+    },
+    {
+      "id": "w293867836",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668804.691%2C6610429.367%2C668844.691%2C6610469.367&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668804.691,
+        6610429.367,
+        668844.691,
+        6610469.367
+      ],
+      "sha256": "406701f8ebe59aa48232c004dbdec2adb45cf745ffd42e254c078be4208c2960"
+    },
+    {
+      "id": "w293867836",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668767.58%2C6610404.025%2C668807.58%2C6610444.025&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668767.58,
+        6610404.025,
+        668807.58,
+        6610444.025
+      ],
+      "sha256": "9918bd7f5eaff0dcafb6d59202fd4facc221441605f3e3446e2f873b47d02b91"
+    },
+    {
+      "id": "w293867838",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669010.708%2C6610524.04%2C669050.708%2C6610564.04&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669010.708,
+        6610524.04,
+        669050.708,
+        6610564.04
+      ],
+      "sha256": "4215a82b53af2aadab4facce50e165ddad501dfe684df72f4e7f9c3717c50a80"
+    },
+    {
+      "id": "w293867838",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669063.853%2C6610527.731%2C669103.853%2C6610567.731&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669063.853,
+        6610527.731,
+        669103.853,
+        6610567.731
+      ],
+      "sha256": "3821d6745a0a5612906f871414bbdf6dbcafc8c65a3d2cc7c69be59bab8750f2"
+    },
+    {
+      "id": "w293867838",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669116.383%2C6610522.938%2C669156.383%2C6610562.938&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669116.383,
+        6610522.938,
+        669156.383,
+        6610562.938
+      ],
+      "sha256": "58139730f3c6e25061a2e9f1399e593a3198eb31356d8586a44bbe5aef3c4872"
+    },
+    {
+      "id": "w293867846",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669316.338%2C6610788.071%2C669356.338%2C6610828.071&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669316.338,
+        6610788.071,
+        669356.338,
+        6610828.071
+      ],
+      "sha256": "a3b1c570fef6715bd95c821b3770c5dc899b575f7098766fc6995ed5e83bcb45"
+    },
+    {
+      "id": "w293867846",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669344.326%2C6610793.744%2C669384.326%2C6610833.744&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669344.326,
+        6610793.744,
+        669384.326,
+        6610833.744
+      ],
+      "sha256": "16c1c1c83b3259a2c943c642fbdf6fa17e8ad00fac0211f038a7a40beaf427bc"
+    },
+    {
+      "id": "w293867846",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669372.537%2C6610798.024%2C669412.537%2C6610838.024&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669372.537,
+        6610798.024,
+        669412.537,
+        6610838.024
+      ],
+      "sha256": "a63e5a529d4a428732ee57dd5de562c2c6444f69fec29d1735a13e625bc509f8"
+    },
+    {
+      "id": "w293871046",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669151.595%2C6610540.655%2C669191.595%2C6610580.655&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669151.595,
+        6610540.655,
+        669191.595,
+        6610580.655
+      ],
+      "sha256": "fe80f414af517a15b3dbcaabd07d9a7f472492dfcbeeb13c1871c3524e138c7b"
+    },
+    {
+      "id": "w293871046",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669146.474%2C6610532.697%2C669186.474%2C6610572.697&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669146.474,
+        6610532.697,
+        669186.474,
+        6610572.697
+      ],
+      "sha256": "1f9ca32799d3aeb0c9de12c7a536d38479b3bd232302ea1f349839b2d4e9475e"
+    },
+    {
+      "id": "w293871046",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669141.591%2C6610524.622%2C669181.591%2C6610564.622&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669141.591,
+        6610524.622,
+        669181.591,
+        6610564.622
+      ],
+      "sha256": "e21c56b19d6e5387292b6cd717aa2074823c87293caa03bce11e239d25533489"
+    },
+    {
+      "id": "w293871049",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669410.448%2C6610372.461%2C669450.448%2C6610412.461&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669410.448,
+        6610372.461,
+        669450.448,
+        6610412.461
+      ],
+      "sha256": "08947ce0e19e3f8c98966fdccc905736fc520387f91581c2c9052d678cc2f907"
+    },
+    {
+      "id": "w293871049",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669406.621%2C6610411.672%2C669446.621%2C6610451.672&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669406.621,
+        6610411.672,
+        669446.621,
+        6610451.672
+      ],
+      "sha256": "b85598777a628eae25e673da1a7b548bf3ff25d2ff6f0ad8a593ffac6505b726"
+    },
+    {
+      "id": "w293871049",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669402.799%2C6610450.883%2C669442.799%2C6610490.883&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669402.799,
+        6610450.883,
+        669442.799,
+        6610490.883
+      ],
+      "sha256": "eb1580b8d0ade2cc171aa5e588a5fb89334bb3212cda703211e79067ff879ac7"
+    },
+    {
+      "id": "w293875994",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669676.039%2C6609808.216%2C669716.039%2C6609848.216&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669676.039,
+        6609808.216,
+        669716.039,
+        6609848.216
+      ],
+      "sha256": "5a82dd1e94eb4457c0e0e3914352d2e8d63d3c926d4d1f57920b5980da0d9c75"
+    },
+    {
+      "id": "w293875994",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669722.631%2C6609845.547%2C669762.631%2C6609885.547&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669722.631,
+        6609845.547,
+        669762.631,
+        6609885.547
+      ],
+      "sha256": "84a69489a7771a0b1d560c0fe30a2ff239687b10cda709fecc36e1c39fc69f57"
+    },
+    {
+      "id": "w293875994",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669753.054%2C6609897.88%2C669793.054%2C6609937.88&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669753.054,
+        6609897.88,
+        669793.054,
+        6609937.88
+      ],
+      "sha256": "2cdae3334e56a7bae4fd114b48113677b4b616f7ebded52fe496f1f626d728f5"
+    },
+    {
+      "id": "w293875994-1",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669812.738%2C6609944.988%2C669852.738%2C6609984.988&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669812.738,
+        6609944.988,
+        669852.738,
+        6609984.988
+      ],
+      "sha256": "036237f6fe0431c809d39b3978369fbb24e3898b45efcd2338af20f753998a73"
+    },
+    {
+      "id": "w293875994-1",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669821.705%2C6609952.275%2C669861.705%2C6609992.275&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669821.705,
+        6609952.275,
+        669861.705,
+        6609992.275
+      ],
+      "sha256": "11a1d86cb9ba3f0093bc7feb608d3e490e6cdb409fb4e8b516db7a7eca0fc71c"
+    },
+    {
+      "id": "w293875994-1",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669830.672%2C6609959.562%2C669870.672%2C6609999.562&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669830.672,
+        6609959.562,
+        669870.672,
+        6609999.562
+      ],
+      "sha256": "9ed430c34e28190eda6dee2901ab23533656aaf36b956f235209477fa33037b4"
+    },
+    {
+      "id": "w293875994-2",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=669968.185%2C6610080.573%2C670008.185%2C6610120.573&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        669968.185,
+        6610080.573,
+        670008.185,
+        6610120.573
+      ],
+      "sha256": "b55eca12f6fd7381af62640bfa3b71990d222405c3136c7b6d086f8a1c18ece1"
+    },
+    {
+      "id": "w293875994-2",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=670141.898%2C6610220.564%2C670181.898%2C6610260.564&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        670141.898,
+        6610220.564,
+        670181.898,
+        6610260.564
+      ],
+      "sha256": "7ea4820abf9662780b025ed4fb9331e47038d36ff2d0b334c60103d69f8e3f51"
+    },
+    {
+      "id": "w293875994-2",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=670268.845%2C6610405.813%2C670308.845%2C6610445.813&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        670268.845,
+        6610405.813,
+        670308.845,
+        6610445.813
+      ],
+      "sha256": "6593848c630534ea02d992308eba0c1f04cbfeddf837c8c21578090040678ef5"
+    },
+    {
+      "id": "w922490104",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667385.706%2C6612234.629%2C667425.706%2C6612274.629&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667385.706,
+        6612234.629,
+        667425.706,
+        6612274.629
+      ],
+      "sha256": "27607ce96b667735c16c26d16fad5a76fbc5206587d92112677d75eeaf9b7150"
+    },
+    {
+      "id": "w922490104",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667340.944%2C6612078.176%2C667380.944%2C6612118.176&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667340.944,
+        6612078.176,
+        667380.944,
+        6612118.176
+      ],
+      "sha256": "6fbb97f8c50d037312a0f2c6015ab13353ab3f14bc065dd38bb63c3e825f2518"
+    },
+    {
+      "id": "w922490104",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667296.182%2C6611921.722%2C667336.182%2C6611961.722&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667296.182,
+        6611921.722,
+        667336.182,
+        6611961.722
+      ],
+      "sha256": "43ccb4840888ebebc17a4097b2a8a7877186e3b1597e1ecb472b853b11feeb35"
+    },
+    {
+      "id": "w1116909370",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668860.185%2C6611658.278%2C668900.185%2C6611698.278&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668860.185,
+        6611658.278,
+        668900.185,
+        6611698.278
+      ],
+      "sha256": "3a0979bb62c33534efd372e8999159a2398855f8268c9f5e6d9cab5efb500a3f"
+    },
+    {
+      "id": "w1116909370",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668797.553%2C6611525.149%2C668837.553%2C6611565.149&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668797.553,
+        6611525.149,
+        668837.553,
+        6611565.149
+      ],
+      "sha256": "c37aa3cf3cabcb8bb6e6922f696de8ce1e9df123283ccc5c9bc9e34805a851fd"
+    },
+    {
+      "id": "w1116909370",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668673.997%2C6611490.56%2C668713.997%2C6611530.56&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668673.997,
+        6611490.56,
+        668713.997,
+        6611530.56
+      ],
+      "sha256": "64979be9544c36a1bd882cf2583b4dedcd61e4c2807b63a73a9e0e0eaba0d909"
+    },
+    {
+      "id": "w1116909602",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668477.923%2C6611516.403%2C668517.923%2C6611556.403&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668477.923,
+        6611516.403,
+        668517.923,
+        6611556.403
+      ],
+      "sha256": "265bac02808cc0cd2db60d14bfe7a055d1c49cd8855dc9e9896be66aea7ebe39"
+    },
+    {
+      "id": "w1116909602",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668352.767%2C6611526.564%2C668392.767%2C6611566.564&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668352.767,
+        6611526.564,
+        668392.767,
+        6611566.564
+      ],
+      "sha256": "4188c871f853d9b16d7a8215fc9346ec159e317c83c3e94190c26c42890cb346"
+    },
+    {
+      "id": "w1116909602",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=668226.961%2C6611521.413%2C668266.961%2C6611561.413&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        668226.961,
+        6611521.413,
+        668266.961,
+        6611561.413
+      ],
+      "sha256": "a9bccb9e9cc2c4b00de3027a66eeabc3ac1bbd732136cbc829d21c8fa562e875"
+    },
+    {
+      "id": "w1413422476",
+      "s": 0,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667895.919%2C6612237.39%2C667935.919%2C6612277.39&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667895.919,
+        6612237.39,
+        667935.919,
+        6612277.39
+      ],
+      "sha256": "592df6fcfbda83a33878967d52a7e833a0a0b26b3e3b8af5632732c0e689ca2e"
+    },
+    {
+      "id": "w1413422476",
+      "s": 1,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667927.183%2C6612366.506%2C667967.183%2C6612406.506&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667927.183,
+        6612366.506,
+        667967.183,
+        6612406.506
+      ],
+      "sha256": "18d9df5135bd5411dc5ae6a50dba985825068f27f005018e986088686740bc43"
+    },
+    {
+      "id": "w1413422476",
+      "s": 2,
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=667922.187%2C6612496.109%2C667962.187%2C6612536.109&WIDTH=240&HEIGHT=240&FORMAT=image%2Fpng",
+      "bbox": [
+        667922.187,
+        6612496.109,
+        667962.187,
+        6612536.109
+      ],
+      "sha256": "bddb4b793c80ce8b09524d2933fccc6766b2359dedff7862d065f4316cdc962a"
+    }
+  ],
+  "exactCrossings": [
+    {
+      "hole": 13,
+      "chainage": 1039.2,
+      "e": 668648.3777745329,
+      "n": 6610561.880873405,
+      "te": 0.9841520607317207,
+      "tn": -0.17732659517824087,
+      "id": "w34627498",
+      "photos": {
+        "2019": {
+          "file": "w34627498-13-1039.2-2019.png",
+          "sha256": "4ec4c586e3684d54ef1dc4d60a774dce1d6b5613d1751b5dc1c3373dc88ee5c8"
+        },
+        "2021": {
+          "file": "w34627498-13-1039.2-2021.png",
+          "sha256": "b64ba587bb58fb3574badba8ebf6a754adda71894e7ff867d233b1db08fcda36"
+        },
+        "2023": {
+          "file": "w34627498-13-1039.2-2023.png",
+          "sha256": "9f7c3eb2a58de416a5543ea5f54f9eb0ab4e0a1d871024313ec9093e96ea787b"
+        },
+        "2025": {
+          "file": "w34627498-13-1039.2-2025.png",
+          "sha256": "53ffce0bf5dd4e73961425a86e004264576f5d51a9898ac1458470e3d3196c77"
+        }
+      }
+    },
+    {
+      "hole": 13,
+      "chainage": 1079.9,
+      "e": 668682.8418971166,
+      "n": 6610544.793934356,
+      "te": 0.34696119666927006,
+      "tn": -0.9378794847984617,
+      "id": "w34627498",
+      "photos": {
+        "2019": {
+          "file": "w34627498-13-1079.9-2019.png",
+          "sha256": "c754b91f31c6c9c387a588970e79b92336892624811ba1e7470caede16c20b20"
+        },
+        "2021": {
+          "file": "w34627498-13-1079.9-2021.png",
+          "sha256": "1fabb19d44924ede0aaf678b2064dd9cc71cce60bcb8813942db7e4a73990160"
+        },
+        "2023": {
+          "file": "w34627498-13-1079.9-2023.png",
+          "sha256": "313ef62371b816c9e5148718a60c866ef6f3e8a26eea9bffcd762fc4c206587a"
+        },
+        "2025": {
+          "file": "w34627498-13-1079.9-2025.png",
+          "sha256": "6c728186498d689b46b50cdbf6a6f1634cfb273cff6e264f8c5cedb5e1c1ffcb"
+        }
+      }
+    },
+    {
+      "hole": 8,
+      "chainage": 129.4,
+      "e": 669252.7460074284,
+      "n": 6610687.1468517,
+      "te": 0.7088494886296045,
+      "tn": 0.7053597681109606,
+      "id": "w293867826",
+      "photos": {
+        "2019": {
+          "file": "w293867826-8-129.4-2019.png",
+          "sha256": "5c1ca89b5f0a0847e7680f584be19db203cddd8324d64174d67ac634ad9ed4cb"
+        },
+        "2021": {
+          "file": "w293867826-8-129.4-2021.png",
+          "sha256": "98506978570d4c32a224687c0cea532dffb13c76b1bc33864dedbf3d5221968e"
+        },
+        "2023": {
+          "file": "w293867826-8-129.4-2023.png",
+          "sha256": "0e8b288d1aaba46ac1c33d3340eb116b628e2c6c99dc5eb7cba2b69ed1725eb3"
+        },
+        "2025": {
+          "file": "w293867826-8-129.4-2025.png",
+          "sha256": "ca1baedcac88f934fd02c7afd12cfb502441638c4228d7c75ed3cfc372c03f13"
+        }
+      }
+    },
+    {
+      "hole": 7,
+      "chainage": 67.9,
+      "e": 669384.3439042646,
+      "n": 6610817.049288431,
+      "te": 0.9929911799382349,
+      "tn": 0.11818847898535673,
+      "id": "w293867846",
+      "photos": {
+        "2019": {
+          "file": "w293867846-7-67.9-2019.png",
+          "sha256": "6acc73e18199e30c39277e16297e797c8e365a3b2e1dc18f27b00378df25015a"
+        },
+        "2021": {
+          "file": "w293867846-7-67.9-2021.png",
+          "sha256": "aae9bf477dd8534d2a8b80f557d8069b00980f2f55bee7322c22ff0a93d578ff"
+        },
+        "2023": {
+          "file": "w293867846-7-67.9-2023.png",
+          "sha256": "7ee84661d519815f02695b6679e0911f660e0d19e30e30f538d7a4ad311b9df8"
+        },
+        "2025": {
+          "file": "w293867846-7-67.9-2025.png",
+          "sha256": "5c15a86b18f92307d646f337658a3e3e752c2891b9f0bb43f0337b1dbe9f339b"
+        }
+      }
+    },
+    {
+      "hole": 15,
+      "chainage": 3.7,
+      "e": 669321.3062746717,
+      "n": 6610805.024936736,
+      "te": 0.9800742355928235,
+      "tn": 0.19863155018058695,
+      "id": "w293867846",
+      "photos": {
+        "2019": {
+          "file": "w293867846-15-3.7-2019.png",
+          "sha256": "49488989eded98a0ad0f6d1d28f516db8d54ba867abfb65a5b4c33797b24a31b"
+        },
+        "2021": {
+          "file": "w293867846-15-3.7-2021.png",
+          "sha256": "3f211f7811afeef51bbb44e07625e5a5c2d0fae0659f082edba60fc5e8434f24"
+        },
+        "2023": {
+          "file": "w293867846-15-3.7-2023.png",
+          "sha256": "025c56cf0be2820083a3849a4088f6cde10af336db08fcd870c7c2845bc85954"
+        },
+        "2025": {
+          "file": "w293867846-15-3.7-2025.png",
+          "sha256": "e6b977bd7283008377024ea34d1f2c6a5a7c6886aedc52d8e840092e028ae59d"
+        }
+      }
+    },
+    {
+      "chainage": 73.66,
+      "hole": 7,
+      "bridge": "bridge-07-drain",
+      "e": 669390.0635334611,
+      "n": 6610817.73005407,
+      "te": 0.9929911799382349,
+      "tn": 0.11818847898535673,
+      "id": "w293867846",
+      "photos": {
+        "2019": {
+          "file": "w293867846-7-73.66-2019.png",
+          "sha256": "20693575223eb24009a1969e1d4cf1e916e5b1ae555db65750b93cdd005daf27"
+        },
+        "2021": {
+          "file": "w293867846-7-73.66-2021.png",
+          "sha256": "cbfa9eb6a48f8ed244d212a6c8a139d0ff5f1d0d46c2643a98c41fa848dd70c5"
+        },
+        "2023": {
+          "file": "w293867846-7-73.66-2023.png",
+          "sha256": "3457592fe8bc68e0619b599243d25d9ea09b72fa4b004309621470cfc2e1f3d2"
+        },
+        "2025": {
+          "file": "w293867846-7-73.66-2025.png",
+          "sha256": "7a8739bc28c1a287c6bce03169d09c517b95432c4a6268a635d02522df0b9ce6"
+        }
+      }
+    }
+  ],
+  "farWater": {
+    "seeds": {
+      "Fysingen": [
+        665187.089513321,
+        6606636.527965059
+      ],
+      "Halmsjön": [
+        667211.9475589576,
+        6616727.045919846
+      ]
+    },
+    "sources": [
+      {
+        "id": "v2.x",
+        "server": "https://geodata.naturvardsverket.se/inspire/lc-nmd/wms",
+        "layer": "LC.LandCoverRaster.Bas.2023.v2.x",
+        "bbox": [
+          662730.5,
+          6604850.5,
+          675530.5,
+          6617650.5
+        ],
+        "size": [
+          1280,
+          1280
+        ],
+        "sha256": "955aa4ecd827b461babac4e8d9c52a23d22afbdf6b747a327c3d4c3a6b56d1a8"
+      },
+      {
+        "id": "v0.x",
+        "server": "https://geodata.naturvardsverket.se/inspire/lc-nmd/wms",
+        "layer": "LC.LandCoverRaster.Bas.2023.v0.x",
+        "bbox": [
+          662730.5,
+          6604850.5,
+          675530.5,
+          6617650.5
+        ],
+        "size": [
+          1280,
+          1280
+        ],
+        "sha256": "7b0b835d11f6a6355286c207d7fe31967bba7e01ba98e117a6e745270fe17d1c"
+      },
+      {
+        "id": "Fysingen",
+        "server": "https://minkarta.lantmateriet.se/map/ortofoto",
+        "layer": "Ortofoto_0.5",
+        "bbox": [
+          664937.089513321,
+          6606386.527965059,
+          665437.089513321,
+          6606886.527965059
+        ],
+        "size": [
+          500,
+          500
+        ],
+        "sha256": "026d18dbe245ee4956eedbf54bf7c188e1edf0f9baae0dae67b24f8822e977fe"
+      },
+      {
+        "id": "Halmsjön",
+        "server": "https://minkarta.lantmateriet.se/map/ortofoto",
+        "layer": "Ortofoto_0.5",
+        "bbox": [
+          666961.9475589576,
+          6616477.045919846,
+          667461.9475589576,
+          6616977.045919846
+        ],
+        "size": [
+          500,
+          500
+        ],
+        "sha256": "f8814ac08eb61520e3bb976afed4e9572c228fd3f899c6202ff795e842ad8392"
+      }
+    ]
+  },
+  "shoreOverviewOrthophotos": [
+    {
+      "name": "Fysingen",
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=662678.78%2C6603569.97%2C667864.07%2C6608755.25&WIDTH=620&HEIGHT=620&FORMAT=image%2Fpng",
+      "bbox": [
+        662678.78,
+        6603569.97,
+        667864.07,
+        6608755.25
+      ],
+      "width": 620,
+      "height": 620,
+      "sha256": "a2ffca5daa5cdf0f68f0872b6cf006b3e75bbfcb3cd165b0a2a4ce16c462009e"
+    },
+    {
+      "name": "Halmsjön",
+      "url": "https://minkarta.lantmateriet.se/map/ortofoto?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortofoto_0.5&STYLES=&SRS=EPSG%3A3006&BBOX=666703.99%2C6616215.05%2C667601.83%2C6617112.88&WIDTH=620&HEIGHT=620&FORMAT=image%2Fpng",
+      "bbox": [
+        666703.99,
+        6616215.05,
+        667601.83,
+        6617112.88
+      ],
+      "width": 620,
+      "height": 620,
+      "sha256": "7c8edd24e2ddfb3b1b6a2eff7c637577643d563d1a97327053cae241b8a2453f"
+    }
+  ]
+}
