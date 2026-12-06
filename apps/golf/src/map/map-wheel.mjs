@@ -13,7 +13,7 @@ const ROW_PIXELS = 50, MOVE_SLOP_PIXELS = 8, SETTLE_MS = 110, COPIES = 3, PAINT_
 /* What fits a thumb-sized row. */
 const shortName = name => name.replace(/^Lobwedge$/, 'Lob');
 
-export function createClubWheel(element, { onChoose, onLock, onSlip = () => {}, holdToLock = true }) {
+export function createClubWheel(element, { onChoose, onLock, onTapSelected = null, onSlip = () => {}, holdToLock = true }) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const list = element.querySelector('[data-wheel-list]');
   let clubs = [], rows = [], centre = -1, settleTimer = 0, painting = false, touched = false;
@@ -144,12 +144,13 @@ export function createClubWheel(element, { onChoose, onLock, onSlip = () => {}, 
   list.addEventListener('pointerdown', event => {
     if (hold) return;
     const target = event.target.closest('[data-club]');
+    const beforeId = current()?.id;
     beginTurn();
     if (!target) { letGo(); return; }
     const row = rows.indexOf(target);
     const club = clubAt(row);
     hold = {
-      row, club, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+      row, club, wasSelected: club.id === beforeId, pointer: event.pointerId, x: event.clientX, y: event.clientY,
       timer: holdToLock ? setTimeout(() => {
         const superseded = stopHold() != null;
         if (!superseded) show(indexOf(club.id), false);
@@ -175,11 +176,12 @@ export function createClubWheel(element, { onChoose, onLock, onSlip = () => {}, 
   list.addEventListener('pointerup', event => {
     if (!hold) { letGo(); return; }
     if (event.pointerId !== hold.pointer) return;
-    const club = hold.club;
+    const { club, wasSelected } = hold;
     onSlip('released');
     if (stopHold() != null) return;
     show(indexOf(club.id));
     onChoose(club);
+    if (wasSelected) onTapSelected?.(club);
   });
   /* The browser has taken the touch for a scroll, which is a spin and not a hold. */
   list.addEventListener('pointercancel', event => {
