@@ -7651,6 +7651,9 @@ if (M.infra.objectPlacement !== 'mapped-only') {
   }
   instancedFurniture(postGeo, postMat, postInst, { cast: true, into: furnitureGroup, tag: 'plates' });
   if (FURNITURE_SHADOW) addFootContacts(furnitureGroup, postInst, 0.09, meshH, DEPTH_SIGN);
+}
+// These representative signs are generated from the next tee's bearing. Surveyed grounds can omit them independently of other furniture.
+if (M.infra.objectPlacement !== 'mapped-only' && M.infra.wayfindingPlacement !== 'mapped-only') {
   /* a small sign at each green pointing at the next tee, so the walk reads */
   const signPlate = new THREE.BoxGeometry(0.5, 0.2, 0.05);
   signPlate.translate(0, 1.02, 0);
@@ -7680,6 +7683,7 @@ if (M.infra.objectPlacement !== 'mapped-only') {
     const gr = Math.max(...h.green.ring.map(q => hyp(q, h.green.c)));
     const x = h.green.c[0] + Math.sin(b) * (gr + 5), z = h.green.c[1] + Math.cos(b) * (gr + 5);
     const g = new THREE.Group();
+    g.name = 'representative-next-tee-' + h.n;
     g.position.set(x, terrainH(x, z), z);
     g.rotation.y = b;
     /* both faces read: the plate is passed on one side and met on the other, and a
@@ -13672,6 +13676,23 @@ window.V3D = {
   cups: () => ({ radius: CUP.radius, depth: CUP.depth, linerInset: CUP.linerInset,
     maskBytes: CUP_MASK.field.data.byteLength, legacyGreenOverlays: cupGreenSurfaces.length,
     positions: FURN.cups.map(p => ({ ...p })) }),
+  // CSS-pixel bounds of the live cloth vertices; the phone review needs the flag itself inside the frame.
+  flagScreen: number => {
+    const cloth = pins.find(p => p.hole === number)?.cloth;
+    if (!cloth || !cloth.visible || !flagGroup.visible) return null;
+    const positions = cloth.geometry.getAttribute('position'), point = new THREE.Vector3();
+    const el = renderer.domElement, box = [Infinity, Infinity, -Infinity, -Infinity];
+    cloth.updateWorldMatrix(true, false);
+    camera.updateMatrixWorld(true);
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(cloth.matrixWorld).project(camera);
+      if (point.z < -1 || point.z > 1) return null;
+      const x = (1 + point.x) * el.clientWidth / 2, y = (1 - point.y) * el.clientHeight / 2;
+      box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y);
+      box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y);
+    }
+    return box;
+  },
   /* the wind the flags fly in, and the world bearing each cloth actually points
      (pole to free end, compass degrees): a gate compares the two */
   flags: () => ({ fromDeg: FLAG_WIND.fromDeg, ms: FLAG_WIND.ms, gust: FLAG_WIND.gust, source: FLAG_WIND.source,

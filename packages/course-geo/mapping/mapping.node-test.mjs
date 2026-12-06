@@ -489,6 +489,11 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   assert.equal(model.holes[2].tees.markerLayout, 'separate-reviewed-colours');
   assert.equal('teeMarks' in model.holes[2].tees.pads[0], false);
   assert.equal('objectPlacement' in model.infra, false);
+  assert.equal('wayfindingPlacement' in model.infra, false);
+  const signedGround = build(1.5, { objectPlacement: null, wayfindingPlacement: 'mapped-only' }).model;
+  assert.equal(signedGround.infra.wayfindingPlacement, 'mapped-only');
+  assert.equal('objectPlacement' in signedGround.infra, false);
+  assert.throws(() => build(1.5, { wayfindingPlacement: 'guess' }), /wayfindingPlacement/);
   assert.equal(model.infra.bridgePlacement, 'mapped-only');
   assert.deepEqual(model.infra.farB, [[1500, -900, 12, 6, 0.4, 2, 9.6]]);
   assert.deepEqual([model.infra.buildings[0].kind, model.infra.buildings[0].h], ['semidetached_house', 6.8]);

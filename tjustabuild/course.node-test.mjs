@@ -197,8 +197,9 @@ test('every hole carries its own note and tagline', () => {
   assert.equal(new Set(model.holes.map(h => h.name)).size, 18);
 });
 
-test('the living ground is on: only the bridges keep to the mapped inventory', () => {
+test('the living ground retains its mapped bridge and wayfinding inventories', () => {
   assert.equal(model.infra.bridgePlacement, 'mapped-only');
+  assert.equal(model.infra.wayfindingPlacement, 'mapped-only');
   for (const key of ['objectPlacement', 'vegetationPlacement', 'terrainPlacement']) assert.equal(key in model.infra, false, key);
   assert.equal(model.evidence.terrainModifiedForPlayingSurfaces, false);
 });

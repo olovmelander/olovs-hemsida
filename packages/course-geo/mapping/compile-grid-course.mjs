@@ -185,6 +185,9 @@ export function compileGridCourse({
   hf0SpanMetres = 2048,
   evidence = {},
 }) {
+  if (placement.wayfindingPlacement != null && placement.wayfindingPlacement !== 'mapped-only') {
+    throw new Error('wayfindingPlacement must be mapped-only or omitted');
+  }
   const local = makeLocalProjector(frame);
   const cardCheck = verifyScorecard(card, { requireRated });
   if (!cardCheck.valid) {

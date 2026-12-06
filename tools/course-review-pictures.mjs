@@ -16,7 +16,7 @@ import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
 import { fileDigest } from '../packages/course-workflow/io.mjs';
 import { identity, reviewCandidate, verifyServed } from '../packages/course-workflow/visual-candidate.mjs';
 import { collectCases } from '../packages/course-workflow/render-cases.mjs';
-import { decodeReviewImage, displayedPanels, displayedPanelProof, imageReceipt, reviewReportProblems } from '../packages/course-workflow/visual-proof.mjs';
+import { decodeReviewImage, displayedPanels, displayedPanelProof, imageReceipt, reviewReportProblems, siteCameraAngles } from '../packages/course-workflow/visual-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
@@ -36,6 +36,15 @@ export const sheetId = (slug, hole) => `${slug}-h${String(hole).padStart(2, '0')
    than APPROACH_MOST_METRES: the sheet shows this view at two thirds of its size, and from 115 m a flag was three
    pixels there and a green a pale ring (the 5th, 7th and 11th, the second blind review of 6 December). */
 export const APPROACH_MOST_METRES = 80;
+
+function setCaptureGuide(enabled) {
+  if (V3D.caddie().strategyOn !== enabled) document.getElementById('strategyBtn').click();
+  if (V3D.caddie().strategyOn !== enabled) throw Error('Could not set the shot guide for this capture');
+}
+
+function setApproachCamera({camera: [x,z], pin: [px,pz]}) {
+  V3D.setView(x, V3D.probeH(x,z) + 15, z, px, V3D.probeH(px,pz) + 1.5, pz);
+}
 // This function also runs inside the player page. All alternatives are real, rated tee marks.
 // A blocked default tee can still have a playable approach from a different tee on this hole.
 export function approachPlanForHole(n) {
@@ -207,12 +216,10 @@ async function main() {
         for (const [view, cam] of [['tee', 'tee'], ['top', 'top'], ['green', 'green']]) {
           await detailed.evaluate(([hole, mode]) => { window.V3D.goHole(hole, true, true); window.V3D.setCam(mode, true); }, [n, cam]);
           const approach = view === 'green' && approachOnPlay(plans.get(n).line);
-          if (approach) await detailed.evaluate(([[x, z], [px, pz]]) => {
-            const V = window.V3D;
-            V.setView(x, V.probeH(x, z) + 15, z, px, V.probeH(px, pz) + 1.5, pz);
-          }, [approach.camera, approach.pin]);
+          await detailed.evaluate(setCaptureGuide, !approach);
+          if (approach) await detailed.evaluate(setApproachCamera, approach);
           await settle();
-          if(approach)shots.get(n).camera={...approach,tee:plans.get(n).tee,surveyedPin:plans.get(n).pin,distance:Math.hypot(approach.camera[0]-approach.pin[0],approach.camera[1]-approach.pin[1]),fromShotPlan:true};
+          if(approach)shots.get(n).camera={...approach,tee:plans.get(n).tee,surveyedPin:plans.get(n).pin,distance:Math.hypot(approach.camera[0]-approach.pin[0],approach.camera[1]-approach.pin[1]),fromShotPlan:true,shotGuide:await detailed.evaluate(()=>V3D.caddie().strategyOn)};
           shots.get(n)[view] = await detailed.locator('body > canvas').screenshot({ type: 'jpeg', quality: 88 });
         }
       }
@@ -227,7 +234,7 @@ async function main() {
             else V3D.setCam(v.kind==='winter-crowns'?'green':'tee',true);
           },[v,winter]);
           await settle();
-          const info=await detailed.evaluate(()=>({camera:V3D.camInfo(),winter:V3D.winter().snow>0}));
+          const info=await detailed.evaluate(()=>({camera:V3D.camInfo(),winter:V3D.winter().snow>0,shotGuide:V3D.caddie().strategyOn}));
           single(v,imageReceipt(out,v.id+'.jpg',await detailed.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),info);
         }
       }
@@ -240,7 +247,21 @@ async function main() {
         await phone.waitForSelector('#boot.done',{timeout:240000});
         await phone.waitForFunction(()=>V3D.quality().lowq && V3D.settled() && !V3D.v2Terrain().adapter?.stream?.loadingTiles);
         await phone.evaluate(()=>V3D.prepareCapture());
-        single(v,imageReceipt(out,v.id+'.jpg',await phone.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),{device:'browser-emulation',quality:'low'});
+        const mobile={device:'browser-emulation',quality:'low'};
+        single(v,imageReceipt(out,v.id+'.jpg',await phone.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),{...mobile,shotGuide:await phone.evaluate(()=>V3D.caddie().strategyOn)});
+        const near=views.find(view=>view.slug===routing.slug && view.kind==='phone-low-approach');
+        const camera=shots.get(near.hole).camera;
+        await phone.evaluate(setCaptureGuide,false);
+        await phone.evaluate(setApproachCamera,camera);
+        const first=await phone.evaluate(()=>V3D.frame());
+        await phone.waitForFunction(f=>V3D.frame()>=f+4 && V3D.settled() && !V3D.v2Terrain().adapter?.stream?.loadingTiles,first);
+        await phone.evaluate(()=>V3D.prepareCapture());
+        const framing=await phone.evaluate(n=>{
+          const h=V3D.HOLES[n-1],project=([x,z])=>V3D.project(x,V3D.terrainH(x,z),z);
+          return {shotGuide:V3D.caddie().strategyOn,viewport:[innerWidth,innerHeight],flag:V3D.flagScreen(n),
+            greenInFrame:h.green.ring.filter(p=>project(p).visible).length/h.green.ring.length};
+        },near.hole);
+        single(near,imageReceipt(out,near.id+'.jpg',await phone.locator('body > canvas').screenshot({type:'jpeg',quality:90}),near.panels[0]),{...mobile,camera:{...camera,...framing}});
         await phone.close();
       }
 
@@ -266,19 +287,28 @@ async function main() {
         await map.waitForFunction(()=>V3DMap.stats().busy===0 && !V3DMap.state.flight);
       }
       for(const v of siteViews){
-        const mapCamera=await map.evaluate(v=>{
+        const paired=sheets.find(sheet=>sheet.id===v.id.replace(/-map$/, '-detailed'));
+        const worldCamera=await map.evaluate(({pos,look})=>{
+          const world=([x,y,z])=>{const [e,s]=V3DMap.course.frame.toWorld(x,z);return [e,y,s];};
+          return {pos:world(pos),look:world(look)};
+        },paired.camera);
+        const angles=siteCameraAngles(worldCamera);
+        if (!angles) throw Error(v.id+': matching detailed site camera has no direction');
+        const mapCamera=await map.evaluate(([v,angles])=>{
           const {state,camera,course,store,invalidate}=V3DMap;
           state.flight=null;state.follow=false;
           const points=v.corners.flatMap(c=>{
             const [x,z]=course.frame.toWorld(...c), y=store.heightAt(x,z)*state.exaggeration;
             return [[x,y,z],[x,y+(v.targetHeight??0),z]];
           });
-          camera.fit(points,{bearing:.45,tilt:.88,insets:{left:24,right:24,top:238,bottom:200},minDistance:45});
+          camera.fit(points,{...angles,insets:{left:24,right:24,top:238,bottom:200},minDistance:45});
           camera.update(); invalidate();
           const box=points.map(p=>camera.project(...p));
           const xs=box.map(p=>p.x), ys=box.map(p=>p.y);
-          return {viewport:[camera.state.width,camera.state.height],projected:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],distance:camera.state.distance};
-        },v);
+          const pack=([x,y,z])=>{const [px,pz]=course.frame.toPack(x,z);return [px,y,pz];};
+          return {viewport:[camera.state.width,camera.state.height],projected:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],distance:camera.state.distance,
+            pos:pack(camera.derived.eye),look:pack([camera.state.x,camera.state.y,camera.state.z])};
+        },[v,angles]);
         await map.waitForFunction(()=>V3DMap.stats().busy===0 && !V3DMap.state.flight);
         await map.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
         single(v,imageReceipt(out,v.id+'.jpg',await map.screenshot({type:'jpeg',quality:90}),v.panels[0]),{camera:mapCamera});

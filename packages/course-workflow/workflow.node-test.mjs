@@ -321,7 +321,7 @@ test('the reviewer\'s verdict admits a ground on its own: every hole looked at, 
 });
 
 import { identity, reviewCandidate } from './visual-candidate.mjs';
-import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
+import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, siteCameraAngles, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
 import { caseProblems, renderCasesFor } from './render-cases.mjs';
 import { PNG } from 'playwright-core/lib/utilsBundle';
 import { crownCoverage, dryMutation, waterRuns } from '../../tools/course-render-coverage.mjs';
@@ -360,10 +360,21 @@ function syntheticCapture(expected){
       ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
       ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
-      camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
+      camera:(kind==='approach'||kind==='phone-low-approach')?{distance:75,fromShotPlan:true,shotGuide:false,tee:'player-default',pin:[0,0],surveyedPin:[0,0],
+        ...(kind==='phone-low-approach'?{viewport:[412,915],flag:[204,399,209,403],greenInFrame:1}:{})}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595],pos:[-12,9,-14],look:[0,1,1]}:kind==='detailed'?{pos:[-12,9,-14],look:[0,1,1]}:null,
+      ...(kind.startsWith('phone-low')?{device:'browser-emulation',quality:'low',shotGuide:kind==='phone-low'}:{})};
   });
   return {schemaVersion:2,groundId:candidate.ground,gpu:true,candidate,served:{candidateDigest:identity(candidate),rendererBuild:hash64,base:'http://localhost/'},cases:testCases(candidate),problems:[],sheets};
 }
+test('A source-side camera keeps the measured face and its pitch in the map frame',()=>{
+  const northWest=siteCameraAngles({pos:[26.4,52.9,-122.8],look:[52.9,24.7,-74.5]});
+  assert.ok(Math.abs(northWest.bearing*180/Math.PI-151.25)<.2);
+  assert.ok(Math.abs(northWest.tilt*180/Math.PI-62.89)<.2);
+  const eastern=siteCameraAngles({pos:[20,20,10],look:[10,10,10]});
+  assert.ok(Math.abs(eastern.bearing+Math.PI/2)<1e-10);
+  assert.ok(Math.abs(eastern.tilt-Math.PI/4)<1e-10);
+});
+
 test('Both real routing plans require full-resolution approaches, source photos, every campus, winter and mobile controls',()=>{
   for(const [ground,holes] of [['tjusta',18],['bro-hof',36]]){
     const expected=reviewCandidate(process.cwd(),ground), report=syntheticCapture(expected);
@@ -376,12 +387,17 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>delete r.sheets[0].panels.at(-1).onSheet,/missing displayed panel proof/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').width=700,/undersized/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
+      [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.shotGuide=true,/shot-plan/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low-approach').camera.flag=[542,390,547,385],/rendered flag/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low-approach').camera.greenInFrame=0,/rendered flag/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low').shotGuide=false,/lost its shot guide/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
       [r=>r.sheets[0].panels.at(-1).source.coverage=.2,/source photograph/],
       [r=>r.sheets[0].panels.at(-1).source.windows[0].captured=['2020-04-04'],/source photograph/],
       [r=>r.sheets.find(s=>s.plan.kind==='winter-campus').winter=false,/winter setting/],
       [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
       [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.id.includes('-site-range-map')),1),/missing or duplicate/],
+      [r=>{r.sheets.find(s=>s.plan.kind==='map').camera.pos=[15,9,10];},/different sides or elevations/],
       [r=>r.served.candidateDigest='0'.repeat(64),/another served candidate/],
       [r=>r.candidate.mapRevision='0'.repeat(64),/another served candidate/],
     ]){
