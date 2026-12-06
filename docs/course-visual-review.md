@@ -4,6 +4,8 @@ A visual review covers one served candidate across every routing on a ground. Th
 
 A paired site view uses the Detailed camera's actual eye and target to fit the phone map. Each mode projects in its own frame. The report converts the actual map eye and target back to the course frame, then checks that the two viewing directions agree within one degree in bearing and elevation. This preserves the photographed side of a building while allowing the portrait and landscape views to use different distances. [Tjusta hall evidence](../geo_data/course-v2/tjusta/acquisition/campus-map-parity.json)
 
+The 412 x 915 low-quality phone capture keeps the original player view with its shot guide enabled. Its paired approach uses a measured shot-plan position within 80 m, disables the guide and checks projected flag-cloth vertices inside the frame. Detailed approach captures also disable the shot guide.
+
 ## Capture and review
 
 Build the player from the same checkout as the candidate. Prepare the current pinned survey images through the mapping stage and keep the private cache available. In PowerShell, run these commands from the repository root.

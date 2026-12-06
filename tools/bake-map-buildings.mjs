@@ -129,7 +129,7 @@ function ownAxes(points) {
 
 // A roof height grid closes every side down to the ground. Small open structures
 // retain their source faces instead. Shared centimetre vertices keep the map record compact.
-function recordOpenBuilding(id, triangles, referenceLevel) {
+function recordSourceMesh(id, triangles, referenceLevel) {
   const vertices = [], faces = [], palette = [];
   const vertexIndices = new Map(), colourIndices = new Map();
   const indexOf = (array, indices, values) => {
@@ -343,12 +343,13 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
        its layouts: the map finds them by where they stand instead. */
     for (const { ring } of facility.sourceBuildingRingsLocal ?? []) replaces.rings.push(centroid(ring.map(([x, z]) => place(x, 0, z)).map(p => [p[0], p[2]])));
     const building = facility.kind ? BUILDING_KINDS.has(facility.kind) : !SITE_PIECE.test(facility.id);
-    if (!building && !facility.mapOpenStructure) continue;
+    const useSourceMesh = facility.mapSourceMesh || facility.mapOpenStructure;
+    if (!building && !useSourceMesh) continue;
     const index = nodes.get(facility.nodeName);
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
     const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
-    const record = facility.mapOpenStructure
-      ? recordOpenBuilding(facility.id, triangles, facility.groundAnchorRh2000M)
+    const record = useSourceMesh
+      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M)
       : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }

@@ -45,7 +45,11 @@ export function checkInventory(inv, manifest, parts, layer, models) {
   for (const id of expected) if (!built.has(id)) errors.push('missing required facility '+id);
   for (const id of built) if (!expected.has(id)) errors.push('facility missing from inventory: '+id);
   const photos = unique(inv.photos,'photo'), views = unique(inv.views,'view');
-  unique(inv.buildings,'building'); unique(inv.unresolvedFootprints,'unresolved footprint');
+  unique(inv.buildings,'building');
+  const identifiedFootprints=inv.identifiedFootprints ?? [];
+  unique([...inv.unresolvedFootprints,...identifiedFootprints],'source footprint');
+  for (const b of identifiedFootprints) if (!b.use || !b.legalTitle || !b.source || !inv.surveys.some(s=>s.file===b.source))
+    errors.push(b.id+': identified footprint needs a documented use, legal title disposition and source survey');
   unique(inv.practiceSurfaces,'practice surface'); unique(inv.geometry,'geometry probe');
   for (const p of inv.photos) if (!p.source || !p.file || !/^[0-9a-f]{64}$/.test(p.sha256) ||
     !p.dateBasis || (p.captured!==null && !/^\d{4}-\d{2}-\d{2}$/.test(p.captured))) errors.push('incomplete source/date evidence '+p.id);
@@ -96,6 +100,8 @@ export function checkInventory(inv, manifest, parts, layer, models) {
     errors.push('range stations, board/net/target disposition or traced station positions differ from the inventory');
   for (const {slug,model} of models) {
     const scenery = model.scenery;
+    for (const b of identifiedFootprints) if (!model.infra.buildings.some(x=>x.id===b.id))
+      errors.push(slug+': identified building missing its source footprint '+b.id);
     for (const b of inv.unresolvedFootprints) if (!b.use || b.ownership!=='unresolved' || !model.infra.buildings.some(x=>x.id===b.id))
       errors.push(slug+': unresolved building missing its source footprint or use disposition '+b.id);
     for (const {id,kind,material} of inv.practiceSurfaces) {
@@ -185,7 +191,16 @@ export function facilityReadiness(ground, { root=ROOT, privateRoot=process.env.C
     }
     for (const survey of inv.surveys) {
       const file=path.join(root,survey.file);
-      if (!fs.existsSync(file) || sha(file)!==survey.sha256 || !survey.captured) errors.push('missing or stale measured levels: '+survey.file);
+      if (!fs.existsSync(file) || sha(file)!==survey.sha256 || !survey.captured) {
+        errors.push('missing or stale facility survey: '+survey.file);
+        continue;
+      }
+      const observations=json(file).identifiedFootprints;
+      if (observations) {
+        const actual=(inv.identifiedFootprints ?? []).filter(b=>b.source===survey.file);
+        const use=rows=>rows.map(b=>[b.id,b.use,b.legalTitle]).sort((a,b)=>a[0].localeCompare(b[0]));
+        if (!eq(use(actual),use(observations))) errors.push('identified yard footprints differ from their source survey: '+survey.file);
+      }
     }
     const manifestPath=from ? path.join(from,'facilities-v1.json') : path.join(ctx.publicRoot,'models',ground,'facilities-v1.json');
     const manifest=json(manifestPath), candidateGlb=from && path.join(from,'facilities.glb');

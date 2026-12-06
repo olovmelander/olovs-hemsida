@@ -322,11 +322,6 @@
       "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
     },
     {
-      "id": "w48232870",
-      "ownership": "unresolved",
-      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
-    },
-    {
       "id": "w293867823",
       "ownership": "unresolved",
       "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
@@ -549,7 +544,34 @@
         }
       ]
     },
-    "officialPhotoSurvey": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json"
+    "officialPhotoSurvey": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
+    "practiceFlagSurvey": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "practiceFlags": [
+      {
+        "id": "chipping-target-1-flag",
+        "targetId": "chipping-target-1",
+        "centre": [
+          669068.08,
+          6611672.2
+        ]
+      },
+      {
+        "id": "chipping-target-2-flag",
+        "targetId": "chipping-target-2",
+        "centre": [
+          669100.28,
+          6611663.96
+        ]
+      },
+      {
+        "id": "chipping-target-3-flag",
+        "targetId": "chipping-target-3",
+        "centre": [
+          669092.21,
+          6611646.71
+        ]
+      }
+    ]
   },
   "limitations": [
     {
@@ -1020,6 +1042,19 @@
       "file": "geo_data/course-v2/tjusta/acquisition/microterrain-summary.json",
       "captured": "2021-04-17",
       "sha256": "89994d60c7f33c38e28988cdd155da3e7761831df0aea53378e20875e5d97faa"
+    },
+    {
+      "file": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",
+      "captured": "2025-06-14",
+      "sha256": "aa0eae40aa717be5b53003dee161a045214c02e75d4a3e2b703f1bc417720a24"
+    }
+  ],
+  "identifiedFootprints": [
+    {
+      "id": "w48232870",
+      "use": "Five-dwelling residential row on the farm",
+      "legalTitle": "unverified",
+      "source": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json"
     }
   ]
 }

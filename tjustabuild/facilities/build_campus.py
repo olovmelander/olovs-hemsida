@@ -410,7 +410,7 @@ def main():
 
     north = W_RIDGE_U + W_HALF
     south = W_RIDGE_U - W_HALF
-    add(clubhouse, id='clubhouse', node='Tjusta-Clubhouse', sources=['w48232863'], anchor=(0, 0),
+    add(clubhouse, id='clubhouse', node='Tjusta-Clubhouse', sources=['w48232863'], mapSourceMesh=True, anchor=(0, 0),
         corners=[(-32.9, -1.6), (-32.9, 7.0), (B_S, 7.0), (B_S, B_HALF), (south, B_HALF), (south, W_WEST), (north, W_WEST), (north, W_EAST), (south, W_EAST), (south, -B_HALF), (B_S, -B_HALF), (B_S, -1.6)],
         evidence=dict(levels=f'{laser}: ridge 33.69, gambrel break 30.9, eaves 26.55; wing ridge 30.08, eaves 25.55; annex ridge 25.35, eaves 23.5; west canopy 24.15',
                       plan='ridge and eave lines fitted through the laser returns; orthophotos of 2025, 2023, 2021 and 2019',
@@ -420,11 +420,11 @@ def main():
         corners=[(T_RIDGE_U - T_HALF, T_V0), (D_U1, T_V0), (D_U1, D_V1), (T_RIDGE_U - T_HALF, D_V1)],
         evidence=dict(levels=f'{laser}: deck floor 22.26, rail 23.32, building ridge 26.58, eaves 23.86', plan='laser returns of the floor and rail; orthophoto 2025-06-14',
                       order="the club's photographs (reference only): deck on posts before a low black-roofed building, stair at its west end", estimated='post spacing, the stair, the wall under the deck'))
-    add(machine_hall, id='machine-hall', node='Tjusta-MachineHall', sources=['w48232860'], anchor=(0, 0), corners=[(-33.7, -11.2), (28.9, -11.2), (28.9, 11.2), (-33.7, 11.2)],
+    add(machine_hall, id='machine-hall', node='Tjusta-MachineHall', sources=['w48232860'], mapSourceMesh=True, anchor=(0, 0), corners=[(-33.7, -11.2), (28.9, -11.2), (28.9, 11.2), (-33.7, 11.2)],
         evidence=dict(levels=f'{laser}: ridge 31.54, eaves 26.09', plan='ridge and both eaves fitted through the laser returns',
                       walls='8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening',
                       estimated='north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway'))
-    add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], mapFacades=True, anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
+    add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], mapSourceMesh=True, anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
         evidence=dict(levels=f'{laser}: ridge 30.2 (three returns), east eave 22.9; the main eaves 26.0 from four returns', plan='orthophotos of 2025 and 2019: a gabled hall and a cross hall whose roofs meet in two valleys',
                       north='28 October 2025 range photograph: red north cross-gable around a grey sectional door, a red long wall and pale fascia',
                       estimated='main eave level, door dimensions and panel divisions; remaining sides and openings'))

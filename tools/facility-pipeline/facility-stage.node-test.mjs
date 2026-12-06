@@ -32,6 +32,19 @@ test('Both real campuses pass the inventory; every routing has the same document
   }
 });
 
+test('A source-identified yard building remains on the map independently of legal title',()=>{
+  const {inv,manifest,parts,layer,models}=campus('tjusta');
+  const row=inv.identifiedFootprints.find(b=>b.id==='w48232870');
+  assert.match(row.use,/residential/);
+  assert.equal(row.legalTitle,'unverified');
+  assert.ok(read(row.source).identifiedFootprints.some(b=>b.id===row.id && b.use===row.use));
+  inv.unresolvedFootprints.push({...row,ownership:'unresolved'});
+  assert.match(checkInventory(inv,manifest,parts,layer,models).join(' '),/duplicate source footprint/);
+  inv.unresolvedFootprints.pop();
+  row.source='undocumented';
+  assert.match(checkInventory(inv,manifest,parts,layer,models).join(' '),/source survey/);
+});
+
 test('Lost traced target, missing facade association and the old oversize putting green fail',()=>{
   const {inv,manifest,parts,layer,models}=campus('tjusta');
   const check=()=>checkInventory(inv,manifest,parts,layer,models);

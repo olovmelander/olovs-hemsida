@@ -93,24 +93,48 @@ describe('the baked records', () => {
     }
   });
 
-  it('carries the red cladding observed from the ninth green into the lightweight Tjusta hall', () => {
-    const record = JSON.parse(read(index.grounds.tjusta.file));
-    const hall = record.buildings.find(building => building.id === 'machine-hall');
-    expect(hall.wall).toEqual([138, 58, 46]);
+  it('keeps the photographed hall faces, open canopy and measured gable planes at their original levels', () => {
+    const { buildings }=JSON.parse(read(index.grounds.tjusta.file));
+    const at = id=>vertices(raiseClubBuilding(buildings.find(b=>b.id===id),()=>0));
+    const elevation=p=>p[1]+p[3];
+    const colour=(p,r,g,b)=>[r,g,b].every((v,i)=>Math.round(p[7+i]*255)===v);
+    const local=(p,e,n,degrees)=>{
+      const rad=degrees*Math.PI/180, dx=p[0]-(e-669130.5), dn=-p[2]-(n-6611250.5);
+      return [dx*Math.sin(rad)+dn*Math.cos(rad),-dx*Math.cos(rad)+dn*Math.sin(rad)];
+    };
+    const close=(a,b)=>Math.abs(a-b)<.035;
+    const hall=at('grey-hall'), frame=[669181.4,6611329.07,106.45];
+    const northGable=hall.filter(p=>colour(p,133,60,49) && close(local(p,...frame)[1],10));
+    const northSide=hall.filter(p=>colour(p,133,60,49) && close(local(p,...frame)[1],9.63));
+    expect(northGable.some(p=>elevation(p)>30)).toBe(true);
+    expect(northSide.some(p=>elevation(p)>25)).toBe(true);
+    expect(hall.some(p=>colour(p,133,141,144) && local(p,...frame)[1]>10)).toBe(true);
+    expect(hall.some(p=>colour(p,141,148,152) && close(local(p,...frame)[1],-16.9))).toBe(true);
+
+    const machine=at('machine-hall'), terrace=at('clubhouse-terrace');
+    for (const [mesh,ridge,eave,normalY] of [[machine,31.54,26.09,.905],[terrace,26.58,23.86,.850]]) {
+      const roof=mesh.filter(p=>colour(p,35,37,40) && p[5]>.7);
+      expect(Math.max(...roof.map(elevation))).toBeCloseTo(ridge,1);
+      expect(Math.min(...roof.map(elevation))).toBeCloseTo(eave,1);
+      expect(roof.every(p=>Math.abs(p[5]-normalY)<.025)).toBe(true);
+      const n=roof[0];
+      expect(roof.some(p=>n[4]*p[4]+n[6]*p[6]<-.1)).toBe(true);
+    }
+    const southCladding=machine.filter(p=>colour(p,138,58,46) && close(local(p,669109.23,6611285.33,106.91)[1],-11.2));
+    expect(Math.max(...southCladding.map(elevation))).toBeGreaterThan(26);
+    expect(Math.min(...southCladding.map(elevation))).toBeCloseTo(21.01,1);
+    const barn=at('clubhouse'), canopy=barn.filter(p=>{
+      const [u,v]=local(p,669118.12,6611343.57,17.29);
+      return u>=-27.32 && u<=-17.68 && v>10.9 && v<11.23;
+    });
+    expect(canopy.some(p=>colour(p,35,37,40) && close(elevation(p),24.15))).toBe(true);
+    for (const u of [-27.1,-24,-21,-17.9])
+      expect(canopy.some(p=>colour(p,74,79,85) && Math.abs(local(p,669118.12,6611343.57,17.29)[0]-u)<.1 && close(elevation(p),24))).toBe(true);
   });
 
-  it('places the photographed range board and second hall frontage outside the coarse walls', () => {
-    const { buildings } = JSON.parse(read(index.grounds.tjusta.file));
-    const hall = buildings.find(b => b.id === 'grey-hall');
-    const shelter = buildings.find(b => b.id === 'range-shelter');
-    const facade = (b, colour) => b.facades.filter(([i]) => String(b.palette[i]) === String(colour));
-    // The hall's photographed side is the negative-U grid edge. A recessed
-    // board or door can be present in the file but hidden by that map wall.
-    for (const colour of [[133,60,49], [133,141,144], [178,170,160]]) {
-      const faces = facade(hall, colour);
-      expect(faces.length).toBeGreaterThan(0);
-      expect(faces.every(([,nu,,...points]) => nu < -.99 && points.every(([u]) => u < 0))).toBe(true);
-    }
+  it('retains the range board below the measured roof and its colour marks proud of the backing', () => {
+    const { buildings }=JSON.parse(read(index.grounds.tjusta.file));
+    const shelter=buildings.find(b=>b.id==='range-shelter');
     const points = vertices(raiseClubBuilding(shelter, () => 0));
     const rad = 23.1 * Math.PI / 180;
     // The source board stands on the northern end face of the shelter.
