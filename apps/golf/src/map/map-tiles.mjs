@@ -167,7 +167,8 @@ export function createTileStore({ ground, baseHref, renderer, painter, rules, st
   async function readTerrain(node) {
     if (node.decoded) return node.decoded;
     const { header, payload } = await readLayer(node.layers.terrain);
-    return decodeTileHeights(payload, header.grid, datum);
+    const decoded = decodeTileHeights(payload, header.grid, datum);
+    return { ...decoded, heightScaleMetres: header.grid.heightScaleMetres };
   }
 
   async function readVegetation(node, heights) {

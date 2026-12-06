@@ -222,3 +222,5 @@ The GPU and browser lines are the owner's to start (in PowerShell: `$env:BANVY_G
 - This is the ground's first published generation; there is none before it to return to.
 - `?roofs=palette` draws the roofs without the colours measured on the photo, and `?houses=before` the buildings
   without the house kit.
+
+The 6 December private comparison used the rebuilt Tjusta candidate. The Lätt 3D contour near the southern join on hole 14 traced the edges of three adjoining 1 m cells. At E669174.5–669177.5, N6610583.5–6610585.5, nine original laser-grid posts span 13.748744–13.754793 m RH2000. All nine encode to 13.75 m in the map. At the same 36 m camera, the largest connected contour mark across the join fell from 254 to 15 pixels. The three crops show the previous renderer, the corrected renderer and contours switched off, in that order. Each original pixel is shown twice its size. [Actual map pixels](images/tjusta-h14-map-contour.png)
