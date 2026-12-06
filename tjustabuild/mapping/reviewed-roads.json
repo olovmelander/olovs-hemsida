@@ -1,0 +1,544 @@
+{
+ "schemaVersion": 1,
+ "horizontalCrs": "EPSG:3006",
+ "roads": [
+  {
+   "way": "w189731690",
+   "sourceLineSha256": "703328e359acd255fd6c2f89e35a3a963c0368362ed9283af3e563e11405bb2c",
+   "sources": [
+    {
+     "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+     "window": "mid-e-2025",
+     "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+     "sourceId": "o66100_6675_25_mr25",
+     "capturedAt": "2025-06-14T07:19:41Z"
+    },
+    {
+     "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+     "window": "north-e-2025",
+     "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+     "sourceId": "o66100_6675_25_mr25",
+     "capturedAt": "2025-06-14T07:19:41Z"
+    },
+    {
+     "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-leafoff-2021.json",
+     "window": "overview-2021",
+     "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+     "sourceId": "o66100_6675_25_mr21",
+     "capturedAt": "2021-04-18T09:10:18Z"
+    }
+   ],
+   "method": "EPSG:3006 metres. Read original RGB and NIR on both flights. The table gives chainage on the cleaned source way and nearer/further bright-road offsets to the left of travel, using a local tangent at +/-3 m. June: (R-NIR)/(R+NIR+1) > 0.15; April: > 0.10. Median of profiles at +/-0.75 m along the road, 0.1 m cross samples. Select the continuous travelled branch in RGB, excluding adjacent sand. Width means the travelled pale strip; soft verges, leaf shadows and entrances prevent a centimetre interpretation. Approximately 0.5 m at exposed edges, locally about 1 m under foliage. The straight chainage comes from source way order, southeast to northwest.",
+   "columns": [
+    "chainageMetres",
+    "juneNear",
+    "juneFar",
+    "aprilNear",
+    "aprilFar"
+   ],
+   "measurements": [
+    [
+     50,
+     -1.6,
+     1.4,
+     -1.4,
+     1.8
+    ],
+    [
+     58,
+     -1,
+     1.9,
+     -1.1,
+     2.1
+    ],
+    [
+     66,
+     -0.4,
+     2.5,
+     -0.5,
+     2.8
+    ],
+    [
+     74,
+     0.2,
+     3,
+     -0.2,
+     3.3
+    ],
+    [
+     78,
+     0.5,
+     3.6,
+     0.3,
+     3.6
+    ],
+    [
+     98,
+     1.8,
+     5.8,
+     1.8,
+     5.7
+    ],
+    [
+     102,
+     1.8,
+     5.4,
+     1.8,
+     5
+    ],
+    [
+     110,
+     1.9,
+     5.6,
+     1.9,
+     5.8
+    ],
+    [
+     118,
+     1.8,
+     5.3,
+     2.1,
+     5.1
+    ],
+    [
+     122,
+     2.2,
+     5.5,
+     2.4,
+     5.3
+    ],
+    [
+     126,
+     2.5,
+     5.8,
+     2.8,
+     6.2
+    ],
+    [
+     130,
+     3,
+     6.4,
+     3.3,
+     6.3
+    ],
+    [
+     134,
+     4,
+     7.1,
+     4.3,
+     7
+    ],
+    [
+     138,
+     3.8,
+     6.9,
+     4.1,
+     6.8
+    ],
+    [
+     142,
+     2.6,
+     6.2,
+     2.6,
+     6.3
+    ],
+    [
+     146,
+     2.8,
+     5.9,
+     2.2,
+     6.1
+    ],
+    [
+     150,
+     3.1,
+     6.1,
+     2.2,
+     7.4
+    ],
+    [
+     154,
+     1.6,
+     4.7,
+     1.5,
+     5.5
+    ],
+    [
+     158,
+     1.4,
+     4.5,
+     1.5,
+     5.3
+    ],
+    [
+     162,
+     1.2,
+     4.2,
+     1.3,
+     4.3
+    ],
+    [
+     170,
+     0.9,
+     4,
+     1.1,
+     4.6
+    ],
+    [
+     174,
+     0.7,
+     3.7,
+     0.9,
+     5.5
+    ],
+    [
+     178,
+     -0.1,
+     3.1,
+     -0.1,
+     3.8
+    ],
+    [
+     182,
+     -1.6,
+     2.5,
+     -2.9,
+     3.0
+    ]
+   ],
+   "sections": [
+    {
+     "name": "east",
+     "widthMetres": 3.0,
+     "note": "Both mown margins remain visible on the east approach.",
+     "points": [
+      [
+       669432.48,
+       6611150.34
+      ],
+      [
+       669427.49,
+       6611156.61
+      ],
+      [
+       669422.39,
+       6611162.8
+      ],
+      [
+       669417.33,
+       6611169.02
+      ],
+      [
+       669414.65,
+       6611172.03
+      ]
+     ]
+    },
+    {
+     "name": "farm-junction",
+     "note": "The farm entrance opens south. The continuing lane follows its course-facing margin; the local class width is estimated here.",
+     "points": [
+      [
+       669414.65,
+       6611172.03
+      ],
+      [
+       669412.1,
+       6611175.12
+      ],
+      [
+       669409.47,
+       6611178.16
+      ],
+      [
+       669407.0,
+       6611181.31
+      ],
+      [
+       669404.53,
+       6611184.47
+      ],
+      [
+       669401.69,
+       6611187.36
+      ]
+     ]
+    },
+    {
+     "name": "east-approach",
+     "widthMetres": 3.6,
+     "note": "Visible June widths 3.5–4.0 m as both margins reappear beyond the fork.",
+     "points": [
+      [
+       669401.69,
+       6611187.36
+      ],
+      [
+       669399.55,
+       6611190.74
+      ],
+      [
+       669394.97,
+       6611196.45
+      ],
+      [
+       669389.26,
+       6611201.75
+      ]
+     ]
+    },
+    {
+     "name": "bunker",
+     "widthMetres": 3.9,
+     "note": "Full travelled width at the six independent spring and summer crossings below has median 3.875 m. The low-growth spectral core alone is narrower.",
+     "points": [
+      [
+       669389.26,
+       6611201.75
+      ],
+      [
+       669386.07,
+       6611204.17
+      ],
+      [
+       669382.87,
+       6611206.59
+      ],
+      [
+       669379.51,
+       6611208.83
+      ],
+      [
+       669376.43,
+       6611210.46
+      ],
+      [
+       669374.39,
+       6611211.61
+      ],
+      [
+       669370.99,
+       6611213.63
+      ],
+      [
+       669367.17,
+       6611214.83
+      ]
+     ]
+    },
+    {
+     "name": "west-approach",
+     "widthMetres": 3.1,
+     "note": "The exposed June road core past the bunker is 3.0–3.2 m wide. Spring shadow and the entrance at the far west obscure the soft shoulder.",
+     "points": [
+      [
+       669367.17,
+       6611214.83
+      ],
+      [
+       669363.27,
+       6611215.74
+      ],
+      [
+       669359.86,
+       6611218.28
+      ],
+      [
+       669356.08,
+       6611219.62
+      ],
+      [
+       669352.32,
+       6611221.01
+      ],
+      [
+       669344.82,
+       6611223.53
+      ],
+      [
+       669341.29,
+       6611224.44
+      ],
+      [
+       669337.43,
+       6611225.43
+      ],
+      [
+       669333.55,
+       6611227.22
+      ]
+     ]
+    }
+   ],
+   "independentCheck": {
+    "method": "Choose the three clear centres on unmarked native RGB. Average intensity across a 2 m length of road and intersect its midpoint between centre intensity and each adjacent shoulder independently. The 40%, 50%, 60% thresholds bound sensitivity. A fourth, tree-obscured west sample had indistinguishable spring road and shoulder and was excluded. The paired centres verified the derived line; they were not used to fit it.",
+    "acquisitions": [
+     {
+      "capturedAt": "2021-04-18T09:10:18Z",
+      "sourceId": "o66100_6675_25_mr21",
+      "sha256": "48cb22bffa9fd78d63d5681ac1a847dd24012513b06d1cc1376a8183dc5b8757",
+      "bounds": [
+       669320.0,
+       6611184.0,
+       669440.0,
+       6611254.0
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+       "R",
+       "G",
+       "B",
+       "NIR"
+      ]
+     },
+     {
+      "capturedAt": "2025-06-14T07:19:41Z",
+      "sourceId": "o66100_6675_25_mr25",
+      "sha256": "d8352b3844d3fd4594e55f7ada798b8b57879d29803d0ff242bc68a3730a06ee",
+      "bounds": [
+       669320.0,
+       6611184.0,
+       669440.0,
+       6611254.0
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+       "R",
+       "G",
+       "B",
+       "NIR"
+      ]
+     }
+    ],
+    "profiles": [
+     {
+      "flight": 2021,
+      "centre": [
+       669372.02,
+       6611213.14
+      ],
+      "southernEdge": [
+       669371.15,
+       6611211.4
+      ],
+      "northernEdge": [
+       669372.89,
+       6611214.89
+      ],
+      "widthMetres": 3.9,
+      "widthRangeMetres": [
+       4.1,
+       3.9,
+       3.8
+      ]
+     },
+     {
+      "flight": 2021,
+      "centre": [
+       669379.99,
+       6611208.68
+      ],
+      "southernEdge": [
+       669379.09,
+       6611207.21
+      ],
+      "northernEdge": [
+       669380.89,
+       6611210.15
+      ],
+      "widthMetres": 3.45,
+      "widthRangeMetres": [
+       3.65,
+       3.45,
+       3.28
+      ]
+     },
+     {
+      "flight": 2021,
+      "centre": [
+       669389.08,
+       6611202.1
+      ],
+      "southernEdge": [
+       669388.01,
+       6611200.71
+      ],
+      "northernEdge": [
+       669390.14,
+       6611203.49
+      ],
+      "widthMetres": 3.5,
+      "widthRangeMetres": [
+       3.83,
+       3.5,
+       3.35
+      ]
+     },
+     {
+      "flight": 2025,
+      "centre": [
+       669372.11,
+       6611213.32
+      ],
+      "southernEdge": [
+       669371.11,
+       6611211.31
+      ],
+      "northernEdge": [
+       669373.12,
+       6611215.34
+      ],
+      "widthMetres": 4.5,
+      "widthRangeMetres": [
+       4.73,
+       4.5,
+       4.03
+      ]
+     },
+     {
+      "flight": 2025,
+      "centre": [
+       669379.84,
+       6611208.44
+      ],
+      "southernEdge": [
+       669378.84,
+       6611206.8
+      ],
+      "northernEdge": [
+       669380.85,
+       6611210.09
+      ],
+      "widthMetres": 3.85,
+      "widthRangeMetres": [
+       3.93,
+       3.85,
+       3.73
+      ]
+     },
+     {
+      "flight": 2025,
+      "centre": [
+       669388.94,
+       6611201.92
+      ],
+      "southernEdge": [
+       669387.7,
+       6611200.32
+      ],
+      "northernEdge": [
+       669390.17,
+       6611203.53
+      ],
+      "widthMetres": 4.05,
+      "widthRangeMetres": [
+       4.15,
+       4.05,
+       3.95
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

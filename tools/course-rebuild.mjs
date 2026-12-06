@@ -103,7 +103,12 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     ...(layers ? [step('layers', 'photographed crossings, then water, facilities and infrastructure', [
       node('packages/course-geo/mapping/crossing-review.mjs', '--config', config),
       python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
-    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
+    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).flatMap(b => {
+      const file = `${b}/mapping/context-config.json`;
+      const survey = has(file) && JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).reviewedRoads;
+      return [...(survey ? [python('packages/course-geo/mapping/prepare-osm-context.py', '--config', file)] : []),
+        node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`)];
+    })),
     step('facilities', 'the club campus and measured practice equipment, photographed sides reviewed before publishing',
       facilityCommands(groundId,root), { gate: 'Inspect the private photo/model comparisons and record each photographed side before copying the campus.' }),
     /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026). After

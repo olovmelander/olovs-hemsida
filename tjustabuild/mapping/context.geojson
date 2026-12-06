@@ -13265,7 +13265,9 @@
    "properties": {
     "tags": {
      "highway": "unclassified"
-    }
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
    },
    "geometry": {
     "type": "LineString",
@@ -13283,16 +13285,240 @@
       6611137.65
      ],
      [
-      669398.76,
-      6611198.1
+      669432.47,
+      6611150.33
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-survey-east",
+   "properties": {
+    "tags": {
+     "highway": "unclassified",
+     "width": "3.0"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669432.48,
+      6611150.34
      ],
      [
-      669378.54,
-      6611215.95
+      669427.49,
+      6611156.61
      ],
      [
-      669343.51,
-      6611226.48
+      669422.39,
+      6611162.8
+     ],
+     [
+      669417.33,
+      6611169.02
+     ],
+     [
+      669414.65,
+      6611172.03
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-survey-farm-junction",
+   "properties": {
+    "tags": {
+     "highway": "unclassified"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669414.65,
+      6611172.03
+     ],
+     [
+      669412.1,
+      6611175.12
+     ],
+     [
+      669409.47,
+      6611178.16
+     ],
+     [
+      669407.0,
+      6611181.31
+     ],
+     [
+      669404.53,
+      6611184.47
+     ],
+     [
+      669401.69,
+      6611187.36
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-survey-east-approach",
+   "properties": {
+    "tags": {
+     "highway": "unclassified",
+     "width": "3.6"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669401.69,
+      6611187.36
+     ],
+     [
+      669399.55,
+      6611190.74
+     ],
+     [
+      669394.97,
+      6611196.45
+     ],
+     [
+      669389.26,
+      6611201.75
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-survey-bunker",
+   "properties": {
+    "tags": {
+     "highway": "unclassified",
+     "width": "3.9"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669389.26,
+      6611201.75
+     ],
+     [
+      669386.07,
+      6611204.17
+     ],
+     [
+      669382.87,
+      6611206.59
+     ],
+     [
+      669379.51,
+      6611208.83
+     ],
+     [
+      669376.43,
+      6611210.46
+     ],
+     [
+      669374.39,
+      6611211.61
+     ],
+     [
+      669370.99,
+      6611213.63
+     ],
+     [
+      669367.17,
+      6611214.83
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-survey-west-approach",
+   "properties": {
+    "tags": {
+     "highway": "unclassified",
+     "width": "3.1"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669367.17,
+      6611214.83
+     ],
+     [
+      669363.27,
+      6611215.74
+     ],
+     [
+      669359.86,
+      6611218.28
+     ],
+     [
+      669356.08,
+      6611219.62
+     ],
+     [
+      669352.32,
+      6611221.01
+     ],
+     [
+      669344.82,
+      6611223.53
+     ],
+     [
+      669341.29,
+      6611224.44
+     ],
+     [
+      669337.43,
+      6611225.43
+     ],
+     [
+      669333.55,
+      6611227.22
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w189731690-after-survey",
+   "properties": {
+    "tags": {
+     "highway": "unclassified"
+    },
+    "sourceWay": "w189731690",
+    "review": "tjustabuild/mapping/reviewed-roads.json"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      669333.55,
+      6611227.23
      ],
      [
       669308.21,
