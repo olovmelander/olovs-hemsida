@@ -579,8 +579,16 @@ test('fairway evidence distinguishes a missing registered set, unsupported layou
   const current = fairwayEdgeAssessment(path.join(ROOT, 'tjustabuild'));
   assert.ok(current.features.find(f => f.id === 'tjusta-fairway-08-1'));
   const currentSurfaces = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
-  assert.equal(current.features.length, currentSurfaces.features.filter(f => f.properties.kind === 'fairway').length);
-  assert.ok(current.holes.length >= 18);
+  const fairways = currentSurfaces.features.filter(f => f.properties.kind === 'fairway');
+  assert.equal(current.features.length, fairways.length);
+  const fairwayHoles = new Set(fairways.map(f => f.properties.hole));
+  assert.deepEqual(new Set(current.holes.map(h => h.hole)), fairwayHoles);
+  // A hole whose complete fairway was retired must retain its source decision.
+  const greens = currentSurfaces.features.filter(f => f.properties.kind === 'green');
+  for (const { properties: { hole } } of greens) {
+    const prefix = 'tjusta-fairway-' + String(hole).padStart(2, '0') + '-';
+    assert.ok(fairwayHoles.has(hole) || current.retirements.some(r => r.featureId.startsWith(prefix)), 'undocumented hole ' + hole);
+  }
 });
 
 test('the continuous photo fit protects exclusions and rejects unsupported reviewed edges', { skip: NEEDS_MAPPING }, () => {
