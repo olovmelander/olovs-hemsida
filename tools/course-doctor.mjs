@@ -347,6 +347,9 @@ export function treeFinding(groundId, tree) {
   const { precision, recall, scored } = tree.score;
   const result = `${tree.round}: precision ${precision.toFixed(3)}, recall ${recall.toFixed(3)} on ${scored} unseen crowns`;
   if (tree.gate) return { level: 'ok', about: 'trees', text: `${result}; gate met`, observed: tree.score, evidence: tree.benchmark };
+  if (tree.acceptedTrees) return { level: 'known', status: 'historical-acceptance', about: 'trees',
+    text: `${result}; gate missed. This exact tree generation has the archived owner publication decision.`,
+    observed: tree.score, evidence: tree.benchmark, history: { ...tree.history, acceptance: tree.acceptedTrees }, run };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
   return { level: tree.exception ? 'known' : 'owner', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,

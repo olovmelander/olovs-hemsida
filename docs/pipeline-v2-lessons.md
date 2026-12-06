@@ -229,6 +229,20 @@ one change with one bake:
   diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
   readiness check additionally verifies the selected routing's map and prepared bytes.
 
+- Use the authored line of play when walking a simulated round. At Bro Hof Stadium,
+  walking straight across a dogleg gave the wrong reference distance. At Tjusta,
+  the last fix on hole 3 was only 13 m from the previous shot and the player's
+  15 m club lock correctly kept the selected club. Space the shots along the
+  routed hole and check the displayed club, selected wheel row and score after reload.
+  Run an independent offline visit even when the round fails.
+- A stationary GPS fix can expire during a nominal idle test. A recorded animation
+  frame on the published map came from guidance expiry. Renew the same position,
+  let pending map work settle, then count frames over the full 1.5 s idle period.
+  Keep the zero-frame requirement and test expiry separately.
+- Bind a reviewed crown generation to its actual candidate and benchmark. Bro Hof's
+  historical publication decision still covers its original trees. A changed
+  generation, including a reintroduced flagpole, needs its own matching evidence.
+
 - **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)
