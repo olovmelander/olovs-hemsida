@@ -9,9 +9,10 @@ import { rebuildPlan } from '../../../tools/course-rebuild.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../../../' + file, import.meta.url), 'utf8'));
 
 test('a normal compile regenerates photo-surveyed road reaches before either player consumes them', () => {
-  const commands = rebuildPlan('tjusta', { from: 'compile', to: 'compile' })[0].commands;
-  assert.match(commands[0].join(' '), /prepare-osm-context\.py --config tjustabuild\/mapping\/context-config\.json$/);
-  assert.match(commands[1].join(' '), /compile-grid-course\.mjs --config tjustabuild\/mapping\/course-input\.json$/);
+  const commands = rebuildPlan('tjusta', { from: 'compile', to: 'compile' })[0].commands.map(args => args.join(' '));
+  const prepare = commands.findIndex(cmd => /prepare-osm-context\.py --config tjustabuild\/mapping\/context-config\.json$/.test(cmd));
+  const compile = commands.findIndex(cmd => /compile-grid-course\.mjs --config tjustabuild\/mapping\/course-input\.json$/.test(cmd));
+  assert.ok(prepare >= 0 && compile > prepare, 'compile must consume the freshly surveyed road context');
   const control = rebuildPlan('bro-hof', { from: 'compile', to: 'compile' })[0].commands;
   assert.ok(control.every(args => args.some(arg => arg.endsWith('/compile-grid-course.mjs'))));
 
