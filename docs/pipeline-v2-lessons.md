@@ -230,3 +230,14 @@ operates each building. Reference qualification now reports those outstanding so
 alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
+
+### First pictures of the unprepared candidate, 6 December 2026
+
+The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
+quality step stopped before the first pictures on the missing detailed water preparation. On the same
+source, the preliminary gate verifies the pack, course and ground bytes against the passed validation, lists
+the pending product, and allows the first pictures. Ordinary quality remains red. The post-bake release
+check independently rejects missing or stale products. On the previous served renderer, the real Stadium
+and Castle both verified all four prepared product families. Removing only Stadium's existing water from
+a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
+still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
