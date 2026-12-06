@@ -257,3 +257,13 @@ sent the user back to its passing pre-bake check. Classify the absent or stale G
 using the same pack and ground evidence as the phased quality gate. Point to first pictures,
 the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
+
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
