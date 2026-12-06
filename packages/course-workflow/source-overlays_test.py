@@ -38,6 +38,21 @@ class SourceOverlayTests(unittest.TestCase):
         first = result['sha256']
         self.assertEqual(overlays.render_panel(panel, {}, sources, self.root, size=100)['sha256'], first)
 
+    def test_water_and_a_crossing_have_distinct_pixels(self):
+        sources, errors = self.sources()
+        self.assertEqual(errors, [])
+        features = {
+            'ditch': {'category': 'water', 'closed': False, 'rings': [[[100, 201], [102, 201]]]},
+            'crossing': {'category': 'infrastructure', 'overlayRole': 'drainage-context',
+                         'closed': False, 'rings': [[[102, 201], [104, 201]]]},
+        }
+        panel = {'id': 'ditch', 'extentEPSG3006': [100, 200, 104, 202], 'featureIds': list(features)}
+        result = overlays.render_panel(panel, features, sources, self.root, size=100)
+        with Image.open(self.root/result['image']) as image:
+            self.assertEqual(image.getpixel((125, 65)), (64, 157, 255))
+            self.assertEqual(image.getpixel((175, 65)), (183, 151, 116))
+            self.assertEqual(image.getpixel((75, 65)), (30, 80, 140))
+
     def test_hash_grid_mask_and_capture_date_fail_closed(self):
         cases = [{'sha256': '0'*64}, {'geoTransform': [101, 1, 0, 202, 0, -1]},
                  {'validFraction': .5}, {'sources': [{'id': 'undated'}]}, {'width': 5}, {'rasterFile': '../unit.tif'}]
