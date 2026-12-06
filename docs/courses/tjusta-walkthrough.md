@@ -279,6 +279,8 @@ Identical 36 m cameras show what changed in each player. At two points on 14's s
 | Detaljerad 3D | [Earlier and rebuilt fairway edges](images/tjusta-fairway-joins-detailed.jpg) |
 | Lätt 3D with contours on | [Earlier and rebuilt fairway edges](images/tjusta-fairway-joins-map.jpg) |
 
+The same 36 m cameras were used before and after the independent green-to-collar survey. Three measured sections on 7 moved 1.54–1.66 m, the northern edge on 10 moved 1.26–1.54 m, and the western edge on 15 moved 0.08–0.63 m. At E668709 N6611241 the rectangular turf north of green 10 belongs to the tenth fairway. Its traced coordinates were preserved. [Detaljerad 3D close-ups](images/tjusta-green-edge-detailed.jpg) · [Lätt 3D close-ups](images/tjusta-green-edge-map.jpg) · [Camera positions, source intersections and image hashes](../../geo_data/course-v2/tjusta/acquisition/green-edge-player-cameras.json)
+
 The ground heights at those six stations were identical on the published and rebuilt grounds across all 198 samples. At half-metre intervals the largest native height change was 4.5 cm. The one-metre detailed mesh differed from the native height by at most 0.9 cm and the coarsest tested map mesh by 5.5 cm. [Native and rendered terrain cross-sections](../../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json)
 
 At the driving range, the original mowing polygon extended across 308.05 m² of the surveyed ditch. The corrected edge leaves all 141 interior ditch stations on vegetated ground in both modes. The two end stations blend into rough. [Matched in-game views of the range](images/tjusta-range-west-edge.jpg) · [Player classifications](../../course-workflows/tjusta/range-field-player-check.json)

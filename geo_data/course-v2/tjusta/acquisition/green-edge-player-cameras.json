@@ -1,0 +1,194 @@
+{
+  "beforePack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+  "afterPack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+  "camera": "1024 by 720 pixels, 704 by 352 crop from (160,184), each shoot at 36 m. Both players used the promoted pack identified by the served catalogue and independently verified on download.",
+  "rendererEntry": {
+    "before": "58f0afd06ad766ce1422d64b67765989a284e5d050b8cf8d065ae0195c1e7b7b",
+    "after": "0dadad7d617b890c8abfb4671093e20fa5e1ec4c5f51838c663211b014b6a2b4"
+  },
+  "holes": [
+    {
+      "hole": 7,
+      "surveyArc": "tjusta-green-07-west-2025",
+      "beforeAreaM2": 429.74,
+      "afterAreaM2": 401.73,
+      "stationCrossings": [
+        {
+          "offset": -2,
+          "beforeCrossOffset": -10.668,
+          "afterCrossOffset": -9.004,
+          "movementMetres": 1.664
+        },
+        {
+          "offset": -1,
+          "beforeCrossOffset": -10.634,
+          "afterCrossOffset": -9.098,
+          "movementMetres": 1.536
+        },
+        {
+          "offset": 0,
+          "beforeCrossOffset": -10.601,
+          "afterCrossOffset": -9.05,
+          "movementMetres": 1.551
+        }
+      ],
+      "modes": {
+        "map": {
+          "projectedCamera": {
+            "x": 263.9000000000233,
+            "y": -12.116000127795619,
+            "z": 555.5,
+            "distance": 36,
+            "bearing": 0,
+            "tilt": 0.025
+          },
+          "easting": 669394.4,
+          "northing": 6610695,
+          "beforePixels": "e76a2baed3e6acbeea0563660345e55f32059e8331fc5d542d393dccc30ddfb6",
+          "afterPixels": "9ee44a162c2cef197518cd9820740ed7406acfda43b0b75feaaa3276f2290eae"
+        },
+        "detailed": {
+          "projectedCamera": {
+            "pos": [
+              263.9,
+              51.7,
+              556.4
+            ],
+            "look": [
+              263.9,
+              15.7,
+              555.5
+            ],
+            "mode": "tee"
+          },
+          "easting": 669394.4,
+          "northing": 6610695,
+          "beforePixels": "02722e8eea6525fd757d874b7428007d96a4a426d37a2cf23cd71f3ebdfe12eb",
+          "afterPixels": "47c211d5677a9f35a1b4d38690e5eab873703b01814ae0ceaa514be1b0c249e9"
+        }
+      }
+    },
+    {
+      "hole": 10,
+      "surveyArc": "tjusta-green-10-north-2025",
+      "beforeAreaM2": 290.66,
+      "afterAreaM2": 272.15,
+      "stationCrossings": [
+        {
+          "offset": -1,
+          "beforeCrossOffset": 9.966,
+          "afterCrossOffset": 8.704,
+          "movementMetres": 1.262
+        },
+        {
+          "offset": 0,
+          "beforeCrossOffset": 10.221,
+          "afterCrossOffset": 8.798,
+          "movementMetres": 1.423
+        },
+        {
+          "offset": 1,
+          "beforeCrossOffset": 10.29,
+          "afterCrossOffset": 8.754,
+          "movementMetres": 1.536
+        }
+      ],
+      "modes": {
+        "map": {
+          "projectedCamera": {
+            "x": -421.5,
+            "y": -19.18400039673224,
+            "z": 14.299999999813735,
+            "distance": 36,
+            "bearing": 0,
+            "tilt": 0.025
+          },
+          "easting": 668709,
+          "northing": 6611236.2,
+          "beforePixels": "cb992fafe6a85a3abba211b2f2c06905880cd4d5a9502f7dfc357cfbb618fb65",
+          "afterPixels": "76cee3349062a8d634b1a71b20d83bbece86824c2dfd5144a28121ae1d584533"
+        },
+        "detailed": {
+          "projectedCamera": {
+            "pos": [
+              -421.5,
+              48.2,
+              15.2
+            ],
+            "look": [
+              -421.5,
+              12.2,
+              14.3
+            ],
+            "mode": "tee"
+          },
+          "easting": 668709,
+          "northing": 6611236.2,
+          "beforePixels": "c36c317c7b7fc8a6f75b3e66cdfb399c6cd9427121a576055551aebec094a4f4",
+          "afterPixels": "67c45e67284c35b73a0a7144f78e84d6f0afeec547297a28f55bddd09ddd97d5"
+        }
+      }
+    },
+    {
+      "hole": 15,
+      "surveyArc": "tjusta-green-15-west-2025",
+      "beforeAreaM2": 313.89,
+      "afterAreaM2": 304.13,
+      "stationCrossings": [
+        {
+          "offset": -2,
+          "beforeCrossOffset": -8.725,
+          "afterCrossOffset": -8.646,
+          "movementMetres": 0.079
+        },
+        {
+          "offset": -1,
+          "beforeCrossOffset": -9.164,
+          "afterCrossOffset": -8.897,
+          "movementMetres": 0.267
+        },
+        {
+          "offset": 0,
+          "beforeCrossOffset": -9.707,
+          "afterCrossOffset": -9.076,
+          "movementMetres": 0.631
+        }
+      ],
+      "modes": {
+        "map": {
+          "projectedCamera": {
+            "x": 108.5,
+            "y": 8.695000171661377,
+            "z": 273.5,
+            "distance": 36,
+            "bearing": 0,
+            "tilt": 0.025
+          },
+          "easting": 669239,
+          "northing": 6610977,
+          "beforePixels": "0075fa40159d679a2b8f6feaf5c8da0ccbf13d019c9f1568e54bab1c8e3e8c91",
+          "afterPixels": "cfd005ad3cbe3001607822c4502f4c46f9b2dd963105fa54000006f99e17be93"
+        },
+        "detailed": {
+          "projectedCamera": {
+            "pos": [
+              108.5,
+              62.1,
+              274.4
+            ],
+            "look": [
+              108.5,
+              26.1,
+              273.5
+            ],
+            "mode": "tee"
+          },
+          "easting": 669239,
+          "northing": 6610977,
+          "beforePixels": "9b1459d07e2c82257d770270ec3bf493019ccb91d606c1465dd86c7dd97aa13c",
+          "afterPixels": "7b3d6a544e2b0efefecc0048e7377b93597dbd05a66232ce82c99018de81a527"
+        }
+      }
+    }
+  ]
+}
