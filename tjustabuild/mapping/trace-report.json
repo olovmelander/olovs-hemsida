@@ -1036,12 +1036,13 @@
    "hole": 7,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 429.8,
+   "area": 401.7,
    "dPrime": 4.43,
    "meanShift": 0.0,
    "rmsShift": 0.11,
    "weakShare": 0.47,
-   "meanEdge": 0.29
+   "meanEdge": 0.29,
+   "reviewedArc": "tjusta-green-07-west-2025"
   },
   {
    "hole": 7,
@@ -1177,12 +1178,13 @@
    "hole": 10,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 290.6,
+   "area": 272.2,
    "dPrime": 1.87,
    "meanShift": 0.18,
    "rmsShift": 0.25,
    "weakShare": 0.45,
-   "meanEdge": 0.33
+   "meanEdge": 0.33,
+   "reviewedArc": "tjusta-green-10-north-2025"
   },
   {
    "hole": 10,
@@ -1416,12 +1418,13 @@
    "hole": 15,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 313.9,
+   "area": 304.1,
    "dPrime": 3.11,
    "meanShift": 0.04,
    "rmsShift": 0.18,
    "weakShare": 0.45,
-   "meanEdge": 0.38
+   "meanEdge": 0.38,
+   "reviewedArc": "tjusta-green-15-west-2025"
   },
   {
    "hole": 15,

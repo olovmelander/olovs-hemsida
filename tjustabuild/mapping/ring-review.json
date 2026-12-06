@@ -2,7 +2,7 @@
  "schemaVersion": 3,
  "slug": "tjusta",
  "reviewedOn": "2026-12-06",
- "reviewer": "Codex source and geometry reviewer, named first ring sitting",
+ "reviewer": "Codex native photo and regenerated green-ring first look",
  "photo": "d336840d3ab94290",
  "seen": {
   "tjusta-bunker-01-1": [669458.15, 6611601.84, 97.91, 45.47, 669451.36, 6611594.72, 669465.73, 6611610.24],
@@ -44,15 +44,15 @@
   "tjusta-green-04": [669536.63, 6611677.06, 350, 68, 669527.65, 6611664.89, 669545.45, 6611689.38],
   "tjusta-green-05": [669467.41, 6611182.82, 451.07, 81.53, 669458.98, 6611166.9, 669475.86, 6611198.94],
   "tjusta-green-06": [669373.8, 6611240.28, 411.89, 74.34, 669360.06, 6611229.83, 669387.18, 6611250.38],
-  "tjusta-green-07": [669403.89, 6610696.15, 429.74, 74.17, 669393.31, 6610683.57, 669414.8, 6610708.89],
+  "tjusta-green-07": [669404.53, 6610696.18, 401.73, 73.12, 669394.9, 6610683.57, 669414.8, 6610708.89],
   "tjusta-green-08": [669079.56, 6610722.5, 245.67, 56.36, 669069.94, 6610713.71, 669088.69, 6610731.3],
   "tjusta-green-09": [669145.81, 6611215, 327.36, 64.59, 669136.26, 6611204.23, 669155.2, 6611225.54],
-  "tjusta-green-10": [668709.26, 6611227.11, 290.66, 61.41, 668698.69, 6611217.45, 668719.3, 6611237.29],
+  "tjusta-green-10": [668709.27, 6611226.56, 272.15, 59.6, 668698.69, 6611217.45, 668719.3, 6611235.8],
   "tjusta-green-11": [668699.69, 6610706.22, 267.57, 64.08, 668688.13, 6610697.1, 668711.46, 6610715.67],
   "tjusta-green-12": [668587.52, 6610639.15, 456.7, 77.39, 668573.37, 6610627.93, 668600.68, 6610649.37],
   "tjusta-green-13": [668880.27, 6610497.4, 227.4, 54.64, 668870.98, 6610489.68, 668889.82, 6610505.35],
   "tjusta-green-14": [669375.72, 6610620.44, 299.37, 63.34, 669364.78, 6610611.96, 669387.5, 6610629.7],
-  "tjusta-green-15": [669247.63, 6610977.06, 313.89, 64.21, 669237.71, 6610965.86, 669256.91, 6610988.03],
+  "tjusta-green-15": [669247.91, 6610976.95, 304.13, 63.5, 669238.86, 6610965.86, 669256.91, 6610988.03],
   "tjusta-green-16": [669241.97, 6611228.4, 373.65, 71.53, 669228.46, 6611219.44, 669255.11, 6611236.85],
   "tjusta-green-17": [669421.12, 6611495.6, 344.11, 66.23, 669411.18, 6611485.29, 669431.88, 6611506.36],
   "tjusta-green-18": [669129.39, 6611421.8, 382.55, 70.21, 669118.42, 6611410.17, 669139.78, 6611433.6],
@@ -420,16 +420,6 @@
      "sha256": "b9525de77790a07aa301509ea2667c6abd5289f2aced12a0cb5b878fb761385d",
      "panels": [
       {
-       "id": "tjusta-green-10",
-       "kind": "green",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.17305000000051224,
-       "pixels": [200, 196],
-       "bounds": [668691.69, 6611210.4111, 668726.3, 6611244.3289],
-       "seen": [668709.26, 6611227.11, 290.66, 61.41, 668698.69, 6611217.45, 668719.3, 6611237.29],
-       "shape": "bdZZjh0xCAXQDUXIgJnW0ur9byOqTsElyfs9QpQHwPX19eWewUxHfrkziwaxf//6w4c0hmUxK7hePkWZH9kvOJuTqsACDkRzgQ16oYL1nV7fCXJ+2SkVrOBg8NFhmyROUsMTbFT+qlFG8yXvHJciwZrDZs1K3HvUdSKC3Ernze1VFO+ypWaTD9ubRHI2+TDUEnre1BJUtzmp7nBAE3pXcMQw52e2xW9FiVPu6FEHeo3a/RTb5fRP4rODe4dG63M1yGuD1ZkvFX84pEu+DpoRfVd0vlcuOi3zcL1XLjK54xxiG/YAuw8fA2d/kimnN5h41Bk6C2E6jGo6neNQXtSev8fHRQntS+SiWZ3NojnJVg+oDuuKNhmWC3YwJ7iLjHPt3GfVHFSLu3U5KFej99jiIL9g9WG0XUzlPDzbSSww6E40quEfLv4/yTMSP3ySD921QKgjeIqBmS5Sd5M+7LiFo+Cets+5TvSlw3OTqmDBtd9ZiVHYFMlNcE8iOeSTJNDqQqfAhSLGK5HzSojMGHm45+rTCQrumS2KUc6rrRVvCidlDVs3CMNiTrXoNF86CCXOYZxTkdjw9NjDiK7FvUMj+RBrdGsxgueJeNbRG/QZ+j/HgYHt6/D6nXkGtoG7a/SsWgg8sWcm1w+PukN75yrE684PGPXuZP2yrSeMfepd9a9owYMXgjITvJrzTrNNCathNPCdUlAjGVasxFdRKuFRl4Ae/ALgRJgC0TN1mNdPx1n9KD7MK8ffv1Df378B"
-      },
-      {
        "id": "tjusta-green-06",
        "kind": "green",
        "geometryType": "Polygon",
@@ -448,16 +438,6 @@
        "bounds": [669062.94, 6610706.703125, 669095.69, 6610738.306875],
        "seen": [669079.56, 6610722.5, 245.67, 56.36, 669069.94, 6610713.71, 669088.69, 6610731.3],
        "shape": "bdZrigQhDATgCy2FiebhWYa5/zWWZscqB/bvh2g0j+7X65W5RwVi/mTaqDmw1vvnjxeW/bFvXOpF9T7smP3hQm+xGTnzsKGTvEw8z96JnmKn5rV4BHnW4YE8gQTKxOHkucWLOkLKrafiyI3d5PCLF9ntH3a9yMNJXvfqTTa/IjmbGPpim+RY4nniHtjX6pXkvG4pna1n/RxoG2NJT4lYoy/OImtnR34uY4U1xSfrVnCunryjFUaL63BilepvbDJfuxY+qbFAsc4CQ6zSCRarBRZP3DpxKmM9MFxs4kmtkEaLXdwl5h6Gqa1rijPFKT418gTCvR11IlkYZJnxvAkPMh+vF6LIzG4vBc37BWzx6WyLGUOozzuwg9zcJGHBHI4Upziv1a1C4InFkjFuUFA1co51oVW7SklhH94YfItma9lGltip+1rspz3HFUfD1VrrWj1P1/rXiexav5LSSI2VvvTMoKU58fAm6+rNQvJ1FWmz8+N6/kZQ53Xxk/BnzF6Lh5id9TyqZnVfKagz2Os6sZD6OniJFzWufLmT7zQO8b5q5oP9VWCnzr3h0iHlNOhAG/mq6AhqXY3V5/03fIlPW/jG5Grn482BwaANtcnsrdqITyDcoTb8LDWMEo8kGwdvY02yBm/DSszzCpvnYUpPc37rVBzMYBU/+w/zQ5RoV3gpjvnPZZJdNAc2o5b1NdAryLnE3z827/cv"
-      },
-      {
-       "id": "tjusta-green-15",
-       "kind": "green",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.18084999999962748,
-       "pixels": [184, 200],
-       "bounds": [669230.6718000001, 6610958.86, 669263.9482, 6610995.03],
-       "seen": [669247.63, 6610977.06, 313.89, 64.21, 669237.71, 6610965.86, 669256.91, 6610988.03],
-       "shape": "bdbrbeVACAXghiI0wPCqJUr/baysNRzubv5+sjDMAPb397d7iTExf7nzqQw6/PP1lw9dGVYDM/jmy7coEcSiOUl1uBR8Fk+QoOjYiUyuUwVYwa5gAf8W+lLUsC/WQNrerGQoUhYLnubFq5pzm5mi2UkKfGOYBSz9tK2TOijSSAt877BAxVtf0yLpwpXCwWzDtnhKUVy6JmnfrtBZzP2+p1jwucOTswZlv/KQL44c1lyMp08sfjOJIvVfmZe+1URS6uIYtvXGrOGzgtRbZMRnkeC7j6SGucD1VhNGUf8fdxi5gOs9wFDSdb3cTwvV4onNdFefnRjW1WaDaD4hfl/otZpPZjq8yAPsMjylP9PxXqTnSk/JR+fWb0y7u681EnR9ePrvBnkNy+JCEF5L53YiDut28j1eRUeGs8AK7eQMs/iwgwuhs7MwnmF83siLEyxg539yNp42eMrrnE3IcEQJDZyFQQsPe68m0xlcd7SjXZJOIsgN3MvGY9V9ye/c7JkgRsbTHXMpZrPbn6ZZXKNIxOl2px+qC7Y73StQR08jspOj/8PAmTNbDC0exaF+sK/Q2bNvq0SnxDTvRHrBPbPvYMECqVUN99P5EftgOV3B8fXgPjuVwd3WeWi+BfZ8AGa78+qGXp6pJHf1Tse+6xJkqkwjXp02QWz9Lgitr1pA55fDSaazeTZw+jpAJrfh+Xbb820ZzjU1n78zPz9/AA=="
       },
       {
        "id": "tjusta-green-13",
@@ -508,16 +488,6 @@
        "bounds": [669111.4143250003, 6611403.17, 669146.7856749999, 6611440.6],
        "seen": [669129.39, 6611421.8, 382.55, 70.21, 669118.42, 6611410.17, 669139.78, 6611433.6],
        "shape": "bZZRriArCEQ3NCGWKMpabu7+tzExr6niJfN7QlcjFOjPz09EwtPO+hMBLKSN+funsO//8IRtb3gJ5z9xrIbnh906BekRnfHRFomKXHZabqPwthGFr91L7Ck8KzrsHGEIJ/GxzA8fQwivIM4lzANeQ8M4xI7C2/YX7cPGEZ6XmJV225+Go6Xt5sLZovG1y2eTnpaTGCzJ6xHxhTC134fCo/JzGxU907Ywyz3Vc3dbW3iE8C2sur4Dp7A0qgevTa7YKzy2lCmx7bQfLuF1lHUV6tmLFC7q1BAbrXbEbqkGsF3P4E4cLXqrLyuEPYl9CeOqi8LyQfVqwm7SSyoG7Mp5FBiGpE03cx6ybiWMtOvE9BfSNEP0ES5rMcO2KCXCcIVDw8xS4NpexGh4VcrL7mrYiUfTXto/p4ts4tVETkVD1nj4EGO241SCw27TLpPOYTFVqGrXK2UKV4JIbdm3Q79fYnNDTlgS+m6e+Q4Dt908s0HszWFxidmEV8tKbxqovTm0gGUIO2kbw7I0IIc8X9T1MqzNdzkPo03LtXWJveFqzMMQzkM8GZ02FT3rLD7YRgwDNyQMLlyn8WlNI0T3ViJtJStrOvhtLgXvFp2SpkF8ccZfRXiTRA0YYMdF+UfITR5c65iaAj9qrre74XKtP4eIKnb3q7XOslRqv7wssbTU27WNZdEeCZOUA/NeA05bo139S3i1q59FjdbFlENCE/1wEPf3A63QFaoaV2PUQ6+ddsL/P5p+f/8C"
-      },
-      {
-       "id": "tjusta-green-07",
-       "kind": "green",
-       "geometryType": "Polygon",
-       "metresPerPixel": 0.1965999999968335,
-       "pixels": [181, 200],
-       "bounds": [669386.2627000003, 6610676.57, 669421.8472999998, 6610715.890000001],
-       "seen": [669403.89, 6610696.15, 429.74, 74.17, 669393.31, 6610683.57, 669414.8, 6610708.89],
-       "shape": "bdZtbm0hCAXQCTVEBBHG0nT+03jxRvemL/27QvAD5Jzv7++IcnXJrwgdUS4rfr7+1xSd1F1gy8YBjtUYWkT1j+4xpFrsWJdVpj82qQlekzzj8pRs0aMuW9v1lCQbdqJSdrmfXGUv8F7kFeCyy6Nk5uWQ3OTxeMt4OxkpucH6ljwhejllIkm82z6MfY/gTlK8sRl4IcmSSPBubEyCGxxLhpOzMTeYWNJ77s49N045hcHhVI8/tj1YsxRd5OAhR5CN91qXrUrCwU2NtfFNVgabPt6ibyMLhzmMAi/Z9ThkKngiekk5eGzyRktlC7bWl0pW9iX351IJbpovh6EtD29oGNUTrEG29sgazw1eYJN3TUMqqbnA0YL9DYxeAhN38FSy6WUT88bz8sSL/LCDd8ttBfaWxDf4jYzPaR6PXzelEzxbHW+PRKaMbIW8SXLLbvW9d3J4KFvnPr3IwNz5dFSAV4veBh4tul6S392qG7yprtCFHPUKHOmynLygbtRNNrxq5YLWRoCKF5jDSF+3fhjT0t5sPbySvJibE+Os80c0ZtThCHItLsk5NycVwSGD+6s2cWfh7CPJy8HaoreCZ4suMof8Fuqr+vmsKMtbQW49Mt63SbX3H7+p+qbiYZ/kLHC0j+d7Zae3lbwCzNznxYFXi8ZtJ6bl+V6/HIWZcXS3R6bkVLC3Hwc+dxrGy2wndPRqeTtK+6lxme1H5dd/0c/PPw=="
       },
       {
        "id": "tjusta-green-17",
@@ -1336,6 +1306,94 @@
      ]
     }
    ]
+  },
+  {
+   "manifestSha256": "cdefe7ac791ac4b95540f455cbb8d8606e91d9ec8e8409d035402dd8e6332bef",
+   "blind": false,
+   "reviewer": "Codex native photo and regenerated green-ring first look",
+   "reviewedOn": "2026-12-06",
+   "photos": [
+    {
+     "captured": "2025-06-14",
+     "files": [
+      {
+       "file": "south-w-2025.tif",
+       "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a"
+      },
+      {
+       "file": "south-e-2025.tif",
+       "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26"
+      },
+      {
+       "file": "mid-w-2025.tif",
+       "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+      },
+      {
+       "file": "mid-e-2025.tif",
+       "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+      },
+      {
+       "file": "north-w-2025.tif",
+       "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+      },
+      {
+       "file": "north-e-2025.tif",
+       "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+      },
+      {
+       "file": "overview-2025.tif",
+       "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+      }
+     ]
+    },
+    {
+     "captured": "2023-05-10",
+     "files": [
+      {
+       "file": "course-2023.tif",
+       "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      }
+     ]
+    }
+   ],
+   "sheets": [
+    {
+     "file": "tjusta-green-295e80799fc0e863.jpg",
+     "sha256": "295e80799fc0e863b8ece7980fdee6d966640f4410036c043039a6b9f2dc1d9f",
+     "panels": [
+      {
+       "id": "tjusta-green-10",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.17305000000051224,
+       "pixels": [200, 187],
+       "bounds": [668691.69, 6611210.444825, 668726.3, 6611242.805175],
+       "seen": [668709.27, 6611226.56, 272.15, 59.6, 668698.69, 6611217.45, 668719.3, 6611235.8],
+       "shape": "bdZRbi4hCAXgDTUEUFDW0nT/27ixHc/h5p/XL8RRRJjv7+/MvWyJxlemmQ+XsJ+vP04J8nay5sNDLC+HBDmCrAtc4ClxeYo31g3mToYEeTfWejjEwC5BHoNs0MBpTBKam8pYoEpSV2NrfI+iJenkRTb/WFq35GBwka3xTbUuycmjBNnIiuiUDCRvTbKRJ3YSksmLcbLl5zXqZPSQdLLx0h2fHJILBYUE6hDbYMe+XfKyyQ6yFRhqklTd5JtslbyVoCoLapPqzz164SxZJYt8s3o4nmT7lj3I1NjU+2R8Sc3LW2qCF3VTZwteC2z7naPxc3JP2T0amsSbO0+J+Rbr9bqw9uB7QpT17wGB1g5Yd+UpZS9JOmVFNkbPFr2fp+HsQofrKRp3rH3u9ha7u+Qi3/J1Fw3yvp80Nj5FU3CTNCo2YqLGMr19z1V2fwJP+qykvYB7iVaC3QU2bZvNUE9PA48WHQ7mmwt+cKNsDt8is91Onti1rfbMU4aBd+tD6uCc5JHg3p4Wo3mczQ0uma19ar5y2ecipwe/fNJUZttg6+MMRjGYyeTS95H+Dgjegg7y3swroqeo4SY5e04rBc82M1egSNCDLaQSjLZli0/dRYtcLGK0T+PscEcbOewF5tobs80HZ4e1Zz3QBA7vAnOW0jDvrDCjfYoyFD3fZ8tTiQcYb+wwo6vxPWGIv8SGzGrMYA7vQuGcdrZaOtiwsyXvjunTsIOsLwPlXEyBpzXmTEqq82fL2p3//2v28/MP"
+      },
+      {
+       "id": "tjusta-green-15",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.18084999999962748,
+       "pixels": [180, 200],
+       "bounds": [669231.6085000001, 6610958.86, 669264.1614999999, 6610995.03],
+       "seen": [669247.91, 6610976.95, 304.13, 63.5, 669238.86, 6610965.86, 669256.91, 6610988.03],
+       "shape": "bdZriiwxCAXgDQ0Sja+spen9b+NSUDnHuczfj2CrsUx/Pp/MY77E8idT1+n4/lxzfc0lbHCA1yZve3lLjCCrwKte3kf6/p5JNDkDrNSLKmnU3WDdZLu8JIOsZB15rJfrSCKPlkO2oW9DqqUG31qqxfwPLqkYfMBWI/ZbZKXUGfk5eNSoV0N6dMQCvJ18D7v0aEhu8J4Xc2Ns6TOuUcFO1RvD5IwJQS0qjhiKUShFLa5iQEUIQ4V55GzyLnAWOQ3smL2NUcge6W1JaCK7EntryRRvsid4BzkP2AYfBsGUeYvfRJJWb5MyRoVHloHZ/yObepOLhTt8OMmHoftmEYpv/PlFHdxkI6f+l3OoHGd5N+ew+30+LWpqsRdBPTycd5Jii7LNGP9wsZtE8WMOF3cw63ZJx80uBAkJxXTgUiKkxtAMPlAmkuJ30pccJ4djeo2anGlGTknOPxZCpPTdNRs7L5K7Zo+m/uIcobFrYpSY0hs8E6kGV5KNC+uMau7mrP4Vex2wG9t3P9xn/Sr5jnUvLqHYUvcZ2KJjGkrB2KjP7NzYPi7BUGWH6Jg0BAl+uWHCw6eoeg+nGCZbsaw7RwOVz1Ty1QiVzdM9vhrELlloyRI3MPNbomTuoSPNIDE2y95gbpGWNXgsszvy3czEU06RN/lul4eN/FdolzrgHHwX9pM2lt+WYJE22HhaB49qFl4fxYJ57mw8M15gviiK/d5z33KFPlMy3ru7YTpkPGzjX9L3+w8="
+      },
+      {
+       "id": "tjusta-green-07",
+       "kind": "green",
+       "geometryType": "Polygon",
+       "metresPerPixel": 0.1965999999968335,
+       "pixels": [180, 200],
+       "bounds": [669387.1560000004, 6610676.57, 669422.5439999998, 6610715.890000001],
+       "seen": [669404.53, 6610696.18, 401.73, 73.12, 669394.9, 6610683.57, 669414.8, 6610708.89],
+       "shape": "bdZZjuQwCADQC7WQ2eEspb7/NUaJzNKa+n1CxDbY5PP5mCWngv+Y4fEjEPb7U5razM0GiJcZwhdrMy8+lZsg4ktuAl4cdBkhctiymRdrXD6wFVtlVPhVy4TE4VFZink5IGkxNsviI5cdkosFMppls142SPnK8o2fI1tMzbL5qkDaUmmWKe81hvS1FW+WxVjRBLmqRcOymIsRctVFrFl2bUtXF1RVDujqJG09uPruHnMk6GIaPjRca4sA3RzNh4flFjwcdLM2Hxm2ijbQxWnNp7fjk1tBmxPoViBkJUnQ1umlBB/mGywHASsH931+WLLZfbhO+2Eq5jlABo1hndzqw2FfogVskpgNV/c9nyxVIBrtYIMz66t2epiy935iWKUZV7RjM63oHOaOdhitlpKTgNIVSxumVd9bG0EE9m4SkmGT5npDHo5stmYCpulLHFZrntwE7tPcKzqn5702iVwXL7Lv9KNeL8sBwuHA5npwBJ+uqxdgrO85rR1K92rK2oqAz5tFORytav9rANKXFNGz5GVrtrVkb12fu6V9J8mKPTWlcJ0z1+v7sNLwbYR31K3oU8OL16qpKv7Oy5xGSO6hOzvHOr2HXYfVmmv0vC1Zg9F6RD98ir3fRDkB4c3Yfe1wao4GUCexOu2HeV2wXkn06/4wc7Ouq27R7It5kvQJnh6wL8fiWWD0J2Xn3rxz9y4JJthkVOzLss/ULAB12GaTx4Z5znXGcdYL8PBSntrM5M1pTAfu6eb1g+JH1x+bT4G1b/o7C7GZ9v+dNJ817P/8DP7+/gM="
+      }
+     ]
+    }
+   ]
   }
  ],
  "doubts": {
@@ -1410,7 +1468,8 @@
   "tjusta-fairway-11-1": "The right-hand (east) edge and the south end run through long pine shadows on both 2025-06-14 and 2023-05-10, so I cannot see where the fairway cut meets the semi-rough there; the left edge looks right.",
   "tjusta-fairway-07-3": "Both photos show the bounded oval with longitudinal mowing. Near its narrow southern tip beside the bunker, pale turf grades into worn approach grass, especially in June. I cannot place the short apron transition precisely from these panels.",
   "tjusta-fairway-15-1": "Both dates show a broad continuous uphill landing. Its northwest end near the green and its western band next to the rock have gradual changes in colour and mowing; the exact mowing edge there is less clear than the extent of the main fairway.",
-  "tjusta-fairway-01-1": "The southern edge runs beside a faint worn line and tree shadows at the bend. The two dated photos show the broad mown corridor, but do not distinguish the exact short-grass limit through that shaded section."
+  "tjusta-fairway-01-1": "The southern edge runs beside a faint worn line and tree shadows at the bend. The two dated photos show the broad mown corridor, but do not distinguish the exact short-grass limit through that shaded section.",
+  "tjusta-green-10": "The eastern flank is under tree shadow on both photographs. The measured northern putting-to-collar transition has a separate bright outer shoulder."
  },
  "cannotTellAnswers": {
   "tjusta-tee-04-2": {
@@ -1432,15 +1491,19 @@
   "tjusta-fairway-01-1": {
    "resolution": "The June 2025 and May 2023 sheets and the additional July 2019 photo support the continuous northern join. The southern worn line and shaded reach remain unmeasured, as recorded on this piece in mapping/fairway-edges.json. A dated mowing survey or an in-season field measurement is needed there.",
    "fault": null
+  },
+  "tjusta-green-10": {
+   "resolution": null,
+   "fault": "East and southeast green edge under crown shade remains unmeasured. Three north stations against the June inner putting transition pass, corroborated by May. Obtain a current shadow-free survey of the shaded arc before asserting its exact position."
   }
  },
  "redrawn": [
   "tjusta-fairway-14-1"
  ],
  "accepted": {
-  "tjusta-green-10": "drawn by hand: the rim shows round the north end and down the north-west side on every photo year, the front is set where the 2021 leaf-off photo turns from green to dormant turf and the 2023 mowing pattern changes (uncertain by some 3 m), and the east side lies under the wood's shadow on all four years. A stated fault of the ground until someone stands on it",
   "tjusta-tee-11-1": "a level deck under crowns at the head of the strip; the plate's yellow tee is 4 m off",
-  "tjusta-tee-12-2": "a small level deck in shade; the plate draws a forward tee 4 m from it"
+  "tjusta-tee-12-2": "a small level deck in shade; the plate draws a forward tee 4 m from it",
+  "tjusta-green-10": "The d-prime 1.87 summarizes the fitted outline. The separately visible June and May northern inner cut passes the three frozen pairs and keeps the brighter outer shoulder outside. The east and approach under shade remain uncertain, as recorded with the source limits."
  },
  "second": {
   "reviewer": "claude-opus-5-5 (agent), blind second look",
@@ -1524,7 +1587,8 @@
    "tjusta-tee-12-2": "Tree shadow covers most of the ring on both photos, and only a small pale patch at one end is visible.",
    "tjusta-fairway-18-1": "Fairway and surrounding semi-rough have almost the same tone on both photos at this sheet's scale, so the mowing edge round the pond and along the south side cannot be confirmed.",
    "tjusta-fairway-11-1": "The east edge runs through long tree-crown shadows on both photos, so the mowing edge against the trees can't be seen; the west edge is a smooth, even capsule shape, and the change from short turf to semi-rough there is too faint at this panel resolution to confirm it.",
-   "tjusta-fairway-15-1": "Along the right (east) edge from about mid-length down to the lower bend, the turf outside the line is as pale as the fairway on 2025-06-14 and as green on 2023-05-10, with no clear mowing edge or semi-rough band at this resolution, so I cannot confirm the line follows the cut rather than a stripe or the neighbouring short turf; the left edge and the upper end look consistent with the greener semi-rough being left out."
+   "tjusta-fairway-15-1": "Along the right (east) edge from about mid-length down to the lower bend, the turf outside the line is as pale as the fairway on 2025-06-14 and as green on 2023-05-10, with no clear mowing edge or semi-rough band at this resolution, so I cannot confirm the line follows the cut rather than a stripe or the neighbouring short turf; the left edge and the upper end look consistent with the greener semi-rough being left out.",
+   "tjusta-green-10": "The southern and south-eastern edge of the putting surface is under tree-crown shadow on both the 2025-06-14 and 2023-05-10 photos, so the line there cannot be checked against the turf edge; the visible northern and western edge appears to follow the fine turf."
   },
   "cannotTellAnswers": {
    "tjusta-tee-04-2": {
@@ -1550,6 +1614,10 @@
    "tjusta-fairway-15-1": {
     "resolution": null,
     "fault": "Native June 2025, May 2023 and July 2019 crops show a continuing east mowing/vegetation transition around E669323 N6610860 and E669316 N6610875, where the model follows the edge of a darker band. The narrow dark growth and adjacent pale turf vary between flights. The four measured lower-terminal references are farther south at N6610827–33. The exact playing cut up to the middle bend still needs a current ground transect along the eastern edge."
+   },
+   "tjusta-green-10": {
+    "resolution": null,
+    "fault": "Both independent looks locate the northern and western putting edge. The eastern and southern boundary is obscured by crowns in June and May. July and April explain part of the southern approach, with about three metres of residual uncertainty. Obtain a current shadow-free or on-site survey for those shaded sectors."
    }
   },
   "evidence": [
@@ -1938,16 +2006,6 @@
         "shape": "ZdbbjSQhDAXQhEYW4Hcsrc4/jVVpi3utmd8jRNnGmPp8PhGt4VL1E7H3sZad35//bBL2ckoN9iafwQrOuqyy7+qQ2pePNDmMXFBLahzwGbzvapdUMMwQxZYy8Dnk/apK9tUlbWAzsubLW2qsPg0OH6zgsce+X1ySh7wSbJMDvHXwm7e21OCtYNuDG7zqb9hakiNsO2DmvuW8JdGQTPItiYa4kv2AdZOjwaMTlr/qEk0+ZBtsCdaxCXU7ew/h2ai2SpDd2cDhYBbKpN8jU5VG6i19czxIJnm+emTd8mWI3y8uWU1uKvZIhHea1y5Tusi31lk4x18c1JtiNlrkPPGTbZOTHMX4jNwORrFrYVroEhtcAfa4vNnDi6deKutWdUsH+V6mp9ibbORzT6xMOnFimAvlGBfPQRpZA8eO4VfOHjZeyXJJrq6xd7P/sDiYjY894k4dHWOrQvyWNUd4gWmrhT6rlDXuepDRfi1pgx1zZJ3BBdax9+Yw8h7MgbbGJxfH3/ji2tCZY3Mx3ogKqctHVpJvre2IjoroXa28NhVyDvj0OAPOeFz2Gq+Vy1EyZrwzGxO+KdxCuXOIY/Fh1DFSP2LjHUTqC/PMUnrcmn0/WWz4TKkN7jEakEzzaFKl3k18yVJyUIuqBUYL55ZlYMXWC4E8XOQ75yZH4cR8jfe7kOTDeGtSyhlJk73/BhiJJ7xZvwikbi1lZA9wbrJyNWZUBFu7RRH277+l7/cf"
        },
        {
-        "id": "tjusta-green-07",
-        "kind": "green",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.1965999999968335,
-        "pixels": [181, 200],
-        "bounds": [669386.2627000003, 6610676.57, 669421.8472999998, 6610715.890000001],
-        "seen": [669403.89, 6610696.15, 429.74, 74.17, 669393.31, 6610683.57, 669414.8, 6610708.89],
-        "shape": "bdZtbm0hCAXQCTVEBBHG0nT+03jxRvemL/27QvAD5Jzv7++IcnXJrwgdUS4rfr7+1xSd1F1gy8YBjtUYWkT1j+4xpFrsWJdVpj82qQlekzzj8pRs0aMuW9v1lCQbdqJSdrmfXGUv8F7kFeCyy6Nk5uWQ3OTxeMt4OxkpucH6ljwhejllIkm82z6MfY/gTlK8sRl4IcmSSPBubEyCGxxLhpOzMTeYWNJ77s49N045hcHhVI8/tj1YsxRd5OAhR5CN91qXrUrCwU2NtfFNVgabPt6ibyMLhzmMAi/Z9ThkKngiekk5eGzyRktlC7bWl0pW9iX351IJbpovh6EtD29oGNUTrEG29sgazw1eYJN3TUMqqbnA0YL9DYxeAhN38FSy6WUT88bz8sSL/LCDd8ttBfaWxDf4jYzPaR6PXzelEzxbHW+PRKaMbIW8SXLLbvW9d3J4KFvnPr3IwNz5dFSAV4veBh4tul6S392qG7yprtCFHPUKHOmynLygbtRNNrxq5YLWRoCKF5jDSF+3fhjT0t5sPbySvJibE+Os80c0ZtThCHItLsk5NycVwSGD+6s2cWfh7CPJy8HaoreCZ4suMof8Fuqr+vmsKMtbQW49Mt63SbX3H7+p+qbiYZ/kLHC0j+d7Zae3lbwCzNznxYFXi8ZtJ6bl+V6/HIWZcXS3R6bkVLC3Hwc+dxrGy2wndPRqeTtK+6lxme1H5dd/0c/PPw=="
-       },
-       {
         "id": "tjusta-green-08",
         "kind": "green",
         "geometryType": "Polygon",
@@ -1966,16 +2024,6 @@
         "bounds": [669129.2225750001, 6611197.23, 669162.2374249998, 6611232.539999999],
         "seen": [669145.81, 6611215, 327.36, 64.59, 669136.26, 6611204.23, 669155.2, 6611225.54],
         "shape": "bZZbbiUxCEQ3FJXMy9hribL/bYxaaSiuJr9HiIYCyv39/b33FdtI+9pbROUg789XYbsvTtgZ2BqvGS0v3jhCrPvFgat/4j2S6GnsSRz1ScOKgfPFiuwCEytevGBBLI3J3H/ZuqOXRBQ+OE68o/EuerDeVlaO4ANtOmItm1LSg/MqvTayUzwlNQ4hLqXXIzqxE6sRb2u8kvhU1WMuvkAagx5vXOW5QBrW51yxK4NzJq7s0JFVszvcGpsRJ5No1exBPRwaxIe0c2yIEjvx+KLWxD3ZoSNqXn4gjN5G7MydjS/y/qdILCyjeEKsSamrmRD44XCNuBV5jqGwYnHmmcSXu1czCMM6XNRLrNxqUeK6/nV4ReH84uVOhkN4SG0h8Sjfp7gG3uUs0scRjsymt3FAyiocega+jcOJtemMLVtJyIhtR0hEq1fs8ALCcXfjHCXXWsvBHf2VdrpGbQ5r2qfxSFfBgiXU/61DdeyBtYGock+fGVpj7oG1NanijvUoOdRwx45Vj+qQsZH1Oqh/bGQtqjpG8GIwdVq9vuq4pJ0iRueLggTaKk5fqI4z8oPYxONwlam9beh5mRrHNAUmiT8s5COJQYXNtEkqLls/7U6C69RpEwfl8+m0TdchDeXAnLguV41Tt4tsaoM6c8h4Y4QLdcaLVG+MCs54v0hjPJfdubTv2cato7vw8WjXHOVCRvTnP8jPzz8="
-       },
-       {
-        "id": "tjusta-green-10",
-        "kind": "green",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.17305000000051224,
-        "pixels": [200, 196],
-        "bounds": [668691.69, 6611210.4111, 668726.3, 6611244.3289],
-        "seen": [668709.26, 6611227.11, 290.66, 61.41, 668698.69, 6611217.45, 668719.3, 6611237.29],
-        "shape": "bdZZjh0xCAXQDUXIgJnW0ur9byOqTsElyfs9QpQHwPX19eWewUxHfrkziwaxf//6w4c0hmUxK7hePkWZH9kvOJuTqsACDkRzgQ16oYL1nV7fCXJ+2SkVrOBg8NFhmyROUsMTbFT+qlFG8yXvHJciwZrDZs1K3HvUdSKC3Ernze1VFO+ypWaTD9ubRHI2+TDUEnre1BJUtzmp7nBAE3pXcMQw52e2xW9FiVPu6FEHeo3a/RTb5fRP4rODe4dG63M1yGuD1ZkvFX84pEu+DpoRfVd0vlcuOi3zcL1XLjK54xxiG/YAuw8fA2d/kimnN5h41Bk6C2E6jGo6neNQXtSev8fHRQntS+SiWZ3NojnJVg+oDuuKNhmWC3YwJ7iLjHPt3GfVHFSLu3U5KFej99jiIL9g9WG0XUzlPDzbSSww6E40quEfLv4/yTMSP3ySD921QKgjeIqBmS5Sd5M+7LiFo+Cets+5TvSlw3OTqmDBtd9ZiVHYFMlNcE8iOeSTJNDqQqfAhSLGK5HzSojMGHm45+rTCQrumS2KUc6rrRVvCidlDVs3CMNiTrXoNF86CCXOYZxTkdjw9NjDiK7FvUMj+RBrdGsxgueJeNbRG/QZ+j/HgYHt6/D6nXkGtoG7a/SsWgg8sWcm1w+PukN75yrE684PGPXuZP2yrSeMfepd9a9owYMXgjITvJrzTrNNCathNPCdUlAjGVasxFdRKuFRl4Ae/ALgRJgC0TN1mNdPx1n9KD7MK8ffv1Df378B"
        },
        {
         "id": "tjusta-green-11",
@@ -2016,16 +2064,6 @@
         "bounds": [669357.78, 6610604.9486, 669394.5, 6610636.7114],
         "seen": [669375.72, 6610620.44, 299.37, 63.34, 669364.78, 6610611.96, 669387.5, 6610629.7],
         "shape": "bdZZbmUxCATQDbWQAZthLVH2v43Wk0IVPfweOTwuYJyvr6+I9rhSvyL0hJmkff8azWGVXtrQcHIZ2B+584eP3Bh+cgxsuvgntrZ0kd9wyaOmQzXJrT+cUjgd4g+sQR4N6UuNAic4xRp8inyHn9TiNDDSazkT+koq+UIn5zzS84UuMTmnihv4zu+lSU9k44eniyU4EeTBHCRXoTZjkCmKALT5e2WfspmYSgc5gjyVKJXLfNGRUimyTXJlGEY1udOSclEHv0e+wY8evaIXhTuPjNFwDlJdeQF2JSdPX5x+Uo0OoikVchKMFlaIsd/oVYU4J+ms06XgaHI/cE9vKuUEppR1/Uw9+CrZ1w1o8p1WpthdnOBH5dXK/FdLjq8IBY51+E5B+o/TnmCvxQ5eadiD5v7wi11zlNVLchk5sMbOauOk99luuprOxcmBeohhK2mfK25X3h5gAyfqr8zuSV3y1N9CDpI+8gz8muzkKXU+iQndTHrdfmvRxXP7rTkIeYUxuIIupt1aHhaAYxNaC9SwTa2Z3Wdx/E9XzpiaPMK4F6u+pRgC9Y+W5/wSLOSSmtDFCxAlj8xnpMQCHGvXh4KxtCLFefqsd2SWliVH7/PqGJgJcinYuqERomQshc9baRic9VZymmzppLHI1jgi48tB91XS9eg799Xf/058f/8G"
-       },
-       {
-        "id": "tjusta-green-15",
-        "kind": "green",
-        "geometryType": "Polygon",
-        "metresPerPixel": 0.18084999999962748,
-        "pixels": [184, 200],
-        "bounds": [669230.6718000001, 6610958.86, 669263.9482, 6610995.03],
-        "seen": [669247.63, 6610977.06, 313.89, 64.21, 669237.71, 6610965.86, 669256.91, 6610988.03],
-        "shape": "bdbrbeVACAXghiI0wPCqJUr/baysNRzubv5+sjDMAPb397d7iTExf7nzqQw6/PP1lw9dGVYDM/jmy7coEcSiOUl1uBR8Fk+QoOjYiUyuUwVYwa5gAf8W+lLUsC/WQNrerGQoUhYLnubFq5pzm5mi2UkKfGOYBSz9tK2TOijSSAt877BAxVtf0yLpwpXCwWzDtnhKUVy6JmnfrtBZzP2+p1jwucOTswZlv/KQL44c1lyMp08sfjOJIvVfmZe+1URS6uIYtvXGrOGzgtRbZMRnkeC7j6SGucD1VhNGUf8fdxi5gOs9wFDSdb3cTwvV4onNdFefnRjW1WaDaD4hfl/otZpPZjq8yAPsMjylP9PxXqTnSk/JR+fWb0y7u681EnR9ePrvBnkNy+JCEF5L53YiDut28j1eRUeGs8AK7eQMs/iwgwuhs7MwnmF83siLEyxg539yNp42eMrrnE3IcEQJDZyFQQsPe68m0xlcd7SjXZJOIsgN3MvGY9V9ye/c7JkgRsbTHXMpZrPbn6ZZXKNIxOl2px+qC7Y73StQR08jspOj/8PAmTNbDC0exaF+sK/Q2bNvq0SnxDTvRHrBPbPvYMECqVUN99P5EftgOV3B8fXgPjuVwd3WeWi+BfZ8AGa78+qGXp6pJHf1Tse+6xJkqkwjXp02QWz9Lgitr1pA55fDSaazeTZw+jpAJrfh+Xbb820ZzjU1n78zPz9/AA=="
        }
       ]
      },
@@ -2790,6 +2828,94 @@
         "bounds": [669147.8049999999, 6610576.605, 669371.0549999999, 6610635.355],
         "seen": [669256.11, 6610606.25, 5149.82, 447.96, 669154.85, 6610583.67, 669364.01, 6610628.29],
         "shape": "bZdZbiAxCEQvNCoZsFnOEs39rzFy0hSdSX6fEMZsLn98fLiX5EbKH3dZLo7Uv3++sCGM+FRjhR9i3YN1nCxrLNj54PPyvSCk2q4jEfHgDW/jcGQ92NAHhiHbs6Bt3eGP7dpwabyx9oMFlY0F8oVPJU4HfRwnHmw4bX0OLB8siKYb1T4WbGh+Zelk4byN/cEJkfEsjYM3PAfZ1CGv6PrAPBC6Dpx68C1o40QNtnbiC9uJl0+eqsM2BLNa2HusOyGxO9kXa/uOgCextO88MLr2DjsdGr/g+B3n77ig+RPX+h3L71i/4b5k2RszJbXfkQStzxsnsUOZ7mYBPZOm0zih9rNgVT1fF5/Hia4FmVyHN5ZpqI2qxgoxto5KY4MI8abvW2rizpOug+XESd/eI/bZrU0DS0mVxkm2k2w61eG8SqGCuLOnsmaS7hmNZYYjQKooJbWOQgxFekh3r5uLg/ggg5gpvRuzq5gQ4kAa8ZyYvWovniMLUcQ8Ulfvw4t5pApidguPVO19fTGPVEMIMY/U1+wW+1d1HDPVb2bNgg12t97TvGrGBiuZqpjz2rM51QqzTtlHe3MsSrnBdQe7o3TiPco9dge14zgOJV3t4xR75uKOw5VLr/i+aCzuvDJkG8eGFHG0dU46a2N1HFkoGyedjzqc2ovbSSUk6EQea1vChqwNP40Tu/GdvQfLgjtxrzGbprkvoEnj033qdws8RbAtPeO+CscbJ06//ZNXO4atfLcrGmf3iEvweTAXeOuK7GawW4QHFk5f3Q3Ps62LBbs0Bgcdb6xHVahyu13rpwaum+vmYntO1Fljn3G0E8c+g21wEi9Kk8+J6JufrsGntb3yJD+xVXfDdeIdiWY/o6756obENuLeqLZWr8nrpAWH3kem5kg2oMA2MQckg9pOD98ejYJ33MbiaDiTvXt6Y3ULuwp1hfruOkpht98TvfZuJ9D4LJyRkq0wdTtWW7+Cs82Li82+0OlTsf+Z4rUGqS11lpAahkZPs05viKLDVWF/iWJ3dnT1VrmYtxDuoIsXcaJGzc4rN8zJ+KRevLvSn6qbmBtZDpXvlckdtOxvuDN0p/qF6USxzvjuHIu88etl7t0hgnaxCivmMtQH2Rrj4lZXn7LhlQ5a+zdM5XDeuHjkHqxUrVftrKmAUe3oXF0RPFImrUbFfnUXi2Bs/6vSXtYj/3IStbFbm9frlgdCYej9iF5cVIAH2kc6FeAVojY4X7J193Vi/mOls8EDDETgMZSuF2IWuPAHeLXBj71+tTlHKaD86sUMTYzMTccYLwp5iqx7mSL+/4f69+8/"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "manifestSha256": "4090bdbd2505785656573165df2a5cdd94b2168d1030eebf27624994944e392b",
+    "blind": true,
+    "reviewer": "claude-opus-5-5 (agent), blind second look",
+    "reviewedOn": "2026-12-06",
+    "photos": [
+     {
+      "captured": "2025-06-14",
+      "files": [
+       {
+        "file": "south-w-2025.tif",
+        "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a"
+       },
+       {
+        "file": "south-e-2025.tif",
+        "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26"
+       },
+       {
+        "file": "mid-w-2025.tif",
+        "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+       },
+       {
+        "file": "mid-e-2025.tif",
+        "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+       },
+       {
+        "file": "north-w-2025.tif",
+        "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+       },
+       {
+        "file": "north-e-2025.tif",
+        "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+       },
+       {
+        "file": "overview-2025.tif",
+        "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+       }
+      ]
+     },
+     {
+      "captured": "2023-05-10",
+      "files": [
+       {
+        "file": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+       }
+      ]
+     }
+    ],
+    "sheets": [
+     {
+      "file": "tjusta-green-ef88dcb9891922df.jpg",
+      "sha256": "ef88dcb9891922df597b40183af14625ebd6bb375dbeef107c079926111d33d2",
+      "panels": [
+       {
+        "id": "tjusta-green-07",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.1965999999968335,
+        "pixels": [180, 200],
+        "bounds": [669387.1560000004, 6610676.57, 669422.5439999998, 6610715.890000001],
+        "seen": [669404.53, 6610696.18, 401.73, 73.12, 669394.9, 6610683.57, 669414.8, 6610708.89],
+        "shape": "bdZZjuQwCADQC7WQ2eEspb7/NUaJzNKa+n1CxDbY5PP5mCWngv+Y4fEjEPb7U5razM0GiJcZwhdrMy8+lZsg4ktuAl4cdBkhctiymRdrXD6wFVtlVPhVy4TE4VFZink5IGkxNsviI5cdkosFMppls142SPnK8o2fI1tMzbL5qkDaUmmWKe81hvS1FW+WxVjRBLmqRcOymIsRctVFrFl2bUtXF1RVDujqJG09uPruHnMk6GIaPjRca4sA3RzNh4flFjwcdLM2Hxm2ijbQxWnNp7fjk1tBmxPoViBkJUnQ1umlBB/mGywHASsH931+WLLZfbhO+2Eq5jlABo1hndzqw2FfogVskpgNV/c9nyxVIBrtYIMz66t2epiy935iWKUZV7RjM63oHOaOdhitlpKTgNIVSxumVd9bG0EE9m4SkmGT5npDHo5stmYCpulLHFZrntwE7tPcKzqn5702iVwXL7Lv9KNeL8sBwuHA5npwBJ+uqxdgrO85rR1K92rK2oqAz5tFORytav9rANKXFNGz5GVrtrVkb12fu6V9J8mKPTWlcJ0z1+v7sNLwbYR31K3oU8OL16qpKv7Oy5xGSO6hOzvHOr2HXYfVmmv0vC1Zg9F6RD98ir3fRDkB4c3Yfe1wao4GUCexOu2HeV2wXkn06/4wc7Ouq27R7It5kvQJnh6wL8fiWWD0J2Xn3rxz9y4JJthkVOzLss/ULAB12GaTx4Z5znXGcdYL8PBSntrM5M1pTAfu6eb1g+JH1x+bT4G1b/o7C7GZ9v+dNJ817P/8DP7+/gM="
+       },
+       {
+        "id": "tjusta-green-10",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.17305000000051224,
+        "pixels": [200, 187],
+        "bounds": [668691.69, 6611210.444825, 668726.3, 6611242.805175],
+        "seen": [668709.27, 6611226.56, 272.15, 59.6, 668698.69, 6611217.45, 668719.3, 6611235.8],
+        "shape": "bdZRbi4hCAXgDTUEUFDW0nT/27ixHc/h5p/XL8RRRJjv7+/MvWyJxlemmQ+XsJ+vP04J8nay5sNDLC+HBDmCrAtc4ClxeYo31g3mToYEeTfWejjEwC5BHoNs0MBpTBKam8pYoEpSV2NrfI+iJenkRTb/WFq35GBwka3xTbUuycmjBNnIiuiUDCRvTbKRJ3YSksmLcbLl5zXqZPSQdLLx0h2fHJILBYUE6hDbYMe+XfKyyQ6yFRhqklTd5JtslbyVoCoLapPqzz164SxZJYt8s3o4nmT7lj3I1NjU+2R8Sc3LW2qCF3VTZwteC2z7naPxc3JP2T0amsSbO0+J+Rbr9bqw9uB7QpT17wGB1g5Yd+UpZS9JOmVFNkbPFr2fp+HsQofrKRp3rH3u9ha7u+Qi3/J1Fw3yvp80Nj5FU3CTNCo2YqLGMr19z1V2fwJP+qykvYB7iVaC3QU2bZvNUE9PA48WHQ7mmwt+cKNsDt8is91Onti1rfbMU4aBd+tD6uCc5JHg3p4Wo3mczQ0uma19ar5y2ecipwe/fNJUZttg6+MMRjGYyeTS95H+Dgjegg7y3swroqeo4SY5e04rBc82M1egSNCDLaQSjLZli0/dRYtcLGK0T+PscEcbOewF5tobs80HZ4e1Zz3QBA7vAnOW0jDvrDCjfYoyFD3fZ8tTiQcYb+wwo6vxPWGIv8SGzGrMYA7vQuGcdrZaOtiwsyXvjunTsIOsLwPlXEyBpzXmTEqq82fL2p3//2v28/MP"
+       },
+       {
+        "id": "tjusta-green-15",
+        "kind": "green",
+        "geometryType": "Polygon",
+        "metresPerPixel": 0.18084999999962748,
+        "pixels": [180, 200],
+        "bounds": [669231.6085000001, 6610958.86, 669264.1614999999, 6610995.03],
+        "seen": [669247.91, 6610976.95, 304.13, 63.5, 669238.86, 6610965.86, 669256.91, 6610988.03],
+        "shape": "bdZriiwxCAXgDQ0Sja+spen9b+NSUDnHuczfj2CrsUx/Pp/MY77E8idT1+n4/lxzfc0lbHCA1yZve3lLjCCrwKte3kf6/p5JNDkDrNSLKmnU3WDdZLu8JIOsZB15rJfrSCKPlkO2oW9DqqUG31qqxfwPLqkYfMBWI/ZbZKXUGfk5eNSoV0N6dMQCvJ18D7v0aEhu8J4Xc2Ns6TOuUcFO1RvD5IwJQS0qjhiKUShFLa5iQEUIQ4V55GzyLnAWOQ3smL2NUcge6W1JaCK7EntryRRvsid4BzkP2AYfBsGUeYvfRJJWb5MyRoVHloHZ/yObepOLhTt8OMmHoftmEYpv/PlFHdxkI6f+l3OoHGd5N+ew+30+LWpqsRdBPTycd5Jii7LNGP9wsZtE8WMOF3cw63ZJx80uBAkJxXTgUiKkxtAMPlAmkuJ30pccJ4djeo2anGlGTknOPxZCpPTdNRs7L5K7Zo+m/uIcobFrYpSY0hs8E6kGV5KNC+uMau7mrP4Vex2wG9t3P9xn/Sr5jnUvLqHYUvcZ2KJjGkrB2KjP7NzYPi7BUGWH6Jg0BAl+uWHCw6eoeg+nGCZbsaw7RwOVz1Ty1QiVzdM9vhrELlloyRI3MPNbomTuoSPNIDE2y95gbpGWNXgsszvy3czEU06RN/lul4eN/FdolzrgHHwX9pM2lt+WYJE22HhaB49qFl4fxYJ57mw8M15gviiK/d5z33KFPlMy3ru7YTpkPGzjX9L3+w8="
        }
       ]
      }
