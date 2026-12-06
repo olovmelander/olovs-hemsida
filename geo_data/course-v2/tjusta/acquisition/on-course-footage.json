@@ -16,7 +16,8 @@
           720
         ],
         "bytes": 401256440,
-        "sha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b"
+        "sha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b",
+        "formatId": "136"
       }
     },
     {
@@ -346,5 +347,69 @@
         ]
       }
     ]
-  }
+  },
+  "ringReviewNotes": [
+    {
+      "featureIds": [
+        "tjusta-tee-04-2"
+      ],
+      "disposition": "unresolved-location-and-extent",
+      "observationGroups": [
+        "hole-04-tees"
+      ],
+      "finding": "The 8 April 2025 red cup is visible on the lower H4 terrace, the yellow cup on the upper tee. Neither filmed angle registers the small mapped 04-2 outline or its four sides."
+    },
+    {
+      "featureIds": [
+        "tjusta-tee-11-1"
+      ],
+      "disposition": "historical-station-confirmed-edge-partial",
+      "observationGroups": [
+        "hole-11-tees"
+      ],
+      "finding": "April and the season-ending round place the yellow playing station between the pine bank and field. They show grass and synthetic starts, with no view of the entire concealed rear deck."
+    },
+    {
+      "featureIds": [
+        "tjusta-tee-12-1",
+        "tjusta-tee-12-2"
+      ],
+      "disposition": "historical-setup-confirmed-forward-edge-partial",
+      "observationGroups": [
+        "hole-12-tees"
+      ],
+      "finding": "Red and yellow cups share a mat in the season-ending round. The separately published June montage shows cordoned grass ahead and labels yellow 130 / red 105. The forward boundary and permanent allocation of each colour remain unestablished."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-09-2"
+      ],
+      "disposition": "upper-west-edge-unresolved",
+      "observationGroups": [
+        "hole-09-2-upper-west",
+        "hole-09-tee-and-sign"
+      ],
+      "finding": "The pine crest and woodland establish the H9 corridor. Cast shadows cross the upper-west side. The historical yellow/right and red/left arrows and separate restaurant board identify tee access; neither places that fairway boundary."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-15-2"
+      ],
+      "disposition": "pre-ditch-fairway-identity-unresolved",
+      "observationGroups": [
+        "hole-15-2"
+      ],
+      "finding": "Both films show changing turf and a diagonal worn track before the uphill landing. Neither registers a continuous short-turf edge or a corner of 15-2 on the near side of the ditch."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-01-1"
+      ],
+      "disposition": "played-edge-visible-without-registered-station",
+      "observationGroups": [
+        "hole-01"
+      ],
+      "finding": "The played fairway has a clearly curved cut on the golfer’s right. The camera does not independently register a control station or see the detached car-park patch."
+    }
+  ]
 }
