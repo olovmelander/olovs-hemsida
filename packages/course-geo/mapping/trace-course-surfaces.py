@@ -156,12 +156,26 @@ def pad_point(spec, osm):
     return Polygon(spec['ring']).centroid.coords[0]
 
 
+def reviewed_green_ring(g, osm):
+    outline = g['ring']
+    ring = tt.largest(osm[outline.split(':', 1)[1]][1]) if isinstance(outline, str) else Polygon(outline)
+    if 'trainingSeed' in g:
+        seed = g['trainingSeed']
+        if (not isinstance(seed, (tuple, list)) or len(seed) != 2 or
+                any(type(v) not in (int, float) or not math.isfinite(v) for v in seed) or
+                not ring.contains(Point(seed))):
+            raise ValueError(f'green trainingSeed {seed} must be a finite point inside the surveyed ring')
+    return ring
+
+
 def green_point(g, osm):
+    """Return the centre for the turf training line. A new measured perimeter may retain its interior label."""
     if 'seed' in g:
+        if 'trainingSeed' in g:
+            raise ValueError('green trainingSeed belongs to a surveyed ring; a classified green already has a seed')
         return tuple(g['seed'])
-    if isinstance(g['ring'], str):
-        return tt.largest(osm[g['ring'].split(':', 1)[1]][1]).centroid.coords[0]
-    return Polygon(g['ring']).centroid.coords[0]
+    ring = reviewed_green_ring(g, osm)
+    return tuple(g['trainingSeed']) if 'trainingSeed' in g else ring.centroid.coords[0]
 
 
 def decision_holes(courses, osm):
@@ -207,7 +221,7 @@ def trace_course(course, ctx):
         n, hole = int(key), dec['holes'][key]
         g = hole['green']
         if 'seed' in g:
-            m = nd.binary_fill_holes(component_at(greens_mask, tr, tuple(g['seed'])))
+            m = nd.binary_fill_holes(component_at(greens_mask, tr, green_point(g, osm)))
             m = nd.binary_opening(m, iterations=3)
             start = tt.largest(unary_union(tt.polygon_from_mask(m, tr, 60)).buffer(1.5).buffer(-1.5).buffer(-1).buffer(1))
             src = 'classified-component'
@@ -218,10 +232,9 @@ def trace_course(course, ctx):
             inset = g.get('inset', dec.get('greenInsetMetres', 0))
             if inset:
                 start = tt.largest(start.buffer(-inset)) or start
-        elif isinstance(g['ring'], str):
-            start, src = tt.largest(osm[g['ring'].split(':', 1)[1]][1]), g['ring']
         else:
-            start, src = Polygon(g['ring']), 'reviewed-ring'
+            start = reviewed_green_ring(g, osm)
+            src = g['ring'] if isinstance(g['ring'], str) else 'reviewed-ring'
         reach = g.get('reach', dec.get('greenReachMetres', 3.0) if 'seed' in g else 3.0)
         poly, st = tt.refine_ring(imagery, start, reach, avoid=ctx['bunkerAvoid'], smooth_m=0.8, stiffness=1.0)
         if poly is None or st['dPrime'] < 0.8:

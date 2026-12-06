@@ -137,6 +137,11 @@ one change with one bake:
 - **A sheet at 5 px a metre cannot see a green's collar.** Tjusta's greens passed two recorded looks while every
   one was 20 to 100% too large. Stretch the photo's contrast and look at each green alone; hold a spring photo
   beside the summer one.
+- **Keep a verified interior training point when surveying a green.** Changing Tjusta's tees retrained its turf
+  model and moved the 11th green's southeast edge by 1.3 m. June 2025 and May 2023 showed the rounded putting
+  rim. A surveyed green can specify that rim as `ring` and retain the earlier inside point as `trainingSeed`.
+  The tracer checks that the point is inside the ring and uses it to locate the training line. The photographed
+  ring supplies the edge and the resulting green supplies the playing route.
 - **A model that has not settled looks like a model.** Tjusta's fairway fit printed plausible accuracies on every
   run and a different fairway each time a line moved. When an outline changes and its evidence did not, fit again
   from another sample before believing either.
