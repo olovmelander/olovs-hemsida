@@ -78,16 +78,22 @@ export function playUrl(slug, context) {
 
 /* Återupplev: a round the map kept, replayed on the detailed course */
 export const EXAMPLE_PREFIX = 'exempel-';
+export const SHARED_PREFIX = 'delad-';
 export function reliveUrl(slug, roundId, { example = false, fromStats = false, fromMap = null } = {}) {
   const id = example ? EXAMPLE_PREFIX + roundId : roundId;
   const source = fromMap ? '&fran=karta&kartbana=' + encodeURIComponent(fromMap) : fromStats ? '&fran=statistik' : '';
   return `${detailedUrl(slug)}&aterupplev=${encodeURIComponent(id)}${source}`;
 }
 
+export function sharedReliveUrl(slug, token, { hole = null } = {}) {
+  return `${detailedUrl(slug, { hole })}&aterupplev=${encodeURIComponent(SHARED_PREFIX + token)}`;
+}
+
 export function reliveId(value) {
   const key = String(value ?? '');
-  const example = key.startsWith(EXAMPLE_PREFIX);
-  return { example, id: example ? key.slice(EXAMPLE_PREFIX.length) : key };
+  if (key.startsWith(EXAMPLE_PREFIX)) return { example: true, shared: false, id: key.slice(EXAMPLE_PREFIX.length) };
+  if (key.startsWith(SHARED_PREFIX)) return { example: false, shared: true, id: key.slice(SHARED_PREFIX.length) };
+  return { example: false, shared: false, id: key };
 }
 
 export function roundStatsRoute(slug, id, example = false) {
@@ -95,7 +101,8 @@ export function roundStatsRoute(slug, id, example = false) {
 }
 
 export function reliveStatsUrl(slug, roundId) {
-  const { id, example } = reliveId(roundId);
+  const { id, example, shared } = reliveId(roundId);
+  if (shared) return hubUrl(id ? `delad/${encodeURIComponent(id)}` : '');
   return hubUrl(id ? roundStatsRoute(slug, id, example) : 'statistik');
 }
 
