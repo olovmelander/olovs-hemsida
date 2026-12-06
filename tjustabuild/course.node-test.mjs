@@ -260,6 +260,19 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   assert.equal(model.water.length, 29);
 });
 
+test('the range car park retains its photographed edge and each June vehicle once', () => {
+  const survey = read('../geo_data/course-v2/tjusta/acquisition/range-parking-2025.json');
+  const local = makeLocalProjector(read('./mapping/course-input.json').frame);
+  const lot = model.infra.parking.find(p => p.id === survey.lotId);
+  assert.deepEqual(lot.ring, survey.boundary.map(local));
+  assert.equal(lot.captured, '2025-06-14');
+  assert.deepEqual(lot.observedCars, survey.vehicles.map(({id,centre,axisBearingDegrees,roof}) =>
+    ({id,c:local(centre),axisBearingDegrees,roof})));
+  assert.equal(new Set(lot.observedCars.map(car => car.id)).size, 24);
+  assert.ok(lot.observedCars.every(car => pointInPoly(...car.c, lot.ring)));
+  assert.equal(model.infra.parking.filter(p => p.observedCars).length, 1);
+});
+
 test('the published range edge retains the dry verge and leaves the surveyed vegetated bed exposed', () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const [survey] = groundRangeMowingSurveys(root, 'tjusta', ['tjustabuild']);
@@ -301,7 +314,7 @@ test('the normal compiler stops before replacing the previous model when a range
   const dir = mkdtempSync(path.join(tmpdir(), 'banvy-range-compile-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const config = read('./mapping/course-input.json');
-  for (const key of ['card','guideNotes','routes','surfaces','siblingSurfaces','water','infrastructure','context','reviewedStreams','farBuildings']) {
+  for (const key of ['card','guideNotes','routes','surfaces','siblingSurfaces','water','infrastructure','context','parkingSurvey','reviewedStreams','farBuildings']) {
     if (config[key]) config[key] = path.resolve(mapping, config[key]);
   }
   writeFileSync(path.join(dir, 'terrain.f32'), Buffer.alloc(1025 ** 2 * 4));
@@ -316,6 +329,16 @@ test('the normal compiler stops before replacing the previous model when a range
   const good = run();
   assert.equal(good.status, 0, good.stderr);
   const prior = output();
+  const parking = JSON.parse(readFileSync(config.parkingSurvey, 'utf8'));
+  const outsideLot = structuredClone(parking);
+  outsideLot.vehicles[0].centre = [669120,6611200];
+  put('parking.json', outsideLot);
+  put('course-input.json', {...config, parkingSurvey:'parking.json'});
+  const rejected = run();
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stderr, /Invalid surveyed vehicle parking-20250614-01/);
+  assert.deepEqual(output(), prior);
+  put('course-input.json', config);
   const field = facilities.features.find(f => f.id === 'driving-range');
   const decision = decisions.facilities.find(f => f.id === field.id);
   const survey = read('../' + decision.mowingEdgeSurvey);

@@ -73,7 +73,7 @@ describe('the walls\' foot', () => {
     const gl = fs.readFileSync(path.resolve(__dirname, 'map-gl.mjs'), 'utf8');
     const layout = gl.slice(gl.indexOf('function houseVao'), gl.indexOf('return vao', gl.indexOf('function houseVao')));
     const pointers = [...layout.matchAll(/vertexAttribPointer\((\d), \d, gl\.FLOAT, false, (\w+), (\d+)\)/g)];
-    expect(pointers.map(([, location]) => Number(location)).sort()).toEqual([0, 1, 2, 3, 4]);
+    expect(pointers.map(([, location]) => Number(location)).sort()).toEqual([0, 1, 2, 3, 4, 5]);
     for (const [, location, stride] of pointers) expect(stride, `attribute ${location}`).toBe('stride');
     expect(layout).toMatch(/const stride = HOUSE_FLOATS \* 4;/);
   });
@@ -81,6 +81,9 @@ describe('the walls\' foot', () => {
   it('is known by every vertex: 0 for a house, 1 for a club\'s own building', () => {
     const house = raiseHouses([{ ring: [[0, 0], [6, 0], [6, 6], [0, 6]], height: 4 }], () => 0);
     expect(house.length % HOUSE_FLOATS).toBe(0);
-    for (let i = HOUSE_FLOATS - 1; i < house.length; i += HOUSE_FLOATS) expect(house[i]).toBe(0);
+    for (let i = 0; i < house.length; i += HOUSE_FLOATS) {
+      expect(house[i + 10]).toBe(0);
+      expect(house[i + 11]).toBe(0);
+    }
   });
 });

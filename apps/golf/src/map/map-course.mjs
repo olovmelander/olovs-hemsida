@@ -18,6 +18,7 @@ import { clubRecord } from './map-club-buildings.mjs';
 import { rangeMowing } from '../engine/range-mowing.mjs';
 import { isTurfRangeTarget } from '../engine/surface-features.mjs';
 import { measuredMatLine } from '../engine/range-mat-line.mjs';
+import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
@@ -165,6 +166,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const allBuildings = [...(infra.farB ?? []), ...(far?.buildings ?? [])].filter(box => box.length >= 5 && box.slice(0, 5).every(Number.isFinite));
 
   const features = {
+    parkedCars: (infra.parking ?? []).flatMap(lot => surveyedParkingSpots(lot, place)),
     landuse: [...(infra.landuse ?? []), ...(far?.landuse ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null })),
     forest: rings([...(veg.forest ?? []), ...(veg.wood ?? [])]),

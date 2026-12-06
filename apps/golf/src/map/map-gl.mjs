@@ -529,6 +529,7 @@ layout(location = 1) in float aGround;
 layout(location = 2) in vec3 aNormal;
 layout(location = 3) in vec3 aColour;
 layout(location = 4) in float aModel;  /* 1 for a club's own building, which takes the lighter foot */
+layout(location = 5) in float aReliefOffset;
 uniform mat4 uClip;
 uniform float uExaggeration;
 uniform vec3 uEye;
@@ -544,7 +545,8 @@ out vec3 vColour;
 void main() {
   float reach = distance(aPlace.xz, uEye.xz);
   float grown = 1.0 - smoothstep(uFade.x, uFade.y, reach);
-  vec3 world = vec3(aPlace.x, aGround * uExaggeration + aPlace.y * grown, aPlace.z);
+  float height = aPlace.y + (uExaggeration - 1.0) * aReliefOffset;
+  vec3 world = vec3(aPlace.x, aGround * uExaggeration + height * grown, aPlace.z);
   float sun = max(dot(aNormal, uSun), 0.0);
   /* A wall darkens at its foot, by the detailed course's rule (engine/building-paint.mjs
      wallFootAt): a share of its colour at the ground, all of it a little higher up. */
@@ -566,12 +568,14 @@ const HOUSE_SHADOW_VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 aPlace;
 layout(location = 1) in float aGround;
+layout(location = 5) in float aReliefOffset;
 uniform mat4 uClip;
 uniform float uExaggeration;
 uniform vec3 uSun;
 void main() {
-  vec3 world = vec3(aPlace.x, aGround * uExaggeration + aPlace.y, aPlace.z);
-  gl_Position = uClip * vec4(world - uSun * (aPlace.y / uSun.y), 1.0);
+  float height = aPlace.y + (uExaggeration - 1.0) * aReliefOffset;
+  vec3 world = vec3(aPlace.x, aGround * uExaggeration + height, aPlace.z);
+  gl_Position = uClip * vec4(world - uSun * (height / uSun.y), 1.0);
 }`;
 const HOUSE_SHADOW_FRAGMENT = `#version 300 es
 precision mediump float;
@@ -954,6 +958,8 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
     gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 16);
     gl.enableVertexAttribArray(4);
     gl.vertexAttribPointer(4, 1, gl.FLOAT, false, stride, 40);
+    gl.enableVertexAttribArray(5);
+    gl.vertexAttribPointer(5, 1, gl.FLOAT, false, stride, 44);
     gl.enableVertexAttribArray(3);
     gl.vertexAttribPointer(3, 3, gl.FLOAT, false, stride, 28);
     gl.bindVertexArray(null);

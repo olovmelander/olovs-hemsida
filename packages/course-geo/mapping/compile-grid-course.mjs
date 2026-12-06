@@ -175,6 +175,7 @@ export function compileGridCourse({
   waterGeoJson = null,
   infrastructureGeoJson = null,
   contextGeoJson = null,
+  parkingSurvey = null,
   reviewedStreamsGeoJson = null,
   mowingSurveys = [],
   fineTerrain, // { float32, side, spacing, x0, z0, sha256 }
@@ -585,6 +586,26 @@ export function compileGridCourse({
   }
 
   const mPerLon = +(111320 * Math.cos(frame.latitude * Math.PI / 180)).toFixed(2);
+  if (parkingSurvey) {
+    const lot = infra.parking.find(p => p.id === parkingSurvey.lotId);
+    if (!lot || parkingSurvey.groundId !== groundId || parkingSurvey.horizontalCrs !== 'EPSG:3006' ||
+        !parkingSurvey.sourceId || !parkingSurvey.captured || !(parkingSurvey.boundary?.length >= 3)) {
+      throw Error('Parking survey needs a mapped lot, dated source and EPSG:3006 boundary');
+    }
+    lot.ring = parkingSurvey.boundary.map(local);
+    const ids = new Set();
+    lot.observedCars = parkingSurvey.vehicles.map(({ id, centre, axisBearingDegrees, roof }) => {
+      const c = local(centre);
+      if (!id || ids.has(id) || !pointInPoly(c[0], c[1], lot.ring) || !Number.isFinite(axisBearingDegrees) ||
+          axisBearingDegrees < 0 || axisBearingDegrees >= 180 || !['light', 'dark', 'red'].includes(roof)) {
+        throw Error(`Invalid surveyed vehicle ${id} in ${lot.id}`);
+      }
+      ids.add(id);
+      return { id, c, axisBearingDegrees, roof };
+    });
+    lot.sourceId = parkingSurvey.sourceId;
+    lot.captured = parkingSurvey.captured;
+  }
   const reviewedStreams = reviewedStreamsGeoJson
     ? applyReviewedStreams(streams, requireEpsg3006Collection(reviewedStreamsGeoJson, 'stream banks'), local) : streams;
   for (const stream of reviewedStreams) {
@@ -712,6 +733,7 @@ function main() {
     waterGeoJson: cfg.water ? readJson(rel(cfg.water)) : null,
     infrastructureGeoJson: cfg.infrastructure ? readJson(rel(cfg.infrastructure)) : null,
     contextGeoJson: cfg.context ? readJson(rel(cfg.context)) : null,
+    parkingSurvey: cfg.parkingSurvey ? readJson(rel(cfg.parkingSurvey)) : null,
     reviewedStreamsGeoJson: cfg.reviewedStreams ? readJson(rel(cfg.reviewedStreams)) : null,
     fineTerrain: loadRawTerrain({ ...cfg.fineTerrain, path: rel(cfg.fineTerrain.path) }, cfg.frame),
     vistaTerrain: cfg.vistaTerrain ? loadRawTerrain({ ...cfg.vistaTerrain, path: rel(cfg.vistaTerrain.path) }, cfg.frame) : null,

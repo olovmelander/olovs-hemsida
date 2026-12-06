@@ -3,6 +3,7 @@ import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunke
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
 import { rangeMowing } from './engine/range-mowing.mjs';
 import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from './engine/range-poles.mjs';
+import { CAR_ROOFS, surveyedParkingSpots } from './engine/surveyed-parking.mjs';
 import { matLineFaces, measuredMatLine } from './engine/range-mat-line.mjs';
 
 /* ===========================================================================
@@ -4098,6 +4099,12 @@ const PARKING_RENDER_PROOFS = [];
     renderer: 'terrain' })));
   const posts = [];
   for (const p of lots) {
+    if (p.observedCars) {
+      for (const { id, c: [x,z], yaw, roof } of surveyedParkingSpots(p)) {
+        carSpots.push({ id, x, z, yaw, roof, h: terrainH(x,z) + 0.05 });
+      }
+      continue;
+    }
     /* an entrance square is gravel without cars, and a motorhome lot gets its
        motorhomes from the scenery batch instead of cars */
     if (M.infra.objectPlacement === 'mapped-only' || p.cars === false || p.vehicles === 'motorhome') continue;
@@ -4140,7 +4147,7 @@ const PARKING_RENDER_PROOFS = [];
    built in Blender) in the same places, its body in the same three paints with
    a little of each car's own, two instanced draws; ?props=0 is the boxes */
 const PARKED_CARS_MODELLED = new URLSearchParams(location.search).get('props') !== '0';
-const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== 'mapped-only'
+const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && (M.infra.objectPlacement !== 'mapped-only' || carSpots.length)
   ? loadPaintedProp({ asset: PARKED_CAR_ASSET, baseUrl: import.meta.env.BASE_URL })
     .catch(error => { console.warn('parked car:', error.message); return null; })
   : Promise.resolve(null);
@@ -4163,8 +4170,9 @@ const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== '
       const pick = hash2(Math.round(csp.x * 5), Math.round(csp.z * 5));
       const bucket = pick < 0.55 ? 0 : pick < 0.85 ? 1 : 2;
       /* each bucket's two paints, and a little of each car's own between them */
-      const colour = new THREE.Color(PAINTS[bucket][0]).lerp(new THREE.Color(PAINTS[bucket][1]), hash2(k, 31) * (bucket === 2 ? 1 : 0.35));
-      const sc = 0.94 + hash2(k, bucket) * 0.14;
+      const colour = csp.roof ? new THREE.Color(CAR_ROOFS[csp.roof])
+        : new THREE.Color(PAINTS[bucket][0]).lerp(new THREE.Color(PAINTS[bucket][1]), hash2(k, 31) * (bucket === 2 ? 1 : 0.35));
+      const sc = csp.roof ? 1 : 0.94 + hash2(k, bucket) * 0.14;
       return { colour, matrix: new THREE.Matrix4().compose(new THREE.Vector3(csp.x, csp.h, csp.z),
         new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), csp.yaw), new THREE.Vector3(sc, sc, sc)) };
     });
@@ -4174,23 +4182,23 @@ const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== '
   } else if (carSpots.length) {
     const body = mergeGeos([(() => { const g = new THREE.BoxGeometry(1.76, 0.6, 4.35); g.translate(0, 0.58, 0); return g; })(),
                             (() => { const g = new THREE.BoxGeometry(1.6, 0.52, 2.05); g.translate(0, 1.12, -0.15); return g; })()]);
-    const PALETTES = [[0xd8d9d6, 0xb4b6b8], [0x2b2d30, 0x6f7275], [0x7e2a24, 0x2a3a55]];
-    const buckets = [[], [], []];
+    const palette = [0xd8d9d6, 0x2b2d30, 0x7e2a24];
+    const buckets = new Map();
     for (const csp of carSpots) {
       const k = hash2(Math.round(csp.x * 5), Math.round(csp.z * 5));
-      buckets[k < 0.55 ? 0 : k < 0.85 ? 1 : 2].push(csp);
+      const colour = CAR_ROOFS[csp.roof] ?? palette[k < 0.55 ? 0 : k < 0.85 ? 1 : 2];
+      if (!buckets.has(colour)) buckets.set(colour, []);
+      buckets.get(colour).push(csp);
     }
-    for (let bkt = 0; bkt < 3; bkt++) {
-      const list = buckets[bkt];
-      if (!list.length) continue;
+    for (const [colour, list] of buckets) {
       const mat = new THREE.MeshStandardNodeMaterial({
-        color: new THREE.Color(PALETTES[bkt][0]), roughness: 0.35, metalness: 0.55, flatShading: true });
+        color: new THREE.Color(colour), roughness: 0.35, metalness: 0.55, flatShading: true });
       const im = new THREE.InstancedMesh(body, mat, list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
       for (let k = 0; k < list.length; k++) {
         const csp = list[k];
         v3.set(csp.x, csp.h, csp.z);
-        const sc = 0.94 + hash2(k, bkt) * 0.14;
+        const sc = csp.roof ? 1 : 0.94 + hash2(k, palette.indexOf(colour)) * 0.14;
         s3.set(sc, sc, sc);
         q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), csp.yaw);
         im.setMatrixAt(k, m4.compose(v3, q, s3));

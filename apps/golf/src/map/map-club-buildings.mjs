@@ -59,9 +59,22 @@ export const buildingCentre = building => building.feet[4];
 
 // Open shelters have measured faces on both sides of their roof. A grid extrusion
 // would add a solid wall across each bay. Their RH2000 reference uses the tile's datum.
-function openBuildingFaces({openMesh, palette}, datum) {
+function openBuildingFaces({openMesh, palette}, datum, heightAt) {
   const {referenceLevel,vertices,faces} = openMesh;
   const ground = referenceLevel - datum;
+  // On exaggerated relief a rigid floor needs the same rise as the highest
+  // terrain touching its foundation. Buried feet follow their own elevation
+  // so the foundation still reaches the hillside on its downhill side.
+  const groundHeights = new Map();
+  const buried = vertices.map(([x, y, z]) => {
+    const key = x + ',' + z;
+    if (!groundHeights.has(key)) groundHeights.set(key, heightAt(x / 100, z / 100));
+    const soil = groundHeights.get(key);
+    return Number.isFinite(soil) && ground + y / 100 <= soil ? soil : null;
+  });
+  let support = ground;
+  for (const soil of buried) if (soil !== null) support = Math.max(support, soil);
+  const reliefOffsets = vertices.map(([, y], i) => buried[i] === null ? support - ground : y / 100);
   const mesh = [];
   for (const [ia,ib,ic,tint] of faces) {
     const a=vertices[ia], b=vertices[ib], c=vertices[ic];
@@ -71,14 +84,17 @@ function openBuildingFaces({openMesh, palette}, datum) {
     const length=Math.hypot(nx,ny,nz);
     if (!length) continue;
     const colour=palette[tint].map(byte=>byte/255);
-    for (const [x,y,z] of [a,b,c]) mesh.push(x/100,y/100,z/100,ground,nx/length,ny/length,nz/length,...colour,1);
+    for (const i of [ia,ib,ic]) {
+      const [x,y,z] = vertices[i];
+      mesh.push(x/100,y/100,z/100,ground,nx/length,ny/length,nz/length,...colour,1,reliefOffsets[i]);
+    }
   }
   return new Float32Array(mesh);
 }
 
 export function raiseClubBuilding(building, heightAt, datum = 0) {
   if (building.openMesh) return Number.isFinite(heightAt(...buildingCentre(building)))
-    ? openBuildingFaces(building, datum) : new Float32Array(0);
+    ? openBuildingFaces(building, datum, heightAt) : new Float32Array(0);
   const { cols, rows, cell, angle, origin, palette } = building;
   const heights = decode(building.heights, Uint16Array), colours = decode(building.colours, Uint8Array);
   const levels = building.feet.map(([x, z]) => heightAt(x, z)).filter(Number.isFinite);
@@ -115,7 +131,7 @@ export function raiseClubBuilding(building, heightAt, datum = 0) {
   const turn = (nu, ny, nv) => [nu * cos - nv * sin, ny, nu * sin + nv * cos];
   const vertex = (u, up, v, normal, colour) => {
     const [x, z] = world(u, v);
-    out.push(x, up, z, ground, normal[0], normal[1], normal[2], colour[0], colour[1], colour[2], 1);
+    out.push(x, up, z, ground, normal[0], normal[1], normal[2], colour[0], colour[1], colour[2], 1, 0);
   };
   const wallColour = building.wall.map(value => value / 255);
   /* A triangle's own normal, faced upward or outward from the building's side. */

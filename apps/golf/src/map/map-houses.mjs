@@ -6,8 +6,9 @@
 /* x, height above its ground, z, ground, normal, colour, and which foot it takes:
    0 a house raised from its footprint, 1 a club's own modelled building (map-gl.mjs). */
 import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from '../engine/range-poles.mjs';
+import { parkedCarFaces } from '../engine/surveyed-parking.mjs';
 
-export const HOUSE_FLOATS = 11;
+export const HOUSE_FLOATS = 12; // includes the relief offset above the physical ground datum
 
 function raisedEquipment(items, heightAt, facesFor) {
   const out = [];
@@ -16,13 +17,14 @@ function raisedEquipment(items, heightAt, facesFor) {
     if (!Number.isFinite(ground)) continue;
     for (const { corners, normal, colour: hex = RANGE_POLE_COLOUR } of facesFor(item)) {
       const colour = [16, 8, 0].map(shift => ((hex >> shift) & 255) / 255);
-      for (const i of corners.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ground, ...normal, ...colour, 1);
+      for (const i of corners.length === 3 ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ground, ...normal, ...colour, 1, 0);
     }
   }
   return new Float32Array(out);
 }
 export const raiseRangePoles = (poles, heightAt) => raisedEquipment(poles, heightAt, ({ c, height }) => rangePoleFaces(c, height));
 export const raisePracticeFlags = (flags, heightAt) => raisedEquipment(flags, heightAt, ({ c }) => practiceFlagFaces(c));
+export const raiseParkedCars = (cars, heightAt) => raisedEquipment(cars, heightAt, parkedCarFaces);
 
 const DEFAULT_HEIGHT = 5.4;
 
@@ -51,7 +53,7 @@ function signedArea(ring) {
 
 export function raiseHouses(structures, heightAt) {
   const out = [];
-  const add = (x, up, z, ground, normal, colour) => out.push(x, up, z, ground, ...normal, ...colour, 0);
+  const add = (x, up, z, ground, normal, colour) => out.push(x, up, z, ground, ...normal, ...colour, 0, 0);
   structures.forEach(({ ring: source, height, roof: measured }, index) => {
     const ring = source.at(0)[0] === source.at(-1)[0] && source.at(0)[1] === source.at(-1)[1] ? source.slice(0, -1) : source;
     if (ring.length < 3) return;

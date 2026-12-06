@@ -6,6 +6,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cutCorner, raiseClubBuilding, replacedBy } from './map-club-buildings.mjs';
 import { HOUSE_FLOATS } from './map-houses.mjs';
+import { decodeTileHeights, sampleTile } from './map-height.mjs';
+import { verifyChunkAssetWeb } from '../../../../packages/course-v2/runtime/decode-web.mjs';
 
 const PUBLIC = path.resolve(__dirname, '../../public');
 const read = file => fs.readFileSync(path.join(PUBLIC, file));
@@ -151,6 +153,47 @@ describe('the baked records', () => {
       const marks = points.filter(p => sameTint(p,colour));
       expect(marks.length).toBeGreaterThan(0);
       expect(Math.min(...marks.map(u))).toBeGreaterThan(backing);
+    }
+  });
+
+  it('keeps both bay floors level and above the rendered two-metre terrain triangles at every map relief', async () => {
+    const shelter = JSON.parse(read(index.grounds.tjusta.file)).buildings.find(b => b.id === 'range-shelter');
+    const layout = v2.find(c => c.groundId === 'tjusta');
+    const ground = JSON.parse(read(JSON.parse(read(layout.manifest.url)).groundManifest.url));
+    const {easting, northing, heightRH2000:datum} = ground.frame.origin;
+    const [x,z] = shelter.feet[4];
+    const tile = ground.tiles.find(({lod,bounds:b}) => lod === 0 && easting+x >= b.minEasting &&
+      easting+x <= b.maxEasting && northing-z >= b.minNorthing && northing-z <= b.maxNorthing);
+    const reference = tile.layers.terrain;
+    const {header,payload} = await verifyChunkAssetWeb(reference, read(reference.url));
+    const {heights} = decodeTileHeights(payload, header.grid, datum);
+    const x0 = tile.bounds.minEasting-easting, z0 = northing-tile.bounds.maxNorthing;
+    const size = tile.bounds.maxEasting-tile.bounds.minEasting;
+    const heightAt = (x,z) => sampleTile(heights,(x-x0)/size,(z-z0)/size);
+    const points = vertices(raiseClubBuilding(shelter,heightAt,datum));
+    const renderedTerrain = (x,z) => {
+      const step = size/128, ox = x0+step*Math.floor((x-x0)/step), oz = z0+step*Math.floor((z-z0)/step);
+      const fx=(x-ox)/step, fz=(z-oz)/step;
+      const a=heightAt(ox,oz), b=heightAt(ox+step,oz), c=heightAt(ox,oz+step), d=heightAt(ox+step,oz+step);
+      return fx+fz<=1 ? a+(b-a)*fx+(c-a)*fz : d+(c-d)*(1-fx)+(b-d)*(1-fz);
+    };
+    for (const physical of [17.79,18.23]) {
+      const floors = [];
+      for (let i=0; i<points.length; i+=3) {
+        const face=points.slice(i,i+3);
+        if (face.every(p => p[5]>.999 && Math.abs(p[1]+p[3]+datum-physical)<.006)) floors.push(face);
+      }
+      expect(floors).toHaveLength(2);
+      for (const relief of [1,1.5,2,3]) {
+        const tops=floors.flat().map(p=>p[1]+p[3]*relief+(relief-1)*p[11]);
+        expect(Math.max(...tops)-Math.min(...tops)).toBeLessThan(.001);
+        let clearance=Infinity;
+        for (const [a,b,c] of floors) for(let u=0;u<=32;u++) for(let v=0;v<=32-u;v++) {
+          const coord=k=>a[k]+(b[k]-a[k])*u/32+(c[k]-a[k])*v/32;
+          clearance=Math.min(clearance,tops[0]-relief*renderedTerrain(coord(0),coord(2)));
+        }
+        expect(clearance, `${physical} RH2000 at ${relief}× terrain`).toBeGreaterThan(.04);
+      }
     }
   });
 
