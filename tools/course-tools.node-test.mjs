@@ -480,6 +480,7 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const quality = checkGroundQuality({ groundId: 'bro-hof' });
   assert.equal(broHof.find(f => f.about === 'quality gate').level, quality.ok ? 'ok' : 'broken',
     'the doctor must carry real canopy and crossing faults through to the ground status');
+  assert.deepEqual(broHof.filter(f => f.about === 'quality gate' && f.level === 'broken').map(f => f.text), quality.errors);
   const missingReceipts = ['brohofbuild', 'brohofcastlebuild']
     .filter(build => JSON.parse(fs.readFileSync(path.join(ROOT, build, 'mapping/ring-review.json'))).schemaVersion === 2)
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
@@ -500,6 +501,18 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const written = fs.existsSync(path.join(ROOT, 'docs/courses/ribbingsfors-walkthrough.md'));
   assert.ok(older.some(finding => finding.about === 'walkthrough' && finding.level === (written ? 'ok' : 'todo')), 'a walkthrough that is there and current holds; one that is missing is work to do');
   assert.ok(!older.some(finding => finding.about === 'ring review' || finding.about === 'sand'), 'no record is asked of a ground that never had the step');
+});
+
+test('the first quality finding names the failed input, including a real unprepared course', async () => {
+  const { groundFacts } = await import('./course-walkthrough.mjs');
+  const facts = groundFacts('tjusta');
+  const message = 'tjusta: published detailed water preparation missing';
+  // Replay the error from the first validated pack after its real water bake is present.
+  const quality = { ...facts.quality, errorMessages: [message], errors: 1 };
+  const failed = (await examine('tjusta', { ...facts, quality })).find(f => f.about === 'quality gate');
+  assert.equal(failed.level, 'broken');
+  assert.equal(failed.text, message);
+  assert.equal(failed.run, 'node tools/check-course-quality.mjs --ground tjusta --phase before-bake');
 });
 
 test('white stakes never rule a shot onto a hole\'s own fairway or green out, as Spela reads them', async () => {
