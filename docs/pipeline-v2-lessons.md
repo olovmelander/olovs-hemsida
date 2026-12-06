@@ -269,6 +269,10 @@ one change with one bake:
 - **Date the evidence at the disputed feature.** Tjusta's DTM tile contains a 2025 update, but the per-area source polygons put every square metre of six new bunkers in the April 2021 survey. The independent June 2025 stereo model is catalogued; reading its raster requires a separate product entitlement. Six cross-sections through the first fairway show gradual native and published heights under the lateral mapping fault. [Source lineage](../geo_data/course-v2/tjusta/acquisition/bunker-survey.json)
 - **Score current crowns in a harvested stand.** Two logged Tjusta plots supplied 41 of the first tree detector's 52 extra crowns. A latest-photo filter removed 27 extras on the spent training windows without losing a match. On seven different holes it removed one extra and one true crown, reaching 90.8% precision and 72.5% recall. Both failed rounds stay available with dated images, disjoint reference windows, hashes and the exact gate. [Tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
 
+### Browser release checks on 6 December 2026
+
+By 21:34 Stockholm time, 46 Cloudflare pull-request jobs on the course pipeline and its dependent repairs (#237–254) had occupied runners for 13 h 17 min 37 s. Thirteen passed, 25 failed and eight were cancelled. Failed jobs used 7 h 15 min 22 s and cancelled jobs another 1 h 28 min 59 s. The browser journey step accounted for 10 h 34 min 24 s. Six other jobs were unfinished. These totals add overlapping job durations, exclude the other workflows and main deployments, and do not estimate human attention or billing. A receiving device returning to the lobby still blocks its release even when an independent run restores the saved hole and score. The run IDs, attempt numbers and UTC endpoints identify the records available at this cutoff. [GitHub runner measurements](pipeline-audit-2026-12-06-runners.csv)
+
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 
 The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
