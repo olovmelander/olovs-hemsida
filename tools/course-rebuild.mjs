@@ -139,7 +139,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
     step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
-      node('tools/check-course-quality.mjs', '--ground', groundId),
+      node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
@@ -152,7 +152,9 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
        / --fault), and the verdict step checks that it admits the ground (the owner's decision, 27 November 2026). */
     step('pictures', 'every hole in both modes, for the reviewer (on the GPU; needs a build of what is published)', when(hasProfile, [node('tools/course-review-pictures.mjs', '--ground', groundId)])),
     step('look', 'the course-reviewer\'s blind look at every sheet, recorded', when(hasProfile, [node('tools/course-review-run.mjs', '--ground', groundId, '--record')])),
-    step('verdict', 'the reviewer\'s verdict admits the ground', when(hasProfile, [node('packages/course-workflow/visual-review.mjs', '--ground', groundId, '--check')])),
+    step('verdict', 'the baked course and the reviewer\'s verdict admit the ground', when(hasProfile, [
+      node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'after-bake'),
+      node('packages/course-workflow/visual-review.mjs', '--ground', groundId, '--check')])),
   ].filter(s => typeof s.commands === 'function' || s.commands.length);
   const index = (id, fallback) => { if (!id) return fallback; const i = plan.findIndex(s => s.id === id); if (i < 0) throw new Error(`${groundId} has no step ${id} (it has: ${plan.map(s => s.id).join(', ')})`); return i; };
   const first = index(from, 0), last = index(to, plan.length - 1);

@@ -60,6 +60,13 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    even after the current candidate has been baked. Each scoped gallery includes the affected views and one
    control from another ground. A shared map-code change runs the full map gallery. To see the exact camera
    IDs before drawing, run `node tools/gfx-gallery.mjs --course <slugs> --list` and the same with `map-gallery.mjs`.
+   After promotion, the rebuild's `quality` step uses `check-course-quality.mjs --ground <id> --phase before-bake`.
+   Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
+   when a passed validation identifies the exact promoted pack and ground, and their identity differs from
+   the released catalogue. The report names each pending routing and keeps its full-quality result red.
+   Draw the first pictures, run the GPU pass, and review the resulting candidate. The rebuild's `verdict` step
+   runs `--phase after-bake` against the published assets before admitting the visual verdict. Each selected
+   routing must have its exact pack, startup, water (or verified unsupported receipt), tints, vista and scatter.
 5. **What CI runs, run first, in a clean checkout.** This machine has private caches CI does not, so a check
    that passes here can still fail there.
 6. **Say what is not right.** A course is accepted on its walkthrough, whose numbers are generated and whose

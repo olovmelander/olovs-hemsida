@@ -312,3 +312,14 @@ Register the drawings with some greens held out. Compare the terrain with the su
 its type and position uncertainty. For reference-course qualification the doctor now shows each outstanding
 source gate and each unresolved facility fact, including the missing observation. An old release reason can
 describe what was known at that sitting.
+
+### First pictures of the unprepared candidate, 6 December 2026
+
+The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
+quality step stopped before the first pictures on the missing detailed water preparation. On the same
+source, the preliminary gate verifies the pack, course and ground bytes against the passed validation, lists
+the pending product, and allows the first pictures. Ordinary quality remains red. The post-bake release
+check independently rejects missing or stale products. On the previous served renderer, the real Stadium
+and Castle both verified all four prepared product families. Removing only Stadium's existing water from
+a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
+still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)

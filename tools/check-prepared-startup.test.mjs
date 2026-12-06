@@ -30,6 +30,10 @@ describe('prepared startup release gate', () => {
     await alteredCatalog(c => { c.courses[0].preparedTint['painted-hi'].identity = '0'.repeat(64); },
       async root => { await expect(checkPreparedStartup(root, revision)).rejects.toThrow(/stale\/missing hi tint/); });
   });
+  it('requires the actual promoted pack bytes to match the prepared water input', async () => {
+    await alteredCatalog(c => { c.courses[0].sha256 = '0'.repeat(64); },
+      async root => { await expect(checkPreparedStartup(root, revision)).rejects.toThrow(/pack\.bin: hash/); });
+  });
   it('rejects an altered compressed asset receipt', async () => {
     await alteredCatalog(c => { c.courses[0].startup.sha256 = '0'.repeat(64); },
       async root => { await expect(checkPreparedStartup(root, revision)).rejects.toThrow(/hash/); });

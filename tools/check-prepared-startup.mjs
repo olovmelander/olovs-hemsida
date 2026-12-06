@@ -44,6 +44,7 @@ export async function checkPreparedStartup(publicRoot, revisions, slugs = null) 
   for (const meta of selected) {
     const entry = v2.courses.find(c => c.slug === meta.slug); assert.ok(entry, `${meta.slug}: missing v2`);
     const revision = revisions[meta.slug]; assert.match(revision ?? '', /^[a-f0-9]{64}$/, `${meta.slug}: the build has no source revision for this course`);
+    await verified({ url: meta.packUrl, bytes: meta.bytes, sha256: meta.sha256 });
     const course = JSON.parse(await verified(entry.manifest));
     const ground = JSON.parse(await verified(course.groundManifest));
     const startupBytes = await verified(meta.startup), startup = JSON.parse(startupBytes);
