@@ -10,7 +10,7 @@ import { loadTracedWater } from '../course-pack/traced-water.mjs';
 import { writePack } from '../course-pack/lib.mjs';
 import { loadProduction, pinned, readPinned, stageOutput, writeBytes, validateCanopySidecar } from './production-inputs.mjs';
 import { configuredWorkflow, verifyCaptureCandidate, STAGE_CODE } from './production.mjs';
-import { mappingReview, writeReview } from './production-mapping.mjs';
+import { geometryFeatures, mappingReview, writeReview } from './production-mapping.mjs';
 import { compareFinest, readRingLevels, executeProductionStage } from './production-stages.mjs';
 import { emptyRepository, buildCandidateFixture, tidy } from './test-fixture.mjs';
 import { digest, readJson, writeJson, fileDigest, importClosure } from './io.mjs';
@@ -118,6 +118,31 @@ test('per-hole review keeps shared context separate, flags absent polygons and n
   assert.equal(reviewFile, 'output/stages/mapping/review/review.json');
   assert(fs.existsSync(path.join(root, reviewFile)));
   assert.equal(plan.status, 'not-run');
+});
+
+test('a dry crossing never becomes water on a review photo, while observed banks and pond islands are retained', () => {
+  const banks = [[[10, 4], [10, 6]], [[14, 4], [14, 6]]];
+  const line = [[10, 5], [14, 5]];
+  const island = [[1, 1], [1, 2], [2, 1]];
+  const features = geometryFeatures({ holes: [], water: [{ id: 'pond', ring: [[0, 0], [8, 0], [0, 8]], innerRings: [island] }],
+    streams: [
+      { id: 'crossing', line, contextOnly: true, waterSurfaceStatus: 'no-distinct-open-water' },
+      { id: 'damp', line, reviewedBanks: banks, contextOnly: true, waterSurfaceStatus: 'vegetated-channel' },
+      { id: 'open', line, reviewedBanks: banks }, { id: 'ordinary', line },
+    ] }, 'course');
+  const [pond, dry, damp, open, ordinary] = features;
+  assert.deepEqual(pond.rings[1], island);
+  for (const f of [dry, damp]) {
+    assert.equal(f.overlayRole, 'drainage-context');
+    assert.notEqual(f.category, 'water');
+  }
+  assert.equal(dry.closed, false);
+  assert.deepEqual(open.rings, [[[10, 4], [14, 4], [14, 6], [10, 6]]]);
+  assert.equal(open.closed, true);
+  assert.deepEqual(damp.rings, open.rings);
+  assert.equal(open.category, 'water');
+  assert.equal(ordinary.category, 'water');
+  assert.equal(ordinary.closed, false);
 });
 
 test('raw terrain reader verifies dimensions, georeferencing, sample validity and hashes', t => {

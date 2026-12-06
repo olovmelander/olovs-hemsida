@@ -34,11 +34,11 @@ export function migrateModel(model, manifest) {
 
 export function geometryFeatures(model, slug) {
   const features = [];
-  const add = (category, hole, value, id, closed = true) => {
+  const add = (category, hole, value, id, closed = true, overlayRole) => {
     const rings = value?.ring ? [value.ring, ...(value.innerRings || [])] : value?.rings;
     const points = rings || (value?.line ? [value.line] : null);
     if (!points?.length) return;
-    features.push({ id: `${slug}/${id}`, category, hole, rings: points, closed,
+    features.push({ id: `${slug}/${id}`, category, hole, rings: points, closed, ...(overlayRole ? { overlayRole } : {}),
       lineage: value.reviewId || value.sourceId || value.provenance || null,
       interpretationStatus: value.status || value.boundaryStatus || 'inherited-unassessed' });
   };
@@ -49,7 +49,14 @@ export function geometryFeatures(model, slug) {
     (h.bunkers || []).forEach((v, i) => add('bunkers', h.n, v, `h${h.n}/bunker/${v.reviewId || v.id || i}`));
   }
   (model.water || []).forEach((v, i) => add('water', null, v, `water/${v.id || i}`));
-  (model.streams || []).forEach((v, i) => add('water', null, v, `stream/${v.id || i}`, false));
+  for (const [i, stream] of (model.streams || []).entries()) {
+    const id = `stream/${stream.id || i}`;
+    const context = stream.contextOnly || ['vegetated-channel', 'no-distinct-open-water'].includes(stream.waterSurfaceStatus);
+    const banks = stream.reviewedBanks;
+    const polygon = banks?.length >= 2;
+    const shape = polygon ? { ...stream, ring: [...banks.map(pair => pair[0]), ...banks.map(pair => pair[1]).reverse()] } : stream;
+    add(context ? 'infrastructure' : 'water', null, shape, id, polygon, context ? 'drainage-context' : undefined);
+  }
   for (const [kind, values] of Object.entries(model.infra || {})) {
     if (Array.isArray(values)) values.forEach((v, i) => add('infrastructure', null, v, `${kind}/${v.id || i}`, !v.line));
   }
@@ -132,7 +139,8 @@ export function writeReview(ctx, out, report) {
     const [west, south, east, north] = panel.extentEPSG3006, width = east - west, height = north - south;
     const geometries = panel.featureIds.map(id => features.get(id)).map(f => {
       const d = f.rings.map(r => r.map(([x, y], i) => `${i ? 'L' : 'M'}${(x-west).toFixed(3)},${(north-y).toFixed(3)}`).join(' ') + (f.closed ? 'Z' : '')).join(' ');
-      return `<path d="${d}" fill="${f.closed ? COLORS[f.category] : 'none'}" fill-opacity="0.3" fill-rule="evenodd" stroke="${COLORS[f.category]}" stroke-width="0.8"><title>${escape(f.id)}</title></path>`;
+      const colour = f.overlayRole === 'drainage-context' ? '#a48667' : COLORS[f.category];
+      return `<path d="${d}" fill="${f.closed ? colour : 'none'}" fill-opacity="0.3" fill-rule="evenodd" stroke="${colour}" stroke-width="0.8"><title>${escape(f.id)}${f.overlayRole ? ' (drainage context)' : ''}</title></path>`;
     }).join('\n');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><title>${escape(panel.id)} — vector inspection, no geographic approval</title><rect width="100%" height="100%" fill="#f3f3ec"/>${geometries}</svg>\n`;
     writeBytes(ctx.root, `${out}/${panel.id}.svg`, svg);
@@ -156,7 +164,6 @@ export function compileMapping(ctx, out) {
       assert(h.line.length >= 2); assert(h.green?.ring?.length >= 3);
     });
     const migrated = migrateModel(model, source);
-    models[c.slug] = migrated;
     writeJson(ctx.root, `${out}/models/${c.slug}.epsg3006.json`, { schemaVersion: 1, groundId: ctx.groundId,
       source: c.model, ...migrated });
     // the ground's traced water, once it is traced and looked at (tools/water-trace.mjs), as every pack takes it
@@ -167,7 +174,13 @@ export function compileMapping(ctx, out) {
     for (const [key, stream] of [['HF0', decoded.s0], ['HF1', decoded.s1]]) {
       assert.equal(inflateStream(stream).length, decoded.header[key].nx * decoded.header[key].nz * 2, 'heightfield stream size mismatch');
     }
-    assert.equal(JSON.parse(inflateStream(decoded.sv)).holes.length, c.holes);
+    const vectors = JSON.parse(inflateStream(decoded.sv));
+    assert.equal(vectors.holes.length, c.holes);
+    // Review the same shores, islands, wet banks and drainage classes that left the packer.
+    // The full retained-model migration above remains available as a separate audit product.
+    const { origin, mPerLat, mPerLon } = model;
+    const hydro = migrateModel({ origin, mPerLat, mPerLon, water: vectors.water, streams: vectors.streams }, source).geometry;
+    models[c.slug] = { geometry: { ...migrated.geometry, water: hydro.water, streams: hydro.streams } };
     const packUrl = `courses/${c.slug}/pack.bin`;
     writeBytes(ctx.root, `${out}/public/${packUrl}`, pack);
     const entry = { ...c.player, par: card.holes.reduce((n, h) => n + h.par, 0), holes: c.holes,
