@@ -41,7 +41,7 @@ def native_nir(dataset, east, north):
     from rasterio.windows import Window
     columns = (east - dataset.bounds.left) / dataset.res[0] - .5
     rows = (dataset.bounds.top - north) / dataset.res[1] - .5
-    c, r = int(columns.min()), int(rows.min())
+    c, r = int(np.floor(columns.min())), int(np.floor(rows.min()))
     window = Window(c, r, int(columns.max()) - c + 2, int(rows.max()) - r + 2)
     if c < 0 or r < 0 or c + window.width > dataset.width or r + window.height > dataset.height:
         raise ValueError(f"{dataset.name}: a section falls outside the flight")
@@ -110,18 +110,31 @@ def approach_controls(config_path, write):
                 coords, missed = measured_channel(line, reach, [datasets[key] for key in reach["flights"]])
                 kind = "MultiLineString"
                 print(f"{reach['id']}: {len(coords)} bank pairs, {missed} sections use adjacent observations")
-            else:
+            elif reach["type"] == "no-distinct-open-water":
                 coords = np.round(list(substring(line, reach["fromMetres"], reach["toMetres"]).coords), 2).tolist()
                 kind = "LineString"
+            else:
+                raise ValueError(f"{reach['id']}: unsupported observation {reach['type']}")
             props = {k:reach[k] for k in ("sourceWayId","sourceLineSha256","fromMetres","toMetres")}
             props["observation"] = {"type":reach["type"], "source":controls["source"],
                                     "evidence":controls["evidenceId"], "note":reach["note"]}
             authored.append({"type":"Feature","id":reach["id"],"properties":props,"geometry":{"type":kind,"coordinates":coords}})
-    ids = {f["id"] for f in authored}
+    ids = {feature["id"] for feature in authored}
+    if len(ids) != len(authored):
+        raise ValueError("the channel survey repeats a reach ID")
+    owned, other = [], []
+    for feature in collection["features"]:
+        evidence = feature["properties"].get("observation", {}).get("evidence")
+        if evidence == controls["evidenceId"]:
+            owned.append(feature)
+        else:
+            if feature["id"] in ids:
+                raise ValueError(f"{feature['id']}: already owned by another channel survey")
+            other.append(feature)
     if write:
-        collection["features"] = [f for f in collection["features"] if f["id"] not in ids] + authored
+        collection["features"] = other + authored
         destination.write_bytes((json.dumps(collection, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
-    elif [f for f in collection["features"] if f["id"] in ids] != authored:
+    elif owned != authored:
         raise ValueError("published approach bank or dry-reach controls differ from the dated measurements")
 
 
