@@ -67,7 +67,7 @@ import { TAU, clampf, hyp, lerp, smooth, rightOf, polyLen, alongLine, lineBearin
    threshold, or feeds a smoothstep that has saturated, passes the threshold
    and stops paying for an answer it would not use. */
 import { ringSDIndexed as ringSD, distToLineIndexed as distToLine, inRingIndexed } from './engine/ring-index.mjs';
-import { bakeImpostorAtlas, createImpostorMaterial, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
+import { bakeImpostorAtlas, createImpostorMaterial, setBareBranchBlending, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
 import { makeGhibliFoliageMaterial, makeGhibliBirchBarkMaterial, setFoliageLighting, foliageBack, barkSurface, shadeShrubSprigs } from './engine/ghibli-foliage-material.mjs';
 import { treeTemplateBounds, includeTreeBounds } from './engine/tree-bounds.mjs';
 import { drawOutOfBoundsOverlay } from './engine/ob-map-overlay.mjs';
@@ -2494,7 +2494,7 @@ lightingEnvironment.setPreset(INITIAL_NU ? `${INITIAL_PRESET}:${JSON.stringify(I
    drawn and their impostors are baked again from the wood alone, at the next frame, so a bake never
    runs inside a compile (applyBareTrees). The ice on a lake takes the light level snow takes. */
 const WINTER = { snow: false, bare: false, bareDrawn: false, rebake: false, rebakes: 0, rebakeMs: 0,
-  crowns: [], cover: [], water: [], impostors: [] };
+  crowns: [], cover: [], water: [], impostors: [], temporalBranches: [] };
 const uIceLight = uniform(new THREE.Color(1, 1, 1));
 function applyWinter(p) {
   WINTER.snow = SNOW_ON && (p.snow ?? 0) > 0.5;
@@ -2507,12 +2507,21 @@ function applyWinter(p) {
   uIceLight.value.copy(sun.color).multiplyScalar(sun.intensity * sunUp)
     .add(hemi.color.clone().multiplyScalar(hemi.intensity)).multiplyScalar(1 / Math.PI);
 }
+function treeImpostorMaterial(atlas, options) {
+  const material = createImpostorMaterial(atlas, options);
+  if (TEMPORAL_AA && atlas.foliage && isBroadleaf(atlas.foliage.key)) {
+    WINTER.temporalBranches.push(material);
+    if (WINTER.bareDrawn) setBareBranchBlending(material, true);
+  }
+  return material;
+}
 function applyBareTrees() {
   if (!WINTER.rebake || !TREE_LOD.ready) return;
   WINTER.rebake = false;
   const started = performance.now(), bare = WINTER.bare;
   for (const im of WINTER.crowns) im.visible = !bare;
   for (const { atlas, args } of WINTER.impostors) bakeImpostorAtlas(renderer, { ...args, into: atlas, bare });
+  for (const material of WINTER.temporalBranches) setBareBranchBlending(material, bare);
   WINTER.bareDrawn = bare;
   WINTER.rebakes++;
   WINTER.rebakeMs = Math.round(performance.now() - started);
@@ -5927,9 +5936,9 @@ const TREE_LOD = {
   }
   const impostorBatch = (s, atlas, capacity, label) => {
     const geo = createImpostorGeometry(capacity);
-    const mat = createImpostorMaterial(atlas, {
+    const mat = treeImpostorMaterial(atlas, {
       /* the authored birches turn to deep amber, so their impostors take the preset's gold darkened to match */
-      crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, temporalCoverage: TEMPORAL_AA, debug: TREE_LOD.debug, fade: true,
+      crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, fade: true,
       backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic,
       crownSun: CROWN_SUN_FITS.get(atlas) ?? null,
     });
@@ -6870,7 +6879,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     for (const [s, groups] of vistaForms.entries()) for (const [v, list] of groups.entries()) {
       if (!list.length) continue;
       const geo = createImpostorGeometry(list.length);
-      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, temporalCoverage: TEMPORAL_AA, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
+      const mat = treeImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
       const posA = geo.getAttribute('aImpostorPos'), parA = geo.getAttribute('aImpostorParam');
       const form = GHIBLI.species[s].variants[v];
       const th = GHIBLI.summary.woodland ? form.templateHeight : SPECIES[s].templateHeight || 13;
