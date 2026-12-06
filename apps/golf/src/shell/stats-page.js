@@ -487,7 +487,8 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   // replay launcher as the control to restore on this Statistics entry.
   body.addEventListener('click', event => event.target.closest('a[data-relive-round]')?.focus({ preventScroll: true }));
   const header = el.querySelector('.st-top');
-  const pageTabs = [...header.querySelectorAll('[data-stats-tab]')];
+  const modeSwitcher = header.querySelector('.st-page-tabs-wrap');
+  const pageTabs = [...modeSwitcher.querySelectorAll('[data-stats-tab]')];
   const toolbar = header.querySelector('.st-toolbar');
   const nav = header.querySelector('.st-tabs');
   const jumpButtons = [...nav.querySelectorAll('[data-jump]')];
@@ -517,7 +518,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   for (const btn of pageTabs) {
     btn.addEventListener('click', () => switchStatsTab(btn.dataset.statsTab));
   }
-  header.querySelector('.st-page-tabs')?.addEventListener('keydown', e => {
+  modeSwitcher.addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
     const idx = pageTabs.findIndex(b => b.dataset.statsTab === state.tab);
@@ -540,12 +541,15 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   }
   el.setFiltersOpen = setFiltersOpen;
   const closeFilters = () => onFiltersClose ? onFiltersClose() : setFiltersOpen(false);
-  function placeFilters() {
+  function placeControls() {
+    // The view switch stays reachable at the top. Only the section shortcuts follow the reader down a phone screen.
+    if (compact.matches) header.after(modeSwitcher);
+    else toolbar.before(modeSwitcher);
     if (!compact.matches && dialog.open) closeFilters();
     el.querySelector(compact.matches ? '[data-sheet-filters]' : '[data-inline-filters]').append(filters);
   }
-  placeFilters();
-  compact.addEventListener('change', placeFilters);
+  placeControls();
+  compact.addEventListener('change', placeControls);
   toggle.onclick = () => onFiltersOpen ? onFiltersOpen() : setFiltersOpen(true);
   dialog.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeFilters(); });
