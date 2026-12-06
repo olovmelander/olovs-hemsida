@@ -98,26 +98,51 @@ export function createPlayCamera({ camera, heightAt }) {
     },
     /** At the strike: the eye holds where it is while the ball climbs away. */
     launch() { launchEye.copy(eye); },
-    /** Through a flight: watch it climb from behind the golfer, then come down from beside the landing. */
-    flight(ball, velocity, { landing, start, progress, putt = false }) {
+    /** Through a flight: broadcast cut with tree-aware open-side selection, or smooth trailing follow-cam. */
+    flight(ball, velocity, { landing, start, progress, putt = false, trees = null, mode = 'broadcast' }) {
       const horizontal = new THREE.Vector3(velocity.x, 0, velocity.z);
       const along = horizontal.lengthSq() > 1e-4 ? horizontal.normalize() : new THREE.Vector3().subVectors(landing, start).setY(0).normalize();
       if (putt) {
         goalEye.copy(ball).addScaledVector(along, -2.6).addScaledVector(UP, 1.1);
         keepAbove(goalEye, .9); goalLook.copy(ball); stiffness = 4; return;
       }
+      if (mode === 'follow') {
+        const back = 6.5 + Math.min(7, ball.y - heightAt(ball.x, ball.z) * 0.25);
+        goalEye.copy(ball).addScaledVector(along, -Math.max(5.5, Math.min(12, back))).addScaledVector(UP, 2.4);
+        keepAbove(goalEye, 1.8);
+        goalLook.copy(ball).lerp(landing, 0.28);
+        stiffness = 4.6;
+        return;
+      }
       if (progress < .42) {
-        // The broadcast shot: from behind the golfer, the eye rises a little and tracks the ball.
-        goalEye.copy(launchEye).addScaledVector(UP, 1.2 * Math.min(1, progress / .3));
+        // The broadcast shot: from behind the golfer, the eye rises gently and tracks the ball.
+        goalEye.copy(launchEye).addScaledVector(UP, 1.35 * Math.min(1, progress / .32));
         goalLook.copy(ball);
         stiffness = 5;
       } else {
-        // Beside the landing, a little short of it and off to the side, raised.
+        // Pick whichever side of the landing zone is clearest of tree crowns (never park behind a pine).
         const line = new THREE.Vector3().subVectors(landing, start).setY(0);
-        const length = line.length(); line.normalize();
+        const length = line.length();
+        if (length > 1e-4) line.multiplyScalar(1 / length); else line.set(0, 0, 1);
         const side = new THREE.Vector3().crossVectors(UP, line);
         const away = Math.min(28, 8 + length * .09);
-        goalEye.copy(landing).addScaledVector(line, -away * .9).addScaledVector(side, away * .55).addScaledVector(UP, 4 + away * .3);
+        const candPos = sgn => new THREE.Vector3().copy(landing)
+          .addScaledVector(line, -away * .9)
+          .addScaledVector(side, away * .55 * sgn)
+          .addScaledVector(UP, 4.2 + away * .3);
+        const rightCand = candPos(1);
+        let chosen = rightCand;
+        if (trees?.near) {
+          const scoreTrees = pt => trees.near(pt.x, pt.z, 6).reduce((acc, t) => acc + (Math.hypot(pt.x - t.x, pt.z - t.z) < t.radius + 3.2 ? 1 : 0), 0);
+          const rHits = scoreTrees(rightCand);
+          if (rHits > 0) {
+            const leftCand = candPos(-1);
+            const lHits = scoreTrees(leftCand);
+            if (lHits < rHits) chosen = leftCand;
+            else chosen.y += 4.5; // both sides wooded: rise gracefully above canopy edge
+          }
+        }
+        goalEye.copy(chosen);
         goalLook.copy(ball);
         stiffness = 2.6;
       }

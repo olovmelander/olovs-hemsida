@@ -6,6 +6,7 @@
    shaded: the shader lays the sun and the relief over it. A second, smaller
    picture says what each surface is (water, mown turf, sand), so the shader can
    give each its own finish. */
+import { softened } from './softened-ring.mjs';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { drawShores, shoreSprites } from './map-shores.mjs';
 import { canopyAlpha } from './map-trees.mjs';
@@ -125,21 +126,7 @@ function box(points, pad = 0) {
   return { x0: x0 - pad, z0: z0 - pad, x1: x1 + pad, z1: z1 + pad };
 }
 
-/* Some outlines came off a raster and step at its cells. Drawn, never measured:
-   two rounds of corner-cutting ease the stairs without moving an edge a golfer
-   reads, and no distance is ever taken from a painted fairway. */
-export function softened(ring, rounds = 2) {
-  let points = ring;
-  for (let round = 0; round < rounds; round++) {
-    const next = [];
-    for (let i = 0; i < points.length; i++) {
-      const [ax, az] = points[i], [bx, bz] = points[(i + 1) % points.length];
-      next.push([ax * 0.75 + bx * 0.25, az * 0.75 + bz * 0.25], [ax * 0.25 + bx * 0.75, az * 0.25 + bz * 0.75]);
-    }
-    points = next;
-  }
-  return points;
-}
+export { softened };
 
 const shape = (points, path, pad = 0) => ({ path, ...box(points, pad) });
 const polygons = (rings, pad = 0) => rings.map(ring => shape(ring, ringPath(ring), pad));

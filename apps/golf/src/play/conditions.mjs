@@ -31,15 +31,29 @@ export const LIGHT_DAY = Object.freeze({
 /** The air's density at a temperature (kg/m3), the ball's 1.2 at 20 °C. */
 export const airDensity = tempC => BALL.rho * 293.15 / (273.15 + tempC);
 
+/* Configurable green speeds (Stimpmeter) and Gimme circles (TrackMan VG3 / GSPro standard). */
+export const GREEN_SPEEDS = Object.freeze({
+  soft:     { label: 'Mjuk (8)',      stimp: 8,  mul: 1.25 },
+  standard: { label: 'Standard (10)', stimp: 10, mul: 1.00 },
+  tour:     { label: 'Tour (12)',     stimp: 12, mul: 0.82 },
+});
+export const GIMME_RANGES = Object.freeze({
+  off:    { label: 'Av',    m: 0 },
+  short:  { label: '0,5 m', m: 0.5 },
+  medium: { label: '1,5 m', m: 1.5 },
+});
+
 /**
  * The conditions of a light and a weather reading.
- *   preset   the light drawn (Nu's chosen one when Nu is on)
- *   wetness  the ground's wetness when the course says (GROUND_WETNESS), else the light's
- *   snow     whether snow lies (the winter light, or Nu in winter)
- *   weather  { tempC, gustMs, windMs } from a reading, or null
+ *   preset     the light drawn (Nu's chosen one when Nu is on)
+ *   wetness    the ground's wetness when the course says (GROUND_WETNESS), else the light's
+ *   snow       whether snow lies (the winter light, or Nu in winter)
+ *   weather    { tempC, gustMs, windMs } from a reading, or null
+ *   greenSpeed GREEN_SPEEDS key ('soft' | 'standard' | 'tour')
  */
-export function conditionsFor({ preset = 'golden', wetness = null, snow = false, weather = null } = {}) {
+export function conditionsFor({ preset = 'golden', wetness = null, snow = false, weather = null, greenSpeed = 'standard' } = {}) {
   const day = LIGHT_DAY[preset] || LIGHT_DAY.golden;
+  const speedSpec = GREEN_SPEEDS[greenSpeed] || GREEN_SPEEDS.standard;
   const wet = Math.max(0, Math.min(1, wetness ?? day.wet ?? 0)), firm = day.firm ?? 0;
   const white = snow || day.snow ? 1 : 0;
   const measured = Number.isFinite(weather?.tempC);
@@ -48,6 +62,8 @@ export function conditionsFor({ preset = 'golden', wetness = null, snow = false,
   const roll = (1 + .55 * wet) * (1 - .15 * firm) * (1 + 1.4 * white);
   const bounce = (1 - .25 * wet) * (1 + .1 * firm) * (1 - .5 * white);
   const keep = (1 - .1 * wet) * (1 + .05 * firm) * (1 - .3 * white);
+  const greenRoll = SURFACES.green.roll * roll * speedSpec.mul;
+  const stimp = Math.round(Math.max(5.5, Math.min(14.5, (10.0 * SURFACES.green.roll) / greenRoll)) * 10) / 10;
   const words = [];
   if (white) words.push('snö');
   else if (wet >= .6) words.push('blött');
@@ -62,7 +78,8 @@ export function conditionsFor({ preset = 'golden', wetness = null, snow = false,
   return {
     preset, wet, firm, snow: Boolean(white), tempC, measured, rho: airDensity(tempC),
     roll, bounce, keep, plug: Math.min(1, wet + white * .5), gust: day.gust ?? 1.3,
-    greenRoll: SURFACES.green.roll * roll,
+    greenRoll, greenSpeed: GREEN_SPEEDS[greenSpeed] ? greenSpeed : 'standard', stimp,
+    stimpLabel: `Stimp ${stimp.toFixed(1).replace('.', ',')}`,
     label: `${Math.round(tempC)} °C${words.length ? ` · ${words.join(', ')}` : ''}`,
     note: notes.join(' '),
     ball: white ? '#ff7a2a' : '#fbfaf3',
@@ -75,7 +92,7 @@ export function groundWith(c) {
   return kind => {
     if (cache.has(kind)) return cache.get(kind);
     const s = SURFACES[kind] || SURFACES.rough;
-    const out = kind === 'water' ? s : { ...s, roll: s.roll * c.roll, e: s.e * c.bounce, keep: Math.min(.95, s.keep * c.keep) };
+    const out = kind === 'water' ? s : { ...s, roll: kind === 'green' ? c.greenRoll : s.roll * c.roll, e: s.e * c.bounce, keep: Math.min(.95, s.keep * c.keep) };
     cache.set(kind, out);
     return out;
   };

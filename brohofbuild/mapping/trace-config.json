@@ -24,6 +24,7 @@
   "firstEasting": 647046.5,
   "firstNorthing": 6600616.5
  },
+ "fairwayEdgeContext": "geo_data/course-v2/bro-hof/reference/osm-context-epsg3006.geojson",
  "osm": "geo_data/course-v2/bro-hof/reference/osm-golf-epsg3006.geojson",
  "water": "geo_data/course-v2/bro-hof/mapping/water-breakgeometry-epsg3006.geojson",
  "sandDecisions": "brohofbuild/mapping/sand-decisions.json",
@@ -161,6 +162,7 @@
    "prefix": "stadium",
    "decisions": "brohofbuild/mapping/decisions.json",
    "card": "brohofbuild/reference/club-scorecard.json",
+   "fairwayEdgeEvidence": "brohofbuild/mapping/fairway-edges.json",
    "outDir": "brohofbuild/mapping"
   },
   {
@@ -168,6 +170,8 @@
    "prefix": "castle",
    "decisions": "brohofcastlebuild/mapping/decisions.json",
    "card": "brohofcastlebuild/reference/club-scorecard.json",
+   "fairwayEdgeEvidence": "brohofcastlebuild/mapping/fairway-edges.json",
+   "fitFairwayEdges": false,
    "outDir": "brohofcastlebuild/mapping"
   }
  ]

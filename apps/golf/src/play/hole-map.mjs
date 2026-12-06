@@ -52,12 +52,14 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, onDro
   const el = document.createElement('div');
   el.className = `pl-map pl-glass${small ? ' small' : ''}`;
   el.innerHTML = `<canvas class="pl-map-base" aria-hidden="true"></canvas><canvas class="pl-map-over" role="img" aria-label="Hålkarta: tryck för att sikta dit"></canvas>
+    <span class="pl-map-readout" data-map-readout hidden></span>
     <button class="pl-map-size" type="button" aria-label="${small ? 'Förstora hålkartan' : 'Förminska hålkartan'}" title="Hålkarta (M)"></button>`;
   parent.append(el);
   const base = el.querySelector('.pl-map-base'), over = el.querySelector('.pl-map-over'), sizeButton = el.querySelector('.pl-map-size');
+  const readout = el.querySelector('[data-map-readout]');
   const bctx = base.getContext('2d'), octx = over.getContext('2d');
   const raster = document.createElement('canvas'), rctx = raster.getContext('2d');
-  let frame = null, fit = null, job = null, hole = null, marks = null, w = 0, h = 0, dpr = 1, dropMode = false;
+  let frame = null, fit = null, job = null, hole = null, marks = null, w = 0, h = 0, dpr = 1, dropMode = false, hoverPt = null;
 
   function resize() {
     const r = el.getBoundingClientRect();
@@ -80,6 +82,25 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, onDro
     const [x, z] = fit.fromPx(e.clientX - r.left, e.clientY - r.top);
     if ((dropMode || e.shiftKey) && onDrop) onDrop(x, z);
     else onAim?.(x, z);
+  });
+  over.addEventListener('pointermove', e => {
+    if (small || !fit || !marks?.ball || e.pointerType === 'touch') return;
+    const r = over.getBoundingClientRect();
+    const [x, z] = fit.fromPx(e.clientX - r.left, e.clientY - r.top);
+    hoverPt = [x, z];
+    const fromBall = Math.hypot(x - marks.ball[0], z - marks.ball[1]);
+    const toPin = marks.pin ? Math.hypot(x - marks.pin[0], z - marks.pin[1]) : null;
+    if (readout) {
+      readout.textContent = `${Math.round(fromBall)} m${toPin != null ? ` · ${Math.round(toPin)} m kvar` : ''}`;
+      readout.hidden = false;
+    }
+    paintMarks();
+  });
+  over.addEventListener('pointerleave', () => {
+    if (!hoverPt) return;
+    hoverPt = null;
+    if (readout) readout.hidden = true;
+    paintMarks();
   });
 
   /* The ground, a slice at a time: colour by lie, shaded by its relief (lit from the map's top left). */
@@ -167,12 +188,39 @@ export function createHoleMap({ parent, surfaceAt, heightAt, trees, onAim, onDro
     octx.clearRect(0, 0, w, h);
     if (!fit || !marks) return;
     const P = p => fit.toPx(p[0], p[1]);
-    const { ball, aim, landing, spread, strokes = [], flight, target, pin } = marks;
+    const { ball, aim, landing, spread, strokes = [], flight, target, pin, carryRadius = null, practiceHits = null } = marks;
     // The hole's line, faint.
     if (hole?.line) {
       octx.strokeStyle = 'rgba(255,255,255,.28)'; octx.lineWidth = 1; octx.setLineDash([2, 4]);
       octx.beginPath(); hole.line.forEach((p, i) => { const q = P(p); if (i) octx.lineTo(q[0], q[1]); else octx.moveTo(q[0], q[1]); }); octx.stroke();
       octx.setLineDash([]);
+    }
+    // Subtle dashed club-carry arc (TrackMan / GSPro sightline for clearing hazards)
+    if (ball && aim && Number.isFinite(carryRadius) && carryRadius > 18) {
+      const bpx = P(ball), apx = P(aim);
+      const rPx = carryRadius * fit.scale;
+      if (rPx > 12 && rPx < Math.max(w, h) * 2.5) {
+        const ang = Math.atan2(apx[1] - bpx[1], apx[0] - bpx[0]);
+        octx.strokeStyle = 'rgba(255,255,255,.36)'; octx.lineWidth = 1.1; octx.setLineDash([4, 4]);
+        octx.beginPath(); octx.arc(bpx[0], bpx[1], rPx, ang - 0.55, ang + 0.55); octx.stroke();
+        octx.setLineDash([]);
+      }
+    }
+    // TrackMan practice shot dispersion cluster on the minimap
+    if (Array.isArray(practiceHits) && practiceHits.length) {
+      for (let i = 0; i < practiceHits.length; i++) {
+        const pt = P(practiceHits[i]);
+        const newest = i === practiceHits.length - 1;
+        octx.fillStyle = newest ? '#7df5a8' : 'rgba(130, 232, 255, 0.72)';
+        octx.strokeStyle = 'rgba(7, 20, 14, 0.75)'; octx.lineWidth = 1;
+        octx.beginPath(); octx.arc(pt[0], pt[1], newest ? 3.1 : 2.3, 0, Math.PI * 2); octx.fill(); octx.stroke();
+      }
+    }
+    // Hover rangefinder reticle
+    if (hoverPt && ball && !small) {
+      const q = P(hoverPt);
+      octx.strokeStyle = 'rgba(255,255,255,.62)'; octx.lineWidth = 1;
+      octx.beginPath(); octx.arc(q[0], q[1], 4, 0, Math.PI * 2); octx.stroke();
     }
     // Shots played on this hole.
     octx.strokeStyle = 'rgba(255,255,255,.75)'; octx.lineWidth = 1.4;
