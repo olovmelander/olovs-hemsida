@@ -199,6 +199,8 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
   if (new Set(views.map((v) => v.id)).size !== views.length) throw Error('duplicate release view');
   const indexEntries = Object.fromEntries(graph.entries.map((e) => [e.slug, identity(e)]));
   const cameraTools = [
+    'packages/course-workflow/production-mapping.mjs',
+    'packages/course-workflow/render-source-overlays.py',
     'tools/course-review-pictures.mjs',
     'tools/course-render-repro.mjs',
     'tools/course-render-coverage.mjs'
@@ -215,7 +217,7 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
     player: hashes,
     revisions,
     mapRevision: mapRendererRevision(root),
-    photo: { acquisition: pinned, windows: photoWindows },
+    photo: { acquisition: pinned, windows: photoWindows, rendererSha256: cameraSources['packages/course-workflow/render-source-overlays.py'] },
     mapTrees: trees ? identity(trees) : null,
     mapLand: land ? identity(land) : null,
     mapBuilding: map ? identity(map) : null,

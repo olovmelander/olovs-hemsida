@@ -81,16 +81,18 @@ export function ensureOverlays(groundId, root = ROOT, run = runMapping, prepared
   const base = path.join(source, option('--out'));
   const parent = path.dirname(base);
   const acquisitionSha=option('--acquisition-sha256');
+  const renderer = path.join(root, 'packages/course-workflow/render-source-overlays.py');
+  const rendererSha = sha256(fs.readFileSync(renderer, 'utf8').replaceAll('\r\n', '\n'));
   if(sha256(fs.readFileSync(path.join(planRoot,option('--acquisition'))))!==acquisitionSha)throw Error('changed source acquisition');
   const drawn = (fs.existsSync(parent) ? fs.readdirSync(parent) : []).filter(name => name.startsWith(path.basename(base)))
     .map(name => path.join(parent, name, 'report.json')).filter(file => fs.existsSync(file))
     .find(file => {
       const report=JSON.parse(fs.readFileSync(file, 'utf8'));
-      return report.reviewSha256===reviewSha && report.acquisitionSha256===acquisitionSha;
+      return report.reviewSha256===reviewSha && report.acquisitionSha256===acquisitionSha && report.rendererSha256===rendererSha;
     });
   if (drawn) return { status: 'current', out: path.dirname(drawn), review };
-  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}-${acquisitionSha.slice(0, 12)}` : base;
-  const command = [path.join(root, 'packages/course-workflow/render-source-overlays.py'), '--review', review,
+  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}-${acquisitionSha.slice(0, 12)}-${rendererSha.slice(0, 12)}` : base;
+  const command = [renderer, '--review', review,
     '--acquisition', path.join(planRoot, option('--acquisition')), '--acquisition-sha256', option('--acquisition-sha256'),
     '--source-dir', path.join(source, plan.sourceDirectory), '--out', out];
   run(command, source);
@@ -144,7 +146,7 @@ async function main() {
     const file=path.join(overlays.out,panel.image), bytes=fs.readFileSync(file);
     if(sha256(bytes)!==panel.sha256)throw Error('changed source overlay '+plan.id);
     const windows=panel.sourceWindows.map(w=>({id:w.id,sha256:w.sha256,captured:[...new Set(w.sources.map(s=>s.capturedAt?.slice(0,10)))].sort()}));
-    photos.set(plan.id,{file,sha256:panel.sha256,acquisitionSha256:source.acquisitionSha256,reviewSha256:source.reviewSha256,coverage:panel.displayCoverageFraction,windows});
+    photos.set(plan.id,{file,sha256:panel.sha256,acquisitionSha256:source.acquisitionSha256,rendererSha256:source.rendererSha256,reviewSha256:source.reviewSha256,coverage:panel.displayCoverageFraction,windows});
   }
   console.log(`photo overlays: ${overlays.status}${overlays.out ? ` (${overlays.out})` : ''}`);
   const archive = path.join(ROOT, routings[0].build, 'cache', 'visual-review');
