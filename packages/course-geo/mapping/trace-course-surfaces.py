@@ -38,7 +38,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, validate_decisions, validate_terminal_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_terminal_comparison
 
 TURF_RES = 0.4
 
@@ -241,7 +241,7 @@ def trace_course(course, ctx):
     order = [t['id'] for t in card['tees']]
     greens_mask = nd.binary_closing(prob[0] > 0.4, iterations=3)
     features, routes, report = [], [], []
-    greens, pads_by_hole, route_lines = {}, {}, {}
+    greens, green_exclusions, pads_by_hole, route_lines = {}, {}, {}, {}
     for key in sorted(dec['holes'], key=int):
         n, hole = int(key), dec['holes'][key]
         g = hole['green']
@@ -271,6 +271,16 @@ def trace_course(course, ctx):
         if dec.get('greenOpenMetres'):
             clear = tt.largest(poly.difference(ctx['bunkerAvoid'])) or poly
             poly = tt.largest(clear.buffer(-dec['greenOpenMetres']).buffer(dec['greenOpenMetres'])) or clear
+        # Turf removed by a photographed collar correction is still collar. Hold that outer mowing
+        # boundary for fairway classification and exclusion, independently of the inner putting line.
+        green_exclusions[n] = poly
+        # A local edge correction preserves the existing line of play when its target remains on the green.
+        route_target = poly.centroid if poly.contains(poly.centroid) else poly.representative_point()
+        if 'reviewedArc' in g:
+            poly = reviewed_green_arc(g['reviewedArc'], poly, ctx['config'], ctx['rasterSha'])
+            if not poly.contains(route_target):
+                raise ValueError(f'hole {n}: reviewed green arc removes the existing route target; review the routing')
+            st = {**st, 'reviewedArc': g['reviewedArc']['id']}
         greens[n] = poly
         features.append(tt.feature(f"{course['prefix']}-green-{n:02d}", 'green', poly, hole=n, sourceId=ctx['imageId'], start=src, edge=st))
         report.append(dict(hole=n, kind='green', start=src, area=round(poly.area, 1), **st))
@@ -303,7 +313,7 @@ def trace_course(course, ctx):
             fid = f"{course['prefix']}-tee-{n:02d}-{k}"
             pads.append(dict(id=fid, poly=poly, tees=spec['tees'], src=src, st=st))
         back = next(p for p in pads if order[0] in p['tees'])
-        c = greens[n].centroid if greens[n].contains(greens[n].centroid) else greens[n].representative_point()
+        c = route_target
         route = [(back['poly'].centroid.x, back['poly'].centroid.y), *[tuple(b) for b in hole['bends']], (c.x, c.y)]
         marks = {}
         for p in pads:
@@ -323,7 +333,7 @@ def trace_course(course, ctx):
                        'properties': {'kind': 'hole', 'hole': n, 'par': rows[n]['par'], 'lengthMetres': round(LineString(route).length, 1)},
                        'geometry': {'type': 'LineString', 'coordinates': [[round(x, 2), round(y, 2)] for x, y in route]}})
         pads_by_hole[n], route_lines[n] = pads, LineString(route)
-    return dict(features=features, routes=routes, report=report, greens=greens, pads=pads_by_hole, lines=route_lines, dec=dec)
+    return dict(features=features, routes=routes, report=report, greens=greens, greenExclusions=green_exclusions, pads=pads_by_hole, lines=route_lines, dec=dec)
 
 
 def fairways_by_hole(courses, ctx, mown, greens, reach):
@@ -372,7 +382,7 @@ def assign_fairways(courses, ctx, reach=None):
     prob, tr = ctx['prob'], ctx['tr']
     mown = nd.gaussian_filter(prob[0] + prob[1], 1.2) > 0.5
     # A green is mown whatever its colour says (shade, a dry ridge), so it never opens a hole in its own fairway.
-    greens = unary_union([g.buffer(1.0) for c in courses for g in c['out']['greens'].values()])
+    greens = unary_union([g.buffer(1.0) for c in courses for g in c['out']['greenExclusions'].values()])
     mown |= rasterize([(greens, 1)], out_shape=mown.shape, transform=tr, fill=0, dtype=np.uint8).astype(bool)
     block = unary_union([p['polygon'] for p in ctx['sandKept']] + [ctx['water']] + ctx['fairwayExclude'])
     mown &= ~rasterize([(block, 1)], out_shape=mown.shape, transform=tr, fill=0, dtype=np.uint8).astype(bool)
@@ -419,7 +429,7 @@ def split_fairways(made, images, ctx, courses, opts):
     a point of `keepWhole` ([{at: [E, N], why}]) is a reviewer's decision: it is all fairway, and is not split."""
     opts = dict(opts or {})
     keep_at = [Point(k['at']) for k in opts.pop('keepWhole', [])]
-    pads = unary_union([g.buffer(6) for c in courses for g in c['out']['greens'].values()]
+    pads = unary_union([g.buffer(6) for c in courses for g in c['out']['greenExclusions'].values()]
                        + [p['poly'].buffer(4) for c in courses for ps in c['out']['pads'].values() for p in ps])
     holes = {}
     for c, hn, poly, st in made:
@@ -462,21 +472,52 @@ def snap_fairways(made, images, ids, edge, ctx):
     return out
 
 
-def reviewed_sand_ring(review, extracted, cfg, raster_sha):
-    """Keep the original candidate identity while tracing a sand face that the material threshold misses."""
+def check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, subject):
+    """Both dated source bytes and the original rounded component must still identify this observation."""
     if review.get('seedSha256') != seed_hash(extracted):
-        raise ValueError('reviewed sand boundary: the extracted seed changed')
+        raise ValueError(f'{subject}: the extracted seed changed')
     primary = review.get('primary', {})
     if (primary.get('captured') != cfg['imagery'].get('captured') or not primary.get('tile')
             or not raster_sha.get(primary['tile']) or raster_sha[primary['tile']] != primary.get('sha256')):
-        raise ValueError('reviewed sand boundary: the primary photo changed')
+        raise ValueError(f'{subject}: the primary photo changed')
     comparison = review.get('comparison', {})
     flights = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
     matches = {p for flight in flights if flight.get('captured') == comparison.get('captured')
                for p in flight.get('rasters', []) if Path(p).name == comparison.get('tile')}
     if (not comparison.get('captured') or comparison['captured'] == primary['captured']
             or not any(sha(p) == comparison.get('sha256') for p in matches)):
-        raise ValueError('reviewed sand boundary: the independent comparison photo changed')
+        raise ValueError(f'{subject}: the independent comparison photo changed')
+
+def reviewed_green_arc(review, extracted, cfg, raster_sha):
+    """Replace one observed arc between two precise old vertices. Every other rounded edge stays in place."""
+    check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, 'reviewed green arc')
+    rings = tt.clean_rings(extracted)
+    arc = review.get('points', [])
+    if (len(rings) != 1 or len(arc) < 3 or not review.get('id') or not review.get('reviewer') or not review.get('reason')
+            or not math.isfinite(review.get('uncertaintyMetres', 0)) or review.get('uncertaintyMetres', 0) <= 0
+            or not all(len(p) == 2 and all(math.isfinite(v) for v in p) for p in arc)):
+        raise ValueError('reviewed green arc needs dated observations, a reviewer and finite points')
+    old = rings[0][:-1]
+    if arc[0] == arc[-1] or arc[0] not in old or arc[-1] not in old:
+        raise ValueError('reviewed green arc does not meet both original vertices')
+    start = old.index(arc[0])
+    rotated = old[start:] + old[:start]
+    restored = Polygon(arc + rotated[rotated.index(arc[-1]) + 1:])
+    # Equal endpoints forbid an artificial connector. The photographed window bounds the replacement,
+    # including a mistakenly reversed pair of joins, using the existing partial-observation seam check.
+    window = Polygon(review['window'])
+    prior = Polygon(old)
+    if (not restored.is_valid or restored.is_empty or not prior.covers(restored) or not restored.contains(prior.representative_point())
+            or not window.is_valid or not window.covers(LineString(arc))
+            or not window.covers(prior.symmetric_difference(restored))):
+        raise ValueError('reviewed green arc moved outside its photographed window or broke the green')
+    splice_reviewed_outline(prior, restored, window, review['uncertaintyMetres'])
+    return restored
+
+
+def reviewed_sand_ring(review, extracted, cfg, raster_sha):
+    """Keep the original candidate identity while tracing a sand face that the material threshold misses."""
+    check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, 'reviewed sand boundary')
     ring = Polygon(review['ring'])
     if (not ring.is_valid or ring.is_empty or not ring.contains(extracted.representative_point())
             or not isinstance(review.get('reason'), str) or not review['reason'].strip()):
@@ -558,7 +599,7 @@ def main():
         kept.append(dict(kind=rule['kind'], polygon=poly if poly is not None and st['dPrime'] > 1 else start,
                          **{k: rule.get(k) for k in ('hole', 'course', 'role', 'material')}))
     water = unary_union([shape(f['geometry']) for f in tt.load_json(cfg['water'])['features']])
-    ctx = dict(imagery=imagery, osm=osm, prob=prob, tr=tr, platforms=platforms, sand=sand, sandKept=kept, water=water,
+    ctx = dict(config=cfg, rasterSha=raster_sha, imagery=imagery, osm=osm, prob=prob, tr=tr, platforms=platforms, sand=sand, sandKept=kept, water=water,
                imageId=cfg['imagery']['sourceId'], bunkerAvoid=unary_union([k['polygon'].buffer(0.8) for k in kept] + [water.buffer(0.5)]),
                fairwayExclude=[Polygon(r) for r in cfg.get('fairwayExclude', [])])
     courses = cfg['courses']
@@ -625,7 +666,7 @@ def main():
     mower = (fw or {}).get('mowerRadiusMetres')
     edge_context = osm_index(cfg['fairwayEdgeContext']) if cfg.get('fairwayEdgeContext') else {}
     protected = unary_union([ctx['bunkerAvoid'], *ctx['fairwayExclude'],
-        *[g for course in courses for g in course['out']['greens'].values()],
+        *[g for course in courses for g in course['out']['greenExclusions'].values()],
         *[p['poly'] for course in courses for pads in course['out']['pads'].values() for p in pads],
         *[geom.buffer(1) if geom.geom_type.endswith('LineString') else geom for tags, geom in edge_context.values()
           if tags.get('highway') or tags.get('waterway') in ('ditch', 'drain') or tags.get('golf') == 'driving_range']])

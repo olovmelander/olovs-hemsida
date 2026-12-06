@@ -691,12 +691,12 @@ test('native putting/collar stations reject the archived 427 m2 green and pass e
   assert.equal(JSON.parse(cli.stdout).errors.length, 3);
   assert.equal(failed.status, 'failed');
   assert.equal(failed.samples.filter(s => !s.ok).length, 3);
-  assert.ok(failed.samples.every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
-  for (const [build, slug, count] of [['tjustabuild','tjusta',3], ['brohofbuild','bro-hof-stadium',4]]) {
+  assert.ok(failed.samples.filter(s => !s.ok).every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
+  for (const [build, slug, count, unmeasured] of [['tjustabuild', 'tjusta', 42, 4], ['brohofbuild', 'bro-hof-stadium', 4, 17]]) {
     const report = greenEdgeAssessment(path.join(ROOT, build), { pack: path.join(ROOT, 'apps/golf/public/courses', slug, 'pack.bin') });
     assert.equal(report.status, 'sampled', report.errors.join('\n'));
     for (const mode of ['trace', 'model', 'light', 'detailed']) assert.equal(report.samples.filter(s => s.mode === mode && s.ok).length, count);
-    assert.equal(report.unmeasured.length, 17);
+    assert.equal(report.unmeasured.length, unmeasured);
   }
   assert.equal(greenEdgeAssessment(path.join(ROOT, 'brohofcastlebuild')).status, 'unmeasured');
   assert.equal(assessGreenEdges(surfaces, { ...evidence, sha256: '0'.repeat(64) }).status, 'failed');
@@ -713,4 +713,27 @@ test('native putting/collar stations reject the archived 427 m2 green and pass e
   assert.equal(exportedRed.status, 'failed');
   assert.deepEqual(new Set(exportedRed.samples.filter(s => !s.ok).map(s => s.mode)), new Set(['light','detailed']));
   assert.ok(exportedRed.samples.filter(s => ['model','trace'].includes(s.mode)).every(s => s.ok));
+});
+
+
+test('unrestricted green fits miss seven frozen stations and the corrected joins preserve the adjacent exterior', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const surfaces = read('tjustabuild/mapping/playing-surfaces.geojson');
+  const evidence = read('tjustabuild/mapping/green-edges.json');
+  const receipt = read('geo_data/course-v2/tjusta/acquisition/putting-collar-arcs.json');
+  const decisions = read('tjustabuild/mapping/decisions.json').holes;
+  for (const arc of receipt.arcs) {
+    const feature = surfaces.features.find(f => f.id === arc.feature);
+    const reviewed = decisions[feature.properties.hole].green.reviewedArc;
+    const current = feature.geometry.coordinates[0].slice(0,-1);
+    const first = current.findIndex(p => p[0] === arc.joins[0][0] && p[1] === arc.joins[0][1]);
+    assert.ok(first >= 0, arc.id);
+    const ordered = [...current.slice(first), ...current.slice(0, first)];
+    assert.deepEqual(ordered.slice(0, reviewed.points.length), reviewed.points);
+    const old = [...arc.priorArc, ...ordered.slice(reviewed.points.length)];
+    feature.geometry.coordinates = [[...old, old[0]]];
+  }
+  const original = assessGreenEdges(surfaces, evidence);
+  assert.deepEqual(original.samples.filter(s => !s.ok).map(s => s.hole), [7,7,7,10,10,10,15]);
+  assert.deepEqual(evidence.additionalSurvey.sourceLimitedPairs.map(a => a.featureId), ['tjusta-green-02', 'tjusta-green-16']);
 });

@@ -1279,9 +1279,10 @@ test('release doctor counts native views and holes separately and keeps carried 
 test('Doctor checks the registered green before a course has a pack', () => {
   const findings = buildingFindings('tjusta').filter(f => f.about === 'green edges');
   const measured = findings.find(f => f.level === 'ok');
-  assert.equal(measured.observed.length, 3);
+  assert.equal(measured.observed.length, 42);
   assert.ok(measured.observed.every(s => s.mode === 'trace'));
   assert.doesNotMatch(measured.run, /--pack/);
   assert.deepEqual(findings.filter(f => f.status === 'needs-data').map(f => f.feature),
-    ['tjusta-green-03', 'tjusta-green-08', 'tjusta-green-10', 'tjusta-green-13']);
+    ['tjusta-green-03', 'tjusta-green-08', 'tjusta-green-10', 'tjusta-green-13',
+      'tjusta-green-06', 'tjusta-green-11', 'tjusta-green-02', 'tjusta-green-16']);
 });

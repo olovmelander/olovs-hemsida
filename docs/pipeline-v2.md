@@ -386,6 +386,8 @@ The putting edge has its own check during outline review and again on the compil
 
 Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
 
+An unrestricted second edge search can still return to the outside of a bright collar after its starting ring moves inward. For a documented local discrepancy a green decision may supply `reviewedArc` with the dated primary/comparison bytes, old centimetre-rounded polygon hash, photographed window and the line between two retained vertices. The tracer checks both joins, containment, the existing target of the route and the transition at the window. All rounded edges outside the local arc remain unchanged. The Tjusta source records the three recovered arcs and old coordinates. [Independent observations and original arc segments](../geo_data/course-v2/tjusta/acquisition/putting-collar-arcs.json)
+
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
 strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or a fairway will not settle.
