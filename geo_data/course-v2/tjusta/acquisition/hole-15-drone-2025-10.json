@@ -103,6 +103,56 @@
         "GimbalPitchDegree": -23.9
       },
       "scope": "South-southwest portrait of a green next to water. The candidate fairway lies outside the usable foreground."
+    },
+    {
+      "id": "tjusta-club-dji-4048",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155143_0207_D.jpg",
+      "publicMediaId": 4048,
+      "recorded": "2025-10-20T15:51:43",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-22T08:52:11",
+      "pixels": [
+        2268,
+        4032
+      ],
+      "bytes": 7103125,
+      "sha256": "21d7e77949154256cc722b7e54c9a47b939a786a2a96556e4f81167a07765b6b",
+      "cameraTags": {
+        "GpsLatitude": 59.599757118,
+        "GpsLongitude": 18.004210897,
+        "AbsoluteAltitude": 147.463,
+        "RelativeAltitude": 114.6,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": -50.0,
+        "GimbalPitchDegree": -20.8
+      },
+      "scope": "Nineteen seconds earlier, 12 m east of the primary aircraft. Wider northern forest in portrait. Three transferred H9 positions are inside dark trunks/canopy, well above the intervening visible grass. The western H15-2 target is outside the shared near-field image crop."
+    },
+    {
+      "id": "tjusta-club-dji-4046",
+      "publisher": "Tjusta Golf",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155014_0196_D.jpg",
+      "publicMediaId": 4046,
+      "recorded": "2025-10-20T15:50:14",
+      "dateBasis": "EXIF DateTimeOriginal, local camera clock",
+      "attachmentPublished": "2025-10-22T08:51:53",
+      "pixels": [
+        1646,
+        2926
+      ],
+      "bytes": 4234341,
+      "sha256": "13fbb7a1194cb429f74eac570e4b38306d03f5a53fb4a253eaab8d58dffde5fb",
+      "cameraTags": {
+        "GpsLatitude": 59.600244997,
+        "GpsLongitude": 18.001659142,
+        "AbsoluteAltitude": 35.163,
+        "RelativeAltitude": 2.3,
+        "GimbalRollDegree": 0.0,
+        "GimbalYawDegree": 164.8,
+        "GimbalPitchDegree": -4.1
+      },
+      "scope": "Low south-facing portrait of a green and water. Supplies no view along the northwestern H9 or H15 turf edge."
     }
   ],
   "registration": {
@@ -352,5 +402,113 @@
       "decision": "No new edge evidence.",
       "reason": "The second reader extrapolated the four northwest stations at E669063/N6611091–97 to roughly (2102,782)…(2122,779), and E669079/N6611121 to (2254,781). All are inside the canopy silhouette. These locations are far outside the local fit and the underlying turf is obscured."
     }
-  ]
+  ],
+  "hole9Visibility": {
+    "targets3006": [
+      [
+        669063,
+        6611091
+      ],
+      [
+        669063,
+        6611094
+      ],
+      [
+        669063,
+        6611097
+      ],
+      [
+        669079,
+        6611121
+      ]
+    ],
+    "photoTransfer": {
+      "from": "tjusta-club-dji-11369",
+      "to": "tjusta-club-dji-4048",
+      "fromOriginalPixel": [
+        [
+          2102,
+          782
+        ],
+        [
+          2122,
+          779
+        ],
+        [
+          2254,
+          781
+        ]
+      ],
+      "toOriginalPixel": [
+        [
+          402.4,
+          1397.5
+        ],
+        [
+          423.4,
+          1393.6
+        ],
+        [
+          561.7,
+          1392.8
+        ]
+      ],
+      "method": "Compare contemporary images, independent from terrain registration. SIFT matching within a 215 px radius of (2150,782) on image 11369 at 55% scale, Lowe ratio 0.68, one point per ten-pixel native-image cell. In stable east/north image order reserve every fifth point starting at index one. RANSAC homography, four-pixel tolerance, on the remaining 30 of 38.",
+      "trainingInliers": 22,
+      "withheld": 8,
+      "medianWithheldResidualPx": 2.5,
+      "withheldWithinSixPixels": 6,
+      "interpretation": "All three diagnostic pixels land inside shadowed trees on the second photograph. Turf visible below the forest cannot supply the obscured edge."
+    },
+    "terrainSensitivity": {
+      "source": "2021 airborne 1 m canopy-height model, tile 21c038-66100_6675_25, with bilinear native 1 m DTM",
+      "cameraEastingOffsetsFrom669538_53M": [
+        -14,
+        -9,
+        -4,
+        0,
+        5
+      ],
+      "cameraNorthingOffsetsFrom6610672_20M": [
+        -5,
+        1,
+        6
+      ],
+      "cameraEyeRH2000M": [
+        98,
+        106.33,
+        115,
+        125,
+        134.36
+      ],
+      "raysPerTarget": 75,
+      "sampleIntervalM": 1,
+      "method": "Trace each target terrain-to-eye ray. Exclude first and last metre. At each metre use the nearest canopy-height cell. Count occlusion where canopy height exceeds 2 m and canopy top exceeds the local ray by more than 1 m.",
+      "obstructedRays": [
+        75,
+        75,
+        75,
+        75
+      ],
+      "minimumPeakAboveRayM": [
+        4.57,
+        5.59,
+        6.24,
+        9.37
+      ],
+      "maximumPeakAboveRayM": [
+        10.3,
+        9.22,
+        9.92,
+        13.75
+      ],
+      "minimumSamplesObstructed": [
+        5,
+        9,
+        8,
+        17
+      ],
+      "limit": "The earlier airborne canopy corroborates the two 2025 photographic occlusions across these assumed eye positions. It does not reconstruct the exact October 2025 stand."
+    }
+  }
 }
