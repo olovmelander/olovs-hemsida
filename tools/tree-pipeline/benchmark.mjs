@@ -958,7 +958,7 @@ export function gateReport(ctx) {
   const verdict = publicationVerdict(gate, exception, retain);
   const stale = gate.status === 'PASS' || exception ? [] : staleExceptions(ctx.config, gate, benchmarkSha256);
   const pending = gate.status === 'PASS' || exception ? null : pendingApprovalFor(ctx.config, gate, benchmarkSha256);
-  return { gate, verdict, pending, benchmark: benchmarkRef, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
+  return { gate, verdict, pending, benchmark: benchmarkRef, scoredBaseline: benchmark.publishedGroundManifest ?? null, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
 }
 
 export async function run(ctx, options) {

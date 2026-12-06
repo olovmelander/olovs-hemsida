@@ -26,7 +26,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PIXI, MAPPING_ENVIRONMENT } from '../packages/course-geo/toolchain/mapping-environment.mjs';
-import { groundFacts, treeFacts, blocks, merge, currentVisualAdmission } from './course-walkthrough.mjs';
+import { groundFacts, treeFacts, treePopulationText, blocks, merge, currentVisualAdmission } from './course-walkthrough.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
@@ -346,11 +346,14 @@ export function treeFinding(groundId, tree) {
   const { precision, recall, scored } = tree.score;
   const result = `${tree.round}: precision ${precision.toFixed(3)}, recall ${recall.toFixed(3)} on ${scored} unseen crowns`;
   if (tree.gate) return { level: 'ok', about: 'trees', text: `${result}; gate met`, observed: tree.score, evidence: tree.benchmark };
+  const inventory = tree.population ? ' ' + treePopulationText(tree.population) : '';
   if (tree.acceptedTrees) return { level: 'known', status: 'historical-acceptance', about: 'trees',
-    text: `${result}; gate missed. This exact tree generation has the archived owner publication decision.`,
+    text: `${result}. Placement gate missed. This exact tree generation has the archived owner publication decision.${inventory}`,
+    population: tree.population,
     observed: tree.score, evidence: tree.benchmark, history: { ...tree.history, acceptance: tree.acceptedTrees }, run };
   if (tree.retainedGate) return { level: 'broken', about: 'trees',
-    text: `${result}; gate missed. ${tree.retainedGate.decision} Decision of ${tree.retainedGate.decidedOn}.`,
+    text: `${result}. Placement gate missed. ${tree.retainedGate.decision} Decision of ${tree.retainedGate.decidedOn}.${inventory}`,
+    population: tree.population,
     decision: tree.retainedGate, observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample',
     history: tree.history, evidence: tree.benchmark, run,
     next: tree.retainedGate.next ?? 'Develop a new method on calibration data and score it on a fresh unseen sample.' };
