@@ -891,6 +891,8 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const review = 'output/course-workflow/demo/stages/mapping/review';
   put(root, `${review}/review.json`, '{"trace":1}');
   put(root, 'geo/acquisition.json', '{}');
+  const renderer = 'packages/course-workflow/render-source-overlays.py';
+  put(root, renderer, 'first renderer');
   const plan = { status: 'not-run', sourceDirectory: 'demobuild/cache/ortho/2025', command: ['python', 'packages/course-workflow/render-source-overlays.py',
     '--review', `${review}/review.json`, '--acquisition', 'geo/acquisition.json', '--acquisition-sha256', sha('{}'),
     '--source-dir', 'demobuild/cache/ortho/2025', '--out', 'demobuild/cache/ortho/2025/cache/overlays'] };
@@ -901,7 +903,7 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const draw = (command, cwd) => {
     runs.push({ command, cwd });
     const out = command[command.indexOf('--out') + 1];
-    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1] }));
+    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1], rendererSha256: sha(fs.readFileSync(command[0], 'utf8')) }));
   };
   const first = ensureOverlays('demo', root, draw);
   assert.equal(first.status, 'drawn');
@@ -912,8 +914,13 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   put(root, `${review}/review.json`, '{"trace":2}');
   const second = ensureOverlays('demo', root, draw);
   assert.equal(second.status, 'drawn');
-  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}`);
+  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}-${sha('first renderer').slice(0,12)}`);
   assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
+  put(root, renderer, 'corrected palette');
+  const recoloured = ensureOverlays('demo', root, draw);
+  assert.equal(recoloured.status, 'drawn');
+  assert.notEqual(recoloured.out, second.out);
+  assert.equal(ensureOverlays('demo', root, () => assert.fail('same corrected palette')).out, recoloured.out);
   put(root,'geo/acquisition.json','{"year":2025}');
   assert.throws(()=>ensureOverlays('demo',root,draw),/changed source acquisition/);
   plan.command[plan.command.indexOf('--acquisition-sha256')+1]=sha('{"year":2025}');

@@ -134,6 +134,7 @@ def main():
     report = {'schemaVersion': 1, 'groundId': review['groundId'], 'geographicApproval': False,
               'runtime': {'python': sys.version.split()[0], 'pillow': pillow_version},
               'reviewSha256': sha(args.review), 'acquisitionSha256': sha(args.acquisition),
+              'rendererSha256': hashlib.sha256(Path(__file__).read_text(encoding='utf8').encode('utf8')).hexdigest(),
               'attribution': acquisition.get('attribution'), 'terms': acquisition.get('terms'),
               'status': 'blocked' if errors else 'prepared-awaiting-review', 'errors': errors, 'panels': panels,
               'rawImageryRedistribution': 'not authorized by this command; outputs stay local'}
