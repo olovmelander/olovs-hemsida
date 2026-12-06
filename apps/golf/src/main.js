@@ -4090,7 +4090,7 @@ if (SCENERY?.loadFacilitiesBeforeSurfaces) await installFacilityArchitecture();
       : isSand ? shadeSand
         : isMat ? () => ({ col: L(0x43675a), det: 2.4, bmp: 0.04, gls: 0.1, str: 0 })
           : kind === 'range_tee_pad' ? shadeTee()
-            : () => ({ col: kind === 'range_target_surface' ? [0.62, 0.62, 0.58] : C.gravel.slice(), det: 1, bmp: 0.1, gls: 0.12, str: 0 });
+            : () => ({ col: kind === 'range_target_surface' ? (material === 'dark-marker' ? L(0x45473c) : [0.62, 0.62, 0.58]) : C.gravel.slice(), det: 1, bmp: 0.1, gls: 0.12, str: 0 });
     // The 3.5 cm separation from the platform is a rendering estimate, not a
     // surveyed mat thickness. Keep the exact quad; never sink its boundary.
     const g = surfaceMesh(polygons, isMat ? 0.12 : 0.085, isMat ? 0.5 : 1.0, shade, false);
@@ -8841,12 +8841,15 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
   const RF = M.scenery.rangeFacilities;
   stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, nets: (RF.nets || []).length,
     netHeight: RF.netHeight ?? null, netPostPitch: RF.netPostPitch ?? null } : null;
-  stats.authoredRangeFacilities = !!(SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded');
+  const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
+    facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);
+  stats.authoredRangeFacilities = !!((SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded') || authoredMats);
   if (RF && RF.bays && RF.bays.length >= 2 && !stats.authoredRangeFacilities) {
     const MAT = L(0x2c5a2b), DIV = L(0xe8e6df), DIVCAP = L(0x2f6f3a), KERB = L(0x8d8a82), STEEL = L(0x4a4d50);
     const STRIP = C.hard.map(v => v * 1.18);
     const pitch = RF.bayPitch || 3;
-    const { P: TL } = resamp(RF.bays, pitch);
+    const measured = RF.placement === 'mat-centres';
+    const TL = measured ? RF.bays : resamp(RF.bays, pitch).P;
     const fieldC = centroidOf(rng || RF.bays);
     /* The tee line is one prepared strip -- pale hardstanding four metres
        deep along the whole line, a kerb at its back -- and the mats and
@@ -8871,15 +8874,16 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
     for (let i = 0; i < TL.length; i++) {
       const { p, ux, uz, nx, nz, y } = side(i);
       const M4 = (a, bb, yy) => [p[0] + ux * a + nx * bb, yy ?? y + 0.03, p[1] + uz * a + nz * bb];
-      if (i < TL.length - 1) {
+      if (measured || i < TL.length - 1) {
         /* the mat, and a white tee-marker line at its front edge */
-        quad(M4(-0.9, -0.1), M4(0.9, -0.1), M4(0.9, 1.7), M4(-0.9, 1.7), MAT);
-        quad(M4(-0.9, 1.7), M4(0.9, 1.7), M4(0.9, 1.85), M4(-0.9, 1.85), DIV);
+        const back = measured ? -0.9 : -0.1, front = back + 1.8;
+        quad(M4(-0.9, back), M4(0.9, back), M4(0.9, front), M4(-0.9, front), MAT);
+        if (!measured) quad(M4(-0.9, front), M4(0.9, front), M4(0.9, 1.85), M4(-0.9, 1.85), DIV);
       }
       /* the divider on the bay boundary: a white panel standing across the
          line with a green cap, 1.1 m tall and a metre and a half deep */
       const D = (bb, yy) => [p[0] + ux * (-pitch / 2 + 0.02) + nx * bb, yy, p[1] + uz * (-pitch / 2 + 0.02) + nz * bb];
-      if (i > 0) {
+      if (i > 0 && RF.dividers !== false) {
         quad(D(-0.4, y), D(1.3, y), D(1.3, y + 1.05), D(-0.4, y + 1.05), DIV);
         quad(D(1.3, y), D(-0.4, y), D(-0.4, y + 1.05), D(1.3, y + 1.05), DIV);
         quad(D(-0.4, y + 1.05), D(1.3, y + 1.05), D(1.3, y + 1.15), D(-0.4, y + 1.15), DIVCAP);
