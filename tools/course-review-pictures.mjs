@@ -229,7 +229,14 @@ async function main() {
             else V3D.setCam(v.kind==='winter-crowns'?'green':'tee',true);
           },[v,winter]);
           await settle();
-          const info=await detailed.evaluate(()=>({camera:V3D.camInfo(),winter:V3D.winter().snow>0}));
+          const info=await detailed.evaluate(isWinter=>{
+            const state = V3D.winter();
+            return {camera:V3D.camInfo(),winter:state.snow>0,
+              ...(isWinter ? {branchCoverage:state.bareDrawn ? state.branchCoverage : null} : {})};
+          },winter);
+          if (winter && (!info.branchCoverage || info.branchCoverage.opaque.length)) {
+            problems.push(v.id+': bare branches lack single-sample coverage: '+(info.branchCoverage?.opaque.join(', ') || 'winter materials unavailable'));
+          }
           single(v,imageReceipt(out,v.id+'.jpg',await detailed.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),info);
         }
       }
