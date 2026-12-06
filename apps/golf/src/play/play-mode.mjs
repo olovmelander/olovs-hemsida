@@ -484,7 +484,7 @@ async function startPlay(h, query) {
     if (!practice || state !== 'address') return;
     const surf = world.surfaceAt(x, z);
     if (surf === 'water') { hud.flash('Kan inte släppa i vatten', 'bad', 1500); return; }
-    if (world.forStroke(strokeFrom, cup).isOut?.(x, z)) { hud.flash('Utanför banan (OB)', 'bad', 1500); return; }
+    if (world.forStroke(strokeFrom, cup, hole()).isOut?.(x, z)) { hud.flash('Utanför banan (OB)', 'bad', 1500); return; }
     dropMode = false;
     holeMap.setDropMode(false);
     setBall(x, z);
@@ -805,7 +805,7 @@ async function startPlay(h, query) {
   /* -- what the aid shows ahead (by difficulty) ------------------------------ */
   function simulateLaunch(L, windNow) {
     const { velocity, spin } = launchState({ speed: L.speed, launchDeg: L.launchDeg, yaw: L.yaw, spinRpm: L.spinRpm, axisDeg: L.axisDeg });
-    return simulateShot(world.forStroke([ball.x, ball.z], cup), { start: [ball.x, ball.y, ball.z], velocity, spin, wind: windNow, roll: L.roll, rho: conditions.rho }, { every: 6 });
+    return simulateShot(world.forStroke([ball.x, ball.z], cup, hole()), { start: [ball.x, ball.y, ball.z], velocity, spin, wind: windNow, roll: L.roll, rho: conditions.rho }, { every: 6 });
   }
   function preview() {
     const level = DIFFICULTY[settings.difficulty] || DIFFICULTY.normal;
@@ -931,7 +931,7 @@ async function startPlay(h, query) {
     // The shot meets the wind as it is at that moment: the mean, or a gust.
     const gustRand = seeded(seed + 17); gustRand();
     const met = strokeWind(wind(), { gustMs: conditions.gustMs, share: conditions.gust }, gustRand);
-    shot = simulateShot(world.forStroke(strokeFrom, cup), { start, velocity, spin, wind: met.wind, roll: L.roll, rho: conditions.rho, seed, pinIn });
+    shot = simulateShot(world.forStroke(strokeFrom, cup, hole()), { start, velocity, spin, wind: met.wind, roll: L.roll, rho: conditions.rho, seed, pinIn });
     shot.windMs = met.ms; shot.gust = met.gust;
     const distFrom = toCup();
     const toPinAfter = Math.hypot(shot.rest[0] - cup[0], shot.rest[2] - cup[1]);
@@ -1004,7 +1004,7 @@ async function startPlay(h, query) {
     else if (dir === 'left') { spin[1] += delta * 0.75; label = 'Skruv vänster!'; }
     else if (dir === 'right') { spin[1] -= delta * 0.75; label = 'Skruv höger!'; }
     last.spinVec = spin;
-    const rem = simulateShot(world.forStroke(strokeFrom, cup), {
+    const rem = simulateShot(world.forStroke(strokeFrom, cup, hole()), {
       start: [cur.p[1], cur.p[2], cur.p[3]], velocity: cur.v, spin, wind: last.metWind || wind(),
       roll: false, rho: conditions.rho, seed: last.seed + spinNudges * 31, pinIn,
     }, { every: 6 });
@@ -1128,7 +1128,7 @@ async function startPlay(h, query) {
     if (shot.outcome === 'water') {
       addPenalty(round, 1);
       const entry = shot.entry || strokeFrom;
-      const drop = dropPoint({ entry, cup, isDry: (x, z) => world.surfaceAt(x, z) !== 'water', isOut: world.forStroke(strokeFrom, cup).isOut });
+      const drop = dropPoint({ entry, cup, isDry: (x, z) => world.surfaceAt(x, z) !== 'water', isOut: world.forStroke(strokeFrom, cup, hole()).isOut });
       mood.recordShot({ outcome: 'water' });
       const react = selectShotReaction(golfer, { outcome: 'water' });
       if (react) golfer.play(react, { fade: .2 });

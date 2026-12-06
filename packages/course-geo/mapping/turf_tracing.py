@@ -440,6 +440,170 @@ def refine_ring(imagery, ring, reach, *, ds=0.7, res=0.16, inside_m=1.0, gap_m=1
     return largest(poly.simplify(0.08)), stats
 
 
+# ---------------------------------------------------------------- the fairway inside the mown ground
+
+def mower_smooth(poly, radius_m, res=0.25):
+    """An outline as a mower cuts it: its signed distance field blurred over `radius_m` and cut again at the level
+    that keeps its area. A mown edge turns no tighter than the mower can, so a bite a few metres deep that a shadow or
+    a dry patch took out of the classified ground goes, and a straight edge stays where it was."""
+    if poly is None or poly.is_empty or radius_m <= 0:
+        return poly
+    pad = 4 * radius_m + 2 * res
+    e0, n0, e1, n1 = poly.bounds
+    w, h = int(math.ceil((e1 - e0 + 2 * pad) / res)), int(math.ceil((n1 - n0 + 2 * pad) / res))
+    tr = from_origin(e0 - pad, n1 + pad, res, res)
+    inside = rasterize([(poly, 1)], out_shape=(h, w), transform=tr, fill=0, dtype=np.uint8).astype(bool)
+    sdf = (nd.distance_transform_edt(inside) - nd.distance_transform_edt(~inside)) * res
+    blur = nd.gaussian_filter(sdf, radius_m / res)
+    want = inside.sum()
+    lo, hi = float(blur.min()), float(blur.max())
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if (blur > mid).sum() > want:
+            lo = mid
+        else:
+            hi = mid
+    parts = polygon_from_mask(blur > (lo + hi) / 2, tr, 1.0)
+    out = largest(unary_union(parts)) if parts else None
+    if out is None:
+        return poly
+    # the cut runs along the raster's pixels: smooth its steps away along the ring, far inside the mower's radius
+    xy, d = resample_closed(out.exterior.coords, res / 2)
+    out = largest(Polygon(smooth_ring(xy, 2 * res, d)).buffer(0))
+    return out.simplify(0.05) if out is not None else poly
+
+
+SEMI_ROUGH = dict(bandMetres=3.0, insetMetres=3.0, windowMetres=160.0, stepMetres=40.0, minSeparation=1.0, minShare=0.33, shrink=0.25,
+                  res=0.4, blurMetres=1.5, textureMetres=1.5)
+
+
+def split_semi_rough(images, mown, line, pads, opts=None):
+    """The fairway inside one hole's mown ground, apart from the semi-rough round it.
+
+    The turf model is taught fairway from the ground under the hole's line and rough from the ground 26-55 m out, and
+    mown semi-rough is neither: on a spring or drought photo it is mown grass, which the model calls fairway, so a
+    hole's fairway came out as fairway and semi-rough together, its edge wandering between the two (Tjusta's 7th, 6
+    December 2026). Yet short turf greens up later and browns earlier than the longer cut beside it, and a fairway
+    is cut shorter, so the two stand apart in every flight. Here they are taught from the hole's own ground, window by
+    window along its line (a hole looks different at the tee and at the green):
+      - fairway: the ground under the line, where the line runs on the mown ground; else the mown ground's deep
+        interior (twice the band in from its edge), where a line carries over water or trees;
+      - semi-rough: a band `bandMetres` wide just inside the mown ground's edge, away from the line, the greens and
+        the tees.
+    A linear discriminant over every flight's NDVI, brightness and near infrared (blurred over `blurMetres`) and the
+    brightness's spread over `textureMetres` (the semi-rough is cut by rotaries that leave swirls, the fairway is even),
+    z-scored over the mown ground and shrunk toward the plain distance between the two (`shrink`), decides each pixel.
+    Blurred only 0.5 m and without the spread, the swirls set the pixels' noise and the two parted at 1 to 2; so, at 2
+    to 5 on Tjusta, 6 December 2026. (A mowing-stripe measure was
+    tried with them: it parted the two a little further but blurred their edge by its reach, 6 December 2026.) Where a window cannot tell the two apart (a separation under `minSeparation`, no
+    band, or less than `minShare` of its mown ground called fairway: the band was fairway too) its mown ground is
+    kept whole. Returns (polygons, stats); the polygons are the parts joined to the fairway's seeds."""
+    o = {**SEMI_ROUGH, **(opts or {})}
+    res, band_m = o['res'], o['bandMetres']
+    region = unary_union(mown)
+    e0, n0, e1, n1 = region.bounds
+    e0, n0, e1, n1 = e0 - 8, n0 - 8, e1 + 8, n1 + 8
+    chans, tr, have_all = [], None, None
+    for image in images:
+        img, tr, have = image.read(e0, n0, e1, n1, res)
+        a = nd.gaussian_filter(img.astype(np.float32), (0, o['blurMetres'] / res, o['blurMetres'] / res))
+        r, g, b, n = a
+        br = (r + g + b) / 3
+        chans += [(n - r) / (n + r + 1e-3), br, n]
+        if o['textureMetres'] > 0:
+            # the fine detail's energy, so that a step in brightness (the mown ground's own edge) is not texture
+            raw = img[:3].astype(np.float32).mean(0)
+            detail = raw - nd.gaussian_filter(raw, 0.5 / res)
+            chans.append(np.sqrt(nd.gaussian_filter(detail ** 2, o['textureMetres'] / res)))
+        have_all = have if have_all is None else have_all & have
+    x = np.stack(chans)
+    h, w = x.shape[1:]
+    rast = lambda geom: rasterize([(geom, 1)], out_shape=(h, w), transform=tr, fill=0, dtype=np.uint8).astype(bool) \
+        if geom is not None and not geom.is_empty else np.zeros((h, w), bool)
+    M = rast(region) & have_all
+    padded = rast(pads)
+    strip = rast(line.buffer(7)) & ~padded
+    deep = nd.distance_transform_edt(M) * res >= 2 * band_m
+    # the band starts `insetMetres` inside the mown edge, clear of the colour the rough beyond lends its pixels through
+    # the blur (at 1 m, with the 1.5 m blur, a hole with no semi-rough was split along a band of borrowed colour)
+    inset = nd.binary_erosion(M, iterations=int(round(o['insetMetres'] / res)))
+    rim = inset & ~nd.binary_erosion(M, iterations=int(round((o['insetMetres'] + band_m) / res)))
+    semi = rim & ~rast(line.buffer(12)) & ~rast(pads.buffer(2))
+    if semi.sum() * res ** 2 < 150 or M.sum() < 100:
+        return [region] if region.geom_type == 'Polygon' else list(region.geoms), dict(status='kept', why='no semi-rough band')
+    mu, sd = x[:, M].mean(1), x[:, M].std(1) + 1e-6
+    z = (x - mu[:, None, None]) / sd[:, None, None]
+    # each pixel's place along the line
+    rows, cols = np.mgrid[0:h, 0:w]
+    px, py = e0 + (cols + 0.5) * res, n1 - (rows + 0.5) * res
+    pts = np.asarray(line.coords)
+    nearest, along, run = np.full((h, w), np.inf), np.zeros((h, w)), 0.0
+    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+        length = math.hypot(bx - ax, by - ay)
+        t = np.clip(((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / (length * length), 0, 1)
+        dist = np.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay))
+        closer = dist < nearest
+        nearest[closer], along[closer] = dist[closer], run + t[closer] * length
+        run += length
+    margin, weight, windows = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32), []
+    seeded = np.zeros((h, w), bool)
+    for c in np.arange(0, run + 1e-6, o['stepMetres']):
+        win = np.abs(along - c) <= o['windowMetres'] / 2
+        near = (np.exp(-0.5 * ((along - c) / (o['stepMetres'] * 0.625)) ** 2) * M).astype(np.float32)
+        on_line = (strip & win & M).sum() / max(1, (strip & win).sum())
+        seeds = (strip & M & ~rim) if on_line >= 0.7 else (deep & ~padded)
+        A, B = z[:, seeds & win], z[:, semi & win]
+        verdict = dict(at=round(float(c)), seeds='line' if on_line >= 0.7 else 'interior')
+        split = False
+        if A.shape[1] * res ** 2 >= 60 and B.shape[1] * res ** 2 >= 30:
+            wl = np.linalg.solve(np.cov(A) + np.cov(B) + o["shrink"] * np.eye(len(A)), A.mean(1) - B.mean(1))
+            sa, sb = wl @ A, wl @ B
+            separation = float((sa.mean() - sb.mean()) / math.sqrt(0.5 * (sa.var() + sb.var())))
+            verdict['separation'] = round(separation, 2)
+            if separation >= o['minSeparation']:
+                cut = (sa.mean() * sb.std() + sb.mean() * sa.std()) / (sa.std() + sb.std())
+                m = (np.tensordot(wl, z, axes=1) - cut) / (sa.mean() - sb.mean())
+                inner = M & (np.abs(along - c) <= o['stepMetres'] / 2)
+                share = float(((m > 0) & inner).sum() / max(1, inner.sum()))
+                verdict['fairwayShare'] = round(share, 2)
+                if share >= o['minShare']:
+                    margin += near * np.clip(m, -1.5, 1.5)
+                    split = True
+                    seeded |= seeds & win
+        if not split:
+            margin += near
+            seeded |= M & win
+        weight += near
+        verdict['split'] = split
+        windows.append(verdict)
+    d = nd.gaussian_filter(np.where(M, margin / np.maximum(weight, 1e-6), -1), 1.5 / res)
+    fair = (d > 0) & M
+    lab, count = nd.label(fair)
+    keep = np.zeros_like(fair)
+    for k in range(1, count + 1):
+        part = lab == k
+        if (part & seeded).sum() * res ** 2 > 40:
+            keep |= part
+    keep = nd.binary_fill_holes(keep)
+    stats = dict(status='split' if any(v['split'] for v in windows) else 'kept', windows=windows,
+                 fairwayShareOfMown=round(float(keep.sum() / max(1, M.sum())), 2))
+    return [p for p in polygon_from_mask(keep, tr, 150)], stats
+
+
+def snap_fairway(image, poly, reach_m=8.0, avoid=None):
+    """A fairway snapped to its mown edge on one photo, within `reach_m`: `refine_ring` takes the ring's inside against
+    its outside on that photo and moves each vertex along its normal to the strongest step, stiffly, so the outline
+    keeps a mower's curves. The split decides pixels, blurred, and its edge lies a little inside the mown one; the
+    snap puts it on the line the eye finds. Returns (polygon, stats): the outline as it was, with `kept`, where the
+    two sides cannot be told apart (d' under 1) or the snap would move the area by more than a third."""
+    q, st = refine_ring(image, poly, reach_m, ds=0.9, res=0.25, inside_m=2.0, gap_m=1.5, outside_m=6.0, avoid=avoid,
+                        smooth_m=2.0, stiffness=1.2, passes=2)
+    if q is None or st.get('dPrime', 0) < 1.0 or not 0.65 < q.area / poly.area < 1.5:
+        return poly, {**(st or {}), 'kept': 'split'}
+    return q, st
+
+
+
 def _rounded_ring(coords, nd_):
     out = []
     for x, y in coords:

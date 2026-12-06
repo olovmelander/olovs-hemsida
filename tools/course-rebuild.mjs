@@ -81,14 +81,17 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
           + 'say what each thing the sand audit named is (sand-audit.mjs --verdict or --fault), then continue with --from layers.' }),
     ] : []),
     ...(layers ? [step('layers', 'water, facilities and infrastructure', [python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
-    /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026) */
+    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
+    /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026). After
+       the compile: a body's record is keyed on the ring its builder made, read from the compiled model, and the layers
+       cut the water round the outlines, so a trace again of the fairways moved a pond's seed after the water step had
+       read the old one, and the pack drew the builder's ring in place of the traced one (Tjusta, 6 December 2026) */
     step('water', 'every water body traced from the photos and the laser, and looked at', when(published, [node('tools/water-trace.mjs', '--ground', groundId),
       node('tools/water-trace.mjs', '--ground', groundId, '--check', '--looked')]),
       { gate: `Look at output/water-trace/${groundId}/sheets and record it (water-trace.mjs --ground ${groundId} --record --reviewer "<who, on what>"), `
         + `give output/water-trace/${groundId}/blind to a second reviewer (.claude/agents/ring-reviewer.md; water-trace.mjs --second), answer each doubt `
         + `(a decision in geo_data/course-v2/${groundId}/water/water-decisions.json and trace again, or --resolve / --fault), emit the packs `
         + "(the builder's emit-pack, or the stages below), then continue with --from water." }),
-    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
     step('inventory', 'the models in the source records', builds.some(b => has(`${b}/mapping/course-input.json`)) ? [toolchainNode('packages/course-geo/inventory-models.mjs', '--ground', groundId)] : []),

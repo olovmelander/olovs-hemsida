@@ -201,7 +201,9 @@ look. Its doubts are recorded and bind: each is answered by redrawing, by a reas
 keeping it as a fault that the walkthrough prints. An answer stays with its ring: when the outlines are traced
 again, the second reviewer is shown the rings that moved (the doctor lists them), an open doubt on a redrawn
 ring goes with the line it doubted, and nothing said of a ring that stayed where it was is asked for twice.
-At Bro Hof it found a tee 3 m over a bank that the first look
+**Record a second look before you redraw what it doubts:** a look recorded after the re-trace is taken as a
+look at the redrawn ring, so its doubt stays open on a line the reviewer never saw (Tjusta's 14th fairway, 6
+December): answer it with the redrawing, and show the redrawn ring blind again. At Bro Hof it found a tee 3 m over a bank that the first look
 had passed, found the two known offset tees again unprompted, and showed that five bunkers were newer than the
 terrain. What it cannot judge (shade, crowns) it lists; measure those against the terrain.
 
@@ -243,7 +245,7 @@ gives a hole's bends.
 
 **What the tracer reads from the ground's own configuration.** A ground's sand may not be Bro Hof's white marble:
 `sand` in `trace-config.json` states its colour bands, measured on its own photo (Tjusta's raked sand is tan), and
-`audit-sand.py` reads the same bands. The fairways have five switches under `fairways`, each for a fault Tjusta
+`audit-sand.py` reads the same bands. The fairways have eight switches under `fairways`, each for a fault Tjusta
 showed; a ground that sets none is traced as Bro Hof was:
 
 - `training: "decision-lines"`: the turf model learns "fairway" from OSM's fairway outlines. Where those are few or
@@ -263,6 +265,32 @@ showed; a ground that sets none is traced as Bro Hof was:
   (the loss bounced between 0.5 and 1.3, the model's fairway accuracy between 0.61 and 0.92), and three hole lines
   moved 2 m took a quarter off Tjusta's 18th fairway. Settled, three samples of the same labels disagree on 0.9%
   of the ground. **A fairway that changes when nothing about it did is this fault: look for it.**
+- `semiRough`: splits each par 4's and 5's mown ground into fairway and semi-rough (`split_semi_rough` in
+  `turf_tracing.py`; `{}` takes its defaults in `SEMI_ROUGH`). The models above are taught fairway against
+  rough, and mown semi-rough is neither: on a spring or drought photo it is mown grass, so they called it fairway,
+  and the fairway's edge wandered 5 to 15 m between the two (Tjusta's 7th, 6 December). Short turf greens up
+  later and browns earlier than the longer cut beside it, and the semi-rough is cut by rotaries that leave swirls
+  where the fairway is even, so the two stand apart on each hole's own ground. Window by window along the line
+  (160 m every 40 m), a linear discriminant is taught fairway from the line's 7 m strip and semi-rough from a 3 m
+  band starting 3 m inside the mown ground's edge. It reads every flight's NDVI, brightness and near infrared,
+  blurred 1.5 m, and the fine detail's energy. Where the line runs off the mown ground (over water or trees) the
+  fairway is taught from the mown ground's deep interior. A window that cannot tell them apart keeps its mown
+  ground whole: separation under 1, too little band, or under a third of its ground called fairway.
+  **Pixel by pixel the swirls are noise:** blurred only 0.5 m and without the detail's energy, Tjusta's windows
+  parted at 1 to 2; with them, at 2 to 5. Keep the band clear of the blur's reach: begun 1 m inside the edge, it
+  took the rough's colour through the blur, and a hole with no semi-rough was split along it. Mowing stripes as
+  a feature were tried and left out: they parted the two a little further but blurred the edge by their reach.
+- `edge`: snaps each fairway to its mown edge on one flight (`{flight, reachMetres}`, `snap_fairway`). The split
+  decides blurred pixels, so its edge lies a little inside the mown one and wanders with the windows; the eye
+  finds the edge on the photo where it is plainest. `refine_ring` takes the ring's inside against its outside on
+  that photo and moves each vertex along its normal to the strongest step, stiffly. Tjusta's is the June 2025
+  drought, where the fairway is pale and even and the semi-rough green and swirled, and the newest year: on the
+  7th the split left the landing area's right edge 10 m inside the pale ground. A snap that cannot tell the two
+  sides apart (d' under 1) or moves the area by more than a third keeps the split's outline. **Look at the
+  fairways on that photo at its own resolution:** at a hole's scale a 10 m error on a 40 m landing area hides.
+- `mowerRadiusMetres`: an outline as a mower cuts it. A mown edge turns no tighter than the mower, so a bite a
+  few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
+  fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
 A routing's `greenOpenMetres` (in its decisions) trims its greens: the model's green component follows a mowing
 line or an apron out of the putting surface as a spike, and an opening of that radius takes it off. Its
@@ -533,7 +561,7 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
 | `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 0 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | owner acceptance, 4 open |
-| `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 1 errors, 0 warnings | none | advisory, 4 open |
+| `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 0 errors, 0 warnings | none | advisory, 4 open |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |

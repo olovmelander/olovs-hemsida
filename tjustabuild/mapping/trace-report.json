@@ -39,6 +39,24 @@
    ],
    "ndviAbove": 0,
    "fit": "settled"
+  },
+  "fairwayShape": {
+   "semiRough": {
+    "keepWhole": [
+     {
+      "at": [
+       669118,
+       6610612
+      ],
+      "why": "The 14th's mown ground north of the pond is striped, its stripes curving round the corner, all of it cut as fairway; the hole's line runs along its south edge, by the pond, so the split was taught fairway from that edge alone and kept a 12 m strip of it (the blind second look of 6 December doubted it, rightly)."
+     }
+    ]
+   },
+   "edge": {
+    "flight": "orto-o2-2025",
+    "reachMetres": 8
+   },
+   "mowerRadiusMetres": 3
   }
  },
  "rows": [
@@ -968,353 +986,1086 @@
   {
    "hole": 1,
    "kind": "fairway",
-   "area": 13625,
-   "dPrime": 2.31,
-   "meanShift": -0.11,
-   "rmsShift": 0.99,
-   "weakShare": 0.43,
-   "meanEdge": 0.31
+   "area": 8212,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.56,
+    "windowsSplit": "8/10",
+    "separations": [
+     1.73,
+     1.75,
+     1.12,
+     1.48,
+     1.4,
+     1.85,
+     2.32,
+     2.95,
+     2.37,
+     2.16
+    ]
+   },
+   "snap": {
+    "dPrime": 1.97,
+    "meanShift": -0.01,
+    "rmsShift": 0.56,
+    "weakShare": 0.3,
+    "meanEdge": 0.45,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 1,
    "kind": "fairway",
-   "area": 586,
-   "dPrime": 1.31,
-   "meanShift": 1.33,
-   "rmsShift": 1.43,
-   "weakShare": 0.29,
-   "meanEdge": 0.42
+   "area": 640,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.56,
+    "windowsSplit": "8/10",
+    "separations": [
+     1.73,
+     1.75,
+     1.12,
+     1.48,
+     1.4,
+     1.85,
+     2.32,
+     2.95,
+     2.37,
+     2.16
+    ]
+   },
+   "snap": {
+    "dPrime": 1.2,
+    "meanShift": -1.49,
+    "rmsShift": 1.89,
+    "weakShare": 0.56,
+    "meanEdge": 0.37,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 2,
    "kind": "fairway",
-   "area": 8906,
-   "dPrime": 2.09,
-   "meanShift": -0.03,
-   "rmsShift": 0.87,
-   "weakShare": 0.4,
-   "meanEdge": 0.34
+   "area": 6280,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.7,
+    "windowsSplit": "9/10",
+    "separations": [
+     1.48,
+     1.12,
+     1.37,
+     2.21,
+     2.2,
+     2.27,
+     2.14,
+     1.59,
+     2.36,
+     2.63
+    ]
+   },
+   "snap": {
+    "dPrime": 1.86,
+    "meanShift": 0.08,
+    "rmsShift": 0.51,
+    "weakShare": 0.18,
+    "meanEdge": 0.63,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 2,
    "kind": "fairway",
-   "area": 1670,
-   "dPrime": 2.13,
-   "meanShift": 1.12,
-   "rmsShift": 1.48,
-   "weakShare": 0.33,
-   "meanEdge": 0.4
+   "area": 1145,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.7,
+    "windowsSplit": "9/10",
+    "separations": [
+     1.48,
+     1.12,
+     1.37,
+     2.21,
+     2.2,
+     2.27,
+     2.14,
+     1.59,
+     2.36,
+     2.63
+    ]
+   },
+   "snap": {
+    "dPrime": 2.64,
+    "meanShift": 0.8,
+    "rmsShift": 1.18,
+    "weakShare": 0.06,
+    "meanEdge": 0.74,
+    "kept": "split"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 3,
    "kind": "fairway",
-   "area": 1613,
+   "area": 2084,
    "dPrime": 1.1,
    "meanShift": 0.24,
    "rmsShift": 1.15,
    "weakShare": 0.24,
-   "meanEdge": 0.55
+   "meanEdge": 0.55,
+   "snap": {
+    "dPrime": 1.42,
+    "meanShift": 0.22,
+    "rmsShift": 0.53,
+    "weakShare": 0.29,
+    "meanEdge": 0.6,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 3,
    "kind": "fairway",
-   "area": 1290,
+   "area": 1826,
    "dPrime": 1.42,
    "meanShift": -0.02,
    "rmsShift": 0.86,
    "weakShare": 0.45,
-   "meanEdge": 0.3
+   "meanEdge": 0.3,
+   "snap": {
+    "dPrime": 2.02,
+    "meanShift": 0.14,
+    "rmsShift": 0.54,
+    "weakShare": 0.43,
+    "meanEdge": 0.38,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 4,
    "kind": "fairway",
-   "area": 6895,
-   "dPrime": 1.87,
-   "meanShift": 0.05,
-   "rmsShift": 1.09,
-   "weakShare": 0.39,
-   "meanEdge": 0.43
+   "area": 232,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.96,
+    "windowsSplit": "1/7",
+    "separations": [
+     null,
+     2.2,
+     2.03,
+     1.22,
+     0.87,
+     0.87,
+     0.58
+    ]
+   },
+   "snap": {
+    "dPrime": 1.16,
+    "meanShift": 0.36,
+    "rmsShift": 0.59,
+    "weakShare": 0.35,
+    "meanEdge": 0.49,
+    "kept": "split"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 4,
    "kind": "fairway",
-   "area": 242,
-   "dPrime": 2.2,
-   "meanShift": 0.32,
-   "rmsShift": 0.6,
-   "weakShare": 0.65,
-   "meanEdge": 0.21
+   "area": 7591,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.96,
+    "windowsSplit": "1/7",
+    "separations": [
+     null,
+     2.2,
+     2.03,
+     1.22,
+     0.87,
+     0.87,
+     0.58
+    ]
+   },
+   "snap": {
+    "dPrime": 1.86,
+    "meanShift": 0.29,
+    "rmsShift": 0.9,
+    "weakShare": 0.37,
+    "meanEdge": 0.4,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 5,
    "kind": "fairway",
-   "area": 8437,
-   "dPrime": 1.74,
-   "meanShift": 0.09,
-   "rmsShift": 0.98,
-   "weakShare": 0.39,
-   "meanEdge": 0.34
+   "area": 1279,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.6,
+    "windowsSplit": "9/11",
+    "separations": [
+     1.5,
+     1.44,
+     1.25,
+     1.49,
+     1.44,
+     1.35,
+     1.28,
+     1.16,
+     1.4,
+     1.67,
+     1.64
+    ]
+   },
+   "snap": {
+    "dPrime": 0.92,
+    "meanShift": 0.23,
+    "rmsShift": 0.57,
+    "weakShare": 0.17,
+    "meanEdge": 0.68,
+    "kept": "split"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 5,
    "kind": "fairway",
-   "area": 7014,
-   "dPrime": 1.49,
-   "meanShift": -0.42,
-   "rmsShift": 1.02,
-   "weakShare": 0.5,
-   "meanEdge": 0.29
+   "area": 5265,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.6,
+    "windowsSplit": "9/11",
+    "separations": [
+     1.5,
+     1.44,
+     1.25,
+     1.49,
+     1.44,
+     1.35,
+     1.28,
+     1.16,
+     1.4,
+     1.67,
+     1.64
+    ]
+   },
+   "snap": {
+    "dPrime": 1.45,
+    "meanShift": 0.15,
+    "rmsShift": 1.13,
+    "weakShare": 0.28,
+    "meanEdge": 0.45,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
+  },
+  {
+   "hole": 5,
+   "kind": "fairway",
+   "area": 4763,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.6,
+    "windowsSplit": "9/11",
+    "separations": [
+     1.5,
+     1.44,
+     1.25,
+     1.49,
+     1.44,
+     1.35,
+     1.28,
+     1.16,
+     1.4,
+     1.67,
+     1.64
+    ]
+   },
+   "snap": {
+    "dPrime": 2.66,
+    "meanShift": 0.04,
+    "rmsShift": 0.52,
+    "weakShare": 0.1,
+    "meanEdge": 0.62,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 6,
    "kind": "fairway",
-   "area": 4270,
+   "area": 4852,
    "dPrime": 1.74,
    "meanShift": -0.14,
    "rmsShift": 1.1,
    "weakShare": 0.54,
-   "meanEdge": 0.36
+   "meanEdge": 0.36,
+   "snap": {
+    "dPrime": 1.7,
+    "meanShift": 0.08,
+    "rmsShift": 0.33,
+    "weakShare": 0.43,
+    "meanEdge": 0.47,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 263,
-   "dPrime": 2.5,
-   "meanShift": 0.65,
-   "rmsShift": 1.18,
-   "weakShare": 0.3,
-   "meanEdge": 0.4
+   "area": 251,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.54,
+    "windowsSplit": "10/13",
+    "separations": [
+     null,
+     null,
+     2.48,
+     1.72,
+     2.43,
+     3.26,
+     3.48,
+     3.98,
+     3.93,
+     3.95,
+     2.96,
+     2.66,
+     3.08
+    ]
+   },
+   "snap": {
+    "dPrime": 1.76,
+    "meanShift": 0.13,
+    "rmsShift": 0.24,
+    "weakShare": 0.22,
+    "meanEdge": 0.67,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 12586,
-   "dPrime": 1.9,
-   "meanShift": 0.25,
-   "rmsShift": 0.92,
-   "weakShare": 0.6,
-   "meanEdge": 0.3
+   "area": 7626,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.54,
+    "windowsSplit": "10/13",
+    "separations": [
+     null,
+     null,
+     2.48,
+     1.72,
+     2.43,
+     3.26,
+     3.48,
+     3.98,
+     3.93,
+     3.95,
+     2.96,
+     2.66,
+     3.08
+    ]
+   },
+   "snap": {
+    "dPrime": 1.16,
+    "meanShift": 0.14,
+    "rmsShift": 0.38,
+    "weakShare": 0.13,
+    "meanEdge": 0.75,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 4565,
-   "dPrime": 1.94,
-   "meanShift": -0.08,
-   "rmsShift": 0.82,
-   "weakShare": 0.73,
-   "meanEdge": 0.21
+   "area": 3036,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.54,
+    "windowsSplit": "10/13",
+    "separations": [
+     null,
+     null,
+     2.48,
+     1.72,
+     2.43,
+     3.26,
+     3.48,
+     3.98,
+     3.93,
+     3.95,
+     2.96,
+     2.66,
+     3.08
+    ]
+   },
+   "snap": {
+    "dPrime": 1.83,
+    "meanShift": 0.09,
+    "rmsShift": 0.55,
+    "weakShare": 0.12,
+    "meanEdge": 0.61,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 8175,
-   "dPrime": 3.0,
-   "meanShift": 0.3,
-   "rmsShift": 1.06,
-   "weakShare": 0.56,
-   "meanEdge": 0.23
+   "area": 4624,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.56,
+    "windowsSplit": "6/8",
+    "separations": [
+     null,
+     2.58,
+     1.88,
+     1.66,
+     1.61,
+     1.52,
+     1.36,
+     1.41
+    ]
+   },
+   "snap": {
+    "dPrime": 1.66,
+    "meanShift": 0.13,
+    "rmsShift": 0.29,
+    "weakShare": 0.37,
+    "meanEdge": 0.4,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 1998,
-   "dPrime": 2.49,
-   "meanShift": 0.52,
-   "rmsShift": 0.97,
-   "weakShare": 0.73,
-   "meanEdge": 0.18
+   "area": 1223,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.56,
+    "windowsSplit": "6/8",
+    "separations": [
+     null,
+     2.58,
+     1.88,
+     1.66,
+     1.61,
+     1.52,
+     1.36,
+     1.41
+    ]
+   },
+   "snap": {
+    "dPrime": 1.59,
+    "meanShift": 0.09,
+    "rmsShift": 0.43,
+    "weakShare": 0.38,
+    "meanEdge": 0.39,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 950,
-   "dPrime": 1.28,
-   "meanShift": 0.62,
-   "rmsShift": 0.97,
-   "weakShare": 0.54,
-   "meanEdge": 0.34
-  },
-  {
-   "hole": 8,
-   "kind": "fairway",
-   "area": 303,
-   "dPrime": 0.88,
-   "meanShift": 0.8,
-   "rmsShift": 1.03,
-   "weakShare": 0.45,
-   "meanEdge": 0.48
+   "area": 1171,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.56,
+    "windowsSplit": "6/8",
+    "separations": [
+     null,
+     2.58,
+     1.88,
+     1.66,
+     1.61,
+     1.52,
+     1.36,
+     1.41
+    ]
+   },
+   "snap": {
+    "dPrime": 1.59,
+    "meanShift": 0.1,
+    "rmsShift": 0.83,
+    "weakShare": 0.2,
+    "meanEdge": 0.75,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 9,
    "kind": "fairway",
-   "area": 10215,
-   "dPrime": 2.03,
-   "meanShift": 0.67,
-   "rmsShift": 1.13,
-   "weakShare": 0.54,
-   "meanEdge": 0.3
+   "area": 4386,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.76,
+    "windowsSplit": "7/10",
+    "separations": [
+     null,
+     3.61,
+     2.39,
+     2.42,
+     2.83,
+     2.12,
+     1.55,
+     1.15,
+     1.17,
+     0.7
+    ]
+   },
+   "snap": {
+    "dPrime": 1.79,
+    "meanShift": 0.02,
+    "rmsShift": 0.35,
+    "weakShare": 0.48,
+    "meanEdge": 0.31,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 9,
    "kind": "fairway",
-   "area": 510,
-   "dPrime": 1.28,
-   "meanShift": 1.32,
-   "rmsShift": 1.49,
-   "weakShare": 0.34,
-   "meanEdge": 0.6
+   "area": 4654,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.76,
+    "windowsSplit": "7/10",
+    "separations": [
+     null,
+     3.61,
+     2.39,
+     2.42,
+     2.83,
+     2.12,
+     1.55,
+     1.15,
+     1.17,
+     0.7
+    ]
+   },
+   "snap": {
+    "dPrime": 1.77,
+    "meanShift": 0.08,
+    "rmsShift": 0.41,
+    "weakShare": 0.53,
+    "meanEdge": 0.3,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
+  },
+  {
+   "hole": 9,
+   "kind": "fairway",
+   "area": 381,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.76,
+    "windowsSplit": "7/10",
+    "separations": [
+     null,
+     3.61,
+     2.39,
+     2.42,
+     2.83,
+     2.12,
+     1.55,
+     1.15,
+     1.17,
+     0.7
+    ]
+   },
+   "snap": {
+    "dPrime": 2.82,
+    "meanShift": 0.17,
+    "rmsShift": 0.32,
+    "weakShare": 0.55,
+    "meanEdge": 0.27,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 10,
    "kind": "fairway",
-   "area": 7976,
-   "dPrime": 1.99,
-   "meanShift": 0.35,
-   "rmsShift": 1.17,
-   "weakShare": 0.54,
-   "meanEdge": 0.28
+   "area": 5016,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.53,
+    "windowsSplit": "7/9",
+    "separations": [
+     null,
+     3.28,
+     4.72,
+     1.76,
+     1.82,
+     1.29,
+     1.19,
+     1.17,
+     1.22
+    ]
+   },
+   "snap": {
+    "dPrime": 1.4,
+    "meanShift": 0.26,
+    "rmsShift": 0.66,
+    "weakShare": 0.14,
+    "meanEdge": 0.69,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 11,
    "kind": "fairway",
-   "area": 12179,
-   "dPrime": 2.24,
-   "meanShift": -0.03,
-   "rmsShift": 0.96,
-   "weakShare": 0.52,
-   "meanEdge": 0.3
+   "area": 3210,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.66,
+    "windowsSplit": "8/13",
+    "separations": [
+     null,
+     2.33,
+     1.58,
+     1.48,
+     1.17,
+     0.93,
+     0.99,
+     1.61,
+     1.69,
+     2.06,
+     1.9,
+     2.1,
+     2.59
+    ]
+   },
+   "snap": {
+    "dPrime": 1.82,
+    "meanShift": 0.13,
+    "rmsShift": 0.47,
+    "weakShare": 0.49,
+    "meanEdge": 0.32,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
+  },
+  {
+   "hole": 11,
+   "kind": "fairway",
+   "area": 6294,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.66,
+    "windowsSplit": "8/13",
+    "separations": [
+     null,
+     2.33,
+     1.58,
+     1.48,
+     1.17,
+     0.93,
+     0.99,
+     1.61,
+     1.69,
+     2.06,
+     1.9,
+     2.1,
+     2.59
+    ]
+   },
+   "snap": {
+    "dPrime": 1.88,
+    "meanShift": 0.13,
+    "rmsShift": 0.33,
+    "weakShare": 0.3,
+    "meanEdge": 0.37,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 12,
    "kind": "fairway",
-   "area": 2860,
+   "area": 3712,
    "dPrime": 1.43,
    "meanShift": 0.0,
    "rmsShift": 0.7,
    "weakShare": 0.56,
-   "meanEdge": 0.3
+   "meanEdge": 0.3,
+   "snap": {
+    "dPrime": 1.85,
+    "meanShift": 0.29,
+    "rmsShift": 0.76,
+    "weakShare": 0.25,
+    "meanEdge": 0.6,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 13,
    "kind": "fairway",
-   "area": 5584,
-   "dPrime": 2.07,
-   "meanShift": -0.05,
-   "rmsShift": 0.91,
-   "weakShare": 0.5,
-   "meanEdge": 0.29
+   "area": 4293,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.57,
+    "windowsSplit": "5/9",
+    "separations": [
+     null,
+     null,
+     null,
+     3.2,
+     2.62,
+     2.16,
+     2.19,
+     2.37,
+     2.38
+    ]
+   },
+   "snap": {
+    "dPrime": 1.73,
+    "meanShift": 0.23,
+    "rmsShift": 0.44,
+    "weakShare": 0.15,
+    "meanEdge": 0.67,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 1514,
+   "area": 2068,
    "dPrime": 1.95,
    "meanShift": 0.4,
    "rmsShift": 0.9,
    "weakShare": 0.37,
-   "meanEdge": 0.38
+   "meanEdge": 0.38,
+   "kept": "mown ground kept whole (keepWhole)",
+   "snap": {
+    "dPrime": 1.27,
+    "meanShift": 0.34,
+    "rmsShift": 0.71,
+    "weakShare": 0.15,
+    "meanEdge": 0.77,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 8812,
-   "dPrime": 2.66,
-   "meanShift": -0.02,
-   "rmsShift": 1.05,
-   "weakShare": 0.75,
-   "meanEdge": 0.17
+   "area": 5756,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.59,
+    "windowsSplit": "7/10",
+    "separations": [
+     null,
+     null,
+     null,
+     2.34,
+     2.41,
+     3.2,
+     3.3,
+     3.32,
+     3.75,
+     3.64
+    ]
+   },
+   "snap": {
+    "dPrime": 1.47,
+    "meanShift": 0.16,
+    "rmsShift": 0.52,
+    "weakShare": 0.05,
+    "meanEdge": 1.01,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 319,
-   "dPrime": 1.87,
-   "meanShift": 0.88,
-   "rmsShift": 1.48,
-   "weakShare": 0.28,
-   "meanEdge": 0.55
+   "area": 390,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.59,
+    "windowsSplit": "7/10",
+    "separations": [
+     null,
+     null,
+     null,
+     2.34,
+     2.41,
+     3.2,
+     3.3,
+     3.32,
+     3.75,
+     3.64
+    ]
+   },
+   "snap": {
+    "dPrime": 2.61,
+    "meanShift": 0.15,
+    "rmsShift": 0.25,
+    "weakShare": 0.28,
+    "meanEdge": 0.49,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 15,
    "kind": "fairway",
-   "area": 12852,
-   "dPrime": 2.05,
-   "meanShift": 0.38,
-   "rmsShift": 0.97,
-   "weakShare": 0.7,
-   "meanEdge": 0.2
+   "area": 5182,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.49,
+    "windowsSplit": "9/9",
+    "separations": [
+     1.63,
+     2.21,
+     1.83,
+     2.01,
+     3.37,
+     3.94,
+     4.67,
+     4.51,
+     4.92
+    ]
+   },
+   "snap": {
+    "dPrime": 1.76,
+    "meanShift": 0.12,
+    "rmsShift": 0.36,
+    "weakShare": 0.19,
+    "meanEdge": 0.65,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 15,
    "kind": "fairway",
-   "area": 532,
-   "dPrime": 0.81,
-   "meanShift": 0.58,
-   "rmsShift": 1.0,
-   "weakShare": 0.29,
-   "meanEdge": 0.52
+   "area": 1580,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.49,
+    "windowsSplit": "9/9",
+    "separations": [
+     1.63,
+     2.21,
+     1.83,
+     2.01,
+     3.37,
+     3.94,
+     4.67,
+     4.51,
+     4.92
+    ]
+   },
+   "snap": {
+    "dPrime": 2.16,
+    "meanShift": 0.23,
+    "rmsShift": 0.59,
+    "weakShare": 0.29,
+    "meanEdge": 0.44,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 16,
    "kind": "fairway",
-   "area": 10043,
-   "dPrime": 2.16,
-   "meanShift": 0.13,
-   "rmsShift": 0.96,
-   "weakShare": 0.54,
-   "meanEdge": 0.3
+   "area": 7869,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.67,
+    "windowsSplit": "6/10",
+    "separations": [
+     null,
+     null,
+     2.79,
+     1.81,
+     2.01,
+     1.76,
+     1.58,
+     1.3,
+     0.99,
+     1.39
+    ]
+   },
+   "snap": {
+    "dPrime": 1.56,
+    "meanShift": 0.19,
+    "rmsShift": 0.44,
+    "weakShare": 0.3,
+    "meanEdge": 0.44,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 16,
    "kind": "fairway",
-   "area": 369,
-   "dPrime": 1.84,
-   "meanShift": 0.16,
-   "rmsShift": 1.06,
-   "weakShare": 0.51,
-   "meanEdge": 0.39
+   "area": 440,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.67,
+    "windowsSplit": "6/10",
+    "separations": [
+     null,
+     null,
+     2.79,
+     1.81,
+     2.01,
+     1.76,
+     1.58,
+     1.3,
+     0.99,
+     1.39
+    ]
+   },
+   "snap": {
+    "dPrime": 1.39,
+    "meanShift": 0.16,
+    "rmsShift": 0.52,
+    "weakShare": 0.37,
+    "meanEdge": 0.46,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 17,
    "kind": "fairway",
-   "area": 5839,
+   "area": 5135,
    "dPrime": 0.81,
    "meanShift": 0.6,
    "rmsShift": 1.16,
    "weakShare": 0.27,
-   "meanEdge": 0.55
+   "meanEdge": 0.55,
+   "snap": {
+    "dPrime": 1.02,
+    "meanShift": -0.12,
+    "rmsShift": 0.54,
+    "weakShare": 0.21,
+    "meanEdge": 0.6,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 17,
    "kind": "fairway",
-   "area": 452,
+   "area": 451,
    "dPrime": 0.52,
    "meanShift": 0.21,
    "rmsShift": 0.94,
    "weakShare": 0.11,
    "meanEdge": 0.94,
-   "kept": "classified"
+   "kept": "classified",
+   "snap": {
+    "dPrime": 1.17,
+    "meanShift": 0.03,
+    "rmsShift": 0.51,
+    "weakShare": 0.16,
+    "meanEdge": 0.71,
+    "kept": "split"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 17,
    "kind": "fairway",
-   "area": 318,
+   "area": 277,
    "dPrime": 3.15,
    "meanShift": -0.28,
    "rmsShift": 0.63,
    "weakShare": 0.6,
-   "meanEdge": 0.23
+   "meanEdge": 0.23,
+   "snap": {
+    "dPrime": 4.81,
+    "meanShift": 0.22,
+    "rmsShift": 0.27,
+    "weakShare": 0.41,
+    "meanEdge": 0.3,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   },
   {
    "hole": 18,
    "kind": "fairway",
-   "area": 15259,
-   "dPrime": 1.53,
-   "meanShift": 0.33,
-   "rmsShift": 1.03,
-   "weakShare": 0.48,
-   "meanEdge": 0.32
+   "area": 9383,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.53,
+    "windowsSplit": "10/10",
+    "separations": [
+     2.68,
+     1.49,
+     1.13,
+     1.42,
+     2.13,
+     1.93,
+     2.21,
+     2.37,
+     3.24,
+     5.51
+    ]
+   },
+   "snap": {
+    "dPrime": 1.58,
+    "meanShift": 0.18,
+    "rmsShift": 0.81,
+    "weakShare": 0.21,
+    "meanEdge": 0.56,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3
   }
  ]
 }

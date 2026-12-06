@@ -231,6 +231,26 @@ On the 97 bodies:
 
 What remains is the 2% each body leaves above the sheet.
 
+## Flooded fields and wide drains (6 December)
+
+Tjusta's first review sheets showed two faults that are not in the outlines.
+
+- **Lakes on farmland.** A clay field that was flooded, or just level, on the day
+  the laser flew is as level as a lake. The flat-water finder (`detectFlatWater`
+  in `v2-flat-water.mjs`) drew such fields as lakes beside Tjusta's 3rd and 12th.
+  A flat is now refused when more than half of its cells that no traced water
+  covers lie on land the pack maps as farmland (`FIELD_SHARE_MAXIMUM`,
+  `mappedFields`). The cells a traced ring covers do not count, because a field's
+  ring may run over a pond's edge. The rule is shared: the player reads the pack's
+  `infra.landuse`, and the map's bake reads every layout's landuse and the far
+  surroundings, so both modes refuse the same flats. Refused flats are listed in
+  the prepared water's `refusedOnField`. `?fieldflats=0` is the before.
+- **Drains as wide as their trough.** The laser's 1 m ground reads a 1 m drain
+  as a trough 6 m across at its floor, and the water in the channel
+  (`stream-water.mjs`) filled all of it. A drain's water now reaches at most half
+  its mapped width plus 0.5 m from its line (`STREAM_WATER.widthReachMetres`).
+  `?ditchwidth=before` is the before.
+
 ## For a ground, new or upgraded
 
 - Nothing to set. The water is stood from the published ground in both modes.

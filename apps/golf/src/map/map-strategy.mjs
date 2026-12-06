@@ -93,7 +93,7 @@ export function createMapStrategy({ hole, environment, bag, carryBag = bag, heig
     (groundDistance(from, to) === 0 || (!cutsCorner(from, to, hole) && reader.reachable(from, to)));
   const canStartAt = point => environment.canStartAt?.(point) ?? environment.clearSegment(point, point);
   let graphEnvironment, graphOrigin, graphOrigins = 0;
-  function solve(origin, maxCarry) {
+  function solve(origin, maxCarry, teeing = false) {
     graphOrigin = origin;
     // The tee planner caches visibility by origin coordinates. Periodically
     // release that weak-map key so a stream of unique GPS fixes stays bounded.
@@ -106,7 +106,7 @@ export function createMapStrategy({ hole, environment, bag, carryBag = bag, heig
       graphOrigins = 0;
     }
     graphOrigins++;
-    return planGolfShots({ hole, origin, clubs, maxCarry, environment: graphEnvironment });
+    return planGolfShots({ hole, origin, clubs, maxCarry, environment: graphEnvironment, teeing });
   }
   function measured(from, point, kind) {
     const { reading, club } = reader.read(from, point);
@@ -200,7 +200,7 @@ export function createMapStrategy({ hole, environment, bag, carryBag = bag, heig
       if (greensApproximate && toCentre < 1) return { ...empty('unavailable'), reason: 'approximate-green' };
       if (toCentre > 0 && toCentre < 15 && withinCap(centre) && (greensApproximate || ringSD(...centre, greenRing) <= -greenInset) &&
           safeLanding(centre) && clear(origin, centre)) return result(origin, [measured(origin, centre, 'green')]);
-      const graph = solve(origin, maxCarry);
+      const graph = solve(origin, maxCarry, tee);
       if (graph.status === 'playable') return result(origin, graph.shots.map(shot => measured(shot.from, shot.point, shot.kind)));
       const chip = shortGreenEntry(origin, withinCap);
       if (chip) return result(origin, [measured(origin, chip, 'green')]);

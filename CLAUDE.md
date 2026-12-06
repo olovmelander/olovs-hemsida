@@ -447,7 +447,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   the laser's ground covers its traced outline best, never below the laser's surface,
   a large flat measured lake within 10 cm of it, an outline that misses its basin at
   its own ground. Ditches and streams take water in their cut channels
-  (`stream-water.mjs`; Tortuna's stay centrelines). `tools/audit-water-levels.mjs`
+  (`stream-water.mjs`; Tortuna's stay centrelines), at most half their mapped width
+  plus 0.5 m from the line (`?ditchwidth=before`). A level flat the laser found is no
+  lake where most of it lies on mapped farmland, in both modes (`mappedFields`,
+  `?fieldflats=0`; see [the water in both modes](docs/visual-water-modes-2026-12-05.md)).
+  `tools/audit-water-levels.mjs`
   measures every course on the CPU. `?waterlevel=before` and `?ditches=0`; see
   [one way to stand the water](docs/visual-water-levels-2026-11-08.md).
   `?waterreach=0`, `?shorefade=0`, `?shoredamp=0` and `?waterlevel=before` are the

@@ -963,18 +963,18 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 17992,
+      "coordinatePairCount": 17191,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
-          "coordinatePairCount": 9750,
+          "coordinatePairCount": 8950,
           "directFrameDelta": {
-            "count": 9750,
+            "count": 8950,
             "biasMetres": {
               "x": -0.000001,
               "z": 0
             },
-            "rmseMetres": 0.000029,
+            "rmseMetres": 0.00003,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
@@ -982,18 +982,18 @@
           },
           "bestFitSimilarity": {
             "scale": 1,
-            "rotationDegrees": 1.8e-8,
+            "rotationDegrees": 2.1e-8,
             "translationMetres": {
               "x": -0.000001,
               "z": 0
             },
             "residuals": {
-              "count": 9750,
+              "count": 8950,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000029,
+              "rmseMetres": 0.00003,
               "p50Metres": 0.000001,
               "p95Metres": 0.000001,
               "p99Metres": 0.000001,
@@ -1002,9 +1002,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 17992,
+          "coordinatePairCount": 17191,
           "directFrameDelta": {
-            "count": 17992,
+            "count": 17191,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1023,7 +1023,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 17992,
+              "count": 17191,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1037,9 +1037,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 17992,
+          "coordinatePairCount": 17191,
           "directFrameDelta": {
-            "count": 17992,
+            "count": 17191,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1058,7 +1058,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 17992,
+              "count": 17191,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1074,12 +1074,12 @@
       },
       "report": {
         "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-        "sha256": "488240d0c604c565b00041450d03703b0aaaa7aecb97a21e6f2dda42c6d66561"
+        "sha256": "e93554eadc767061a2e7a5e5b3bc8f6bac96f3e9d5d9c99454279efbf8ea4061"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-          "sha256": "48503e223938c4b5d4b9ffc3a7e277208586b7b638f790ea07304e237addada1"
+          "sha256": "6b42a887cb1549adc09c1f835d4241af6cb1bc572285e18b330aada9880f69f5"
         }
       ]
     },

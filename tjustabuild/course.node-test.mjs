@@ -109,13 +109,15 @@ test('every hole runs from the tee to the green the guide plate shows', () => {
 
 test('every hole has its own fairway, along its own line', () => {
   // The first trace learned "fairway" from six OSM outlines of 2012 and drew fragments (1,873 m2 on the 505 m 7th);
-  // the next shared the mown ground out by connected piece and gave the 1st ten hectares and four holes none.
+  // the next shared the mown ground out by connected piece and gave the 1st ten hectares and four holes none. Until
+  // 6 December the fairways took in the semi-rough round them (the 7th 17,400 m2, now 10,900; the short 13th's
+  // striped fairway is 4,300).
   const area = ring => Math.abs(polyArea(ring));
   for (const hole of model.holes) {
     const own = surfaces.features.filter(f => f.properties.kind === 'fairway' && f.properties.hole === hole.n);
     const total = own.reduce((sum, f) => sum + area(f.geometry.coordinates[0]), 0);
     assert.ok(own.length >= 1 && own.length <= 4, `hole ${hole.n}: ${own.length} fairway pieces`);
-    if (hole.par >= 4) assert.ok(total > 5000 && total < 26000, `hole ${hole.n} (par ${hole.par}): ${total.toFixed(0)} m2 of fairway`);
+    if (hole.par >= 4) assert.ok(total > 4000 && total < 14000, `hole ${hole.n} (par ${hole.par}): ${total.toFixed(0)} m2 of fairway`);
     const line = routes.features.find(f => f.properties.hole === hole.n).geometry.coordinates;
     for (const f of own) for (const [e, n] of f.geometry.coordinates[0]) {
       const d = Math.min(...line.slice(1).map((b, i) => {

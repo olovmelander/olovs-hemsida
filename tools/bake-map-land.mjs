@@ -32,7 +32,7 @@ import zlib from 'node:zlib';
 import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
 import { ringSD } from '../apps/golf/src/engine/geom.js';
 import { decodeLandcover, isTreeClass, LANDCOVER, landcoverSampler } from '../apps/golf/src/engine/landcover.mjs';
-import { detectFlatWater, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
+import { detectFlatWater, mappedFields, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
 /* the one scenery water review there is: tools may read it, the map may not */
 import * as johannesbergWater from '../apps/golf/src/engine/scenery/johannesberg-water.mjs';
 import { canopyAlpha } from '../apps/golf/src/map/map-canopy.mjs';
@@ -220,6 +220,14 @@ function packGround(ground, frame) {
   };
 }
 const WATER_REVIEWS = { johannesberg: johannesbergWater, 'johannesberg-9': johannesbergWater };
+/* A layout's pack vectors, as the map reads them. */
+function packVectors(meta) {
+  const pack = fs.readFileSync(path.join(PUBLIC, meta.packUrl));
+  const headerBytes = pack.readUInt32LE(4);
+  const header = JSON.parse(pack.subarray(8, 8 + headerBytes).toString());
+  const start = 8 + headerBytes + header.HF0.bytes + header.HF1.bytes;
+  return { header, vectors: JSON.parse(zlib.inflateRawSync(pack.subarray(start, start + header.VEC.bytes)).toString()) };
+}
 const RULES = shoreRuleHash();
 
 const seen = new Map();
@@ -248,10 +256,16 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
   });
   const { easting, northing } = ground.frame.origin;
   const raster = rasterFromRingTiles(tiles, { legacyOrigin: { easting, northing }, verticalDatumOffsetMetres: 0 });
-  const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId) });
+  const frame = createMapFrame(groundId, ground.frame);
+  /* the land the layouts map as fields, where no flat is a lake: the simulator's own rule (main.js) */
+  const fields = entries.flatMap(({ slug }) => {
+    const meta = layouts.find(course => course.slug === slug);
+    const far = meta.surroundings ? json(meta.surroundings.url) : null;
+    return mappedFields([...(packVectors(meta).vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])]);
+  }).map(ring => ring.map(point => frame.toWorld(point[0], point[1])));
+  const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId), fields });
   const { width, height, spacing, x0, z0 } = flat;
   const { closed, filled } = closeSeams({ mask: flat.mask, width, height, heights: raster.heights });
-  const frame = createMapFrame(groundId, ground.frame);
   const dry = new Map();
   const open = new Uint8Array(width * height);
   const known = { raster: { x0, z0, spacing, width, height } };
@@ -259,11 +273,7 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
   const shoreLayouts = [];
   for (const { slug } of entries) {
     const meta = layouts.find(course => course.slug === slug);
-    const pack = fs.readFileSync(path.join(PUBLIC, meta.packUrl));
-    const headerBytes = pack.readUInt32LE(4);
-    const header = JSON.parse(pack.subarray(8, 8 + headerBytes).toString());
-    const start = 8 + headerBytes + header.HF0.bytes + header.HF1.bytes;
-    const vectors = JSON.parse(zlib.inflateRawSync(pack.subarray(start, start + header.VEC.bytes)).toString());
+    const { header, vectors } = packVectors(meta);
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     const review = WATER_REVIEWS[slug] ? { ...WATER_REVIEWS[slug], datum: frame.verticalDatumOffsetMetres } : null;
     shoreLayouts.push({ slug, vectors, geo: header.GEO, review, pack: meta.sha256 });

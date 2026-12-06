@@ -3,7 +3,8 @@
 
    The owner's decision (27 November 2026): a course is released on the automated reviewer's verdict alone. This
    draws what that reviewer looks at: one sheet a hole, for every hole of every routing of the ground, with
-     - Detaljerad 3D from the tee and from above (the desktop's player, high quality, the day's light), and
+     - Detaljerad 3D from the tee, from above and on the approach to the green (the desktop's player, high quality,
+       the day's light: the green complex close enough to judge its bunkers and its edge), and
      - Lätt 3D's view of the hole (the phone map), and
      - the photo with the traced outlines, where the mapping stage drew one (render-source-overlays.py).
    The two modes draw the same records with two renderers, so a fault in either shows as a disagreement; whether
@@ -14,7 +15,8 @@
 
    Without --base it serves apps/golf/dist, which must be a build of what is published (pnpm --filter @banvy/golf
    build). It writes <build>/cache/visual-review/<slug>-hNN.jpg and report.json (each sheet's sha256), and fails on
-   a console error or a view that does not settle. Then: the course-reviewer agent on the sheets, and
+   a console error or a view that does not settle. It first draws the photo panels of the current outlines, where the
+   mapping stage planned them and the photo is on this machine (--no-overlays leaves them as they are). Then: the course-reviewer agent on the sheets, and
    packages/course-workflow/visual-review.mjs --record. */
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -25,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
+import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 /* Frames drawn after a view settles before it is taken: the temporal AA's history fills in about a dozen. */
@@ -52,9 +55,44 @@ export function photoFor(builds, id, root = ROOT) {
   return found.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs)[0] ?? null;
 }
 
+/* The photo panels of the ground's current outlines, drawn if they are not (6 December: a ground's first review
+   sheets went to the reviewer without a photo because nobody had run the mapping stage's overlay plan, and a
+   re-trace left the old outlines on the photo). The plan (production-mapping.mjs) names the review it draws, the
+   pinned acquisition and the private cache, which stays in the checkout that fetched it; the review is read from this
+   checkout, as the outlines being judged are. Overlays of the same review are kept; a new review gets a folder of its
+   own beside the old ones, as the renderer never writes over evidence, and photoFor takes the newest. */
+export function ensureOverlays(groundId, root = ROOT, run = runMapping) {
+  const checkouts = [...new Set([root, mainCheckout(root)])];
+  const planPath = checkouts.map(c => path.join(c, 'output/course-workflow', groundId, 'stages/mapping/review/source-overlay-plan.json')).find(p => fs.existsSync(p));
+  if (!planPath) return { status: 'no-plan' };
+  const plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));
+  const planRoot = path.resolve(path.dirname(planPath), '../../../../../..');
+  const option = name => plan.command[plan.command.indexOf(name) + 1];
+  const source = checkouts.find(c => fs.existsSync(path.join(c, plan.sourceDirectory)));
+  if (!source) return { status: 'no-photo', sourceDirectory: plan.sourceDirectory };
+  const review = path.join(planRoot, option('--review'));
+  const reviewSha = sha256(fs.readFileSync(review));
+  const base = path.join(source, option('--out'));
+  const parent = path.dirname(base);
+  const drawn = (fs.existsSync(parent) ? fs.readdirSync(parent) : []).filter(name => name.startsWith(path.basename(base)))
+    .map(name => path.join(parent, name, 'report.json')).filter(file => fs.existsSync(file))
+    .find(file => JSON.parse(fs.readFileSync(file, 'utf8')).reviewSha256 === reviewSha);
+  if (drawn) return { status: 'current', out: path.dirname(drawn) };
+  const out = fs.existsSync(base) ? `${base}-${reviewSha.slice(0, 12)}` : base;
+  const command = [path.join(root, 'packages/course-workflow/render-source-overlays.py'), '--review', review,
+    '--acquisition', path.join(planRoot, option('--acquisition')), '--acquisition-sha256', option('--acquisition-sha256'),
+    '--source-dir', path.join(source, plan.sourceDirectory), '--out', out];
+  run(command, source);
+  return { status: 'drawn', out };
+}
+
+function runMapping(command, cwd) {
+  execFileSync(PIXI, ['run', '--manifest-path', path.join(cwd, 'packages/course-geo/toolchain/pixi.toml'), '-e', 'mapping', '--frozen', 'python', ...command], { cwd, stdio: 'inherit' });
+}
+
 function mainCheckout(root) {
   try {
-    const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' }).trim();
+    const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     return path.dirname(common);
   } catch { return root; }
 }
@@ -68,6 +106,8 @@ async function main() {
   const { routings } = groundRoutings(groundId);
   if (!routings.length) throw new Error(`${groundId}: no published routing`);
   const only = flag('--holes')?.split(',').map(Number);
+  const overlays = args.includes('--no-overlays') ? { status: 'left as they are' } : ensureOverlays(groundId);
+  console.log(`photo overlays: ${overlays.status}${overlays.out ? ` (${overlays.out})` : ''}`);
   const out = path.join(ROOT, routings[0].build, 'cache', 'visual-review');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
@@ -119,7 +159,7 @@ async function main() {
         await detailed.evaluate(() => window.V3D.prepareCapture());
       };
       for (const n of holes) {
-        for (const [view, cam] of [['tee', 'tee'], ['top', 'top']]) {
+        for (const [view, cam] of [['tee', 'tee'], ['top', 'top'], ['green', 'green']]) {
           await detailed.evaluate(([hole, mode]) => { window.V3D.goHole(hole, true, true); window.V3D.setCam(mode, true); }, [n, cam]);
           await settle();
           shots.get(n)[view] = await detailed.locator('body > canvas').screenshot({ type: 'jpeg', quality: 88 });
@@ -144,9 +184,11 @@ async function main() {
       }
       await map.close();
 
-      /* one sheet a hole */
-      /* One sheet a hole, 2 x 2 and at most 1,560 px a side: a reader shrinks a larger picture before it looks, and
-         the first sheets, four panels in a row 3,300 px wide, left the phone's panel 100 px wide. */
+      /* One sheet a hole, at most 1,560 px a side: a reader shrinks a larger picture before it looks, and the first
+         sheets, four panels in a row 3,300 px wide, left the phone's panel 100 px wide. The two desktop views across
+         the top; below, the phone's tall panel beside the approach to the green and the photo (6 December: from a
+         whole hole from above the blind review could not see a green under its hole's badge, nor two small bunkers
+         in front of another, so each green complex has its own panel now). */
       const sheet = await browser.newPage({ viewport: { width: 1560, height: 1560 }, deviceScaleFactor: 1 });
       for (const n of holes) {
         const id = sheetId(routing.slug, n), photo = photoFor(routings.map(r => r.build), id);
@@ -155,16 +197,27 @@ async function main() {
         await sheet.setContent(`<!doctype html><meta charset="utf-8"><style>
           body { margin: 0; width: 1560px; height: 1560px; background: #14181a; color: #e8ece8; font: 600 22px system-ui, sans-serif; overflow: hidden; }
           header { height: 40px; padding: 8px 14px 0; box-sizing: border-box; }
-          main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 0 10px 10px; height: 1510px; box-sizing: border-box; }
-          figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+          main { display: flex; flex-direction: column; gap: 10px; padding: 0 10px 10px; height: 1510px; box-sizing: border-box; }
+          .row { display: flex; gap: 10px; min-height: 0; }
+          .top { height: 456px; } .top figure { flex: 1; }
+          .below { flex: 1; } .phone { width: 480px; flex: none; }
+          .stack { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; } .stack figure { flex: 1; }
+          figure { margin: 0; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
           figcaption { font: 500 16px system-ui, sans-serif; color: #b8c2bc; margin: 0 0 4px; }
           img { flex: 1; min-height: 0; width: 100%; object-fit: contain; object-position: left top; display: block; }
           .none { flex: 1; display: grid; place-items: center; background: #22282b; border-radius: 6px; color: #8a948e; }
         </style><header>${catalogue?.name ?? routing.slug} · hål ${n}</header><main>
-          ${panel('Detaljerad 3D, från tee', img(shots.get(n).tee, 'image/jpeg'))}
-          ${panel('Detaljerad 3D, ovanifrån', img(shots.get(n).top, 'image/jpeg'))}
-          ${panel('Lätt 3D, hålet', img(shots.get(n).map, 'image/jpeg'))}
-          ${panel('Foto med de spårade konturerna', photo ? img(fs.readFileSync(photo), 'image/png') : null)}
+          <div class="row top">
+            ${panel('Detaljerad 3D, från tee', img(shots.get(n).tee, 'image/jpeg'))}
+            ${panel('Detaljerad 3D, ovanifrån', img(shots.get(n).top, 'image/jpeg'))}
+          </div>
+          <div class="row below">
+            <div class="phone">${panel('Lätt 3D, hålet', img(shots.get(n).map, 'image/jpeg'))}</div>
+            <div class="stack">
+              ${panel('Detaljerad 3D, inspel mot greenen', img(shots.get(n).green, 'image/jpeg'))}
+              ${panel('Foto med de spårade konturerna', photo ? img(fs.readFileSync(photo), 'image/png') : null)}
+            </div>
+          </div>
         </main>`, { waitUntil: 'load' });
         const bytes = await sheet.screenshot({ type: 'jpeg', quality: 86 });
         fs.writeFileSync(path.join(out, `${id}.jpg`), bytes);

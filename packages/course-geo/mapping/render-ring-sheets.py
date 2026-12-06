@@ -7,7 +7,8 @@
 
 A contact sheet holds 40 rings; each ring is shown on the tracing photo and, with --compare, on an older one
 beside it (a deck rebuilt or a pond filled between the two shows at once). Tees and greens are ordered by
-their edge score from trace-report.json, lowest first. --only draws the named rings large, with a 5 m grid,
+their edge score from trace-report.json, lowest first. --only draws the named rings large, with a 5 m grid (10, 25
+or 50 m on a large ring, so its lines stay 16 px apart: the label says which),
 twelve to a sheet: after a new trace, ring-review.mjs prints the command with the rings that moved, and only
 those need a look. The sheets are private (they are crops of the photo): they go under the build's cache, never
 into git.
@@ -31,6 +32,12 @@ from shapely.geometry import shape
 from photo_views import ROOT, Imagery, crop, draw_grid, font, largest, load_json, pixel
 
 
+def grid_step(width_m, size):
+    """A grid line every 5 m where they stay 16 px apart, a coarser one on a large ring: on a fairway's window, up to
+    340 m wide, a 5 m grid hid the line under it, and both blind looks of 6 December 2026 said so."""
+    return next((s for s in (5, 10, 25, 50) if s * size / width_m >= 16), 100)
+
+
 def tile(ring, neighbours, sources, size, grid, blind=False):
     poly = ring['poly']
     b = poly.bounds
@@ -43,7 +50,7 @@ def tile(ring, neighbours, sources, size, grid, blind=False):
         im = crop(imagery, box, size)
         d = ImageDraw.Draw(im)
         if grid:
-            draw_grid(d, box, size, 5)
+            draw_grid(d, box, size, grid_step(2 * half, size))
         for other in neighbours:
             if other is not ring and other['poly'].distance(poly) < half:
                 d.line([px(p) for p in other['poly'].exterior.coords], fill=(120, 200, 255), width=1)
@@ -52,6 +59,8 @@ def tile(ring, neighbours, sources, size, grid, blind=False):
             d.line([px(p) for p in interior.coords], fill='white', width=1)
         out.paste(im, (k * (size + 2), 0))
     label = f"{ring['id']}  {2 * half:.0f} m" if blind else f"{ring['id']} {'/'.join(ring['tees'])}  {ring['score']}  {2 * half:.0f} m"
+    if grid:
+        label += f"  grid {grid_step(2 * half, size)} m"
     ImageDraw.Draw(out).text((3, size + 2), label, fill=(255, 235, 120), font=font(12))
     return out
 

@@ -2,7 +2,7 @@
    the trees as trunks and crowns, the white stakes and the cups. Built once from
    the handle main.js gives the play mode (see the end of main.js). */
 import { LIE_SURFACE } from './shot-model.mjs';
-import { outTest } from './play-rules.mjs';
+import { linesOfPlay, outTest } from './play-rules.mjs';
 import { createBulkheadCollider } from '../engine/water-bulkheads.mjs';
 
 const CELL = 16;
@@ -80,9 +80,11 @@ export function createPlayWorld(handle) {
   return {
     trees, heightAt, surfaceAt, inCourse, cupOf, boundaries,
     setGround(next, plugChance = 0) { ground = next; plug = plugChance; },
-    /** The world a stroke from `from` plays in (its out-of-bounds test looks from there). */
-    forStroke(from, cup) {
-      return { heightAt, surfaceAt, trees, bulkheads, cup: cup ? [cup[0], cup[1]] : null, isOut: outTest({ lines: boundaries, from, inCourse }),
+    /** The world a stroke from `from` on `hole` plays in (its out-of-bounds test reads where the
+        ball rests against the hole's line of play; without a hole, against `from`). */
+    forStroke(from, cup, hole = null) {
+      return { heightAt, surfaceAt, trees, bulkheads, cup: cup ? [cup[0], cup[1]] : null,
+        isOut: outTest({ lines: boundaries, from, inCourse, play: hole ? linesOfPlay(hole) : null }),
         ...(ground ? { ground, plug } : {}) };
     },
   };

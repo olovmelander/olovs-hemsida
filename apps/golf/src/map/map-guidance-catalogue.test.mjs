@@ -12,6 +12,14 @@ import { createMapShotGeometry, loadMapShotGeometry } from './map-shot-geometry.
 import { createMapStrategy } from './map-strategy.mjs';
 import { createTileStore } from './map-tiles.mjs';
 import { createTreeRules } from './map-trees.mjs';
+import { TEEING_AREA } from '../engine/shot-planner.mjs';
+
+/* Every hole is played from its tee, so the map plans from every tee: a blocked tee is a fault
+   in the planner or in the ground's records. These are the ones known and why (6 December). */
+const TEE_FAULTS = {
+  'lidingo:9': 'a crown 21 m out stands on the line from the tee to the green (0.1 m off it): the tree or the tee is to be checked against the photo',
+};
+const TEEING_REACH = Math.hypot(Math.max(...TEEING_AREA.across.map(Math.abs)), TEEING_AREA.back) + 1e-6;
 
 const baseHref = 'https://banvy.invalid/';
 const publicRoot = new URL('../../public/', import.meta.url);
@@ -85,6 +93,11 @@ describe('GPS shot guidance on published layouts', () => {
           if (plan.status === 'recovery') recoveries[lie]++;
           else playable[lie]++;
           let ball = origin;
+          if (lie === 'tee' && plan.shots[0]) {
+            // A tee is played from anywhere in its teeing area (shot-planner.mjs TEEING_AREA).
+            expect(groundDistance(origin, plan.shots[0].from), label).toBeLessThanOrEqual(TEEING_REACH);
+            ball = plan.shots[0].from;
+          }
           for (const shot of plan.shots) {
             expect(shot.from, label).toEqual(ball);
             const club = DEFAULT_BAG.find(item => item.id === shot.club?.id);
@@ -120,6 +133,8 @@ describe('GPS shot guidance on published layouts', () => {
       // and approach samples support full routes on at least four in five
       // holes of every layout, so a regression to mostly blocked cannot pass.
       const reason = JSON.stringify(failures);
+      const teeFaults = failures.filter(f => f.lie === 'tee' && !TEE_FAULTS[`${slug}:${f.hole}`]);
+      expect(teeFaults, 'every tee plans, or its fault is named in TEE_FAULTS').toEqual([]);
       expect(playable.lateral, reason).toBeGreaterThan(0);
       for (const lie of ['tee', 'middle', 'greenside']) {
         expect(playable[lie], reason).toBeGreaterThanOrEqual(Math.ceil(course.holes.length * 0.8));

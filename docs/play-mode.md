@@ -485,9 +485,15 @@ amber and water blue (`play-hud.mjs`).
 
 ## The rules (`play-rules.mjs`)
 
-- **Out of bounds:** decided from where the stroke was played. A ball is out when
-  the line to it crosses the white stakes or out-of-bounds lines an odd number of
-  times, or when it leaves the course's own ground. Penalty: stroke and distance.
+- **Out of bounds:** decided where the ball comes to rest. A ball is out when the line
+  from it to the nearest point of the hole's line of play (its line, and each tee's way
+  onto it: `linesOfPlay`) crosses the white stakes or out-of-bounds lines an odd number
+  of times, or when it leaves the course's own ground. Penalty: stroke and distance.
+  Until 6 December the line ran to where the stroke was played: a tee shot that cut
+  Johannesberg 16's dogleg past the open end of the club's stakes and came down on the
+  fairway was out (458 of 1,228 good shots). The quality gate replays the rule on every
+  course (`tools/out-of-bounds-shots.mjs`) and holds that no white run crosses a line
+  of play, which the rule takes as in bounds.
 - **Penalty areas (water):** one penalty stroke and lateral relief. The drop is
   within two club lengths of where the ball crossed in, no nearer the hole and on
   dry ground; it falls back further along the line back from the hole.

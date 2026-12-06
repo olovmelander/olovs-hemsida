@@ -109,13 +109,48 @@ export function boundaryCrossings(lines, from, to) {
   return n;
 }
 
+/** A hole's line of play: its line, and each tee's way onto it (a tee off the line). */
+export function linesOfPlay(hole) {
+  const line = hole?.line;
+  if (!Array.isArray(line) || line.length < 2) return [];
+  const lines = [line];
+  for (const mark of hole.tees?.marks || []) {
+    if (!mark?.c) continue;
+    const near = nearestOnLines([line], mark.c);
+    if (Math.hypot(near[0] - mark.c[0], near[1] - mark.c[1]) > 0.5) lines.push([mark.c, near]);
+  }
+  return lines;
+}
+
+function nearestOnLines(lines, [x, z]) {
+  let best = null, bestD = Infinity;
+  for (const line of lines) {
+    for (let i = 1; i < line.length; i++) {
+      const [ax, az] = line[i - 1], [bx, bz] = line[i];
+      const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz;
+      const t = L > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L)) : 0;
+      const px = ax + dx * t, pz = az + dz * t, d = (px - x) ** 2 + (pz - z) ** 2;
+      if (d < bestD) { bestD = d; best = [px, pz]; }
+    }
+  }
+  return best;
+}
+
 /**
- * Out of bounds, seen from where the stroke was played (always in bounds): a
- * ball is out when the line to it crosses the white stakes an odd number of
- * times, or when it rests beyond the course's own ground altogether.
+ * Out of bounds, where the ball comes to rest (rule 18.2a), not where it flew: a
+ * ball is out when the line from it to the nearest point of the hole's line of play
+ * (`play`, linesOfPlay; that line is in bounds) crosses the white stakes an odd
+ * number of times, or when it rests beyond the course's own ground altogether.
+ * Without a line of play the line runs to where the stroke was played (`from`).
+ *
+ * Until 6 December 2026 the line always ran to where the stroke was played. A run of
+ * stakes is an open line, so a tee shot that cut a dogleg past the run's end and came
+ * down on the fairway crossed it once and was called out: 458 of Johannesberg 16's
+ * 1,228 good shots, past the club's stakes inside its dogleg.
  */
-export function outTest({ lines, from, inCourse }) {
-  return (x, z) => (inCourse && !inCourse(x, z)) || boundaryCrossings(lines, from, [x, z]) % 2 === 1;
+export function outTest({ lines, from, inCourse, play }) {
+  const reference = play?.length ? (x, z) => nearestOnLines(play, [x, z]) : () => from;
+  return (x, z) => (inCourse && !inCourse(x, z)) || boundaryCrossings(lines, reference(x, z), [x, z]) % 2 === 1;
 }
 
 /**

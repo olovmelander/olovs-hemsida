@@ -14,13 +14,17 @@ meant to build.
 
 ## What you are given
 
-A folder of sheets, one a hole: `<slug>-hNN.jpg`. Each sheet has, left to right:
+A folder of sheets, one a hole: `<slug>-hNN.jpg`. Each sheet has, the top row left to right and then
+the row below:
 
 1. **Detaljerad 3D, från tee** - the desktop player, high quality, from the hole's tee.
 2. **Detaljerad 3D, ovanifrån** - the same player, looking down on the hole.
 3. **Lätt 3D, hålet** - the phone map, as a golfer sees the hole during a round, with its
    controls (distances, the hole bar, the club picker).
-4. **Foto med de spårade konturerna** - where there is one: the aerial photo on the left, the
+4. **Detaljerad 3D, inspel mot greenen** - the desktop player on the approach, back down the
+   fairway and above it, looking at the flag: the green complex close up (its edge, its bunkers,
+   the water by it).
+5. **Foto med de spårade konturerna** - where there is one: the aerial photo on the left, the
    same photo with the traced outlines on the right (tees white, greens cyan, fairways magenta,
    bunkers yellow, water blue, roads and buildings orange). Where there is none, the panel says so.
 
@@ -67,7 +71,7 @@ One JSON file, at the path you are given:
   "reviewer": "<your model> (agent), blind look at every hole in both modes",
   "reviewedOn": "YYYY-MM-DD",
   "sheets": ["<slug>-h01", "..."],
-  "looked": { "<slug>-h01": 4, "...": 4 },
+  "looked": { "<slug>-h01": 5, "...": 5 },
   "doubts": { "<slug>-h07": "One sentence: which panel, what is wrong, where on the hole." },
   "cannotTell": { "<slug>-h12": "One sentence: what you could not judge and why." }
 }

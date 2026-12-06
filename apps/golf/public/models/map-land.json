@@ -4,9 +4,9 @@
  "grounds": {
   "angso": {
    "water": {
-    "file": "models/map-land/angso-water-63b27d61b08408aa.png",
-    "sha256": "63b27d61b08408aa87613f31dee02eb453dd23a7d2ebf0bb7c0c7a57f61a863a",
-    "bytes": 19119
+    "file": "models/map-land/angso-water-ce3015a639210ca4.png",
+    "sha256": "ce3015a639210ca4772c35f76033f8570471f60da6ca99f2d4eec3917a2198a8",
+    "bytes": 19069
    },
    "forest": {
     "file": "models/map-land/angso-forest-67a63926e140b2cd.png",
@@ -40,9 +40,9 @@
   },
   "bro-hof": {
    "water": {
-    "file": "models/map-land/bro-hof-water-ad3d22c16ec6ec96.png",
-    "sha256": "ad3d22c16ec6ec9614de92280bc85cfcdd0a1fc5209cddbe876f7cbee0968cf3",
-    "bytes": 26888
+    "file": "models/map-land/bro-hof-water-01df7621fe0375cc.png",
+    "sha256": "01df7621fe0375cce499fe35870139e9df98443a77cfd42455af2e8fc8b5bbd7",
+    "bytes": 26706
    },
    "forest": {
     "file": "models/map-land/bro-hof-forest-8d3ab2ecc9606c0c.png",
@@ -251,14 +251,14 @@
   },
   "tjusta": {
    "water": {
-    "file": "models/map-land/tjusta-water-488fcd67568cbf2f.png",
-    "sha256": "488fcd67568cbf2fd057784fd4fcfbca4fe9b73db046d13188bef18f29bb8089",
-    "bytes": 11516
+    "file": "models/map-land/tjusta-water-7bbc25d04b065b22.png",
+    "sha256": "7bbc25d04b065b225366cbadfae2d307522e99c720bb57ed61e512582acb5945",
+    "bytes": 11384
    },
    "forest": {
-    "file": "models/map-land/tjusta-forest-f5ba7b6f070f41e1.png",
-    "sha256": "f5ba7b6f070f41e15cc4660e3ad2cbaf0948b404d1e4d894c970c083e6402b80",
-    "bytes": 115107
+    "file": "models/map-land/tjusta-forest-493c99d79e8c0701.png",
+    "sha256": "493c99d79e8c070123cc72d23339494584bd275e1b8e66dbcbc376f6a4aa9c20",
+    "bytes": 115111
    },
    "width": 2049,
    "height": 2049,
@@ -268,28 +268,28 @@
    "dry": [],
    "shores": {
     "picture": {
-     "file": "models/map-land/tjusta-shores-824da6b6e0d51598.png",
-     "sha256": "824da6b6e0d515981341af61df6a7ddb49653f0ac2f001803b38f444f62478aa",
-     "bytes": 4525
+     "file": "models/map-land/tjusta-shores-f2a3767f313518d2.png",
+     "sha256": "f2a3767f313518d2bf3ce9e59cc2c989a32ad1e1bcd3abfbdc12fb968ab4df93",
+     "bytes": 4541
     },
     "lakes": {
-     "file": "models/map-land/tjusta-shores-0440136a8155b571.json",
-     "sha256": "0440136a8155b5713926fcfc2774e7a9711900b64edb527babfc02e76bbecd55",
-     "bytes": 5331
+     "file": "models/map-land/tjusta-shores-ee709112abf3e5f9.json",
+     "sha256": "ee709112abf3e5f995f6087a9be4ce667bd5563a8dce7387e0c46e7b45d4c4fc",
+     "bytes": 5529
     },
     "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
     "packs": {
-     "tjusta": "a34efac18789e9be86177050848052778c43fb984ef305d5af11bc6ece142a5e"
+     "tjusta": "cd0bbe632333ef64dc3c37a01774c9cf9dc56b4382e4a46909b2490dca2fb68f"
     }
    },
    "ground": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad",
-   "terrain": "144cc658696e65bd333f0d59cc564099035a0b74343d3a070e3683c3d6b8368b"
+   "terrain": "5f164e56d81bc64d689f64a5adeb634c8090c4c2d830e91fb24e0e8017e3d9a6"
   },
   "tortuna": {
    "water": {
-    "file": "models/map-land/tortuna-water-703c5d96e9263387.png",
-    "sha256": "703c5d96e92633876aae79374b14f72e403c49a334cf5faf640b87124678ee60",
-    "bytes": 5361
+    "file": "models/map-land/tortuna-water-9e0d364c678069de.png",
+    "sha256": "9e0d364c678069dec87921eac53d7e4c3257c56a76000dc31cbaa9fc11fe9ca7",
+    "bytes": 5146
    },
    "forest": {
     "file": "models/map-land/tortuna-forest-4b89fd69bd3892a7.png",
@@ -307,9 +307,9 @@
   },
   "upsala": {
    "water": {
-    "file": "models/map-land/upsala-water-220e9b325658f97c.png",
-    "sha256": "220e9b325658f97c10a5173ad00f9c3629a98fe2a56be8f8d4da671f2a2fac39",
-    "bytes": 6757
+    "file": "models/map-land/upsala-water-aa4f017a445a29a1.png",
+    "sha256": "aa4f017a445a29a147b9182dc2755a357d0219bb51609b71a245e0f9f4a6cdd0",
+    "bytes": 6595
    },
    "forest": {
     "file": "models/map-land/upsala-forest-efa75dbdfb8a7b6a.png",
@@ -381,14 +381,14 @@
   },
   "visby": {
    "water": {
-    "file": "models/map-land/visby-water-666eee853b9ef106.png",
-    "sha256": "666eee853b9ef1067ef0faeb2af79516693728a61f672bda6741fed2ff822443",
-    "bytes": 9828
+    "file": "models/map-land/visby-water-1df779b245d203bd.png",
+    "sha256": "1df779b245d203bd27498772272e7dc39a3a417713bb9e7d0ebe92986ae97f29",
+    "bytes": 8699
    },
    "forest": {
-    "file": "models/map-land/visby-forest-985468529c81f394.png",
-    "sha256": "985468529c81f3948b56c14ce5f8aee8c03b54b2c392e8dedc071cd6bf731f6b",
-    "bytes": 68359
+    "file": "models/map-land/visby-forest-4cf34679cacaa058.png",
+    "sha256": "4cf34679cacaa058743ec6537df9035b4f0b8fa5c393b1e999dd29a2c14a3407",
+    "bytes": 68262
    },
    "width": 2049,
    "height": 2049,

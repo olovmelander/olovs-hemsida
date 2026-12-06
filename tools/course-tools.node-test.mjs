@@ -99,8 +99,9 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'water', 'compile', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'quality', 'map-land', 'map-buildings', 'walkthrough', 'pictures', 'look', 'verdict']);
   assert.ok(full.find(step => step.id === 'review').gate);
+  // the water after the compile: a body's record is keyed on the ring its builder made, read from the compiled model
   // the sheets hold the rings a look still owes, and no others
   const render = (blind, only) => [blind ? 'blind' : 'scored', only ? only.join(',') : 'every ring'];
   const four = ['a', 'b', 'c', 'd'];
@@ -116,7 +117,7 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.equal(full.find(step => step.id === 'compile').commands.length, 2, 'one compile a routing');
   assert.ok(!full.find(step => step.id === 'prune').commands[0].includes('--apply'), 'a rebuild never removes files by itself');
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
-  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'tests', 'inventory', 'pin']);
+  assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
   const older = ids(rebuildPlan('johannesberg'));  // built before the shared tracer: no trace, no ring sheets, its own model inventory
@@ -384,17 +385,27 @@ test('white stakes never rule a shot onto a hole\'s own fairway or green out, as
   const hole = { n: 1, par: 3, line: [[0, 150], [0, 0]], pin: [0, 0], green: { ring, c: [0, 0] }, tees: { marks: [{ c: [0, 150] }] } };
   const front = goodShotsCalledOut({ holes: [hole], marking: [{ c: 'w', pts: arc(Math.PI / 2, 3 * Math.PI / 2) }] })[0];
   const behind = goodShotsCalledOut({ holes: [hole], marking: [{ c: 'w', pts: arc(-Math.PI / 2, Math.PI / 2) }] })[0];
-  assert.equal(front.out, front.shots, 'stakes across the front of the green rule every tee shot onto it out');
-  assert.equal(behind.out, 0, 'stakes behind the green rule none out');
-  /* Veckefjärden, where the owner found it: both layouts' published packs */
-  for (const slug of ['veckefjarden', 'veckefjarden-korthalsbanan']) {
+  assert.ok(front.crossings > 0, 'stakes across the front of the green cross the line onto it');
+  assert.deepEqual([behind.out, behind.crossings], [0, 0], 'stakes behind the green rule none out and cross nothing');
+  /* a dogleg right (Johannesberg 16, 6 December): the club's stakes run inside the corner from
+     the elbow and end there, so a tee shot cutting the corner flies past their open end and
+     comes down on the second leg's fairway, in bounds where it rests */
+  const dogleg = { n: 2, par: 4, line: [[0, 0], [-200, 0], [-300, -150]], pin: [-300, -150],
+    green: { ring: ring.map(([x, z]) => [x - 300, z - 150]), c: [-300, -150] },
+    fairway: { rings: [[[-215, -10], [-305, -125], [-285, -135], [-195, 0]]] }, tees: { marks: [{ c: [0, 0] }] } };
+  const inside = Array.from({ length: 12 }, (_, i) => [-190 - 9 * i, -15 - 13.5 * i]);
+  const cut = goodShotsCalledOut({ holes: [dogleg], marking: [{ c: 'w', pts: inside }] })[0];
+  assert.ok(cut.shots > 0);
+  assert.deepEqual([cut.out, cut.crossings], [0, 0], 'a corner cut past the open end of the stakes is in where it rests');
+  /* Veckefjärden, where the owner found it, and Johannesberg 16's dogleg: the published packs */
+  for (const slug of ['veckefjarden', 'veckefjarden-korthalsbanan', 'johannesberg']) {
     const bytes = fs.readFileSync(path.join(ROOT, `apps/golf/public/courses/${slug}/pack.bin`));
     const headerBytes = bytes.readUInt32LE(4), header = JSON.parse(bytes.subarray(8, 8 + headerBytes).toString('utf8'));
     const at = 8 + headerBytes + header.HF0.bytes + header.HF1.bytes;
     const vectors = JSON.parse(zlib.inflateRawSync(bytes.subarray(at, at + header.VEC.bytes)).toString('utf8'));
     const report = goodShotsCalledOut(vectors);
     assert.ok(report.every(r => r.shots > 0), `${slug}: every hole has shots to replay`);
-    assert.deepEqual(report.filter(r => r.out).map(r => r.hole), [], `${slug}: holes with good shots called out`);
+    assert.deepEqual(report.filter(r => r.out || r.crossings).map(r => r.hole), [], `${slug}: holes with good shots called out or stakes across play`);
   }
 });
 
@@ -485,4 +496,36 @@ test('the rehearsal runs what the pull request\'s pipelines run, and says what i
   assert.ok(Object.hasOwn(NOT_REHEARSED, 'bash tools/check-release-journeys.sh') && workflowCommands('.github/workflows/cloudflare.yml').includes('bash tools/check-release-journeys.sh'));
   assert.deepEqual(plan.slice(0, 2).map(step => step.id), ['install', 'copc'], 'the dependencies first, the COPC reader\'s among them');
   assert.ok(!rehearsalPlan().find(step => step.id === 'walkthrough').commands.some(command => command.args.includes('--ground')), 'without a ground, the catalogue alone');
+});
+
+test('the review pictures draw the photo panels of the current outlines, and keep those of an earlier trace', async t => {
+  const { ensureOverlays } = await import('./course-review-pictures.mjs');
+  const root = temporary(t);
+  const review = 'output/course-workflow/demo/stages/mapping/review';
+  put(root, `${review}/review.json`, '{"trace":1}');
+  put(root, 'geo/acquisition.json', '{}');
+  const plan = { status: 'not-run', sourceDirectory: 'demobuild/cache/ortho/2025', command: ['python', 'packages/course-workflow/render-source-overlays.py',
+    '--review', `${review}/review.json`, '--acquisition', 'geo/acquisition.json', '--acquisition-sha256', sha('{}'),
+    '--source-dir', 'demobuild/cache/ortho/2025', '--out', 'demobuild/cache/ortho/2025/cache/overlays'] };
+  put(root, `${review}/source-overlay-plan.json`, JSON.stringify(plan));
+  assert.equal(ensureOverlays('demo', root, () => assert.fail('no photo, nothing to run')).status, 'no-photo');
+  fs.mkdirSync(path.join(root, plan.sourceDirectory), { recursive: true });
+  const runs = [];
+  const draw = (command, cwd) => {
+    runs.push({ command, cwd });
+    const out = command[command.indexOf('--out') + 1];
+    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')) }));
+  };
+  const first = ensureOverlays('demo', root, draw);
+  assert.equal(first.status, 'drawn');
+  assert.equal(first.out, path.join(root, 'demobuild/cache/ortho/2025/cache/overlays'));
+  assert.equal(runs[0].cwd, root);
+  assert.ok(path.isAbsolute(runs[0].command[0]) && runs[0].command[0].endsWith('render-source-overlays.py'));
+  assert.equal(ensureOverlays('demo', root, () => assert.fail('the same trace is drawn once')).status, 'current');
+  put(root, `${review}/review.json`, '{"trace":2}');
+  const second = ensureOverlays('demo', root, draw);
+  assert.equal(second.status, 'drawn');
+  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}`);
+  assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
+  assert.equal(ensureOverlays('other', root).status, 'no-plan');
 });

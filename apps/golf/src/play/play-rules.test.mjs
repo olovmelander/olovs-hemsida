@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { boundaryCrossings, outTest, dropPoint, createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, roundStats, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS, buildHoleOrder, parseHolesParam, formatLabel, readNtpBest, saveNtpBest } from './play-rules.mjs';
+import { boundaryCrossings, linesOfPlay, outTest, dropPoint, createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, roundStats, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS, buildHoleOrder, parseHolesParam, formatLabel, readNtpBest, saveNtpBest } from './play-rules.mjs';
 import { playBag, clubCategory, suggestClub, launchFor, puttRangeFor, setupForClub } from './shot-model.mjs';
 import { DEFAULT_BAG } from '../engine/caddie.js';
 
@@ -17,6 +17,18 @@ describe('out of bounds', () => {
   });
   it('beyond the course ground is out even with no stakes', () => {
     expect(outTest({ lines: [], from: [0, 0], inCourse: (x, z) => z < 500 })(0, 600)).toBe(true);
+  });
+  it('is decided where the ball rests: a corner cut past the open end of the stakes is in', () => {
+    /* a dogleg right, its stakes inside the corner from the elbow (Johannesberg 16) */
+    const hole = { line: [[0, 0], [-200, 0], [-300, -150]], tees: { marks: [{ c: [0, 0] }, { c: [10, 20] }] } };
+    const stakes = [Array.from({ length: 12 }, (_, i) => [-190 - 9 * i, -15 - 13.5 * i])];
+    const play = linesOfPlay(hole);
+    expect(play).toHaveLength(2);
+    const fromTee = outTest({ lines: stakes, from: [0, 0], play });
+    expect(fromTee(-260, -100)).toBe(false);
+    expect(outTest({ lines: stakes, from: [0, 0] })(-260, -100)).toBe(true);
+    /* and a ball that rests past the stakes, inside the corner, is out */
+    expect(fromTee(-220, -120)).toBe(true);
   });
 });
 

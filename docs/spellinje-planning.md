@@ -22,6 +22,21 @@ or unavailable route has no aim target and shows an explanatory status. A finite
 candidate search can fail to find a route that a human could play: this status
 means no route was found, not proof that the hole is impossible.
 
+## The teeing area
+
+A ball may be teed anywhere in the teeing area, up to two club lengths behind the
+markers (Rule 6.2b), and a golfer whose line from the markers is blocked by a
+crown tees up beside it. Since 6 December the planner does the same
+(`TEEING_AREA` in `shot-planner.mjs`, `teeing: true` from both modes): when no plan
+from the mark is clear, it tries spots 1.5 m and 2.5 m to either side of the line
+of play and 2 m behind the mark, nearest first, and keeps the first that plans.
+The line then starts from that spot (`teedAt`). Seven of the eight tees that had
+no plan across the catalogue now have one. Lidingö 9 has none: a crown 21 m out
+stands 0.1 m off the line from the tee to the green. That is a data fault, the tree
+or the tee, to be checked against the photo, and `map-guidance-catalogue.test.mjs`
+names it (`TEE_FAULTS`). Every other tee must plan, and its first shot must start
+within the teeing area.
+
 ## What TrackMan documents
 
 TrackMan's [TPS 10.2 feature documentation](https://support.trackmangolf.com/hc/en-us/articles/41226724942363-General-New-Features-in-TPS-10-2)

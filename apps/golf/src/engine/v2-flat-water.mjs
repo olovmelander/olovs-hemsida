@@ -15,6 +15,20 @@ function finite(value, label) {
   return value;
 }
 
+/* WHAT IS MAPPED AS A FIELD IS NOT A LAKE (6 December). Uppland's clay plains are level
+   to a few centimetres for hectares, and a field flooded on the spring day the laser
+   flew is as flat as a lake: at Tjusta two such flats beside the 1st and 2nd holes
+   (1.1 ha each, both inside the farm's mapped field, ploughed earth on every photo
+   year) were drawn as one blue lake with stair-stepped shores, and the blind review
+   doubted it. A flat whose uncovered cells lie mostly (`fieldShareMaximum`) inside
+   land mapped as farmland is refused. Measured on every ground on 6 December, the
+   rule refuses Tjusta's two, and fields 0.7 to 6.6 km out at Bro Hof (4, by Mälaren's
+   shore meadows at 0.9-1.0 m), Ängsö (1), Tortuna (4), Upsala (4) and Visby (21); it
+   keeps every other flat, and no lake a pack maps. Only farmland: a park, a meadow, a
+   residential block or a wood may hold a pond the mapper left in it. */
+export { FIELD_KINDS, mappedFields } from './mapped-fields.mjs';
+export const FIELD_SHARE_MAXIMUM = 0.5;
+
 function bbox(ring) {
   let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
   for (const [x, z] of ring) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
@@ -57,6 +71,9 @@ export function detectFlatWater({
      raise it past 0.78 and the sea stops being water. */
   levelToleranceMetres = 0.05,
   levelFractionMinimum = 0.7,
+  /* rings of land mapped as fields (`mappedFields`), in the frame of `knownBodies` */
+  fields = [],
+  fieldShareMaximum = FIELD_SHARE_MAXIMUM,
 } = {}) {
   const { width, height, spacing, x0, z0, heights } = raster;
   finite(spacing, 'raster.spacing'); finite(x0, 'raster.x0'); finite(z0, 'raster.z0');
@@ -126,8 +143,10 @@ export function detectFlatWater({
   /* cells inside a body the model already draws are left to that body; the
      component takes the body's level so the two sheets meet without a step */
   const known = knownBodies.filter(body => body.ring?.length >= 3).map(body => ({ ...body, bb: bbox(body.ring) }));
+  const fieldRings = fields.filter(ring => ring?.length >= 3).map(ring => ({ ring, bb: bbox(ring) }));
   const mask = new Uint8Array(width * height);
   const covered = new Map();
+  const onField = new Map();
   for (let row = 0; row < height; row++) {
     for (let column = 0; column < width; column++) {
       const i = row * width + column;
@@ -147,8 +166,29 @@ export function detectFlatWater({
         continue;
       }
       mask[i] = 1;
+      if (fieldRings.some(field => lx >= field.bb.x0 && lx <= field.bb.x1 && lz >= field.bb.z0 && lz <= field.bb.z1 &&
+          inRingIndexed(lx, lz, field.ring))) onField.set(component.id, (onField.get(component.id) ?? 0) + 1);
     }
   }
+  /* a flat lying mostly on a mapped field is that field, not a lake */
+  const refusedOnField = [];
+  for (const component of kept.values()) {
+    const uncovered = component.cells - (covered.get(component.id)?.cells ?? 0);
+    const share = uncovered ? (onField.get(component.id) ?? 0) / uncovered : 0;
+    if (!(share > fieldShareMaximum)) continue;
+    kept.delete(component.id);
+    refusedOnField.push(Object.freeze({
+      cells: uncovered,
+      hectares: +(uncovered * spacing * spacing / 10000).toFixed(2),
+      medianHeight: component.medianHeight,
+      fieldShare: +share.toFixed(3),
+      bounds: Object.freeze({
+        x0: x0 + component.minColumn * spacing, x1: x0 + (component.maxColumn + 1) * spacing,
+        z0: z0 + component.minRow * spacing, z1: z0 + (component.maxRow + 1) * spacing,
+      }),
+    }));
+  }
+  if (refusedOnField.length) for (let i = 0; i < mask.length; i++) if (mask[i] && !kept.has(label[i])) mask[i] = 0;
   const result = [...kept.values()].map(component => {
     const overlap = covered.get(component.id);
     return Object.freeze({
@@ -180,6 +220,8 @@ export function detectFlatWater({
       medianHeight: component.medianHeight,
       levelFraction: +component.levelFraction.toFixed(3),
     }))),
+    /* level flats on land mapped as fields (`fields`): refused, and named */
+    refusedOnField: Object.freeze(refusedOnField),
   });
 }
 
