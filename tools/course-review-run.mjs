@@ -10,12 +10,14 @@
    back beside the sheets, and recorded with visual-review.mjs --record.
 
      node tools/course-review-run.mjs --ground <id> [--record]       after tools/course-review-pictures.mjs
+     node tools/course-review-run.mjs --rings <blind manifest.json>   after the first surface look
 
    The Claude Code binary is BANVY_CLAUDE, else `claude` on the PATH, else the VS Code extension's own. */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { groundRoutings } from './course-rebuild.mjs';
 
@@ -47,20 +49,38 @@ export function blindFolderProblems(folder) {
 
 export const briefOf = text => text.replace(/^---[\s\S]*?\n---\n/, '').trim();
 
+/** Give the independent reviewer only the identified JPEGs. Source paths and panel metadata stay with the builder. */
+export function blindRingSheets(manifestPath) {
+  const bytes = fs.readFileSync(manifestPath);
+  const manifest = JSON.parse(bytes);
+  if (manifest.schemaVersion !== 1 || manifest.blind !== true || !manifest.sheets?.length) throw new Error('expected a nonempty blind ring-sheet manifest');
+  const sheets = path.dirname(manifestPath);
+  const seen = new Set();
+  for (const sheet of manifest.sheets) {
+    if (!/^[\w.-]+\.jpg$/.test(sheet.file) || seen.has(sheet.file) || !sheet.panels?.length) throw new Error('invalid or duplicate blind sheet');
+    seen.add(sheet.file);
+    if (createHash('sha256').update(fs.readFileSync(path.join(sheets, sheet.file))).digest('hex') !== sheet.sha256) throw new Error(`changed blind sheet: ${sheet.file}`);
+  }
+  return { sheets, report: manifest, digest: createHash('sha256').update(bytes).digest('hex') };
+}
+
 async function main() {
   const groundId = flag('--ground');
-  if (!groundId) throw new Error('usage: course-review-run.mjs --ground <id> [--record]');
-  const { routings } = groundRoutings(groundId);
-  const sheets = path.join(ROOT, routings[0].build, 'cache', 'visual-review');
-  const report = JSON.parse(fs.readFileSync(path.join(sheets, 'report.json'), 'utf8'));
+  const ringPath = flag('--rings');
+  if (!!groundId === !!ringPath || (ringPath && args.includes('--record'))) throw new Error('use --ground <id> [--record] or --rings <blind manifest.json>');
+  const rings = ringPath ? blindRingSheets(path.resolve(ringPath)) : null;
+  const sheets = rings?.sheets ?? path.join(ROOT, groundRoutings(groundId).routings[0].build, 'cache', 'visual-review');
+  const report = rings?.report ?? JSON.parse(fs.readFileSync(path.join(sheets, 'report.json'), 'utf8'));
   if (report.problems?.length) throw new Error(`the sheets were drawn with ${report.problems.length} problems: fix them and draw again`);
 
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-blind-review-'));
   const problems = blindFolderProblems(folder);
   if (problems.length) throw new Error(`the review would not be blind: ${problems.join('; ')}`);
   for (const sheet of report.sheets) fs.copyFileSync(path.join(sheets, sheet.file), path.join(folder, sheet.file));
-  const brief = briefOf(fs.readFileSync(path.join(ROOT, '.claude/agents/course-reviewer.md'), 'utf8'));
-  const prompt = `${brief}\n\n## This review\n\nThe sheets are the ${report.sheets.length} .jpg files in your working folder (${report.sheets.map(s => s.id).join(', ')}). `
+  const brief = briefOf(fs.readFileSync(path.join(ROOT, rings ? '.claude/agents/ring-reviewer.md' : '.claude/agents/course-reviewer.md'), 'utf8'));
+  const keys = report.sheets.map(s => rings ? s.file : s.id);
+  const prompt = `${brief}\n\n## This review\n\nThe sheets are the ${report.sheets.length} .jpg files in your working folder (${keys.join(', ')}). `
+    + (rings ? `The playing-surface manifest digest is ${rings.digest}. ` : '')
     + `Write your verdicts to verdicts.json in your working folder, with reviewedOn ${new Date().toISOString().slice(0, 10)}.`;
   const started = Date.now();
   /* --restricted: no tool that runs code, no settings files, the file tools confined to the folder; --strict-mcp-config:
@@ -72,13 +92,16 @@ async function main() {
   const verdictsFile = path.join(folder, 'verdicts.json');
   if (run.status !== 0 || !fs.existsSync(verdictsFile)) throw new Error(`the reviewer wrote no verdicts (exit ${run.status}): ${said.slice(-600)}`);
   const verdicts = JSON.parse(fs.readFileSync(verdictsFile, 'utf8'));
-  const missing = report.sheets.map(s => s.id).filter(id => !(id in (verdicts.looked ?? {})));
+  const missing = keys.filter(id => !(id in (verdicts.looked ?? {})));
   if (missing.length) throw new Error(`the reviewer did not look at ${missing.length} sheets: ${missing.slice(0, 6).join(', ')}`);
+  if (rings && (verdicts.manifestSha256 !== rings.digest || report.sheets.some(s => verdicts.looked[s.file] !== s.panels.length))) {
+    throw new Error(`the observed counts or manifest identity differ; inspect the review in ${folder}`);
+  }
   fs.writeFileSync(path.join(sheets, 'verdicts.json'), `${JSON.stringify(verdicts, null, 1)}\n`);
   fs.writeFileSync(path.join(sheets, 'reviewer-report.txt'), `${said}\n`);
   fs.rmSync(folder, { recursive: true, force: true });
   const doubts = Object.keys(verdicts.doubts ?? {}).length, cannot = Object.keys(verdicts.cannotTell ?? {}).length;
-  console.log(`${groundId}: ${Object.keys(verdicts.looked).length} sheets looked at blind in ${Math.round((Date.now() - started) / 1000)} s, ${doubts} doubted, ${cannot} it could not tell\n${said.slice(-1500)}`);
+  console.log(`${groundId ?? 'surfaces'}: ${Object.keys(verdicts.looked).length} sheets looked at blind in ${Math.round((Date.now() - started) / 1000)} s, ${doubts} doubted, ${cannot} it could not tell\n${said.slice(-1500)}`);
   if (args.includes('--record')) {
     const record = spawnSync(process.execPath, [path.join(ROOT, 'packages/course-workflow/visual-review.mjs'), '--ground', groundId, '--record', path.join(sheets, 'verdicts.json')], { cwd: ROOT, encoding: 'utf8' });
     process.stdout.write(record.stdout);

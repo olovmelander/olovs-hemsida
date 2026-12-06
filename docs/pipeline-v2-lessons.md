@@ -174,3 +174,39 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
+- **Count the features actually shown to each reviewer.** The default sheets omitted all 37
+  Tjusta fairway pieces and 48 Bro Hof fairway and waste polygons. A targeted enlargement
+  could show them, yet the record could certify a full look without one. Bring the traced
+  inventory, rendered panels and both reviewers' counts together at stage 3. Record the
+  dates and sheet identity. An old review without that evidence is due for a new look.
+  Keep the earlier verdict as history and repeat the inspection only where proof is missing.
+  The first full replay produced 106 Tjusta, 182 Stadium and 167 Castle panels for each
+  look. The blind Tjusta reviewer questioned the patch beside the first tee but missed
+  the measured indentation on the main fairway. A visual look and a measured boundary
+  residual answer different questions.
+
+- **Take mowing-edge measurements after the last crop, smooth and coordinate rounding.** On 6 December 2026 Tjusta’s
+  accepted 1st, 7th and 14th fairways had inward bites of about 6, 14 and 7 m. The existing snap and ring review had
+  admitted all three. Two photo years showed hole 1’s misplaced cut while three independent paved junctions had zero
+  measurable east/north shift at 0.25 m sampling. Continuous photo transects with the fit held fixed brought those arcs
+  inside 1.5 m and their adjacent controls within 1 m. On a previously unseen Stadium 4 arc the greatest residual
+  fell from 7.56 to 0.80 m. Stadium 1 stayed within 0.64 m. On the separate held-out Tjusta 11 arc the frozen fit still
+  missed by 4.04 m and blocked trace. The pre-split 17.90 ha outline showed the opposite error: at the same
+  five hole 7 stations the old edge lay 4.40–10.56 m outside the cut, while the subsequent bite lay inside. Read a separate source arc before correcting it and retain that initial failure.
+  Tjusta 18 also showed why the written ring matters: two protection-clipped segments first crossed at centimetre
+  precision. The trace now keeps its prior ring in that case. Photo-station records, source hashes and reproducible
+  measurements live beside each routing’s mapping. Castle retained all 20 fairways and ten waste-sand features; a separate blind Castle 1 control passed within 0.66 m.
+
+- **Read the benchmark for the active round.** The doctor missed the suffixed
+  benchmark files for Johannesberg R6 and Norrfällsviken R4. Johannesberg measured
+  0.934 precision and 0.810 recall on 105 crowns and has a recorded exception.
+  Norrfällsviken measured 0.938 for both on 112 crowns. Bro Hof measured
+  0.784 and 0.807 on 166 crowns. Its production record preserves the owner's earlier
+  publication decision. The doctor now uses the tree pipeline's own benchmark gate
+  and separately reports that historical decision.
+- **Keep a live boot and a round tour as distinct results.** Both modes booted on
+  Tjusta while its round tour stopped at the putt prompt. Save the served build
+  identity with each real run. A local visit, partial tour, or result from a
+  previous build leaves the corresponding release finding open. The fleet
+  diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
+  readiness check additionally verifies the selected routing's map and prepared bytes.

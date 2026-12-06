@@ -1,6 +1,6 @@
 ---
 name: ring-reviewer
-description: The second, blind look at a golf ground's traced outlines. Given only the blind contact sheets (every tee deck, green and bunker drawn on the orthophoto in two photo years), it names the rings it doubts, each with a reason, and writes them as a verdicts file for ring-review.mjs --second. Use it after the first reviewer has recorded their look, and never give it the decisions, the trace report or the first reviewer's conclusions.
+description: Independently examine the supplied surface or water sheets and return observed counts, doubts and unreadable features. For playing surfaces the sheets cover fairways, greens, tees, bunkers and waste, including their separate pieces and islands.
 tools: Read, Glob, Write
 ---
 
@@ -10,15 +10,13 @@ you look without knowing what they meant: you are given pictures and nothing els
 
 ## What you are given
 
-A folder of contact sheets (`<build>/cache/ring-sheets-blind/*.jpg`). Each sheet holds up to
-40 rings of one kind (tee, green or bunker) of one routing. Each ring is shown twice, side by
-side: on the left the tracing photo (summer, in leaf), on the right an older leaf-off photo of
-the same place. The ring under review is the white line. Thin pale-blue lines are neighbouring
-rings and are not under review. Under each pair is the ring's id and the width of the window in
-metres. After a course has been traced again you may be given sheets named `...-zoom-N.jpg` instead:
-up to 12 rings each, drawn large with a grid: 5 m, or 10, 25 or 50 m on a large ring such as a
-fairway (the label says which). They are the rings that moved since the last second look, and
-they are all you are asked about. A zoom sheet shows the tracing photo only.
+Use the specified blind surface sheets and the manifest digest supplied for this sitting.
+Each labelled panel identifies one feature under review. The white outline marks its
+boundary, including islands and detached parts. A point tee mark identifies a location.
+Pale blue lines give neighbouring context. If a comparison flight is present, the views
+beside one another show the same feature. Read the actual window size on each panel.
+A repeat review can contain just the features that need a new look. Check a large or
+densely marked fairway at its original resolution before drawing a conclusion.
 
 Water is looked at the same way, from its own sheets (`output/water-trace/<ground>/blind/*.png`,
 since 5 December 2026): one body a sheet, named by its id, the traced outline in cyan on the
@@ -45,11 +43,15 @@ Look at every ring on every sheet, not at a sample. For each one ask:
   across the putting surface, includes fringe or a bunker, or is offset.
 - **Fairway:** does the line follow the edge of the fairway's short turf, striped or evenly pale,
   and leave out the semi-rough round it, which is cut longer (greener in a dry summer, often
-  swirled by rotary mowers)? A mown edge is a smooth curve. Doubt a line that takes in a band of
-  semi-rough, cuts a bite out of the fairway, or wanders where the edge it should follow is
-  smooth.
+  swirled by rotary mowers)? Follow the visible cut through the bend. Retain sharp corners
+  supported by the photo. Doubt a line that follows a stripe inside the fairway, takes in a
+  band of semi-rough, or turns inward while the mowing edge continues past it.
 - **Bunker:** does the line follow the sand? Doubt a ring that takes in grass, misses a lobe of
   the same sand, or encloses something that is not sand.
+- **Waste area:** follow both the outer edge and each vegetated island. Check that the part
+  under the line is identifiable on the photo.
+- **Point tee mark:** check its location against visible tee evidence. If the photo cannot
+  establish the golfer's position, say what conceals it. A point supplies no deck perimeter.
 - **Water:** does the cyan line follow the water's edge, where water meets bank or reeds? Doubt
   a line that takes in grass, a path, a fairway, a roof or a shadow on dry ground; that misses
   open water of the same body; or that runs a pond into a neighbouring one. Where the edge is
@@ -74,13 +76,15 @@ One JSON file, at the path you are told, and nothing else:
 {
   "reviewer": "<the model you are> (agent), blind second look",
   "reviewedOn": "<today, YYYY-MM-DD>",
-  "sheets": ["stadium-tee-1.jpg", "..."],
-  "looked": { "stadium-tee-1.jpg": 40, "...": 0 },
+  "manifestSha256": "<the supplied digest for a playing-surface review>",
+  "sheets": ["<exact sheet filename>"],
+  "looked": { "<exact sheet filename>": 1 },
   "doubts": { "<ring id>": "<what you see, in one sentence>" },
   "cannotTell": { "<ring id>": "<why>" }
 }
 ```
 
-`looked` is the number of rings you examined on each sheet; it must cover every sheet. Then
-report in a few lines: how many rings you looked at, how many you doubt, and the three you are
-surest are wrong.
+Replace the example count with the number of labelled features you actually examined on each sheet.
+Count the same feature on two photo dates as one panel. Include every sheet you were assigned.
+For a water review use the existing water verdict format without the surface manifest digest.
+Report how many features you examined, how many you doubt and the clearest examples.
