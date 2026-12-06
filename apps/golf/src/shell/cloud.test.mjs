@@ -110,6 +110,35 @@ it('preserves the existing owner on a temporary session-service error', async ()
   expect(readSyncMeta(localStorage).userId).toBe('alice');
 });
 
+it.each([
+  ['an incomplete JSON body', () => new Response('{"user":', { headers: { 'Content-Type': 'application/json' } })],
+  ['an unrecognised session object', () => json({ error: 'unavailable' })],
+])('keeps the active golfer and card when a 200 session response contains %s', async (_label, incomplete) => {
+  let session = () => json({ user: { id: 'alice' } });
+  vi.stubGlobal('fetch', async (url, options) => {
+    if (url.endsWith('/health')) return json({ ok: true });
+    if (url.endsWith('/get-session')) return session();
+    return json(JSON.parse(options.body));
+  });
+  const cloud = await import('./cloud.mjs');
+  await cloud.initCloud();
+  await cloud.syncNow();
+  const card = 'banvy-map-round-v1:upsala';
+  localStorage.setItem(card, JSON.stringify({ id: 17, playingHole: 10 }));
+  const changes = [];
+  window.addEventListener('banvy-account-changed', e => changes.push(e.detail));
+  session = incomplete;
+  await cloud.initCloud(true);
+  expect(cloud.getCloudState()).toMatchObject({ user: { id: 'alice' }, error: expect.stringContaining('verifieras') });
+  expect(JSON.parse(localStorage.getItem(card))).toMatchObject({ id: 17, playingHole: 10 });
+  expect(changes).toEqual([]);
+  session = () => json(null);
+  await cloud.initCloud(true);
+  expect(cloud.getCloudState().user).toBeNull();
+  expect(localStorage.getItem(card)).toBeNull();
+  expect(changes).toMatchObject([{ previousUserId: 'alice', userId: null, cacheReplaced: true }]);
+});
+
 it('deletes the cloud account and purges local state only after server confirmation', async () => {
   let deleteOk = false;
   const requests = [];
