@@ -15,6 +15,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
 import { courseGalleryViews } from './course-gallery-views.mjs';
+import { watchGalleryErrors } from './gallery-page-errors.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
@@ -95,15 +96,11 @@ let failed = 0;
 for (const view of views) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   const page = await context.newPage();
-  const problems = [];
-  /* a static server has no /api/health, and the app's probe of it is not the map's error (check-gpu-clean-boot.mjs
-     makes the same exception): counted, it failed every view of every course */
-  page.on('console', message => { if (message.type() === 'error' && !(message.location()?.url ?? '').endsWith('/api/health')) problems.push(message.text()); });
-  page.on('pageerror', error => problems.push(error.message));
+  const recordErrors = watchGalleryErrors(page, URL_BASE);
   const started = Date.now();
   const query = `?bana=${view.slug}&karta=1${view.hole ? `&hal=${view.hole}` : ''}${view.course ? '&vy=bana' : ''}${flag('query', '')}`;
-  await page.goto(`${URL_BASE}${query}`, { waitUntil: 'domcontentloaded' });
   try {
+    await page.goto(`${URL_BASE}${query}`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => globalThis.V3DMap?.stats().frames > 0, null, { timeout: 60000 });
     const firstPicture = Date.now() - started;
     if (view.do) await page.evaluate(view.do);
@@ -118,12 +115,17 @@ for (const view of views) {
     const stats = await page.evaluate(() => V3DMap.stats());
     await page.waitForTimeout(900);    /* the boot screen's fade */
     await page.screenshot({ path: path.join(OUT, `${view.id}.png`) });
-    results.push({ id: view.id, firstPicture, ready: Date.now() - started, ...stats, camera: undefined, problems });
+    const row = { id: view.id, firstPicture, ready: Date.now() - started, ...stats, camera: undefined };
+    const problems = recordErrors(row, 'problems');
+    results.push(row);
     console.log(`${view.id.padEnd(32)} ${firstPicture} ms first picture · ${(stats.triangles / 1000).toFixed(0)}k tris · ${stats.patches} patches · ${stats.metreTiles} 1 m tiles · ${stats.resident} resident · ${(stats.bytesFetched / 1048576).toFixed(2)} MB fetched${problems.length ? ` · ${problems.length} ERRORS` : ''}`);
     if (problems.length) { failed++; console.log(problems.slice(0, 3).join('\n')); }
   } catch (error) {
     failed++;
-    console.log(`${view.id}: ${error.message.split('\n')[0]}\n${problems.slice(0, 4).join('\n')}`);
+    const row = { id: view.id, fail: error.message.split('\n')[0] };
+    const problems = recordErrors(row, 'problems');
+    results.push(row);
+    console.log(`${view.id}: ${row.fail}\n${problems.slice(0, 4).join('\n')}`);
     await page.screenshot({ path: path.join(OUT, `${view.id}-FAILED.png`) }).catch(() => {});
   }
   await context.close();

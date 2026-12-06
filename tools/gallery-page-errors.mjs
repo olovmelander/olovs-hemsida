@@ -24,7 +24,7 @@ export function watchGalleryErrors(page, base) {
   });
   page.on('pageerror', error => pageErrors.push(`Page error: ${firstLine(error.message)}`));
 
-  return view => {
+  return (view, field = 'errors') => {
     const problems = new Set([...httpFailures.values(), ...pageErrors]);
     for (const { url, text } of consoleErrors) {
       // Chromium also logs an HTTP error to the console. Only suppress a duplicate backed by a real response.
@@ -32,7 +32,8 @@ export function watchGalleryErrors(page, base) {
           (httpFailures.has(url) || (staticHealthMissing && url === localHealth && /\bstatus of 404\b/i.test(text)))) continue;
       problems.add(url ? `${text} (${url})` : text);
     }
-    view.errors = [...problems];
-    if (!view.fail && view.errors.length) view.fail = view.errors[0];
+    view[field] = [...problems];
+    if (!view.fail && view[field].length) view.fail = view[field][0];
+    return view[field];
   };
 }
