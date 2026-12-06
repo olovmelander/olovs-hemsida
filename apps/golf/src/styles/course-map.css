@@ -445,7 +445,8 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
   white-space: nowrap;
   cursor: pointer;
 }
-.map-view-menu button[aria-pressed="true"] { background: var(--fill-on); color: var(--ink-on); font-weight: 700; }
+.map-view-menu button[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--ink); font-weight: 700; }
+.bv-dag .map-view-menu button[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-view-menu button:focus-visible, .map-view-toggle:focus-visible, .map-gps-pill:focus-visible, .map-menu-tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .map-gps-pill {
   display: inline-flex;
@@ -644,7 +645,7 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
 .map-tool.map-tool-aux { display: none; }
 .map-tool.map-tool-menu { min-width: 112px; height: 48px; padding: 0 16px; border-radius: var(--bv-radius-pill); }
 /* Flag Yellow = primary CTA; Turf Green = live/on; neutral elevated surface = selected/expanded. */
-.map-tool[aria-pressed="true"] { background: var(--bv-turf); color: var(--bv-on-action); }
+.map-tool[aria-pressed="true"] { background: var(--bv-turf); color: var(--bv-on-turf); }
 .map-tool[aria-expanded="true"] { background: var(--bv-surface-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--bv-selected-border), var(--panel-shadow); font-weight: 700; }
 #courseMap:not(.is-sun) .map-hole,
 #courseMap:not(.is-sun) .map-green,
@@ -777,6 +778,9 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-hole button:focus-v
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
+}
+.map-menu-quick-actions:has(> [hidden]) {
+  grid-template-columns: 1fr;
 }
 .map-quick-btn {
   min-height: 44px;
@@ -965,7 +969,8 @@ button.map-shot[aria-expanded="true"]::after { margin-top: 3px; transform: rotat
   font-weight: 600;
   cursor: pointer;
 }
-.map-chip[aria-pressed="true"] { background: var(--fill-on); color: var(--ink-on); }
+.map-chip[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--ink); font-weight: 700; }
+.bv-dag .map-chip[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-holes .map-chip[aria-pressed="true"] { background: var(--bv-surface-3); box-shadow: inset 0 0 0 1px var(--bv-selected-border); color: var(--bv-ink-1); font-weight: 800; }
 .bv-dag .map-holes .map-chip[aria-pressed="true"] { background: var(--bv-ink-1); color: var(--bv-surface-solid); box-shadow: none; }
 .map-keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; min-width: 0; }
@@ -1208,6 +1213,7 @@ a.map-row-next { text-decoration: none; }
     padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
   }
   #courseMap .map-sheet::before { display: none; }
+  #courseMap.has-sheet .map-bottom .map-tools { opacity: 0; pointer-events: none; }
 }
 .map-start-facts { margin: 0 0 4px; color: var(--ink-soft); font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .map-start .map-stepper { margin-top: 12px; }
@@ -1283,6 +1289,31 @@ a.map-row-next { text-decoration: none; }
 .is-sun .map-wheel.is-locked .map-wheel-band { border-color: #0b6b34; background: rgba(11, 107, 52, .2); }
 .is-sun .map-card-row + .map-card-row { border-top-color: var(--line); }
 .is-sun .map-dot.is-bunker { box-shadow: inset 0 0 0 1.5px #7a6a2e; }
+.is-sun .map-terrain-bar { background: linear-gradient(90deg, transparent, var(--bv-turf-text), transparent); }
+.is-sun .map-gps-dot[data-state="live"] { background: var(--bv-turf-text); }
+.is-sun .map-gps-dot[data-state="rough"],
+.is-sun .map-gps-dot[data-state="searching"] { background: var(--rough); }
+.is-sun .map-gps-dot[data-state="stale"] { box-shadow: inset 0 0 0 1.5px var(--rough); }
+.is-sun .map-gps-dot[data-state="denied"] { background: var(--bv-over); }
+.is-sun .map-light-chip[aria-pressed="true"] {
+  outline: 3px solid var(--bv-ink-1);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--bv-surface-solid);
+}
+.is-sun :is(.map-tool, .map-chip, .map-action, .map-hole button, .map-view-toggle, .map-view-menu button, .map-menu-tabs button, .map-gps-pill, .map-recentre, .map-locked button, .map-green, .map-wind, .map-stepper button, .map-sheet-close, .map-row-next, .map-prompt-head button, .map-card button, button.map-shot, .map-hazard-btn, .map-score-undo button):active {
+  filter: none;
+  opacity: .84;
+}
+@media (hover: hover) and (pointer: fine) {
+  .is-sun :is(.map-tool:not(.map-tool-primary):not([aria-pressed="true"]), .map-chip:not([aria-pressed="true"]), .map-action:not(.map-action-next):not(.is-confirming), .map-hole button, .map-view-toggle:not([aria-expanded="true"]), .map-view-menu button:not([aria-pressed="true"]), .map-menu-tabs button:not([aria-selected="true"]), .map-desk-tabs button:not([aria-selected="true"]), .map-desk-back, .map-desk-collapse, .map-desk-open, .map-gps-pill:not([aria-pressed="true"]), .map-recentre, .map-locked button, .map-green, .map-wind, .map-stepper button, .map-sheet-close, .map-hazard-btn, .map-card-score button, .map-round-row):hover:not(:disabled) {
+    filter: none;
+    background: var(--bv-surface-card-hi);
+  }
+  .is-sun :is(.map-tool-primary:not(:disabled), .map-action-next, .map-chip[aria-pressed="true"], .map-view-menu button[aria-pressed="true"]):hover {
+    filter: none;
+    opacity: .88;
+  }
+}
 @media (orientation: landscape) and (max-height: 520px) {
   .is-sun .map-green b { font-size: 21px; }
   .is-sun .map-green-mid b { font-size: 34px; }
@@ -1669,6 +1700,9 @@ a.map-row-next { text-decoration: none; }
     color: var(--ink);
     font-weight: 700;
   }
+
+  #courseMap.is-desktop .map-backdrop { z-index: 15; }
+  #courseMap.is-desktop .map-sheet:not(.is-desk-docked) { z-index: 16; }
 
   /* Docked sheet body sits seamlessly under the rail header without dimming the 3D hole. */
   #courseMap.is-desktop.is-desk-open .map-sheet.is-desk-docked {

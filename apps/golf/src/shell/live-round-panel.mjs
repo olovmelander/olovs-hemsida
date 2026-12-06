@@ -72,7 +72,7 @@ export function showLiveRounds(panel, courses) {
         details.append(summary, more);
         const scores = Object.entries(card.scores).filter(([,s]) => s.picked || Number.isFinite(s.strokes));
         const strokes = scores.reduce((n,[,s]) => n + (s.strokes ?? 0), 0);
-        details.append(node('p', scores.length + ' hål förda · ' + strokes + ' slag · Senast synkad ' + timeText(row.updatedAt)));
+        details.append(node('p', (scores.length === 1 ? '1 hål fört' : scores.length + ' hål förda') + ' · ' + strokes + ' slag · Senast synkad ' + timeText(row.updatedAt)));
         if (scores.length) {
           const list = node('ul');
           for (const [hole,s] of scores) list.append(node('li', 'Hål ' + hole + ' · ' + (s.picked ? 'Struket' : s.strokes + ' slag')));
@@ -102,7 +102,7 @@ export function showLiveRounds(panel, courses) {
           };
         } else details.append(node('p', 'För att byta enhet, välj Lämna över rundan på enheten som för scorekortet.'));
         /* The round's own sheet (round-actions.mjs): its action here, and removing it from the account. */
-        const played = scores.length === 1 ? '1 hål förda' : scores.length + ' hål förda';
+        const played = scores.length === 1 ? '1 hål fört' : scores.length + ' hål förda';
         const open = () => openRoundSheet({
           title: name,
           detail: heading + ' · hål ' + card.playingHole + ' · ' + played,

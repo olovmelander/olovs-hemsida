@@ -280,7 +280,7 @@
 }
 .c-mode-btn[aria-checked="true"] .cm-icon { background: var(--bv-ink-1); color: var(--bv-canvas); }
 .c-mode-btn[aria-checked="true"] small { color: var(--bv-ink-2); }
-.c-mode-btn:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
+.c-mode-btn:focus-visible { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .chooser-back:hover, .chooser-settings:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(95, 208, 122, 0.4); }
   .c-mode-btn:not([aria-checked="true"]):hover { background: rgba(255, 255, 255, 0.05); color: var(--ink); }
@@ -571,8 +571,9 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
 .c-filter-btn:focus-visible,
 .chooser-resume-btn:focus-visible,
 .search-clear:focus-visible,
-.no-courses-msg button:focus-visible {
-  outline: 2px solid var(--turf);
+.no-courses-msg button:focus-visible,
+.mrb-btn:focus-visible {
+  outline: 2px solid var(--bv-focus);
   outline-offset: 2px;
 }
 
@@ -581,6 +582,8 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
 @media (pointer: coarse) {
   #chooser { --search-h: 44px; --chip-h: 40px; }
   .c-view-btn, .chooser-resume-btn { min-height: 44px; }
+  .mrb-btn { min-height: 44px; padding: 0 12px; }
+  .sweden-map-container .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
 }
 .no-courses-msg {
   text-align: center;
@@ -742,6 +745,9 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
   background: transparent !important;
   border: none !important;
 }
+.golf-pin-container:focus-visible {
+  outline: none;
+}
 .golf-map-pin {
   position: relative;
   display: flex;
@@ -800,10 +806,11 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
 .golf-group-container:focus-visible .golf-map-group { outline: 3px solid var(--bv-focus); outline-offset: 3px; }
 @media (hover: hover) { .golf-map-group:hover { box-shadow: 0 0 22px var(--turf); } }
 .golf-map-pin:hover .pin-head,
-.golf-map-pin.hovered .pin-head {
+.golf-map-pin.hovered .pin-head,
+.golf-pin-container:focus-visible .golf-map-pin .pin-head {
   transform: scale(1.18);
-  box-shadow: 0 0 22px var(--turf);
-  border-color: #a8f2ba;
+  box-shadow: 0 0 0 3px var(--bv-focus), 0 0 22px var(--turf);
+  border-color: var(--bv-focus);
 }
 .golf-map-pin.is-current .pin-head {
   border-color: #ffd700;
@@ -825,15 +832,21 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
   transition: all 0.2s;
 }
 .golf-map-pin:hover .pin-label,
-.golf-map-pin.hovered .pin-label {
+.golf-map-pin.hovered .pin-label,
+.golf-pin-container:focus-visible .golf-map-pin .pin-label {
   border-color: rgba(95, 208, 122, 0.6);
   background: rgba(14, 28, 20, 0.95);
   transform: translateX(2px);
 }
-/* a plate map.js found no room for: gone until hovered or zoomed into room */
+/* a plate map.js found no room for: gone until hovered, focused or zoomed into room */
 .golf-map-pin.label-off:not(.hovered):not(:hover) .pin-label {
   opacity: 0;
   pointer-events: none;
+}
+.golf-pin-container:focus-visible .golf-map-pin.label-off .pin-label {
+  opacity: 1;
+  pointer-events: auto;
+  border-color: var(--bv-focus);
 }
 .pin-name {
   font: 700 11.5px/1.2 Outfit, sans-serif;
@@ -879,7 +892,7 @@ a.d-tool-btn { text-decoration: none; color: inherit; }
   box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55);
 }
 #menuToggle:focus-visible {
-  box-shadow: 0 0 0 2px var(--turf), 0 16px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 2px var(--bv-focus), 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .hamburger-box {
@@ -1629,5 +1642,5 @@ body.choosing .mobile-hud-cluster { opacity: 0; pointer-events: none; transition
   #chooser.map-mode .chooser-head-row { justify-content: flex-end; margin: 0; }
   #chooser.map-mode .chooser-main-title { display: none; }
   #chooser.map-mode #chooserModes { order: -1; background: #15281d; border: 1px solid #46624e; }
-  #chooser .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+  .sweden-map-container .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
 }
