@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ground": "tjusta",
   "checkedOn": "2026-12-06",
-  "purpose": "Identify whether the two surveyed vegetated channels actually survive mowing in each player. Every sample uses the served course pack verified against its SHA-256.",
+  "purpose": "Identify whether the surveyed vegetated channels survive mowing in each player. Every sample uses the served course pack verified against its SHA-256.",
   "stationDefinition": {
     "units": "metres",
     "coordinateSystem": "course-local east x, south z",
@@ -18,6 +18,11 @@
         "sourceWay": "w1116909370",
         "bankPairs": 143,
         "offBedPoints": 286
+      },
+      "fifth-field-vegetated-channel": {
+        "sourceWay": "w49482082-5",
+        "bankPairs": 62,
+        "offBedPoints": 124
       }
     }
   },
@@ -190,6 +195,174 @@
           "mapCentresInsideOpaqueRange": 0,
           "mapOffBedSamplesWithExactWetlandColour": 0
         }
+      }
+    },
+    "reviewedJoinsAndBankRepairs": {
+      "packSha256": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+      "courseSha256": "f57746058f534613e56745038e1cd2306da599651716cb3d23b7a2e1a22dd6a9",
+      "groundSha256": "9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af",
+      "rawSampleHashes": {
+        "detailed": "1b1dc6293c85bbc12d79c07a0eb2e010aee6dfdf6a1a7978923544c426f8dfbb",
+        "map": "ab2a744471b91e5d6e49c70245e06ce31eda39c95df084bbd3cc6e5d4c1f773f"
+      },
+      "reaches": {
+        "fifth-approach-channel": {
+          "detailedCentres": {
+            "wetland": 49
+          },
+          "detailedOffBed": {
+            "rough": 98
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              107,
+              122,
+              68
+            ],
+            "offBed": [
+              114.0,
+              121.0,
+              58.0
+            ]
+          },
+          "mapSamplesRead": 147,
+          "mapExactWetlandCentres": 47,
+          "mapBlendedEndCaps": 2,
+          "mapNonSolidWetlandCentres": [
+            {
+              "index": 0,
+              "rgb": [
+                96,
+                131,
+                74
+              ],
+              "mappedCentreInsideWetland": false
+            },
+            {
+              "index": 48,
+              "rgb": [
+                95,
+                130,
+                70
+              ],
+              "mappedCentreInsideWetland": false
+            }
+          ],
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        },
+        "fifth-field-vegetated-channel": {
+          "detailedCentres": {
+            "wetland": 62
+          },
+          "detailedOffBed": {
+            "rough": 124
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              87.0,
+              119.0,
+              47.5
+            ],
+            "offBed": [
+              90.0,
+              118.0,
+              45.0
+            ]
+          },
+          "mapSamplesRead": 186,
+          "mapExactWetlandCentres": 59,
+          "mapBlendedEndCaps": 2,
+          "mapNonSolidWetlandCentres": [
+            {
+              "index": 0,
+              "rgb": [
+                32,
+                100,
+                129
+              ],
+              "mappedCentreInsideWetland": false
+            },
+            {
+              "index": 29,
+              "rgb": [
+                97,
+                132,
+                75
+              ],
+              "mappedCentreInsideWetland": true
+            },
+            {
+              "index": 61,
+              "rgb": [
+                90,
+                127,
+                60
+              ],
+              "mappedCentreInsideWetland": false
+            }
+          ],
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0,
+          "mapEdgeInterpretation": "The first sample is 0.394 m outside the observed pond. The blue-green map texel blends the pond shore. Station 29 is a blended wetland texel within the bed. The final station blends the end cap and the rough. No sampled bed centre contains standing water in Detailed 3D."
+        },
+        "range-boundary-channel": {
+          "detailedCentres": {
+            "rough": 2,
+            "wetland": 141
+          },
+          "detailedOffBed": {
+            "rough": 240,
+            "fairway": 46
+          },
+          "offBedSamplesWithWetness": 0,
+          "standingWaterSamples": 0,
+          "medianNearTintRgb": {
+            "centres": [
+              100,
+              128,
+              72
+            ],
+            "offBed": [
+              110.0,
+              131.0,
+              55.0
+            ]
+          },
+          "mapSamplesRead": 429,
+          "mapExactWetlandCentres": 141,
+          "mapBlendedEndCaps": 2,
+          "mapNonSolidWetlandCentres": [
+            {
+              "index": 0,
+              "rgb": [
+                95,
+                130,
+                70
+              ],
+              "mappedCentreInsideWetland": false
+            },
+            {
+              "index": 142,
+              "rgb": [
+                95,
+                130,
+                70
+              ],
+              "mappedCentreInsideWetland": true
+            }
+          ],
+          "mapCentresInsideOpaqueRange": 0,
+          "mapOffBedSamplesWithExactWetlandColour": 0
+        }
+      },
+      "hardwareRangeJpegHashes": {
+        "detailed": "a5318470639fe2e2c785840cf74fdcd2bd50a387df01f9ddda6c40455ff92a92",
+        "map": "83f7671b1731cfa2beb34b646e1aeb0f1557126f2e6e3f9f632e26cf8d1ef99a"
       }
     }
   },

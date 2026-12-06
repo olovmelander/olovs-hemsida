@@ -288,6 +288,7 @@ The rebuilt candidate has 63 review sheets and 135 native panels. The two overvi
 | Hole | Detaljerad 3D | Lätt 3D |
 | --- | --- | --- |
 | 1 | [Published and rebuilt overhead](images/tjusta-h01-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h01-map-comparison.jpg) |
+| 14 | [Published and rebuilt overhead](images/tjusta-h14-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h14-map-comparison.jpg) |
 | 15 | [Published and rebuilt overhead](images/tjusta-h15-detailed-comparison.jpg) | [Published and rebuilt phone map](images/tjusta-h15-map-comparison.jpg) |
 
 Both-mode overviews cover [holes 1–6](images/tjusta-holes-01-06.jpg), [holes 7–12](images/tjusta-holes-07-12.jpg) and [holes 13–18](images/tjusta-holes-13-18.jpg).

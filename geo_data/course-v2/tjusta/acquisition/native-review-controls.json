@@ -2,19 +2,19 @@
   "groundId": "tjusta",
   "capturedOn": "2026-12-06",
   "candidate": {
-    "pack": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
-    "course": "fb946afbcc06356d61c146443a6c750cd2e59c1258383f9c573d14dd95e6714f",
-    "ground": "f5ee1650110a3c2982a791022af00ddc9a403c9bad09907681785be7089df7e1",
-    "review": "d35131fdfcfb28688372160780ddf04bfe6e8996e8966bd6d86b7b2a57161573",
-    "rendererBuild": "214993fc817f2c5e89c59b5ba7126932e08ed11ee873ba00bfdde9ffc42c5462",
-    "mapRevision": "27dcfafad2a9677384e3989eb9b6ea97486e95224a648a96f5a550b9dc4eafa0"
+    "pack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+    "course": "f57746058f534613e56745038e1cd2306da599651716cb3d23b7a2e1a22dd6a9",
+    "ground": "9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af",
+    "review": "6be0ec3e6c132516a9c62dc44096a4976163a9322e0d59df1dc384108c6f5676",
+    "rendererBuild": "041757b8250a6cb41b9090e9aca0886db0a7b18b64b0ed89924ef869aa6c7f7a",
+    "mapRevision": "e714637de18100ccac65c498605f0ea08731ba692f2f269a7c0c0e7d9fe1a4a0"
   },
   "lowPhone": {
     "opening": {
       "id": "tjusta-phone-low",
       "width": 412,
       "height": 915,
-      "sha256": "54afe999c07aa7a169c50b65f8390d321959127a2a6ecdf28a90105f81162829",
+      "sha256": "5344e7aa895bed255da4650c44708fb5f3c5fe9756f79ccca65d3265bc2620d4",
       "device": "browser-emulation",
       "quality": "low",
       "shotGuide": true
@@ -23,7 +23,7 @@
       "id": "tjusta-phone-low-approach",
       "width": 412,
       "height": 915,
-      "sha256": "46677ff064b7ac3a9e90bf44f2dffcaee3627fcc6ea786f60ad3e2f60b9c1252",
+      "sha256": "05818c4be5d5d3dc697d75f02656d8ef0fe9a575e831dfeceb64e79d6db0d868",
       "device": "browser-emulation",
       "quality": "low",
       "camera": {
@@ -62,7 +62,7 @@
       "id": "tjusta-h01-approach",
       "width": 1280,
       "height": 720,
-      "sha256": "bc1b555f52469efeb01311f03b866abc8bdaa472514332d4e2193a72ee6171c6",
+      "sha256": "080baa39b3113905118af516f90394c752af0597be689ba81dad57d9b51fb251",
       "camera": {
         "camera": [
           258.56260483607997,
@@ -86,7 +86,7 @@
       "id": "tjusta-h11-approach",
       "width": 1280,
       "height": 720,
-      "sha256": "3d5021d155fb6dca6786df20997d520682d9165bcfa554f166d16753d6f5cd56",
+      "sha256": "e810a7f4261c753e16c9f55dfb93f21d015a2559ad9088c6863390508df1140c",
       "camera": {
         "camera": [
           -476.4621866251464,
@@ -110,7 +110,7 @@
       "id": "tjusta-h16-approach",
       "width": 1280,
       "height": 720,
-      "sha256": "6fe94285ca925db78ff8ccd30c60f44f410519ff8a1b6e28dbf524ec1877fc8f",
+      "sha256": "b8c4364f4191ef1308d438184a5e67ba059f7e8189b86a26833ed96e2e3c19f2",
       "camera": {
         "camera": [
           79.04616172919931,
@@ -134,7 +134,7 @@
       "id": "tjusta-h17-approach",
       "width": 1280,
       "height": 720,
-      "sha256": "f1d434af14819fccb01c163f5ecfa31dab7ab89b9495054a0ae49f48e82a9513",
+      "sha256": "ac211152150307dd44e407661d2f12fb5b70bd84565df6ee4f9f68f8b416f6a3",
       "camera": {
         "camera": [
           256.0645606378338,
@@ -174,10 +174,14 @@
           164,
           350
         ],
-        "interior": 2680,
+        "interior": 4378,
         "pixels": 59466,
-        "fraction": 0.04506776981804729,
+        "fraction": 0.073621901590825,
         "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.6698113207547169,
+          "vertical": 0.7272727272727273
+        },
         "camera": {
           "pos": [
             -336.4,
@@ -207,10 +211,10 @@
         ],
         "reach": 87.09831289177896,
         "sourceImages": {
-          "recorded-west-pine-mask.png": "90eacfad6a77a573f5f9c055efaf8c7d882e507d484c8b557a1e22dc24106f38",
-          "recorded-west-pine-repeat.png": "7b3275ffc42ca27fd1d7474cb2d3e1b760fd29e68256f9e73ccd2ba570872d80",
-          "recorded-west-pine-without-crown.png": "837defcb4ca5c96da642adb352ef164c5963ff751a1e84d7284f5ccc76b84f60",
-          "recorded-west-pine.png": "ceb6c187779a04eb6e9fb6b8182894b7b374d2b946e9852903306a37c095f2db"
+          "recorded-west-pine-mask.png": "661053c788c2f6d3b34d52f5880248742ffc4eb3e6f4803509e696362a853fb8",
+          "recorded-west-pine-repeat.png": "34a13daee20688e477047b8e01c46e588d3b215882f123344f3ee25197516b1a",
+          "recorded-west-pine-without-crown.png": "bc203d4855feb7f29ce6cfdae9eed576cc89c2f2e3ba4a060644a3573356f643",
+          "recorded-west-pine.png": "14e91e138e0b9816e89e4e6953595e6b811b299b8f107964d89fb6eda2e8edf4"
         }
       },
       "recorded-east-pine": {
@@ -229,10 +233,14 @@
           193,
           295
         ],
-        "interior": 1062,
+        "interior": 1006,
         "pixels": 18128,
-        "fraction": 0.058583406884377756,
+        "fraction": 0.05549426301853486,
         "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.4375,
+          "vertical": 0.7961165048543689
+        },
         "camera": {
           "pos": [
             -336.4,
@@ -262,10 +270,10 @@
         ],
         "reach": 87.09831289177896,
         "sourceImages": {
-          "recorded-east-pine-mask.png": "66a9dc07e7ab5a26d5a7441760427968bdea37addd59e8dab3241286eed1d239",
-          "recorded-east-pine-repeat.png": "7f49a175cfa3caa3b2995f44b3832ef489624e9d653832ab2e80c61ba282250d",
-          "recorded-east-pine-without-crown.png": "f0cd00de52cf3bda9a4ed0dd4307ad565ddd09ed5875d41c194442516e0a0688",
-          "recorded-east-pine.png": "2e16145ba44ba520c89ba6da1efba64ed41c9f592ae50f2508325c9ac938e724"
+          "recorded-east-pine-mask.png": "1fbf139257fa556a3c61f04bd16bfc6d1634fede0b52bb277bc1c78bc7e5578e",
+          "recorded-east-pine-repeat.png": "138ec640b24ba622b97c7d2b786be56cc59d99b77bc83c71c8882feb008420eb",
+          "recorded-east-pine-without-crown.png": "0cbd75c4970856cd0f8c3952ea46655b8b15b6ed6ddadbaaf4a7a30193e12c02",
+          "recorded-east-pine.png": "649d68361fa68641300c980e8b79321bcce5c96cf3e969d537001f1e8a67ad07"
         }
       },
       "current-west-pine": {
@@ -284,10 +292,14 @@
           132,
           361
         ],
-        "interior": 4967,
+        "interior": 1931,
         "pixels": 56350,
-        "fraction": 0.0881455190771961,
+        "fraction": 0.03426796805678793,
         "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.6163265306122448,
+          "vertical": 0.7086956521739131
+        },
         "camera": {
           "pos": [
             -329.4,
@@ -317,10 +329,10 @@
         ],
         "reach": 80,
         "sourceImages": {
-          "current-west-pine-mask.png": "fe858c260ff8bcbb26334abcc1eb12049a0c3ab81140977d68e3bfbc373dac8a",
-          "current-west-pine-repeat.png": "77663cc8922ac554c67a470535b65963d97b138e14a66f5203ecf34b7c040018",
-          "current-west-pine-without-crown.png": "90b242935cc70c9d15b9cd3de44fa7846b293a83494cab6bcdf7c7fd3af8039d",
-          "current-west-pine.png": "0062922500c8f09e549fe19f89c9bce7f7424cc40355ae6a84d4b271f72c99f1"
+          "current-west-pine-mask.png": "069fbe957e4e59fd47369b71fb0716bf1aed790afe8fe769be7a77b4ac173255",
+          "current-west-pine-repeat.png": "083020b4e0b94a079b1a03adc2fb145a6f739bfaea445cbdac708b11bab5f36b",
+          "current-west-pine-without-crown.png": "350d8b98ea9d31a4dfd1e3a0d1e107e8cb8be59c9122bf431cab25a40422be46",
+          "current-west-pine.png": "8f54c0b9ad00128902e0204a197ee2f575eef3109a104a9bb2af8806bfcf980f"
         }
       },
       "current-east-pine": {
@@ -339,10 +351,14 @@
           176,
           290
         ],
-        "interior": 904,
+        "interior": 916,
         "pixels": 22540,
-        "fraction": 0.040106477373558116,
+        "fraction": 0.040638864241348716,
         "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.44387755102040816,
+          "vertical": 0.782608695652174
+        },
         "camera": {
           "pos": [
             -329.4,
@@ -372,10 +388,10 @@
         ],
         "reach": 80,
         "sourceImages": {
-          "current-east-pine-mask.png": "2e7ff233c8f05c938cf4cfe75b60914d5ab35db6e98b89260db2e49a0f221556",
-          "current-east-pine-repeat.png": "821e1d6b116a94115b14763aa1b59d5fc1a2d91111fc518c1533601338777ed0",
-          "current-east-pine-without-crown.png": "3591bfd1cea3f96baf7cc7146a21e45287a20b1fb89fba6a5d97317e7fb1717e",
-          "current-east-pine.png": "a4407dd7156444b7875541250f2644bb0488acf2b6a0707e9673c1faf2ccb356"
+          "current-east-pine-mask.png": "6484a1b36acc255aa5bb7b749586e0736320b3cac2960e086e1034156143486e",
+          "current-east-pine-repeat.png": "d6c2e74083cc287370c5b5c7c13c222ad214762695779a7125e64150a2a13629",
+          "current-east-pine-without-crown.png": "7f66974e86486cf5a5e53a699ff585803e367dae22e964d0f308f68e381cd1da",
+          "current-east-pine.png": "170dc8f77a8bb7b5f2754101cd0f17407e948c907ea38e1537bd249d5f2c8be7"
         }
       }
     }
