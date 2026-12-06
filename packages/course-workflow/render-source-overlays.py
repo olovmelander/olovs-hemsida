@@ -93,10 +93,13 @@ def render_panel(panel, features, sources, out, size=720):
         for ring in f['rings']:
             points = [((e-e0)/(e1-e0)*width, (n1-n)/(n1-n0)*height) for e, n in ring]
             if len(points) >= 2:
-                draw.line(points + ([points[0]] if f['closed'] else []), fill=colors[f['category']], width=2)
+                colour = '#b79774' if f.get('overlayRole') == 'drainage-context' else colors[f['category']]
+                draw.line(points + ([points[0]] if f['closed'] else []), fill=colour, width=2)
     pair = Image.new('RGB', (width*2, height+40), '#15191f')
     pair.paste(base, (0, 40)); pair.paste(overlay, (width, 40))
     ImageDraw.Draw(pair).text((10, 12), f"{panel['id']} | north up | source coverage {fraction:.1%} | REVIEW PENDING", fill='white')
+    if any(features[i].get('overlayRole') == 'drainage-context' for i in panel['featureIds']):
+        ImageDraw.Draw(pair).text((10, 25), 'Blue: mapped water   Tan: drainage context (open water unconfirmed)', fill='white')
     file = out / (panel['id']+'.png'); pair.save(file)
     return {'id': panel['id'], 'status': 'rendered-awaiting-review', 'extentEPSG3006': panel['extentEPSG3006'],
             'displayCoverageFraction': fraction, 'coverageMeaning': 'Fraction of display pixels backed by fully valid source windows; not reviewed area.',
@@ -131,6 +134,7 @@ def main():
     report = {'schemaVersion': 1, 'groundId': review['groundId'], 'geographicApproval': False,
               'runtime': {'python': sys.version.split()[0], 'pillow': pillow_version},
               'reviewSha256': sha(args.review), 'acquisitionSha256': sha(args.acquisition),
+              'rendererSha256': hashlib.sha256(Path(__file__).read_text(encoding='utf8').encode('utf8')).hexdigest(),
               'attribution': acquisition.get('attribution'), 'terms': acquisition.get('terms'),
               'status': 'blocked' if errors else 'prepared-awaiting-review', 'errors': errors, 'panels': panels,
               'rawImageryRedistribution': 'not authorized by this command; outputs stay local'}
