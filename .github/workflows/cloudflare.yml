@@ -24,9 +24,13 @@ jobs:
     name: ${{ github.event_name == 'pull_request' && 'release journeys' || 'deploy' }}
     # The browser pinned by playwright-core 1.65 supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    # A deploy repeats the full selected field tours on the public Worker and
+    # boots both modes for each routing and its control after the local suite.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 75 || 120 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: pnpm/action-setup@v4
 
@@ -55,6 +59,8 @@ jobs:
           node --input-type=module -e "import { chromium } from 'playwright-core'; console.log('BANVY_CHROME_PATH=' + chromium.executablePath())" >> "$GITHUB_ENV"
 
       - name: Test real browser journeys against local D1 and the release assets
+        env:
+          FIELD_BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bash tools/check-release-journeys.sh
 
       - name: Apply D1 migrations
@@ -79,3 +85,23 @@ jobs:
       - name: Verify old bookmarks and policy pages on the public site
         if: github.event_name != 'pull_request'
         run: node tools/check-legacy-links.mjs --url https://banvy.olovmelander.workers.dev/
+
+      - name: Check changed courses on the deployed Worker
+        if: github.event_name != 'pull_request'
+        run: |
+          site=https://banvy.olovmelander.workers.dev/
+          while read -r slug; do
+            node tools/check-map-field.mjs --url "$site" --slug "$slug" --evidence-dir output/course-checks
+          done < <(jq -r '.routings[]' "$RUNNER_TEMP/field-courses.json")
+          control=$(jq -r '.control // empty' "$RUNNER_TEMP/field-courses.json")
+          while read -r ground; do
+            node tools/check-live-course.mjs --base "$site" --ground "$ground" ${control:+--control "$control"} --evidence-dir output/course-checks
+          done < <(jq -r '.grounds[]' "$RUNNER_TEMP/field-courses.json")
+
+      - name: Keep deployed field evidence
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployed-course-checks
+          path: output/course-checks/
+          if-no-files-found: ignore

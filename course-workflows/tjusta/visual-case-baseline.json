@@ -1,0 +1,515 @@
+{
+ "schemaVersion": 1,
+ "observedOn": "2026-12-06",
+ "commit": "77c545f4c1baa9364d986d9c6c7ba29d22310748",
+ "routing": "tjusta",
+ "courseRevision": "5a35e6ccb7a5e1f91919147f48d63cdae2edd70b76b9e107f2201a4a0a9e774c",
+ "season": "summer",
+ "quality": "high",
+ "pixels": [
+  1280,
+  720
+ ],
+ "groups": {
+  "pine-ditch": {
+   "seconds": 66,
+   "observations": [
+    {
+     "view": "ground",
+     "camera": {
+      "pos": [
+       -300,
+       14.9,
+       740
+      ],
+      "look": [
+       -263.5,
+       22.5,
+       737.8
+      ],
+      "mode": "tee"
+     },
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      488,
+      792,
+      159,
+      336
+     ],
+     "stableInterior": 9900,
+     "roiPixels": 54290,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "dbc2d77ac86f975024907c46079620033a56decad55cc999047c4dc891ebcc82",
+      "-repeat": "05b4c04bdeb0ce1d09c71e6065cdddfb453c13b86dc766a791f95ee7cd7343da",
+      "-without-crown": "3d487ffc309df1cad6feb7506a1ceff924a79d8d6224aaafb33be8c0aeadb08a",
+      "-mask": "436712a21169463b4c4c60a54ae98e7bc201003f8f8bbd2bb2f7a47756f540b2"
+     }
+    },
+    {
+     "view": "approach",
+     "camera": {
+      "pos": [
+       -300,
+       28.1,
+       740
+      ],
+      "look": [
+       -263.5,
+       22.5,
+       737.8
+      ],
+      "mode": "tee"
+     },
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      468,
+      812,
+      140,
+      339
+     ],
+     "stableInterior": 2975,
+     "roiPixels": 69000,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "ed552c8736fc2c933f15f8dbdae20dfe00a760cfcee465de2bddc81decb79d47",
+      "-repeat": "d88c2df71f59916ec4959ac6986f79033999d9a433cd61eb809b4da94fdfad65",
+      "-without-crown": "f6f01729d26ae1773f1540e3f89cec3b1a73af52998741040f25c89afa49743a",
+      "-mask": "9f481f68194779b61f0c1404589884ddde64c27a10b9b7cbd38b69ec0dcd0971"
+     }
+    },
+    {
+     "view": "overhead",
+     "camera": {
+      "pos": [
+       -262,
+       58.6,
+       742
+      ],
+      "look": [
+       -263.5,
+       14.5,
+       737.8
+      ],
+      "mode": "tee"
+     },
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      447,
+      833,
+      213,
+      436
+     ],
+     "stableInterior": 3389,
+     "roiPixels": 86688,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "91ca4e214889f5456e7bf9fc70b3d6ab97ea5e9a44eb7fee9e8955a8853adafc",
+      "-repeat": "e7204cd00fda97f1111bd92549ab3c54e5ba6bd1b1ad3f74e545b76830948bc0",
+      "-without-crown": "8be1793e73941869adf3462679e73a68bbf3c70df59c2400956828858e9c74ac",
+      "-mask": "1dfd89259b756b96355dd0aaa9172cf8d0bf31057553b36033e7aafe0b8d4994"
+     }
+    },
+    {
+     "view": "side",
+     "camera": {
+      "pos": [
+       -230,
+       31.2,
+       730
+      ],
+      "look": [
+       -263.5,
+       22.5,
+       737.8
+      ],
+      "mode": "tee"
+     },
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      458,
+      822,
+      129,
+      340
+     ],
+     "stableInterior": 8716,
+     "roiPixels": 77380,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "a5553d5f044a76fed17d81998e51acbc1cde6b20c269933dd93b52173b474f5d",
+      "-repeat": "385f73cb30689ef04a6bdf7adeaaaeefc5758bf79f08aefe761b2856cf268c47",
+      "-without-crown": "9a01ffbeacfa397c0cc5893fa817329a5d6445fbde8a68295227234ecd0b1f2a",
+      "-mask": "e377b5d195b035a4668656efa8f911b76eead3e53af672f8520d0b3a7fb16956"
+     }
+    },
+    {
+     "view": "ditch-draped",
+     "camera": {
+      "pos": [
+       -494.5,
+       27,
+       599.1
+      ],
+      "look": [
+       -543,
+       13.6,
+       611.4
+      ],
+      "mode": "tee"
+     },
+     "sha256": "0d40c9b374ff10914e5223f088b8ca8e32c9b203f30c11bcc171216c2fed6465",
+     "waterColumns": [
+      {
+       "window": [
+        165,
+        536,
+        289,
+        309
+       ],
+       "wet": 372,
+       "columns": 372,
+       "longestDry": 0,
+       "dry": []
+      },
+      {
+       "window": [
+        760,
+        974,
+        301,
+        325
+       ],
+       "wet": 215,
+       "columns": 215,
+       "longestDry": 0,
+       "dry": []
+      },
+      {
+       "window": [
+        112,
+        142,
+        290,
+        320
+       ],
+       "wet": 0,
+       "columns": 31,
+       "longestDry": 31,
+       "dry": [
+        [
+         112,
+         142
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "view": "ditch-undraped",
+     "camera": {
+      "pos": [
+       -494.5,
+       27,
+       599.1
+      ],
+      "look": [
+       -543,
+       13.6,
+       611.4
+      ],
+      "mode": "tee"
+     },
+     "sha256": "025c9132e869b2eef5b5b6ea7fd1f697d21fadca8510a2288522b8acb3125df0",
+     "waterColumns": [
+      {
+       "window": [
+        165,
+        536,
+        289,
+        309
+       ],
+       "wet": 316,
+       "columns": 372,
+       "longestDry": 28,
+       "dry": [
+        [
+         302,
+         329
+        ],
+        [
+         339,
+         364
+        ],
+        [
+         534,
+         535
+        ]
+       ]
+      },
+      {
+       "window": [
+        760,
+        974,
+        301,
+        325
+       ],
+       "wet": 174,
+       "columns": 215,
+       "longestDry": 35,
+       "dry": [
+        [
+         760,
+         765
+        ],
+        [
+         793,
+         827
+        ]
+       ]
+      },
+      {
+       "window": [
+        112,
+        142,
+        290,
+        320
+       ],
+       "wet": 0,
+       "columns": 31,
+       "longestDry": 31,
+       "dry": [
+        [
+         112,
+         142
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "shot-plan": {
+   "seconds": 57,
+   "observations": [
+    {
+     "view": "recorded-west-pine",
+     "camera": {
+      "pos": [
+       -336.2,
+       28,
+       739.1
+      ],
+      "look": [
+       -250.2,
+       15.4,
+       753.1
+      ],
+      "mode": "tee"
+     },
+     "reachAlongPlanMetres": 87.07886747270871,
+     "tree": {
+      "x": -295.01599999994505,
+      "z": 723.4890000000596,
+      "height": 18.05,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine1-crown-t0",
+       3
+      ]
+     ],
+     "roi": [
+      7,
+      331,
+      165,
+      353
+     ],
+     "stableInterior": 5156,
+     "roiPixels": 61425,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "2b4990fc2b9a5f9473f15a4a44b632dc135d86dc84e9a965e8690c253d8ff9a6",
+      "-repeat": "e280c8ef1406749733ff1f8982ede8f852ba9d2f37e23c38290a3159d5d70dc3",
+      "-without-crown": "5cd3eb69d5eb9f865315533b2e20cb5a8215204187e9e62d3457bbcf486be6b1",
+      "-mask": "6c505a858b3ac3376802559df82cbe03f3988854e66de8ec7c7da238add70323"
+     }
+    },
+    {
+     "view": "recorded-east-pine",
+     "camera": {
+      "pos": [
+       -336.2,
+       28,
+       739.1
+      ],
+      "look": [
+       -250.2,
+       15.4,
+       753.1
+      ],
+      "mode": "tee"
+     },
+     "reachAlongPlanMetres": 87.07886747270871,
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      404,
+      580,
+      193,
+      295
+     ],
+     "stableInterior": 598,
+     "roiPixels": 18231,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "729517ba26e87e5509ff3de1f25a19cef921ccac7d6994184603c21ae5e9fb65",
+      "-repeat": "5893cece334a74299c9bd4933559b927ed6a9e9f6daa956ed567786f7d93ffe9",
+      "-without-crown": "d8d87a02cc249fdc7938af77ee8794be09120dfe698c23aa547aeeba3aa20e59",
+      "-mask": "3a7b7598b75bad6af8041fc97893982fa7702d7bce17892b3dd3b9ec67d533c1"
+     }
+    },
+    {
+     "view": "current-west-pine",
+     "camera": {
+      "pos": [
+       -329.2,
+       27.8,
+       740.2
+      ],
+      "look": [
+       -250.2,
+       15.4,
+       753.1
+      ],
+      "mode": "tee"
+     },
+     "reachAlongPlanMetres": 80,
+     "tree": {
+      "x": -295.01599999994505,
+      "z": 723.4890000000596,
+      "height": 18.05,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine1-crown-t0",
+       3
+      ]
+     ],
+     "roi": [
+      1,
+      260,
+      134,
+      365
+     ],
+     "stableInterior": 4960,
+     "roiPixels": 60320,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "894a75d14048e5ca1dc2c7b5445591b5d4e145477352a5cfc0f60c2d41dfefd8",
+      "-repeat": "8aa344c64e0e85cab79e3f6c847933641d9ea8eaca94721f57dfe93e7473f938",
+      "-without-crown": "820c5d04363a340f9e6857b715ea40b90fad4a4f043842ef8aba0478bd0e5628",
+      "-mask": "974c07fa09a0040c214d3405acb1f8b05d59a0bb87c7bf20bd53e9133b4d8777"
+     }
+    },
+    {
+     "view": "current-east-pine",
+     "camera": {
+      "pos": [
+       -329.2,
+       27.8,
+       740.2
+      ],
+      "look": [
+       -250.2,
+       15.4,
+       753.1
+      ],
+      "mode": "tee"
+     },
+     "reachAlongPlanMetres": 80,
+     "tree": {
+      "x": -263.45410963427275,
+      "z": 737.7713578846306,
+      "height": 18.28959176458884,
+      "key": "tall"
+     },
+     "instances": [
+      [
+       "trees-pine2-crown-t0",
+       1
+      ]
+     ],
+     "roi": [
+      377,
+      573,
+      176,
+      290
+     ],
+     "stableInterior": 790,
+     "roiPixels": 22655,
+     "removedInterior": 0,
+     "sha256": {
+      "original": "8e89b08f4f3fe22eed09cd85a4043986e9527f5b131b64a77b79120721fd392f",
+      "-repeat": "5e44e8e786fd708bcfda491b133cc756097eb5d6b3a91d2ce4629fec29060692",
+      "-without-crown": "7affcf6264b4e06b8436c5df78b20a3a252d7d8c5c9b34f56e13ba1cf72da92f",
+      "-mask": "c7c3690c91326d11b971df79f07276f3ae67be2174f86d098f7df234e54717c5"
+     }
+    }
+   ]
+  }
+ }
+}

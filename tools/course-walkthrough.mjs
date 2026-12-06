@@ -23,6 +23,7 @@ import { DECK_OFF_PLANE_LINE } from '../packages/course-geo/mapping/deck-ground.
 import { sandAuditSummary } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { admitReviewed, visualReviewPath } from '../packages/course-workflow/visual-review.mjs';
 import { gateReport } from './tree-pipeline/benchmark.mjs';
+import { previouslyAccepted } from './tree-pipeline/promotion.mjs';
 import { loadGroundConfig } from './tree-pipeline/config.mjs';
 import { HELD_OUT_GATE } from './tree-pipeline/gate.mjs';
 
@@ -182,6 +183,8 @@ export function treeFacts(groundId, root = ROOT) {
     round: ctx.round.id, score, gate: score ? report.gate.status === 'PASS' : null,
     benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null,
     history: history ? { record: productionFile, note: history } : null,
+    acceptedTrees: config.historicalTreeAcceptance && previouslyAccepted(root, groundId, 'apps/golf/public', 'apps/golf/public', config.historicalTreeAcceptance)
+      ? config.historicalTreeAcceptance.path : null,
     pending: report?.pending ?? null, reasons: report?.gate.reasons ?? [],
   };
 }
@@ -450,7 +453,10 @@ export function merge(text, generated) {
 /* --------------------------------------------------------------- catalogue */
 
 function visualAdmissionText(visual) {
-  return visual.ready ? `admitted on the blind review of ${visual.review.reviewedOn}` : `blind review blocked (${visual.errors[0]})`;
+  if (visual.ready) return `admitted on the blind review of ${visual.review.reviewedOn}`;
+  const open=visual.errors.filter(error=>error.includes(': actionable visual fault')).map(error=>error.split(':')[0]);
+  const unresolved=open.length?`. Actionable views: ${[...new Set(open)].join(', ')}`:'';
+  return `blind review blocked (${visual.errors[0]})${unresolved}`;
 }
 
 export function catalogueTable() {

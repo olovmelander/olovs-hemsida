@@ -1,0 +1,136 @@
+/* Coverage in the same scene with and without one identified crown. A repeat with
+   no intervention estimates the local temporal/noise floor for each pixel. */
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { PNG } from 'playwright-core/lib/utilsBundle';
+const rgb = (a, i) => [a[i], a[i + 1], a[i + 2]];
+const delta = (a, b, i) =>
+  Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+export function crownCoverage(a, repeat, hidden, observation) {
+  if (a.width !== hidden.width || a.height !== repeat.height || a.width !== repeat.width || a.height !== hidden.height)
+    throw Error('camera sizes differ');
+  let changed = 0,
+    ambiguous = 0,
+    x0 = a.width,
+    x1 = -1,
+    y0 = a.height,
+    y1 = -1;
+  const mask = new PNG({ width: a.width, height: a.height });
+  for (let i = 0; i < a.data.length; i += 4) {
+    const noise = delta(a.data, repeat.data, i),
+      signal = delta(repeat.data, hidden.data, i);
+    if (noise >= 12) ambiguous++;
+    const hit = signal > Math.max(14, noise * 2 + 5);
+    if (hit) {
+      const x = (i / 4) % a.width,
+        y = Math.floor(i / (4 * a.width));
+      changed++;
+      x0 = Math.min(x, x0);
+      x1 = Math.max(x, x1);
+      y0 = Math.min(y, y0);
+      y1 = Math.max(y, y1);
+    }
+    mask.data.set(hit ? [255, 255, 255, 255] : [0, 0, 0, 255], i);
+  }
+  // The target's own screen position and top/half-height projections choose a crown-only
+  // window. Its shadow on the ground is excluded. Count 3 by 3 interiors so isolated
+  // anti-aliasing, wind and distant moving objects cannot act as an observed crown.
+  const [mid, top] = [observation.pixels[1], observation.pixels[7]];
+  const extent = Math.max(16, Math.abs(top.y - mid.y), ...observation.pixels.map((p) => Math.abs(p.x - top.x)));
+  const cx = observation.pixels[4].x,
+    cy = observation.pixels[4].y;
+  const roi = [
+    Math.max(1, Math.floor(cx - extent * 0.83)),
+    Math.min(a.width - 2, Math.ceil(cx + extent * 0.83)),
+    Math.max(1, Math.floor(cy - extent * 0.48)),
+    Math.min(a.height - 2, Math.ceil(cy + extent * 0.48))
+  ];
+  let interior = 0;
+  for (let y = roi[2]; y <= roi[3]; y++)
+    for (let x = roi[0]; x <= roi[1]; x++) {
+      let present = true;
+      for (let v = -1; v <= 1 && present; v++)
+        for (let u = -1; u <= 1; u++)
+          if (!mask.data[((y + v) * a.width + x + u) * 4]) {
+            present = false;
+            break;
+          }
+      if (present) interior++;
+    }
+  const pixels = (roi[1] - roi[0] + 1) * (roi[3] - roi[2] + 1);
+  return { changed, ambiguous, bounds: [x0, y0, x1, y1], roi, interior, pixels, fraction: interior / pixels, mask };
+}
+export function waterRuns(frame, windows) {
+  // Over Tjusta 12's fairway the open water is lighter and bluer than either bank.
+  return windows.map(([left, right, top, bottom]) => {
+    let wet = 0,
+      run = 0,
+      longestDry = 0;
+    const dry = [];
+    let dryFrom = left;
+    for (let x = left; x <= right; x++) {
+      let found = false;
+      for (let y = top; y <= bottom; y++) {
+        const [r, g, b] = rgb(frame.data, (y * frame.width + x) * 4);
+        if (b > r + 15 && b > g + 3 && g > 80) {
+          found = true;
+          break;
+        }
+      }
+      if (found) {
+        wet++;
+        if (run) dry.push([dryFrom, x - 1]);
+        run = 0;
+      } else {
+        if (!run) dryFrom = x;
+        run++;
+        longestDry = Math.max(longestDry, run);
+      }
+    }
+    if (run) dry.push([dryFrom, right]);
+    return { window: [left, right, top, bottom], wet, columns: right - left + 1, longestDry, dry };
+  });
+}
+export function dryMutation(image, left, right, top, bottom) {
+  const copy = { ...image, data: Buffer.from(image.data) };
+  for (let y = top; y <= bottom; y++)
+    for (let x = left; x <= right; x++) copy.data.set([66, 97, 48, 255], (y * image.width + x) * 4);
+  return copy;
+}
+export function readCoverage(dir, { writeFiles = true } = {}) {
+  const read = (name) => PNG.sync.read(fs.readFileSync(path.join(dir, name + '.png')));
+  const record = JSON.parse(fs.readFileSync(path.join(dir, 'reproduction.json')));
+  const results = {};
+  for (const obs of record.observations.filter((o) => o.tree)) {
+    const { view } = obs,
+      result = crownCoverage(read(view), read(view + '-repeat'), read(view + '-without-crown'), obs);
+    if (writeFiles) fs.writeFileSync(path.join(dir, view + '-mask.png'), PNG.sync.write(result.mask));
+    const { mask, ...stats } = result;
+    const hidden = read(view + '-without-crown');
+    const mutation = crownCoverage(hidden, hidden, hidden, obs);
+    results[view] = { ...stats, instances: obs.removed, tree: obs.tree, mutatedInterior: mutation.interior };
+  }
+  if (record.files['ditch-draped.png']) {
+    const windows = [
+      [165, 536, 289, 309],
+      [760, 974, 301, 325],
+      [112, 142, 290, 320]
+    ];
+    for (const n of ['draped', 'undraped']) results['ditch-' + n] = waterRuns(read('ditch-' + n), windows);
+  }
+  if (record.files['bro-h17-island.png']) {
+    const frame = read('bro-h17-island'),
+      windows = [
+        [50, 310, 385, 410],
+        [950, 1180, 385, 410],
+        [560, 720, 385, 410]
+      ];
+    results.island = waterRuns(frame, windows);
+    results.islandGap = waterRuns(dryMutation(frame, 140, 170, 380, 415), windows);
+  }
+  if (writeFiles) fs.writeFileSync(path.join(dir, 'coverage.json'), JSON.stringify(results, null, 2) + '\n');
+  return results;
+}
+if (process.argv[2] && process.argv[1]?.endsWith('course-render-coverage.mjs'))
+  console.log(JSON.stringify(readCoverage(process.argv[2]), null, 2));

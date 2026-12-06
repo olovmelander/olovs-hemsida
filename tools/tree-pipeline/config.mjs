@@ -29,7 +29,7 @@ const ID = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TOP_KEYS = ['$comment', 'schemaVersion', 'kind', 'groundId', 'courseSlugs', 'provider', 'reviewId', 'reviewDir', 'cacheDir', 'geometryDir',
   'window', 'laser', 'orthophotos', 'registration', 'published', 'playZone', 'rounds', 'activeRound', 'typeRule', 'holds', 'review',
-  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'photoDetect'];
+  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'historicalTreeAcceptance', 'photoDetect'];
 
 class ConfigProblems {
   constructor() { this.list = []; }
@@ -256,6 +256,11 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     p.check(typeof pub.reviewStatement === 'string' && pub.reviewStatement.length > 20, 'publication.reviewStatement must state the review');
   }
 
+  if (config.historicalTreeAcceptance !== undefined) {
+    const receipt = config.historicalTreeAcceptance;
+    p.check(isObject(receipt) && receipt.path === `course-workflows/${config.groundId}/owner-acceptance.json` &&
+      /^[0-9a-f]{64}$/.test(receipt.sha256 || ''), 'historicalTreeAcceptance must pin this ground’s existing owner acceptance');
+  }
   const exceptions = config.ownerExceptions ?? [];
   p.check(Array.isArray(exceptions), 'ownerExceptions must be a list (empty when none)');
   (Array.isArray(exceptions) ? exceptions : []).forEach((x, i) => {

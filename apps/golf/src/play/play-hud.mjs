@@ -534,7 +534,7 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-clubs button{width:44px;flex-shrink:0}
 }
 @media (max-width:360px) and (orientation:portrait){
-  .pl-top .pl-btn{min-width:40px;min-height:44px;padding:0 8px}
+  .pl-top .pl-btn{padding:0 8px}
   .pl-bug{min-height:50px}
   .pl-left{max-width:calc(100vw - 110px)}
   .pl-hud:has([data-practice-exit]:not([hidden])) .pl-left{max-width:calc(100vw - 166px)}
@@ -563,7 +563,7 @@ body.pl-clean .pl-clean-hint{display:block}
 @media (max-height:500px) and (orientation:landscape){
   .pl-right{top:max(5px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:grid;grid-template-columns:auto auto;gap:5px 7px;align-items:start}
   .pl-top{grid-column:1 / -1;justify-content:flex-end}
-  .pl-top .pl-btn{min-width:38px;min-height:38px;padding:0 8px}
+  .pl-top .pl-btn{padding:0 8px}
   .pl-cam-group{padding:2px}
   .pl-cam-group .pl-btn{min-width:34px;min-height:34px;padding:0 7px}
   .pl-cond{width:118px}

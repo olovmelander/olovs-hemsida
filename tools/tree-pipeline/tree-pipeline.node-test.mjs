@@ -15,9 +15,41 @@ import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, 
 import { mergeChecklist, openItems } from './review.mjs';
 import { publicationBlockers } from './publish.mjs';
 import { parseArgs } from '../tree-pipeline.mjs';
-import { sha256File } from './receipts.mjs';
+import { readReceipt, sha256File } from './receipts.mjs';
+import { sameVegetation, treePromotion } from './promotion.mjs';
+import { loadGround } from '../../packages/course-workflow/audit.mjs';
+import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
+
+test('promotion reports the actual benchmark and treats Bro Hof’s archived decision as generation-specific', () => {
+  const pub = 'apps/golf/public', where = { publicRoot: pub, candidateRoot: pub };
+  const production = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'production.json'))).vegetation;
+  assert.equal(treePromotion(ROOT, 'tjusta', { ...where, vegetation: production('tjusta') }).status, 'automatic');
+  assert.deepEqual(treePromotion(ROOT, 'bro-hof', { ...where, vegetation: production('bro-hof') }), {
+    status: 'historical-acceptance', gate: 'FAIL', evidence: 'course-workflows/bro-hof/owner-acceptance.json' });
+  for (const [id, status, gate] of [['norrfallsviken', 'passed', 'PASS'], ['johannesberg', 'owner-exception', 'FAIL']]) {
+    const ctx = loadGroundConfig(ROOT, id), candidates = readReceipt(ctx, 'candidates').outputs.find(row => row.path.endsWith('/candidates.csv'));
+    const opts = { ...where, vegetation: { reviewed: { candidates } } };
+    const verdict = treePromotion(ROOT, id, opts);
+    assert.equal(verdict.status, status);
+    assert.equal(verdict.gate, gate);
+    assert.throws(() => treePromotion(ROOT, id, { ...where, vegetation: { reviewed: { candidates: { ...candidates, sha256: '0'.repeat(64) } } } }), /reviewed candidates/);
+  }
+  const review = JSON.parse(fs.readFileSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json')));
+  const flag = Object.values(review.decisions).find(d => d.verdict === 'not-tree' && d.note?.includes('flagpole'));
+  assert.ok(flag.record);
+  for (const id of ['tjusta', 'bro-hof']) {
+    const previous = loadGround(ROOT, id).ground, candidate = structuredClone(previous);
+    const layer = candidate.tiles.find(t => t.layers.objects).layers.objects;
+    const read = ref => readChunk(fs.readFileSync(path.join(ROOT, pub, ref.url))).content.records;
+    const original = read(layer);
+    layer.sha256 = '0'.repeat(64);
+    // A changed non-tree object leaves the measured crowns intact.
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'building' }]), true);
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'tree', id: flag.record }]), false);
+  }
+});
 const without = (problems, pattern) => problems.filter(p => !pattern.test(p));
 
 /* ---------------- config ---------------- */

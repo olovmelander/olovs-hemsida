@@ -27,7 +27,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Trees:** placed one by one (review-2026-12-06); r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,326 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
-- **Release:** blind review blocked (open release item source-snapshot needs its reason).
+- **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13.
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-26, with 5 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Tjusta. The frame is the 1 m national terrain and the orthophotos of four years, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
@@ -90,10 +90,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
   and green with algae in 2025. The map lights its relief twice as steep and from the screen's top left as well
   as by the sun, and the cut's far bank, facing back down the hole, takes the darkest shade any slope takes there
   (0.62 of the rough beside it). The water in it is blue at every zoom now; the bank beside it stays dark.
-- **Two pines by the 13th green lose their needles from 15 m up.** Seen from the review's approach, level with
-  their crowns, two Scots pines left of the green draw their wood alone; from the ground and from above they are
-  whole. No switch of the trees' drawing changes it, and the painted catalogue does the same: the cause is in the
-  player's trees and is not found (the release reviewer, 6 December; a stated fault of the visual review).
+- **The two pines at the 13th green look sparse from the approach.** The December 6 reviewer saw wood where needles were expected. On the exact 15 m-high approach, hiding each crown separately exposed 5,156 and 598 stable needle pixels at the original distance. Both crowns also appeared at the capped 80 m distance. A fresh blind view must assess their appearance on the replacement candidate. [Cameras, thresholds and native image digests](../../course-workflows/tjusta/visual-case-baseline.json)
 - **The range equipment changed between surveys.** Four large, bright objects with shadows can be seen in
   the range field in July 2019 and April 2021. May 2023 and June 2025 show small dark objects at three of these
   sites. The fourth site reads as turf. The candidate locates the three visible footprints and fifteen individual
@@ -148,6 +145,7 @@ is a check that did not exist; the last column says whether it exists now.
 
 | Fault | Found by | Stage | Held now by |
 | --- | --- | --- | --- |
+| Hole 3’s round tour stopped before the putt and skipped the offline visit | The step-by-step public field tour placed the preceding shot only 13 m away, inside the 15 m club lock | 9 | Walk separated positions along the routed hole, assert the selected club survives reload, and launch the offline tour independently |
 | The frame centred on a golf facility south of the course that is not Tjusta's (OSM draws both as one way) | reading the club's address against OSM | 2 | the dossier's first section; the build's frame test |
 | Tan sand read as no sand: no bunker found | the sand audit | 3 | the ground's measured `sand` bands and their test |
 | The routing guessed from decks and lengths: 9 and 16 swapped, the tees of 4, 10, 11, 15 and 18 on the wrong decks | the blind look's doubts, then Golf i Sverige's hole plates | 3 | `register-guide-plates.py`; the build test holds every hole to its plate |

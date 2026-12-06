@@ -27,9 +27,9 @@ import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course
 import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
-import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, sandAgeFindings, treeFinding } from './course-doctor.mjs';
+import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
-import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
+import { courseCheckIdentity, fieldCheckRoutings, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
@@ -391,7 +391,9 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const broHof = await examine('bro-hof');
   const workflow = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows/bro-hof/workflow.json'), 'utf8'));
   const stale = openItems(ROOT, workflow, { publicRoot: 'apps/golf/public' }).items.includes('source-snapshot');
-  const release = stale ? ["release: the reviewer's verdict does not admit it: open release item source-snapshot needs its reason"] : [];
+  const reasons = ['historical visual review lacks candidate-bound native panels: capture and look again'];
+  if (stale) reasons.push('open release item source-snapshot needs its reason');
+  const release = ["release: the reviewer's verdict does not admit it: " + reasons.join('; ')];
   const quality = checkGroundQuality({ groundId: 'bro-hof' });
   assert.equal(broHof.find(f => f.about === 'quality gate').level, quality.ok ? 'ok' : 'broken',
     'the doctor must carry real canopy and crossing faults through to the ground status');
@@ -401,10 +403,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
   const trees = broHof.find(f => f.about === 'trees');
-  assert.equal(trees.level, 'todo', 'an old publication decision does not classify an unapproved gate failure as an owner request');
-  assert.match(trees.text, /0\.784.*0\.807.*166.*no exception/);
+  assert.equal(trees.status, 'historical-acceptance');
+  assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
+  assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...release, `trees: ${trees.text}`].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -489,10 +492,11 @@ test('named tree readiness reads the active benchmark and its actual authority',
   assert.equal(tjusta.next.level, 'todo');
   assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
   assert.match(treeFinding('example', null).text, /automatic trees/);
-  assert.equal(bro.ready, false);
-  assert.match(bro.next.text, /0\.784.*0\.807.*166.*Publish if better/);
-  assert.equal(bro.next.stage, 7);
-  assert.ok(bro.next.evidence && bro.next.history.record && bro.candidate);
+  assert.equal(bro.ready, true);
+  assert.match(bro.findings[0].text, /0\.784.*0\.807.*166.*gate missed/);
+  assert.equal(bro.findings[0].status, 'historical-acceptance');
+  assert.equal(bro.findings[0].stage, 7);
+  assert.ok(bro.findings[0].evidence && bro.findings[0].history.acceptance && bro.candidate);
   assert.equal(joh.ready, true);
   assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
   assert.equal(norr.ready, true);
@@ -516,6 +520,30 @@ test('an unreadable tree record fails the fleet CLI and leaves the next ground i
   assert.equal(reports.length, grounds().length);
   assert.match(reports.find(r => r.groundId === 'bro-hof').next.text, /cannot inspect bro-hof/);
   assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
+});
+
+test('a changed ground tours every routing and selects a control on independent ground', () => {
+  const layouts = [['bro-hof-stadium', 'bro-hof'], ['bro-hof-castle', 'bro-hof'], ['tjusta', 'tjusta'], ['veckefjarden', 'veckefjarden']]
+    .map(([slug, groundId]) => ({ slug, groundId, manifest: { sha256: slug } }));
+  const original = { layouts, packs: layouts.map(({ slug }) => ({ slug, sha256: slug })), land: {}, clubs: {} };
+  assert.deepEqual(fieldCheckRoutings(original, original), { routings: [], grounds: [], control: null });
+  const expected = { routings: ['bro-hof-stadium', 'bro-hof-castle', 'veckefjarden'], grounds: ['bro-hof'], control: 'veckefjarden' };
+  for (const change of [
+    next => { next.layouts[1].manifest.sha256 = 'different'; },
+    next => { next.packs[0].sha256 = 'different'; },
+    next => { next.land['bro-hof'] = { paths: 'different' }; },
+    next => { next.clubs['bro-hof'] = { sha256: 'different' }; },
+  ]) {
+    const next = structuredClone(original);
+    change(next);
+    assert.deepEqual(fieldCheckRoutings(original, next), expected);
+  }
+  assert.deepEqual(fieldCheckRoutings(original, original, true), {
+    routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], grounds: ['bro-hof', 'tjusta'], control: 'veckefjarden',
+  });
+  const next = structuredClone(original);
+  next.packs[3].sha256 = 'changed control';
+  assert.equal(fieldCheckRoutings(original, next).control, 'bro-hof-stadium');
 });
 
 test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {
@@ -676,7 +704,7 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   const draw = (command, cwd) => {
     runs.push({ command, cwd });
     const out = command[command.indexOf('--out') + 1];
-    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')) }));
+    put(out, 'report.json', JSON.stringify({ reviewSha256: sha(fs.readFileSync(command[command.indexOf('--review') + 1], 'utf8')), acquisitionSha256: command[command.indexOf('--acquisition-sha256')+1] }));
   };
   const first = ensureOverlays('demo', root, draw);
   assert.equal(first.status, 'drawn');
@@ -687,8 +715,13 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   put(root, `${review}/review.json`, '{"trace":2}');
   const second = ensureOverlays('demo', root, draw);
   assert.equal(second.status, 'drawn');
-  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}`);
+  assert.equal(path.basename(second.out), `overlays-${sha('{"trace":2}').slice(0, 12)}-${sha('{}').slice(0,12)}`);
   assert.ok(fs.existsSync(path.join(first.out, 'report.json')), 'the earlier evidence stays');
+  put(root,'geo/acquisition.json','{"year":2025}');
+  assert.throws(()=>ensureOverlays('demo',root,draw),/changed source acquisition/);
+  plan.command[plan.command.indexOf('--acquisition-sha256')+1]=sha('{"year":2025}');
+  put(root,`${review}/source-overlay-plan.json`,JSON.stringify(plan));
+  assert.notEqual(ensureOverlays('demo',root,draw).out,second.out);
   assert.equal(ensureOverlays('other', root).status, 'no-plan');
 });
 
@@ -702,6 +735,19 @@ test('the review\'s approach stands on the shot plan, as far from the pin as the
   assert.deepEqual(approachOnPlay([[0, 0], [0, 500]]), { camera: [0, 420], pin: [0, 500] });
   assert.equal(approachOnPlay([[0, 0]]), null);
   assert.equal(approachOnPlay(undefined), null);
+});
+
+test('a blocked default tee never masquerades as an approach; a playable alternate must reach the surveyed pin', async () => {
+  const {approachPlanForHole}=await import('./course-review-pictures.mjs');
+  const pin=[20,60], valid={status:'playable',line:[[0,0],pin]}, blocked={status:'blocked',line:[[0,0]]};
+  globalThis.V3D={HOLES:[{pin,tees:{marks:[{},{}]}}],strategyCheck(_,tee){return tee===1?valid:blocked;}};
+  try{
+    assert.deepEqual(approachPlanForHole(1),{line:valid.line,tee:1,pin});
+    globalThis.V3D.strategyCheck=()=>({status:'playable',line:[[0,0],[32,50]]});
+    assert.throws(()=>approachPlanForHole(1),/no playable approach to its surveyed pin/);
+    globalThis.V3D.strategyCheck=()=>valid;
+    assert.equal(approachPlanForHole(1).tee,'player-default');
+  }finally{delete globalThis.V3D;}
 });
 
 /* Actual ground and GPK1 bytes, including the id-less packs published before
@@ -848,4 +894,17 @@ test('near-play tree comparison exposes a dropped actual GPU-input buffer and ac
   assert.ok(changed.mapCount < proof.mapCount);
   assert.ok(changed.differences.some(d => d.mode.startsWith('detailed only')));
   assert.throws(() => treePlacementRecord(changed), /cannot resolve/);
+});
+
+test('release doctor counts native views and holes separately and keeps carried findings attached to their hole',()=>{
+  const bounded={source:'survey.json',next:'Obtain a post-construction terrain survey.'};
+  const record={reviewedOn:'2026-12-06',looked:Array.from({length:62},(_,i)=>'view-'+i),capture:{candidate:{routes:[{slug:'tjusta',holes:18}]}},
+    doubts:{old:{fault:'Original glitter complaint.',disposition:{kind:'superseded',...bounded}}},
+    cannotTell:{},carried:{'doubts@tjusta-h11':{sheet:'tjusta-h11',fault:'The bowl height needs a survey.',disposition:{kind:'needs-data',...bounded}}}};
+  const accepted=releaseFindings('tjusta',ROOT,{review:record,ready:true,errors:[]});
+  assert.match(accepted[0].text,/62 required views across 18 holes/);
+  assert.deepEqual(accepted.filter(f=>f.about==='review').map(f=>[f.feature,f.status,f.blocking]),[['tjusta-h11','needs-data',false]]);
+  record.carried['doubts@tjusta-h13']={sheet:'tjusta-h13',fault:'The approach crown is visibly sparse.'};
+  const open=releaseFindings('tjusta',ROOT,{review:record,ready:false,errors:['tjusta-h13: actionable visual fault still blocks release']});
+  assert.ok(open.some(f=>f.feature==='tjusta-h13' && f.status==='unresolved' && f.blocking));
 });

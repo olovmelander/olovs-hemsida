@@ -30,7 +30,7 @@ build's own records, and a test fails when they fall behind. Everything else is 
 - **Trees:** 15,199 placed one by one (review-2026-11-24); r1, 166 unseen crowns, precision 0.784, recall 0.807. The 90% gate is **missed**; 2,076 doubtful trees held back. [Review](../../geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/README.md).
 - **Buildings:** 467 mapped, 459 with a roof colour measured on the photo; an authored campus of 22 parts (castle, castle-terrace, pavilion, halfway-stadium, halfway-stadium-walls, halfway-castle, halfway-castle-garden, courtyard, avenue-gate, flagpole-a, flagpole-b, flagpole-c, flagpole-d, flagpole-e, flagpole-f, flagpole-g, flagpole-h, terrace-parasols, practice-green-flags, range-mat-line, range-grass-tee, range-targets), 27,087 triangles; 26 golf carts in 3 rows.
 - **Quality gate:** 4 errors, 1 warnings (`tools/check-course-quality.mjs`); each is on its hole below. Not tied to a hole: w1110441172 × w1110441161 at 649315.2,6599396: unresolved: OSM tags the path bridge=yes. The 2025 canopy hides part of the span and the 2021 opening is in deep shadow. Obtain a ground photo or closer source before accepting a deck or an open bank. (error); bridge-stadium-13-east-path: observed deck missing from layer decisions (error); bro-hof-castle: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error); bro-hof-stadium: bridge-stadium-13-east-path: observed deck missing or misplaced in detailed draw input (error).
-- **Release:** blind review blocked (open release item source-snapshot needs its reason).
+- **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again).
 - **Historical owner acceptance:** on the owner's acceptance of 2026-11-27, with 4 items open:
   - `canonical-control-pending`: No independent horizontal or RH 2000 ground control has been measured at Bro Hof. The frame is the 1 m national terrain and the 0.16 m orthophoto, which agree with each other.
   - `canonical-frame`: The ground's origin is fixed in software and has not been approved against independent control, as at every other ground.
@@ -215,6 +215,7 @@ is a check that did not exist; the last column says whether it exists now.
 
 | Fault | Found by | When | Held now by |
 | --- | --- | --- | --- |
+| The public Stadium tour expected the wrong distance after walking across a dogleg | The map displayed the distance along the routed hole | Field tour | Sample two locations on the authored line and compare the reported distance at each actual fix |
 | 13 tee decks on rough OSM sketches or on platforms from before the 2021 rebuild, 4 decks the photo does not show | a picture: the paired overlay of Stadium 17 | after the mapping had been committed as done | the ring review: every ring on a sheet, a record a test holds, a verdict for each ring under the score line |
 | Every pond up to 0.75 m low, eight metres inside its own walls | the first GPU picture | after the first promotion | since 5 December one rule for every ground (the frontier carves no bed under a world) and `check-prepared-water.mjs`, which sets each lake's level against the map's bake |
 | Castle 18's tees under water | a GPU picture | after the first promotion | the quality gate names a tee on ground at a water's own level |
