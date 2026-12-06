@@ -1153,3 +1153,36 @@
 .st-mingolf-grid b { font-size: var(--bv-type-footnote); color: var(--ink); font-variant-numeric: tabular-nums; }
 .st-mingolf-actions { display: flex; flex-wrap: wrap; gap: var(--bv-space-2); margin-top: var(--bv-space-2); }
 .st-revoke-link { color: var(--bv-over); }
+
+.st-drop-round {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--bv-danger);
+  border-color: var(--bv-hairline);
+  margin-left: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.st-drop-round::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bv-danger);
+  opacity: 0.34;
+  transform: scaleX(var(--hold-p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.st-drop-round.is-armed {
+  border-color: var(--bv-danger);
+  color: var(--bv-ink-1);
+  background: var(--bv-surface-3);
+  touch-action: none;
+}
+.st-drop-round.is-holding {
+  border-color: var(--bv-danger);
+  color: var(--bv-ink-1);
+}

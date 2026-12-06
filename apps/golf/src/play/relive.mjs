@@ -8,13 +8,15 @@
 import * as THREE from 'three/webgpu';
 import { loadGolfer, GOLF_SWINGS, GOLFER_CHARACTERS } from '../engine/golfer.mjs';
 import { DEFAULT_BAG, parseBag } from '../engine/caddie.js';
+import { compassName as windCompass, weatherWord } from '../engine/weather.js';
 import { exampleData } from '../shell/stats-model.mjs';
 import { createMapFrame } from '../map/map-frames.mjs';
 import { shotReviewText } from '../map/map-shots.mjs';
 import { BALL, launchState, simulateShot, puttSpeedFor, SURFACES, CLUB_LAUNCH } from './ball-physics.mjs';
 import { clubCategory, launchFor, powerFor, LIE_NAME } from './shot-model.mjs';
-import { reliveFromRecord, reliveRound, exampleRound } from './relive-model.mjs';
+import { reliveFromLiveSnapshot, reliveFromRecord, reliveRound, exampleRound } from './relive-model.mjs';
 import { hubUrl, reliveId, reliveMapUrl, reliveStatsUrl } from '../shell/router.js';
+import { fetchFriendLiveRound } from '../shell/social-api.mjs';
 import { ICONS } from '../shell/icons.js';
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { RELIVE_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
@@ -33,7 +35,10 @@ const MAP_LIE = { green: 'green', bunker: 'sand', tee: 'tee', fairway: 'fairway'
 const CSS = `
 body.pl-relive .pl-dock,body.pl-relive .pl-swing,body.pl-relive .pl-help,body.pl-relive .pl-setup-panel,body.pl-relive .pl-stats,body.pl-relive .pl-cond,body.pl-relive .pl-quick-bar,body.pl-relive .pl-cam-group,body.pl-relive .pl-guide-actions,body.pl-relive [data-open-holes]{display:none!important}
 body.pl-relive .pl-live{top:max(14px,env(safe-area-inset-top));background:rgba(9,18,14,.78);border:1px solid rgba(160,230,185,.15)}
-body.pl-relive .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px);border-left-color:#4bb4d8}
+body.pl-relive .pl-live.is-live-stream{border-color:rgba(111,224,138,.42)}
+body.pl-relive .pl-live.is-live-stream i{background:var(--bv-turf);box-shadow:0 0 8px rgba(111,224,138,.8)}
+body.pl-relive .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px);border-left-color:#4bb4d8}
+body.pl-relive .pl-hud:has(.pl-rv-holes:not([hidden])) .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 168px)}
 body.pl-relive .pl-third-kicker{color:#9fdcf2}
 .pl-rv-back,.pl-rv-lobby{position:absolute;top:max(8px,env(safe-area-inset-top));text-decoration:none}
 .pl-rv-back{left:var(--gap)}
@@ -43,21 +48,42 @@ body.pl-relive .pl-hud.is-loading>:not([data-relive-exit]):not(.pl-banner){visib
 body.pl-relive .pl-hud.is-loading>[data-relive-exit]{opacity:1;pointer-events:auto}
 body.pl-relive .pl-actions a{text-decoration:none;text-align:center}
 body.pl-relive .pl-sheet .pl-sub:last-child{margin-bottom:0}
-.pl-rv-bar{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;padding:10px 12px 8px;border-radius:20px}
-.pl-rv-line{display:flex;align-items:center;gap:10px;padding:0 4px}
+.pl-rv-bar{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;padding:10px 12px 8px;border-radius:20px;max-width:calc(100vw - 20px)}
+.pl-rv-holes{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;border-bottom:1px solid var(--bv-hairline)}
+.pl-rv-holes::-webkit-scrollbar{display:none}
+.pl-rv-holes button{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:32px;padding:0 8px;border:1px solid var(--bv-hairline);border-radius:10px;background:var(--bv-surface-2);color:var(--bv-ink-2);font:650 var(--bv-type-footnote)/1 var(--bv-font);font-variant-numeric:tabular-nums;cursor:pointer}
+.pl-rv-holes button:hover{background:var(--bv-surface-3);color:var(--bv-ink-1)}
+.pl-rv-holes button.is-now{background:var(--bv-action);border-color:var(--bv-action);color:var(--bv-on-action)}
+.pl-rv-holes button.is-live-hole:not(.is-now){border-color:var(--bv-turf);color:var(--bv-turf-hi)}
+.pl-rv-holes button.under:not(.is-now){color:var(--bv-turf-hi)}
+.pl-rv-holes button.over:not(.is-now){color:var(--bv-warn)}
+.pl-rv-holes .pl-rv-hdot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pl-rv-line{display:flex;align-items:center;gap:8px;padding:0 4px}
 .pl-rv-line .pl-k{white-space:nowrap}
+.pl-rv-hole-btn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 8px;border:1px solid var(--bv-hairline);border-radius:9px;background:var(--bv-surface-2);color:var(--bv-ink-1);cursor:pointer;white-space:nowrap}
+.pl-rv-hole-btn:hover{background:var(--bv-surface-3)}
+.pl-rv-hole-btn[aria-expanded=true]{border-color:var(--bv-selected-border);background:var(--bv-surface-3)}
+.pl-rv-hole-btn .pl-k{color:var(--bv-ink-1)}
+.pl-rv-hole-btn i{font-style:normal;font-size:11px;color:var(--bv-ink-3);transition:transform var(--bv-dur-state)}
+.pl-rv-hole-btn[aria-expanded=true] i{transform:rotate(180deg);color:var(--bv-turf-hi)}
+.pl-rv-live-jump{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:1px solid var(--bv-turf);border-radius:var(--bv-radius-pill);background:rgba(111,224,138,.18);color:var(--bv-turf-hi);font:700 var(--bv-type-caption)/1 var(--bv-font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.pl-rv-live-jump:hover{background:rgba(111,224,138,.3)}
 .pl-rv-dots{display:flex;align-items:center;gap:6px;flex:1;min-width:0;justify-content:center;flex-wrap:wrap}
 .pl-rv-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(234,243,236,.45);transition:background .25s,transform .25s}
 .pl-rv-dots i.done{background:rgba(234,243,236,.55);border-color:transparent}
 .pl-rv-dots i.now{background:#4bb4d8;border-color:#4bb4d8;transform:scale(1.3);box-shadow:0 0 10px rgba(75,180,216,.7)}
+.pl-rv-dots i.pending{border-color:var(--bv-turf);background:rgba(111,224,138,.35)}
 .pl-rv-dots i.putt{border-radius:3px}
 .pl-rv-buttons{display:flex;align-items:center;justify-content:center;gap:4px}
-.pl-rv-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--ink,#eaf3ec);font:600 17px Outfit,system-ui,sans-serif;cursor:pointer}
-.pl-rv-bar button:hover{background:rgba(255,255,255,.06)}
+.pl-rv-buttons button{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--ink,#eaf3ec);font:600 17px Outfit,system-ui,sans-serif;cursor:pointer}
+.pl-rv-buttons button:hover{background:rgba(255,255,255,.06)}
 .pl-rv-bar button:focus-visible{outline:2px solid var(--bv-focus);outline-offset:1px}
-.pl-rv-bar button[data-play]{background:var(--bv-action);color:var(--bv-on-action);font-size:15px;min-width:66px}
-.pl-rv-bar button:disabled{opacity:.4;cursor:default}
-.pl-rv-bar [data-speed]{font:600 13px var(--bv-font);font-variant-numeric:tabular-nums;min-width:52px}
+.pl-rv-buttons button[data-play]{background:var(--bv-action);color:var(--bv-on-action);font-size:15px;min-width:66px}
+.pl-rv-buttons button:disabled{opacity:.4;cursor:default}
+.pl-rv-buttons [data-speed]{font:600 13px var(--bv-font);font-variant-numeric:tabular-nums;min-width:52px}
+.pl-rv-sc-hole{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border:1px solid var(--bv-hairline-strong);border-radius:8px;background:var(--bv-surface-2);color:var(--bv-ink-1);font:700 var(--bv-type-footnote)/1 var(--bv-font);cursor:pointer}
+.pl-rv-sc-hole:hover{background:var(--bv-surface-3);border-color:var(--bv-turf)}
+.pl-rv-sc-hole.is-now{background:var(--bv-action);border-color:var(--bv-action);color:var(--bv-on-action)}
 @media (max-width:640px){
   body.pl-relive .pl-live{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 112px);font-size:10px}
   body.pl-relive .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 156px)}
@@ -70,14 +96,14 @@ body.pl-relive .pl-sheet .pl-sub:last-child{margin-bottom:0}
 @media (max-width:400px){
   .pl-rv-bar{padding:8px 8px 6px}
   .pl-rv-buttons{gap:2px}
-  .pl-rv-bar button{min-width:42px;min-height:44px;padding:0 6px;font-size:var(--bv-type-footnote)}
-  .pl-rv-bar button[data-play]{min-width:54px}
-  .pl-rv-bar [data-speed]{min-width:44px}
+  .pl-rv-buttons button{min-width:42px;min-height:44px;padding:0 6px;font-size:var(--bv-type-footnote)}
+  .pl-rv-buttons button[data-play]{min-width:54px}
+  .pl-rv-buttons [data-speed]{min-width:44px}
 }
 @media (max-width:1000px) and (max-height:500px){
   body.pl-relive .pl-live{top:max(8px,env(safe-area-inset-top));bottom:auto}
   .pl-rv-bar{padding:6px 10px;gap:4px;bottom:max(8px,env(safe-area-inset-bottom))}
-  .pl-rv-bar button{min-width:42px;min-height:40px}
+  .pl-rv-buttons button{min-width:42px;min-height:40px}
   body.pl-relive .pl-third{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 96px);max-width:min(320px,46vw);padding:8px 12px}
   body.pl-relive .pl-hud.pl-map-open .pl-third,body.pl-relive .pl-hud:has([data-guide][aria-expanded=true]) .pl-third{visibility:hidden}
 }
@@ -132,13 +158,18 @@ function sample(path, t) {
     v: [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt, (b[3] - a[3]) / dt], done: false };
 }
 
+const LIVE_POLL_MS = 15000;
+const LIVE_ENDING_RETRY_MS = 3000;
+
 export async function mountRelive(h, roundId) {
-  document.title = `Återupplev · ${h.courseName} · Banvy`;
+  const query = new URLSearchParams(location.search);
   const slug = h.slug || window.V3D.course().slug;
-  const { id, example, shared } = reliveId(roundId);
+  const { id, example, shared, live } = reliveId(roundId);
+  const liveUserId = live ? (query.get('spelare') || '').trim() : '';
+  document.title = `${live ? 'Live 3D' : 'Återupplev'} · ${h.courseName} · Banvy`;
   const statsUrl = reliveStatsUrl(slug, roundId);
-  const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">${shared ? 'Till rundan' : 'Till statistiken'}</a>`;
-  const mapUrl = reliveMapUrl(slug, roundId, new URLSearchParams(location.search));
+  const statsLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="stats" href="${statsUrl}">${live ? 'Till vänner' : shared ? 'Till rundan' : 'Till statistiken'}</a>`;
+  const mapUrl = reliveMapUrl(slug, roundId, query);
   const mapLink = primary => `<a class="pl-btn ${primary ? 'pl-primary' : 'pl-ghost'}" data-relive-exit="map" href="${mapUrl}">Tillbaka till rundan</a>`;
   const returnLinks = primary => mapUrl ? mapLink(primary) + statsLink(false) : statsLink(primary);
   const lobbyLink = `<a class="pl-btn pl-ghost" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`;
@@ -146,7 +177,7 @@ export async function mountRelive(h, roundId) {
   const hud = createPlayHud({ onMenu: () => panels.open({ name: 'menu' }) });
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   hud.root.classList.add('is-loading');
-  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="${mapUrl ? 'map' : 'stats'}" href="${mapUrl || statsUrl}">${ICONS.chevronLeft(18)} ${mapUrl ? 'Tillbaka till rundan' : shared ? 'Delad runda' : 'Statistik'}</a>
+  hud.root.insertAdjacentHTML('afterbegin', `<a class="pl-rv-back pl-btn pl-glass" data-relive-exit="${mapUrl ? 'map' : 'stats'}" href="${mapUrl || statsUrl}">${ICONS.chevronLeft(18)} ${mapUrl ? 'Tillbaka till rundan' : live ? 'Vänner' : shared ? 'Delad runda' : 'Statistik'}</a>
     <a class="pl-rv-lobby pl-btn pl-glass" data-relive-exit="home" href="${hubUrl()}">Alla klubbar</a>`);
   const menuButton = hud.root.querySelector('[data-menu]');
   menuButton.setAttribute('aria-haspopup', 'dialog');
@@ -155,7 +186,7 @@ export async function mountRelive(h, roundId) {
   const fail = message => {
     syncPlayerEntry(slug);
     hud.hideBanner();
-    const box = hud.openSheet(`<section><h2>Rundan kunde inte spelas upp</h2><p class="pl-sub"></p></section>
+    const box = hud.openSheet(`<section><h2>${live ? 'Liverundan kunde inte öppnas' : 'Rundan kunde inte spelas upp'}</h2><p class="pl-sub"></p></section>
       <div class="pl-actions">${returnLinks(true)}${lobbyLink}</div>`);
     box.querySelector('p').textContent = message;
     box.querySelector('a').focus();
@@ -163,9 +194,46 @@ export async function mountRelive(h, roundId) {
   };
   const heightAt = (x, z) => { const y = h.heightAt(x, z); return Number.isFinite(y) ? y : 0; };
   const cupOf = n => { const cup = h.cups().find(c => c.hole === n); return cup ? [cup.x, cup.z] : h.holes[n - 1].pin.slice(); };
+  const teePointOf = (n, teeIdx) => {
+    const H = h.holes[n - 1];
+    const marks = H?.tees?.marks ?? [];
+    const idx = Number.isInteger(teeIdx) ? teeIdx : (h.tee?.() ?? 0);
+    const mark = marks[Math.min(Math.max(0, idx), Math.max(0, marks.length - 1))] ?? marks[0];
+    return (mark?.c ?? H?.line?.[0] ?? cupOf(n)).slice();
+  };
+  const teeNameOf = teeIdx => {
+    if (!Number.isInteger(teeIdx)) return null;
+    const marks = h.holes[0]?.tees?.marks ?? [];
+    return marks[teeIdx]?.name || marks[teeIdx]?.label || null;
+  };
   let round;
   let sharedPlayer = null;
   let sharedStartHole = null;
+  let livePlayer = null;
+  let liveFrame = null;
+  let liveRevision = 0;
+  let liveActive = false;
+  const buildLiveRound = (payload, frame) => {
+    if (payload.status === 'ended' && payload.record) {
+      const built = reliveFromRecord(payload.record, Array.isArray(payload.shots) ? payload.shots : [], slug, {
+        toCourse: ([x, z]) => frame.toPack(x, z),
+        cupOf,
+        parOf: n => h.holes[n - 1]?.par,
+        holeCount: h.holes.length,
+      });
+      return built ? { ...built, liveEnded: true } : null;
+    }
+    return reliveFromLiveSnapshot(payload, {
+      toCourse: ([x, z]) => frame.toPack(x, z),
+      cupOf,
+      teePointOf,
+      parOf: n => h.holes[n - 1]?.par,
+      teeNameOf,
+      courseName: h.courseName,
+      holeCount: h.holes.length,
+    });
+  };
+
   if (example) {
     /* Statistik's example: rebuilt from the same catalog and seed it was drawn from,
        and laid along this course's holes (relive-model.mjs exampleRound) */
@@ -175,6 +243,24 @@ export async function mountRelive(h, roundId) {
       round = exampleRound(data, id, { holes: h.holes, tee: h.tee() });
     } catch (error) { return fail(`Exemplet kunde inte läsas: ${error.message}`); }
     if (!round || round.slug !== slug) return fail('Exemplet hör till en annan bana.');
+  } else if (live) {
+    if (!liveUserId) return fail('Ogiltig länk till liverundan.');
+    if (!h.ground) return fail('Den här banan saknar höjddata för att följa i 3D.');
+    try { liveFrame = createMapFrame(h.ground.groundId, h.ground.frame); } catch (error) { return fail(`Kunde inte läsa banans ram: ${error.message}`); }
+    let res = await fetchFriendLiveRound(liveUserId, slug, id);
+    if (res.ok && res.data?.status === 'ending') {
+      await new Promise(resolve => setTimeout(resolve, 1800));
+      res = await fetchFriendLiveRound(liveUserId, slug, id);
+    }
+    if (!res.ok || !res.data || res.data.status === 'ending') {
+      if (res.status === 401) return fail('Logga in på ditt Banvy-konto för att följa vänner i 3D.');
+      return fail(res.error || 'Liverundan kunde inte hämtas just nu.');
+    }
+    livePlayer = res.data.player?.displayName || 'Vän';
+    liveRevision = res.data.revision ?? 0;
+    liveActive = res.data.status !== 'ended';
+    round = buildLiveRound(res.data, liveFrame);
+    if (!round) return fail('Liverundan kunde inte spelas upp.');
   } else if (shared) {
     if (!h.ground) return fail('Den här banan saknar höjddata att återuppleva på.');
     let frame;
@@ -204,7 +290,7 @@ export async function mountRelive(h, roundId) {
     } catch { return fail('Den sparade rundan kunde inte läsas på den här enheten.'); }
     if (!round) return fail('Rundan finns inte på den här enheten.');
   }
-  const playable = round.holes.filter(hole => hole.plays.length);
+  let playable = round.holes.filter(hole => hole.plays.length);
   if (!playable.length) return fail('Rundan har inga inmätta slag att återuppleva.');
 
   const bag = (h.bag() || []).length ? h.bag() : DEFAULT_BAG;
@@ -213,22 +299,44 @@ export async function mountRelive(h, roundId) {
     const cat = clubCategory(entry);
     return { ...entry, cat, swing: CLUB_LAUNCH[cat]?.swing || 'Iron', carry: Number(entry.carry) || 140 };
   };
-  const query = new URLSearchParams(location.search);
   const character = Object.hasOwn(GOLFER_CHARACTERS, query.get('golfare')) ? query.get('golfare') : 'female';
 
   h.releaseCamera(); h.quietCourse?.();
   h.controls.enabled = false;
   const bar = document.createElement('div'); bar.className = 'pl-rv-bar pl-glass'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Uppspelning');
-  bar.innerHTML = `<div class="pl-rv-line"><span class="pl-k" data-rv-hole>Hål</span><span class="pl-rv-dots" data-rv-dots></span><span class="pl-k" data-rv-count></span></div>
+  bar.innerHTML = `<div class="pl-rv-holes" data-rv-holes hidden role="group" aria-label="Hoppa till spelat hål"></div>
+    <div class="pl-rv-line">
+      <button type="button" class="pl-rv-hole-btn" data-rv-hole-toggle aria-expanded="false" aria-label="Välj hål"><span class="pl-k" data-rv-hole>Hål</span><i aria-hidden="true">▾</i></button>
+      <span class="pl-rv-dots" data-rv-dots></span>
+      <button type="button" class="pl-rv-live-jump" data-rv-live-jump hidden title="Hoppa tillbaka till live">● LIVE</button>
+      <span class="pl-k" data-rv-count></span>
+    </div>
     <div class="pl-rv-buttons"><button type="button" data-prev aria-label="Förra slaget" title="Förra slaget (←)">${ICONS.chevronLeft(20)}</button><button type="button" data-play title="Pausa (mellanslag)">Pausa</button>
     <button type="button" data-next aria-label="Nästa slag" title="Nästa slag (→)">${ICONS.chevronRight(20)}</button><button type="button" data-hole aria-label="Nästa hål" title="Nästa hål (N)">Hål ›</button>
     <button type="button" data-speed aria-label="Uppspelningshastighet 1×">1×</button></div>`;
   hud.root.append(bar);
+  const holePickerEl = bar.querySelector('[data-rv-holes]');
+  const holeToggleBtn = bar.querySelector('[data-rv-hole-toggle]');
+  const liveJumpBtn = bar.querySelector('[data-rv-live-jump]');
   const date = new Date(`${round.date}T12:00:00`);
-  // The broadcast bug: what is being watched, and when it was played.
-  hud.live(round.example ? 'Exempel · Återupplev'
-    : sharedPlayer ? `Delad runda · ${sharedPlayer}`
-    : `Återupplev · ${Number.isFinite(date.getTime()) ? date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : round.date}`);
+  const updateBroadcastBug = () => {
+    const bug = hud.root.querySelector('[data-live]');
+    if (liveActive) {
+      const tp = round.totals?.toPar;
+      const tpStr = tp == null ? '' : tp === 0 ? ' (±0)' : ` (${tp > 0 ? '+' : '−'}${Math.abs(tp)})`;
+      hud.live(`LIVE · ${livePlayer} · Hål ${round.playingHole}${tpStr}`);
+      bug?.classList.add('is-live-stream');
+    } else if (live) {
+      bug?.classList.remove('is-live-stream');
+      hud.live(`Avslutad runda · ${livePlayer}`);
+    } else {
+      bug?.classList.remove('is-live-stream');
+      hud.live(round.example ? 'Exempel · Återupplev'
+        : sharedPlayer ? `Delad runda · ${sharedPlayer}`
+        : `Återupplev · ${Number.isFinite(date.getTime()) ? date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : round.date}`);
+    }
+  };
+  updateBroadcastBug();
   // The hole map, with the round's own shots drawn on it.
   const world = createPlayWorld(h);
   const holeMap = createHoleMap({ parent: hud.mapSlot, surfaceAt: world.surfaceAt, heightAt, trees: world.trees, small: matchMedia('(max-width: 640px)').matches });
@@ -255,19 +363,71 @@ export async function mountRelive(h, roundId) {
   const audio = createPlayAudio({ enabled: (() => { try { return JSON.parse(localStorage.getItem(PLAY_KEYS.settings) || '{}').sound !== false; } catch { return true; } })() });
   const cam = createPlayCamera({ camera: h.camera, heightAt });
 
-  const requestedHole = Number(query.get('hal')) || sharedStartHole;
-  const initialHoleIndex = requestedHole ? Math.max(0, playable.findIndex(p => p.n === requestedHole)) : 0;
+  // main.js writes a default &hal=1 to location.search during boot before mountRelive runs,
+  // so live rounds must always prioritize playingHole and shared highlights prioritize sharedStartHole.
+  const requestedHole = liveActive ? round.playingHole : (sharedStartHole || Number(query.get('hal')) || null);
+  const foundInitial = requestedHole ? playable.findIndex(p => p.n === requestedHole) : 0;
+  const initialHoleIndex = foundInitial >= 0 ? foundInitial : 0;
   let holeIndex = initialHoleIndex, strokeIndex = 0, state = 'idle', timer = 0, paused = false, speed = 1, flight = null, flightT = 0, eventIdx = 0;
-  let holeStartTimer;
+  let followingLive = liveActive && playable[initialHoleIndex]?.n === round.playingHole;
+  let holeStartTimer, pollTimer = 0, pollInFlight = false;
   const panels = createPanelHistory({ history, key: RELIVE_MENU_KEY, course: slug, render: path => {
     if (path.length) openSheet();
     else hud.closeSheet();
     menuButton.setAttribute('aria-expanded', String(hud.sheetOpen));
   } });
   const hole = () => playable[holeIndex];
-  const stroke = () => hole().plays[strokeIndex];
+  const stroke = () => hole()?.plays?.[strokeIndex];
   const cup = () => cupOf(hole().n);
   const ballAt = (x, z) => { ballMesh.position.set(x, heightAt(x, z) + BALL.radius, z); ballMesh.visible = true; };
+  const isLiveUnscoredHole = (H = hole()) => liveActive && H && H.n === round.playingHole && !Number.isFinite(H.strokes) && !H.picked;
+
+  function syncLiveJumpBtn() {
+    const show = liveActive && (!followingLive || hole()?.n !== round.playingHole);
+    liveJumpBtn.hidden = !show;
+    if (show) liveJumpBtn.textContent = `● LIVE · H${round.playingHole}`;
+  }
+  function renderHolePicker() {
+    holeToggleBtn.hidden = false;
+    holeToggleBtn.disabled = playable.length <= 1;
+    holePickerEl.innerHTML = playable.map((p, idx) => {
+      const scored = Number.isFinite(p.strokes) && !p.picked;
+      const diff = scored ? p.strokes - p.par : 0;
+      const tone = scored ? (diff < 0 ? ' under' : diff > 0 ? ' over' : '') : '';
+      const isNow = idx === holeIndex;
+      const isLiveH = liveActive && p.n === round.playingHole;
+      return `<button type="button" class="${isNow ? 'is-now' : ''}${isLiveH ? ' is-live-hole' : ''}${tone}" data-pick-hole="${idx}"${isNow ? ' aria-current="true"' : ''} title="Hål ${p.n}${scored ? ` · ${p.strokes} slag` : isLiveH ? ' · Live nu' : ''}">${isLiveH ? '<i class="pl-rv-hdot" aria-hidden="true"></i>' : ''}${p.n}</button>`;
+    }).join('');
+    for (const btn of holePickerEl.querySelectorAll('[data-pick-hole]')) {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.pickHole);
+        holePickerEl.hidden = true;
+        holeToggleBtn.setAttribute('aria-expanded', 'false');
+        startHole(idx, 0);
+        if (paused) setPaused(false);
+      };
+    }
+    syncLiveJumpBtn();
+  }
+  function jumpToLive() {
+    if (!liveActive) return;
+    const idx = playable.findIndex(p => p.n === round.playingHole);
+    if (idx < 0) return;
+    holePickerEl.hidden = true;
+    holeToggleBtn.setAttribute('aria-expanded', 'false');
+    const targetPlays = playable[idx].plays;
+    const latestShot = Math.max(0, targetPlays.length - 1);
+    startHole(idx, latestShot);
+    if (paused) setPaused(false);
+  }
+  holeToggleBtn.onclick = () => {
+    if (playable.length <= 1) return;
+    const open = holePickerEl.hidden;
+    holePickerEl.hidden = !open;
+    holeToggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) holePickerEl.querySelector('.is-now')?.scrollIntoView?.({ inline: 'center', block: 'nearest' });
+  };
+  liveJumpBtn.onclick = jumpToLive;
 
   function card() {
     const H = h.holes[hole().n - 1], s = stroke();
@@ -276,22 +436,58 @@ export async function mountRelive(h, roundId) {
     // The course guide's page for the hole, behind the hole card as in Spela.
     hud.guide({ title: `Hål ${hole().n}${H.name ? ` · ${H.name}` : ''}`, sub: `Par ${hole().par} · ${length} m${Number.isFinite(H.idx) ? ` · index ${H.idx}` : ''}`,
       note: H.note || H.shape || '', facts: `Banguide från ${h.courseName}` });
-    const from = s?.from || cup();
+    const from = (state === 'waiting' && s?.to) ? s.to : (s?.from || cup());
     const left = Math.hypot(cup()[0] - from[0], cup()[1] - from[1]);
-    hud.shot({ toPin: left, lie: s ? LIE_NAME[lieOf(s.fromLie)] || 'Fairway' : 'Green', windMs: 0, windDeg: 0, windLabel: 'Inspelad runda' });
+    const wx = s?.weather ?? hole()?.plays?.find(p => p.weather)?.weather ?? null;
+    const wxLabel = wx
+      ? [wx.code != null ? weatherWord(wx.code) : null, wx.tempC != null ? `${Math.round(wx.tempC)}°` : null, `Vind ${windCompass(wx.windFromDeg)}`].filter(Boolean).join(' · ')
+      : (liveActive ? 'Live på banan' : 'Inspelad runda');
+    hud.shot({ toPin: left, lie: s ? LIE_NAME[lieOf(state === 'waiting' && s.to ? s.toLie : s.fromLie)] || 'Fairway' : 'Green',
+      windMs: wx?.windMs ?? 0, windDeg: wx?.windFromDeg ?? 0, windLabel: wxLabel });
     // The hole's shots as the timeline's dots: played, playing, to come (a putt is square).
     const plays = hole().plays;
     bar.querySelector('[data-rv-hole]').textContent = `Hål ${hole().n}`;
-    bar.querySelector('[data-rv-count]').textContent = `Slag ${Math.min(strokeIndex + 1, plays.length)}/${plays.length}`;
-    bar.querySelector('[data-rv-dots]').innerHTML = plays.map((p, i) => `<i class="${i < strokeIndex ? 'done' : i === strokeIndex ? 'now' : ''}${p.putt ? ' putt' : ''}"></i>`).join('');
+    bar.querySelector('[data-rv-count]').textContent = s?.standby ? 'På tee' : `Slag ${Math.min(strokeIndex + 1, plays.length)}/${plays.length}`;
+    bar.querySelector('[data-rv-dots]').innerHTML = plays.map((p, i) => `<i class="${i < strokeIndex ? 'done' : i === strokeIndex ? 'now' : ''}${p.pending ? ' pending' : ''}${p.putt ? ' putt' : ''}"></i>`).join('');
     // And on the hole map: the shots so far, and the ball.
     const done = plays.slice(0, strokeIndex).filter(p => p.to && p.measuredOutcome !== false);
-    if (s?.measuredOutcome) done.push(s);
-    holeMap.marks({ ball: from, pin: cup(), strokes: done, aim: s?.target ?? s?.to, target: s?.target });
+    if (s?.measuredOutcome || (state === 'waiting' && s?.to)) done.push(s);
+    holeMap.marks({ ball: from, pin: cup(), strokes: done, aim: s?.target ?? s?.to ?? cup(), target: s?.target });
+    renderHolePicker();
+  }
+  function parkLiveWaitingAfterShot(s) {
+    const pos = s?.to || s?.from || cup();
+    const pin = cup();
+    const dist = Math.hypot(pin[0] - pos[0], pin[1] - pos[1]);
+    const onGreen = lieOf(s?.toLie) === 'green' || dist < 12;
+    const swingKind = onGreen ? 'Putter' : 'Iron';
+    const yaw = Math.atan2(pin[0] - pos[0], pin[1] - pos[1]);
+    targetMark.visible = false;
+    ballAt(pos[0], pos[1]);
+    golfer.paused = false;
+    golfer.selectClub(swingKind, false);
+    standAtBall(golfer, ballMesh.position, yaw, swingKind, heightAt);
+    golfer.play(`Address${swingKind}`, { fade: .25 });
+    cam.address(ballMesh.position, yaw, { putt: onGreen, distance: Math.max(15, dist) });
+    tracer.reset();
+    state = 'waiting';
+    flight = null;
+    timer = 0;
+    hud.third({
+      kicker: `● LIVE · Hål ${hole().n} · ${livePlayer}`,
+      title: `Slag ${strokeIndex + 1} klart · ${dist < 10 ? dist.toFixed(1).replace('.', ',') : Math.round(dist)} m till flagg`,
+      sub: LIE_NAME[lieOf(s?.toLie)] || (onGreen ? 'Green' : 'Fairway'),
+      body: 'Väntar på nästa slag…',
+    });
+    card();
+    setPaused(paused);
   }
   function address() {
     const s = stroke();
-    if (!s) return endHole();
+    if (!s) {
+      if (isLiveUnscoredHole()) return parkLiveWaitingAfterShot(hole().plays.at(-1));
+      return endHole();
+    }
     const club = clubOf(s.club);
     const to = s.to || s.target || cup();
     targetMark.visible = Boolean(s.target);
@@ -306,15 +502,34 @@ export async function mountRelive(h, roundId) {
     tracer.reset();
     const n = strokeIndex + 1;
     const length = Math.hypot(to[0] - s.from[0], to[1] - s.from[1]);
+    const wx = s.weather || null;
+    const wxNote = wx ? ` · ${Math.round(wx.windMs)} m/s ${windCompass(wx.windFromDeg)}${wx.tempC != null ? ` · ${Math.round(wx.tempC)}°` : ''}` : '';
+    if (liveActive && s.pending) {
+      const pinDist = Math.hypot(cup()[0] - s.from[0], cup()[1] - s.from[1]);
+      const distStr = pinDist < 10 ? pinDist.toFixed(1).replace('.', ',') : Math.round(pinDist);
+      state = 'waiting';
+      flight = null;
+      timer = 0;
+      hud.third({
+        kicker: `● LIVE · Hål ${hole().n} · ${livePlayer}`,
+        title: s.standby ? `På tee · Hål ${hole().n}` : `${club.name} · ${distStr} m till flagg`,
+        sub: s.standby ? `Par ${hole().par} · ${distStr} m till flagg` : `${LIE_NAME[lieOf(s.fromLie)] || 'Fairway'} · slag ${n} upplagt${wxNote}`,
+        body: s.standby ? 'Väntar på utslag eller score…' : 'Väntar på nästa slag…',
+      });
+      card();
+      setPaused(paused);
+      return;
+    }
     const measured = Boolean(s.to) && s.measuredOutcome !== false;
     const review = s.recordedShot ? shotReviewText(s.recordedShot, id => clubOf(id).name) : '';
-    hud.third({ kicker: `Hål ${hole().n} · slag ${n} av ${hole().plays.length}`, title: s.putt ? 'Putt' : club.name,
-      sub: measured ? `${length < 10 ? length.toFixed(1).replace('.', ',') : Math.round(length)} m · ${LIE_NAME[lieOf(s.fromLie)] || 'Fairway'} → ${s.holed ? 'i hålet' : LIE_NAME[lieOf(s.toLie)] || 'Green'}` : 'Säker slutpunkt saknas',
+    hud.third({ kicker: `${liveActive && hole().n === round.playingHole ? '● LIVE · ' : ''}Hål ${hole().n} · slag ${n} av ${hole().plays.length}`, title: s.putt ? 'Putt' : club.name,
+      sub: measured ? `${length < 10 ? length.toFixed(1).replace('.', ',') : Math.round(length)} m · ${LIE_NAME[lieOf(s.fromLie)] || 'Fairway'} → ${s.holed ? 'i hålet' : LIE_NAME[lieOf(s.toLie)] || 'Green'}${wxNote}` : `Säker slutpunkt saknas${wxNote}`,
       body: review || (s.putt && !round.example && s.counted && strokeIndex === hole().plays.findIndex(p => p.putt) ? 'Puttarna är räknade. Rullningen är illustrerad.' : '') });
     card();
     if (!measured) { state = 'rest'; timer = 3; flight = null; return; }
     state = 'address'; timer = 1.1;
     flight = reconstructFlight({ club, from: s.from, to, putt: s.putt, heightAt, lie: lieOf(s.fromLie), landLie: lieOf(s.toLie) });
+    setPaused(paused);
   }
   function swing() {
     const club = clubOf(stroke().club);
@@ -340,6 +555,7 @@ export async function mountRelive(h, roundId) {
   }
   function advance() {
     if (strokeIndex + 1 < hole().plays.length) { strokeIndex++; address(); }
+    else if (isLiveUnscoredHole()) parkLiveWaitingAfterShot(stroke());
     else endHole();
   }
   function endHole() {
@@ -363,7 +579,9 @@ export async function mountRelive(h, roundId) {
   }
   function startHole(i, shot = 0) {
     clearTimeout(holeStartTimer);
-    holeIndex = Math.max(0, Math.min(playable.length - 1, i)); strokeIndex = shot;
+    holeIndex = Math.max(0, Math.min(playable.length - 1, i));
+    strokeIndex = Math.max(0, Math.min(shot, Math.max(0, hole().plays.length - 1)));
+    followingLive = liveActive && hole()?.n === round.playingHole;
     if (h.hole() !== hole().n) h.goHole(hole().n, false, true);
     syncPlayerEntry(slug);
     h.releaseCamera(); h.quietCourse?.();
@@ -372,10 +590,14 @@ export async function mountRelive(h, roundId) {
     hud.fade(true);
     holeStartTimer = setTimeout(() => { address(); cam.snap(); hud.fade(false); }, 300);
     state = 'idle';
+    syncLiveJumpBtn();
   }
   function nextHole() {
     if (holeIndex + 1 < playable.length) startHole(holeIndex + 1);
-    else {
+    else if (liveActive) {
+      if (hole()?.n !== round.playingHole) jumpToLive();
+      else parkLiveWaitingAfterShot(hole().plays.at(-1));
+    } else {
       clearTimeout(holeStartTimer);
       hud.fade(false);
       state = 'done';
@@ -395,16 +617,41 @@ export async function mountRelive(h, roundId) {
     const finished = state === 'done';
     const rec = { order: round.holes.map(x => x.n), holes: Object.fromEntries(round.holes.map(x => [x.n, { strokes: x.strokes, holed: Number.isFinite(x.strokes) && !x.picked, picked: x.picked }])) };
     const t = round.totals;
-    const box = hud.openSheet(`<header class="pl-hero"><span class="pl-k">${finished ? 'Uppspelningen är klar' : 'Återupplev i 3D'}</span>
+    const kicker = liveActive ? `● LIVE · ${livePlayer}`
+      : live ? `Avslutad runda · ${livePlayer}`
+      : finished ? 'Uppspelningen är klar' : 'Återupplev i 3D';
+    const noteText = round.example
+      ? 'Ett exempel från Statistik: en påhittad spelares runda, med slagen lagda längs banans hål. Det är inte dina siffror.'
+      : liveActive
+        ? `Följer ${livePlayer} live på hål ${round.playingHole}. Uppdateras automatiskt var 15:e sekund.`
+        : `${playable.length} av ${round.holes.length} hål har inmätta slag. Puttar är räknade, inte inmätta. Inget i rundan ändras.`;
+    const box = hud.openSheet(`<header class="pl-hero"><span class="pl-k" data-sheet-kicker></span>
       <h2></h2><p class="pl-sub" data-round-info></p><button type="button" class="pl-sheet-close" data-sheet-close aria-label="Stäng">×</button></header>
       <section>${rec.order.some(n => rec.holes[n].holed || rec.holes[n].picked) ? scorecardHtml(rec, h.holes) : ''}
-      <p class="pl-sub">${round.example
-        ? 'Ett exempel från Statistik: en påhittad spelares runda, med slagen lagda längs banans hål. Det är inte dina siffror.'
-        : `${playable.length} av ${round.holes.length} hål har inmätta slag. Puttar är räknade, inte inmätta. Inget i rundan ändras.`}</p></section>
+      ${playable.length > 1 ? '<p class="pl-sub">Tryck på ett hålnummer i scorekortet eller på <b>Hål ▾</b> längst ned för att hoppa direkt till ett spelat hål.</p>' : ''}
+      <p class="pl-sub" data-sheet-note></p></section>
       <div class="pl-actions">${finished ? `${returnLinks(true)}<button class="pl-btn pl-ghost" data-again type="button">Spela upp igen</button>`
-        : `<button class="pl-btn pl-primary" data-resume type="button">${paused ? 'Stäng menyn' : 'Fortsätt'}</button>${returnLinks(false)}`}${lobbyLink}</div>`);
+        : `<button class="pl-btn pl-primary" data-resume type="button">${paused ? 'Stäng menyn' : 'Fortsätt'}</button>${liveActive && !followingLive ? '<button class="pl-btn pl-ghost" data-sheet-live type="button">● Hoppa till LIVE</button>' : ''}${returnLinks(false)}`}${lobbyLink}</div>`);
+    box.querySelector('[data-sheet-kicker]').textContent = kicker;
+    box.querySelector('[data-sheet-note]').textContent = noteText;
     box.querySelector('h2').textContent = round.courseName || h.courseName;
-    box.querySelector('[data-round-info]').textContent = [round.date, round.tee && `${round.tee} tee`, t?.strokes ? `${t.strokes} slag` : 'Score saknas'].filter(Boolean).join(' · ');
+    box.querySelector('[data-round-info]').textContent = [livePlayer && !liveActive ? livePlayer : null, round.date, round.tee && `${round.tee} tee`, t?.strokes ? `${t.strokes} slag` : 'Score saknas'].filter(Boolean).join(' · ');
+    // Make played hole headers inside the scorecard directly tappable to jump in 3D.
+    for (const th of box.querySelectorAll('.pl-table tr:first-child th')) {
+      const n = Number(th.textContent);
+      const idx = Number.isInteger(n) ? playable.findIndex(p => p.n === n) : -1;
+      if (idx < 0) continue;
+      th.innerHTML = `<button type="button" class="pl-rv-sc-hole${idx === holeIndex ? ' is-now' : ''}" data-sheet-hole="${idx}" title="Spela hål ${n} i 3D">${n}</button>`;
+    }
+    for (const btn of box.querySelectorAll('[data-sheet-hole]')) {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.sheetHole);
+        closeSheet();
+        startHole(idx, 0);
+        if (paused) setPaused(false);
+      });
+    }
+    box.querySelector('[data-sheet-live]')?.addEventListener('click', () => { closeSheet(); jumpToLive(); });
     box.querySelector('[data-resume]')?.addEventListener('click', closeSheet);
     box.querySelector('[data-sheet-close]')?.addEventListener('click', closeSheet);
     box.querySelector('[data-again]')?.addEventListener('click', () => { closeSheet(); restart(); });
@@ -415,16 +662,17 @@ export async function mountRelive(h, roundId) {
     paused = on;
     const b = bar.querySelector('[data-play]');
     const done = state === 'done';
+    const waiting = state === 'waiting';
     const label = done ? 'Spela upp igen' : on ? 'Spela' : 'Pausa';
     b.textContent = done ? 'Igen' : label;
     b.setAttribute('aria-label', label); b.title = `${label} (mellanslag)`;
-    bar.querySelector('[data-next]').disabled = done;
-    bar.querySelector('[data-hole]').disabled = done;
+    bar.querySelector('[data-next]').disabled = done || waiting;
+    bar.querySelector('[data-hole]').disabled = done || (liveActive && holeIndex >= playable.length - 1);
     golfer.rate = on ? 0 : speed;
   }
   function restart() { startHole(0); setPaused(false); }
   bar.querySelector('[data-play]').onclick = () => { if (state === 'done') restart(); else setPaused(!paused); };
-  bar.querySelector('[data-next]').onclick = () => { if (state === 'holeEnd') nextHole(); else advance(); };
+  bar.querySelector('[data-next]').onclick = () => { if (state === 'waiting') return; if (state === 'holeEnd') nextHole(); else advance(); };
   bar.querySelector('[data-prev]').onclick = () => {
     if (strokeIndex === 0 && holeIndex > 0 && state !== 'done' && state !== 'holeEnd') startHole(holeIndex - 1, playable[holeIndex - 1].plays.length - 1);
     else {
@@ -468,7 +716,104 @@ export async function mountRelive(h, roundId) {
     }
   }, { capture: true, signal: abort.signal });
 
-  startHole(0);
+  function schedulePoll(ms = LIVE_POLL_MS) {
+    clearTimeout(pollTimer);
+    if (!liveActive || abort.signal.aborted || document.hidden) return;
+    pollTimer = setTimeout(pollLive, ms);
+  }
+  async function pollLive() {
+    if (!liveActive || pollInFlight || abort.signal.aborted || !liveFrame) return;
+    pollInFlight = true;
+    try {
+      const res = await fetchFriendLiveRound(liveUserId, slug, id, liveRevision);
+      if (abort.signal.aborted) return;
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 403) {
+          liveActive = false;
+          updateBroadcastBug();
+          syncLiveJumpBtn();
+          hud.banner('Livevisningen avslutades', `${livePlayer} slutade dela rundan live`, '', 3200);
+          return;
+        }
+        schedulePoll(LIVE_POLL_MS);
+        return;
+      }
+      if (res.data?.status === 'ending') {
+        schedulePoll(LIVE_ENDING_RETRY_MS);
+        return;
+      }
+      if (res.data?.unchanged) {
+        liveRevision = res.data.revision ?? liveRevision;
+        schedulePoll(LIVE_POLL_MS);
+        return;
+      }
+      liveRevision = res.data.revision ?? liveRevision;
+      const wasActive = liveActive;
+      liveActive = res.data.status !== 'ended';
+      const nextRound = buildLiveRound(res.data, liveFrame);
+      const nextPlayable = nextRound ? nextRound.holes.filter(x => x.plays.length) : [];
+      if (!nextPlayable.length) {
+        updateBroadcastBug();
+        syncLiveJumpBtn();
+        if (liveActive) schedulePoll(LIVE_POLL_MS);
+        return;
+      }
+      const prevHoleN = hole()?.n;
+      const prevPlayCount = hole()?.plays?.length ?? 0;
+      const prevStroke = stroke();
+      const prevPending = Boolean(prevStroke?.pending);
+      const prevStandby = Boolean(prevStroke?.standby);
+      const prevPlayingHole = round.playingHole;
+
+      round = nextRound;
+      playable = nextPlayable;
+      const mappedIdx = playable.findIndex(p => p.n === prevHoleN);
+      holeIndex = mappedIdx >= 0 ? mappedIdx : Math.max(0, playable.length - 1);
+      strokeIndex = Math.min(strokeIndex, Math.max(0, hole().plays.length - 1));
+      updateBroadcastBug();
+      renderHolePicker();
+
+      if (followingLive && !paused && state === 'waiting') {
+        const curHole = hole();
+        const curStroke = stroke();
+        if (prevStandby && curHole.plays.length > 0 && !curHole.plays[0].standby) {
+          strokeIndex = 0;
+          address();
+        } else if (prevPending && curStroke && !curStroke.pending && curStroke.to) {
+          address();
+        } else if (curHole.plays.length > prevPlayCount) {
+          strokeIndex = Math.min(prevPlayCount, curHole.plays.length - 1);
+          address();
+        } else if (liveActive && round.playingHole !== prevPlayingHole) {
+          if (Number.isFinite(curHole.strokes) || curHole.picked) endHole();
+          else {
+            const nextIdx = playable.findIndex(p => p.n === round.playingHole);
+            if (nextIdx >= 0) startHole(nextIdx, 0);
+          }
+        } else if (!liveActive) {
+          hud.banner('Rundan avslutad!', `${livePlayer} har spelat klart`, 'good', 3200);
+          if (Number.isFinite(curHole.strokes) || curHole.picked) endHole();
+          else { state = 'done'; setPaused(true); openSheet(); }
+        } else {
+          card();
+        }
+      } else if (!liveActive && wasActive) {
+        hud.banner('Rundan avslutad!', `${livePlayer} har spelat klart`, 'good', 3200);
+      }
+      if (liveActive) schedulePoll(LIVE_POLL_MS);
+    } finally {
+      pollInFlight = false;
+    }
+  }
+  if (liveActive) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearTimeout(pollTimer);
+      else if (liveActive) pollLive();
+    }, { signal: abort.signal });
+  }
+
+  startHole(initialHoleIndex);
+  if (liveActive) schedulePoll(LIVE_POLL_MS);
   if (history.state?.[RELIVE_MENU_KEY]) panels.restore(history.state);
   return {
     get ownsCamera() { return true; },
@@ -511,6 +856,7 @@ export async function mountRelive(h, roundId) {
     state: () => ({ state, hole: hole()?.n, stroke: strokeIndex, holes: playable.length, paused, ball: ballMesh.position.toArray() }),
     dispose() {
       clearTimeout(holeStartTimer);
+      clearTimeout(pollTimer);
       abort.abort(); holeMap.dispose(); hud.dispose(); style.remove(); golfer.dispose(); tracer.dispose(); audio.dispose();
       h.scene.remove(ballMesh); ballMesh.geometry.dispose(); ballMesh.material.dispose();
       h.scene.remove(targetMark); targetMark.geometry.dispose(); targetMark.material.dispose();
