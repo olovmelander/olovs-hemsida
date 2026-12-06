@@ -73,6 +73,14 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
   assert.match(check().join('\n'),/hall-red-cladding: missing mesh/);
   parts.delete('grey-hall/facade_sectional');
   assert.match(check().join('\n'),/cross-hall-north-sectional: missing mesh/);
+  // The earlier sign sat at 20.96 m at both upper corners. A visible triangle
+  // crossed the black roof near the rear corner. Probe both actual lower verges.
+  for (const [end,v] of [['rear',0.15],['field',2.67]]) {
+    const control=inv.geometry.find(x=>x.id==='range-board-'+end+'-clearance');
+    const source=parts.get(control.part);
+    const wrong=new Map([...parts,[control.part,[...source,point(control.frame,2.04,v,20.96)]]]);
+    assert.match(checkGeometry(wrong,[control],frame).join('\n'),/measured face lacks the required roof clearance/);
+  }
   parts.delete('range-shelter/facade_board');
   assert.match(check().join('\n'),/range-mat-side-distance-board: missing mesh/);
   const floors=inv.geometry.find(x=>x.id==='two-range-bay-thresholds');

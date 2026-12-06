@@ -310,7 +310,9 @@ def range_shelter():
     # Dated north-end view: a green service door and a white range-distance diagram.
     # Eight colour marks are legible. Individual numerals are too small to transcribe.
     m.panel('facade_green_door', (u1,-0.98), (u1,-0.03), gf+0.08, gf+2.10, (1,0))
-    sign_low, sign_high = gf + 0.70, gf + 3.17
+    # Native P1492702: the board clears the north verge at both ends.
+    # Its lower edge sits about 0.52 m above this bay's threshold.
+    sign_low, sign_high = gf + 0.52, gf + 2.53
     sign_left, sign_right = 0.15, 2.67
     m.panel('facade_board', (u1,sign_left), (u1,sign_right), sign_low, sign_high, (1,0))
     for height, columns, mat in (

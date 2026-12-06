@@ -220,5 +220,56 @@
     }
   },
   "netting": "No continuous mesh or attachment is readable: only part of the pole alignment lies within the photograph. Three previously measured footings and heights remain in on-course-footage.json.",
-  "coverage": "P1492749 looks at the two white-lined bays. P1492764 confirms the dated putting-green sign and multiple pins, without a unique coordinate. No source pixels redistributed."
+  "coverage": "P1492749 looks at the two white-lined bays. P1492764 confirms the dated putting-green sign and multiple pins, without a unique coordinate. No source pixels redistributed.",
+  "northDistanceBoard": {
+    "source": "12026, P1492702, original 6000 × 4000, 2025-10-28",
+    "observations": {
+      "rearCorner": {
+        "top": [
+          2793,
+          2323
+        ],
+        "bottom": [
+          2793,
+          2605
+        ],
+        "vergeUndersideRow": 2278,
+        "concreteShoulderRow": 2678
+      },
+      "fieldCorner": {
+        "top": [
+          2995,
+          2321
+        ],
+        "bottom": [
+          2995,
+          2606
+        ],
+        "vergeUndersideRow": 2221,
+        "concreteShoulderRow": 2681
+      },
+      "pixelReadingUncertainty": 4
+    },
+    "calibration": "Compare the two board ends separately. Divide each vertical pixel offset by the span between concrete shoulder and verge on the same side. The two original roof inputs give verge heights 20.574 and 21.096 m RH2000 at v=0.15 and 2.67 m. The estimated lower-bay floor is 17.79 m RH2000. Interpolation gives board-head estimates 20.26 m and 20.38 m, and sill estimates 18.30 m and 18.33 m. Oblique perspective, a recessed verge, and the estimated floor limit the absolute level to about ±0.15 m.",
+    "geometry": {
+      "cornerVM": [
+        0.15,
+        2.67
+      ],
+      "facadeNormalOffsetM": 0.04,
+      "modelSillRH2000M": 18.31,
+      "modelHeadRH2000M": 20.32,
+      "vergeDepthM": 0.2,
+      "modelClearanceBelowVergeAtCornersM": [
+        0.254,
+        0.776
+      ],
+      "previousHeadRH2000M": 20.96,
+      "previousClearanceBelowVergeAtCornersM": [
+        -0.386,
+        0.136
+      ]
+    },
+    "datedMarks": "Two amber, one orange, two red, one blue and two pale marks remain at their observed relative positions. The sign face is mounted wholly on the red end wall. No printing or distance numerals are reconstructed."
+  }
 }

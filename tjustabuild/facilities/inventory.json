@@ -296,7 +296,7 @@
       "bearing": 339,
       "elevation": 0.055,
       "photo": "shelter-north-october",
-      "detail": "Mounted board on red mat-side end. Paired amber marks, central orange, paired red, central blue and paired pale marks, beside the green service door."
+      "detail": "Mounted board on red mat-side end. Paired amber marks, central orange, paired red, central blue and paired pale marks, beside the green service door. Both upper board corners must be visibly below the sloped black verge."
     },
     {
       "id": "cross-hall-north-october",
@@ -871,8 +871,8 @@
             0.16
           ],
           [
-            17.5,
-            19
+            18.29,
+            18.33
           ]
         ],
         [
@@ -885,11 +885,95 @@
             2.69
           ],
           [
-            19,
-            22
+            18.29,
+            18.33
+          ]
+        ],
+        [
+          [
+            2.03,
+            2.06
+          ],
+          [
+            0.14,
+            0.16
+          ],
+          [
+            20.3,
+            20.34
+          ]
+        ],
+        [
+          [
+            2.03,
+            2.06
+          ],
+          [
+            2.65,
+            2.69
+          ],
+          [
+            20.3,
+            20.34
           ]
         ]
       ]
+    },
+    {
+      "id": "range-board-rear-clearance",
+      "part": "range-shelter/facade_board",
+      "frame": [
+        669081.47,
+        6611532.75,
+        23.1
+      ],
+      "clearance": {
+        "bounds": [
+          [
+            2,
+            2.1
+          ],
+          [
+            0.12,
+            0.18
+          ],
+          [
+            17.5,
+            23
+          ]
+        ],
+        "roof": "range-shelter/roof_black",
+        "below": 0.2,
+        "surface": "underside"
+      }
+    },
+    {
+      "id": "range-board-field-clearance",
+      "part": "range-shelter/facade_board",
+      "frame": [
+        669081.47,
+        6611532.75,
+        23.1
+      ],
+      "clearance": {
+        "bounds": [
+          [
+            2,
+            2.1
+          ],
+          [
+            2.63,
+            2.72
+          ],
+          [
+            17.5,
+            23
+          ]
+        ],
+        "roof": "range-shelter/roof_black",
+        "below": 0.63,
+        "surface": "underside"
+      }
     },
     {
       "id": "two-range-bay-thresholds",

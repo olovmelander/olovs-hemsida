@@ -116,7 +116,13 @@ describe('the baked records', () => {
     // The source board stands on the northern end face of the shelter.
     const u = p => (p[0] + 49.03) * Math.sin(rad) + (-p[2] - 282.25) * Math.cos(rad);
     const sameTint = (p,rgb) => rgb.every((byte,j) => Math.round(p[7+j]*255) === byte);
-    const backing = Math.max(...points.filter(p => sameTint(p,[220,222,220])).map(u));
+    const board = points.filter(p => sameTint(p,[220,222,220]));
+    const backing = Math.max(...board.map(u));
+    // Both upper corners of the shared board must remain below the roof. The
+    // centimetre-encoded map mesh retains its measured height and all colour marks.
+    const boardHeights = board.map(p => p[1]+p[3]);
+    expect(Math.max(...boardHeights)).toBeCloseTo(20.32, 1);
+    expect(Math.min(...boardHeights)).toBeCloseTo(18.31, 1);
     for (const colour of [[184,138,24],[175,87,46],[153,60,54],[40,86,123],[231,231,219]]) {
       const marks = points.filter(p => sameTint(p,colour));
       expect(marks.length).toBeGreaterThan(0);
