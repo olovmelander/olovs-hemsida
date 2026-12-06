@@ -37,6 +37,11 @@
       "file": "2025/northern-ditch-2025.tif",
       "date": "2025-06-14",
       "sha256": "eafcdc4afebdde1df4a6a22ade7885d4caad57ae7fa31884ac3b97c4270d741e"
+    },
+    "midWestJune": {
+      "file": "2025/mid-w-2025.tif",
+      "date": "2025-06-14",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
     }
   },
   "method": "Along the original source way sample native band four every 0.125 m across each section. On each date, follow the contiguous dark bed nearest the interpreted seed, between its central brightness and the adjacent banks. At least two dated edges in a local five-section neighbourhood define the vegetated footprint. These widths describe the channel bed, not a surveyed water width or elevation.",
@@ -581,6 +586,68 @@
       "toMetres": 1385.307685561287,
       "type": "no-distinct-open-water",
       "note": "At the end of the visible June surface a transverse tree and deep roadside shade obscure the bed, followed by the road. No surveyed open width or connection underneath the road can be read here."
+    },
+    {
+      "id": "eighth-grassed-crossing",
+      "sourceWayId": "w293867826",
+      "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+      "fromMetres": 78.5,
+      "toMetres": 126,
+      "type": "no-distinct-open-water",
+      "note": "The preceding cut ends around 78 m. Worn turf and a diagonal path have no distinguishable water before a new vegetated hollow at 124–126 m. Separate ground features cast shadows here. The original source axis remains contextual, without a subsurface inference."
+    },
+    {
+      "id": "eighth-vegetated-channel",
+      "sourceWayId": "w293867826",
+      "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+      "fromMetres": 126,
+      "toMetres": 142,
+      "type": "vegetated-channel",
+      "note": "At the eighth playing-line crossing, 2019 shows summer vegetation, April and May show a textured exposed or sparsely vegetated bed, and June shows mottled vegetation or shade beside a pale worn rim. Its photographed bed is mapped. The water width and the area under the mature trees after about 144 m remain unresolved.",
+      "sections": 17,
+      "searchCentres": [
+        [
+          126,
+          -1
+        ],
+        [
+          128,
+          -1.2
+        ],
+        [
+          130,
+          0
+        ],
+        [
+          132,
+          -0.3
+        ],
+        [
+          134,
+          1.1
+        ],
+        [
+          136,
+          1.2
+        ],
+        [
+          138,
+          1.25
+        ],
+        [
+          140,
+          0.5
+        ],
+        [
+          142,
+          1.5
+        ]
+      ],
+      "flights": [
+        "april",
+        "may",
+        "midWestJune"
+      ]
     }
   ],
   "nativeReleaseCameraObservations": {
@@ -1182,5 +1249,6 @@
     },
     "method": "Four parallel transects, indices 4 to 7, cross the June vegetation and both leaf-off bed edges. Their seed centres select the corresponding dark feature. The registered band-four samples determine the two bank coordinates. The other 45 transects retain their original coordinates."
   },
-  "northernFieldReview": "hole-02-northern-field.json"
+  "northernFieldReview": "hole-02-northern-field.json",
+  "eighthCrossingReview": "hole-08-crossing.json"
 }
