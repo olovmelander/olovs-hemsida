@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006",
+  "captured": "2025-06-14",
+  "sourceId": "orto-o2-2025",
+  "observation": "Bracket the continuous mowing transition with the model hidden. Median of a 3 m strip at 0.25 m intervals. Choose the largest four-band difference between adjacent 1.25 m flanks; ties choose the lower coordinate.",
+  "holdoutSelection": "For held-out arcs start at 57% along the route, view 120 m of the dated photograph with no model, freeze the selected four stations and brackets before comparing either outline.",
+  "sources": {
+    "stadium-sw-2025.tif": "a7644c1de4e8c2c89e1217fcf728775fb92f91d46332c5ad0e74448b79796bc5",
+    "stadium-ne-2025.tif": "5ac0944c4e5e736b2300d26805567f89d11d238f0daf587c4dc17d56c27071cf"
+  },
+  "arcs": [
+    {
+      "id": "1-east-open",
+      "featureId": "stadium-fairway-01-1",
+      "side": "east",
+      "role": "preserve",
+      "tile": "stadium-sw-2025.tif",
+      "limitMetres": 1,
+      "stations": [
+        {
+          "station": 6598310,
+          "bracket": [
+            648824,
+            648838
+          ],
+          "cut": 648831.375
+        },
+        {
+          "station": 6598320,
+          "bracket": [
+            648831,
+            648845
+          ],
+          "cut": 648837.625
+        },
+        {
+          "station": 6598330,
+          "bracket": [
+            648840,
+            648851
+          ],
+          "cut": 648845.375
+        },
+        {
+          "station": 6598340,
+          "bracket": [
+            648847,
+            648856
+          ],
+          "cut": 648849.875
+        }
+      ]
+    },
+    {
+      "id": "4-north-blind",
+      "featureId": "stadium-fairway-04-1",
+      "side": "north",
+      "role": "held-out",
+      "tile": "stadium-ne-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 649140,
+          "bracket": [
+            6598564.2,
+            6598568.2
+          ],
+          "cut": 6598565.075
+        },
+        {
+          "station": 649145,
+          "bracket": [
+            6598565,
+            6598569
+          ],
+          "cut": 6598566.625
+        },
+        {
+          "station": 649150,
+          "bracket": [
+            6598565,
+            6598569
+          ],
+          "cut": 6598566.375
+        },
+        {
+          "station": 649155,
+          "bracket": [
+            6598564.2,
+            6598568.2
+          ],
+          "cut": 6598566.325
+        }
+      ]
+    }
+  ],
+  "uncertain": []
+}

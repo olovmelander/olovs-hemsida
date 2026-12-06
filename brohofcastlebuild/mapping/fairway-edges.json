@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006",
+  "captured": "2025-06-14",
+  "sourceId": "orto-o2-2025",
+  "observation": "Bracket the continuous mowing transition with the model hidden. Median of a 3 m strip at 0.25 m intervals. Choose the largest four-band difference between adjacent 1.25 m flanks; ties choose the lower coordinate.",
+  "holdoutSelection": "For held-out arcs start at 57% along the route, view 120 m of the dated photograph with no model, freeze the selected four stations and brackets before comparing either outline.",
+  "sources": {
+    "castle-n-2025.tif": "41208e267f4ea2b6111adbe50ad58244491c8cfe312d557013a0267a10a82842"
+  },
+  "arcs": [
+    {
+      "id": "1-east-blind",
+      "featureId": "castle-fairway-01-1",
+      "role": "held-out",
+      "side": "east",
+      "tile": "castle-n-2025.tif",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 6598630,
+          "bracket": [
+            648533,
+            648537
+          ],
+          "cut": 648535.375
+        },
+        {
+          "station": 6598640,
+          "bracket": [
+            648532,
+            648536
+          ],
+          "cut": 648534.625
+        },
+        {
+          "station": 6598650,
+          "bracket": [
+            648531,
+            648535
+          ],
+          "cut": 648533.625
+        },
+        {
+          "station": 6598660,
+          "bracket": [
+            648529.2,
+            648533.2
+          ],
+          "cut": 648531.575
+        }
+      ]
+    }
+  ],
+  "uncertain": []
+}

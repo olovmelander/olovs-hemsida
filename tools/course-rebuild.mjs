@@ -77,6 +77,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
             ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
+        ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check')),
         node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0]),
         node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--check')],
         { gate: 'Inspect the rendered sheets and the flagged decks. Record the first receipt with ring-review.mjs --build <build> '
@@ -118,7 +119,9 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('roofs', 'the measured roof colours, pinned to the republished pack', when((hasProfile || published) && has(`apps/golf/src/engine/scenery/${groundId}-roof-colours.json`),
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
     step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [node('tools/check-course-quality.mjs', '--ground', groundId),
-      node('tools/water-trace.mjs', '--ground', groundId, '--check')])),
+      node('tools/water-trace.mjs', '--ground', groundId, '--check'),
+      ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`)).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
+        '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))])),
     step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
