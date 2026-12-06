@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "groundId": "bro-hof",
+  "layers": "brohofbuild/mapping/facilities.geojson",
+  "photos": [
+    {
+      "id": "castle-entrance",
+      "file": "brohofbuild/cache/club-sources/ref-d.jpg",
+      "sha256": "634815fe7ff3c6f34780545a34bd7dfb6e0361e19a136fe71e68ab1811ca8e2e",
+      "captured": "2019-10-20",
+      "dateBasis": "Commons author capture date 12:34:40; CC BY-SA 4.0, reference only.",
+      "source": "https://commons.wikimedia.org/wiki/File:Bro_Hof_Slott_Entre.jpg"
+    },
+    {
+      "id": "ortho-2021",
+      "file": "brohofbuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "7653481beb5078dab38d6e137f97c0d618b9a3f1e610a624898e9f75184f4315",
+      "captured": "2021-04-16",
+      "dateBasis": "Lantmäteriet capture",
+      "source": "ortho-o2-2021 / acquisition records"
+    },
+    {
+      "id": "ortho-2025",
+      "file": "brohofbuild/cache/ortho/2025/overview-2025.tif",
+      "sha256": "e4ef98df120981ec85fd45cbd873785909123126d99ed6c614ab7ffd85f60ee2",
+      "captured": "2025-06-14",
+      "dateBasis": "Lantmäteriet capture",
+      "source": "ortho-o2-2025 / mapping/trace-config.json"
+    },
+    {
+      "id": "club-south-view",
+      "file": "brohofbuild/cache/club-sources/castle-from-course-2007.jpg",
+      "sha256": "e5b7549065571592a8b607dae08dcc7088781375e277179e0d48a33bd92183d7",
+      "captured": "2007-09-18",
+      "dateBasis": "EXIF DateTimeOriginal. Distant castle on skyline; wall openings unresolved.",
+      "source": "https://www.brohofslott.se/media/0u4n4b5k/2007-09-18-20-23-03.jpg"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "castle",
+      "ownership": "club-use",
+      "use": "Clubhouse in Bro Hof Slott.",
+      "replaces": [
+        "w319035128"
+      ],
+      "levels": "Laser 2020-11-06: cornice 24.3, ridge 29.0, bell 38.9, wings 19.5 RH2000.",
+      "facades": {
+        "north": {
+          "status": "from-photo",
+          "view": "castle-entrance"
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "South window rhythm repeats north; east/west wings and spire above measured 38.9 m estimated. Historic distant south skyline does not establish facade details."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "South window rhythm repeats north; east/west wings and spire above measured 38.9 m estimated. Historic distant south skyline does not establish facade details."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "South window rhythm repeats north; east/west wings and spire above measured 38.9 m estimated. Historic distant south skyline does not establish facade details."
+        }
+      }
+    },
+    {
+      "id": "castle-terrace",
+      "ownership": "club-use",
+      "use": "Terrace and side rooms.",
+      "replaces": [],
+      "levels": "Terrace floor 15.1, side rooms 14.6. Laser 2020-11-06.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        }
+      }
+    },
+    {
+      "id": "pavilion",
+      "ownership": "club-use",
+      "use": "Garden pavilion.",
+      "replaces": [],
+      "levels": "Post-laser height estimated from 2025 shadow.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        }
+      }
+    },
+    {
+      "id": "halfway-stadium",
+      "ownership": "club-use",
+      "use": "Stadium halfway house.",
+      "replaces": [
+        "w1235353673"
+      ],
+      "levels": "Laser 2020-11-06: ground 6.3 and roof 11.7.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        }
+      }
+    },
+    {
+      "id": "halfway-castle",
+      "ownership": "club-use",
+      "use": "Castle routing halfway house.",
+      "replaces": [
+        "ortho-halfway-house-castle"
+      ],
+      "levels": "Post-laser; height estimated.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Openings, walls and doors estimated."
+        }
+      }
+    },
+    {
+      "id": "avenue-gate",
+      "ownership": "club-use",
+      "use": "Entrance piers, walls and gates.",
+      "replaces": [],
+      "levels": "Height estimated relative to opening.",
+      "facades": {
+        "north": {
+          "status": "from-photo",
+          "view": "gate-entrance"
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Unseen faces and heights estimated; club crest omitted."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Unseen faces and heights estimated; club crest omitted."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Unseen faces and heights estimated; club crest omitted."
+        }
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "castle-entrance",
+      "facility": "castle",
+      "bearing": 25,
+      "photo": "castle-entrance",
+      "detail": "Central stair, tower, paired wings and entrance opening seen beyond the avenue gate."
+    },
+    {
+      "id": "gate-entrance",
+      "facility": "avenue-gate",
+      "bearing": 25,
+      "photo": "castle-entrance",
+      "detail": "Four piers, low curved walls and ironwork. Crest omitted."
+    }
+  ],
+  "unresolvedFootprints": [
+    {
+      "id": "w370846847",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w370846866",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w370846850",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w370846851",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w370846846",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w377215765",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    },
+    {
+      "id": "w1235353685",
+      "ownership": "unresolved",
+      "use": "Mapped estate building; retained as source footprint, allocation to golf operation unverified."
+    }
+  ],
+  "parts": [
+    "castle",
+    "castle-terrace",
+    "pavilion",
+    "halfway-stadium",
+    "halfway-stadium-walls",
+    "halfway-castle",
+    "halfway-castle-garden",
+    "courtyard",
+    "avenue-gate",
+    "flagpole-a",
+    "flagpole-b",
+    "flagpole-c",
+    "flagpole-d",
+    "flagpole-e",
+    "flagpole-f",
+    "flagpole-g",
+    "flagpole-h",
+    "terrace-parasols",
+    "practice-green-flags",
+    "range-mat-line",
+    "range-grass-tee",
+    "range-targets"
+  ],
+  "practiceSurfaces": [
+    {
+      "id": "driving-range",
+      "kind": "range_field"
+    },
+    {
+      "id": "putting-course",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-first-tee",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-castle-west",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-castle-south",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-range",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-castle-first-tee",
+      "kind": "practice_green"
+    },
+    {
+      "id": "range-tee-west",
+      "kind": "range_tee_pad"
+    },
+    {
+      "id": "range-tee-east",
+      "kind": "range_tee_pad"
+    },
+    {
+      "id": "range-fairway-west",
+      "kind": "range_fairway"
+    },
+    {
+      "id": "range-fairway-east",
+      "kind": "range_fairway"
+    },
+    {
+      "id": "range-target-1",
+      "kind": "range_target_surface"
+    },
+    {
+      "id": "range-target-2",
+      "kind": "range_target_surface"
+    },
+    {
+      "id": "range-target-3",
+      "kind": "range_target_surface"
+    },
+    {
+      "id": "range-target-4",
+      "kind": "range_target_surface"
+    },
+    {
+      "id": "range-target-5",
+      "kind": "range_target_surface"
+    },
+    {
+      "id": "practice-fairway",
+      "kind": "range_fairway"
+    },
+    {
+      "id": "practice-green-short-a",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-short-b",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-short-c",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-short-d",
+      "kind": "practice_green"
+    }
+  ],
+  "equipment": {
+    "bays": 30,
+    "baysBasis": "Thirty ball piles counted in the 2021 orthophoto, strip endpoints visible 2021 and 2025. Individual centres estimated along this measured line at 3 m.",
+    "dividers": "Not resolved, no vertical divider claimed.",
+    "nets": "unresolved",
+    "boards": "distance estimates from the centre of the mat line; actual board markings unresolved",
+    "targets": "five traced field targets; four separate short-game greens",
+    "practiceAreaBoundsM2": {},
+    "matCentres": [
+      [
+        648381.9,
+        6598117
+      ],
+      [
+        648384.15,
+        6598118.98
+      ],
+      [
+        648386.41,
+        6598120.96
+      ],
+      [
+        648388.66,
+        6598122.94
+      ],
+      [
+        648390.92,
+        6598124.92
+      ],
+      [
+        648393.17,
+        6598126.9
+      ],
+      [
+        648395.42,
+        6598128.88
+      ],
+      [
+        648397.68,
+        6598130.86
+      ],
+      [
+        648399.93,
+        6598132.83
+      ],
+      [
+        648402.19,
+        6598134.81
+      ],
+      [
+        648404.44,
+        6598136.79
+      ],
+      [
+        648406.7,
+        6598138.77
+      ],
+      [
+        648408.95,
+        6598140.75
+      ],
+      [
+        648411.2,
+        6598142.73
+      ],
+      [
+        648413.46,
+        6598144.71
+      ],
+      [
+        648415.71,
+        6598146.69
+      ],
+      [
+        648417.97,
+        6598148.67
+      ],
+      [
+        648420.22,
+        6598150.65
+      ],
+      [
+        648422.48,
+        6598152.63
+      ],
+      [
+        648424.73,
+        6598154.61
+      ],
+      [
+        648426.98,
+        6598156.59
+      ],
+      [
+        648429.24,
+        6598158.57
+      ],
+      [
+        648431.49,
+        6598160.55
+      ],
+      [
+        648433.75,
+        6598162.53
+      ],
+      [
+        648436,
+        6598164.5
+      ],
+      [
+        648438.26,
+        6598166.48
+      ],
+      [
+        648440.51,
+        6598168.46
+      ],
+      [
+        648442.77,
+        6598170.44
+      ],
+      [
+        648445.02,
+        6598172.42
+      ],
+      [
+        648447.27,
+        6598174.4
+      ]
+    ]
+  },
+  "limitations": [
+    {
+      "id": "current-range-furniture",
+      "finding": "30 historical mat bays and five traced targets. Heights, board figures and flags are model estimates; present nets and board lettering are unverified.",
+      "source": "https://www.brohofslott.se/golf-academy/driving-range",
+      "needs": "Current photos locating any nets and legible boards. Do not interpret absence of evidence as a site-wide absence."
+    },
+    {
+      "id": "estate-use",
+      "finding": "Generic courtyard and range buildings remain mapped; all uses and legal ownership are not established.",
+      "source": "https://www.brohofslott.se/",
+      "needs": "Dated site plan and identified side views of the estate, pavilion and halfway buildings."
+    }
+  ],
+  "geometry": [
+    {
+      "id": "counted-mat-line",
+      "part": "range-mat-line/turf_mat",
+      "frame": [
+        648380,
+        6598114.8,
+        48.71528910542877
+      ],
+      "groups": {
+        "count": 30,
+        "gap": 0.8
+      }
+    },
+    {
+      "id": "five-range-boards",
+      "part": "range-targets/sign_green",
+      "frame": [
+        648330,
+        6598290,
+        0
+      ],
+      "groups": {
+        "count": 5,
+        "gap": 2
+      }
+    }
+  ],
+  "surveys": [
+    {
+      "file": "geo_data/course-v2/bro-hof/acquisition/microterrain-summary.json",
+      "captured": "2020-11-06",
+      "sha256": "d2e2c9b3daee11f626fc5f23cb740a8462f5c479bec7c3be835b79046a34cf19"
+    }
+  ]
+}

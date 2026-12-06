@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "groundId": "tjusta",
+  "facilities": { "inventory": "tjustabuild/facilities/inventory.json", "builder": "tjustabuild/facilities/build_campus.py" },
  "club": {
   "id": "tjusta",
   "name": "Tjusta Golfklubb"

@@ -23,7 +23,7 @@
   "independentControlAnchors": 0,
   "canonicalOriginPromoted": false,
   "aggregate": {
-    "coordinatePairCount": 85758,
+    "coordinatePairCount": 85818,
     "outsideCourseVicinity5km": 0,
     "scopes": {
       "playingGeometry": {
@@ -62,9 +62,9 @@
         }
       },
       "courseVicinity5km": {
-        "coordinatePairCount": 85758,
+        "coordinatePairCount": 85818,
         "directFrameDelta": {
-          "count": 85758,
+          "count": 85818,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -83,7 +83,7 @@
             "z": 0
           },
           "residuals": {
-            "count": 85758,
+            "count": 85818,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -97,9 +97,9 @@
         }
       },
       "allInventoriedGeometry": {
-        "coordinatePairCount": 85758,
+        "coordinatePairCount": 85818,
         "directFrameDelta": {
-          "count": 85758,
+          "count": 85818,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -118,7 +118,7 @@
             "z": 0
           },
           "residuals": {
-            "count": 85758,
+            "count": 85818,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -137,13 +137,13 @@
     {
       "source": {
         "path": "brohofbuild/course-model.json",
-        "sha256": "83c165a020729d89ad9813303025fa642927a1f3e682e05c8a62e28ebd8329df"
+        "sha256": "85a994853697b0aa6e71fb239c92541d0aa5ccb437b115866eaa363a820f41ad"
       },
       "output": {
         "path": "geo_data/course-v2/bro-hof/migration/course-model.epsg3006.json",
-        "sha256": "1722d74b2887fb70ab7beb35c249347e4c188eebfa4db63642c0038ce0483f92"
+        "sha256": "0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9"
       },
-      "coordinatePairCount": 42887,
+      "coordinatePairCount": 42917,
       "ignoredMetadataPairCount": 0,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].ring.[]": 3296,
@@ -172,6 +172,7 @@
         "scenery.mappedFeatures.[].rings.[].[]": 3057,
         "scenery.practiceGreens.[].[]": 355,
         "scenery.range.[].[]": 26,
+        "scenery.rangeFacilities.bays.[]": 30,
         "scenery.tees.[].[]": 1659,
         "streams.[].line.[]": 377,
         "vegetation.forest.[].[]": 674,
@@ -182,7 +183,7 @@
         "water.[].ring.[]": 4604
       },
       "directFrameDelta": {
-        "count": 42887,
+        "count": 42917,
         "biasMetres": {
           "x": 0,
           "z": 0
@@ -201,7 +202,7 @@
           "z": 0
         },
         "residuals": {
-          "count": 42887,
+          "count": 42917,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -250,9 +251,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 42887,
+          "coordinatePairCount": 42917,
           "directFrameDelta": {
-            "count": 42887,
+            "count": 42917,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -271,7 +272,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 42887,
+              "count": 42917,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -285,9 +286,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 42887,
+          "coordinatePairCount": 42917,
           "directFrameDelta": {
-            "count": 42887,
+            "count": 42917,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -306,7 +307,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 42887,
+              "count": 42917,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -324,13 +325,13 @@
     {
       "source": {
         "path": "brohofcastlebuild/course-model.json",
-        "sha256": "fcb40f3dbae50a866d9e3b4a19aebc5e4083287d773b2ec367518f7aa2b417de"
+        "sha256": "79923447cd598131f33f931517db1cc74d68df4e1d914152f68a506b0672775f"
       },
       "output": {
         "path": "geo_data/course-v2/bro-hof/migration/castle-model.epsg3006.json",
-        "sha256": "1dcdc32c823c0940526e83809fa06bc3b98592383c82e63ee9c4bed81abc816e"
+        "sha256": "d03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042"
       },
-      "coordinatePairCount": 42871,
+      "coordinatePairCount": 42901,
       "ignoredMetadataPairCount": 0,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].ring.[]": 793,
@@ -359,6 +360,7 @@
         "scenery.mappedFeatures.[].rings.[].[]": 3057,
         "scenery.practiceGreens.[].[]": 355,
         "scenery.range.[].[]": 26,
+        "scenery.rangeFacilities.bays.[]": 30,
         "scenery.tees.[].[]": 2057,
         "streams.[].line.[]": 377,
         "vegetation.forest.[].[]": 674,
@@ -369,7 +371,7 @@
         "water.[].ring.[]": 4604
       },
       "directFrameDelta": {
-        "count": 42871,
+        "count": 42901,
         "biasMetres": {
           "x": 0,
           "z": 0
@@ -388,7 +390,7 @@
           "z": 0
         },
         "residuals": {
-          "count": 42871,
+          "count": 42901,
           "biasMetres": {
             "x": 0,
             "z": 0
@@ -437,9 +439,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 42871,
+          "coordinatePairCount": 42901,
           "directFrameDelta": {
-            "count": 42871,
+            "count": 42901,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -458,7 +460,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 42871,
+              "count": 42901,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -472,9 +474,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 42871,
+          "coordinatePairCount": 42901,
           "directFrameDelta": {
-            "count": 42871,
+            "count": 42901,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -493,7 +495,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 42871,
+              "count": 42901,
               "biasMetres": {
                 "x": 0,
                 "z": 0

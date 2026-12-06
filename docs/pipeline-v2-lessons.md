@@ -174,6 +174,15 @@ one change with one bake:
   writing that there is none. Brightness does not do it for you: a scan for a deck bright across its channel found
   Tjusta's concrete one alone, and at that brightness none of Bro Hof's eight, which are mostly timber (two at a
   lower one, with gravel tracks over culverts beside them).
+- **Check the result of the paint operation.** Bro Hof's published lake held 29 islands. Lätt 3D delivered 20
+  to its white-water mask because an array index became the minimum size of each successive island. Executing
+  the two canvas passes on the real pack found all nine lost cutouts. The same check catches water redrawn over
+  Tjusta's concrete deck, a dropped gravel forecourt and filled grass islands in waste sand.
+- **Look along the access lines as well as across the shot.** Two flights show a ninth Bro Hof deck on a path
+  east of Stadium 13. A second tagged crossing near Castle 5 is under trees in June and in shadow in April.
+  Keep that location and its uncertainty available for the next field visit. Comparing near-play trees at full
+  quality separately from intentional low-quality stand thinning also exposed extra map trees on aprons and paths.
+  Replaying both planters after omitting the exact rejected positions brought all three routings into agreement.
 - **Count the features actually shown to each reviewer.** The default sheets omitted all 37
   Tjusta fairway pieces and 48 Bro Hof fairway and waste polygons. A targeted enlargement
   could show them, yet the record could certify a full look without one. Bring the traced
@@ -224,3 +233,5 @@ one change with one bake:
 - Bind a reviewed crown generation to its actual candidate and benchmark. Bro Hof's
   historical publication decision still covers its original trees. A changed
   generation, including a reintroduced flagpole, needs its own matching evidence.
+
+- **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)

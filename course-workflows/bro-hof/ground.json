@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "groundId": "bro-hof",
+  "facilities": { "inventory": "brohofbuild/facilities/inventory.json", "builder": "brohofbuild/facilities/build_campus.py" },
   "club": { "id": "bro-hof", "name": "Bro Hof Slott Golf Club" },
   "boot": "Bro · Mälaren",
   "place": {

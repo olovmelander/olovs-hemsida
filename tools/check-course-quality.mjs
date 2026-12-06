@@ -30,6 +30,9 @@ import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
 import { pointInPoly, polyLen } from '../geobuild/lib.mjs';
 import { validateFacilityManifest } from './facility-pipeline/validate-facility-glb.mjs';
 import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
+import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
+import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
+import { routingDrawProof } from './course-draw-proof.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -105,6 +108,8 @@ const ringGap = (x, z, ring) => ring.reduce((best, [ax, az], i) => {
 export function checkGroundQuality({
   groundId,
   publicRoot = path.join(ROOT, 'apps/golf/public'),
+  repoRoot = ROOT,
+  deriveTreePlacement = false,
   maxSeamDeltaM = 0.02,
   maxGreenMedianReliefM = 1.6,
   maxTeeSlopePercent = 12,
@@ -120,6 +125,15 @@ export function checkGroundQuality({
   }
 
   const firstCourse = readJson(path.join(publicRoot, entries[0].manifest.url));
+  const reviewed = groundCrossings(entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build), repoRoot);
+  const crossing = reviewed?.inputs, crossings = reviewed?.report;
+  if (crossings) errors.push(...crossings.errors);
+  const traceFile = path.join(repoRoot, tracedWaterPath(groundId));
+  const traced = crossing && fs.existsSync(traceFile) ? readJson(traceFile) : null;
+  const mapBuildings = crossing && readJson(path.join(publicRoot, 'models/map-buildings.json')).grounds[groundId];
+  const buildings = mapBuildings && readJson(path.join(publicRoot, mapBuildings.file));
+  const facilityFile = path.join(publicRoot, `models/${groundId}/facilities-v1.json`);
+  const facility = crossing && fs.existsSync(facilityFile) ? readJson(facilityFile) : null;
   const groundManifest = readJson(path.join(publicRoot, firstCourse.groundManifest.url));
   const { nodes } = buildTileTree(groundManifest);
   const frame = createMapFrame(groundId, groundManifest.frame);
@@ -147,7 +161,16 @@ export function checkGroundQuality({
       errors.push(`${entry.slug}: missing from courses/index.json`);
       continue;
     }
-    const { vectors } = readPackVectors(path.join(publicRoot, packEntry.packUrl));
+    const { vectors, header } = readPackVectors(path.join(publicRoot, packEntry.packUrl));
+    let draw = null;
+    if (crossing) {
+      const buildDir = path.join(repoRoot, packEntry.build);
+      draw = routingDrawProof({ meta: packEntry, geo: header.GEO, vectors, model: readJson(path.join(buildDir, 'course-model.json')),
+        ground: groundManifest, course: readJson(path.join(publicRoot, entry.manifest.url)), traced: tracedWaterFor(traced, entry.slug),
+        heightAtWorld, publicRoot, buildings, facility, deriveTreePlacement, inventory: crossing.review?.inventory ?? [],
+        sourceFrame: readJson(path.join(buildDir, 'mapping/course-input.json')).frame });
+      errors.push(...draw.errors.map(e => /^h\d+:/.test(e) ? `${entry.slug} ${e}` : `${entry.slug}: ${e}`));
+    }
     const holes = vectors.holes || [];
     if (![9, 18].includes(holes.length)) {
       errors.push(`${entry.slug}: unexpected hole count ${holes.length}`);
@@ -262,6 +285,7 @@ export function checkGroundQuality({
       waterBodies: waterBodies.length,
       bulkheads: bulkheadsCount,
       bridges: bridgesCount,
+      ...(draw ? { drawProof: draw } : {}),
       stakeShots: { shots: stakeShots.reduce((n, s) => n + s.shots, 0), out: stakeShots.reduce((n, s) => n + s.out, 0) },
     });
   }
@@ -288,6 +312,7 @@ export function checkGroundQuality({
     summary: {
       tiles: groundManifest.tiles.length,
       seam,
+      ...(crossings ? { crossings } : {}),
       courses: courseReports,
       facilities: facilityReport,
     },
