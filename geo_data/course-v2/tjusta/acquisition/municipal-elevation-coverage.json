@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "crs": "EPSG:3006 (query and intersections), RH 2000 (municipal elevations)",
+  "purpose": "Check independent municipal data for the six sand bowls whose national bare-earth survey dates to 17 April 2021.",
+  "result": "No anonymously available municipal point cloud or elevation raster with a verified post-construction survey date was found at these footprints. The municipal map gives integer elevation along isolated lines. It provides neither a bowl profile nor individual canopy heights.",
+  "rawMunicipalProduct": {
+    "provider": "Sigtuna kommun",
+    "url": "https://www.sigtuna.se/kommun-och-politik/fakta-om-oss/kartor/kart--och-mattjanster.html",
+    "pageHttp": 200,
+    "pageSha256": "2080d96a2e59d5319778f771fe4bc81df06f6a2cfc877f940e0412656d116238",
+    "orderUrl": "https://e-bmf.sigtuna.se/oversikt/overview/64",
+    "orderHttp": 200,
+    "access": "Paid, parcel-specific order. The published prices when checked were SEK 1,742 per hectare for the first 1–10 hectares of TIN/LAS, and SEK 791 per hectare for a ground grid. Only the public product and order pages were fetched.",
+    "sourceCrs": "SWEREF 99 18 00, RH 2000",
+    "surveyDateAtSand": null,
+    "verifiedCoverageAtSand": null,
+    "verticalAccuracyMetres": null
+  },
+  "publicServices": [
+    {
+      "service": "WMS",
+      "url": "https://karta.sigtuna.se/geoserver/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+      "http": 200,
+      "sha256": "05fa3480c53dd0ffd084c4e7efdae36c36508c576a07cb57a884ce820da934e6",
+      "finding": "Primary-map contours are queryable. The slope and hillshade layers expressly use the national Lantmäteriet terrain model."
+    },
+    {
+      "service": "WCS",
+      "url": "https://karta.sigtuna.se/geoserver/ows?service=WCS&request=GetCapabilities&version=2.0.1",
+      "http": 200,
+      "sha256": "110aa78d229dd1e13d2905ba19989212c4fa2c4ea22e3ead78002b9e92213927",
+      "finding": "The two advertised coverages are maximum flood depth and flow. No elevation or canopy coverage is listed."
+    },
+    {
+      "service": "WFS",
+      "url": "https://karta.sigtuna.se/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+      "http": 200,
+      "sha256": "c9e5251dd64ce84169107c765d75eb430c51e5c76d09a57f0e9a2d0624b4e3f3",
+      "finding": "The municipal plan footprints are available for spatial checks. No LAS point cloud or ground-height grid is advertised."
+    }
+  ],
+  "planSurveyControls": {
+    "method": "Intersect the official SIG:dp_gallande plan polygons with the full six source playing-surfaces.geojson sand rings in EPSG:3006. Round the nearest edge-to-edge distance to one metre. Plan statements apply only to their mapped area.",
+    "coursePlanQuery": {
+      "url": "https://karta.sigtuna.se/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=SIG%3Adp_gallande&outputFormat=application%2Fjson&srsName=EPSG%3A3006&cql_filter=BBOX%28geom%2C668600%2C6610400%2C669450%2C6611300%2C%27EPSG%3A3006%27%29",
+      "http": 200,
+      "sha256": "8f8b8a526cb45866a72eb2e8fce99753fa64ae404512be8ff253daa808cde024"
+    },
+    "comparisonQuery": {
+      "url": "https://karta.sigtuna.se/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=SIG%3Adp_gallande&outputFormat=application%2Fjson&srsName=EPSG%3A3006&cql_filter=plannr+IN+%28%27332%27%2C%27335%27%29",
+      "http": 200,
+      "sha256": "8f731b4c63425eb4e27b0944335cb020471eaf875d3a0d8e3e0e65a039e669b6"
+    },
+    "actualSite": {
+      "plan": "227",
+      "property": "Tjusta 5:12",
+      "includedBowls": 6,
+      "url": "https://karta.sigtuna.se/dokument/dp/DPL_227.pdf",
+      "http": 200,
+      "sha256": "dba7453a1b216b3ce8a7a4eba51df893ea3b23c271d2e21e9fdc444e0ddc4e1c",
+      "adopted": "2004-05-27",
+      "effective": "2004-07-01",
+      "sourcePage": 3,
+      "purpose": "Original golf course plan. Its date precedes the modern bowls."
+    },
+    "offSite": [
+      {
+        "plan": "332",
+        "location": "Rosersberg, Vallstanäs",
+        "surveyYear": 2022,
+        "method": "airborne laser",
+        "nearestBowlMetres": 5472,
+        "url": "https://rest.admin.seplan.se/api/sigtuna/Pdf/GetPdf?pdf=detaljplaner%2Fversioner%2F332-2024-12-2-29.pdf",
+        "http": 200,
+        "sha256": "86fe209c77f79f157106881c17e7f139d50b4b1a5e22608bb2d78fc46847dde5"
+      },
+      {
+        "plan": "335",
+        "location": "Ängeby 2:3 and 3:7",
+        "surveyYear": 2022,
+        "method": "airborne laser",
+        "nearestBowlMetres": 6193,
+        "url": "https://rest.admin.seplan.se/api/sigtuna/Pdf/GetPdf?pdf=detaljplaner%2Fversioner%2F335-2024-9-30-47.pdf",
+        "http": 200,
+        "sha256": "52fe13d0aa1e042c6a1e5f5abbd7a2df601e54de342650279fc367679566d249"
+      }
+    ]
+  },
+  "primaryMap": {
+    "layer": "sk-wms:pk_hojd_l",
+    "access": "Anonymous GetMap and GetFeatureInfo returned HTTP 200 for all six sites. The map resolution used to inspect the contours was 0.25 m/pixel. This is display sampling. The service supplies integer metre contour elevations. No vertical accuracy or capture date is given.",
+    "getFeatureInfo": {
+      "endpoint": "https://karta.sigtuna.se/geoserver/ows",
+      "service": "WMS",
+      "version": "1.1.1",
+      "srs": "EPSG:3006",
+      "bounds": "sampleEN plus or minus 50 m east and north",
+      "width": 400,
+      "height": 400,
+      "x": 200,
+      "y": 200,
+      "buffer": 170,
+      "featureCount": 250,
+      "infoFormat": "application/json",
+      "exampleUrl": "https://karta.sigtuna.se/geoserver/ows?SERVICE=WMS&VERSION=1.1.1&LAYERS=sk-wms%3Apk_hojd_l&STYLES=&SRS=EPSG%3A3006&BBOX=669300.9%2C6610880.4%2C669400.9%2C6610980.4&WIDTH=400&HEIGHT=400&FORMAT=image%2Fpng&TRANSPARENT=true&REQUEST=GetFeatureInfo&QUERY_LAYERS=sk-wms%3Apk_hojd_l&INFO_FORMAT=application%2Fjson&X=200&Y=200&BUFFER=170&FEATURE_COUNT=250"
+    },
+    "featureFields": [
+      "gid",
+      "detaljtyp",
+      "zpos",
+      "inlagd_datum"
+    ],
+    "insertedDateForAllRows": "2026-12-05",
+    "surveyDateAtSand": null,
+    "verticalAccuracyMetres": null,
+    "measurement": "Intersect the returned elevation lines with each current sand polygon. Zero nearest distance denotes a crossing. GetMap confirms the pattern across the entire polygon. No measurement of floor-to-rim depth can be inferred.",
+    "controls": [
+      {
+        "id": "tjusta-bunker-07-1",
+        "sampleEN": [
+          669350.9,
+          6610930.4
+        ],
+        "responseSha256": "2d658c9bbbce557fa08881c66a1127bc2555f5ad84a7e4412ef744b4f1763e48",
+        "contours": [
+          {
+            "gid": 141801499,
+            "zMetres": 16,
+            "nearestSandMetres": 0.0,
+            "lengthInsideSandMetres": 14.08
+          }
+        ]
+      },
+      {
+        "id": "tjusta-bunker-07-2",
+        "sampleEN": [
+          669406.4,
+          6610719.5
+        ],
+        "responseSha256": "98b83cf93c3de7ccf23d30543712f0c8b732befbbc357a312f10c7278f339427",
+        "contours": [
+          {
+            "gid": 141801440,
+            "zMetres": 15,
+            "nearestSandMetres": 0.0,
+            "lengthInsideSandMetres": 7.26
+          }
+        ]
+      },
+      {
+        "id": "tjusta-bunker-11-1",
+        "sampleEN": [
+          668648.6,
+          6610780.5
+        ],
+        "responseSha256": "f1d488d3beb64e4e92ce946ddbd51afa16b328e96012278eee665ad63ed2083b",
+        "contours": [
+          {
+            "gid": 141802054,
+            "zMetres": 14,
+            "nearestSandMetres": 0.0,
+            "lengthInsideSandMetres": 1.1
+          }
+        ]
+      },
+      {
+        "id": "tjusta-bunker-13-1",
+        "sampleEN": [
+          668781.9,
+          6610521.9
+        ],
+        "responseSha256": "4bca65e6149893ceafd2fa52e6ca206e99a096ae0db47c48b18d02aab70800c3",
+        "contours": [
+          {
+            "gid": 141800960,
+            "zMetres": 13,
+            "nearestSandMetres": 0.15,
+            "lengthInsideSandMetres": 0.0
+          }
+        ]
+      },
+      {
+        "id": "tjusta-bunker-13-2",
+        "sampleEN": [
+          668774.4,
+          6610481.0
+        ],
+        "responseSha256": "7ec169d48a6f93dff9988d066df1526fb3e3a504dc1934a1f261c608329579d3",
+        "contours": [
+          {
+            "gid": 141801586,
+            "zMetres": 13,
+            "nearestSandMetres": 1.54,
+            "lengthInsideSandMetres": 0.0
+          },
+          {
+            "gid": 141801736,
+            "zMetres": 12,
+            "nearestSandMetres": 0.0,
+            "lengthInsideSandMetres": 10.87
+          }
+        ]
+      },
+      {
+        "id": "tjusta-bunker-16-1",
+        "sampleEN": [
+          669223.3,
+          6611221.2
+        ],
+        "responseSha256": "c3b7b96d3511277b392eb337413ab4a9b202964ff53560b50e0c46bc5e4ceca9",
+        "contours": [
+          {
+            "gid": 141781449,
+            "zMetres": 24,
+            "nearestSandMetres": 0.41,
+            "lengthInsideSandMetres": 0.0
+          }
+        ]
+      }
+    ]
+  }
+}
