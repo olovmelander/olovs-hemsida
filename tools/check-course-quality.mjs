@@ -37,7 +37,7 @@ import { validateFacilityManifest } from './facility-pipeline/validate-facility-
 import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { routingDrawProof } from './course-draw-proof.mjs';
+import { MISSING_WATER_PREPARATION, routingDrawProof } from './course-draw-proof.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -175,6 +175,10 @@ export function checkGroundQuality({
         heightAtWorld, publicRoot, buildings, facility, deriveTreePlacement, inventory: crossing.review?.inventory ?? [],
         sourceFrame: readJson(path.join(buildDir, 'mapping/course-input.json')).frame });
       errors.push(...draw.errors.map(e => /^h\d+:/.test(e) ? `${entry.slug} ${e}` : `${entry.slug}: ${e}`));
+    }
+    // Legacy grounds have no reviewed-crossing draw proof, but they still need current GPU water.
+    if (!draw?.water && !packEntry.preparedWater && !packEntry.preparedWaterUnsupported) {
+      errors.push(entry.slug + ': ' + MISSING_WATER_PREPARATION);
     }
     const holes = vectors.holes || [];
     if (![9, 18].includes(holes.length)) {
@@ -401,8 +405,7 @@ export async function phasedGroundQuality({ groundId, publicRoot = path.join(ROO
       continue;
     }
     pending.push({ slug: row.slug, packSha256: meta.sha256, product: 'detailed water' });
-    const water = row.drawProof?.water;
-    if (water?.status === 'missing preparation') for (const error of water.errors) deferred.add(row.slug + ': ' + error);
+    deferred.add(row.slug + ': ' + MISSING_WATER_PREPARATION);
   }
   return preliminaryResult(report, pending, deferred, extra);
 }
