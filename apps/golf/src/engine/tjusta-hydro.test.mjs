@@ -17,6 +17,20 @@ const streams = applyReviewedStreams(ways, reviews, local);
 const observed = streams.find(s => s.id === 'wet-reach-12-13');
 
 describe('observed stream reaches', () => {
+  it('keeps the grassed and vegetated eighth crossing out of the water mesh and retains the downstream reach', () => {
+    const source = 'w293867826';
+    const [upstream, path, bed, downstream] = streams.filter(stream => stream.sourceWayId === source);
+    expect(upstream.id).toBe(source);
+    expect(path.waterSurfaceStatus).toBe('no-distinct-open-water');
+    expect(bed.waterSurfaceStatus).toBe('vegetated-channel');
+    expect(bed.reviewedBanks).toHaveLength(17);
+    expect(buildStreamWater([path, bed], () => 10).runs).toBe(0);
+    const ring = [...bed.reviewedBanks.map(pair => pair[0]), ...bed.reviewedBanks.map(pair => pair[1]).reverse()];
+    expect(read('course-model.json').vegetation.wetland).toContainEqual(ring);
+    expect(downstream.line.at(-1)).toEqual(ways.find(stream => stream.id === source).line.at(-1));
+    expect(downstream.id).toBe('w293867826-from-142');
+    expect(downstream.w).toBe(1);
+  });
   it('draws the exposed southern core separately from the farm crossing and the bed seen behind hole 2', () => {
     const source = 'w33918522';
     const old = ways.find(stream => stream.id === source);
