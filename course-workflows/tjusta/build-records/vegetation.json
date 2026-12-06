@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "vegetation",
   "status": "passed",
-  "startedAt": "2026-12-06T17:20:32.058Z",
-  "finishedAt": "2026-12-06T17:22:01.922Z",
+  "startedAt": "2026-12-06T17:42:01.341Z",
+  "finishedAt": "2026-12-06T17:43:55.178Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,7 +13,7 @@
     "vegetation"
   ],
   "inputsBefore": {
-    "course-workflows/tjusta/production.json": "c420d300cab0c2494364adbc2843e6f262748ca8b147e06c960273b34052f59d",
+    "course-workflows/tjusta/production.json": "e048ba15d96c2396dab9e1264eb449496abd62df6efd84fd34ec617c44e580de",
     "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "41524e73e2f2be9407978ae87f2f765172e866e37e71c6d18c9aa483cb08eee3",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "cc1c2a668c01f385d80d2da02f851f36cc689f2aa8086d8aab24a62d68352711",
     "output/course-workflow/tjusta/stages/mapping/public/courses/index.json": "cd09d0b98ba3acd7613e6402b636864035c1a7c92fc4a0db4890ac35568b6440",
@@ -22,7 +22,7 @@
     "output/course-workflow/tjusta/stages/mapping/review/discrepancies.json": "6f115ed8ec625c367291cbedc50a24c46dfb21e0144be78599143b3ee8c83e28",
     "output/course-workflow/tjusta/stages/mapping/review/index.html": "311002f6cc6a9701a97a3c60074851549ea18c23ccf2ba536e81a30239c8f660",
     "output/course-workflow/tjusta/stages/mapping/review/per-hole-coverage.json": "d18d768200409233a99748d7cb2fa6598ea4992cc24a6fc0da297d7c06444df2",
-    "output/course-workflow/tjusta/stages/mapping/review/review.json": "f0bb87b841cf9f7ec0b324c8d6577e25f610e781b7862caa83325510e5e3b18b",
+    "output/course-workflow/tjusta/stages/mapping/review/review.json": "fb3d112b5f0bc7460561326789f6d6ab7ed264a56bed7ae0353bf78ee3bf2fe4",
     "output/course-workflow/tjusta/stages/mapping/review/source-overlay-plan.json": "d533d23f2526c4101d3eb8665fa055d18ffc932a39f95192a37df0bf4939149e",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h01.svg": "e2e3a74f3432db4d87b6e8255d84164c1d2bae94540e030c9c9d8e156d15849e",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h02.svg": "cfd0f0f29fe5867c47550b6527ad0bf53a4c663656146d1a45a9fa971677a812",
@@ -42,7 +42,7 @@
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h16.svg": "2fa1b32ab002d1e99f208edd271a4a175355c625e1d356bc69e1b5bb3cc99853",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h17.svg": "3baaf8f1eda9bf489cba19878d5e3f35105d0f589ae6fb755c6bda05134579d7",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h18.svg": "6cbd346f4bdb860a762eabf5b1ece41b30c0e26105c1580e7cd690baa09ee9c3",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "abbe1ae2ddcec7f139334c876e7c2a836fa738c6ff62c7c0777c4e0cb24602d2",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "2fc99e747f3f3d51dc9814c44a5a7ce8656fe4d7ebce7e02ca403d2c1024a4ee",
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf.bvch": "02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf",
@@ -524,7 +524,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json": "12b928a5b9442225c530afbc7853d98cd88129e3572acfb0f9772372a938afa0"
   },
-  "fingerprint": "52696427ea10b6cf47653f3adb8e0f7f42ef34bbc7308aa0c387f870854beeb0",
+  "fingerprint": "4af8fd93ac9d6c8680c79bc900365dc78cd1ccceca895b9bc0a30d648971c826",
   "outputs": {
     "output/course-workflow/tjusta/stages/vegetation/candidates.json": "006313ec2645d5fd4bf6c463490aaba073f16956b4bebd2d3124e92b1632ae9a",
     "output/course-workflow/tjusta/stages/vegetation/evidence.json": "519addd7dab799907eb8a5ad0fc6771b42ddc81e91cf9254a5d854217531e1a2",

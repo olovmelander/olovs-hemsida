@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "mapping",
   "status": "passed",
-  "startedAt": "2026-12-06T17:20:27.265Z",
-  "finishedAt": "2026-12-06T17:20:28.194Z",
+  "startedAt": "2026-12-06T17:41:55.957Z",
+  "finishedAt": "2026-12-06T17:41:56.915Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,10 +13,10 @@
     "mapping"
   ],
   "inputsBefore": {
-    "course-workflows/tjusta/production.json": "c420d300cab0c2494364adbc2843e6f262748ca8b147e06c960273b34052f59d",
+    "course-workflows/tjusta/production.json": "e048ba15d96c2396dab9e1264eb449496abd62df6efd84fd34ec617c44e580de",
     "geo_data/course-v2/tjusta/source-manifest.json": "81e23a7df659f5db4f78447fcea60a406ff9194f86d604635383b3cba6e0c18e",
     "geo_data/course-v2/tjusta/water/traced-water.json": "c14d8fc6f7a5a86d1c9e9fb122b690f766d7046ae7868a129232d46bc0a84824",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "abbe1ae2ddcec7f139334c876e7c2a836fa738c6ff62c7c0777c4e0cb24602d2",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "2fc99e747f3f3d51dc9814c44a5a7ce8656fe4d7ebce7e02ca403d2c1024a4ee",
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf.bvch": "02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf",
@@ -491,8 +491,8 @@
     "output/course-workflow/tjusta/stages/terrain/terrain-report.json": "6540519b086b7701448355e0ce24833087b632778e7d2010300c53bdc8334f43",
     "tjustabuild/card.json": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5",
     "tjustabuild/course-model.json": "3004482801bf84bd88d7cd828669ded32bd3cd632cb72dbeeba58b2c5a302b0b",
-    "tjustabuild/facilities/inventory.json": "1b952aea7b170c03ab6e00b4f3f3b779d8a019a7fdcb7b9c2a18b595dcf6b6f8",
-    "tjustabuild/facilities/photo-review.json": "355a8fe444cbec4da22989a181ace1ffd915d1be5e12d2a591d27ae5902dbbfc",
+    "tjustabuild/facilities/inventory.json": "7885fc5c9f221e90b43726f7ae53ec22ea3828745e3720ccf55ed34a5218556d",
+    "tjustabuild/facilities/photo-review.json": "484c80129f7b147e239deca94bebbe0c83e1caa8b2610ffc7a49980bc7c30061",
     "tjustabuild/heightfields.json": "814bc438c0f23696a3334a374ab8a829ad7dc757b1e559dc862abbf44e887ec1",
     "tjustabuild/landcover.json": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c",
     "tjustabuild/mapping/crossing-review.json": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be",
@@ -512,7 +512,7 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "6924a037d4b27ce0c4d2d5cb5bb9a00461c89c4cb98bd10d10ac312e0e8d245d",
+  "fingerprint": "d8eec025aec7151d88cae8a3615f911b2ad1651877b0e6a61c14380532db49e8",
   "outputs": {
     "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "41524e73e2f2be9407978ae87f2f765172e866e37e71c6d18c9aa483cb08eee3",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "cc1c2a668c01f385d80d2da02f851f36cc689f2aa8086d8aab24a62d68352711",
@@ -522,7 +522,7 @@
     "output/course-workflow/tjusta/stages/mapping/review/discrepancies.json": "6f115ed8ec625c367291cbedc50a24c46dfb21e0144be78599143b3ee8c83e28",
     "output/course-workflow/tjusta/stages/mapping/review/index.html": "311002f6cc6a9701a97a3c60074851549ea18c23ccf2ba536e81a30239c8f660",
     "output/course-workflow/tjusta/stages/mapping/review/per-hole-coverage.json": "d18d768200409233a99748d7cb2fa6598ea4992cc24a6fc0da297d7c06444df2",
-    "output/course-workflow/tjusta/stages/mapping/review/review.json": "f0bb87b841cf9f7ec0b324c8d6577e25f610e781b7862caa83325510e5e3b18b",
+    "output/course-workflow/tjusta/stages/mapping/review/review.json": "fb3d112b5f0bc7460561326789f6d6ab7ed264a56bed7ae0353bf78ee3bf2fe4",
     "output/course-workflow/tjusta/stages/mapping/review/source-overlay-plan.json": "d533d23f2526c4101d3eb8665fa055d18ffc932a39f95192a37df0bf4939149e",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h01.svg": "e2e3a74f3432db4d87b6e8255d84164c1d2bae94540e030c9c9d8e156d15849e",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h02.svg": "cfd0f0f29fe5867c47550b6527ad0bf53a4c663656146d1a45a9fa971677a812",
