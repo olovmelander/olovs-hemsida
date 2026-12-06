@@ -47,6 +47,20 @@ async function courseCard(page) {
   assert.equal(await page.locator(`${sheet}[open] input[name="cs-layout"]:checked`).inputValue(), slug);
 }
 
+async function assertHoleHeader(page, number, previewStatus = '') {
+  const expected = await page.evaluate(n => {
+    const { course, state } = V3DMap, h = course.holes[n - 1];
+    const tee = h.tees[state.tee] ?? h.tees[course.tees?.def ?? 0] ?? h.tees[0];
+    const metres = tee?.metres ?? h.lengths[0];
+    return [`Par ${h.par}`, metres ? `${metres} m` : null, h.index ? `Index ${h.index}` : null].filter(Boolean).join(' · ');
+  }, number);
+  assert.equal(await page.locator('[data-hole-title]').innerText(), `Hål ${number}`);
+  assert.equal(await page.locator('[data-hole-facts]').innerText(), expected);
+  const status = page.locator('[data-hole-preview]');
+  assert.equal(await status.isVisible(), Boolean(previewStatus));
+  if (previewStatus) assert.equal(await status.innerText(), previewStatus);
+}
+
 async function openScoreSheet(page) {
   await tap(page, '[data-menu]');
   await tap(page, '[data-menu-score]');
@@ -158,6 +172,7 @@ try {
   previewURL.search = new URLSearchParams({ bana: slug, karta: '1', hal: '18', runda: 'visa', utm_source: 'hole-guide' });
   await preview.page.goto(previewURL.href, { waitUntil: 'domcontentloaded' });
   await wait(preview.page, () => globalThis.V3DMap?.state.hole === 18 && V3DMap.state.guidance);
+  await assertHoleHeader(preview.page, 18, 'Förhandsvisning');
   const railAction = preview.page.locator('[data-wheel-lock]');
   const startSheet = preview.page.locator('[data-start-sheet]');
   assert.match(await railAction.innerText(), /^Starta runda\b/);
@@ -199,6 +214,7 @@ try {
   await railAction.tap();
   await startSheet.locator('[data-start-go]').tap();
   await wait(preview.page, () => V3DMap.round().begunAt && V3DMap.round().playingHole === 18 && V3DMap.state.hole === 18);
+  await assertHoleHeader(preview.page, 18);
   assert.match(await railAction.innerText(), /^Logga\b/);
   assert.equal(await scoreTool.getAttribute('hidden'), null);
   assert.ok(await preview.page.locator('[data-wheel-list]').isVisible());
@@ -279,6 +295,7 @@ try {
 
   await tap(page, '[data-next]');
   await wait(page, () => V3DMap.state.hole === 11 && V3DMap.state.playing === 10);
+  await assertHoleHeader(page, 11, 'Spelar hål 10');
   await openScoreSheet(page);
   assert.match(await page.locator('[data-score-title]').innerText(), /^Hål 10\b/);
   const par = await page.evaluate(() => V3DMap.course.holes[9].par);
