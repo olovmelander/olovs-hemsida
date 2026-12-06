@@ -70,7 +70,8 @@ const note = async (page, label) => {
 };
 const shot = async (page, name) => { await page.waitForTimeout(900); await page.screenshot({ path: path.join(OUT, `${name}.png`) }); };
 
-const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
+const launchBrowser = () => chromium.launch({ ...browserExecutable(), args: browserArgs() });
+let browser = await launchBrowser();
 // CI rasterises the phone in software. Keep its CSS viewport and touch/route behaviour at one physical pixel per CSS pixel.
 const phoneScreen = { viewport: { width: 412, height: 915 }, deviceScaleFactor: GPU ? 2 : 1, hasTouch: true, isMobile: true };
 const context = await browser.newContext({
@@ -1113,13 +1114,25 @@ expect(/"round-started"/.test(log) && /"phone"/.test(log) && !/latitude|longitud
 expect(golferProblems.length === 0, `the whole round without a console error${golferProblems[0] ? `: ${golferProblems[0]}` : ''}`);
 await roundContext.close();
 
-const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const desktop = await desktopContext.newPage();
+const desktopViewport = { width: 1280, height: 720 };
+let desktopContext = await browser.newContext({ viewport: desktopViewport });
+let desktop = await desktopContext.newPage();
 await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await detailedBoot(desktop, 'a plain course link on a computer');
-// The actual desktop frame has drawn. Return in the visitor's tab. On software
-// stop submitting frames for the outgoing course while the new document loads.
-if (!GPU) await desktop.evaluate(() => window.V3D?.harness().renderer.setAnimationLoop(null));
+// Software Stadium took 241 s for its first desktop frame, then blocked even
+// document commit for 90 s. Reopen this visitor's actual saved browser state
+// after releasing the software renderer. Hardware takes the same-tab journey.
+if (!GPU) {
+  await desktop.evaluate(() => window.V3D.harness().renderer.setAnimationLoop(null));
+  const storageState = await desktopContext.storageState();
+  const savedOrigin = storageState.origins.find(item => item.origin === new URL(BASE).origin);
+  expect(savedOrigin?.localStorage.some(item => item.name === 'banvy-last-mode' && item.value === 'detailed'),
+    'the real desktop visit saved its Detailed preference before closing');
+  await browser.close();
+  browser = await launchBrowser();
+  desktopContext = await browser.newContext({ viewport: desktopViewport, storageState });
+  desktop = await desktopContext.newPage();
+}
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 async function openDesktopClub(url) {
   const started = Date.now();
