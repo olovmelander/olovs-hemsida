@@ -424,7 +424,7 @@ root.innerHTML = `
   </section>
   <section class="map-sheet map-sheet-tall map-menu" data-menu-sheet hidden aria-label="Meny">
     <div class="map-sheet-head">
-      <a class="map-sheet-back" data-menu-lobby href="${hubUrl()}" aria-label="Till klubbarna">‹ Klubbar</a>
+      <a class="map-sheet-back" data-menu-lobby data-leave-guard href="${hubUrl()}" aria-label="Till klubbarna">‹ Klubbar</a>
       <b data-menu-title></b>
       <button class="map-sheet-close" data-close aria-label="Stäng">×</button>
     </div>
@@ -441,7 +441,7 @@ root.innerHTML = `
       </div>
       <div class="map-menu-sun-row">
         <span class="map-menu-sun-label">Skärmläge</span>
-        <div class="bv-seg map-sun-seg" data-sun-modes role="group" aria-label="Solläge">
+        <div class="bv-seg map-sun-seg" data-sun-modes role="group" aria-label="Skärmläge">
           <button type="button" data-sun-mode="dag" aria-pressed="false">☀ Dag</button>
           <button type="button" data-sun-mode="auto" aria-pressed="true">Auto</button>
           <button type="button" data-sun-mode="natt" aria-pressed="false">Natt</button>
@@ -462,12 +462,12 @@ root.innerHTML = `
       </div>
       <h3>Runda & klubbor</h3>
       <button class="map-row map-row-next" data-rounds-open><span>Mina rundor</span><span class="map-row-value" data-rounds-count></span></button>
-      <a class="map-row map-row-next" data-live-transfer href="${hubUrl('overlamna')}" hidden>Byt enhet för rundan</a>
+      <a class="map-row map-row-next" data-live-transfer data-leave-guard href="${hubUrl('overlamna')}" hidden><span>Byt enhet för rundan</span><span class="map-row-value">Överlämna</span></a>
       <button class="map-row map-row-next" data-clubs-open><span>Mina klubbor</span><span class="map-row-value" data-clubs-count></span></button>
-      <a class="map-row map-row-next" href="${hubUrl('statistik')}"><span>Statistik</span><span class="map-row-value">Hela ditt spel</span></a>
-      <a class="map-row map-row-next" href="${hubUrl(`statistik/banor/${encodeURIComponent(slug)}`)}"><span>Topplista &amp; banstatistik</span><span class="map-row-value">Den här banan</span></a>
-      <a class="map-row map-row-next" href="${hubUrl('vanner')}"><span>Vänner</span><span class="map-row-value">Jämför spel</span></a>
-      <a class="map-row map-row-next" data-course-stats style="display:none" href="${hubUrl('statistik')}"><span data-course-stats-name></span><span class="map-row-value" data-course-stats-count></span></a>
+      <a class="map-row map-row-next" data-leave-guard href="${hubUrl('statistik')}"><span>Statistik</span><span class="map-row-value">Hela ditt spel</span></a>
+      <a class="map-row map-row-next" data-leave-guard href="${hubUrl(`statistik/banor/${encodeURIComponent(slug)}`)}"><span>Topplista &amp; banstatistik</span><span class="map-row-value">Den här banan</span></a>
+      <a class="map-row map-row-next" data-leave-guard href="${hubUrl('vanner')}"><span>Vänner</span><span class="map-row-value">Jämför spel</span></a>
+      <a class="map-row map-row-next" data-course-stats data-leave-guard style="display:none" href="${hubUrl('statistik')}"><span data-course-stats-name></span><span class="map-row-value" data-course-stats-count></span></a>
     </div>
     <div class="map-menu-pane" data-menu-pane="visning" role="tabpanel" hidden>
       <h3>Skärm & hand</h3>
@@ -490,11 +490,12 @@ root.innerHTML = `
       </div>
       <button class="map-action map-download" data-download>Spara banan för offline</button>
       <h3>Byt läge</h3>
-      <a class="map-row map-row-next" data-full data-leave-guard>Detaljerad 3D</a>
-      <a class="map-row map-row-next" data-play data-leave-guard>Öppna simulatorn</a>
+      <a class="map-row map-row-next" data-full data-leave-guard><span>Detaljerad 3D</span><span class="map-row-value">Öppna</span></a>
+      <a class="map-row map-row-next" data-play data-leave-guard><span>Öppna simulatorn</span><span class="map-row-value">Spela</span></a>
       <h3>Navigering</h3>
-      <a class="map-row map-row-next" data-club-overview href="${hubUrl(`klubb/${encodeURIComponent(clubIdFor(slug))}?bana=${encodeURIComponent(slug)}&lage=karta`)}">Till klubbsidan</a>
-      <a class="map-row map-row-next" data-home href="${hubUrl()}">Alla klubbar</a>
+      <a class="map-row map-row-next" data-club-overview data-leave-guard href="${hubUrl(`klubb/${encodeURIComponent(clubIdFor(slug))}?bana=${encodeURIComponent(slug)}&lage=karta`)}"><span>Till klubbsidan</span><span class="map-row-value">Översikt</span></a>
+      <a class="map-row map-row-next" data-settings-link data-leave-guard href="${hubUrl('installningar')}"><span>Inställningar</span><span class="map-row-value">Konto &amp; enhet</span></a>
+      <a class="map-row map-row-next" data-home data-leave-guard href="${hubUrl()}"><span>Alla klubbar</span><span class="map-row-value" data-home-note>Startsida</span></a>
       <button class="map-action" data-diary hidden>Spara provrundans logg</button>
     </div>
   </section>`;
@@ -1104,11 +1105,15 @@ async function start() {
     const playTarget = `${BASE}${playUrl(slug, { hole: h.n, tee: state.tee + 1 })}`;
     if (ui.play.getAttribute('href') !== playTarget) {
       ui.play.href = playTarget;
-      ui.play.textContent = `Spela hål ${h.n} i simulatorn`;
+      const playLabel = ui.play.querySelector('span:first-child');
+      if (playLabel) playLabel.textContent = `Spela hål ${h.n} i simulatorn`;
+      else ui.play.textContent = `Spela hål ${h.n} i simulatorn`;
     }
     if (ui.full.getAttribute('href') !== detailedTarget) {
       ui.full.href = detailedTarget;
-      ui.full.textContent = `Utforska hål ${h.n} i Detaljerad 3D`;
+      const fullLabel = ui.full.querySelector('span:first-child');
+      if (fullLabel) fullLabel.textContent = `Utforska hål ${h.n} i Detaljerad 3D`;
+      else ui.full.textContent = `Utforska hål ${h.n} i Detaljerad 3D`;
     }
     if (ui.clubOverview) {
       const clubHref = hubUrl(`klubb/${encodeURIComponent(clubIdFor(slug))}?bana=${encodeURIComponent(slug)}&lage=karta&hal=${h.n}&tee=${state.tee + 1}`);
@@ -1728,19 +1733,32 @@ async function start() {
   }
   ui.cleanExit.onclick = () => setCleanView(false);
   if (ui.menuClean) ui.menuClean.onclick = () => setCleanView(true);
-  function setShortcutsOpen(open) {
+  let shortcutsReturnTo = null;
+  function setShortcutsOpen(open, { restoreFocus = false, opener = null } = {}) {
     const next = Boolean(open);
+    const wasOpen = !ui.shortcutsPop.hidden;
     ui.shortcutsPop.hidden = !next;
     for (const btn of ui.shortcutsBtns) btn.setAttribute('aria-expanded', String(next));
-    if (next) ui.shortcutsPop.querySelector('[data-shortcuts-close]')?.focus({ preventScroll: true });
+    if (next) {
+      shortcutsReturnTo = opener || ui.shortcutsBtns.find(b => b.offsetParent !== null) || null;
+      ui.shortcutsPop.querySelector('[data-shortcuts-close]')?.focus({ preventScroll: true });
+    } else if (restoreFocus && wasOpen) {
+      const target = shortcutsReturnTo?.offsetParent !== null
+        ? shortcutsReturnTo
+        : ui.shortcutsBtns.find(b => b.offsetParent !== null);
+      shortcutsReturnTo = null;
+      target?.focus({ preventScroll: true });
+    } else {
+      shortcutsReturnTo = null;
+    }
   }
   for (const btn of ui.shortcutsBtns) {
     btn.onclick = event => {
       event.stopPropagation();
-      setShortcutsOpen(ui.shortcutsPop.hidden);
+      setShortcutsOpen(ui.shortcutsPop.hidden, { opener: btn, restoreFocus: !ui.shortcutsPop.hidden });
     };
   }
-  $('[data-shortcuts-close]').onclick = () => setShortcutsOpen(false);
+  $('[data-shortcuts-close]').onclick = () => setShortcutsOpen(false, { restoreFocus: true });
   document.addEventListener('pointerdown', event => {
     if (!ui.shortcutsPop.hidden && !ui.shortcutsPop.contains(event.target) && !event.target.closest('[data-shortcuts-btn], [data-shortcuts-btn-alt]')) {
       setShortcutsOpen(false);
@@ -1972,8 +1990,18 @@ async function start() {
   ui.deskCourse.textContent = course.name;
   ui.deskCollapse.onclick = toggleDeskRail;
   ui.deskOpen.onclick = toggleDeskRail;
-  for (const btn of ui.deskRail.querySelectorAll('[data-desk-tab]')) {
+  const deskTabs = [...ui.deskRail.querySelectorAll('[data-desk-tab]')];
+  for (const [index, btn] of deskTabs.entries()) {
     btn.onclick = () => selectDeskTab(btn.dataset.deskTab);
+    btn.onkeydown = event => {
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: deskTabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const choice = deskTabs[(next + deskTabs.length) % deskTabs.length];
+      choice.focus();
+      choice.click();
+    };
   }
   desktopQuery.addEventListener('change', () => {
     state.deskOpen = desktopQuery.matches;
@@ -2063,7 +2091,7 @@ async function start() {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (root.classList.contains('is-clean')) { event.preventDefault(); setCleanView(false); return; }
-      if (!ui.shortcutsPop.hidden) { event.preventDefault(); setShortcutsOpen(false); return; }
+      if (!ui.shortcutsPop.hidden) { event.preventDefault(); setShortcutsOpen(false, { restoreFocus: true }); return; }
       if (panels.current) { event.preventDefault(); panels.back(); return; }
       if (state.target) { event.preventDefault(); setAim(null); refreshNumbers(); invalidate(); return; }
       if (state.greenView) { event.preventDefault(); recentre(); return; }
@@ -2095,7 +2123,7 @@ async function start() {
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target?.closest?.('[data-wheel-list]') && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) return;
-    if (event.key === '?') { event.preventDefault(); setShortcutsOpen(ui.shortcutsPop.hidden); return; }
+    if (event.key === '?') { event.preventDefault(); setShortcutsOpen(ui.shortcutsPop.hidden, { restoreFocus: !ui.shortcutsPop.hidden }); return; }
     if (lower === 'i') { event.preventDefault(); if (isDesktop()) toggleDeskRail(); else openTool(ui.holeSheet, ui.holeTool); return; }
     if (lower === 'b') { event.preventDefault(); openTool(ui.holeSheet, ui.holeTool); return; }
     if (lower === 'g') { event.preventDefault(); if (state.mode === 'hole') { if (state.greenView) recentre(); else frameGreen(); } return; }
@@ -2457,7 +2485,8 @@ async function start() {
   }
 
   function refreshMenu() {
-    $('[data-home]').textContent = roundUnderWay() ? 'Till startmenyn · rundan sparas' : 'Till startmenyn';
+    const homeNote = $('[data-home-note]');
+    if (homeNote) homeNote.textContent = roundUnderWay() ? 'Rundan sparas' : 'Startsida';
     $('[data-live-transfer]').hidden = !(getCloudState().user && roundUnderWay());
     const hasHole = state.mode === 'hole';
     ui.menuTitle.textContent = course.name;
@@ -2802,7 +2831,7 @@ async function start() {
     const deskScoreTab = ui.deskRail.querySelector('[data-desk-tab="score"]');
     if (deskScoreTab) deskScoreTab.textContent = scoreBadge;
     ui.scoreSum.textContent = totals.played
-      ? [`${totals.strokes} slag`, totals.strokes ? toPar : null, totals.points === null ? null : `${totals.points} poäng`, totals.putts ? `${totals.putts} putt` : null].filter(Boolean).join(' · ')
+      ? [`${totals.strokes} slag`, totals.strokes ? toPar : null, totals.points === null ? null : `${totals.points} poäng`, totals.putts ? `${totals.putts} ${totals.putts === 1 ? 'putt' : 'puttar'}` : null].filter(Boolean).join(' · ')
       : round.endedAt ? 'Rundan är avslutad' : roundUnderWay() ? 'Rundan är igång · inga hål förda' : 'Rundan har inte börjat';
     ui.scoreStats.textContent = [totals.fairwaysTried ? `Fairway ${totals.fairways}/${totals.fairwaysTried}` : null,
       totals.greensTried ? `GIR ${totals.greens}/${totals.greensTried}` : null,

@@ -6,13 +6,14 @@
   <title>Integritetspolicy · Banvy</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
-    :root { --bg: #040907; --panel: #0d1a13; --line: rgba(160, 230, 185, 0.16); --ink: #eef5f0; --dim: #9db2a5; --turf: #5fd07a; }
+    :root { color-scheme: dark; --bg: #040907; --panel: #0d1a13; --line: rgba(160, 230, 185, 0.16); --ink: #eef5f0; --dim: #9db2a5; --turf: #5fd07a; --focus: #dafbe3; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: clamp(20px, 5vw, 56px) 20px 64px; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 16px/1.65 Outfit, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: clamp(20px, 5vw, 56px) 20px 64px; }
     main { max-width: 720px; margin: 0 auto; }
     a { color: var(--turf); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 28px; }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 28px; }
     h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
     .meta { color: var(--dim); font-size: 14px; margin: 0 0 28px; }
     section { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; }
