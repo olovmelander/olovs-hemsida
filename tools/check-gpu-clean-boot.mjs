@@ -18,8 +18,13 @@
  * before it fails on someone's GPU. The limit is WebGPU's default (16); phones
  * report the same.                                                          */
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
+import { bootReceiptPath, bootRowProblem, gpuBootIdentity, writeExecution } from './course-reference-execution.mjs';
 
 const args = process.argv.slice(2);
 const flag = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1]; };
@@ -33,15 +38,40 @@ const backends = backendFlag === 'both' ? ['webgpu', 'webgl2'] : [backendFlag];
 const manifest = JSON.parse(fs.readFileSync(new URL('../apps/golf/public/courses/index.json', import.meta.url)));
 const courses = flag('course', null)?.split(',') ?? manifest.courses.map(c => c.slug);
 if (!GPU) console.warn('WARN: BANVY_GPU is not 1; this is a SwiftShader run');
+if (!['hi', 'lo'].includes(QUALITY) || backends.some(b => !['webgpu', 'webgl2'].includes(b))) throw Error('Unknown boot quality or backend');
+const rows = [];
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const report = { schema: 1, started: Date.now(), gpu: GPU, quality: QUALITY, backends, courses, rows, status: 'running',
+  tool: createHash('sha256').update(fs.readFileSync(fileURLToPath(import.meta.url))).digest('hex') };
+// An altered debug query, shader budget or software-only check is a separate experiment.
+const receipt = GPU && !QUERY && MAX_OUTPUTS === 15 ? bootReceiptPath(root, report.started) : null;
+const save = () => { if (receipt) writeExecution(receipt, report); };
+const failedRun = error => { report.status = 'failed'; report.error = String(error.message ?? error); save(); };
+const served = () => gpuBootIdentity(async file => {
+  const response = await fetch(new URL(file, BASE + '/'), { cache: 'no-store', signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw Error(file + ': HTTP ' + response.status);
+  return response.text();
+}, courses);
+save();
+process.once('uncaughtExceptionMonitor', failedRun);
+if (receipt) { report.candidate = await served(); save(); }
 
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
-const rows = [];
 let failed = 0;
 for (const backend of backends) {
   for (const slug of courses) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
     await page.addInitScript(() => {
       window.__vertexOutputs = { max: 0, label: null };
+      if (window.GPUAdapter) {
+        const request = GPUAdapter.prototype.requestDevice;
+        GPUAdapter.prototype.requestDevice = function (...args) {
+          const info = this.info;
+          window.__bootAdapter = { name: [info?.vendor, info?.architecture, info?.description].filter(Boolean).join(' '),
+            fallback: Boolean(info?.isFallbackAdapter ?? this.isFallbackAdapter) };
+          return request.apply(this, args);
+        };
+      }
       if (!('GPUDevice' in window)) return;
       const original = GPUDevice.prototype.createShaderModule;
       GPUDevice.prototype.createShaderModule = function (descriptor) {
@@ -67,10 +97,17 @@ for (const backend of backends) {
       row.bootSeconds = +((Date.now() - started) / 1000).toFixed(1);
       const f0 = await page.evaluate(() => window.V3D.frame());
       await page.waitForFunction(f => window.V3D.frame() >= f + 30, f0, { timeout: 120000 });
-      Object.assign(row, await page.evaluate(() => ({
-        active: window.V3D.stats.backend, prep: window.V3D.perf().gpuPreparation ?? null,
-        vertexOutputs: window.__vertexOutputs,
-      })));
+      Object.assign(row, await page.evaluate(first => {
+        const api = window.V3D, active = api.stats.backend, quality = api.quality();
+        let adapter = window.__bootAdapter;
+        if (active === 'webgl2') {
+          const gl = document.querySelector('body > canvas')?.getContext('webgl2');
+          const debug = gl?.getExtension('WEBGL_debug_renderer_info');
+          adapter = { name: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null };
+        }
+        return { active, actualSlug: api.course().slug, quality: quality.lowq ? 'lo' : 'hi', qualityLocked: quality.qualityLocked,
+          frames: api.frame() - first, adapter, prep: api.perf().gpuPreparation ?? null, vertexOutputs: window.__vertexOutputs };
+      }, f0));
     } catch (error) {
       row.bootError = String(error).split('\n')[0];
     }
@@ -80,6 +117,10 @@ for (const backend of backends) {
     if (errors.length) problems.push(`${errors.length} console error(s): ${errors[0]}`);
     if (row.vertexOutputs?.max > MAX_OUTPUTS) problems.push(`a vertex stage has ${row.vertexOutputs.max} outputs (> ${MAX_OUTPUTS})`);
     row.ok = problems.length === 0;
+    if (row.ok && receipt) {
+      const problem = bootRowProblem(row, QUALITY, backend);
+      if (problem) { row.ok = false; row.bootError = problem; problems.push(problem); }
+    }
     if (!row.ok) failed++;
     rows.push(row);
     console.log(`${row.ok ? 'ok  ' : 'FAIL'} ${backend.padEnd(6)} ${slug.padEnd(28)} boot ${row.bootSeconds ?? '-'} s`
@@ -90,6 +131,11 @@ for (const backend of backends) {
   }
 }
 await browser.close();
-if (OUT) fs.writeFileSync(OUT, JSON.stringify({ when: new Date().toISOString(), gpu: GPU, rows }, null, 2));
+if (receipt && !isDeepStrictEqual(await served(), report.candidate)) throw Error('The served player or course changed during the GPU boots');
+report.status = 'complete';
+report.when = new Date().toISOString();
+save();
+process.removeListener('uncaughtExceptionMonitor', failedRun);
+if (OUT) writeExecution(OUT, report);
 console.log(failed ? `${failed} of ${rows.length} boots failed` : `all ${rows.length} boots clean`);
 process.exit(failed ? 1 : 0);

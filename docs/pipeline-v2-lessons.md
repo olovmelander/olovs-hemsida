@@ -249,6 +249,30 @@ The final placements also undergo the original one-to-one crown match on that fr
 
 The Worker deploy runs independently of the course-production workflow. Checking only the current push would miss an inadmissible course followed by an unrelated commit. The deploy now checks every retained ground against the course currently served before it applies migrations or uploads assets. An identical served population and physical course can stay online through a UI change. New deployments and changed courses need their own evidence. The deployed `course-placement-release.json` carries the retained decision dates and benchmark pins through later pushes and manual deployments.
 
+- **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
+independent survey controls. The map bake verified the number of campus parts without establishing who
+operates each building. Reference qualification now reports those outstanding source and facility facts
+alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
+manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
+or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
+
+### First pictures of the unprepared candidate, 6 December 2026
+
+The newly promoted Tjusta pack `0a1c3f9a` correctly dropped its predecessor's GPU products. The former
+quality step stopped before the first pictures on the missing detailed water preparation. On the same
+source, the preliminary gate verifies the pack, course and ground bytes against the passed validation, lists
+the pending product, and allows the first pictures. Ordinary quality remains red. The post-bake release
+check independently rejects missing or stale products. On the previous served renderer, the real Stadium
+and Castle both verified all four prepared product families. Removing only Stadium's existing water from
+a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
+still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
+
+Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
+
+A shared visual change reopened qualification on all twelve grounds. For eight of them the initial instruction to take release pictures ended immediately at a missing production profile. The release check and Course Doctor now report the profile or dated photo pin that the camera needs before a GPU is reserved. The photographer uses the same prerequisite, and a ground with its sources ready still proceeds to the blind review.
+
+The 6 December fleet boot reported successful WebGPU and WebGL2 frames at HI and LO. The elapsed steps were 677 and 397 seconds. Its report recorded the course names and URLs but lacked the identity of the served player, pack and prepared products. The normal boot now captures those identities before and after the run. The reference Doctor also requires the exact clean rehearsal, its step logs and current generated documentation.
+
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 
 The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s

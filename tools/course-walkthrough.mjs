@@ -267,7 +267,7 @@ export function groundFacts(groundId) {
     roofs: roofs ? { measured: roofs.buildings.filter(b => b.roof).length } : null,
     facilities: facilities ? { parts: facilities.facilities.map(f => f.id), bytes: facilities.asset.bytes,
       triangles: sum(facilities.facilities.map(f => f.triangles ?? 0)) || facilities.triangles || report.summary?.facilities?.triangles || null } : null,
-    sand, age, trees: treeFacts(groundId, ROOT), quality: { errors: report.errors.length, warnings: report.warnings.length,
+    sand, age, trees: treeFacts(groundId, ROOT), quality: { errors: report.errors.length, errorMessages: report.errors, warnings: report.warnings.length,
       unplaced: quality.filter(line => !/ h\d+:/.test(line)), summary: report.summary },
     release: { policy: workflow?.releasePolicy ?? null, acceptance, visual: currentVisualAdmission(ROOT, workflow),
       blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
@@ -476,6 +476,19 @@ export function merge(text, generated) {
     out = out.replace(pattern(name), () => wrap(name, body));
   }
   return out;
+}
+
+/** Reuse the writer's exact generated blocks and editable placeholder policy in release admission. */
+export function documentFinding(root, file, generated, about, run) {
+  try {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    const next = merge(text, generated());
+    if (text !== next) throw Error('generated content has changed');
+    if (about === 'walkthrough' && text.includes(PROMPT)) throw Error('an authored section still contains its placeholder');
+    return { level: 'ok', about, text: file + ' is current', evidence: file };
+  } catch (error) {
+    return { level: 'broken', about, text: file + ': ' + error.message, evidence: file, run };
+  }
 }
 
 /* --------------------------------------------------------------- catalogue */
