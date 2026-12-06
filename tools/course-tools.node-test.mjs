@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { pinnedFiles, pinProduction } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
@@ -15,7 +16,9 @@ import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course
 import { NOT_REHEARSED, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
-import { examine, grounds, privateData } from './course-doctor.mjs';
+import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, sandAgeFindings, treeFinding } from './course-doctor.mjs';
+import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
+import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
@@ -372,8 +375,10 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const missingReceipts = ['brohofbuild', 'brohofcastlebuild']
     .filter(build => JSON.parse(fs.readFileSync(path.join(ROOT, build, 'mapping/ring-review.json'))).schemaVersion === 2)
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
-  assert.deepEqual(broHof.filter(finding => finding.level === 'broken' || finding.level === 'todo').map(finding => `${finding.about}: ${finding.text}`), missingReceipts,
-    'the doctor identifies each dated review that lacks rendered evidence');
+  const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
+    fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
+  assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level)).map(f => `${f.about}: ${f.text}`).sort(),
+    [...missingReceipts, ...expectedEdges].sort(), 'the doctor returns the named review and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -449,6 +454,94 @@ test('every published ground\'s phone map is current: its frame, its pictures an
     assert.ok(findings.some(f => f.about === 'map pictures' && f.level === 'ok'), `${ground} has its map pictures`);
   }
   assert.ok(mapFindings('bro-hof').some(f => f.about === 'map buildings' && f.level === 'ok'), 'a ground with its own buildings has their copy');
+});
+
+test('named tree readiness reads the active benchmark and its actual authority', async () => {
+  const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
+  assert.equal(tjusta.ready, false);
+  assert.match(tjusta.next.text, /automatic trees/);
+  assert.equal(bro.ready, false);
+  assert.match(bro.next.text, /0\.784.*0\.807.*166.*Publish if better/);
+  assert.equal(bro.next.stage, 7);
+  assert.ok(bro.next.evidence && bro.next.history.record && bro.candidate);
+  assert.equal(joh.ready, true);
+  assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
+  assert.equal(norr.ready, true);
+  assert.match(norr.findings[0].text, /0\.938.*0\.938.*112.*gate met/);
+  assert.match(treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' }).text, /missing held-out score/);
+  const age = sandAgeFindings({ slug: 'tjusta', build: 'tjustabuild', deckGround: { bunkers: { flat: [] } } }, null, 'tjustabuild');
+  assert.equal(age[0].level, 'todo');
+  assert.match(age[0].text, /not run/);
+});
+
+test('an unreadable tree record fails the fleet CLI and leaves the next ground in the report', t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-invalid-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const file = path.join(tmp, 'corrupt.mjs');
+  fs.writeFileSync(file, `import fs from 'node:fs'; const read = fs.readFileSync; fs.readFileSync = function(file, ...args) {
+    if (String(file).replaceAll('\\\\','/').endsWith('course-workflows/bro-hof/trees.json')) return '{invalid';
+    return read.call(this, file, ...args); };`);
+  const child = spawnSync(process.execPath, ['--import', pathToFileURL(file).href, 'tools/course-doctor.mjs', '--ready', 'trees', '--json'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(child.status, 1, child.stderr);
+  const reports = JSON.parse(child.stdout);
+  assert.equal(reports.length, grounds().length);
+  assert.match(reports.find(r => r.groundId === 'bro-hof').next.text, /cannot inspect bro-hof/);
+  assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
+});
+
+test('public evidence binds each routing and the independent smoke control to the built player', async t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-public-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const dist = path.join(tmp, 'apps/golf/dist'), dir = path.join(tmp, 'evidence');
+  for (const folder of [dir, path.join(tmp, 'tools'), ...['courses', 'models'].map(s => path.join(dist, s))]) fs.mkdirSync(folder, { recursive: true });
+  const revisions = { tjusta: 't1', 'bro-hof-stadium': 's1' }, slugs = Object.keys(revisions);
+  fs.writeFileSync(path.join(dist, 'index.html'), '<script type="module" src="/assets/app-A123.js"></script>');
+  fs.writeFileSync(path.join(dist, 'course-startup-build.json'), JSON.stringify({ revisions }));
+  for (const file of ['courses/index.json', 'courses/v2-index.json', 'models/map-land.json', 'models/map-buildings.json']) fs.copyFileSync(path.join(ROOT, 'apps/golf/public', file), path.join(dist, file));
+  const diagnostic = fs.readFileSync(path.join(ROOT, 'tools/check-live-course.mjs'));
+  fs.writeFileSync(path.join(tmp, 'tools/check-live-course.mjs'), diagnostic);
+  const local = file => fs.promises.readFile(path.join(dist, file), 'utf8');
+  const record = { version: 1, base: LIVE_COURSE_URL, kind: 'live', status: 'passed', slugs: ['tjusta'], control: slugs[1], failures: [],
+    tool: createHash('sha256').update(diagnostic).digest('hex'), candidate: await courseCheckIdentity(local, slugs) };
+  const inspect = () => publicCheckFinding({ root: tmp, dir, kind: 'live', groundId: 'tjusta', slugs: ['tjusta'], revisions });
+  const save = (number, change) => fs.writeFileSync(path.join(dir, `live-${number}-tjusta-test.json`), JSON.stringify({ ...record, ...change }));
+  save(1, { base: 'http://localhost:8620/' });
+  assert.equal((await inspect()).level, 'todo');
+  save(2, {});
+  assert.equal((await inspect()).level, 'ok');
+  save(3, { control: null });
+  assert.equal((await inspect()).level, 'broken');
+  save(4, {});
+  fs.writeFileSync(path.join(dist, 'index.html'), '<script type="module" src="/assets/app-B234.js"></script>');
+  assert.equal((await inspect()).level, 'todo');
+  save(5, { status: 'failed', failures: ['campus missing'] });
+  assert.match((await inspect()).text, /campus missing/);
+});
+
+test('map readiness detects changed published buildings on either ground', t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-doctor-map-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const pub = 'apps/golf/public/';
+  const copy = rel => {
+    const target = path.join(tmp, rel);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, rel), target);
+  };
+  for (const id of ['tjusta', 'bro-hof']) {
+    for (const p of ['courses/v2-index.json', 'models/map-land.json', 'models/map-buildings.json']) copy(pub + p);
+    const entry = JSON.parse(fs.readFileSync(path.join(ROOT, pub, 'courses/v2-index.json'))).courses.find(c => c.groundId === id);
+    copy(pub + entry.manifest.url);
+    copy(pub + JSON.parse(fs.readFileSync(path.join(ROOT, pub, entry.manifest.url))).groundManifest.url);
+    const club = JSON.parse(fs.readFileSync(path.join(ROOT, pub, 'models/map-buildings.json'))).grounds[id];
+    for (const source of club.sources) copy(source.path);
+    copy(pub + club.file);
+    assert.ok(mapFindings(id, tmp).some(f => f.about === 'map buildings' && f.level === 'ok'));
+    fs.appendFileSync(path.join(tmp, pub, club.file), ' ');
+    const failure = mapFindings(id, tmp).find(f => f.about === 'map buildings');
+    assert.equal(failure.level, 'broken');
+    assert.match(failure.text, /changed building payload/);
+    assert.ok(failure.run);
+  }
 });
 
 test('the rebuild bakes the phone map\'s pictures and the club\'s buildings after a republished ground', async () => {
