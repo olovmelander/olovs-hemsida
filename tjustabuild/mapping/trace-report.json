@@ -1865,7 +1865,7 @@
   {
    "hole": 5,
    "kind": "fairway",
-   "area": 6212,
+   "area": 5445,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -1897,11 +1897,11 @@
    "continuousEdge": {
     "reviewedPerimeter": true,
     "photoFit": {
-     "dPrime": 1.85,
-     "meanShift": 0.1,
-     "rmsShift": 0.26,
-     "weakShare": 0.34,
-     "meanEdge": 0.44
+     "dPrime": 2.13,
+     "meanShift": 0.08,
+     "rmsShift": 0.24,
+     "weakShare": 0.2,
+     "meanEdge": 0.58
     },
     "boundaryInterpretationUncertaintyMetres": 2,
     "seedSha256": "db3fa55bda3f682cd352efb9a801195cc4c7b0cb5928fdf5d53572cef471f97f",
@@ -2399,7 +2399,7 @@
   {
    "hole": 10,
    "kind": "fairway",
-   "area": 5998,
+   "area": 4284,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -2436,6 +2436,26 @@
      "meanEdge": 0.58
     },
     "boundaryInterpretationUncertaintyMetres": 2,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "north-w-2025.tif",
+     "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668719,
+      6611254
+     ],
+     "excludedSide": [
+      668693,
+      6611217
+     ]
+    },
     "seedSha256": "e283c2bb7f8f8f56006d17c1c67cb23465c375a82a3e897a9c2434ec8d271c87",
     "flight": "orto-o2-2025"
    }
@@ -2443,7 +2463,7 @@
   {
    "hole": 11,
    "kind": "fairway",
-   "area": 3102,
+   "area": 4274,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -2477,13 +2497,13 @@
    "continuousEdge": {
     "reviewedPerimeter": true,
     "photoFit": {
-     "dPrime": 1.5,
-     "meanShift": -0.0,
-     "rmsShift": 0.18,
-     "weakShare": 0.38,
-     "meanEdge": 0.36
+     "dPrime": 1.49,
+     "meanShift": 0.01,
+     "rmsShift": 0.38,
+     "weakShare": 0.58,
+     "meanEdge": 0.23
     },
-    "boundaryInterpretationUncertaintyMetres": 2,
+    "boundaryInterpretationUncertaintyMetres": 4,
     "seedSha256": "beee471a88f6120599b2ea3f99a0839cbea4ba8d3a2c255509136a8c476805e3",
     "flight": "orto-o2-2025"
    }
@@ -2491,7 +2511,7 @@
   {
    "hole": 11,
    "kind": "fairway",
-   "area": 7234,
+   "area": 6648,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -2525,6 +2545,26 @@
    "continuousEdge": {
     "acceptedArcs": 3,
     "reviewedArcs": 1,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668675,
+      6610718
+     ],
+     "excludedSide": [
+      668708,
+      6610694
+     ]
+    },
     "seedSha256": "4a1b063ef57b09cacbb050ac11ce465a6196d79506c801c6e353740047c2bcdc",
     "flight": "orto-o2-2025"
    }
@@ -2532,7 +2572,7 @@
   {
    "hole": 12,
    "kind": "fairway",
-   "area": 3966,
+   "area": 3039,
    "dPrime": 1.46,
    "meanShift": -0.03,
    "rmsShift": 0.8,
@@ -2550,6 +2590,26 @@
    "continuousEdge": {
     "acceptedArcs": 2,
     "reviewedArcs": 1,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668615,
+      6610621
+     ],
+     "excludedSide": [
+      668598,
+      6610627
+     ]
+    },
     "seedSha256": "36723949cecb443aebf02d63de8bc5d6ea8eb10c4de6300d64f9d23785a74d98",
     "flight": "orto-o2-2025"
    }
@@ -2627,7 +2687,7 @@
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 5220,
+   "area": 5151,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
