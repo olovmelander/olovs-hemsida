@@ -1052,20 +1052,34 @@ expect(golferProblems.length === 0, `the whole round without a console error${go
 await roundContext.close();
 
 const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const detailedDesktop = await desktopContext.newPage();
-await detailedDesktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
-await detailedBoot(detailedDesktop, 'a plain course link on a computer');
-await detailedDesktop.close();
-/* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 const desktop = await desktopContext.newPage();
-await desktop.goto(BASE, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
-expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'every club\'s page on a computer offers Lätt 3D');
+await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
+await detailedBoot(desktop, 'a plain course link on a computer');
+// The actual desktop frame has drawn. Return in the visitor's tab. On software
+// stop submitting frames for the outgoing course while the new document loads.
+if (!GPU) await desktop.evaluate(() => window.V3D?.harness().renderer.setAnimationLoop(null));
+/* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
+async function openDesktopClub(url) {
+  await desktop.goto(url, { waitUntil: 'domcontentloaded' });
+  const first = desktop.locator('#home:visible .home-club:visible').first();
+  try {
+    await first.click({ timeout: 60000 });
+    await desktop.locator('#courseSheet[open]').waitFor();
+  } catch (cause) {
+    const state = await desktop.evaluate(() => ({
+      url: location.href, ready: document.readyState, visibility: document.visibilityState,
+      hub: document.body.classList.contains('hub'), clubs: document.querySelectorAll('#home .home-club').length,
+      sheet: !!document.querySelector('#courseSheet[open]'),
+    }));
+    throw new Error(`Desktop could not choose a club after opening ${url}: ${JSON.stringify(state)}`, { cause });
+  }
+}
+await openDesktopClub(BASE);
+expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1 &&
+  await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed',
+  'every club\'s page on a computer offers Lätt 3D and remembers the detailed visit');
 /* Since 27 November #karta leads to the one lobby, and a club chosen there opens in Lätt 3D. */
-await desktop.goto(`${BASE}#karta`, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
+await openDesktopClub(`${BASE}#karta`);
 expect(await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'map' && /lage=karta/.test(desktop.url()),
   'the catalogue keeps the selected mode visible while choosing a club');
 await desktopContext.close();
