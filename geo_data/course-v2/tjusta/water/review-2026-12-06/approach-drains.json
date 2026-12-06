@@ -82,7 +82,54 @@
         "april",
         "may",
         "east"
-      ]
+      ],
+      "photoTransects": [
+        {
+          "index": 4,
+          "centre": [
+            669506.75,
+            6611190.5
+          ],
+          "normal": [
+            -1,
+            0
+          ]
+        },
+        {
+          "index": 5,
+          "centre": [
+            669507.375,
+            6611191.7
+          ],
+          "normal": [
+            -1,
+            0
+          ]
+        },
+        {
+          "index": 6,
+          "centre": [
+            669507.875,
+            6611192.9
+          ],
+          "normal": [
+            -1,
+            0
+          ]
+        },
+        {
+          "index": 7,
+          "centre": [
+            669508.375,
+            6611194.1
+          ],
+          "normal": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "photoTransectBasis": "The source way turns before the physical southern hook. Four east-west sections cross the dark bed like the adjoining northern transects. April 2021 and May 2023 each resolve both margins at all four northings. June 2025 corroborates the bend with more vegetation."
     },
     {
       "id": "fifth-northern-crossing",
@@ -813,5 +860,40 @@
       ],
       "sectionsUsingAdjacentReadings": 5
     }
+  },
+  "fifthApproachHook": {
+    "previousFoldEpsg3006": [
+      669507.09,
+      6611193.13
+    ],
+    "oldCrossingTransects": [
+      5,
+      6
+    ],
+    "oldCrossingBankSegments": [
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "datedNativeBedWidthsMetres": {
+      "april": [
+        2.92,
+        2.7,
+        2.36,
+        2.66
+      ],
+      "may": [
+        3.43,
+        2.58,
+        3.08,
+        2.82
+      ]
+    },
+    "method": "Four parallel transects, indices 4 to 7, cross the June vegetation and both leaf-off bed edges. Their seed centres select the corresponding dark feature. The registered band-four samples determine the two bank coordinates. The other 45 transects retain their original coordinates."
   }
 }

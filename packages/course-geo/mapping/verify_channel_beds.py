@@ -58,11 +58,9 @@ def measured_channel(line, reach, flights):
     samples = [native_nir(dataset, points[:,:,0], points[:,:,1]) for dataset in flights]
     tie = np.array(reach["searchCentres"])
     seeds = np.interp(distances, tie[:,0], tie[:,1])
-    edges = []
-    for i, seed in enumerate(seeds):
+    def dated_edges(profiles, seed):
         readings = []
-        for rows in samples:
-            profile = rows[i]
+        for profile in profiles:
             floor = np.median(profile[np.abs(across-seed) < .7])
             outside = np.median(profile[(np.abs(across-seed) > 5) & (np.abs(across-seed) < 8)])
             if outside - floor < 18:
@@ -70,13 +68,33 @@ def measured_channel(line, reach, flights):
             pair = banks(profile, across, seed, (outside + floor) / 2)
             if pair and .4 <= pair[1]-pair[0] <= 9:
                 readings.append(pair)
-        edges.append(np.median(readings, axis=0) if len(readings) >= 2 else None)
+        return np.median(readings, axis=0) if len(readings) >= 2 else None
+
+    edges = [dated_edges((rows[i] for rows in samples), seed) for i, seed in enumerate(seeds)]
     pairs = []
     for i, (centre, normal) in enumerate(zip(centres, normals)):
         adjacent = [e for e in edges[max(0,i-2):i+3] if e is not None]
         if not adjacent:
             raise ValueError(f"{reach['id']} at {distances[i]:.1f} m has no corroborated bank nearby")
         pairs.append(np.round(centre + np.median(adjacent, axis=0)[:,None]*normal, 2).tolist())
+    # A mapped corner can turn ahead of the actual bed. Read locally registered
+    # photo transects directly, keeping neighbouring sections in their original frames.
+    specified = set()
+    for section in reach.get("photoTransects", []):
+        i = section["index"]
+        if not isinstance(i, int) or not 0 <= i < len(pairs) or i in specified:
+            raise ValueError(f"{reach['id']}: invalid photo transect index {i}")
+        specified.add(i)
+        centre = np.asarray(section["centre"], dtype=float)
+        normal = np.asarray(section["normal"], dtype=float)
+        if centre.shape != (2,) or normal.shape != (2,) or not np.isfinite([centre, normal]).all() or normal @ normals[i] <= 0:
+            raise ValueError(f"{reach['id']}: invalid or reversed photo transect {i}")
+        normal /= np.linalg.norm(normal)
+        points = centre + across[:,None] * normal
+        measured = dated_edges((native_nir(dataset, points[:,0], points[:,1]) for dataset in flights), 0)
+        if measured is None:
+            raise ValueError(f"{reach['id']}: fewer than two dated banks at photo transect {i}")
+        pairs[i] = np.round(centre + measured[:,None]*normal, 2).tolist()
     return pairs, sum(pair is None for pair in edges)
 
 

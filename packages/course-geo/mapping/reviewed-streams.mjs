@@ -1,4 +1,38 @@
 import { createHash } from 'node:crypto';
+import { onSegment, segmentsIntersect } from './segments.mjs';
+
+function assertBankTopology(id, banks) {
+  const edges = [];
+  function add(a, b, label) {
+    if (a[0] === b[0] && a[1] === b[1]) throw new Error(`Collapsed ${label} in ${id}`);
+    edges.push({ a, b, label, minX: Math.min(a[0], b[0]), maxX: Math.max(a[0], b[0]),
+      minY: Math.min(a[1], b[1]), maxY: Math.max(a[1], b[1]) });
+  }
+  for (const [i, [a, b]] of banks.entries()) {
+    add(a, b, `transect ${i}`);
+    if (i) {
+      add(banks[i - 1][0], a, `first bank ${i - 1} to ${i}`);
+      add(banks[i - 1][1], b, `second bank ${i - 1} to ${i}`);
+    }
+  }
+  edges.sort((a, b) => a.minX - b.minX);
+  for (let i = 0; i < edges.length; i++) {
+    const before = edges[i];
+    for (let j = i + 1; j < edges.length && edges[j].minX <= before.maxX; j++) {
+      const after = edges[j];
+      if (after.minY > before.maxY || before.minY > after.maxY) continue;
+      const joint = [before.a, before.b].find(p => p === after.a || p === after.b);
+      if (joint) {
+        const otherBefore = before.a === joint ? before.b : before.a;
+        const otherAfter = after.a === joint ? after.b : after.a;
+        if (!onSegment(joint, otherBefore, otherAfter) && !onSegment(joint, otherAfter, otherBefore)) continue;
+      }
+      if (segmentsIntersect(before.a, before.b, after.a, after.b)) {
+        throw new Error(`Crossed reviewed banks in ${id}: ${before.label} intersects ${after.label}`);
+      }
+    }
+  }
+}
 
 function portion(line, start, end) {
   let distance = 0;
@@ -65,6 +99,7 @@ export function applyReviewedStreams(streams, features, local) {
       });
       const widths = banks.map(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]));
       if (widths.some(width => !(width > 0))) throw new Error(`Coincident banks in ${feature.id}`);
+      assertBankTopology(feature.id, banks);
       const line = banks.map(([a, b]) => [+(0.5 * (a[0] + b[0])).toFixed(2), +(0.5 * (a[1] + b[1])).toFixed(2)]);
       result.push({ id: feature.id, kind: stream.kind, sourceWayId: stream.id, line,
         w: +widths.toSorted((a, b) => a - b)[Math.floor(widths.length / 2)].toFixed(2), reviewedBanks: banks, observation,

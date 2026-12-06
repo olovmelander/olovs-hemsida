@@ -17,6 +17,25 @@ const streams = applyReviewedStreams(ways, reviews, local);
 const observed = streams.find(s => s.id === 'wet-reach-12-13');
 
 describe('observed stream reaches', () => {
+  it('rejects the original folded H5 banks and keeps the photographed bend between its two neighbours', () => {
+    const records = structuredClone(reviews);
+    const pairs = records.find(f => f.id === 'fifth-approach-channel').geometry.coordinates;
+    expect(pairs.slice(3, 9)).toEqual([
+      [[669506.78, 6611188.64], [669505.33, 6611190.07]],
+      [[669508.77, 6611190.5], [669505.58, 6611190.5]],
+      [[669508.81, 6611191.7], [669506.24, 6611191.7]],
+      [[669509.93, 6611192.9], [669506.86, 6611192.9]],
+      [[669510.06, 6611194.1], [669507.22, 6611194.1]],
+      [[669510.23, 6611195.38], [669507.48, 6611195.3]],
+    ]);
+    pairs.splice(4, 4,
+      [[669508.16, 6611190.09], [669506.26, 6611191.95]],
+      [[669509.39, 6611191.41], [669507.18, 6611193.25]],
+      [[669510.07, 6611192.08], [669507.25, 6611192.89]],
+      [[669509.92, 6611193.37], [669506.99, 6611193.28]]);
+    expect(() => applyReviewedStreams(ways, records, local)).toThrow(/Crossed reviewed banks in fifth-approach-channel/);
+    expect(observed.reviewedBanks).toHaveLength(344);
+  });
   it('keeps the photographed beds on five and the range as damp ground, and the head by the third tee dry', () => {
     const model = read('course-model.json');
     for (const [id, sections] of [['fifth-approach-channel', 49], ['range-boundary-channel', 143]]) {
