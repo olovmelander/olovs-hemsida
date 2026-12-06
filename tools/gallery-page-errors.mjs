@@ -6,7 +6,6 @@ export function watchGalleryErrors(page, base) {
   const httpFailures = new Map();
   const consoleErrors = [];
   const pageErrors = [];
-  const firstLine = text => text.split('\n')[0].slice(0, 300);
   let staticHealthMissing = false;
 
   page.on('response', response => {
@@ -20,9 +19,9 @@ export function watchGalleryErrors(page, base) {
     httpFailures.set(url, `HTTP ${status} ${method} ${url}`);
   });
   page.on('console', message => {
-    if (message.type() === 'error') consoleErrors.push({ url: message.location()?.url, text: firstLine(message.text()) });
+    if (message.type() === 'error') consoleErrors.push({ url: message.location()?.url, text: message.text() });
   });
-  page.on('pageerror', error => pageErrors.push(`Page error: ${firstLine(error.message)}`));
+  page.on('pageerror', error => pageErrors.push(`Page error: ${error.message}`));
 
   return (view, field = 'errors') => {
     const problems = new Set([...httpFailures.values(), ...pageErrors]);

@@ -57,11 +57,11 @@ test('a drawn detailed scene fails for a missing flag asset; only the real loopb
   assert.ok(noResponse.fail.includes(health), 'a console message alone cannot establish the expected static response');
   response(page, health, 404);
   error(page, health, 'unhandled application error');
-  page.emit('pageerror', new Error('lost scene'));
+  page.emit('pageerror', new Error('lost scene\noriginal renderer detail'));
   const failed = { fail: 'original capture timeout' };
   record(failed);
   assert.equal(failed.fail, 'original capture timeout');
-  assert.deepEqual(failed.errors, ['Page error: lost scene', 'unhandled application error (' + health + ')']);
+  assert.deepEqual(failed.errors, ['Page error: lost scene\noriginal renderer detail', 'unhandled application error (' + health + ')']);
 });
 
 test('the app is rebuilt between bakes, and the checks read the last build', () => {
