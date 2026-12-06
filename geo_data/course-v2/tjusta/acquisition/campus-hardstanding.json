@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "coordinateSystem": "EPSG:3006",
+  "referenceOnly": true,
+  "sources": [
+    {
+      "window": "north-w-2025",
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "metresPerPixel": 0.16,
+      "sourceItems": [
+        {
+          "id": "o66100_6675_25_mr25",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "collection": "orto-o2-2025"
+        }
+      ]
+    },
+    {
+      "window": "course-2023",
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "metresPerPixel": 0.25,
+      "sourceItems": [
+        {
+          "id": "o66100_6675_25_mr23",
+          "capturedAt": "2023-05-10T08:14:19Z",
+          "collection": "orto-o2-2023"
+        }
+      ]
+    }
+  ],
+  "reviewedOn": "2026-12-06",
+  "sourceGeometry": "tjustabuild/mapping/layer-decisions.json",
+  "reviewedExtent": [
+    668930,
+    6611210,
+    669290,
+    6611460
+  ],
+  "method": "First read unmarked north-up RGB at native resolution on both dates. Digitise the persistent open traffic surfaces, keeping the wooded area, grass islands, exposed rock, southern bale/store area and tank margin outside. Clip building intersections to the same registered mapped footprints used in both players. Close the area at existing approaches. The clipped boundary and joins carry less information than the visible turf edge; no pavement material, depth, legal ownership or public access can be read from these photographs.",
+  "independentRead": "A second reader saw the two unmarked flights before seeing the proposed polygons. They independently identified the traffic corridor between the halls, the loading apron north of the cross hall, the separate west apron and the route along the west of the bale stacks. They identified two grass islands, exposed rock and the changing footprint of the stocks. Persistent tree canopy obscures the northwest residential courtyard. The three stock, garden and tree-covered areas remain unresolved.",
+  "areasSquareMetres": {
+    "clubhouse-north-apron": 438.23,
+    "campus-service-hardstanding": 6479.71,
+    "west-service-apron": 1148.98
+  },
+  "roofCutouts": {
+    "campus-service-hardstanding": 1
+  },
+  "boundaryRepeatability": "Visible verge, building edge and common open pavement agree at both dates. The outer reach of the east stores, covered spots beside the tanks, southern bale area and the exact surface beneath piled material and vehicles cannot be read consistently. The footprint stops before them, without reconstructing the yard beyond it.",
+  "controls": [
+    {
+      "name": "clubhouse north access",
+      "point": [
+        669122,
+        6611377
+      ],
+      "expected": "clubhouse-north-apron"
+    },
+    {
+      "name": "loading apron north of the east hall",
+      "point": [
+        669173,
+        6611351
+      ],
+      "expected": "campus-service-hardstanding"
+    },
+    {
+      "name": "central open yard",
+      "point": [
+        669127,
+        6611316
+      ],
+      "expected": "campus-service-hardstanding"
+    },
+    {
+      "name": "west apron",
+      "point": [
+        669061,
+        6611317
+      ],
+      "expected": "west-service-apron"
+    },
+    {
+      "name": "west rock",
+      "point": [
+        669049,
+        6611287
+      ],
+      "expected": null
+    },
+    {
+      "name": "grass above loading area",
+      "point": [
+        669170,
+        6611376
+      ],
+      "expected": null
+    },
+    {
+      "name": "grass north of west apron",
+      "point": [
+        669057,
+        6611339
+      ],
+      "expected": null
+    },
+    {
+      "name": "tank margin",
+      "point": [
+        669158,
+        6611306
+      ],
+      "expected": null
+    },
+    {
+      "name": "bale stacks",
+      "point": [
+        669182,
+        6611282
+      ],
+      "expected": null
+    },
+    {
+      "name": "machine hall interior",
+      "point": [
+        669109.23,
+        6611285.33
+      ],
+      "expected": null
+    },
+    {
+      "name": "vegetated strip south of east hall",
+      "point": [
+        669178,
+        6611304
+      ],
+      "expected": null
+    }
+  ]
+}

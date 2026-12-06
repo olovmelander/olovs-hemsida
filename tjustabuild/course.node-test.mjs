@@ -25,6 +25,26 @@ const routes = read('./mapping/routes.geojson');
 const inWater = p => model.water.some(w => pointInPoly(p[0], p[1], w.ring));
 const centre = ring => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
 
+test('the three two-date campus hard surfaces contain the observed approaches and keep the rock, buildings and stockpiles out', () => {
+  const relative = 'geo_data/course-v2/tjusta/acquisition/campus-hardstanding.json';
+  const survey = read('../' + relative);
+  const surfaces = model.scenery.mappedFeatures.filter(feature => feature.sourceId === relative);
+  assert.deepEqual(surfaces.map(feature => feature.id).sort(), Object.keys(survey.areasSquareMetres).sort());
+  const local = makeLocalProjector(read('./mapping/course-input.json').frame);
+  for (const feature of surfaces) {
+    assert.equal(feature.kind, 'hardstanding');
+    assert.equal(feature.material, 'unverified');
+    const area = Math.abs(polyArea(feature.rings[0])) - feature.rings.slice(1).reduce((sum, ring) => sum + Math.abs(polyArea(ring)), 0);
+    assert.ok(Math.abs(area - survey.areasSquareMetres[feature.id]) < 0.05, feature.id);
+  }
+  for (const { name, point, expected } of survey.controls) {
+    const [x,z] = local(point);
+    const matches = surfaces.filter(feature => pointInPoly(x, z, feature.rings[0])
+      && !feature.rings.slice(1).some(ring => pointInPoly(x, z, ring)));
+    assert.deepEqual(matches.map(feature => feature.id), expected ? [expected] : [], name);
+  }
+});
+
 test('the photographed field drain behind the fourth green stays vegetated while its pond and the twelfth ditch stay open', () => {
   const source = 'w49482082-5';
   const previous = read('../geo_data/course-v2/tjusta/water/review-2026-12-06/drains.json').ways.find(way => way.id === source);

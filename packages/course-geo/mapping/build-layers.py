@@ -179,7 +179,7 @@ def component(mask, seed, cap, close=3):
 def add_facility(spec, poly, st):
     facilities.append({'type': 'Feature', 'id': spec['id'],
                        'properties': {'kind': spec['kind'], 'material': spec.get('material'), 'parentFacilityId': spec.get('parent'),
-                                      'sourceId': IMG, 'edge': st},
+                                      'sourceId': spec.get('sourceId', IMG), 'edge': st},
                        'geometry': {'type': 'Polygon', 'coordinates': tt.round_coords(poly)}})
 
 
