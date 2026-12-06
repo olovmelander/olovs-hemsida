@@ -437,6 +437,28 @@ def snap_fairways(made, images, ids, edge, ctx):
     return out
 
 
+def reviewed_sand_ring(review, extracted, cfg, raster_sha):
+    """Keep the original candidate identity while tracing a sand face that the material threshold misses."""
+    if review.get('seedSha256') != seed_hash(extracted):
+        raise ValueError('reviewed sand boundary: the extracted seed changed')
+    primary = review.get('primary', {})
+    if (primary.get('captured') != cfg['imagery'].get('captured') or not primary.get('tile')
+            or not raster_sha.get(primary['tile']) or raster_sha[primary['tile']] != primary.get('sha256')):
+        raise ValueError('reviewed sand boundary: the primary photo changed')
+    comparison = review.get('comparison', {})
+    flights = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+    matches = {p for flight in flights if flight.get('captured') == comparison.get('captured')
+               for p in flight.get('rasters', []) if Path(p).name == comparison.get('tile')}
+    if (not comparison.get('captured') or comparison['captured'] == primary['captured']
+            or not any(sha(p) == comparison.get('sha256') for p in matches)):
+        raise ValueError('reviewed sand boundary: the independent comparison photo changed')
+    ring = Polygon(review['ring'])
+    if (not ring.is_valid or ring.is_empty or not ring.contains(extracted.representative_point())
+            or not isinstance(review.get('reason'), str) or not review['reason'].strip()):
+        raise ValueError('reviewed sand boundary needs a valid ring around the identified face and its reason')
+    return ring
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, required=True)
@@ -496,7 +518,11 @@ def main():
             q = tt.largest(hit['polygon'].buffer(-0.9).buffer(1.8).buffer(-0.9))
             q = Polygon(q.exterior, [r for r in q.interiors if Polygon(r).area > 8])
             hit = {**hit, 'polygon': tt.largest(q.simplify(0.15))}
-        if rule.get('trimMetres'):
+        if 'reviewedBoundary' in rule:
+            boundary = rule['reviewedBoundary']
+            hit = {**hit, 'polygon': reviewed_sand_ring(boundary, hits[0]['polygon'], cfg, raster_sha),
+                   'reviewedBoundary': {k: boundary[k] for k in ('seedSha256', 'primary', 'comparison')}}
+        elif rule.get('trimMetres'):
             # A bare patch on a bunker's lip reads as sand and hangs on its ring as a knob: an opening of this radius takes
             # off what is narrower than twice it (a decision of the ground's, with its reason, per bunker).
             hit = {**hit, 'polygon': tt.largest(hit['polygon'].buffer(-rule['trimMetres']).buffer(rule['trimMetres'])) or hit['polygon']}
@@ -636,8 +662,9 @@ def main():
         kind = s['kind']
         i = 1 + sum(1 for f in c['out']['features'] if f['properties']['kind'] == kind and f['properties']['hole'] == s['hole'])
         tag = f"{s['hole']:02d}" if s['hole'] is not None else 'p'
+        source = {'start': 'reviewed-sand-ring', 'reviewedBoundary': s['reviewedBoundary']} if 'reviewedBoundary' in s else {'start': 'extracted-sand'}
         c['out']['features'].append(tt.feature(f"{c['prefix']}-{kind.replace('_', '-')}-{tag}-{i}", kind, s['polygon'], hole=s['hole'],
-                                               sourceId=ctx['imageId'], start='extracted-sand', material=s.get('material')))
+                                               sourceId=ctx['imageId'], material=s.get('material'), **source))
     provenance = dict(imagery=cfg['imagery']['sourceId'], imagerySha256=raster_sha,
                       terrainSha256=t['sha256'], osmSha256=sha(cfg['osm']), tool='packages/course-geo/mapping/trace-course-surfaces.py')
     if fw:

@@ -142,6 +142,10 @@ one change with one bake:
   rim. A surveyed green can specify that rim as `ring` and retain the earlier inside point as `trainingSeed`.
   The tracer checks that the point is inside the ring and uses it to locate the training line. The photographed
   ring supplies the edge and the resulting green supplies the playing route.
+- **Check the lip even when the centre reads as sand.** At Tjusta 7 the earlier northwest line reached 1.8 m
+  into rough, although 97% of the inset bunker read as sand in June 2025. At 11 a tree shadow hid sand on the
+  eastern shoulder. Brightness and vegetation readings one metre either side of the visible edge in June 2025
+  and May 2023 separated both cases. Retain the extracted bunker identity when correcting its perimeter.
 - **A model that has not settled looks like a model.** Tjusta's fairway fit printed plausible accuracies on every
   run and a different fairway each time a line moved. When an outline changes and its evidence did not, fit again
   from another sample before believing either.
