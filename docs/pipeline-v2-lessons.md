@@ -196,3 +196,17 @@ one change with one bake:
   Tjusta 18 also showed why the written ring matters: two protection-clipped segments first crossed at centimetre
   precision. The trace now keeps its prior ring in that case. Photo-station records, source hashes and reproducible
   measurements live beside each routing’s mapping. Castle retained all 20 fairways and ten waste-sand features; a separate blind Castle 1 control passed within 0.66 m.
+
+- **Read the benchmark for the active round.** The doctor missed the suffixed
+  benchmark files for Johannesberg R6 and Norrfällsviken R4. Johannesberg measured
+  0.934 precision and 0.810 recall on 105 crowns and has a recorded exception.
+  Norrfällsviken measured 0.938 for both on 112 crowns. Bro Hof measured
+  0.784 and 0.807 on 166 crowns. Its production record preserves the owner's earlier
+  publication decision. The doctor now uses the tree pipeline's own benchmark gate
+  and separately reports that historical decision.
+- **Keep a live boot and a round tour as distinct results.** Both modes booted on
+  Tjusta while its round tour stopped at the putt prompt. Save the served build
+  identity with each real run. A local visit, partial tour, or result from a
+  previous build leaves the corresponding release finding open. The fleet
+  diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
+  readiness check additionally verifies the selected routing's map and prepared bytes.
