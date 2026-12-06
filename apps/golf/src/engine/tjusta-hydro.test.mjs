@@ -17,6 +17,31 @@ const streams = applyReviewedStreams(ways, reviews, local);
 const observed = streams.find(s => s.id === 'wet-reach-12-13');
 
 describe('observed stream reaches', () => {
+  it('draws the exposed southern core separately from the farm crossing and the bed seen behind hole 2', () => {
+    const source = 'w33918522';
+    const old = ways.find(stream => stream.id === source);
+    expect(old.w).toBe(1);
+    const reaches = streams.filter(stream => stream.sourceWayId === source);
+    expect(reaches.map(stream => stream.id)).toEqual([
+      source, 'northern-field-crossing', 'northern-field-channel', 'northern-field-exposed-core', 'northern-field-road-verge',
+    ]);
+    const [upstream, crossing, bed, core, road] = reaches;
+    expect(upstream.line[0]).toEqual(old.line[0]);
+    expect(upstream.w).toBe(old.w);
+    expect(crossing.waterSurfaceStatus).toBe('no-distinct-open-water');
+    expect(road.waterSurfaceStatus).toBe('no-distinct-open-water');
+    expect(bed.waterSurfaceStatus).toBe('vegetated-channel');
+    expect(bed.reviewedBanks).toHaveLength(305);
+    const wetland = [...bed.reviewedBanks.map(pair => pair[0]), ...bed.reviewedBanks.map(pair => pair[1]).reverse()];
+    expect(read('course-model.json').vegetation.wetland).toContainEqual(wetland);
+    expect(buildStreamWater([crossing, bed, road], () => 10).positions).toHaveLength(0);
+    expect(core.observation.type).toBe('observed-open-water');
+    expect(core.reviewedBanks).toHaveLength(91);
+    const water = buildStreamWater([core], () => 10);
+    expect(water.runs).toBe(1);
+    expect(water.positions.length / 3).toBe(273);
+    expect(water.metres).toBeCloseTo(180.08, 1);
+  });
   it('rejects the original folded H5 banks and keeps the photographed bend between its two neighbours', () => {
     const records = structuredClone(reviews);
     const pairs = records.find(f => f.id === 'fifth-approach-channel').geometry.coordinates;

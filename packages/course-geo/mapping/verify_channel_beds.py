@@ -37,7 +37,7 @@ def banks(values, across, predicted, threshold):
     return [edge(left-1, left), edge(right, right+1)]
 
 
-def native_nir(dataset, east, north):
+def native_band(dataset, east, north, band):
     from rasterio.windows import Window
     columns = (east - dataset.bounds.left) / dataset.res[0] - .5
     rows = (dataset.bounds.top - north) / dataset.res[1] - .5
@@ -45,7 +45,7 @@ def native_nir(dataset, east, north):
     window = Window(c, r, int(columns.max()) - c + 2, int(rows.max()) - r + 2)
     if c < 0 or r < 0 or c + window.width > dataset.width or r + window.height > dataset.height:
         raise ValueError(f"{dataset.name}: a section falls outside the flight")
-    return map_coordinates(dataset.read(4, window=window).astype(float), [rows-r, columns-c], order=1)
+    return map_coordinates(dataset.read(band, window=window).astype(float), [rows-r, columns-c], order=1)
 
 
 def measured_channel(line, reach, flights):
@@ -55,10 +55,13 @@ def measured_channel(line, reach, flights):
     normals = np.column_stack([-tangents[:, 1], tangents[:, 0]])
     across = np.arange(-14, 14.01, .125)
     points = centres[:, None, :] + normals[:, None, :] * across[None, :, None]
-    samples = [native_nir(dataset, points[:,:,0], points[:,:,1]) for dataset in flights]
     tie = np.array(reach["searchCentres"])
     seeds = np.interp(distances, tie[:,0], tie[:,1])
-    def dated_edges(profiles, seed):
+    surface = reach.get("exposedSurface")
+    if (reach["type"] == "observed-open-water") != bool(surface):
+        raise ValueError(f"{reach['id']}: open water requires a dated surface observation")
+
+    def dated_edges(profiles, seed, surface_score=None):
         readings = []
         for profile in profiles:
             floor = np.median(profile[np.abs(across-seed) < .7])
@@ -68,9 +71,32 @@ def measured_channel(line, reach, flights):
             pair = banks(profile, across, seed, (outside + floor) / 2)
             if pair and .4 <= pair[1]-pair[0] <= 9:
                 readings.append(pair)
-        return np.median(readings, axis=0) if len(readings) >= 2 else None
+        if len(readings) < 2:
+            return None
+        bed = np.median(readings, axis=0)
+        if surface_score is None:
+            return bed
+        # A shaded bank can have low NIR too. Trace only the visible surface
+        # from the identified flight, bounded by the corroborated channel bed.
+        wet = banks(surface_score, across, seed, 0)
+        if wet:
+            left, right = max(wet[0], bed[0]), min(wet[1], bed[1])
+            if right - left >= .4:
+                return [left, right]
+        return None
 
-    edges = [dated_edges((rows[i] for rows in samples), seed) for i, seed in enumerate(seeds)]
+    def sections(points, seeds):
+        east, north = points[:,:,0], points[:,:,1]
+        nir = [native_band(dataset, east, north, 4) for dataset in flights]
+        scores = [None] * len(seeds)
+        if surface:
+            index = reach["flights"].index(surface["flight"])
+            dataset = flights[index]
+            red, blue = (native_band(dataset, east, north, band) for band in (1, 3))
+            scores = np.maximum(nir[index] - surface["maximumNir"], blue - red - surface["maximumBlueMinusRed"])
+        return [dated_edges((rows[i] for rows in nir), seed, scores[i]) for i, seed in enumerate(seeds)]
+
+    edges = sections(points, seeds)
     pairs = []
     for i, (centre, normal) in enumerate(zip(centres, normals)):
         adjacent = [e for e in edges[max(0,i-2):i+3] if e is not None]
@@ -91,7 +117,7 @@ def measured_channel(line, reach, flights):
             raise ValueError(f"{reach['id']}: invalid or reversed photo transect {i}")
         normal /= np.linalg.norm(normal)
         points = centre + across[:,None] * normal
-        measured = dated_edges((native_nir(dataset, points[:,0], points[:,1]) for dataset in flights), 0)
+        measured = sections(points[None,:,:], [0])[0]
         if measured is None:
             raise ValueError(f"{reach['id']}: fewer than two dated banks at photo transect {i}")
         pairs[i] = np.round(centre + measured[:,None]*normal, 2).tolist()
@@ -122,7 +148,7 @@ def approach_controls(config_path, write):
             datasets[key] = stack.enter_context(rasterio.open(path))
         for reach in controls["reaches"]:
             line = sources[reach["sourceWayId"]]
-            if reach["type"] == "vegetated-channel":
+            if reach["type"] in ("vegetated-channel", "observed-open-water"):
                 if len({controls["rasters"][key]["date"] for key in reach["flights"]}) != len(reach["flights"]):
                     raise ValueError(f"{reach['id']}: repeated flight date")
                 coords, missed = measured_channel(line, reach, [datasets[key] for key in reach["flights"]])

@@ -22,6 +22,21 @@
       "file": "2025/north-e-2025.tif",
       "date": "2025-06-14",
       "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+    },
+    "northApril": {
+      "file": "2021/northern-ditch-2021.tif",
+      "date": "2021-04-18",
+      "sha256": "6526591332be5e4140147aaaf13d91b9364e98bfd701bb54e2b4d8dce0fcde1d"
+    },
+    "northMay": {
+      "file": "2023/northern-ditch-2023.tif",
+      "date": "2023-05-10",
+      "sha256": "22cff0cc950965821a38bef1e90c9390533b84915294d8887ed6ca24747bd880"
+    },
+    "northJune": {
+      "file": "2025/northern-ditch-2025.tif",
+      "date": "2025-06-14",
+      "sha256": "eafcdc4afebdde1df4a6a22ade7885d4caad57ae7fa31884ac3b97c4270d741e"
     }
   },
   "method": "Along the original source way sample native band four every 0.125 m across each section. On each date, follow the contiguous dark bed nearest the interpreted seed, between its central brightness and the adjacent banks. At least two dated edges in a local five-section neighbourhood define the vegetated footprint. These widths describe the channel bed, not a surveyed water width or elevation.",
@@ -295,6 +310,277 @@
       "toMetres": 143.174,
       "type": "no-distinct-open-water",
       "note": "The ditch alignment continues towards the road. A grassy verge and summer tree crowns cover its final metres. The spring photographs do not establish an exposed water surface here or a crossing under the road."
+    },
+    {
+      "id": "northern-field-crossing",
+      "sourceWayId": "w33918522",
+      "sourceLineSha256": "5f3318efac0b56a100ddd8e522d4ed8a8a7746063afd7b3585a8219aec234009",
+      "fromMetres": 555,
+      "toMetres": 578,
+      "type": "no-distinct-open-water",
+      "note": "The photographic bed stops and restarts on opposite sides of a grassed farm crossing in April 2021, May 2023 and June 2025. The images do not show what lies underneath."
+    },
+    {
+      "id": "northern-field-channel",
+      "sourceWayId": "w33918522",
+      "sourceLineSha256": "5f3318efac0b56a100ddd8e522d4ed8a8a7746063afd7b3585a8219aec234009",
+      "fromMetres": 578,
+      "toMetres": 1186,
+      "type": "vegetated-channel",
+      "note": "The course camera sees this recurrent agricultural bed. The April and May floors are dark, and June includes bank shadow and vegetation. Local water is plausible. This reach has no continuously distinguishable exposed-water edge.",
+      "sections": 305,
+      "searchCentres": [
+        [
+          578,
+          -2.5
+        ],
+        [
+          586,
+          -1.5
+        ],
+        [
+          596,
+          0
+        ],
+        [
+          605,
+          1.9
+        ],
+        [
+          625,
+          1.9
+        ],
+        [
+          646,
+          -0.4
+        ],
+        [
+          671,
+          -1.9
+        ],
+        [
+          694,
+          -4
+        ],
+        [
+          735,
+          -4.1
+        ],
+        [
+          790,
+          -5
+        ],
+        [
+          800,
+          -5
+        ],
+        [
+          806,
+          -3.3
+        ],
+        [
+          840,
+          -3.2
+        ],
+        [
+          867,
+          -2.7
+        ],
+        [
+          900,
+          -1.7
+        ],
+        [
+          926,
+          -0.7
+        ],
+        [
+          930,
+          -4
+        ],
+        [
+          950,
+          -3.4
+        ],
+        [
+          978,
+          -2.8
+        ],
+        [
+          1010,
+          -2.3
+        ],
+        [
+          1060,
+          -1.1
+        ],
+        [
+          1110,
+          -0.2
+        ],
+        [
+          1150,
+          0.8
+        ],
+        [
+          1186,
+          1.8
+        ]
+      ],
+      "flights": [
+        "northApril",
+        "northMay",
+        "northJune"
+      ],
+      "photoTransects": [
+        {
+          "index": 172,
+          "centre": [
+            669253.092,
+            6612101.076
+          ],
+          "normal": [
+            0.943493,
+            0.331392
+          ]
+        },
+        {
+          "index": 173,
+          "centre": [
+            669253.575,
+            6612099.515
+          ],
+          "normal": [
+            0.967737,
+            0.251962
+          ]
+        },
+        {
+          "index": 174,
+          "centre": [
+            669253.979,
+            6612097.93
+          ],
+          "normal": [
+            0.989899,
+            0.141775
+          ]
+        },
+        {
+          "index": 175,
+          "centre": [
+            669253.895,
+            6612096.319
+          ],
+          "normal": [
+            0.947982,
+            -0.318324
+          ]
+        },
+        {
+          "index": 176,
+          "centre": [
+            669253.093,
+            6612094.893
+          ],
+          "normal": [
+            0.80076,
+            -0.598986
+          ]
+        },
+        {
+          "index": 177,
+          "centre": [
+            669251.954,
+            6612093.72
+          ],
+          "normal": [
+            0.717688,
+            -0.696365
+          ]
+        },
+        {
+          "index": 178,
+          "centre": [
+            669250.923,
+            6612092.456
+          ],
+          "normal": [
+            0.824113,
+            -0.566426
+          ]
+        },
+        {
+          "index": 179,
+          "centre": [
+            669249.997,
+            6612091.108
+          ],
+          "normal": [
+            0.824113,
+            -0.566426
+          ]
+        }
+      ]
+    },
+    {
+      "id": "northern-field-exposed-core",
+      "sourceWayId": "w33918522",
+      "sourceLineSha256": "5f3318efac0b56a100ddd8e522d4ed8a8a7746063afd7b3585a8219aec234009",
+      "fromMetres": 1186,
+      "toMetres": 1366,
+      "type": "observed-open-water",
+      "note": "June has a smooth grey-brown, low-infrared core beside a bluer shaded bank. April and May locate the incised bed. The applied width measures the distinguishable June surface. Shaded banks, possible submerged margins and seasonal extent remain unresolved.",
+      "sections": 91,
+      "searchCentres": [
+        [
+          1186,
+          1.15
+        ],
+        [
+          1206,
+          1.65
+        ],
+        [
+          1240,
+          2.1
+        ],
+        [
+          1260,
+          2.6
+        ],
+        [
+          1290,
+          2.65
+        ],
+        [
+          1330,
+          2.9
+        ],
+        [
+          1366,
+          3.0
+        ]
+      ],
+      "flights": [
+        "northApril",
+        "northMay",
+        "northJune"
+      ],
+      "exposedSurface": {
+        "flight": "northJune",
+        "maximumNir": 65,
+        "maximumBlueMinusRed": 10
+      }
+    },
+    {
+      "id": "northern-field-road-verge",
+      "sourceWayId": "w33918522",
+      "sourceLineSha256": "5f3318efac0b56a100ddd8e522d4ed8a8a7746063afd7b3585a8219aec234009",
+      "fromMetres": 1366,
+      "toMetres": 1385.307685561287,
+      "type": "no-distinct-open-water",
+      "note": "At the end of the visible June surface a transverse tree and deep roadside shade obscure the bed, followed by the road. No surveyed open width or connection underneath the road can be read here."
     }
   ],
   "nativeReleaseCameraObservations": {
@@ -895,5 +1181,6 @@
       ]
     },
     "method": "Four parallel transects, indices 4 to 7, cross the June vegetation and both leaf-off bed edges. Their seed centres select the corresponding dark feature. The registered band-four samples determine the two bank coordinates. The other 45 transects retain their original coordinates."
-  }
+  },
+  "northernFieldReview": "hole-02-northern-field.json"
 }
