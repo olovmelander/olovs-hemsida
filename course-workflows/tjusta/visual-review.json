@@ -7735,24 +7735,36 @@
   },
   "doubts@tjusta-h04-approach": {
    "reason": "Single approach panel: a narrow white vertical streak hangs from the lower edge of the distant pond beyond the green (left of centre, just above the cart path), as if the water surface were drawn as a vertical sheet or waterfall down the slope.",
-   "resolution": null,
+   "resolution": "Hiding the former stream removed 98 of 102 streak pixels while preserving 168 of 168 pond pixels. Four independent flights show a vegetated ditch. The rebuilt players follow its 62 measured bank pairs and preserve the separate open pond.",
    "fault": null,
    "sheet": "tjusta-h04-approach",
-   "previousSheetSha256": "54a9bd2653c3443166d0efacda48cbc64acca417a92918d798fc6f784de0eb86"
+   "previousSheetSha256": "54a9bd2653c3443166d0efacda48cbc64acca417a92918d798fc6f784de0eb86",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
+   }
   },
   "doubts@tjusta-h04": {
    "reason": "Approach panel: the same white vertical streak drops from the distant pond toward the cart path, left of centre behind the green.",
-   "resolution": null,
+   "resolution": "Hiding the former stream removed 98 of 102 streak pixels while preserving 168 of 168 pond pixels. Four independent flights show a vegetated ditch. The rebuilt players follow its 62 measured bank pairs and preserve the separate open pond.",
    "fault": null,
    "sheet": "tjusta-h04",
-   "previousSheetSha256": "c8e93b816dc4c7154e192d48e8d2ad165f0cf4709ab840bd6202aa73dadea3c9"
+   "previousSheetSha256": "c8e93b816dc4c7154e192d48e8d2ad165f0cf4709ab840bd6202aa73dadea3c9",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "6d1629187e602ccb2356309b707e96cc889d26d56b9ed11714d2a5323c9949da"
+   }
   },
   "doubts@tjusta-site-range-shelter-map": {
    "reason": "Single map panel: the shelter's floor slabs tilt down toward the viewer and stick out past the front of the walls as wedges, unlike the level floor in the detailed view. The parking lot behind the shelter is empty, while the detailed view of the same spot shows a full row of parked cars.",
-   "resolution": null,
+   "resolution": "Both floors clear the measured map terrain at all four relief settings. Including terrain exaggeration preserves the surveyed 44 cm step. Both players now draw the same 24 June 2025 car roofs and corrected parking footprint, documented in range-parking-2025.json.",
    "fault": null,
    "sheet": "tjusta-site-range-shelter-map",
-   "previousSheetSha256": "82d4b058cbc19ffe0a7dc2d54ea5514ed9a1a24822eb59369fd2a45d6817b177"
+   "previousSheetSha256": "82d4b058cbc19ffe0a7dc2d54ea5514ed9a1a24822eb59369fd2a45d6817b177",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/range-shelter-map-relief.json",
+    "sha256": "22066d3fbc4d594eb3c8565a0f3b9fde0818de91bd421ad35569e1316293b7f1"
+   }
   },
   "cannotTell-21ac6d7f8319@tjusta-site-practice-green-range-detailed": {
    "reason": "Single panel: the practice putting green shows no hole flags or cup markers, and the images cannot show whether practice flags are expected here.",
@@ -7938,35 +7950,61 @@
   },
   "tjusta-winter-campus": {
    "reason": "Upper-left edge near x≈20, y≈240: a dark, smeared, cross-shaped grey blot sits next to the small trees and does not look like a normal tree or shadow, which suggests a shadow or texture artefact on the snow.",
-   "resolution": null,
-   "fault": null
+   "resolution": "At the native camera none of 224 pixels on the dark stroke changed by more than 12 RGB levels with all 75 tree groups hidden. Removing the sun shadow changed three. Isolating the ground snow slope response changed 136 and reduced the dark fraction from 23.2% to zero. Rays land on the bank 156–173 m from the camera.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-bank-player-controls.json",
+    "sha256": "931851472fc6d50ab21181cc975a79cac7ef9ce6eb25091e1ae8b5551b3f33c9"
+   }
   }
  },
  "cannotTell": {
   "tjusta-site-practice-green-range-detailed": {
    "reason": "Practice putting green (centre ellipse): there are no cups or flags. These images cannot show whether the real practice green should have target flags.",
    "resolution": null,
-   "fault": null
+   "fault": "The club describes flagged targets and the dated ground photographs show practice pennants. Three located targets are in both players. The independently fetched images do not establish active cup positions on this particular green.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "tjusta-site-practice-green-chipping-detailed": {
    "reason": "Practice/chipping green centre: there are no cups or flags. Without a photograph of the facility, I cannot tell whether targets are missing. No dated photograph exists for any site sheet, so photo agreement cannot be checked for facilities.",
    "resolution": null,
-   "fault": null
+   "fault": "The club describes flagged targets and the dated ground photographs show practice pennants. Three located targets are in both players. The independently fetched images do not establish active cup positions on this particular green.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "tjusta-site-chipping-target-1-map": {
    "reason": "Right edge: the detailed view (tjusta-site-chipping-target-1-detailed) shows a bunker to the right of the target green. The narrower portrait map frame shows no bunker, and I cannot tell whether it is just outside the frame or missing from the phone map.",
-   "resolution": null,
-   "fault": null
+   "resolution": "All 35 bunker vertices project between x=506.71 and 777.75 CSS pixels in the 412-pixel release frame. Upon centring the same mapped ring, 227,374 interior device pixels were measured, with median sand RGB 217/218/193.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/practice-map-camera-controls.json",
+    "sha256": "c2c94a15c73ce6e97fb09c5d882462f1a52433c662337940ee603a25d9156e13"
+   }
   },
   "tjusta-winter-play": {
    "reason": "Left and right horizon edges (x≈0-60, y≈320-345 and x≈1210-1270, y≈340): faint blurred dark-green smears look like near-camera crowns that are clipped. These images cannot tell me whether this is geometry clipping or out-of-focus foliage.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The left edge includes a real foreground tree. With every tree hidden the underlying band is still visible, and changing only slope-dependent snow reduces its dark fraction from 12.4% to zero. At the right edge removing trees and sun shadows changed zero pixels over threshold. Changing only ground snow slope reduced its dark fraction from 4.7% to zero. The measured banks are 109–158 m away.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-bank-player-controls.json",
+    "sha256": "931851472fc6d50ab21181cc975a79cac7ef9ce6eb25091e1ae8b5551b3f33c9"
+   }
   },
   "tjusta-h01": {
    "reason": "Phone map panel: the header says 400 m but BAK reads 391 m. I cannot tell whether the measurement basis (straight line vs played line) explains the 9 m gap.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The official yellow tee card is 400 m, par 4, index 5. The surveyed route through the playing line is 397.4 m. The rangefinder casts from the yellow marker through the current green centre, sampling both edge intersections at half-metre intervals. Front, centre and back read 372, 381 and 391 m at the captured camera.",
+   "fault": null,
+   "evidence": {
+    "path": "tjustabuild/reference/club-scorecard-git-2026.json",
+    "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339"
+   }
   },
   "tjusta-h11": {
    "reason": "Fairway bunker roughly 70 m short of the green: the photograph places it slightly west of fairway centre (player's right), while the phone map draws it left of the play line. The perspective makes the side uncertain, and the bunker is outside the approach camera's view.",
@@ -7979,5 +8017,11 @@
    "fault": null
   }
  },
- "open": {}
+ "open": {
+  "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
+  "canonical-frame": "Five national control marks support the RH 2000 datum. Precisely located horizontal checkpoints on the playing ground and approval against those observations are still needed.",
+  "release-review": "The independently captured sheets are reviewed. Release also requires frozen tree performance, the required-workflow release decision and current physical evidence.",
+  "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
+  "surface-intake-pending": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements. Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
+ }
 }

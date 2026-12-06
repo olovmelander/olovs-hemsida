@@ -2,47 +2,47 @@
   "ground": "tjusta",
   "date": "2026-12-06",
   "candidate": {
-    "pack": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
-    "course": "fb946afbcc06356d61c146443a6c750cd2e59c1258383f9c573d14dd95e6714f",
-    "ground": "f5ee1650110a3c2982a791022af00ddc9a403c9bad09907681785be7089df7e1",
-    "review": "d35131fdfcfb28688372160780ddf04bfe6e8996e8966bd6d86b7b2a57161573",
-    "rendererBuild": "214993fc817f2c5e89c59b5ba7126932e08ed11ee873ba00bfdde9ffc42c5462",
-    "mapRevision": "27dcfafad2a9677384e3989eb9b6ea97486e95224a648a96f5a550b9dc4eafa0"
+    "pack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+    "course": "f57746058f534613e56745038e1cd2306da599651716cb3d23b7a2e1a22dd6a9",
+    "ground": "9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af",
+    "review": "6be0ec3e6c132516a9c62dc44096a4976163a9322e0d59df1dc384108c6f5676",
+    "rendererBuild": "041757b8250a6cb41b9090e9aca0886db0a7b18b64b0ed89924ef869aa6c7f7a",
+    "mapRevision": "e714637de18100ccac65c498605f0ea08731ba692f2f269a7c0c0e7d9fe1a4a0"
   },
   "renderer": "Chromium WebGL2 SwiftShader, 412 x 915 CSS pixels at device scale factor 2, using the served release build.",
   "capture": "Each matching detailed camera sets the map bearing and tilt. Fit the release site corners using 24 px side, 238 px top and 200 px bottom insets and 45 m minimum distance. Repeat with the same camera and then toggle only V3DMap.state.contours and invalidate the view.",
   "analysis": "Measure the unobscured window in device pixels [48,476,776,1430). A stable contour control pixel changes by at least 16 levels in one RGB channel between on/off and by less than two levels on repeat. No imagery from the source photographs is included.",
   "sites": {
     "chipping-target-2": {
-      "distanceMetres": 59.918688718472154,
+      "distanceMetres": 59.91872409200208,
       "releaseDistanceMetres": 59.918702465952414,
       "releaseViewport": [
         412,
         915
       ],
       "contoursOnAtCapture": true,
-      "stableContourControlPixels": 1756,
+      "stableContourControlPixels": 1753,
       "controlPixelsOver15OnRepeat": 0,
       "sourceImages": {
-        "practice-chipping-target-2-on.png": "c4567756076245c23718caa86f09615c2c4c0935fa14664e2d366c82d4f31312",
-        "practice-chipping-target-2-repeat.png": "4c09ae90539d77c6c5348ca1d0ab7355899314545d646baeccdf11288160c8e6",
-        "practice-chipping-target-2-off.png": "404e156765f96ff65760f14328dac1be2c8eb9c79e30709e16e838ae5ec234d1"
+        "practice-chipping-target-2-on.png": "6845cca9f714f8dc784fafb040d47c64f1c563eee3f6c8d0d3688c25606a49a1",
+        "practice-chipping-target-2-repeat.png": "133d5da623d986e7802fc6472ed6e8f547b42d72dbbe15ad7deb909ee7ba2560",
+        "practice-chipping-target-2-off.png": "cc997b87939ddbeea1b6da3c7f6be361dce84b081e99e10621eab0504a099397"
       }
     },
     "practice-green-chipping": {
-      "distanceMetres": 154.31707243475685,
+      "distanceMetres": 154.31706417846962,
       "releaseDistanceMetres": 154.31704947089804,
       "releaseViewport": [
         412,
         915
       ],
       "contoursOnAtCapture": true,
-      "stableContourControlPixels": 7810,
-      "controlPixelsOver15OnRepeat": 0,
+      "stableContourControlPixels": 4370,
+      "controlPixelsOver15OnRepeat": 3543,
       "sourceImages": {
-        "practice-practice-green-chipping-on.png": "740db84094b27d17226bfc578e9fc33793d4d4b74d98b318e6c1b4184e67014c",
-        "practice-practice-green-chipping-repeat.png": "740db84094b27d17226bfc578e9fc33793d4d4b74d98b318e6c1b4184e67014c",
-        "practice-practice-green-chipping-off.png": "4ccb48c1316c9d7cb26b569c99559d48cbe88992519f4ca41af928b761ba5e2a"
+        "practice-practice-green-chipping-on.png": "ee3f68fb015d27000c1c116460ca5be7cd964aba8bc7cb6e4f272f7991f699b9",
+        "practice-practice-green-chipping-repeat.png": "c0d5c055454604f457ed7853523e3c43bab61356c25222f32c35826ea4cb52ff",
+        "practice-practice-green-chipping-off.png": "ba10ea8c5f1dbd133a8b270cdb69dfe9b20a9df197246c1f1a0a964df71e2a83"
       }
     },
     "chipping-target-1": {
@@ -58,20 +58,20 @@
         672.76
       ],
       "releaseDistanceMetres": 60.8504709412842,
-      "controlDistanceMetres": 69.78998876651708,
+      "controlDistanceMetres": 69.78999424992725,
       "centredBunkerBoundsCss": [
         90.43,
         238.0,
         321.57,
         715.0
       ],
-      "centredInteriorDevicePixels": 227381,
+      "centredInteriorDevicePixels": 227374,
       "centredMedianRgb": [
         217,
         218,
         193
       ],
-      "centredSourceImage": "89b7024bd0e6bd9ede7d568e146cc057457e509b2aa0980225e14392f346ca79",
+      "centredSourceImage": "4842067d4d16a5d3402bcb4ac3a46a27008ae1c1cd8aaff079a2fe503f9d29bc",
       "observation": "All 35 vertices are east of the release viewport. Centre the same physical ring to see the kidney-shaped sand and its grassy inner bank."
     }
   }
