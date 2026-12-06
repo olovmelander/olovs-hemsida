@@ -64,6 +64,34 @@
       "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
       "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
       "observation": "No flags or cups are visible on the practice putting green in the foreground; it cannot be told whether they are missing or are only too small to see."
+    },
+    {
+      "sheet": "tjusta-site-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A geolocated photograph or site survey must establish the independent portable target footing and net spans before representing them as fixed objects.",
+      "observation": "No target flags, target greens or distance markers are visible anywhere on the striped range area; the images cannot show whether the real range has them."
+    },
+    {
+      "sheet": "tjusta-site-range-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A geolocated photograph or site survey must establish the independent portable target footing and net spans before representing them as fixed objects.",
+      "observation": "As in the detailed view, the striped range area shows no targets or distance markers; it cannot be checked against reality."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A dated oblique photograph of the east, south and west walls or a site survey is needed to verify their cladding and openings.",
+      "observation": "The same mixed red/grey cladding appears on the grey hall in the map; its accuracy cannot be checked without a facility photograph."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A dated oblique photograph of the east, south and west walls or a site survey is needed to verify their cladding and openings.",
+      "observation": "The grey hall has red long walls with a grey near gable and a red far gable carrying a grey door; there is no photograph of the facility, so it cannot be told whether this mixed cladding is accurate or a material assignment error."
     }
   ]
 }
