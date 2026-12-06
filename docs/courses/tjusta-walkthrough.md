@@ -270,6 +270,13 @@ Opening every partial-fit join exposed two short steps and one notch on holes 1 
 
 ![Measured fairway joins on the first and fourteenth holes](images/tjusta-fairway-joins.png)
 
+Identical 36 m cameras show what changed in each player. At two points on 14's southern edge, the traced cut moved 1.50 and 1.36 m. The outer turf boundary moved 56 and 52 pixels in Lätt 3D and 24 and 25 pixels in Detaljerad 3D. A third point on the unedited edge stayed within 0.01 pixel. On hole 1 the two shifts measured 0.30 and 0.67 m, with zero at the eastern control in both players. The faint rectangular line on the map crosses nine 1 m terrain samples spanning only 6 mm of relief. All nine round to the same packed height. [Matched cameras, image hashes and ground measurements](../../geo_data/course-v2/tjusta/acquisition/fairway-join-cameras.json)
+
+| 36 m close-ups of holes 1 and 14 | Matched game renders |
+| --- | --- |
+| Detaljerad 3D | [Earlier and rebuilt fairway edges](images/tjusta-fairway-joins-detailed.jpg) |
+| Lätt 3D with contours on | [Earlier and rebuilt fairway edges](images/tjusta-fairway-joins-map.jpg) |
+
 The ground heights at those six stations were identical on the published and rebuilt grounds across all 198 samples. At half-metre intervals the largest native height change was 4.5 cm. The one-metre detailed mesh differed from the native height by at most 0.9 cm and the coarsest tested map mesh by 5.5 cm. [Native and rendered terrain cross-sections](../../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json)
 
 At the driving range, the original mowing polygon extended across 308.05 m² of the surveyed ditch. The corrected edge leaves all 141 interior ditch stations on vegetated ground in both modes. The two end stations blend into rough. [Matched in-game views of the range](images/tjusta-range-west-edge.jpg) · [Player classifications](../../course-workflows/tjusta/range-field-player-check.json)
