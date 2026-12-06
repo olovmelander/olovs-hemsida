@@ -26,7 +26,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PIXI, MAPPING_ENVIRONMENT } from '../packages/course-geo/toolchain/mapping-environment.mjs';
-import { groundFacts, treeFacts, treePopulationText, blocks, merge, currentVisualAdmission } from './course-walkthrough.mjs';
+import { groundFacts, treeFacts, treePopulationText, blocks, catalogueTable, documentFinding, currentVisualAdmission } from './course-walkthrough.mjs';
+import { gpuReferenceFindings, rehearsalReferenceFinding } from './course-reference-execution.mjs';
+import { rehearsalPlan } from './course-rehearsal.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
@@ -219,12 +221,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
 
   // the walkthrough
   const page = `docs/courses/${groundId}-walkthrough.md`;
-  if (!exists(page)) say('todo', 'walkthrough', 'none: nothing says what is known not to be right here', `node tools/course-walkthrough.mjs --ground ${groundId}, then write its hand parts`);
-  else {
-    const text = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    if (merge(text, blocks(facts)) !== text) say('broken', 'walkthrough', 'its generated parts are behind the records', `node tools/course-walkthrough.mjs --ground ${groundId}`);
-    else say('ok', 'walkthrough', 'current');
-  }
+  out.push(documentFinding(ROOT, page, () => blocks(facts), 'walkthrough', `node tools/course-walkthrough.mjs --ground ${groundId}`));
 
   // production: pins, old files, release
   const production = `course-workflows/${groundId}/production.json`;
@@ -473,7 +470,7 @@ const stages = {
   water: 4, 'traced water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
   walkthrough: 6, trees: 7, 'prepared data': 8, posters: 8, release: 8, review: 8,
-  'full release review': 8, field: 9, live: 9,
+  'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
 };
 const readyScopes = {
   outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
@@ -516,7 +513,7 @@ function readinessFinding(groundId, finding) {
 }
 
 /** Structured diagnostics leave all plotting, GPU work, publication and owner decisions to their producing steps. */
-export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot } = {}) {
+export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot, catalogue = catalogueTable } = {}) {
   if (!Object.hasOwn(readyScopes, scope)) throw new Error(`unknown readiness scope ${scope}; use ${Object.keys(readyScopes).join(', ')}`);
   const reference = scope === 'reference';
   const reviewingRelease = reference || scope === 'release';
@@ -553,6 +550,12 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
         findings.push(...crossingFindings(groundId, facts.quality.summary?.crossings), ...drawFindings(groundId, facts.quality.summary));
         const slugs = facts.routings.map(r => r.slug);
         const revisions = courseSourceRevisions(ROOT, slugs);
+        if (reference) {
+          findings.push(...await gpuReferenceFindings(ROOT, slugs, revisions));
+          findings.push(await rehearsalReferenceFinding(ROOT, groundId, rehearsalPlan().map(step => step.id), slugs));
+          findings.push(documentFinding(ROOT, 'docs/pipeline-v2.md', () => new Map([['catalogue', catalogue()]]), 'catalogue',
+            'node tools/course-walkthrough.mjs --catalogue'));
+        }
         try {
           await checkPreparedStartup(path.join(ROOT, 'apps/golf/public'), revisions, slugs);
           findings.push({ about: 'prepared data', level: 'ok', text: `verified prepared assets for ${slugs.join(', ')}` });
@@ -586,7 +589,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (argv.includes('--ready')) {
     const value = flag('ready'), scope = !value || value.startsWith('--') ? 'release' : value;
     const all = [];
-    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR, privateRoot: flag('private-root') ?? undefined }));
+    let catalogueBody;
+    const catalogue = () => catalogueBody ??= catalogueTable();
+    for (const id of groundId ? [groundId] : grounds()) all.push(await inspectReadiness(id, scope, { evidenceDir: flag('evidence-dir') ?? FIELD_EVIDENCE_DIR, privateRoot: flag('private-root') ?? undefined, catalogue }));
     if (argv.includes('--json')) console.log(JSON.stringify(groundId ? all[0] : all, null, 2));
     else for (const result of all) {
       const limited = result.findings.filter(f => f.status === 'needs-data').length;
