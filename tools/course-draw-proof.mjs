@@ -192,7 +192,7 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
 export function preparedWaterDrawProof({ meta, vectors, publicRoot, pictures, frame, heightAt }) {
   const ref = meta.preparedWater;
   if (!ref && meta.preparedWaterUnsupported) return { errors: [], status: 'published live-water fallback', lakes: null };
-  if (!ref) return { errors: ['published detailed water preparation missing'], lakes: 0 };
+  if (!ref) return { errors: ['published detailed water preparation missing'], status: 'missing preparation', lakes: 0 };
   const compressed = fs.readFileSync(path.join(publicRoot, ref.url));
   if (createHash('sha256').update(compressed).digest('hex') !== ref.sha256) return { errors: ['detailed water bytes changed'], lakes: 0 };
   const prepared = decodePreparedWater(zlib.inflateRawSync(compressed), ref.identity);

@@ -17,9 +17,14 @@
  *     and no white run crosses a hole's line of play, which that rule takes as in bounds.
  *
  * Usage:
- *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public]
+ *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public] [--phase before-bake|after-bake] [--phase before-bake|after-bake]
  */
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { digest, fileDigest } from '../packages/course-workflow/io.mjs';
+import { preparedWaterIdentity } from '../apps/golf/src/engine/prepared-water.mjs';
+import { courseSourceRevisions } from './course-source-revision.mjs';
+import { checkPreparedStartup } from './check-prepared-startup.mjs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -319,6 +324,95 @@ export function checkGroundQuality({
   };
 }
 
+// A missing reference alone says nothing about when it disappeared. Match the promoted bytes
+// to the passed validation, and compare them to the last released course on this branch's base.
+export function validatedNewPreparation({ repoRoot, publicRoot, groundId, meta, entry, released }) {
+  if (!released || meta.preparedWater || meta.preparedWaterUnsupported) return false;
+  const previous = released.courses.find(c => c.slug === meta.slug);
+  const oldGround = released.grounds.get(meta.slug);
+  const course = readJson(path.join(publicRoot, entry.manifest.url));
+  if (previous && (!oldGround || (previous.sha256 === meta.sha256 && oldGround === course.groundManifest.sha256))) return false;
+  const workflowFile = path.join(repoRoot, 'course-workflows', groundId, 'workflow.json');
+  const recordFile = path.join(repoRoot, 'course-workflows', groundId, 'build-records', 'validate.json');
+  if (!fs.existsSync(workflowFile) || !fs.existsSync(recordFile)) return false;
+  const workflow = readJson(workflowFile), record = readJson(recordFile);
+  const validationFile = Object.keys(record.outputs ?? {}).find(file =>
+    workflow.stages?.validate?.outputs?.some(output => file === output + '/validation.json'));
+  if (!validationFile || !fs.existsSync(path.join(repoRoot, validationFile)) || record.stage !== 'validate' || record.status !== 'passed' ||
+      fileDigest(repoRoot, validationFile) !== record.outputs?.[validationFile]) return false;
+  const validation = readJson(path.join(repoRoot, validationFile));
+  if (validation.groundId !== groundId || validation.structuralMappingErrors?.length !== 0) return false;
+  return [{ url: meta.packUrl, sha256: meta.sha256 }, entry.manifest, course.groundManifest].every(ref => {
+    const file = path.join(publicRoot, ref.url);
+    return validation.candidateFiles?.[workflow.publicRoot + '/' + ref.url] === ref.sha256 &&
+      fs.existsSync(file) && digest(fs.readFileSync(file)) === ref.sha256;
+  });
+}
+
+function releasedCourses(repoRoot, slugs) {
+  const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    let base;
+    try { base = git('merge-base', 'HEAD', 'origin/main'); } catch { base = git('rev-parse', 'HEAD'); }
+    const published = file => JSON.parse(git('show', base + ':apps/golf/public/' + file));
+    const courses = published('courses/index.json').courses, groundEntries = published('courses/v2-index.json').courses;
+    const grounds = new Map(groundEntries.filter(row => slugs.includes(row.slug)).map(row =>
+      [row.slug, published(row.manifest.url).groundManifest.sha256]));
+    return { courses, grounds };
+  } catch {
+    // When the previous registration is unknown a missing bake remains a blocking error.
+    return null;
+  }
+}
+
+/** Before the first pictures only the absent GPU result of a verified new candidate is pending.
+ * The strict report keeps its original errors. The final gate opens every published prepared product. */
+export async function phasedGroundQuality({ groundId, publicRoot = path.join(ROOT, 'apps/golf/public'), repoRoot = ROOT, phase }) {
+  if (!['before-bake', 'after-bake'].includes(phase)) throw new Error('unknown quality phase: ' + phase);
+  const report = checkGroundQuality({ groundId, publicRoot, repoRoot });
+  const slugs = (report.summary?.courses ?? []).map(row => row.slug);
+  const revisions = courseSourceRevisions(repoRoot, slugs);
+  if (phase === 'after-bake') {
+    try {
+      await checkPreparedStartup(publicRoot, revisions, slugs);
+    } catch (error) {
+      report.errors.push('prepared release verification: ' + error.message);
+    }
+    return { ...report, phase, ok: report.errors.length === 0 };
+  }
+  const graph = readJson(path.join(publicRoot, 'courses/v2-index.json')).courses;
+  const player = readJson(path.join(publicRoot, 'courses/index.json')).courses;
+  const pending = [], deferred = new Set(), extra = [];
+  let released;
+  for (const row of report.summary?.courses ?? []) {
+    const meta = player.find(entry => entry.slug === row.slug), entry = graph.find(e => e.slug === row.slug);
+    const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
+    if (ref) {
+      const course = readJson(path.join(publicRoot, entry.manifest.url));
+      const revision = revisions[row.slug];
+      const identity = await preparedWaterIdentity({ meta, groundSha256: course.groundManifest.sha256, revision });
+      if (ref.identity !== identity || (!meta.preparedWater && ref.revision !== revision))
+        extra.push(row.slug + ': registered detailed water preparation belongs to different inputs');
+      continue;
+    }
+    released ??= releasedCourses(repoRoot, slugs);
+    if (!validatedNewPreparation({ repoRoot, publicRoot, groundId, meta, entry, released })) {
+      extra.push(row.slug + ': missing detailed water preparation without a matching newly validated pack and ground');
+      continue;
+    }
+    pending.push({ slug: row.slug, packSha256: meta.sha256, product: 'detailed water' });
+    const water = row.drawProof?.water;
+    if (water?.status === 'missing preparation') for (const error of water.errors) deferred.add(row.slug + ': ' + error);
+  }
+  return preliminaryResult(report, pending, deferred, extra);
+}
+
+export function preliminaryResult(report, pending, deferred, extra) {
+  const blockingErrors = [...report.errors.filter(error => !deferred.has(error)), ...extra];
+  return { ...report, phase: 'before-bake', ok: report.ok && !pending.length && !extra.length,
+    readyForFirstPictures: !blockingErrors.length, pending, blockingErrors };
+}
+
 function parseArgs(argv) {
   const opts = {};
   for (let i = 0; i < argv.length; i++) {
@@ -332,20 +426,22 @@ function parseArgs(argv) {
   return opts;
 }
 
-function main() {
+async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts.ground) {
-    throw new Error('Usage: check-course-quality.mjs --ground ID [--public-root DIR]');
+    throw new Error('Usage: check-course-quality.mjs --ground ID [--public-root DIR] [--phase before-bake|after-bake]');
   }
-  const report = checkGroundQuality({
+  const parameters = {
     groundId: opts.ground,
     publicRoot: opts['public-root'] ? path.resolve(opts['public-root']) : path.join(ROOT, 'apps/golf/public'),
     ...(opts['max-facility-luminance'] ? { checkFacilityMaxLum: Number(opts['max-facility-luminance']) } : {}),
-  });
+  };
+  const phase = opts.phase;
+  const report = phase ? await phasedGroundQuality({ ...parameters, phase }) : checkGroundQuality(parameters);
   console.log(JSON.stringify(report, null, 2));
-  if (!report.ok) process.exitCode = 1;
+  if (!(phase === 'before-bake' ? report.readyForFirstPictures : report.ok)) process.exitCode = 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main();
+  await main();
 }

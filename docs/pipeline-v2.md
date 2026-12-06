@@ -55,6 +55,13 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
+   After promotion, the rebuild's `quality` step uses `check-course-quality.mjs --ground <id> --phase before-bake`.
+   Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
+   when a passed validation identifies the exact promoted pack and ground, and their identity differs from
+   the released catalogue. The report names each pending routing and keeps its full-quality result red.
+   Draw the first pictures, run the GPU pass, and review the resulting candidate. The rebuild's `verdict` step
+   runs `--phase after-bake` against the published assets before admitting the visual verdict. Each selected
+   routing must have its exact pack, startup, water (or verified unsupported receipt), tints, vista and scatter.
 5. **What CI runs, run first, in a clean checkout.** This machine has private caches CI does not, so a check
    that passes here can still fail there.
 6. **Say what is not right.** A course is accepted on its walkthrough, whose numbers are generated and whose
