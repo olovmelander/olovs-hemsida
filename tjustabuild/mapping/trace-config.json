@@ -27,6 +27,7 @@
     "firstEasting": 667082.5,
     "firstNorthing": 6613298.5
   },
+  "fairwayEdgeContext": "geo_data/course-v2/tjusta/reference/osm-context-epsg3006.geojson",
   "osm": "geo_data/course-v2/tjusta/reference/osm-golf-epsg3006.geojson",
   "water": "geo_data/course-v2/tjusta/mapping/water-breakgeometry-epsg3006.geojson",
   "sandDecisions": "tjustabuild/mapping/sand-decisions.json",
@@ -120,6 +121,7 @@
       "prefix": "tjusta",
       "decisions": "tjustabuild/mapping/decisions.json",
       "card": "tjustabuild/reference/club-scorecard.json",
+      "fairwayEdgeEvidence": "tjustabuild/mapping/fairway-edges.json",
       "outDir": "tjustabuild/mapping"
     }
   ],

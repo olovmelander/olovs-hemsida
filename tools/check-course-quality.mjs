@@ -30,7 +30,7 @@ import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
 import { pointInPoly, polyLen } from '../geobuild/lib.mjs';
 import { validateFacilityManifest } from './facility-pipeline/validate-facility-glb.mjs';
 import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
-import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
+import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { routingDrawProof } from './course-draw-proof.mjs';
 
@@ -125,11 +125,8 @@ export function checkGroundQuality({
   }
 
   const firstCourse = readJson(path.join(publicRoot, entries[0].manifest.url));
-  const layerDir = entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build)
-    .filter(Boolean).map(b => path.join(repoRoot, b, 'mapping')).find(dir =>
-      fs.existsSync(path.join(dir, 'trace-config.json')) && (fs.existsSync(path.join(dir, 'layer-decisions.json')) || fs.existsSync(path.join(dir, 'crossing-review.json'))));
-  const crossing = layerDir ? crossingInputs(path.join(layerDir, 'trace-config.json'), repoRoot) : null;
-  const crossings = crossing ? crossingReview(crossing) : null;
+  const reviewed = groundCrossings(entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build), repoRoot);
+  const crossing = reviewed?.inputs, crossings = reviewed?.report;
   if (crossings) errors.push(...crossings.errors);
   const traceFile = path.join(repoRoot, tracedWaterPath(groundId));
   const traced = crossing && fs.existsSync(traceFile) ? readJson(traceFile) : null;

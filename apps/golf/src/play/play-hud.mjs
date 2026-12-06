@@ -93,6 +93,7 @@ body.pl-on canvas{touch-action:none}
 .pl-top{display:flex;gap:8px}
 .pl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:46px;min-height:46px;padding:0 14px;border-radius:14px;font:600 14px Outfit,system-ui,sans-serif;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
 .pl-btn:hover{border-color:rgba(160,230,185,.34)}
+.pl-btn[aria-pressed=true]{background:var(--bv-surface-3);border-color:var(--bv-selected-border);color:var(--turf-hi)}
 .pl-btn svg{width:19px;height:19px;flex:none}
 .pl-btn.pl-live-btn svg{color:var(--turf-hi)}
 
@@ -133,7 +134,8 @@ body.pl-on canvas{touch-action:none}
 .pl-map::after{content:'Hålkarta';position:absolute;left:10px;top:9px;font:650 var(--bv-type-caption)/1 var(--bv-font);letter-spacing:.1em;text-transform:uppercase;color:rgba(234,243,236,.78);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
 .pl-map.is-drop{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,162,58,.38),var(--bv-shadow-hud)}
 .pl-map.is-drop::after{content:'Släpp boll';color:var(--amber)}
-.pl-map.small::after{display:none}
+.pl-map.small::after,.pl-map.small .pl-map-readout{display:none}
+.pl-map-readout{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:8px;background:rgba(8,20,14,.84);border:1px solid rgba(255,255,255,.16);font:650 11px/1.2 var(--bv-font);font-variant-numeric:tabular-nums;color:#eaf3ec;pointer-events:none;z-index:2;white-space:nowrap}
 
 /* -- the dock: club and setup -- */
 .pl-dock{position:absolute;left:var(--gap);bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:stretch;gap:8px}
@@ -158,21 +160,18 @@ body.pl-on canvas{touch-action:none}
 /* -- the swing -- */
 .pl-swing{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:8px}
 .pl-swing-stage{position:relative;display:grid;place-items:center}
-.pl-arc{position:absolute;right:56px;top:-6px;width:118px;height:226px;pointer-events:none;overflow:visible}
-.pl-arc-track{stroke:rgba(234,243,236,.16);stroke-width:6;stroke-linecap:round}
-.pl-arc-over{stroke:rgba(240,162,58,.35);stroke-width:6;stroke-linecap:round}
-.pl-arc-fill{stroke:var(--turf);stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .04s linear,stroke .12s}
-.pl-swing.over .pl-arc-fill{stroke:var(--amber)}
-.pl-arc-target{fill:var(--amber);stroke:#0b1a13;stroke-width:1.5;opacity:0}
-.pl-arc-dot{fill:#ffffff;stroke:var(--turf-hi);stroke-width:2;opacity:0}
 .pl-swing[data-method=tap] .pl-swing-stage{display:none}
-.pl-swing-fb{position:absolute;right:calc(100% + 12px);bottom:28px;display:grid;gap:5px;min-width:146px;padding:8px 11px;border-radius:12px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .22s,transform .24s var(--ease)}
+.pl-swing-fb{position:absolute;right:calc(100% + 12px);bottom:24px;padding:8px 10px;border-radius:14px;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .22s,transform .24s var(--ease)}
 .pl-swing-fb.show{opacity:1;transform:none}
-.pl-fb-bar{position:relative;display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.12)}
-.pl-fb-bar i{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--turf-hi);border-radius:2px}
-.pl-fb-bar b{position:absolute;top:50%;left:calc(50% + var(--x,0) * 42%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
-.pl-swing-fb em{font:650 12px/1.2 var(--bv-font);font-style:normal;color:var(--ink);text-align:center;white-space:nowrap}
-.pl-swing-fb.good em{color:var(--turf-hi)}.pl-swing-fb.bad em{color:var(--amber)}
+.pl-swing-fb.good{border-color:rgba(111,224,138,.45)}
+.pl-swing-fb.bad{border-color:rgba(240,162,58,.48)}
+.pl-fb-grid{display:grid;grid-template-columns:repeat(4,minmax(46px,1fr));gap:6px;text-align:center}
+.pl-fb-grid>div{display:grid;gap:2px;padding:0 4px;border-left:1px solid rgba(255,255,255,.08)}
+.pl-fb-grid>div:first-child{border-left:0}
+.pl-fb-grid small{font:650 9.5px/1 var(--bv-font);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.pl-fb-grid b{font:700 12.5px/1.15 var(--bv-font);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.pl-swing-fb.good .pl-fb-grid b{color:var(--turf-hi)}
+.pl-swing-fb.bad .pl-fb-grid b{color:#ffd093}
 
 /* -- EA-style quick actions, caddie read, live flight telemetry, heartbeat & spin pad -- */
 .pl-caddie{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:10px;background:rgba(95,208,122,.10);border:1px solid rgba(95,208,122,.22);font-size:12.5px;line-height:1.3;color:#dcf4e2}
@@ -191,6 +190,13 @@ body.pl-on canvas{touch-action:none}
 .pl-tel-cell.hi b{color:var(--turf-hi)}
 .pl-apex{position:fixed;left:0;top:0;transform:translate(-50%,-125%);padding:4px 9px;border-radius:999px;background:rgba(8,20,14,.84);border:1px solid rgba(255,217,125,.55);color:#ffe7a3;font:700 11.5px/1 var(--bv-font);font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .22s;z-index:39}
 .pl-apex.show{opacity:1}
+.pl-target-tag{position:fixed;left:0;top:0;transform:translate(-50%,-140%);padding:5px 11px;border-radius:999px;background:rgba(8,20,14,.88);border:1px solid rgba(240,162,58,.58);color:#fff2d6;font:700 12.5px/1.15 var(--bv-font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s;z-index:39;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pl-target-tag.show{opacity:1}
+.pl-target-tag small{color:var(--dim);font-weight:600;margin-left:6px}
+.pl-lab-strip{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:stretch;padding:6px 4px;border-radius:14px;z-index:40}
+.pl-lab-strip.show{display:flex}
+.pl-lab-strip .pl-tel-cell{padding:2px 12px}
+.pl-lab-strip .pl-tel-cell b{font-size:15px}
 .pl-heartbeat{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;z-index:38;background:radial-gradient(ellipse at center,transparent 48%,rgba(120,16,24,.34) 100%)}
 .pl-heartbeat.show{opacity:1;animation:pl-hb 0.9s ease-in-out infinite}
 @keyframes pl-hb{0%,100%{opacity:.55}35%{opacity:1}}
@@ -218,14 +224,17 @@ body.pl-on canvas{touch-action:none}
 .pl-method{display:inline-flex;padding:2px;border-radius:var(--bv-radius-control-touch);background:var(--bv-surface-solid);border:1px solid var(--bv-hairline-strong)}
 .pl-method button{min-width:44px;min-height:44px;padding:0 6px;border:1px solid transparent;border-radius:var(--bv-radius-control);background:transparent;color:var(--dim);font:650 var(--bv-type-footnote) var(--bv-font);cursor:pointer}
 .pl-method button[aria-pressed=true]{background:var(--bv-surface-3);border-color:var(--bv-selected-border);color:var(--ink)}
-.pl-pad{position:relative;width:88px;height:214px;border-radius:44px;background:linear-gradient(180deg,rgba(20,38,29,.84),rgba(8,17,12,.86));border:1px solid var(--edge);touch-action:none;cursor:grab;overflow:hidden;backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.pl-pad{position:relative;width:88px;height:214px;border-radius:44px;background:linear-gradient(180deg,rgba(20,38,29,.84),rgba(8,17,12,.86));border:1px solid var(--edge);touch-action:none;cursor:grab;overflow:hidden;backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(0,0,0,.28);transition:border-color .14s,box-shadow .14s}
 .pl-swing.active .pl-pad{cursor:grabbing;border-color:var(--turf)}
+.pl-swing.on-target .pl-pad{border-color:var(--turf-hi);box-shadow:0 0 0 2px rgba(111,224,138,.36),0 12px 34px rgba(0,0,0,.28)}
+.pl-center-rail{position:absolute;left:50%;top:12px;bottom:12px;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(111,224,138,.34),rgba(255,255,255,.06));pointer-events:none}
 .pl-pad-fill{position:absolute;left:0;right:0;top:0;height:calc(var(--p,0) * 82%);background:linear-gradient(var(--turf),#2f9a52);opacity:.85;transition:height .05s}
 .pl-swing.over .pl-pad-fill{background:linear-gradient(var(--turf),var(--amber))}
 .pl-mark{position:absolute;left:16px;right:16px;top:calc(var(--at) * 82%);height:1px;background:rgba(234,243,236,.28)}
 .pl-mark.full{height:2px;background:rgba(234,243,236,.7)}
 .pl-knob{position:absolute;left:50%;top:calc(6px + var(--p,0) * 82%);width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e4ebe2);box-shadow:0 4px 12px rgba(0,0,0,.38);transform:translateX(calc(var(--drift,0) * 22px))}
-.pl-target{position:absolute;left:6px;right:6px;top:calc(6px + 30px + var(--target,0) * 82% - 1px);height:3px;border-radius:2px;background:var(--amber);display:none;box-shadow:0 0 8px rgba(240,162,58,.7)}
+.pl-target{position:absolute;left:6px;right:6px;top:calc(6px + 30px + var(--target,0) * 82% - 1px);height:3px;border-radius:2px;background:var(--amber);display:none;box-shadow:0 0 8px rgba(240,162,58,.7);transition:background .1s,box-shadow .1s}
+.pl-swing.on-target .pl-target{background:#fff4cc;box-shadow:0 0 12px rgba(255,224,128,.95)}
 .pl-swing.has-target .pl-target{display:block}
 .pl-meter-target{position:absolute;top:0;bottom:0;left:calc(10% + var(--target,0) * 82%);width:3px;margin-left:-1.5px;background:var(--amber);display:none}
 .pl-swing.has-target .pl-meter-target{display:block}
@@ -235,7 +244,8 @@ body.pl-on canvas{touch-action:none}
 .pl-swing[data-method=tap] .pl-pad{display:none}
 .pl-swing[data-method=tap] .pl-meter{display:block;position:relative;width:min(360px,62vw);height:28px;border-radius:14px;background:linear-gradient(180deg,rgba(20,38,29,.84),rgba(8,17,12,.86));border:1px solid var(--edge);overflow:hidden}
 .pl-meter-fill{position:absolute;left:10%;top:0;bottom:0;width:calc(var(--p,0) * 82%);background:linear-gradient(90deg,#2f9a52,var(--turf))}
-.pl-meter-sweet{position:absolute;left:calc(10% - 3px);top:0;bottom:0;width:6px;background:var(--amber)}
+.pl-meter-zone{position:absolute;left:calc(10% - 16px);top:0;bottom:0;width:32px;background:linear-gradient(90deg,transparent,rgba(111,224,138,.36) 34%,rgba(240,162,58,.52) 50%,rgba(111,224,138,.36) 66%,transparent);pointer-events:none}
+.pl-meter-sweet{position:absolute;left:calc(10% - 2.5px);top:0;bottom:0;width:5px;background:var(--amber);box-shadow:0 0 8px rgba(240,162,58,.7)}
 .pl-meter-marker{position:absolute;top:-2px;bottom:-2px;left:calc(10% + var(--m,0) * 82%);width:4px;margin-left:-2px;background:#fff;border-radius:2px}
 .pl-swing[data-method=tap] .pl-tap{display:block;min-width:150px;min-height:56px;border-radius:var(--bv-radius-card);border:0;background:var(--bv-action);color:var(--bv-on-action);font:800 var(--bv-type-title3) var(--bv-font);cursor:pointer;box-shadow:var(--bv-shadow-1)}
 .pl-swing.off{opacity:.32;pointer-events:none}
@@ -258,7 +268,7 @@ body.pl-on canvas{touch-action:none}
 .pl-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .pl-result-heading button{min-height:44px}
 .pl-shot-review summary{padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:650}
-.pl-hud:has(.pl-swing.off) :is(.pl-dock,.pl-swing,.pl-help,.pl-cond,.pl-dist,.pl-quick-bar){visibility:hidden}
+.pl-hud:has(.pl-swing.off) :is(.pl-dock,.pl-swing,.pl-help,.pl-cond,.pl-dist,.pl-quick-bar,.pl-target-tag,.pl-lab-strip){visibility:hidden}
 
 /* -- the banner -- */
 .pl-banner{position:absolute;left:50%;top:21%;transform:translate(-50%,-10px) scale(.97);min-width:240px;padding:14px 26px 14px;text-align:center;opacity:0;transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
@@ -275,7 +285,7 @@ body.pl-on canvas{touch-action:none}
 .pl-bars i:first-child{top:0;transform:translateY(-100%)}
 .pl-bars i:last-child{bottom:0;transform:translateY(100%)}
 body.pl-cinema .pl-bars i{transform:none}
-body.pl-cinema .pl-left,body.pl-cinema .pl-right,body.pl-cinema .pl-dock,body.pl-cinema .pl-swing,body.pl-cinema .pl-help,body.pl-cinema .pl-power,body.pl-cinema .pl-stats{opacity:0;pointer-events:none;transition:opacity .3s}
+body.pl-cinema .pl-left,body.pl-cinema .pl-right,body.pl-cinema .pl-dock,body.pl-cinema .pl-swing,body.pl-cinema .pl-help,body.pl-cinema .pl-power,body.pl-cinema .pl-stats,body.pl-cinema .pl-quick-bar,body.pl-cinema .pl-lab-strip,body.pl-cinema .pl-target-tag{opacity:0;pointer-events:none;transition:opacity .3s}
 .pl-left,.pl-right,.pl-dock,.pl-swing{transition:opacity .3s}
 .pl-third{position:absolute;left:calc(var(--gap) + 2vw);bottom:calc(9vh + 26px);max-width:min(620px,calc(100vw - 48px));display:grid;gap:4px;padding:16px 22px 18px 20px;border-left:4px solid var(--turf);border-radius:4px 16px 16px 4px;opacity:0;transform:translateX(-16px);transition:opacity .45s,transform .55s var(--ease);pointer-events:none}
 .pl-third.show{opacity:1;transform:none}
@@ -442,7 +452,11 @@ body.pl-clean .pl-clean-hint{display:block}
   .pl-setup-panel .pl-seg{flex:1 1 100%;flex-wrap:nowrap}
   .pl-setup-panel .pl-seg button{flex:1 1 0;min-width:0;padding:0 4px}
   .pl-pad{width:80px;height:184px}
-  .pl-arc{display:none}
+  .pl-swing-fb{right:auto;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%)}
+  .pl-swing-fb.show{transform:translateX(-50%)}
+  .pl-lab-strip{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 114px);max-width:calc(100vw - 24px)}
+  .pl-lab-strip .pl-tel-cell{padding:2px 7px}
+  .pl-lab-strip .pl-tel-cell b{font-size:13px}
   .pl-quick-bar{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px);max-width:calc(100vw - 118px)}
   .pl-qpill{min-height:30px;padding:0 9px;font-size:11px}
   .pl-telemetry{padding:6px 4px;max-width:calc(100vw - 20px)}
@@ -549,6 +563,7 @@ const ICON = {
   book: svg('M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'),
   map: svg('M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'),
   target: svg('M12 3v4M12 17v4M3 12h4M17 12h4M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6'),
+  grid: svg('M4 4h16v16H4zM4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16'),
   water: svg('M3 15c2 0 2-1.5 4.5-1.5S9.5 15 12 15s2.5-1.5 4.5-1.5S19 15 21 15M3 19.5c2 0 2-1.5 4.5-1.5S9.5 19.5 12 19.5s2.5-1.5 4.5-1.5S19 19.5 21 19.5M12 3l3.5 5.5a4 4 0 1 1-7 0z'),
   sand: svg('M3 17c3-4 6-5 9-5s6 1 9 5M3 21h18M8 9l1-2M12 8V5M16 9l-1-2'),
 };
@@ -570,7 +585,7 @@ const DIAL = `<svg class="pl-dial" viewBox="-32 -32 64 64" aria-hidden="true">
 
 export function createPlayHud({
   onMenu, onResult, onCloseResult, onClub, onView, onSetup, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit,
-  onHolePicker, onTargetZoom, onPracticeSwing, onMulligan, onPinToggle, onDropToggle, onSpinNudge,
+  onHolePicker, onTargetZoom, onGridToggle, onPracticeSwing, onMulligan, onPinToggle, onDropToggle, onSpinNudge,
 }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   const bars = document.createElement('div'); bars.className = 'pl-bars'; bars.innerHTML = '<i></i><i></i>'; document.body.append(bars);
@@ -609,6 +624,8 @@ export function createPlayHud({
         <button class="pl-btn pl-glass" data-practice-exit type="button" hidden>Till rundan</button>
         <button class="pl-btn pl-glass pl-live-btn" data-replay type="button" hidden title="Repris (R)" aria-label="Repris">${ICON.replay}<span>Repris</span></button>
         <button class="pl-btn pl-glass pl-map-toggle" data-map-toggle type="button" aria-pressed="false" aria-label="Visa hålkarta" title="Hålkarta (M)">${ICON.map}<span>Karta</span></button>
+        <button class="pl-btn pl-glass" data-grid-btn type="button" hidden aria-pressed="true" title="Greengrid på/av (Y)" aria-label="Greengrid">${ICON.grid}<span data-grid-label>Grid</span></button>
+        <button class="pl-btn pl-glass" data-zoom-btn type="button" aria-pressed="false" title="Målvy / Låg putt (F)" aria-label="Målvy">${ICON.target}<span data-zoom-label>Målvy</span></button>
         <button class="pl-btn pl-glass" data-view type="button" title="Kamera: bakom bollen, översikt, greenen, fri (C)" aria-label="Kamera: Bakom">${ICON.camera}<span data-view-label>Bakom</span></button>
         <button class="pl-btn pl-glass" data-help-btn type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Kortkommandon (?)" title="Kortkommandon (?)">?</button>
         <button class="pl-btn pl-glass" data-menu type="button" aria-label="Meny" title="Meny (Esc)">${ICON.menu}</button>
@@ -623,6 +640,7 @@ export function createPlayHud({
         <div class="pl-cond-row"><span class="pl-k">Läge</span><b data-lie>Tee</b><em data-lie-pct></em></div>
         <i class="pl-liebar" data-liebar><i></i></i>
         <div class="pl-cond-sub" data-slope></div>
+        <div class="pl-cond-row" data-stimp-row><span class="pl-k">Green</span><b data-stimp>Stimp 10,0</b></div>
         <div class="pl-cond-row" data-cond-row><span class="pl-k">Väder</span><b data-cond>–</b></div>
       </section>
       <div class="pl-map-slot" data-map-slot></div>
@@ -647,10 +665,11 @@ export function createPlayHud({
       <ul class="pl-help-list">
         <li><span>Svinga / snabba upp</span><b><kbd>Mellanslag</kbd></b></li>
         <li><span>Sikta / finjustera</span><b><kbd>←</kbd> <kbd>→</kbd> · <kbd>Shift</kbd></b></li>
-        <li><span>Byt klubba</span><b><kbd>↑</kbd> <kbd>↓</kbd></b></li>
+        <li><span>Klubba · (på green / Målvy: längd)</span><b><kbd>↑</kbd> <kbd>↓</kbd></b></li>
         <li><span>Slagtyp / Form</span><b><kbd>T</kbd> · <kbd>Q</kbd> <kbd>E</kbd></b></li>
         <li><span>Höjd / Spinn</span><b><kbd>W</kbd> <kbd>S</kbd> · <kbd>Z</kbd> <kbd>X</kbd></b></li>
-        <li><span>Byt kameravy / Greenvy / Målvy</span><b><kbd>C</kbd> · <kbd>G</kbd> · <kbd>F</kbd></b></li>
+        <li><span>Kamera / Flyktkamera / Greenvy / Målvy</span><b><kbd>C</kbd> · <kbd>G</kbd> · <kbd>F</kbd></b></li>
+        <li><span>Greengrid på/av</span><b><kbd>Y</kbd></b></li>
         <li><span>Övningssving / Flagga i-ur / Mulligan</span><b><kbd>V</kbd> · <kbd>I</kbd> · <kbd>U</kbd></b></li>
         <li><span>Banguide / Hålkarta / Byt hål</span><b><kbd>B</kbd> · <kbd>M</kbd> · <kbd>K</kbd></b></li>
         <li><span>Repris / Byt ljus</span><b><kbd>R</kbd> · <kbd>L</kbd></b></li>
@@ -658,12 +677,18 @@ export function createPlayHud({
       </ul>
     </div>
     <div class="pl-quick-bar" data-quick-bar>
-      <button type="button" class="pl-qpill pl-glass" data-zoom-btn title="Zooma till landningszon (F)">Målvy</button>
       <button type="button" class="pl-qpill pl-glass" data-practice-swing title="Övningssving utan att slå bollen (V)">Övningssving</button>
       <button type="button" class="pl-qpill pl-glass" data-pin-btn hidden title="Flagga i eller ur vid puttning (I)">Flagga: I</button>
       <button type="button" class="pl-qpill pl-glass" data-drop-btn hidden aria-pressed="false" title="Släpp boll var som helst på kartan">Släpp boll</button>
       <button type="button" class="pl-qpill pl-glass mulligan" data-mulligan-btn hidden title="Ta om senaste slaget (U)">Mulligan</button>
     </div>
+    <div class="pl-lab-strip pl-glass" data-practice-lab aria-live="polite">
+      <div class="pl-tel-cell"><small>Försök</small><b data-lab-count>0</b></div>
+      <div class="pl-tel-cell"><small>Snitt carry</small><b data-lab-carry>–</b></div>
+      <div class="pl-tel-cell"><small>Spridning</small><b data-lab-spread>–</b></div>
+      <div class="pl-tel-cell hi"><small>Närmast mål</small><b data-lab-best>–</b></div>
+    </div>
+    <div class="pl-target-tag" data-target-tag aria-hidden="true"></div>
     <div class="pl-telemetry pl-glass" data-telemetry aria-hidden="true">
       <div class="pl-tel-cell"><small>Distans</small><b data-tel-dist>0 m</b></div>
       <div class="pl-tel-cell"><small>Höjd</small><b data-tel-apex>0 m</b></div>
@@ -699,6 +724,7 @@ export function createPlayHud({
   q('[data-replay]').onclick = () => onReplay?.();
   q('[data-open-holes]')?.addEventListener('click', () => { toggleGuide(false); onHolePicker?.(); });
   q('[data-zoom-btn]')?.addEventListener('click', () => onTargetZoom?.());
+  q('[data-grid-btn]')?.addEventListener('click', () => onGridToggle?.());
   q('[data-practice-swing]')?.addEventListener('click', () => onPracticeSwing?.());
   q('[data-pin-btn]')?.addEventListener('click', () => onPinToggle?.());
   q('[data-drop-btn]')?.addEventListener('click', () => onDropToggle?.());
@@ -802,7 +828,7 @@ export function createPlayHud({
     },
     /** The distance panel and the conditions card. */
     shot({ toPin, lie, liePct = null, lieTitle = '', slope = '', plays = '', playsTitle = '', windMs = 0, windDeg = 0, windLabel = '', windWord = '',
-      green = null, target = null, hazards = [], cond = null, toLabel = 'Till hål', caddie = '' }) {
+      green = null, target = null, hazards = [], cond = null, toLabel = 'Till hål', caddie = '', stimpLabel = '' }) {
       q('[data-to-label]').textContent = toLabel;
       q('[data-to]').innerHTML = `${metres(toPin)}<small>m</small>`;
       const bugDist = q('[data-bug-dist]');
@@ -843,17 +869,33 @@ export function createPlayHud({
       q('[data-liebar]').style.setProperty('--p', liePct != null ? Math.max(0, Math.min(1, (liePct - 40) / 60)).toFixed(3) : 1);
       q('[data-slope]').textContent = slope || '';
       q('[data-lie]').closest('.pl-cond-row').title = lieTitle;
+      const stimpRow = q('[data-stimp-row]');
+      if (stimpRow) {
+        stimpRow.hidden = !stimpLabel;
+        if (stimpLabel) q('[data-stimp]').textContent = stimpLabel;
+      }
       q('[data-cond-row]').hidden = !cond;
       if (cond) { q('[data-cond]').textContent = cond.label; q('[data-cond-row]').title = cond.note; }
       const cadEl = q('[data-caddie]');
       if (cadEl) { cadEl.textContent = caddie || ''; cadEl.hidden = !caddie; }
     },
-    /** Contextual quick action pills above the club dock. */
-    quick({ putting = false, zoomActive = false, pinIn = true, dropAvailable = false, dropActive = false, mulliganAvailable = false } = {}) {
+    /** Contextual quick action pills and top-right view/grid toggles. */
+    quick({ putting = false, zoomActive = false, gridAvailable = false, gridOn = true, pinIn = true, dropAvailable = false, dropActive = false, mulliganAvailable = false } = {}) {
       const zoomBtn = q('[data-zoom-btn]');
       if (zoomBtn) {
-        zoomBtn.textContent = putting ? (zoomActive ? 'Bakom boll' : 'Låg putt') : (zoomActive ? 'Bakom boll' : 'Målvy');
+        const label = putting ? 'Låg putt' : 'Målvy';
+        const span = zoomBtn.querySelector('[data-zoom-label]');
+        if (span) span.textContent = label;
+        else zoomBtn.textContent = label;
         zoomBtn.setAttribute('aria-pressed', String(zoomActive));
+        zoomBtn.setAttribute('aria-label', zoomActive ? `${label} aktiv` : label);
+      }
+      const gridBtn = q('[data-grid-btn]');
+      if (gridBtn) {
+        gridBtn.hidden = !gridAvailable;
+        gridBtn.setAttribute('aria-pressed', String(gridOn));
+        const span = gridBtn.querySelector('[data-grid-label]');
+        if (span) span.textContent = gridOn ? 'Grid' : 'Grid av';
       }
       const pinBtn = q('[data-pin-btn]');
       if (pinBtn) {
@@ -868,6 +910,27 @@ export function createPlayHud({
       }
       const mulBtn = q('[data-mulligan-btn]');
       if (mulBtn) mulBtn.hidden = !mulliganAvailable;
+    },
+    /** Floating projected target yardage/elevation badge for Målvy and putt aim distance. */
+    targetTag(data) {
+      const el = q('[data-target-tag]');
+      if (!el) return;
+      if (!data) { el.classList.remove('show'); return; }
+      el.innerHTML = `${esc(data.text)}${data.sub ? `<small>${esc(data.sub)}</small>` : ''}`;
+      el.style.left = `${data.x.toFixed(1)}px`;
+      el.style.top = `${data.y.toFixed(1)}px`;
+      el.classList.add('show');
+    },
+    /** TrackMan Practice Lab dispersion summary strip; pass null to hide. */
+    practiceLab(data) {
+      const el = q('[data-practice-lab]');
+      if (!el) return;
+      if (!data || !data.count) { el.classList.remove('show'); return; }
+      q('[data-lab-count]').textContent = String(data.count);
+      q('[data-lab-carry]').textContent = `${metres(data.avgCarry)} m`;
+      q('[data-lab-spread]').textContent = data.spreadR != null ? `±${metres(data.spreadR)} m` : '–';
+      q('[data-lab-best]').textContent = data.bestMiss != null ? `${metres(data.bestMiss)} m` : '–';
+      el.classList.add('show');
     },
     /** Live in-flight TrackMan telemetry card; pass null to hide. */
     telemetry(data) {

@@ -15,7 +15,7 @@ import { canonicalJson } from '../packages/course-v2/canonical-json.mjs';
 import { validateStartupManifest } from '../packages/course-v2/startup-manifest.mjs';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 /** `revisions` is each course's source revision by slug (tools/course-source-revision.mjs). */
-export async function checkPreparedStartup(publicRoot, revisions) {
+export async function checkPreparedStartup(publicRoot, revisions, slugs = null) {
   const read = async relative => {
     assert.equal(typeof relative, 'string');
     const target = path.resolve(publicRoot, relative);
@@ -39,7 +39,9 @@ export async function checkPreparedStartup(publicRoot, revisions) {
   };
   const catalog = await json('courses/index.json'), v2 = await json('courses/v2-index.json');
   const results = [];
-  for (const meta of catalog.courses) {
+  const selected = slugs === null ? catalog.courses : catalog.courses.filter(meta => slugs.includes(meta.slug));
+  if (slugs !== null) assert.deepEqual(new Set(selected.map(meta => meta.slug)), new Set(slugs), 'unknown prepared routing');
+  for (const meta of selected) {
     const entry = v2.courses.find(c => c.slug === meta.slug); assert.ok(entry, `${meta.slug}: missing v2`);
     const revision = revisions[meta.slug]; assert.match(revision ?? '', /^[a-f0-9]{64}$/, `${meta.slug}: the build has no source revision for this course`);
     const course = JSON.parse(await verified(entry.manifest));

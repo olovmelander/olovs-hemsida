@@ -14,10 +14,14 @@ import { chromium } from 'playwright-core';
 import { pointAlongLine } from '../apps/golf/src/engine/caddie.js';
 import { polyLen, ringSD } from '../apps/golf/src/engine/geom.js';
 import { browserArgs, browserExecutable } from './browser-args.mjs';
+import { beginCourseCheck } from './course-field-evidence.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
 const BASE = flag('url', 'http://localhost:8620/'), SLUG = flag('slug', 'veckefjarden');
+const evidenceDir = flag('evidence-dir', null);
+if (evidenceDir && args.includes('--guidance-only')) throw new Error('recording field readiness requires the full round tour');
+const receipt = await beginCourseCheck({ dir: evidenceDir, kind: 'field', url: BASE, slugs: [SLUG] });
 const OUT = path.resolve('tools/goldens/map/field');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -985,6 +989,7 @@ async function finishRun() {
   if (harmless) problems.splice(0, problems.length, ...problems.filter(text => !text.includes('ERR_INTERNET_DISCONNECTED')));
   expect(!problems.length, `no console errors${problems.length ? `: ${problems.slice(0, 4).join(' | ')}` : ''}`);
   await browser.close();
+  await receipt?.finish(failures);
   process.exit(failures.length ? 1 : 0);
 }
 
@@ -1022,5 +1027,6 @@ async function checkSavedCourse() {
       'walking offline recalculates guidance and preserves the shot log');
     await shot(page, 'offline');
     await context.setOffline(false);
-  } else console.log('skip offline check: no service worker on this server');
+  } else if (receipt) expect(false, 'the complete field check requires the offline service worker');
+  else console.log('skip offline check: no service worker on this server');
 }

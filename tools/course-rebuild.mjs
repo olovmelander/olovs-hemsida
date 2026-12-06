@@ -16,10 +16,11 @@
    (--to review), and an older one with its own builder has the looks and what follows a republished pack.
 
    `review` is a gate, not a job: it fails when a ring is new or has moved since it was looked at, or when a
-   second reviewer's doubt is unanswered. `sheets` draws those rings and no others: a look holds for a ring until
+   required first or blind sheet was never reviewed, or when a reviewer's finding is unanswered. `sheets` draws
+   the missing evidence for each reviewer. A look holds for a ring until
    the ring moves (ring-review.mjs). Look at the sheets the step before it drew and at the decks
    `decks` named, record the look (packages/course-geo/mapping/ring-review.mjs --record), give the blind sheets
-   to a second reviewer, and continue with --from layers. `prune` only lists what could go. Nothing here uses the GPU or a browser,
+   to a second reviewer, and resume with --from review. `prune` only lists what could go. Nothing here uses the GPU or a browser,
    bakes prepared data or pushes: the first pictures and tools/gpu-pass.mjs come after. */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -72,15 +73,17 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       // which rings are drawn is known only once the trace before it has run, so this step's commands are asked for late
       step('sheets', 'the rings that are new or moved since they were looked at, on the photo, and again blind for a second reviewer',
         () => sheetCommands(builds.filter(b => has(`${b}/mapping/playing-surfaces.geojson`)).map(looksOwed),
-          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
+          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []),
+            ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
+        ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check')),
         node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0]),
         node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--check')],
-        { gate: 'Look at the sheets the step before drew (only the rings that are new or moved are on them) and at the decks it named, record the look '
-          + '(ring-review.mjs --build <build> --record --reviewer "<who, on what>"), give the blind sheets to a second reviewer '
-          + '(.claude/agents/ring-reviewer.md; ring-review.mjs --second: answers already given to its doubts on rings that did not move are kept), '
-          + 'say what each thing the sand audit named is (sand-audit.mjs --verdict or --fault), then continue with --from layers.' }),
+        { gate: 'Inspect the rendered sheets and the flagged decks. Record the first receipt with ring-review.mjs --build <build> '
+          + '--record --reviewer "<who, on what>" --looked <receipt.json>. Give the blind sheets and their manifest digest to an independent reviewer '
+          + '(.claude/agents/ring-reviewer.md), then import the verdict with --second <verdicts.json>. Answer doubts and cannot-tells with evidence. '
+          + 'Record the sand findings with sand-audit.mjs --verdict or --fault, then rerun --from review.' }),
     ] : []),
     ...(layers ? [step('layers', 'photographed crossings, then water, facilities and infrastructure', [
       node('packages/course-geo/mapping/crossing-review.mjs', '--config', config),
@@ -120,7 +123,9 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId),
-      node('tools/water-trace.mjs', '--ground', groundId, '--check')])),
+      node('tools/water-trace.mjs', '--ground', groundId, '--check'),
+      ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`)).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
+        '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))])),
     step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
@@ -145,7 +150,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
 export function sheetCommands(owed, render) {
   const every = owed.reduce((sum, o) => sum + o.ids.length, 0);
   const first = owed.flatMap(o => o.first);
-  const blind = owed.flatMap(o => (o.second === null ? (o.first.length ? o.ids : []) : [...new Set([...o.second, ...o.first])]));
+  const blind = owed.flatMap(o => o.second === null ? o.ids : [...new Set([...o.second, ...o.first])]);
   return [[false, first], [true, blind]].filter(([, ids]) => ids.length).map(([isBlind, ids]) => render(isBlind, ids.length < every ? ids : null));
 }
 

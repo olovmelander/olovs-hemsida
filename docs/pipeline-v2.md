@@ -179,6 +179,9 @@ the exact candidate coordinates rejected by the detailed atlas, apron or campus.
 Run with `--check` to compare the record with a fresh calculation. Missing detailed trees or changed species
 and heights need a planter fix. The bake stops and names them.
 The later image review covers seasonal appearance, glint, far canopy and the camera's actual LOD.
+The doctor reports the photographed crossings at stage 4 with `--ready crossings`. Its `--ready map` and
+`--ready release` views also report the draw inputs by routing at stage 5. A hidden or missing span names the
+source record and the command to run after correcting it.
 
 | Do | Tool |
 | --- | --- |
@@ -192,9 +195,9 @@ The later image review covers seasonal appearance, glint, far canopy and the cam
 | Every water body traced from the photos and the laser, on a published ground (its packs drawn from the record, whatever builder made them) | `node tools/water-trace.mjs --ground <ground>`, then `--record`, the blind sheets to the `ring-reviewer` agent and `--second`, each doubt answered (a decision in `geo_data/course-v2/<ground>/water/water-decisions.json` and a trace again, or `--resolve`/`--fault`), `--check --looked`; see [the water tracing](water-tracing-2026-12-05.md) |
 | Which rings need a look: the new ones and the ones that moved | `node packages/course-geo/mapping/ring-review.mjs --build <build>` (it prints the command that draws them) |
 | Those rings on the photo, both photo years; every ring, worst score first, the first time | `$PX -e mapping python packages/course-geo/mapping/render-ring-sheets.py --config <build>/mapping/trace-config.json --compare <leaf-off photo> [--only <ring id>,...]` |
-| Record the look | `node packages/course-geo/mapping/ring-review.mjs --build <build> --record --reviewer "<who, on what>"` |
-| The same rings blind, for a second reviewer | `render-ring-sheets.py ... --blind [--only ...]`, the `ring-reviewer` agent, then `ring-review.mjs --build <build> --second <verdicts.json>` |
-| Answer each of its doubts | redraw the ring, or `ring-review.mjs --resolve id="why it stands"`, or `--fault id="what is wrong, and what will put it right"` |
+| Record the panels actually examined | `node packages/course-geo/mapping/ring-review.mjs --build <build> --record --reviewer "<who, on what>" --looked <receipt.json>` |
+| The same rings blind, for a second reviewer | `render-ring-sheets.py ... --blind [--only ...]`, then `node tools/course-review-run.mjs --rings <blind manifest.json>`. Import the independent verdict with `ring-review.mjs --build <build> --second <verdicts.json> [--manifest <blind manifest.json>]`. |
+| Answer each doubt and each feature the reviewer could not judge | Use a dated second flight, a larger crop or ground evidence. Redraw if wrong. Record the evidence with `ring-review.mjs --build <build> --resolve id="why it stands"` or `--fault id="what is wrong or unknown, and what will settle it"`. |
 | One place, large, with a grid and any layer drawn on it | `$PX -e mapping python packages/course-geo/mapping/render-photo-window.py --config <...> --at E N --span 80 --out <picture>` |
 | Each hole whole, on the photo | `packages/course-workflow/render-source-overlays.py` (the mapping stage prints its command) |
 | The owner's look, hole by hole | `node tools/course-review-page.mjs --ground <ground> --overlays <dir>`, then `--import <saved review> [--apply]` |
@@ -202,10 +205,12 @@ The later image review covers seasonal appearance, glint, far canopy and the cam
 **Gate, in numbers:** every tee mark more than 5 m from its card length is explained in the walkthrough, not
 warped away, and every deck `deck-ground.mjs` names has been looked at: a deck on its deck slopes under 2% in
 the terrain, and one that slopes 5% or more is either off its deck or newer than the terrain. **Gate, by eye:**
-every ring has been looked at as it is now, the look is recorded ring by ring (`ring-review.json`), and every
-tee or green under the score line has a verdict in words. `ring-review.node-test.mjs` fails when a ring is new or
-has moved since it was looked at. The score finds most doubtful rings and not all: four of Bro Hof's wrong decks
-scored well, so look at the whole sheet.
+both reviewers have seen the required panels as the outlines stand. Include fairways, waste and all
+their parts and islands. Review point tee marks as locations. Record each look against the private
+renderer's manifest, the sheet filenames and the number of labelled features actually examined per
+sheet. Use the receipt format in [the reviewer brief](../.claude/agents/ring-reviewer.md#what-you-write).
+Keep the JPEGs private. Only the evidence identities belong in the tracked review. Every tee or green
+under the score line needs a verdict in words. Four of Bro Hof's wrong decks scored well.
 
 **A look holds for a ring until that ring changes.** The record keeps where each ring lay and how large it was
 (its centre, its box, its area and the length of its edge), and a look holds while none of them moves by more
@@ -315,6 +320,27 @@ showed; a ground that sets none is traced as Bro Hof was:
 - `mowerRadiusMetres`: an outline as a mower cuts it. A mown edge turns no tighter than the mower, so a bite a
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
+
+Dated mowing controls live in each routing’s `mapping/fairway-edges.json`. Set `fairwayEdgeEvidence` on the routing
+to fit continuous RGBI and texture profiles through the finished mower-smoothed ring. The final centimetre-rounded
+polygon must pass every readable reference station at trace and review. A routing can use `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
+--build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
+and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
+needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
+
+Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
+Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py
+--build tjustabuild`. Independent fixed road junctions distinguish inter-flight registration from a different mowing cut.
+To guide an unresolved edge, put a separately reviewed polyline in the routing decisions under `reviewedFairwayEdges[featureId]`.
+Record its points in EPSG:3006, source ID, capture date, tile and SHA-256, seed SHA-256 from the trace report, reviewer,
+reason and interpretation uncertainty in metres. The fitter still requires a stronger continuous edge on the photo.
+For a source-supported retirement, `retiredFairways[featureId]` records the reviewed seed hash, dated sources, reviewer and reason.
+A retired piece keeps its ID in the trace provenance. Keep the original held-out failure when choosing new authoring evidence.
+
+After compiling and emitting a candidate, run `node packages/course-geo/mapping/fairway-edge-export.mjs --build tjustabuild
+--pack <candidate-pack> --check`. The command checks every projected fairway vertex and applies the same detailed and light
+boundary functions as the app to the dated stations. It accepts candidate paths through `--surfaces` and `--model`.
+Playing-height terrain, screen scale and material appearance are checked in the field and visual gates.
 
 A routing's `greenOpenMetres` (in its decisions) trims its greens: the model's green component follows a mowing
 line or an apron out of the putting surface as a spike, and an opening of that radius takes it off. Its
@@ -520,7 +546,8 @@ Each row is a fault that happened, and what stands in its way now.
 | What the person who traced cannot see in their own work | the blind second look, whose doubts bind | 3 |
 | A hole rebuilt after the terrain was flown, which the terrain's one date hides | the ground's age: bunkers without a bowl (`deck-ground.mjs`) and bunkers that were grass on the older photo (`audit-sand.py --compare`) | 3 |
 | A bunker that was never drawn; a ring drawn by hand on ground that is not sand | `audit-sand.py`: each area and ring it names needs a verdict | 3 |
-| Nobody knowing which of a dozen records is behind | `course-doctor.mjs`: every record of a ground, read once | always |
+| Find the earliest stage that needs work | `node tools/course-doctor.mjs --ground <id> --ready outlines\|crossings\|trees\|map\|release --json` returns the generation, findings and next action. Omit the ground for the fleet. A failed or missing required result exits 1. | 0–9 |
+| Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |
 | A tee or green in water, a tee on ground at a water's own level | the build's tests; `check-course-quality.mjs` | 4, 5 |
 | Ground in a pack that the phone map does not paint | `MAP_KNOWS` and its test on every pack | 5 |
@@ -586,13 +613,13 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | Ground | Holes | Outlines | Ring review | Trees | Quality gate | Walkthrough | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
-| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | owner acceptance, 4 open |
+| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | admitted on the blind review of 2026-12-05 |
 | `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 0 errors, 0 warnings | none | advisory, 4 open |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | owner acceptance, 5 open |
+| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | admitted on the blind review of 2026-12-06 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

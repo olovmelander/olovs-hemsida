@@ -55,6 +55,14 @@ export function crossingInputs(configPath, repoRoot = root) {
   return { candidates: crossingCandidates({ box: config.box, context, routes, access }), decisions, review, config, dir, windows };
 }
 
+export function groundCrossings(builds, repoRoot = root) {
+  const dir = builds.filter(Boolean).map(b => path.join(b, 'mapping')).find(d =>
+    fs.existsSync(path.join(repoRoot, d, 'trace-config.json')) && ['layer-decisions.json', 'crossing-review.json'].some(file => fs.existsSync(path.join(repoRoot, d, file))));
+  if (!dir) return null;
+  const inputs = crossingInputs(path.join(repoRoot, dir, 'trace-config.json'), repoRoot);
+  return { inputs, report: { ...crossingReview(inputs), evidence: path.posix.join(dir.replaceAll('\\', '/'), 'crossing-review.json') } };
+}
+
 const statuses = new Set(['bridge', 'culvert', 'open-channel', 'no-structure', 'unresolved']);
 const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
 const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);

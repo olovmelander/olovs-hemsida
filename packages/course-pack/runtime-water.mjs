@@ -10,6 +10,5 @@ export function runtimeWater(water) {
     isSea: !!water.isSea, area: water.area,
     ...(water.shoreline ? { shoreline: water.shoreline } : {}),
     ...(water.innerRings?.length ? { innerRings: water.innerRings } : {}),
-    ...(water.sourceFeatureId ? { id: water.id ?? water.sourceFeatureId } : {}),
   };
 }
