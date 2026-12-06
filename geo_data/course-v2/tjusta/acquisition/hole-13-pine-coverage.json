@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-06",
+  "groundId": "tjusta",
+  "hole": 13,
+  "physicalTree": {
+    "epsg3006": [
+      668835.484,
+      6610527.011
+    ],
+    "placementKind": "Laser crown centre; the physical stem was not surveyed.",
+    "heightMetres": 18.05,
+    "canopyAt8Metres": {
+      "widthEastWestMetres": 12,
+      "widthNorthSouthMetres": 15,
+      "directOneMetreCells": 112,
+      "withinFourMetres": {
+        "laserCellsMeasured": 45,
+        "laserCellsAbove8Metres": 45,
+        "allCells": 48
+      }
+    },
+    "laserPath": "laser-campaigns.json",
+    "laserItem": "21c038-66100_6675_25",
+    "laserSha256": "02314a14ec526f724f957617b4efb61719d6617937c7bd1a3ba2dbb4dd6d1459",
+    "laserDate": "2021-04-17",
+    "firstReturnsWithinFourMetres": 76,
+    "firstReturnsAbove8Metres": 75,
+    "overheadModelCrownRayHits": 61,
+    "overheadModelHitsWithinHalfMetre": 75,
+    "overheadModelAreaFilledWithinFourMetres": 0.847,
+    "topDownMethod": "Rasterize the exact hero triangles at 0.025 m per pixel with the original bilinear alpha texture and the 0.5 colour-pass cutoff. Match all projected vertices to the live instance (maximum reprojection error 0.008 pixel). Sample the actual planimetric first-return locations relative to the laser ground. Adjacent samples and oblique rays do not measure lateral optical transmission.",
+    "ortho": [
+      {
+        "year": 2019,
+        "file": "course-2019.tif",
+        "resolutionMetres": 0.25
+      },
+      {
+        "year": 2021,
+        "file": "overview-2021.tif",
+        "resolutionMetres": 0.31998687233344275
+      },
+      {
+        "year": 2023,
+        "file": "course-2023.tif",
+        "resolutionMetres": 0.25
+      },
+      {
+        "year": 2025,
+        "file": "mid-w-2025.tif",
+        "resolutionMetres": 0.16
+      }
+    ],
+    "sideFootage": {
+      "source": "Svenska Golfbanor urEq4xGfWoE, 2025-04-08, 1338 s",
+      "sourceSha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b",
+      "frameSha256": "8911971107890a1a17dc852e036573eadda6db073f0b2a6b7862fb9c91b6f879",
+      "identification": "After H12/130 m and before H14, spoken short par four 320 m, green and left approach bunker visible. Approximate relative pose fit to clipped #13-1 bunker lip and green centre with pin displaced +/-5 m across candidate physical pin positions. Predicted matched stem x351–409 and base y287–290. Ground camera uncalibrated; cluster overlaps, and individual needle or branch density from side cannot be read reliably.",
+      "originalUrl": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=1338s"
+    }
+  },
+  "candidate": {
+    "packSha256": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+    "reviewDigest": "d35131fdfcfb28688372160780ddf04bfe6e8996e8966bd6d86b7b2a57161573",
+    "sourceApproachSha256": "99b1ef209c6b7f4d07b0b097a43dbbfee673b06481a3b1a5e2e2731092650325",
+    "crownMeshSha256": "b24c9dfd08a3904ebd1472d46ad0f817482fd6d6cf965b083f130539e36f7bce",
+    "needleAtlasSha256": "6d5b744599804b4c728be6bfd1c2e866c68b50dc80ff55b43f01856227f12e75",
+    "instance": "trees-pine1-crown-t0",
+    "index": 0,
+    "worldMetres": [
+      -295.016,
+      13.7537,
+      723.489
+    ],
+    "camera": {
+      "pos": [
+        -329.380147519052,
+        27.68873613262191,
+        741.4788026631785
+      ],
+      "look": [
+        -250.22864485504107,
+        15.446875893419481,
+        753.0994578094718
+      ],
+      "ground": 12.688736132621925
+    },
+    "verticalFieldOfViewDegrees": 48,
+    "viewport": [
+      1280,
+      720
+    ],
+    "trunkFootPx": [
+      83.82,
+      580.29
+    ],
+    "crownExtentMetres": {
+      "eastWest": 13.59,
+      "northSouth": 13.19,
+      "vertical": 8.93
+    }
+  },
+  "opticalControl": {
+    "renderer": "WebGL2, SwiftShader, BANVY_GPU=0, high locked, daytime. The retained original native hardware triplet supplies the independent full-scene control.",
+    "method": "Move the optical window 300.33 pixels sideways with the same eye, look, lens, renderer and tree transform. Render all scene geometry, then isolate the original single crown and wood meshes, crown alone, and empty backdrop. Count pixels inside the projected crown hull where a channel differs from the empty sky by more than 40 levels. The original boundary splits the uncropped mask.",
+    "shiftPixels": 300.33,
+    "isolatedPixels": 56811,
+    "outsideOriginalView": 34867,
+    "insideOriginalView": 21944,
+    "outsideFraction": 0.6137,
+    "originalViewportIsolatedPixels": 22005,
+    "originalViewportHullFraction": 0.5077,
+    "fullHullFraction": 0.5426,
+    "isolatedCrownMedianRgb": [
+      40,
+      61,
+      34
+    ],
+    "forestBehindCrownMedianRgb": [
+      33,
+      64,
+      29
+    ],
+    "hardwareStablePixelsAbove10": 19607,
+    "hardwareStableFractionOfVisibleHull": 0.4525,
+    "hardwareMethod": "Take the smaller normal-vs-removed channel difference across two full native exposures. Keep pixels exceeding 10 channel levels and the normal-repeat noise by at least 3. Count them only inside the measured visible crown hull.",
+    "imagesSha256": {
+      "native.png": "1f1e56089bd9c2fcaed3b4e74cc6978c011028c0215e4e3c4fa2b2961ba4b057",
+      "native-without-trunk.png": "a8a1929297d8af1e7fdf1621eae9ef1651fde9ec8057f8ca5ac9c606c975f101",
+      "optical-shift\\expanded.png": "02c70f753594e7212969e97154926b6dc15ec6ca8e4ce80d6cbada67730cccf9",
+      "optical-shift\\expanded-without-crown.png": "f63b9515ed6a89eeb5bc93913d7d5e0d8d54f8c07b45b6c61b238906189265b9",
+      "optical-shift\\isolated-crown.png": "84ca89fea65da6d5aefc2bef5a93831c9e5e06e7635c2b32529f5bedcc74ea38",
+      "optical-shift\\isolated-blank.png": "b1e49c68f0aadbd4d285502af61c4a7f2f482c94eed24177bda49d86d6152b93",
+      "optical-shift\\isolated.png": "90b3a6cd680194bcf618ab12df711f42f1fbf56fe443da2a790e7869f9cf9cfe",
+      "tjusta-h13-approach.jpg": "99b1ef209c6b7f4d07b0b097a43dbbfee673b06481a3b1a5e2e2731092650325"
+    }
+  },
+  "coverageGate": {
+    "cases": "The 87.1 m and 80 m eye positions each compare the western and eastern pine separately. Normal, repeated and crown-removed photographs already exist for every check.",
+    "method": "Count stable 3x3 interior pixels in the crown-only projected window. Find the 10th and 90th percentiles of their occupied row and column coordinates and normalize their separation by the corresponding visible window dimension.",
+    "minAreaFraction": 0.02,
+    "minHorizontalSpan": 0.3,
+    "minVerticalSpan": 0.5,
+    "fiveEarlierHardwareRuns": {
+      "recorded-west-pine": {
+        "minimum": 0.045,
+        "maximum": 0.095,
+        "minHorizontalSpan": 0.648,
+        "minVerticalSpan": 0.684
+      },
+      "recorded-east-pine": {
+        "minimum": 0.038,
+        "maximum": 0.063,
+        "minHorizontalSpan": 0.409,
+        "minVerticalSpan": 0.786
+      },
+      "current-west-pine": {
+        "minimum": 0.035,
+        "maximum": 0.117,
+        "minHorizontalSpan": 0.637,
+        "minVerticalSpan": 0.639
+      },
+      "current-east-pine": {
+        "minimum": 0.04,
+        "maximum": 0.065,
+        "minHorizontalSpan": 0.429,
+        "minVerticalSpan": 0.774
+      }
+    }
+  },
+  "limits": "The foreground tree extends beyond the picture. The forest behind the remaining pads is close in colour. Four aerial flights and the laser locate its physical crown and height. The April player view places it within a small group of overlapping silhouettes. The available sources do not measure individual branches or exact side-on optical opacity at the game camera."
+}

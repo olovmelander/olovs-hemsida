@@ -431,7 +431,7 @@ import { identity, reviewCandidate } from './visual-candidate.mjs';
 import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, siteCameraAngles, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
 import { caseProblems, renderCasesFor } from './render-cases.mjs';
 import { PNG } from 'playwright-core/lib/utilsBundle';
-import { crownCoverage, dryMutation, waterRuns } from '../../tools/course-render-coverage.mjs';
+import { crownCoverage, dryMutation, shotPineSupport, waterRuns } from '../../tools/course-render-coverage.mjs';
 const hash64='a'.repeat(64);
 
 function testCases(candidate){
@@ -442,6 +442,10 @@ function testCases(candidate){
     const files={}, coverage={};
     for(const view of views) {
       coverage[view]={instances:[['trees-pine2-crown-t0',2]],tree:{key:'tall'},interior:1300,pixels:20000,fraction:.065,mutatedInterior:0};
+      if (name==='shot-plan') {
+        const [x,z]=view.endsWith('-west-pine')?[-295.016,723.489]:[-263.4541,737.7714];
+        Object.assign(coverage[view], {tree:{key:'tall',x,z},crownSpan:{horizontal:.52,vertical:.68}});
+      }
       for(const suffix of ['','-repeat','-without-crown','-mask'])files[view+suffix+'.png']=hash64;
     }
     const wet={columns:100,wet:100,longestDry:0},gap={columns:100,wet:72,longestDry:28},dry={columns:30,wet:0,longestDry:30};
@@ -538,6 +542,25 @@ test('Preflight decodes the observed image and rejects changed bytes or a flat p
   fs.appendFileSync(safePath(dir,'view.png'),'changed bytes');assert.match(imageProblems(ref,dir).join(),/changed picture/);
   assert.throws(()=>imageReceipt(dir,'flat.png',PNG.sync.write(new PNG({width:200,height:200})),'fixture'),/blank/);
 });
+test('A surviving pine tuft fails the measured approach even when it clears the old pixel count', () => {
+  const width=200, height=150, blank=new PNG({width,height}), image=new PNG({width,height});
+  const paint=(left,top) => {
+    for(let y=top;y<top+22;y++)for(let x=left;x<left+20;x++)image.data.set([60,100,35,255],4*(y*width+x));
+  };
+  const tree={x:-295.016,z:723.489,key:'tall'};
+  const view='current-west-pine', observation={view,pixels:Array.from({length:9},(_,i)=>({x:100,y:125-45*Math.floor(i/3)}))};
+  const measure=()=>({...crownCoverage(image,image,blank,observation),tree});
+  paint(92,70);
+  const tuft=measure();
+  assert.ok(tuft.interior>=128 && tuft.fraction>.02);
+  assert.equal(shotPineSupport(view,tuft),false);
+  paint(43,42); paint(135,99);
+  const whole=measure();
+  assert.equal(shotPineSupport(view,whole),true);
+  assert.equal(shotPineSupport('recorded-east-pine',whole),false);
+  assert.equal(shotPineSupport(view,{...whole,crownSpan:undefined}),false);
+});
+
 test('Dropping the observed crown and cutting a wet ribbon fail separately while a dry neighbouring interval stays dry',()=>{
   const base=new PNG({width:75,height:50}),hidden=new PNG({width:75,height:50});
   for(let i=0;i<base.data.length;i+=4){base.data.set([60,99,32,255],i);hidden.data.set([60,99,32,255],i);}
