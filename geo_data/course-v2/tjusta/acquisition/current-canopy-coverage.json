@@ -327,5 +327,96 @@
     "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
     "geo_data/course-v2/tjusta/acquisition/municipal-elevation-coverage.json",
     "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/source-inventory.json"
-  ]
+  ],
+  "additionalLocalCoverage": {
+    "checkedOn": "2026-12-06",
+    "settlementCanopy": {
+      "provider": "Boverket",
+      "product": "Continuous vegetation height, 1 m raster, values 5 to 450 decimetres, National Land Survey stereo images clipped to official settlement outlines plus 1 km.",
+      "documentation": "https://www.boverket.se/sv/samhallsplanering/sa-planeras-sverige/planeringsfragor/ekosystemtjanster/tradtackning",
+      "coverageQuery": "https://gis2.boverket.se/arcgis/rest/services/Tr%C3%A4dt%C3%A4ckning_t%C3%A4torter_och_DeSo/MapServer/0/query",
+      "coverageParameters": {
+        "f": "json",
+        "where": "1=1",
+        "geometryType": "esriGeometryEnvelope",
+        "inSR": 3006,
+        "spatialRel": "esriSpatialRelIntersects",
+        "returnGeometry": "false",
+        "outFields": "*"
+      },
+      "courseExtent": [
+        668046.5,
+        6608863.571,
+        670407.512,
+        6612334.5
+      ],
+      "intersectingCoveredSettlements": 0,
+      "coverageControls": [
+        {
+          "bounds": [
+            662000,
+            6613000,
+            666000,
+            6618000
+          ],
+          "intersections": 1,
+          "name": "Märsta"
+        },
+        {
+          "bounds": [
+            650000,
+            6600000,
+            670500,
+            6625000
+          ],
+          "intersections": 7
+        }
+      ],
+      "displayIdentify": "https://gis2.boverket.se/arcgis/rest/services/Tr%C3%A4dt%C3%A4ckningssdata/MapServer/identify",
+      "displayParameters": {
+        "layers": "all:9",
+        "sr": 3006,
+        "tolerance": 0,
+        "imageDisplay": "200,200,96",
+        "mapExtent": "200 m square centred on each point"
+      },
+      "courseProbeCoordinates": [
+        [
+          669404,
+          6610696
+        ],
+        [
+          668709,
+          6611227
+        ],
+        [
+          669248,
+          6610977
+        ]
+      ],
+      "displayResult": "HTTP 200. NoData on all three course probes. A displayed pixel value of 21 at E660908 N6612676 in Märsta confirms the layer answers for a covered point. Display values were not used as crown heights.",
+      "surveyDateAtCourse": null,
+      "result": "No course coverage and consequently no site-specific observation date or individual crowns from this product."
+    },
+    "nearbyPublishedTreeList": {
+      "provider": "LFV",
+      "section": "Sweden AIP AD 2 ESSA 2.10, Area 2",
+      "effectiveIssue": "2026-11-26",
+      "source": "https://aro.lfv.se/content/eaip/AIRAC%20AIP%20AMDT%207-2026_2026_11_26/eAIP/ES-AD%202%20ESSA%20STOCKHOLM-ARLANDA%201-sv-SE.html",
+      "http": 200,
+      "sha256": "c4f359132bfb051bbd0fa75d14d1138ea8a0dc1138b11989bfe3fe0c5d061a4b",
+      "tableRows": 60,
+      "labelledTree": 32,
+      "labelledVegetation": 12,
+      "geographicQuery": [
+        17.975,
+        59.58,
+        18.022,
+        59.619
+      ],
+      "treeOrVegetationInsideExpandedCourseEnvelope": 0,
+      "method": "Converted the table coordinates from degrees, minutes and seconds to decimal degrees for the course-envelope intersection. The October and November issues have the same counts.",
+      "limit": "An effective publication date does not date a surveyed crown. No listed object supplies a position, height or age for a tree on the course; this is a selective obstacle list."
+    }
+  }
 }
