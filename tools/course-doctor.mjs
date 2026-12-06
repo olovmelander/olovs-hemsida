@@ -48,6 +48,7 @@ import { FIELD_EVIDENCE_DIR, publicCheckFinding } from './course-field-evidence.
 import { MAP_GROUND_FRAMES } from '../apps/golf/src/map/map-frames.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { checkGroundQuality } from './check-course-quality.mjs';
+import { MISSING_WATER_PREPARATION } from './course-draw-proof.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -200,8 +201,12 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   }
 
   // the model against its own checks
-  if (facts.quality.errors) say('broken', 'quality gate', `${facts.quality.errors} errors`, `node tools/check-course-quality.mjs --ground ${groundId}`);
-  else say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
+  for (const message of facts.quality.errorMessages) {
+    const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
+    const missingWater = message.endsWith(': ' + MISSING_WATER_PREPARATION);
+    say('broken', 'quality gate', message, missingWater ? command + ' --phase before-bake' : command);
+  }
+  if (!facts.quality.errors) say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
   for (const x of facts.routings) {
     if (x.card && x.card.marks - x.card.within) say('known', 'card', `${x.slug}: ${x.card.marks - x.card.within} of ${x.card.marks} tee marks are more than 5 m from their card length (worst ${Math.abs(x.card.worst.metres)} m, hole ${x.card.worst.hole})`);
     if (x.prepared < x.preparedOf) say('owner', 'prepared data', `${x.slug}: ${x.prepared} of ${x.preparedOf} baked records; the bake is a GPU sitting`, 'BANVY_GPU=1 node tools/gpu-pass.mjs --only ' + x.slug);

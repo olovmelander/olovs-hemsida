@@ -241,3 +241,5 @@ check independently rejects missing or stale products. On the previous served re
 and Castle both verified all four prepared product families. Removing only Stadium's existing water from
 a copy of the catalogue blocked the preliminary and final checks. Independent Bro Hof crossing faults
 still block first pictures. [Normal rebuild and verification commands](pipeline-v2.md)
+
+Before the first detailed water bake at Tjusta, the quality checker identified the missing routing product, but the doctor showed only a count. Pass each original error through to the first diagnostic and link to the before-bake check for a missing water product. [Doctor regression](../tools/course-tools.node-test.mjs)
