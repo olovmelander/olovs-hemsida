@@ -48,12 +48,37 @@ export function surfaceAt(point, hole, waters = []) {
   return 'rough';
 }
 
+/* Compact weather snapshot frozen at the moment a full shot is locked.
+   Omits putts and default zeroes (~70–85 bytes per full shot). */
+export function shotWeather(reading) {
+  if (!reading || typeof reading !== 'object') return null;
+  const windMs = Number(reading.windMs);
+  const windFromDeg = Number(reading.windFromDeg);
+  if (!Number.isFinite(windMs) || windMs < 0 || windMs > 80) return null;
+  if (!Number.isFinite(windFromDeg)) return null;
+  const round1 = v => Math.round(v * 10) / 10;
+  const out = {
+    windMs: round1(windMs),
+    windFromDeg: ((Math.round(windFromDeg) % 360) + 360) % 360,
+  };
+  if (Number.isFinite(reading.tempC) && reading.tempC >= -50 && reading.tempC <= 65) out.tempC = round1(reading.tempC);
+  if (Number.isFinite(reading.gustMs) && reading.gustMs >= 0 && reading.gustMs <= 100) out.gustMs = round1(reading.gustMs);
+  if (Number.isInteger(reading.code) && reading.code >= 0 && reading.code <= 99) out.code = reading.code;
+  if (Number.isFinite(reading.precipMm) && reading.precipMm > 0 && reading.precipMm <= 200) out.precipMm = round1(reading.precipMm);
+  if (Number.isFinite(reading.cloudPct) && reading.cloudPct >= 0 && reading.cloudPct <= 100) out.cloudPct = Math.round(reading.cloudPct);
+  const obs = Number(reading.observedAt ?? reading.fetchedAt);
+  if (Number.isSafeInteger(obs) && obs > 0) out.observedAt = obs;
+  if (reading.stale === true) out.stale = true;
+  return out;
+}
+
 /* A lock at the ball: the shot under way ends here, and a new one starts. Returns a
    new list, and a shot left open on another hole never reaches this far. */
-export function lockShot(shots, { hole, club, point, accuracy, at, lie = null, rise = null, farthest = Infinity, meta = {}, aim = null, toGreen = null }) {
+export function lockShot(shots, { hole, club, point, accuracy, at, lie = null, rise = null, farthest = Infinity, meta = {}, aim = null, toGreen = null, weather = null }) {
   const list = shots.slice();
   const open = openShot(list);
   const greenDist = Number.isFinite(toGreen) ? Math.round(toGreen) : null;
+  const wx = isPutter(club) ? null : shotWeather(weather);
   if (open) {
     /* Further than the club goes: a lock was missed in between, and this is two shots. */
     const suspect = metresBetween(open.from, point) > farthest;
@@ -73,6 +98,7 @@ export function lockShot(shots, { hole, club, point, accuracy, at, lie = null, r
     hole,
     club: club.id,
     ...(isPutter(club) ? { putt: true } : aim ? { aim } : {}),
+    ...(wx ? { weather: wx } : {}),
     at,
     from: point,
     fromAccuracy: accuracy,

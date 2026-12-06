@@ -9,6 +9,7 @@ import { ensureSocialProfile } from './account.mjs';
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{12,64}$/;
 const LIVE_WINDOW_MS = 6 * 60 * 60 * 1000;
+export const LIVE_CATCHUP_MS = 24 * 60 * 60 * 1000;
 const FEED_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 
 function safeJson(text, fallback = null) {
@@ -156,6 +157,9 @@ function summarizeLiveCard(snapshot) {
     .filter(h => Number.isInteger(h.n) && (h.strokes !== null || h.picked))
     .sort((a, b) => a.n - b.n);
   const strokes = entries.reduce((sum, h) => sum + (h.strokes ?? 0), 0);
+  const shotCount = Array.isArray(snapshot?.shots)
+    ? snapshot.shots.filter(s => Array.isArray(s?.from)).length
+    : 0;
   return {
     playingHole: Number(card.playingHole) || 1,
     begunAt: Number(card.begunAt) || 0,
@@ -164,12 +168,128 @@ function summarizeLiveCard(snapshot) {
     holesPlayed: entries.length,
     pickedHoles: entries.filter(h => h.picked).length,
     strokes,
+    shotCount,
     scores: entries,
+  };
+}
+
+export async function getFriendLiveRound(db, viewerId, targetUserId, { course, roundId, since = null } = {}, now = Date.now()) {
+  const target = typeof targetUserId === 'string' ? targetUserId.trim() : '';
+  const slug = typeof course === 'string' ? course.trim() : '';
+  const id = Number(roundId);
+  if (!target || target.length > 128 || !SLUG_RE.test(slug) || !Number.isSafeInteger(id) || id <= 0) {
+    return { ok: false, status: 400, error: 'Ogiltig liverunda.' };
+  }
+  const sinceNum = since != null && since !== '' && Number.isSafeInteger(Number(since)) && Number(since) >= 0
+    ? Number(since)
+    : null;
+
+  const isSelf = viewerId === target;
+  if (!isSelf) {
+    const [low, high] = viewerId < target ? [viewerId, target] : [target, viewerId];
+    const rel = await db.prepare(
+      'SELECT status FROM friendships WHERE user_low = ? AND user_high = ?',
+    ).bind(low, high).first();
+    if (rel?.status !== 'accepted') {
+      return { ok: false, status: 403, error: 'Ni måste vara vänner för att följa rundan i 3D.' };
+    }
+  }
+
+  const row = await db.prepare(
+    `SELECT lr.user_id, lr.course, lr.round_id, lr.revision, lr.status, lr.snapshot,
+            lr.share_with_friends, lr.updated_at,
+            u.name AS user_name, u.image AS user_image,
+            p.display_name, p.handle, p.show_avatar
+     FROM live_rounds lr
+     JOIN user u ON u.id = lr.user_id
+     LEFT JOIN player_profile p ON p.user_id = lr.user_id
+     WHERE lr.user_id = ? AND lr.course = ? AND lr.round_id = ?`,
+  ).bind(target, slug, id).first();
+
+  if (!row || (!isSelf && !row.share_with_friends)) {
+    return { ok: false, status: 404, error: 'Liverundan delas inte längre.' };
+  }
+
+  const revision = Number(row.revision) || 0;
+  const updatedAt = Number(row.updated_at) || 0;
+  const player = publicPlayer(row);
+
+  if (row.status !== 'ended') {
+    if (updatedAt < now - LIVE_WINDOW_MS || !row.snapshot) {
+      return { ok: false, status: 404, error: 'Liverundan är inte längre aktiv.' };
+    }
+    if (sinceNum !== null && sinceNum === revision) {
+      return { ok: true, unchanged: true, status: row.status, revision, updatedAt };
+    }
+    const snap = safeJson(row.snapshot, null);
+    if (!snap?.card) {
+      return { ok: false, status: 404, error: 'Liverundan kunde inte läsas.' };
+    }
+    return {
+      ok: true,
+      unchanged: false,
+      status: row.status,
+      revision,
+      updatedAt,
+      player,
+      course: slug,
+      roundId: id,
+      tee: Number.isInteger(snap.tee) ? snap.tee : null,
+      card: snap.card,
+      shots: Array.isArray(snap.shots) ? snap.shots : [],
+    };
+  }
+
+  // Ended live-shared round: serve the finished synced round for up to 24 hours.
+  const finished = await db.prepare(
+    `SELECT record_json, ended_at, updated_at
+     FROM rounds
+     WHERE user_id = ? AND course_slug = ? AND round_id = ? AND deleted_at IS NULL`,
+  ).bind(target, slug, id).first();
+
+  if (!finished) {
+    // Brief gap between live_rounds 'end' (~650 ms) and /api/sync (~1–2 s).
+    if (updatedAt >= now - 5 * 60 * 1000) {
+      return { ok: true, unchanged: true, status: 'ending', revision, updatedAt };
+    }
+    return { ok: false, status: 404, error: 'Rundan är avslutad och finns inte längre som liverunda.' };
+  }
+
+  const finishedAt = Number(finished.ended_at) || Number(finished.updated_at) || updatedAt;
+  if (!isSelf && finishedAt < now - LIVE_CATCHUP_MS) {
+    return { ok: false, status: 404, error: '3D-reprisen för rundan har gått ut (visas i 24 timmar efter avslutad runda).' };
+  }
+
+  const record = safeJson(finished.record_json, null);
+  if (!record) {
+    return { ok: false, status: 404, error: 'Den avslutade rundan kunde inte läsas.' };
+  }
+
+  const shotsRes = await db.prepare(
+    'SELECT shot_json FROM shots WHERE user_id = ? AND course_slug = ? AND round_id = ? ORDER BY seq ASC',
+  ).bind(target, slug, id).all();
+  const shots = (shotsRes.results || [])
+    .map(s => safeJson(s.shot_json, null))
+    .filter(Boolean);
+
+  return {
+    ok: true,
+    unchanged: false,
+    status: 'ended',
+    revision,
+    updatedAt: finishedAt,
+    expiresAt: finishedAt + LIVE_CATCHUP_MS,
+    player,
+    course: slug,
+    roundId: id,
+    record,
+    shots,
   };
 }
 
 export async function listFriendsActivity(db, viewerId, now = Date.now()) {
   const liveCutoff = now - LIVE_WINDOW_MS;
+  const catchupCutoff = now - LIVE_CATCHUP_MS;
   const feedCutoff = now - FEED_WINDOW_MS;
 
   const [liveRes, feedRes] = await db.batch([
@@ -201,7 +321,16 @@ export async function listFriendsActivity(db, viewerId, now = Date.now()) {
               (SELECT s.token FROM shared_rounds s
                  WHERE s.user_id = r.user_id AND s.course_slug = r.course_slug
                    AND s.round_id = r.round_id AND s.hole_n = 0 AND s.revoked_at IS NULL
-                 ORDER BY s.created_at DESC LIMIT 1) AS share_token
+                 ORDER BY s.created_at DESC LIMIT 1) AS share_token,
+              (SELECT 1 FROM live_rounds lr
+                 WHERE lr.user_id = r.user_id AND lr.course = r.course_slug
+                   AND lr.round_id = r.round_id AND lr.share_with_friends = 1
+                   AND COALESCE(r.ended_at, r.updated_at) >= ?
+                   AND EXISTS (SELECT 1 FROM shots sh
+                                 WHERE sh.user_id = r.user_id
+                                   AND sh.course_slug = r.course_slug
+                                   AND sh.round_id = r.round_id)
+                 LIMIT 1) AS live_replay
        FROM friendships f
        JOIN rounds r
          ON r.user_id = CASE WHEN f.user_low = ? THEN f.user_high ELSE f.user_low END
@@ -214,7 +343,7 @@ export async function listFriendsActivity(db, viewerId, now = Date.now()) {
          AND COALESCE(r.ended_at, r.updated_at) >= ?
        ORDER BY COALESCE(r.ended_at, r.updated_at) DESC
        LIMIT 15`,
-    ).bind(viewerId, viewerId, viewerId, feedCutoff),
+    ).bind(catchupCutoff, viewerId, viewerId, viewerId, feedCutoff),
   ]);
 
   const live = [];
@@ -254,6 +383,7 @@ export async function listFriendsActivity(db, viewerId, now = Date.now()) {
     greensHit: Number(row.greens_hit) || 0,
     greensTried: Number(row.greens_tried) || 0,
     shareToken: row.share_token || null,
+    liveReplay: Boolean(row.live_replay),
   }));
 
   return { live, feed };

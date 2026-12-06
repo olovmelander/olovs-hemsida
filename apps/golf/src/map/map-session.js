@@ -31,6 +31,7 @@ import { loadMapShotGeometry } from './map-shot-geometry.mjs';
 import { readMapShot } from './map-strategy.mjs';
 import { createClubWheel } from './map-wheel.mjs';
 import { createPanelHistory } from '../ui/panel-history.mjs';
+import { bindHoldConfirm } from '../ui/hold-confirm.mjs';
 import { shotHud } from './map-shot-hud.mjs';
 import { createDiary } from './map-diary.mjs';
 import { activeFrameMs, createDisplay, keyColumns } from './map-display.mjs';
@@ -404,7 +405,7 @@ root.innerHTML = `
     </div>
     <div class="map-stepper map-handicap"><span>Spelhandicap</span><button data-start-less aria-label="Sänk spelhandicap">−</button><output data-start-handicap>Ingen</output><button data-start-more aria-label="Höj spelhandicap">+</button></div>
     <p class="map-shots-hint map-start-hcp-note" data-start-hcp-note hidden></p>
-    <label class="map-row" data-start-share-live hidden><span>Visa live för vänner<small>Låt vänner följa scorekortet under rundan</small></span><input type="checkbox" role="switch" data-start-share-live-input></label>
+    <label class="map-row" data-start-share-live hidden><span>Visa live för vänner<small>Vänner kan följa scorekort och slag i 3D live (och i 24 tim efteråt)</small></span><input type="checkbox" role="switch" data-start-share-live-input></label>
     <button class="map-action" data-start-download>Spara för offline</button>
     <button class="map-action map-action-next map-start-go" data-start-go>Starta rundan</button>
     <button class="map-note-more map-start-look" data-close>Bara titta på banan</button>
@@ -488,7 +489,7 @@ root.innerHTML = `
     </div>
     <div class="map-menu-pane" data-menu-pane="runda" role="tabpanel">
       <label class="map-row" data-menu-gps-row><span>GPS på banan<small data-menu-gps-sub>Följer din position under rundan</small></span><input type="checkbox" role="switch" data-menu-gps></label>
-      <label class="map-row" data-menu-share-live hidden><span>Visa live för vänner<small>Vänner kan följa ditt scorekort i realtid</small></span><input type="checkbox" role="switch" data-menu-share-live-input></label>
+      <label class="map-row" data-menu-share-live hidden><span>Visa live för vänner<small>Vänner kan följa scorekort och slag i 3D live (och i 24 tim efteråt)</small></span><input type="checkbox" role="switch" data-menu-share-live-input></label>
       <div data-tee-section>
         <h3>Tee</h3>
         <div class="map-chips" data-tees></div>
@@ -3058,9 +3059,7 @@ async function start() {
     ui.roundBack.hidden = !back;
     ui.roundNew.hidden = !own;
     ui.roundDrop.hidden = own;
-    ui.roundDrop.textContent = 'Ta bort rundan';
-    clearTimeout(droppingTimer);
-    droppingTimer = 0;
+    roundDropConfirm.reset();
 
   }
   ui.roundNew.onclick = () => {
@@ -3073,28 +3072,25 @@ async function start() {
     goHole(1);
     openStart(1, { replace: true });
   };
-  /* Gone for good, and its lengths with it, so it takes a second tap. */
-  let droppingTimer = 0;
-  ui.roundDrop.onclick = () => {
-    if (!droppingTimer) {
-      ui.roundDrop.textContent = 'Säker? Tryck igen';
-      droppingTimer = setTimeout(() => { droppingTimer = 0; ui.roundDrop.textContent = 'Ta bort rundan'; }, 4000);
-      return;
-    }
-    clearTimeout(droppingTimer);
-    droppingTimer = 0;
-    const record = state.roundShown;
-    if (leaveTransferred()) return;
-    rounds = dropRound(parseRounds(savedText(ROUNDS_KEY, storeRounds(rounds))), record);
-    remember(ROUNDS_KEY, storeRounds(rounds));
-    shots = dropRoundShots(parseHistory(savedText(SHOTS_KEY, storeHistory(shots))), record);
-    remember(SHOTS_KEY, storeHistory(shots));
-    notifyLocalChange('round-deleted', { course: record.course, id: record.id });
-    undoPoint = null;
-    relearnBag();
-    diary.add('round-dropped');
-    panels.back();
-  };
+  /* Gone for good, and its lengths with it, so it takes tap-to-arm + hold to confirm. */
+  const roundDropConfirm = bindHoldConfirm(ui.roundDrop, {
+    idleLabel: 'Ta bort rundan',
+    armedLabel: 'Säker? Håll inne',
+    holdingLabel: 'Håll inne…',
+    onConfirm: () => {
+      const record = state.roundShown;
+      if (!record || leaveTransferred()) return;
+      rounds = dropRound(parseRounds(savedText(ROUNDS_KEY, storeRounds(rounds))), record);
+      remember(ROUNDS_KEY, storeRounds(rounds));
+      shots = dropRoundShots(parseHistory(savedText(SHOTS_KEY, storeHistory(shots))), record);
+      remember(SHOTS_KEY, storeHistory(shots));
+      notifyLocalChange('round-deleted', { course: record.course, id: record.id });
+      undoPoint = null;
+      relearnBag();
+      diary.add('round-dropped');
+      panels.back();
+    },
+  });
   if (ui.roundShareLink) ui.roundShareLink.onclick = async () => {
     const record = state.roundShown;
     if (!record || !getCloudState().user) return;
@@ -3931,7 +3927,8 @@ async function start() {
     shots = lockShot(shots, { hole: h.n, club, point, accuracy, at: Date.now(), lie, rise,
       toGreen: h.green?.c ? Math.hypot(point[0] - h.green.c[0], point[1] - h.green.c[1]) : null,
       farthest: reachOf(before && bag.find(each => each.id === before.club)), meta: { course: course.slug, round: round.id },
-      aim: state.playing === state.hole ? shotAim(state.guidance, club) : null });
+      aim: state.playing === state.hole ? shotAim(state.guidance, club) : null,
+      weather: air() });
     saveShots();
     state.justLocked = true;
     const closed = before ? shots.at(-2) : null;

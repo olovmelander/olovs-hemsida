@@ -99,4 +99,35 @@ describe('worker sync validation & normalization', () => {
     expect(res.dirty.profile).toBeNull();
     expect(res.merged.profile.handicap).toBe(14);
   });
+
+  it('sanitizes valid per-shot weather snapshots and strips untrusted or out-of-range fields', () => {
+    const res = validateSyncPayload({
+      shotSets: [{
+        course: 'angso',
+        roundId: 12,
+        updatedAt: 500,
+        shots: [
+          {
+            hole: 1, club: 'driver', at: 500,
+            weather: { windMs: 6.34, windFromDeg: -10, tempC: 12.6, gustMs: 9.1, code: 3, precipMm: 0, cloudPct: 80, observedAt: 490, extraEvil: 'drop-me' },
+          },
+          {
+            hole: 1, club: 'iron-7', at: 600,
+            weather: { windMs: 999, windFromDeg: 90 },
+          },
+        ],
+      }],
+    });
+    expect(res.ok).toBe(true);
+    expect(res.payload.shotSets[0].shots[0].weather).toEqual({
+      windMs: 6.3,
+      windFromDeg: 350,
+      tempC: 12.6,
+      gustMs: 9.1,
+      code: 3,
+      cloudPct: 80,
+      observedAt: 490,
+    });
+    expect(res.payload.shotSets[0].shots[1].weather).toBeUndefined();
+  });
 });
