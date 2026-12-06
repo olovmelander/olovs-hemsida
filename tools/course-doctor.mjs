@@ -93,6 +93,9 @@ export function buildingFindings(groundId) {
   } catch (error) { say('broken', 'decisions', error.message); }
   for (const build of [...new Set(builds)]) {
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
+    for (const routing of card.routings.filter(r => r.build === build)) {
+      out.push(...greenEdgeFindings(routing, greenEdgeAssessment(path.join(ROOT, build)), { packed: false }));
+    }
     for (const [about, errors, run] of [
       ['ring review', ringReviewErrors(build), `node packages/course-geo/mapping/ring-review.mjs --build ${build}`],
       ['decks', deckGroundErrors(build), `node packages/course-geo/mapping/deck-ground.mjs --config ${config} --record`],
@@ -275,10 +278,11 @@ export function sandAgeFindings(routing, before, build) {
   return findings;
 }
 
-export function greenEdgeFindings(routing, report) {
+export function greenEdgeFindings(routing, report, { packed = true } = {}) {
   const { build, slug } = routing;
   const common = { about: 'green edges', routing: slug, evidence: build + '/mapping/green-edges.json' };
-  const run = `node packages/course-geo/mapping/green-edge.mjs --build ${build} --pack apps/golf/public/courses/${slug}/pack.bin --check --json`;
+  const pack = packed ? ` --pack apps/golf/public/courses/${slug}/pack.bin` : '';
+  const run = `node packages/course-geo/mapping/green-edge.mjs --build ${build}${pack} --check --json`;
   if (report.status === 'unmeasured') return [{ ...common, level: 'known', blocking: false, text: slug + ' has no independently bracketed green/collar cuts.' }];
   const failures = report.errors.map(text => ({ ...common, run, level: 'broken', status: 'failed', text,
     next: 'Check the acquisition receipt and compare the affected green against the dated putting/collar pair before retracing or re-exporting.' }));
