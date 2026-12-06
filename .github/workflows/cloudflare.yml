@@ -24,7 +24,9 @@ jobs:
     name: ${{ github.event_name == 'pull_request' && 'release journeys' || 'deploy' }}
     # The browser pinned by playwright-core 1.65 supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    # A deploy repeats the full selected field tours on the public Worker and
+    # boots both modes for each routing and its control after the local suite.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 75 || 120 }}
     steps:
       - uses: actions/checkout@v4
         with:
