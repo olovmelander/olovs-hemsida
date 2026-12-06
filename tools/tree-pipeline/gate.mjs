@@ -101,7 +101,7 @@ export function publicationVerdict(gateResult, exception, retain = null) {
     return Object.freeze({ allowed: true, gate: 'FAIL', ownerException: { decidedOn: exception.decidedOn, record: exception.record },
       note: `held-out gate FAILED (${gateResult.reasons.join('; ')}); published only under the owner's exception of ${exception.decidedOn} (${exception.record})` });
   }
-  if (retain) return Object.freeze({ allowed: false, gate: 'FAIL', retainedGate: { decidedOn: retain.decidedOn, record: retain.record },
+  if (retain) return Object.freeze({ allowed: false, gate: 'FAIL', retainedGate: { decidedOn: retain.decidedOn, decision: retain.decision, record: retain.record, next: retain.next },
     note: `Held-out gate failed. The decision of ${retain.decidedOn} keeps both 90% thresholds for this benchmark. A changed method needs a new, unseen sample. See ${retain.record}.` });
   return Object.freeze({ allowed: false, gate: 'FAIL',
     note: `held-out gate FAILED (${gateResult.reasons.join('; ')}). Stop and ask the owner: improve the method with a new round and a new unseen sample, or record an owner exception in trees.json pinning this benchmark.` });
