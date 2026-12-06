@@ -7935,13 +7935,21 @@
  "doubts": {
   "tjusta-h09": {
    "reason": "Phone map panel vs detailed approach panel: the phone map shows dense forest across the play line between the fairway end and the green, but the detailed approach shows open grass between the camera and the green with trees only on the left. The two renderers disagree about tree cover in front of the green.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The actual 80 m eye-to-pin segment projects between (342,382) and (497,256) on the 824×1830 phone map. All 81 one-metre stations have zero uploaded forest-mask alpha. The native laser within 5 m of every station reaches only 0.07 m. The closest mapped crown edge is 8.33 m away. A 15 m half-width reaches a measured 23.74 m canopy. The straight tee-to-pin chord crosses 24 lateral crowns inside the dogleg. Both players show open ground along the camera sightline.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-sightlines-2026-12-06.json",
+    "sha256": "1ca14286d169a57b6b8d7470fe49970ab73454df589e8858bde986ff83550ee8"
+   }
   },
   "tjusta-h09-approach": {
    "reason": "Full-resolution approach: the foreground and the line to the green are open grass with no trees, which contradicts the dense forest the phone map (tjusta-h09) draws between the fairway end and the green.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The actual 80 m eye-to-pin segment projects between (342,382) and (497,256) on the 824×1830 phone map. All 81 one-metre stations have zero uploaded forest-mask alpha. The native laser within 5 m of every station reaches only 0.07 m. The closest mapped crown edge is 8.33 m away. A 15 m half-width reaches a measured 23.74 m canopy. The straight tee-to-pin chord crosses 24 lateral crowns inside the dogleg. Both players show open ground along the camera sightline.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-sightlines-2026-12-06.json",
+    "sha256": "1ca14286d169a57b6b8d7470fe49970ab73454df589e8858bde986ff83550ee8"
+   }
   },
   "tjusta-h02": {
    "reason": "Phone map panel header: holes 2-18 all show 'Förhandsvisning · Par N' without hole length or index, while hole 1 shows 'Par 4 · 400 m · Index 5'. The scorecard data for holes 2-18 appears unfinished.",
@@ -8008,13 +8016,21 @@
   },
   "tjusta-h11": {
    "reason": "Fairway bunker roughly 70 m short of the green: the photograph places it slightly west of fairway centre (player's right), while the phone map draws it left of the play line. The perspective makes the side uncertain, and the bunker is outside the approach camera's view.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The 2023 and 2025 flights locate the fairway bunker at E668648.68 N6610780.03. It is 20.36 m to player-left of the local fairway centre and 5.98 m beyond the left mowing edge. The camera looks ahead of the sand; all 26 rim points project 4.22–10.96 m behind its eye plane.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-sightlines-2026-12-06.json",
+    "sha256": "1ca14286d169a57b6b8d7470fe49970ab73454df589e8858bde986ff83550ee8"
+   }
   },
   "tjusta-h16": {
    "reason": "Phone map header lists Par 5 with BAK 382 m, which is short for a par 5. The photograph cannot confirm the par. The tee-shot line also crosses forest on the phone map, and from the photograph I cannot tell how open the ground between the tee and the fairway really is.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The official 2026 yellow card gives par 5, index 16 and 395 m, red 350 m. The mapped route is 386.8 m. The direct front, centre and back read 365, 373 and 382 m. Four flights show grassy carry and a paved crossing. All 28 Detailed stems within 25 m of the first leg match Lätt. Its nearest crown edge is 7.19 m outside the line. The precise rated marker position on this wooded tee remains unverified.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-sightlines-2026-12-06.json",
+    "sha256": "1ca14286d169a57b6b8d7470fe49970ab73454df589e8858bde986ff83550ee8"
+   }
   }
  },
  "open": {
