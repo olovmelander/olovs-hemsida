@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { checkGroundQuality } from './check-course-quality.mjs';
 import { checkPreparedStartup } from './check-prepared-startup.mjs';
 import { courseSourceRevisions } from './course-source-revision.mjs';
 
@@ -29,6 +30,21 @@ describe('prepared startup release gate', () => {
   it('rejects a stale source identity rather than silently falling back', async () => {
     await alteredCatalog(c => { c.courses[0].preparedTint['painted-hi'].identity = '0'.repeat(64); },
       async root => { await expect(checkPreparedStartup(root, revision)).rejects.toThrow(/stale\/missing hi tint/); });
+  });
+  it('strict quality keeps a missing water product red on a legacy ground without reviewed crossings', async () => {
+    await alteredCatalog(c => {
+      const row = c.courses.find(meta => meta.slug === 'angso');
+      delete row.preparedWater;
+      delete row.preparedWaterUnsupported;
+    }, async root => {
+      const quality = checkGroundQuality({ groundId: 'angso', publicRoot: root });
+      expect(quality.ok).toBe(false);
+      expect(quality.errors).toContain('angso: published detailed water preparation missing');
+    });
+  });
+  it('requires the actual promoted pack bytes to match the prepared water input', async () => {
+    await alteredCatalog(c => { c.courses[0].sha256 = '0'.repeat(64); },
+      async root => { await expect(checkPreparedStartup(root, revision)).rejects.toThrow(/pack\.bin: hash/); });
   });
   it('rejects an altered compressed asset receipt', async () => {
     await alteredCatalog(c => { c.courses[0].startup.sha256 = '0'.repeat(64); },
