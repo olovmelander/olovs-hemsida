@@ -720,9 +720,18 @@ await page.click('[data-clubs-back]');
 expect(await page.isVisible('[data-menu-sheet]'), 'the picker goes back to Meny');
 await page.click('[data-menu-sheet] [data-close]');
 expect(!(await page.isVisible('[data-menu-sheet]')), 'and Meny closes');
+// The previous fix may expire ten seconds into the tour. Its one status repaint is real.
+// Deliver the same stationary position so this interval measures the cost of the light alone.
+await page.evaluate(() => V3DMap.refix());
+await settled(page);
+await page.waitForFunction(() => {
+  const { busy, framePending } = V3DMap.stats();
+  return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening;
+}, null, { timeout: 5000, polling: 'raf' });
 const stillDrawing = await page.evaluate(() => V3DMap.stats().frames);
 await page.waitForTimeout(1500);
-expect((await page.evaluate(() => V3DMap.stats().frames)) === stillDrawing, 'a light costs nothing while nothing moves');
+const lightFrames = (await page.evaluate(() => V3DMap.stats().frames)) - stillDrawing;
+expect(lightFrames === 0, `a light costs nothing while nothing moves (${lightFrames} frames in 1.5 s)`);
 
 /* ---- on its side, the widest view of a hole: the map has to come to rest ---- */
 await page.setViewportSize({ width: 800, height: 360 });

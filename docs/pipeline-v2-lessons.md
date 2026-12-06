@@ -210,3 +210,17 @@ one change with one bake:
   previous build leaves the corresponding release finding open. The fleet
   diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
   readiness check additionally verifies the selected routing's map and prepared bytes.
+
+- Use the authored line of play when walking a simulated round. At Bro Hof Stadium,
+  walking straight across a dogleg gave the wrong reference distance. At Tjusta,
+  the last fix on hole 3 was only 13 m from the previous shot and the player's
+  15 m club lock correctly kept the selected club. Space the shots along the
+  routed hole and check the displayed club, selected wheel row and score after reload.
+  Run an independent offline visit even when the round fails.
+- A stationary GPS fix can expire during a nominal idle test. A recorded animation
+  frame on the published map came from guidance expiry. Renew the same position,
+  let pending map work settle, then count frames over the full 1.5 s idle period.
+  Keep the zero-frame requirement and test expiry separately.
+- Bind a reviewed crown generation to its actual candidate and benchmark. Bro Hof's
+  historical publication decision still covers its original trees. A changed
+  generation, including a reintroduced flagpole, needs its own matching evidence.

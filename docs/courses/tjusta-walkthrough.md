@@ -150,6 +150,7 @@ is a check that did not exist; the last column says whether it exists now.
 
 | Fault | Found by | Stage | Held now by |
 | --- | --- | --- | --- |
+| Hole 3’s round tour stopped before the putt and skipped the offline visit | The step-by-step public field tour placed the preceding shot only 13 m away, inside the 15 m club lock | 9 | Walk separated positions along the routed hole, assert the selected club survives reload, and launch the offline tour independently |
 | The frame centred on a golf facility south of the course that is not Tjusta's (OSM draws both as one way) | reading the club's address against OSM | 2 | the dossier's first section; the build's frame test |
 | Tan sand read as no sand: no bunker found | the sand audit | 3 | the ground's measured `sand` bands and their test |
 | The routing guessed from decks and lengths: 9 and 16 swapped, the tees of 4, 10, 11, 15 and 18 on the wrong decks | the blind look's doubts, then Golf i Sverige's hole plates | 3 | `register-guide-plates.py`; the build test holds every hole to its plate |

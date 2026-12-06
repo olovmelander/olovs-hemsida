@@ -21,7 +21,7 @@ export function sameVegetation(previous, candidate, readPrevious, readCandidate)
   return true;
 }
 
-function previouslyAccepted(root, groundId, publicRoot, candidateRoot, receipt) {
+export function previouslyAccepted(root, groundId, publicRoot, candidateRoot, receipt) {
   const file = safePath(root, receipt.path);
   if (!fs.existsSync(file)) return false;
   const bytes = fs.readFileSync(file);
