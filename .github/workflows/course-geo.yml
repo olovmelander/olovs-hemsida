@@ -120,6 +120,9 @@ jobs:
       - name: Test player v1 fallback, the v2 runtime and every build's own suite
         run: pnpm test
 
+      - name: Test the actual surface sheet renderer on a synthetic orthophoto
+        run: pixi run --manifest-path packages/course-geo/toolchain/pixi.toml --frozen -e mapping python -m unittest discover -s packages/course-geo/mapping
+
       - name: Build isolated Three r185 renderer proof
         run: node packages/course-v2/check-renderer-build.mjs
 
