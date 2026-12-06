@@ -458,6 +458,8 @@ written into it. An unseen sample can be used once.
 
 If the latest aerial and the laser disagree in a logging or construction area, carry that area as a negative example. A photo-presence round can calibrate the current leaf-on foliage test against a previous typed detector, then compare both locks on new holes. Tjusta preserved two failed trials, including the fresh-sample comparison, in its [tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 
+When a render check calls a strip of ground dry, tie the checked pixels to the dated source. The hole 12 bend is wet on both surveyed flights. The release case also checks both banks and the dry reach on 15. [Tjusta controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/rendered-bend.json)
+
 For an apparent bump on a fairway outline, use the independent edge stations to cut cross-sections through the native height grid and published triangles. `tools/measure-fairway-sections.mjs` records heights, source hashes and spacing from the played ground. The [Tjusta sections](../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json) cover six stations at 0.5 m intervals.
 
 ### 8. Release build

@@ -64,6 +64,9 @@ export function crownCoverage(a, repeat, hidden, observation) {
 export function waterRuns(frame, windows) {
   // Over Tjusta 12's fairway the open water is lighter and bluer than either bank.
   return windows.map(([left, right, top, bottom]) => {
+    if (![left, right, top, bottom].every(Number.isInteger) || left < 0 || top < 0 ||
+        right < left || bottom < top || right >= frame.width || bottom >= frame.height)
+      throw Error('water measurement falls outside its rendered frame');
     let wet = 0,
       run = 0,
       longestDry = 0;
@@ -112,12 +115,24 @@ export function readCoverage(dir, { writeFiles = true } = {}) {
     results[view] = { ...stats, instances: obs.removed, tree: obs.tree, mutatedInterior: mutation.interior };
   }
   if (record.files['ditch-draped.png']) {
+    // At the bend the former 31-column gap is open water on both dated flights.
+    // Two separate strips on grass beside it constrain either side of the water.
     const windows = [
       [165, 536, 289, 309],
       [760, 974, 301, 325],
-      [112, 142, 290, 320]
+      [112, 142, 290, 305],
+      [112, 142, 276, 283],
+      [112, 142, 309, 316]
     ];
     for (const n of ['draped', 'undraped']) results['ditch-' + n] = waterRuns(read('ditch-' + n), windows);
+  }
+  if (record.files['dry-crossing-15.png']) {
+    const crossing = record.observations.find(row => row.view === 'dry-crossing-15');
+    if (crossing?.stations?.length !== 19 || crossing.stations.some((p, i, points) =>
+        i > 0 && Math.hypot(p.x - points[i-1].x, p.y - points[i-1].y) < 3))
+      throw Error('missing or overlapping dry crossing stations on hole 15');
+    const windows = crossing.stations.map(({x, y}) => [x - 1, x + 1, y - 1, y + 1]);
+    results.dryCrossing15 = waterRuns(read('dry-crossing-15'), windows);
   }
   if (record.files['bro-h17-island.png']) {
     const frame = read('bro-h17-island'),

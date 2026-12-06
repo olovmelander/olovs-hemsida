@@ -338,9 +338,12 @@ function testCases(candidate){
       for(const suffix of ['','-repeat','-without-crown','-mask'])files[view+suffix+'.png']=hash64;
     }
     const wet={columns:100,wet:100,longestDry:0},gap={columns:100,wet:72,longestDry:28},dry={columns:30,wet:0,longestDry:30};
-    if(name==='pine-ditch'){coverage['ditch-draped']=[wet,wet,dry];coverage['ditch-undraped']=[gap,gap,dry];}
+    if(name==='pine-ditch'){
+      coverage['ditch-draped']=[wet,wet,wet,dry,dry];coverage['ditch-undraped']=[gap,gap,gap,dry,dry];
+      coverage.dryCrossing15=Array.from({length:19},()=>({columns:3,wet:0,longestDry:3}));
+    }
     if(name==='stadium-island'){coverage.island=[wet,wet,dry];coverage.islandGap=[gap,wet,dry];}
-    if(name==='pine-ditch')for(const file of ['ditch-draped.png','ditch-undraped.png'])files[file]=hash64;
+    if(name==='pine-ditch')for(const file of ['ditch-draped.png','ditch-undraped.png','dry-crossing-15.png'])files[file]=hash64;
     if(name==='stadium-island')files['bro-h17-island.png']=hash64;
     groups[name]={files,coverage,metadataSha256:hash64};
   }
@@ -391,9 +394,16 @@ test('Both real routing plans require full-resolution approaches, source photos,
     const first=Object.keys(report.cases.groups)[0],c=report.cases.groups[first].coverage;
     c.ground.interior=0;
     assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/insufficient visible crown/);
-    if(ground==='tjusta')c['ditch-draped'][1].longestDry=34;
-    else c.island[2].wet=29;
-    assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/dry interval|dry island/);
+    if(ground==='tjusta'){
+      c['ditch-draped'][2]={columns:31,wet:0,longestDry:31};
+      c['ditch-draped'][3]={columns:31,wet:31,longestDry:0};
+      c.dryCrossing15[8].wet=1;
+      const problems=caseProblems(ground,report.cases,expected.candidate).join('\n');
+      for(const reason of ['reach or bend','dry bank','dry interval'])assert.ok(problems.includes(reason));
+    }else{
+      c.island[2].wet=29;
+      assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/dry island/);
+    }
   }
 });
 test('Preflight decodes the observed image and rejects changed bytes or a flat placeholder',t=>{

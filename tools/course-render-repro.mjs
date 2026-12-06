@@ -260,6 +260,23 @@ try {
       await pose(p, 12, shots.ditch);
       await snap(p, 'ditch-' + name);
       observations.push({ view: 'ditch-' + name, camera: await p.evaluate(() => V3D.camInfo()) });
+      if (name === 'draped') {
+        // The first 24 m of w293867846 at the fifteenth are turf on all four
+        // source flights. Sample the interior at 1 m intervals in the fixed camera.
+        const start = [669317.68 - 669130.5, 6611250.5 - 6610804.29];
+        const end = [669341.202 - 669130.5, 6611250.5 - 6610809.057];
+        const x = (start[0] + end[0]) / 2, z = (start[1] + end[1]) / 2;
+        await pose(p, 15, [[x, 36, z + 3], [x, 0, z]]);
+        const stations = await p.evaluate(([a, b]) => Array.from({length: 19}, (_, index) => {
+          const fraction = (index + 3) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const x = a[0] + fraction * (b[0] - a[0]), z = a[1] + fraction * (b[1] - a[1]);
+          const pixel = V3D.project(x, V3D.probeH(x, z), z);
+          if (!pixel.visible) throw Error('hole 15 dry crossing misses the camera');
+          return {x: Math.round(pixel.x), y: Math.round(pixel.y)};
+        }), [start, end]);
+        await snap(p, 'dry-crossing-15');
+        observations.push({view: 'dry-crossing-15', stations, camera: await p.evaluate(() => V3D.camInfo())});
+      }
       await p.close();
     }
   }
