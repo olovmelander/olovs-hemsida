@@ -11,6 +11,7 @@ import { writeJson, safePath, fileDigest, digest } from './io.mjs';
 import { candidate } from './audit.mjs';
 import { STANDARD_RING_LEVELS } from '../course-v2/standard-ground-rings.mjs';
 import { encodeTerrainGrid } from '../course-v2/terrain-grid.mjs';
+import { compileObjectChunks } from '../course-v2/vegetation/object-compiler.mjs';
 import { writeChunk, assetReferenceForChunk } from '../course-v2/chunk-node.mjs';
 import { emitGroundGraph } from '../course-v2/emit-ground-graph-node.mjs';
 import { writePack } from '../course-pack/lib.mjs';
@@ -39,7 +40,7 @@ export function emptyRepository() {
   fs.writeFileSync(path.join(root, 'implementation/adapter.mjs'), '// synthetic adapter v1\n');
   return root;
 }
-export function buildCandidateFixture(root) {
+export function buildCandidateFixture(root, { objects = [] } = {}) {
   const w = workflowTemplate({ groundId: 'fixture-ground', name: 'Synthetic workflow fixture', courses: [{ slug: 'fixture-main', holes: 2 }] });
   w.watch = ['implementation'];
   for (const stage of STAGES) {
@@ -81,6 +82,11 @@ export function buildCandidateFixture(root) {
       t.parentId = `l${p.lod}/${Math.floor((x - (origin.easting - p.halfSpan)) / pSpan)}/${Math.floor(((origin.northing + p.halfSpan) - z) / pSpan)}`;
     }
     tiles.push(t);
+  }
+  if (objects.length) {
+    const compiled = compileObjectChunks({ groundId: w.groundId, tiles, records: objects });
+    for (const tile of tiles) tile.layers.objects = compiled.layers.get(tile.id) ?? null;
+    for (const chunk of compiled.chunks) resources.set(chunk.reference.url, chunk.bytes);
   }
   const fallback = writePack({ slug: 'fixture-main', geo: {}, hf0: {}, hf1: {},
     streams: [deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.from('{}'))] });

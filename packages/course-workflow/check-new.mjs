@@ -16,6 +16,16 @@ export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, ch
   const old = new Map(previous.courses.map(c => [c.slug, c.groundId]));
   const required = new Set(current.courses.filter(c => !old.has(c.slug) || old.get(c.slug) !== c.groundId).map(c => c.groundId));
   const results = [], mandatory = new Set();
+  // Removing a retained decision alone must not unblock the next candidate on a later commit.
+  const changedTreeFiles = execFileSync('git', ['diff', '--name-only', '--no-renames', '--diff-filter=MD', baseRef, '--', 'course-workflows/*/trees.json'], { cwd: root, encoding: 'utf8' }).trim();
+  for (const file of changedTreeFiles.split('\n').filter(Boolean)) {
+    const prior = baseRead(file).ownerDecisions?.filter(d => d.status === 'retain-placement-gate') ?? [];
+    if (!prior.length) continue;
+    const decisions = fs.existsSync(safePath(root, file)) ? readJson(root, file).ownerDecisions ?? [] : [];
+    if (prior.some(old => !decisions.some(d => d.status === old.status && d.decidedOn === old.decidedOn))) {
+      results.push({ groundId: file.split('/')[1], ready: false, errors: [`${file}: keep the recorded placement decision when adding a later benchmark or its publication authority`] });
+    }
+  }
   const bySlug=new Map(previousPlayer.courses.map(c=>[c.slug,c]));
   const oldPlayerSlugs = new Set(bySlug.keys());
   const oldEntries=new Map(previous.courses.map(e=>[e.slug,e]));
