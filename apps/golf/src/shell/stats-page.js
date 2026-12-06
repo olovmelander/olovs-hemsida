@@ -17,11 +17,12 @@ import '../styles/hub.css';
 import '../styles/stats.css';
 import { parseBag } from '../engine/caddie.js';
 import { clubAssetKey, clubIcon } from '../engine/club-design.mjs';
-import { parseRounds } from '../map/map-rounds.mjs';
-import { parseHistory, shotReviewText } from '../map/map-shots.mjs';
+import { dropRound, dropRoundShots, parseRounds, storeRounds } from '../map/map-rounds.mjs';
+import { parseHistory, shotReviewText, storeHistory } from '../map/map-shots.mjs';
 import { puttCoverage, puttCoverageText, scoreName } from '../map/map-score.mjs';
 import { BAG_KEY, MAP_KEYS, readText } from './settings-store.mjs';
-import { getCloudState, savePlayerProfile, signInWithGoogle, subscribeCloud, syncNow } from './cloud.mjs';
+import { getCloudState, notifyLocalChange, savePlayerProfile, signInWithGoogle, subscribeCloud, syncNow } from './cloud.mjs';
+import { bindHoldConfirm } from '../ui/hold-confirm.mjs';
 import { createSharedRound, fetchCourseLeaderboard, fetchCourseStats, listSharedRounds, revokeSharedRound } from './social-api.mjs';
 import { MIN_GOLF_URL, formatRating, minGolfSummary, parseHcpProfile, whsIndexTrend } from './course-ratings.mjs';
 import { benchmarkPresets, compareToBenchmark, estimateStrokesGained, resolveCurrentHcp } from './hcp-benchmark.mjs';
@@ -399,6 +400,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
   const liveBoards = new Map();
   const pendingBoards = new Set();
   const shareTokens = new Map();
+  const dropHoldControllers = [];
   let sharesLoadedFor = null;
   let sharesLoading = false;
   let exampleSocialCache = null;
@@ -1118,6 +1120,7 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
                   ${session.saved && !state.example && cloud.user ? `<button type="button" class="st-ghost" data-share-link="${esc(roundKeyStr)}">${existingToken ? 'Kopiera delningslänk' : canReplay(session) ? 'Skapa 3D-delningslänk' : 'Skapa webblänk'}</button>${existingToken ? `<button type="button" class="st-ghost st-revoke-link" data-revoke-link="${esc(existingToken)}" data-revoke-key="${esc(roundKeyStr)}">Ta bort länk</button>` : ''}` : ''}
                   ${onCourse && courses.some(c => c.slug === record.course) ? `<button type="button" class="st-ghost" id="statsPlay-${esc(record.course)}-${esc(record.id)}" data-play-course="${esc(record.course)}">Spela banan igen →</button>` : ''}
                   ${replayLink(session, 'card')}
+                  ${!state.example ? `<button type="button" class="st-ghost st-drop-round" data-drop-round="${esc(roundKeyStr)}" data-drop-saved="${session.saved ? '1' : '0'}">${session.saved ? 'Ta bort rundan' : 'Ta bort slaglogg'}</button>` : ''}
                 </div>
               </div>
             </details>`;
@@ -1224,6 +1227,50 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
           btn.disabled = false;
         }
       });
+    }
+    for (const ctrl of dropHoldControllers) ctrl.dispose();
+    dropHoldControllers.length = 0;
+    for (const btn of body.querySelectorAll('[data-drop-round]')) {
+      const key = btn.dataset.dropRound;
+      const saved = btn.dataset.dropSaved === '1';
+      const [course, id] = key.split('|');
+      dropHoldControllers.push(bindHoldConfirm(btn, {
+        idleLabel: saved ? 'Ta bort rundan' : 'Ta bort slaglogg',
+        armedLabel: 'Säker? Håll inne',
+        holdingLabel: 'Håll inne…',
+        onConfirm: () => {
+          if (state.example) return;
+          const st = storage();
+          const numId = Number(id);
+          const target = { course, id: Number.isFinite(numId) ? numId : id };
+          if (saved) {
+            const nextRounds = dropRound(parseRounds(readText(st, MAP_KEYS.rounds, null)), target);
+            st?.setItem(MAP_KEYS.rounds, storeRounds(nextRounds));
+            const nextShots = dropRoundShots(parseHistory(readText(st, MAP_KEYS.shots, null)), target);
+            st?.setItem(MAP_KEYS.shots, storeHistory(nextShots));
+            shareTokens.delete(key);
+            notifyLocalChange('round-deleted', { course, id: target.id });
+          } else {
+            const nextShots = dropRoundShots(parseHistory(readText(st, MAP_KEYS.shots, null)), target);
+            st?.setItem(MAP_KEYS.shots, storeHistory(nextShots));
+            notifyLocalChange('shots', { course, id: target.id });
+          }
+          if (state.roundId != null && String(state.roundId) === String(id) && state.course === course) {
+            state.roundId = null;
+            if (/^#statistik\/[^/]+\//.test(location.hash)) {
+              history.replaceState(history.state, '', '#statistik');
+            }
+          }
+          const after = read();
+          if (state.course !== 'all'
+              && !after.rounds.some(r => r.course === state.course)
+              && !after.shots.some(s => s.course === state.course)) {
+            state.course = 'all';
+          }
+          render();
+          changed();
+        },
+      }));
     }
     for (const btn of body.querySelectorAll('[data-trend-metric]')) {
       btn.addEventListener('click', () => {
@@ -1643,6 +1690,8 @@ export function buildStats({ courses, onBack, onPlay, onCourse = null, onRound, 
     if (event.target.matches('.st-round')) changed();
   }, true);
   function render(opened) {
+    for (const ctrl of dropHoldControllers) ctrl.dispose();
+    dropHoldControllers.length = 0;
     syncPageTabs();
     const data = read();
     if (state.tab === 'courses') {

@@ -158,6 +158,33 @@ export function shotDistanceMetres(shot) {
   return Math.round(Math.hypot(dx, dy) * 10) / 10;
 }
 
+export function normalizeShotWeather(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const windMs = Number(raw.windMs);
+  const windFromDeg = Number(raw.windFromDeg);
+  if (!Number.isFinite(windMs) || windMs < 0 || windMs > 80) return null;
+  if (!Number.isFinite(windFromDeg)) return null;
+  const round1 = v => Math.round(v * 10) / 10;
+  const out = {
+    windMs: round1(windMs),
+    windFromDeg: ((Math.round(windFromDeg) % 360) + 360) % 360,
+  };
+  const tempC = Number(raw.tempC);
+  if (raw.tempC !== null && raw.tempC !== undefined && Number.isFinite(tempC) && tempC >= -50 && tempC <= 65) out.tempC = round1(tempC);
+  const gustMs = Number(raw.gustMs);
+  if (raw.gustMs !== null && raw.gustMs !== undefined && Number.isFinite(gustMs) && gustMs >= 0 && gustMs <= 100) out.gustMs = round1(gustMs);
+  const code = Number(raw.code);
+  if (Number.isInteger(code) && code >= 0 && code <= 99) out.code = code;
+  const precipMm = Number(raw.precipMm);
+  if (raw.precipMm !== null && raw.precipMm !== undefined && Number.isFinite(precipMm) && precipMm > 0 && precipMm <= 200) out.precipMm = round1(precipMm);
+  const cloudPct = Number(raw.cloudPct);
+  if (raw.cloudPct !== null && raw.cloudPct !== undefined && Number.isFinite(cloudPct) && cloudPct >= 0 && cloudPct <= 100) out.cloudPct = Math.round(cloudPct);
+  const obs = Number(raw.observedAt);
+  if (Number.isSafeInteger(obs) && obs > 0) out.observedAt = obs;
+  if (raw.stale === true) out.stale = true;
+  return out;
+}
+
 export function normalizeShotSetEntry(entry) {
   if (!entry || typeof entry !== 'object') return null;
   const course = typeof entry.course === 'string' ? entry.course.trim() : '';
@@ -176,8 +203,11 @@ export function normalizeShotSetEntry(entry) {
     const club = typeof shot.club === 'string' ? shot.club.trim().slice(0, 64) : '';
     const at = nonNegInt(shot.at, 0);
     if (!Number.isInteger(hole) || hole < 1 || hole > 36 || !club) continue;
+    const { weather: rawWeather, ...rest } = shot;
+    const weather = normalizeShotWeather(rawWeather);
     shots.push({
-      ...shot,
+      ...rest,
+      ...(weather ? { weather } : {}),
       course,
       round: roundId,
       hole,

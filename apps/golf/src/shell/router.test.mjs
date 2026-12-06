@@ -2,8 +2,8 @@
    key, and the shapes that must NOT be treated as legacy links. These are the
    links this project was shared with, so the mapping is a contract. */
 import { describe, it, expect } from 'vitest';
-import { legacyTarget, LEGACY_PAGES, VIEW_KEYS, courseUrl, detailedUrl, mapUrl, playUrl, parentHubRoute, previousCourseEntry,
-  previousMapEntry, previousStatsEntry, reliveMapUrl, reliveStatsUrl, reliveUrl } from './router.js';
+import { legacyTarget, LEGACY_PAGES, VIEW_KEYS, courseUrl, detailedUrl, liveReliveUrl, mapUrl, playUrl, parentHubRoute, previousCourseEntry,
+  previousMapEntry, previousStatsEntry, reliveId, reliveMapUrl, reliveStatsUrl, reliveUrl } from './router.js';
 
 const q = url => Object.fromEntries(new URLSearchParams(url.split('?')[1]));
 
@@ -95,6 +95,9 @@ describe('hub returns', () => {
     expect(reliveStatsUrl('upsala', 42)).toBe('/#statistik/upsala/42');
     expect(reliveStatsUrl('angso', 'exempel-1015')).toBe('/#statistik/angso/1015?exempel=1');
     expect(reliveStatsUrl('angso', '')).toBe('/#statistik');
+    expect(q(liveReliveUrl('angso', 'user-abc-123', 2002))).toEqual({ bana: 'angso', karta: '0', aterupplev: 'live-2002', spelare: 'user-abc-123' });
+    expect(reliveId('live-2002')).toEqual({ example: false, shared: false, live: true, id: '2002' });
+    expect(reliveStatsUrl('angso', 'live-2002')).toBe('/#vanner');
   });
 
   it('returns a GPS replay to the archive that opened it, including a different course', () => {

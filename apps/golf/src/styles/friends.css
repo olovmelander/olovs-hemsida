@@ -281,18 +281,23 @@
   border-radius: var(--bv-radius-control);
   background: var(--bv-surface-2);
   border: 1px solid var(--bv-hairline);
-  padding: var(--bv-space-2) var(--bv-space-3);
+  padding: var(--bv-space-3);
 }
-.fr-live-item > summary {
+.fr-live-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--bv-space-3);
-  cursor: pointer;
-  list-style: none;
-  min-height: 44px;
+  flex-wrap: wrap;
 }
-.fr-live-item > summary::-webkit-details-marker { display: none; }
+.fr-live-right {
+  display: flex;
+  align-items: center;
+  gap: var(--bv-space-3);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+}
 .fr-live-score, .fr-feed-score {
   display: grid;
   justify-items: end;
