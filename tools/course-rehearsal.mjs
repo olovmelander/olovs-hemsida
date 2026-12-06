@@ -25,7 +25,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { writeExecution } from './course-reference-execution.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -90,8 +92,8 @@ function execute(command, cwd, log) {
     const child = spawn(program, args, { cwd, env: process.env, shell });
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
-    child.on('close', code => { out.end(); resolve(code ?? 1); });
-    child.on('error', error => { out.end(`${error.message}\n`); resolve(1); });
+    child.on('close', code => { if (!out.writableEnded) out.end(() => resolve(code ?? 1)); });
+    child.on('error', error => { out.end(`${error.message}\n`, () => resolve(1)); });
   });
 }
 
@@ -121,6 +123,14 @@ async function main() {
   // a short name: the installed packages lie deep, and Windows stops a path at 260 characters
   const worktree = path.join(home, '.claude/worktrees', `rh-${stamp.slice(5, 19).replaceAll('-', '')}`), logs = path.join(ROOT, 'output/course-rehearsal', stamp);
   fs.mkdirSync(logs, { recursive: true });
+  const receipt = { schema: 1, started: Date.now(), commit, tree: git(['rev-parse', commit + '^{tree}']), base: baseSha,
+    ground: groundId, plan: plan.map(step => step.id), steps: [], status: 'running', activeStep: 'checkout' };
+  const save = () => writeExecution(path.join(logs, 'receipt.json'), receipt);
+  save();
+  const stopped = error => {
+    receipt.status = 'failed'; receipt.failedStep = receipt.activeStep; receipt.reason = error.message; receipt.finished = Date.now(); save();
+  };
+  process.once('uncaughtExceptionMonitor', stopped);
   git(['worktree', 'add', '--detach', worktree, commit]);
   // the PROJ grid is fetched data, not a private cache: CI fetches it, a worktree is given the main checkout's
   const grid = path.join(home, TOOLCHAIN, '.cache/proj');
@@ -129,6 +139,8 @@ async function main() {
   let failed = null;
   for (const [i, step] of plan.entries()) {
     const log = path.join(logs, `${String(i + 1).padStart(2, '0')}-${step.id}.log`), started = Date.now();
+    receipt.activeStep = step.id;
+    save();
     process.stdout.write(`${step.id.padEnd(14)}`);
     const attempt = async () => { let code = 0; for (const command of step.commands) { code = await execute(command, worktree, log); if (code) break; } return code; };
     let code = await attempt(), again = false;
@@ -136,9 +148,22 @@ async function main() {
     // temporary folder may still be held when a test tidies up. A second run says which it was, and both are told.
     if (code && step.retry) { again = true; fs.appendFileSync(log, '\n--- the step failed; run once more ---\n'); code = await attempt(); }
     const seconds = Math.round((Date.now() - started) / 1000);
+    const bytes = fs.readFileSync(log);
+    receipt.steps.push({ id: step.id, ok: code === 0, attempts: again ? 2 : 1, seconds, log: path.basename(log),
+      sha256: createHash('sha256').update(bytes).digest('hex') });
+    if (code) {
+      receipt.failedStep = step.id;
+      receipt.reason = bytes.toString('utf8').split(/\r?\n/).filter(line => /fail|error|blocking|required/i.test(line)).at(-1)?.slice(0, 360);
+    }
+    save();
     console.log(code ? `FAILED${again ? ' twice' : ''} (${seconds} s)` : again ? `ok on its second run (${seconds} s): the first failed, see ${path.relative(ROOT, log)}` : `ok (${seconds} s)`);
     if (code) { failed = { step, log }; break; }
   }
+  receipt.status = failed ? 'failed' : 'passed';
+  receipt.finished = Date.now();
+  delete receipt.activeStep;
+  save();
+  process.removeListener('uncaughtExceptionMonitor', stopped);
   if (failed) {
     console.log(`\n${fs.readFileSync(failed.log, 'utf8').trim().split('\n').slice(-25).join('\n')}\n\nlog: ${path.relative(ROOT, failed.log)}`);
     console.log(`The worktree is kept for a look: ${worktree} (remove the folder when done, then git worktree prune).`);

@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { assessBoots, assessRehearsal, gpuBootIdentity } from './course-reference-execution.mjs';
+import { documentFinding } from './course-walkthrough.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -42,6 +44,61 @@ import { tidy } from '../packages/course-workflow/test-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = text => createHash('sha256').update(text).digest('hex');
+
+test('reference boots require both qualities and actual backends for Tjusta and both Bro Hof routings', async () => {
+  const slugs = ['tjusta', 'bro-hof-stadium', 'bro-hof-castle'];
+  const versions = Object.fromEntries(slugs.map(slug => [slug, sha(slug)]));
+  const files = { 'index.html': '<script type="module" src="/assets/main-test.js"></script><link rel="stylesheet" href="/assets/test.css">',
+    '/assets/main-test.js': 'test player', '/assets/test.css': 'test stylesheet', 'course-startup-build.json': JSON.stringify({ revisions: versions }) };
+  const reader = file => files[file] ?? fs.readFileSync(path.join(ROOT, 'apps/golf/public', file), 'utf8');
+  const identity = await gpuBootIdentity(reader, slugs);
+  const reports = ['hi', 'lo'].map(quality => ({ file: quality + '.json', data: { schema: 1, gpu: true, tool: 'checker',
+    courses: slugs, quality, status: 'complete', backends: ['webgpu', 'webgl2'], candidate: identity,
+    rows: slugs.flatMap(slug => ['webgpu', 'webgl2'].map(backend => ({ slug, actualSlug: slug, backend, active: backend, quality,
+      qualityLocked: true, frames: 31, ok: true, bootSeconds: 2, errors: [], adapter: { name: 'test physical adapter' }, vertexOutputs: { max: 13 } }))) } }));
+  const inspect = (list = reports, target = identity) => assessBoots({ root: ROOT, slugs, revisions: versions, identity: target, reports: list, tool: 'checker' });
+  assert.equal(inspect().filter(row => row.level === 'ok').length, 12);
+  const partial = structuredClone(reports[0]);
+  partial.data.courses = ['tjusta']; partial.data.backends = ['webgl2'];
+  assert.equal(inspect([partial]).filter(row => row.level === 'ok').length, 1);
+  partial.data.rows.find(row => row.slug === 'tjusta' && row.backend === 'webgl2').adapter.name = 'ANGLE SwiftShader';
+  assert.match(inspect([partial, ...reports]).find(row => row.feature === 'tjusta/hi/webgl2').text, /software/);
+  partial.data.status = 'running';
+  assert.match(inspect([partial, ...reports]).find(row => row.feature === 'tjusta/hi/webgl2').text, /running/);
+  files['/assets/test.css'] = 'updated stylesheet';
+  assert.equal(inspect(reports, await gpuBootIdentity(reader, slugs)).filter(row => row.level === 'ok').length, 0);
+  const older = structuredClone(identity); older.routes['bro-hof-castle'].pack = sha('previous Castle pack');
+  assert.equal(inspect(reports, older).filter(row => row.level !== 'ok').length, 4);
+});
+
+test('reference rehearsal and generated documentation reject partial, stale, failed and changed evidence', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-execution-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const commit = 'a'.repeat(40), base = 'b'.repeat(40), tree = 'c'.repeat(40);
+  const required = rehearsalPlan().map(step => step.id);
+  const steps = required.map(id => {
+    const log = id + '.log'; fs.writeFileSync(path.join(root, log), 'passed ' + id);
+    return { id, ok: true, log, sha256: sha('passed ' + id) };
+  });
+  const data = { schema: 1, commit, base, tree, ground: null, status: 'passed', steps };
+  const inspect = (data, dirty = '') => assessRehearsal({ root, commit, tree, dirty, ground: 'tjusta', required,
+    reports: [{ file: path.join(root, 'receipt.json'), data }] });
+  assert.equal(inspect(data).level, 'ok');
+  assert.match(inspect({ ...data, steps: steps.slice(1) }).text, /install/);
+  assert.match(inspect({ ...data, status: 'failed', failedStep: 'check-new' }).text, /failed at check-new/);
+  assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
+  assert.match(inspect(data, 'working edits').text, /working candidate/);
+  fs.appendFileSync(path.join(root, 'suite.log'), 'altered');
+  assert.match(inspect(data).text, /changed rehearsal log for suite/);
+  const file = 'walkthrough.md', generated = () => new Map([['status', 'today']]);
+  const doc = () => documentFinding(root, file, generated, 'walkthrough', 'refresh walkthrough');
+  fs.writeFileSync(path.join(root, file), '<!-- generated:status -->\ntoday\n<!-- /generated:status -->');
+  assert.equal(doc().level, 'ok');
+  fs.writeFileSync(path.join(root, file), '<!-- generated:status -->\nyesterday\n<!-- /generated:status -->');
+  assert.equal(doc().level, 'broken');
+  fs.writeFileSync(path.join(root, file), '_To write: sources\n<!-- generated:status -->\ntoday\n<!-- /generated:status -->');
+  assert.match(doc().text, /placeholder/);
+});
 function temporary(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'course-tools-'));
   t.after(() => tidy(dir));
