@@ -191,13 +191,23 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
    level record. Their agreement cannot be inferred from using one source pack. */
 export const MISSING_WATER_PREPARATION = 'published detailed water preparation missing';
 
+export function registeredWaterBytes(publicRoot, ref) {
+  if (!ref.url) return { error: 'registered detailed water has no file' };
+  const file = path.join(publicRoot, ref.url);
+  if (!fs.existsSync(file)) return { error: 'registered detailed water file missing: ' + ref.url };
+  const bytes = fs.readFileSync(file);
+  if (bytes.length !== ref.bytes || createHash('sha256').update(bytes).digest('hex') !== ref.sha256)
+    return { error: 'registered detailed water bytes changed: ' + ref.url };
+  return { bytes };
+}
+
 export function preparedWaterDrawProof({ meta, vectors, publicRoot, pictures, frame, heightAt }) {
   const ref = meta.preparedWater;
   if (!ref && meta.preparedWaterUnsupported) return { errors: [], status: 'published live-water fallback', lakes: null };
   if (!ref) return { errors: [MISSING_WATER_PREPARATION], status: 'missing preparation', lakes: 0 };
-  const compressed = fs.readFileSync(path.join(publicRoot, ref.url));
-  if (createHash('sha256').update(compressed).digest('hex') !== ref.sha256) return { errors: ['detailed water bytes changed'], lakes: 0 };
-  const prepared = decodePreparedWater(zlib.inflateRawSync(compressed), ref.identity);
+  const { bytes, error } = registeredWaterBytes(publicRoot, ref);
+  if (error) return { errors: [error], preparationIssue: error, lakes: 0 };
+  const prepared = decodePreparedWater(zlib.inflateRawSync(bytes), ref.identity);
   const known = JSON.parse(prepared.inputs).knownBodies, byShape = new Map(known.map(w => [hash([w.ring]), w]));
   const errors = [], reaches = [], lakes = pictures.shores?.lakes ?? [];
   const islandSamples = { dry: 0, belowResolution: 0, wet: 0 };

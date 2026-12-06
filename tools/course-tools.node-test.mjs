@@ -612,12 +612,26 @@ test('Doctor sends missing and stale baked products to the producing stage and k
     const { manifest } = graph.courses.find(c => c.slug === meta.slug);
     const groundSha256 = read(manifest.url).groundManifest.sha256;
     const ref = meta.preparedWater ?? meta.preparedWaterUnsupported;
+    if (meta.preparedWater) put(copy, ref.url, fs.readFileSync(path.join(pub, ref.url)));
     ref.identity = await preparedWaterIdentity({ meta, groundSha256, revision: revisions[meta.slug] });
     if (!meta.preparedWater) ref.revision = revisions[meta.slug];
   }
   put(copy, 'courses/index.json', JSON.stringify(player));
   const healthy = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
   assert.deepEqual(preparationFindings('bro-hof', healthy), []);
+  const { preparedWaterDrawProof } = await import('./course-draw-proof.mjs');
+  const bytesPath = path.join(copy, stadium.preparedWater.url);
+  const bytes = fs.readFileSync(bytesPath);
+  fs.rmSync(bytesPath);
+  for (const reason of ['file missing', 'bytes changed']) {
+    const draw = preparedWaterDrawProof({ meta: stadium, publicRoot: copy });
+    assert.match(draw.preparationIssue, new RegExp(reason));
+    const broken = await preparationForPictures({ groundId: 'bro-hof', publicRoot: copy }, slugs, revisions);
+    assert.equal(broken.stale[0].drawError, draw.errors[0]);
+    assert.match(preparationFindings('bro-hof', broken)[0].run, /gpu-pass.*--only bro-hof-stadium$/);
+    fs.writeFileSync(bytesPath, Buffer.from('broken'));
+  }
+  fs.writeFileSync(bytesPath, bytes);
   (stadium.preparedWater ?? stadium.preparedWaterUnsupported).identity = '0'.repeat(64);
   delete castle.preparedWater;
   delete castle.preparedWaterUnsupported;
