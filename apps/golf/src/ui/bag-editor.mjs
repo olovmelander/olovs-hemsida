@@ -50,7 +50,7 @@ export function createBagEditor({ getBag, onSave, onClose, onDraft, persistsProf
   const nameInput = $('clubNameInput'), kinds = $('clubKind'), remove = $('clubRemove'), spin = $('clubSpin');
   const steps = [...dialog.querySelectorAll('[data-club-step]')];
   const compact = matchMedia('(max-width:720px)'), reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let clubs = [], baseline = '', selectedId, view = 'list', nameBefore = '', closing = false, keptDraft = null;
+  let clubs = [], baseline = '', selectedId, view = 'list', nameBefore = '', closing = false, keptDraft = null, returnFocusTo = null;
   let viewer, viewerPromise, shownAsset = '', loadVersion = 0, loadTimer = 0, mode = 'head';
   let spinning = !reducedMotion.matches, undo = null, undoTimer = 0, pressedOutside = false, escaped = false;
   spin.setAttribute('aria-pressed', String(spinning));
@@ -191,6 +191,7 @@ export function createBagEditor({ getBag, onSave, onClose, onDraft, persistsProf
   function draft() { return dirty() ? { clubs: clubs.map(club => ({ ...club })), selectedId } : null; }
   function open(savedDraft = null) {
     if (dialog.open) return;
+    returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (Array.isArray(savedDraft?.clubs) && savedDraft.clubs.length) keptDraft = savedDraft;
     baseline = snapshot(normalizeBag(getBag()));
     // A draft left by a close we could not intercept (a repeated back gesture) is kept.
@@ -363,8 +364,17 @@ export function createBagEditor({ getBag, onSave, onClose, onDraft, persistsProf
   });
   dialog.addEventListener('close', () => {
     if (!closing && dirty()) keptDraft = { clubs: clubs.map(club => ({ ...club })), selectedId };
+    const restoreTarget = returnFocusTo;
+    returnFocusTo = null;
     if (closing) onClose?.();
     closing = false; clearTimeout(loadTimer); hideUndo(); viewer?.setActive(false);
+    queueMicrotask(() => {
+      if (dialog.open || (document.activeElement && document.activeElement !== document.body)) return;
+      const fallback = restoreTarget?.isConnected && restoreTarget.offsetParent !== null
+        ? restoreTarget
+        : document.getElementById('menuToggle');
+      fallback?.focus?.({ preventScroll: true });
+    });
   });
   compact.addEventListener('change', () => { if (dialog.open) { applyView(); loadModel(); } });
 

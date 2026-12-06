@@ -31,7 +31,7 @@ import { createGolferMood, selectHoleReaction, applyMoodLayer, restoreMoodLayer 
 
 const MAP_LIE = { green: 'green', bunker: 'sand', tee: 'tee', fairway: 'fairway', water: 'water', rough: 'rough' };
 const CSS = `
-body.pl-relive .pl-dock,body.pl-relive .pl-swing,body.pl-relive .pl-help,body.pl-relive .pl-setup-panel,body.pl-relive .pl-stats,body.pl-relive .pl-cond{display:none!important}
+body.pl-relive .pl-dock,body.pl-relive .pl-swing,body.pl-relive .pl-help,body.pl-relive .pl-setup-panel,body.pl-relive .pl-stats,body.pl-relive .pl-cond,body.pl-relive .pl-quick-bar,body.pl-relive .pl-cam-group,body.pl-relive .pl-guide-actions,body.pl-relive [data-open-holes]{display:none!important}
 body.pl-relive .pl-live{top:max(14px,env(safe-area-inset-top));background:rgba(9,18,14,.78);border:1px solid rgba(160,230,185,.15)}
 body.pl-relive .pl-third{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 104px);border-left-color:#4bb4d8}
 body.pl-relive .pl-third-kicker{color:#9fdcf2}
@@ -54,7 +54,7 @@ body.pl-relive .pl-sheet .pl-sub:last-child{margin-bottom:0}
 .pl-rv-buttons{display:flex;align-items:center;justify-content:center;gap:4px}
 .pl-rv-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--ink,#eaf3ec);font:600 17px Outfit,system-ui,sans-serif;cursor:pointer}
 .pl-rv-bar button:hover{background:rgba(255,255,255,.06)}
-.pl-rv-bar button:focus-visible{outline:2px solid var(--turf,#5fd07a);outline-offset:1px}
+.pl-rv-bar button:focus-visible{outline:2px solid var(--bv-focus);outline-offset:1px}
 .pl-rv-bar button[data-play]{background:var(--bv-action);color:var(--bv-on-action);font-size:15px;min-width:66px}
 .pl-rv-bar button:disabled{opacity:.4;cursor:default}
 .pl-rv-bar [data-speed]{font:600 13px var(--bv-font);font-variant-numeric:tabular-nums;min-width:52px}
@@ -65,6 +65,20 @@ body.pl-relive .pl-sheet .pl-sub:last-child{margin-bottom:0}
 }
 @media (max-width:640px) and (orientation:portrait){
   body.pl-relive .pl-third{top:calc(max(8px,env(safe-area-inset-top)) + 126px);bottom:auto;left:var(--gap);right:auto;width:max-content;max-width:calc(100% - 2 * var(--gap))}
+  body.pl-relive .pl-hud.pl-map-open .pl-third,body.pl-relive .pl-hud:has([data-guide][aria-expanded=true]) .pl-third{visibility:hidden}
+}
+@media (max-width:400px){
+  .pl-rv-bar{padding:8px 8px 6px}
+  .pl-rv-buttons{gap:2px}
+  .pl-rv-bar button{min-width:42px;min-height:44px;padding:0 6px;font-size:var(--bv-type-footnote)}
+  .pl-rv-bar button[data-play]{min-width:54px}
+  .pl-rv-bar [data-speed]{min-width:44px}
+}
+@media (max-width:1000px) and (max-height:500px){
+  body.pl-relive .pl-live{top:max(8px,env(safe-area-inset-top));bottom:auto}
+  .pl-rv-bar{padding:6px 10px;gap:4px;bottom:max(8px,env(safe-area-inset-bottom))}
+  .pl-rv-bar button{min-width:42px;min-height:40px}
+  body.pl-relive .pl-third{left:auto;right:max(10px,env(safe-area-inset-right));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 96px);max-width:min(320px,46vw);padding:8px 12px}
   body.pl-relive .pl-hud.pl-map-open .pl-third,body.pl-relive .pl-hud:has([data-guide][aria-expanded=true]) .pl-third{visibility:hidden}
 }
 `;
@@ -137,7 +151,7 @@ export async function mountRelive(h, roundId) {
   const menuButton = hud.root.querySelector('[data-menu]');
   menuButton.setAttribute('aria-haspopup', 'dialog');
   menuButton.setAttribute('aria-expanded', 'false');
-  for (const control of hud.root.querySelectorAll('[data-view], [data-help-btn], [data-cond-toggle], [data-dist-toggle]')) control.hidden = true;
+  for (const control of hud.root.querySelectorAll('[data-view], [data-help-btn], [data-cond-toggle], [data-dist-toggle], .pl-quick-bar, .pl-cam-group, .pl-guide-actions, [data-open-holes]')) control.hidden = true;
   const fail = message => {
     syncPlayerEntry(slug);
     hud.hideBanner();
@@ -187,7 +201,7 @@ export async function mountRelive(h, roundId) {
   bar.innerHTML = `<div class="pl-rv-line"><span class="pl-k" data-rv-hole>Hål</span><span class="pl-rv-dots" data-rv-dots></span><span class="pl-k" data-rv-count></span></div>
     <div class="pl-rv-buttons"><button type="button" data-prev aria-label="Förra slaget" title="Förra slaget (←)">${ICONS.chevronLeft(20)}</button><button type="button" data-play title="Pausa (mellanslag)">Pausa</button>
     <button type="button" data-next aria-label="Nästa slag" title="Nästa slag (→)">${ICONS.chevronRight(20)}</button><button type="button" data-hole aria-label="Nästa hål" title="Nästa hål (N)">Hål ›</button>
-    <button type="button" data-speed aria-label="Hastighet">1×</button></div>`;
+    <button type="button" data-speed aria-label="Uppspelningshastighet 1×">1×</button></div>`;
   hud.root.append(bar);
   const date = new Date(`${round.date}T12:00:00`);
   // The broadcast bug: what is being watched, and when it was played.
@@ -294,8 +308,8 @@ export async function mountRelive(h, roundId) {
     const s = stroke(), d = s.distance;
     if (s.outcome === 'out') hud.banner('Out of bounds', 'Pliktslag · slogs om från samma plats', 'bad', 2200);
     else if (s.inHazard) hud.banner('Pliktområde', `${s.penalty ? `+${s.penalty} pliktslag` : 'Plikt'}`, 'bad', 2200);
-    else if (s.holed) { hud.banner('I hålet', d != null ? `${d < 10 ? d.toFixed(1) : Math.round(d)} m` : '', 'good', 1800); audio.cup(); }
-    else hud.banner(d != null ? `${d < 10 ? d.toFixed(1) : Math.round(d)} m` : 'Slag', LIE_NAME[lieOf(s.toLie)] || '', '', 1600);
+    else if (s.holed) { hud.banner('I hålet', d != null ? `${d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)} m` : '', 'good', 1800); audio.cup(); }
+    else hud.banner(d != null ? `${d < 10 ? d.toFixed(1).replace('.', ',') : Math.round(d)} m` : 'Slag', LIE_NAME[lieOf(s.toLie)] || '', '', 1600);
     if (s.holed) ballMesh.visible = false;
     cam.rest(ballMesh.position, new THREE.Vector3(cup()[0], heightAt(...cup()), cup()[1]));
     state = 'rest'; timer = s.holed ? .9 : 1.5;
@@ -308,7 +322,7 @@ export async function mountRelive(h, roundId) {
     const H = hole();
     targetMark.visible = false;
     const scored = Number.isFinite(H.strokes) && !H.picked;
-    const name = H.picked ? 'Plockad' : scored ? scoreName(H.strokes, H.par) : 'Score saknas';
+    const name = H.picked ? 'Struket' : scored ? scoreName(H.strokes, H.par) : 'Score saknas';
     const detail = scored ? [`${H.strokes} slag`, Number.isFinite(H.putts) ? `${H.putts} ${H.putts === 1 ? 'putt' : 'puttar'}` : 'Puttar ej förda'].join(' · ') : '';
     hud.banner(`Hål ${H.n} · ${name}`, detail, scored && H.strokes <= H.par ? 'good' : '', 2600);
     if (scored || H.picked) {
@@ -357,9 +371,9 @@ export async function mountRelive(h, roundId) {
     const finished = state === 'done';
     const rec = { order: round.holes.map(x => x.n), holes: Object.fromEntries(round.holes.map(x => [x.n, { strokes: x.strokes, holed: Number.isFinite(x.strokes) && !x.picked, picked: x.picked }])) };
     const t = round.totals;
-    const box = hud.openSheet(`<section><span class="pl-k">${finished ? 'Uppspelningen är klar' : 'Återupplev i 3D'}</span>
-      <h2></h2><p class="pl-sub" data-round-info></p>
-      ${rec.order.some(n => rec.holes[n].holed || rec.holes[n].picked) ? scorecardHtml(rec, h.holes) : ''}
+    const box = hud.openSheet(`<header class="pl-hero"><span class="pl-k">${finished ? 'Uppspelningen är klar' : 'Återupplev i 3D'}</span>
+      <h2></h2><p class="pl-sub" data-round-info></p><button type="button" class="pl-sheet-close" data-sheet-close aria-label="Stäng">×</button></header>
+      <section>${rec.order.some(n => rec.holes[n].holed || rec.holes[n].picked) ? scorecardHtml(rec, h.holes) : ''}
       <p class="pl-sub">${round.example
         ? 'Ett exempel från Statistik: en påhittad spelares runda, med slagen lagda längs banans hål. Det är inte dina siffror.'
         : `${playable.length} av ${round.holes.length} hål har inmätta slag. Puttar är räknade, inte inmätta. Inget i rundan ändras.`}</p></section>
@@ -368,6 +382,7 @@ export async function mountRelive(h, roundId) {
     box.querySelector('h2').textContent = round.courseName || h.courseName;
     box.querySelector('[data-round-info]').textContent = [round.date, round.tee && `${round.tee} tee`, t?.strokes ? `${t.strokes} slag` : 'Score saknas'].filter(Boolean).join(' · ');
     box.querySelector('[data-resume]')?.addEventListener('click', closeSheet);
+    box.querySelector('[data-sheet-close]')?.addEventListener('click', closeSheet);
     box.querySelector('[data-again]')?.addEventListener('click', () => { closeSheet(); restart(); });
     menuButton.setAttribute('aria-expanded', 'true');
     box.querySelector('.pl-primary').focus();
@@ -395,7 +410,13 @@ export async function mountRelive(h, roundId) {
     setPaused(paused);
   };
   bar.querySelector('[data-hole]').onclick = nextHole;
-  bar.querySelector('[data-speed]').onclick = e => { speed = speed === 1 ? 2 : speed === 2 ? .5 : 1; e.target.textContent = `${speed}×`; if (!paused) golfer.rate = speed; };
+  bar.querySelector('[data-speed]').onclick = e => {
+    speed = speed === 1 ? 2 : speed === 2 ? .5 : 1;
+    const text = `${String(speed).replace('.', ',')}×`;
+    e.target.textContent = text;
+    e.target.setAttribute('aria-label', `Uppspelningshastighet ${text}`);
+    if (!paused) golfer.rate = speed;
+  };
   const abort = new AbortController();
   addEventListener('popstate', e => panels.restore(e.state), { signal: abort.signal });
   hud.sheet.addEventListener('cancel', closeSheet, { signal: abort.signal });

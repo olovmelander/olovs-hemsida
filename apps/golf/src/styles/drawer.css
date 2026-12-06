@@ -193,11 +193,12 @@
 .nd .drawer-shortcuts { padding: 2px 4px; }
 .nd-shortcuts-details { margin-top: 8px; }
 .nd-shortcuts-details summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--bv-hit); margin: 8px 4px 4px; }
+.nd-shortcuts-details summary::-webkit-details-marker { display: none; }
 .nd-shortcuts-details summary::after { content: '▾'; font-size: var(--bv-type-footnote); color: var(--nd-ink-2); transition: transform var(--bv-dur-state); }
 .nd-shortcuts-details[open] summary::after { transform: rotate(180deg); }
 
-/* white, so the keyboard's place is never mistaken for the selected tab's green */
-.nd button:focus-visible, .nd a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* crisp focus ring consistent with tokens.css */
+.nd button:focus-visible, .nd a:focus-visible, .nd summary:focus-visible { outline: 2px solid var(--bv-focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .nd-tile:hover, .nd-row:hover, .nd-cam:hover { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); }
   .nd-tile:hover { transform: translateY(-1px); }
