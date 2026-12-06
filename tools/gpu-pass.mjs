@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Everything a release needs from the GPU, in one sitting.
 
-   node tools/gpu-pass.mjs [--only slug,slug] [--steps build,water,...] [--from tints] [--port 8641] [--dry-run]
+   node tools/gpu-pass.mjs [--only slug,slug] [--base-ref origin/main] [--steps build,water,...] [--from tints] [--port 8641] [--dry-run]
    (PowerShell: $env:BANVY_GPU=1; node tools/gpu-pass.mjs)
 
    Bakes every course's prepared data on this checkout's source revision, with the app rebuilt between bakes
@@ -23,14 +23,16 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { courseSourceRevisions } from './course-source-revision.mjs';
+import { preparedWaterIdentity } from '../apps/golf/src/engine/prepared-water.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_PORT = 8641;
 
 /** The ordered steps; `only` narrows the bakes and the checks to some courses. */
-export function gpuPassPlan({ only = [], steps = [], from = null, port = DEFAULT_PORT } = {}) {
+export function gpuPassPlan({ only = [], allMapViews = false, steps = [], from = null, port = DEFAULT_PORT } = {}) {
   const BASE = `http://127.0.0.1:${port}`;
   const list = only.join(','), onlyArg = list ? ['--only', list] : [], courseArg = list ? ['--course', list] : [];
   const node = (id, ...args) => ({ id, command: [process.execPath, ...args] });
@@ -43,14 +45,62 @@ export function gpuPassPlan({ only = [], steps = [], from = null, port = DEFAULT
     check('prepared-water', 'tools/check-prepared-water.mjs', BASE, ...onlyArg),
     ...['hi', 'lo'].map(q => check(`boot-${q}`, 'tools/check-gpu-clean-boot.mjs', '--base', BASE, '--quality', q,
       '--out', `output/gpu-pass/boot-${q}.json`, ...courseArg)),
-    check('gallery', 'tools/gfx-gallery.mjs', '--base', BASE, '--label', 'gpu-pass'),
-    check('map', 'tools/map-gallery.mjs', '--url', `${BASE}/`, '--label', 'gpu-pass'),
+    check('gallery', 'tools/gfx-gallery.mjs', '--base', BASE, '--label', 'gpu-pass', ...courseArg),
+    check('map', 'tools/map-gallery.mjs', '--url', `${BASE}/`, '--label', 'gpu-pass', ...(allMapViews ? [] : courseArg)),
   ];
   const start = from ? plan.findIndex(s => s.id === from) : 0;
   if (start < 0) throw new Error(`no step ${from}`);
   // a run that starts late still needs the build it boots from
   const tail = start > 0 && plan[start].id !== 'build' ? [build, ...plan.slice(start)] : plan.slice(start);
   return steps.length ? tail.filter(s => steps.includes(s.id)) : tail;
+}
+
+/* Compare the engine to the base's recorded preparation, even after this
+   candidate was already rebaked. A new pack or ground is intentionally held
+   fixed on the base side of the identity calculation. */
+export async function changedRevisions(courses, groundOf, revisions) {
+  const changed = [];
+  for (const meta of courses) {
+    if (!revisions[meta.slug]) continue;
+    const identity = await preparedWaterIdentity({ meta, groundSha256: groundOf(meta.slug), revision: revisions[meta.slug] });
+    if ((meta.preparedWater ?? meta.preparedWaterUnsupported)?.identity !== identity) changed.push(meta.slug);
+  }
+  return changed;
+}
+
+export function sharedMapEdit(files, frameDiff, selectedGrounds) {
+  const modules = files.filter(p => /\.m?js$/.test(p) && !p.endsWith('.test.mjs'));
+  if (!modules.length) return false;
+  if (modules.some(p => p !== 'apps/golf/src/map/map-frames.mjs')) return true;
+  const lines = frameDiff.split('\n').filter(l => /^[+-](?![+-])/.test(l));
+  return lines.some(l => {
+    const row = /^[+-]\s*(?:"([^"]+)"|'([^']+)'|(\w+)):\s*(?:legacy|grid)\(/.exec(l);
+    return !row || !selectedGrounds.has(row[1] ?? row[2] ?? row[3]);
+  });
+}
+
+async function passScope(requested, baseRef) {
+  if (!requested.length) return { only: [] };
+  const revisions = courseSourceRevisions(ROOT);
+  for (const slug of requested) if (!Object.hasOwn(revisions, slug)) throw new Error(`unpublished course in --only: ${slug}`);
+  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+  let base;
+  try { base = git('merge-base', 'HEAD', baseRef); }
+  catch { return { only: [], reason: `no common base available at ${baseRef}` }; }
+  const historical = file => JSON.parse(git('show', base + ':' + file));
+  const prefix = 'apps/golf/public/';
+  const catalogue = historical(prefix + 'courses/index.json').courses;
+  const graph = historical(prefix + 'courses/v2-index.json').courses;
+  const changed = await changedRevisions(catalogue, slug => {
+    const entry = graph.find(e => e.slug === slug);
+    return historical(prefix + entry.manifest.url).groundManifest.sha256;
+  }, revisions);
+  const affected = [...new Set([...requested, ...changed])];
+  const mapPaths = git('diff', '--name-only', base, '--', 'apps/golf/src/map').split('\n');
+  const frameDiff = mapPaths.includes('apps/golf/src/map/map-frames.mjs') ? git('diff', '-U0', base, '--', 'apps/golf/src/map/map-frames.mjs') : '';
+  const entries = JSON.parse(fs.readFileSync(path.join(ROOT, prefix, 'courses/v2-index.json'))).courses;
+  const allMapViews = sharedMapEdit(mapPaths, frameDiff, new Set(entries.filter(c => affected.includes(c.slug)).map(c => c.groundId)));
+  return { only: affected.length === Object.keys(revisions).length ? [] : affected, allMapViews };
 }
 
 const run = (command, log) => new Promise(resolve => {
@@ -100,7 +150,9 @@ async function main() {
   const named = flag('port') ?? process.env.BANVY_GPU_PASS_PORT ?? null, dry = args.includes('--dry-run');
   const port = named === null ? (dry ? DEFAULT_PORT : await freePort()) : Number(named);
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error(`--port ${port} is not a port`);
-  const plan = gpuPassPlan({ only: list('only'), steps: list('steps'), from: flag('from'), port });
+  const requested = list('only'), scope = await passScope(requested, flag('base-ref', 'origin/main'));
+  if (requested.length) console.log(`coverage: ${scope.only.length ? scope.only.join(', ') : 'all courses'}; map gallery: ${scope.allMapViews || !scope.only.length ? 'all' : 'affected courses and control'}${scope.reason ? ' (' + scope.reason + ')' : ''}`);
+  const plan = gpuPassPlan({ ...scope, steps: list('steps'), from: flag('from'), port });
   if (dry) { for (const s of plan) console.log(s.id.padEnd(15), s.command.slice(1).join(' ')); return; }
   if (process.env.BANVY_GPU !== '1') throw new Error('set BANVY_GPU=1: these steps need the real GPU (SwiftShader draws full courses black)');
   console.log(`serving this checkout on port ${port}${named === null && port !== DEFAULT_PORT ? ` (${DEFAULT_PORT} is taken, by another session's pass?)` : ''}`);

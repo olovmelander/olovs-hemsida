@@ -18,6 +18,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { decodePNG, encodePNG } from '../geobuild/png.mjs';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
+import { courseGalleryViews } from './course-gallery-views.mjs';
 
 export const GALLERY = [
   { id: 'puttom-h1-tee-kvall', slug: 'puttom', hole: 1, vy: 'tee', ljus: 'kvall' },
@@ -77,12 +78,18 @@ const LABEL = flag('label', 'gallery');
 const QUERY = flag('query', '');
 const BASE = flag('base', 'http://127.0.0.1:8620').replace(/\/$/, '');
 const pick = flag('views', null)?.split(',');
-let views = pick ? GALLERY.filter(v => pick.includes(v.id) || pick.includes(v.slug)) : GALLERY;
+const courses = flag('course', null)?.split(',');
+let views = courseGalleryViews(GALLERY, courses, ['puttom-h5-green-dag', 'visby-h1-fritt-dag', 'angso-h3-green-kvall'],
+  slug => ({ id: `${slug}-h1-tee-dag`, slug, hole: 1, vy: 'tee', ljus: 'dag' }),
+  new Set(JSON.parse(fs.readFileSync('apps/golf/public/courses/index.json')).courses.map(c => c.slug)));
+if (pick) views = views.filter(v => pick.includes(v.id) || pick.includes(v.slug));
 /* --adhoc slug:hole:vy:ljus[,...]: views outside the fixed set, in place of it */
 if (flag('adhoc', null)) views = flag('adhoc').split(',').map(spec => { const [slug, hole, vy, ljus] = spec.split(':'); return { id: `${slug}-h${hole}-${vy}-${ljus}`, slug, hole: Number(hole), vy, ljus }; });
 /* --light <name>: every view under that one light */
 if (flag('light', null)) views = views.map(v => ({ ...v, ljus: flag('light'), id: `${v.id.replace(/-[a-z]+$/, '')}-${flag('light')}` }));
 if (args.includes('--lights')) views = (flag('only-lights', null)?.split(',') ?? LIGHTS).map(ljus => ({ ...views[0], ljus, id: `${views[0].id.replace(/-[a-z]+$/, '')}-${ljus}` }));
+if (args.includes('--list')) { console.log(JSON.stringify(views.map(v => v.id))); process.exit(0); }
+if (!views.length) throw new Error('No matching detailed gallery views');
 const out = path.join(ROOT, LABEL);
 fs.mkdirSync(out, { recursive: true });
 if (!GPU) console.warn('WARN: BANVY_GPU is not 1; pictures and times are SwiftShader\'s');
@@ -90,6 +97,7 @@ if (!GPU) console.warn('WARN: BANVY_GPU is not 1; pictures and times are SwiftSh
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 const report = { label: LABEL, query: QUERY, when: new Date().toISOString(), views: [] };
 for (const view of views) {
+  const started = Date.now();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   page.setDefaultTimeout(300000);
   const errors = [];
@@ -118,6 +126,7 @@ for (const view of views) {
       return { backend: V.stats.backend, gpuMs: ms.length ? +ms[ms.length >> 1].toFixed(2) : null, draws: r.drawCalls, tris: r.triangles };
     }));
   } catch (error) { row.fail = String(error).split('\n')[0]; }
+  row.elapsedMs = Date.now() - started;
   report.views.push(row);
   console.log(`${row.fail ? 'FAIL' : 'ok  '} ${view.id.padEnd(30)} ${row.backend ?? ''} gpu ${row.gpuMs ?? '-'} ms  draws ${row.draws ?? '-'}${errors.length ? '  ERR ' + errors[0] : ''}${row.fail ? '  ' + row.fail : ''}`);
   await page.close();
@@ -125,3 +134,4 @@ for (const view of views) {
 await browser.close();
 fs.writeFileSync(path.join(out, 'gallery.json'), JSON.stringify(report, null, 2));
 console.log(`gallery in ${out}`);
+if (report.views.some(v => v.fail)) process.exitCode = 1;

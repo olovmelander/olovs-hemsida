@@ -184,3 +184,18 @@ one change with one bake:
   look. The blind Tjusta reviewer questioned the patch beside the first tee but missed
   the measured indentation on the main fairway. A visual look and a measured boundary
   residual answer different questions.
+
+### Cost of the Tjusta bridge rerun, 6 December 2026
+
+The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
+detailed and 93 s map). Recomputing Tjusta's 27 shores, water and forest from the same published inputs with
+`bake-map-land.mjs --ground tjusta --force` took 1.291 s. Running it again verified the inputs and existing
+pictures in 0.208 s. The separate `--check` took 0.209 s. The generated catalogue and its 42 files across 12
+grounds kept their checked-in bytes. The rebuild still runs the inexpensive club building bake.
+
+On this candidate `gpu-pass.mjs --only tjusta --dry-run` gives the detailed gallery two Tjusta cameras and
+the Puttom green control (3 of 17), and the map six Tjusta cameras and the same control (7 of 43). In the
+archived bridge run the three selected detailed views accounted for 39.85 s between consecutive screenshots;
+the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
+full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
+courses still requires the full bake and galleries.

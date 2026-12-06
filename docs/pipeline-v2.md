@@ -55,6 +55,11 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
+   The command compares each routing's engine revision with its preparation at the branch's merge
+   base (`--base-ref` defaults to `origin/main`). A shared engine change therefore covers every affected course,
+   even after the current candidate has been baked. Each scoped gallery includes the affected views and one
+   control from another ground. A shared map-code change runs the full map gallery. To see the exact camera
+   IDs before drawing, run `node tools/gfx-gallery.mjs --course <slugs> --list` and the same with `map-gallery.mjs`.
 5. **What CI runs, run first, in a clean checkout.** This machine has private caches CI does not, so a check
    that passes here can still fail there.
 6. **Say what is not right.** A course is accepted on its walkthrough, whose numbers are generated and whose
@@ -331,7 +336,7 @@ With automatic trees, so that everything else can be looked at.
 | Scenery: roofs, sand, buildings, species, water, campus | `geobuild/facilities/roof-colours.py`, `<build>/facilities/build_campus.py` on `tools/facility-pipeline/campus_mesh.py` (frames, faces that know which way they look, roofs, the export), `tools/facility-pipeline/*` |
 | A building's own axes, eaves and roof levels from the laser, before modelling it | `node tools/facility-pipeline/measure-building.mjs --points <points.json> --context <context.geojson> --building <id>` |
 | The campus model as pictures, on the CPU | `blender --background --factory-startup --python tools/facility-pipeline/preview-facility-glb.py -- --manifest <facilities-v1.json> --out <dir>` |
-| Lätt 3D: the map's pictures and its copy of the club's own buildings | `node tools/bake-map-land.mjs`, `node tools/bake-map-buildings.mjs` (the rebuild's `map-land` and `map-buildings` steps; the doctor says when either is behind) |
+| Lätt 3D: the map's pictures and its copy of the club's own buildings | `node tools/bake-map-land.mjs --ground <id>` verifies the input and published picture bytes against a ground receipt covering every routing. `--check` reports a stale receipt and `--force` recomputes the pictures. `node tools/bake-map-buildings.mjs` refreshes the club buildings. The rebuild runs both. |
 
 The six stages watch the code they run and nothing else: the stage adapter and the runner with every module they
 import (68 modules, one of them the app's), the two lockfiles and the ground's profile. The app may be edited
