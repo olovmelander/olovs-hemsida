@@ -334,6 +334,11 @@ polygon must pass every readable reference station at trace and review. A routin
 and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
 needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
 
+A visually confirmed approach and collar can also supply a pair of interior control points.
+Each `turfControls` entry names the feature, dated tile, observed short-turf point, excluded point and reason.
+The trace and both exported mode boundaries must retain the approach and leave the excluded turf clear of
+every playing fairway. Course Doctor identifies the hole, feature and measured distance when either point fails.
+
 Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
 Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py
 --build tjustabuild`. Independent fixed road junctions distinguish inter-flight registration from a different mowing cut.

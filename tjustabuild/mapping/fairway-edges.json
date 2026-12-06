@@ -3352,5 +3352,49 @@
         ]
       }
     }
+  ],
+  "turfControls": [
+    {
+      "id": "10-1-approach-and-collar",
+      "featureId": "tjusta-fairway-10-1",
+      "tile": "north-w-2025.tif",
+      "inside": [
+        668719,
+        6611254
+      ],
+      "outside": [
+        668693,
+        6611217
+      ],
+      "observation": "The northeastern approach is short grass. Southwest of the putting surface a separate darker rear strip is visible on the registered 2025, 2023 and 2019 photographs."
+    },
+    {
+      "id": "11-2-approach-and-collar",
+      "featureId": "tjusta-fairway-11-2",
+      "tile": "mid-w-2025.tif",
+      "inside": [
+        668675,
+        6610718
+      ],
+      "outside": [
+        668708,
+        6610694
+      ],
+      "observation": "The northwest approach is short grass. The southeast point is on the collar behind the putting surface on the three registered flights."
+    },
+    {
+      "id": "12-1-approach-and-collar",
+      "featureId": "tjusta-fairway-12-1",
+      "tile": "mid-w-2025.tif",
+      "inside": [
+        668615,
+        6610621
+      ],
+      "outside": [
+        668598,
+        6610627
+      ],
+      "observation": "The southeastern approach is short grass. The southern point lies in the separate rear collar, particularly clear on the concentric July 2019 mowing cuts and corroborated in June 2025 and May 2023."
+    }
   ]
 }

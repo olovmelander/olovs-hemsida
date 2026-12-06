@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { polySD } from '../../../geobuild/lib.mjs';
 import { validateOrthoRing } from '../../../geobuild/mapping/apply-ortho-review.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -73,7 +74,7 @@ function checkArc(arc, sources) {
 
 /** Pure check for mapping, doctor and production. Positive signed distance means outside the surveyed cut. */
 export function assessFairwayEdges(surfaces, evidence) {
-  const errors = [], arcs = [], features = [], retirements = [];
+  const errors = [], arcs = [], features = [], retirements = [], turfControls = [];
   try {
     if (surfaces.crs?.properties?.name !== 'EPSG:3006' || evidence.crs !== 'EPSG:3006' || evidence.schemaVersion !== 1
       || !Array.isArray(evidence.arcs) || !evidence.arcs.length || !Array.isArray(evidence.uncertain)
@@ -105,6 +106,22 @@ export function assessFairwayEdges(surfaces, evidence) {
       if (measured.status === 'failed') errors.push(arc.featureId + ' / ' + arc.id + ' outside ' + arc.limitMetres + ' m at '
         + measured.samples.filter(s => s.outside).map(s => s.station).join(', '));
     }
+    for (const control of evidence.turfControls ?? []) {
+      const { id, featureId, tile, inside, outside, observation } = control;
+      const ring = rings.get(featureId);
+      if (!id || ids.has(id) || !ring || !evidence.sources[tile] || !observation?.trim()
+        || ![inside, outside].every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
+        throw Error('Invalid fairway turf control ' + id);
+      ids.add(id);
+      // The approach must survive in this ring. No playing fairway may paint the surveyed collar.
+      const insideClearance = -polySD(...inside, ring);
+      const outsideClearance = Math.min(...Array.from(rings.values(), other => polySD(...outside, other)));
+      const passed = insideClearance > 0 && outsideClearance > 0;
+      turfControls.push({ id, featureId, tile, inside, outside, observation, status: passed ? 'passed' : 'failed',
+        insideClearanceMetres: round(insideClearance), outsideClearanceMetres: round(outsideClearance) });
+      if (insideClearance <= 0) errors.push(featureId + ' / ' + id + ' misses observed fairway turf');
+      if (outsideClearance <= 0) errors.push(featureId + ' / ' + id + ' paints observed non-fairway turf');
+    }
     const retired = new Set();
     for (const decision of surfaces.provenance.retiredFairways ?? []) {
       if (!decision.featureId || !/^[\da-f]{64}$/.test(decision.seedSha256) || !decision.reason || !decision.reviewer
@@ -120,7 +137,8 @@ export function assessFairwayEdges(surfaces, evidence) {
       const measured = arcs.filter(a => a.featureId === feature.id);
       const uncertain = evidence.uncertain.filter(note => note.featureId === feature.id);
       feature.sampledArcMetres = round(measured.reduce((sum, arc) => sum + arc.sampledArcMetres, 0));
-      feature.status = measured.some(a => a.status === 'failed') ? 'failed' : uncertain.length ? 'uncertain' : measured.length ? 'sampled' : 'unmeasured';
+      const wrongTurf = turfControls.some(c => c.featureId === feature.id && c.status === 'failed');
+      feature.status = wrongTurf || measured.some(a => a.status === 'failed') ? 'failed' : uncertain.length ? 'uncertain' : measured.length ? 'sampled' : 'unmeasured';
       if (uncertain.length) feature.uncertain = uncertain;
     }
   } catch (error) {
@@ -128,7 +146,7 @@ export function assessFairwayEdges(surfaces, evidence) {
   }
   const holes = [...new Set(features.map(f => f.hole))].map(hole => ({ hole,
     sampledArcMetres: round(features.filter(f => f.hole === hole).reduce((sum, f) => sum + f.sampledArcMetres, 0)) }));
-  return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, errors };
+  return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, turfControls, errors };
 }
 
 /** A missing configured evidence file fails. Layouts without a reference set report unmeasured. */

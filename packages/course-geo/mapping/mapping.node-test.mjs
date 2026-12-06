@@ -512,7 +512,7 @@ test('dated fairway references reject the original bows and retain their neighbo
     const features = Object.entries(rings).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-').at(-2)) },
       geometry: { type: 'Polygon', coordinates: [ring] } }));
     const surfaces = { crs: { properties: { name: 'EPSG:3006' } }, provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources }, features };
-    return { surfaces, evidence: { ...evidence, uncertain: [], arcs: evidence.arcs.filter(a => rings[a.featureId]) } };
+    return { surfaces, evidence: { ...evidence, uncertain: [], turfControls: [], arcs: evidence.arcs.filter(a => rings[a.featureId]) } };
   };
   const tjusta = baseline('tjusta');
   const original = assessFairwayEdges(tjusta.surfaces, tjusta.evidence);
@@ -540,6 +540,33 @@ test('dated fairway references reject the original bows and retain their neighbo
   assert.equal(assessFairwayEdges(stadium.surfaces, stadium.evidence).arcs.find(a => a.id === '1-east-open').status, 'failed');
   stadium.surfaces.provenance.imagerySha256 = {};
   assert.match(assessFairwayEdges(stadium.surfaces, stadium.evidence).errors[0], /imagery changed/);
+});
+
+test('fairway turf controls preserve the approach and exclude a confirmed collar in the drawn polygons', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const surfaces = read('tjustabuild/mapping/playing-surfaces.geojson'), evidence = read('tjustabuild/mapping/fairway-edges.json');
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json').clippedPolygons;
+  const before = structuredClone(surfaces);
+  for (const f of before.features) if (historic[f.id]) f.geometry.coordinates = [historic[f.id]];
+  const wrapped = assessFairwayEdges(before, evidence);
+  assert.equal(wrapped.turfControls.filter(c => c.insideClearanceMetres > 0 && c.outsideClearanceMetres < 0).length, 3);
+
+  const corrected = assessFairwayEdges(surfaces, evidence);
+  assert.equal(corrected.turfControls.filter(c => c.status === 'passed').length, evidence.turfControls.length);
+
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson');
+  const control = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = control.arcs.find(a => a.id === '1-east-open');
+  const { station, cut } = arc.stations[2];
+  control.turfControls = [{ id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile,
+    inside: [cut - 5, station], outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' }];
+  assert.equal(assessFairwayEdges(stadium, control).turfControls[0].status, 'passed');
+  // Simulate a second component including the non-fairway side while the actual playing edge stays correct.
+  const extra = structuredClone(stadium.features.find(f => f.id === arc.featureId));
+  extra.id += '-injected'; extra.geometry.coordinates = [[[cut + 3, station - 2], [cut + 7, station - 2],
+    [cut + 7, station + 2], [cut + 3, station + 2], [cut + 3, station - 2]]];
+  stadium.features.push(extra);
+  assert.match(assessFairwayEdges(stadium, control).errors.join(' '), /stadium-open-east paints observed non-fairway turf/);
 });
 
 test('fairway evidence distinguishes a missing registered set, unsupported layouts and unreadable pieces', t => {

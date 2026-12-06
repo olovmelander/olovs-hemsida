@@ -273,7 +273,18 @@ export function fairwayFindings(routing, report) {
       expected: `within ${arc.limitMetres} m of the independent reference`, observed: arc.samples,
       text: `${routing.slug} hole ${feature?.hole ?? '?'} ${arc.side} edge of ${arc.featureId}: ${worst} against the photographed cut (limit ${arc.limitMetres} m)` };
   });
-  const structural = report.errors.filter(message => !report.arcs.some(arc => arc.status === 'failed' && message.includes(arc.id)));
+  const wrongTurf = (report.turfControls ?? []).filter(c => c.status === 'failed');
+  for (const control of wrongTurf) {
+    const hole = report.features.find(f => f.id === control.featureId)?.hole;
+    const offsets = [];
+    if (control.insideClearanceMetres <= 0) offsets.push(`the observed approach is ${-control.insideClearanceMetres} m outside`);
+    if (control.outsideClearanceMetres <= 0) offsets.push(`the observed non-fairway turf is ${-control.outsideClearanceMetres} m inside`);
+    failed.push({ ...common, level: 'broken', hole, feature: control.featureId, observed: control,
+      expected: 'Keep the photographed approach and exclude the surveyed non-fairway turf.',
+      text: `${routing.slug} hole ${hole}: ${offsets.join(' and ')} the fairway. ${control.observation}` });
+  }
+  const diagnosed = [...report.arcs.filter(a => a.status === 'failed'), ...wrongTurf];
+  const structural = report.errors.filter(message => !diagnosed.some(check => message.includes(check.id)));
   if (structural.length) failed.push({ ...common, level: 'broken', text: structural.join('; ') });
   const sampled = new Set(report.arcs.map(arc => arc.featureId));
   const unsampled = report.features.filter(f => !sampled.has(f.id));

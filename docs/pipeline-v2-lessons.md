@@ -278,3 +278,11 @@ full run. End-to-end GPU time for the new selection is pending its release run. 
 courses still requires the full bake and galleries.
 
 - **Measure the wet banks separately from the ditch cut.** Behind Tjusta’s twelfth green, the April 2021 profile gives 6.05 m of dark open water and June 2025 gives 4.72 m. One generic metre displaced the whole channel. Observations from four flights also preserve the seventh’s concrete deck and establish a dry head at the fifteenth. Surveyed break geometry resolves the two distant lakes while retaining their seven islands. Southern Fysingen sat beyond the authored cover and the map painted 2,920 of 2,942 open shore cells as forest. Check the dry banks and the whole rendered extent as well as the water interior. [Water source and painter comparisons](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
+
+
+On Tjusta 10, 11 and 12 a fairway enclosed 92%, 100% and 99% of its own green. Drawing the green over it hid
+most of the overlap, but the fairway still painted the rear collar. The two dated ring looks prompted a
+three-flight comparison. Preserve a point on the genuine approach and exclude a point on the separately
+mown rear strip in the trace and both rendered modes. Only three of Tjusta?s twenty fairway components
+overlapped their own putting surface. The loader can also identify the source of the trees it actually
+draws. Tjusta?s held-out sitting measured a candidate while all its published placements were still automatic.

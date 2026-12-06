@@ -50,7 +50,7 @@ export function checkExportedFairways(surfaces, frame, model, vectors, evidence)
   if (evidence) {
     for (const [mode, rings] of Object.entries(projected)) {
       const result = assessFairwayEdges({ ...surfaces, features: rings }, evidence);
-      report.representations[mode] = { status: result.status, arcs: result.arcs };
+      report.representations[mode] = { status: result.status, arcs: result.arcs, turfControls: result.turfControls };
       report.errors.push(...result.errors.map(e => mode + ': ' + e));
     }
   }
