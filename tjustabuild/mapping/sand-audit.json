@@ -12,7 +12,7 @@
   "sandOutsideShare": 0.02
  },
  "surfaces": {
-  "tjusta": "96dc2b5204d178141eaeeee02c0d49ceda49d5af673d22cb0cd16b96b0814ec8"
+  "tjusta": "cb6efb7cc472c6d25d59e91356a9e99524da74c8eb08475598837db13a7ea730"
  },
  "modelled": {
   "bunker": 14,
@@ -1308,66 +1308,5 @@
    "id": "sand-092",
    "verdict": "the roof of a farm house south of the yard"
   }
- ],
- "before": {
-  "captured": "2021-04-18",
-  "levels": {
-   "sandBrightness": 176,
-   "turfBrightness": 98,
-   "sandNdvi": -0.1,
-   "turfNdvi": 0.24
-  },
-  "lines": {
-   "wasSand": 0.85,
-   "wasGrass": 0.1,
-   "shade": 0.3
-  },
-  "bunkers": 14,
-  "wasSand": 8,
-  "changed": [
-   {
-    "id": "tjusta-bunker-07-1",
-    "slug": "tjusta",
-    "hole": 7,
-    "wasSand": 0,
-    "wasGrass": 0.92
-   },
-   {
-    "id": "tjusta-bunker-07-2",
-    "slug": "tjusta",
-    "hole": 7,
-    "wasSand": 0,
-    "wasGrass": 1
-   },
-   {
-    "id": "tjusta-bunker-11-1",
-    "slug": "tjusta",
-    "hole": 11,
-    "wasSand": 0,
-    "wasGrass": 1
-   },
-   {
-    "id": "tjusta-bunker-13-1",
-    "slug": "tjusta",
-    "hole": 13,
-    "wasSand": 0,
-    "wasGrass": 1
-   },
-   {
-    "id": "tjusta-bunker-13-2",
-    "slug": "tjusta",
-    "hole": 13,
-    "wasSand": 0,
-    "wasGrass": 1
-   },
-   {
-    "id": "tjusta-bunker-16-1",
-    "slug": "tjusta",
-    "hole": 16,
-    "wasSand": 0,
-    "wasGrass": 0.99
-   }
-  ],
-  "shaded": []
- }
+ ]
 }

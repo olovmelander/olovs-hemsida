@@ -1,9 +1,12 @@
 /* The shots that must stay in bounds, replayed against a published pack's white stakes
    exactly as Spela rules them.
 
-   Spela (apps/golf/src/play/play-rules.mjs outTest) calls a ball out when the straight
-   line from where the stroke was played to where it rests crosses the white stakes an
-   odd number of times. Its stakes are the pack's white marking runs and its
+   Spela (apps/golf/src/play/play-rules.mjs outTest) calls a ball out where it rests: when
+   the straight line from it to the nearest point of the hole's line of play (linesOfPlay:
+   the hole's line and each tee's way onto it) crosses the white stakes an odd number of
+   times. Until 6 December 2026 the line ran from where the stroke was played, and a tee
+   shot that cut a dogleg past the open end of the club's stakes was out on Johannesberg
+   16's own fairway (458 of 1,228 shots). Its stakes are the pack's white marking runs and its
    outOfBounds lines (the boundaries handle at the end of main.js; spelaBoundaries
    below reads the same two lists, and a test holds the two in step). A run is an open
    line, so a stake line drawn across a corridor, round a green or through a fairway
@@ -18,8 +21,13 @@
 
    The shots: from every tee mark onto the hole's fairway within TEE_REACH, and onto
    its green on a par 3 or within reach; from its fairway, between 30 m and
-   APPROACH_REACH of the pin, onto its green (a thinned grid, see APPROACH_THIN). */
-import { boundaryCrossings } from '../apps/golf/src/play/play-rules.mjs';
+   APPROACH_REACH of the pin, onto its green (a thinned grid, see APPROACH_THIN).
+
+   Spela's reading takes the line of play to be in bounds, so a white run may never cross
+   it: `crossings` counts where one does (stakes across the front of a green cross the
+   line onto it). That is the rule Veckefjärden's builder keeps its stakes to, and the
+   quality gate holds every course to it. */
+import { boundaryCrossings, linesOfPlay, outTest } from '../apps/golf/src/play/play-rules.mjs';
 
 export const TEE_REACH = 300;
 export const APPROACH_REACH = 250;
@@ -53,7 +61,8 @@ function grid(ring, step) {
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const round1 = p => p.map(v => Math.round(v * 10) / 10);
 
-/** Per hole: how many good shots, how many Spela calls out, and the first such shot. */
+/** Per hole: how many good shots, how many Spela calls out, and the first such shot; and
+    how often the white stakes cross the hole's line of play, and the first place. */
 export function goodShotsCalledOut(vectors) {
   const lines = spelaBoundaries(vectors);
   return (vectors.holes || []).map(h => {
@@ -71,9 +80,16 @@ export function goodShotsCalledOut(vectors) {
       for (let i = 0; i < from.length; i += APPROACH_THIN.from) for (let k = 0; k < green.length; k += APPROACH_THIN.to) shots.push(['approach', from[i], green[k]]);
     }
     let out = 0, first = null;
+    const play = linesOfPlay(h);
     for (const [kind, a, b] of shots) {
-      if (boundaryCrossings(lines, a, b) % 2 === 1) { out++; first ||= { kind, from: round1(a), to: round1(b) }; }
+      if (outTest({ lines, from: a, play })(b[0], b[1])) { out++; first ||= { kind, from: round1(a), to: round1(b) }; }
     }
-    return { hole: h.n, shots: shots.length, out, first };
+    let crossings = 0, crossing = null;
+    for (const line of play) for (let i = 1; i < line.length; i++) {
+      const n = boundaryCrossings(lines, line[i - 1], line[i]);
+      if (n && !crossing) crossing = { from: round1(line[i - 1]), to: round1(line[i]) };
+      crossings += n;
+    }
+    return { hole: h.n, shots: shots.length, out, first, crossings, crossing };
   });
 }

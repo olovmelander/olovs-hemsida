@@ -89,8 +89,6 @@ const WALL_FOOT = params.get('wallfoot') === '0' ? EVEN_WALLS : MAP_WALL_FOOT;
 const TREE_CALM = params.get('treecalm') === '0' ? null : Object.freeze([400, 2500]);
 /* The lakes' shore tone over the same metres on every tile; ?watertone=before is the fixed mip. */
 const WATER_TONE = params.get('watertone') === 'before' ? 0 : undefined;
-/* The sun's glint widened by the ripples' change across a pixel; ?mapglint=before is the same sharp glint at every zoom. */
-const GLINT_SPREAD = params.get('mapglint') === 'before' ? 0 : undefined;
 /* Min vy: standing at the ball, at a golfer's height, on the ground as it really is.
    The relief is drawn at its true height here: raised, a gentle rise becomes a wall. */
 const EYE_HEIGHT_METRES = 1.8, EYE_LOOK_METRES = 120, EYE_PITCH = 0.04, EYE_PITCH_LIMIT = 0.5;
@@ -4053,8 +4051,6 @@ async function start() {
         wallFoot: WALL_FOOT,
         treeCalm: TREE_CALM,
         waterToneMetres: WATER_TONE,
-        glintSpread: GLINT_SPREAD,
-        pixelRatio: pixelRatio(),
         /* From the ground the air starts well out, whatever the map's own reach. */
         fog: state.atEye ? [EYE_FOG_METRES, 9000] : [distance * 2.2, Math.max(distance * 14, 9000)],
         /* The greengrid reads the green by itself, as it does in the simulator. */

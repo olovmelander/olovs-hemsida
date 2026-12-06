@@ -23,7 +23,14 @@
    The ribbons are one geometry for the whole course, drawn by the lakes' own water
    (water-shading.mjs). Their shore distance is scaled by `fadeScale`, so a metre-wide
    ditch fades in across its own edges as a lake does across its 2.5 m. ?ditches=0 is the
-   before. */
+   before.
+
+   The water spreads no further from the floor than the line's own half-width and
+   `widthReachMetres` (6 December): the laser's 1 m ground smooths a narrow farm drain into a
+   broad, flat-bottomed trough, and at Tjusta a drain mapped a metre wide was drawn as a blue
+   band six metres wide along the 12th green, which the blind review doubted against the map
+   and the photo, both a narrow ditch. The map strokes the mapped width; so does this, within
+   half a metre a side. ?ditchwidth=before is the before. */
 export const STREAM_WATER = Object.freeze({
   stepMetres: 2,
   searchMetres: 1.5,
@@ -35,6 +42,7 @@ export const STREAM_WATER = Object.freeze({
   maximumDepthMetres: 0.18,
   crossingMetres: 0.3,
   tuckMetres: 0.4,
+  widthReachMetres: 0.5,
   minimumRunSamples: 3,
   fadeScale: 10,
 });
@@ -87,9 +95,10 @@ export function readChannel(line, width, heightAt, options = {}, inLake = null) 
       && !(inLake && inLake(s.x, s.z));
     if (!s.wet) continue;
     /* across: to where the ground rises over the water, each side */
+    const most = Number.isFinite(o.widthReachMetres) ? half + o.widthReachMetres : half + o.searchMetres + o.bankMetres;
     const reach = side => {
       let d = 0, previous = s.floor;
-      for (let k = o.acrossStepMetres; k <= half + o.searchMetres + o.bankMetres; k += o.acrossStepMetres) {
+      for (let k = o.acrossStepMetres; k <= most + 1e-9; k += o.acrossStepMetres) {
         const h = heightAt(s.x + s.nx * side * k, s.z + s.nz * side * k);
         if (!Number.isFinite(h)) break;
         if (h > s.surface) {

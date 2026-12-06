@@ -175,7 +175,57 @@ function holeCandidates(hole, environment) {
 }
 
 const emptyEnvironment = createShotEnvironment();
-export function planGolfShots({ hole, origin, clubs, maxCarry, environment = emptyEnvironment, refine = false }) {
+/* THE TEEING AREA, NOT ITS MARK (6 December). A tee is planned from one point, the mark the
+   card measures from, but the rules (6.2b) let a golfer tee up anywhere in a rectangle two
+   club-lengths deep behind the markers, which stand 4-6 m apart. Planned from the mark alone,
+   one tree whose crown came within the planner's margin of the line in front of it refused
+   every flight: the phone map said "Ingen säker slagväg" from the tee of Tjusta 11, Lidingö 8,
+   9 and 11, Norrfällsviken 7 and 16 and Veckefjärden 2 and 18 (a crown 6-29 m out, the line
+   from the mark through its margin). So a tee the mark cannot play from is planned from the
+   nearest spot of the teeing area that can: across the line of play first, then back. */
+export const TEEING_AREA = Object.freeze({
+  /* metres across the line of play, either side of the mark, then two club-lengths back */
+  across: Object.freeze([1.5, -1.5, 2.5, -2.5]),
+  back: 2,
+  /* the line of play is read this far down the hole */
+  aheadMetres: 40,
+});
+
+function teeingSpots(origin, route) {
+  const along = station(origin, route);
+  let ahead = route.at(-1);
+  for (let i = 1, walked = 0; i < route.length; i++) {
+    const length = hyp(route[i - 1], route[i]);
+    if (walked + length >= along + TEEING_AREA.aheadMetres) {
+      const t = length ? (along + TEEING_AREA.aheadMetres - walked) / length : 0;
+      ahead = [route[i - 1][0] + (route[i][0] - route[i - 1][0]) * t, route[i - 1][1] + (route[i][1] - route[i - 1][1]) * t];
+      break;
+    }
+    walked += length;
+  }
+  const length = hyp(origin, ahead);
+  if (!(length > 1)) return [];
+  const forward = [(ahead[0] - origin[0]) / length, (ahead[1] - origin[1]) / length];
+  const spot = (across, back) => [origin[0] - forward[1] * across - forward[0] * back, origin[1] + forward[0] * across - forward[1] * back];
+  return [...TEEING_AREA.across.map(across => spot(across, 0)), spot(0, TEEING_AREA.back),
+    ...TEEING_AREA.across.map(across => spot(across, TEEING_AREA.back))];
+}
+
+/** `teeing`: the origin is a tee's mark, and a blocked plan from it may start anywhere in its
+ *  teeing area (`TEEING_AREA`); the plan then says where (`teedAt`, and its first shot's `from`). */
+export function planGolfShots({ hole, origin, clubs, maxCarry, environment = emptyEnvironment, refine = false, teeing = false }) {
+  const plan = planFrom({ hole, origin, clubs, maxCarry, environment, refine });
+  if (plan.status !== 'blocked' || !teeing) return plan;
+  const route = holeCandidates(hole, environment).route;
+  for (const spot of teeingSpots(origin, route)) {
+    if (!environment.clearSegment(spot, spot)) continue;
+    const teed = planFrom({ hole, origin: spot, clubs, maxCarry, environment, refine });
+    if (teed.status === 'playable') return { ...teed, teedAt: spot };
+  }
+  return plan;
+}
+
+function planFrom({ hole, origin, clubs, maxCarry, environment, refine }) {
   const data = holeCandidates(hole, environment);
   if (!data.greenCentre) return { status: 'unavailable', shots: [] };
   const start = { point: origin, along: station(origin, data.route), kind: 'tee' };
@@ -219,7 +269,7 @@ export function planGolfShots({ hole, origin, clubs, maxCarry, environment = emp
     // retains. Retry with denser safe candidates before giving up. A tee
     // inside an obstacle cannot be repaired by changing the landing target.
     if (!refine && environment.clearSegment(origin, origin)) {
-      return planGolfShots({ hole, origin, clubs, maxCarry, environment, refine: true });
+      return planFrom({ hole, origin, clubs, maxCarry, environment, refine: true });
     }
     return { status: 'blocked', shots: [] };
   }

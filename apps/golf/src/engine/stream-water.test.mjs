@@ -29,6 +29,16 @@ describe('water in the ditches', () => {
     expect(s.left + s.right).toBeLessThan(3);
   });
 
+  it('keeps a drain to its mapped width on a broad flat-bottomed trough', () => {
+    /* Tjusta's 12th (6 December): the laser's 1 m ground reads a 1 m drain as a trough 6 m
+       across at its floor, 0.4 m deep */
+    const trough = (x, z) => (Math.abs(z) <= 3 ? 9.6 : 10) - 0.01 * x;
+    const wide = readChannel(line, 1, trough).find(s => s.wet && s.x > 20);
+    expect(wide.left + wide.right).toBeLessThanOrEqual(1 + 2 * STREAM_WATER.widthReachMetres + 1e-6);
+    const before = readChannel(line, 1, trough, { widthReachMetres: null }).find(s => s.wet && s.x > 20);
+    expect(before.left + before.right).toBeGreaterThan(5);
+  });
+
   it('leaves a ditch to the lake it runs into', () => {
     const wet = readChannel(line, 1.5, ground, {}, x => x < 20);
     expect(wet.filter(s => s.x < 19).every(s => !s.wet)).toBe(true);

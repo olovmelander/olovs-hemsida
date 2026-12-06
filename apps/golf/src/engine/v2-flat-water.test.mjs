@@ -27,6 +27,27 @@ describe('flat water from the ground', () => {
     expect(water.isWaterAt(field.x0 + 10 * 4, field.z0 + 10 * 4)).toBe(false);
   });
 
+  it('refuses a level flat that lies on land mapped as a field, and keeps the lake beside it', () => {
+    /* Tjusta, 6 December: a clay field flooded on the day the laser flew is as level as
+       a lake, and was drawn as one. The farmland ring covers the lake's left half and
+       all of a level field south of it. */
+    const flats = raster(100, 100, 4, (c, r) => (lake(c, r) ? 50 + ((c * 7 + r * 3) % 3) * 0.005
+      : c >= 20 && c < 70 && r >= 70 && r < 95 ? 30 : 40 + c * 0.05 + r * 0.02));
+    const at = (c, r) => [flats.x0 + c * 4, flats.z0 + r * 4];
+    const farmland = [at(15, 45), at(75, 45), at(75, 98), at(15, 98)];
+    const without = detectFlatWater({ raster: flats, minimumCells: 100 });
+    expect(without.components.length).toBe(2);
+    const water = detectFlatWater({ raster: flats, minimumCells: 100, fields: [farmland] });
+    expect(water.components.length).toBe(1);
+    expect(water.components[0].level).toBeCloseTo(50, 1);
+    expect(water.refusedOnField).toHaveLength(1);
+    expect(water.refusedOnField[0].fieldShare).toBe(1);
+    expect(water.isWaterAt(...at(45, 82))).toBe(false);
+    expect(water.isFlatAt(...at(45, 82))).toBe(false);
+    /* the lake keeps its half on the field: a field's ring may run over a pond's edge */
+    expect(water.isWaterAt(...at(45, 50))).toBe(true);
+  });
+
   it('refuses a gently sloping field, which is smooth everywhere but level nowhere', () => {
     /* The neighbour test only says SMOOTH. A field falling 0.5% is flat to
        2 cm between 4 m neighbours everywhere and still drops 2 m across

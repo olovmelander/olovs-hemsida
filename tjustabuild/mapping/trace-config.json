@@ -68,6 +68,22 @@
     "ndviAbove": 0,
     "holeReachMetres": 55,
     "holeReachWhy": "The holes lie side by side in open ground (1, 5, 17 and 18; 7 and 15; 8 and 14), where their mown turf is one connected piece: each piece of it goes to the hole whose line is nearest, and none beyond 55 m of a line, which leaves the range and the farm's lawns out.",
+    "semiRough": {
+      "keepWhole": [
+        {
+          "at": [669118, 6610612],
+          "why": "The 14th's mown ground north of the pond is striped, its stripes curving round the corner, all of it cut as fairway; the hole's line runs along its south edge, by the pond, so the split was taught fairway from that edge alone and kept a 12 m strip of it (the blind second look of 6 December doubted it, rightly)."
+        }
+      ]
+    },
+    "semiRoughWhy": "Taught fairway from the line and rough from 26-55 m out, the model called the mown semi-rough fairway too: on the 7th the fairway took in the semi-rough on both sides, its edge wandering 5-15 m between the two (owner report, 6 December 2026). Short turf greens up later and browns earlier than the longer cut beside it, and the semi-rough is swirled by rotary mowers where the fairway is even, so on these April, May and drought photos the two stand apart on each hole's own ground: each hole's mown ground is split, window by window along its line, into the fairway taught from its line and the semi-rough taught from a band 3 m inside its edge, on the colours blurred 1.5 m and the fine detail's energy. Blurred 0.5 m without the detail the windows parted at 1 to 2; so, at 2 to 5.",
+    "edge": {
+      "flight": "orto-o2-2025",
+      "reachMetres": 8
+    },
+    "edgeWhy": "On the June 2025 drought photo the fairway is pale and even and the semi-rough round it green and swirled by its rotary mowers: the mown edge is plainest there, and it is the newest year's. The split decides pixels on all three flights, which keeps each window's verdict steady; the outline is then snapped to the 2025 edge within 8 m (on the 7th the split left the landing area's right edge 10 m inside the pale ground).",
+    "mowerRadiusMetres": 3,
+    "mowerRadiusWhy": "A fairway's edge is mown, and turns no tighter than the mower: a bite a few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. Each fairway's signed distance is blurred over 3 m and cut again at the level that keeps its area.",
     "flights": [
       {
         "sourceId": "orto-o2-2025",

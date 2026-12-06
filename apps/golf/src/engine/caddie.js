@@ -158,8 +158,8 @@ export function strategyForHole(hole, teeIndex = 0, value = DEFAULT_BAG, environ
   if (!origin) return null;
   const clubs = normalizeBag(value).filter(club => club.carry > 0).sort((a, b) => b.carry - a.carry);
   const maxCarry = statedMaxCarry(hole.note);
-  const plan = planGolfShots({ hole, origin, clubs, maxCarry, environment });
-  const line = [[...origin], ...plan.shots.map(shot => [...shot.point])];
+  const plan = planGolfShots({ hole, origin, clubs, maxCarry, environment, teeing: true });
+  const line = [[...(plan.teedAt ?? origin)], ...plan.shots.map(shot => [...shot.point])];
   const total = plan.shots.reduce((sum, shot) => sum + shot.distance, 0);
   let walked = 0;
   const zones = plan.shots.map((shot, index) => {

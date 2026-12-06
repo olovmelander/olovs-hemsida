@@ -380,7 +380,13 @@ test('repository inventory plans Laserdata and tree-height controls for every ho
        hole by hole against the preceding committed migration: no other hole
        on any course moves, and uniqueGroundWindowCount stays 280 because the
        short course still reaches the column. */
-    requestedWindowReferences: 1285,
+    /* 1285 -> 1279 on 2026-12-06: Tjusta's fairways were split from the
+       semi-rough round them and snapped to the mown edge, and the 15th's box no
+       longer reaches across two 256 m window edges (9 -> 3 references).
+       Measured hole by hole against the preceding committed migration: no other
+       hole on any course moves, and uniqueGroundWindowCount stays 367 because
+       neighbours still reach those windows. */
+    requestedWindowReferences: 1279,
     groundsWithDiscovery: plan.grounds.filter(ground =>
       ground.discoveryState === 'checksummed-snapshot-available').length,
     productionEnabled: false,

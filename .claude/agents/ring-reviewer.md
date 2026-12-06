@@ -16,8 +16,9 @@ side: on the left the tracing photo (summer, in leaf), on the right an older lea
 the same place. The ring under review is the white line. Thin pale-blue lines are neighbouring
 rings and are not under review. Under each pair is the ring's id and the width of the window in
 metres. After a course has been traced again you may be given sheets named `...-zoom-N.jpg` instead:
-up to 12 rings each, drawn large with a 5 m grid. They are the rings that moved since the last
-second look, and they are all you are asked about.
+up to 12 rings each, drawn large with a grid: 5 m, or 10, 25 or 50 m on a large ring such as a
+fairway (the label says which). They are the rings that moved since the last second look, and
+they are all you are asked about. A zoom sheet shows the tracing photo only.
 
 Water is looked at the same way, from its own sheets (`output/water-trace/<ground>/blind/*.png`,
 since 5 December 2026): one body a sheet, named by its id, the traced outline in cyan on the
@@ -42,6 +43,11 @@ Look at every ring on every sheet, not at a sample. For each one ask:
   that covers two decks or half of one.
 - **Green:** does the line follow the edge of the finest, palest turf? Doubt a ring that cuts
   across the putting surface, includes fringe or a bunker, or is offset.
+- **Fairway:** does the line follow the edge of the fairway's short turf, striped or evenly pale,
+  and leave out the semi-rough round it, which is cut longer (greener in a dry summer, often
+  swirled by rotary mowers)? A mown edge is a smooth curve. Doubt a line that takes in a band of
+  semi-rough, cuts a bite out of the fairway, or wanders where the edge it should follow is
+  smooth.
 - **Bunker:** does the line follow the sand? Doubt a ring that takes in grass, misses a lobe of
   the same sand, or encloses something that is not sand.
 - **Water:** does the cyan line follow the water's edge, where water meets bank or reeds? Doubt

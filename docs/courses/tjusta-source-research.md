@@ -122,6 +122,18 @@ the drought photo's vegetation line lowered (`ndviAbove: 0`) and the mown ground
 line within 55 m. **The models are fitted to convergence** (`fit: "settled"`): in the tracer's fixed 900 steps
 they never settled, and three hole lines moved 2 m took a quarter off the 18th fairway. 36 pieces, 18.0 ha.
 
+**Fairway against semi-rough (6 December).** The owner saw the 7th's fairway wander "all over the place", and
+every hole had it: the models are taught fairway against rough, and the mown semi-rough, mown grass on all three
+photos, came out as fairway, its edge 5 to 15 m from the mown one. Each par 4's and 5's mown ground is now split
+into the two, taught from the hole's own ground window by window (`semiRough`), and each fairway is snapped to its
+edge on the June 2025 photo (`edge`). On that photo the fairway is pale and even, the semi-rough green and swirled
+by rotary mowers, and the edge is a clean mown curve. Then it is smoothed as a mower turns (`mowerRadiusMetres`).
+Thirteen of the fourteen par 4s and 5s are split; the 4th's line carries over trees, and six of its seven windows
+keep their mown ground. 33 of the 37 pieces are snapped. 37 pieces, 13.1 ha (17.9 before: the 7th went from
+17,400 to 10,900 m2), and nothing else moved: every green, tee deck and bunker is as it was. Looked at hole by
+hole on the 2021 and 2025 photos with their contrast stretched, each outline keeps to the striped or pale fairway
+in clean curves.
+
 **Greens.** The turf model's green component runs to the collar's outer edge, the strongest edge on the dry 2025
 photo, and the edge search begun there stayed there: every green came out 20 to 100% too large (the 3rd was drawn
 at 427 m2 and is 213), which neither look saw at sheet scale. With the contrast of the photo stretched the putting

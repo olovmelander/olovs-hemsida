@@ -345,11 +345,13 @@ Faults the blind looks at Bro Hof found on 27 November, put right in the map alo
   turf, blue sand and white forest. Forest is the three at once because a filtered
   blend of two pure colours still splits back into its two classes.
 - Water's depth comes from a wide mip of that mask: shallows by the shore, deep beyond.
-- The sun's glint is only as sharp as the eye can read it (5 December): as a CSS pixel
-  comes to cover 4 to 20 cm of water, the fine ripples' tilt is left out of the glint and
-  its lobe widens by `GLINT_SPREAD` with its energy kept (`map-gl.mjs`, after Toksvig), so a lake at a hole's zoom keeps its sun road and loses the white
-  specks that crawled over it as the camera moved (Bro Hof's blind review, Castle 17 and
-  Stadium 9 and 15). `?mapglint=before` is the before.
+- The sun's glint is one sharp lobe (260) on the fine and broad ripples, so a lake toward
+  the sun sparkles at every zoom. On 5 December its lobe was widened where a pixel could not
+  show the fine ripples (`GLINT_SPREAD`), after Bro Hof's blind review read the sparkles at a
+  hole's zoom as static (Castle 17, Stadium 9 and 15); the owner compared the two on a phone
+  and kept the sparkles ("it looks much better", 6 December), so the widening was taken out.
+  Do not calm the glint again: a reviewer's note of white specks on water toward the sun is
+  the owner's chosen look, not a fault.
 - Mowing stripes are concentric strokes about the hole's line, so they bend with it.
 - Fairway outlines are softened for drawing only. No distance reads a painted edge.
 

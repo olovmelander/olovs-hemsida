@@ -13,7 +13,8 @@
  *  6. Tree-on-green / tree-on-tee clearance check when published tree tiles exist.
  *  7. Facility GLB & bloom-safe linear albedo check (< GLOW.threshold = 0.86).
  *  8. White stakes: no shot from a tee onto its own fairway or green, and no approach
- *     onto the green, is called out of bounds by Spela's rule (out-of-bounds-shots.mjs).
+ *     onto the green, is called out of bounds by Spela's rule (out-of-bounds-shots.mjs),
+ *     and no white run crosses a hole's line of play, which that rule takes as in bounds.
  *
  * Usage:
  *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public]
@@ -242,6 +243,9 @@ export function checkGroundQuality({
     const stakeShots = goodShotsCalledOut(vectors);
     for (const r of stakeShots.filter(s => s.out)) {
       errors.push(`${entry.slug} h${r.hole}: ${r.out} of ${r.shots} shots onto its own fairway or green are called out of bounds by the white stakes (first: ${r.first.kind} ${r.first.from.join(',')} to ${r.first.to.join(',')})`);
+    }
+    for (const r of stakeShots.filter(s => s.crossings)) {
+      errors.push(`${entry.slug} h${r.hole}: the white stakes cross its line of play ${r.crossings} times (first on ${r.crossing.from.join(',')} to ${r.crossing.to.join(',')})`);
     }
 
     const sortedRelief = [...greenReliefs].sort((a, b) => a - b);

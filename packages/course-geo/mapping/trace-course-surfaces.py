@@ -372,6 +372,55 @@ def assign_fairways(courses, ctx, reach=None):
     return made
 
 
+def split_fairways(made, images, ctx, courses, opts):
+    """Each hole's mown ground split into its fairway and the semi-rough round it (`tt.split_semi_rough`), on a par 4
+    or 5; a par 3's mown ground, and a hole the split cannot read, stay as they were. A piece of mown ground holding
+    a point of `keepWhole` ([{at: [E, N], why}]) is a reviewer's decision: it is all fairway, and is not split."""
+    opts = dict(opts or {})
+    keep_at = [Point(k['at']) for k in opts.pop('keepWhole', [])]
+    pads = unary_union([g.buffer(6) for c in courses for g in c['out']['greens'].values()]
+                       + [p['poly'].buffer(4) for c in courses for ps in c['out']['pads'].values() for p in ps])
+    holes = {}
+    for c, hn, poly, st in made:
+        holes.setdefault((c['slug'], hn), []).append((c, hn, poly, st))
+    out = []
+    for (slug, hn), pieces in holes.items():
+        c = pieces[0][0]
+        par = next(r['properties']['par'] for r in c['out']['routes'] if r['properties']['hole'] == hn)
+        if par < 4:
+            out += pieces
+            continue
+        whole = [pc for pc in pieces if any(pc[2].contains(p) for p in keep_at)]
+        out += [(c, hn, poly, {**st, 'kept': 'mown ground kept whole (keepWhole)'}) for c, hn, poly, st in whole]
+        pieces = [pc for pc in pieces if not any(pc[2].contains(p) for p in keep_at)]
+        if not pieces:
+            continue
+        polys, stats = tt.split_semi_rough(images, [p for _, _, p, _ in pieces], c['out']['lines'][hn], pads, opts)
+        windows = stats.pop('windows', [])
+        stats['windowsSplit'] = f"{sum(1 for v in windows if v['split'])}/{len(windows)}"
+        stats['separations'] = [v.get('separation') for v in windows]
+        print(f"{slug} {hn:>2}: {stats['status']}, {stats['windowsSplit']} windows, fairway {stats['fairwayShareOfMown']} of the mown ground")
+        if stats['status'] != 'split':
+            out += [(c, hn, poly, {**st, 'semiRough': stats}) for c, hn, poly, st in pieces]
+            continue
+        out += [(c, hn, p, {'kept': 'semi-rough split', 'semiRough': stats}) for p in polys]
+    return out
+
+
+def snap_fairways(made, images, ids, edge, ctx):
+    """Each fairway snapped to its mown edge on one flight (`edge.flight`, a source id) within `edge.reachMetres`
+    (`tt.snap_fairway`): the flight where that edge is plainest (the June 2025 drought at Tjusta, where the fairway is
+    pale and even and the semi-rough green and swirled by its rotary mowers)."""
+    image = images[ids.index(edge['flight'])]
+    out = []
+    for c, hn, poly, st in made:
+        q, es = tt.snap_fairway(image, poly, edge.get('reachMetres', 8.0), avoid=ctx['bunkerAvoid'])
+        out.append((c, hn, q, {**st, 'snap': es if 'kept' in es else {**es, 'flight': edge['flight']}}))
+    snapped = sum(1 for *_, st in out if 'kept' not in st['snap'])
+    print(f"fairway edges snapped on {edge['flight']}: {snapped} of {len(out)}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, required=True)
@@ -463,6 +512,7 @@ def main():
         fsource = '+'.join(f['sourceId'] for f in flights)
         fshas = [{Path(p).name: sha(p) for p in f['rasters']} for f in flights]
         frules = {k: fw[k] for k in ('training', 'skipHoles', 'ndviAbove', 'fit') if k in fw}
+        fsplit = {k: fw[k] for k in ('semiRough', 'edge', 'mowerRadiusMetres') if k in fw}
         fimages = [tt.Imagery(f['rasters']) for f in flights]
         fimagery = fimages[-1]
         labels = None
@@ -489,10 +539,29 @@ def main():
         fctx = {**ctx, 'prob': np.asarray(fprob, np.float16).astype(np.float32), 'imageId': fsource}
     else:
         fimagery, fctx = imagery, ctx
+    made = []
     for c, hn, p in assign_fairways(courses, fctx, reach=(fw or {}).get('holeReachMetres')):
         poly, st = tt.refine_ring(fimagery, p, 2.0, ds=0.9, avoid=ctx['bunkerAvoid'], smooth_m=1.2, stiffness=1.2, passes=1)
         if poly is None or st['dPrime'] < 0.8 or not 0.8 < poly.area / p.area < 1.25:
             poly, st = p, {**(st or {}), 'kept': 'classified'}
+        made.append((c, hn, poly, st))
+    # `semiRough` splits each hole's mown ground into its fairway and the semi-rough round it, on every flight the
+    # fairways are read from (`split_fairways`); `mowerRadiusMetres` then smooths each outline as a mower turns
+    # (`tt.mower_smooth`), and keeps it clear of the sand the blur may round it into.
+    # `edge` then snaps each outline to its edge on the flight where it is clearest (`snap_fairways`).
+    semi = (fw or {}).get('semiRough')
+    if semi is not None and semi is not False:
+        made = split_fairways(made, fimages, ctx, courses, semi if isinstance(semi, dict) else None)
+    edge = (fw or {}).get('edge')
+    if edge:
+        made = snap_fairways(made, fimages, [f['sourceId'] for f in flights], edge, ctx)
+    mower = (fw or {}).get('mowerRadiusMetres')
+    for c, hn, poly, st in made:
+        if mower:
+            poly = tt.largest(tt.mower_smooth(poly, mower).difference(ctx['bunkerAvoid'])) or poly
+            st = {**st, 'mowerRadius': mower}
+        if poly is None or poly.area < 150:
+            continue
         k = 1 + sum(1 for f in c['out']['features'] if f['properties']['kind'] == 'fairway' and f['properties']['hole'] == hn)
         c['out']['features'].append(tt.feature(f"{c['prefix']}-fairway-{hn:02d}-{k}", 'fairway', Polygon(poly.exterior), hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
@@ -513,6 +582,8 @@ def main():
         provenance['fairwayImagerySha256'] = {name: value for one in fshas for name, value in one.items()}
         if frules:
             provenance['fairwayTraining'] = {k: v for k, v in frules.items() if k != 'lines'}
+        if fsplit:
+            provenance['fairwayShape'] = fsplit
     for c in courses:
         out, where = c.pop('out'), Path(c['outDir'])
         tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=provenance))

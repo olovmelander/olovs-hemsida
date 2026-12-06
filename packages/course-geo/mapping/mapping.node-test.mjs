@@ -391,6 +391,66 @@ print(json.dumps(dict(pair=float((call(a) != call(b)).mean()), accuracy=[a.accur
   assert.ok(out.moved > 0, 'and are a different fit, which every ground traced before keeps');
 });
 
+test('the fairway of a hole is split from the semi-rough round it, snapped to its mown edge, and cut as a mower turns', { skip: NEEDS_MAPPING }, () => {
+  // Tjusta's 7th (6 December 2026): on a spring or drought photo mown semi-rough is mown grass, which the turf model
+  // calls fairway, so the fairway came out with the semi-rough round it and its edge wandered between the two. Short
+  // turf greens up later than the longer cut beside it, and the semi-rough is swirled where the fairway is even. The
+  // split reads blurred pixels and lies a little inside the mown edge; the snap puts it on the edge.
+  const script = `
+import sys, json, math
+sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'packages/course-geo/mapping'))})
+import numpy as np
+from scipy import ndimage as nd
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+import turf_tracing as tt
+res = 0.4
+class Photo:
+    # a 300 x 120 m hole: a fairway 30 m wide down its line, striped, a semi-rough rim 7 m wide, greener, and rough
+    def __init__(self, seed, rim=7.0):
+        self.seed, self.rim = seed, rim
+    def read(self, e0, n0, e1, n1, r):
+        w, h = int(round((e1 - e0) / r)), int(round((n1 - n0) / r))
+        x = e0 + (np.arange(w) + 0.5) * r
+        y = n1 - (np.arange(h) + 0.5) * r
+        X, Y = np.meshgrid(x, y)
+        off = np.abs(Y - 60)
+        g = np.random.default_rng(self.seed)
+        fair, semi = off <= 15, (off > 15) & (off <= 15 + self.rim)
+        img = np.empty((4, h, w), np.float32)
+        for k, (f, s_, o) in enumerate(zip((90, 110, 70, 150), (70, 100, 60, 190), (150, 140, 110, 120))):
+            img[k] = np.where(fair, f + 8 * np.sin(2 * math.pi * X / 8.0), np.where(semi, s_, o)) + g.normal(0, 6, (h, w))
+        return np.clip(img, 0, 255).astype(np.uint8), tt.from_origin(e0, n1, r, r), np.ones((h, w), bool)
+line = LineString([(20, 60), (280, 60)])
+mown = box(10, 60 - 22, 290, 60 + 22)
+polys, stats = tt.split_semi_rough([Photo(1), Photo(2)], [mown], line, Polygon())
+fairway = unary_union(polys)
+snapped, snap_stats = tt.snap_fairway(Photo(5), tt.largest(fairway), 8.0)
+narrow = box(10, 45, 290, 75)
+kept, kept_stats = tt.split_semi_rough([Photo(3, rim=0), Photo(4, rim=0)], [narrow], line, Polygon())
+bitten = box(0, 0, 60, 30).difference(box(28, 27, 32, 30.5))
+frayed = Polygon([(0, 0)] + [(i * 2.0, -0.8 * (i % 2)) for i in range(1, 30)] + [(60, 0), (60, 30), (0, 30)])
+a, b = tt.mower_smooth(bitten, 3.0), tt.mower_smooth(frayed, 3.0)
+print(json.dumps(dict(snapped=[snapped.area, bool(snapped.contains(Point(150, 74))), bool(snapped.contains(Point(150, 77))), 'kept' in snap_stats],
+  status=stats['status'], area=fairway.area, inside=bool(fairway.contains(Point(150, 72))), rim=bool(fairway.contains(Point(150, 79))),
+  share=stats['fairwayShareOfMown'], kept=kept_stats['status'] == 'kept' or abs(unary_union(kept).area / narrow.area - 1) < 0.08,
+  bite=[a.area / bitten.area, bool(a.contains(Point(30, 28.5))), bool(a.contains(Point(10, 29.4))), bool(a.contains(Point(10, 30.6)))],
+  fray=[b.area / frayed.area, float(b.exterior.length)])))
+`;
+  const run = spawnSync(PIXI, ['run', '--manifest-path', path.join(ROOT, 'packages/course-geo/toolchain/pixi.toml'), '-e', 'mapping', '--frozen', 'python', '-c', script], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const out = JSON.parse(run.stdout.trim().split('\n').at(-1));
+  assert.equal(out.status, 'split');
+  assert.ok(out.area / (280 * 30) > 0.8 && out.area / (280 * 30) < 1.05, `the split is the 30 m strip, a little inside its edge: ${out.area} m2`);
+  assert.ok(Math.abs(out.snapped[0] / (280 * 30) - 1) < 0.04, `snapped, the fairway is the 30 m strip: ${out.snapped[0]} m2`);
+  assert.deepEqual(out.snapped.slice(1), [true, false, false], 'the snap puts the edge on the strip edge: 1 m inside it, 2 m out');
+  assert.deepEqual([out.inside, out.rim], [true, false], 'the semi-rough rim is left out, the fairway edge kept');
+  assert.equal(out.kept, true, 'mown ground with no semi-rough round it stays whole');
+  assert.ok(Math.abs(out.bite[0] - 1) < 0.01, `the area is kept: ${out.bite[0]}`);
+  assert.deepEqual(out.bite.slice(1), [true, true, false], 'the bite is mown over, and the straight edge stays where it was');
+  assert.ok(Math.abs(out.fray[0] - 1) < 0.01 && out.fray[1] < 180 && out.fray[1] > 160, `a frayed edge comes out straight, its corners turned as a mower turns: ${out.fray}`);
+});
+
 test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, and only the policies a course asks for', () => {
   const frame = { easting: 649094.5, northing: 6598568.5, latitude: 59.498973, longitude: 17.633749 };
   const E = dx => frame.easting + dx;

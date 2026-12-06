@@ -24,6 +24,21 @@ describe('golf shot planning', () => {
     }
   });
 
+  it('tees up beside the mark when a crown in front of it blocks every flight from the mark', () => {
+    /* Tjusta 11 (6 December): a crown 7 m out over the line from the mark, so no landing on the
+       fairway is clear of it and its margin from there */
+    const h = straight(); h.tees.marks[0].c = [0, 0];
+    const environment = createShotEnvironment({ trees: [{ x: 0.5, z: 7, radius: 3 }] });
+    const result = plan(h, environment);
+    expect(result.status).toBe('playable');
+    const start = result.line[0];
+    expect(hyp(start, [0, 0])).toBeGreaterThan(1);
+    expect(hyp(start, [0, 0])).toBeLessThanOrEqual(Math.hypot(2.5, 2));
+    expect(start[0]).toBeLessThan(0);   /* away from the tree */
+    expect(result.zones[0].from).toEqual(start);
+    expect(environment.clearSegment(start, result.primary)).toBe(true);
+  });
+
   it('aims at a reachable green centre regardless of par', () => {
     const h = straight(); h.tees.marks[0].c = [0, 175];
     const result = plan(h);

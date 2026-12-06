@@ -225,9 +225,9 @@ and walls' foot from the same records (`map-roof-colours.mjs`, restating the hou
 and building paint's rules, held equal by `map-roof-colours.test.mjs`), and far crowns
 settle toward their wood (`?roofs=palette`, `?wallfoot=0`, `?treecalm=0`). A lake's shallows are
 read off one shore field for the whole ground (`map-paint.mjs` `shoreField`), never off a tile's own
-mask, which drew straight seams across the lakes (`?watertone=before`). The sun's glint keeps no
-sharper lobe than a pixel can show (`map-gl.mjs` `GLINT_SPREAD`, 5 December): at a hole's zoom it
-crawled over the lakes as white specks (`?mapglint=before`). Never import
+mask, which drew straight seams across the lakes (`?watertone=before`). The sun's glint is a field
+of sharp sparkles at every zoom (owner, 6 December: "it looks much better"): never widen or calm its
+lobe, even where a blind review reads the sparkles as static. Never import
 a scenery module into the map (`engine/scenery/*.js` brings three.js; its `.json`
 records are data), and keep its work out of the folders the source revision
 hashes. Wider than a phone (760 px), its hole bar, dock and sheets keep to one centred
@@ -447,7 +447,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   the laser's ground covers its traced outline best, never below the laser's surface,
   a large flat measured lake within 10 cm of it, an outline that misses its basin at
   its own ground. Ditches and streams take water in their cut channels
-  (`stream-water.mjs`; Tortuna's stay centrelines). `tools/audit-water-levels.mjs`
+  (`stream-water.mjs`; Tortuna's stay centrelines), at most half their mapped width
+  plus 0.5 m from the line (`?ditchwidth=before`). A level flat the laser found is no
+  lake where most of it lies on mapped farmland, in both modes (`mappedFields`,
+  `?fieldflats=0`; see [the water in both modes](docs/visual-water-modes-2026-12-05.md)).
+  `tools/audit-water-levels.mjs`
   measures every course on the CPU. `?waterlevel=before` and `?ditches=0`; see
   [one way to stand the water](docs/visual-water-levels-2026-11-08.md).
   `?waterreach=0`, `?shorefade=0`, `?shoredamp=0` and `?waterlevel=before` are the
