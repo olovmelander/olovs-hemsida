@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "layers": "tjustabuild/mapping/facilities.geojson",
+  "photos": [
+    {
+      "id": "photo-clubhouse-2022",
+      "file": "tjustabuild/cache/club-sources/photo-clubhouse-2022.jpg",
+      "sha256": "2a27e79f4d34a98b939e87da1e1d41c3f3fb1fa6c5339e01efd44d1aabdd2167",
+      "captured": null,
+      "dateBasis": "Filename suggests 2022; embedded camera date 2000-01-01 conflicts. Capture day unverified.",
+      "source": "https://tjustagolf.se/wp-content/uploads/2023/03/klubbhus-2022-scaled.jpg"
+    },
+    {
+      "id": "photo-course-view-1",
+      "file": "tjustabuild/cache/club-sources/photo-course-view-1.jpg",
+      "sha256": "118469a5d4dd7c7ceb10c34a1b87ca00baa062fa99f43a7743a6badb944ec22f",
+      "captured": "2025-07-03",
+      "dateBasis": "EXIF DateTimeOriginal",
+      "source": "https://tjustagolf.se/wp-content/uploads/2025/10/P1359390-scaled.jpg"
+    },
+    {
+      "id": "photo-course-view-2",
+      "file": "tjustabuild/cache/club-sources/photo-course-view-2.jpg",
+      "sha256": "dd2c7a37048aef5dd5bc397c0bb4d50106493e54428ea6382795ee0eb392da2a",
+      "captured": "2025-10-28",
+      "dateBasis": "EXIF DateTimeOriginal",
+      "source": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492749-scaled.jpg"
+    },
+    {
+      "id": "club-range-mats",
+      "file": "tjustabuild/cache/club-sources/practice-mat-line.jpg",
+      "sha256": "8829aa70c8beb67709277e36bb91b4850860efad0d36addba698d5c1508818de",
+      "captured": null,
+      "dateBasis": "Published in WordPress uploads/2020/07. No capture EXIF. The photo shows mats placed directly on pads, trays and no high dividers along the visible reach.",
+      "source": "https://tjustagolf.se/wp-content/uploads/2020/07/Img-Girl-Headphones.jpg"
+    },
+    {
+      "id": "ortho-2025",
+      "file": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14",
+      "dateBasis": "Lantmäteriet capture",
+      "source": "ortho-o2-2025 / mapping/trace-config.json"
+    },
+    {
+      "id": "ortho-2023",
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10",
+      "dateBasis": "Lantmäteriet capture; see acquisition records",
+      "source": "ortho-o2-2023 / acquisition records"
+    },
+    {
+      "id": "ortho-2019",
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20",
+      "dateBasis": "Lantmäteriet capture",
+      "source": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json"
+    },
+    {
+      "id": "ortho-2021",
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18",
+      "dateBasis": "Lantmäteriet capture",
+      "source": "geo_data/course-v2/tjusta/acquisition/orthophoto-leafoff-2021.json"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "clubhouse",
+      "ownership": "club-use",
+      "use": "Clubhouse in the farm barn; legal title unverified.",
+      "replaces": [
+        "w48232863"
+      ],
+      "levels": "Laser 2021-04-17: ridge 33.69, eaves 26.55; wing ridge 30.08, eaves 25.55 RH2000.",
+      "facades": {
+        "north": {
+          "status": "from-photo",
+          "view": "barn-north"
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Doors on the east wall, south gable, annex, yard side and canopy depth are estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Doors on the east wall, south gable, annex, yard side and canopy depth are estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Doors on the east wall, south gable, annex, yard side and canopy depth are estimated."
+        }
+      }
+    },
+    {
+      "id": "clubhouse-terrace",
+      "ownership": "club-use",
+      "use": "Timber deck on posts alongside clubhouse.",
+      "replaces": [],
+      "levels": "Laser 2021-04-17: deck 22.26, rail 23.32, roof ridge 26.58 RH2000.",
+      "facades": {
+        "north": {
+          "status": "from-photo",
+          "view": "terrace-north"
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Post spacing, stairs, noticeboards and unseen facades estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Post spacing, stairs, noticeboards and unseen facades estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Post spacing, stairs, noticeboards and unseen facades estimated."
+        }
+      }
+    },
+    {
+      "id": "machine-hall",
+      "ownership": "unresolved",
+      "use": "Farm machine hall beside the clubhouse. Club ownership/use unconfirmed.",
+      "replaces": [
+        "w48232860"
+      ],
+      "levels": "Laser 2021-04-17: ridge 31.54, eaves 26.09.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "West gable colour weakly visible in ortho. Yard-facing walls and three doors estimated."
+        }
+      }
+    },
+    {
+      "id": "grey-hall",
+      "ownership": "unresolved",
+      "use": "Machine hall; club use and legal ownership unconfirmed.",
+      "replaces": [
+        "w189730445"
+      ],
+      "levels": "Laser 2021-04-17: ridge 30.20 from three returns, east eave 22.90; main eaves 26.00 estimated from four returns.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Walls and doors estimated. Cross-hall valleys are visible in 2019 and 2025 orthophotos."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Walls and doors estimated. Cross-hall valleys are visible in 2019 and 2025 orthophotos."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Walls and doors estimated. Cross-hall valleys are visible in 2019 and 2025 orthophotos."
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Walls and doors estimated. Cross-hall valleys are visible in 2019 and 2025 orthophotos."
+        }
+      }
+    },
+    {
+      "id": "range-shelter",
+      "ownership": "club-use",
+      "use": "The two covered hitting bays.",
+      "replaces": [
+        "w293867832"
+      ],
+      "levels": "Laser 2021-04-17: high roof edge 21.70, ground 17.30. Low edge 20.45 estimated.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+        },
+        "south": {
+          "status": "estimated",
+          "detail": "Open face toward west-northwest. Low roof edge and bay depth estimated; rear and ends need ground photographs."
+        },
+        "west": {
+          "status": "from-photo",
+          "view": "shelter-field"
+        }
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "barn-north",
+      "facility": "clubhouse",
+      "bearing": 17,
+      "photo": "photo-clubhouse-2022",
+      "detail": "Check gambrel, low door, two vents, stepped dock, north wing windows and eaves."
+    },
+    {
+      "id": "terrace-north",
+      "facility": "clubhouse-terrace",
+      "bearing": 17,
+      "photo": "photo-course-view-1",
+      "detail": "Low dark roof beside west wing, rail and deck on posts. Stair landing is partly occluded."
+    },
+    {
+      "id": "shelter-field",
+      "facility": "range-shelter",
+      "bearing": 293,
+      "photo": "photo-course-view-2",
+      "detail": "Check two open white bays, black single-pitch roof, central partition and back glazing."
+    }
+  ],
+  "unresolvedFootprints": [
+    {
+      "id": "w48232864",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w48232870",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867823",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867843",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867844",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867845",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867847",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    },
+    {
+      "id": "w293867854",
+      "ownership": "unresolved",
+      "use": "Mapped courtyard/farm building; retained as source footprint. Legal ownership and club use unverified."
+    }
+  ],
+  "parts": [
+    "clubhouse",
+    "clubhouse-terrace",
+    "machine-hall",
+    "grey-hall",
+    "range-shelter"
+  ],
+  "practiceSurfaces": [
+    {
+      "id": "driving-range",
+      "kind": "range_field"
+    },
+    {
+      "id": "practice-green-range",
+      "kind": "practice_green"
+    },
+    {
+      "id": "practice-green-chipping",
+      "kind": "practice_green"
+    },
+    {
+      "id": "chipping-apron",
+      "kind": "range_fairway"
+    },
+    {
+      "id": "short-game-area",
+      "kind": "range_fairway"
+    },
+    {
+      "id": "chipping-target-1",
+      "kind": "practice_green"
+    },
+    {
+      "id": "chipping-target-2",
+      "kind": "practice_green"
+    },
+    {
+      "id": "chipping-target-3",
+      "kind": "practice_green"
+    },
+    {
+      "id": "field-marker-1",
+      "kind": "range_target_surface",
+      "material": "dark-marker"
+    },
+    {
+      "id": "field-marker-3",
+      "kind": "range_target_surface",
+      "material": "dark-marker"
+    },
+    {
+      "id": "field-marker-4",
+      "kind": "range_target_surface",
+      "material": "dark-marker"
+    }
+  ],
+  "equipment": {
+    "bays": 15,
+    "baysBasis": "Counted the distinguishable green mats on both 2025 and 2023 orthophotos. Each centre digitized individually in 2025.",
+    "coveredBays": 2,
+    "dividers": "The ground photo shows flat pads between outdoor mats. No vertical divider is demonstrated.",
+    "nets": "unresolved",
+    "boards": "unresolved",
+    "targets": "Three dark field marks mapped at historical locations 1, 3 and 4; separately three mown short-game circles located of four described by the club.",
+    "practiceAreaBoundsM2": {
+      "practice-green-range": [
+        250,
+        355
+      ]
+    },
+    "matCentres": [
+      [
+        669081.81,
+        6611538.56
+      ],
+      [
+        669083.69,
+        6611541.94
+      ],
+      [
+        669085.06,
+        6611544.56
+      ],
+      [
+        669086.44,
+        6611547.44
+      ],
+      [
+        669087.56,
+        6611549.81
+      ],
+      [
+        669088.81,
+        6611552.44
+      ],
+      [
+        669090.06,
+        6611555.81
+      ],
+      [
+        669090.81,
+        6611558.19
+      ],
+      [
+        669091.56,
+        6611561.19
+      ],
+      [
+        669092.31,
+        6611564.69
+      ],
+      [
+        669092.94,
+        6611568.44
+      ],
+      [
+        669093.31,
+        6611571.06
+      ],
+      [
+        669093.69,
+        6611574.31
+      ],
+      [
+        669094.06,
+        6611577.06
+      ],
+      [
+        669094.56,
+        6611581.06
+      ]
+    ],
+    "fieldSurvey": {
+      "photos": [
+        "ortho-2019",
+        "ortho-2021",
+        "ortho-2023",
+        "ortho-2025"
+      ],
+      "historicCentres": [
+        [
+          669040.73,
+          6611571.13
+        ],
+        [
+          668992.48,
+          6611588.19
+        ],
+        [
+          668940.47,
+          6611588.19
+        ],
+        [
+          668953.07,
+          6611623.02
+        ]
+      ],
+      "method": "Compared 14 m square RGB crops around each historical site. In native 10 m windows, pixels darker than the median RGB intensity by max(17, 4 median absolute deviations) define a candidate dark footprint. Visually matched shape and location across both newer surveys. Orthophotos include object and shadow, so the approximate outline is visual evidence only.",
+      "notLocated": [
+        {
+          "site": 2,
+          "reason": "The early bright object and shadow are absent in the two recent crops. Surrounding 14 m of the field reads as turf. Relocation elsewhere is unverified."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    {
+      "id": "fourth-short-game-circle",
+      "finding": "The club names four flag circles and an adjacent bunker beyond the putting green. Three circular mowing areas can be located in the 2025 orthophoto. The fourth position is unresolved.",
+      "source": "https://tjustagolf.se/ovningsomraden/",
+      "needs": "A geolocated photograph or identifiable newest orthophoto showing the fourth short-game circle."
+    },
+    {
+      "id": "yard-and-halls",
+      "finding": "The same operator runs the club and farm businesses. No source assigns every yard structure to the golf operation.",
+      "source": "https://tjustagolf.se/om-banan/",
+      "needs": "A published site plan or independently identifiable photograph of yard-facing sides, hall uses, doors and weakly measured grey-hall eaves."
+    },
+    {
+      "id": "current-range",
+      "finding": "Three dark marks persist in the 2023 and 2025 field imagery at older target locations. The fourth historical site is clear in both recent crops. Board shape, height, labels, purpose and nets lack a dated identifiable ground photograph.",
+      "source": "https://tjustagolf.se/ovningsomraden/",
+      "needs": "A dated field-facing photograph showing target form and any signage or nets, and a distinct location for the fourth short-game circle."
+    }
+  ],
+  "geometry": [
+    {
+      "id": "barn-ridge-and-gambrel",
+      "part": "clubhouse/roof",
+      "frame": [
+        669118.12,
+        6611343.57,
+        17.29
+      ],
+      "required": [
+        [
+          [
+            27,
+            30
+          ],
+          [
+            -0.2,
+            0.2
+          ],
+          [
+            33.6,
+            33.8
+          ]
+        ],
+        [
+          [
+            27,
+            30
+          ],
+          [
+            5.3,
+            5.7
+          ],
+          [
+            30.8,
+            31
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "wing-eaves-and-two-valleys",
+      "part": "clubhouse/roof",
+      "frame": [
+        669118.12,
+        6611343.57,
+        17.29
+      ],
+      "required": [
+        [
+          [
+            22.3,
+            22.7
+          ],
+          [
+            -6.3,
+            -5.7
+          ],
+          [
+            30,
+            30.2
+          ]
+        ],
+        [
+          [
+            22.3,
+            22.7
+          ],
+          [
+            5.7,
+            6.3
+          ],
+          [
+            30,
+            30.2
+          ]
+        ],
+        [
+          [
+            28.4,
+            28.8
+          ],
+          [
+            7.4,
+            7.8
+          ],
+          [
+            25.4,
+            25.7
+          ]
+        ]
+      ],
+      "forbidden": [
+        [
+          16,
+          29.3
+        ],
+        [
+          -7.45,
+          7.45
+        ],
+        [
+          25.35,
+          25.7
+        ]
+      ]
+    },
+    {
+      "id": "shelter-divider-under-roof",
+      "part": "range-shelter/sheet_white",
+      "frame": [
+        669081.47,
+        6611532.75,
+        23.1
+      ],
+      "required": [
+        [
+          [
+            -3.5,
+            -3.1
+          ],
+          [
+            -1.45,
+            -1.2
+          ],
+          [
+            20.1,
+            20.55
+          ]
+        ],
+        [
+          [
+            -3.5,
+            -3.1
+          ],
+          [
+            4.1,
+            4.4
+          ],
+          [
+            21.3,
+            21.7
+          ]
+        ]
+      ],
+      "clearance": {
+        "partition": [
+          [
+            -3.5,
+            -3.1
+          ],
+          [
+            -1.4,
+            4.5
+          ],
+          [
+            16,
+            23
+          ]
+        ],
+        "roof": "range-shelter/roof_black",
+        "below": 0.04
+      }
+    }
+  ],
+  "surveys": [
+    {
+      "file": "geo_data/course-v2/tjusta/acquisition/microterrain-summary.json",
+      "captured": "2021-04-17",
+      "sha256": "89994d60c7f33c38e28988cdd155da3e7761831df0aea53378e20875e5d97faa"
+    }
+  ]
+}

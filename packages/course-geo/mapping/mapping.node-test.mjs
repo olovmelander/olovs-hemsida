@@ -190,6 +190,7 @@ test('compileGridCourse compiles 9-hole course with innerRings, bulkheads, waste
   assert.equal(model.holes[0].bunkers[0].innerRings.length, 1);
   assert.equal(model.infra.bulkheads.length, 1);
   assert.equal(model.infra.bridges.length, 1);
+  assert.equal(model.drawRecordVersion, 1);
   assert.equal(siblingCount, 2);
   assert.equal(model.scenery.greens.length, 1);
   assert.equal(model.scenery.mappedFeatures.some(f => f.kind === 'waste_sand' && f.rings.length === 2), true);

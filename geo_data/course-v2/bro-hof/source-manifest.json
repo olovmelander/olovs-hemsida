@@ -292,7 +292,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "brohofbuild/course-model.json",
-      "sha256": "83c165a020729d89ad9813303025fa642927a1f3e682e05c8a62e28ebd8329df",
+      "sha256": "85a994853697b0aa6e71fb239c92541d0aa5ccb437b115866eaa363a820f41ad",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -309,7 +309,7 @@
       "id": "legacy-castle-model",
       "kind": "composite",
       "path": "brohofcastlebuild/course-model.json",
-      "sha256": "fcb40f3dbae50a866d9e3b4a19aebc5e4083287d773b2ec367518f7aa2b417de",
+      "sha256": "79923447cd598131f33f931517db1cc74d68df4e1d914152f68a506b0672775f",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -326,7 +326,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/bro-hof/migration/course-model.epsg3006.json",
-      "sha256": "1722d74b2887fb70ab7beb35c249347e4c188eebfa4db63642c0038ce0483f92",
+      "sha256": "0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -343,7 +343,7 @@
       "id": "migration-castle-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/bro-hof/migration/castle-model.epsg3006.json",
-      "sha256": "1dcdc32c823c0940526e83809fa06bc3b98592383c82e63ee9c4bed81abc816e",
+      "sha256": "d03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -360,7 +360,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/bro-hof/migration/residual-report.json",
-      "sha256": "5e64603397c25fd7c9004c36a0ff4bbeb5bed332aef21b7819d9f7c0e7f9a804",
+      "sha256": "6e1522c0370413d57edbb6f6edfcf7d692bad1b8486e26b6b25e7981435fed44",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",

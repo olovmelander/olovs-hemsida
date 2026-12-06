@@ -47,7 +47,12 @@ test('a card derived from the tables is the card, and says what the tables do no
   assert.match(derived.place.basis, /^Carried over from the app's tables on 2026-11-25; how the position was chosen was not recorded there\.$/);
   assert.match(derived.routings[0].posters.why, /why these holes was not recorded there/);
   const facts = card => { const copy = structuredClone(card); delete copy.place.basis; for (const routing of copy.routings) delete routing.posters.why; return copy; };
-  assert.deepEqual(facts(derived), facts(written));
+  // The builder and private photo inventory are production inputs entered on the card.
+  // The public player tables can only recover the registration fields.
+  const { facilities, ...registrationFacts } = facts(written);
+  assert.deepEqual(facilities, { builder: 'brohofbuild/facilities/build_campus.py', inventory: 'brohofbuild/facilities/inventory.json' });
+  assert.equal(derived.facilities, undefined);
+  assert.deepEqual(facts(derived), registrationFacts);
   assert.deepEqual(groundCardErrors(derived), []);
   const nine = await deriveCard('johannesberg');
   assert.deepEqual(nine.routings.map(routing => routing.slug), ['johannesberg', 'johannesberg-9'], 'the host routing first');

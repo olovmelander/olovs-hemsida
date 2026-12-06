@@ -12,9 +12,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/tjusta/facilities-0357110766daec2da1ddac61cd1a5aa00d58cb6f04a860bc8a01f0da72cadea9.glb",
-  "sha256": "0357110766daec2da1ddac61cd1a5aa00d58cb6f04a860bc8a01f0da72cadea9",
-  "bytes": 88716
+  "url": "models/tjusta/facilities-04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d.glb",
+  "sha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
+  "bytes": 92636
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -303,7 +303,7 @@
     ]
    },
    "excludeVegetation": true,
-   "triangles": 42,
+   "triangles": 92,
    "evidence": {
     "levels": "Laserdata Skog 2021-04-17: the roof's high edge 21.7, ground 17.3",
     "plan": "laser returns of the high edge; orthophoto 2025-06-14",

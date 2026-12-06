@@ -48,7 +48,8 @@ export function applyTracedWater(water, traced) {
     if (!trace) return [body];
     const { innerRings, ...rest } = body;
     // a body traced in pieces (cut by a bridge's deck) is drawn as each piece, at the body's own level
-    return [trace, ...(trace.parts ?? [])].map(piece => ({ ...rest, ring: piece.ring, area: piece.area ?? body.area,
+    return [trace, ...(trace.parts ?? [])].map((piece, index) => ({ ...rest, ring: piece.ring, area: piece.area ?? body.area,
+      ...(index && body.sourceFeatureId ? { id: `${body.id ?? body.sourceFeatureId}-piece-${index + 1}` } : {}),
       ...(piece.innerRings.length ? { innerRings: piece.innerRings } : {}) }));
   });
 }

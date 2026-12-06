@@ -12,6 +12,7 @@ It is a look at the model's shape and colours; how it sits in the course is the 
 The manifest's frame is the app's (east, up, south); Blender's glTF import turns that to (east, north, up).
 """
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -29,6 +30,8 @@ def main():
     ap.add_argument('--public', type=Path, default=Path('apps/golf/public'))
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--only', default='')
+    ap.add_argument('--inventory', type=Path, help='Render the authored side of every associated reference photo')
+    ap.add_argument('--private-root', type=Path, default=Path('.'))
     ap.add_argument('--samples', type=int, default=24)
     ap.add_argument('--size', default='960x640')
     ap.add_argument('--threads', type=int, default=2)
@@ -46,7 +49,7 @@ def main():
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.samples = args.samples
-    scene.cycles.use_denoising = False
+    scene.cycles.use_denoising = bool(args.inventory)
     scene.cycles.max_bounces = 3
     scene.render.threads_mode = 'FIXED'
     scene.render.threads = args.threads
@@ -66,8 +69,16 @@ def main():
     ground_material.node_tree.nodes['Principled BSDF'].inputs[0].default_value = (0.16, 0.2, 0.1, 1)
 
     written = []
+    comparisons = []
+    inventory = json.loads(args.inventory.read_text(encoding='utf-8')) if args.inventory else None
+    photos = {p['id']: p for p in inventory['photos']} if inventory else {}
+    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    model_hash = digest(glb)
     for facility in manifest['facilities']:
         if only and facility['id'] not in only:
+            continue
+        views = [(v['id'], v['bearing'], v) for v in inventory['views'] if v['facility'] == facility['id']] if inventory else [('a', 215.0, None), ('b', 35.0, None)]
+        if not views:
             continue
         lo, hi = facility['boundsLocalRh2000']['min'], facility['boundsLocalRh2000']['max']
         # app (east, up, south) -> Blender (east, north, up)
@@ -83,9 +94,9 @@ def main():
         ground = bpy.data.objects.new('preview-ground', mesh)
         scene.collection.objects.link(ground)
         target = Vector((centre.x, centre.y, max(level + span.z * 0.45, level + 1.0)))
-        for label, azimuth in (('a', 215.0), ('b', 35.0)):  # from the south-west, then from the north-east
+        for label, azimuth, view in views:
             a = math.radians(azimuth)
-            eye = target + Vector((math.sin(a), math.cos(a), 0.0)) * radius * 2.4 + Vector((0, 0, radius * 0.75))
+            eye = target + Vector((math.sin(a), math.cos(a), 0.0)) * radius * 2.4 + Vector((0, 0, radius * (view.get('elevation', 0.22) if view else 0.75)))
             camera = bpy.data.objects.new('preview-camera', bpy.data.cameras.new('preview-camera'))
             camera.data.lens = 35
             camera.location = eye
@@ -97,8 +108,44 @@ def main():
             scene.render.filepath = str(args.out / f"{facility['id']}-{label}.png")
             bpy.ops.render.render(write_still=True)
             written.append(scene.render.filepath)
+            if view:
+                import numpy as np
+                photo = photos[view['photo']]
+                source_path = args.private_root / photo['file']
+                if digest(source_path) != photo['sha256']:
+                    raise ValueError(f"{label}: the reference photograph changed")
+                left = bpy.data.images.load(str(source_path.resolve()), check_existing=False)
+                right = bpy.data.images.load(scene.render.filepath, check_existing=False)
+                # Preserve the full scene and the photo's aspect ratio. A common-height pair
+                # is reproducible and keeps private photo pixels in the private preview only.
+                width, height = scene.render.resolution_x, scene.render.resolution_y
+                canvas = np.zeros((height, width*2, 4), dtype=np.float32)
+                canvas[:, :, 3] = 1
+                for index, src in enumerate((left, right)):
+                    scale = min(width/src.size[0], height/src.size[1])
+                    w, h = max(1, round(src.size[0]*scale)), max(1, round(src.size[1]*scale))
+                    src.scale(w, h)
+                    arr = np.empty(w*h*4, dtype=np.float32)
+                    src.pixels.foreach_get(arr)
+                    x = width*index + (width-w)//2
+                    y = (height-h)//2
+                    canvas[y:y+h, x:x+w] = arr.reshape((h,w,4))
+                pair = bpy.data.images.new(label+'-pair', width*2, height, alpha=False, float_buffer=True)
+                pair.pixels.foreach_set(canvas.ravel())
+                pair_path = args.out / (label+'-comparison.png')
+                pair.filepath_raw = str(pair_path)
+                pair.file_format = 'PNG'
+                pair.save()
+                for image in (left, right, pair):
+                    bpy.data.images.remove(image)
+                comparisons.append(dict(id=label, facility=facility['id'], photo=photo['id'], photoSha256=photo['sha256'],
+                                        bearing=azimuth, modelSha256=model_hash, file=pair_path.name, sha256=digest(pair_path)))
             bpy.data.objects.remove(camera)
         bpy.data.objects.remove(ground)
+    if inventory:
+        if set(c['id'] for c in comparisons) != {v['id'] for v in inventory['views'] if not only or v['facility'] in only}:
+            raise ValueError('a requested facility comparison was not rendered')
+        (args.out / 'comparisons.json').write_text(json.dumps(dict(schemaVersion=1, inventorySha256=digest(args.inventory), rendererSha256=digest(Path(__file__)), comparisons=comparisons), indent=2)+'\n', encoding='utf-8')
     print(json.dumps(dict(glb=str(glb), pictures=written), indent=1))
 
 

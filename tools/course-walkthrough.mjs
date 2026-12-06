@@ -21,14 +21,21 @@ import { checkGroundQuality } from './check-course-quality.mjs';
 import { secondLookSummary } from '../packages/course-geo/mapping/ring-review.mjs';
 import { DECK_OFF_PLANE_LINE } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditSummary } from '../packages/course-geo/mapping/sand-audit.mjs';
+import { admitReviewed, visualReviewPath } from '../packages/course-workflow/visual-review.mjs';
+import { gateReport } from './tree-pipeline/benchmark.mjs';
+import { loadGroundConfig } from './tree-pipeline/config.mjs';
+import { HELD_OUT_GATE } from './tree-pipeline/gate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://banvy.olovmelander.workers.dev/';
 const PROMPT = '_To write:';
-const TREE_GATE = 0.9, CARD_FLAG_METRES = 5, WATER_REACH_METRES = 30, CREEK_REACH_METRES = 15;
+const CARD_FLAG_METRES = 5, WATER_REACH_METRES = 30, CREEK_REACH_METRES = 15;
 
 const exists = p => fs.existsSync(path.join(ROOT, p));
-const json = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const json = p => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')); }
+  catch (error) { throw new Error(`${p}: ${error.message}`, { cause: error }); }
+};
 const maybe = p => (exists(p) ? json(p) : null);
 const sum = list => list.reduce((a, b) => a + b, 0);
 const number = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -156,16 +163,33 @@ function routingFacts(row, quality) {
   };
 }
 
-function treeFacts(groundId) {
-  const config = maybe(`course-workflows/${groundId}/trees.json`);
-  if (!config) return null;
-  const summary = maybe(`${config.reviewDir}/candidates-summary.json`);
-  const score = maybe(`${config.reviewDir}/pipeline/benchmark-score.json`)?.result?.evaluation ?? null;
+export function treeFacts(groundId, root = ROOT) {
+  if (!fs.existsSync(path.join(root, 'course-workflows', groundId, 'trees.json'))) return null;
+  const ctx = loadGroundConfig(root, groundId);
+  const { config } = ctx;
+  const summaryFile = ctx.reviewFile('candidates-summary.json');
+  const summary = fs.existsSync(summaryFile) ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : null;
+  const benchmark = ctx.reviewFile(ctx.sampleFile('benchmark'));
+  const report = fs.existsSync(benchmark) ? gateReport(ctx) : null;
+  const measured = report?.gate.measured;
+  const score = measured && [measured.precision, measured.recall, measured.scored].every(Number.isFinite) ? measured : null;
+  const productionFile = `course-workflows/${groundId}/production.json`;
+  const production = fs.existsSync(path.join(root, productionFile)) ? JSON.parse(fs.readFileSync(path.join(root, productionFile), 'utf8')) : null;
+  const history = production?.vegetation?.reviewNote;
   return {
     reviewId: config.reviewId, reviewDir: config.reviewDir, placed: summary?.candidates?.placedTrees ?? null,
-    held: summary?.candidates?.byDecision?.hold ?? null, before: summary?.today?.total ?? null, score,
-    gate: score ? score.precision >= TREE_GATE && score.recall >= TREE_GATE : null,
+    held: summary?.candidates?.byDecision?.hold ?? null, before: summary?.today?.total ?? null,
+    round: ctx.round.id, score, gate: score ? report.gate.status === 'PASS' : null,
+    benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null,
+    history: history ? { record: productionFile, note: history } : null,
+    pending: report?.pending ?? null, reasons: report?.gate.reasons ?? [],
   };
+}
+
+/** A visual review supersedes historic acceptance for the current candidate, including when it is stale. */
+export function currentVisualAdmission(root, workflow) {
+  if (!workflow || !fs.existsSync(path.join(root, visualReviewPath(workflow.groundId)))) return null;
+  return admitReviewed(root, workflow);
 }
 
 export function groundFacts(groundId) {
@@ -212,8 +236,10 @@ export function groundFacts(groundId) {
     roofs: roofs ? { measured: roofs.buildings.filter(b => b.roof).length } : null,
     facilities: facilities ? { parts: facilities.facilities.map(f => f.id), bytes: facilities.asset.bytes,
       triangles: sum(facilities.facilities.map(f => f.triangles ?? 0)) || facilities.triangles || report.summary?.facilities?.triangles || null } : null,
-    sand, age, trees: treeFacts(groundId), quality: { errors: report.errors.length, warnings: report.warnings.length, unplaced: quality.filter(line => !/ h\d+:/.test(line)) },
-    release: { policy: workflow?.releasePolicy ?? null, acceptance, blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
+    sand, age, trees: treeFacts(groundId), quality: { errors: report.errors.length, warnings: report.warnings.length,
+      unplaced: quality.filter(line => !/ h\d+:/.test(line)), summary: report.summary },
+    release: { policy: workflow?.releasePolicy ?? null, acceptance, visual: currentVisualAdmission(ROOT, workflow),
+      blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
     walkthrough: exists(`docs/courses/${groundId}-walkthrough.md`),
   };
 }
@@ -246,7 +272,8 @@ function summaryBlock(f) {
     `- **Ground:** ${f.tiles} terrain tiles (terrain ${f.captured.terrainFlights ? `a mosaic of flights from ${f.captured.terrainFlights[0]} to ${f.captured.terrainFlights[1]}` : f.captured.terrain ?? 'undated'}, photo ${f.captured.imagery ?? 'undated'}, laser ${f.captured.canopy ?? 'undated'}), `
       + `${f.lakes} lakes and ponds, ${f.streams} creeks and ditches, ${f.bridges} ${f.bridges === 1 ? 'bridge' : 'bridges'}${walls ? `, water edges: ${walls}` : ''}. Generation \`${f.generation.slice(0, 12)}\`.`,
     t ? `- **Trees:** ${t.placed != null ? `${number(t.placed)} placed one by one` : 'placed one by one'} (${t.reviewId})`
-      + (t.score ? `; on unseen trees precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}, F1 ${t.score.f1.toFixed(3)}: the ${TREE_GATE * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : '')
+      + (t.score ? `; ${t.round}, ${t.score.scored} unseen crowns, precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}. The ${HELD_OUT_GATE.precision * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : `; benchmark unavailable for ${t.round}`)
+      + (t.exception ? `. Owner exception dated ${t.exception.decidedOn}` : '')
       + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '') + `. [Review](../../${t.reviewDir}/README.md).`
       : `- **Trees:** automatic (${number(f.layers.objects)} object tiles, ${number(f.layers.stands)} stand tiles); not placed one by one.`,
     `- **Buildings:** ${number(f.buildings)} mapped`
@@ -255,8 +282,9 @@ function summaryBlock(f) {
       + (f.carts ? `; ${f.carts} golf carts in ${f.cartRows} rows` : '') + '.',
     `- **Quality gate:** ${f.quality.errors} errors, ${f.quality.warnings} warnings (\`tools/check-course-quality.mjs\`); each is on its hole below.`
       + (f.quality.unplaced.length ? ` Not tied to a hole: ${f.quality.unplaced.join('; ')}.` : ''),
-    a ? `- **Release:** on the owner's acceptance of ${a.acceptedOn}, with ${Object.keys(a.open).length} items open:\n${Object.entries(a.open).map(([id, why]) => `  - \`${id}\`: ${why}`).join('\n')}`
-      : `- **Release:** policy \`${f.release.policy ?? 'none'}\`, frame \`${f.release.frame}\`${f.release.blockers.length ? `, open: ${f.release.blockers.map(b => `\`${b.id}\``).join(', ')}` : ''}.`,
+    ...(f.release.visual ? [`- **Release:** ${visualAdmissionText(f.release.visual)}.`] : []),
+    a ? `- **${f.release.visual ? 'Historical owner acceptance' : 'Release'}:** on the owner's acceptance of ${a.acceptedOn}, with ${Object.keys(a.open).length} items open:\n${Object.entries(a.open).map(([id, why]) => `  - \`${id}\`: ${why}`).join('\n')}`
+      : `- **${f.release.visual ? 'Release policy' : 'Release'}:** policy \`${f.release.policy ?? 'none'}\`, frame \`${f.release.frame}\`${f.release.blockers.length ? `, open: ${f.release.blockers.map(b => `\`${b.id}\``).join(', ')}` : ''}.`,
   ];
   if (f.sand) {
     lines.splice(1, 0, `- **Sand:** the ${f.sand.captured ?? 'tracing'} photo was read round every hole against the model's ${number(f.sand.modelled)} bunkers and waste areas: `
@@ -421,6 +449,10 @@ export function merge(text, generated) {
 
 /* --------------------------------------------------------------- catalogue */
 
+function visualAdmissionText(visual) {
+  return visual.ready ? `admitted on the blind review of ${visual.review.reviewedOn}` : `blind review blocked (${visual.errors[0]})`;
+}
+
 export function catalogueTable() {
   const v2 = json('apps/golf/public/courses/v2-index.json').courses, index = json('apps/golf/public/courses/index.json').courses;
   const grounds = [...new Set(v2.map(c => c.groundId))].sort();
@@ -431,13 +463,14 @@ export function catalogueTable() {
     const source = json(`geo_data/course-v2/${groundId}/source-manifest.json`);
     const workflow = maybe(`course-workflows/${groundId}/workflow.json`), trees = maybe(`course-workflows/${groundId}/trees.json`);
     const open = source.blockers.filter(b => b.severity === 'release-blocking').length;
+    const visual = currentVisualAdmission(ROOT, workflow);
     return [`\`${groundId}\``, builds.map(b => `${b.holes}`).join(' + '),
       builds.every(b => exists(`${b.build}/mapping/trace-report.json`)) ? 'decisions as data' : 'own builder',
       builds.every(b => exists(`${b.build}/mapping/ring-review.json`)) ? 'recorded' : 'no record',
       trees ? `one by one (${trees.reviewId})` : 'automatic',
       `${report.errors.length} errors, ${report.warnings.length} warnings`,
       exists(`docs/courses/${groundId}-walkthrough.md`) ? `[yes](courses/${groundId}-walkthrough.md)` : 'none',
-      (acceptance => (acceptance ? `owner acceptance, ${Object.keys(acceptance.open).length} open` : `${workflow?.releasePolicy ?? 'none'}, ${open} open`))(maybe(`course-workflows/${groundId}/owner-acceptance.json`))];
+      visual ? visualAdmissionText(visual) : (acceptance => (acceptance ? `owner acceptance, ${Object.keys(acceptance.open).length} open` : `${workflow?.releasePolicy ?? 'none'}, ${open} open`))(maybe(`course-workflows/${groundId}/owner-acceptance.json`))];
   });
   return table(['Ground', 'Holes', 'Outlines', 'Ring review', 'Trees', 'Quality gate', 'Walkthrough', 'Release'], rows);
 }

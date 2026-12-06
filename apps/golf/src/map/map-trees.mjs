@@ -11,7 +11,7 @@ import { planV2Vegetation, SPECIES_INDEX } from '../engine/v2-vegetation.mjs';
 import { createWoodlandContextSampler, woodlandSpeciesPrior } from '../engine/woodland-context.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { sampleTile } from './map-height.mjs';
-import catalogues from '../../public/models/map-trees.json';
+import catalogues from '../../public/models/map-trees.json' with { type: 'json' };
 
 export const TREE_FLOATS = 8;
 const SHORE_REACH = [12, 26];
@@ -47,7 +47,7 @@ export const catalogueFor = groundId => {
   return named ?? catalogues.catalogues.realistic;
 };
 
-export function createTreeRules(course) {
+export function createTreeRules(course, placementRecord = course.treePlacementRecord) {
   const catalogue = catalogueFor(course.ground.groundId);
   const extended = catalogue.species.length > 3;
   const { easting, northing, heightRH2000 } = course.ground.frame.origin;
@@ -57,6 +57,8 @@ export function createTreeRules(course) {
   const RES = course.reserves;
   const landAt = landcoverSampler(course.landcover);
   const mownAt = course.mown ? landcoverSampler(course.mown) : null;
+  const corrections = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
+    .every(([k, digest]) => placementRecord.inputs?.[k] === digest) ? placementRecord.exclude : null;
 
   /* The same test main.js makes before a measured tree may stand: nothing on a
      played surface, by the course's own outlines, or on ground measured as mown. */
@@ -91,9 +93,12 @@ export function createTreeRules(course) {
       return null;
     },
     excludeFor(node) {
+      const omitted = corrections?.[node.id];
+      const absent = omitted?.length ? new Set(omitted.map(([x, z]) => `${x},${z}`)) : null;
       const near = played.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
         && item.z1 >= node.z0 - 2 && item.z0 <= node.z0 + node.size + 2);
       return (x, z) => {
+        if (absent?.has(`${Math.fround(x)},${Math.fround(z)}`)) return true;
         for (const item of near) if (ringSD(x, z, item.ring) < 1.2) return true;
         if (mownAt) {
           const [px, pz] = course.frame.toPack(x, z);
