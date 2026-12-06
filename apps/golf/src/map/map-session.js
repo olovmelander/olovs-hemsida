@@ -23,7 +23,7 @@ import { savedCourseStatus } from './map-offline-status.mjs';
 import { createGps, createGuidanceFix, createScreenLock, downloadCourse, offlineStatus } from './map-field.mjs';
 import { createMapRenderer } from './map-gl.mjs';
 import { shotUndo } from './map-shot-undo.mjs';
-import { addPenalty, beforePutterLock, changeClub, closeHole, clubStats, correctClub, holeTally, isMeasured, isPutt, isPutter, learnedBag, lockShot, MEASURABLE_ACCURACY_METRES, openShot, parseHistory, reachOf, reopenPuttOnlyScores, retakeShot, SAME_SPOT_METRES, scoreAfterPutting, setPutts, shotAim, shotLength, shotReviewText, storeHistory, surfaceAt } from './map-shots.mjs';
+import { addPenalty, beforePutterLock, changeClub, closeHole, clubStats, correctClub, holeTally, isMeasured, isPutt, isPutter, learnedBag, lockShot, MEASURABLE_ACCURACY_METRES, openShot, parseHistory, penaltyTargetShot, reachOf, reopenPuttOnlyScores, retakeShot, SAME_SPOT_METRES, scoreAfterPutting, setPutts, shotAim, shotLength, shotReviewText, storeHistory, surfaceAt } from './map-shots.mjs';
 import { createGuidancePlanner } from './map-guidance.mjs';
 import { loadMapShotGeometry } from './map-shot-geometry.mjs';
 import { readMapShot } from './map-strategy.mjs';
@@ -136,7 +136,7 @@ const LOOK_KEY = 'banvy-map-looking-v1';
 const PLAY_ON_MS = 30 * 60 * 1000;
 /* Far enough from a locked ball that the player is on the way to the next one. */
 const WHEEL_AWAY_METRES = 15;
-const NOTE_MS = 15000, SAME_SPOT_MS = 12000;
+const NOTE_MS = 15000, SAME_SPOT_MS = 30000;
 /* About two lines of a hole's tip. */
 const NOTE_CLAMP_LETTERS = 90;
 /* A lock waiting for a good fix. Past this the player may have walked off. */
@@ -216,6 +216,7 @@ root.innerHTML = `
     </button>
   </div>
   <div class="map-thumb-cluster" data-thumb-cluster>
+    <button type="button" class="map-club-all" data-club-grid-btn aria-expanded="false" aria-controls="map-club-grid" aria-label="Visa alla klubbor i bagen"><span>Alla klubbor</span></button>
     <div class="map-wheel" data-wheel>
       <div class="map-wheel-band" aria-hidden="true"></div>
       <div class="map-wheel-list" data-wheel-list role="listbox" tabindex="0" aria-label="Klubba" aria-describedby="map-wheel-help"></div>
@@ -244,21 +245,45 @@ root.innerHTML = `
       <b data-locked-text></b>
       <button data-locked-edit hidden>Ändra</button>
       <button data-locked-end hidden>Avsluta</button>
-      <button data-locked-penalty>Plikt +1</button>
+      <button data-locked-penalty>Dropp / Plikt +1</button>
       <button data-locked-undo>Ångra</button>
       <button class="map-locked-close" data-locked-close aria-label="Stäng meddelande">×</button>
     </div>
     <div class="map-locked map-same" data-same hidden>
-      <b>Samma plats – vad hände?</b>
-      <div>
-        <button data-same-club>Bytte klubba</button>
-        <button data-same-shot>Nytt slag</button>
-        <button data-same-out>Omslag +1</button>
+      <div class="map-prompt-head"><b>Samma plats – vad hände?</b><button type="button" class="map-sheet-close" data-same-close aria-label="Stäng">×</button></div>
+      <div class="map-same-btns">
+        <button type="button" data-same-club>Bytte klubba</button>
+        <button type="button" data-same-shot>Nytt slag</button>
+        <button type="button" data-same-out>OB / Omslag (+1)</button>
       </div>
+    </div>
+    <div class="map-drop-card" id="map-drop-panel" data-drop-panel hidden role="group" aria-label="Slag och dropp">
+      <div class="map-prompt-head"><b data-drop-title>Slag &amp; dropp</b><button type="button" class="map-sheet-close" data-drop-close aria-label="Stäng">×</button></div>
+      <p class="map-drop-summary" data-drop-summary></p>
+      <div class="map-drop-actions">
+        <button type="button" class="map-drop-btn" data-drop-one><b>Dropp / Vatten</b><span>+1 plikt · droppa här</span></button>
+        <button type="button" class="map-drop-btn" data-drop-retake><b>OB / Omslag</b><span>+1 plikt · slå om här</span></button>
+        <button type="button" class="map-drop-btn" data-drop-two><b>OB-dropp fairway</b><span>+2 plikt · regel E-5</span></button>
+      </div>
+      <div class="map-drop-clubs map-chips" data-drop-clubs hidden role="group" aria-label="Byt klubba på slaget"></div>
+      <div class="map-drop-utils">
+        <button type="button" data-drop-club-toggle aria-expanded="false">Byt klubba</button>
+        <button type="button" data-drop-clear hidden>Ta bort plikt</button>
+        <button type="button" data-drop-undo hidden>Ångra</button>
+        <button type="button" data-drop-all>Alla slag ›</button>
+      </div>
+    </div>
+    <div class="map-club-grid-card" id="map-club-grid" data-club-grid hidden role="group" aria-label="Välj klubba">
+      <div class="map-prompt-head"><b>Välj klubba</b><button type="button" class="map-sheet-close" data-club-grid-close aria-label="Stäng">×</button></div>
+      <div class="map-club-grid" data-club-grid-list></div>
+      <div class="map-club-grid-foot" data-club-grid-foot hidden></div>
     </div>
     <div class="map-prompt" data-prompt hidden role="group" aria-labelledby="map-prompt-title">
       <div class="map-prompt-head"><b id="map-prompt-title" data-prompt-title></b><button data-prompt-more>Fler val</button><button class="map-sheet-close" data-prompt-close aria-label="Inte nu">×</button></div>
       <div class="map-keys" data-prompt-keys></div>
+      <div class="map-prompt-extra" data-prompt-extra hidden>
+        <button type="button" class="map-prompt-penalty" data-prompt-penalty>+1 plikt (dropp)</button>
+      </div>
     </div>
     <div class="map-reading" data-reading hidden role="region" aria-label="Mätning och slag">
       <div class="map-reading-text" data-reading-text>
@@ -281,6 +306,7 @@ root.innerHTML = `
     <p class="map-pending" data-pending-shot role="status" aria-atomic="true" hidden></p>
     <div class="map-tools">
       <button class="map-tool map-tool-menu" data-menu aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Meny</span><em class="map-menu-score-tag" data-menu-score-tag hidden></em></button>
+      <button type="button" class="map-tool map-tool-drop" data-drop-toggle hidden aria-expanded="false" aria-controls="map-drop-panel"><span data-drop-toggle-label>Dropp</span></button>
       <button class="map-recentre" data-recentre hidden aria-label="Tillbaka till hålet"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="map-tool map-tool-aux" data-hole aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 21V4l11 4.5L7 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Hålet</span></button>
       <button class="map-tool map-tool-aux" data-score aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-score-label>Score</span></button>
@@ -332,6 +358,7 @@ root.innerHTML = `
     <p class="map-score-word" data-score-word></p>
     <div class="map-key-row"><span>Putt</span><div class="map-keys" data-putt-keys aria-label="Puttar"></div></div>
     <div class="map-key-row" data-fairway-row><span>Fairway</span><div class="map-keys" data-fairway-keys aria-label="Fairway"></div></div>
+    <button type="button" class="map-row map-row-next map-score-shots" data-score-shots hidden><span>Loggade slag &amp; plikt</span><span class="map-row-value" data-score-shots-val></span></button>
     <button class="map-action map-action-next" data-score-done></button>
     <p class="map-score-sum" data-score-sum></p>
     <p class="map-score-stats" data-score-stats></p>
@@ -520,7 +547,12 @@ const ui = {
   score: $('[data-score]'), scoreLabel: $('[data-score-label]'), holeTool: $('[data-hole]'), holeText: $('[data-hole-text]'), holeBar: $('[data-hole-bar]'),
   holeSheet: $('[data-hole-sheet]'), holeSheetTitle: $('[data-hole-sheet-title]'), hazardSection: $('[data-hazard-section]'), hazardList: $('[data-hazard-list]'),
   recentre: $('[data-recentre]'),
-  prompt: $('[data-prompt]'), promptTitle: $('[data-prompt-title]'), promptKeys: $('[data-prompt-keys]'),
+  prompt: $('[data-prompt]'), promptTitle: $('[data-prompt-title]'), promptKeys: $('[data-prompt-keys]'), promptExtra: $('[data-prompt-extra]'), promptPenalty: $('[data-prompt-penalty]'),
+  dropToggle: $('[data-drop-toggle]'), dropToggleLabel: $('[data-drop-toggle-label]'), dropPanel: $('[data-drop-panel]'), dropTitle: $('[data-drop-title]'), dropSummary: $('[data-drop-summary]'),
+  dropOne: $('[data-drop-one]'), dropRetake: $('[data-drop-retake]'), dropTwo: $('[data-drop-two]'), dropClubs: $('[data-drop-clubs]'),
+  dropClubToggle: $('[data-drop-club-toggle]'), dropClear: $('[data-drop-clear]'), dropUndo: $('[data-drop-undo]'), dropAll: $('[data-drop-all]'),
+  clubGridBtn: $('[data-club-grid-btn]'), clubGrid: $('[data-club-grid]'), clubGridList: $('[data-club-grid-list]'), clubGridFoot: $('[data-club-grid-foot]'),
+  scoreShots: $('[data-score-shots]'), scoreShotsVal: $('[data-score-shots-val]'),
   legend: $('[data-legend]'), views: $('[data-views]'),
   viewWrap: $('[data-view-wrap]'), viewToggle: $('[data-view-toggle]'), viewLabel: $('[data-view-label]'), viewMenu: $('[data-view-menu]'),
   tools: $('.map-tools'), backdrop: $('[data-backdrop]'), thumbCluster: $('[data-thumb-cluster]'),
@@ -1257,6 +1289,8 @@ async function start() {
     state.hole = clamp(number, 1, course.holes.length);
     state.scoreHole = null;
     setAim(null);
+    closeDropPanel();
+    closeClubGrid();
     state.justLocked = false;
     leaveGreen();
     refreshTrail();
@@ -1679,7 +1713,7 @@ async function start() {
     event.preventDefault();
   }, true);
   /* Prevent scroll/wheel on sheets and HUD rails from accidentally orbiting the 3D canvas. */
-  for (const el of root.querySelectorAll('.map-sheet, .map-desk-rail, .map-shortcuts-pop')) {
+  for (const el of root.querySelectorAll('.map-sheet, .map-desk-rail, .map-shortcuts-pop, .map-drop-card, .map-club-grid-card')) {
     el.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
     el.addEventListener('pointerdown', event => event.stopPropagation());
   }
@@ -1880,6 +1914,7 @@ async function start() {
     }
     ui.backdrop.hidden = !open;
     root.classList.toggle('has-sheet', Boolean(open));
+    if (open) { closeDropPanel(); closeClubGrid(); }
     if (wasOpen === ui.scoreSheet && open !== ui.scoreSheet) resetEndConfirm();
     state.fromRound = open === ui.scoreSheet && parent?.name === 'round';
     if (open === ui.menuSheet) { setMenuTab(panel.tab); refreshMenu(); }
@@ -2090,6 +2125,9 @@ async function start() {
     if (event.key === 'Escape') {
       if (root.classList.contains('is-clean')) { event.preventDefault(); setCleanView(false); return; }
       if (!ui.shortcutsPop.hidden) { event.preventDefault(); setShortcutsOpen(false, { restoreFocus: true }); return; }
+      if (!ui.dropPanel.hidden) { event.preventDefault(); closeDropPanel(true); return; }
+      if (!ui.clubGrid.hidden) { event.preventDefault(); closeClubGrid(true); return; }
+      if (!ui.same.hidden) { event.preventDefault(); closeSame(); return; }
       if (panels.current) { event.preventDefault(); panels.back(); return; }
       if (state.target) { event.preventDefault(); setAim(null); refreshNumbers(); invalidate(); return; }
       if (state.greenView) { event.preventDefault(); recentre(); return; }
@@ -2671,7 +2709,7 @@ async function start() {
   /* The next tee is the moment a golfer has the score in their head: one tap, and
      the rest can wait. */
   let promptTimer = 0;
-  const closePrompt = () => { clearTimeout(promptTimer); ui.prompt.hidden = true; };
+  const closePrompt = () => { clearTimeout(promptTimer); ui.prompt.hidden = true; ui.promptExtra.hidden = true; };
   function askScore(number) {
     const h = course.holes[number - 1];
     const own = round.scores[number];
@@ -2679,6 +2717,9 @@ async function start() {
     clearTimeout(noteTimer);
     ui.locked.hidden = true;
     closeSame();
+    closeDropPanel();
+    closeClubGrid();
+    ui.promptExtra.hidden = true;
     ui.prompt.dataset.asked = String(h.n);
     /* The strokes the wheel saw, as the likely answer: a putt or two may be missing. */
     const tally = holeTally(roundShots(), h.n);
@@ -2704,7 +2745,9 @@ async function start() {
   }
   /* The putter is held once, on the green: a putt is shorter than GPS can measure, so
      they are counted here, and with them the hole's score writes itself. */
+  let puttsPromptLast = null;
   function askPutts(number, last = null) {
+    puttsPromptLast = last;
     if (!undoPoint) {
       undoPoint = shotUndo(beforePutterLock(shots));
       undoPoint.capture(shots);
@@ -2712,19 +2755,43 @@ async function start() {
     clearTimeout(noteTimer);
     ui.locked.hidden = true;
     closeSame();
+    closeDropPanel();
+    closeClubGrid();
     ui.prompt.dataset.asked = String(number);
     ui.prompt.dataset.kind = 'putts';
     ui.promptMore.textContent = 'Ångra';
-    ui.promptTitle.textContent = [`Hål ${number}`, last, 'Hur många puttar?'].filter(Boolean).join(' · ');
+    const holeNonPutts = roundShots().filter(s => s.hole === number && !isPutt(s));
+    const prevShot = penaltyTargetShot(holeNonPutts);
+    const totalPenalties = holeTally(roundShots(), number).penalties;
+    ui.promptTitle.textContent = [
+      `Hål ${number}`,
+      last,
+      totalPenalties ? `${totalPenalties} plikt` : null,
+      'Hur många puttar?',
+    ].filter(Boolean).join(' · ');
     ui.promptKeys.replaceChildren(...[0, 1, 2, 3, 4].map(value => {
       const key = chip(String(value), false, () => finishHole(number, value));
       key.dataset.puttsKey = String(value);
       return key;
     }));
+    ui.promptExtra.hidden = !prevShot;
+    if (prevShot) {
+      ui.promptPenalty.textContent = prevShot.penalty > 0
+        ? `Plikt +${prevShot.penalty} · lägg till +1`
+        : '+1 plikt (dropp)';
+    }
     /* It stays until they are holed: putting takes longer than a prompt's patience. */
     clearTimeout(promptTimer);
     ui.prompt.hidden = false;
   }
+  ui.promptPenalty.onclick = () => {
+    const number = Number(ui.prompt.dataset.asked);
+    if (!number) return;
+    const prevShot = penaltyTargetShot(roundShots().filter(s => s.hole === number && !isPutt(s)));
+    if (!prevShot) return;
+    applyPenalty(prevShot, 1);
+    askPutts(number, puttsPromptLast);
+  };
 
   function finishHole(number, putts) {
     markUndo();
@@ -2799,6 +2866,16 @@ async function start() {
       key.dataset.fairwayKey = value;
       return key;
     }));
+    const holeShotsTally = holeTally(roundShots(), h.n);
+    if (ui.scoreShots) {
+      ui.scoreShots.hidden = holeShotsTally.shots === 0;
+      if (ui.scoreShotsVal) {
+        ui.scoreShotsVal.textContent = [
+          `${holeShotsTally.shots} slag`,
+          holeShotsTally.penalties ? `${holeShotsTally.penalties} plikt` : null,
+        ].filter(Boolean).join(' · ');
+      }
+    }
     ui.scoreDone.textContent = state.fromRound ? 'Tillbaka till rundan'
       : isRoundComplete(round, course.holes) && !round.endedAt ? 'Se rundan'
       : fillingIn() || round.endedAt || (h.n === course.holes.length && roundIsOver(round, course.holes, h.n)) ? 'Klart'
@@ -2860,6 +2937,16 @@ async function start() {
   };
   $('[data-score-prev]').onclick = () => stepScored(-1);
   $('[data-score-next]').onclick = () => stepScored(1);
+  if (ui.scoreShots) {
+    ui.scoreShots.onclick = () => {
+      const targetHole = scoredHole().n;
+      state.hole = targetHole;
+      if (isDesktop()) selectDeskTab('hole');
+      else showSheet(ui.holeSheet, { replace: true });
+      prepareHoleSheet();
+      requestAnimationFrame(() => ui.shotsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    };
+  }
   ui.scoreDone.onclick = () => {
     if (state.fromRound) {
       state.fromRound = false;
@@ -3028,6 +3115,8 @@ async function start() {
     undoPoint = null;
     ui.locked.hidden = true;
     closePrompt();
+    closeDropPanel();
+    closeClubGrid();
     saveRound();
     refreshTrail();
     refreshScore();
@@ -3226,9 +3315,202 @@ async function start() {
       refreshShotGuidance();
       invalidate();
     },
+    onTapSelected() {
+      if (!canStartFromPreview()) toggleClubGrid();
+    },
     onLock: lockClub,
     onSlip: how => diary.add('slip', how),
   });
+  let logFlashTimer = 0;
+  function flashLogSuccess(count) {
+    clearTimeout(logFlashTimer);
+    ui.logShot.classList.add('is-just-logged');
+    ui.logShotLabel.textContent = `✓ Slag ${count}`;
+    logFlashTimer = setTimeout(() => {
+      ui.logShot.classList.remove('is-just-logged');
+      refreshLogAction();
+    }, 1500);
+  }
+  function closeClubGrid(restoreFocus = false) {
+    if (ui.clubGrid.hidden) return;
+    ui.clubGrid.hidden = true;
+    ui.clubGridBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && ui.clubGridBtn.offsetParent !== null) ui.clubGridBtn.focus({ preventScroll: true });
+  }
+  function refreshClubGrid() {
+    const currentId = wheel.current()?.id;
+    const suggestedId = state.guidance?.recommendedClub?.id;
+    const makeBtn = club => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-club-grid-item'
+        + (club.id === suggestedId ? ' is-suggested' : '')
+        + (isPutter(club) ? ' is-putter' : '');
+      btn.setAttribute('aria-pressed', String(club.id === currentId));
+      btn.innerHTML = `<b>${club.name}</b><small>${club.carry ? `${club.carry} m` : 'På green'}</small>`;
+      btn.onclick = () => {
+        state.manualClub = club.id;
+        wheel.rest(club.id, { reclaim: true });
+        closeClubGrid();
+        refreshShotGuidance();
+        invalidate();
+      };
+      return btn;
+    };
+    const all = wheelClubs(playingBag);
+    const nonPutters = all.filter(club => !isPutter(club));
+    const putters = all.filter(isPutter);
+    ui.clubGridList.replaceChildren(...nonPutters.map(makeBtn));
+    ui.clubGridFoot.hidden = !putters.length;
+    ui.clubGridFoot.replaceChildren(...putters.map(makeBtn));
+  }
+  function openClubGrid() {
+    if (canStartFromPreview() || state.mode !== 'hole') return;
+    closeDropPanel();
+    closeSame();
+    closePrompt();
+    clearTimeout(noteTimer);
+    ui.locked.hidden = true;
+    refreshClubGrid();
+    ui.clubGrid.hidden = false;
+    ui.clubGridBtn.setAttribute('aria-expanded', 'true');
+    ui.clubGridList.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  }
+  function toggleClubGrid() {
+    if (ui.clubGrid.hidden) openClubGrid();
+    else closeClubGrid(true);
+  }
+  ui.clubGridBtn.onclick = toggleClubGrid;
+  $('[data-club-grid-close]').onclick = () => closeClubGrid(true);
+
+  function currentDropTarget() {
+    const holeShots = roundShots().filter(shot => shot.hole === state.playing);
+    const open = openShot(holeShots);
+    const walked = open ? nearOpenShot(open) : null;
+    const atCurrentSpot = Boolean(open && walked !== null && walked < WHEEL_AWAY_METRES);
+    return penaltyTargetShot(holeShots, { atCurrentSpot });
+  }
+  function closeDropPanel(restoreFocus = false) {
+    if (ui.dropPanel.hidden) return;
+    ui.dropPanel.hidden = true;
+    ui.dropClubs.hidden = true;
+    ui.dropClubToggle.setAttribute('aria-expanded', 'false');
+    ui.dropToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && ui.dropToggle.offsetParent !== null) ui.dropToggle.focus({ preventScroll: true });
+  }
+  function refreshDropToggle() {
+    const tally = holeTally(roundShots(), state.playing);
+    const show = !canStartFromPreview() && tally.shots > 0 && state.mode === 'hole';
+    ui.dropToggle.hidden = !show;
+    if (!show) {
+      closeDropPanel();
+      return;
+    }
+    ui.dropToggleLabel.textContent = tally.penalties > 0
+      ? `Slag ${tally.strokes} (+${tally.penalties})`
+      : `Slag ${tally.strokes} · Dropp`;
+    ui.dropToggle.classList.toggle('has-penalty', tally.penalties > 0);
+    ui.dropToggle.setAttribute('aria-label', `Slag ${tally.strokes}${tally.penalties ? ` inklusive ${tally.penalties} plikt` : ''} på hål ${state.playing}. Öppna dropp och plikt.`);
+    if (!ui.dropPanel.hidden) refreshDropPanel();
+  }
+  function refreshDropPanel() {
+    const holeShots = roundShots().filter(shot => shot.hole === state.playing);
+    const target = currentDropTarget();
+    if (!target) { closeDropPanel(); return; }
+    const open = openShot(holeShots);
+    const index = holeShots.indexOf(target) + 1;
+    const len = isMeasured(target) ? ` · ${Math.round(shotLength(target))} m` : '';
+    const pen = target.penalty > 0 ? ` · +${target.penalty} plikt` : '';
+    ui.dropTitle.textContent = `Slag & dropp · Hål ${state.playing}`;
+    ui.dropSummary.textContent = `Gäller slag ${index} · ${clubName(target.club)}${len}${pen}`;
+    ui.dropRetake.hidden = !(open && !isPutt(open));
+    ui.dropClear.hidden = !(target.penalty > 0);
+    ui.dropUndo.hidden = !undoPoint;
+    if (!ui.dropClubs.hidden) {
+      ui.dropClubs.replaceChildren(...wheelClubs(bag).filter(club => club.carry > 0).map(club => chip(club.name, club.id === target.club, () => {
+        correctShot(target, club, index - 1);
+        ui.dropClubs.hidden = true;
+        ui.dropClubToggle.setAttribute('aria-expanded', 'false');
+        refreshDropPanel();
+        status(`Slag ${index} ändrat till ${club.name}`, 2000, true);
+      })));
+    }
+  }
+  function openDropPanel() {
+    if (!currentDropTarget()) return;
+    closeClubGrid();
+    closeSame();
+    closePrompt();
+    clearTimeout(noteTimer);
+    ui.locked.hidden = true;
+    ui.dropClubs.hidden = true;
+    ui.dropClubToggle.setAttribute('aria-expanded', 'false');
+    refreshDropPanel();
+    ui.dropPanel.hidden = false;
+    ui.dropToggle.setAttribute('aria-expanded', 'true');
+    ui.dropOne.focus({ preventScroll: true });
+  }
+  ui.dropToggle.onclick = () => {
+    if (ui.dropPanel.hidden) openDropPanel();
+    else closeDropPanel(true);
+  };
+  $('[data-drop-close]').onclick = () => closeDropPanel(true);
+  ui.dropOne.onclick = () => {
+    const target = currentDropTarget();
+    if (!target) return;
+    const label = clubName(target.club);
+    applyPenalty(target, 1);
+    const updated = shots.find(s => s.at === target.at && s.hole === target.hole) || target;
+    closeDropPanel();
+    note(`Dropp +1 på ${label} · logga nästa klubba här`, { penalty: true, penaltyTarget: updated });
+  };
+  ui.dropTwo.onclick = () => {
+    const target = currentDropTarget();
+    if (!target) return;
+    const label = clubName(target.club);
+    applyPenalty(target, 2);
+    closeDropPanel();
+    note(`OB-dropp +2 på ${label} (regel E-5) · logga nästa klubba här`);
+  };
+  ui.dropRetake.onclick = () => {
+    const holeShots = roundShots().filter(shot => shot.hole === state.playing);
+    const open = openShot(holeShots);
+    if (!open || isPutt(open)) return;
+    const picked = wheel.current();
+    const club = picked && !isPutter(picked) ? picked : bag.find(c => c.id === open.club) || picked;
+    if (!club) return;
+    markUndo();
+    shots = retakeShot(shots, { club, at: Date.now(), aim: state.playing === state.hole ? shotAim(state.guidance, club) : null });
+    saveShots();
+    refreshHole();
+    refreshScore();
+    refreshShotGuidance();
+    invalidate();
+    closeDropPanel();
+    note(`OB / Omslag (+1) · nytt slag med ${club.name}`);
+  };
+  ui.dropClubToggle.onclick = () => {
+    const willShow = ui.dropClubs.hidden;
+    ui.dropClubs.hidden = !willShow;
+    ui.dropClubToggle.setAttribute('aria-expanded', String(willShow));
+    if (willShow) refreshDropPanel();
+  };
+  ui.dropClear.onclick = () => {
+    const target = currentDropTarget();
+    if (!target || !target.penalty) return;
+    applyPenalty(target, -target.penalty);
+    refreshDropPanel();
+    status('Plikt borttagen', 2000, true);
+  };
+  ui.dropUndo.onclick = () => { closeDropPanel(); takeBack(); };
+  ui.dropAll.onclick = () => {
+    closeDropPanel();
+    state.hole = state.playing;
+    if (isDesktop()) selectDeskTab('hole');
+    else showSheet(ui.holeSheet, { opener: ui.dropToggle });
+    prepareHoleSheet();
+    requestAnimationFrame(() => ui.shotsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   ui.logShot.onclick = () => {
     const pending = state.pendingLock;
     if (pending) {
@@ -3365,6 +3647,12 @@ async function start() {
     .replace(/^Lobwedge$/, 'LW');
 
   function refreshLogAction() {
+    refreshDropToggle();
+    if (ui.clubGridBtn) {
+      const showAll = !canStartFromPreview() && state.mode === 'hole' && !ui.wheel.classList.contains('is-away');
+      ui.clubGridBtn.hidden = !showAll;
+      if (!showAll) closeClubGrid();
+    }
     const pending = state.pendingLock;
     ui.pendingShot.hidden = !pending;
     if (pending) {
@@ -3378,6 +3666,7 @@ async function start() {
       if (ui.logShot.getAttribute('aria-label') !== label) ui.logShot.setAttribute('aria-label', label);
       return;
     }
+    if (ui.logShot.classList.contains('is-just-logged')) return;
     const club = wheel.current(), hole = state.playing;
     const starting = canStartFromPreview();
     const clubTag = club ? shortClubLabel(club.name) : '';
@@ -3430,13 +3719,17 @@ async function start() {
     }
   }
 
-  let noteTimer = 0, sameTimer = 0, lockTimer = 0;
-  function note(text, { penalty = false, edit = false, end = false } = {}) {
+  let noteTimer = 0, sameTimer = 0, lockTimer = 0, lockedPenaltyTarget = null;
+  function note(text, { penalty = false, penaltyTarget = null, edit = false, end = false } = {}) {
     closeSame();
     closePrompt();
+    closeDropPanel();
+    closeClubGrid();
+    lockedPenaltyTarget = penalty ? penaltyTarget : null;
     ui.lockedText.textContent = text;
     $('[data-log-status]').textContent = text;
     ui.lockedPenalty.hidden = !penalty;
+    ui.lockedPenalty.textContent = penaltyTarget?.penalty > 0 ? '+1 till' : 'Dropp / Plikt +1';
     ui.lockedEdit.hidden = !edit;
     ui.lockedEnd.hidden = !end;
     ui.locked.hidden = false;
@@ -3499,11 +3792,13 @@ async function start() {
       return;
     }
     const open = openShot(roundShots());
-    if (open?.hole === holeInPlay().n && nearOpenShot(open) < SAME_SPOT_METRES && !isPutter(club)) {
+    if (open?.hole === holeInPlay().n && !open.inHazard && nearOpenShot(open) < SAME_SPOT_METRES && !isPutter(club)) {
       sameChoice = { club, open, expires: gpsClock() + SAME_SPOT_MS };
       clearTimeout(noteTimer);
       ui.locked.hidden = true;
       closePrompt();
+      closeDropPanel();
+      closeClubGrid();
       ui.same.hidden = false;
       clearTimeout(sameTimer);
       sameTimer = setTimeout(closeSame, SAME_SPOT_MS);
@@ -3542,8 +3837,9 @@ async function start() {
       ui.locked.hidden = true;
       askPutts(h.n, reward);
     } else {
+      flashLogSuccess(holeTally(roundShots(), h.n).strokes);
       const logged = `Hål ${h.n} · slag ${count} loggat · ${club.name}`;
-      note(reward ? `${logged} · Förra: ${reward}` : logged, { penalty: Boolean(closed) });
+      note(reward ? `${logged} · Förra: ${reward}` : logged, { penalty: Boolean(closed), penaltyTarget: closed });
     }
     /* The tee shot says itself whether the fairway was hit. */
     if (measured && h.par >= 4 && roundShots().filter(shot => shot.hole === h.n).length === 2 && !round.scores[h.n]?.fairway) {
@@ -3584,14 +3880,22 @@ async function start() {
     ui.locked.hidden = true;
   };
   $('[data-locked-penalty]').onclick = () => {
+    const holeShots = roundShots().filter(shot => shot.hole === state.playing);
+    const target = lockedPenaltyTarget && shots.includes(lockedPenaltyTarget)
+      ? lockedPenaltyTarget
+      : penaltyTargetShot(holeShots, { atCurrentSpot: true });
+    if (!target) return;
     markUndo();
-    shots = addPenalty(shots);
+    shots = addPenalty(shots, target, 1);
     saveShots();
     relearnBag();
     refreshHole();
     refreshScore();
-    note('Plikt +1');
+    refreshShotGuidance();
+    const updated = shots.find(s => s.at === target.at && s.hole === target.hole) || target;
+    note(`Plikt +${updated.penalty} på ${clubName(updated.club)}`, { penalty: true, penaltyTarget: updated });
   };
+  $('[data-same-close]').onclick = closeSame;
   $('[data-locked-edit]').onclick = () => {
     state.scoreHole = Number(ui.locked.dataset.asked);
     ui.locked.hidden = true;
