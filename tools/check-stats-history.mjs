@@ -218,9 +218,10 @@ try {
       assert.match(await dashboard.locator('.st-tiles').innerText(), best);
       assert.match(await dashboard.locator('.st-courses').innerText(), best);
       const detail = id => dashboard.locator(`[data-round-key="${course.slug}|${id}"]`);
-      assert.match(await detail(1).locator('summary').innerText(), /Puttar ej förda/);
-      assert.match(await detail(2).locator('summary').innerText(), /2 puttar på 1 av 9 hål/);
-      assert.match(await detail(3).locator('summary').innerText(), /0 puttar/);
+      const roundSummary = id => detail(id).locator(':scope > summary');
+      assert.match(await roundSummary(1).innerText(), /Puttar ej förda/);
+      assert.match(await roundSummary(2).innerText(), /2 puttar på 1 av 9 hål/);
+      assert.match(await roundSummary(3).innerText(), /0 puttar/);
       const latestAction = latest.locator('[data-jump-round]');
       await latestAction.scrollIntoViewIfNeeded();
       const origin = await dashboard.evaluate(el => el.scrollTop);
@@ -309,11 +310,11 @@ try {
       assert.ok(await dashboard.locator('input[name="st-period"][value="90"]').isChecked());
       assert.ok(Math.abs(await dashboard.evaluate(el => el.scrollTop) - filteredY) <= 2, 'returning to a filtered list restores its scroll');
       await page.goto(base + '/#statistik/' + course.slug + '/2');
-      await detail(2).locator('summary').waitFor();
+      await roundSummary(2).waitFor();
       await page.waitForFunction(() => document.activeElement?.closest('details')?.dataset.roundKey?.endsWith('|2'));
       assert.match(await detail(2).innerText(), /2 puttar på 1 av 9 hål/);
       assert.match(await detail(2).innerText(), /2\*/);
-      const bounds = await detail(2).locator('summary').boundingBox();
+      const bounds = await roundSummary(2).boundingBox();
       assert.ok(bounds.y >= 0 && bounds.y < height);
       assert.ok(await dashboard.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       await page.reload();
