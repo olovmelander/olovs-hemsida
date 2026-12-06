@@ -257,3 +257,14 @@ sent the user back to its passing pre-bake check. Classify the absent or stale G
 using the same pack and ground evidence as the phased quality gate. Point to first pictures,
 the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
+
+GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
+from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
+`949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
+course imagery. Replaying both immutable checkouts and PR 259 selected 12 grounds with the stale event
+and zero with the tested first parent. The actual change on main (`1af5db18`) still selected all 12.
+PR admission verifies the submitted head is the second parent, then compares with the first. Pushes
+retain their full before-to-after range and a merge group retains its group base.
+[PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
+[PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
+and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
