@@ -1,17 +1,22 @@
-/* The green's read: small arrows laid on the green round the putt, each
-   drifting slowly downhill, faster and warmer in colour where the green is
-   steeper (the tour games' grid). They read the drawn ground itself, the same
-   heights the ball rolls on, so the break they show is the break it takes.
+/* Tour-grade green reading unified with Detailed 3D (main.js):
+   - Subdivided (0.5 m) terrain-conforming 5-stop heatmap wireframe clipped to
+     the green's exact ring SDF with smooth perimeter feathering
+   - Contour-synchronized luminous directional slope pulses gliding downhill
+     in unison along the fall line
+   - Broadcast silver/pearl concentric pin proximity rings (1 m, 2 m, 3 m)
+     with compass crosshairs on the 1 m ring
+   - Reversed-depth-safe polygonOffset matching Detailed 3D (zero z-fighting)
 
-   One instanced draw; the arrows' places are measured once a putt, their
-   drift is a per-frame matrix update. Overlay order 3, depth tested. */
+   Reads the exact same `heightAt` the ball rolls on, so grid break and ball
+   physics always agree 100%. Cached per hole so toggling on/off is instant. */
 import * as THREE from 'three/webgpu';
 
 const SPACING = .9;
 const MAX = 1400;
-/* Slope (as a fraction) to colour: level greens pale, steep ones amber to red. */
-const STOPS = [[0, [.75, .88, 1]], [.01, [.55, .95, .7]], [.022, [1, .86, .35]], [.035, [1, .55, .25]], [.06, [.95, .25, .2]]];
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 
+/* Legacy export kept for unit test parity (shot-setup.test.mjs). */
+const STOPS = [[0, [.75, .88, 1]], [.01, [.55, .95, .7]], [.022, [1, .86, .35]], [.035, [1, .55, .25]], [.06, [.95, .25, .2]]];
 export function slopeColour(slope) {
   const s = Math.max(0, slope);
   for (let i = 1; i < STOPS.length; i++) {
@@ -21,12 +26,55 @@ export function slopeColour(slope) {
   return STOPS.at(-1)[1];
 }
 
-/** The arrows for a putt: points on the green near the line, each with its downhill direction and slope. */
+/**
+ * Exact Detailed 3D continuous 5-stop Tour heatmap palette:
+ * Azure/Cyan (0-1.5%) -> Emerald (1.5-3.5%) -> Golden Amber (3.5-5.5%)
+ * -> Tangerine (5.5-8.0%) -> Vivid Crimson (>8.0%).
+ */
+export function tourSlopeColour(s) {
+  if (s < 0.015) {
+    const t = clamp(s / 0.015, 0, 1);
+    return [0.08 + t * 0.04, 0.68 + t * 0.18, 0.96 - t * 0.12];
+  }
+  if (s < 0.035) {
+    const t = (s - 0.015) / 0.02;
+    return [0.12 + t * 0.10, 0.86 + t * 0.06, 0.84 - t * 0.52];
+  }
+  if (s < 0.055) {
+    const t = (s - 0.035) / 0.02;
+    return [0.22 + t * 0.74, 0.92 - t * 0.10, 0.32 - t * 0.18];
+  }
+  if (s < 0.080) {
+    const t = (s - 0.055) / 0.025;
+    return [0.96 + t * 0.02, 0.82 - t * 0.34, 0.14 - t * 0.04];
+  }
+  const t = clamp((s - 0.080) / 0.03, 0, 1);
+  return [0.98, 0.48 - t * 0.30, 0.10 + t * 0.08];
+}
+
+/** Signed distance to a closed 2D polygon ring (negative inside, positive outside). */
+export function greenRingSD(x, z, ring) {
+  let minD2 = Infinity;
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], zi = ring[i][1];
+    const xj = ring[j][0], zj = ring[j][1];
+    if (((zi > z) !== (zj > z)) && (x < ((xj - xi) * (z - zi)) / (zj - zi) + xi)) inside = !inside;
+    const dx = xj - xi, dz = zj - zi;
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 1e-12 ? clamp(((x - xi) * dx + (z - zi) * dz) / len2, 0, 1) : 0;
+    const px = xi + t * dx, pz = zi + t * dz;
+    const d2 = (x - px) * (x - px) + (z - pz) * (z - pz);
+    if (d2 < minD2) minD2 = d2;
+  }
+  return (inside ? -1 : 1) * Math.sqrt(minD2);
+}
+
+/** Pure helper kept for unit tests: points on the green with downhill direction and slope. */
 export function greenArrows({ heightAt, isGreen, from, to, margin = 5, spacing = SPACING, limit = MAX }) {
   const minX = Math.min(from[0], to[0]) - margin, maxX = Math.max(from[0], to[0]) + margin;
   const minZ = Math.min(from[1], to[1]) - margin, maxZ = Math.max(from[1], to[1]) + margin;
   const out = [], e = .45;
-  // A stagger on alternate rows keeps the grid from reading as stripes.
   for (let z = minZ, row = 0; z <= maxZ && out.length < limit; z += spacing, row++) {
     for (let x = minX + (row % 2) * spacing / 2; x <= maxX && out.length < limit; x += spacing) {
       if (!isGreen(x, z)) continue;
@@ -39,125 +87,276 @@ export function greenArrows({ heightAt, isGreen, from, to, margin = 5, spacing =
   return out;
 }
 
-export function createGreenRead({ scene, heightAt }) {
-  // 1) Crisp EA-style 3D topological 1 m × 1 m contour grid draped over the green.
-  const GRID_STEP = 1.0;
-  const MAX_SEG_VERTS = 12000;
-  const gridPos = new Float32Array(MAX_SEG_VERTS * 3);
-  const gridCol = new Float32Array(MAX_SEG_VERTS * 3);
-  const gridGeo = new THREE.BufferGeometry();
-  const gridPosAttr = new THREE.BufferAttribute(gridPos, 3);
-  const gridColAttr = new THREE.BufferAttribute(gridCol, 3);
-  gridGeo.setAttribute('position', gridPosAttr);
-  gridGeo.setAttribute('color', gridColAttr);
-  gridGeo.setDrawRange(0, 0);
-  const gridMat = new THREE.LineBasicNodeMaterial({
-    vertexColors: true, transparent: true, opacity: .48, depthWrite: false,
-  });
-  const gridMesh = new THREE.LineSegments(gridGeo, gridMat);
-  gridMesh.renderOrder = 3; gridMesh.frustumCulled = false; gridMesh.visible = false;
-  scene.add(gridMesh);
+export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
+  let group = null;
+  let beadsMesh = null;
+  let beadsData = [];
+  let cachedKey = null;
+  let summary = { count: 0, meanSlope: 0, maxSlope: 0 };
+  const dummy = new THREE.Object3D();
 
-  // 2) Flowing downhill gradient chevrons/beads overlaid at grid cells (EA PGA Tour style).
-  const shape = new THREE.Shape();
-  shape.moveTo(0, .15); shape.lineTo(.10, -.055); shape.lineTo(0, .005); shape.lineTo(-.10, -.055); shape.closePath();
-  const geometry = new THREE.ShapeGeometry(shape);
-  geometry.rotateX(Math.PI / 2);                       // the shape's y becomes the world's +z
-  const material = new THREE.MeshBasicNodeMaterial({ color: '#ffffff', transparent: true, opacity: .86, depthWrite: false, side: THREE.DoubleSide });
-  const mesh = new THREE.InstancedMesh(geometry, material, MAX);
-  mesh.count = 0; mesh.renderOrder = 3; mesh.frustumCulled = false; mesh.visible = false;
-  const colour = new THREE.Color();
-  for (let i = 0; i < MAX; i++) mesh.setColorAt(i, colour.setRGB(1, 1, 1));
-  scene.add(mesh);
-
-  let arrows = [];
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-
-  function buildGrid({ from, to, isGreen, margin = 6.5 }) {
-    const minX = Math.floor((Math.min(from[0], to[0]) - margin) / GRID_STEP) * GRID_STEP;
-    const maxX = Math.ceil((Math.max(from[0], to[0]) + margin) / GRID_STEP) * GRID_STEP;
-    const minZ = Math.floor((Math.min(from[1], to[1]) - margin) / GRID_STEP) * GRID_STEP;
-    const maxZ = Math.ceil((Math.max(from[1], to[1]) + margin) / GRID_STEP) * GRID_STEP;
-    const cols = Math.min(48, Math.max(2, Math.round((maxX - minX) / GRID_STEP) + 1));
-    const rows = Math.min(48, Math.max(2, Math.round((maxZ - minZ) / GRID_STEP) + 1));
-    const on = new Uint8Array(cols * rows);
-    const ys = new Float32Array(cols * rows);
-    const sl = new Float32Array(cols * rows);
+  function slopeAt(x, z) {
     const e = 0.45;
-    for (let r = 0; r < rows; r++) {
-      const z = minZ + r * GRID_STEP;
-      for (let c = 0; c < cols; c++) {
-        const x = minX + c * GRID_STEP;
-        const idx = r * cols + c;
-        if (!isGreen(x, z)) continue;
-        on[idx] = 1;
-        ys[idx] = heightAt(x, z) + 0.02;
-        const gx = (heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e);
-        const gz = (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e);
-        sl[idx] = Math.hypot(gx, gz);
+    const gx = (heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e);
+    const gz = (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e);
+    const s = Math.hypot(gx, gz);
+    if (!Number.isFinite(s)) return { s: 0, dirX: 0, dirZ: 0 };
+    return { s, dirX: s > 1e-4 ? -gx / s : 0, dirZ: s > 1e-4 ? -gz / s : 0 };
+  }
+
+  function clearGroup() {
+    if (!group) return;
+    scene.remove(group);
+    group.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) {
+        if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
+        else o.material.dispose();
       }
+    });
+    group = null;
+    beadsMesh = null;
+    beadsData = [];
+    cachedKey = null;
+  }
+
+  function build({ from, to, isGreen, ring = null, pin = null, margin = 6.5 }) {
+    clearGroup();
+
+    let x0, x1, z0, z1;
+    const hasRing = Array.isArray(ring) && ring.length >= 3;
+    if (hasRing) {
+      x0 = Infinity; x1 = -Infinity; z0 = Infinity; z1 = -Infinity;
+      for (const pt of ring) {
+        if (pt[0] < x0) x0 = pt[0];
+        if (pt[0] > x1) x1 = pt[0];
+        if (pt[1] < z0) z0 = pt[1];
+        if (pt[1] > z1) z1 = pt[1];
+      }
+      x0 -= 1.0; x1 += 1.0; z0 -= 1.0; z1 += 1.0;
+    } else {
+      x0 = Math.min(from[0], to[0]) - margin;
+      x1 = Math.max(from[0], to[0]) + margin;
+      z0 = Math.min(from[1], to[1]) - margin;
+      z1 = Math.max(from[1], to[1]) + margin;
     }
-    let v = 0;
-    const pushSeg = (ax, ay, az, as, bx, by, bz, bs) => {
-      if (v + 2 > MAX_SEG_VERTS) return;
-      const ca = slopeColour(as), cb = slopeColour(bs);
-      const o = v * 3;
-      gridPos[o] = ax; gridPos[o + 1] = ay; gridPos[o + 2] = az;
-      gridPos[o + 3] = bx; gridPos[o + 4] = by; gridPos[o + 5] = bz;
-      gridCol[o] = ca[0]; gridCol[o + 1] = ca[1]; gridCol[o + 2] = ca[2];
-      gridCol[o + 3] = cb[0]; gridCol[o + 4] = cb[1]; gridCol[o + 5] = cb[2];
-      v += 2;
+
+    const width = Math.max(1, x1 - x0);
+    const depth = Math.max(1, z1 - z0);
+    const CELL = 1.0;
+    const nx = Math.min(54, Math.max(8, Math.ceil(width / CELL)));
+    const nz = Math.min(54, Math.max(8, Math.ceil(depth / CELL)));
+    const dx = width / nx;
+    const dz = depth / nz;
+
+    group = new THREE.Group();
+    group.renderOrder = 7;
+
+    const linePositions = [];
+    const lineColors = [];
+    const beadsList = [];
+
+    let totalSlope = 0, maxSlope = 0, slopeCount = 0;
+
+    // 1. High-density terrain-conforming heatmap wireframe (SUB = 2 -> 0.5 m segments)
+    const SUB = 2;
+    const stepX = dx / SUB;
+    const stepZ = dz / SUB;
+
+    const fadeAt = (x, z) => {
+      if (hasRing) {
+        const sd = greenRingSD(x, z, ring);
+        if (sd > 0.40) return 0;
+        return clamp((-sd + 0.25) / 0.75, 0, 1);
+      }
+      return isGreen(x, z) ? 1 : 0;
     };
-    for (let r = 0; r < rows; r++) {
-      const z = minZ + r * GRID_STEP;
-      for (let c = 0; c < cols; c++) {
-        const x = minX + c * GRID_STEP;
-        const idx = r * cols + c;
-        if (!on[idx]) continue;
-        if (c + 1 < cols && on[idx + 1]) {
-          pushSeg(x, ys[idx], z, sl[idx], x + GRID_STEP, ys[idx + 1], z, sl[idx + 1]);
+
+    // Lines along X
+    for (let j = 0; j <= nz; j++) {
+      const z = z0 + j * dz;
+      for (let i = 0; i < nx * SUB; i++) {
+        const ax = x0 + i * stepX, bx = ax + stepX, mx = (ax + bx) * 0.5;
+        const fade = fadeAt(mx, z);
+        if (fade <= 0.02) continue;
+        const sA = slopeAt(ax, z).s, sB = slopeAt(bx, z).s;
+        const cA = tourSlopeColour(sA), cB = tourSlopeColour(sB);
+        linePositions.push(ax, heightAt(ax, z) + 0.030, z, bx, heightAt(bx, z) + 0.030, z);
+        lineColors.push(cA[0] * fade, cA[1] * fade, cA[2] * fade, cB[0] * fade, cB[1] * fade, cB[2] * fade);
+      }
+    }
+
+    // Lines along Z
+    for (let i = 0; i <= nx; i++) {
+      const x = x0 + i * dx;
+      for (let j = 0; j < nz * SUB; j++) {
+        const az = z0 + j * stepZ, bz = az + stepZ, mz = (az + bz) * 0.5;
+        const fade = fadeAt(x, mz);
+        if (fade <= 0.02) continue;
+        const sA = slopeAt(x, az).s, sB = slopeAt(x, bz).s;
+        const cA = tourSlopeColour(sA), cB = tourSlopeColour(sB);
+        linePositions.push(x, heightAt(x, az) + 0.030, az, x, heightAt(x, bz) + 0.030, bz);
+        lineColors.push(cA[0] * fade, cA[1] * fade, cA[2] * fade, cB[0] * fade, cB[1] * fade, cB[2] * fade);
+      }
+    }
+
+    // 2. Contour-Synchronized Directional Slope Pulses (same wave-phase formula as Detailed 3D)
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < nz; j++) {
+        const cx = x0 + (i + 0.5) * dx;
+        const cz = z0 + (j + 0.5) * dz;
+        if (hasRing) {
+          if (greenRingSD(cx, cz, ring) > -0.05) continue;
+        } else if (!isGreen(cx, cz)) {
+          continue;
         }
-        if (r + 1 < rows && on[idx + cols]) {
-          pushSeg(x, ys[idx], z, sl[idx], x, ys[idx + cols], z + GRID_STEP, sl[idx + cols]);
+        const { s, dirX, dirZ } = slopeAt(cx, cz);
+        totalSlope += s;
+        slopeCount++;
+        if (s > maxSlope) maxSlope = s;
+
+        if (s >= 0.003) {
+          const curY = heightAt(cx, cz);
+          const elevCycle = (curY * 1.35) % 1.0;
+          const fallLineCoord = ((cx * dirX + cz * dirZ) * 0.22) % 1.0;
+          const wavePhase = ((elevCycle + fallLineCoord) % 1.0 + 1.0) % 1.0;
+          beadsList.push({
+            cx, cz, cy: curY,
+            vx: dirX, vz: dirZ,
+            angle: Math.atan2(dirX, dirZ),
+            slope: s,
+            speed: clamp(s * 14.0 + 0.35, 0.38, 1.6),
+            phase: wavePhase,
+            travelDist: Math.min(dx, dz) * 1.15,
+            baseScale: clamp(0.85 + s * 5.0, 0.80, 1.30),
+            color: tourSlopeColour(s),
+          });
         }
       }
     }
-    gridPosAttr.needsUpdate = true;
-    gridColAttr.needsUpdate = true;
-    gridGeo.setDrawRange(0, v);
-    gridMesh.visible = v > 0;
+
+    if (linePositions.length > 0) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(lineColors, 3));
+      const mat = new THREE.LineBasicNodeMaterial({
+        vertexColors: true, transparent: true, opacity: 0.56, depthWrite: false,
+      });
+      mat.polygonOffset = true;
+      mat.polygonOffsetFactor = depthSign * 5;
+      mat.polygonOffsetUnits = depthSign * 10;
+      group.add(new THREE.LineSegments(geo, mat));
+    }
+
+    if (beadsList.length > 0) {
+      beadsData = beadsList;
+      const bGeo = new THREE.SphereGeometry(0.046, 12, 8);
+      const bMat = new THREE.MeshBasicNodeMaterial({
+        transparent: true, opacity: 0.9, depthWrite: false,
+      });
+      bMat.polygonOffset = true;
+      bMat.polygonOffsetFactor = depthSign * 7;
+      bMat.polygonOffsetUnits = depthSign * 14;
+      beadsMesh = new THREE.InstancedMesh(bGeo, bMat, beadsList.length);
+      beadsMesh.frustumCulled = false;
+      const cObj = new THREE.Color();
+      for (let k = 0; k < beadsList.length; k++) {
+        cObj.setRGB(...beadsList[k].color);
+        beadsMesh.setColorAt(k, cObj);
+      }
+      if (beadsMesh.instanceColor) beadsMesh.instanceColor.needsUpdate = true;
+      group.add(beadsMesh);
+    }
+
+    // 3. Broadcast Concentric Pin Proximity Rings (1 m, 2 m, 3 m + 1 m compass crosshairs)
+    const pinPt = pin || to;
+    if (pinPt && Number.isFinite(pinPt[0]) && Number.isFinite(pinPt[1])) {
+      const [px, pz] = pinPt;
+      const ringConfigs = [
+        { radius: 1.0, col: [0.96, 0.98, 1.0], opacity: 0.58, crosshairs: true },
+        { radius: 2.0, col: [0.88, 0.94, 1.0], opacity: 0.30, crosshairs: false },
+        { radius: 3.0, col: [0.80, 0.88, 1.0], opacity: 0.16, crosshairs: false },
+      ];
+      const SEGS = 48;
+      for (const rc of ringConfigs) {
+        const pos = [];
+        for (let s = 0; s < SEGS; s++) {
+          const a1 = (s / SEGS) * Math.PI * 2;
+          const a2 = ((s + 1) / SEGS) * Math.PI * 2;
+          const x1 = px + Math.cos(a1) * rc.radius, z1 = pz + Math.sin(a1) * rc.radius;
+          const x2 = px + Math.cos(a2) * rc.radius, z2 = pz + Math.sin(a2) * rc.radius;
+          pos.push(x1, heightAt(x1, z1) + 0.036, z1, x2, heightAt(x2, z2) + 0.036, z2);
+        }
+        if (rc.crosshairs) {
+          for (let a = 0; a < 4; a++) {
+            const ang = (a / 4) * Math.PI * 2;
+            const cosA = Math.cos(ang), sinA = Math.sin(ang);
+            const t1x = px + cosA * (rc.radius - 0.15), t1z = pz + sinA * (rc.radius - 0.15);
+            const t2x = px + cosA * (rc.radius + 0.15), t2z = pz + sinA * (rc.radius + 0.15);
+            pos.push(t1x, heightAt(t1x, t1z) + 0.036, t1z, t2x, heightAt(t2x, t2z) + 0.036, t2z);
+          }
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        const pMat = new THREE.LineBasicNodeMaterial({
+          color: new THREE.Color(...rc.col), transparent: true, opacity: rc.opacity, depthWrite: false,
+        });
+        pMat.polygonOffset = true;
+        pMat.polygonOffsetFactor = depthSign * 6;
+        pMat.polygonOffsetUnits = depthSign * 12;
+        group.add(new THREE.LineSegments(pGeo, pMat));
+      }
+    }
+
+    scene.add(group);
+    summary = {
+      count: beadsList.length,
+      meanSlope: slopeCount ? (totalSlope / slopeCount) * 100 : 0,
+      maxSlope: maxSlope * 100,
+    };
   }
 
   return {
-    show({ from, to, isGreen, margin = 5.5 }) {
-      arrows = greenArrows({ heightAt, isGreen, from, to, margin });
-      mesh.count = arrows.length; mesh.visible = arrows.length > 0;
-      arrows.forEach((a, i) => mesh.setColorAt(i, colour.setRGB(...slopeColour(a.slope))));
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-      buildGrid({ from, to, isGreen, margin: margin + 1 });
-      return arrows.length;
-    },
-    hide() { mesh.visible = false; mesh.count = 0; gridMesh.visible = false; gridGeo.setDrawRange(0, 0); arrows = []; },
-    get visible() { return mesh.visible || gridMesh.visible; },
-    /** Drift each arrow downhill; still under reduced motion. */
-    update(time, still = false) {
-      if (!mesh.visible) return;
-      for (let i = 0; i < arrows.length; i++) {
-        const a = arrows[i];
-        const u = still ? .5 : (a.phase + time * (.26 + a.slope * 15)) % 1;
-        const shift = (u - .5) * SPACING * .74, grow = still ? 1 : Math.sin(u * Math.PI);
-        // Downhill by `shift` is lower by slope x shift: no height lookups per frame.
-        p.set(a.x + a.dx * shift, a.y - a.slope * shift + .028, a.z + a.dz * shift);
-        q.setFromAxisAngle(up, Math.atan2(a.dx, a.dz));
-        const size = (.42 + Math.min(1, a.slope * 25) * .42) * grow;
-        s.set(size, 1, size);
-        mesh.setMatrixAt(i, m.compose(p, q, s));
+    show({ from, to, isGreen, ring = null, pin = null, cacheKey = null, margin = 6.5 }) {
+      const key = cacheKey != null ? String(cacheKey) : null;
+      if (key && group && cachedKey === key) {
+        group.visible = true;
+        return summary.count;
       }
-      mesh.instanceMatrix.needsUpdate = true;
+      build({ from, to, isGreen, ring, pin, margin });
+      cachedKey = key;
+      if (group) group.visible = true;
+      return summary.count;
     },
-    dispose() {
-      scene.remove(mesh); geometry.dispose(); material.dispose(); mesh.dispose?.();
-      scene.remove(gridMesh); gridGeo.dispose(); gridMat.dispose();
+    hide() {
+      if (group) group.visible = false;
     },
+    clear() {
+      clearGroup();
+    },
+    get visible() { return Boolean(group?.visible); },
+    get summary() { return summary; },
+    /** Animate contour-synchronized luminous slope pulses gliding downhill (static under reduced motion). */
+    update(timeSec, still = false) {
+      if (!group?.visible || !beadsMesh || !beadsData.length) return;
+      for (let i = 0; i < beadsData.length; i++) {
+        const b = beadsData[i];
+        const u = still ? 0.5 : (((timeSec * b.speed + b.phase) % 1.0) + 1.0) % 1.0;
+        const envelope = still ? 0.85 : Math.pow(Math.sin(u * Math.PI), 1.6);
+        const travel = (u - 0.5) * b.travelDist;
+        const curX = b.cx + b.vx * travel;
+        const curZ = b.cz + b.vz * travel;
+        // Exact downhill elevation change without per-frame terrain queries
+        const curY = b.cy - b.slope * travel + 0.036;
+        const s = envelope * b.baseScale;
+        dummy.position.set(curX, curY, curZ);
+        dummy.rotation.y = b.angle;
+        dummy.scale.set(s * 0.72, s * 0.38, s * (1.8 + b.slope * 14.0));
+        dummy.updateMatrix();
+        beadsMesh.setMatrixAt(i, dummy.matrix);
+      }
+      beadsMesh.instanceMatrix.needsUpdate = true;
+    },
+    dispose() { clearGroup(); },
   };
 }

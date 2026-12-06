@@ -105,7 +105,7 @@ export function lieQuality(surface, rand = Math.random, { plugged = false } = {}
   if (surface === 'fringe' || surface === 'path' || surface === 'waste') q.label = 'Bra';
   if (surface === 'rough') {
     const r = rand();
-    q = r < .3 ? { label: 'Ligger uppe', speed: 1.06, spin: 1.15, launch: -.5, error: .85 }
+    q = r < .28 ? { label: 'Flier-läge', speed: 1.07, spin: .78, launch: -.5, error: .9, flier: true }
       : r < .75 ? { label: 'Normal', speed: 1, spin: 1, launch: 0, error: 1 }
         : { label: 'Ligger djupt', speed: .86, spin: .7, launch: 1, error: 1.35 };
   } else if (surface === 'forest') {
@@ -261,11 +261,14 @@ export function launchFor({ club, power, face = 0, path = 0, lie = 'fairway', ya
   const spinSpin = [.55, 1, 1.3][set.spin + 1], spinLaunch = [.96, 1, 1][set.spin + 1], spinSpeed = [1, 1, .98][set.spin + 1];
   // A draw comes out a little lower with less spin; a fade higher with more.
   const shapeSpin = 1 + .05 * set.shape, shapeLaunch = .6 * set.shape;
-  const speed = fullSpeed(club) * speedShare * effect.speed * q.speed * type.speed * heightSpeed * spinSpeed * (t.powerMul ?? 1)
+  // Rough "flier" lie: sitting up in rough with a mid/short iron or wedge shoots hotter with less spin.
+  const isFlier = lie === 'rough' && Boolean(q.flier) && /^(iron[5-9]|pw|gw|sw|lw)$/.test(club.cat);
+  const flierSpeed = isFlier ? 1.06 : 1, flierSpin = isFlier ? 0.72 : 1;
+  const speed = fullSpeed(club) * speedShare * effect.speed * q.speed * flierSpeed * type.speed * heightSpeed * spinSpeed * (t.powerMul ?? 1)
     * (1 - .004 * Math.abs(s.up));
   const launchDeg = Math.max(1, Math.min(60, (spec.launch * (.85 + .15 * Math.min(1, p))) * type.launch * heightLaunch * spinLaunch
     + effect.launch + q.launch + shapeLaunch + s.up * .85));
-  const spinRpm = spec.spin * (.55 + .45 * Math.min(1, p)) * effect.spin * q.spin * type.spin * heightSpin * spinSpin * shapeSpin;
+  const spinRpm = spec.spin * (.55 + .45 * Math.min(1, p)) * effect.spin * q.spin * flierSpin * type.spin * heightSpin * spinSpin * shapeSpin;
   const error = level.error * effect.error * q.error * type.error * (1 + over * 6) * (1 + .08 * Math.abs(set.shape))
     * (1 + (Math.abs(s.up) + Math.abs(s.side)) / 30);
   // Longer clubs start further offline and curve more for the same miss.
@@ -417,41 +420,36 @@ export function suggestShot(clubs, distance, lie = 'fairway') {
   return { club: suggestClub(clubs, distance, lie), type: 'full' };
 }
 
-/** Concise one-line Swedish tour caddie read for the HUD. */
-export function caddieAdvice({ toPin = 0, plays = null, windMs = 0, windWord = '', lie = 'fairway', quality = null, hazards = [], putt = false, sideSlopeCm = 0, clubName = '' } = {}) {
-  const parts = [];
+/** Concise, non-redundant Swedish tour caddie read (never repeats hazard or wind pills). */
+export function caddieAdvice({ plays = null, lie = 'fairway', quality = null, putt = false, sideSlopeCm = 0, stimp = null } = {}) {
   if (putt) {
+    const parts = [];
     const cm = Math.round(Math.abs(plays?.dh || 0) * 100);
     if (cm >= 3) parts.push(`${plays.dh > 0 ? 'Uppför' : 'Nedför'} ${cm} cm`);
-    else parts.push('Plant');
     if (Math.abs(sideSlopeCm) >= 3) {
       parts.push(`faller ${Math.abs(Math.round(sideSlopeCm))} cm åt ${sideSlopeCm > 0 ? 'höger' : 'vänster'}`);
     } else {
       parts.push('rak linje');
     }
-    if (plays?.total != null) parts.push(`spela ${plays.total < 10 ? plays.total.toFixed(1).replace('.', ',') : Math.round(plays.total)} m`);
+    if (stimp != null) parts.push(`Stimp ${stimp.toFixed(1).replace('.', ',')}`);
     return parts.join(' · ');
   }
   if (lie === 'sand') {
-    parts.push(quality?.label === 'Pluggad' ? 'Pluggad i sanden · ta extra kraft' : 'Bunkerslag · sikta högt och mjukt');
-  } else if (quality && quality.pct < 84) {
-    parts.push(`Tungt läge (${quality.pct} %) · ta mer klubba`);
+    return quality?.label === 'Pluggad' ? 'Pluggad i sanden · ta extra kraft' : 'Bunkerslag · mjuk hög explosion';
   }
-  if (windMs >= 2.2) {
-    const wDir = windWord ? windWord.split(' · ')[0].toLowerCase() : 'vind';
-    const wDiff = plays && Number.isFinite(plays.wind) && Math.abs(plays.wind) >= 2 ? ` (${plays.wind > 0 ? '+' : '−'}${Math.abs(Math.round(plays.wind))} m)` : '';
-    parts.push(`${wDir[0].toUpperCase()}${wDir.slice(1)} ${windMs.toFixed(1).replace('.', ',')} m/s${wDiff}`);
-  } else if (plays && Number.isFinite(plays.slope) && Math.abs(plays.slope) >= 3) {
-    parts.push(`${plays.slope > 0 ? 'Uppför' : 'Nedför'} (${plays.slope > 0 ? '+' : '−'}${Math.abs(Math.round(plays.slope))} m)`);
+  if (lie === 'rough' && quality?.flier) {
+    return 'Flier-läge · låg spinn, rullar ut längre';
   }
-  if (hazards?.length) {
-    const z = hazards[0];
-    parts.push(z.type === 'vatten' ? `vatten vid ${Math.round(z.from)}–${Math.round(z.to)} m` : `bunker vid ${Math.round(z.from)} m`);
+  if (quality && quality.pct < 82) {
+    return `Tungt läge (${quality.pct} %) · ta en klubba mer`;
   }
-  if (!parts.length && clubName && toPin > 15) {
-    parts.push(`Rent läge · ${clubName} mot målet`);
+  if (plays && Number.isFinite(plays.slope) && Math.abs(plays.slope) >= 3) {
+    return `Höjd ${plays.slope > 0 ? '+' : '−'}${Math.abs(Math.round(plays.slope))} m${Number.isFinite(plays.wind) && Math.abs(plays.wind) >= 2 ? ` · vind ${plays.wind > 0 ? '+' : '−'}${Math.abs(Math.round(plays.wind))} m` : ''}`;
   }
-  return parts.slice(0, 2).join(' · ');
+  if (plays && Number.isFinite(plays.wind) && Math.abs(plays.wind) >= 3) {
+    return `Vindjustering ${plays.wind > 0 ? '+' : '−'}${Math.abs(Math.round(plays.wind))} m`;
+  }
+  return '';
 }
 
 /** A putt's length as it plays: a rise of h metres adds (5/7) h / roll of flat green. */
