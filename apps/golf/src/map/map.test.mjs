@@ -1354,11 +1354,11 @@ describe('what covers the ground', () => {
       course.frame.toWorld(range.bays[0][0] + x, range.bays[0][1] + z)));
   });
 
-  it('keeps the photographed paving above the real 1 m terrain rise at Tjusta?s tenth outdoor mat', () => {
+  it('keeps the photographed paving above the real 1 m terrain rise at Tjusta’s tenth outdoor mat', () => {
     const model = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
     const layout = measuredMatLine(model.scenery.rangeFacilities);
     const ring = layout.paving[19];
-    // Native Tjusta level 0, SHA-256 1440dad3?55aecb. Columns x=-40..-36, rows z=-316..-312.
+    // Native Tjusta level 0, SHA-256 1440dad3…55aecb. Columns x=-40..-36, rows z=-316..-312.
     const hills = [
       [17.201, 17.268, 17.316, 17.302, 17.288],
       [17.185, 17.271, 17.347, 17.288, 17.278],
