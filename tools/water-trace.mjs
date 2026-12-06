@@ -54,7 +54,9 @@ import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
 import { decodeTileHeights, sampleTile } from '../apps/golf/src/map/map-height.mjs';
 import { buildTileTree } from '../apps/golf/src/map/map-lod.mjs';
 import { nearPlay, reachableInSimulator, simulatorLevel } from './map-shores-bake.mjs';
-import { carrySecondLook, lookHolds, recordText, ringSignature, secondLook, secondLookErrors } from '../packages/course-geo/mapping/ring-review.mjs';
+import { boundaryHolds, carrySecondLook, decodeShape, lookHolds, shapeAtLook, recordText, ringSignature, secondLook, secondLookErrors } from '../packages/course-geo/mapping/ring-review.mjs';
+import { compilePack } from '../packages/course-pack/compile-pack.mjs';
+import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { ringKey, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -164,25 +166,26 @@ export function groundPhotos(groundId, photosRoot) {
  * compiled from), never from the published pack: that draws the trace of whichever record it was emitted with, and
  * a trace started from it would walk, and a builder's changed ring would keep the old one's key. A body the record
  * already holds keeps its id. */
-export function groundBodies(groundId, record = null) {
-  const layouts = pub('courses/index.json').courses;
+export function groundBodies(groundId, record = null, buildRoot = ROOT) {
   const entries = pub('courses/v2-index.json').courses.filter(entry => entry.groundId === groundId);
   if (!entries.length) throw new Error(`${groundId}: no published layout`);
   const ground = pub(pub(entries[0].manifest.url).groundManifest.url);
   const frames = groundFrames(groundId, ground);
   const height = worldGround(ground, frames.frame.verticalDatumOffsetMetres);
   const heightEN = (e, n) => height(...frames.worldOf(e, n));
-  const bodies = [], dry = { areas: [], lines: [] }, streams = [], slugs = [];
+  const bodies = [], dry = { areas: [], lines: [] }, streams = [], slugs = [], vectorsBySlug = new Map();
   const known = [...(record?.bodies ?? []), ...(record?.untraced ?? [])];
   const card = fs.existsSync(path.join(ROOT, 'course-workflows', groundId, 'ground.json')) ? json(path.join(ROOT, 'course-workflows', groundId, 'ground.json')) : null;
   for (const { slug } of entries) {
-    const meta = layouts.find(course => course.slug === slug);
-    if (!meta) continue;
-    const vectors = packVectors(meta.packUrl);
     const build = card?.routings?.find(l => l.slug === slug)?.build;
-    const modelFile = build && path.join(ROOT, build, 'course-model.json');
+    const modelFile = build && path.join(buildRoot, build, 'course-model.json');
     if (!modelFile || !fs.existsSync(modelFile)) throw new Error(`${groundId}: ${slug}'s builder model is not named by its card (course-workflows/${groundId}/ground.json routings[].build)`);
-    const builderWater = json(modelFile).water ?? [];
+    const model = json(modelFile);
+    const builderWater = model.water ?? [];
+    // The dry turf, approaches and ditches must describe the same build as these water seeds.
+    const heightfields = json(path.join(buildRoot, build, 'heightfields.json'));
+    const vectors = JSON.parse(inflateStream(readPack(compilePack({ model, heightfields, slug })).sv));
+    vectorsBySlug.set(slug, vectors);
     const infra = vectors.infra ?? {};
     /* a measured ground (Visby, Lidingö, Tortuna) stands each body at its pack's level, on the laser's ground as it is,
        uncarved (main.js waterBeds, audit-water-levels.mjs) */
@@ -234,12 +237,12 @@ export function groundBodies(groundId, record = null) {
   // a body new to the record is numbered after the last
   let next = Math.max(0, ...known.map(b => +(String(b.id).match(/-w(\d+)$/)?.[1] ?? 0))) + 1;
   for (const body of bodies) body.id ??= `${groundId}-w${String(next++).padStart(2, '0')}`;
-  return { ground, frames, heightEN, bodies, dry, streams, entries, slugs };
+  return { ground, frames, heightEN, bodies, dry, streams, entries, slugs, vectorsBySlug };
 }
 
 /** The window round a body that the photos are read over, clipped to the photos, and its grid. */
-export function bodyWindow(body, photos, wider = null) {
-  const [w, s, e, n] = boxOf(body.seed);
+export function bodyWindow(body, photos, wider = null, observedRegions = []) {
+  const [w, s, e, n] = boxOf([...body.seed, ...observedRegions.flat()]);
   const margin = wider ?? Math.min(WATER_TRACE.marginMetres[1], Math.max(WATER_TRACE.marginMetres[0], WATER_TRACE.marginShare * Math.sqrt(body.area)));
   const want = [w - margin, s - margin, e + margin, n + margin];
   const seen = photos.filter(photo => overlaps(photo.bounds, want));
@@ -321,15 +324,49 @@ function clipRing(ring, [e0, n0, e1, n1]) {
   return points;
 }
 /** A body's stretch inside a tile, as a ring is signed (ringSignature); null where the tile holds none of it. */
-export function tileSignature(body, window) {
+function tileFeature(body, window) {
   const geometry = featureOf(body).geometry;
   const polygons = (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
     .map(rings => rings.map(ring => clipRing(ring, window)).filter((ring, k) => k === 0 || (ring.length >= 3 && twiceArea(ring))))
     .filter(([outer]) => outer.length >= 3 && Math.abs(twiceArea(outer)) > 1e-6);
-  return polygons.length ? ringSignature({ id: body.id, geometry: { type: 'MultiPolygon', coordinates: polygons } }) : null;
+  return polygons.length ? { id: body.id, geometry: { type: 'MultiPolygon', coordinates: polygons } } : null;
 }
-const tileHolds = (entry, body) => (entry.seen === null ? tileSignature(body, entry.window) === null
-  : (now => now !== null && lookHolds(entry.seen, now))(tileSignature(body, entry.window)));
+export function tileSignature(body, window) {
+  const feature = tileFeature(body, window);
+  return feature ? ringSignature(feature) : null;
+}
+
+// A lossless boundary at the original look prevents cumulative drift between successive proposals.
+// Always use MultiPolygon coordinates so that adding or losing an island or a disconnected piece requires a look.
+function shorelineFeature(body, window) {
+  if (window) return tileFeature(body, window);
+  const feature = featureOf(body);
+  return feature.geometry.type === 'MultiPolygon' ? feature : {
+    id: body.id, geometry: { type: 'MultiPolygon', coordinates: [feature.geometry.coordinates] },
+  };
+}
+
+function shapeStillHolds(encoded, feature) {
+  if (encoded === undefined) return true; // legacy look, matched against its stored body at the next trace
+  if (encoded === null || !feature) return encoded === null && !feature;
+  if (encoded === shapeAtLook(feature)) return true;
+  const before = decodeShape(encoded), after = feature.geometry.coordinates;
+  return Array.isArray(before) && before.length === after.length && before.every((rings, i) =>
+    rings.length === after[i].length && rings.every((ring, j) => boundaryHolds(ring, after[i][j])));
+}
+
+function seenShape(look, body, previous, window = null, entry = null) {
+  const anchored = window ? entry?.shape : look?.shapes?.[body.id];
+  if (anchored !== undefined || !previous) return anchored;
+  const feature = shorelineFeature(previous, window);
+  return feature ? shapeAtLook(feature) : null;
+}
+
+function tileHolds(entry, body, previous) {
+  const now = tileFeature(body, entry.window);
+  return (entry.seen === null ? now === null : now && lookHolds(entry.seen, ringSignature(now)))
+    && shapeStillHolds(seenShape(null, body, previous, entry.window, entry), now);
+}
 /** The shore tiles a trace drew for a body, each as its window [west, south, east, north]. */
 export function tilesDrawn(out, id) {
   const file = path.join(out, 'tiles', `${id}.json`);
@@ -340,26 +377,32 @@ const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** The sheets of a body a look has not seen as it is now: its own (the id), where the body moved as a whole, and each
  * shore tile whose stretch of the line moved, or that is new (`drawn`: the tiles a trace just drew, by name and window;
  * without them, the tiles the look recorded). A look recorded before tiles were held saw every tile of the ring it saw. */
-export function sheetsOwed(look, body, drawn = null) {
+export function sheetsOwed(look, body, drawn = null, previous = null) {
   const seen = look?.seen?.[body.id], now = ringSignature(featureOf(body));
   const recorded = Object.entries(look?.tiles ?? {}).filter(([tile]) => tile.startsWith(`${body.id}~`));
-  const owed = lookHolds(seen, now) ? [] : [body.id];
-  if (!drawn) return [...owed, ...recorded.filter(([, entry]) => !tileHolds(entry, body)).map(([tile]) => tile)];
-  const before = !recorded.length && sameJson(seen, now);
+  const holds = shapeStillHolds(seenShape(look, body, previous), shorelineFeature(body));
+  const owed = lookHolds(seen, now) && holds ? [] : [body.id];
+  if (!drawn) return [...owed, ...recorded.filter(([, entry]) => !tileHolds(entry, body, previous)).map(([tile]) => tile)];
+  const before = !recorded.length && holds && sameJson(seen, now);
   for (const [tile, window] of Object.entries(drawn)) {
     const entry = recorded.find(([, e]) => sameJson(e.window, window))?.[1];
-    if (entry ? !tileHolds(entry, body) : !before) owed.push(tile);
+    if (entry ? !tileHolds(entry, body, previous) : !before) owed.push(tile);
   }
   // a tile the line has left, whose stretch moved, has no sheet now: the body's own sheet shows it
-  if (!owed.includes(body.id) && recorded.some(([, e]) => !Object.values(drawn).some(w => sameJson(w, e.window)) && !tileHolds(e, body))) owed.unshift(body.id);
+  if (!owed.includes(body.id) && recorded.some(([, e]) => !Object.values(drawn).some(w => sameJson(w, e.window)) && !tileHolds(e, body, previous))) owed.unshift(body.id);
   return owed;
 }
 /** A look's tiles for these bodies: a tile whose stretch held keeps what that look saw (or the line could creep a tile
  * at a time, each step under what asks for a look); every other tile is what this look sees. */
-function tilesSeen(look, bodies, out) {
+function tilesSeen(look, bodies, out, oldBodies) {
   return Object.fromEntries(bodies.flatMap(body => Object.entries(tilesDrawn(out, body.id)).map(([tile, window]) => {
     const entry = Object.entries(look?.tiles ?? {}).find(([name, e]) => name.startsWith(`${body.id}~`) && sameJson(e.window, window))?.[1];
-    return [tile, entry && tileHolds(entry, body) ? entry : { window, seen: tileSignature(body, window) }];
+    const previous = oldBodies.get(body.id);
+    const feature = tileFeature(body, window);
+    const current = feature ? shapeAtLook(feature) : null;
+    return [tile, entry && tileHolds(entry, body, previous)
+      ? { ...entry, shape: seenShape(look, body, previous, window, entry) ?? current }
+      : { window, seen: feature ? ringSignature(feature) : null, shape: current }];
   })).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 
@@ -369,6 +412,22 @@ const decisionsOf = groundId => {
   const file = path.join(ROOT, 'geo_data/course-v2', groundId, 'water/water-decisions.json');
   return fs.existsSync(file) ? json(file) : { keepSeed: {}, notWater: [] };
 };
+
+/** Empty or partial blind imports must never discharge a moved shore or tile. */
+export function checkBlindWaterSheets(required, verdicts, folder) {
+  const sheets = verdicts.sheets;
+  if (!Array.isArray(sheets) || !sheets.length || new Set(sheets).size !== sheets.length) {
+    throw new Error('the water second look must name the sheets it actually saw');
+  }
+  for (const name of sheets) {
+    if (typeof name !== 'string' || path.basename(name) !== name || !name.endsWith('.png')) throw new Error('invalid blind water sheet name');
+    const file = path.join(folder, name);
+    if (!fs.existsSync(file)) throw new Error('missing current blind water sheet ' + name);
+    if (verdicts.sheetSha256 && verdicts.sheetSha256[name] !== sha256(file)) throw new Error('blind water sheet changed since the look: ' + name);
+  }
+  const unseen = required.filter(name => !sheets.includes(name));
+  if (unseen.length) throw new Error('blind water sheets still unseen: ' + unseen.join(', '));
+}
 
 /** The traced bodies a look must have seen as they are now. */
 export function waterToLookAt(record) {
@@ -382,7 +441,7 @@ export function waterRecordProblems(groundId, { packs = true, proposal = null, o
   const errors = [], ids = new Set(record.bodies.map(b => b.id));
   /* a trace again, against the record: what it moved is looked at again before it is drawn */
   if (proposal) {
-    const moved = proposal.bodies.flatMap(b => sheetsOwed(record.look, b, out ? tilesDrawn(out, b.id) : null));
+    const moved = proposal.bodies.flatMap(b => sheetsOwed(record.look, b, out ? tilesDrawn(out, b.id) : null, record.bodies.find(old => old.id === b.id)));
     const gone = record.bodies.filter(b => !proposal.bodies.some(p => p.id === b.id)).map(b => b.id);
     if (moved.length || gone.length) errors.push(`${groundId}: the trace again moved ${[...moved, ...gone].join(', ')} from the record; look at their sheets and record it (--record)`);
   }
@@ -392,6 +451,7 @@ export function waterRecordProblems(groundId, { packs = true, proposal = null, o
   // water has no older gate to fall back on: the blind look must have seen every traced body as it is drawn
   if (!record.second) errors.push(`${groundId}: the traced water has had no blind second look; give the ring reviewer its blind sheets and record them with --second`);
   else if (record.second.unseen?.length) errors.push(`${groundId}: the blind second look has not seen ${record.second.unseen.join(', ')} as they are now; give the ring reviewer their blind sheets and record them with --second`);
+  if (record.look?.blindSheetsOwed?.length) errors.push('blind water sheets still unseen: ' + record.look.blindSheetsOwed.join(', '));
   errors.push(...secondLookErrors(`${groundId} water`, record, ids));
   if (!packs) return errors;
   const layouts = pub('courses/index.json').courses;
@@ -532,7 +592,20 @@ async function trace({ groundId, photosRoot, out, only }) {
   fs.writeFileSync(hashes, JSON.stringify(knownHashes, null, 1));
 
   const record = readRecord(groundId), decisions = decisionsOf(groundId);
-  const { frames, heightEN, bodies, dry, streams, entries, slugs } = groundBodies(groundId, record);
+  const { frames, heightEN, bodies, dry, streams, slugs, vectorsBySlug } = groundBodies(groundId, record);
+  const observed = decisions.observedWater ?? [];
+  for (const decision of observed) {
+    if (!bodies.some(body => body.id === decision.id)) throw new Error('an observed water region has no matching body');
+    for (const source of [decision.reference, decision.comparison]) {
+      if (!source?.capturedAt || !photos.some(p => p.id === source.id && p.sha256 === source.sha256 && p.capturedAt === source.capturedAt)) {
+        throw new Error(decision.id + ': the dated water observation photo changed or is missing');
+      }
+    }
+    const cap = decision.maxReferenceNir, { wet, dry: banks } = decision.controls ?? {};
+    if (!decision.reason || decision.reference.capturedAt === decision.comparison.capturedAt || !Number.isFinite(cap)
+      || !(wet?.length && banks?.length && wet.every(p => p.nir <= cap) && banks.every(p => p.nir > cap))
+      || !decision.regions?.length) throw new Error(decision.id + ': unresolved controls for the observed water');
+  }
   const [python, pre] = mappingPython(photosRoot);
   /* a body whose water runs into its window's edge, where the photos go on, is traced again in a wider window: the
      whole ground again, since the photos are calibrated on every window (Ängsö's 7th met its window on a plate) */
@@ -547,12 +620,13 @@ async function trace({ groundId, photosRoot, out, only }) {
       const notWater = (decisions.notWater ?? []).filter(d => d.id === body.id).map(d => ({ ring: d.ring, holes: d.holes ?? [] }));
       /* the sea is not traced: its shore is where the ground meets its plane, inside a coast's own field
          (coastal-water.mjs SEA_SHORE), and its ring the window it is drawn in */
-      const win = body.isSea ? null : bodyWindow(body, photos, wider.get(body.id));
+      const observedWater = observed.filter(d => d.id === body.id);
+      const win = body.isSea ? null : bodyWindow(body, photos, wider.get(body.id), observedWater.flatMap(d => d.regions));
       if (!win) { job.bodies.push({ ...body, window: null, notWater }); continue; }
       const grid = heightGrid(heightEN, win);
       const file = `heights/${body.id}.f32`;
       fs.writeFileSync(path.join(out, file), Buffer.from(grid.data.buffer));
-      job.bodies.push({ ...body, window: win, notWater, heights: { file, step: grid.step, cols: grid.cols, rows: grid.rows } });
+      job.bodies.push({ ...body, window: win, notWater, observedWater, heights: { file, step: grid.step, cols: grid.cols, rows: grid.rows } });
     }
     fs.writeFileSync(path.join(out, 'job.json'), JSON.stringify(job));
     console.log(`${groundId}: ${bodies.length} bodies on ${slugs.join(', ')}, ${job.bodies.filter(b => b.window).length} under the photos (${photos.length} photos: ${[...new Set(photos.map(p => p.year))].join(', ')})${wider.size ? `; wider windows for ${[...wider.keys()].join(', ')}` : ''}`);
@@ -567,10 +641,10 @@ async function trace({ groundId, photosRoot, out, only }) {
   }
   for (const body of result.bodies) if (body.status === 'traced' && body.windowTouch > 0) body.flags.push('cut-by-window');
 
-  const firstVectors = packVectors(pub('courses/index.json').courses.find(c => c.slug === entries[0].slug).packUrl);
+  const layoutByBody = new Map(bodies.map(body => [body.id, Object.keys(body.layouts)[0]]));
   for (const body of result.bodies) {
     if (body.status !== 'traced') continue;
-    body.runtime = runtimeOf(body.ring, heightEN, frames, firstVectors);
+    body.runtime = runtimeOf(body.ring, heightEN, frames, vectorsBySlug.get(layoutByBody.get(body.id)));
     // the level the boot will read off the trace, against the seed's that the trace was bounded by
     if (body.runtime.level != null && Math.abs(body.runtime.level - body.level) > 0.1) body.flags.push('level-moved');
   }
@@ -581,7 +655,7 @@ async function trace({ groundId, photosRoot, out, only }) {
     for (const file of fs.readdirSync(path.join(out, 'blind')).filter(f => f === `${piece.id}.png` || f.startsWith(`${piece.id}~`))) fs.rmSync(path.join(out, 'blind', file), { force: true });
     fs.rmSync(path.join(out, 'tiles', `${piece.id}.json`), { force: true });
   }
-  const moved = proposed.bodies.flatMap(b => sheetsOwed(record?.look, b, tilesDrawn(out, b.id)));
+  const moved = proposed.bodies.flatMap(b => sheetsOwed(record?.look, b, tilesDrawn(out, b.id), record?.bodies.find(old => old.id === b.id)));
   console.log(JSON.stringify({ traced: proposed.bodies.length, untraced: proposed.untraced.map(b => `${b.id}: ${b.status}`),
     candidates: proposed.candidates.length, flagged: proposed.bodies.filter(b => b.evidence.flags.length).map(b => `${b.id}: ${b.evidence.flags.join(' ')}`),
     toLookAt: moved, sheets: path.relative(ROOT, path.join(out, 'sheets')), blind: path.relative(ROOT, path.join(out, 'blind')) }, null, 1));
@@ -593,16 +667,29 @@ function recordLook(groundId, out, reviewer) {
   if (!(reviewer?.length >= 12)) throw new Error('--reviewer "<who, on what>" is needed');
   const proposed = json(path.join(out, 'traced-water.json')), previous = readRecord(groundId);
   const ids = new Set(proposed.bodies.map(b => b.id));
-  const owed = new Map(proposed.bodies.map(b => [b.id, previous ? sheetsOwed(previous.look, b, tilesDrawn(out, b.id)) : [b.id]]));
+  const oldBodies = new Map((previous?.bodies ?? []).map(b => [b.id, b]));
+  const owed = new Map(proposed.bodies.map(b => [b.id, previous ? sheetsOwed(previous.look, b, tilesDrawn(out, b.id), oldBodies.get(b.id)) : [b.id]]));
   const moved = proposed.bodies.filter(b => owed.get(b.id).length).map(b => b.id);
   const seen = Object.fromEntries(proposed.bodies.map(b => [b.id, !previous || lookHolds(previous.look.seen[b.id], ringSignature(featureOf(b)))
     ? previous?.look.seen[b.id] ?? ringSignature(featureOf(b)) : ringSignature(featureOf(b))]));
-  const tiles = tilesSeen(previous?.look, proposed.bodies, out);
+  const shapes = Object.fromEntries(proposed.bodies.map(body => {
+    const feature = shorelineFeature(body);
+    const earlier = seenShape(previous?.look, body, oldBodies.get(body.id));
+    return [body.id, earlier && !owed.get(body.id).includes(body.id) ? earlier : shapeAtLook(feature)];
+  }));
+  const tiles = tilesSeen(previous?.look, proposed.bodies, out, oldBodies);
   const second = carrySecondLook(previous?.second, moved, ids);
   /* a body moved in some of its tiles only is owed a look at those tiles: what the blind look could not tell on the
      others still stands */
   for (const id of moved) if (second && previous?.second?.cannotTell?.[id] && !owed.get(id).includes(id)) second.cannotTell[id] = previous.second.cannotTell[id];
-  const record = { ...proposed, look: { reviewer, reviewedOn: today(), seen, ...(Object.keys(tiles).length ? { tiles } : {}) }, ...(second ? { second } : {}) };
+  const pending = new Set(previous?.look?.blindSheetsOwed ?? []);
+  const available = fs.readdirSync(path.join(out, 'blind')).filter(name => name.endsWith('.png'));
+  const blindSheetsOwed = previous?.second
+    ? available.filter(name => pending.has(name) || [...owed.values()].some(list => list.includes(name.slice(0, -4))))
+    : available;
+  const look = { reviewer, reviewedOn: today(), seen, shapes, ...(Object.keys(tiles).length ? { tiles } : {}) };
+  if (blindSheetsOwed.length) look.blindSheetsOwed = blindSheetsOwed;
+  const record = { ...proposed, look, ...(second ? { second } : {}) };
   fs.mkdirSync(path.dirname(recordFile(groundId)), { recursive: true });
   fs.writeFileSync(recordFile(groundId), recordText(record));
   return record;
@@ -644,7 +731,10 @@ async function main() {
       const owed = waterToLookAt(record);
       if (owed.length) throw new Error(`${groundId}: the first look has not seen ${owed.join(', ')} as they are now`);
       const verdicts = json(path.resolve(arg('second'))), previous = record.second ?? null;
+      const required = record.look.blindSheetsOwed ?? (previous?.unseen ?? [...ids]).map(id => id + '.png');
+      checkBlindWaterSheets(required, verdicts, path.join(out, 'blind'));
       record.second = secondLook(verdicts, ids, previous);
+      delete record.look.blindSheetsOwed;
       /* a body looked at again (its sheet, or its shore tiles <id>~NN.png) is what this look says of it: an earlier
          "cannot tell" goes unless it is said again (Ribbingsfors's lake, told on its tiles) */
       const sheets = (verdicts.sheets ?? []).map(String);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every water body of a ground, traced from its photos and its laser (5 December 2026).
 
-    node tools/water-trace.mjs --ground <id>          gathers the job from the published ground and runs this
+    node tools/water-trace.mjs --ground <id>          loads current compiled vectors with the measured terrain and runs this
 
 The job names the ground's 4-band photos (R, G, B, NIR), every body it publishes (its seed ring, the level the
 runtime reads off the published ground, and that ground under a window round it) and the ground mapped dry. This
@@ -223,6 +223,23 @@ def keyed(*parts):
     """A generator of its own for each draw, keyed by what it draws for: one body's samples never move another's, and
     a ground traced twice is traced alike (Tortuna's 19th moved with a decision on its 42nd)."""
     return np.random.default_rng(zlib.crc32('|'.join(map(str, parts)).encode()))
+
+
+def photographed_open_water(decision, photos, win, blocked):
+    """A second dated reading can identify water through a floating mat or canopy in the newest image."""
+    ref = decision['reference']
+    matches = [p for p in photos if p['id'] == ref['id'] and p['sha256'] == ref['sha256']
+               and p['capturedAt'] == ref['capturedAt']]
+    if len(matches) != 1:
+        raise ValueError(f"{decision['id']}: missing identified open-water photo")
+    shapes = [Polygon(r) for r in decision['regions']]
+    if any(not s.is_valid or s.area <= 0 or not win.box().covers(s) for s in shapes):
+        raise ValueError(f"{decision['id']}: invalid or out-of-window open-water region")
+    inside = win.mask(shapes)
+    data, have = read_year(matches, win)
+    if np.any(inside & ~have):
+        raise ValueError(f"{decision['id']}: incomplete coverage around the observed open water")
+    return inside & (data[3] <= decision['maxReferenceNir']) & ~blocked
 
 
 def samples(body, win, d, have, seed_mask, dry_mask, rng):
@@ -692,6 +709,8 @@ def main():
                 # bright turf is water to few models: Ängsö's 14th, two of four)
                 agreed = dry_mask & ~bank & ~refused & ~gate & (2 * votes >= looked) & (nir <= nir_edge) & (win.h <= water_height + RULE['growAboveMetres'])
                 water = nd.binary_propagation(water, mask=water | agreed)
+        for decision in b.get('observedWater', []):
+            water |= photographed_open_water(decision, job['photos'], win, blocked | dry_mask)
         water = nd.gaussian_filter(water.astype(np.float32), RULE['smoothMetres'] / win.res) > 0.5
         water = fill_small_holes(water, win.res)
         labels, n = nd.label(water)

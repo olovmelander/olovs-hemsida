@@ -4,7 +4,7 @@
   "horizontalCrs": "EPSG:3006",
   "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
   "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
-  "generatedAt": "2026-11-26T11:43:06.532362Z",
+  "generatedAt": "2026-12-06T16:17:21.547705Z",
   "windows": [
     {
       "id": "overview-2021",
@@ -61,6 +61,94 @@
         {
           "id": "o66100_6700_25_mr21",
           "capturedAt": "2021-04-18T08:48:51Z",
+          "collection": "orto-o2-2021"
+        }
+      ]
+    },
+    {
+      "id": "pond-w29-2021",
+      "rasterFile": "pond-w29-2021.tif",
+      "sha256": "dd9ebfe376fbcdee1a818bc7939dba25a4175282f958187cc29d6a377d4b30fb",
+      "bytes": 432063,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        669680.0,
+        6612226.0,
+        669740.0,
+        6612282.0
+      ],
+      "width": 375,
+      "height": 350,
+      "geoTransform": [
+        669680.0,
+        0.16,
+        0.0,
+        6612282.0,
+        0.0,
+        -0.16
+      ],
+      "resolutionMetres": 0.16,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2021",
+      "leafState": "leaf-off",
+      "solar": {
+        "solarElevationDeg": 37.63,
+        "solarAzimuthDeg": 149.28,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66100_6675_25_mr21",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "collection": "orto-o2-2021"
+        }
+      ]
+    },
+    {
+      "id": "pond-w28-2021",
+      "rasterFile": "pond-w28-2021.tif",
+      "sha256": "1e909e726c9df32a501c1cc682f612fec3a05bfebf725fa2b70b064a492bb8a2",
+      "bytes": 525727,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        669819.0,
+        6612205.0,
+        669885.0,
+        6612267.0
+      ],
+      "width": 412,
+      "height": 388,
+      "geoTransform": [
+        669819.0,
+        0.16019417475728157,
+        0.0,
+        6612267.0,
+        0.0,
+        -0.15979381443298968
+      ],
+      "resolutionMetres": 0.1602,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2021",
+      "leafState": "leaf-off",
+      "solar": {
+        "solarElevationDeg": 37.63,
+        "solarAzimuthDeg": 149.29,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66100_6675_25_mr21",
+          "capturedAt": "2021-04-18T09:10:18Z",
           "collection": "orto-o2-2021"
         }
       ]

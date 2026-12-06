@@ -344,3 +344,11 @@ Faults found on the way that are not the water's, all already on main: Johannesb
 458 of 1,228 shots onto its own fairway or green out of bounds (`check-course-quality.mjs`); Puttom's facility
 flagpole material, at 0.8443 linear luminance over the glow's 0.82 ceiling; Puttom's root page's tees, which no
 longer match its pack (`check-pack.mjs`); and Veckefjärden's marking, which no longer matches its page.
+
+## Rebuilding from current vectors, 6 December 2026
+
+The water step compiles each routing's current builder model in memory, using its measured heightfields. It takes dry polygons, dry lines, play bounds and streams from those same vectors. Its quality check compares the emitted pack with the approved record after the build. A fresh Tjusta compile had 319 dry polygons and 29 streams; the previous published pack supplied 333 and 26 respectively. Small local shoreline changes included 0.70 m at the fifth-hole pond and 0.42 m behind the twelfth green.
+
+The first water look stores each reviewed shoreline and its islands at centimetre precision. A material local change beyond the existing 0.30 m tolerance or a change of topology asks for another look. On an older record the next proposal compares against its actual recorded polygon. A 1.76 m change at Tjusta W15 had kept the previous aggregate signature and a 4 cm reprojection still passes. The second look must name every owed body and tile in the current blind directory. A receipt that supplies sheet SHA-256 values must match the pictures on disk.
+
+A ground can identify a verified wet interior in an older flight under floating plants or seasonal shadow. Each `observedWater` decision names the body, bounded regions, two distinct captures and raster hashes, a raw near-infrared cutoff and the wet and dry controls that bracket it. The comparison must cover the whole region. A qualifying pixel still yields to mapped dry ground, banks, permanent exclusions and connecting stream gates. A seasonal bank or terrestrial causeway stays land. [Tjusta source observations, controls and blind decisions](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
