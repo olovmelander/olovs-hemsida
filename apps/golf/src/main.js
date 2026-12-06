@@ -71,7 +71,7 @@ import { TAU, clampf, hyp, lerp, smooth, rightOf, polyLen, alongLine, lineBearin
    threshold, or feeds a smoothstep that has saturated, passes the threshold
    and stops paying for an answer it would not use. */
 import { ringSDIndexed as ringSD, distToLineIndexed as distToLine, inRingIndexed } from './engine/ring-index.mjs';
-import { bakeImpostorAtlas, createImpostorMaterial, setBareBranchBlending, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
+import { bakeImpostorAtlas, createImpostorMaterial, setBareBranchBlending, inspectBareBranchBlending, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
 import { makeGhibliFoliageMaterial, makeGhibliBirchBarkMaterial, setFoliageLighting, foliageBack, barkSurface, shadeShrubSprigs } from './engine/ghibli-foliage-material.mjs';
 import { treeTemplateBounds, includeTreeBounds } from './engine/tree-bounds.mjs';
 import { drawOutOfBoundsOverlay } from './engine/ob-map-overlay.mjs';
@@ -13045,6 +13045,7 @@ window.V3D = {
   chooseLight: name => chooseLight(name),
   /* winter on the scene: whether snow lies and the broadleaves are bare, and their impostors' last bake (applyWinter) */
   winter: () => ({ on: SNOW_ON, snow: WINTER.snow, bare: WINTER.bare, bareDrawn: WINTER.bareDrawn, pending: WINTER.rebake,
+    branchCoverage: TEMPORAL_AA && WINTER.bareDrawn ? inspectBareBranchBlending(scene) : null,
     rebakes: WINTER.rebakes, rebakeMs: WINTER.rebakeMs, crowns: WINTER.crowns.length, impostors: WINTER.impostors.length,
     cover: WINTER.cover.length, water: WINTER.water.length }),
   /* Read and drive the developer overlay from a harness or the console:

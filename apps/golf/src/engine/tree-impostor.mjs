@@ -26,6 +26,7 @@ import {
 import { treeFadeMask, createFadeAttribute } from './tree-fade.mjs';
 import { paintedFoliageColour, foliageLight, foliageSurfacePigment, foliageFacingSun, leafNormal, crownSunToward, IMPOSTOR_BACK_EDGE } from './ghibli-foliage-material.mjs';
 import { coverOpaqueBackdrop } from './msaa-coverage.mjs';
+import { isBroadleaf } from './snow.mjs';
 
 /** The harness's debug switch for materials built with `debug: true`:
  *  0 view-space normal, 1 dot(normal, view) in world, 2 the same in the
@@ -420,6 +421,21 @@ export function setBareBranchBlending(material, bare) {
     enableImpostorCoverage(material);
   }
   material.needsUpdate = true;
+}
+
+/** Inspect the actual scene batches so a missed near or vista material fails
+ * the ordinary winter capture even when the underlying atlas was baked bare. */
+export function inspectBareBranchBlending(scene) {
+  let checked = 0;
+  const opaque = [];
+  scene.traverse(mesh => {
+    const material = mesh.material, key = material?.userData?.foliageKey;
+    if (!mesh.name.includes('impostor') || !key || !isBroadleaf(key)) return;
+    checked++;
+    if (!material.transparent || material.depthWrite || material.alphaToCoverage ||
+        material.blending !== THREE.NormalBlending) opaque.push(mesh.name);
+  });
+  return { checked, opaque };
 }
 
 /**
