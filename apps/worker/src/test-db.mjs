@@ -7,6 +7,7 @@ export function createTestDb() {
   sql.exec(readFileSync(new URL('../migrations/0002_active_rounds.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0003_social_and_course_stats.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0004_hcp_and_sharing.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0005_favorite_clubs.sql', import.meta.url), 'utf8'));
   return {
     sql,
     prepare(query) {
