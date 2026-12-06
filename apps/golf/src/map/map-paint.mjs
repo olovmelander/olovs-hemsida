@@ -6,6 +6,7 @@
    shaded: the shader lays the sun and the relief over it. A second, smaller
    picture says what each surface is (water, mown turf, sand), so the shader can
    give each its own finish. */
+import { SURFACE } from '../engine/surface.js';
 import { softened } from './softened-ring.mjs';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { drawShores, shoreSprites } from './map-shores.mjs';
@@ -64,6 +65,9 @@ export const MAP_COLOURS = Object.freeze({
   wire: 'rgba(30,32,34,.5)',
   road: '#5f615e',
   roadEdge: '#454744',
+  gravel: '#a29e90',
+  dirt: '#827358',
+  mud: '#706452',
   path: '#8d9383',
   pathEdge: '#6a7361',
   building: '#4d4a45',
@@ -73,6 +77,12 @@ export const MAP_COLOURS = Object.freeze({
   green: '#b1dc95',
   collar: '#84b25c',
 });
+
+const TRANSPORT_COLOURS = Object.freeze({
+  [SURFACE.ASPHALT]: MAP_COLOURS.road, [SURFACE.GRAVEL]: MAP_COLOURS.gravel,
+  [SURFACE.DIRT]: MAP_COLOURS.dirt, [SURFACE.MUD]: MAP_COLOURS.mud,
+});
+const transportColour = surface => TRANSPORT_COLOURS[surface] ?? MAP_COLOURS.gravel;
 
 const LANDUSE_COLOURS = Object.freeze({
   farmland: MAP_COLOURS.field,
@@ -132,6 +142,10 @@ export { softened };
 
 const shape = (points, path, pad = 0) => ({ path, ...box(points, pad) });
 const polygons = (rings, pad = 0) => rings.map(ring => shape(ring, ringPath(ring), pad));
+const transportPaths = (rows, width) => rows.map(item => ({
+  ...shape(item.line, linePath(item.line), (item.width ?? width) / 2),
+  width: item.width ?? width, colour: transportColour(item.surface),
+}));
 const islanded = groups => groups.map(rings => shape(rings[0], islandedPath(rings)));
 
 function rangePasses({ ring, axis }) {
@@ -343,7 +357,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     grass: polygons(f.grass),
     openSand: polygons(f.openSand),
     wasteAreas: islanded(f.wasteAreas ?? []),
-    hardstandings: islanded(f.hardstandings ?? []),
+    hardstandings: islanded(f.hardstandings ?? []).map((item, i) => ({ ...item, colour: transportColour(f.hardstandingSurfaces?.[i]) })),
     rock: polygons(f.rock),
     /* Only the ground's own picture can tell the sea from the land inside such a ring. */
     /* An island in a lake is land: its ring is a hole in the lake's (?waterislands=0 is the lake whole). */
@@ -378,10 +392,10 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
     courts: polygons(f.courts),
     roofs: polygons(f.roofs),
     solar: polygons(f.solar),
-    roads: f.roads.map(item => ({ ...shape(item.line, linePath(item.line), 8), width: item.width ?? 5 })),
-    tracks: f.tracks.map(item => ({ ...shape(item.line, linePath(item.line), 4), width: item.width ?? 2.6 })),
-    paths: f.paths.map(item => ({ ...shape(item.line, linePath(item.line), 3), width: item.width ?? 2 })),
-    parking: polygons(f.parking),
+    roads: transportPaths(f.roads, 5),
+    tracks: transportPaths(f.tracks, 2.6),
+    paths: transportPaths(f.paths, 2),
+    parking: f.parking.map((ring, i) => ({ ...shape(ring, ringPath(ring)), colour: transportColour(f.parkingSurfaces?.[i]) })),
     buildings: polygons(f.buildings),
     otherFairways: polygons(f.otherFairways.map(ring => softened(ring)), 12),
     otherTees: polygons(f.otherTees, 4),
@@ -531,11 +545,22 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       stroke(layers.railways, MAP_COLOURS.sleeper, () => 2.6);
       ctx.setLineDash([]);
 
-      stroke(layers.roads, MAP_COLOURS.roadEdge, item => item.width + 1.4);
-      stroke(layers.roads, MAP_COLOURS.road, item => item.width);
-      stroke(layers.tracks, MAP_COLOURS.pathEdge, item => item.width + 0.8);
-      stroke(layers.tracks, MAP_COLOURS.path, item => item.width);
-      fill(layers.parking, MAP_COLOURS.road);
+      const strokeTransport = items => {
+        for (const item of items) if (touches(item)) {
+          ctx.strokeStyle = item.colour;
+          ctx.lineWidth = Math.max(item.width, pixels(0.8));
+          ctx.stroke(item.path);
+        }
+      };
+      strokeTransport(layers.roads);
+      strokeTransport(layers.tracks);
+      const fillTransport = items => {
+        for (const item of items) if (touches(item)) {
+          ctx.fillStyle = item.colour;
+          ctx.fill(item.path, 'evenodd');
+        }
+      };
+      fillTransport(layers.parking);
       stroke(layers.piers, MAP_COLOURS.pier, () => 3);
       stroke(layers.cartParks, MAP_COLOURS.road, () => 3);
       stroke(layers.bridges, MAP_COLOURS.roadEdge, () => 0.7);
@@ -584,9 +609,8 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
         }
       }
 
-      stroke(layers.paths, MAP_COLOURS.pathEdge, item => item.width + 0.7);
-      stroke(layers.paths, MAP_COLOURS.path, item => item.width);
-      fill(layers.hardstandings, MAP_COLOURS.path);
+      strokeTransport(layers.paths);
+      fillTransport(layers.hardstandings);
       fill(layers.paved, MAP_COLOURS.path);
       fill(layers.bareGround, MAP_COLOURS.rock);
       fill(layers.courts, MAP_COLOURS.court);

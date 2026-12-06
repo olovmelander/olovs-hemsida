@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { parseChunkEnvelope } from '../../../../packages/course-v2/chunk.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { nearestHole } from '../engine/caddie.js';
+import { fitLine } from '../engine/exact-class-sdf.mjs';
 import { inRing, ringSD } from '../engine/geom.js';
 import { matLineFaces, measuredMatLine } from '../engine/range-mat-line.mjs';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
@@ -80,6 +81,43 @@ function miniGround() {
 
 const everyPlane = () => [[0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1]];
 const coverage = patches => patches.reduce((sum, { node, span }) => sum + (node.size * span) ** 2, 0);
+
+describe('core transport in the walking map', () => {
+  it.each([
+    ['tjusta', 'w189731690-after-survey', MAP_COLOURS.gravel],
+    ['bro-hof-stadium', 'w14591098', MAP_COLOURS.road],
+    ['bro-hof-stadium', 'w14591280', MAP_COLOURS.gravel],
+  ])('draws the detailed road through its surveyed vertices on %s (%s)', (slug, id, colour) => {
+    let source;
+    const course = courseFor(slug, vectors => { source = vectors.infra.roads.find(road => road.id === id); });
+    const target = course.features.roads.find(road => road.id === id);
+    const expected = fitLine(source.line, { cornerDeg: 60, chordError: 0.05 }).map(p => course.frame.toWorld(...p));
+    expect(target.line).toEqual(expected);
+    expect(target.line.length).toBeGreaterThan(source.line.length);
+    const paints = paintTiles(course, [expected.at(-3)]).flatMap(tile => tile.colour);
+    const hits = paints.filter(call => call.method === 'stroke' && call.rings[0].length === expected.length
+      && call.rings[0][0][0] === expected[0][0] && call.rings[0][0][1] === expected[0][1]);
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ width: target.width, colour });
+    expect(hits[0].rings[0]).toEqual(expected);
+  });
+
+  it('uses the parking surface assigned by the pack and preserves the photographed junction', () => {
+    const make = surface => {
+      let lot;
+      const course = courseFor('tjusta', vectors => {
+        lot = vectors.infra.parking.find(item => item.id === 'w189730446');
+        lot.surface = surface;
+      });
+      const ring = lot.ring.map(p => course.frame.toWorld(...p));
+      const paints = paintTiles(course, [ring[0]])[0].colour;
+      return paints.find(call => call.method === 'fill' && call.rings[0].length === ring.length
+        && call.rings[0][0][0] === ring[0][0] && call.rings[0][0][1] === ring[0][1])?.colour;
+    };
+    expect(make('unknown')).toBe(MAP_COLOURS.gravel);
+    expect(make('asphalt')).toBe(MAP_COLOURS.road);
+  });
+});
 
 describe('choosing tiles', () => {
   it('links the ground into a quadtree by position', () => {

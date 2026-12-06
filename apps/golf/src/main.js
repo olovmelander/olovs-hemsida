@@ -97,7 +97,7 @@ import { buildCoastalWater, buildSeaShoreField, SEA_SHORE } from './engine/coast
 import { coastalWorldBounds, seaLevelInWorld, excludeOceanFromFlatWater } from './engine/coastal-runtime.mjs';
 import { createCoastalTerrainMask } from './engine/coastal-terrain-mask.mjs';
 import { buildGroundSurfaceFeatures, mappedPathSurface, isTurfRangeTarget, mappedLineHalfWidth } from './engine/surface-features.mjs';
-import { roadSurface, parkingSurface, splitRoadCoverage } from './engine/road-surface.mjs';
+import { fittedTransportLine, roadSurface, parkingSurface, splitRoadCoverage } from './engine/road-surface.mjs';
 import { createRoadAsphalt, createRoadGravel, createBridgeFinish, loadBridgeRelief, createRetainingWallFinish, loadBankGranite } from './engine/road-material.mjs';
 import { measuredRoofGeometry } from './engine/measured-roof.mjs';
 import { createWoodlandContextSampler, woodlandSpeciesPrior } from './engine/woodland-context.mjs';
@@ -177,7 +177,6 @@ import { createPackedGroundDetailTexture } from './engine/ground-detail-upload.m
 import { bindCameraGestureInterrupt } from './engine/camera-gesture-interrupt.mjs';
 import { renderActivePipeline as renderPipeline } from './engine/active-render-pipeline.mjs';
 import { smoothShore, curveShore } from './engine/ring-smoothing.mjs';
-import { fitLine } from './engine/exact-class-sdf.mjs';
 import { smoothMownEdges } from './engine/ring-smoothing.mjs';
 import { deriveTeeBearings, inferSynthTeePads } from './engine/tee-pads.mjs';
 import { deriveTeePlayingPositions } from './engine/tee-playing-position.mjs';
@@ -1194,7 +1193,7 @@ function reachWaters(bodies, heightAt, near = null) {
     for (const group of ['roads', 'tracks', 'paths', 'railway']) {
       for (const item of M.infra[group] || []) {
         if (!(item?.line?.length > 2)) continue;
-        item.line = fitLine(item.line, { cornerDeg: 60, chordError: 0.05 });
+        item.line = fittedTransportLine(item.line);
         linesCurved++;
       }
     }

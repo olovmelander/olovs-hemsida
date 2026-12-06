@@ -16,8 +16,9 @@ import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
 import { clubRecord } from './map-club-buildings.mjs';
 import { rangeMowing } from '../engine/range-mowing.mjs';
-import { isTurfRangeTarget } from '../engine/surface-features.mjs';
+import { isTurfRangeTarget, mappedPathSurface } from '../engine/surface-features.mjs';
 import { measuredMatLine } from '../engine/range-mat-line.mjs';
+import { fittedTransportLine, roadSurface, parkingSurface } from '../engine/road-surface.mjs';
 import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
@@ -124,9 +125,10 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
   const photographedMats = measuredMatLine(scenery.rangeFacilities);
-  const lines = items => (items ?? [])
+  const lines = (items, { fit = false, surface = false } = {}) => (items ?? [])
     .filter(item => validRing(item?.line, 2))
-    .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
+    .map(item => ({ line: placeAll(fit ? fittedTransportLine(item.line) : item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
+      ...(surface ? { surface: roadSurface(item) } : {}),
       ...(item.id ? { id: item.id } : {}) }));
   const streams = vectors.streams ?? [];
   const surveyedWater = streams.filter(stream => !stream.contextOnly && stream.reviewedBanks?.length >= 2).map(stream => ({
@@ -137,7 +139,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
   const traced = Object.fromEntries(Object.values(TRACED_SURFACES).map(name => [name, []]));
-  const rangeMarkers = [], practice = new Map();
+  const rangeMarkers = [], hardstandingSurfaces = [], practice = new Map();
   // Older packs list the same outer ring under practiceGreens and mappedFeatures.
   // The mapped polygon also carries its islands; keep that representation.
   for (const item of scenery.practiceGreens ?? []) {
@@ -156,13 +158,17 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     const islands = islanded[ISLANDED_SURFACES[item.kind]];
     if (islands) {
       const list = (item.rings ?? []).filter(ring => validRing(ring)).map(placeAll);
-      if (list.length) islands.push(list);
+      if (list.length) {
+        islands.push(list);
+        if (item.kind === 'hardstanding') hardstandingSurfaces.push(mappedPathSurface(item));
+      }
       continue;
     }
     const layer = item.kind === 'range_target_surface' && item.material === 'dark-marker'
       ? rangeMarkers : traced[TRACED_SURFACES[item.kind]];
     if (layer) layer.push(...(item.rings ?? (item.ring ? [item.ring] : [])));
   }
+  const parking = (infra.parking ?? []).filter(lot => validRing(ringOf(lot)));
   const power = [infra.power, far?.power];
   const allBuildings = [...(infra.farB ?? []), ...(far?.buildings ?? [])].filter(box => box.length >= 5 && box.slice(0, 5).every(Number.isFinite));
 
@@ -174,7 +180,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     scrub: rings(veg.scrub),
     wetland: rings(veg.wetland),
     openSand: rings(veg.sand),
-    ...islanded,
+    ...islanded, hardstandingSurfaces,
     rock: rings(veg.rock),
     water: [...(vectors.water ?? []), ...surveyedWater, ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
@@ -185,10 +191,12 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
         /* a pack's own body, known by its outline as the shores were baked from it */
         shoreKey: vectors.water?.includes(item) ? { points: item.ring.length, first: item.ring[0] } : null })),
     streams: lines(streams.filter(stream => !stream.reviewedBanks?.length && stream.waterSurfaceStatus !== 'no-distinct-open-water')),
-    roads: lines([...(infra.roads ?? []), ...(far?.roads ?? []).map(road => ({ ...road, w: ROAD_WIDTHS[road.kind] ?? 5 }))]),
-    tracks: lines(infra.tracks),
-    paths: lines(infra.paths),
-    parking: rings(infra.parking),
+    roads: [...lines(infra.roads, { fit: true, surface: true }),
+      ...lines((far?.roads ?? []).map(road => ({ ...road, w: ROAD_WIDTHS[road.kind] ?? 5 })), { surface: true })],
+    tracks: lines(infra.tracks, { fit: true, surface: true }),
+    paths: lines(infra.paths, { fit: true, surface: true }),
+    parking: parking.map(lot => placeAll(ringOf(lot))),
+    parkingSurfaces: parking.map(parkingSurface),
     buildings: rings([...(infra.buildings ?? []), ...(far?.landmarks ?? [])]),
     /* Everything beyond the extract: thousands of boxes, kept as bare corners. */
     farBuildings: allBuildings.map(box => placeAll(buildingCorners(box))),
@@ -223,7 +231,7 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     bridgeLines: lines((infra.bridges ?? []).filter(item => !validRing(item?.ring))),
     bulkheads: lines(infra.bulkheads),
     drains: lines([...(infra.drainage ?? []), ...tracedLines]),
-    railways: lines([...(infra.railway ?? []), ...(far?.railway ?? [])]),
+    railways: [...lines(infra.railway, { fit: true }), ...lines(far?.railway)],
     piers: lines([...(infra.piers ?? []), ...(far?.piers ?? [])]),
     barriers: lines(infra.barriers),
     lifts: lines(far?.lifts),
