@@ -21,6 +21,13 @@ export function assessGreenEdges(surfaces, evidence, exported = null) {
       || !evidence.sourceId || surfaces.provenance?.imagery !== evidence.sourceId
       || !digest(evidence.sha256) || surfaces.provenance.imagerySha256?.[evidence.tile] !== evidence.sha256)
       throw Error('Missing or changed dated green edge evidence');
+    const tiles = new Set([evidence.tile]);
+    for (const tile of evidence.additionalTiles ?? []) {
+      if (tiles.has(tile.tile) || tile.captured !== evidence.captured || !digest(tile.sha256)
+        || surfaces.provenance.imagerySha256?.[tile.tile] !== tile.sha256)
+        throw Error('Missing, duplicate or changed tracing tile ' + tile.tile);
+      tiles.add(tile.tile);
+    }
     const greens = surfaces.features.filter(f => f.properties.kind === 'green');
     const byId = new Map(greens.map(f => [f.id, f]));
     if (byId.size !== greens.length) throw Error('Duplicate green identity');
@@ -30,7 +37,7 @@ export function assessGreenEdges(surfaces, evidence, exported = null) {
       preserveMappedBoundaries: exported.vectors.infra?.preserveMappedBoundaries === true }).holes;
     for (const arc of evidence.arcs) {
       const f = byId.get(arc.featureId);
-      if (!f || !arc.id || seen.has(arc.id) || !arc.stations?.length || !['north', 'south', 'west', 'east'].includes(arc.side))
+      if (!f || !arc.id || !tiles.has(arc.tile ?? evidence.tile) || seen.has(arc.id) || !arc.stations?.length || !['north', 'south', 'west', 'east'].includes(arc.side))
         throw Error('Invalid green arc or missing feature ' + arc.featureId);
       seen.add(arc.id);
       measured.add(f.id);
@@ -64,7 +71,7 @@ export function assessGreenEdges(surfaces, evidence, exported = null) {
           const value = coordinateAt(boundary, station, arc.side);
           const ok = value !== null && (value - putting) * direction > 0 && (collar - value) * direction > 0
             && inRing(inside[0], inside[1], boundary) && !inRing(outside[0], outside[1], boundary);
-          report.samples.push({ featureId: f.id, hole: f.properties.hole, arc: arc.id, mode, station, putting, collar,
+          report.samples.push({ featureId: f.id, hole: f.properties.hole, arc: arc.id, tile: arc.tile ?? evidence.tile, mode, station, putting, collar,
             coordinate: value === null ? null : round(value), ok });
           if (!ok) report.errors.push(`${mode} ${f.id} ${arc.side} at ${station}: ${value === null ? 'no crossing' : round(value)} outside open putting/collar bracket ${putting} to ${collar}`);
         }
@@ -99,12 +106,20 @@ export function greenEdgeAssessment(buildDir, { pack, surfacesPath } = {}) {
     }
     const evidence = read(path.resolve(root, route.greenEdgeEvidence));
     if (!evidence.comparison || evidence.comparison.captured === evidence.captured) throw Error('Green edge comparison needs a separately dated photograph');
-    for (const flight of [evidence, evidence.comparison]) {
+    for (const flight of [evidence, ...(evidence.additionalTiles ?? []), evidence.comparison]) {
       const ledger = read(path.resolve(root, flight.acquisition));
       const tile = ledger.windows?.find(w => w.rasterFile === flight.tile);
       if (!date(flight.captured) || !digest(flight.sha256) || tile?.sha256 !== flight.sha256
         || !tile.sources?.some(s => s.capturedAt?.startsWith(flight.captured)))
         throw Error('Green edge evidence does not match the acquisition record for ' + flight.tile);
+      const [west, south, east, north] = tile.boundsEpsg3006;
+      for (const arc of evidence.arcs.filter(a => flight === evidence.comparison || (a.tile ?? evidence.tile) === flight.tile)) {
+        const eastWest = ['east', 'west'].includes(arc.side);
+        for (const { station, collar, putting } of arc.stations) for (const cross of [collar, putting]) {
+          const [e, n] = eastWest ? [cross, station] : [station, cross];
+          if (e < west || e > east || n < south || n > north) throw Error(arc.id + ' outside ' + flight.tile);
+        }
+      }
     }
     const surfaces = read(surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson'));
     const exported = pack && { frame: read(inputPath).frame, model: read(path.join(build, 'course-model.json')),
