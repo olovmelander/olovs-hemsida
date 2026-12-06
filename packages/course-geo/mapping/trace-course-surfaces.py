@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +26,8 @@ from shapely.ops import substring, unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
+
+from fairway_edge_fit import fit_edge, seed_hash, validate_decisions
 
 TURF_RES = 0.4
 
@@ -556,14 +559,42 @@ def main():
     if edge:
         made = snap_fairways(made, fimages, [f['sourceId'] for f in flights], edge, ctx)
     mower = (fw or {}).get('mowerRadiusMetres')
+    edge_context = osm_index(cfg['fairwayEdgeContext']) if cfg.get('fairwayEdgeContext') else {}
+    protected = unary_union([ctx['bunkerAvoid'], *ctx['fairwayExclude'],
+        *[g for course in courses for g in course['out']['greens'].values()],
+        *[p['poly'] for course in courses for pads in course['out']['pads'].values() for p in pads],
+        *[geom.buffer(1) if geom.geom_type.endswith('LineString') else geom for tags, geom in edge_context.values()
+          if tags.get('highway') or tags.get('waterway') in ('ditch', 'drain') or tags.get('golf') == 'driving_range']])
+    piece_counts = {}
+    retired = {}
     for c, hn, poly, st in made:
         if mower:
             poly = tt.largest(tt.mower_smooth(poly, mower).difference(ctx['bunkerAvoid'])) or poly
             st = {**st, 'mowerRadius': mower}
         if poly is None or poly.area < 150:
             continue
-        k = 1 + sum(1 for f in c['out']['features'] if f['properties']['kind'] == 'fairway' and f['properties']['hole'] == hn)
-        c['out']['features'].append(tt.feature(f"{c['prefix']}-fairway-{hn:02d}-{k}", 'fairway', Polygon(poly.exterior), hole=hn,
+        identity = (c['slug'], hn)
+        k = piece_counts[identity] = piece_counts.get(identity, 0) + 1
+        fid = f"{c['prefix']}-fairway-{hn:02d}-{k}"
+        poly = Polygon(poly.exterior)
+        if c.get('fairwayEdgeEvidence') and c.get('fitFairwayEdges', True):
+            # Start at the final, centimetre-rounded polygon. All checks see the same geometry the compiler reads.
+            poly = shape(tt.feature(fid, 'fairway', poly)['geometry'])
+            retirement = c['out']['dec'].get('retiredFairways', {}).get(fid)
+            if retirement:
+                if (retirement.get('seedSha256') != seed_hash(poly) or not retirement.get('reason')
+                        or not retirement.get('reviewer') or not retirement.get('sources')):
+                    raise ValueError(f'{fid}: the fairway retirement lacks evidence or its seed changed')
+                retired.setdefault(c['slug'], []).append({'featureId': fid, **retirement})
+                c['out']['report'].append(dict(hole=hn, kind='fairway', id=fid, retired=retirement))
+                continue
+            decision = c['out']['dec'].get('reviewedFairwayEdges', {})
+            reviewed = decision.get(fid, [])
+            validate_decisions(reviewed, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
+            seed_digest = seed_hash(poly)
+            poly, fit = fit_edge(poly, imagery, protected, reviewed)
+            st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}
+        c['out']['features'].append(tt.feature(fid, 'fairway', poly, hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
         c['out']['report'].append(dict(hole=hn, kind='fairway', area=round(poly.area), **st))
     for k, s in enumerate(kept, 1):
@@ -586,15 +617,34 @@ def main():
             provenance['fairwayShape'] = fsplit
     for c in courses:
         out, where = c.pop('out'), Path(c['outDir'])
-        tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=provenance))
+        course_provenance = dict(provenance)
+        retirements = retired.get(c['slug'], [])
+        if {item['featureId'] for item in retirements} != set(out['dec'].get('retiredFairways', {})):
+            raise ValueError(f"{c['slug']}: a reviewed fairway retirement did not match a seed")
+        if retirements:
+            course_provenance['retiredFairways'] = retirements
+        tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=course_provenance))
         feats = sorted(out['features'], key=lambda f: (f['properties']['hole'] if f['properties']['hole'] is not None else 99, f['properties']['kind'], f['id']))
-        tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=provenance))
+        tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'trace-report.json', dict(schemaVersion=1, slug=c['slug'], classifierAccuracy=dict(zip(('green', 'fairway', 'otherGrass'), [round(a, 4) for a in acc])),
-                                                       provenance=provenance, rows=out['report']))
+                                                       provenance=course_provenance, rows=out['report']))
+        unmatched = set(out['dec'].get('reviewedFairwayEdges', {})) - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
+        if unmatched:
+            raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
         counts = {}
         for f in feats:
             counts[f['properties']['kind']] = counts.get(f['properties']['kind'], 0) + 1
         print(c['slug'], counts)
+    # Write every layout before the diagnostic exit, including those sharing a classifier with a failing layout.
+    status = 0
+    for c in courses:
+        if c.get('fairwayEdgeEvidence'):
+            checked = subprocess.run(['node', str(Path(__file__).with_name('fairway-edge.mjs')), '--check',
+                                      '--surfaces', str(Path(c['outDir']) / 'playing-surfaces.geojson'),
+                                      '--evidence', c['fairwayEdgeEvidence']])
+            status = max(status, checked.returncode)
+    if status:
+        raise SystemExit(status)
 
 
 if __name__ == '__main__':

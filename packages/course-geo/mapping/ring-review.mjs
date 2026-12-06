@@ -3,7 +3,7 @@
    written verdict.
 
    node packages/course-geo/mapping/ring-review.mjs --build <build dir>            which rings need a look, and the command that draws them
-   node packages/course-geo/mapping/ring-review.mjs --build <build dir> --record --reviewer "<who, on what>" [--redrawn id,id] [--accept id="why" ...]
+   node packages/course-geo/mapping/ring-review.mjs --build <build dir> --record --looked <attendance.json> [--accept id="why" ...]
    node packages/course-geo/mapping/ring-review.mjs --build <build dir> --second <verdicts.json>      a second reviewer's doubts
    node packages/course-geo/mapping/ring-review.mjs --build <build dir> --resolve id="why the ring stands"   answer one of them
    node packages/course-geo/mapping/ring-review.mjs --build <build dir> --fault id="what is wrong, and what will put it right"
@@ -34,11 +34,15 @@
    right yet, and it is kept as a FAULT with what will put it right (--fault). A fault is not hidden: the ground's
    walkthrough prints every one. An answered doubt stays answered while its ring stays where it was, also when a
    later second look raises it again. What the reviewer could not judge (shade, crowns) is kept beside the doubts.
-   A second look is not required of a build; once recorded, it binds. */
+   Both looks require the manifest of the pictures presented by render-ring-sheets.py. The reviewer returns
+   its manifestSha256, reviewer, reviewedOn, sheets and the number of panels looked at on each sheet.
+   At import the file checks each sheet's bytes. Only the receipts, with photo hashes and panel scales,
+   follow the ground into CI. An earlier review without these receipts remains history. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { deflateRawSync, inflateRawSync } from 'node:zlib';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const RING_SCORE_LINE = 2.2;
@@ -108,7 +112,6 @@ export function ringsToLookAt(surfaces, review) {
   const seen = review && (review.photo ?? null) === photoOf(surfaces) ? review.seen ?? {} : {};
   return surfaces.features.filter(f => !lookHolds(seen[f.id], ringSignature(f))).map(f => f.id);
 }
-const signatures = surfaces => Object.fromEntries(surfaces.features.map(f => [f.id, ringSignature(f)]).sort(([a], [b]) => (a < b ? -1 : 1)));
 
 /** The tees and greens whose edge the photo did not bear out, by ring id. */
 export function ringsUnderTheLine(trace, prefix) {
@@ -126,27 +129,327 @@ export function ringCounts(surfaces) {
 
 const listed = ids => `${ids.slice(0, 8).join(', ')}${ids.length > 8 ? `, and ${ids.length - 8} more` : ''}`;
 
-/** Why a review does not hold for these outlines, as a list (empty when it holds). */
-export function reviewProblems(build, review, surfaces, trace) {
+const HASH = /^[a-f0-9]{64}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const sentence = value => typeof value === 'string' && value.trim().length >= 20;
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const assertThat = (ok, why) => { if (!ok) throw new Error(why); };
+const byId = surfaces => new Map(surfaces.features.map(f => [f.id, f]));
+const panelsOf = batch => batch.sheets.flatMap(sheet => sheet.panels);
+
+// An area, a perimeter and a centre can all stay put while a notch moves. The compressed reference is the
+// public ring geometry on which this panel was drawn. Equal shapes compare as strings; only a changed ring
+// needs a geometric tolerance check. Compression is lossless and no aerial pixels enter the record.
+const encoded = new WeakMap();
+function shapeAtLook(feature) {
+  if (!encoded.has(feature)) encoded.set(feature, deflateRawSync(Buffer.from(JSON.stringify(feature.geometry.coordinates))).toString('base64'));
+  return encoded.get(feature);
+}
+
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function boundary(points) {
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++) lengths.push(lengths[i - 1] + dist(points[i], points[i - 1]));
+  const total = lengths.at(-1);
+  return { points, fractions: lengths.map(value => value / total) };
+}
+
+function position({ points, fractions }, fraction) {
+  const t = (fraction % 1 + 1) % 1;
+  let lo = 0, hi = fractions.length - 1;
+  while (hi > lo + 1) {
+    const mid = (lo + hi) >> 1;
+    if (fractions[mid] <= t) lo = mid; else hi = mid;
+  }
+  const span = fractions[hi] - fractions[lo], k = span > 0 ? (t - fractions[lo]) / span : 0;
+  return points[lo].map((x, i) => x + k * (points[hi][i] - x));
+}
+
+/** Match a closed boundary by distance along its length, allowing either winding or a new starting vertex.
+ * Between corresponding vertices each position is linear, so checking every vertex of BOTH curves bounds
+ * the displacement of the segments between them as well. Ambiguous correspondences ask for a new look. */
+function boundaryHolds(before, after) {
+  const limit = LOOK_HOLDS.movedMetres;
+  if (before.length === after.length && before.every((p, i) => dist(p, after[i]) <= limit)) return true;
+  const a = boundary(before), b = boundary(after), start = before[0];
+  for (let i = 1; i < after.length; i++) {
+    const [x, y] = after[i - 1], dx = after[i][0] - x, dy = after[i][1] - y, square = dx * dx + dy * dy;
+    if (!square) continue;
+    const k = Math.max(0, Math.min(1, ((start[0] - x) * dx + (start[1] - y) * dy) / square));
+    if (dist(start, [x + k * dx, y + k * dy]) > limit) continue;
+    const phase = b.fractions[i - 1] + k * (b.fractions[i] - b.fractions[i - 1]);
+    for (const sign of [1, -1]) {
+      if (before.every((p, j) => dist(p, position(b, phase + sign * a.fractions[j])) <= limit)
+        && after.every((p, j) => dist(p, position(a, sign * (b.fractions[j] - phase))) <= limit)) return true;
+    }
+  }
+  return false;
+}
+
+function shapeHolds(panel, feature) {
+  if (!panel || panel.kind !== feature.properties.kind || panel.geometryType !== feature.geometry.type
+    || !lookHolds(panel.seen, ringSignature(feature))) return false;
+  if (panel.shape === shapeAtLook(feature)) return true;
+  const before = decodeShape(panel.shape);
+  if (!before) return false;
+  const after = feature.geometry.coordinates;
+  if (feature.geometry.type === 'Point') return dist(before, after) <= LOOK_HOLDS.movedMetres;
+  // Compare exteriors with exteriors and inner rings with inner rings. A topology change is always a new look.
+  const polygons = shape => feature.geometry.type === 'Polygon' ? [shape] : shape;
+  const old = polygons(before), now = polygons(after);
+  return old.length === now.length && old.every((poly, i) => poly.length === now[i].length
+    && poly.every((ring, j) => boundaryHolds(ring, now[i][j])));
+}
+
+function decodeShape(encodedShape) {
+  try {
+    return JSON.parse(inflateRawSync(Buffer.from(encodedShape, 'base64'), { maxOutputLength: 16 * 1024 * 1024 }));
+  } catch {
+    return null;
+  }
+}
+
+/** The published record keeps only image identities. Neither the cache path nor the photo pixels leave the machine. */
+/** The registered acquisition pins let a clean checkout verify either photo year, including on an exported
+ * ground whose outlines carry no raster provenance. An undated input is identified explicitly by bytes. */
+export function reviewPhotoSources(config, acquisitions) {
+  if (!config?.imagery) return null;
+  const sources = {};
+  for (const record of acquisitions) for (const w of record.windows ?? []) {
+    if (!w.rasterFile || !HASH.test(w.sha256)) continue;
+    const days = [...new Set((w.sources ?? []).map(s => s.capturedAt?.slice(0, 10)).filter(Boolean))];
+    sources[w.rasterFile] = { sha256: w.sha256, days };
+  }
+  const names = rasters => rasters.map(f => path.win32.basename(f));
+  const groups = [config.imagery, ...(config.fairways?.flights ?? [])];
+  for (const [captured, rasters] of Object.entries(config.compare ?? {})) {
+    if (DAY.test(captured) && Array.isArray(rasters)) groups.push({ captured, rasters });
+  }
+  const dates = Object.fromEntries(groups.filter(g => g.captured && Array.isArray(g.rasters))
+    .map(g => [JSON.stringify(names(g.rasters).sort()), g.captured]));
+  return { primary: names(config.imagery.rasters), dates, sources };
+}
+
+function buildSurfaces(build, bytes = read(build + '/mapping/playing-surfaces.geojson')) {
+  const configFile = sheetConfigOf(build);
+  const config = configFile ? json(configFile) : null;
+  const directory = config?.groundId ? path.join(ROOT, 'geo_data/course-v2', config.groundId, 'acquisition') : null;
+  const records = directory && fs.existsSync(directory) ? fs.readdirSync(directory).filter(name => /^orthophoto-.*\.json$/.test(name))
+    .map(name => JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8'))) : [];
+  return { ...JSON.parse(bytes), reviewPhotoSources: reviewPhotoSources(config, records) };
+}
+
+function photoEvidence(photos, surfaces) {
+  assertThat(Array.isArray(photos) && photos.length, 'the sheets need their source photos');
+  const rules = surfaces.reviewPhotoSources;
+  const result = photos.map((photo, index) => {
+    assertThat(Array.isArray(photo?.files) && photo.files.length, 'a photo has no source files');
+    const files = photo.files.map(({ file, sha256 }) => {
+      assertThat(typeof file === 'string' && file.length && HASH.test(sha256), 'invalid photo filename or checksum');
+      return { file: path.win32.basename(file), sha256 };
+    });
+    assertThat(new Set(files.map(f => f.file)).size === files.length, 'duplicate photo filename');
+    const names = files.map(f => f.file);
+    if (rules) {
+      if (index === 0) assertThat(JSON.stringify(names) === JSON.stringify(rules.primary), 'the presented primary photo files/order differ from the trace configuration');
+      for (const f of files) {
+        const source = rules.sources[f.file];
+        if (source) assertThat(source.sha256 === f.sha256, f.file + ': photo differs from its acquisition');
+      }
+      const days = [...new Set(names.flatMap(name => rules.sources[name]?.days ?? []))];
+      const expected = rules.dates[JSON.stringify([...names].sort())] ?? (days.length === 1 ? days[0] : null);
+      if (expected) assertThat(photo.captured === expected, 'expected photo date ' + expected + ' for ' + names.join(', '));
+    }
+    assertThat(photo.captured == null || DAY.test(photo.captured), 'invalid photo capture date');
+    return { captured: photo.captured ?? null, ...(photo.captured ? {} : { dateStatus: 'unknown; identified by file checksum' }), files };
+  });
+  const primary = surfaces.provenance?.imagerySha256;
+  if (primary) {
+    const presented = new Map(result[0].files.map(file => [file.file, file.sha256]));
+    assertThat(Object.keys(primary).length === presented.size && Object.entries(primary).every(([file, sha]) => presented.get(path.win32.basename(file)) === sha),
+      'the primary photo differs from the one the outlines were traced on');
+  }
+  return result;
+}
+
+function checkPanel(panel, feature) {
+  assertThat(typeof panel?.id === 'string' && panel.id.length && ['Point', 'Polygon', 'MultiPolygon'].includes(panel.geometryType), 'invalid sheet panel identity or geometry');
+  if (feature) {
+    assertThat(feature.geometry.type === panel.geometryType, panel.id + ': panel geometry differs from the outline');
+    assertThat(panel.geometryType !== 'Point' || ['tee-mark', 'tee'].includes(feature.properties.kind), panel.id + ': unexpected point feature');
+  }
+  assertThat(Number.isFinite(panel.metresPerPixel) && panel.metresPerPixel > 0, panel.id + ': missing or invalid viewport scale');
+  const { bounds, pixels, metresPerPixel } = panel;
+  assertThat(Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite)
+    && Array.isArray(pixels) && pixels.length === 2 && pixels.every(n => Number.isSafeInteger(n) && n > 0)
+    && [0, 1].every(i => Math.abs(bounds[i + 2] - bounds[i] - pixels[i] * metresPerPixel) < 0.001), panel.id + ': invalid viewport dimensions');
+}
+
+function checkBatch(batch, surfaces, blind) {
+  assertThat(batch?.blind === blind && HASH.test(batch.manifestSha256), 'wrong look or missing sheet manifest identity');
+  assertThat(typeof batch.reviewer === 'string' && batch.reviewer.trim().length >= 12 && DAY.test(batch.reviewedOn), 'each look needs its reviewer and date');
+  photoEvidence(batch.photos, surfaces);
+  assertThat(Array.isArray(batch.sheets) && batch.sheets.length, 'the look contains no sheets');
+  const features = byId(surfaces);
+  for (const sheet of batch.sheets) {
+    assertThat(typeof sheet.file === 'string' && path.win32.basename(sheet.file) === sheet.file && /\.jpg$/i.test(sheet.file) && HASH.test(sheet.sha256),
+      'invalid sheet filename or checksum');
+    assertThat(Array.isArray(sheet.panels) && sheet.panels.length, sheet.file + ': no presented panels');
+    for (const panel of sheet.panels) checkPanel(panel, features.get(panel.id));
+  }
+}
+
+/** Read the renderer's manifest and the pictures beside it before giving a look any credit. A render may span
+ * several routings. Import just this routing's panels after validating the attendance for the entire manifest. */
+export function readSheetLook(manifestFile, attendance, { surfaces, slug, surfaceSha256, blind }) {
+  const bytes = fs.readFileSync(manifestFile), manifest = JSON.parse(bytes);
+  const manifestSha256 = sha256(bytes);
+  assertThat(manifest.schemaVersion === 1 && manifest.blind === blind, 'use the current manifest for the correct first or blind look');
+  assertThat(attendance?.manifestSha256 === manifestSha256, 'the reviewer did not identify this exact sheet manifest');
+  assertThat(manifest.surfaces?.[slug] === surfaceSha256 && HASH.test(surfaceSha256), slug + ': the outlines have changed since these sheets were drawn');
+  const photos = photoEvidence(manifest.photos, surfaces);
+  const batch = { manifestSha256, blind, reviewer: attendance.reviewer, reviewedOn: attendance.reviewedOn, photos, sheets: manifest.sheets };
+  checkBatch(batch, surfaces, blind);
+  const names = new Set(manifest.sheets.map(s => s.file));
+  assertThat(names.size === manifest.sheets.length, 'duplicate sheet filename');
+  assertThat(Array.isArray(attendance.sheets) && attendance.sheets.length === names.size && new Set(attendance.sheets).size === names.size
+    && attendance.sheets.every(name => names.has(name)), 'reviewed sheets differ from the manifest');
+  assertThat(attendance.looked && Object.keys(attendance.looked).length === names.size, 'missing or unexpected sheet attendance');
+  const features = byId(surfaces), seen = new Set(), sheets = [];
+  for (const sheet of manifest.sheets) {
+    assertThat(attendance.looked[sheet.file] === sheet.panels.length, sheet.file + ': reviewed panel count differs from the rendered sheet');
+    assertThat(sha256(fs.readFileSync(path.join(path.dirname(manifestFile), sheet.file))) === sheet.sha256, sheet.file + ': rendered sheet bytes changed');
+    for (const panel of sheet.panels) {
+      assertThat(!seen.has(panel.id), 'duplicate presented panel ' + panel.id);
+      seen.add(panel.id);
+    }
+    const panels = sheet.panels.filter(p => features.has(p.id)).map(p => {
+      const signature = ringSignature(features.get(p.id));
+      const [west, south, east, north] = signature.slice(4);
+      assertThat(west >= p.bounds[0] - 0.01 && south >= p.bounds[1] - 0.01 && east <= p.bounds[2] + 0.01 && north <= p.bounds[3] + 0.01, p.id + ': the viewport clips this feature');
+      const feature = features.get(p.id);
+      return { id: p.id, kind: feature.properties.kind, geometryType: p.geometryType, metresPerPixel: p.metresPerPixel, pixels: p.pixels, bounds: p.bounds,
+        seen: signature, shape: shapeAtLook(feature) };
+    });
+    if (panels.length) sheets.push({ file: sheet.file, sha256: sheet.sha256, panels });
+  }
+  for (const id of [...Object.keys(attendance.doubts ?? {}), ...Object.keys(attendance.cannotTell ?? {})]) {
+    assertThat(seen.has(id), 'reviewer named ' + id + ' outside the presented sheets');
+  }
+  assertThat(sheets.length, slug + ': none of the presented panels belongs to this routing');
+  return { ...batch, sheets };
+}
+
+function evidenceById(batches) {
+  const map = new Map();
+  for (const batch of batches ?? []) for (const panel of panelsOf(batch)) map.set(panel.id, { batch, panel });
+  return map;
+}
+
+function currentLooks(surfaces, review, blind) {
+  const ids = surfaces.features.map(f => f.id);
+  if (review?.schemaVersion !== 3 || review.photo !== photoOf(surfaces)) return ids;
+  const evidence = evidenceById(blind ? review.second?.evidence : review.evidence);
+  const invalid = new Set();
+  for (const batch of (blind ? review.second?.evidence : review.evidence) ?? []) {
+    try { photoEvidence(batch.photos, surfaces); }
+    catch { for (const p of panelsOf(batch)) invalid.add(p.id); }
+  }
+  return surfaces.features.filter(f => invalid.has(f.id) || !shapeHolds(evidence.get(f.id)?.panel, f)).map(f => f.id);
+}
+
+/** Keep the original sheet identity and scale of each still-current panel, including those from other sittings. */
+function keepEvidence(batches, keep) {
+  return (batches ?? []).flatMap(batch => {
+    const sheets = batch.sheets.flatMap(sheet => {
+      const panels = sheet.panels.filter(panel => keep.has(panel.id));
+      return panels.length ? [{ ...sheet, panels }] : [];
+    });
+    return sheets.length ? [{ ...batch, sheets }] : [];
+  });
+}
+
+function updateEvidence(before, look, surfaces, stale) {
+  const superseded = new Set([...stale, ...panelsOf(look).map(p => p.id)]);
+  const keep = new Set(surfaces.features.map(f => f.id).filter(id => !superseded.has(id)));
+  return [...keepEvidence(before, keep), look];
+}
+
+function evidenceErrors(build, batches, surfaces, blind) {
+  const ids = byId(surfaces), seen = new Set();
+  try {
+    assertThat(Array.isArray(batches), 'no sheet evidence recorded');
+    for (const batch of batches) {
+      checkBatch(batch, surfaces, blind);
+      for (const panel of panelsOf(batch)) {
+        assertThat(ids.has(panel.id) && !seen.has(panel.id), 'unexpected or duplicate presented panel ' + panel.id);
+        assertThat(Array.isArray(panel.seen) && panel.seen.length === 8 && panel.seen.every(Number.isFinite), panel.id + ': missing reviewed geometry');
+        seen.add(panel.id);
+      }
+    }
+    return [];
+  } catch (error) {
+    return [build + ': ' + (blind ? 'blind' : 'first') + ' look: ' + error.message];
+  }
+}
+
+/** The same outline and low-score checks apply to the historical record and to a current first look. */
+export function outlineRecordProblems(build, review, surfaces, trace) {
   const errors = [];
-  if (review.schemaVersion !== 2 || review.slug !== trace.slug) errors.push(`${build}: the ring review belongs to another course, or is in the form before 27 November 2026`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(review.reviewedOn ?? '') || typeof review.reviewer !== 'string' || review.reviewer.length < 12) errors.push(`${build}: the ring review needs a date and who looked, on what`);
-  const toLook = ringsToLookAt(surfaces, review);
-  if ((review.photo ?? null) !== photoOf(surfaces)) errors.push(`${build}: the outlines were traced on another photo than the one they were looked at on (${review.reviewedOn}); look at every ring on it and record it`);
-  else if (toLook.length) errors.push(`${build}: ${toLook.length} of ${surfaces.features.length} rings are new or have moved since the look of ${review.reviewedOn} (${listed(toLook)}); look at those and record it`);
-  const ids = new Set(surfaces.features.map(f => f.id));
-  for (const id of review.redrawn ?? []) if (!ids.has(id)) errors.push(`${build}: redrawn ring ${id} is not in the outlines`);
+  if (![2, 3].includes(review.schemaVersion) || review.slug !== trace.slug) errors.push(build + ': ring review version or course mismatch');
+  if (!DAY.test(review.reviewedOn ?? '') || typeof review.reviewer !== 'string' || review.reviewer.length < 12) errors.push(build + ': the ring review needs a date and who looked');
+  const moved = ringsToLookAt(surfaces, review);
+  if (review.photo !== photoOf(surfaces)) errors.push(build + ': the primary photo has changed since the first look');
+  else if (moved.length) errors.push(build + ': moved or missing first looks: ' + listed(moved));
+  const ids = byId(surfaces);
+  for (const id of review.redrawn ?? []) if (!ids.has(id)) errors.push(build + ': unknown redrawn ring ' + id);
   const low = ringsUnderTheLine(trace, prefixOf(surfaces));
-  for (const ring of low) if (!(typeof review.accepted?.[ring.id] === 'string' && review.accepted[ring.id].length >= 20)) errors.push(`${build}: ${ring.id} is under the line (dPrime ${ring.dPrime}${ring.kept ? `, kept ${ring.kept}` : ''}) and has no verdict`);
-  for (const id of Object.keys(review.accepted ?? {})) if (!low.some(ring => ring.id === id)) errors.push(`${build}: the review gives a verdict on ${id}, which is not under the line`);
+  for (const ring of low) if (!sentence(review.accepted?.[ring.id])) errors.push(build + ': ' + ring.id + ' is under the line and has no verdict');
+  for (const id of Object.keys(review.accepted ?? {})) if (!low.some(r => r.id === id)) errors.push(build + ': unexpected low-score verdict for ' + id);
   errors.push(...secondLookErrors(build, review, ids));
+  return errors;
+}
+
+/** Stage 3 requires exact first and blind presentation evidence even for a course originally built before this gate. */
+export function reviewProblems(build, review, surfaces, trace) {
+  const errors = outlineRecordProblems(build, review, surfaces, trace);
+  if (review.schemaVersion !== 3) return [...errors, build + ': historical record without sheet evidence; both first and blind looks are owed'];
+  const firstProblems = evidenceErrors(build, review.evidence, surfaces, false);
+  const blindProblems = evidenceErrors(build, review.second?.evidence, surfaces, true);
+  errors.push(...firstProblems, ...blindProblems);
+  if (!firstProblems.length) {
+    const owed = currentLooks(surfaces, review, false);
+    if (owed.length) errors.push(build + ': first look still owes ' + listed(owed));
+  }
+  if (!blindProblems.length) {
+    const owed = currentLooks(surfaces, review, true);
+    if (owed.length) errors.push(build + ': blind look still owes ' + listed(owed));
+    if (review.second.unseen?.length) errors.push(build + ': unseen by the blind reviewer: ' + listed(review.second.unseen));
+    if (!firstProblems.length) {
+      const first = evidenceById(review.evidence);
+      for (const [id, { batch }] of evidenceById(review.second.evidence)) {
+        if (first.get(id)?.batch.reviewer === batch.reviewer) errors.push(build + ': ' + id + ' needs an independent blind reviewer');
+      }
+    }
+  }
+  const ids = byId(surfaces);
+  errors.push(...secondLookErrors(build + ' first look', { second: review }, ids));
+  for (const [role, record] of [['first', review], ['blind', review.second]]) {
+    for (const [id, reason] of Object.entries(record?.cannotTell ?? {})) {
+      const disposition = record.cannotTellAnswers?.[id];
+      if (!ids.has(id) || typeof reason !== 'string' || reason.length < 10 || !disposition
+        || ![disposition.resolution, disposition.fault].some(sentence) || (disposition.resolution && disposition.fault)) {
+        errors.push(build + ': ' + role + ' cannot tell on ' + id + ' needs its own evidence-based resolution or stated source limitation');
+      }
+    }
+  }
   return errors;
 }
 
 /** Why a build's ring review does not hold, as a list (empty when it holds). */
 export function reviewErrors(build) {
   if (!fs.existsSync(path.join(ROOT, reviewPath(build)))) return [`${build}: no ring review; draw the sheets, look at them and record it`];
-  return reviewProblems(build, json(reviewPath(build)), json(`${build}/mapping/playing-surfaces.geojson`), traceOf(build));
+  return reviewProblems(build, json(reviewPath(build)), buildSurfaces(build), traceOf(build));
 }
 
 /** Why a recorded second look does not hold: one of its doubts is unanswered. */
@@ -191,21 +494,87 @@ export function carrySecondLook(second, moved, ids) {
     doubts: keep(second.doubts), cannotTell: Object.fromEntries(Object.entries(second.cannotTell ?? {}).filter(([id]) => ids.has(id) && !gone.has(id))) };
 }
 
-/** The first look, recorded: every ring of these outlines as it is now. A ring whose look still held keeps what
- * that look saw, and is not measured afresh: or a ring could creep a quarter of a metre a trace, each step under
- * what asks for a look, and be metres from where anyone looked at it. */
-export function recordLook(previous, surfaces, trace, { reviewer, reviewedOn, redrawn = null, accept = {} }) {
+/** Record the first look only for IDs actually presented. Incremental imports retain the other current panels. */
+export function recordLook(previous, surfaces, trace, { look, attendance = {}, redrawn = null, accept = {} }) {
+  checkBatch(look, surfaces, false);
   const ids = new Set(surfaces.features.map(f => f.id));
-  const moved = previous ? ringsToLookAt(surfaces, previous) : [];
-  const looked = new Set(previous ? moved : ids);
-  const seen = Object.fromEntries(Object.entries(signatures(surfaces)).map(([id, now]) => [id, looked.has(id) ? now : previous.seen[id]]));
-  const low = new Set(ringsUnderTheLine(trace, prefixOf(surfaces)).map(ring => ring.id));
-  const accepted = { ...(previous?.accepted ?? {}), ...accept };
+  const moved = previous?.schemaVersion === 3 ? currentLooks(surfaces, previous, false) : ringsToLookAt(surfaces, previous);
+  const stale = currentLooks(surfaces, previous, false);
+  const evidence = updateEvidence(previous?.evidence, look, surfaces, stale);
+  const panels = evidenceById(evidence);
+  const seen = Object.fromEntries([...panels].map(([id, { panel }]) => [id, panel.seen]).sort(([a], [b]) => a.localeCompare(b)));
+  const low = new Set(ringsUnderTheLine(trace, prefixOf(surfaces)).map(r => r.id));
+  const accepted = Object.fromEntries(Object.entries(previous?.accepted ?? {}).filter(([id]) => !moved.includes(id) && low.has(id)));
+  for (const [id, reason] of Object.entries(accept)) {
+    assertThat(low.has(id) && panels.has(id) && sentence(reason), 'invalid low-score disposition for ' + id);
+    accepted[id] = reason;
+  }
   const second = carrySecondLook(previous?.second, moved, ids);
-  return { schemaVersion: 2, slug: trace.slug, reviewedOn, reviewer, photo: photoOf(surfaces), seen,
-    redrawn: (redrawn ?? previous?.redrawn ?? []).filter(id => ids.has(id)),
-    accepted: Object.fromEntries(Object.entries(accepted).filter(([id]) => low.has(id)).sort(([a], [b]) => (a < b ? -1 : 1))),
-    ...(second ? { second } : {}) };
+  if (second) {
+    const blindOwed = new Set(currentLooks(surfaces, previous, true));
+    second.evidence = keepEvidence(second.evidence, new Set([...ids].filter(id => !blindOwed.has(id))));
+    second.unseen = [...blindOwed].sort();
+    second.cannotTellAnswers = Object.fromEntries(Object.entries(second.cannotTellAnswers ?? {}).filter(([id]) => id in second.cannotTell && !moved.includes(id)));
+  }
+  const findings = currentFindings(previous, attendance, new Set(panelsOf(look).map(p => p.id)), moved, ids);
+  return { schemaVersion: 3, slug: trace.slug, reviewedOn: look.reviewedOn, reviewer: look.reviewer, photo: photoOf(surfaces), seen, evidence, ...findings,
+    redrawn: (redrawn ?? previous?.redrawn ?? []).filter(id => ids.has(id)), accepted, ...(second ? { second } : {}) };
+}
+
+/** A blind verdict can answer only for sheets that the first look saw and the independent reviewer opened.
+ * Re-reviewing one panel cannot discard a doubt on another one. Water uses its own body/tile coverage workflow. */
+export function recordBlindLook(review, surfaces, look, verdicts) {
+  assertThat(review?.schemaVersion === 3, 'record the evidence for the first look before the blind look');
+  checkBatch(look, surfaces, true);
+  const firstOwed = new Set(currentLooks(surfaces, review, false)), first = evidenceById(review.evidence);
+  const presented = new Set(panelsOf(look).map(p => p.id));
+  for (const id of presented) {
+    assertThat(!firstOwed.has(id) && first.has(id), 'first look is owed on ' + id);
+    assertThat(first.get(id).batch.reviewer !== look.reviewer, id + ' needs an independent blind reviewer');
+  }
+  const previous = review.second;
+  const stale = currentLooks(surfaces, review, true);
+  const evidence = updateEvidence(previous?.evidence, look, surfaces, stale);
+  const covered = evidenceById(evidence);
+  const unseen = surfaces.features.map(f => f.id).filter(id => !covered.has(id)).sort();
+  const findings = currentFindings(previous, verdicts, presented, stale, new Set(surfaces.features.map(f => f.id)));
+  return { ...review, second: { reviewer: look.reviewer, reviewedOn: look.reviewedOn, unseen, ...findings, evidence } };
+}
+
+function currentFindings(previous, verdicts, presented, stale, ids) {
+  const kept = entries => Object.fromEntries(Object.entries(entries ?? {}).filter(([id]) => ids.has(id) && !stale.includes(id)));
+  const doubts = kept(previous?.doubts), cannotTell = kept(previous?.cannotTell), cannotTellAnswers = kept(previous?.cannotTellAnswers);
+  // A missing historical receipt is not a correction. Only a new reason or an explicit disposition changes
+  // a known fault, including one the reviewer did not repeat this sitting.
+  for (const [id, item] of Object.entries(previous?.doubts ?? {})) {
+    if (ids.has(id) && item.fault) doubts[id] = item;
+  }
+  for (const [id, reason] of Object.entries(verdicts.doubts ?? {})) {
+    if (!presented.has(id)) continue; // a shared manifest can contain the other routing
+    assertThat(typeof reason === 'string' && reason.trim().length >= 10, id + ': a doubt needs its reason');
+    if (doubts[id]?.reason !== reason || stale.includes(id)) doubts[id] = { reason, resolution: null, fault: null };
+  }
+  for (const [id, reason] of Object.entries(verdicts.cannotTell ?? {})) {
+    if (!presented.has(id)) continue;
+    assertThat(typeof reason === 'string' && reason.trim().length >= 10, id + ': cannot tell needs its reason');
+    if (cannotTell[id] !== reason || stale.includes(id)) delete cannotTellAnswers[id];
+    cannotTell[id] = reason;
+  }
+  return { doubts, cannotTell, cannotTellAnswers };
+}
+
+export function answerFinding(review, id, resolution, text, cannotTell = false, first = false) {
+  const second = first ? review : review?.second;
+  assertThat(review?.schemaVersion === 3 && second && sentence(text), 'a recorded look and an evidence-based answer of 20+ characters are required');
+  assertThat(['resolution', 'fault'].includes(resolution), 'unrecognised disposition');
+  if (cannotTell || (!second.doubts?.[id] && second.cannotTell?.[id])) {
+    assertThat(Object.hasOwn(second.cannotTell ?? {}, id), 'the second look has no cannot-tell on ' + id);
+    second.cannotTellAnswers ??= {};
+    second.cannotTellAnswers[id] = { resolution: null, fault: null, [resolution]: text };
+  } else {
+    assertThat(Object.hasOwn(second.doubts ?? {}, id), 'the second look has no doubt on ' + id);
+    Object.assign(second.doubts[id], { resolution: null, fault: null, [resolution]: text });
+  }
 }
 
 /** A recorded second look in numbers: its doubts that stand answered, and those kept as faults, by ring id. */
@@ -219,9 +588,9 @@ export function secondLookSummary(second) {
 
 /** What a build's looks still owe: the rings the first look has not seen as they are, and those the second has not. */
 export function looksOwed(build) {
-  const surfaces = json(`${build}/mapping/playing-surfaces.geojson`);
+  const surfaces = buildSurfaces(build);
   const review = fs.existsSync(path.join(ROOT, reviewPath(build))) ? json(reviewPath(build)) : null;
-  return { ids: surfaces.features.map(f => f.id), first: ringsToLookAt(surfaces, review), second: review?.second ? review.second.unseen ?? [] : null };
+  return { ids: surfaces.features.map(f => f.id), first: currentLooks(surfaces, review, false), second: currentLooks(surfaces, review, true) };
 }
 
 /** The trace configuration that draws a build's sheets: its own, or its ground's (two routings share one). */
@@ -251,29 +620,51 @@ export function tracedBuilds() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const build = flag('build');
-  if (!build) throw new Error('usage: ring-review.mjs --build <build dir> [--record --reviewer "<who, on what>" [--redrawn id,id] [--accept id="why" ...]]');
-  const surfaces = json(`${build}/mapping/playing-surfaces.geojson`), trace = traceOf(build), ids = new Set(surfaces.features.map(f => f.id));
-  const stored = () => (fs.existsSync(path.join(ROOT, reviewPath(build))) ? json(reviewPath(build)) : null);
-  const write = review => fs.writeFileSync(path.join(ROOT, reviewPath(build)), recordText(review));
-  const pairs = name => Object.fromEntries(argv.flatMap((arg, i) => { if (arg !== `--${name}`) return []; const [id, ...said] = argv[i + 1].split('='); return [[id, said.join('=')]]; }));
-  if (argv.includes('--record')) {
-    write(recordLook(stored(), surfaces, trace, { reviewer: flag('reviewer'), reviewedOn: flag('on') ?? new Date().toISOString().slice(0, 10),
-      redrawn: flag('redrawn') === null ? null : flag('redrawn').split(',').filter(Boolean), accept: pairs('accept') }));
-  }
-  if (flag('second') || flag('resolve') || flag('fault')) {
-    const review = stored();
-    if (!review) throw new Error(`${build}: record the first look before a second`);
-    if (flag('second')) {
-      const owed = ringsToLookAt(surfaces, review);
-      if (owed.length) throw new Error(`${build}: the first look has not seen ${owed.length} rings as they are now (${listed(owed)}); record it first`);
-      review.second = secondLook(JSON.parse(fs.readFileSync(flag('second'), 'utf8')), ids, review.second ?? null);
+  if (!build) throw new Error('usage: ring-review.mjs --build <build> [--record --looked <attendance.json> | --second <verdicts.json>] [--manifest <manifest.json>]');
+  const surfaceFile = path.join(ROOT, build, 'mapping/playing-surfaces.geojson');
+  const bytes = fs.readFileSync(surfaceFile), surfaces = buildSurfaces(build, bytes), trace = traceOf(build);
+  const reviewFile = path.join(ROOT, reviewPath(build));
+  const stored = () => fs.existsSync(reviewFile) ? JSON.parse(fs.readFileSync(reviewFile, 'utf8')) : null;
+  const pairs = name => Object.fromEntries(argv.flatMap((arg, i) => { if (arg !== '--' + name) return []; const [id, ...said] = argv[i + 1].split('='); return [[id, said.join('=')]]; }));
+  const configFile = sheetConfigOf(build);
+  const importLook = (name, blind) => {
+    const file = flag(name);
+    assertThat(file, '--' + name + ' needs the reviewer attendance JSON');
+    const attendance = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (flag('reviewer')) assertThat(attendance.reviewer === flag('reviewer'), 'reviewer does not match the attendance');
+    const firstBuild = configFile ? path.dirname(path.dirname(configFile)) : build;
+    const manifestFile = flag('manifest') || path.join(ROOT, firstBuild, 'cache', blind ? 'ring-sheets-blind' : 'ring-sheets', 'manifest.json');
+    const look = readSheetLook(manifestFile, attendance, { surfaces, slug: trace.slug, surfaceSha256: sha256(bytes), blind });
+    return { look, attendance };
+  };
+  const answers = ['resolve', 'fault'].flatMap(name => ['', '-first'].flatMap(role => ['', '-cannot'].map(kind =>
+    [name + role + kind, name === 'resolve' ? 'resolution' : 'fault', Boolean(kind), Boolean(role)])));
+  const firstLook = argv.includes('--record'), blindLook = !!flag('second');
+  assertThat(!(firstLook && blindLook), 'record the first and blind sittings separately');
+  if (firstLook || blindLook || answers.some(([flagName]) => flag(flagName))) {
+    const lockFile = reviewFile + '.lock';
+    const lock = fs.openSync(lockFile, 'wx');
+    const temporary = reviewFile + '.' + process.pid + '.tmp';
+    try {
+      let review = stored();
+      if (firstLook) {
+        const { look, attendance } = importLook('looked', false);
+        review = recordLook(review, surfaces, trace, { look, attendance, redrawn: flag('redrawn')?.split(',').filter(Boolean), accept: pairs('accept') });
+      }
+      if (blindLook) {
+        const { look, attendance } = importLook('second', true);
+        review = recordBlindLook(review, surfaces, look, attendance);
+      }
+      for (const [name, field, cannotTell, first] of answers) {
+        for (const [id, said] of Object.entries(pairs(name))) answerFinding(review, id, field, said, cannotTell, first);
+      }
+      fs.writeFileSync(temporary, recordText(review), { flag: 'wx' });
+      fs.renameSync(temporary, reviewFile);
+    } finally {
+      fs.rmSync(temporary, { force: true });
+      fs.closeSync(lock);
+      fs.unlinkSync(lockFile);
     }
-    for (const [name, key] of [['resolve', 'resolution'], ['fault', 'fault']]) for (const [id, said] of Object.entries(pairs(name))) {
-      const doubt = review.second?.doubts?.[id];
-      if (!doubt) throw new Error(`the second look has no doubt on ${id}`);
-      Object.assign(doubt, { resolution: null, fault: null, [key]: said });
-    }
-    write(review);
   }
   const errors = reviewErrors(build), owed = looksOwed(build), second = stored()?.second ?? null;
   const config = sheetConfigOf(build) ?? '<trace-config.json>';
