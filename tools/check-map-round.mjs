@@ -295,7 +295,7 @@ try {
 
   await tap(page, '[data-next]');
   await wait(page, () => V3DMap.state.hole === 11 && V3DMap.state.playing === 10);
-  await assertHoleHeader(page, 11, 'Spelar hål 10');
+  await assertHoleHeader(page, 11, 'Förhandsvisning · spelar hål 10');
   await openScoreSheet(page);
   assert.match(await page.locator('[data-score-title]').innerText(), /^Hål 10\b/);
   const par = await page.evaluate(() => V3DMap.course.holes[9].par);

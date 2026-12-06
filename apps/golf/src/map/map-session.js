@@ -1131,15 +1131,14 @@ async function start() {
     const percent = value => `${(value * 100).toFixed(1).replace('.', ',')} %`;
     const preview = previewing();
     ui.preview.hidden = !preview;
-    ui.preview.textContent = preview ? (roundUnderWay() ? `Spelar hål ${state.playing}` : 'Förhandsvisning') : '';
+    ui.preview.textContent = preview ? (roundUnderWay() ? `Förhandsvisning · spelar hål ${state.playing}` : 'Förhandsvisning') : '';
     ui.facts.textContent = !preview && state.greenGrid
       ? `Snitt ${percent(state.greenGrid.mean)} · max ${percent(state.greenGrid.max)}`
       : state.mode === 'course'
       ? `${course.holes.length} hål · par ${course.par} · Tryck på ett hål`
       : [`Par ${h.par}`, length ? `${length} m` : null, h.index ? `Index ${h.index}` : null].filter(Boolean).join(' · ');
     ui.holeText.setAttribute('aria-label', [
-      preview ? `Förhandsvisning av hål ${h.n}` : ui.hole.textContent, ui.facts.textContent,
-      preview && roundUnderWay() ? ui.preview.textContent : null, 'Öppna hålinformation',
+      ui.hole.textContent, ui.facts.textContent, ui.preview.textContent, 'Öppna hålinformation',
     ].filter(Boolean).join('. '));
     const detailedTarget = `${BASE}${detailedUrl(slug, { hole: h.n, tee: state.tee + 1 })}`;
     const playTarget = `${BASE}${playUrl(slug, { hole: h.n, tee: state.tee + 1 })}`;
