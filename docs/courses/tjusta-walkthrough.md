@@ -24,7 +24,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Ground:** 469 terrain tiles (terrain a mosaic of flights from 2021-03-23 to 2025-06-14, photo 2025-06-14, laser 2021-04-17), 29 lakes and ponds, 26 creeks and ditches, 1 bridge. Generation `bfa6f9771aea`.
 - **The ground's age:** where the course is newer than the terrain under it, by what was measured. Tjusta Gård 7 (2 bunkers without a bowl in the terrain); Tjusta Gård 11 (1 bunker without a bowl in the terrain); Tjusta Gård 13 (2 bunkers without a bowl in the terrain); Tjusta Gård 16 (1 bunker without a bowl in the terrain). Tee decks only: Tjusta Gård 4 (1), Tjusta Gård 10 (1), Tjusta Gård 18 (1). A deck that is not level is newer than the terrain or off its deck; both photo years say which.
 - **Sand:** the 2025-06-14 photo was read round every hole against the model's 14 bunkers and waste areas: 0 of them hold little sand or have sand outside their line, and 92 areas of bright sand are not in the model, 86 of those on nothing the map holds. Each has a verdict; 0 are kept as a fault.
-- **Trees:** automatic (169 object tiles, 179 stand tiles); not placed one by one.
+- **Trees:** placed one by one (review-2026-12-06); r2, 109 unseen crowns, precision 0.908, recall 0.725. The 90% gate is **missed**. [Review](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
 - **Buildings:** 216 mapped, 205 with a roof colour measured on the photo; an authored campus of 5 parts (clubhouse, clubhouse-terrace, machine-hall, grey-hall, range-shelter), 1,326 triangles.
 - **Quality gate:** 0 errors, 0 warnings (`tools/check-course-quality.mjs`); each is on its hole below.
 - **Release:** blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13.
@@ -64,9 +64,7 @@ years, the laser and a guide's hole plates, and nobody who has played it has loo
 - **Some tee rings are the laser's platform, not the mown deck.** On 1, 6 and 16 the level platform is larger
   than the deck mown on it (16's lies under crowns on every photo); 9 Röd and 12 Röd are level platforms no
   photo year shows an edge of. The blind look doubted each, and each stands on the laser and the card alone.
-- **The trees are automatic.** No crown is placed or typed; the species are a rule by place (spruce and pine in
-  the woods, birch, alder and oak round the farm and the water), written from the leaf-off photo and not measured.
-  The tree pipeline's sitting, and its 90% gate, are still to come.
+- **The published tree population is automatic.** Its species are assigned by location. The 6 December sitting scored the incumbent and two alternative detectors on independent photo/laser references. The first detector achieved 65.1% precision and 85.1% recall; the second achieved 90.8% and 72.5% on seven new holes. The 90%/90% gate remains red. [Source windows, scores and reproduction](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
 - **The canopy rasters cover the whole 16 km ground, of which only the 4 km core is read.** They were built
   without `--tight-grid`: four campaigns of 16,384 cells a side, 16 GB in the private cache where Bro Hof's are
   1.5, and the tree stage takes 27 to 35 minutes for it (found on 27 November, when the stage was profiled). Not

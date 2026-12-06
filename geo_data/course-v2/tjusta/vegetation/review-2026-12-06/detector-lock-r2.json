@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "detector-lock",
+  "detector": "photo-presence",
+  "round": "r2",
+  "frozenAt": "2026-12-06T13:53:22.546Z",
+  "method": "Type-aware laser detector with subsequent relief-corrected leaf-on RGBI confirmation.",
+  "selection": "Minimize extras on calibration only while retaining the starting count of correctly matched crowns. Ties keep the earlier rule. No pruning if none improves.",
+  "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+  "chmSha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+  "startLockSha256": "8a96fdc67aea6a546f701a1b358b5dbb6b56d9cbcd4ecfe0244fc724719efcfd",
+  "code": {
+    "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+    "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+    "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+    "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+    "tools/tree-pipeline/relief.mjs": "9cc2b4ea3db9a4afb1c0f4ca09839d8b0eab4e7f102411d303a843cdcfb2b28e",
+    "tools/tree-pipeline/benchmark.mjs": "537ea4ed8df15c697cf7338ea88d6f71cdd44e55b033ce16fde485c0d8172d9f",
+    "tools/tree-pipeline/photo-fusion.mjs": "7f7681260ea72d8a2171512a0db566f0df5303e5375f95d82674d5150edd85ae",
+    "tools/tree-pipeline/photo-presence.mjs": "33d3f4ce12e69f855e8e6928d47167ca245cb1de9c0dd8bc2fd936fb67a7e6ce"
+  },
+  "inputs": {
+    "campaign": "2025",
+    "photoSha256": "38b11794cc059fce1219b607faff9520251082b823915d817712c453f161300a",
+    "reliefSha256": "c78ee0fa33c85b30153e266da6630a5f68ed14e0a9ccb840f79f22a49459293b"
+  },
+  "search": {
+    "displacementFraction": [
+      0.5,
+      0.75,
+      1
+    ],
+    "ndvi": [
+      0.08,
+      0.12,
+      0.16
+    ],
+    "minimumShare": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ]
+  },
+  "baseline": {
+    "precision": 0.747,
+    "recall": 0.913,
+    "f1": 0.822,
+    "tp": 210,
+    "extra": 71,
+    "missed": 20
+  },
+  "selected": {
+    "parameters": {
+      "type": {
+        "ndviThreshold": 0.12,
+        "coniferShare": 0.55,
+        "radiusBaseMetres": 1.5,
+        "radiusSlope": 0.15
+      },
+      "conifer": {
+        "smoothingSigmaMetres": 0.4,
+        "windowBaseMetres": 2,
+        "windowSlope": 0.03,
+        "windowMinimumMetres": 1,
+        "windowMaximumMetres": 2,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "broadleaf": {
+        "smoothingSigmaMetres": 0.6,
+        "windowBaseMetres": 2.5,
+        "windowSlope": 0.05,
+        "windowMinimumMetres": 3,
+        "windowMaximumMetres": 4,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "shared": {
+        "seedFraction": 0.45,
+        "crownFraction": 0.55,
+        "maximumCrownRadiusMetres": 10,
+        "extentFraction": 0.15,
+        "minimumCrownAreaSquareMetres": 0.25
+      },
+      "split": {
+        "areaFactor": 3,
+        "allometryBaseMetres": 1,
+        "allometrySlope": 0.1,
+        "fineSigmaMetres": 0.25,
+        "windowMetres": 1.5,
+        "minimumSeparationMetres": 2.5,
+        "seedFraction": 0.5
+      }
+    },
+    "presence": {
+      "displacementFraction": 0.5,
+      "ndvi": 0.08,
+      "minimumShare": 0.1
+    },
+    "calibration": {
+      "precision": 0.827,
+      "recall": 0.913,
+      "f1": 0.868,
+      "tp": 210,
+      "extra": 44,
+      "missed": 20
+    }
+  }
+}

@@ -433,6 +433,10 @@ window loses its trees.
 on the same sample and put both scores in front of the owner; the gate is never loosened and no exception is
 written into it. An unseen sample can be used once.
 
+If the latest aerial and the laser disagree in a logging or construction area, carry that area as a negative example. A photo-presence round can calibrate the current leaf-on foliage test against a previous typed detector, then compare both locks on new holes. Tjusta preserved two failed trials, including the fresh-sample comparison, in its [tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
+
+For an apparent bump on a fairway outline, use the independent edge stations to cut cross-sections through the native height grid and published triangles. `tools/measure-fairway-sections.mjs` records heights, source hashes and spacing from the played ground. The [Tjusta sections](../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json) cover six stations at 0.5 m intervals.
+
 ### 8. Release build
 
 | Do | Tool |
@@ -612,7 +616,7 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
+| `tjusta` | 18 | decisions as data | recorded | one by one (review-2026-12-06) | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

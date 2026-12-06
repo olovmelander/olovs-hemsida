@@ -406,8 +406,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
+  const trees = broHof.find(f => f.about === 'trees');
+  assert.equal(trees.level, 'todo', 'an old publication decision does not classify an unapproved gate failure as an owner request');
+  assert.match(trees.text, /0\.784.*0\.807.*166.*no exception/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...release, `trees: ${trees.text}`].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
@@ -488,7 +491,10 @@ test('every published ground\'s phone map is current: its frame, its pictures an
 test('named tree readiness reads the active benchmark and its actual authority', async () => {
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
   assert.equal(tjusta.ready, false);
-  assert.match(tjusta.next.text, /automatic trees/);
+  assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
+  assert.equal(tjusta.next.level, 'todo');
+  assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
+  assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, true);
   assert.match(bro.findings[0].text, /0\.784.*0\.807.*166.*gate missed/);
   assert.equal(bro.findings[0].status, 'historical-acceptance');

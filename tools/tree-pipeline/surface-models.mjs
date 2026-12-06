@@ -20,6 +20,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STAC_ENDPOINTS, stacSearch, sha256FromStacChecksum } from '../../packages/course-geo/acquisition/stac.mjs';
+import { groundRoutings } from '../course-rebuild.mjs';
 import { PIXI } from '../../packages/course-geo/toolchain/mapping-environment.mjs';
 import { LANTMATERIET_HEIGHT_STAC, SURFACE_COLLECTION, surfacePolicyProblems } from './source-policy.mjs';
 
@@ -38,6 +39,17 @@ export function surfacePins(groundId, items, bboxWgs84, observedOn = new Date().
     allowedBy: 'the owner, 25 November 2026', searchBboxWgs84: bboxWgs84, observedOn, years: [...new Set(pinned.map(i => i.year))], items: pinned };
 }
 
+export function traceConfigForGround(groundId, root = ROOT) {
+  const { routings } = groundRoutings(groundId, root);
+  for (const { build } of routings) {
+    const file = path.posix.join(build, 'mapping/trace-config.json');
+    if (!fs.existsSync(path.join(root, file))) continue;
+    const source = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    if (source.groundId === groundId && source.terrain?.path) return file;
+  }
+  throw Error(`${groundId}: none of its registered routings has a matching terrain trace configuration`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground');
@@ -53,9 +65,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (argv.includes('--pin-only')) process.exit(0);
   const rasters = path.join(config.cacheDir, 'rasters'), grid = path.join(rasters, 'chm-pitfree-050.json');
   if (!fs.existsSync(path.join(ROOT, grid))) throw new Error(`${grid} is missing: run the canopy stage first, so the surface shares its grid`);
-  const traceConfig = ['brohofbuild', ...config.courseSlugs].map(b => `${b}/mapping/trace-config.json`).find(f => fs.existsSync(path.join(ROOT, f)))
-    ?? json('apps/golf/public/courses/index.json').courses.filter(c => config.courseSlugs.includes(c.slug)).map(c => `${c.build}/mapping/trace-config.json`).find(f => fs.existsSync(path.join(ROOT, f)));
-  if (!traceConfig) throw new Error(`${groundId}: no trace-config.json names the 1 m terrain to stand the surface on`);
+  const traceConfig = traceConfigForGround(groundId);
   const years = (flag('years') ?? String(pins.years[0])).split(',').map(Number);
   for (const year of years) {
     const run = spawnSync(PIXI, ['run', '--manifest-path', 'packages/course-geo/toolchain/pixi.toml', '-e', 'mapping', '--frozen', 'python', 'tools/tree-pipeline/surface-window.py',

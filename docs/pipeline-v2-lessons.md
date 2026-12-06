@@ -258,3 +258,6 @@ one change with one bake:
   Match the physical footprint before applying a retirement or a survey. On 17,
   the old rocky patch merged into a larger unsupported component. Record the
   absorption and check whether the receiving piece would still paint it as fairway.
+
+- **Date the evidence at the disputed feature.** Tjusta's DTM tile contains a 2025 update, but the per-area source polygons put every square metre of six new bunkers in the April 2021 survey. The independent June 2025 stereo model is catalogued; reading its raster requires a separate product entitlement. Six cross-sections through the first fairway show gradual native and published heights under the lateral mapping fault. [Source lineage](../geo_data/course-v2/tjusta/acquisition/bunker-survey.json)
+- **Score current crowns in a harvested stand.** Two logged Tjusta plots supplied 41 of the first tree detector's 52 extra crowns. A latest-photo filter removed 27 extras on the spent training windows without losing a match. On seven different holes it removed one extra and one true crown, reaching 90.8% precision and 72.5% recall. Both failed rounds stay available with dated images, disjoint reference windows, hashes and the exact gate. [Tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
