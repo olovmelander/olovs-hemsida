@@ -1,0 +1,81 @@
+{
+  "phase": "before-bake",
+  "identity": {
+    "source": "0ea6192f151336c27ae6c898ffecbe1e5c78a1a0",
+    "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+    "mapRevision": "e310c1418a6cf7e0849bd62dd0aa965545bbab5bcbeb828ef328a980fdace285",
+    "rendererBuild": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+    "candidateDigest": "575ebcf156892295b60eb5c01f191f2cd006c293a9f3cc99e88f0427a30917f3",
+    "mapLand": "f4d9eed4496ff105cebfe9f3b17fc1008f91052aa327798c91b453298954a18a",
+    "mapBuildings": "0a4ad907018cfc45896fc151247add0af67a8bcddd0f7cd984b74442b77a552e",
+    "views": "378db92b34b3d0ca2f7bf8e195ad74a65fc62c2aa76ec1b269b899826a6da880",
+    "sourceRowsSha256": "8e8464c458aa8d12ff919e6a9f6be1a11667e3fedcaca2f046f7365dcafacd70",
+    "servedMapModules": {
+      "assets/map-session-BZeFv5O8.js": "cf3df7e85b26dd588fc29bd001cc2c6e765709fef725ec1a9e598d687a203ab7",
+      "assets/main-B9eub8j_.css": "1d40c878116f98dfa3834f06521b8c544cb0881c93474cd765a00901c26d6aa4",
+      "assets/main-BHBwysSy.css": "b5f5e5def49bcfc23337d3841e38f16cf2db9f21de9192c8cbea4eb6466545b2",
+      "assets/map-session-CtJZzIwQ.css": "e5979ee9529725d099b4acc50d975700c5753846fde00d9540a6cb2bec226477"
+    }
+  },
+  "coordinateSystem": "EPSG:3006",
+  "originalReference": {
+    "file": "map-native-banks.json",
+    "sha256": "605f93d389628a52fb29fea7f2a884de7fa02ff950dd1971ce15408f7745510a"
+  },
+  "camera": "Original native 412 × 915 map phone at device scale factor 2. Original CSS viewport, camera position, bearing, tilt, field of view and range restored exactly on all three holes.",
+  "measurement": "Project ±7 m along the final packed bank normals through the actual final terrain at 0.125 m intervals. Measure the same continuous blue component within 2 m of centre and the darkest turf pixel. H7 is repeated with only the terrain illumination multiplier fixed at 1. Raster filtering affects the display width.",
+  "packedSurveyPairs": 344,
+  "upstreamWayAtH15": "w293867826-from-142",
+  "results": {
+    "7": {
+      "columns": ["station", "easting", "northing", "bankReliefM", "previousDarkTurfG", "finalDarkTurfG", "finalUnshadedG", "blueM"],
+      "transects": [
+        ["H7-28", 669345.12, 6610809.85, 1.52, 71, 71, 99, 1.38],
+        ["H7-42", 669358.84, 6610812.63, 1.51, 80, 80, 112, 1.12],
+        ["H7-55", 669371.58, 6610815.21, 1.38, 76, 76, 101, 0.0],
+        ["H7-64", 669380.47, 6610816.59, 1.45, 83, 83, 112, 0.0],
+        ["H7-73.66", 669390.06, 6610817.73, 1.59, 97, 97, 140, 0.0],
+        ["H7-84", 669400.33, 6610818.95, 1.5, 79, 79, 117, 0.88],
+        ["H7-91", 669406.73, 6610821.25, 1.38, 64, 64, 94, 2.25]
+      ]
+    },
+    "13": {
+      "columns": ["station", "easting", "northing", "bankWidthM", "beforeCorrectionBlueM", "earlierCorrectedBlueM", "finalBlueM", "finalBluePx"],
+      "transects": [
+        ["H13-290-584.9", 668584.1, 6610572.49, 3.21, 10.12, 3.88, 3.88, 35.1],
+        ["H13-303-610.9", 668609.66, 6610567.71, 3.12, 10.0, 3.75, 3.62, 31.2],
+        ["H13-312-629.0", 668627.21, 6610563.61, 2.97, 9.75, 3.62, 3.38, 28.5],
+        ["H13-320-645.0", 668642.77, 6610559.75, 2.96, 9.88, 3.5, 3.5, 28.6],
+        ["H13-330-664.3", 668661.69, 6610555.99, 3.31, 10.5, 3.62, 3.62, 27.8]
+      ]
+    },
+    "15": {
+      "columns": ["station", "easting", "northing", "priorBlueM", "finalBlueM", "finalBluePx"],
+      "transects": [
+        ["between-ways-1", 669304.93, 6610797.78, 0.0, 0.0, 0.0],
+        ["between-ways-5", 669308.49, 6610799.6, 0.0, 0.0, 0.0],
+        ["between-ways-10", 669312.94, 6610801.87, 0.0, 0.0, 0.0],
+        ["between-ways-14", 669316.51, 6610803.69, 0.0, 0.0, 0.0],
+        ["turf-2", 669319.64, 6610804.69, 0.0, 0.0, 0.0],
+        ["turf-8", 669325.52, 6610805.88, 0.0, 0.0, 0.0],
+        ["turf-15", 669332.38, 6610807.27, 0.0, 0.0, 0.0],
+        ["turf-21", 669338.26, 6610808.46, 0.0, 0.0, 0.0],
+        ["open-2", 669343.16, 6610809.46, 2.25, 2.25, 14.0],
+        ["open-9", 669350.02, 6610810.85, 1.75, 1.75, 11.6],
+        ["open-15", 669355.9, 6610812.04, 1.62, 1.62, 10.3]
+      ]
+    }
+  },
+  "privateNativePngSha256": {
+    "after-native-h13.png": "bdc51421797471e62944529f7c5300dc06a110bdb03884f17d639bce700d6a1e",
+    "after-native-h15.png": "08ea4304d5bb2fb05dec6e122b9059905777c80c1541140db05f5a59b396f1e9",
+    "after-native-h7.png": "7212506bc3ba34e8545a60244498261e1c228d26e90931a217182f2c70525a75",
+    "neutral-native-h7.png": "baa920c444679356f059f8524dfe3bd7f07ed9f6adab58d68be8bfa72f3c2500"
+  },
+  "privateDataSha256": {
+    "after-transects.json": "feedde4ec902adb28896030c2b3815ffd9450812e4cb3e5dfdd8c9f8ac47a15a",
+    "neutral-transects.json": "bf2d6d141b6260d6189c06144005015e12baaedd7f944cf72e02133516510c5d",
+    "results.json": "cc795b400d2e6bc33246d9d21537f2389a31aeda81404eca64c31b5498e32a6e"
+  }
+}
