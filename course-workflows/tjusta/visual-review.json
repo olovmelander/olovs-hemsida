@@ -9479,25 +9479,25 @@
   },
   "doubts@tjusta-h13": {
    "reason": "Phone map panel, stream beside the first half of the hole: the map draws the stream directly beneath and along the straight tee-green line and labels water crossings at 79-92 m and 111-112 m. In the photograph the traced stream runs south of the tee and bends away to the SSE about 15-20 m right of the tee-green line without crossing it. The full-size detailed overhead and tee view agree with the photo, so the stream sits too far left in the phone map and the crossings it reports are likely false.",
-   "resolution": null,
-   "fault": "The authored dogleg crosses the photographed stream at 78.916–91.818 m and 106.434–112.140 m. The straight tee-to-green chord stays at least 9.20 m away. The native map divides the second real crossing into two labels because the two adjoining source records overlap by only 1.06 mm. The joined passage needs one entry/exit card while the genuine 14.616 m dry gap must stay visible. This defect is still present in the registered R4 player.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-13-native-crossings-23ef3b366825.json",
-    "sha256": "75eb3b07d4c209a3cd6b6f4493114d2e5fb39543884f467015fdbde98a17b6b2"
-   },
+   "resolution": "The native R5 phone opened the actual hole card and showed 79–92 m and 106–112 m, the two photographed physical crossings of the dogleg. Between them the 14.616 m dry gap remains. The duplicated 111–112 m label from R4 is gone, and the direct tee-to-green chord stays dry.",
+   "fault": null,
    "sheet": "tjusta-h13",
-   "previousSheetSha256": "10c8542d751400caa0569342bd85394c1fb0b0b51143de2225a66c152cf1d90c"
+   "previousSheetSha256": "10c8542d751400caa0569342bd85394c1fb0b0b51143de2225a66c152cf1d90c",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-13-15-native-crossings-829e0e15d57d.json",
+    "sha256": "0d80a6d9f26937c440b6f918624c8d6aa26932c23d39cb2eff898460543e71e7"
+   }
   },
   "cannotTell@tjusta-h03": {
    "reason": "Photograph panel, east side of the green (player's left): a dark object with a cast shadow sits right against the green edge and looks like a small tree. The full-size detailed overhead and the approach show open grass there. The images cannot show whether this is a tree that should be modelled or a transient object or shadow.",
    "resolution": null,
-   "fault": "The eastern end of the cast shadow is a real 5.83 m evergreen 5.47 m outside the third green. Four photos, eight raw laser cells above two metres, and the filmed putting sequence identify it. The closest possible R4 stand or individual is 10.34 m away. The locked replacement detector finds it within 0.62 m. R4 omits this tree. The population-wide benchmark still measures only 72.5% recall, so the replacement stays held.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json",
-    "sha256": "40868887baae16bf53cef02a95e59134c1ed770ef6c0c7d5a1354b478f6294b7"
-   },
+   "fault": "R5 retains the automatic registry. The original 66,263-candidate stage output includes the measured crown within 0.79 m of its source position. The classifier assigned it to a stand for its small core and zero prominence. The individual is still missing at the third green. The frozen alternate detector recovers this tree, but its unseen recall is 72.5%.",
    "sheet": "tjusta-h03",
-   "previousSheetSha256": "288b998ff15f5461e30bcaa7e57085709745fb74d511a11d7ebf93689c8ee49d"
+   "previousSheetSha256": "288b998ff15f5461e30bcaa7e57085709745fb74d511a11d7ebf93689c8ee49d",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-03-machine-tree-decision.json",
+    "sha256": "89c7aea5dd3a4de3f8641026a6f88fdceacaedc76f885b7d459a0169b12882ba"
+   }
   }
  },
  "groundId": "tjusta",
@@ -9652,8 +9652,12 @@
  "doubts": {
   "tjusta-h08": {
    "reason": "Phone map and overhead detailed panels (checked against native map and top): the drainage ditch that the photograph traces as continuous blue water from the culvert at the path crossing south-west towards the fairway is broken where the line of play crosses it; the map shows a ~60 m gap between the eastern ditch arm (beside the 127 m label) and the western arm left of the fairway, and the detailed overhead shows the same missing stretch between the two ditch segments, while the photograph has only a short unconfirmed section at the culvert.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The native R5 photo annotation breaks for 61.6 m. The two measured wetted reaches have 63.51 m of turf, access and vegetated channel between them. The real map and overhead Detailed cameras reproduce the break. The 127 m badge identifies lateral water beside the hole.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-13-15-native-crossings-829e0e15d57d.json",
+    "sha256": "0d80a6d9f26937c440b6f918624c8d6aa26932c23d39cb2eff898460543e71e7"
+   }
   },
   "tjusta-site-farm-silo-detailed": {
    "reason": "Silo: the ladder hanging from the top of the mast beside the silo stops in mid-air at roughly half the silo height, with no lower section or support reaching the ground.",
@@ -9690,22 +9694,38 @@
   "tjusta-h15": {
    "reason": "Phone map (native) and overhead: the ditch across the hole is drawn as two segments with a ~55 m gap where the line of play and the cart path cross it; the photograph marks part of this stretch as unconfirmed drainage, so it cannot be told whether a culvert of that length is correct or the ditch is missing.",
    "resolution": null,
-   "fault": null
+   "fault": "There is a real interruption across this hole. R5 leaves 39.317 m along the mapped channel between the two blue tips. At E669300.036 N6610796.378 the registered player still draws blue onto the west turf in both views. Suppressing that water changes 25/25 phone pixels and 25/49 overhead pixels there. The dated spring channel floor and the summer open-water extent must be represented separately.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-13-15-native-crossings-829e0e15d57d.json",
+    "sha256": "0d80a6d9f26937c440b6f918624c8d6aa26932c23d39cb2eff898460543e71e7"
+   }
   },
   "tjusta-h10": {
    "reason": "Photograph: a light tan elliptical patch lies inside the traced fairway at its north-east end; neither renderer shows anything there, and the photo cannot tell whether it is a waste/sand area that should be modelled or just worn turf.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The roughly 725 m² pale ellipse overlaps the fairway by only 53 m². Its centre sits outside the cut. In the spring dates its vegetation response matches nearby grass. It is much paler in both summers, while the independent bunker control stays distinct on every flight. The 725 underlying one-metre terrain cells match the native height grid within 5 mm. Keep the dated playing trace.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-10-and-12-pale-ground.json",
+    "sha256": "830555ed34a50da1f56c92571918efbb0ab7b6932a6903ba7751c848505021e7"
+   }
   },
   "tjusta-h06": {
    "reason": "Photograph: a grey rock pile or small roofed structure with a bare gravel apron lies just west-north-west of the green; it is not identifiable in the approach, overhead or map panels, which do not clearly cover that spot.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The indicated ground lies 38.84 m west and 18.49 m north of the green centre. Four dated flights show changing pale heaps and vehicle tracks in the yard. The nearest mapped building is 145.06 m away. The images establish changing material storage. A permanent structure or a reproducible pile height could not be established.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-06-storage-829e0e15.json",
+    "sha256": "48bec05311f11c041c4e3bd655fc1b0fe85a6f28497764f104de7eb2c71ee412"
+   }
   },
   "tjusta-h12": {
    "reason": "Photograph: a pale rocky/gravel outcrop lies just north-east of the pond near the green; the approach and map views do not show it clearly enough to tell whether it is modelled.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The 416 m² mottled patch lies in the rough and has no playing-surface overlap. It has a low near-infrared response in June 2025 and a vegetation response in July 2019. The 417 one-metre terrain cells match the native survey within 5 mm. The observations support a seasonal ground-cover difference. They do not establish bedrock, a permanent gravel footprint or a missing bunker.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-10-and-12-pale-ground.json",
+    "sha256": "830555ed34a50da1f56c92571918efbb0ab7b6932a6903ba7751c848505021e7"
+   }
   },
   "tjusta-site-practice-green-range-detailed": {
    "reason": "Practice putting green by the range shows no cups or flags; the images cannot tell whether practice holes are intended there.",
@@ -9714,13 +9734,21 @@
   },
   "tjusta-winter-campus": {
    "reason": "Lower-right broadleaf tree keeps a dense green, leafy crown dusted with snow while neighbouring broadleaves are bare; cannot tell from the image whether this species is meant to stay in leaf in winter.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Hiding the spruce group changes 9,324 of 9,804 inner-canopy pixels, with a mean peak-channel change of 125.51; a repeat at the same camera gives 6.74. Hiding the bare foreground birch group changes the branches and leaves the dark spruce behind them. This identifies the rendered evergreen. The field species has not been independently surveyed.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-release-829e0e15.json",
+    "sha256": "71175d51151c3319f47d30eaaaa07f251eb6fa457aa649da00243b6abeb6fada"
+   }
   },
   "tjusta-winter-play": {
    "reason": "Left foreground edge shows green streaks of grass/shrub poking through the snow near the tree line; cannot tell whether these are intended buried shrubs or unsnowed ground patches.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Across the 6,601-pixel left region, removing trees changes 3,430 pixels; removing sun shadows next changes zero and changing the ground-snow slope response changes 2,158. The 781-pixel right control shows zero tree or shadow changes and 496 slope-response changes. The left streaks combine vegetation and the ground surface visible through the snow.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-release-829e0e15.json",
+    "sha256": "71175d51151c3319f47d30eaaaa07f251eb6fa457aa649da00243b6abeb6fada"
+   }
   }
  },
  "open": {
