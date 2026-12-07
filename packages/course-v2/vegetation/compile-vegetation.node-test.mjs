@@ -316,6 +316,11 @@ test('a dated individual rough tree retains its measured placement through revie
   assert.ok(isSurveyedIsolatedCrown(record));
   assert.equal(isSurveyedFairwayTree(record), false);
   assert.ok(Math.abs(record.radiusMetres - Math.sqrt(9 / Math.PI)) < 0.001);
+  const { confirmedSingleCandidate } = await import('./isolated-crowns.mjs');
+  const reviewed = confirmedSingleCandidate({...row, objectHeightMetres: 5.8}, {window, photos}, raster);
+  assert.equal(reviewed.objectHeightMetres, record.objectHeightMetres);
+  assert.equal(reviewed.radiusMetres, record.radiusMetres);
+  assert.deepEqual(reviewed.evidence.confirmedSingle, {window, photos});
   const [landmark] = (await run({window, photos}, [], 'woodland')).records;
   assert.ok(isSurveyedIsolatedCrown(landmark));
   assert.equal(landmark.play, 'woodland');

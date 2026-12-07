@@ -44,6 +44,7 @@ import { createRaster } from '../../packages/course-v2/vegetation/canopy-fields.
 import { createGroundHeightLookup } from '../../packages/course-v2/vegetation/ground-sampler.mjs';
 import { courseExclusionFeatures, rasterizeExclusions } from '../../packages/course-v2/vegetation/semantic-exclusions.mjs';
 import { parseTreeId, treeId } from '../../packages/course-v2/vegetation/registry-identity.mjs';
+import { confirmedSingleCandidate } from '../../packages/course-v2/vegetation/isolated-crowns.mjs';
 import { crownOutlines, crownReturnMetrics, detectTreesTyped, detectTreesV2, matchOneToOne, typeMapFromPhoto } from '../../packages/course-v2/vegetation/tree-detect-v2.mjs';
 import { REFINE_DEFAULTS, detectTreesRefined, overSegmentedTops, suppressedTops } from './tree-refine.mjs';
 import { smoothChm } from '../../packages/course-v2/vegetation/pit-free-chm.mjs';
@@ -595,14 +596,12 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       }
     }
     const placed = REVIEWED_PLACED_DECISIONS.includes(decision);
-    if (placed && held?.verdict === 'present' && held.isolatedCrown && held.sourceTreeId === id && !tree.evidence.bank)
-      tree.evidence.confirmedSingle = { window: held.isolatedCrown, photos: held.photos };
     const claim = placed ? (tree.crownId ?? SURVEYED_OR_SPARSE)
       : felled ? OPEN_GROUND : sourceHold ? CONFLICTING_CANOPY : UNRESOLVED_CANOPY;
     if (tree.crownId != null) canopyDecisions.set(tree.crownId, claim);
     else sparseClaims.push({ ...tree, claim });
     const typed = typeOf(tree.evidence[leafOffKey]?.vegetatedShare, tree.evidence[presenceKey]?.vegetatedShare);
-    out.push({
+    const row = {
       id, decision, ...(holdReasons.length ? { reasons: holdReasons } : {}),
       play: playOf(tree.easting, tree.northing), typeConfidence: typed.typeConfidence, coniferProbability: typed.coniferProbability,
       easting: tree.easting, northing: tree.northing, positionSemantics: tree.source === 'detector' ? `${positionWord} of the laser crown segment (not a surveyed stem)` : 'highest leaf-off return (not a surveyed stem)',
@@ -612,7 +611,12 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       ...(match && lineage.has(match.record.id) ? { lineage: { previousGenerationId: lineage.get(match.record.id), previousGeneration: lineageConfig.label } } : {}),
       evidence: tree.evidence,
       outline: tree.crownId !== null ? outlines.get(tree.crownId) || null : null,
-    });
+    };
+    if (placed && held?.verdict === 'present' && held.isolatedCrown && held.sourceTreeId === id && !tree.evidence.bank) {
+      out.push(confirmedSingleCandidate(row, { window: held.isolatedCrown, photos: held.photos }, { ...chm.sidecar, values: chm.values }));
+    } else {
+      out.push(row);
+    }
   });
   for (const r of unmatchedRecords) {
     /* is there canopy at the record at all, in the laser? */

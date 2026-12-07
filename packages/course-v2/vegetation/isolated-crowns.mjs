@@ -133,6 +133,16 @@ export function measuredRoughSingle(row, observation, raster) {
   return crown;
 }
 
+export function confirmedSingleCandidate(row, observation, raster) {
+  const crown = measuredRoughSingle(row, observation, raster);
+  return {
+    ...row,
+    objectHeightMetres: Math.round(crown.heightMetres * 1000) / 1000,
+    radiusMetres: Math.round(crown.radiusMetres * 1000) / 1000,
+    evidence: { ...row.evidence, confirmedSingle: observation },
+  };
+}
+
 export function matchIsolatedCrowns(survey, groundId, candidates) {
   const matches = new Map();
   if (!survey) return matches;

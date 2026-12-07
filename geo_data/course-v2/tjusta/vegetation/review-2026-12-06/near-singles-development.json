@@ -206,6 +206,14 @@
     "coverPct": 95.05,
     "p95Height": 21.15
   },
+  "reviewRegistryReplay": {
+    "scope": "Placed CSV rows and individual registry records within the reviewed publication area of the after ground.",
+    "fields": ["id", "play", "subtype", "easting", "northing", "objectHeightMetres", "radiusMetres"],
+    "numericToleranceMetres": 0.001,
+    "reviewed": 31303,
+    "registered": 31303,
+    "mismatches": 0
+  },
   "coverageNote": "The canopy-height raster measures the share of cells at or above 3 m in April 2021. Player cover is the union of projected crown discs within the same polygon. The June 2025 image was used to interpret the stand boundary. The 95th percentiles refer respectively to laser canopy cells and the heights of drawn trees.",
   "views": {
     "individual": "docs/courses/images/tjusta-h11-near-single.jpg",
