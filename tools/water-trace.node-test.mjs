@@ -6,8 +6,29 @@ import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
 import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
+import { discoveryProblems } from './water-survey.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('water discovery keeps missing evidence, changing geometry and unresolved signals actionable', () => {
+  const record = readRecord('tjusta'), id = 'a'.repeat(64), candidate = {
+    route: 'tjusta-h09', easting: 669049.5, northing: 6611013.5, areaM2: 43, status: 'needs-source-review',
+  };
+  const survey = { schemaVersion: 1, inputsSha256: id, corridorM2: 200, measuredM2: 200, years: [2021, 2025], components: [candidate] };
+  assert.match(discoveryProblems('tjusta', record, null, null)[0], /no near-play survey/);
+  assert.match(discoveryProblems('tjusta', record, survey, 'different')[0], /stale/);
+  assert.match(discoveryProblems('tjusta', record, { ...survey, measuredM2: 50 }, id)[0], /insufficient/);
+  assert.match(discoveryProblems('tjusta', record, survey, id)[0], /E669049.5 N6611013.5/);
+  const answer = { ...candidate, inputsSha256: id, interpretation: 'shadow', reason: 'Two photos identify the shadow and its tree.' };
+  const dated = [...new Map(record.photos.map(p => [p.capturedAt?.slice(0, 10), p.sha256])).values()];
+  const answered = photos => ({ ...record, decisions: { nearPlayWater: [{ ...answer, photos }] } });
+  assert.match(discoveryProblems('tjusta', answered([dated[0], dated[0]]), survey, id)[0], /inspect the dated photos/);
+  assert.deepEqual(discoveryProblems('tjusta', answered(dated.slice(0, 2)), survey, id), []);
+  const limit = answered(dated.slice(0, 2));
+  limit.decisions.nearPlayWater[0].interpretation = 'seasonal-limit';
+  assert.match(discoveryProblems('tjusta', limit, survey, id)[0], /remains unresolved/);
+  assert.deepEqual(discoveryProblems('bro-hof', readRecord('bro-hof'), { ...survey, components: [] }, id), []);
+});
 
 test('recording a targeted result cannot replace the other Tjusta or Bro Hof water bodies and looks', () => {
   for (const groundId of ['tjusta', 'bro-hof']) {

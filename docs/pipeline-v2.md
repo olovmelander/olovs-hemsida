@@ -379,6 +379,8 @@ strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or
 
 ### 4. Model
 
+The full water trace also searches within 80 m of all play lines, including companion layouts, for persistent water outside the known pond and stream outlines. A new component carries a coordinate, area, dated photographic support and terrain-height variation. Inspect it before reference admission. A completed full trace can refresh this measurement with `node tools/water-trace.mjs --ground <id> --discover`. [Water survey and source dispositions](water-tracing-2026-12-05.md).
+
 | Do | Tool |
 | --- | --- |
 | Compile each routing | `node packages/course-geo/mapping/compile-grid-course.mjs --config <build>/mapping/course-input.json` |
