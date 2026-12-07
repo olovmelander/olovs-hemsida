@@ -322,3 +322,26 @@ The full 29-body Tjusta trace had no seed near the pond beside hole 9. Four flig
 Four orthophotos, eight half-metre canopy-height cells above two metres, and the filmed putting sequence identify a 5.83 m evergreen just east of Tjusta’s third green. The automatic reference candidate missed it. The locked replacement detector locates it within 0.62 m. Bro Hof supplies an independent control: its checked object tiles contain the planted car-park tree and leave both photographed lamp posts clear. These landmarks preserve known identities across updates. Their results leave the held-out detector score unchanged.
 
 The original Tjusta vegetation stage found the photographed third-green crown within 0.79 m, then classified the single-cell core as a stand. Its radius was 0.564 m and its boundary prominence was zero. The same decision appears in the complete 66,263-candidate stage output and two independent crops of the source raster. Check measured landmarks against the completed vegetation registry before passing the stage. A recorded crown and a planted tree are different observations. The same controls retain the planted Bro Hof tree and keep both measured lamp-post positions clear.
+
+### Cost of the Tjusta bridge rerun, 6 December 2026
+
+The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
+detailed and 93 s map). Recomputing Tjusta's 27 shores, water and forest from the same published inputs with
+`bake-map-land.mjs --ground tjusta --force` took 1.291 s. Running it again verified the inputs and existing
+pictures in 0.208 s. The separate `--check` took 0.209 s. The generated catalogue and its 42 files across 12
+grounds kept their checked-in bytes. The rebuild still runs the inexpensive club building bake.
+
+On this candidate `gpu-pass.mjs --only tjusta --dry-run` gives the detailed gallery two Tjusta cameras and
+the Puttom green control (3 of 17), and the map six Tjusta cameras and the same control (7 of 43). In the
+archived bridge run the three selected detailed views accounted for 39.85 s between consecutive screenshots;
+the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
+full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
+courses still requires the full bake and galleries.
+
+A second scope test substituted the actual earlier 734,132-byte Tjusta pack for the released
+734,237-byte pack while requesting a Stadium pass. Comparing only the base's pack and terrain to
+its own receipt missed Tjusta. The pass now obtains each routing's pack, terrain and surroundings
+from the current catalogue and compares the resulting identity with the original prepared receipt.
+The corrected plan includes both Stadium and Tjusta. An unchanged Castle remains outside the bakes.
+
+A settled detailed gallery view can still be missing an asset. In the Tjusta and Bro Hof Stadium checks, the static server returned HTTP 404 for its own `GET /api/health`. Removing the published flag cloth from the Tjusta response produced another 404. The ordinary gallery drew 5,359,401 triangles and exited successfully. A separate native view confirmed the drawn fallback on Tjusta and the verified baked cloth on Bro Hof Stadium. Record the status, method and full URL and fail the view on that second response. Keep the screenshot for diagnosis. Both gallery commands use the same response check. An injected HTTP 500 reproduced the map failure. The former log filter accepted any matching URL suffix. The loopback health exception requires its actual 404 response. A remote health failure or a local 500 still fails the check. [Gallery regression](../tools/gpu-pass.node-test.mjs)

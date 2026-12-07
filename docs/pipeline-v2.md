@@ -55,6 +55,11 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
+   The command compares each routing's current pack, terrain, surroundings and engine revision with its preparation at the branch's merge
+   base (`--base-ref` defaults to `origin/main`). A shared engine change therefore covers every affected course,
+   even after the current candidate has been baked. Each scoped gallery includes the affected views and one
+   control from another ground. A shared map-code change runs the full map gallery. To see the exact camera
+   IDs before drawing, run `node tools/gfx-gallery.mjs --course <slugs> --list` and the same with `map-gallery.mjs`.
    After promotion, the rebuild's `quality` step uses `check-course-quality.mjs --ground <id> --phase before-bake`.
    Every source and draw error blocks the first pictures. An absent detailed-water preparation is pending only
    when a passed validation identifies the exact promoted pack and ground, and their identity differs from
@@ -405,7 +410,7 @@ With automatic trees, so that everything else can be looked at.
 | Campus and practice evidence before publishing | With the ground card's facilities inventory and builder, `node tools/course-rebuild.mjs --ground <ground> --from facilities --to facilities` builds locally, pairs the photographed sides with the candidate on the CPU, and gates copying on a recorded look. See [the facility stage](../tools/facility-pipeline/README.md). |
 | Read the facility evidence without opening Blender | `node tools/course-doctor.mjs --ground <ground> --ready facilities --private-root <checkout>` verifies the same candidate, photographs and comparison receipt. The result lists unresolved equipment positions and building use separately. |
 | The campus model as pictures, on the CPU | `blender --background --factory-startup --python tools/facility-pipeline/preview-facility-glb.py -- --manifest <facilities-v1.json> --out <dir>` |
-| Lätt 3D: the map's pictures and its copy of the club's own buildings | `node tools/bake-map-land.mjs`, `node tools/bake-map-buildings.mjs` (the rebuild's `map-land` and `map-buildings` steps; the doctor says when either is behind) |
+| Lätt 3D: the map's pictures and its copy of the club's own buildings | `node tools/bake-map-land.mjs --ground <id>` verifies the input and published picture bytes against a ground receipt covering every routing. `--check` reports a stale receipt and `--force` recomputes the pictures. `node tools/bake-map-buildings.mjs` refreshes the club buildings. The rebuild runs both. |
 
 The six stages watch the code they run and nothing else: the stage adapter and the runner with every module they
 import (68 modules, one of them the app's), the two lockfiles and the ground's profile. The app may be edited
@@ -463,6 +468,7 @@ written into it. An unseen sample can be used once.
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
 | Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Pine canopy in the approach and original camera | The existing normal, repeat and removed-crown images must show needles across the width and height of each identified crown's visible area. A small isolated tuft fails. |
+| Check a gallery view that still draws a picture | Run `BANVY_GPU=1 node tools/gfx-gallery.mjs --base <origin> --views <view-id>` for Detailed or `BANVY_GPU=1 node tools/map-gallery.mjs --url <origin>/ --views <view-id>` for Lätt. Each writes its failed view and error URL in the labelled `gallery.json`. An HTTP failure, browser console error or page exception fails either command. A loopback static server can return 404 on its own `GET /api/health` probe. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
 | A measured tree disappears during a rebuild | The vegetation stage checks measured trees and clear ground against its finished tree registry. For automatic trees it reports the nearest contributing candidate and its classification. The tree inventory and its source observation are stage inputs. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
