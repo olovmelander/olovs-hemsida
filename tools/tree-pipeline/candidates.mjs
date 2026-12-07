@@ -65,7 +65,7 @@ import { CONFLICTING_CANOPY, OPEN_GROUND, UNRESOLVED_CANOPY, SURVEYED_OR_SPARSE,
 import { readWoodlandAreas, woodlandAt, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { REVIEWED_PLACED_DECISIONS } from '../../packages/course-v2/vegetation/compile-vegetation.mjs';
 import { retainedSurvey } from './retained-survey.mjs';
-import { applyGroupReviews, sha256 } from './crown-groups.mjs';
+import { applyGroupReviews, groupPatch, sha256 } from './crown-groups.mjs';
 import { groupPhotos } from './crown-group-panels.mjs';
 import { writeReceipt } from './receipts.mjs';
 
@@ -275,7 +275,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       areaSquareMetres: crown.areaSquareMetres,
       type: conifer === null ? 'unknown' : conifer ? 'conifer' : 'broadleaf',
       evidence: {
-        laser: { campaign: parts.length > 1 ? laserLabelAt(crown.apex.easting, crown.apex.northing) : ctx.config.laser.label, returns: returns?.returns ?? 0, firstReturns: returns?.firstReturns ?? 0, firstCanopyShare: returns?.firstCanopyShare ?? null, groundShare: returns?.groundShare ?? null },
+        laser: { campaign: parts.length > 1 ? laserLabelAt(crown.apex.easting, crown.apex.northing) : ctx.config.laser.label, segmentId: crown.id, returns: returns?.returns ?? 0, firstReturns: returns?.firstReturns ?? 0, firstCanopyShare: returns?.firstCanopyShare ?? null, groundShare: returns?.groundShare ?? null },
         [leafOffKey]: april ? { contrastP90: round(april.contrastP90, 3), vegetatedShare: round(april.vegetatedShare, 3) } : null,
         [presenceKey]: june ? { vegetatedShare: round(june.vegetatedShare, 3), nirTexture: round(june.nirTexture, 1), darkShare: round(june.darkShare, 3), presence } : null,
         surface: surfaceAt(at.easting, at.northing),
@@ -392,6 +392,11 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const holdReviewPath = ctx.reviewFile('hold-review.json');
   const holdReview = fs.existsSync(holdReviewPath) ? JSON.parse(fs.readFileSync(holdReviewPath, 'utf8')) : { decisions: {} };
   for (const decision of Object.values(holdReview.decisions)) {
+    if (decision.patchSha256) {
+      if (!Array.isArray(decision.photos)) throw Error('Reviewed laser segment requires its dated photographs');
+      if (groupPatch(chm, detected.labels, decision.bbox).digest !== decision.patchSha256)
+        throw Error('Reviewed laser segment changed at ' + decision.easting + ', ' + decision.northing);
+    }
     if (decision.photos && !isDeepStrictEqual(decision.photos, groupPhotos(ctx, decision.bbox).map(p => p.pin)))
       throw Error('Tree review photos or registration changed at ' + decision.easting + ', ' + decision.northing);
   }

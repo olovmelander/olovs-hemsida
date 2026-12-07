@@ -90,6 +90,114 @@
         },
         "floatWindowSha256": "d449599b2d33fb419ffd108a53c4f834400c8d3c662dd377b2566733e1a344ce"
       }
+    },
+    "668857.2_6611171.3": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668857.21,
+      "northing": 6611171.35,
+      "sourceTreeId": "tree-tjusta-010665",
+      "bbox": [
+        668850.5,
+        6611162.5,
+        668864.5,
+        6611178.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "402e513c96415b446388aee092483cf3aaf28e292c926472703fde0545a06cab",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "7de6307724bfb5a5999fc4419fea3dd1c0d706b12fa84bf24eaa2b889a7f4ecc",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The 2021 upper crown projects onto exposed logging ground and a linear shadow in the June image. The neighbouring living crowns are south of this footprint. No upper return is on June vegetation at the measured shift or the four one-metre offsets.",
+      "patchSha256": "47d066c9a9cad56a8597857a25efebc21ae573bed05f3e2f6e18110ceb118fcf"
+    },
+    "668871.9_6611164.0": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668871.93,
+      "northing": 6611163.96,
+      "sourceTreeId": "tree-tjusta-011933",
+      "bbox": [
+        668864,
+        6611155.5,
+        668880,
+        6611171.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "0d348db68652ffdb5c483a04f55a456804456786ad6afceabfb37abdc2040ad9",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "6416b3852145f1a9d4bd6d349a8d61b3486e7a94f8cad051f7b25c24f15d66ca",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The distinct 2021 crown was over the timber landing. In June its upper returns project onto exposed ground beside a stack of sawn timber. The adjacent green crown has a separate centre. Five percent of the upper cells show vegetation and the historical shadow is gone.",
+      "patchSha256": "49438d9c0cabe9a6bccefa00566153e65d6a86ca83d2f391a59ecc56cd3a92e4"
+    },
+    "668742.0_6610775.9": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668742.03,
+      "northing": 6610775.86,
+      "sourceTreeId": "tree-tjusta-010319",
+      "bbox": [
+        668736,
+        6610770,
+        668748.5,
+        6610782
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "775d709ec0ac1f1f734729bc8cc00ecdbeeb9ca6fea93ebec3ed3a2f07bc1948",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "b5e6502363313f6311e71f8086bcb6265cb16a9f80173e115885908f80860ebb",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The April crown stood where the June image shows exposed logging ground between two surviving crowns. The old upper footprint is clear of their foliage. The June photograph shows the open track and cut material, and the original shadow has receded.",
+      "patchSha256": "24c4573f3548b21e5addc0421a067507b6e5abb2f89b73f43537c54a684e4f27"
+    },
+    "668854.8_6611158.9": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668854.76,
+      "northing": 6611158.88,
+      "sourceTreeId": "tree-tjusta-013256",
+      "bbox": [
+        668849.5,
+        6611153.5,
+        668862,
+        6611164
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "4b8380a873cd3506f317dad169e3f7775d4a03be37529e846acead19d9f00e5e",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "fac2045e9a9810b8afa5ca58c18f523905fa0adb22c8097cd2273c4dedcce220",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The June image resolves a stack of cut timber across the former canopy. The old upper returns fall on timber or bare ground, with only one percent vegetated across the full laser segment. The surviving trees beside the stack have separate crowns.",
+      "patchSha256": "3eb284588d5603879d9958778cb40b732aa93bb0c6070f96f08af716c5d52b52"
     }
   }
 }
