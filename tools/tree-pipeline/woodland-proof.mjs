@@ -63,7 +63,7 @@ function enclosedGaps(mask, width, height) {
 // Keep the surrounding crown topology when sampling a smaller practice window.
 // A hole cut by that window may close a few metres beyond it. Only edges in
 // the sampling window vote, and their nearest counterpart may lie outside it.
-export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0 } = {}) {
+export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0, edgeMetres = CANOPY_LIMITS.edgeMetres } = {}) {
   const source = Uint8Array.from(reference);
   if (minimumGladeM2) {
     for (const gap of enclosedGaps(source, width, height)) {
@@ -79,24 +79,36 @@ export function canopyEdgeDistances(reference, canopy, width, height, { inset = 
     return Number(Boolean(v && ((x > 0 && !mask[i - 1]) || (x + 1 < width && !mask[i + 1]) ||
       (y > 0 && !mask[i - width]) || (y + 1 < height && !mask[i + width]))));
   });
-  const distances = (from, to) => {
-    if (!to.some(Boolean)) return null;
-    const d = distanceToCells(width, height, i => to[i]);
-    const samples = [];
-    for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
-      const i = y * width + x;
-      if (from[i]) samples.push(d[i]);
-    }
-    return samples.length ? round(p95(samples)) : null;
-  };
   const expectedEdge = edge(source), drawnEdge = edge(drawn);
-  return { sourceToPlayerP95Metres: distances(expectedEdge, drawnEdge),
-    playerToSourceP95Metres: distances(drawnEdge, expectedEdge) };
+  const field = mask => mask.some(Boolean) ? distanceToCells(width, height, i => mask[i]) : null;
+  const toSource = field(expectedEdge), toPlayer = field(drawnEdge);
+  const sourceDistances = [], playerDistances = [];
+  let insideCells = 0, outsideCells = 0, maxOutward = 0;
+  for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
+    const i = y * width + x;
+    if (expectedEdge[i] && toPlayer) sourceDistances.push(toPlayer[i]);
+    if (!toSource) continue;
+    // Outside a reference canopy, its nearest occupied cell lies on its edge.
+    // Measure the full drawn footprint even where the crop cuts a crown.
+    if (canopy[i] && !source[i]) maxOutward = Math.max(maxOutward, toSource[i]);
+    if (!drawnEdge[i]) continue;
+    playerDistances.push(toSource[i]);
+    if (toSource[i] > edgeMetres) {
+      if (source[i]) insideCells++;
+      else outsideCells++;
+    }
+  }
+  return {
+    sourceToPlayerP95Metres: sourceDistances.length ? round(p95(sourceDistances)) : null,
+    playerToSourceP95Metres: playerDistances.length ? round(p95(playerDistances)) : null,
+    playerEdgeBeyondLimit: playerDistances.length ? { limitMetres: edgeMetres, insideCells, outsideCells } : null,
+    maximumOutwardMetres: toSource ? round(maxOutward) : null,
+  };
 }
 
 // Rasterize the union of the crowns actually submitted by this player in
 // one-metre cells. This measures plan-view crown discs, not pixel opacity.
-export function measureWoodland(area, draws) {
+export function measureWoodland(area, draws, limits = CANOPY_LIMITS) {
   const shape = area.rings;
   const [west, south, east, north] = area.bbox;
   const width = Math.ceil(east - west),
@@ -167,7 +179,7 @@ export function measureWoodland(area, draws) {
       meanAbsoluteCoverErrorPoints: round(
         [...blocks.values()].reduce((s, b) => s + Math.abs((100 * b.difference) / b.n), 0) / blocks.size
       ),
-      ...canopyEdgeDistances(reference, canopy, width, height)
+      ...canopyEdgeDistances(reference, canopy, width, height, { edgeMetres: limits.edgeMetres })
     };
   }
   return result;
@@ -198,7 +210,7 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
     );
     for (const area of areas)
       for (const [mode, draws] of Object.entries(proof.plots[area.id])) {
-        const m = measureWoodland(area, draws),
+        const m = measureWoodland(area, draws, limits),
           failures = [];
         if (m.obstructingIds?.length) failures.push(m.obstructingIds.length + ' trunks in a verified opening');
         if (m.fullOverhangIds?.length)

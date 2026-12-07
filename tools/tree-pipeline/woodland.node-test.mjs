@@ -336,11 +336,27 @@ test('cropped woods use the surrounding crowns to distinguish an interior gap fr
   const woods = source.slice();
   for (let y = 2; y <= 5; y++) woods.fill(0, y * size + 4, y * size + 7);
   const edges = drawn => canopyEdgeDistances(source, drawn, size, size, { inset });
-  assert.deepEqual(edges(woods), { sourceToPlayerP95Metres: 0, playerToSourceP95Metres: 0 });
+  assert.deepEqual(edges(woods), { sourceToPlayerP95Metres: 0, playerToSourceP95Metres: 0,
+    playerEdgeBeyondLimit: { limitMetres: 4, insideCells: 0, outsideCells: 0 }, maximumOutwardMetres: 0 });
   for (let y = 7; y <= 9; y++) woods.fill(0, y * size + 4, y * size + 11);
   assert.ok(edges(woods).playerToSourceP95Metres > 4);
   const interior = new Uint8Array(size * size).fill(1);
   assert.deepEqual(canopyEdgeDistances(interior, interior, size, size, { inset }), {
-    sourceToPlayerP95Metres: null, playerToSourceP95Metres: null,
+    sourceToPlayerP95Metres: null, playerToSourceP95Metres: null, playerEdgeBeyondLimit: null, maximumOutwardMetres: null,
   });
+});
+
+test('equal edge errors on opposite sides call for different woodland reviews', () => {
+  const size = 24;
+  const strip = end => Uint8Array.from({ length: size * size }, (_, i) => Number(i % size < end));
+  const measure = (end, edgeMetres) => canopyEdgeDistances(strip(12), strip(end), size, size, { inset: 1, edgeMetres });
+  const inward = measure(6, 4), outward = measure(18, 4);
+  assert.equal(inward.playerToSourceP95Metres, 6);
+  assert.equal(outward.playerToSourceP95Metres, 6);
+  assert.deepEqual(inward.playerEdgeBeyondLimit, { limitMetres: 4, insideCells: 22, outsideCells: 0 });
+  assert.deepEqual(outward.playerEdgeBeyondLimit, { limitMetres: 4, insideCells: 0, outsideCells: 22 });
+  assert.equal(inward.maximumOutwardMetres, 0);
+  assert.equal(outward.maximumOutwardMetres, 6);
+  assert.equal(measure(15, 2).playerEdgeBeyondLimit.outsideCells, 22);
+  assert.equal(measure(15, 3).playerEdgeBeyondLimit.outsideCells, 0);
 });

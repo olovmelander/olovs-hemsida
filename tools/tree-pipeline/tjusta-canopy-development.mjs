@@ -60,6 +60,7 @@ function sourceFor(window, bbox) {
     const wx = Math.floor(e - grid.E0), wy = Math.floor(grid.N0 - n);
     if (wx >= 0 && wx < grid.W && wy >= 0 && wy < grid.H) mask[i] = wood[wy * grid.W + wx];
   }
+  const ruleWood = mask.slice();
   const marks = reference.crowns.filter(c => c.window === window.id);
   const stack = [];
   function visit(i) {
@@ -93,11 +94,11 @@ function sourceFor(window, bbox) {
     ambiguity: [...reference.ambiguity, ...relevant.map(a => ({ window: window.id, rings: a.rings }))],
     standCores,
   };
-  return { width, height, west, north, mask, tops, localReference };
+  return { width, height, west, north, mask, ruleWood, tops, localReference };
 }
 
 function measure(source, trees) {
-  const { width, height, west, north, mask, tops } = source;
+  const { width, height, west, north, mask, ruleWood, tops } = source;
   const drawn = new Uint8Array(mask.length), drawnHeights = [], laserHeights = [];
   for (const tree of trees) {
     const cx = tree.easting - west - 0.5, cy = north - tree.northing - 0.5, radius = tree.radius;
@@ -117,10 +118,15 @@ function measure(source, trees) {
     if (inPlot) drawnHeights.push(tree.height);
   }
   const blocks = new Map();
-  let area = 0;
+  let area = 0, missedM2 = 0, missedInRuleWoodM2 = 0, excessM2 = 0;
   for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
     const i = y * width + x;
     area += mask[i];
+    if (mask[i] && !drawn[i]) {
+      missedM2++;
+      missedInRuleWoodM2 += ruleWood[i];
+    }
+    if (drawn[i] && !mask[i]) excessM2++;
     if (mask[i] && tops[i] >= 3) laserHeights.push(tops[i]);
     const key = Math.floor((y - inset) / 20) + ',' + Math.floor((x - inset) / 20);
     const block = blocks.get(key) ?? { area: 0, difference: 0 };
@@ -134,9 +140,10 @@ function measure(source, trees) {
   const expected = p95(laserHeights), observed = p95(drawnHeights);
   const failures = [];
   if (cover > CANOPY_LIMITS.coverErrorPoints) failures.push('cover');
-  if (Object.values(edge).some(d => d === null || d > CANOPY_LIMITS.edgeMetres)) failures.push('edge');
+  if ([edge.sourceToPlayerP95Metres, edge.playerToSourceP95Metres].some(d => d === null || d > CANOPY_LIMITS.edgeMetres)) failures.push('edge');
   if (expected === null || observed === null || Math.abs(expected - observed) > Math.max(CANOPY_LIMITS.heightMetres, CANOPY_LIMITS.heightFraction * expected)) failures.push('height');
-  return { areaM2: area, coverErrorPoints: round(cover), ...edge, expectedHeight: expected, drawnHeight: observed, failures };
+  return { areaM2: area, missedM2, missedInRuleWoodM2, excessM2, coverErrorPoints: round(cover),
+    ...edge, expectedHeight: expected, drawnHeight: observed, failures };
 }
 
 const modes = ['map', 'detailed', 'detailedLow'];

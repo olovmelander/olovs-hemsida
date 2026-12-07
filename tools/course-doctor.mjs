@@ -831,7 +831,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const { woodlandProof } = await import('./tree-pipeline/woodland-proof.mjs');
     const report = woodlandProof(ROOT, groundId, path.resolve(flag('woodland-review')), path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
     if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
-    else for (const f of report.findings) console.log('Hole '+f.hole+' '+f.feature+' '+f.course+' '+f.mode+' ('+f.date+') · '+f.measured.individuals+' individuals, '+f.measured.representatives+' representatives, '+f.measured.projectedCoverPercent+'% crown cover. '+f.failures.join('. '));
+    else for (const f of report.findings) {
+      const { individuals, representatives, projectedCoverPercent, outline } = f.measured;
+      const edge = outline?.playerEdgeBeyondLimit;
+      const line = [`Hole ${f.hole} ${f.feature} ${f.course} ${f.mode} (${f.date}) · ${individuals} individuals, ${representatives} representatives, ${projectedCoverPercent}% crown cover.`];
+      if (edge && (edge.insideCells || edge.outsideCells)) {
+        line.push(`Of the drawn edge cells beyond ${edge.limitMetres} m, ${edge.insideCells} are inside the reference canopy and ${edge.outsideCells} are outside. Crowns extend up to ${outline.maximumOutwardMetres} m outside in this plot.`);
+      }
+      console.log([...line, ...f.failures].join(' '));
+    }
     if (argv.includes('--check') && (report.findings.some(f=>f.failures.length) ||
         Object.values(report.landmarks).some(modes=>Object.values(modes).some(m=>m.failed.length)))) process.exitCode = 1;
   } else if (argv.includes('--ready')) {

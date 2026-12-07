@@ -122,6 +122,12 @@ owner exception": both mean stop and report.
    presence vegetation; `--only holds` draws just those chips: bank, present, absent,
    not-tree or unclear), rerun candidates, then review again. Mark person items with
    who and when; only the owner marks owner items.
+   With a staged build and development outlines, run Course Doctor's
+   `--woodland-review` on this ground and its routings. For edges beyond the
+   tolerance, check whether those cells fall inside or outside the measured
+   canopy. Compare the indicated gap or overhang with the dated sources and the
+   view from the affected tee or fairway. Keep the fresh release sample sealed
+   during this work.
 9. **publish** (gate): checks the gate (or the owner exception), the checklist and the
    receipts, prints the staging plan and stops. `--execute` only after the owner
    says so: it compiles into `publication.stagingRoot`, never the live root, and

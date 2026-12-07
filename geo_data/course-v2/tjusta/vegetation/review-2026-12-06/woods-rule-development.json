@@ -2034,6 +2034,31 @@
   },
   "controls": "All 684 Course Doctor findings match the preceding candidate when exclusions are compared by tree ID. All nine landmarks pass in both views. The 121-outline cohort retains the cover and height counts recorded in localCrownDevelopment. The context sensitivity runs at 12, 24 and 48 m agree on which plots pass and on the tree totals. The normal candidate stage also reports the pre-existing open felling and pole reviews.",
   "replay": "node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY OUTPUT_JSON",
-  "next": "On hole 6, range-side still misses cover and edge in both views. Measure the course-facing boundary and the opening separately before changing the planter. The four remaining extra draws are on already-used mixed and south-group plots. Fresh ground remains unused."
+  "rangeSideFollowUp": {
+   "hole": 6,
+   "window": "range-side",
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "source": "Spent r2 practice window and the surrounding 24 m of laser and player geometry. The reference combines rule-drawn woods and laser canopy connected to reader-marked groups and edges. The dated woodland panels use the 18 April 2021 and 14 June 2025 photos.",
+   "playerView": {
+    "teeEastingNorthing": [669453.54, 6611141.41],
+    "cameraHeightMetres": 1.7,
+    "lookAtEastingNorthing": [669364.5, 6611174.5],
+    "observation": "The staged detailed view shows the patch as a cluster of trees to the left of the path and green."
+   },
+   "sameInMapDetailedAndLow": {
+    "sourceAreaM2": 1163,
+    "missedM2": 153,
+    "missedInRuleWoodM2": 36,
+    "missedInGroupExtensionM2": 117,
+    "excessM2": 25,
+    "sourceToPlayerP95Metres": 5,
+    "playerToSourceP95Metres": 9.43,
+    "drawnEdgeCellsBeyond4mInside": 30,
+    "drawnEdgeCellsBeyond4mOutside": 0,
+    "maximumOutwardMetres": 3
+   },
+   "interpretation": "The missing cover is concentrated in group and edge canopy beyond the automatic wood. A development trial can target these areas while retaining the current crown sizes and checking photographed openings."
+  },
+  "next": "Test a source-supported fill for connected group and edge canopy on the used plots. Check the range-side patch, openings, landmarks and the full practice set before considering fresh ground. The four remaining extra individual draws are on the mixed and south-group plots."
  }
 }
