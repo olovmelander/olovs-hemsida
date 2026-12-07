@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "date": "2026-12-07",
+  "status": "retrospective diagnosis; release held",
+  "sourceBenchmarkSha256": "e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71",
+  "referenceLock": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+  "replay": {
+    "scoredWindows": 8,
+    "originallyScored": 109,
+    "matchedReferenceIdsReproduced": 79,
+    "extra": 8,
+    "missed": 30,
+    "radiusMetres": 4,
+    "reasons": {
+      "neighbourTookPlacement": 14,
+      "proposedButDiscarded": 10,
+      "noEarlierProposal": 6
+    },
+    "reasonsByStratum": {
+      "neighbourTookPlacement": {
+        "edge": 7,
+        "group": 4,
+        "closed": 3
+      },
+      "proposedButDiscarded": {
+        "group": 5,
+        "edge": 4,
+        "closed": 1
+      },
+      "noEarlierProposal": {
+        "edge": 3,
+        "group": 3
+      }
+    },
+    "optimisticDistinctMatches": {
+      "originalPlacements": 81,
+      "allEarlierProposals": 103,
+      "includingNewLaserPeaks": 109
+    },
+    "newLaserPeakNearEachOfSixAbsentFromEarlierProposals": true,
+    "boundMeaning": "Maximum bipartite matches to the scored reference trees only. An oracle knows the answer and ignores extras and margin competition. This cannot be used for release."
+  },
+  "existingSourceTrials": {
+    "spentCalibrationWindows": 22,
+    "primaryHoles": 18,
+    "markedCrowns": 339,
+    "earlierProposalCoordinates": 4424,
+    "separateSplitProposals": 1111,
+    "freshEvaluationWindows": 0,
+    "folds": "Leave each populated primary hole out of model fitting and remove neighbouring training windows whose feature context could overlap. No absolute coordinates are model inputs. Report feasibility across these previously scored plots.",
+    "selection": "Best balance maximizes the lower of precision and recall using unrounded counts.",
+    "matchedControl": {
+      "settings": 72,
+      "qualifying": 0,
+      "bestBalance": {
+        "tp": 284,
+        "extra": 55,
+        "missed": 55,
+        "precision": 0.838,
+        "recall": 0.838
+      }
+    },
+    "multiscaleLaserProfile": {
+      "settings": 72,
+      "qualifying": 0,
+      "bestBalance": {
+        "tp": 283,
+        "extra": 52,
+        "missed": 56,
+        "precision": 0.845,
+        "recall": 0.835
+      },
+      "highestRecallAt90Precision": {
+        "tp": 264,
+        "extra": 29,
+        "missed": 75,
+        "precision": 0.901,
+        "recall": 0.779
+      }
+    },
+    "distinctPeaksAndCanopySaddles": {
+      "settings": 144,
+      "qualifying": 0,
+      "bestBalance": {
+        "tp": 290,
+        "extra": 52,
+        "missed": 49,
+        "precision": 0.848,
+        "recall": 0.855
+      },
+      "highestRecallAt90Precision": null
+    },
+    "plusOriginal3dLaserReturns": {
+      "settings": 144,
+      "qualifying": 0,
+      "bestBalance": {
+        "tp": 289,
+        "extra": 52,
+        "missed": 50,
+        "precision": 0.848,
+        "recall": 0.853
+      },
+      "highestRecallAt90Precision": null
+    },
+    "plusAlignedSatelliteCanopy": {
+      "settings": 144,
+      "qualifying": 0,
+      "bestBalance": {
+        "tp": 289,
+        "extra": 52,
+        "missed": 50,
+        "precision": 0.848,
+        "recall": 0.853
+      },
+      "highestRecallAt90Precision": null
+    }
+  },
+  "satellite": {
+    "provider": "Meta and World Resources Institute, Version 2 High Resolution Canopy Height Maps, 2026. Satellite source imagery copyright Vantor. CC BY 4.0.",
+    "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1200312033.tif",
+    "sourceDate": "2020-06-14",
+    "metadataSha256": "743f3d5171ca8b91eeae8e21e564c59f529c9f33d9c3e33db274f25bbc5d4f33",
+    "tileEtag": "1ad9c1427fdccdbe31286200449069d7-27",
+    "sourceCrs": "EPSG:3857",
+    "sourcePixelSize": [
+      1.194328566955889,
+      1.1943285669558463
+    ],
+    "sourceNoData": null,
+    "sourceScales": [
+      1.0
+    ],
+    "sourceUnits": [
+      null
+    ],
+    "originEasting": 668483.0,
+    "originNorthing": 6612143.0,
+    "gridMetres": 1,
+    "shape": [
+      1723,
+      1218
+    ],
+    "validFraction": 1.0,
+    "finiteRange": [
+      0.0,
+      33.0
+    ],
+    "cropSha256": "319d13068a427d1e9e8935a778e2e0636fb7d87a7170cefdd248ec2bc56a03e1",
+    "registry": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+    "registration": "Fit integer translations up to 16 m by canopy height correlation on two diagonal quadrants. Use the shift only if the other two improve by more than 0.02 and the training optimum is interior and passes 0.25. No reference crown coordinates used.",
+    "supportedWindows": 16,
+    "medianAppliedNorthOffsetMetres": -5.0,
+    "medianValidationCorrelationBeforeOnSupportedWindows": 0.304,
+    "medianValidationCorrelationAfterOnSupportedWindows": 0.754,
+    "use": "Historical corroboration only. June 2020 predates the 2021 laser and later harvesting."
+  },
+  "sourceReading": {
+    "cases": 16,
+    "selection": "Eight marginal additions and eight extras drawn from 96 eligible proposals across the spent windows. A stable hash selected one per window within each class. Reference outcomes and locations were withheld from the working agent during its two diagnostic readings. This is a deliberately balanced case series.",
+    "layers": [
+      "2021-04-18 leaf-off CIR",
+      "2025-06-14 leaf-on RGB",
+      "2025-06-14 leaf-on CIR",
+      "2021 laser height above ground"
+    ],
+    "nativeAerialPixelMetres": 0.16,
+    "unavailableReliefField": [
+      "6-2021"
+    ],
+    "additionalCalls": 3,
+    "correctAdditional": 1,
+    "extraCalls": 2,
+    "correctExtra": 2,
+    "uncertain": 11,
+    "decisions": [
+      {
+        "case": 1,
+        "window": "east-edge",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669588.25,
+        "proposedNorthing": 6611498.25
+      },
+      {
+        "case": 2,
+        "window": "closed-west",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 668966.75,
+        "proposedNorthing": 6611065.75
+      },
+      {
+        "case": 3,
+        "window": "farm",
+        "choice": "extra",
+        "referenceOutcome": "extra",
+        "proposedEasting": 669163.25,
+        "proposedNorthing": 6611291.25
+      },
+      {
+        "case": 4,
+        "window": "north-stand",
+        "choice": "hold",
+        "referenceOutcome": "extra",
+        "proposedEasting": 669435.75,
+        "proposedNorthing": 6611770.75
+      },
+      {
+        "case": 5,
+        "window": "meadow-copse",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669272.75,
+        "proposedNorthing": 6610831.25
+      },
+      {
+        "case": 6,
+        "window": "range-side",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669392.75,
+        "proposedNorthing": 6611160.25
+      },
+      {
+        "case": 7,
+        "window": "road",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669550.75,
+        "proposedNorthing": 6611630.25
+      },
+      {
+        "case": 8,
+        "window": "planting",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 668564.25,
+        "proposedNorthing": 6610699.25
+      },
+      {
+        "case": 9,
+        "window": "standing-east",
+        "choice": "hold",
+        "referenceOutcome": "extra",
+        "proposedEasting": 668773.25,
+        "proposedNorthing": 6610981.75
+      },
+      {
+        "case": 10,
+        "window": "mixed",
+        "choice": "extra",
+        "referenceOutcome": "extra",
+        "proposedEasting": 669259.75,
+        "proposedNorthing": 6611063.75
+      },
+      {
+        "case": 11,
+        "window": "east-canopy",
+        "choice": "additional",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669261.75,
+        "proposedNorthing": 6611149.25
+      },
+      {
+        "case": 12,
+        "window": "closed-west",
+        "choice": "hold",
+        "referenceOutcome": "extra",
+        "proposedEasting": 668944.75,
+        "proposedNorthing": 6611083.25
+      },
+      {
+        "case": 13,
+        "window": "east-canopy",
+        "choice": "additional",
+        "referenceOutcome": "extra",
+        "proposedEasting": 669237.25,
+        "proposedNorthing": 6611160.25
+      },
+      {
+        "case": 14,
+        "window": "north-stand",
+        "choice": "hold",
+        "referenceOutcome": "additional",
+        "proposedEasting": 669435.871,
+        "proposedNorthing": 6611779.883
+      },
+      {
+        "case": 15,
+        "window": "east-edge",
+        "choice": "additional",
+        "referenceOutcome": "extra",
+        "proposedEasting": 669590.75,
+        "proposedNorthing": 6611495.75
+      },
+      {
+        "case": 16,
+        "window": "felled",
+        "choice": "hold",
+        "referenceOutcome": "extra",
+        "proposedEasting": 668859.75,
+        "proposedNorthing": 6611165.25
+      }
+    ],
+    "confirmingExample": "East-edge cases 1 and 15 are 3.54 m apart. They are 1.90 and 4.43 m from the same marked crown. A convincing crown shape in both photos can still give the wrong centre."
+  },
+  "landmarkProbe": [
+    {
+      "id": "hole-03-east-green",
+      "inside4m": 1,
+      "nearestIn10m": {
+        "easting": 669671.25,
+        "northing": 6611924.75,
+        "distanceMetres": 0.5,
+        "heightMetres": 5.674
+      }
+    },
+    {
+      "id": "hole-03-open-putting-surface",
+      "inside4m": 0,
+      "nearestIn10m": null
+    },
+    {
+      "id": "third-green-southwest",
+      "inside4m": 1,
+      "nearestIn10m": {
+        "easting": 669650.25,
+        "northing": 6611915.25,
+        "distanceMetres": 0.5,
+        "heightMetres": 4.041
+      }
+    }
+  ],
+  "release": "Keep R2 at 90.8% precision and 72.5% recall. This work staged no population and consumed no fresh holdout.",
+  "replayFiles": {
+    "publicCommands": "tjustabuild/reference/low-tree-study/README.md",
+    "privateDirectory": "tjustabuild/cache/trees-2026-12-06/crown-centre-review-2026-12-07",
+    "exploratoryScriptsZipSha256": "1b255427d27ef487a5d518d3323affd6c1819ca910daf8423cb6f6d185db1bcb",
+    "geometryAndLabelInputs": {
+      "geometry.json": "2735a2048af8c49c8175868a0b6525574ac2d53be6f740d0f69e812eb028dbcc",
+      "labels.json": "d7ba039fae0a9fe77c99cef98f3c72f4ce874fb56495ca7fcef3cc95fb108277",
+      "cpu-pretrained-crowns.json": "708db4e660dabb45cb4099f73dd180f3f51468eb6a0651e62bfc5060136d2ce3"
+    },
+    "privateResults": {
+      "crown-loss-diagnostic.json": "d9241ed3b885607da60fe8cf0661bf207970fe4f14c5f8fa2c516b33ea13a242",
+      "crown-shape-report.json": "6cf6f1d0084565f797138b773d3e12574b15b131630cca9c052e8bb619c5302e",
+      "crown-split-report.json": "ea10d7ce6fb648a21304645e45afa3d6aa5b7c866527c22368450670398562b5",
+      "crown-3d-report.json": "2d0cab448ecfbccdc48283a0998d4d8c4c95056a70c745a21260bb0a2b416e84",
+      "crown-sat-wide-report.json": "1ebf6575e2de017ca71b60e9230bcb4e0a2a1c546854573d82c0d771f286d07a",
+      "crown-photo-choices.json": "6e02cf0631bbf894af6049bfd7e0c57e0847ba4a766485fcbcd485a7669195fc",
+      "crown-native-choices.json": "fdf2dc3590434cf3b3053c6cb50e3d5c161e11086c6db570bf22bcc4b4c695d4",
+      "crown-photo-answers.json": "40d5c97294f1e7ede0a5fd17c1a4b79f504e28ec8e052deaf22be16ad8ae1dd9",
+      "crown-satellite-wide-alignment.json": "f64d7e35d667f97350df70c41d9305ed3e53acd1c9b6c8904f13c44e0fcef5cd",
+      "crown-native-review-1.jpg": "deba1d884f8696c9d91edebc1d28556b37d0bc088eba0f89b6290c36cf610eee",
+      "crown-native-review-2.jpg": "7139b94d346fb9004c100dc47f856866f437bd159c288579234f590af1001cc5",
+      "crown-native-review-3.jpg": "e45984d4f38640b179334e69d74cbdd869aa46f91d2820fbcc7f8d25f4a5c9ab",
+      "crown-native-review-4.jpg": "f1269443e9fe92a6ccb06569417fdd845ded401a5b860cc2ca54f48184529404"
+    }
+  }
+}

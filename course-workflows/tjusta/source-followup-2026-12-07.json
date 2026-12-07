@@ -58,5 +58,6 @@
     "recall": 0.725,
     "minimumEach": 0.9
   },
-  "next": "Use a materially better free crown source or a method that qualifies on calibration. Freeze the population method before a new independent holdout. Resume at vegetation after the landmark and population criteria pass."
+  "crownDiagnosis": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/crown-selection-diagnosis.json",
+  "next": "Select distinct, correctly located crowns in overlapping groups and reject extras on the spent plots. Independent laser and satellite peaks supply candidates, while the paired image controls show that choosing their centres remains unresolved. Freeze a qualifying method before a new geographic holdout and resume at vegetation only after the landmark and population criteria pass."
 }
