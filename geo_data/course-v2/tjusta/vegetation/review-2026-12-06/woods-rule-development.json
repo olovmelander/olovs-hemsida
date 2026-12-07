@@ -2059,6 +2059,27 @@
    },
    "interpretation": "The missing cover is concentrated in group and edge canopy beyond the automatic wood. A development trial can target these areas while retaining the current crown sizes and checking photographed openings."
   },
-  "next": "Test a source-supported fill for connected group and edge canopy on the used plots. Check the range-side patch, openings, landmarks and the full practice set before considering fresh ground. The four remaining extra individual draws are on the mixed and south-group plots."
+  "edgeContinuityTrial": {
+   "status": "Development trial only. Retain the preceding placement.",
+   "parentGroundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "trialGroundSha256": "a38bb8a3d96a7cb8493764c1af5bc06abccd38c9a4b3e7c28484aa282255a4ca",
+   "parentResidualLabelsSha256": "968ec0bc2eca0db504af9c6a7f3859c026bda2680b7dcc25e2ca667f979d344a",
+   "trialResidualLabelsSha256": "9236f1f9b6af3197bdf3f23f790830fe66d67d0f193d57f75c8d5fe502cfe421",
+   "method": "Extend a verified woodland crown through four-connected, unresolved half-metre cells of its own detector segment, with at least 3 m of laser height. Limit travel to one local maximum crown diameter rounded up to the next half metre (8 m). Each added cell needs leaf-on foliage or canopy shadow at its height-corrected photo location and the existing standing-photo share in its neighbourhood. Use cells outside the original closed and uncertain masks, preserving the surveyed openings, hand-read exclusions, landmark buffers and existing individual footprints. This reclassified 108602 native cells (27150.5 square metres) across the ground. The compiled individual registry and object layers matched the parent byte for byte.",
+   "comparison": "The staged game used the same reference lock, laser, original wood mask, uncertainty mask and practice windows. The photo and tee view were inspected on the previously used hole 6 plot. Release plots remained sealed.",
+   "hole6": {
+    "coverErrorPointsBeforeAfter": [10.115, 6.38],
+    "missedM2BeforeAfter": [153, 94],
+    "excessM2BeforeAfter": [25, 27],
+    "sourceToPlayerP95MetresBeforeAfter": [5, 5],
+    "playerToSourceP95MetresBeforeAfter": [9.43, 9.43],
+    "beyondLimitInsideBeforeAfter": [30, 24],
+    "beyondLimitOutsideBeforeAfter": [0, 0],
+    "maximumOutwardMetresBeforeAfter": [3, 3]
+   },
+   "results": "The same nine of 14 canopy plots passed in all three modes. Map and detailed retained 16 clearly free-standing matches, four extras and zero misses. Of the fixed 121 woods, cover passes fell from 105 to 103 in map and detailed, and rose from 97 to 99 in low detail. Height pass counts held at 110, 108 and 108 respectively. One hole 6 woodland previously within height tolerance now failed it.",
+   "openingsAndLandmarks": "All 14 photographed openings had identical measured results in each mode. Two existing hole 10 openings still flagged complete projected crown cover in at least one mode. All nine landmarks passed in map and detailed."
+  },
+  "next": "On the used hole 6 plot, trace the course-facing boundary and any opening supported by the dated laser and photos before another placement trial. Record sections hidden by shadow as uncertain observations. Compare the trace with the current tee view. The remaining four extra individual draws can be investigated on the spent mixed and south-group plots."
  }
 }
