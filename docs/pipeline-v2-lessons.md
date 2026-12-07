@@ -267,3 +267,5 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+The phone card on Tjusta 1 showed all three facts. Browsing to the second hole reduced the same card to its par. On the first yellow tee the official length is 400 m while the direct distance to the back of the green is 391 m. On the sixteenth those figures are 395 and 382 m. Show the selected hole’s card and name the hole still being played. The ordinary map-round journey checks both the preview and the active round, including header clearance at phone and short-landscape sizes. [Round and preview checks](../tools/check-map-round.mjs)
