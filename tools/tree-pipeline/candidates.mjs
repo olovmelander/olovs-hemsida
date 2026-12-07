@@ -203,7 +203,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
      check, 2026-11-08). */
   const typeExamplesAll = typeRule.examplesTable;
   const logistic = fitLogistic(typeExamplesAll.filter(x => x.role === 'calibration' && Number.isFinite(x.features.aprilVegetatedShare)).map(x => [x.features.aprilVegetatedShare, x.type === 'conifer' ? 1 : 0]));
-  /* typeRule.broadleafMinimumPresenceShare (optional; NorrfÃƒÂ¤llsviken, 2026-11-09): a broadleaf call also needs
+  /* typeRule.broadleafMinimumPresenceShare (optional; Norrfällsviken, 2026-11-09): a broadleaf call also needs
      a crown in leaf in the presence photo. A conifer in deep shadow is dark in both photos; a broadleaf is bare
      in the leaf-off one and green in the leaf-on one. Without it, the shaded pines a hold review passed as
      present were called broadleaf. */
@@ -563,7 +563,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       }
     }
     /* a placed crown the review's spot checks found not to be a tree (hold-review.json, kind 'spot': a roof
-       the map lacks, among green surroundings no hold catches; NorrfÃƒÂ¤llsviken, 2026-11-09) */
+       the map lacks, among green surroundings no hold catches; Norrfällsviken, 2026-11-09) */
     if (!felled && !notTreeHeld && held?.kind === 'spot' && (held.verdict === 'not-tree' || held.verdict === 'absent')) notTreeHeld = `${held.verdict === 'absent' ? `felled after ${laserYear}` : 'not a tree'} (spot check): ${held.note || ''}`;
     if (!felled && notTreeHeld) felled = 'held';
     const notTree = felled ? (felled === 'pole' ? notTreePole : felled === 'held' ? notTreeHeld : felled === 'structure' ? `not a tree: ${reviewedVerdict(fellingReview, tree.easting, tree.northing).note}` : `felled after ${laserYear}: ${reviewedVerdict(fellingReview, tree.easting, tree.northing).note}`) : null;

@@ -45,7 +45,7 @@ import { GROUND_RINGS } from '../ground-rings-registry.mjs';
 export const VEGETATION_COMPILER_VERSION = 2;
 
 /**
- * A ground carrying several courses (veckefjarden + its korthÃ¥lsbana) has
+ * A ground carrying several courses (veckefjarden + its korthålsbana) has
  * several migration models, and the compiler must see them ALL: exclusions
  * from one course's greens and tees alone would let the machine review plant
  * trees on the other's putting surfaces, and its hole lines would be missing
