@@ -6,6 +6,7 @@ A paired site view uses the Detailed camera's actual eye and target to fit the p
 
 The 412 x 915 low-quality phone capture keeps the original player view with its shot guide enabled. Its paired approach uses a measured shot-plan position within 80 m, disables the guide and checks projected flag-cloth vertices inside the frame. Detailed approach captures also disable the shot guide.
 
+The landscape site view starts at its original eye and aim. When a subject would clip, the photographer backs along the same sightline until every corner has a 5% frame margin. After settling, the player projects the eight corners of the loaded facility mesh, or the four ground corners of a practice area. The report checks positive camera depth, position and margins before the photograph enters review.
 ## Capture and review
 
 Build the player from the same checkout as the candidate. Prepare the current pinned survey images through the mapping stage and keep the private cache available. In PowerShell, run these commands from the repository root.

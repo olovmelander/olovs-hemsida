@@ -38,7 +38,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_terminal_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_perimeter_comparison
 
 TURF_RES = 0.4
 
@@ -713,15 +713,16 @@ def main():
             validate_decisions(observations, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
             seed_digest = seed_hash(poly)
             if perimeter:
-                check = perimeter['crosscheck']
-                if reviewed or check.get('captured') == cfg['imagery']['captured'] or sha(check['path']) != check.get('sha256'):
-                    raise ValueError(f'{fid}: the reviewed perimeter requires a distinct, matching comparison flight and no conflicting arcs')
+                if reviewed:
+                    raise ValueError(f'{fid}: the reviewed perimeter conflicts with separate reviewed arcs')
+                comparisons = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+                validate_perimeter_comparison(perimeter.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
                 poly, fit = fit_reviewed_outline(poly, perimeter, imagery, protected)
             else:
                 poly, fit = fit_edge(poly, imagery, protected, reviewed)
             if terminal:
                 comparisons = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
-                validate_terminal_comparison(terminal.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
+                validate_perimeter_comparison(terminal.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
                 poly = cut_reviewed_terminal(poly, terminal, imagery)
                 fit = {**fit, 'reviewedTerminal': {k: terminal[k] for k in ('sourceId', 'captured', 'tile', 'sha256', 'crosscheck', 'playingSide', 'excludedSide')}}
             st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}

@@ -763,3 +763,27 @@ test('unrestricted green fits miss seven frozen stations and the corrected joins
   assert.deepEqual(original.samples.filter(s => !s.ok).map(s => s.hole), [7,7,7,10,10,10,15]);
   assert.deepEqual(evidence.additionalSurvey.sourceLimitedPairs.map(a => a.featureId), ['tjusta-green-02', 'tjusta-green-16']);
 });
+
+test('the original three collar overlaps fail the photographic turf controls while a measured Stadium edge passes', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json');
+  const { evidence } = historic;
+  const surfaces = { type: 'FeatureCollection', crs: { type: 'name', properties: { name: evidence.crs } },
+    provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources },
+    features: Object.entries(historic.clippedPolygons).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-')[2]) },
+      geometry: { type: 'Polygon', coordinates: [ring] } })) };
+  const report = assessFairwayEdges(surfaces, evidence);
+  assert.equal(report.turfControls.length, 3);
+  for (const control of report.turfControls) {
+    assert.ok(control.insideClearanceMetres > 0);
+    assert.ok(control.outsideClearanceMetres < 0);
+    assert.equal(control.status, 'failed');
+  }
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson'), reference = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = reference.arcs.find(a => a.id === '1-east-open'), { station, cut } = arc.stations[2];
+  const point = { id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile, inside: [cut - 5, station],
+    outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' };
+  for (const control of [point, { ...point, outside: undefined }, { ...point, inside: undefined }]) {
+    assert.equal(assessFairwayEdges(stadium, { ...reference, turfControls: [control] }).turfControls[0].status, 'passed');
+  }
+});

@@ -11,7 +11,7 @@ from shapely.affinity import translate
 from shapely.geometry import LineString, Point, Polygon, box, shape
 
 import turf_tracing as tt
-from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_terminal_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_perimeter_comparison
 
 
 class Photo:
@@ -159,12 +159,12 @@ class FitTests(unittest.TestCase):
         flight = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'rasters': ['private/2019.tif']}
         check = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'path': 'private/2019.tif', 'sha256': 'a' * 64}
         digest = {'private/2019.tif': 'a' * 64}.__getitem__
-        validate_terminal_comparison(check, [flight], '2025-06-14', digest)
+        validate_perimeter_comparison(check, [flight], '2025-06-14', digest)
         for change in [{'captured': '2021-04-18'}, {'path': 'private/other.tif'}, {'sha256': 'b' * 64}, {'sourceId': 'other'}]:
             with self.assertRaisesRegex(ValueError, 'comparison flight'):
-                validate_terminal_comparison({**check, **change}, [flight], '2025-06-14', digest)
+                validate_perimeter_comparison({**check, **change}, [flight], '2025-06-14', digest)
         with self.assertRaisesRegex(ValueError, 'comparison flight'):
-            validate_terminal_comparison(check, [flight], check['captured'], digest)
+            validate_perimeter_comparison(check, [flight], check['captured'], digest)
 
     def test_labelled_stadium_1_copy_retains_its_other_banks(self):
         # The four stations were surveyed blind to this fault injection on 2025-06-14.
@@ -235,6 +235,26 @@ class FitTests(unittest.TestCase):
         self.assertLess(restored.exterior.distance(Point(70, 40)), 1)
         unreadable, _ = fit_edge(seed, Photo(no_data=True), reviewed=[guide])
         self.assertEqual(unreadable.exterior.distance(Point(70, 40)), 7)
+
+
+    def test_labelled_stadium_one_splice_preserves_the_measured_bank(self):
+        mapping = Path(__file__).resolve().parents[3] / 'brohofbuild/mapping'
+        survey = json.loads((mapping / 'fairway-edges.json').read_text(encoding='utf8'))
+        arc = next(a for a in survey['arcs'] if a['id'] == '1-east-open')
+        surfaces = json.loads((mapping / 'playing-surfaces.geojson').read_text(encoding='utf8'))
+        original = shape(next(f['geometry'] for f in surfaces['features'] if f['id'] == arc['featureId']))
+        stations = [(s['cut'], s['station']) for s in arc['stations']]
+        band = Polygon([(x - 5, y) for x, y in stations] + [(x + 7, y) for x, y in reversed(stations)])
+        padded = original.union(band)
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            splice_reviewed_outline(padded, original, box(648800, 6598320, 648880, 6598350), arc['limitMetres'])
+        local = box(*band.buffer(1).bounds)
+        restored = splice_reviewed_outline(padded, original, local, arc['limitMetres'])
+        self.assertLess(restored.symmetric_difference(original).area, 1e-7)
+        self.assertLess(restored.hausdorff_distance(original), 1e-8)
+        for x, y in stations:
+            line = LineString([(x - 10, y), (x + 12, y)])
+            self.assertLessEqual(abs(restored.intersection(line).bounds[2] - x), arc['limitMetres'])
 
 
 if __name__ == '__main__':

@@ -351,6 +351,23 @@ readable reference station. Set `fitFairwayEdges: false` to measure an establish
 and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
 needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
 
+The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed fairway. Castle keeps
+its established outline with `fitFairwayEdges: false`. Dated controls normally live in the routing’s `mapping/fairway-edges.json`.
+Use `fairwayEdgeEvidence` to register a different path. The registered path takes precedence and must exist.
+
+| Stage | Fairway evidence |
+
+| Course Doctor before registration | As soon as a routing has traced polygons, `course-doctor.mjs --ground <id> --ready outlines` evaluates its photographed fairway edges. The same finding follows the routing through registration. |
+
+| Trace and review | Run `node packages/course-geo/mapping/fairway-edge.mjs --build <build> --check --require-measured --json`. Each playing piece needs a dated boundary arc or a recorded source limitation with its feature ID, reason, next observation and dated flight IDs. A genuine short layout with greens and no fairways has a separate result. |
+
+| Join a partially reviewed fairway | Put the observed perimeter under `reviewedFairwayOutlines[featureId]`. Record the same primary photo, seed digest, reviewer and uncertainty used for a reviewed arc. Supply the distinct comparison flight's `sourceId`, `captured`, `path` and `sha256` in `crosscheck`. Use `applyWithinBounds` for one or more EPSG:3006 rectangles covering the photographed reach. The normal trace stops when a new rectangular connector exceeds one fit-grid pixel (0.32 m) or a tighter recorded uncertainty. Place the extent where the source fits meet and review the new ring on both dated sheets. |
+
+| Export and both modes | `fairway-edge-export.mjs` verifies the compiled vertices and tests the actual Detailed and Lätt boundaries against the same survey. Use `turfControls` to retain an observed approach or exclude a photographed rear collar. A one-sided observation can supply a single point. |
+
+The output reports sided displacement, absolute normal median/p95, adjacent failing length and coverage by piece
+and hole. Counts of passed stations apply to the sampled arcs. Every changed ring still needs both visual looks.
+
 As soon as a new routing has traced polygons, `node tools/course-doctor.mjs --ground <id> --ready outlines` reports its measured fairway errors and source limitations. The same stage 3 findings follow the routing through catalogue registration.
 
 A visually confirmed approach and collar can also supply a pair of interior control points.
@@ -389,7 +406,6 @@ The putting edge has its own check during outline review and again on the compil
 Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
 
 An unrestricted second edge search can still return to the outside of a bright collar after its starting ring moves inward. For a documented local discrepancy a green decision may supply `reviewedArc` with the dated primary/comparison bytes, old centimetre-rounded polygon hash, photographed window and the line between two retained vertices. The tracer checks both joins, containment, the existing target of the route and the transition at the window. All rounded edges outside the local arc remain unchanged. The Tjusta source records the three recovered arcs and old coordinates. [Independent observations and original arc segments](../geo_data/course-v2/tjusta/acquisition/putting-collar-arcs.json)
-
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
 strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or a fairway will not settle.
@@ -509,6 +525,8 @@ check; about two minutes. `--dry-run` lists the steps and the three commands it 
 holds its list to the workflow files. Commit first: uncommitted changes are not in it. Open the pull request
 only when it and the GPU pass have finished.
 
+Each rehearsal and clean boot publishes its progress by replacing a complete JSON receipt. On Windows the writer waits up to one second for a status reader to release the file. If the write still fails, close the reader and rerun the command. The last complete receipt remains available.
+
 **The Cloudflare deploy has a gate no pull request runs:** the browser journeys of
 `tools/check-release-journeys.sh` (the start menu, the lobby at a hundred clubs, a round on the map, a played
 round, the hand-over). They run on main after the merge, and a failure stops the deploy: the course is then on
@@ -584,6 +602,7 @@ Each row is a fault that happened, and what stands in its way now.
 
 | Fault | Caught by | Stage |
 | --- | --- | --- |
+| A PR asks for review of changes already on main | In the tested pull-request merge, verify the second parent equals the submitted head. Run `node packages/course-workflow/cli.mjs check-new --base-ref <first-parent-sha>` to reproduce its actual review scope. | 8 |
 | A tool-only push would publish an earlier player whose visual review failed | Before Cloudflare runs the browser journeys, read the public Worker revision with `node tools/deployed-course-base.mjs` and run `node packages/course-workflow/cli.mjs check-new --base-ref <live-commit>`. A changed live revision is checked again before migrations. The public smoke verifies the admitted commit and the served assets. | 9 |
 | An outline off the photo (an old OSM sketch, a deck since rebuilt) | ring sheets and the recorded review | 3 |
 | A tee far from its card length | the card column of the walkthrough and the trace report | 3 |
@@ -744,3 +763,5 @@ When a machine vegetation update changes canopy inputs or its course model, the 
 Each blind hole overview has its native phone map and original tee, overhead and dated photo panels in the isolated review folder. The independent reviewer can inspect an ambiguous cut or a small channel at full scale. Standalone native approach sheets already supply that panel.
 
 The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
+
+Run `pnpm deploy:cloudflare` to publish remote main manually. The root and Worker package commands both dispatch the ordinary Cloudflare workflow through the authenticated GitHub CLI and wait for its exact result. That workflow checks course evidence, tests the release, binds the deployed Git revision and checks the public site.

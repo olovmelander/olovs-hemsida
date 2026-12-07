@@ -328,14 +328,25 @@ its type and position uncertainty. For reference-course qualification the doctor
 source gate and each unresolved facility fact, including the missing observation. An old release reason can
 describe what was known at that sitting.
 
+Tjusta’s original fairways on holes 10, 11 and 12 included observed rear collars while retaining the genuine approach.
+Check those two surfaces separately, including the final polygons each mode draws. At Castle, one passing measured
+arc accounted for one of twenty playing pieces. The stage must name the other nineteen. An unreadable edge needs a
+dated source, an explanation of what obscured it and a next observation. Keep its uncertainty visible alongside the
+count of measured arcs. [Fairway checks in the normal rebuild](pipeline-v2.md)
+
+The southern edge of Tjusta’s fourteenth fairway was continuous on the May 2023 and July 2019 flights.
+The June 2025 image had strong interior stripes. The rectangular limit of a partial observation
+introduced a 1.82 m right-angle step at E669176 that passed its two-metre position tolerance.
+The two fitted lines meet 9.3 m farther east. Check the join at the fit grid's resolution, keep
+the other arcs, and retain the separate uncertainty in where the physical edge was mown.
+[Real failing join and labelled Bro Hof control](../packages/course-geo/mapping/fairway_edge_fit_test.py)
+
 - **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
 independent survey controls. The map bake verified the number of campus parts without establishing who
 operates each building. Reference qualification now reports those outstanding source and facility facts
 alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
-
-Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
 
 Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
 
@@ -459,3 +470,26 @@ The blind room contained the composite overview and full Detailed approach, whil
 Three clean rehearsals timed out in the same 15-second roof parity test. It read twelve grounds through different native map imports under a single deadline. On 7 December the install and fixtures succeeded; repeating the whole unit suite took 307 seconds across both attempts. The per-ground cases still read every measured roof, compare all three colour channels with Detailed and exercise the real map loader. Each failure now names the ground that exceeded its deadline. The coverage count and timeout are unchanged.
 
 On 7 December the ninth-hole phone and source panels led the independent reviewer to a real pond 356.62 m from the nearest national water break. All 29 existing Tjusta water bodies had already been inventoried. Four flights showed a pond whose calibrated margin encloses 235.5 m². Checking only features that already have a source record cannot find omissions. Searching the actual playing corridors also identified three roofs with a water-like return. Compare candidates with measured building footprints, spring and summer photographs and the terrain before adding a source feature. Retain each matching source record through the normal water trace, both looks and both players. [Tjusta source check](../geo_data/course-v2/tjusta/acquisition/hole-06-storage-and-hole-09-pond.json)
+
+GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
+from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
+`949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
+course imagery. Replaying both immutable checkouts and PR 259 selected 12 grounds with the stale event
+and zero with the tested first parent. The actual change on main (`1af5db18`) still selected all 12.
+PR admission verifies the submitted head is the second parent, then compares with the first. Pushes
+retain their full before-to-after range and a merge group retains its group base.
+[PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
+[PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
+and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
+
+On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
+
+**6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+An ordinary PowerShell status read interrupted the scoped-course rehearsal while it published its result. The process exited with Windows error EPERM, and the previous receipt still said the suite was running. The shared writer for rehearsals and GPU boots now retries a brief sharing conflict. A Windows test holds the actual file with Get-Content, first briefly and then through the retry limit. A permanent write error preserves the previous complete receipt and removes the temporary file.
+
+A rehearsal of Tjusta’s reference branch correctly stopped for a stale walkthrough and catalogue, but its receipt cited “unpublished gallery course”. A passing gallery test had deliberately printed that error. Use the runner’s final failure report and its last retry for the reason shown by Course Doctor. Keep the original step log and both attempts.
+Three clean rehearsals timed out in the same 15-second roof parity test. It read twelve grounds through different native map imports under a single deadline. On 7 December the install and fixtures succeeded; repeating the whole unit suite took 307 seconds across both attempts. The per-ground cases still read every measured roof, compare all three colour channels with Detailed and exercise the real map loader. Each failure now names the ground that exceeded its deadline. The coverage count and timeout are unchanged.
+
+### 7 December 2026 · Manual production uploads and the live revision
+
+At 00:00:07 UTC Cloudflare routed all production traffic to Worker version `5aec8c78-bb6e-4d5c-9dae-bc9b559153e4`. Its version metadata has no `COURSE_RELEASE_SHA` binding. The local Wrangler upload log records the same version and the primary checkout's game build directory. That checkout's reflog was on `81c54907425256af5ed7df5981c60d4de8f3faba`; the public HTML and all 183 frontend modules independently matched that build. GitHub run [47719436067](https://github.com/olovmelander/olovs-hemsida/actions/runs/47719436067) was still checking out the repository during the upload and later stopped before deployment. An operator could reproduce the omitted binding and checks through the repository's old package command. Route both package commands through the normal hosted release and keep a missing production marker visible until the serving deployment is reconciled.

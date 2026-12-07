@@ -54,7 +54,7 @@ export function checkExportedFairways(surfaces, frame, model, vectors, evidence,
       report.errors.push(...result.errors.map(e => mode + ': ' + e));
     }
   }
-  report.status = report.errors.length ? 'failed' : evidence ? 'sampled' : 'unmeasured';
+  report.status = report.errors.length ? 'failed' : report.representations.detailed?.status ?? 'unmeasured';
   return report;
 }
 
@@ -64,12 +64,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     check: { type: 'boolean' }, json: { type: 'boolean' } } });
   if (!v.build || !v.pack) throw Error('Supply --build <directory> and --pack <pack.bin>. Optionally override --surfaces and --model.');
   const mapping = path.join(v.build, 'mapping'), reference = fairwayReference(v.build, v.evidence);
-  const evidence = reference.registered || fs.existsSync(reference.file) ? read(reference.file) : null;
+  const evidence = fs.existsSync(reference.file) ? read(reference.file) : null;
   const vectors = JSON.parse(inflateStream(readPack(fs.readFileSync(v.pack)).sv));
   const result = checkExportedFairways(read(v.surfaces ?? path.join(mapping, 'playing-surfaces.geojson')), read(path.join(mapping, 'course-input.json')).frame,
     read(v.model ?? path.join(v.build, 'course-model.json')), vectors, evidence, { requireMeasured: v['require-measured'] });
-  if (!evidence && v['require-measured']) {
-    const coverage = fairwayEdgeAssessment(v.build, { surfacesPath: v.surfaces, requireMeasured: true });
+  if (!evidence && (reference.registered || v['require-measured'])) {
+    const coverage = fairwayEdgeAssessment(v.build, { surfacesPath: v.surfaces, evidencePath: v.evidence, requireMeasured: v['require-measured'] });
     result.errors.push(...coverage.errors);
     result.status = result.errors.length ? 'failed' : coverage.status;
   }

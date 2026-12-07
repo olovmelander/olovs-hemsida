@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assessBoots, assessRehearsal, gpuBootIdentity } from './course-reference-execution.mjs';
+import { assessBoots, assessRehearsal, gpuBootIdentity, writeExecution } from './course-reference-execution.mjs';
 import { documentFinding } from './course-walkthrough.mjs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,7 +21,8 @@ import { paintTiles } from './course-paint-calls.mjs';
 import { MAP_COLOURS } from '../apps/golf/src/map/map-paint.mjs';
 import { buildMapCourse } from '../apps/golf/src/map/map-course.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { pinnedFiles, pinProduction } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
@@ -101,6 +102,52 @@ test('simultaneous rehearsal reservations cannot inherit another checkout or its
   assert.deepEqual(actualRehearsalCheckout(a.worktree, first, firstTree), { commit: first, tree: firstTree });
   assert.deepEqual(actualRehearsalCheckout(b.worktree, second, secondTree), { commit: second, tree: secondTree });
   assert.throws(() => actualRehearsalCheckout(b.worktree, first, firstTree), /expected its own checkout/);
+});
+
+test('execution receipts preserve the prior complete record on a permanent write failure', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-receipt-error-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'receipt.json');
+  writeExecution(file, { status: 'running' });
+  const full = Object.assign(new Error('disk full'), { code: 'ENOSPC' });
+  const rename = t.mock.method(fs, 'renameSync', () => { throw full; });
+  assert.throws(() => writeExecution(file, { status: 'passed' }), error => error === full);
+  assert.equal(rename.mock.callCount(), 1);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { status: 'running' });
+  assert.deepEqual(fs.readdirSync(dir), ['receipt.json']);
+});
+
+test('an ordinary Windows status reader can hold a live execution receipt', { skip: process.platform !== 'win32' }, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-receipt-read-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'receipt.json');
+  writeExecution(file, { status: 'running' });
+  for (const temporary of [true, false]) {
+    const hold = '[Console]::ReadLine() | Out-Null' + (temporary ? '; Start-Sleep -Milliseconds 400' : '');
+    const command = 'Get-Content -LiteralPath $env:BANVY_TEST_RECEIPT -ReadCount 1 | ForEach-Object { '
+      + 'if (++$line -eq 1) { [Console]::WriteLine("reading"); [Console]::Out.Flush(); ' + hold + ' } }';
+    const reader = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], {
+      windowsHide: true, env: { ...process.env, BANVY_TEST_RECEIPT: file }, stdio: ['pipe', 'pipe', 'inherit'],
+    });
+    const closed = once(reader, 'close');
+    try {
+      const [signal] = await Promise.race([once(reader.stdout, 'data'), closed.then(() => {
+        throw Error('PowerShell exited before reading the receipt');
+      })]);
+      assert.equal(signal.toString().trim(), 'reading');
+      if (temporary) {
+        reader.stdin.write('release after 400 ms\n');
+        writeExecution(file, { status: 'passed' });
+      } else {
+        assert.throws(() => writeExecution(file, { status: 'overwritten' }), { code: 'EPERM' });
+      }
+      assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { status: 'passed' });
+      assert.deepEqual(fs.readdirSync(dir), ['receipt.json']);
+    } finally {
+      reader.stdin.end('\n');
+      await closed;
+    }
+  }
 });
 
 test('reference rehearsal and generated documentation reject partial, stale, failed and changed evidence', t => {
@@ -350,6 +397,9 @@ test('a rebuild serves a ground before it has a production profile, and an older
   put(root, 'apps/golf/public/courses/v2-index.json', json({ courses: [{ slug: 'elsewhere', groundId: 'elsewhere' }] }));
   assert.deepEqual(groundRoutings('new-ground', root), { routings: [{ slug: 'new-main', build: 'newbuild' }, { slug: 'new-nine', build: 'newninebuild' }], hasProfile: false, hasCard: true, published: false });
   const fresh = rebuildPlan('new-ground', { root });
+  const edges = fresh.find(step => step.id === 'review').commands.filter(command => command.some(arg => arg.endsWith('/fairway-edge.mjs')));
+  assert.ok(edges.find(command => command.includes('newbuild')).includes('--require-measured'));
+  assert.ok(!edges.find(command => command.includes('newninebuild')).includes('--require-measured'));
   assert.deepEqual(ids(fresh), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'compile', 'inventory'], 'no stages, no quality gate: nothing is published yet');
   assert.ok(fresh.find(step => step.id === 'trace').commands[0].includes('newbuild/mapping/trace-config.json'));
   const edgeChecks = fresh.find(step => step.id === 'review').commands.filter(command => command.some(arg => arg.endsWith('/fairway-edge.mjs')));
@@ -973,11 +1023,11 @@ test('the rehearsal runs what the pull request\'s pipelines run, and says what i
   // a Pixi task stands for a command of the toolchain's folder; the rehearsal runs that command from the repository root
   const tasks = Object.fromEntries([...fs.readFileSync(path.join(ROOT, 'packages/course-geo/toolchain/pixi.toml'), 'utf8').matchAll(/^([\w-]+) = (?:"|\{ cmd = ")node (--test )?\.\.\/([^"]+)"/gm)]
     .map(([, name, isTest, rest]) => [name, `pixi run node ${isTest ?? ''}packages/course-geo/${rest}`]));
-  const shell = /^(if \[|fi$|then$|BASE_SHA=\$\(git rev-parse HEAD\^\)$)/;
+  const resolveBase = 'BASE_SHA=$(node packages/course-workflow/comparison-base.mjs)';
   const unknown = [];
   for (const file of ['.github/workflows/course-geo.yml', '.github/workflows/course-workflow.yml']) {
     for (const command of workflowCommands(file)) {
-      if (shell.test(command) || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
+      if (command === resolveBase || Object.hasOwn(NOT_REHEARSED, command) || rehearsed.has(command)) continue;
       const task = /^pixi run (?:--manifest-path \S+ )?--frozen ([\w-]+)$/.exec(command)?.[1];
       if (task && rehearsed.has(tasks[task])) continue;
       // a list of test files that the suite holds as well is rehearsed with the suite
@@ -1411,4 +1461,23 @@ test('the isolated blind room contains native hole details without prior verdict
   assert.deepEqual(fs.readdirSync(target).sort(), ['h01-approach.jpg', 'h01.jpg', 'native']);
   assert.deepEqual(fs.readdirSync(path.join(target, 'native')).sort(), ['h01-map.jpg', 'h01-photo.png']);
   assert.deepEqual(fs.readFileSync(path.join(target, 'native/h01-map.jpg')), fs.readFileSync(path.join(root, 'phone.jpg')));
+});
+
+test('the doctor names the missing pieces and the flight/next observation for documented source limitations', () => {
+  const route = { build: 'brohofcastlebuild', slug: 'bro-hof-castle' };
+  const report = fairwayEdgeAssessment(path.join(ROOT, route.build), { requireMeasured: true });
+  const rows = fairwayFindings(route, report);
+  assert.ok(rows.find(row => row.level === 'todo').features.includes('castle-fairway-02-1'));
+  assert.ok(rows.some(row => row.level === 'ok' && row.text.includes('of 20 fairway pieces')));
+  assert.ok(!rows.some(row => row.level === 'broken'), 'missing coverage appears once as actionable work');
+  const piece = report.features.find(f => f.coverage === 'missing');
+  piece.coverage = 'source-limited';
+  piece.uncertain = [{ reason: 'Unreadable mowing in this test fixture', next: 'Inspect a clear flight', sources: ['orto-o2-2025'] }];
+  const strict = fairwayFindings(route, report, { reference: true });
+  const limit = strict.find(row => row.feature === piece.id);
+  assert.equal(limit.status, 'needs-data');
+  assert.equal(limit.blocking, true);
+  assert.equal(limit.next, 'Inspect a clear flight');
+  assert.deepEqual(limit.sources, ['orto-o2-2025']);
+  assert.ok(!strict.find(row => row.level === 'todo').features.includes(piece.id));
 });

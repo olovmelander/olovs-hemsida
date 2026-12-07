@@ -144,14 +144,14 @@ def fit_reviewed_outline(seed, decision, image, protected=None):
     return rounded, {'reviewedPerimeter': True, 'photoFit': stats, 'boundaryInterpretationUncertaintyMetres': uncertainty}
 
 
-def validate_terminal_comparison(check, flights, primary_date, digest):
+def validate_perimeter_comparison(check, flights, primary_date, digest):
     """Match the observed date and file against the ground's registered flights."""
     path = check.get('path')
     matching = any(check.get('captured') == f.get('captured') and path in f.get('rasters', [])
                    and (not f.get('sourceId') or f['sourceId'] == check.get('sourceId')) for f in flights)
     if (not matching or not path or not check.get('sourceId') or not check.get('captured')
             or check['captured'] == primary_date or not check.get('sha256') or digest(path) != check['sha256']):
-        raise ValueError('the reviewed fairway terminal requires a dated, matching comparison flight')
+        raise ValueError('the reviewed fairway boundary requires a dated, matching comparison flight')
 
 
 def cut_reviewed_terminal(fairway, decision, image):

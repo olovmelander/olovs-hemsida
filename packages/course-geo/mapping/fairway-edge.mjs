@@ -78,8 +78,8 @@ export function assessFairwayEdges(surfaces, evidence, { requireMeasured = false
   let coverageProblem;
   try {
     if (surfaces.crs?.properties?.name !== 'EPSG:3006' || evidence.crs !== 'EPSG:3006' || evidence.schemaVersion !== 1
-      || !Array.isArray(evidence.arcs) || !evidence.arcs.length || !Array.isArray(evidence.uncertain)
-      || !evidence.sources || !evidence.sourceId || !/^\d{4}-\d{2}-\d{2}$/.test(evidence.captured))
+      || !Array.isArray(evidence.arcs) || !Array.isArray(evidence.uncertain) || (!evidence.arcs.length && !evidence.uncertain.length)
+      || !Object.keys(evidence.sources ?? {}).length || !evidence.sourceId || !/^\d{4}-\d{2}-\d{2}$/.test(evidence.captured))
       throw Error('Missing projected surfaces or dated fairway edge evidence');
     if (surfaces.provenance?.imagery !== evidence.sourceId) throw Error('Fairway reference flight differs from trace imagery');
     for (const [file, hash] of Object.entries(evidence.sources)) {
@@ -161,7 +161,7 @@ export function assessFairwayEdges(surfaces, evidence, { requireMeasured = false
   }
   const holes = [...new Set(features.map(f => f.hole))].map(hole => ({ hole,
     sampledArcMetres: round(features.filter(f => f.hole === hole).reduce((sum, f) => sum + f.sampledArcMetres, 0)) }));
-  return { status: errors.length ? 'failed' : 'sampled', features, arcs, holes, retirements, turfControls, errors,
+  return { status: errors.length ? 'failed' : arcs.length ? 'sampled' : 'source-limited', features, arcs, holes, retirements, turfControls, errors,
     ...(coverageProblem ? { coverageProblem } : {}) };
 }
 
@@ -193,7 +193,11 @@ export function fairwayEdgeAssessment(buildDir, options = {}) {
         || !surfaces.features.some(f => f.properties.kind === 'green' && f.geometry.coordinates?.[0]?.length >= 4))
         throw Error('A projected playing-surface collection with a green is required to establish fairway coverage');
       const pieces = surfaces.features.filter(f => f.properties.kind === 'fairway');
-      if (pieces.length) throw Error(`${pieces.length} traced fairway pieces lack independent dated measurements at ${reference.file}`);
+      if (pieces.length) {
+        const coverageProblem = `${pieces.length} traced fairway pieces lack independent dated measurements at ${reference.file}`;
+        return { ...empty, status: 'failed', coverageProblem, errors: [coverageProblem],
+          features: pieces.map(f => ({ id: f.id, hole: f.properties.hole, status: 'unmeasured', coverage: 'missing' })) };
+      }
       return { ...empty, status: 'no-fairways' };
     }
     return assessFairwayEdges(read(options.surfacesPath ?? path.join(mapping, 'playing-surfaces.geojson')), read(reference.file), options);

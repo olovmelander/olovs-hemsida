@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     name: ${{ github.event_name == 'pull_request' && 'release journeys' || 'deploy' }}
     # The browser pinned by playwright-core 1.65 supports Ubuntu 24.04.
     runs-on: ubuntu-24.04
