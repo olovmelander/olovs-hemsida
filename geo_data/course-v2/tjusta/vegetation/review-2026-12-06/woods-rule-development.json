@@ -2177,6 +2177,34 @@
    "datedUpperCrowns": "Within 2 m of the 2021 raw laser peaks, 012006 has five measured cells and 014960 has twelve. All show foliage in April 2021. In June 2025 four of five and two of twelve do. The June photo displacement comes from a neighbouring block. The adjacent measured displacements give two to five and one to five green cells respectively.",
    "decision": "Keep both trees under review. The June photograph shows timber, clearance and adjoining foliage across the old crowns. It establishes an opening, but does not identify which neighbouring trees survive with confidence. The opening remains flagged."
   },
-  "next": "On previously used ground, trace complete visible woodland edges from the dated sources and pin the practice outlines before comparing players. Start beside the standing-east clearing. Keep closed-west as an interior cover and height diagnostic, with the historical missing edge explicit. Retain the four free-standing extras for source review. Fresh qualification follows only after development passes."
+  "standingEastBoundaryReading": {
+   "date": "2026-12-08",
+   "sourceFile": "standing-east-source-reading.json",
+   "sourceSha256": "f918f6ffee5dc4205e04b429b5d97cbdcf876abe094c49bd8f03d21f80489fe9",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "scope": "Hole 11, within the 24 m context of the historical standing-east window. The dated reading pins two partial canopy margins and two exposed timber polygons before comparison with the game. The clearing continues north beyond this survey.",
+   "margins": "Measure the distance from each source sample to the nearest drawn crown union edge adjoining open space connected to the context boundary. In map, detailed and low detail the west rim spans 5.92 m and all 16 samples are within 1.99 m. The south rim spans 5.27 m and all 13 are within 2.23 m. All are on eligible ground. The largest 95th-percentile distance across the tested height and photo-displacement alternatives is 3.28 m. Both margins remain partial observations.",
+   "timber": "The samples cover 3.375 square metres on the northern stack and 4.5 on the southern. The three views draw zero trunks inside either stack. One projected crown covers all the northern samples and none cover the southern samples. Both timber footprints lie entirely on the pinned uncertain ground.",
+   "tree": "Tree 009814 is a 26.16 m laser conifer with 112 returns from 2021. All four measured cells within 2 m of its peak still land on green foliage with the June displacement estimate. The local displacement was filled. Neighbouring measured estimates give two to four green cells and shifts of 1 or 2 m give zero to four. The photograph establishes exposed timber and foliage nearby, but its height and individual identity in 2025 are unresolved.",
+   "fromPlay": "The nearest point on any routing centreline is on hole 11 at E668669.82 N6611039.13, 141.02 m from this crown centre. In the high-detail player at a 1.7 m eye height looking toward it, hiding and restoring the submitted crown and trunk changed zero of 7872 pixels in the projected tree box above the repeat noise threshold. The two overhead views were also captured against the exact stage.",
+   "decision": "Keep the northern stack flagged and the existing tree placement. The surviving rim segments agree with the game. A complete woodland outline cannot be established inside this crop."
+  },
+  "plantingBoundaryReading": {
+   "date": "2026-12-08",
+   "sourceFile": "planting-canopy-source-reading.json",
+   "sourceSha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "scope": "One complete outline of the planting beside the hole 12 ditch on previously studied ground. Open surroundings on all sides separate these crowns from their shadow and a nearby individual. A single source reading was frozen before player comparison. The survey has zero uncertain one-metre cells.",
+   "measuredInAllThreeViews": {
+    "sourceAreaM2": 294, "projectedCoverPercent": 54.08, "meanAbsoluteCoverErrorPoints": 4.31,
+    "sourceToPlayerP95Metres": 4.47, "playerToSourceP95Metres": 3.61,
+    "laserP95HeightMetres": 4.98, "playerP95HeightMetres": 5.68,
+    "excessM2": 40, "missedM2": 135, "failures": ["edge"]
+   },
+   "sensitivity": "The traced photo line uses the measured local displacement at a 4 m crown height. At 3 and 7 m its source-to-player edge distance is 4.12 and 5.66 m respectively. The 4 m limit is exceeded in each case.",
+   "where": "Eight of 74 source-edge cells exceed 4 m to the submitted edge, five at the northern end and three at the southern end. In the 2021 laser the nearest direct return at least 3 m tall is 3.26 to 4.60 m away from the centres of those eight cells. All three candidate records within 8 m of them are already placed. The map and detailed golfer views show this row across the grass from the hole 12 green, about 58 m away.",
+   "decision": "Retain the six measured trees and keep this complete outline as a development check of the visible row. The 2025 canopy extends past the historical laser support at the tips. The frozen r2 replay still gives eight of 14 canopy passes, 16 free-standing matches, four extras and zero misses in both primary players. The supplementary trace does not replace a historical plot."
+  },
+  "next": "Use the complete hole 12 outline and the view from its green to test a local representation of the newer crown spread at both ends of the row. Keep the measured tree positions and heights. Check openings, the full r2 replay and the four free-standing extras before considering release."
  }
 }

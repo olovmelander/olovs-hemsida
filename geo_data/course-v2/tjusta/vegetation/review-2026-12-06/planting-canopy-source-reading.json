@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-08",
+ "window": "planting",
+ "practiceBbox": [
+  668535.5,
+  6610670.5,
+  668578.5,
+  6610712.5
+ ],
+ "crs": "EPSG:3006",
+ "reading": "One connected row of crowns between the drainage channel and the pond on hole 12. The whole outer edge is visible on the 14 June 2025 infrared image. The dark shadow to the west and the separate small crown to the south lie outside. April 2021 imagery and laser show the same alignment of trees. The reference is a single development reading.",
+ "registration": {
+  "photoDate": "2025-06-14",
+  "crownPlaneMetres": 4,
+  "method": "Trace the June image shifted to a 4 m crown plane using the measured local block at E668564 N6610694. The median of direct laser returns at least 3 m on the native highest-return grid within [668545,6610676,668578,6610712] was 3.95 m. Round the traced vertices to 0.1 m in ground coordinates. Replay the same photo line at 3 and 7 m and with the local displacement blocks to check sensitivity.",
+  "blockAnchor": [668564, 6610694],
+  "block": [8, 25],
+  "displacementPerMetre": [-0.51, 0.44],
+  "rawHeightCheckPatchSha256": "7cf1084a6f8138c256da076f72454c3961d49b286e3ad4b3dc4c6eb2a7c8a773",
+  "sensitivityHeightsMetres": [3, 7]
+ },
+ "patches": [
+  {
+   "bbox": [
+    668541,
+    6610673,
+    668584,
+    6610716
+   ],
+   "laserSha256": "0fdcc9e8764a79202017159e31c390502adfa235c3084fa5ac57eb6f87569bf5",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "54b277ca8a399fec3806ef43414d0474ccc87e98785a8296fe3fb73cb2d95de4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "9eb22186503002d8e280443c947b0a88c0da2cda4d6d26420a047344afbf2dd2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "features": [
+    {
+     "id": "h12-planting-ditch-row",
+     "hole": 12,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "note": "External canopy edge of the continuous planting east of the ditch. Open ground is visible on every side within the survey bounds.",
+     "independentHeight": {
+      "p95Metres": 4.98,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m laser maxima of at least 3 m with cell centres inside the photo outline.",
+      "sampleCells": 181
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [668559.2, 6610708.4],
+        [668558.7, 6610707.7],
+        [668558.8, 6610706.2],
+        [668558.6, 6610705.1],
+        [668559.3, 6610704.6],
+        [668559.1, 6610704],
+        [668557.8, 6610702.9],
+        [668557.1, 6610701.6],
+        [668557.4, 6610700.4],
+        [668557.9, 6610699.5],
+        [668559.1, 6610698.7],
+        [668558.9, 6610697.7],
+        [668558.1, 6610696.9],
+        [668558.3, 6610695.8],
+        [668559.3, 6610694.8],
+        [668560.8, 6610694.3],
+        [668561.5, 6610693.4],
+        [668561.6, 6610691.7],
+        [668561, 6610690.9],
+        [668560.2, 6610690],
+        [668560.1, 6610689.3],
+        [668560.8, 6610688.3],
+        [668561.9, 6610687.6],
+        [668563.6, 6610687.2],
+        [668565, 6610687],
+        [668566.4, 6610686.4],
+        [668567.4, 6610686.6],
+        [668568.2, 6610686.9],
+        [668568.2, 6610686.1],
+        [668567.8, 6610685.1],
+        [668567.7, 6610683.2],
+        [668568.1, 6610681.9],
+        [668568.5, 6610680.6],
+        [668568.8, 6610679.7],
+        [668570, 6610678.9],
+        [668571.7, 6610678.3],
+        [668573.4, 6610678.1],
+        [668574.6, 6610678.4],
+        [668575.5, 6610679.2],
+        [668575.9, 6610680.3],
+        [668576, 6610681.7],
+        [668576.7, 6610682.8],
+        [668577.2, 6610683.9],
+        [668577.3, 6610685.1],
+        [668576.9, 6610686.4],
+        [668576.7, 6610687.9],
+        [668576.3, 6610689.4],
+        [668575.8, 6610690.4],
+        [668574.8, 6610691.3],
+        [668573.7, 6610691.9],
+        [668572.4, 6610692.4],
+        [668571.5, 6610693.2],
+        [668570.9, 6610694.1],
+        [668569.7, 6610694.8],
+        [668569.3, 6610696],
+        [668568.9, 6610697.5],
+        [668568.6, 6610698.9],
+        [668568.2, 6610700.4],
+        [668567.7, 6610701.7],
+        [668567.3, 6610702.8],
+        [668566.6, 6610703.5],
+        [668566.5, 6610704.1],
+        [668567.2, 6610704.7],
+        [668567.1, 6610705.7],
+        [668566.5, 6610706.5],
+        [668565.3, 6610707.1],
+        [668564.1, 6610707.2],
+        [668563.2, 6610707.6],
+        [668562.1, 6610707.9],
+        [668560.6, 6610708.1],
+        [668559.2, 6610708.4]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
