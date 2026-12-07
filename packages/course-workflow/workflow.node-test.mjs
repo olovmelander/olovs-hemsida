@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { createRequire } from 'node:module';
+import { detailedSiteFits, fitDetailedSite } from './site-camera.mjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { emptyRepository, buildCandidateFixture, tidy } from './test-fixture.mjs';
@@ -397,10 +399,54 @@ function syntheticCapture(expected){
       ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
       ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,rendererSha256:candidate.photo.rendererSha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
-      camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
+      camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:(kind==='detailed'||kind==='winter-campus')?{
+        pos:[-12,9,-14],look:[0,1,1],viewport:[1280,720],corners:plan.corners.flatMap(([x,z],i)=>
+          (plan.facilityId?[0,plan.modelHeight]:[0]).map(y=>({world:[x,y,z],screen:[360+30*i,410-2*i-y],depth:0.9,forwardMetres:35})))}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
   });
   return {schemaVersion:2,groundId:candidate.ground,gpu:true,candidate,served:{candidateDigest:identity(candidate),rendererBuild:hash64,base:'http://localhost/'},cases:testCases(candidate),problems:[],sheets};
 }
+
+test('Detailed native gallery keeps the full Tjusta silo and mast and the original ordinary views',()=>{
+  const {PerspectiveCamera, Vector3, WebGPUCoordinateSystem}=createRequire(path.resolve('apps/golf/package.json'))('three');
+  const sites=(ground)=>JSON.parse(fs.readFileSync('apps/golf/public/models/'+ground+'/facilities-v1.json','utf8')).facilities;
+  for (const [ground,id,archived,wasClipped] of [
+    ['tjusta','farm-silo',{pos:[26.7,34.3,-68.1],look:[34,26.7,-54.8]},true],
+    ['tjusta','farm-silo-mast',{pos:[22.5,35,-73.7],look:[29.8,27.5,-60.4]},true],
+    ['tjusta','machine-hall',null,false],['bro-hof','castle-terrace',null,false]
+  ]) {
+    // Measured on 0c033378. The shared regression also runs before the reference campus is published.
+    const surveyed={
+      'farm-silo':{groundAnchorRh2000M:21.51,boundsLocalRh2000:{min:[31.7,20.908,-57.1],max:[36.3,33.85,-52.5]}},
+      'farm-silo-mast':{groundAnchorRh2000M:20.91,boundsLocalRh2000:{min:[29.37,20.625,-60.63],max:[30.2,36.51,-60.23]}}
+    };
+    const facility=surveyed[id]??sites(ground).find(f=>f.id===id);
+    const {min,max}=facility.boundsLocalRh2000;
+    const corners=[min[0],max[0]].flatMap(x=>[min[2],max[2]].map(z=>[x,z]));
+    const points=corners.flatMap(([x,z])=>[min[1],max[1]].map(y=>[x,y,z]));
+    const view={facilityId:id,corners,modelHeight:max[1]-min[1]};
+    const x=(min[0]+max[0])/2,z=(min[2]+max[2])/2,y=facility.groundAnchorRh2000M;
+    const span=Math.max(14,max[0]-min[0],max[2]-min[2]), height=max[1]-y;
+    const old=archived??{pos:[x-span*.52,y+span*.56+height*.4,z-span*.95],look:[x,y+height*.42,z]};
+    function projection({pos,look}) {
+      const cam=new PerspectiveCamera(48,1280/720,1,14000);
+      cam.coordinateSystem=WebGPUCoordinateSystem; cam.updateProjectionMatrix();
+      cam.position.set(...pos); cam.lookAt(...look); cam.updateMatrixWorld(true);
+      return {viewport:[1280,720],corners:points.map(world=>{
+        const w=new Vector3(...world),p=w.clone().project(cam);
+        return {world,screen:[(p.x+1)*640,(1-p.y)*360],depth:p.z,forwardMetres:-w.applyMatrix4(cam.matrixWorldInverse).z};
+      })};
+    }
+    const before=projection(old);
+    assert.equal(detailedSiteFits(view,before),!wasClipped,id);
+    if(wasClipped) assert.ok(Math.min(...before.corners.map(p=>p.screen[1]))<0,id);
+    const fit=fitDetailedSite({...old,points,viewport:[1280,720],fov:48});
+    assert.ok(detailedSiteFits(view,projection(fit)),id);
+    if(!wasClipped) assert.deepEqual(fit,old,id);
+    const direction=pose=>new Vector3(...pose.look).sub(new Vector3(...pose.pos)).normalize();
+    assert.ok(direction(fit).distanceTo(direction(old))<1e-10,id);
+  }
+});
+
 test('Both real routing plans require full-resolution approaches, source photos, every campus, winter and mobile controls',()=>{
   for(const [ground,holes] of [['tjusta',18],['bro-hof',36]]){
     const expected=reviewCandidate(process.cwd(),ground), report=syntheticCapture(expected);
@@ -418,6 +464,9 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>r.sheets[0].panels.at(-1).source.rendererSha256='0'.repeat(64),/source photograph/],
       [r=>r.sheets[0].panels.at(-1).source.windows[0].captured=['2020-04-04'],/source photograph/],
       [r=>r.sheets.find(s=>s.plan.kind==='winter-campus').winter=false,/winter setting/],
+      [r=>r.sheets.find(s=>s.plan.kind==='detailed').camera.corners[1].screen[1]=0,/top and base do not fit/],
+      [r=>r.sheets.find(s=>s.plan.kind==='detailed').camera.corners[0].forwardMetres=-3,/top and base do not fit/],
+      [r=>r.sheets.find(s=>s.plan.kind==='detailed').camera.corners[1].world[1]=0,/top and base do not fit/],
       [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
       [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.id.includes('-site-range-map')),1),/missing or duplicate/],
       [r=>r.served.candidateDigest='0'.repeat(64),/another served candidate/],

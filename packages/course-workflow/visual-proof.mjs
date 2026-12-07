@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { detailedSiteFits } from './site-camera.mjs';
 import { caseProblems } from './render-cases.mjs';
 import { identity, sha } from './visual-candidate.mjs';
 const require = createRequire(import.meta.url);
@@ -243,6 +244,8 @@ export function reviewReportProblems(report, { candidate, views }, dir) {
       )
         problems.push(view.id + ': source photograph missing or incomplete');
     }
+    if ((view.kind === 'detailed' || view.kind === 'winter-campus') && !detailedSiteFits(view,s.camera))
+      problems.push(view.id + ': measured site top and base do not fit the detailed camera');
     if (view.kind === 'map') {
       const [width, height] = s.camera?.viewport ?? [],
         box = s.camera?.projected;
