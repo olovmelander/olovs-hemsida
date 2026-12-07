@@ -284,3 +284,5 @@ On 7 December the public server returned an explicitly null release revision. Bo
 ### 7 December 2026 · Field boundaries can contain woodland
 
 The Detailed approach to Tjusta 2 showed a bare ridge. Its sampled heights agreed with the 1 m terrain survey within 4 cm. The original OpenStreetMap farmland relation r401226 contains four islands. The compiler discarded all four, and the vegetation stage excluded seven measured canopy cells on the 4.75 ha wooded island. Preserve the interior rings from mapping through vegetation exclusions, the pack and both players. Compare the pack with the source at the normal quality gate. An overlapping road, building or separate field still excludes its own footprint.
+
+The land-use check also compares the vegetation polygons marked `natural=wood`. The previous Tjusta pack filled the opening in r398629 and both Bro Hof packs filled openings in r5620921 and r21468342. The phone map projects each boundary of a field through the same map frame for its water and forest masks.

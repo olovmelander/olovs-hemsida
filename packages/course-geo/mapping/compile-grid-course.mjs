@@ -92,7 +92,8 @@ function projectPolygonRings(feature, local, { allowHoles = false } = {}) {
 // The context importer emits polygon parts. An explicitly supplied MultiPolygon
 // carries the same local part identity through compilation and verification.
 function contextParts(feature) {
-  if (feature.geometry.type !== 'MultiPolygon' || !feature.properties?.tags?.landuse) return [feature];
+  const tags = feature.properties?.tags;
+  if (feature.geometry.type !== 'MultiPolygon' || (!tags?.landuse && tags?.natural !== 'wood')) return [feature];
   return feature.geometry.coordinates.map((coordinates, part) => ({
     ...feature, id: `${feature.id}-p${part}`, geometry: { type: 'Polygon', coordinates },
   }));
@@ -104,13 +105,16 @@ export function landuseIslandErrors(context, frame, landuse, vegetation) {
   const errors = [];
   for (const feature of context.features.flatMap(contextParts)) {
     const { geometry, properties, id } = feature;
-    if (!properties?.tags?.landuse || geometry.type !== 'Polygon' || geometry.coordinates.length < 2) continue;
+    const tags = properties?.tags ?? {};
+    const woodlandKind = tags.landuse === 'forest' ? 'forest' : tags.natural === 'wood' ? 'wood' : null;
+    if ((!tags.landuse && !woodlandKind) || geometry.type !== 'Polygon' || geometry.coordinates.length < 2) continue;
     const [outer, ...islands] = projectPolygonRings(feature, local, { allowHoles: true });
     const expected = JSON.stringify(islands);
-    const forest = vegetation && properties.tags.landuse === 'forest';
-    const woodland = forest && vegetation.forest?.find(area => JSON.stringify(area.ring ?? area) === JSON.stringify(outer));
-    if (JSON.stringify(compiled.get(id)?.innerRings) !== expected || (forest && JSON.stringify(woodland?.innerRings) !== expected)) {
-      errors.push(`${id}: compiled ${properties.tags.landuse} lost or moved one of its ${islands.length} source islands`);
+    const outerKey = JSON.stringify(outer);
+    const woodland = vegetation?.[woodlandKind]?.find(area => JSON.stringify(area.ring ?? area) === outerKey);
+    if ((tags.landuse && JSON.stringify(compiled.get(id)?.innerRings) !== expected) ||
+        (woodlandKind && JSON.stringify(woodland?.innerRings) !== expected)) {
+      errors.push(`${id}: compiled ${tags.landuse ?? woodlandKind} lost or moved one of its ${islands.length} source islands`);
     }
   }
   return errors;
