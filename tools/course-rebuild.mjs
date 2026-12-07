@@ -104,7 +104,10 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         + "(the builder's emit-pack, or the stages below), then continue with --from water." }),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
-    step('inventory', 'the models in the source records', builds.some(b => has(`${b}/mapping/course-input.json`)) ? [toolchainNode('packages/course-geo/inventory-models.mjs', '--ground', groundId)] : []),
+    step('inventory', 'the models and checksums in the ground source records', [
+      ...when(builds.some(b => has(b + '/mapping/course-input.json')), [toolchainNode('packages/course-geo/inventory-models.mjs', '--ground', groundId)]),
+      node('packages/course-geo/check-manifests.mjs', '--ground', groundId),
+    ]),
     step('pin', 'the production profile\'s checksums', when(hasProfile, [node('packages/course-workflow/pin-production.mjs', '--ground', groundId)])),
     step('configure', 'the workflow\'s stage inputs', when(hasProfile, [node('packages/course-workflow/production.mjs', '--ground', groundId, '--configure')])),
     step('stages', 'the six production stages', when(hasProfile, [toolchainNode('packages/course-workflow/cli.mjs', 'run', '--ground', groundId, '--through', 'validate')])),

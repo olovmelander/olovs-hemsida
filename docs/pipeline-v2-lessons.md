@@ -267,3 +267,5 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+The hole 2 survey at Tjusta added a verified northern ditch window to the 2021, 2023 and 2025 orthophoto records. All three source checksums remained on the earlier files while production already pinned the new bytes. The clean rehearsal first exposed the drift. Doctor now names the failing source at stage 1, the inventory and production source steps both stop on a mismatch, and the explicit per-path recorder updates both source and artifact registrations. Bro Hof’s ground-ring evidence exercises a file registered both ways.
