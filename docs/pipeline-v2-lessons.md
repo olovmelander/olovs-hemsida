@@ -248,6 +248,8 @@ On the 13th at Tjusta, the native approach clipped 61% of the foreground pine's 
 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
+Tjusta’s thirteenth showed three water carries on the yellow tee. Two adjacent published stream records overlap by 1.06 mm along the dogleg. The phone now shows 79–92 m, then 106–112 m, preserving the 14.62 m of dry ground between those passages. On any hole, check the selected tee’s played route against the actual banks. A straight line to the green can miss a crossing on the dogleg. The two Bro Hof routings kept the same water readings on all 162 tee approaches.
+
 Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
 
 ### First pictures of the unprepared candidate, 6 December 2026
