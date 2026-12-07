@@ -140,7 +140,7 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
-    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
+    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs', '--ground', groundId)])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
     /* The release: every hole drawn in both modes on the GPU (a build of what is published must be in apps/golf/dist),

@@ -314,3 +314,26 @@ Restoring the 4.75 ha woodland at Tjusta 2 added 88 detected crowns. First-gener
 At 00:00:07 UTC Cloudflare routed all production traffic to Worker version `5aec8c78-bb6e-4d5c-9dae-bc9b559153e4`. Its version metadata has no `COURSE_RELEASE_SHA` binding. The local Wrangler upload log records the same version and the primary checkout's game build directory. That checkout's reflog was on `81c54907425256af5ed7df5981c60d4de8f3faba`; the public HTML and all 183 frontend modules independently matched that build. GitHub run [47719436067](https://github.com/olovmelander/olovs-hemsida/actions/runs/47719436067) was still checking out the repository during the upload and later stopped before deployment. An operator could reproduce the omitted binding and checks through the repository's old package command. Route both package commands through the normal hosted release and keep a missing production marker visible until the serving deployment is reconciled.
 
 The blind room contained the composite overview and full Detailed approach, while the 824 × 1830 phone panels remained in the photographer's directory. The northern ditch on Tjusta 2 and the apparent canopy barrier on 8 both required a native map view to investigate. The existing verified game and dated photo panels now accompany each overview under neutral names. The isolated folder retains only pictures, and each required verdict still belongs to the same photographed sheet.
+
+### Cost of the Tjusta bridge rerun, 6 December 2026
+
+The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
+detailed and 93 s map). Recomputing Tjusta's 27 shores, water and forest from the same published inputs with
+`bake-map-land.mjs --ground tjusta --force` took 1.291 s. Running it again verified the inputs and existing
+pictures in 0.208 s. The separate `--check` took 0.209 s. The generated catalogue and its 42 files across 12
+grounds kept their checked-in bytes. The rebuild still runs the inexpensive club building bake.
+
+On this candidate `gpu-pass.mjs --only tjusta --dry-run` gives the detailed gallery two Tjusta cameras and
+the Puttom green control (3 of 17), and the map six Tjusta cameras and the same control (7 of 43). In the
+archived bridge run the three selected detailed views accounted for 39.85 s between consecutive screenshots;
+the seven map rows totalled 14.17 s to their recorded ready pictures. These are measurements from the earlier
+full run. End-to-end GPU time for the new selection is pending its release run. A source change shared by all
+courses still requires the full bake and galleries.
+
+A second scope test substituted the actual earlier 734,132-byte Tjusta pack for the released
+734,237-byte pack while requesting a Stadium pass. Comparing only the base's pack and terrain to
+its own receipt missed Tjusta. The pass now obtains each routing's pack, terrain and surroundings
+from the current catalogue and compares the resulting identity with the original prepared receipt.
+The corrected plan includes both Stadium and Tjusta. An unchanged Castle remains outside the bakes.
+
+A settled detailed gallery view can still be missing an asset. In the Tjusta and Bro Hof Stadium checks, the static server returned HTTP 404 for its own `GET /api/health`. Removing the published flag cloth from the Tjusta response produced another 404. The ordinary gallery drew 5,359,401 triangles and exited successfully. A separate native view confirmed the drawn fallback on Tjusta and the verified baked cloth on Bro Hof Stadium. Record the status, method and full URL and fail the view on that second response. Keep the screenshot for diagnosis. Both gallery commands use the same response check. An injected HTTP 500 reproduced the map failure. The former log filter accepted any matching URL suffix. The loopback health exception requires its actual 404 response. A remote health failure or a local 500 still fails the check. [Gallery regression](../tools/gpu-pass.node-test.mjs)
