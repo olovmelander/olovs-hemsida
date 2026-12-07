@@ -8,6 +8,38 @@ import { insidePolygon, readWoodlandAreas } from './woodland.mjs';
 const round = (n) => Math.round(n * 100) / 100;
 const p95 = (values) => (values.length ? values.toSorted((a, b) => a - b)[Math.ceil(values.length * 0.95) - 1] : null);
 
+// A narrow timber stack can contain only one or two of the stand metric's 1 m
+// cells. Sample the traced opening on a fixed world grid, including its holes.
+function openingCover(area, draws) {
+  const pitch = 0.25, ring = area.rings[0];
+  const bounds = ring.reduce(([w, s, e, n], [x, y]) =>
+    [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+  const [west, south, east, north] = bounds;
+  const nearby = draws.filter(p => p.easting + p.radius >= west && p.easting - p.radius <= east &&
+    p.northing + p.radius >= south && p.northing - p.radius <= north);
+  const owners = new Set();
+  let cells = 0, covered = 0;
+  for (let y = Math.floor(south / pitch); y < Math.ceil(north / pitch); y++) {
+    const n = (y + 0.5) * pitch;
+    const row = nearby.filter(p => Math.abs(p.northing - n) <= p.radius);
+    for (let x = Math.floor(west / pitch); x < Math.ceil(east / pitch); x++) {
+      const e = (x + 0.5) * pitch;
+      if (!insidePolygon(e, n, area.rings)) continue;
+      cells++;
+      let under = false;
+      for (const p of row) {
+        if ((e - p.easting) ** 2 + (n - p.northing) ** 2 > p.radius ** 2) continue;
+        under = true;
+        owners.add(p.id);
+      }
+      if (under) covered++;
+    }
+  }
+  return { sampleSpacingMetres: pitch, sampledAreaM2: cells * pitch ** 2,
+    projectedCoverPercent: cells ? round(100 * covered / cells) : null,
+    ...(area.visibleFromAbove && cells && cells === covered ? { fullOverhangIds: [...owners].sort() } : {}) };
+}
+
 // Rasterize the union of the crowns actually submitted by this player in
 // one-metre cells. This measures plan-view crown discs, not pixel opacity.
 export function measureWoodland(area, draws) {
@@ -24,6 +56,19 @@ export function measureWoodland(area, draws) {
   const differences = inside.filter((p) => p.detailedExclusion);
   if (differences.length)
     result.detailedExclusions = differences.map((p) => ({ id: p.id, reason: p.detailedExclusion }));
+  if (area.independentHeight) {
+    const h = area.independentHeight;
+    if (!(Number.isFinite(h.p95Metres) && h.p95Metres > 0 && h.date && h.source))
+      throw Error(area.id + ': invalid independent height reference');
+    const actual = p95(inside.map((p) => p.height));
+    result.height = {
+      source: h.source,
+      date: h.date,
+      expected: h.p95Metres,
+      observed: actual === null ? null : round(actual)
+    };
+  }
+  if (area.treatment === 'open') return { ...result, ...openingCover(area, draws), obstructingIds: inside.map(p => p.id) };
   const reference = new Uint8Array(width * height),
     canopy = new Uint8Array(width * height),
     blocks = new Map();
@@ -53,22 +98,6 @@ export function measureWoodland(area, draws) {
     }
   result.sampledAreaM2 = cells;
   result.projectedCoverPercent = cells ? round((100 * covered) / cells) : null;
-  if (area.treatment === 'open') {
-    result.obstructingIds = inside.map((p) => p.id);
-    if (area.visibleFromAbove && cells && covered === cells) {
-      result.fullOverhangIds = draws
-        .filter((p) => {
-          for (let i = 0; i < reference.length; i++)
-            if (reference[i]) {
-              const x = west + (i % width) + 0.5,
-                y = north - Math.floor(i / width) - 0.5;
-              if ((x - p.easting) ** 2 + (y - p.northing) ** 2 <= p.radius ** 2) return true;
-            }
-          return false;
-        })
-        .map((p) => p.id);
-    }
-  }
   if (area.treatment === 'stand' && area.completeCanopyOutline === true) {
     // Only a fully surveyed window establishes where forest is absent outside
     // the polygon. Neither the edge of the survey window nor a partial core
@@ -101,18 +130,6 @@ export function measureWoodland(area, draws) {
       ),
       sourceToPlayerP95Metres: distances(expected, drawn),
       playerToSourceP95Metres: distances(drawn, expected)
-    };
-  }
-  if (area.independentHeight) {
-    const h = area.independentHeight;
-    if (!(Number.isFinite(h.p95Metres) && h.p95Metres > 0 && h.date && h.source))
-      throw Error(area.id + ': invalid independent height reference');
-    const actual = p95(inside.map((p) => p.height));
-    result.height = {
-      source: h.source,
-      date: h.date,
-      expected: h.p95Metres,
-      observed: actual === null ? null : round(actual)
     };
   }
   return result;
@@ -163,7 +180,7 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
             Math.abs(m.height.expected - m.height.observed) > Math.max(limits.heightMetres, limits.heightFraction * m.height.expected))
         )
           failures.push('height outside the recorded tolerance');
-        if (area.treatment !== 'unresolved' && !m.sampledAreaM2) failures.push('no reference cells at 1 m resolution');
+        if (area.treatment !== 'unresolved' && !m.sampledAreaM2) failures.push('no reference cells at ' + (m.sampleSpacingMetres ?? 1) + ' m resolution');
         findings.push({
           hole: area.hole,
           feature: area.id,

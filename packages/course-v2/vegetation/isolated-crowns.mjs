@@ -109,6 +109,40 @@ export function measureIsolatedCrown(window) {
   return measureSurveyCrowns(window)[0];
 }
 
+// Reproduce a photo-confirmed rough tree from the same laser cells the
+// reviewed compiler already consumes. The review CSV carries only the pins.
+export function measuredRoughSingle(row, observation, raster) {
+  const { window, photos } = observation;
+  assert(row.source === 'detector' && row.id === window.id &&
+    window.seed.easting === row.easting && window.seed.northing === row.northing, 'isolated review belongs to a different tree');
+  assert(Array.isArray(photos) && photos.length >= 2 && photos.every((p, i) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(p.date) && (!i || photos[i - 1].date < p.date) &&
+    [p.pixelsSha256, p.fieldSha256].every(hash => /^[a-f0-9]{64}$/.test(hash))), 'dated crown photographs required');
+  const { west, north, width, height, spacing } = window;
+  const x = (west - raster.originEasting) / spacing, y = (raster.originNorthing - north) / spacing;
+  assert(spacing === raster.sampleSpacingMetres && [x, y, width, height].every(Number.isSafeInteger) &&
+    x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= raster.width && y + height <= raster.height,
+    'reviewed crown falls outside the measured laser raster');
+  const cut = new Float32Array(width * height);
+  for (let j = 0; j < height; j++) {
+    const start = (y + j) * raster.width + x;
+    cut.set(raster.values.subarray(start, start + width), j * width);
+  }
+  const crown = measureIsolatedCrown({ ...window, heightsFloat32: Buffer.from(cut.buffer).toString('base64') });
+  assert(Math.abs(crown.heightMetres - row.objectHeightMetres) <= 1.5, 'detector and reviewed height differ');
+  return crown;
+}
+
+export function confirmedSingleCandidate(row, observation, raster) {
+  const crown = measuredRoughSingle(row, observation, raster);
+  return {
+    ...row,
+    objectHeightMetres: Math.round(crown.heightMetres * 1000) / 1000,
+    radiusMetres: Math.round(crown.radiusMetres * 1000) / 1000,
+    evidence: { ...row.evidence, confirmedSingle: observation },
+  };
+}
+
 export function matchIsolatedCrowns(survey, groundId, candidates) {
   const matches = new Map();
   if (!survey) return matches;

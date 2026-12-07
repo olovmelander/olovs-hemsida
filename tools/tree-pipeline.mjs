@@ -26,6 +26,7 @@
      benchmark  --tune | --types | --subtypes | --score | --gate   (none: whatever is missing, then the gate)
      candidates [--group-review file] [--woodland-review file] (dated crown and woodland decisions)
      review     --only spots|types|screens|holds|mix
+                  --only photo-conflicts [--tree ID] (review individual trees beside play, sparse canopy first)
                   --only groups|woodland [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
                 [--pending-owner] (stage a round whose remaining blockers are the owner's own decisions, covered by a
@@ -120,7 +121,7 @@ async function main(argv) {
   const result = await module.run(ctx, options);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(`\n[${options.stage}] ${result.status.toUpperCase()} in ${seconds} s\n${result.message}`);
-  if (result.status === 'done' && !(options.stage === 'review' && ['groups','woodland'].includes(options.only))) {
+  if (result.status === 'done' && !(options.stage === 'review' && ['groups','woodland','photo-conflicts'].includes(options.only))) {
     const next = nextStage(options.stage);
     if (next) console.log(`next: node tools/tree-pipeline.mjs --ground ${ctx.groundId} --stage ${next.name}`);
   }

@@ -38,23 +38,25 @@
    Tree bases sample the baseline generation's published terrain.          */
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { createRaster } from '../../packages/course-v2/vegetation/canopy-fields.mjs';
 import { createGroundHeightLookup } from '../../packages/course-v2/vegetation/ground-sampler.mjs';
 import { courseExclusionFeatures, rasterizeExclusions } from '../../packages/course-v2/vegetation/semantic-exclusions.mjs';
 import { parseTreeId, treeId } from '../../packages/course-v2/vegetation/registry-identity.mjs';
+import { confirmedSingleCandidate } from '../../packages/course-v2/vegetation/isolated-crowns.mjs';
 import { crownOutlines, crownReturnMetrics, detectTreesTyped, detectTreesV2, matchOneToOne, typeMapFromPhoto } from '../../packages/course-v2/vegetation/tree-detect-v2.mjs';
 import { REFINE_DEFAULTS, detectTreesRefined, overSegmentedTops, suppressedTops } from './tree-refine.mjs';
 import { smoothChm } from '../../packages/course-v2/vegetation/pit-free-chm.mjs';
 import { detectTreesFused, loadPhotoCrowns, photoCentres } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
-import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
+import { crownPhotoDisc, crownPresence, loadPresenceEvidence, meetsPresence, comparePhotoPresence, wideMinimumShare } from './photo-presence.mjs';
 import crypto from 'node:crypto';
 import { refereeFor, refereeInputs, subtypeRulePath } from './benchmark.mjs';
 import { crownSubtypeFeatures, packPixel, subtypeCall } from './subtype.mjs';
 import { openCampaignPacks } from './panels.mjs';
 import { loadMosaic, loadRaster } from './panels.mjs';
-import { closedness, displacementAllowance, loadPointsFor, openGroundBrightness, photoDisc, photoEvidenceKey, photoLabel, shadowEvidenceKey, shadowProbe } from './crown-evidence.mjs';
+import { closedness, defaultVegetationContrast, displacementAllowance, loadPointsFor, openGroundBrightness, photoDisc, photoEvidenceKey, photoLabel, shadowEvidenceKey, shadowProbe } from './crown-evidence.mjs';
 import { buildingMask, buildingRings, nearPlay, playGeometry } from './geometry.mjs';
 import { readCampaigns } from './acquire.mjs';
 import { partBoxes, partIndexAt } from './laser-parts.mjs';
@@ -265,6 +267,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const fellingScreen = closed < 0.6 && shadow21 >= 0.25 && shadow25 < 0.02 && presence !== null && presence < presenceFloor;
     return {
       crownId: crown.id,
+      wideRadiusMetres: radius,
       easting: round(at.easting, 2), northing: round(at.northing, 2),
       apex: { easting: crown.apex.easting, northing: crown.apex.northing },
       heightMetres: round(crown.heightMetres, 2),
@@ -388,6 +391,10 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const bankRule = ctx.config.holds.bank || null;
   const holdReviewPath = ctx.reviewFile('hold-review.json');
   const holdReview = fs.existsSync(holdReviewPath) ? JSON.parse(fs.readFileSync(holdReviewPath, 'utf8')) : { decisions: {} };
+  for (const decision of Object.values(holdReview.decisions)) {
+    if (decision.photos && !isDeepStrictEqual(decision.photos, groupPhotos(ctx, decision.bbox).map(p => p.pin)))
+      throw Error('Tree review photos or registration changed at ' + decision.easting + ', ' + decision.northing);
+  }
   /* a stem may stand where no hold would hold it: clear of buildings, water, roads, paths, railways and played surfaces (a stream's 6 m band, farmland or a power corridor do not hold a tree) */
   const HOLDING = new Set(['building', 'water', 'road', 'path', 'railway', 'green', 'tee', 'bunker', 'fairway', 'practice']);
   /* a traced water outline can lie metres over its bank (the 18th: about 4 m).
@@ -433,9 +440,20 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   if (lock.selected.presence) {
     const presence = loadPresenceEvidence(ctx, lock.inputs, m25);
     for (const tree of trees) {
-      const share = crownPresence(presence, { easting: tree.easting, northing: tree.northing,
-        height: tree.heightMetres, radius: tree.radiusMetres }, lock.selected.presence);
+      const crown = { easting: tree.easting, northing: tree.northing, height: tree.heightMetres, radius: tree.radiusMetres };
+      const rule = lock.selected.presence;
+      const footprint = crownPhotoDisc(presence.field, crown, rule);
+      const share = crownPresence(presence, crown, rule, footprint);
       tree.evidence.lockedPhotoPresence = { vegetatedShare: share, meetsRule: meetsPresence(share, lock.selected.presence) };
+      const wideShare = tree.evidence[presenceKey]?.vegetatedShare;
+      const direction = comparePhotoPresence(wideShare, share, tree.evidence.lockedPhotoPresence.meetsRule);
+      if (tree.source === 'detector' && direction && direction !== 'agree') {
+        tree.evidence.photoConflict = {
+          direction, date: ctx.presence.date, inputs: presence.identity,
+          wide: { ...tree.apex, radiusMetres: tree.wideRadiusMetres, vegetatedShare: wideShare, minimumShare: wideMinimumShare, contrastThreshold: defaultVegetationContrast },
+          crown: { ...footprint, vegetatedShare: share, minimumShare: rule.minimumShare, contrastThreshold: rule.ndvi }
+        };
+      }
     }
   }
   const banked = [];
@@ -498,7 +516,9 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const surface = tree.evidence.surface;
     /* the hold review (hold-review.json) decides crowns on buildings and
        crowns with no presence vegetation, by exact key (or within 0.5 m) */
-    const held = heldVerdict(holdReview, tree.evidence.bank?.from ?? tree);
+    const observed = heldVerdict(holdReview, tree.evidence.bank?.from ?? tree);
+    const proposedId = match?.record.id ?? treeId(ctx.groundId, sequence + 1);
+    const held = observed?.sourceTreeId && observed.sourceTreeId !== proposedId ? null : observed;
     let notTreeHeld = null;
     if (surface === 'building') {
       holds.push({ key: keyOf(tree.easting, tree.northing), kind: 'building', easting: tree.easting, northing: tree.northing, heightMetres: tree.heightMetres, radiusMetres: tree.radiusMetres, verdict: held?.verdict ?? 'unreviewed' });
@@ -532,12 +552,16 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
        but one has a vegetated share above 0.7; roofs, vehicles, heaps and
        felled trees do not. Held until reviewed. */
     const sparsePhoto = tree.evidence.lockedPhotoPresence?.meetsRule === false ||
-      (tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < 0.15);
+      (tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < wideMinimumShare);
     if (!felled && !notTreeHeld && surface !== 'building' && !tree.evidence.fellingScreen && sparsePhoto) {
       holds.push({ key: keyOf(tree.easting, tree.northing), kind: 'no-vegetation', easting: tree.easting, northing: tree.northing, heightMetres: tree.heightMetres, radiusMetres: tree.radiusMetres, verdict: held?.verdict ?? 'unreviewed' });
       if (held?.verdict === 'not-tree') notTreeHeld = `not a tree (hold review): ${held.note || ''}`;
       else if (held?.verdict === 'absent') notTreeHeld = `felled after ${laserYear} (hold review): ${held.note || ''}`;
-      else if (held?.verdict !== 'present') holdReasons.push(held ? `no vegetation in the ${presenceLabel} crown disc, reviewed ${held.verdict}: ${held.note || ''}` : `no vegetation in the ${presenceLabel} crown disc (roof, vehicle, heap or felled?): unreviewed`);
+      else if (held?.verdict !== 'present') {
+        const conflict = tree.evidence.photoConflict;
+        const reason = conflict ? `${presenceLabel} photo checks disagree (${conflict.direction})` : `low vegetation in the ${presenceLabel} crown disc`;
+        holdReasons.push(reason + (held ? `, reviewed ${held.verdict}: ${held.note || ''}` : ' (roof, vehicle, heap or felled?): unreviewed'));
+      }
     }
     /* a placed crown the review's spot checks found not to be a tree (hold-review.json, kind 'spot': a roof
        the map lacks, among green surroundings no hold catches; Norrfällsviken, 2026-11-09) */
@@ -577,7 +601,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     if (tree.crownId != null) canopyDecisions.set(tree.crownId, claim);
     else sparseClaims.push({ ...tree, claim });
     const typed = typeOf(tree.evidence[leafOffKey]?.vegetatedShare, tree.evidence[presenceKey]?.vegetatedShare);
-    out.push({
+    const row = {
       id, decision, ...(holdReasons.length ? { reasons: holdReasons } : {}),
       play: playOf(tree.easting, tree.northing), typeConfidence: typed.typeConfidence, coniferProbability: typed.coniferProbability,
       easting: tree.easting, northing: tree.northing, positionSemantics: tree.source === 'detector' ? `${positionWord} of the laser crown segment (not a surveyed stem)` : 'highest leaf-off return (not a surveyed stem)',
@@ -587,7 +611,12 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       ...(match && lineage.has(match.record.id) ? { lineage: { previousGenerationId: lineage.get(match.record.id), previousGeneration: lineageConfig.label } } : {}),
       evidence: tree.evidence,
       outline: tree.crownId !== null ? outlines.get(tree.crownId) || null : null,
-    });
+    };
+    if (placed && held?.verdict === 'present' && held.isolatedCrown && held.sourceTreeId === id && !tree.evidence.bank) {
+      out.push(confirmedSingleCandidate(row, { window: held.isolatedCrown, photos: held.photos }, { ...chm.sidecar, values: chm.values }));
+    } else {
+      out.push(row);
+    }
   });
   for (const r of unmatchedRecords) {
     /* is there canopy at the record at all, in the laser? */
@@ -641,10 +670,11 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     publishedGroundManifest: population.groundManifestUrl,
     today: { individualRecords: population.records.length, standTreesHighQuality: population.standTrees.length, total: population.records.length + population.standTrees.length },
     notPlacedOrRemovedByReview: count(out.filter(t => t.decision === 'not-placed' || (t.decision === 'remove' && /felled|not a tree/.test((t.reasons || [''])[0]))), t => `${t.decision}:${/felled/.test(t.reasons[0]) ? `felled after ${laserYear}` : 'not a tree'}`),
-    candidates: { total: out.length, byDecision: count(out, t => t.decision), placedTrees: placed.length, placedByType: count(placed, t => t.type), placedBySource: count(placed, t => t.source), holdByReason: count(out.filter(t => t.decision === 'hold'), t => { const r = (t.reasons || ['?'])[0]; return /pole-like/.test(r) ? 'pole-like crown' : /crown disc \(roof, vehicle/.test(r) ? `no ${presenceLabel} vegetation (unreviewed)` : /crown disc, reviewed/.test(r) ? `no ${presenceLabel} vegetation (reviewed unclear)` : /building, reviewed/.test(r) ? 'on a mapped building (reviewed unclear)' : /played surface/.test(r) ? 'crown over a played surface' : /building/.test(r) ? 'on a mapped building' : /structure/.test(r) ? 'structure suspect' : /felling/.test(r) ? 'felling screen' : /mapped (water|road|path|railway)/.test(r) ? 'on water, road or path' : /no placed crown/.test(r) ? 'record without crown' : 'other'; }) },
+    candidates: { total: out.length, byDecision: count(out, t => t.decision), placedTrees: placed.length, placedByType: count(placed, t => t.type), placedBySource: count(placed, t => t.source), holdByReason: count(out.filter(t => t.decision === 'hold'), t => { const r = (t.reasons || ['?'])[0]; return /photo checks disagree/.test(r) ? 'photo checks disagree' : /pole-like/.test(r) ? 'pole-like crown' : /crown disc \(roof, vehicle/.test(r) ? `low ${presenceLabel} vegetation (unreviewed)` : /crown disc, reviewed/.test(r) ? `low ${presenceLabel} vegetation (reviewed unclear)` : /building, reviewed/.test(r) ? 'on a mapped building (reviewed unclear)' : /played surface/.test(r) ? 'crown over a played surface' : /building/.test(r) ? 'on a mapped building' : /structure/.test(r) ? 'structure suspect' : /felling/.test(r) ? 'felling screen' : /mapped (water|road|path|railway)/.test(r) ? 'on water, road or path' : /no placed crown/.test(r) ? 'record without crown' : 'other'; }) },
     fellingScreen: { screened: screened.length, byVerdict: count(screened, t => t.verdict) },
     ...(poleRule ? { poleScreen: { rule: poleRule, screened: poles.length, byVerdict: count(poles, t => t.verdict) } } : {}),
     ...(bankRule ? { bank: { rule: bankRule, banked: banked.length, bySurface: count(banked, t => t.surface), byWho: count(banked, t => (t.by === 'holds.bank' ? 'rule' : 'hold review')), placed: out.filter(t => t.evidence?.bank && ['retain', 'adjust', 'add'].includes(t.decision)).length } } : {}),
+    heldPhotoConflicts: count(out.filter(t => t.decision === 'hold' && t.evidence?.photoConflict), t => t.evidence.photoConflict.direction),
     holdScreen: { screened: holds.length, byKind: count(holds, t => t.kind), byVerdict: count(holds, t => `${t.kind}:${t.verdict}`) },
     playTypeDecision: (() => {
       const table = {};
@@ -670,9 +700,10 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const subtypeRule = fs.existsSync(subtypeRulePath(ctx)) ? JSON.parse(fs.readFileSync(subtypeRulePath(ctx), 'utf8')) : null;
   if (subtypeRule?.publish) assignSpecies(ctx, { out, trees, detected, grid, chm, points });
   const withSpecies = out.some(t => t.species);
-  const csvColumns = ['id', 'decision', 'play', 'easting', 'northing', 'heightRH2000', 'objectHeightMetres', 'radiusMetres', 'type', 'typeConfidence', 'source', 'previousGenerationId', 'mergedInto', 'moveMetres', 'beforeHeightMetres', 'beforeRadiusMetres', 'reason', ...(withSpecies ? ['species'] : [])];
+  const withConfirmed = out.some(t => t.evidence?.confirmedSingle);
+  const csvColumns = ['id', 'decision', 'play', 'easting', 'northing', 'heightRH2000', 'objectHeightMetres', 'radiusMetres', 'type', 'typeConfidence', 'source', 'previousGenerationId', 'mergedInto', 'moveMetres', 'beforeHeightMetres', 'beforeRadiusMetres', 'reason', ...(withSpecies ? ['species'] : []), ...(withConfirmed ? ['confirmedSingle'] : [])];
   const csvValue = value => (value === null || value === undefined ? '' : /[",\n]/.test(String(value)) ? `"${String(value).replaceAll('"', '""')}"` : String(value));
-  const csvRows = out.map(t => [t.id, t.decision, t.play, t.easting, t.northing, t.heightRH2000, t.objectHeightMetres, t.radiusMetres, t.type, t.typeConfidence, t.source, t.lineage?.previousGenerationId, t.mergedInto, t.before?.moveMetres, t.before?.heightMetres, t.before?.radiusMetres, t.reasons?.[0], ...(withSpecies ? [t.species] : [])].map(csvValue).join(','));
+  const csvRows = out.map(t => [t.id, t.decision, t.play, t.easting, t.northing, t.heightRH2000, t.objectHeightMetres, t.radiusMetres, t.type, t.typeConfidence, t.source, t.lineage?.previousGenerationId, t.mergedInto, t.before?.moveMetres, t.before?.heightMetres, t.before?.radiusMetres, t.reasons?.[0], ...(withSpecies ? [t.species] : []), ...(withConfirmed ? [JSON.stringify(t.evidence?.confirmedSingle)] : [])].map(csvValue).join(','));
   fs.writeFileSync(files.csv, `${csvColumns.join(',')}\n${csvRows.join('\n')}\n`);
   const geojson = { type: 'FeatureCollection', name: `${ctx.groundId}-candidates-${ctx.reviewDate}`, crs: { type: 'name', properties: { name: 'urn:ogc:def:crs:EPSG::3006' } }, features: out.map(t => ({ type: 'Feature', geometry: t.outline ? { type: 'Polygon', coordinates: [t.outline] } : { type: 'Point', coordinates: [t.easting, t.northing] }, properties: { id: t.id, decision: t.decision, type: t.type, easting: t.easting, northing: t.northing, h: t.objectHeightMetres, r: t.radiusMetres, src: t.source, base: t.heightRH2000, reason: t.reasons?.[0] ?? null, prev: t.lineage?.previousGenerationId ?? null, move: t.before?.moveMetres ?? null } })) };
   fs.mkdirSync(ctx.paths.candidates, { recursive: true });
@@ -761,9 +792,10 @@ export function fitLogistic(rows) {
 /** A hold-review verdict for a crown: its exact key, else a reviewed position within 0.5 m (crowns stand closer than the 2 m the screens allow). */
 export function heldVerdict(review, { easting, northing }) {
   const exact = review.decisions[`${easting.toFixed(1)}_${northing.toFixed(1)}`];
-  if (exact) return exact;
+  if (exact && (!exact.photos || (exact.easting === easting && exact.northing === northing))) return exact;
   let best = null, distance = 0.5;
   for (const verdict of Object.values(review.decisions)) {
+    if (verdict.photos) continue;
     const d = Math.hypot(verdict.easting - easting, verdict.northing - northing);
     if (d <= distance) { distance = d; best = verdict; }
   }
@@ -840,6 +872,7 @@ export async function run(ctx, options = {}) {
   const unreviewedPoles = built.poles.filter(s => s.verdict === 'unreviewed').length;
   const felled = built.out.filter(t => (t.decision === 'remove' || t.decision === 'not-placed') && /felled/.test((t.reasons || [''])[0])).length;
   const lines = [`${built.summary.candidates.placedTrees} placed (${Object.entries(built.summary.candidates.placedByType).map(([k, v]) => `${k} ${v}`).join(', ')}); decisions ${JSON.stringify(built.summary.candidates.byDecision)}`];
+  if (Object.keys(built.summary.heldPhotoConflicts).length) lines.push('Inspect held crowns where the dated photo checks disagree with --stage review --only photo-conflicts.');
   if (unreviewedFelling || unreviewedPoles) {
     lines.push(`HUMAN REVIEW: ${unreviewedFelling} felling-screened and ${unreviewedPoles} pole-like crowns are unreviewed (held). Draw their chips with --stage review --only screens, record each verdict in felling-review.json (absent | structure | present | unclear) and pole-review.json (tree | not-tree | unclear), keyed "<easting.1>_<northing.1>" with easting, northing and note, then rerun this stage.`);
     return { status: 'stop', message: lines.join('\n') };

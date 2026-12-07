@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "tree-hold-review",
+  "groundId": "tjusta",
+  "reviewedOn": "2026-12-07",
+  "reviewer": "Codex, individual interpretation of historical laser and two dated orthophotos",
+  "decisions": {
+    "668712.9_6610714.6": {
+      "kind": "no-vegetation",
+      "verdict": "present",
+      "easting": 668712.95,
+      "northing": 6610714.59,
+      "sourceTreeId": "tree-tjusta-033860",
+      "sourceDates": [
+        "2021-04-18",
+        "2025-06-14"
+      ],
+      "bbox": [
+        668702.95,
+        6610704.59,
+        668722.95,
+        6610724.59
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "25c4bb6c786d8bf7a8d5b59146cfa8f17cdb1639cb7dc210a594c1c06cd65242",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "7cb49d85fa4664be783e06a13f74e3f3fc98b3f488ecbd7b040146eec86676fa",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "A compact rounded crown and its separate shadow are visible on the mown side of the tree line on 14 June 2025. The April photo and the 6.16 m laser crown coincide.",
+      "isolatedCrown": {
+        "id": "tree-tjusta-033860",
+        "west": 668704.5,
+        "north": 6610723,
+        "width": 32,
+        "height": 32,
+        "spacing": 0.5,
+        "seed": {
+          "easting": 668712.95,
+          "northing": 6610714.59
+        },
+        "floatWindowSha256": "7380cae397cfcb3f3a35125e92cf886cdb9c53f82a57ed5368024adb75c4159f"
+      }
+    },
+    "669082.2_6611617.5": {
+      "kind": "no-vegetation",
+      "verdict": "present",
+      "easting": 669082.21,
+      "northing": 6611617.49,
+      "sourceTreeId": "tree-tjusta-035078",
+      "sourceDates": [
+        "2021-04-18",
+        "2025-06-14"
+      ],
+      "bbox": [
+        669072.21,
+        6611607.49,
+        669092.21,
+        6611627.49
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "8c16fa35c69380eda9a76ab9bc6675544f72cefd1f4324d29838ada7244c15e5",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "599c67d7a150b8d956cfd9ae5993bfa2258041b43b11e320e2e15b9db146775c",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "A single small green crown with its own shadow stands in open ground beside the practice area on 14 June 2025. Its distinct April crown coincides with the 3.98 m laser measurement.",
+      "isolatedCrown": {
+        "id": "tree-tjusta-035078",
+        "west": 669074,
+        "north": 6611625.5,
+        "width": 32,
+        "height": 32,
+        "spacing": 0.5,
+        "seed": {
+          "easting": 669082.21,
+          "northing": 6611617.49
+        },
+        "floatWindowSha256": "d449599b2d33fb419ffd108a53c4f834400c8d3c662dd377b2566733e1a344ce"
+      }
+    }
+  }
+}

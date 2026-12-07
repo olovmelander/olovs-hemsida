@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createSyntheticAssetGraph } from '../synthetic-fixture.mjs';
 import { readChunk } from '../chunk-node.mjs';
 import { validateObjectRegistry } from '../object-registry.mjs';
@@ -290,6 +291,42 @@ test('extra exclusion features a ground carries beyond its model exclude a maxim
   assert.equal(noRadius.radiusMetres, 0);
   const refused = await compilePair(pairRaster(5, 11), { approvals: [{ key: noRadius.key, promote: true }] });
   assert.equal(refused.records.length, 0);
+});
+
+test('a dated individual rough tree retains its measured placement through reviewed compilation', async () => {
+  const { compileReviewedVegetation } = await import('./compile-vegetation.mjs');
+  const { isSurveyedIsolatedCrown, isSurveyedFairwayTree } = await import('../object-registry.mjs');
+  const raster = canopy(), labels = new Int32Array(raster.values.length).fill(-1);
+  raster.values.fill(0);
+  const row = { id: 'tree-synthetic-ground-000101', easting: 650180.5, northing: 6640060.5,
+    decision: 'add', source: 'detector', play: 'near', type: 'conifer', objectHeightMetres: 6, radiusMetres: 2 };
+  const window = { id: row.id, width: 11, height: 11, west: 650175, north: 6640066, spacing: 1,
+    seed: {easting: row.easting, northing: row.northing} };
+  const cut = new Float32Array(121);
+  for (let j = 4; j <= 6; j++) for (let i = 4; i <= 6; i++) {
+    cut[j * 11 + i] = 6;
+    raster.values[(raster.originNorthing - window.north + j) * raster.width + window.west - raster.originEasting + i] = 6;
+  }
+  window.floatWindowSha256 = createHash('sha256').update(Buffer.from(cut.buffer)).digest('hex');
+  const photos = ['2021-04-18', '2025-06-14'].map(date => ({date, pixelsSha256: 'a'.repeat(64), fieldSha256: 'b'.repeat(64)}));
+  const run = (observations, extra = [], play = row.play) => compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS,
+    rows: [{...row, play, confirmedSingle: JSON.stringify(observations)}, ...extra], scope: [650128, 6640000, 650256, 6640128],
+    residual: {raster, labels}, geometry: GEOMETRY, ground, readAsset, review: 'Photo and laser review' });
+  const [record] = (await run({window, photos})).records;
+  assert.ok(isSurveyedIsolatedCrown(record));
+  assert.equal(isSurveyedFairwayTree(record), false);
+  assert.ok(Math.abs(record.radiusMetres - Math.sqrt(9 / Math.PI)) < 0.001);
+  const { confirmedSingleCandidate } = await import('./isolated-crowns.mjs');
+  const reviewed = confirmedSingleCandidate({...row, objectHeightMetres: 5.8}, {window, photos}, raster);
+  assert.equal(reviewed.objectHeightMetres, record.objectHeightMetres);
+  assert.equal(reviewed.radiusMetres, record.radiusMetres);
+  assert.deepEqual(reviewed.evidence.confirmedSingle, {window, photos});
+  const [landmark] = (await run({window, photos}, [], 'woodland')).records;
+  assert.ok(isSurveyedIsolatedCrown(landmark));
+  assert.equal(landmark.play, 'woodland');
+  await assert.rejects(run({window, photos: [photos[0]]}), /photographs/);
+  await assert.rejects(run({window: {...window, floatWindowSha256: '0'.repeat(64)}, photos}), /digest/);
+  await assert.rejects(run({window, photos}, [{...row, id: 'tree-synthetic-ground-000102'}]), /multiple individual records/);
 });
 
 test('the reviewed import publishes decided trees with their type and play zone, tops up only residual canopy and keeps tiles outside its scope', async () => {

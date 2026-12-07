@@ -19,8 +19,8 @@
    own chunk kind.                                                            */
 import fs from 'node:fs';
 import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE, isSurveyedFairwayTree, isSurveyedIsolatedCrown } from '../object-registry.mjs';
-import { matchIsolatedCrowns, subtractIsolatedCrowns } from './isolated-crowns.mjs';
-import { CONFLICTING_CANOPY, OPEN_GROUND, UNRESOLVED_CANOPY } from './reviewed-canopy.mjs';
+import { matchIsolatedCrowns, measuredRoughSingle, subtractIsolatedCrowns } from './isolated-crowns.mjs';
+import { CONFLICTING_CANOPY, OPEN_GROUND, SURVEYED_OR_SPARSE, UNRESOLVED_CANOPY } from './reviewed-canopy.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assetReferenceForChunk, readChunk, writeChunk } from '../chunk-node.mjs';
@@ -657,6 +657,7 @@ export async function compileReviewedVegetation({
   const records = [];
   const baseHeightMisses = [];
   const counts = { rows: rows.length, placed: 0, byDecision: {}, byType: {}, byPlay: {} };
+  const confirmedSingles = [];
   for (const row of rows) {
     counts.byDecision[row.decision] = (counts.byDecision[row.decision] || 0) + 1;
     if (!REVIEWED_PLACED_DECISIONS.includes(row.decision)) continue;
@@ -682,11 +683,14 @@ export async function compileReviewedVegetation({
     }
     const confidence = REVIEWED_CONFIDENCE[row.source];
     if (!Number.isFinite(confidence)) throw new Error(`${row.id}: unknown source ${row.source}`);
+    const single = row.confirmedSingle ? measuredRoughSingle(row, JSON.parse(row.confirmedSingle), residual.raster) : null;
+    if (single) confirmedSingles.push(single);
     records.push(treeRecord({
       id: row.id, groundId,
-      candidate: { heightMetres: row.objectHeightMetres, radiusMetres: row.radiusMetres },
+      candidate: { heightMetres: single?.heightMetres ?? row.objectHeightMetres, radiusMetres: single?.radiusMetres ?? row.radiusMetres },
       easting: row.easting, northing: row.northing,
       baseHeightRH2000: base.heightRH2000, sourceId, capturedAt, truthZone: zone.zone, confidence, accuracyTier: 'C',
+      ...(single ? { sourceId: ISOLATED_CROWN_SOURCE + sourceId.replace(/^laser-lm-skog-/, ''), placementMethod: 'survey' } : {}),
       /* a measured species (an optional 'species' column, pine or spruce, written
          only when the review's pine/spruce rule passed) refines a conifer */
       subtype: row.species === 'pine' || row.species === 'spruce' ? (row.type === 'conifer' ? row.species : (() => { throw new Error(`${row.id}: species ${row.species} on a ${row.type} row`); })()) : row.type === 'unknown' ? null : row.type,
@@ -701,6 +705,14 @@ export async function compileReviewedVegetation({
   const compiledNew = compileObjectChunks({ groundId, tiles: scopeTiles, records });
   /* the residual stand field over the scope */
   const raster = residual.raster;
+  if (confirmedSingles.length) {
+    for (const crown of confirmedSingles) {
+      if (records.filter(r => crown.contains(r.easting, r.northing)).length !== 1)
+        throw Error(crown.id + ': multiple individual records in one measured crown');
+    }
+    residual = { ...residual, labels: residual.labels.slice() };
+    subtractIsolatedCrowns(confirmedSingles, [{raster, individualExtents: residual.labels}], SURVEYED_OR_SPARSE);
+  }
   if (residual.labels.length !== raster.values.length) throw new Error('residual labels must match the residual raster');
   const voids = new Uint8Array(raster.values.length);
   for (let i = 0; i < voids.length; i++) voids[i] = Number.isNaN(raster.values[i]) ? 1 : 0;

@@ -1,0 +1,223 @@
+{
+  "groundId": "tjusta",
+  "scope": "Development placement. Two individually interpreted near-play trees and one stand on the forested approach to hole 9.",
+  "holdReview": {
+    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/hold-review.json",
+    "sha256": "edfbd12a50c7e1299b02745958238fdd76db00810c63f3cef53a4c10f5995af0"
+  },
+  "woodlandReview": {
+    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+    "sha256": "73f734e71a5e67afe342c0ebe1cb57f0da1cc744f41c3a69709d509fe1c849d4"
+  },
+  "singles": [
+    {
+      "id": "tree-tjusta-033860",
+      "location": "Hole 11",
+      "distanceToHoleLineMetres": 15.68,
+      "heightMetres": 6.16
+    },
+    {
+      "id": "tree-tjusta-035078",
+      "location": "Practice area margin",
+      "distanceToPracticeRingMetres": 10.66,
+      "heightMetres": 3.98
+    }
+  ],
+  "comparison": {
+    "before": {
+      "ground": "0c5465dd15b24bb79483637e2ca8ce768586b6f8613eddf78d11e8696c75e2f9",
+      "trees": {
+        "detailed": {
+          "p95Height": 23.19,
+          "singles": [
+            [],
+            []
+          ]
+        },
+        "map": {
+          "p95Height": 23.19,
+          "singles": [
+            [],
+            []
+          ]
+        },
+        "detailedLow": {
+          "p95Height": 23.27,
+          "singles": [
+            [],
+            []
+          ]
+        }
+      },
+      "stand": {
+        "detailed": {
+          "individuals": 187,
+          "representatives": 0,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 84.1
+        },
+        "map": {
+          "individuals": 187,
+          "representatives": 0,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 84.1
+        },
+        "detailedLow": {
+          "individuals": 126,
+          "representatives": 0,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 57.93
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      },
+      "development": {
+        "player-map:tjusta": {
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "player-detailed:tjusta": {
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        }
+      },
+      "nativeSingles": {
+        "map": {
+          "hole11": 0,
+          "practiceMargin": 0
+        },
+        "detailed": {
+          "hole11": 0,
+          "practiceMargin": 0
+        }
+      }
+    },
+    "after": {
+      "ground": "48b5dbfcb09a35ec6f3a7094d52baf66995a0389295149afa90daf9022fc3b1c",
+      "trees": {
+        "detailed": {
+          "p95Height": 22.02,
+          "singles": [
+            [
+              "tree-tjusta-033860"
+            ],
+            [
+              "tree-tjusta-035078"
+            ]
+          ]
+        },
+        "map": {
+          "p95Height": 22.02,
+          "singles": [
+            [
+              "tree-tjusta-033860"
+            ],
+            [
+              "tree-tjusta-035078"
+            ]
+          ]
+        },
+        "detailedLow": {
+          "p95Height": 22.02,
+          "singles": [
+            [
+              "tree-tjusta-033860"
+            ],
+            [
+              "tree-tjusta-035078"
+            ]
+          ]
+        }
+      },
+      "stand": {
+        "detailed": {
+          "individuals": 1,
+          "representatives": 240,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 97.34
+        },
+        "map": {
+          "individuals": 1,
+          "representatives": 240,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 97.34
+        },
+        "detailedLow": {
+          "individuals": 0,
+          "representatives": 240,
+          "sampledAreaM2": 6194,
+          "projectedCoverPercent": 97.14
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      },
+      "development": {
+        "player-map:tjusta": {
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "player-detailed:tjusta": {
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        }
+      },
+      "nativeSingles": {
+        "map": {
+          "hole11": 1,
+          "practiceMargin": 1
+        },
+        "detailed": {
+          "hole11": 1,
+          "practiceMargin": 1
+        }
+      }
+    }
+  },
+  "sourceMeasurements": {
+    "measuredFraction": 1,
+    "coverPct": 95.05,
+    "p95Height": 21.15
+  },
+  "reviewRegistryReplay": {
+    "scope": "Placed CSV rows and individual registry records within the reviewed publication area of the after ground.",
+    "fields": ["id", "play", "subtype", "easting", "northing", "objectHeightMetres", "radiusMetres"],
+    "numericToleranceMetres": 0.001,
+    "reviewed": 31303,
+    "registered": 31303,
+    "mismatches": 0
+  },
+  "coverageNote": "The canopy-height raster measures the share of cells at or above 3 m in April 2021. Player cover is the union of projected crown discs within the same polygon. The June 2025 image was used to interpret the stand boundary. The 95th percentiles refer respectively to laser canopy cells and the heights of drawn trees.",
+  "views": {
+    "individual": "docs/courses/images/tjusta-h11-near-single.jpg",
+    "woodland": "docs/courses/images/tjusta-h09-woodland-from-play.jpg",
+    "woodlandCamera": "Fixed before/after cameras on the hole 9 line of play. The map uses an elevated oblique view. Nearby fringe trees partially screen the interior in the detailed view."
+  }
+}

@@ -8,7 +8,8 @@ import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextSt
 import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
 import { poleLike } from './candidates.mjs';
-import { crownPresence, meetsPresence } from './photo-presence.mjs';
+import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
+import { heldPhotoConflicts } from './photo-conflict-review.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
@@ -626,6 +627,10 @@ test('the bank rule: valid settings only, never buildings; the hold review match
   assert.equal(heldVerdict(review, { easting: 100.04, northing: 200.01 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 100.4, northing: 200.2 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 101, northing: 200 }), null, 'a neighbour 1 m away is another crown');
+  const pinned = { decisions: { '100.0_200.0': {verdict: 'present', photos: [], easting: 100.04, northing: 200.01} } };
+  assert.equal(heldVerdict(pinned, { easting: 100.04, northing: 200.01 }).verdict, 'present');
+  assert.equal(heldVerdict(pinned, { easting: 100.03, northing: 200.01 }), null);
+  assert.equal(heldVerdict(pinned, { easting: 100.4, northing: 200.2 }), null);
 });
 
 test('round 6: the width split never takes a top on a mapped building, and is published under the owner exception pinned to benchmark-r6', async () => {
@@ -798,6 +803,26 @@ test('leaf-on crown confirmation follows measured height displacement and preser
   assert.equal(meetsPresence(crownPresence(evidence, crown, rule), rule), true);
   assert.equal(meetsPresence(crownPresence(evidence, crown, { ...rule, displacementFraction: 0 }), rule), false);
   assert.equal(meetsPresence(crownPresence(evidence, { ...crown, easting: 30 }, rule), rule), true);
+});
+
+test('the held queue distinguishes disagreement from missing coverage and includes both directions', () => {
+  const tree = (id, wideShare, share, pass, play = 'woodland', decision = 'hold') => ({
+    id, play, decision, source: 'detector', evidence: { photo: { vegetatedShare: wideShare },
+      lockedPhotoPresence: { vegetatedShare: share, meetsRule: pass } }
+  });
+  const result = heldPhotoConflicts([
+    tree('a', 0.095, 0.134, true), tree('b', 0.15, 0, false, 'near'),
+    tree('c', 0.15, 0.1, true), tree('d', 0, null, true), tree('e', null, 0, false),
+    tree('f', 0.1, 0.2, true, 'near', 'retain'), tree('g', 0, 0, false),
+    { source: 'published-record', decision: 'hold' }
+  ], 'photo');
+  assert.equal(result.detectors, 7);
+  assert.equal(result.compared, 5);
+  assert.deepEqual(result.rows.map(r => [r.id, r.direction, r.discs]), [['b', 'wide-only', null], ['a', 'crown-only', null]]);
+  const field = { bbox: [0, 0, 20, 20], blockMetres: 20, columns: 1, rows: 1, blocks: [{kx: 0.4, ky: -0.2, state: 'filled'}] };
+  const point = {easting: 10, northing: 10, height: 20, radius: 8}, rule = {displacementFraction: 0.5};
+  assert.deepEqual(crownPhotoDisc(field, point, rule), {easting: 14, northing: 8, radiusMetres: 4.5, registration: 'filled'});
+  assert.equal(crownPhotoDisc(field, {...point, easting: 21}, rule).registration, 'none');
 });
 
 test('both Tjusta tree samples retain failed gates and the second held-out holes are new', async () => {

@@ -173,6 +173,20 @@ test('a reviewed stand retains its cover across adjacent tiles and low detail; v
   assert.ok(decodeStandField(legacy.payload, legacy.standField).flags.every((f) => !(f & STAND_FLAG_REVIEWED)));
 });
 
+test('a narrow opening can be partly visible even when its only one-metre sample lies under a crown', () => {
+  const opening = {...area('open', [rect(0.1, 0.25, 0.9, 0.75)]), visibleFromAbove: true};
+  const tree = {id: 'edge', kind: 'individual', easting: 0.5, northing: 0.5, radius: 0.2};
+  const result = measureWoodland(opening, [tree]);
+  assert.equal(result.sampleSpacingMetres, 0.25);
+  assert.equal(result.projectedCoverPercent, 50);
+  assert.equal(result.sampledAreaM2, 0.5);
+  assert.equal(result.fullOverhangIds, undefined);
+  assert.deepEqual(result.obstructingIds, ['edge']);
+  const all = measureWoodland({...opening, bbox: [-0.3, -0.1, 3.1, 4]}, [{...tree, radius: 2}]);
+  assert.deepEqual(all.fullOverhangIds, ['edge']);
+  assert.equal(all.sampledAreaM2, result.sampledAreaM2);
+});
+
 test('an independently traced glade contributes to both canopy error and edge distance', () => {
   const a = {
     ...area('stand', [rect(0, 0, 20, 20), rect(6, 6, 14, 14)]),

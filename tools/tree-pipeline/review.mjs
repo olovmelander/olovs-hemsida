@@ -321,6 +321,10 @@ export async function run(ctx, options) {
   }
   const fullPath = path.join(ctx.paths.candidates, 'candidates-full.json');
   const candidates = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  if (options.only === 'photo-conflicts') {
+    const { preparePhotoConflictReview } = await import('./photo-conflict-review.mjs');
+    return preparePhotoConflictReview(ctx, candidates, options.tree);
+  }
   const only = options.only ? options.only.split(',') : ['spots', 'types', 'screens', 'mix'];
   const written = [];
   if (only.includes('spots')) written.push(...renderSpots(ctx, candidates));
