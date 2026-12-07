@@ -746,3 +746,5 @@ When a machine vegetation update changes canopy inputs or its course model, the 
 Each blind hole overview has its native phone map and original tee, overhead and dated photo panels in the isolated review folder. The independent reviewer can inspect an ambiguous cut or a small channel at full scale. Standalone native approach sheets already supply that panel.
 
 The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
+
+A photographed landmark that shapes a golf shot can be recorded in the ground’s `vegetation/landmarks.json`. Course Doctor checks coordinates against individual tree records in the registered ground. Promotion also checks the staged records when moving to reviewed tree placement. A missed crown or a tree on a confirmed lamp post names the coordinate and fails its check. The ordinary unseen-crown benchmark still measures the whole placement method.
