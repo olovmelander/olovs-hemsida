@@ -61,6 +61,9 @@ MATERIALS = {
     'facade_blue': (linear(0x28567b), 0.85),
     'facade_green_door': (linear(0x35594f), 0.70),
     'facade_white': (linear(0xe7e7db), 0.85),
+    'facade_silo_red': (linear(0x964237), 0.78),
+    'facade_silo_cap': (linear(0x444443), 0.80),
+    'facade_silo_mast': (linear(0x71443a), 0.80),
 }
 
 
@@ -390,6 +393,40 @@ def range_shelter():
     return m, f
 
 
+def round_plan(radius, sides):
+    return [(radius * math.cos(2 * math.pi * i / sides), radius * math.sin(2 * math.pi * i / sides))
+            for i in range(sides)]
+
+
+def yard_upright(frame, outline, wall, cap, eave, top):
+    """Keep the surveyed top in RH 2000; seat the skirt below the sampled terrain at its own perimeter."""
+    m = Mesh(frame)
+    floor = min(ground(*frame.grid(u, v)) for u, v in outline) - 0.25
+    for (u, v), (u1, v1) in zip(outline, outline[1:] + outline[:1]):
+        m.face(wall, [(u, v, floor), (u1, v1, floor), (u1, v1, eave), (u, v, eave)], (u+u1, v+v1, 0))
+        m.face(cap, [(u, v, eave), (u1, v1, eave), (0, 0, top)], (0, 0, 1))
+    return m
+
+
+SILO_PLAN = round_plan(2.30, 32)
+MAST_PLAN = round_plan(0.20, 12)
+
+
+def yard_silo():
+    f = Frame(ORIGIN, 669164.5, 6611305.3, 90)
+    return yard_upright(f, SILO_PLAN, 'facade_silo_red', 'facade_silo_cap', 33.65, 33.85), f
+
+
+def yard_mast():
+    f = Frame(ORIGIN, 669160.07, 6611310.93, 90)
+    m = yard_upright(f, MAST_PLAN, 'facade_silo_mast', 'facade_silo_cap', 36.45, 36.51)
+    # The upper external rail and ties are visible at 16:45. Their spacing is estimated.
+    m.box('facade_silo_mast', 0.57, 0.63, -0.035, 0.035, 30.15, 36.48)
+    for level in [30.26, 31.52, 32.78, 34.04, 35.30, 36.40]:
+        m.box('facade_silo_mast', 0.15, 0.61, -0.035, 0.035, level, level+0.07)
+    return m, f
+
+
 def plan(frame, corners):
     return [frame.grid(u, v) for u, v in corners]
 
@@ -424,6 +461,14 @@ def main():
         evidence=dict(levels=f'{laser}: ridge 31.54, eaves 26.09', plan='ridge and both eaves fitted through the laser returns',
                       walls='8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening',
                       estimated='north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway'))
+    add(yard_silo, id='farm-silo', node='Tjusta-FarmSilo', sources=[], mapSourceMesh=True, anchor=(0, 0), corners=SILO_PLAN,
+        evidence=dict(levels=f'{laser}: three roof returns at 33.69–33.85 m RH 2000', plan='circular cap common to May 2023 and June 2025 orthophotos',
+                      walls='8 April 2025 H9 film at 16:45: upright red circular body, dark shallow cap',
+                      estimated='diameter 4.6 m, small cap rise, hidden foot and opposite sides; title unverified'))
+    add(yard_mast, id='farm-silo-mast', node='Tjusta-FarmSiloMast', sources=[], mapSourceMesh=True, anchor=(0, 0), corners=MAST_PLAN,
+        evidence=dict(levels=f'{laser}: separate upper return at 36.51 m RH 2000', plan='narrow upright northwest of the silo; distinct long shadows across dated flights',
+                      walls='8 April 2025 H9 film at 16:45: narrower rust-coloured column with an exposed upper side rail',
+                      estimated='shaft width, rail orientation and spacing, hidden foot, material and purpose; title unverified'))
     add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], mapSourceMesh=True, anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
         evidence=dict(levels=f'{laser}: ridge 30.2 (three returns), east eave 22.9; the main eaves 26.0 from four returns', plan='orthophotos of 2025 and 2019: a gabled hall and a cross hall whose roofs meet in two valleys',
                       north='28 October 2025 range photograph: red north cross-gable around a grey sectional door, a red long wall and pale fascia',

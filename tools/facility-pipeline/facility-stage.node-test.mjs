@@ -75,6 +75,13 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
     return [e-frame.originEasting + u*Math.sin(a)-v*Math.cos(a), h, frame.originNorthing-n-u*Math.cos(a)-v*Math.sin(a)];
   }
   assert.deepEqual(check(),[]);
+  // The tall return belongs to a separate mast. Moving the cap onto the yard's gravel rise fails.
+  const silo = inv.geometry.find(x => x.id === 'silo-cap-laser-top');
+  const moved = new Map(parts);
+  moved.set(silo.part, parts.get(silo.part).map(([x,y,z]) => [x - 16.49,y,z - 2.04]));
+  assert.match(checkGeometry(moved, [silo], frame).join('\n'), /silo-cap-laser-top: missing measured part or level/);
+  moved.delete('farm-silo-mast/facade_silo_cap');
+  assert.match(checkGeometry(moved, inv.geometry, frame).join('\n'), /mast-separate-laser-top: missing mesh/);
   const c=inv.geometry.find(x=>x.id==='wing-eaves-and-two-valleys');
   const roof=parts.get(c.part);
   roof.push(...Array(3).fill(point(c.frame,28.65,5.4,25.55)));

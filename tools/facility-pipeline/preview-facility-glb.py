@@ -16,10 +16,27 @@ import hashlib
 import json
 import math
 import sys
+from itertools import product
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
+
+
+def frame_bounds(camera, target, original_eye, centre, span, scene):
+    """Keep the original bearing and move back just far enough for every corner of the subject."""
+    backward = (original_eye - target).normalized()
+    right = Vector((backward.y, -backward.x, 0)).normalized()
+    up = right.cross(backward)
+    slopes = camera.data.view_frame(scene=scene)
+    half_width = max(abs(p.x / p.z) for p in slopes) * 0.90
+    half_height = max(abs(p.y / p.z) for p in slopes) * 0.90
+    distance = (original_eye - target).length
+    for signs in product((-0.5, 0.5), repeat=3):
+        relative = centre - target + Vector(tuple(sign * extent for sign, extent in zip(signs, span)))
+        distance = max(distance, relative.dot(backward) + max(abs(relative.dot(right))/half_width,
+                                                              abs(relative.dot(up))/half_height))
+    return target + backward * distance
 
 
 def main():
@@ -99,8 +116,8 @@ def main():
             eye = target + Vector((math.sin(a), math.cos(a), 0.0)) * radius * 2.4 + Vector((0, 0, radius * (view.get('elevation', 0.22) if view else 0.75)))
             camera = bpy.data.objects.new('preview-camera', bpy.data.cameras.new('preview-camera'))
             camera.data.lens = 35
-            camera.location = eye
-            camera.rotation_euler = (target - eye).to_track_quat('-Z', 'Y').to_euler()
+            camera.location = frame_bounds(camera, target, eye, centre, span, scene)
+            camera.rotation_euler = (target - camera.location).to_track_quat('-Z', 'Y').to_euler()
             scene.collection.objects.link(camera)
             scene.camera = camera
             # the sun over the viewer's left shoulder, so the side that is looked at is lit

@@ -12,9 +12,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/tjusta/facilities-ef07cd0f1267947a5336b27f819a79a9640168d691113b0f52c35c194e56df46.glb",
-  "sha256": "ef07cd0f1267947a5336b27f819a79a9640168d691113b0f52c35c194e56df46",
-  "bytes": 151228
+  "url": "models/tjusta/facilities-fefc52c0f770c93acde7403e14c0ced1492dfeca26faff5076339549d76194bc.glb",
+  "sha256": "fefc52c0f770c93acde7403e14c0ced1492dfeca26faff5076339549d76194bc",
+  "bytes": 166336
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -202,6 +202,250 @@
     "plan": "ridge and both eaves fitted through the laser returns",
     "walls": "8 April 2025, hole 9 film at 16:45: red vertical boards on the south wall and east gable, grey sliding leaves beside a dark opening",
     "estimated": "north and west cladding, yard doors, dimensions and board spacing of the photographed east doorway"
+   },
+   "mapSourceMesh": true
+  },
+  {
+   "id": "farm-silo",
+   "nodeName": "Tjusta-FarmSilo",
+   "sourceBuildingIds": [],
+   "footprintLocal": [
+    [
+     36.3,
+     -54.8
+    ],
+    [
+     36.26,
+     -55.25
+    ],
+    [
+     36.12,
+     -55.68
+    ],
+    [
+     35.91,
+     -56.08
+    ],
+    [
+     35.63,
+     -56.43
+    ],
+    [
+     35.28,
+     -56.71
+    ],
+    [
+     34.88,
+     -56.92
+    ],
+    [
+     34.45,
+     -57.06
+    ],
+    [
+     34,
+     -57.1
+    ],
+    [
+     33.55,
+     -57.06
+    ],
+    [
+     33.12,
+     -56.92
+    ],
+    [
+     32.72,
+     -56.71
+    ],
+    [
+     32.37,
+     -56.43
+    ],
+    [
+     32.09,
+     -56.08
+    ],
+    [
+     31.88,
+     -55.68
+    ],
+    [
+     31.74,
+     -55.25
+    ],
+    [
+     31.7,
+     -54.8
+    ],
+    [
+     31.74,
+     -54.35
+    ],
+    [
+     31.88,
+     -53.92
+    ],
+    [
+     32.09,
+     -53.52
+    ],
+    [
+     32.37,
+     -53.17
+    ],
+    [
+     32.72,
+     -52.89
+    ],
+    [
+     33.12,
+     -52.68
+    ],
+    [
+     33.55,
+     -52.54
+    ],
+    [
+     34,
+     -52.5
+    ],
+    [
+     34.45,
+     -52.54
+    ],
+    [
+     34.88,
+     -52.68
+    ],
+    [
+     35.28,
+     -52.89
+    ],
+    [
+     35.63,
+     -53.17
+    ],
+    [
+     35.91,
+     -53.52
+    ],
+    [
+     36.12,
+     -53.92
+    ],
+    [
+     36.26,
+     -54.35
+    ]
+   ],
+   "groundAnchorLocal": [
+    34,
+    -54.8
+   ],
+   "groundAnchorRh2000M": 21.51,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     31.7,
+     20.908,
+     -57.1
+    ],
+    "max": [
+     36.3,
+     33.85,
+     -52.5
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 96,
+   "evidence": {
+    "levels": "Laserdata Skog 2021-04-17: three roof returns at 33.69–33.85 m RH 2000",
+    "plan": "circular cap common to May 2023 and June 2025 orthophotos",
+    "walls": "8 April 2025 H9 film at 16:45: upright red circular body, dark shallow cap",
+    "estimated": "diameter 4.6 m, small cap rise, hidden foot and opposite sides; title unverified"
+   },
+   "mapSourceMesh": true
+  },
+  {
+   "id": "farm-silo-mast",
+   "nodeName": "Tjusta-FarmSiloMast",
+   "sourceBuildingIds": [],
+   "footprintLocal": [
+    [
+     29.77,
+     -60.43
+    ],
+    [
+     29.74,
+     -60.53
+    ],
+    [
+     29.67,
+     -60.6
+    ],
+    [
+     29.57,
+     -60.63
+    ],
+    [
+     29.47,
+     -60.6
+    ],
+    [
+     29.4,
+     -60.53
+    ],
+    [
+     29.37,
+     -60.43
+    ],
+    [
+     29.4,
+     -60.33
+    ],
+    [
+     29.47,
+     -60.26
+    ],
+    [
+     29.57,
+     -60.23
+    ],
+    [
+     29.67,
+     -60.26
+    ],
+    [
+     29.74,
+     -60.33
+    ]
+   ],
+   "groundAnchorLocal": [
+    29.57,
+    -60.43
+   ],
+   "groundAnchorRh2000M": 20.91,
+   "placement": "absolute-rh2000",
+   "boundsLocalRh2000": {
+    "min": [
+     29.37,
+     20.625,
+     -60.63
+    ],
+    "max": [
+     30.2,
+     36.51,
+     -60.23
+    ]
+   },
+   "excludeVegetation": true,
+   "triangles": 106,
+   "evidence": {
+    "levels": "Laserdata Skog 2021-04-17: separate upper return at 36.51 m RH 2000",
+    "plan": "narrow upright northwest of the silo; distinct long shadows across dated flights",
+    "walls": "8 April 2025 H9 film at 16:45: narrower rust-coloured column with an exposed upper side rail",
+    "estimated": "shaft width, rail orientation and spacing, hidden foot, material and purpose; title unverified"
    },
    "mapSourceMesh": true
   },

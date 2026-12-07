@@ -1,7 +1,7 @@
 # Tjusta Gård's authored buildings
 
 One Blender model for the course: the clubhouse barn with its cross wing, annex and canopy, the terrace on posts
-beside it, the farm's two machine halls and the range's tee shelter. The app takes it whole or not at all
+beside it, the farm's two machine halls, the round silo and separate tall column east of the machine hall, and the range's tee shelter. The app takes it whole or not at all
 ([campus-facilities.mjs](../../apps/golf/src/engine/scenery/campus-facilities.mjs)); until it has been
 checked, and with `?buildingGeometry=source`, the house kit draws the mapped footprints instead.
 
@@ -93,6 +93,8 @@ The served shelter originally showed grass cutting through the southern bay. At 
 The open-structure map bake also retains the raised clubhouse terrace. The previous map bake discarded the complete terrace by name. Its deck, open undercroft, posts, rail and west stair use the same source triangles as the detailed view. The 3 July 2025 club photograph shows the deck against the low barn wing and open space underneath. The April 2021 survey resolves the floor at 22.26 m and railing at 23.32 m RH2000. Post spacing and individual steps are estimated.
 
 
-The light map now uses the original faces and fixed RH2000 reference for all five Tjusta campus parts. The former extrusion reduced each hall to one dominant wall tint, concealed the clubhouse canopy and placed walls relative to sampled terrain corners. Geometry checks sample the grey hall's red north side and estimated grey south side, opposite roof normals on the terrace and machine hall, the range board and all four canopy posts. Paired release pictures use the same eye direction in the two course frames. [Ground profiles, source limitations and measured roof pitches](../../geo_data/course-v2/tjusta/acquisition/campus-map-parity.json)
+The light map now uses the original faces and fixed RH2000 reference for each Tjusta campus part. The former extrusion reduced each hall to one dominant wall tint, concealed the clubhouse canopy and placed walls relative to sampled terrain corners. Geometry checks sample the grey hall's red north side and estimated grey south side, opposite roof normals on the terrace and machine hall, the range board and all four canopy posts. Paired release pictures use the same eye direction in the two course frames. [Ground profiles, source limitations and measured roof pitches](../../geo_data/course-v2/tjusta/acquisition/campus-map-parity.json)
 
 Sigtuna's 1992 stable plans, 2006 dwelling drawings, the farm's public rental photo and five dormers on the June 2025 orthophoto identify the residential row southwest of the clubhouse. It remains a mapped footprint. The other seven yard footprints retain an unresolved use. [Archive, image numbers and spatial checks](../../geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json)
+
+The red farm silo and separate mast appear east of the machine hall in the film of the 8 April 2025 round, at 16:45. Three 17 April 2021 returns place the silo cap at 33.69 to 33.85 m RH 2000. A separate return places the mast top at 36.51 m. Four orthophotos show the cap and rotating shadows. The tall forms share no footprint with the gravel-textured rise 16.6 m west of the silo. Items stored on that rise conceal the bare surface and its exact edge. Width, cap rise, mast rail spacing and legal ownership remain qualified in the survey. [Survey, film and elevation measurements](../../geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json)

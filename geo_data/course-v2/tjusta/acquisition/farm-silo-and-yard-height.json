@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "coordinateSystem": "SWEREF 99 TM EPSG:3006; elevations in RH 2000 metres",
+  "reviewedOn": "2026-12-07",
+  "groundFilm": {
+    "source": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+    "url": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=1005s",
+    "publisher": "Svenska Golfbanor",
+    "roundDate": "2025-04-08",
+    "published": "2025-04-14",
+    "atSeconds": 1005,
+    "framePixels": [
+      1280,
+      720
+    ],
+    "frameSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+    "observed": "A tall red cylinder with a dark shallow cap stands beyond the east gable of the machine hall. The distinct narrower, taller rust-coloured column to its left has an exposed upper side rail. Bales, small equipment and uneven ground hide the bases."
+  },
+  "orthophotos": [
+    {
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json",
+      "id": "o66100_6675_25_mr19",
+      "capturedAt": "2019-07-20T07:05:46Z",
+      "window": "course-2019",
+      "pixelMetres": 0.25,
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "predictedShadowBearingDeg": 288.15
+    },
+    {
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-leafoff-2021.json",
+      "id": "o66100_6675_25_mr21",
+      "capturedAt": "2021-04-18T09:10:18Z",
+      "window": "overview-2021",
+      "pixelMetres": 0.32,
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "predictedShadowBearingDeg": 329.27
+    },
+    {
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+      "id": "o66100_6675_25_mr23",
+      "capturedAt": "2023-05-10T08:14:19Z",
+      "window": "course-2023",
+      "pixelMetres": 0.25,
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "predictedShadowBearingDeg": 310.87
+    },
+    {
+      "record": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "id": "o66100_6675_25_mr25",
+      "capturedAt": "2025-06-14T07:19:41Z",
+      "window": "north-w-2025",
+      "pixelMetres": 0.16,
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "predictedShadowBearingDeg": 291.69
+    }
+  ],
+  "laser": {
+    "itemId": "21c038-66100_6675_25",
+    "sha256": "02314a14ec526f724f957617b4efb61719d6617937c7bd1a3ba2dbb4dd6d1459",
+    "source": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
+    "captured": "2021-04-17",
+    "sampleBounds": [
+      669133,
+      6611292,
+      669172,
+      6611324
+    ],
+    "points": 1651,
+    "pointClasses": {
+      "1": 162,
+      "2": 1489
+    },
+    "method": "Read every return within the rectangle from the pinned COPC, retaining its absolute position, elevation and classification. Class 1 is unclassified; class 2 is the provider ground label."
+  },
+  "farmSilo": {
+    "centre": [
+      669164.5,
+      6611305.3
+    ],
+    "planDiameterRangeM": [
+      4.3,
+      4.9
+    ],
+    "adoptedDiameterM": 4.6,
+    "centreRepeatabilityM": 0.6,
+    "roofReturns": [
+      [
+        669163.19,
+        6611304.51,
+        33.69
+      ],
+      [
+        669163.74,
+        6611304.27,
+        33.82
+      ],
+      [
+        669163.68,
+        6611304.7,
+        33.85
+      ]
+    ],
+    "capTopRh2000": 33.85,
+    "wallTopRh2000": 33.65,
+    "basis": "The exposed east, north and south arcs of the cap in the May 2023 and June 2025 flights locate its circle to about half a metre. The west arc meets its shadow. The field frame shows the red body and a dark rim. Radius, shallow cap rise and footing are estimates."
+  },
+  "farmMast": {
+    "centre": [
+      669160.07,
+      6611310.93
+    ],
+    "highReturnRh2000": 36.51,
+    "adoptedDiameterM": 0.4,
+    "basis": "The thin column and its separate shadow are visible in the dated orthophotos. The highest local laser return fixes its top. Diameter, rail orientation/spacing and hidden lower shaft are estimated from the ground frame."
+  },
+  "yard": {
+    "renderCandidateDigest": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+    "nativeRoles": {
+      "tjusta-site-clubhouse-terrace-map": {
+        "jpgSha256": "cad18d22cfeb024a42a48e4e4e6a8251cf415e3110622ecf8ecdf93bf6ea8fdb",
+        "heightExaggeration": 2
+      },
+      "tjusta-site-clubhouse-map": {
+        "jpgSha256": "a7f82baf5be122d6c5d15fec66849e20c75d7e9f37ab0859a223affacfff4715",
+        "heightExaggeration": 2
+      }
+    },
+    "crest": {
+      "view": "tjusta-site-clubhouse-terrace-map",
+      "screenPixels": [
+        274,
+        165
+      ],
+      "sourceXY": [
+        669148.009,
+        6611307.339
+      ],
+      "insideGravelPolygonM": 0.75,
+      "distanceToSiloCentreM": 16.62
+    },
+    "stations": [
+      {
+        "centre": [
+          669148.009,
+          6611307.339
+        ],
+        "radius": 1.5,
+        "dtm": 22.26,
+        "insideHardstanding": true,
+        "distEdge": 0.75,
+        "returns": {
+          "1": {
+            "n": 5,
+            "range": [
+              22.36,
+              22.87
+            ]
+          },
+          "2": {
+            "n": 6,
+            "range": [
+              22.16,
+              22.55
+            ]
+          }
+        },
+        "id": "apex"
+      },
+      {
+        "centre": [
+          669144,
+          6611307.34
+        ],
+        "radius": 1.5,
+        "dtm": 20.65,
+        "insideHardstanding": true,
+        "distEdge": 4.69,
+        "returns": {
+          "1": {
+            "n": 1,
+            "range": [
+              20.7,
+              20.7
+            ]
+          },
+          "2": {
+            "n": 10,
+            "range": [
+              20.61,
+              20.7
+            ]
+          }
+        },
+        "id": "west 4m"
+      },
+      {
+        "centre": [
+          669152,
+          6611307.34
+        ],
+        "radius": 1.5,
+        "dtm": 21.99,
+        "insideHardstanding": false,
+        "distEdge": 3.17,
+        "returns": {
+          "1": {
+            "n": 3,
+            "range": [
+              21.9,
+              22.07
+            ]
+          },
+          "2": {
+            "n": 7,
+            "range": [
+              21.74,
+              22.44
+            ]
+          }
+        },
+        "id": "east 4m"
+      },
+      {
+        "centre": [
+          669148,
+          6611315.34
+        ],
+        "radius": 1.5,
+        "dtm": 20.56,
+        "insideHardstanding": true,
+        "distEdge": 2.44,
+        "returns": {
+          "1": {
+            "n": 1,
+            "range": [
+              21.75,
+              21.75
+            ]
+          },
+          "2": {
+            "n": 9,
+            "range": [
+              20.5,
+              20.56
+            ]
+          }
+        },
+        "id": "north 8m"
+      },
+      {
+        "centre": [
+          669138,
+          6611310
+        ],
+        "radius": 1.5,
+        "dtm": 20.6,
+        "insideHardstanding": true,
+        "distEdge": 11.08,
+        "returns": {
+          "2": {
+            "n": 12,
+            "range": [
+              20.57,
+              20.62
+            ]
+          }
+        },
+        "id": "corridor"
+      }
+    ],
+    "observation": "The open yard west of the pile sits near 20.6 m. The 2021 DTM and its original classified ground points rise together to about 22.26 m at the rendered crest. In the 2021 photograph individual items occupy the crest. Other flights show a changing margin and long shadows from the silo and column. The dated photographs do not expose the soil below the stacks.",
+    "disposition": "Keep the measured terrain and existing hardstanding limit. The hump is separate from the silo and mast. Its bare substrate, stock height and exact edge of the traffic surface cannot be recovered from these observations. A current ground survey under the cleared stock would settle the distinction.",
+    "laterElevationAccess": [
+      {
+        "id": "2025_o2-661_66_0075",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2025_o2/y2025_o2-661_66_0075_dsm.tif",
+        "captured": "2025-06-14T00:00:00Z",
+        "status": "403",
+        "errorType": "RasterioIOError"
+      },
+      {
+        "id": "2023_o2-661_66_0075",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2023_o2/y2023_o2-661_66_0075_dsm.tif",
+        "captured": "2023-05-10T00:00:00Z",
+        "status": "403",
+        "errorType": "RasterioIOError"
+      }
+    ]
+  },
+  "useAndOwnership": "The sources establish the appearance and location of two farmyard structures. Their operator, legal owner and intended process are unverified.",
+  "shadowCheck": "All four flights show a roughly circular cap at the east end of a much longer dark area. The long area rotates around the cap between dates. Along the recorded down-sun bearings the dark signal gives way to bright yard about 17–21 m from the centre. This is a seasonal shadow and storage check, not a second cylindrical footprint."
+}

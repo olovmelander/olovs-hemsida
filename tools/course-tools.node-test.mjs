@@ -1309,6 +1309,12 @@ test('real club model replacements distinguish masses from site pieces and rejec
   assert.deepEqual(good.errors, []);
   assert.ok(good.masses.some(mass=>mass.id==='clubhouse-terrace'));
   assert.ok(good.masses.some(mass=>mass.id==='range-shelter'));
+  for (const [id, top] of [['farm-silo', 33.85], ['farm-silo-mast', 36.51]]) {
+    const item = record.buildings.find(b => b.id === id);
+    assert.ok(good.masses.some(mass => mass.id === id));
+    const highest = Math.max(...item.openMesh.vertices.map(([,y]) => y / 100 + item.openMesh.referenceLevel));
+    assert.ok(Math.abs(highest - top) <= 0.01, id + ' published map geometry keeps the measured laser elevation');
+  }
   assert.ok(!good.nonBuildings.includes('clubhouse-terrace'));
   const clubhouse = record.buildings.find(b => b.id === 'clubhouse');
   const moveEast = metres => {

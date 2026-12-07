@@ -258,6 +258,56 @@
           ]
         }
       }
+    },
+    {
+      "id": "farm-silo",
+      "ownership": "unresolved",
+      "use": "Upright cylindrical farmyard structure east of the machine hall. Operator and title unverified.",
+      "replaces": [],
+      "levels": "Three 17 April 2021 top returns at 33.69–33.85 m RH 2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Diameter and cap rise are estimated; footing and opposite wall details are concealed."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Diameter and cap rise are estimated; footing and opposite wall details are concealed."
+        },
+        "south": {
+          "status": "from-photo",
+          "view": "yard-silo-h9"
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Diameter and cap rise are estimated; footing and opposite wall details are concealed."
+        }
+      }
+    },
+    {
+      "id": "farm-silo-mast",
+      "ownership": "unresolved",
+      "use": "Separate narrow column to the northwest of the silo. Use, operator and title unverified.",
+      "replaces": [],
+      "levels": "The 17 April 2021 upper return is 36.51 m RH 2000.",
+      "facades": {
+        "north": {
+          "status": "estimated",
+          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+        },
+        "east": {
+          "status": "estimated",
+          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+        },
+        "south": {
+          "status": "from-photo",
+          "view": "yard-mast-h9"
+        },
+        "west": {
+          "status": "estimated",
+          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+        }
+      }
     }
   ],
   "views": [
@@ -313,6 +363,22 @@
       "elevation": 0.105,
       "photo": "shelter-bay-thresholds-october",
       "detail": "Two adjacent concrete floors. The southern bay is higher, both fronts are open, the central partition has an open top and the rear door is visibly open. Check the continuous gutter and its return at the northern end."
+    },
+    {
+      "id": "yard-silo-h9",
+      "facility": "farm-silo",
+      "bearing": 202,
+      "elevation": 0.035,
+      "photo": "hall-from-hole-09",
+      "detail": "Follow the red cylindrical wall to the dark shallow cap. The bales and equipment obscure the foot of the silo."
+    },
+    {
+      "id": "yard-mast-h9",
+      "facility": "farm-silo-mast",
+      "bearing": 200,
+      "elevation": 0.035,
+      "photo": "hall-from-hole-09",
+      "detail": "Compare the thinner, taller reddish shaft left of the silo in the real frame, with an exposed rail and ties at its upper end."
     }
   ],
   "unresolvedFootprints": [
@@ -357,7 +423,9 @@
     "clubhouse-terrace",
     "machine-hall",
     "grey-hall",
-    "range-shelter"
+    "range-shelter",
+    "farm-silo",
+    "farm-silo-mast"
   ],
   "practiceSurfaces": [
     {
@@ -1035,6 +1103,95 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "silo-red-body-dated-diameter",
+      "part": "farm-silo/facade_silo_red",
+      "frame": [
+        669164.5,
+        6611305.3,
+        90
+      ],
+      "required": [
+        [
+          [
+            -2.35,
+            -2.25
+          ],
+          [
+            -0.1,
+            0.1
+          ],
+          [
+            33.6,
+            33.7
+          ]
+        ],
+        [
+          [
+            2.25,
+            2.35
+          ],
+          [
+            -0.1,
+            0.1
+          ],
+          [
+            33.6,
+            33.7
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "silo-cap-laser-top",
+      "part": "farm-silo/facade_silo_cap",
+      "frame": [
+        669164.5,
+        6611305.3,
+        90
+      ],
+      "required": [
+        [
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            33.8,
+            33.9
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "mast-separate-laser-top",
+      "part": "farm-silo-mast/facade_silo_cap",
+      "frame": [
+        669160.07,
+        6611310.93,
+        90
+      ],
+      "required": [
+        [
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            36.46,
+            36.56
+          ]
+        ]
+      ]
     }
   ],
   "surveys": [
@@ -1047,6 +1204,11 @@
       "file": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",
       "captured": "2025-06-14",
       "sha256": "aa0eae40aa717be5b53003dee161a045214c02e75d4a3e2b703f1bc417720a24"
+    },
+    {
+      "file": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+      "captured": "2025-06-14",
+      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1"
     }
   ],
   "identifiedFootprints": [
