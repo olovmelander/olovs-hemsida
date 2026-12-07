@@ -4,10 +4,14 @@ import json
 
 import numpy as np
 from scipy import ndimage as nd
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 from shapely.geometry.polygon import orient
+from shapely.ops import linemerge, unary_union
 
 import turf_tracing as tt
+
+
+FIT_PIXEL_METRES = 0.32
 
 
 def _continuous_path(cost, offsets, spacing):
@@ -30,7 +34,7 @@ def _continuous_path(cost, offsets, spacing):
 
 
 def _gradient(image, polygon, guide, normals, spacing):
-    resolution = 0.32
+    resolution = FIT_PIXEL_METRES
     raw, transform, have = image.read(*polygon.buffer(27).bounds, resolution)
     def blur(values, metres):
         return nd.gaussian_filter(values, metres / resolution)
@@ -55,6 +59,85 @@ def _gradient(image, polygon, guide, normals, spacing):
 def seed_hash(poly):
     coords = json.dumps(tt.clean_rings(poly), separators=(',', ':')).encode('ascii')
     return hashlib.sha256(coords).hexdigest()
+
+
+def splice_reviewed_outline(prior, observed, extent, uncertainty):
+    """Require the two fitted boundaries to meet within one fit pixel at a partial observation."""
+    if prior.equals_exact(observed, 0):
+        return prior
+    joined = prior.difference(extent).union(observed.intersection(extent))
+    at_limit = joined.boundary.intersection(extent.boundary)
+    artificial = at_limit.difference(prior.boundary.union(observed.boundary))
+    parts = [g for g in getattr(artificial, 'geoms', [artificial]) if g.geom_type == 'LineString' and g.length > 0]
+    if parts:
+        connected = linemerge(parts)
+        longest = max(getattr(connected, 'geoms', [connected]), key=lambda g: g.length)
+        if longest.length > min(uncertainty, FIT_PIXEL_METRES):
+            where = longest.interpolate(.5, normalized=True)
+            raise ValueError(f'rectangular fairway splice adds an unsupported {longest.length:.2f} m connector '
+                             f'near ({where.x:.2f}, {where.y:.2f}); move the join into the photographed '
+                             f'overlap (fit pixel {FIT_PIXEL_METRES:g} m, photographic uncertainty {uncertainty:g} m)')
+    return joined
+
+
+def fit_reviewed_outline(seed, decision, image, protected=None):
+    """Reacquire a misclassified component from a dated whole-perimeter observation."""
+    points = np.asarray(decision.get('points', []), dtype=float)
+    if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 4 or not np.isfinite(points).all()
+            or not decision.get('reviewer') or not decision.get('reason') or not decision.get('crosscheck')):
+        raise ValueError('incomplete reviewed fairway perimeter')
+    perimeter = Polygon(points)
+    if not perimeter.is_valid or perimeter.area <= 0 or perimeter.intersection(seed).area < min(seed.area, perimeter.area) / 2:
+        raise ValueError('reviewed perimeter does not identify the same fairway')
+    uncertainty = decision['boundaryInterpretationUncertaintyMetres']
+    if not np.isfinite(uncertainty) or uncertainty <= 0:
+        raise ValueError('reviewed perimeter needs a positive photographic uncertainty')
+    # The source record can move a terminal well beyond the local reach of the old class mask.
+    # Search only around the newly observed line, at the uncertainty recorded for that observation.
+    _, _, have = image.read(*perimeter.buffer(uncertainty + 5).bounds, .5)
+    if not have.all():
+        raise ValueError('incomplete photo coverage around the reviewed perimeter')
+    reach = decision.get('maxPhotoAdjustmentMetres', uncertainty)
+    if not isinstance(reach, (float, int)) or not np.isfinite(reach) or not 0 < reach <= uncertainty:
+        raise ValueError('photo adjustment must be positive and within the recorded interpretation uncertainty')
+    # A second search from the already displaced ring can leave its original observation window.
+    passes = 1 if 'maxPhotoAdjustmentMetres' in decision else 2
+    found, stats = tt.refine_ring(image, perimeter, reach, ds=.75, res=FIT_PIXEL_METRES, inside_m=1,
+                                  gap_m=1, outside_m=3, smooth_m=1, stiffness=1.2, passes=passes)
+    separation = stats.get('dPrime', 0)
+    if found is None or not np.isfinite(separation) or separation < .8:
+        raise ValueError('reviewed perimeter has insufficient photographic separation')
+    if 'applyWithinBounds' in decision:
+        bounds = decision['applyWithinBounds']
+        windows = [bounds] if isinstance(bounds, list) and bounds and isinstance(bounds[0], (float, int)) else bounds
+        if not isinstance(windows, list) or not windows or any(not isinstance(w, list) or len(w) != 4
+                or not all(isinstance(v, (int, float)) and np.isfinite(v) for v in w)
+                or w[0] >= w[2] or w[1] >= w[3] for w in windows):
+            raise ValueError('invalid geographic extent for the reviewed fairway section')
+        areas = [box(*w) for w in windows]
+        prior, _ = fit_edge(seed, image, protected)
+        if any(not prior.intersects(area) or not found.intersects(area) for area in areas):
+            raise ValueError('reviewed fairway section misses the observed feature')
+        extent = unary_union(areas)
+        found = splice_reviewed_outline(prior, found, extent, uncertainty)
+    if protected is not None:
+        found = found.difference(protected.difference(seed))
+    if found.geom_type != 'Polygon' or not found.is_valid or found.interiors:
+        raise ValueError('reviewed perimeter crosses protected surfaces or changes topology')
+    rounded = Polygon(tt.clean_rings(found)[0])
+    if not rounded.is_valid:
+        raise ValueError('reviewed perimeter intersects itself at published precision')
+    return rounded, {'reviewedPerimeter': True, 'photoFit': stats, 'boundaryInterpretationUncertaintyMetres': uncertainty}
+
+
+def validate_perimeter_comparison(check, flights, primary_date, digest):
+    """Match the observed date and file against the ground's registered flights."""
+    path = check.get('path')
+    matching = any(check.get('captured') == f.get('captured') and path in f.get('rasters', [])
+                   and (not f.get('sourceId') or f['sourceId'] == check.get('sourceId')) for f in flights)
+    if (not matching or not path or not check.get('sourceId') or not check.get('captured')
+            or check['captured'] == primary_date or not check.get('sha256') or digest(path) != check['sha256']):
+        raise ValueError('the reviewed fairway perimeter requires a dated, matching comparison flight')
 
 
 def validate_decisions(arcs, poly, source_id, captured, raster_sha):
