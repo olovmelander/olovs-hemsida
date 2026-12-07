@@ -29,7 +29,7 @@ export function loadProduction(root, groundId) {
      the canopy rasters; reviewed-candidates-v1 imports a reviewed candidate
      table (docs/tree-placement-workflow.md) with its residual-canopy rasters */
   const reviewed = config.vegetation?.reviewMode === 'reviewed-candidates-v1';
-  keys(config.vegetation, ['directory', 'campaigns', 'evidence', 'reviewMode', 'observedOn', 'reviewNote', ...(reviewed ? ['reviewed'] : [])], 'vegetation');
+  keys(config.vegetation, ['directory', 'campaigns', 'evidence', 'reviewMode', 'observedOn', 'reviewNote', ...(reviewed ? ['reviewed'] : []), ...(!reviewed && config.vegetation.identityBaseline ? ['identityBaseline'] : [])], 'vegetation');
   if (reviewed) {
     keys(config.vegetation.reviewed, ['candidates', 'residualChm', 'residualLabels', 'scope', 'review'], 'vegetation.reviewed');
     const scope = config.vegetation.reviewed.scope;
@@ -85,7 +85,7 @@ export function inputReferences(ctx) {
   const c = ctx.config;
   const reviewed = c.vegetation.reviewMode === 'reviewed-candidates-v1'
     ? [c.vegetation.reviewed.candidates, c.vegetation.reviewed.residualChm, c.vegetation.reviewed.residualLabels] : [];
-  return [c.baselineGround, c.terrain.evidence, c.vegetation.campaigns, c.vegetation.evidence, ...reviewed,
+  return [c.baselineGround, c.vegetation.identityBaseline, c.terrain.evidence, c.vegetation.campaigns, c.vegetation.evidence, ...reviewed,
     ...c.courses.flatMap(x => [x.model, x.card, x.heightfields, x.cover, ...Object.values(x.sidecars)].filter(Boolean)),
     ...c.mappingEvidence, c.review.acquisition].filter(Boolean);
 }
@@ -198,10 +198,19 @@ export function validateCanopySidecar(ctx, ref, sidecar) {
 }
 
 export function baselineAssets(ctx) {
-  if (!ctx.config.baselineGround) return [];
-  const ground = readPinned(ctx.root, ctx.config.baselineGround);
-  assert.deepEqual(ground.frame, ctx.config.frame);
-  return ground.tiles.flatMap(t => [t.lod === 0 ? t.layers.terrain : null, t.layers.objects].filter(Boolean));
+  const { baselineGround, vegetation, frame } = ctx.config;
+  const refs = new Map();
+  for (const [reference, terrain] of [[baselineGround, true], [vegetation.identityBaseline, false]]) {
+    if (!reference) continue;
+    const ground = readPinned(ctx.root, reference);
+    assert.equal(ground.groundId, ctx.groundId);
+    assert.deepEqual(ground.frame, frame);
+    for (const tile of ground.tiles) {
+      if (terrain && tile.lod === 0) refs.set(tile.layers.terrain.url, tile.layers.terrain);
+      if (tile.layers.objects) refs.set(tile.layers.objects.url, tile.layers.objects);
+    }
+  }
+  return [...refs.values()];
 }
 
 export function writeBytes(root, relative, bytes) {

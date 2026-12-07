@@ -686,3 +686,5 @@ the best place to start improving it.
 - `tools/check-map-field.mjs` and two start-menu checks failed on 24 November for reasons older than Bro Hof;
   they have not been run again since.
 - Three of the twelve grounds have no walkthrough (Johannesberg, Norrfällsviken, Tortuna).
+
+When a machine vegetation update changes canopy inputs or its course model, the pin step retains the preceding published ground for tree identities. The vegetation stage and Course Doctor compare IDs at unchanged coordinates. For a recovery from an already promoted bad candidate, pin the independently identified preceding ground with `pin-production.mjs --ground <id> --tree-baseline <ground-sha256>`.
