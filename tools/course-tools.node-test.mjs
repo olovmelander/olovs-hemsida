@@ -360,6 +360,8 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.equal(full.find(step => step.id === 'compile').commands.length, 2, 'one compile a routing');
   assert.ok(!full.find(step => step.id === 'prune').commands[0].includes('--apply'), 'a rebuild never removes files by itself');
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
+  assert.deepEqual(full.find(step => step.id === 'inventory').commands.at(-1).slice(1),
+    ['packages/course-geo/check-manifests.mjs', '--ground', 'bro-hof']);
   assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);

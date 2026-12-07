@@ -6,7 +6,7 @@
    node tools/course-doctor.mjs --machine            whether this machine can run the pipeline today
    node tools/course-doctor.mjs --private            the private data every ground depends on, which only this machine holds
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
-   node tools/course-doctor.mjs [--ground <id>] --ready outlines|crossings|facilities|trees|map|release|reference [--json]
+   node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -30,6 +30,7 @@ import { groundFacts, treeFacts, blocks, catalogueTable, documentFinding, curren
 import { gpuReferenceFindings, rehearsalReferenceFinding } from './course-reference-execution.mjs';
 import { rehearsalPlan } from './course-rehearsal.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
+import { registeredManifestErrors } from '../packages/course-geo/manifest.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
@@ -78,9 +79,10 @@ export function buildingFindings(groundId) {
   const manifest = `geo_data/course-v2/${groundId}/source-manifest.json`;
   if (!exists(manifest)) say('todo', 'sources', `no ${manifest}`);
   else {
+    out.push(...sourceIntegrityFindings(groundId));
     const sources = json(manifest).sources;
     const planned = sources.filter(s => s.lifecycle === 'planned').map(s => s.id);
-    say(planned.length ? 'todo' : 'ok', 'sources', planned.length ? `planned, not acquired: ${planned.join(', ')}` : `${sources.length} sources acquired, dated and checksummed`,
+    say(planned.length ? 'todo' : 'ok', 'sources', planned.length ? `planned, not acquired: ${planned.join(', ')}` : `${sources.length} registered sources with no planned acquisition`,
       'node packages/course-geo/check-manifests.mjs');
   }
   const builds = card ? card.routings.map(r => r.build) : [];
@@ -139,7 +141,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
 
-  out.push(...sourceFindings(groundId, facts.release.blockers, reference));
+  out.push(...sourceIntegrityFindings(groundId), ...sourceFindings(groundId, facts.release.blockers, reference));
 
   // the card and the tables
   if (!exists(groundCardPath(groundId))) say('todo', 'card', 'no ground card: its facts live only in the tables', `write ${groundCardPath(groundId)} (copy bro-hof's), then node packages/course-workflow/ground-card.mjs --ground ${groundId}`);
@@ -507,10 +509,25 @@ const stages = {
   'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
 };
 const readyScopes = {
+  sources: new Set(['sources']),
   outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
+
+function sourceIntegrityFindings(groundId) {
+  const evidence = 'geo_data/course-v2/' + groundId + '/source-manifest.json';
+  const run = 'node packages/course-geo/check-manifests.mjs --ground ' + groundId;
+  try {
+    const errors = registeredManifestErrors(json(evidence), {
+      groundId, repoRoot: ROOT, catalog: json('geo_data/course-v2/source-catalog.json'),
+    });
+    if (!errors.length) return [{ about: 'sources', level: 'ok', evidence, text: 'Registered source and artifact checksums agree with the files.' }];
+    return errors.map(text => ({ about: 'sources', level: 'broken', evidence, text, run }));
+  } catch (error) {
+    return [{ about: 'sources', level: 'broken', evidence, text: error.message, run }];
+  }
+}
 
 function sourceFindings(groundId, blockers, reference) {
   return blockers.map(blocker => ({
@@ -587,7 +604,9 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
   const reviewingRelease = reference || scope === 'release';
   let findings = [], candidate = null;
   try {
-    if (scope === 'crossings') {
+    if (scope === 'sources') {
+      findings = sourceIntegrityFindings(groundId);
+    } else if (scope === 'crossings') {
       const { routings } = groundRoutings(groundId);
       if (published) {
         const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
