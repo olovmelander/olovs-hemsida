@@ -24,9 +24,9 @@
      reference  --prepare [--only w1,w2] [--mpp 0.12] [--native] | --freeze [--note text] [--interpreter text]
      photo-detect [--only s1,s2 | --redo-all] [--reexport]   (GPU; by default keeps every source an earlier record holds unchanged)
      benchmark  --tune | --types | --subtypes | --score | --gate   (none: whatever is missing, then the gate)
-     candidates [--group-review file] (decisions on photographed laser peaks)
+     candidates [--group-review file] [--woodland-review file] (dated crown and woodland decisions)
      review     --only spots|types|screens|holds|mix
-                --only groups [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
+                  --only groups|woodland [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
                 [--pending-owner] (stage a round whose remaining blockers are the owner's own decisions, covered by a
                 pendingOwnerApprovals record: labelled pending everywhere, never an exception)
@@ -105,7 +105,11 @@ async function main(argv) {
   if (options.status) { console.log(status(ctx)); return EXIT.done; }
   if (!options.stage) { console.error(`--stage <${STAGE_NAMES.join('|')}> is required (or --status)`); return EXIT.usage; }
   if (!STAGE_NAMES.includes(options.stage)) { console.error(`unknown stage ${options.stage}; stages: ${STAGE_NAMES.join(', ')}`); return EXIT.usage; }
-  const missing = missingPrerequisites(ctx, options.stage);
+  const woodlandPanel = options.stage === 'review' && options.only === 'woodland';
+  const missing = woodlandPanel ? (options.bbox
+    ? [{ file: path.join(ctx.paths.rasters, 'chm-pitfree-050.bin'), madeBy: 'canopy' }, { file: ctx.reviewFile('relief-displacement.json'), madeBy: 'verify' }]
+    : [{ file: path.join(ctx.paths.rasters, 'residual-chm-050.bin'), madeBy: 'candidates' }]).filter(item => !fs.existsSync(item.file))
+    : missingPrerequisites(ctx, options.stage);
   if (missing.length && !(options.stage === 'acquire' && options.fetch)) {
     console.error(`stage ${options.stage} cannot run yet:\n${missing.map(m => `  - ${ctx.rel(m.file)} (made by ${m.madeBy})`).join('\n')}`);
     return EXIT.stop;
@@ -116,7 +120,7 @@ async function main(argv) {
   const result = await module.run(ctx, options);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(`\n[${options.stage}] ${result.status.toUpperCase()} in ${seconds} s\n${result.message}`);
-  if (result.status === 'done' && !(options.stage === 'review' && options.only === 'groups')) {
+  if (result.status === 'done' && !(options.stage === 'review' && ['groups','woodland'].includes(options.only))) {
     const next = nextStage(options.stage);
     if (next) console.log(`next: node tools/tree-pipeline.mjs --ground ${ctx.groundId} --stage ${next.name}`);
   }

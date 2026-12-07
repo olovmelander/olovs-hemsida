@@ -85,7 +85,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   const byHole = Object.fromEntries(map.holes.map(h => [h.n, { individual: 0, stand: 0, detailedOnly: 0, mapOnly: 0, identities: [], mapIdentities: [] }]));
   const errors = [], differences = [];
   const observed = { detailed: [], map: [] };
-  const plots = Object.fromEntries(treePlots.map(({ id }) => [id, { detailed: [], map: [] }]));
+  const plots = Object.fromEntries(treePlots.map(({ id, includeCrowns }) => [id, { detailed: [], map: [], ...(includeCrowns ? {detailedLow: []} : {}) }]));
   let tiles = 0, woodlandThinned = 0, standThinned = 0, mapCount = 0;
   for (const t of map.ground.tiles.filter(t => t.lod === 0 && (t.layers.objects || t.layers.stands))) {
     const node = { id: t.id, x0: t.bounds.minEasting - easting, z0: northing - t.bounds.maxNorthing, size: t.bounds.maxEasting - t.bounds.minEasting };
@@ -93,13 +93,23 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const radius = survey?.radiusMetres ?? 0;
     const controls = survey?.controls.filter(p => nearBox(p.easting, p.northing,
       [t.bounds.minEasting, t.bounds.minNorthing, t.bounds.maxEasting, t.bounds.maxNorthing], radius)) ?? [];
-    const intersecting = treePlots.filter(({ bbox: [west, south, east, north] }) =>
-      t.bounds.minEasting <= east && t.bounds.maxEasting >= west && t.bounds.minNorthing <= north && t.bounds.maxNorthing >= south);
+    // Structural samples include crowns that overhang the plot from another tile.
+    const intersecting = treePlots.filter(({ bbox: [west, south, east, north], includeCrowns }) => includeCrowns ||
+      (t.bounds.minEasting <= east && t.bounds.maxEasting >= west && t.bounds.minNorthing <= north && t.bounds.maxNorthing >= south));
     if (!nearby.length && !controls.length && !intersecting.length) continue;
-    const recordDraw = (mode, id, x, z, height, crownRadius) => {
+    const recordDraw = (mode, id, x, z, height, crownRadius, keptLow = false, original = null, difference = null) => {
       const e = easting + x, n = northing - z;
-      for (const plot of intersecting) if (nearBox(e, n, plot.bbox, 0))
-        plots[plot.id][mode].push({ easting: e, northing: n, height, radius: crownRadius });
+      for (const plot of intersecting) if (nearBox(e, n, plot.bbox, plot.includeCrowns ? crownRadius : 0)) {
+        const provenance = id ? {kind: 'individual', id} : {
+          kind: 'stand', id: t.id + '/stand/' + key(x, z),
+          cell: [Math.floor((easting + (original?.x ?? x) - t.bounds.minEasting) / stand.section.cellMetres),
+            Math.floor((t.bounds.maxNorthing - northing + (original?.z ?? z)) / stand.section.cellMetres)]
+        };
+        const draw = { easting: e, northing: n, height, radius: crownRadius, ...provenance,
+          ...(plot.includeCrowns && difference ? { detailedExclusion: difference } : {}) };
+        plots[plot.id][mode].push(draw);
+        if (keptLow && plot.includeCrowns) plots[plot.id].detailedLow.push(draw);
+      }
       if (controls.some(p => Math.hypot(e - p.easting, n - p.northing) <= radius))
         observed[mode].push({ id: id ?? t.id + '/stand/' + key(x, z), class: 'tree', stand: !id, easting: e, northing: n });
     };
@@ -122,13 +132,20 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       species: rules.species, defaultSpecies: rules.defaultSpecies, shoreDistanceAt: rules.shoreDistanceAt };
     const detail = planV2Vegetation(input, placement);
     const low = new Set(planV2Vegetation(input, { ...placement, lowQuality: true }).instances.map(tree => key(tree.x, tree.z)));
-    const data = plant({ node, ground: map.ground, rules, objects, stand, groundAt: heightAtWorld });
+    const detailedPositions = intersecting.some(p => p.includeCrowns) ? new Set(detail.instances.map(tree => key(tree.x, tree.z))) : null;
+    const packed = [];
+    const data = plant({ node, ground: map.ground, rules, objects, stand, groundAt: heightAtWorld,
+      onPacked: controls.length || intersecting.length ? (tree, index) => { packed[index] = tree; } : null });
     const light = new Map();
     for (let k = 0; k < data.length; k += TREE_FLOATS) {
       const x = data[k], z = data[k + 2], hole = owner(x, z);
       if (controls.length || intersecting.length) {
         const shape = rules.catalogue.species[data[k + 6]];
-        recordDraw('map', objectAt.get(key(x, z)), x, z, data[k + 5] * shape.templateHeight, data[k + 4] * shape.templateRadius);
+        const instance = packed[k / TREE_FLOATS];
+        const id = instance ? instance.id : objectAt.get(key(x, z));
+        const difference = detailedPositions && !detailedPositions.has(key(x, z))
+          ? (exclude(instance?.x ?? x, instance?.z ?? z, byId.get(id)) ?? 'missing from detailed placement') : null;
+        recordDraw('map', id, x, z, data[k + 5] * shape.templateHeight, data[k + 4] * shape.templateRadius, false, instance, difference);
       }
       if (hole != null) {
         const pos = key(x, z), id = objectAt.get(pos) ?? `${t.id}/stand/${pos}`;
@@ -138,7 +155,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       }
     }
     for (const tree of detail.instances) {
-      if (controls.length || intersecting.length) recordDraw('detailed', tree.kind === 'individual' ? tree.id : null, tree.x, tree.z, tree.height, tree.radius);
+      if (controls.length || intersecting.length) recordDraw('detailed', tree.kind === 'individual' ? tree.id : null, tree.x, tree.z, tree.height, tree.radius, low.has(key(tree.x, tree.z)));
       const hole = owner(tree.x, tree.z);
       if (hole == null) continue;
       const pos = key(tree.x, tree.z), id = tree.id ?? `${t.id}/stand/${pos}`, l = light.get(pos), totals = byHole[hole];

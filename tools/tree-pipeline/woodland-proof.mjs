@@ -1,0 +1,202 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { checkGroundQuality } from '../check-course-quality.mjs';
+import { distanceToCells } from '../../packages/course-v2/vegetation/canopy-fields.mjs';
+import { insidePolygon, readWoodlandAreas } from './woodland.mjs';
+
+const round = (n) => Math.round(n * 100) / 100;
+const p95 = (values) => (values.length ? values.toSorted((a, b) => a - b)[Math.ceil(values.length * 0.95) - 1] : null);
+
+// Rasterize the union of the crowns actually submitted by this player in
+// one-metre cells. This measures plan-view crown discs, not pixel opacity.
+export function measureWoodland(area, draws) {
+  const shape = area.rings;
+  const [west, south, east, north] = area.bbox;
+  const width = Math.ceil(east - west),
+    height = Math.ceil(north - south);
+  if (width > 256 || height > 256) throw Error(area.id + ': split the source plot into patches up to 256 m');
+  const inside = draws.filter((p) => insidePolygon(p.easting, p.northing, shape));
+  const result = {
+    individuals: inside.filter((p) => p.kind === 'individual').length,
+    representatives: inside.filter((p) => p.kind === 'stand').length
+  };
+  const differences = inside.filter((p) => p.detailedExclusion);
+  if (differences.length)
+    result.detailedExclusions = differences.map((p) => ({ id: p.id, reason: p.detailedExclusion }));
+  const reference = new Uint8Array(width * height),
+    canopy = new Uint8Array(width * height),
+    blocks = new Map();
+  let cells = 0,
+    covered = 0,
+    extra = 0,
+    missed = 0;
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const e = west + x + 0.5,
+        n = north - y - 0.5;
+      if (e >= east || n < south) continue;
+      const i = y * width + x;
+      reference[i] = Number(insidePolygon(e, n, shape));
+      canopy[i] = Number(draws.some((p) => (p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2));
+      if (reference[i]) {
+        cells++;
+        covered += canopy[i];
+      }
+      if (canopy[i] && !reference[i]) extra++;
+      if (reference[i] && !canopy[i]) missed++;
+      const key = Math.floor(x / 20) + ',' + Math.floor(y / 20);
+      const block = blocks.get(key) ?? { n: 0, difference: 0 };
+      block.n++;
+      block.difference += canopy[i] - reference[i];
+      blocks.set(key, block);
+    }
+  result.sampledAreaM2 = cells;
+  result.projectedCoverPercent = cells ? round((100 * covered) / cells) : null;
+  if (area.treatment === 'open') {
+    result.obstructingIds = inside.map((p) => p.id);
+    if (area.visibleFromAbove && cells && covered === cells) {
+      result.fullOverhangIds = draws
+        .filter((p) => {
+          for (let i = 0; i < reference.length; i++)
+            if (reference[i]) {
+              const x = west + (i % width) + 0.5,
+                y = north - Math.floor(i / width) - 0.5;
+              if ((x - p.easting) ** 2 + (y - p.northing) ** 2 <= p.radius ** 2) return true;
+            }
+          return false;
+        })
+        .map((p) => p.id);
+    }
+  }
+  if (area.treatment === 'stand' && area.completeCanopyOutline === true) {
+    // Only a fully surveyed window establishes where forest is absent outside
+    // the polygon. Neither the edge of the survey window nor a partial core
+    // is an observed forest boundary.
+    const edge = (mask) =>
+      mask.map((v, i) => {
+        const x = i % width,
+          y = Math.floor(i / width);
+        return v &&
+          ((x > 0 && !mask[i - 1]) ||
+            (x + 1 < width && !mask[i + 1]) ||
+            (y > 0 && !mask[i - width]) ||
+            (y + 1 < height && !mask[i + width]))
+          ? 1
+          : 0;
+      });
+    const expected = edge(reference),
+      drawn = edge(canopy);
+    const distances = (from, to) => {
+      if (!from.some(Boolean) || !to.some(Boolean)) return null;
+      const d = distanceToCells(width, height, (i) => to[i]);
+      return round(p95(Array.from(d).filter((_, i) => from[i])));
+    };
+    result.outline = {
+      excessM2: extra,
+      missedM2: missed,
+      signedCoverBiasPoints: round(100 * (extra - missed) / [...blocks.values()].reduce((sum, b) => sum + b.n, 0)),
+      meanAbsoluteCoverErrorPoints: round(
+        [...blocks.values()].reduce((s, b) => s + Math.abs((100 * b.difference) / b.n), 0) / blocks.size
+      ),
+      sourceToPlayerP95Metres: distances(expected, drawn),
+      playerToSourceP95Metres: distances(drawn, expected)
+    };
+  }
+  if (area.independentHeight) {
+    const h = area.independentHeight;
+    if (!(Number.isFinite(h.p95Metres) && h.p95Metres > 0 && h.date && h.source))
+      throw Error(area.id + ': invalid independent height reference');
+    const actual = p95(inside.map((p) => p.height));
+    result.height = {
+      source: h.source,
+      date: h.date,
+      expected: h.p95Metres,
+      observed: actual === null ? null : round(actual)
+    };
+  }
+  return result;
+}
+
+export function woodlandProof(root, groundId, reviewFile, publicRoot) {
+  const bytes = fs.readFileSync(reviewFile),
+    review = JSON.parse(bytes),
+    areas = readWoodlandAreas(review, groundId);
+  const limits = review.purpose === 'qualification' ? woodlandLimits(review) : {
+    coverErrorPoints: 10, edgeMetres: 4, heightMetres: 2, heightFraction: 0.15
+  };
+  const treePlots = areas.map(({ id, bbox }) => ({ id, bbox, includeCrowns: true }));
+  const { summary } = checkGroundQuality({ groundId, repoRoot: root, publicRoot, treePlots });
+  const index = JSON.parse(fs.readFileSync(path.join(publicRoot, 'courses/v2-index.json')));
+  const findings = [],
+    landmarks = {};
+  if (!summary.courses.length) throw Error('Missing woodland player samples');
+  let ground;
+  for (const course of summary.courses) {
+    const ref = index.courses.find((c) => c.slug === course.slug).manifest;
+    const manifest = JSON.parse(fs.readFileSync(path.join(publicRoot, ref.url)));
+    ground = manifest.groundManifest.sha256;
+    const proof = course.drawProof.trees;
+    landmarks[course.slug] = Object.fromEntries(
+      Object.entries(proof.landmarks ?? {}).map(([m, rows]) => [
+        m,
+        { checked: rows.length, failed: rows.filter((r) => !r.ok).map((r) => r.id) }
+      ])
+    );
+    for (const area of areas)
+      for (const [mode, draws] of Object.entries(proof.plots[area.id])) {
+        const m = measureWoodland(area, draws),
+          failures = [];
+        if (m.obstructingIds?.length) failures.push(m.obstructingIds.length + ' trunks in a verified opening');
+        if (m.fullOverhangIds?.length)
+          failures.push(
+            'Crown discs cover the entire photographed opening. Check the neighbouring crowns in a matched overhead view.'
+          );
+        if (m.outline) {
+          if (m.outline.meanAbsoluteCoverErrorPoints > limits.coverErrorPoints) failures.push('cover error exceeds ' + limits.coverErrorPoints + ' percentage points');
+          if ([m.outline.sourceToPlayerP95Metres, m.outline.playerToSourceP95Metres].some((n) => n === null || n > limits.edgeMetres))
+            failures.push('edge missing or over ' + limits.edgeMetres + ' m from source');
+        }
+        if (
+          m.height &&
+          (m.height.observed === null ||
+            Math.abs(m.height.expected - m.height.observed) > Math.max(limits.heightMetres, limits.heightFraction * m.height.expected))
+        )
+          failures.push('height outside the recorded tolerance');
+        if (area.treatment !== 'unresolved' && !m.sampledAreaM2) failures.push('no reference cells at 1 m resolution');
+        findings.push({
+          hole: area.hole,
+          feature: area.id,
+          date: area.date,
+          treatment: area.treatment,
+          course: course.slug,
+          mode,
+          measured: m,
+          failures,
+          ...(failures.length
+            ? {
+                next: 'Inspect the reviewed footprint, then the compiled stand cell and player placement at this hole.'
+              }
+            : {})
+        });
+      }
+  }
+  return {
+    groundId,
+    ground,
+    reviewSha256: createHash('sha256').update(bytes).digest('hex'),
+    purpose: review.purpose === 'qualification' ? 'frozen woodland qualification' : 'development woodland diagnostics',
+    landmarks,
+    findings
+  };
+}
+
+export function woodlandLimits(review) {
+  const limits = review.limits;
+  for (const key of ['coverErrorPoints', 'edgeMetres', 'heightMetres', 'heightFraction']) {
+    if (!Number.isFinite(limits?.[key]) || limits[key] < 0) throw Error('missing or invalid woodland limit: ' + key);
+  }
+  if (limits.coverErrorPoints > 100 || limits.heightFraction > 1 || !limits.rationale?.trim())
+    throw Error('woodland limits need a source-registration and reader-agreement rationale');
+  return limits;
+}

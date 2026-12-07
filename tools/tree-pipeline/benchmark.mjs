@@ -46,6 +46,7 @@ import { buildingMask, buildingRings, playGeometry } from './geometry.mjs';
 import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_PRECISION, SPLIT_DEFAULTS, SPLIT_SEARCH, SPLIT_TUNE_GRID, centresNear, combinations, confirmedFromPrepared, loadPhotoCrowns, photoCentres, splitFromPrepared, typicalCrownRadius } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
 import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
+import { insidePolygon } from './woodland.mjs';
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 3) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -69,19 +70,17 @@ export function loadReference(ctx, roundId = ctx.round.id) {
   const windows = JSON.parse(fs.readFileSync(file(names.windows), 'utf8'));
   const geojson = JSON.parse(fs.readFileSync(file(names.reference), 'utf8'));
   const crowns = geojson.features.filter(f => f.properties.heightMetres !== undefined).map(f => ({ ...f.properties, radius: f.properties.segment?.equivalentRadiusMetres || 1 }));
-  const ambiguity = geojson.features.filter(f => f.properties.ambiguity).map(f => ({ window: f.properties.window, ring: f.geometry.coordinates[0] }));
-  return { lock, windows, crowns, ambiguity, lockSha256: sha(file(ctx.sampleFile('reference-lock', 'json', roundId))) };
+  const ambiguity = geojson.features.filter(f => f.properties.ambiguity).map(f => ({ window: f.properties.window, ring: f.geometry.coordinates[0], rings: f.geometry.coordinates }));
+  const standCores = geojson.features.filter(f => f.properties.standCore).map(f => ({ window: f.properties.window, rings: f.geometry.coordinates }));
+  return { lock, windows, crowns, ambiguity, standCores, lockSha256: sha(file(ctx.sampleFile('reference-lock', 'json', roundId))) };
 }
 
-function inBoxes(easting, northing, boxes) {
-  return boxes.some(({ ring }) => {
-    const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
-    return easting >= Math.min(...xs) && easting < Math.max(...xs) && northing >= Math.min(...ys) && northing < Math.max(...ys);
-  });
+function inAmbiguity(easting, northing, areas) {
+  return areas.some(({ ring, rings }) => insidePolygon(easting, northing, rings ?? [ring]));
 }
 
 /** Score one method's predictions [{easting, northing, radius, height}] over windows. */
-export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4 } = {}) {
+export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false } = {}) {
   const rows = [];
   const pairs = [];
   let tp = 0, missed = 0, extra = 0;
@@ -92,7 +91,10 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     const [we, wn, ee, en] = window.bbox;
     const refs = reference.crowns.filter(c => c.window === id);
     const boxes = reference.ambiguity.filter(a => a.window === id);
-    const predicted = (predictionsByWindow.get(id) || []).filter(p => p.easting >= we - radius && p.easting < ee + radius && p.northing >= wn - radius && p.northing < en + radius);
+    const cores = (reference.standCores ?? []).filter(a => a.window === id);
+    const draws = (predictionsByWindow.get(id) || []).filter(p => p.easting >= we - radius && p.easting < ee + radius && p.northing >= wn - radius && p.northing < en + radius);
+    if (individualsOnly && draws.some(p => !p.id || !['individual', 'stand'].includes(p.kind))) throw Error(id + ': missing drawn tree identity');
+    const predicted = individualsOnly ? draws.filter(p => p.kind === 'individual') : draws;
     const { matches, unmatchedReference, unmatchedPredicted } = matchOneToOne(refs, predicted, radius);
     let wtp = 0, wmissed = 0, wextra = 0;
     const matchedRef = new Set(matches.map(m => m.ri));
@@ -105,10 +107,12 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     }
     for (const ri of unmatchedReference) if (refs[ri].scored) wmissed++;
     for (const ref of refs.filter(r => r.scored)) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
-    for (const pi of unmatchedPredicted) {
-      const p = predicted[pi];
+    const extras = unmatchedPredicted.map(i => predicted[i]);
+    if (individualsOnly) extras.push(...draws.filter(p => p.kind === 'stand'));
+    for (const p of extras) {
       if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) continue;
-      if (inBoxes(p.easting, p.northing, boxes)) continue;
+      const inCore = individualsOnly && inAmbiguity(p.easting, p.northing, cores);
+      if (inCore ? p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes)) continue;
       wextra++;
     }
     tp += wtp; missed += wmissed; extra += wextra;
@@ -909,9 +913,15 @@ export function samplePlayerPopulation(ctx, reference) {
   }
   const names = Object.keys(methods).sort();
   if (!names.length) throw Error(ctx.groundId + ': missing playable routings');
-  const hash = crypto.createHash('sha256');
-  for (const name of names) hash.update(JSON.stringify([name, [...methods[name]]]));
-  return { methods, names, sha256: hash.digest('hex') };
+  const hash = crypto.createHash('sha256'), typed = crypto.createHash('sha256');
+  for (const name of names) {
+    const plots = [...methods[name]];
+    typed.update(JSON.stringify([name, plots]));
+    // Reproduce earlier frozen player snapshots, which stored geometry only.
+    hash.update(JSON.stringify([name, plots.map(([id, draws]) => [id, draws.map(({easting, northing, height, radius}) =>
+      ({easting, northing, height, radius}))])]));
+  }
+  return { methods, names, sha256: hash.digest('hex'), typedSha256: typed.digest('hex') };
 }
 
 function score(ctx, reference, lock, lockSha256, playerPopulation) {
@@ -945,11 +955,18 @@ function score(ctx, reference, lock, lockSha256, playerPopulation) {
   const roles = Object.fromEntries(ctx.round.roles.map(role => [role, windows.filter(w => w.role === role).map(w => w.id)]));
   const out = { schemaVersion: 1, kind: 'tree-benchmark', round: ctx.round.id, scoredAt: new Date().toISOString(), referenceLock: reference.lock.hashes, detectorLockSha256: lockSha256, comparedLocks, publishedGroundManifest: published.groundManifestUrl, matchingRule: reference.windows.matchingRule,
     gate: { precision: HELD_OUT_GATE.precision, recall: HELD_OUT_GATE.recall, minimumScoredCrowns: HELD_OUT_GATE.minimumScoredCrowns, on: `${ctx.round.evaluationRole} (unseen held-out)`, method: ctx.round.methodName }, roles, results: {} };
-  if (playerPopulation) out.playerPopulation = { methods: playerPopulation.names, sha256: playerPopulation.sha256 };
+  if (playerPopulation) out.playerPopulation = { methods: playerPopulation.names, sha256: playerPopulation.sha256,
+    ...(lock.playerPopulation?.typedSha256 ? { typedSha256: playerPopulation.typedSha256 } : {}) };
   for (const [name, predictions] of Object.entries(methods)) {
     out.results[name] = {};
     for (const [role, ids] of Object.entries(roles)) {
-      const { pairs, ...rest } = scoreWindows(reference, predictions, ids);
+      const typed = Boolean(lock.playerPopulation?.typedSha256 && playerPopulation?.names.includes(name));
+      const { pairs, ...rest } = scoreWindows(reference, predictions, ids, {individualsOnly: typed});
+      if (typed) {
+        const {tp, missed, extra, precision, recall} = scoreWindows(reference, predictions, ids);
+        (out.legacyPlayerResults ??= {})[name] ??= {};
+        out.legacyPlayerResults[name][role] = {tp, missed, extra, precision, recall};
+      }
       out.results[name][role] = { ...rest, matchedReferenceIds: pairs.map(p => p.ref) };
       out.results[name][`${role}Pairs`] = pairs.map(p => ({ ref: p.ref, offset: round(p.offset, 2), iou: round(p.iou, 3), heightError: round(p.heightError, 2) }));
     }
@@ -999,6 +1016,7 @@ export function surveyedPopulationGate(ctx, groundManifest, survey, slugs) {
   const expectedModes = slugs.flatMap(slug => ['player-map:' + slug, 'player-detailed:' + slug]).sort();
   if (!expectedModes.length || JSON.stringify(modes) !== JSON.stringify(expectedModes) ||
       !/^[a-f0-9]{64}$/.test(lock.playerPopulation.sha256) || lock.playerPopulation.sha256 !== benchmark.playerPopulation?.sha256 ||
+      lock.playerPopulation.typedSha256 !== benchmark.playerPopulation?.typedSha256 ||
       JSON.stringify(modes) !== JSON.stringify(benchmark.playerPopulation?.methods))
     throw Error(ctx.groundId + ': both players need independently scored placements frozen before evaluation');
   for (const methodName of modes) {
@@ -1051,8 +1069,8 @@ export async function run(ctx, options) {
       // Freeze the comparison population before a fresh round sees its evaluation labels.
       lock.populationGroundManifest = ctx.config.published.baselineGroundManifest;
       if (options['population-root']) {
-        const { names, sha256 } = samplePlayerPopulation(ctx, reference);
-        lock.playerPopulation = { methods: names, sha256 };
+        const { names, sha256, typedSha256 } = samplePlayerPopulation(ctx, reference);
+        lock.playerPopulation = { methods: names, sha256, typedSha256 };
       }
       fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
       writeReceipt(ctx, 'benchmark-tune', { inputs: [ctx.reviewFile(ctx.sampleFile('reference-lock')), path.join(ctx.paths.rasters, 'chm-pitfree-050.bin')], outputs: [lockPath], perRound: true, result: { detector: ctx.round.detector, calibration: lock.selected.calibration } });
@@ -1081,7 +1099,8 @@ export async function run(ctx, options) {
       const existing = readJsonIf(benchmarkPath);
       assertHeldOutUnseen({ action: 'score', existing, lockSha256, roundId: ctx.round.id });
       const population = lock.playerPopulation || options['population-root'] ? samplePlayerPopulation(ctx, reference) : null;
-      if (population && population.sha256 !== lock.playerPopulation?.sha256)
+      if (population && (population.sha256 !== lock.playerPopulation?.sha256 ||
+          (lock.playerPopulation?.typedSha256 && population.typedSha256 !== lock.playerPopulation.typedSha256)))
         throw Error('Player placements changed after tuning. Freeze both modes on a fresh round before scoring.');
       const out = score(ctx, reference, lock, lockSha256, population);
       if (existing) {

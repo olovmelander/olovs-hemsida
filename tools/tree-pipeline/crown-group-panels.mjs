@@ -72,7 +72,9 @@ function pairSheets(out, pairs, chm, photos, prefix) {
 
 function reviewRasters(ctx) {
   const chm = loadRaster(ctx, 'residual-chm-050'),
-    labels = loadRaster(ctx, 'residual-labels-050');
+    labels = loadRaster(ctx, fs.existsSync(path.join(ctx.paths.rasters, 'detector-labels-050.json'))
+      ? 'detector-labels-050' : 'residual-labels-050');
+  if (labels.sidecar.unresolved !== undefined) throw Error('Missing detector segments. Rebuild candidates before reviewing crown groups.');
   if (JSON.stringify(chm.grid) !== JSON.stringify(labels.grid))
     throw Error('candidate labels and canopy height use different grids');
   // Sparse-return discs have no segmented footprint and cannot be split here.

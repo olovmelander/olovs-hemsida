@@ -121,7 +121,7 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
 
 /* One tile's trees, in the map's world, packed for the GPU: x, ground, z, yaw, then
    crown scale, height scale, species and tone. */
-export function plantTile({ node, heights, stand, objects, ground, rules, groundAt = null }) {
+export function plantTile({ node, heights, stand, objects, ground, rules, groundAt = null, onPacked = null }) {
   const { easting, northing } = ground.frame.origin;
   const loaded = {
     tiles: [{
@@ -149,6 +149,7 @@ export function plantTile({ node, heights, stand, objects, ground, rules, ground
   const out = new Float32Array(instances.length * TREE_FLOATS);
   order.forEach((index, k) => {
     const tree = instances[index], shape = templates[tree.species] ?? templates[0];
+    if (onPacked) onPacked(tree, k);
     out.set([tree.x, tree.y, tree.z, tree.rotation, tree.radius / shape.templateRadius, tree.height / shape.templateHeight,
       Math.min(tree.species, templates.length - 1), hash2(tree.x * 7, tree.z * 3)], k * TREE_FLOATS);
   });

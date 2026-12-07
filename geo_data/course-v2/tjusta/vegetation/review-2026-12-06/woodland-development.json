@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "status": "development",
+  "observedOn": "2026-12-07",
+  "review": {
+    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-pilot-r2.json",
+    "sha256": "5fdd324ca1984ee0303210dd8cd38f1e3e7b1b4554afeb810acbf565c8da7d05"
+  },
+  "source": "One new source-only interpretation using the April 2021 scan and imagery and June 2025 orthophotos. The existing plots were previously scored. The new hole 9 interior is a development area.",
+  "baselineGround": "544997d2df0cf60c87c3c54b1100be078ae7316c099e9eec82a3e7c5b2f3eb2a",
+  "candidateGround": "1122f349d90fc4ab1c2dc8acd861a9d5b4fc5929109329210d91f227b5d45b0c",
+  "scopeCanopy": {
+    "thresholdMetres": 3,
+    "canopySquareMetres": 1158795,
+    "claimedByCrownsSquareMetres": 1063339,
+    "excludedSquareMetres": 1851,
+    "unresolvedSquareMetres": 89512.25,
+    "cells": {
+      "noData": 121937,
+      "belowThreshold": 12020099,
+      "canopy": 4635180,
+      "individual": 4253355,
+      "openOrExcluded": 7404,
+      "unresolved": 358049,
+      "stand": 16372,
+      "squareMetresPerCell": 0.25
+    },
+    "residualSquareMetres": 4093,
+    "residualShareOfCanopy": 0.0035
+  },
+  "interior": {
+    "hole": 9,
+    "sampledAreaSquareMetres": 235,
+    "measure": "Union of horizontal crown discs on a 1 m grid clipped to the reviewed polygon. Structural development diagnostic.",
+    "before": {
+      "detailed": {
+        "individuals": 8,
+        "representatives": 0,
+        "projectedCoverPercent": 85.53
+      },
+      "map": {
+        "individuals": 8,
+        "representatives": 0,
+        "projectedCoverPercent": 85.53
+      },
+      "detailedLow": {
+        "individuals": 5,
+        "representatives": 0,
+        "projectedCoverPercent": 55.74
+      }
+    },
+    "after": {
+      "detailed": {
+        "individuals": 1,
+        "representatives": 4,
+        "projectedCoverPercent": 90.64
+      },
+      "map": {
+        "individuals": 1,
+        "representatives": 4,
+        "projectedCoverPercent": 90.64
+      },
+      "detailedLow": {
+        "individuals": 1,
+        "representatives": 4,
+        "projectedCoverPercent": 88.94
+      }
+    }
+  },
+  "controls": {
+    "tjusta": {
+      "detailed": {
+        "checked": 9,
+        "failed": []
+      },
+      "map": {
+        "checked": 9,
+        "failed": []
+      }
+    }
+  },
+  "pilotFindings": [
+    {
+      "hole": 9,
+      "feature": "h09-southern-canopy",
+      "mode": "map",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 0,
+        "representatives": 0,
+        "sampledAreaM2": 13,
+        "projectedCoverPercent": 7.69
+      },
+      "failures": []
+    },
+    {
+      "hole": 10,
+      "feature": "h10-west-timber",
+      "mode": "map",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 0,
+        "representatives": 0,
+        "sampledAreaM2": 15,
+        "projectedCoverPercent": 0,
+        "obstructingIds": []
+      },
+      "failures": []
+    },
+    {
+      "hole": 10,
+      "feature": "h10-south-timber",
+      "mode": "detailed",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 0,
+        "representatives": 0,
+        "sampledAreaM2": 9,
+        "projectedCoverPercent": 100,
+        "obstructingIds": [],
+        "fullOverhangIds": [
+          "tree-tjusta-011197",
+          "tree-tjusta-011933"
+        ]
+      },
+      "failures": [
+        "Crown discs cover the entire photographed opening. Check the neighbouring crowns in a matched overhead view."
+      ]
+    },
+    {
+      "hole": 10,
+      "feature": "h10-south-timber",
+      "mode": "map",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 0,
+        "representatives": 0,
+        "sampledAreaM2": 9,
+        "projectedCoverPercent": 100,
+        "obstructingIds": [],
+        "fullOverhangIds": [
+          "tree-tjusta-011933",
+          "tree-tjusta-011197"
+        ]
+      },
+      "failures": [
+        "Crown discs cover the entire photographed opening. Check the neighbouring crowns in a matched overhead view."
+      ]
+    },
+    {
+      "hole": 11,
+      "feature": "h11-track-overhang",
+      "mode": "map",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 0,
+        "representatives": 0,
+        "sampledAreaM2": 17,
+        "projectedCoverPercent": 17.65
+      },
+      "failures": []
+    },
+    {
+      "hole": 9,
+      "feature": "h09-interior",
+      "mode": "map",
+      "date": "2025-06-14",
+      "measured": {
+        "individuals": 1,
+        "representatives": 4,
+        "sampledAreaM2": 235,
+        "projectedCoverPercent": 90.64
+      },
+      "failures": []
+    }
+  ],
+  "scores": {
+    "results": {
+      "player-map:tjusta": {
+        "calibrationLegacy": {
+          "plots": 14,
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "calibrationIndividuals": {
+          "plots": 14,
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "unseenLegacy": {
+          "plots": 8,
+          "tp": 78,
+          "extra": 11,
+          "missed": 31,
+          "precision": 0.876,
+          "recall": 0.716
+        },
+        "unseenIndividuals": {
+          "plots": 8,
+          "tp": 78,
+          "extra": 11,
+          "missed": 31,
+          "precision": 0.876,
+          "recall": 0.716
+        }
+      },
+      "player-detailed:tjusta": {
+        "calibrationLegacy": {
+          "plots": 14,
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "calibrationIndividuals": {
+          "plots": 14,
+          "tp": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "unseenLegacy": {
+          "plots": 8,
+          "tp": 78,
+          "extra": 11,
+          "missed": 31,
+          "precision": 0.876,
+          "recall": 0.716
+        },
+        "unseenIndividuals": {
+          "plots": 8,
+          "tp": 78,
+          "extra": 11,
+          "missed": 31,
+          "precision": 0.876,
+          "recall": 0.716
+        }
+      }
+    },
+    "typedSha256": "a0211dfa4f95953fccea697cf8275ba11f821bd69833aff25a057d20bcf30129",
+    "sha256": "71cc42e28158a803083728b65aad152e82fbd29b1a63210757ee1475b6d998ee"
+  },
+  "broHof": {
+    "bro-hof-castle": {
+      "C2-c17-avenue": {
+        "detailed": [
+          7,
+          0
+        ],
+        "map": [
+          7,
+          0
+        ]
+      },
+      "stand": {
+        "detailed": [
+          0,
+          8
+        ],
+        "map": [
+          0,
+          8
+        ]
+      },
+      "map-difference": {
+        "detailed": [
+          0,
+          10
+        ],
+        "map": [
+          0,
+          12
+        ]
+      }
+    },
+    "bro-hof-stadium": {
+      "C2-c17-avenue": {
+        "detailed": [
+          7,
+          0
+        ],
+        "map": [
+          7,
+          0
+        ]
+      },
+      "stand": {
+        "detailed": [
+          0,
+          8
+        ],
+        "map": [
+          0,
+          8
+        ]
+      },
+      "map-difference": {
+        "detailed": [
+          0,
+          10
+        ],
+        "map": [
+          0,
+          12
+        ]
+      }
+    }
+  },
+  "broHofDifference": "Two map-only representative centres fall outside the detailed terrain atlas on both routings.",
+  "qualification": "Retain the individual placement gate. Fresh independent structural outlines and individual qualification are outstanding."
+}
