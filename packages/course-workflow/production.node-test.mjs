@@ -40,6 +40,19 @@ test('both real profiles wire six stages and include every sibling and campaign'
   }
 });
 
+test('adding or changing the measured tree controls invalidates the vegetation stage', () => {
+  for (const ground of ['tjusta', 'bro-hof']) {
+    const ctx = loadProduction(REAL, ground);
+    const surveyFile = `geo_data/course-v2/${ground}/vegetation/landmarks.json`;
+    const survey = readJson(REAL, surveyFile);
+    const workflow = configuredWorkflow(ctx);
+    for (const input of [surveyFile, survey.source.path]) {
+      assert.ok(workflow.stages.vegetation.inputs.includes(input));
+      assert.ok(ctx.workflow.stages.vegetation.inputs.includes(input));
+    }
+  }
+});
+
 test('the stages watch the code they run, and they run next to none of the app', () => {
   for (const ground of ['puttom', 'johannesberg']) assert.deepEqual(loadProduction(REAL, ground).workflow.watch, [...STAGE_CODE, `course-workflows/${ground}/production.json`]);
   const closure = importClosure(REAL, STAGE_CODE.filter(p => p.endsWith('.mjs')));
