@@ -2662,34 +2662,34 @@
    },
    "photos": 5,
    "scorecard": {
-    "url": "courses/bro-hof-stadium/scorecard-64d862c0c9bcf9db429fcf2e5d48219076dd040fd7810990f9875143ec4c3271.json",
+    "url": "courses/bro-hof-stadium/scorecard-f68251a0ffb875043a8ce761ea5e06b550e63b80ecb02d0d6bcbffaf44a2f826.json",
     "bytes": 4116,
-    "sha256": "64d862c0c9bcf9db429fcf2e5d48219076dd040fd7810990f9875143ec4c3271"
+    "sha256": "f68251a0ffb875043a8ce761ea5e06b550e63b80ecb02d0d6bcbffaf44a2f826"
    },
    "packUrl": "courses/bro-hof-stadium/pack.bin",
-   "bytes": 855086,
-   "sha256": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+   "bytes": 855505,
+   "sha256": "6232a910b19f56822e45f26868b35e58c45b47c5406119ca2ce2b7ca54d02b88",
    "landcover": {
     "url": "courses/bro-hof-stadium/landcover.json",
     "bytes": 141617,
     "sha256": "da0daae6aac5b63c2744b2bbd80bc0b9546a2b9f6d0e3da2bbcb8a09c457b1aa"
    },
    "startup": {
-    "url": "grounds/bro-hof/startup/manifest-ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c.json",
+    "url": "grounds/bro-hof/startup/manifest-b62b2a997a551be1197f720de459fb081b99312354144bf24a191f6b2bdfe936.json",
     "bytes": 159814,
-    "sha256": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c"
+    "sha256": "b62b2a997a551be1197f720de459fb081b99312354144bf24a191f6b2bdfe936"
    },
    "preparedWater": {
-    "identity": "dceaab7b301b2f61b17b3339174a07d495b576f13b740cbe11b3426e0bd5a7e6",
-    "url": "courses/bro-hof-stadium/prepared/water-eec0e227097b47d9b96046886fcc10fc661817fba3f1e1fe185f0111cbd7e537.bin",
-    "bytes": 584669,
+    "identity": "e8eb85fc7283dad1109003174299250bc945e88a175f643400d2e2ba024239c1",
+    "url": "courses/bro-hof-stadium/prepared/water-7f3d799a8570e0689a15d8fd2c644c2b3b2d59a482faaac1de71b5e481296385.bin",
+    "bytes": 584663,
     "decodedBytes": 63390633,
-    "sha256": "eec0e227097b47d9b96046886fcc10fc661817fba3f1e1fe185f0111cbd7e537",
-    "decodedSha256": "266ecf754cfbeeff755289dfedb96a96eab42470349bacfdaa6b17b608655e69"
+    "sha256": "7f3d799a8570e0689a15d8fd2c644c2b3b2d59a482faaac1de71b5e481296385",
+    "decodedSha256": "d24da723e7e109a53d5f64f9492e53e1075231f3e474317e11629bb121801d4a"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "02e075fc9ece06662c064bc3faa487f2f2d7e55c3feca753c9f72751d642faa7",
+     "identity": "3e673b492a536f8dea2d6f22a8580a501861cfc4d64e5c4c84b0e7e3230cc04f",
      "url": "courses/bro-hof-stadium/prepared/tint-f6ab6989d2227d501546986d4be5e4acaeea6f3c4b9ce21924c1c26c531914de.bin",
      "bytes": 1151796,
      "decodedBytes": 2929576,
@@ -2723,7 +2723,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "ca0cb0c8236a8d69995adbc03f31484e8036c1f21511ca173b650380ed929391",
+     "identity": "c5daa2d5dc3e9e0114f6ffc2ee99c760cee28ab56d3a01317e87f893a86987bb",
      "url": "courses/bro-hof-stadium/prepared/tint-f6ab6989d2227d501546986d4be5e4acaeea6f3c4b9ce21924c1c26c531914de.bin",
      "bytes": 1151796,
      "decodedBytes": 2929576,
@@ -2759,7 +2759,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "9379b9a5a2de66fcc8cd4c5a2af0958f0e79d417a4c2bb2041df11ee787ba439",
+     "identity": "e223316a658e95ae8cc1d175438c013347fa644086a39759032e53ec08062c55",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":6543,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/vista-5212e52bc3f1bfdb6457638286d9dbb2b1138f716d603345b1a5ecdc73334715.bin",
      "bytes": 8907,
@@ -2772,7 +2772,7 @@
      "points": 52614
     },
     "vista-lo": {
-     "identity": "4e7ecbe1677576319fe746bf17f07bcdef725c13435987d07f39beb7edfb5a98",
+     "identity": "5aad156b97880290193b9d35dee75d5a05aa80318a19eda294bafae94284bbdf",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":3603,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/vista-fe72ce798edf0e16c9e0d3f58e55085fca59848b0934652348a84768f17644c0.bin",
      "bytes": 5182,
@@ -2787,7 +2787,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "1271ca45264c370e9c7c4be88889fa697c1ee6ff2fe68ff0fb21233f20c85a07",
+     "identity": "2933c683f8b2e16713a2fabe49ec982410903b2423899c2c937e3e81e2897616",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/scatter-06d912e03cb6c5375075e732a8921eeb9bf8ab8d47207be7ebe4a4ad62aae846.bin",
      "bytes": 32914,
@@ -2818,7 +2818,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "d6371bdb90200b63149594b1efca7d53a90306435850a317229958b7cf4405c5",
+     "identity": "fd8b4b491051dd4e6d0d4dd68e59f623d48e2990296e570a715f4b627ebf6495",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-stadium/prepared/scatter-19e15f4a6ecfcecd270d6079cfdca5d6f1f6919b02709e430158e80a5025dcf9.bin",
      "bytes": 29278,
@@ -2878,34 +2878,34 @@
    },
    "photos": 5,
    "scorecard": {
-    "url": "courses/bro-hof-castle/scorecard-642808a4b527e6a33608394bd32d9db60e9001113aa5dcf3454ab7cc646d48cd.json",
+    "url": "courses/bro-hof-castle/scorecard-e7cf7b6203d6ab5e568b6706f4a42a258d0bf094ecb2dad6ef87d1b0c3d140a5.json",
     "bytes": 4263,
-    "sha256": "642808a4b527e6a33608394bd32d9db60e9001113aa5dcf3454ab7cc646d48cd"
+    "sha256": "e7cf7b6203d6ab5e568b6706f4a42a258d0bf094ecb2dad6ef87d1b0c3d140a5"
    },
    "packUrl": "courses/bro-hof-castle/pack.bin",
-   "bytes": 854462,
-   "sha256": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
+   "bytes": 854887,
+   "sha256": "8e571762e2d6dd5c2fdebeea547174e50102550a4f8e1b7092f6af92df5ddc4e",
    "landcover": {
     "url": "courses/bro-hof-castle/landcover.json",
     "bytes": 141617,
     "sha256": "da0daae6aac5b63c2744b2bbd80bc0b9546a2b9f6d0e3da2bbcb8a09c457b1aa"
    },
    "startup": {
-    "url": "grounds/bro-hof/startup/manifest-ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c.json",
+    "url": "grounds/bro-hof/startup/manifest-b62b2a997a551be1197f720de459fb081b99312354144bf24a191f6b2bdfe936.json",
     "bytes": 159814,
-    "sha256": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c"
+    "sha256": "b62b2a997a551be1197f720de459fb081b99312354144bf24a191f6b2bdfe936"
    },
    "preparedWater": {
-    "identity": "6fc41b0ed4063ac626496304527877735b0ba692c0db14fee78757e0a24d4e52",
-    "url": "courses/bro-hof-castle/prepared/water-9daa0b4fc66456ea84568b14838f6b45d7552172137e4ba0d33c2d4c270eb918.bin",
+    "identity": "3b56cc13870b0eb7a27384b15c67b3761d775f156e8ab39a4664f78ec1168299",
+    "url": "courses/bro-hof-castle/prepared/water-1352fe23af93e761b643350942cdeb374773907e9845e72b32794f3119906417.bin",
     "bytes": 584666,
     "decodedBytes": 63390633,
-    "sha256": "9daa0b4fc66456ea84568b14838f6b45d7552172137e4ba0d33c2d4c270eb918",
-    "decodedSha256": "fb87dba06e7fcfa784482c7515c6c78c2e2477c7e9fa49cbb6f46ef339017f82"
+    "sha256": "1352fe23af93e761b643350942cdeb374773907e9845e72b32794f3119906417",
+    "decodedSha256": "603884082c7b3dca283c87522ed089c0e2df85cfd7abca03bb7ad6908af11bb8"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "013de6c1fb48ab86623d2bc4c6948cf026611745ad96068ce1a5955cf1d1b3e0",
+     "identity": "60474f0021edae7482bac3edcdd55e3719b787eb1a4e073d53dd856af7bbbd5f",
      "url": "courses/bro-hof-castle/prepared/tint-87040470af80573b75f19e1e230e0f12fc3be62fbe1a5ef0be1ada1d1c43765d.bin",
      "bytes": 1163223,
      "decodedBytes": 2929576,
@@ -2939,7 +2939,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "99cfdf5a8b2e813a77bfb7d15b77430b2da634ecbb86c08a8decaebf466c7f3a",
+     "identity": "a75ce46f259e8976eb0c00c129a42fe6552c2780ea7cb9b57fb48c145ee6267c",
      "url": "courses/bro-hof-castle/prepared/tint-87040470af80573b75f19e1e230e0f12fc3be62fbe1a5ef0be1ada1d1c43765d.bin",
      "bytes": 1163223,
      "decodedBytes": 2929576,
@@ -2975,7 +2975,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "1d26e377da42f323b58c86a8c2aa2d90d2cf5c9f9f75a7e6eda0f9ff5ceb8bd4",
+     "identity": "39ea8bf9913ec35d803d7fadce07deedde0f56e5b95bf177b37e0064fc8c2cbf",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":6543,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/vista-5212e52bc3f1bfdb6457638286d9dbb2b1138f716d603345b1a5ecdc73334715.bin",
      "bytes": 8907,
@@ -2988,7 +2988,7 @@
      "points": 52614
     },
     "vista-lo": {
-     "identity": "487765c2ca9f840eb6922f87d7234bf966d47bcc234a79d3ee1c2d86cd1b5898",
+     "identity": "6b81600476da6bf198b3e50e2f961a6d09635e35eed775b6267e2bba4b216cef",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":3603,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/vista-fe72ce798edf0e16c9e0d3f58e55085fca59848b0934652348a84768f17644c0.bin",
      "bytes": 5182,
@@ -3003,7 +3003,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "1e792da2bda7412026da22954ed6a2e069da560b7ec273f652cb14f8ec8231f8",
+     "identity": "3fc60aa9da00c734fb03c6934bed04960a2713a80321bba14f4553586bd4b8ed",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/scatter-5d45854a0eb41abe68cefd4b30edfc1b05c90cd055d9a6f5e4fd8a01161f560a.bin",
      "bytes": 34749,
@@ -3034,7 +3034,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "3cd19b017c9961052a43117059595e12b81225bf656607bdf8e6e331a3e6904e",
+     "identity": "0133186a72e94dccf795008f8f43912cb53d65eea5eb52bb0925f96a1cf882c6",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
      "url": "courses/bro-hof-castle/prepared/scatter-29cacd14485b7a9763a7e38f5eb90e40da449c3d55673909af491f8e8840361d.bin",
      "bytes": 31889,
