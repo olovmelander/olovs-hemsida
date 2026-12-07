@@ -696,5 +696,6 @@ the best place to start improving it.
 - `tools/check-map-field.mjs` and two start-menu checks failed on 24 November for reasons older than Bro Hof;
   they have not been run again since.
 - Three of the twelve grounds have no walkthrough (Johannesberg, Norrfällsviken, Tortuna).
-
 Stage 1 records the checksum of each acquired local source. After verifying a refreshed download, run `record-artifact-checksum.mjs --ground <id> --path <repo-relative file>` to update every registration of that file. Course Doctor checks those bytes with `--ground <id> --ready sources`. The rebuild checks them after model inventory. The ordinary production source preflight also verifies them when run directly.
+
+A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.

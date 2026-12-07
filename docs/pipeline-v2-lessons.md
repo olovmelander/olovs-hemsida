@@ -282,7 +282,6 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
-
 GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
 from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
 `949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
@@ -302,3 +301,5 @@ An ordinary PowerShell status read interrupted the scoped-course rehearsal while
 The hole 2 survey at Tjusta added a verified northern ditch window to the 2021, 2023 and 2025 orthophoto records. All three source checksums remained on the earlier files while production already pinned the new bytes. The clean rehearsal first exposed the drift. Doctor now names the failing source at stage 1, the inventory and production source steps both stop on a mismatch, and the explicit per-path recorder updates both source and artifact registrations. Bro Hof’s ground-ring evidence exercises a file registered both ways.
 
 Running the pre-publication outline check on the Bro Hof records once omitted Stadium’s fourth-hole fairway entirely. Its northern boundary was 7.56 m from the dated cut. Tjusta’s pre-publication check also omitted all its measured fairway arcs. Course Doctor now evaluates each available routing at stage 3 and carries its measured errors and source limitations through registration.
+
+After Tjusta’s photo records were re-pinned, all 469 tile entries and the playing pack were identical. The ground manifest changed. Promotion carried four prepared product families for the earlier ground, and the first-picture gate stopped on stale water. A bounded manifest refresh now checks the identities used by the actual player. Both Bro Hof routes retain their products on a label change.
