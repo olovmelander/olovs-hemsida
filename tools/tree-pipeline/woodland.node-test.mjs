@@ -346,6 +346,24 @@ test('cropped woods use the surrounding crowns to distinguish an interior gap fr
   });
 });
 
+test('uncertain cells cannot supply a canopy edge, settle an enclosed gap or count as overhang', () => {
+  const size = 25;
+  const raster = f => Uint8Array.from({ length: size * size }, (_, i) => Number(f(i % size, Math.floor(i / size))));
+  const forest = raster(x => x < 15);
+  const excluded = raster((x, y) => (y >= 7 && y < 17 && x >= 5 && x <= 8) || x >= 20);
+  const measure = (source, drawn) => canopyEdgeDistances(source, drawn, size, size, { excluded, minimumGladeM2: 50 });
+  const marked = (cells, value) => cells.map((v, i) => excluded[i] ? value : v);
+  const baseline = measure(forest, forest);
+  assert.equal(baseline.playerToSourceP95Metres, 0);
+  assert.deepEqual(measure(marked(forest, 0), marked(forest, 1)), baseline);
+  assert.deepEqual(measure(marked(forest, 1), marked(forest, 0)), baseline);
+  const full = raster(() => true);
+  assert.equal(measure(marked(full, 0), full).sourceToPlayerP95Metres, null);
+  const indented = forest.slice();
+  for (let y = 8; y < 16; y++) indented[y * size + 4] = 0;
+  assert.ok(measure(forest, indented).playerEdgeBeyondLimit.insideCells > 0);
+});
+
 test('equal edge errors on opposite sides call for different woodland reviews', () => {
   const size = 24;
   const strip = end => Uint8Array.from({ length: size * size }, (_, i) => Number(i % size < end));

@@ -44,13 +44,17 @@ function sourceFor(window, bbox) {
   const relevant = uncertain.filter(({ bbox: [w, s, e, n] }) => w < east && e > west && s < north && n > south);
   const uncertainAt = (e, n) => relevant.some(area => insidePolygon(e, n, area.rings));
   const mask = new Uint8Array(width * height), connected = new Uint8Array(mask.length), tops = new Float32Array(mask.length);
+  const excluded = new Uint8Array(mask.length);
   const at = (e, n) => {
     const x = Math.floor(e - west), y = Math.floor(north - n);
     return x >= 0 && x < width && y >= 0 && y < height ? y * width + x : -1;
   };
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const e = west + x + 0.5, n = north - y - 0.5, i = y * width + x;
-    if (uncertainAt(e, n)) continue;
+    if (uncertainAt(e, n)) {
+      excluded[i] = 1;
+      continue;
+    }
     const lx = Math.floor(e - cells.E0), ly = Math.floor(cells.N0 - n);
     if (lx >= 0 && lx < cells.W && ly >= 0 && ly < cells.H) {
       const k = ly * cells.W + lx;
@@ -94,11 +98,11 @@ function sourceFor(window, bbox) {
     ambiguity: [...reference.ambiguity, ...relevant.map(a => ({ window: window.id, rings: a.rings }))],
     standCores,
   };
-  return { width, height, west, north, mask, ruleWood, tops, localReference };
+  return { width, height, west, north, mask, ruleWood, tops, excluded, localReference };
 }
 
 function measure(source, trees) {
-  const { width, height, west, north, mask, ruleWood, tops } = source;
+  const { width, height, west, north, mask, ruleWood, tops, excluded } = source;
   const drawn = new Uint8Array(mask.length), drawnHeights = [], laserHeights = [];
   for (const tree of trees) {
     const cx = tree.easting - west - 0.5, cy = north - tree.northing - 0.5, radius = tree.radius;
@@ -119,8 +123,13 @@ function measure(source, trees) {
   }
   const blocks = new Map();
   let area = 0, missedM2 = 0, missedInRuleWoodM2 = 0, excessM2 = 0;
+  let excludedUncertainM2 = 0;
   for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
     const i = y * width + x;
+    if (excluded[i]) {
+      excludedUncertainM2++;
+      continue;
+    }
     area += mask[i];
     if (mask[i] && !drawn[i]) {
       missedM2++;
@@ -136,13 +145,13 @@ function measure(source, trees) {
   }
   if (area < 25) return null;
   const cover = [...blocks.values()].reduce((s, b) => s + 100 * Math.abs(b.difference) / b.area, 0) / blocks.size;
-  const edge = canopyEdgeDistances(mask, drawn, width, height, { inset, minimumGladeM2: 50 });
+  const edge = canopyEdgeDistances(mask, drawn, width, height, { inset, minimumGladeM2: 50, excluded });
   const expected = p95(laserHeights), observed = p95(drawnHeights);
   const failures = [];
   if (cover > CANOPY_LIMITS.coverErrorPoints) failures.push('cover');
   if ([edge.sourceToPlayerP95Metres, edge.playerToSourceP95Metres].some(d => d === null || d > CANOPY_LIMITS.edgeMetres)) failures.push('edge');
   if (expected === null || observed === null || Math.abs(expected - observed) > Math.max(CANOPY_LIMITS.heightMetres, CANOPY_LIMITS.heightFraction * expected)) failures.push('height');
-  return { areaM2: area, missedM2, missedInRuleWoodM2, excessM2, coverErrorPoints: round(cover),
+  return { areaM2: area, excludedUncertainM2, missedM2, missedInRuleWoodM2, excessM2, coverErrorPoints: round(cover),
     ...edge, expectedHeight: expected, drawnHeight: observed, failures };
 }
 

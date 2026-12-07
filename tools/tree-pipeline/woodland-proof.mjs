@@ -41,10 +41,10 @@ function openingCover(area, draws) {
 }
 
 /* the gaps of a raster mask that do not reach its border, each as its cells (4-connected) */
-function enclosedGaps(mask, width, height) {
+function enclosedGaps(mask, width, height, excluded) {
   const seen = new Uint8Array(width * height), gaps = [];
   for (let start = 0; start < mask.length; start++) {
-    if (mask[start] || seen[start]) continue;
+    if (mask[start] || seen[start] || excluded?.[start]) continue;
     const stack = [start], cells = [];
     let open = false;
     seen[start] = 1;
@@ -52,8 +52,11 @@ function enclosedGaps(mask, width, height) {
       const i = stack.pop(), x = i % width, y = (i - x) / width;
       cells.push(i);
       if (x === 0 || y === 0 || x === width - 1 || y === height - 1) open = true;
-      for (const j of [x > 0 ? i - 1 : -1, x + 1 < width ? i + 1 : -1, y > 0 ? i - width : -1, y + 1 < height ? i + width : -1])
-        if (j >= 0 && !mask[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+      for (const j of [x > 0 ? i - 1 : -1, x + 1 < width ? i + 1 : -1, y > 0 ? i - width : -1, y + 1 < height ? i + width : -1]) {
+        if (j < 0) continue;
+        if (excluded?.[j]) open = true;
+        else if (!mask[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+      }
     }
     if (!open) gaps.push(cells);
   }
@@ -63,21 +66,24 @@ function enclosedGaps(mask, width, height) {
 // Keep the surrounding crown topology when sampling a smaller practice window.
 // A hole cut by that window may close a few metres beyond it. Only edges in
 // the sampling window vote, and their nearest counterpart may lie outside it.
-export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0, edgeMetres = CANOPY_LIMITS.edgeMetres } = {}) {
+export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0, edgeMetres = CANOPY_LIMITS.edgeMetres, excluded } = {}) {
+  if (excluded && excluded.length !== width * height) throw Error('Canopy exclusion mask dimensions differ from the survey');
   const source = Uint8Array.from(reference);
   if (minimumGladeM2) {
-    for (const gap of enclosedGaps(source, width, height)) {
+    for (const gap of enclosedGaps(source, width, height, excluded)) {
       if (gap.length < minimumGladeM2) for (const i of gap) source[i] = 1;
     }
   }
   const drawn = Uint8Array.from(canopy);
-  for (const gap of enclosedGaps(canopy, width, height)) {
+  for (const gap of enclosedGaps(canopy, width, height, excluded)) {
     for (const i of gap) if (source[i]) drawn[i] = 1;
   }
   const edge = mask => mask.map((v, i) => {
+    if (!v || excluded?.[i]) return 0;
     const x = i % width, y = Math.floor(i / width);
-    return Number(Boolean(v && ((x > 0 && !mask[i - 1]) || (x + 1 < width && !mask[i + 1]) ||
-      (y > 0 && !mask[i - width]) || (y + 1 < height && !mask[i + width]))));
+    const open = j => !mask[j] && !excluded?.[j];
+    return Number((x > 0 && open(i - 1)) || (x + 1 < width && open(i + 1)) ||
+      (y > 0 && open(i - width)) || (y + 1 < height && open(i + width)));
   });
   const expectedEdge = edge(source), drawnEdge = edge(drawn);
   const field = mask => mask.some(Boolean) ? distanceToCells(width, height, i => mask[i]) : null;
@@ -86,6 +92,7 @@ export function canopyEdgeDistances(reference, canopy, width, height, { inset = 
   let insideCells = 0, outsideCells = 0, maxOutward = 0;
   for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
     const i = y * width + x;
+    if (excluded?.[i]) continue;
     if (expectedEdge[i] && toPlayer) sourceDistances.push(toPlayer[i]);
     if (!toSource) continue;
     // Outside a reference canopy, its nearest occupied cell lies on its edge.

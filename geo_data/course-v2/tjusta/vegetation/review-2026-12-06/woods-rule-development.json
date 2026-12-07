@@ -1498,7 +1498,7 @@
  },
  "release": {
   "allowed": false,
-  "why": "On the 22 spent r2 plots, the staged map and detailed players find 16 of 16 historical free-standing marks with four extras (80% precision). Nine of 14 canopy plots pass together across the map and both detailed qualities. At least 13 must pass. See golferViewDevelopment for the corrected baseline and independent checks.",
+  "why": "The staged map and detailed players find 16 of 16 free-standing references with four extras on the 22 spent r2 plots. Eight of 14 canopy plots pass jointly after excluding uncertain ground from cover and edge measurements. Thirteen must pass. Two practice crops have no observed source edge, so placement alone cannot reach the target with these proxy outlines. See golferViewDevelopment.uncertainGroundPracticeReview.",
   "freshPlotsMarked": 0,
   "freshQualificationUsed": false
  },
@@ -2147,6 +2147,36 @@
    "smallerAlert": "Flag for review. The later satellite passes confirm a persistent change, but its cause and the remaining tree cover are unresolved.",
    "useOnOtherGrounds": "Use a repeated satellite signal to prioritise woodland reviews. This fairway trial gives little reason to apply it automatically to course geometry."
   },
-  "next": "Check the north edge of hole 3 at golfer height against the dated laser and photos. The practice outline passes cover and edge, while the map draws its upper canopy at 22.39 m against 19.31 m measured. Check which trees set the height and whether they belong to the same visible edge. Use the hole 10 spot correction in the next staged comparison."
+  "hole3NorthEdgeHeightReview": {
+   "date": "2026-12-08",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "bbox": [669628.5, 6612070.5, 669670.5, 6612112.5],
+   "tree": "tree-tjusta-013173",
+   "laserSegment": 5233,
+   "rawPeakEastingNorthingHeight": [669670.75, 6612085.25, 22.387],
+   "source": "The 2021 segment contains 491 laser returns. Its highest measured cell is 0.25 m east of the crop. The segment overlaps 27.75 square metres of the scored canopy. Six measured cells there reach 20 m and the highest reaches 21.585 m. On the height-corrected 14 June 2025 infrared photo all 33 measured upper cells within 2 m of the peak show foliage.",
+   "measurement": "All three player modes draw this measured broadleaf at 22.39 m. With 19 contributing trees the nearest-rank 95th percentile selects the tallest. The 95th percentile of the laser cells inside the crop is 19.309 m. Cover and both edge directions pass. The difference in height still exceeds the limit by 0.185 m.",
+   "teeView": "The yellow tee eye is at E669625.86 N6612057.16, 1.7 m above ground. The crown centre lies 54.89 m away, 105.42 degrees off the direction to the green. The staged map and detailed captures show the woodland when looking to the side. The tree lies outside the 57-degree forward camera view. The side view contains overlapping foliage.",
+   "decision": "Keep the measured broadleaf and its height. Retain the height failure in the historical plot replay."
+  },
+  "uncertainGroundPracticeReview": {
+   "date": "2026-12-08",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+   "uncertainGroundSha256": "ae60d70390e72976da8ed52dbded7ddecb317810b9fb6d762e41091f9fbf1f93",
+   "method": "Omit the pinned uncertain cells from cover totals and their block denominators. A measured boundary needs known forest beside known open ground. A gap touching unknown cells has no proven enclosure. The geometry, individual score, practice windows and limits are the same.",
+   "felled": "Within the original crop 1433 square metres are uncertain. In map and detailed, 147 of the former 154 square metres of excess lie there. On the observed part 7 remain in excess and 42 are missing. Cover error rises from 12.583 to 34.617 points on the smaller observed area. Edge distances are 4.24 and 3.61 m. Low detail had 123 of 130 excess square metres on uncertain ground and still misses 62. Height remains outside tolerance in all modes.",
+   "standing-east": "The crop contains 14 square metres of uncertain ground. All eight square metres previously marked excess are there. The former passing source edge followed the uncertain boundary. The closest observed source edge in the 24 m context lies 7.5 m outside the crop. Cover and height pass, the edge remains unmeasured.",
+   "closed-west": "The crop and its surrounding 24 m contain zero source-edge cells. The dated photos show the crop within continuous woodland. No player placement can supply an observed source edge to either this crop or standing-east.",
+   "practice": "Eight of 14 pass together at context widths of 12, 24 and 48 m, with the same six failures. The map and detailed players each find 16 free-standing marks with four extras and zero misses. Low detail finds 16 with three extras and zero misses. All 684 Course Doctor findings match the preceding replay and all nine landmarks pass in both players."
+  },
+  "northwestStackCrownReview": {
+   "hole": 10,
+   "opening": "h10-stack-northwest",
+   "measurements": "On the 3.375 square metre photographed timber stack, the submitted crown discs of 012006 and 014960 cover 81.48% and 42.59% separately, and 100% together in all three modes. Neither trunk stands inside.",
+   "datedUpperCrowns": "Within 2 m of the 2021 raw laser peaks, 012006 has five measured cells and 014960 has twelve. All show foliage in April 2021. In June 2025 four of five and two of twelve do. The June photo displacement comes from a neighbouring block. The adjacent measured displacements give two to five and one to five green cells respectively.",
+   "decision": "Keep both trees under review. The June photograph shows timber, clearance and adjoining foliage across the old crowns. It establishes an opening, but does not identify which neighbouring trees survive with confidence. The opening remains flagged."
+  },
+  "next": "On previously used ground, trace complete visible woodland edges from the dated sources and pin the practice outlines before comparing players. Start beside the standing-east clearing. Keep closed-west as an interior cover and height diagnostic, with the historical missing edge explicit. Retain the four free-standing extras for source review. Fresh qualification follows only after development passes."
  }
 }
