@@ -120,8 +120,12 @@ def main():
             camera.rotation_euler = (target - camera.location).to_track_quat('-Z', 'Y').to_euler()
             scene.collection.objects.link(camera)
             scene.camera = camera
-            # the sun over the viewer's left shoulder, so the side that is looked at is lit
-            sun.rotation_euler = (math.radians(52), 0, math.radians(-azimuth - 35))
+            # A photographed directional light can be set relative to grid north.
+            if view and 'sunBearing' in view:
+                sun.rotation_euler = (math.radians(90 - view['sunElevation']), 0,
+                                      math.radians(180 - view['sunBearing']))
+            else:
+                sun.rotation_euler = (math.radians(52), 0, math.radians(-azimuth - 35))
             scene.render.filepath = str(args.out / f"{facility['id']}-{label}.png")
             bpy.ops.render.render(write_still=True)
             written.append(scene.render.filepath)
@@ -147,13 +151,28 @@ def main():
                     x = width*index + (width-w)//2
                     y = (height-h)//2
                     canvas[y:y+h, x:x+w] = arr.reshape((h,w,4))
-                pair = bpy.data.images.new(label+'-pair', width*2, height, alpha=False, float_buffer=True)
+                # Byte-backed photos and renders expose display-encoded samples. A
+                # linear float image applies the display transform again when saved.
+                pair = bpy.data.images.new(label+'-pair', width*2, height, alpha=False, float_buffer=False)
                 pair.pixels.foreach_set(canvas.ravel())
                 pair_path = args.out / (label+'-comparison.png')
                 pair.filepath_raw = str(pair_path)
                 pair.file_format = 'PNG'
                 pair.save()
-                for image in (left, right, pair):
+                # Blender decodes a 16-bit colour PNG to linear floats, which can
+                # conceal a second display conversion in a same-library round trip.
+                with pair_path.open('rb') as encoded:
+                    header = encoded.read(26)
+                if header[12:16] != b'IHDR' or header[24:26] not in (b'\x08\x02', b'\x08\x06'):
+                    raise ValueError(f"{label}: comparison must store the original 8-bit RGB samples")
+                saved = bpy.data.images.load(str(pair_path.resolve()), check_existing=False)
+                decoded = np.empty(canvas.size, dtype=np.float32)
+                saved.pixels.foreach_get(decoded)
+                expected_rgb = np.rint(canvas[:, :, :3] * 255).astype(np.uint8)
+                actual_rgb = np.rint(decoded.reshape(canvas.shape)[:, :, :3] * 255).astype(np.uint8)
+                if not np.array_equal(expected_rgb, actual_rgb):
+                    raise ValueError(f"{label}: saved comparison changed the source or rendered RGB samples")
+                for image in (left, right, pair, saved):
                     bpy.data.images.remove(image)
                 comparisons.append(dict(id=label, facility=facility['id'], photo=photo['id'], photoSha256=photo['sha256'],
                                         bearing=azimuth, modelSha256=model_hash, file=pair_path.name, sha256=digest(pair_path)))

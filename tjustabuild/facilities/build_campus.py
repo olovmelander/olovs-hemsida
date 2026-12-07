@@ -61,7 +61,7 @@ MATERIALS = {
     'facade_blue': (linear(0x28567b), 0.85),
     'facade_green_door': (linear(0x35594f), 0.70),
     'facade_white': (linear(0xe7e7db), 0.85),
-    'facade_silo_red': (linear(0x964237), 0.78),
+    'facade_silo_red': (linear(0xdc534b), 0.78),  # calibrated against the filmed cylinder under side lighting
     'facade_silo_cap': (linear(0x444443), 0.80),
     'facade_silo_mast': (linear(0x71443a), 0.80),
 }

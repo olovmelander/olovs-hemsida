@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "sourceSurvey": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+  "physical": {
+    "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+    "mapMeshSha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
+    "models": [
+      {
+        "id": "farm-silo",
+        "detailedRh2000": {
+          "min": [
+            31.7,
+            20.908,
+            -57.1
+          ],
+          "max": [
+            36.3,
+            33.85,
+            -52.5
+          ]
+        },
+        "mapTopRh2000": 33.85,
+        "sourceBuildingIds": [],
+        "groundAnchorLocal": [
+          34,
+          -54.8
+        ]
+      },
+      {
+        "id": "farm-silo-mast",
+        "detailedRh2000": {
+          "min": [
+            29.37,
+            20.625,
+            -60.63
+          ],
+          "max": [
+            30.2,
+            36.51,
+            -60.23
+          ]
+        },
+        "mapTopRh2000": 36.51,
+        "sourceBuildingIds": [],
+        "groundAnchorLocal": [
+          29.57,
+          -60.43
+        ]
+      }
+    ]
+  },
+  "looks": [
+    {
+      "id": "yard-silo-h9",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "59b39691dd6c6a0b04377db4333cdda4ddcd7e548feaf702763c8c86d13afc88",
+      "outcome": "qualified",
+      "observation": "The curved red shell has a darker shaded side and a distinctly lit red face, as in the April H9 ground frame. The broader cylinder stands to the right of the separate, taller narrow mast. The full cap and visible foot are both inside the model frame.",
+      "limitation": "The source establishes the ring and silhouette from this side. Working equipment, bales, hidden footing, plate seams and opposite face are outside the comparison."
+    },
+    {
+      "id": "yard-mast-h9",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "930b2732b50841a88503d56d9ec7c300fa4ec5d9bfdbd1270fd5ad31118b1b02",
+      "outcome": "qualified",
+      "observation": "The narrow reddish shaft rises higher than the neighbouring cylinder and carries a separate upper side rail. The two structures are separated on the ground, with the wider silo to the right in the H9 view.",
+      "limitation": "The laser has one high mast return. The rail orientation, cross-tie spacing and shaft width are estimates. Bales and vegetation hide the base in the field frame."
+    }
+  ],
+  "independentRead": "Against the original April frame and four dated overheads, a second reader saw the narrow higher post left of the broad red cylinder, open upper rail and dark cap. They saw that the first CPU colour was muted. On the final pair the lit red and darker cylindrical face are distinguishable. Small lid details, rung placement and hidden ground contact remain uncertain.",
+  "rgb": {
+    "method": "Median of an interior rectangle in each native 8-bit RGB image. Right/left swatches show the visible cylinder side in the film and the unchanged software camera for both model trials. The approximate directional light reproduces the observed illuminated side. These are digital image values, not measured reflectance.",
+    "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+    "filmLit": {
+      "rect": [
+        847,
+        266,
+        857,
+        293
+      ],
+      "rgbMedian": [
+        196.0,
+        88.0,
+        83.0
+      ]
+    },
+    "filmShade": {
+      "rect": [
+        822,
+        266,
+        832,
+        293
+      ],
+      "rgbMedian": [
+        48.0,
+        28.0,
+        40.0
+      ]
+    },
+    "priorRenderSha256": "167a11cacc5da49a097341d5be1f66c1f8ed75982ca408b87a7b5be3278d07dc",
+    "priorLit": {
+      "rect": [
+        440,
+        150,
+        464,
+        290
+      ],
+      "rgbMedian": [
+        83.0,
+        46.0,
+        44.0
+      ]
+    },
+    "priorShade": {
+      "rect": [
+        333,
+        150,
+        362,
+        290
+      ],
+      "rgbMedian": [
+        78.0,
+        43.0,
+        40.0
+      ]
+    },
+    "finalRenderSha256": "8320f3331cab1acb1f3e0c75b227707f04b847080291a65c0920db44658e1bbe",
+    "finalLit": {
+      "rect": [
+        440,
+        150,
+        464,
+        290
+      ],
+      "rgbMedian": [
+        194.0,
+        89.0,
+        85.0
+      ]
+    },
+    "finalShade": {
+      "rect": [
+        333,
+        150,
+        362,
+        290
+      ],
+      "rgbMedian": [
+        115.0,
+        51.0,
+        50.0
+      ]
+    },
+    "leftShadeLimit": "The uniform model sky keeps the shaded face lighter than the film, where the actual buildings, yard and equipment also affect illumination.",
+    "composite": {
+      "nativePanelPixels": 432000,
+      "finalIdenticalRgbPixels": 432000,
+      "oldFloatBufferMatchedPixels": 0,
+      "oldMedianChannelError": 64,
+      "oldMaximumChannelError": 73,
+      "mutation": "Saving the old linear float pair failed the ordinary renderer check for unaltered 8-bit RGB."
+    }
+  },
+  "rejectedViews": [
+    {
+      "reason": "First camera distance clipped the cap and foot of the tall structure.",
+      "sha256": "a11cf896b4db63e8bbbade42dd6f279facdb554948c109fb8ffa2bc8bad9f228"
+    },
+    {
+      "reason": "The machine hall bearing hid the separate mast behind the cylinder in its own close-up.",
+      "sha256": "a236cece7540ffd3fef20980fa15fd2b4e2be909b2f71c240fe40b4e5ce89bd0"
+    }
+  ],
+  "control": {
+    "broHofPhysicalGlbSha256": "785a26ed880015ef7ad1df52e084acf2515b2884a0b896292dcd0b8a58d23177",
+    "sourcePairs": [
+      "b095d53b3a171ba8c301fd8dc091cf11fcbc5a20e340766f7a729dab57b783b6",
+      "979938e564708f31e839248cb88d3b06278f0d219d50a87224037335618dce30"
+    ]
+  }
+}
