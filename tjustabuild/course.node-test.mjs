@@ -277,7 +277,11 @@ test('the practice ground is the range, its tee line, two practice greens, the c
   assert.equal(bays.length, 15);
   assert.equal(model.scenery.rangeFacilities.placement, 'mat-centres');
   assert.equal(model.scenery.rangeFacilities.dividers, false);
-  assert.equal(model.water.length, 29);
+  const sourceWater = read('./mapping/water.geojson').features;
+  assert.deepEqual(model.water.map(w => w.sourceFeatureId).sort(), sourceWater.map(f => f.id).sort());
+  const ninthPond = model.water.find(w => w.sourceFeatureId === 'ortho-pond-tjusta-09-west');
+  assert.ok(ninthPond?.isLake);
+  assert.equal(ninthPond.level, 37.62);
 });
 
 test('the range car park retains its photographed edge and each June vehicle once', () => {

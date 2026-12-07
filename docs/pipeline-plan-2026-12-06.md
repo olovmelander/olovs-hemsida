@@ -131,3 +131,10 @@ The doctor’s reference-course readiness result must answer each row for the sa
 4. Take the blind release verdict on the final served candidate. Reuse an earlier look only if identity and required evidence still match. If it finds a new fixable fault, stop admission and return to the owning stage. Finish walkthrough fault rows, operational lessons and project memory at the end of the actual work. Rehearse, open the release PR, watch it through merge/deploy, then run the public checks. Distinguish an honest release with named external-data limitations from a completed reference-course claim.
 
 **Approval requested for implementation beginning with the two recorded looks and the hole 1 fairway proof.** The current documents are the audit and plan; the measurements above are baseline measurements.
+
+
+## Implementation evidence, 7 December 2026
+
+The shared trace and Course Doctor now test measured mowing edges. Tjusta has 88 retained rings with both looks and 30 measured fairway arcs on 18 of 19 fairway pieces. The hole 1 north edge, the southern turn on hole 11, and independent controls on the unchanged parts are recorded in the walkthrough. The 19th piece, on hole 9, still needs a source that distinguishes its mowing boundary. [Tjusta walkthrough](courses/tjusta-walkthrough.md) · [Measured fairway evidence](../tjustabuild/mapping/fairway-edges.json)
+
+The December 7 candidate received a complete all-course hardware bake, 780 local field-tour checks and an independent 67-sheet review. That review found a missing ninth-hole pond. Its replacement is being verified. The automatic tree test remains at 90.8% precision and 72.5% recall across 109 independently marked crowns. Tjusta remains held against the 90% requirement for each measure. [Review and source limitations](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md) · [Four local circuits](../course-workflows/tjusta/local-worker-field-review-r3.json)
