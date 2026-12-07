@@ -42,23 +42,23 @@ export function readUpperCrown({ local, owners, edge }, segmentId, photo) {
   return { peak, locations, vegetated, registration: [...states].sort() };
 }
 
+export function crownBounds(points) {
+  const east = points.map(p => p[0]), north = points.map(p => p[1]);
+  return [Math.min(...east) - 2, Math.min(...north) - 2, Math.max(...east) + 2, Math.max(...north) + 2];
+}
+
 export function reviewTreeSegment(ctx, tree) {
   const segmentId = tree?.evidence?.laser?.segmentId;
   if (!Number.isInteger(segmentId) || !tree?.outline?.length)
     return { status: 'stop', message: 'Select a detector tree from a candidate build that records its laser segment.' };
-  const bounds = points => {
-    const east = points.map(p => p[0]);
-    const north = points.map(p => p[1]);
-    return [Math.min(...east) - 2, Math.min(...north) - 2, Math.max(...east) + 2, Math.max(...north) + 2];
-  };
-  const bbox = bounds(tree.outline);
+  const bbox = crownBounds(tree.outline);
   const raster = loadRaster(ctx, 'residual-chm-050');
   const labels = loadRaster(ctx, 'detector-labels-050');
   if (!isDeepStrictEqual(raster.grid, labels.grid)) throw Error('Candidate laser and segment grids differ');
   const patch = groupPatch(raster, labels.values, bbox);
   const photos = groupPhotos(ctx, bbox);
   const readings = photos.map(photo => readUpperCrown(patch, segmentId, photo));
-  const view = bounds([[tree.easting, tree.northing], ...tree.outline, ...readings.flatMap(r => r.locations)]);
+  const view = crownBounds([[tree.easting, tree.northing], ...tree.outline, ...readings.flatMap(r => r.locations)]);
   const mpp = Math.max(.125, (view[2] - view[0]) / 400, (view[3] - view[1]) / 400);
   const layers = [];
   for (const [i, photo] of photos.entries()) {

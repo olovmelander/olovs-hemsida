@@ -558,6 +558,20 @@ The first command reports isolated stand candidates, ordered by an omission in b
 
 For a new independent round, use `--population-root PUBLIC_DIR` with both `--stage benchmark --tune` and `--stage benchmark --score`. It freezes the ground manifest and both players’ actual placements across the declared plots and matching halo before scoring. The ordinary detector benchmark remains available. Promotion of a corrected population requires the exact staged ground, disjoint photographic controls, and at least 90% precision and recall in each player. [Tjusta source measurements](../geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json)
 
+## Quick review of individual trees beside play
+
+After compiling a candidate, run Course Doctor against its public directory and matching tree cache. It uses the ground’s registered historical and recent photos and the segmented laser canopy already prepared by the pipeline.
+
+```sh
+node tools/course-doctor.mjs --ground GROUND --near-tree-review --public-root COMPILED_PUBLIC --cache TREE_CACHE
+```
+
+Use `--raw DIR` and `--review-dir DIR` when the source tiles or review records live outside the normal ground directories. Open the reported local `index.html`. Add `--base URL` to capture both native players from a running copy of that build. The browser verifies the ground manifest. The dated photos stay in the private cache.
+
+The report starts with the ten highest-ranked unreviewed locations. It looks for a previously vegetated crown over possible open ground and two treetops sharing a single canopy shoulder in both flights. Nearby flags on the same routing share one view. The complete queue and trees with insufficient evidence are in `review.json`. Read the photos and the neighbouring crowns before making a change. Feed confirmed clearances into `hold-review.json` and confirmed joins into the candidates stage’s `--group-review` file. Review continuous forest using the stand procedure below.
+
+To carry a reading forward, copy the site signature to the active round’s `near-tree-reviews` JSON file (`near-tree-reviews-r2.json` in round two). Set `groundId` and add an entry in `sites` keyed by that signature, with a `retained` or `unresolved` verdict and an explanatory `note`. Course Doctor reuses the reading only while the photographs, coverage, registration, laser patch, nearby draws and flagged locations still match. An unresolved reading counts as unresolved on every update. Release qualification uses independent plots.
+
 ## Dense woodland and recent clearing
 
 Use individual records for distinguishable crowns, including leaders inside forest. A reviewed stand describes continuous canopy whose internal crowns cannot be separated. Draw its outline in EPSG:3006 and cut out distinct trees, skyline landmarks and glades. Mark a photographed clearing as `open` and mark conflicting evidence as `unresolved`. An earlier laser scan on its own cannot establish that woodland survived a later harvest.

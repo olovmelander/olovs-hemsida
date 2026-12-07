@@ -11,6 +11,7 @@ import { poleLike } from './candidates.mjs';
 import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
 import { heldPhotoConflicts } from './photo-conflict-review.mjs';
 import { readUpperCrown } from './tree-segment-review.mjs';
+import { lostCrown, reviewSites } from './near-tree-review.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
@@ -23,6 +24,28 @@ import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
+
+test('placed-tree review distinguishes the logged Tjusta crown from weak evidence and the living Bro Hof control', () => {
+  const compare = (n, before, after) => {
+    const locations = Array(n).fill([0, 0]);
+    return lostCrown({ locations, vegetated: before }, { locations, vegetated: after });
+  };
+  assert.equal(compare(14, 14, 0), true);
+  assert.equal(compare(9, 0, 9), false);
+  assert.equal(compare(47, 0, 5), false);
+  assert.equal(compare(1, 1, 0), false);
+});
+
+test('nearby flags share a location within a routing and repeatable ordering favours changes along play', () => {
+  const flag = (id, course, easting, distanceToPlay, priority) => ({
+    id, course, hole: 1, easting, northing: 1000, distanceToPlay, priority, treeIds: [id]
+  });
+  const flags = [flag('wood', 'A', 300, 70, 0.25), flag('open', 'A', 201, 6, 2),
+    flag('pair', 'A', 210, 9, 0.5), flag('other', 'B', 210, 9, 0.5)];
+  const sites = reviewSites(flags);
+  assert.deepEqual(sites.map(s => s.flags.map(f => f.id)), [['open', 'pair'], ['other'], ['wood']]);
+  assert.deepEqual(reviewSites([...flags].reverse()), sites);
+});
 
 test('promotion reports the actual benchmark and treats Bro Hof’s archived decision as generation-specific', () => {
   const pub = 'apps/golf/public', where = { publicRoot: pub, candidateRoot: pub };

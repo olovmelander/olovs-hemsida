@@ -198,6 +198,87 @@
       ],
       "note": "The June image resolves a stack of cut timber across the former canopy. The old upper returns fall on timber or bare ground, with only one percent vegetated across the full laser segment. The surviving trees beside the stack have separate crowns.",
       "patchSha256": "3eb284588d5603879d9958778cb40b732aa93bb0c6070f96f08af716c5d52b52"
+    },
+    "668743.9_6610760.5": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668743.89,
+      "northing": 6610760.53,
+      "sourceTreeId": "tree-tjusta-009726",
+      "bbox": [
+        668737,
+        6610753,
+        668750.5,
+        6610766.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "38fba82baa4770c959f50b7e0150992e1bae63cbf9d07034911814c18023e9dc",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "2110c7f16cdb1911bb811d0b567a65bef4928242e7e3728d72e352b5219a76ab",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "813896e77a97dfc131b734fbdcef8bf72f90b63d49e5401c7044082f25cb7a88",
+      "note": "April crowns covered the June logging debris. The fourteen upper laser cells all lose their infrared vegetation signal. Six of seven nearby canopy alignment checks still place every cell on non-vegetation. The seventh places one cell on vegetation. The separately placed live crown east of the debris remains."
+    },
+    "668670.7_6610986.7": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668670.65,
+      "northing": 6610986.68,
+      "sourceTreeId": "tree-tjusta-009977",
+      "bbox": [
+        668664.5,
+        6610977,
+        668676.5,
+        6610994
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "973fd39381bab81ad4ec2091873a9c173baac787e0e465d75c2a5d34dc893cd0",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5a3328c0419f9ed7aa30e93c2ba27a2b9de56f4c67e5212fc873eca2d6f74e58",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "23a7277140a62db35b983eb201985a45524f548fb05e65287ffef2c8fdfcfe61",
+      "note": "Both flights bracket the logging work. In June the placement lies at the head of parallel cut logs. The April crown to its southwest is gone there, with one of 26 upper laser cells still vegetated. The surviving tree east of the stack is separate."
+    },
+    "668695.3_6611076.2": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668695.29,
+      "northing": 6611076.18,
+      "sourceTreeId": "tree-tjusta-003336",
+      "bbox": [
+        668689.5,
+        6611071,
+        668701.5,
+        6611081.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "35f3befbb5d9f1130cc3423807c7f2313afd06d6e85cb637269b466353d014f8",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "e381518a219437f934a5965bd90a4d8a54bbb2c9e99f669243af4348797592b2",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "294bdb26f60756b35231ea6664ba0ff689e78a024ff85ab9086a2489bc4f2286",
+      "note": "The June image shows an exposed extraction track and a felled stem across the former placement, with the log deck to its southwest. None of the 23 old upper cells shows foliage. The crown north of the track has its own placement."
     }
   }
 }
