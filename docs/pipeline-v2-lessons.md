@@ -426,7 +426,7 @@ A winter atlas can contain bare branches while the player draws solid crowns. At
 in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
 the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
 queued the same player. That deployment was stopped before publication. Comparing the identical
-candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+candidate with the last successful normal deployment revision `949a9d64` recovered all twelve missing verdicts.
 Cloudflare now runs the ordinary course admission from the live revision before the browser
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
@@ -443,3 +443,5 @@ On Tjusta’s eighth the crossing inventory correctly reported vegetation and th
 The hole 2 survey at Tjusta added a verified northern ditch window to the 2021, 2023 and 2025 orthophoto records. All three source checksums remained on the earlier files while production already pinned the new bytes. The clean rehearsal first exposed the drift. Doctor now names the failing source at stage 1, the inventory and production source steps both stop on a mismatch, and the explicit per-path recorder updates both source and artifact registrations. Bro Hof’s ground-ring evidence exercises a file registered both ways.
 
 After Tjusta’s photo records were re-pinned, all 469 tile entries and the playing pack were identical. The ground manifest changed. Promotion carried four prepared product families for the earlier ground, and the first-picture gate stopped on stale water. A bounded manifest refresh now checks the identities used by the actual player. Both Bro Hof routes retain their products on a label change.
+
+On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed.
