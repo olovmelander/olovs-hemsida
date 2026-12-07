@@ -95,6 +95,54 @@ const lobby = page => page.evaluate(() => {
 });
 const settle = page => page.waitForTimeout(150);
 
+async function checkFavoriteTarget(page, touch) {
+  const favorite = page.locator('#homeFav-bro-hof');
+  await favorite.scrollIntoViewIfNeeded();
+  if (!touch) await favorite.hover();
+  await settle(page);
+  const start = await favorite.getAttribute('aria-pressed');
+  const activate = (x, y) => touch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+  const box = await favorite.boundingBox();
+  assert.ok(box.width >= 44 && box.height >= 44, `favorite at rest occupies ${box.width} × ${box.height} px`);
+  const toggle = async (x, y, expected) => {
+    assert.ok(await favorite.evaluate((button, [x, y]) =>
+      document.elementFromPoint(x, y)?.closest('button') === button, [x, y]), 'the favorite owns this point');
+    await activate(x, y);
+    await page.waitForFunction(value => document.querySelector('#homeFav-bro-hof')?.getAttribute('aria-pressed') === value, expected);
+    assert.equal(await page.locator('#courseSheet[open]').count(), 0, 'toggling the favorite leaves Home open');
+  };
+  // Keep the four touch locations fixed as the button animates between successive presses.
+  for (const [index, [dx, dy]] of [[-21, -21], [21, -21], [21, 21], [-21, 21]].entries()) {
+    await toggle(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy, index % 2 ? start : String(start !== 'true'));
+  }
+  await settle(page);
+  // The card's favorite has an additional hit area outside its visible button.
+  const leftEdge = await favorite.evaluate(button => {
+    const extension = parseFloat(getComputedStyle(button, '::after').left) || 0;
+    return button.getBoundingClientRect().left + Math.min(0, extension + button.clientLeft);
+  });
+  const y = box.y + box.height / 2;
+  await toggle(leftEdge + 2, y, String(start !== 'true'));
+  await settle(page);
+  await toggle(leftEdge + 2, y, start);
+  await settle(page);
+  const x = leftEdge - 2;
+  assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.id, [x, y]), 'homeClub-bro-hof');
+  await activate(x, y);
+  await page.locator('#courseSheet[open]').waitFor();
+  assert.ok(new URL(page.url()).hash.startsWith('#klubb/bro-hof?'), 'the adjacent club row opens Bro Hof');
+  await page.goBack();
+  await page.locator('#courseSheet[open]').waitFor({ state: 'hidden' });
+}
+
+{
+  const { context, page, errors } = await open({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true },
+    { storage: returning('map') });
+  await checkFavoriteTarget(page, true);
+  assert.deepEqual(errors, [], '320px phone favorite and club row');
+  await context.close();
+}
+
 for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
   /* ---- a first visit: nothing of the golfer's own, the search and the near clubs on offer */
   {
@@ -136,6 +184,7 @@ for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
       [['testklubb-42', 'Öppnad i går'], ['visby', 'Spelad ' + (await page.evaluate(at => new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'short' }).format(at).replace(/\.(?=\s|$)/g, ''), now - 2 * DAY))], ['angso', m.rows[3].note]],
       `${label}: launches and kept rounds by time, each saying when`);
     assert.ok(!m.sideways && m.small.length === 0, `${label}: nothing sideways, every target 44 px ${m.small.join(', ')}`);
+    await checkFavoriteTarget(page, options.hasTouch);
     await page.locator('[data-club-layout="bro-hof-castle"]').click();
     await page.locator('#courseSheet[open]').waitFor();
     assert.equal(new URL(page.url()).hash, `#klubb/bro-hof?bana=bro-hof-castle&lage=${route}`);
