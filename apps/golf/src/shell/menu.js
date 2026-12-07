@@ -31,7 +31,7 @@ const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.me
 
 const EXTRA_SHORTCUTS = [
   [['W', 'A', 'S', 'D', 'Q', 'E'], 'Flyg i fri kamera'],
-  [['I'], 'Verktygspanel (Inspector)'],
+  [['I'], 'Verktyg och ljus'],
   [['G'], 'Greengrid på / av'],
   [['B'], 'Banguide på / av'],
   [['?'], 'Visa kortkommandon'],

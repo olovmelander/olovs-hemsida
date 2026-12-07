@@ -96,10 +96,11 @@ export function installDetailedHud() {
       <li><span>Flygtur över hålet</span><b><kbd>F</kbd></b></li>
       <li><span>Fri kamera (flyg)</span><b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Q</kbd><kbd>E</kbd></b></li>
       <li><span>Byt ljus / atmosfär</span><b><kbd>L</kbd></b></li>
-      <li><span>Verktygspanel (Inspector)</span><b><kbd>I</kbd></b></li>
+      <li><span>Verktyg och ljus</span><b><kbd>I</kbd></b></li>
       <li><span>Greengrid / Banguide</span><b><kbd>G</kbd> · <kbd>B</kbd></b></li>
       <li><span>Skyltar på / av</span><b><kbd>M</kbd></b></li>
-      <li><span>Återställ kamera</span><b><kbd>0</kbd></b></li>
+      <li><span>Hål 10</span><b><kbd>0</kbd></b></li>
+      <li><span>Återställ kamera</span><b><kbd>R</kbd></b></li>
       <li><span>Ren vy (dölj reglage)</span><b><kbd>H</kbd></b></li>
       <li><span>Kortkommandon / Stäng</span><b><kbd>?</kbd> · <kbd>Esc</kbd></b></li>
     </ul>`;
@@ -512,6 +513,15 @@ export function installDetailedHud() {
       event.preventDefault();
       event.stopPropagation();
       document.getElementById('gridBtn')?.click();
+      return;
+    }
+    if (lower === 'r') {
+      /* the camera view in use, taken again from its start */
+      const active = document.querySelector('#rail .btn[data-cam].on');
+      if (!active) return;
+      event.preventDefault();
+      event.stopPropagation();
+      active.click();
       return;
     }
     if (lower === 'b') {

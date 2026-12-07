@@ -6,6 +6,7 @@
    view from beside the landing spot, the way a broadcast cuts to the green.
    Every pose is eased (critically damped) and kept above the drawn ground. */
 import * as THREE from 'three/webgpu';
+import { topView } from '../engine/top-view.mjs';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -94,6 +95,17 @@ export function createPlayCamera({ camera, heightAt }) {
       const mid = ball.clone().lerp(target, .62);
       goalEye.copy(ball).addScaledVector(d, -12).addScaledVector(UP, 38 + ball.distanceTo(target) * .18);
       goalLook.copy(mid);
+      stiffness = 2.4;
+    },
+    /** Ovanifrån: straight down on the rest of the hole, the ball low in the frame and the
+        green high, fitted to the screen as Detaljerad 3D's own (engine/top-view.mjs).
+        `line` runs from the ball along the hole to the green. */
+    topDown(line) {
+      if (!Array.isArray(line) || line.length < 2) return;
+      const t = topView({ line }, { aspect: camera.aspect, fovDegrees: camera.fov });
+      const g = heightAt(t.aim.x, t.aim.z), ground = Number.isFinite(g) ? g : 0;
+      goalEye.set(t.position.x, ground + t.height, t.position.z);
+      goalLook.set(t.aim.x, ground, t.aim.z);
       stiffness = 2.4;
     },
     /** At the strike: the eye holds where it is while the ball climbs away. */

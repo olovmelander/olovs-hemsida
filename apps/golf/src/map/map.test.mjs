@@ -21,6 +21,7 @@ import { hitGreen, newRound, parseRound, roundTotals, scoreName, stablefordPoint
 import { buildMapCourse, validSurroundings, MAP_KNOWS } from './map-course.mjs';
 import { createTeeWatch, nextHole, TEE_DWELL_MS } from './map-follow.mjs';
 import { buildGreenGrid, GRID_VERTEX_FLOATS, PULSE_FLOATS, slopeAt, slopeColor } from './map-greengrid.mjs';
+import { greenBead } from '../ui/green-bead-rules.mjs';
 import { landRecord, outlineOverLand } from './map-land.mjs';
 import { bakeTileRelief, decodeSlope, decodeTileHeights, sampleTile, SLOPE_LIMIT } from './map-height.mjs';
 import { createTileStore } from './map-tiles.mjs';
@@ -1113,10 +1114,22 @@ describe('the greengrid', () => {
   });
 
   it('moves its pulses by the simulator\'s rules', () => {
-    for (const rule of ['const delta = 0.45;', 'speed: clampf(s * 14.0 + 0.35, 0.38, 1.6)', 'baseScale: clampf(0.85 + s * 5.0, 0.80, 1.30)',
-      'travelDist: Math.min(dx, dz) * 1.15', 'const elevCycle = (curY * 1.35) % 1.0;', 'const fallLineCoord = ((cx * dirX + cz * dirZ) * 0.22) % 1.0;',
-      'const envelope = Math.pow(sinU, 1.6);', 'if (s >= 0.003) {', 'const CELL = 1.0;', 'const SUB = 2;']) {
+    for (const rule of ['const delta = 0.45;', 'greenBead({ cx, cz, cy: meshH(cx, cz), slope: s, dirX, dirZ, cell: Math.min(dx, dz), color: slopeColor(s) })',
+      'if (s >= 0.003) {', 'const CELL = 1.0;', 'const SUB = 2;']) {
       expect(mainSource, `main.js changed: ${rule}`).toContain(rule);
+    }
+    // each pulse's pace, phase, reach and scale are the simulator's bead's (ui/green-bead-rules.mjs)
+    const tilt = (x, z) => x * 0.02 + z * 0.013;
+    const { pulses } = buildGreenGrid({ ring, heightAt: tilt });
+    expect(pulses.length).toBeGreaterThan(0);
+    for (let k = 0; k < pulses.length; k += PULSE_FLOATS * 37) {
+      const [cx, cy, cz, slope, dirX, dirZ, speed, phase, travel, scale] = pulses.slice(k, k + 10);
+      // the test green is 26 m with its pad: 26 cells of 1 m
+      const bead = greenBead({ cx, cz, cy, slope, dirX, dirZ, cell: 1, color: [0, 0, 0] });
+      expect(speed).toBeCloseTo(bead.speed, 5);
+      expect(phase).toBeCloseTo(bead.phase, 4);
+      expect(travel).toBeCloseTo(bead.travelDist, 5);
+      expect(scale).toBeCloseTo(bead.baseScale, 5);
     }
   });
 

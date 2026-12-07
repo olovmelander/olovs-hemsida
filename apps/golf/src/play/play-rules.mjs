@@ -365,6 +365,75 @@ export function roundStats(round, holes) {
   return s;
 }
 
+/* Where a ball lay, in the card's words (shot-model.mjs LIE_NAME, restated so the
+   rules stay free of the ball's physics). */
+const LIE_WORDS = Object.freeze({
+  tee: 'Tee', fairway: 'Fairway', rough: 'Ruff', fringe: 'Förgreen', green: 'Green', sand: 'Bunker',
+  waste: 'Sandmark', path: 'Stig', forest: 'Skog', water: 'Vatten',
+});
+
+/** Every stroke of the round, hole by hole in playing order: the club, where it was
+    played from, how far it went and where it finished (the next stroke's lie, the
+    cup, or the penalty it cost). Holes not yet begun are left out. Pure. */
+export function playShotBreakdown(round, bag = []) {
+  const names = new Map((bag || []).map(club => [String(club.id), club.name]));
+  const order = Array.isArray(round?.order) && round.order.length ? round.order : Object.keys(round?.holes || {}).map(Number);
+  const holes = [];
+  for (const n of order) {
+    const card = round.holes?.[n];
+    if (!card?.shots?.length) continue;
+    const shots = card.shots.map((shot, i) => {
+      const next = card.shots[i + 1];
+      const finish = shot.result === 'holed' ? 'I hål'
+        : shot.result === 'water' ? 'Vatten'
+        : shot.result === 'out' ? 'Out of bounds'
+        : next ? LIE_WORDS[next.lie] || next.lie || '' : card.picked ? 'Upptagen' : '';
+      return {
+        stroke: i + 1,
+        club: names.get(String(shot.club)) || (shot.putt ? 'Putter' : String(shot.club ?? '–')),
+        putt: Boolean(shot.putt),
+        from: LIE_WORDS[shot.lie] || shot.lie || '',
+        distance: Number.isFinite(shot.distance) ? shot.distance : null,
+        carry: Number.isFinite(shot.carry) ? shot.carry : null,
+        toPin: Number.isFinite(shot.toPin) && shot.result !== 'holed' ? shot.toPin : null,
+        finish,
+        penalty: Number(shot.penalty) || 0,
+      };
+    });
+    holes.push({ n, par: round.pars?.[n] ?? null, strokes: card.strokes, putts: card.putts,
+      penalties: card.penalties || 0, holed: Boolean(card.holed), picked: Boolean(card.picked), shots });
+  }
+  return holes;
+}
+
+/** A played round as the record the share card draws (shell/round-card.mjs, the
+    map's own shape): finished holes only, pars by hole number, the fairways the
+    tee shots found, and the points. Only for the picture: it is never written to
+    the map's keys. Pure. */
+export function playRoundToCardRecord(round, holes, courseName = null) {
+  const parOf = n => round.pars?.[n] ?? holes?.find(h => h.n === n)?.par ?? null;
+  const count = round.courseHoles || holes?.length || Math.max(0, ...Object.keys(round.holes || {}).map(Number));
+  const played = [];
+  for (const n of round.order || []) {
+    const card = round.holes?.[n];
+    if (!card || (!card.holed && !card.picked)) continue;
+    const par = parOf(n);
+    const entry = { n, par, strokes: card.strokes, putts: card.putts, picked: Boolean(card.picked) };
+    if (par >= 4 && card.shots?.length) {
+      entry.fairway = card.shots[1]?.lie === 'fairway' || (card.holed && card.shots.length === 1) ? 'hit' : 'miss';
+    }
+    played.push(entry);
+  }
+  const started = new Date(round.startedAt || Date.now());
+  const date = `${started.getFullYear()}-${String(started.getMonth() + 1).padStart(2, '0')}-${String(started.getDate()).padStart(2, '0')}`;
+  const stats = roundStats(round, holes || []);
+  return {
+    id: round.id, course: round.slug, courseName: courseName || round.courseName || round.slug, date,
+    holeCount: count, pars: Array.from({ length: count }, (_, i) => parOf(i + 1)),
+    holes: played.sort((a, b) => a.n - b.n), totals: { points: stats.points },
+  };
+}
+
 /** The next hole of the round, or null when it is over. */
 export function nextHole(round) {
   const i = round.order.indexOf(round.current);
