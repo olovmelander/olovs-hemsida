@@ -280,3 +280,9 @@ retain their full before-to-after range and a merge group retains its group base
 and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
 
 On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
+
+### 7 December 2026 · Field boundaries can contain woodland
+
+The Detailed approach to Tjusta 2 showed a bare ridge. Its sampled heights agreed with the 1 m terrain survey within 4 cm. The original OpenStreetMap farmland relation r401226 contains four islands. The compiler discarded all four, and the vegetation stage excluded seven measured canopy cells on the 4.75 ha wooded island. Preserve the interior rings from mapping through vegetation exclusions, the pack and both players. Compare the pack with the source at the normal quality gate. An overlapping road, building or separate field still excludes its own footprint.
+
+The land-use check also compares the vegetation polygons marked `natural=wood`. The previous Tjusta pack filled the opening in r398629 and both Bro Hof packs filled openings in r5620921 and r21468342. The phone map projects each boundary of a field through the same map frame for its water and forest masks.

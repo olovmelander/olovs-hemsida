@@ -130,7 +130,11 @@ function box(points, pad = 0) {
 export { softened };
 
 const shape = (points, path, pad = 0) => ({ path, ...box(points, pad) });
-const polygons = (rings, pad = 0) => rings.map(ring => shape(ring, ringPath(ring), pad));
+const polygon = (area, pad = 0) => {
+  const ring = area.ring ?? area;
+  return shape(ring, area.innerRings?.length ? islandedPath([ring, ...area.innerRings]) : ringPath(ring), pad);
+};
+const polygons = (areas, pad = 0) => areas.map(area => polygon(area, pad));
 const islanded = groups => groups.map(rings => shape(rings[0], islandedPath(rings)));
 
 /* A wood seen from above, from the trees themselves: each stamp is a real crown's
@@ -315,7 +319,7 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
   const reachedWater = new Set(reached.map(entry => entry.item));
 
   const landuse = f.landuse.filter(item => LANDUSE_COLOURS[item.kind])
-    .map(item => ({ ...shape(item.ring, ringPath(item.ring)), colour: LANDUSE_COLOURS[item.kind] }));
+    .map(item => ({ ...polygon(item), colour: LANDUSE_COLOURS[item.kind] }));
   const plainLines = (items, pad = 4) => items.map(line => shape(line, linePath(line), pad));
   /* Thousands of far houses: bare corners and one path per tile, no Path2D each. */
   const farBuildings = f.farBuildings.map(corners => ({ corners, ...box(corners) }));

@@ -1,4 +1,5 @@
 import { createBagEditor } from './ui/bag-editor.mjs';
+import { polygonSignedDistance, pointInPolygon } from './engine/polygon-geometry.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
 
@@ -1214,8 +1215,13 @@ const MOWN_BANK_ON = new URLSearchParams(location.search).get('mownbanks') !== '
 const MOWN_BANKS = MOWN_BANK_ON && SCENERY?.mownBanks?.length ? mownBankWaters(M.water, SCENERY.mownBanks, inRingIndexed) : null;
 for (const w of M.water) { const q = { ring: w.ring, bb: ringBBox(w.ring), level: w.level, isLake: w.isLake, isSea: w.isSea, vegetatedBank: w.vegetatedBank,
   ...(w.innerRings?.length ? { innerRings: w.innerRings } : {}), ...(MOWN_BANKS?.marked.has(w) ? { mownBank: MOWN_BANKS.marked.get(w) } : {}) }; WI.add(q, q.bb, 30); }
-for (const [k, rs] of Object.entries(M.veg))
-  for (const r of rs) { const q = { ring: r, bb: ringBBox(r), kind: k }; VI.add(q, q.bb, 6); }
+for (const [kind, areas] of Object.entries(M.veg)) {
+  for (const area of areas) {
+    const ring = area.ring ?? area;
+    const q = { ring, innerRings: area.innerRings, bb: ringBBox(ring), kind };
+    VI.add(q, q.bb, 6);
+  }
+}
 for (const p of M.infra.paths.concat(M.infra.tracks)) {
   const q = { line: p.line, bb: ringBBox(p.line), w: mappedLineHalfWidth(p, p.kind === 'track' ? 1.7 : p.kind === 'service' ? 1.9 : 1.5) };
   PI.add(q, q.bb, Math.max(6, q.w + 2));
@@ -1240,7 +1246,7 @@ for (const b of M.infra.buildings) { const q = { ring: b.ring, bb: ringBBox(b.ri
 for (const p of (M.infra.parking || [])) { const q = { ring: p.ring, bb: ringBBox(p.ring) }; II.add(q, q.bb, 8); }
 for (const f of M.scenery.mappedFeatures || []) { const ring = f.rings?.[0]; if (ring) { const q = { ring, bb: ringBBox(ring) }; II.add(q, q.bb, 1); } }
 const LI = new Grid();      // landuse: fields, gardens, industry -- ground tint and scatter policy
-for (const l of (M.infra.landuse || [])) { const q = { ring: l.ring, bb: ringBBox(l.ring), kind: l.kind, appearanceSeed: l.appearanceSeed }; LI.add(q, q.bb, 6); }
+for (const l of (M.infra.landuse || [])) { const q = { ring: l.ring, innerRings: l.innerRings, bb: ringBBox(l.ring), kind: l.kind, appearanceSeed: l.appearanceSeed }; LI.add(q, q.bb, 6); }
 const SI = new Grid();      // traced surroundings: clear-fells, the machinery yard, the hayfields
 if (M.surround) {
   for (const ring of (M.surround.clearfells || [])) { const q = { ring, bb: ringBBox(ring), kind: 'cut' }; SI.add(q, q.bb, 6); }
@@ -1484,7 +1490,7 @@ function microClass(x, z) {
   for (const f of FI.at(x, z)) { const sd = ringSD(x, z, f.ring); if (sd < 4) fair = Math.max(fair, 1 - smooth(-2, 4, sd)); }
   for (const v of VI.at(x, z)) {
     if (v.kind !== 'forest' && v.kind !== 'wood') continue;
-    const sd = ringSD(x, z, v.ring);
+    const sd = polygonSignedDistance(x, z, v, ringSD);
     if (sd < 0) forest = Math.max(forest, 1);
   }
   const mown = Math.max(green, tee, fair);
@@ -1788,7 +1794,7 @@ function groundAt(x, z, h, { surfacesOwned = false } = {}) {
   const EDGE = 6;
   const coverOf = ring => 1 - smooth(-EDGE, EDGE, ringSD(x, z, ring, EDGE + 2));
   for (const q of LI.at(x, z)) {
-    const cover = coverOf(q.ring);
+    const cover = 1 - smooth(-EDGE, EDGE, polygonSignedDistance(x, z, q, ringSD, EDGE + 2));
     if (cover <= 0) continue;
     if (q.kind === 'farmland' || q.kind === 'farmyard') {
       const k = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
@@ -3059,7 +3065,7 @@ function vistaGround(x, z, h, dx, Hf) {
     return q.kind === 'piste' ? base.map((v, k) => lerp(v, C.fescue[k], 0.8)) : base.map((v, k) => lerp(v, C.fair[k], 0.8));
   }
   for (const q of LI.at(x, z)) {
-    if (ringSD(x, z, q.ring) > 0) continue;
+    if (polygonSignedDistance(x, z, q, ringSD) > 0) continue;
     if (trees || wet) break;   /* landuse never tints water; a refused cell is land */
     if (q.kind === 'farmland' || q.kind === 'farmyard') {
       const k2 = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
@@ -5565,13 +5571,13 @@ lap('v2 vegetation: plan individuals + stand trees');
     let wood = 0, kindScrub = false, why = 0;
     for (const v of VI.at(px, pz)) {
       if (v.kind === 'forest' || v.kind === 'wood') {
-        const sd = ringSD(px, pz, v.ring, 26);   /* exact to where the smoothstep saturates */
+        const sd = polygonSignedDistance(px, pz, v, ringSD, 26);   /* exact to where the smoothstep saturates */
         if (sd < 3.5) {
           const w = sd < 0 ? 0.42 + 0.58 * smooth(-26, -12, sd) : 0.3 * (1 - sd / 3.5);
           if (w > wood) { wood = w; why = WHY_FOREST_RING; }
         }
       }
-      else if (v.kind === 'scrub') { const sd = ringSD(px, pz, v.ring, 1); if (sd < 0) { if (0.4 > wood) { wood = 0.4; why = WHY_SCRUB_RING; } kindScrub = true; } }
+      else if (v.kind === 'scrub') { const sd = polygonSignedDistance(px, pz, v, ringSD, 1); if (sd < 0) { if (0.4 > wood) { wood = 0.4; why = WHY_SCRUB_RING; } kindScrub = true; } }
     }
     /* The imagery is the authority in BOTH directions now. Satellite canopy plants
        where no polygon was surveyed -- and where the satellite sees open ground
@@ -5616,7 +5622,7 @@ lap('v2 vegetation: plan individuals + stand trees');
       for (const q of SI.at(px, pz)) if (ringSD(px, pz, q.ring, 1) < 0)
         wood *= q.kind === 'cut' ? 0.06 : 0;
       for (const q of LI.at(px, pz))
-        if ((q.kind === 'farmland' || q.kind === 'farmyard') && ringSD(px, pz, q.ring, 1) < 0) wood = 0;
+        if ((q.kind === 'farmland' || q.kind === 'farmyard') && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) wood = 0;
     }
     /* thin toward the ring's edge, where the far cones take over */
     wood *= midrEdgeFade(px, pz);
@@ -6554,7 +6560,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     if (SCENERY?.isLandmarkTreeObstruction?.(px, pz, 5,
       landmarkArchitecture?.replacedLandmarkIds)) return true;
     for (const q of LI.at(px, pz))
-      if (q.kind !== 'industrial' && q.kind !== 'commercial' && ringSD(px, pz, q.ring, 1) < 0) return true;
+      if (q.kind !== 'industrial' && q.kind !== 'commercial' && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) return true;
     for (const q of SI.at(px, pz)) if (ringSD(px, pz, q.ring, 1) < 0) return true;
     return false;
   };
@@ -6621,7 +6627,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     let wooded = cvv === 3;
     /* the surveyed rings only speak where the imagery has no answer */
     if (!wooded && cvv === 0) for (const v of VI.at(px, pz)) {
-      if ((v.kind === 'forest' || v.kind === 'wood') && ringSD(px, pz, v.ring, 1) < 0) { wooded = true; break; }
+      if ((v.kind === 'forest' || v.kind === 'wood') && polygonSignedDistance(px, pz, v, ringSD, 1) < 0) { wooded = true; break; }
     }
     if (!wooded) return;
     if (openLand(px, pz)) return;
@@ -6987,7 +6993,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
     let yard = false;
     for (const q of II.at(px, pz)) if (ringSD(px, pz, q.ring, 3) < 3) { yard = true; break; }
     if (!yard) for (const q of LI.at(px, pz))
-      if (q.kind !== 'industrial' && q.kind !== 'commercial' && ringSD(px, pz, q.ring, 1) < 0) { yard = true; break; }
+      if (q.kind !== 'industrial' && q.kind !== 'commercial' && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) { yard = true; break; }
     if (!yard) for (const q of SI.at(px, pz))
       if (q.kind === 'yard' && ringSD(px, pz, q.ring, 1) < 0) { yard = true; break; }
     if (yard) return;                                  /* mown, cropped or worked ground */
@@ -8155,7 +8161,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
   const houseKitGenericHouse = genericHouseTag(M.infra.buildings);
   /* the inner ring: the course's own extract (the surroundings record's inner box), not the town beyond it */
   const houseKitInner = (x, z) => !SURR || (x > SURR.inner.x0 && x < SURR.inner.x1 && z > SURR.inner.z0 && z < SURR.inner.z1);
-  const houseKitLanduse = (M.infra.landuse || []).filter(q => !q.surr).map(q => ({ kind: q.kind, ring: q.ring, bb: ringBBox(q.ring) }));
+  const houseKitLanduse = (M.infra.landuse || []).filter(q => !q.surr).map(q => ({ ...q, bb: ringBBox(q.ring) }));
   const houseKitGround = groundCache(terrainH);
   /* the roofs' real colours, read off Lantmäteriet's orthophoto (scenery/<course>-roof-colours.json); ?roofs=palette is the before */
   const houseKitRoofs = houseKit && measuredRoofsAllowed() ? measuredRoofs(SCENERY?.roofColours) : new Map();
@@ -8168,7 +8174,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
   /* the house type of one footprint, from its tags, size and land use, and the would-be blocks near it */
   function kitType(ring, { kind = 'yes', name = null, subtype = null, amenity = null }, company) {
     const [cx, cz] = centroidOf(ring);
-    const lu = houseKitLanduse.find(q => cx > q.bb.x0 && cx < q.bb.x1 && cz > q.bb.z0 && cz < q.bb.z1 && insideRing(cx, cz, q.ring));
+    const lu = houseKitLanduse.find(q => cx > q.bb.x0 && cx < q.bb.x1 && cz > q.bb.z0 && cz < q.bb.z1 && pointInPolygon(cx, cz, q, insideRing));
     const box = orientedBox(ring);
     return classifyBuilding({ kind: houseKitGenericHouse && kind === 'house' ? 'yes' : kind, name, area: houseArea(ring),
       landuse: lu?.kind ?? null, seed: seedOf(cx, cz), subtype, amenity, depth: box ? 2 * box.hd : null, company });
@@ -8547,14 +8553,14 @@ if (M.infra.objectPlacement === 'mapped-only') {
     let real = 0;
     for (const b of M.infra.buildings) {
       const [cx, cz] = centroidOf(b.ring);
-      if (cx > bb.x0 && cx < bb.x1 && cz > bb.z0 && cz < bb.z1 && ringSD(cx, cz, q.ring) < 0) real++;
+      if (cx > bb.x0 && cx < bb.x1 && cz > bb.z0 && cz < bb.z1 && polygonSignedDistance(cx, cz, q, ringSD) < 0) real++;
     }
     if (real > 2) continue;                       /* OSM already furnished this one */
     for (let z = bb.z0; z < bb.z1; z += 32) for (let x = bb.x0; x < bb.x1; x += 32) {
       const i = Math.floor(x / 32), j = Math.floor(z / 32);
       if (LOWQ && hash2(i + 3, j + 9) < 0.4) continue;
       const px = x + (hash2(i, j) - 0.5) * 22, pz = z + (hash2(i + 91, j + 17) - 0.5) * 22;
-      if (ringSD(px, pz, q.ring) > -9) continue;
+      if (polygonSignedDistance(px, pz, q, ringSD) > -9) continue;
       if (hash2(i + 31, j + 5) > 0.62) continue;
       let road = null, rd = 26;
       for (const p of PI.at(px, pz)) {
@@ -12151,14 +12157,18 @@ const miniBase = document.createElement('canvas');
 miniBase.width = mini.width; miniBase.height = mini.height;
 {
   const g = miniBase.getContext('2d');
-  const path2 = (pts, close) => {
-    g.beginPath();
+  const path2 = (pts, close, start = true) => {
+    if (start) g.beginPath();
     pts.forEach((p, i) => i ? g.lineTo(MX(p[0]), MZ(p[1])) : g.moveTo(MX(p[0]), MZ(p[1])));
     if (close) g.closePath();
   };
   g.fillStyle = '#101c14'; g.fillRect(0, 0, mini.width, mini.height);
   g.fillStyle = 'rgba(46,72,44,.85)';
-  for (const r of M.veg.forest.concat(M.veg.wood)) { path2(r, true); g.fill(); }
+  for (const area of M.veg.forest.concat(M.veg.wood)) {
+    path2(area.ring ?? area, true);
+    for (const island of area.innerRings ?? []) path2(island, true, false);
+    g.fill('evenodd');
+  }
   g.fillStyle = 'rgba(38,88,116,.95)';
   for (const w of M.water) { if (w.area < 400) continue; path2(w.ring, true); g.fill(); }
   g.fillStyle = 'rgba(68,111,62,.9)';
@@ -13348,7 +13358,7 @@ window.V3D = {
       ocean: CONTINUOUS_OCEAN?.isSeaAt(x, z) ?? null,
       island: CONTINUOUS_OCEAN?.isIslandAt?.(x,z) ?? null,
       rings: WI.at(x, z).filter(w => !w.stream && ringSD(x, z, w.ring) < 0).map(w => w.level),
-      landuse: LI.at(x, z).filter(q => ringSD(x, z, q.ring) < 0).map(q => q.kind),
+      landuse: LI.at(x, z).filter(q => polygonSignedDistance(x, z, q, ringSD) < 0).map(q => q.kind),
       cover: typeof coverAt === 'function' ? coverAt(x, z) : null,
     };
   },
