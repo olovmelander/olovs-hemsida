@@ -1,0 +1,68 @@
+{
+  "ground": "tjusta",
+  "checkedOn": "2026-12-07",
+  "windows": [
+    {
+      "source": "imagery-lm-ortho-2025",
+      "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "oldChecksum": "9f915190ef5c8e935f2c72790ffd1672ce0665789ac64136b24846b2a9f94c30",
+      "checksum": "818398b86d8ffdbaa06084fb795194ce0573f6f268be8b36fd4a0a7f446aba28",
+      "id": "northern-ditch-2025",
+      "bytes": 32339369,
+      "rasterSha256": "eafcdc4afebdde1df4a6a22ade7885d4caad57ae7fa31884ac3b97c4270d741e",
+      "capture": [
+        "2025-06-14T07:19:41Z"
+      ]
+    },
+    {
+      "source": "imagery-lm-ortho-2021-leafoff",
+      "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-leafoff-2021.json",
+      "oldChecksum": "3e9522d89bf9b66791e6e576a83c2164d03d3106f473463d0bbe831ce01b265c",
+      "checksum": "0ae36d60c59e59fb92b53d811dc0851ea485eee1fa4578f0772a196d215b57da",
+      "id": "northern-ditch-2021",
+      "bytes": 34844357,
+      "rasterSha256": "6526591332be5e4140147aaaf13d91b9364e98bfd701bb54e2b4d8dce0fcde1d",
+      "capture": [
+        "2021-04-18T09:10:18Z"
+      ]
+    },
+    {
+      "source": "imagery-lm-ortho-2023",
+      "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+      "oldChecksum": "6b836da3d674db99933c58b03c3e8d25b00cf46695c52e05876b09f8054c68e4",
+      "checksum": "00142ca85e0680647f70300b87e28db544850c3053360a736e1677b2d23caa15",
+      "id": "northern-ditch-2023",
+      "bytes": 33592987,
+      "rasterSha256": "22cff0cc950965821a38bef1e90c9390533b84915294d8887ed6ca24747bd880",
+      "capture": [
+        "2023-05-10T08:14:19Z"
+      ]
+    }
+  ],
+  "sourceManifest": {
+    "before": "b44639eda6c4f1489bce2dc3474bc000a35f518530bf2d40078d4db15d52346f",
+    "after": "e03681e4e061a1e7f566c4821fe97db995a2fbeab985e163123b3c006036a242"
+  },
+  "groundManifest": {
+    "before": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+    "after": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+    "onlyChangedProperty": "sourceManifestSha256",
+    "identicalTileEntries": 469,
+    "identicalSections": [
+      "bounds",
+      "frame",
+      "shell",
+      "tiles"
+    ]
+  },
+  "courseManifest": {
+    "before": "ed9560fc930b488eb13bfc0f99f39b14a08aacc115bf03fb41b4dd71d9aead0d",
+    "after": "2a13051f6de8042bb4978d9d1edc0a7d453e102e3902d19845fca99549aaabf4",
+    "onlyChangedProperty": "groundManifest"
+  },
+  "pack": {
+    "before": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "after": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032"
+  },
+  "statement": "The assembly was run again after three verified acquisition records were re-pinned. Independent hashes cover the downloaded northern ditch windows. The corrected provenance changes the ground manifest and its course reference. Every other property in the ground and course manifests and every byte of the playing pack agree."
+}

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-12-06T23:57:43.355Z",
-  "finishedAt": "2026-12-06T23:57:44.520Z",
+  "startedAt": "2026-12-07T00:39:15.895Z",
+  "finishedAt": "2026-12-07T00:39:18.172Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -31,7 +31,7 @@
     "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json": "cc0a7b8679f871fde1f0b7897459eeb9d37a4d072f3912603ad03f5f50ac61c9",
     "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "ce84e9a0c5ea771cbf8b571fa2f8630d01ea191725d4a1adca93af9c82b5850c",
     "geo_data/course-v2/tjusta/migration/residual-report.json": "aa965c666dd7a531729fb0f5cd1d6b7161adce7c1a8a6b6a03f9b40aabfffa88",
-    "geo_data/course-v2/tjusta/source-manifest.json": "b44639eda6c4f1489bce2dc3474bc000a35f518530bf2d40078d4db15d52346f",
+    "geo_data/course-v2/tjusta/source-manifest.json": "e03681e4e061a1e7f566c4821fe97db995a2fbeab985e163123b3c006036a242",
     "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8",
     "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json": "254e6bb966cf78790998cae4e1e7f98f5dc2aa3a1deeff7210aa3d7af024ed43",
     "geo_data/course-v2/tjusta/water/water-decisions.json": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628",
@@ -73,8 +73,8 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "de63811b68f32f95827af4c77507989f01cd2939af5a30a7e6cb8db9b29c431d",
+  "fingerprint": "c0e68380a38f794784613faa2062b335984251c6e82791a4d499fc5d2117569b",
   "outputs": {
-    "output/course-workflow/tjusta/stages/sources/sources.json": "bcf353eba8fcc86ed5f880f9627b9e158e11e3bdaa5cf5754788877cdfbdca63"
+    "output/course-workflow/tjusta/stages/sources/sources.json": "31ee080c4f78cde5d2592708f72c0d62a170fb2714b118b96f9e3fd5df6a2348"
   }
 }

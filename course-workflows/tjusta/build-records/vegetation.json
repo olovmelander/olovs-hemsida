@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "vegetation",
   "status": "passed",
-  "startedAt": "2026-12-06T23:57:56.856Z",
-  "finishedAt": "2026-12-06T23:59:15.191Z",
+  "startedAt": "2026-12-07T00:39:42.345Z",
+  "finishedAt": "2026-12-07T00:41:37.290Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -42,7 +42,7 @@
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h16.svg": "2fa1b32ab002d1e99f208edd271a4a175355c625e1d356bc69e1b5bb3cc99853",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h17.svg": "56f64bf1adc256e78390504f9adfd98756ad4b66aaaf9e9dd7ad80187b539b46",
     "output/course-workflow/tjusta/stages/mapping/review/tjusta-h18.svg": "6f7674cd751fc32f10fda80b9823872f9a9e753703b142b719dfb364b08c3295",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "bcf353eba8fcc86ed5f880f9627b9e158e11e3bdaa5cf5754788877cdfbdca63",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "31ee080c4f78cde5d2592708f72c0d62a170fb2714b118b96f9e3fd5df6a2348",
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf.bvch": "02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf",
@@ -524,7 +524,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json": "12b928a5b9442225c530afbc7853d98cd88129e3572acfb0f9772372a938afa0"
   },
-  "fingerprint": "c3fe6e015bad04ce017cd20bc16a75f5c86c6edb9672ccb5e5afa9860a627738",
+  "fingerprint": "e269c143c824b3a0d1c39032e7c7dc983aaf02654a288f1b1ddaf57d11a0e296",
   "outputs": {
     "output/course-workflow/tjusta/stages/vegetation/candidates.json": "8b958013c2cdbde33bd786c100a5d443265755931b32b1344fcf8bd02c4910fb",
     "output/course-workflow/tjusta/stages/vegetation/evidence.json": "2a70a9cda4d34ca34404aeac91ffd9fa5c9adf6b5ff4552e15eecb6c8f2696f3",
