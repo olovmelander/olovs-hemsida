@@ -1,0 +1,220 @@
+{
+  "groundId": "tjusta",
+  "hole": 3,
+  "reviewedOn": "2026-12-07",
+  "question": "The independent 67-sheet reviewer asked whether the object against the eastern edge of the third green was a missing tree, a transient object or only a shadow.",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "servedCandidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+  "crs": "EPSG:3006 horizontal; laser elevations above local bare ground in metres",
+  "observations": [
+    {
+      "role": "east green tree",
+      "easting": 669670.75,
+      "northing": 6611924.75,
+      "signedDistanceToGreenEdgeMetres": 5.468,
+      "laserWithinTwoMetres": {
+        "chm-highest-050": {
+          "finiteCells": 14,
+          "aboveTwoMetres": 8,
+          "maximumHeightMetres": 5.831,
+          "areaAboveTwoSquareMetres": 2.0
+        },
+        "chm-pitfree-050": {
+          "finiteCells": 49,
+          "aboveTwoMetres": 30,
+          "maximumHeightMetres": 5.831,
+          "areaAboveTwoSquareMetres": 7.5
+        }
+      },
+      "currentNearestIncludingUnfilteredStandRepresentatives": {
+        "distance": 10.344965858579904,
+        "easting": 669671.770016484,
+        "northing": 6611914.455443915,
+        "objectHeightMetres": 8.220607343642042,
+        "radiusMetres": 3.0914737683455464,
+        "tile": "l0/10/5",
+        "kind": "stand"
+      },
+      "lockedR2Nearest": {
+        "distance": 0.6176706241609062,
+        "easting": 669671.339,
+        "northing": 6611924.564,
+        "radius": 1.571,
+        "height": 5.831,
+        "type": "conifer",
+        "share": 1
+      }
+    },
+    {
+      "role": "southwest tree control",
+      "easting": 669650.25,
+      "northing": 6611915.75,
+      "signedDistanceToGreenEdgeMetres": 6.123,
+      "laserWithinTwoMetres": {
+        "chm-highest-050": {
+          "finiteCells": 18,
+          "aboveTwoMetres": 11,
+          "maximumHeightMetres": 4.169,
+          "areaAboveTwoSquareMetres": 2.75
+        },
+        "chm-pitfree-050": {
+          "finiteCells": 49,
+          "aboveTwoMetres": 30,
+          "maximumHeightMetres": 4.169,
+          "areaAboveTwoSquareMetres": 7.5
+        }
+      },
+      "currentNearestIncludingUnfilteredStandRepresentatives": {
+        "distance": 2.998547361334388,
+        "easting": 669652.5416242126,
+        "northing": 6611917.683841965,
+        "objectHeightMetres": 3.220042804349214,
+        "radiusMetres": 2.594751766446704,
+        "tile": "l0/10/5",
+        "kind": "stand"
+      },
+      "lockedR2Nearest": {
+        "distance": 0.5331350671350495,
+        "easting": 669650.238,
+        "northing": 6611915.217,
+        "radius": 1.519,
+        "height": 4.169,
+        "type": "conifer",
+        "share": 1
+      }
+    },
+    {
+      "role": "open putting surface control",
+      "easting": 669658,
+      "northing": 6611928,
+      "signedDistanceToGreenEdgeMetres": -7.213,
+      "laserWithinTwoMetres": {
+        "chm-highest-050": {
+          "finiteCells": 15,
+          "aboveTwoMetres": 0,
+          "maximumHeightMetres": 0.0,
+          "areaAboveTwoSquareMetres": 0.0
+        },
+        "chm-pitfree-050": {
+          "finiteCells": 52,
+          "aboveTwoMetres": 0,
+          "maximumHeightMetres": 0.0,
+          "areaAboveTwoSquareMetres": 0.0
+        }
+      },
+      "currentNearestIncludingUnfilteredStandRepresentatives": {
+        "distance": 11.671203144313466,
+        "easting": 669652.5416242126,
+        "northing": 6611917.683841965,
+        "objectHeightMetres": 3.220042804349214,
+        "radiusMetres": 2.594751766446704,
+        "tile": "l0/10/5",
+        "kind": "stand"
+      },
+      "lockedR2Nearest": {
+        "distance": 13.774433454747944,
+        "easting": 669671.339,
+        "northing": 6611924.564,
+        "radius": 1.571,
+        "height": 5.831,
+        "type": "conifer",
+        "share": 1
+      }
+    }
+  ],
+  "sourceRasters": [
+    {
+      "year": 2019,
+      "raster": "course-2019.tif",
+      "originalFileSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "windowEPSG3006": [
+        669636,
+        6611910,
+        669681,
+        6611950
+      ],
+      "sampleSpacingMetres": 0.25,
+      "nativeWindowBytesSha256": "e845fbff5233c8fab5604b7dc0ac61c1243fe4039fa8ccef2c4c86ce7f21c6f5"
+    },
+    {
+      "year": 2021,
+      "raster": "overview-2021.tif",
+      "originalFileSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "windowEPSG3006": [
+        669636,
+        6611910,
+        669681,
+        6611950
+      ],
+      "sampleSpacingMetres": 0.31998687233344275,
+      "nativeWindowBytesSha256": "23a7cc83e5ce91e7be4e8d5794bfa2787a9003f39c6ec7ea5703ffb96551bdde"
+    },
+    {
+      "year": 2023,
+      "raster": "course-2023.tif",
+      "originalFileSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "windowEPSG3006": [
+        669636,
+        6611910,
+        669681,
+        6611950
+      ],
+      "sampleSpacingMetres": 0.25,
+      "nativeWindowBytesSha256": "fcbe640a34e4d1bf2712901ac00505520095f7bfa4426850bee471d2af003a14"
+    },
+    {
+      "year": 2025,
+      "raster": "north-e-2025.tif",
+      "originalFileSha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "windowEPSG3006": [
+        669636,
+        6611910,
+        669681,
+        6611950
+      ],
+      "sampleSpacingMetres": 0.16,
+      "nativeWindowBytesSha256": "e4c8905a3669ee82c9cf5cfe714e74c10fbb463fcdb24379fa451557c73efa59"
+    }
+  ],
+  "laser": {
+    "chm-highest-050": "aaf4d51c7bbabd2f91b7279c70c6439f9428343409052eb964fedf577cb213f2",
+    "chm-pitfree-050": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05"
+  },
+  "sourceFilm": {
+    "source": "Svenska Golfbanor",
+    "filmed": "2025-04-08",
+    "published": "2025-04-14",
+    "url": "https://www.youtube.com/watch?v=urEq4xGfWoE&t=377s",
+    "fileSha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b",
+    "referenceFrames": [
+      {
+        "second": 349,
+        "sha256": "b74f3a3efdfb3fad7cca9db820f7297061ac6b226933e0be7cb6262a25ca5dfa"
+      },
+      {
+        "second": 363,
+        "sha256": "2651ef4db87138132438da98a327711c00b9457d6f12b5fd7bcfa3b842a4a439"
+      },
+      {
+        "second": 377,
+        "sha256": "2f5a651cb8da2f02a1eec399e9a82da9c70419a41cf97cb7a5ac61fd0b9e6457"
+      },
+      {
+        "second": 391,
+        "sha256": "0ebbcbc731752c552379a8029ea589d9a944f67c756d53c8ffb1d0cfbe09047b"
+      },
+      {
+        "second": 398,
+        "sha256": "2bd7105a23fb51f8570c6e24079418e2e6d194673f113f637cdf7ec73cb28ed5"
+      }
+    ],
+    "observation": "The hole guide introduces the third green at 349 s. The putting and reverse views show isolated narrow evergreens at its edges, with a much taller stand behind. The imagery establishes a tree form. No species or exact trunk coordinate is inferred."
+  },
+  "lockedR2": {
+    "detectorSha256": "2653bb80dc4f60fdda78931280c7f80e6580a8e4b802aef7d82f2ad9844adde8",
+    "method": "Run the unchanged locked typed detector and June-photo presence rule over an 80 m source window. Use the same one-to-one radius of 4 m for the identified tree. This local observation does not enter the trained or held-out accuracy scores.",
+    "benchmark": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark-r2.json"
+  },
+  "finding": "The June 2025 dark band on the green is a cast shadow. The small crown at its eastern end persists on all four flights. The April 2021 maximum-height and pit-free canopy, alongside the 2025 filmed round, establish a real greenside tree. The R4 machine course misses it even when every possible stand representative is counted. The ordinary locked replacement detector finds it. Its full held-out recall remains below the required 90%, so the missing tree is an open fault on the registered course."
+}
