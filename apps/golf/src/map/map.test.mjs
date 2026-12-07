@@ -1726,3 +1726,15 @@ describe('islands in a lake', () => {
     expect(paint).toMatch(/islandedPath\(\[item\.ring, \.\.\.item\.islands\]\)/);
   });
 });
+
+it('retains the same wooded island in a mapped field and the clear ground inside a wood', () => {
+  const ring = [[0, 0], [60, 0], [60, 60], [0, 60]];
+  const island = [[12, 12], [36, 12], [36, 36], [12, 36]];
+  const course = courseFor('tjusta', vectors => {
+    vectors.infra.landuse = [{ id: 'field', kind: 'farmland', ring, innerRings: [island] }];
+    vectors.veg = { forest: [{ ring, innerRings: [island] }] };
+  });
+  const expected = island.map(point => course.frame.toWorld(...point));
+  expect(course.features.landuse[0].innerRings).toEqual([expected]);
+  expect(course.features.forest[0].innerRings).toEqual([expected]);
+});

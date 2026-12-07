@@ -24,6 +24,23 @@ test('named practice greens exclude canopy even when generic scenery greens are 
   assert.deepEqual(courseExclusionFeatures({ holes: [], scenery: { greens: [] } }), []);
 });
 
+test('a woodland island remains available to canopy except where a separate field or building covers it', () => {
+  const rect = (west, north, east, south) => [[west, north], [east, north], [east, south], [west, south]]
+    .map(([x, y]) => [ORIGIN.originEasting + x, ORIGIN.originNorthing - y]);
+  const features = courseExclusionFeatures({ infra: { landuse: [
+    { kind: 'farmland', ring: rect(0, 0, 34, 34), innerRings: [rect(8, 8, 28, 28)] },
+    { kind: 'farmyard', ring: rect(15, 15, 20, 20) },
+  ], buildings: [{ ring: rect(23, 23, 25, 25) }] } });
+  for (const ordered of [features, [...features].reverse()]) {
+    const { reason } = rasterizeExclusions(raster(), ordered);
+    const at = (col, row) => reason[row * 40 + col];
+    assert.equal(at(3, 3), reasonForKind('farmland').code);
+    assert.equal(at(10, 10), 0);
+    assert.equal(at(17, 17), reasonForKind('farmland').code);
+    assert.equal(at(24, 24), reasonForKind('building').code);
+  }
+});
+
 function raster(width = 40, height = 40, spacing = 1, fill = 0) {
   return createRaster({ width, height, sampleSpacingMetres: spacing, ...ORIGIN, fill });
 }

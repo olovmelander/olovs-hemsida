@@ -103,6 +103,9 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const placeAll = points => points.map(place);
   const rings = (items, least = 3) => (items ?? []).map(ringOf).filter(ring => validRing(ring, least)).map(placeAll);
 
+  const vegetationAreas = areas => (areas ?? []).filter(area => validRing(ringOf(area))).map(area =>
+    area.innerRings?.length ? { ring: placeAll(area.ring), innerRings: area.innerRings.map(placeAll) } : placeAll(ringOf(area)));
+
   const holes = vectors.holes.map(hole => ({
     n: hole.n,
     par: hole.par,
@@ -176,13 +179,14 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const features = {
     parkedCars: (infra.parking ?? []).flatMap(lot => surveyedParkingSpots(lot, place)),
     landuse: [...(infra.landuse ?? []), ...(far?.landuse ?? [])].filter(item => validRing(item?.ring))
-      .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null })),
-    forest: rings([...(veg.forest ?? []), ...(veg.wood ?? [])]),
-    scrub: rings(veg.scrub),
-    wetland: rings(veg.wetland),
-    openSand: rings(veg.sand),
+      .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null,
+        ...(item.innerRings?.length ? { innerRings: item.innerRings.filter(ring => validRing(ring)).map(placeAll) } : {}) })),
+    forest: vegetationAreas([...(veg.forest ?? []), ...(veg.wood ?? [])]),
+    scrub: vegetationAreas(veg.scrub),
+    wetland: vegetationAreas(veg.wetland),
+    openSand: vegetationAreas(veg.sand),
     ...islanded, hardstandingSurfaces,
-    rock: rings(veg.rock),
+    rock: vegetationAreas(veg.rock),
     water: [...(vectors.water ?? []), ...surveyedWater, ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), ...(item.id ? { id: item.id } : {}), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),

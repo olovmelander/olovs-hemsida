@@ -398,6 +398,7 @@ strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or
 
 | Do | Tool |
 | --- | --- |
+| Field islands in the source, compiler and served pack | Compile and course quality compare each mapped land-use island to its dated input. The vegetation exclusion mask and both players preserve those islands, including wooded ground inside a farmland relation. |
 | Compile each routing | `node packages/course-geo/mapping/compile-grid-course.mjs --config <build>/mapping/course-input.json` |
 | Inventory the models in the source records | `$PX node packages/course-geo/inventory-models.mjs --ground <ground>` |
 

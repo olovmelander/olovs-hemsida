@@ -11,7 +11,7 @@ import { registerBanguide, transformPixelToEpsg3006, projectPixelAnnotations } f
 import { checkExportedFairways } from './fairway-edge-export.mjs';
 import { assessGreenEdges, greenEdgeAssessment } from './green-edge.mjs';
 import { assessFairwayEdges, fairwayEdgeAssessment } from './fairway-edge.mjs';
-import { compileGridCourse, assertNoEpsg3006Leakage } from './compile-grid-course.mjs';
+import { compileGridCourse, assertNoEpsg3006Leakage, landuseIslandErrors } from './compile-grid-course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -477,6 +477,11 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
     contextGeoJson: { type: 'FeatureCollection', crs, features: [
       { type: 'Feature', id: 'tagged-drain', properties: { tags: { waterway: 'drain', width: '4.4' } },
         geometry: { type: 'LineString', coordinates: [[E(45), N(20)], [E(55), N(20)]] } },
+      { type: 'Feature', id: 'copse', properties: { tags: { landuse: 'forest' } }, geometry: {
+        type: 'MultiPolygon', coordinates: [[rect(15, 15, 50, 50), rect(20, 20, 30, 30)], [rect(70, 50, 75, 55)]],
+      } },
+      { type: 'Feature', id: 'field', properties: { tags: { landuse: 'farmland' } },
+        geometry: { type: 'Polygon', coordinates: [rect(0, 0, 60, 60), rect(20, 20, 35, 40)] } },
       { type: 'Feature', id: 'b1', properties: { tags: { building: 'semidetached_house', 'building:levels': '2' } }, geometry: { type: 'Polygon', coordinates: [rect(70, 70, 80, 80)] } },
       { type: 'Feature', id: 'p1', properties: { tags: { amenity: 'parking' } }, geometry: { type: 'Polygon', coordinates: [rect(90, 70, 110, 80)] } },
       { type: 'Feature', id: 's1', properties: { tags: { highway: 'service' } }, geometry: { type: 'LineString', coordinates: [[E(0), N(120)], [E(40), N(120)]] } },
@@ -501,6 +506,14 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   assert.equal('cars' in model.infra.parking[0], false);
   assert.equal(model.infra.tracks[0].kind, 'service');
   assert.equal(model.streams.find(stream => stream.id === 'tagged-drain').w, 4.4, 'both stream renderers take a full width in metres');
+  assert.deepEqual(model.infra.landuse.find(area => area.id === 'copse-p0').innerRings, model.vegetation.forest[0].innerRings);
+  assert.ok(Array.isArray(model.vegetation.forest[1]));
+  assert.deepEqual(model.infra.landuse.find(area => area.id === 'field').innerRings,
+    [[[20, 20], [35, 20], [35, 40], [20, 40]]]);
+  const context = { features: [{ id: 'field', properties: { tags: { landuse: 'farmland' } },
+    geometry: { type: 'Polygon', coordinates: [rect(0, 0, 60, 60), rect(20, 20, 35, 40)] } }] };
+  assert.deepEqual(landuseIslandErrors(context, frame, model.infra.landuse), []);
+  assert.match(landuseIslandErrors(context, frame, [{ id: 'field', ring: model.infra.landuse[0].ring }])[0], /field:.*island/);
   assert.equal(model.scenery.fairways.length, 1);
   // a range's bay line becomes its bays, one every pitch along the line and across its bends, and is no mapped feature
   assert.deepEqual(model.scenery.rangeFacilities.bays.map(([x]) => x), [20, 23, 26, 29, 32]);

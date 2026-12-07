@@ -92,6 +92,33 @@ function projectPolygonRings(feature, local, { allowHoles = false } = {}) {
   });
 }
 
+// The context importer emits polygon parts. An explicitly supplied MultiPolygon
+// carries the same local part identity through compilation and verification.
+function contextParts(feature) {
+  if (feature.geometry.type !== 'MultiPolygon' || !feature.properties?.tags?.landuse) return [feature];
+  return feature.geometry.coordinates.map((coordinates, part) => ({
+    ...feature, id: `${feature.id}-p${part}`, geometry: { type: 'Polygon', coordinates },
+  }));
+}
+
+export function landuseIslandErrors(context, frame, landuse, vegetation) {
+  const local = makeLocalProjector(frame);
+  const compiled = new Map((landuse ?? []).map(area => [area.id, area]));
+  const errors = [];
+  for (const feature of context.features.flatMap(contextParts)) {
+    const { geometry, properties, id } = feature;
+    if (!properties?.tags?.landuse || geometry.type !== 'Polygon' || geometry.coordinates.length < 2) continue;
+    const [outer, ...islands] = projectPolygonRings(feature, local, { allowHoles: true });
+    const expected = JSON.stringify(islands);
+    const forest = vegetation && properties.tags.landuse === 'forest';
+    const woodland = forest && vegetation.forest?.find(area => JSON.stringify(area.ring ?? area) === JSON.stringify(outer));
+    if (JSON.stringify(compiled.get(id)?.innerRings) !== expected || (forest && JSON.stringify(woodland?.innerRings) !== expected)) {
+      errors.push(`${id}: compiled ${properties.tags.landuse} lost or moved one of its ${islands.length} source islands`);
+    }
+  }
+  return errors;
+}
+
 export function validateGuideNotes(guide, expectedHoles) {
   if (guide?.schemaVersion !== 1 || !Array.isArray(guide.holes) || guide.holes.length !== expectedHoles) {
     throw new Error(`guide-notes requires schemaVersion 1 and ${expectedHoles} holes`);
@@ -544,7 +571,7 @@ export function compileGridCourse({
 
   // OSM context (buildings, roads, streams, parking, landcover)
   if (contextGeoJson) {
-    for (const f of requireEpsg3006Collection(contextGeoJson, 'context')) {
+    for (const f of requireEpsg3006Collection(contextGeoJson, 'context').flatMap(contextParts)) {
       const t = f.properties?.tags || {};
       const g = f.geometry;
       const id = f.id;
@@ -564,9 +591,11 @@ export function compileGridCourse({
           });
         }
         if (t.amenity === 'parking') infra.parking.push({ id, ring, surface: t.surface || 'unknown', ...(mappedOnly ? { cars: false } : {}) });
-        if (t.landuse) infra.landuse.push({ id, ring, kind: t.landuse });
+        if (t.landuse) infra.landuse.push({ id, ring, kind: t.landuse, ...(rings.length > 1 ? { innerRings: rings.slice(1) } : {}) });
         const vegKind = t.landuse === 'forest' ? 'forest' : t.natural === 'bare_rock' ? 'rock' : t.natural;
-        if (Object.hasOwn(vegetation, vegKind)) vegetation[vegKind].push(ring);
+        if (Object.hasOwn(vegetation, vegKind)) {
+          vegetation[vegKind].push(rings.length > 1 ? { ring, innerRings: rings.slice(1) } : ring);
+        }
       } else if (g.type === 'LineString') {
         const line = g.coordinates.map(local);
         if (t.highway && !['platform', 'construction', 'proposed'].includes(t.highway)) {
@@ -645,6 +674,10 @@ export function compileGridCourse({
   assertNoEpsg3006Leakage(model);
   const mowingErrors = surveyedRangeBedErrors(model, mowingSurveys);
   if (mowingErrors.length) throw Error(slug + ': ' + mowingErrors.join(' / '));
+  if (contextGeoJson) {
+    const errors = landuseIslandErrors(contextGeoJson, frame, model.infra.landuse, model.vegetation);
+    if (errors.length) throw Error(errors.join('\n'));
+  }
 
   // Build GPK1 compatibility HF0 (4 m) + HF1 (vista) directly from measured Float32 arrays
   const hf0Span = Math.min(hf0SpanMetres, (fineTerrain.side - 1) * fineTerrain.spacing);

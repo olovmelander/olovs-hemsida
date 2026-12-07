@@ -20,6 +20,7 @@
  *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public] [--phase before-bake|after-bake]
  */
 import fs from 'node:fs';
+import { landuseIslandErrors } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { execFileSync } from 'node:child_process';
 import { digest, fileDigest } from '../packages/course-workflow/io.mjs';
 import { preparedWaterIdentity } from '../apps/golf/src/engine/prepared-water.mjs';
@@ -171,6 +172,14 @@ export function checkGroundQuality({
     }
     const { vectors, header } = readPackVectors(path.join(publicRoot, packEntry.packUrl));
     errors.push(...surveyedRangeBedErrors(vectors, mowingSurveys).map(message => entry.slug + ': ' + message));
+    const inputPath = packEntry.build && path.join(repoRoot, packEntry.build, 'mapping/course-input.json');
+    if (inputPath && fs.existsSync(inputPath)) {
+      const input = readJson(inputPath);
+      if (input.context) {
+        const context = readJson(path.resolve(path.dirname(inputPath), input.context));
+        errors.push(...landuseIslandErrors(context, input.frame, vectors.infra?.landuse, vectors.veg).map(error => `${entry.slug}: ${error}`));
+      }
+    }
     let draw = null;
     if (crossing) {
       const buildDir = path.join(repoRoot, packEntry.build);
