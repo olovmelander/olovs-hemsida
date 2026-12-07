@@ -180,13 +180,16 @@ export function facilityReadiness(ground, { root=ROOT, privateRoot=process.env.C
       const measured=survey?.poles.map(({id,centre,heightMetres})=>({id,centre,heightMetres}));
       if (!eq(measured,inv.equipment.poles)) errors.push('range pole inventory differs from its surveyed footing and height receipt');
     }
-    if (inv.equipment.officialPhotoSurvey) {
-      const survey = json(path.join(root, inv.equipment.officialPhotoSurvey));
-      for (const photo of inv.photos.filter(p => p.nativeCrop)) {
-        const original = survey.sources.find(s => s.url === photo.source);
-        if (!original || original.originalSha256 !== photo.sourceSha256 || !eq(photo.nativeCrop, survey.crops[photo.id])) {
-          errors.push(photo.id + ': native photo crop differs from the original in the acquisition survey');
-        }
+    for (const photo of inv.photos.filter(p => p.nativeCrop)) {
+      if (photo.originalSurvey && !inv.surveys.some(s => s.file === photo.originalSurvey)) {
+        errors.push(photo.id + ': photo refers to an unpinned acquisition survey');
+        continue;
+      }
+      const source = photo.originalSurvey ?? inv.equipment.officialPhotoSurvey;
+      const survey = source && json(path.join(root, source));
+      const original = survey?.sources?.find(s => s.url === photo.source);
+      if (!original || original.originalSha256 !== photo.sourceSha256 || !eq(photo.nativeCrop, survey.crops?.[photo.id])) {
+        errors.push(photo.id + ': native photo crop differs from the original in the acquisition survey');
       }
     }
     for (const survey of inv.surveys) {

@@ -12,9 +12,9 @@
   "heightDatum": "RH2000"
  },
  "asset": {
-  "url": "models/tjusta/facilities-0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670.glb",
-  "sha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
-  "bytes": 166332
+  "url": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+  "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+  "bytes": 201844
  },
  "replacesRangeFacilities": false,
  "replacesCourtyard": false,
@@ -431,21 +431,21 @@
     "min": [
      29.37,
      20.625,
-     -60.63
+     -60.79
     ],
     "max": [
-     30.2,
+     30.695,
      36.51,
-     -60.23
+     -60.07
     ]
    },
    "excludeVegetation": true,
-   "triangles": 106,
+   "triangles": 746,
    "evidence": {
     "levels": "Laserdata Skog 2021-04-17: separate upper return at 36.51 m RH 2000",
     "plan": "narrow upright northwest of the silo; distinct long shadows across dated flights",
-    "walls": "8 April 2025 H9 film at 16:45: narrower rust-coloured column with an exposed upper side rail",
-    "estimated": "shaft width, rail orientation and spacing, hidden foot, material and purpose; title unverified"
+    "walls": "H9 film at 16:45 and the farm machinery photograph: rust-coloured shaft with a narrow ladder, wider upper guard and open head frame",
+    "estimated": "hardware elevations and plan depths from two projected views; narrow ladder shown to the lower visible band of the April roof. Lower access, foot and purpose unverified"
    },
    "mapSourceMesh": true
   },
