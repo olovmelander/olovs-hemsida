@@ -339,6 +339,23 @@ test('the reviewed import publishes decided trees with their type and play zone,
     rows: parseCandidateCsv(csv.replace('650180.5,6640060.5', '650020.5,6640060.5')),
     scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY, ground, readAsset, review: 'test',
   }), /outside the reviewed scope/);
+  // The next detector generation can carry a photographed tree through a reviewed import.
+  const { compileObjectChunks } = await import('./object-compiler.mjs');
+  const surveyed = { ...conifer, sourceId: 'surveyed-fairway-laser-test', placementMethod: 'survey' };
+  const surveyChunk = compileObjectChunks({ groundId: ground.groundId, tiles: ground.tiles, records: [surveyed] })
+    .chunks.find(chunk => chunk.tileId === scoped.tileId);
+  const surveyGround = { ...ground, tiles: ground.tiles.map(tile => tile.id === scoped.tileId
+    ? { ...tile, layers: { ...tile.layers, objects: surveyChunk.reference } } : tile) };
+  const retain = row => compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [row],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground: surveyGround, readAsset: url => url === surveyChunk.reference.url ? surveyChunk.bytes : readAsset(url),
+    review: 'reviewed candidates (test)',
+  });
+  const retainedRow = { ...rows[0], decision: 'retain', source: 'surveyed-baseline' };
+  assert.deepEqual((await retain(retainedRow)).records, [surveyed]);
+  await assert.rejects(() => retain({ ...retainedRow, easting: retainedRow.easting + 1 }), /differs from the baseline/);
+  await assert.rejects(() => retain({ ...retainedRow, id: rows[1].id }), /differs from the baseline/);
   /* an optional species column: a measured pine or spruce refines a conifer, and the chunk says so */
   const { TREE_SPECIES_FEATURE } = await import('../object-registry.mjs');
   const withSpecies = csv.split('\n').map((line, i) => (i === 0 ? `${line},species` : line ? `${line},${i === 1 ? 'pine' : ''}` : line)).join('\n');

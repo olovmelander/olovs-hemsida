@@ -15,7 +15,7 @@
      --round <id>        a reference round other than the config's activeRound
      --cache <dir>       derived rasters, panels and candidates (default: the config's cacheDir)
      --raw <dir>         the acquired laser and orthophoto cache to READ (default: --cache)
-     --population-root <dir>  benchmark the shared ground registered in this staged public directory
+     --population-root <dir>  use this staged ground for benchmarking or as the identity baseline for candidates
      --review-dir <dir>  the review directory to write (default: the config's reviewDir)
 
    Stage options:
@@ -24,7 +24,9 @@
      reference  --prepare [--only w1,w2] [--mpp 0.12] [--native] | --freeze [--note text] [--interpreter text]
      photo-detect [--only s1,s2 | --redo-all] [--reexport]   (GPU; by default keeps every source an earlier record holds unchanged)
      benchmark  --tune | --types | --subtypes | --score | --gate   (none: whatever is missing, then the gate)
+     candidates [--group-review file] (decisions on photographed laser peaks)
      review     --only spots|types|screens|holds|mix
+                --only groups [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
                 [--pending-owner] (stage a round whose remaining blockers are the owner's own decisions, covered by a
                 pendingOwnerApprovals record: labelled pending everywhere, never an exception)
@@ -114,7 +116,7 @@ async function main(argv) {
   const result = await module.run(ctx, options);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(`\n[${options.stage}] ${result.status.toUpperCase()} in ${seconds} s\n${result.message}`);
-  if (result.status === 'done') {
+  if (result.status === 'done' && !(options.stage === 'review' && options.only === 'groups')) {
     const next = nextStage(options.stage);
     if (next) console.log(`next: node tools/tree-pipeline.mjs --ground ${ctx.groundId} --stage ${next.name}`);
   }

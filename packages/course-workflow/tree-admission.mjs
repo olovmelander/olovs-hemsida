@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { configPath, loadGroundConfig } from '../../tools/tree-pipeline/config.mjs';
-import { gateReport, loadReference, scoreWindows } from '../../tools/tree-pipeline/benchmark.mjs';
+import { gateReport, loadReference, samplePlayerPopulation, scoreWindows } from '../../tools/tree-pipeline/benchmark.mjs';
+import { readReceipt } from '../../tools/tree-pipeline/receipts.mjs';
 import { HELD_OUT_GATE } from '../../tools/tree-pipeline/gate.mjs';
 import { previouslyAccepted, treePromotion } from '../../tools/tree-pipeline/promotion.mjs';
 import { digest, readJson, safePath } from './io.mjs';
-import { publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
+import { publishedGround, publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
 import { parseCandidateCsv, REVIEWED_PLACED_DECISIONS } from '../course-v2/vegetation/compile-vegetation.mjs';
 
 export function retainedPlacements(config) {
@@ -50,17 +51,44 @@ function verifyReleasedTrees(ctx, candidateRoot, reviewed, reference, report) {
   }
 }
 
+// The registry and the two player planters are separate consumers. Residual
+// stands and play-surface exclusions can change the drawn population.
+export function verifyPlayerPlacements(ctx, reference, sampled, benchmark, minimum) {
+  const role = ctx.round.evaluationRole;
+  const ids = reference.windows.windows.filter(w => w.role === role).map(w => w.id);
+  const names = ctx.config.courseSlugs.flatMap(slug => ['player-detailed:' + slug, 'player-map:' + slug]).sort();
+  if (!names.length || !isDeepStrictEqual(sampled.names, names) ||
+      !isDeepStrictEqual(benchmark.playerPopulation?.methods, names) ||
+      sampled.sha256 !== benchmark.playerPopulation?.sha256) {
+    throw Error('freeze and score both staged player populations before releasing the trees');
+  }
+  for (const name of names) {
+    const score = scoreWindows(reference, sampled.methods[name], ids);
+    const recorded = benchmark.results?.[name]?.[role];
+    if (!recorded || ['tp', 'missed', 'extra'].some(k => recorded[k] !== score[k])) {
+      throw Error(name + ': drawn tree counts differ from the frozen benchmark');
+    }
+    if (!score.tp || score.tp / (score.tp + score.extra) < minimum.precision ||
+        score.tp / (score.tp + score.missed) < minimum.recall) {
+      throw Error(name + ': drawn trees miss the release threshold (' + score.tp + ' matched, ' + score.extra + ' extra, ' + score.missed + ' missed)');
+    }
+  }
+}
+
 function verifyReleaseSample(ctx, report, retained) {
   const benchmark = readJson(ctx.root, report.benchmark.path);
   const reference = loadReference(ctx);
   const detector = fs.readFileSync(ctx.reviewFile(ctx.sampleFile('detector-lock')));
+  const lock = JSON.parse(detector);
+  if (!lock.playerPopulation || !isDeepStrictEqual(benchmark.playerPopulation, lock.playerPopulation) ||
+      lock.populationGroundManifest !== benchmark.publishedGroundManifest) throw Error('the player benchmark differs from the frozen population');
   const { tp, missed, extra, precision, recall } = report.gate.measured;
   const rounded = value => Math.round(value * 1000) / 1000;
   if (![tp, missed, extra].every(n => Number.isInteger(n) && n >= 0) || rounded(tp / (tp + extra)) !== precision || rounded(tp / (tp + missed)) !== recall) {
     throw Error('the held-out precision and recall differ from the matched, extra and missed tree counts');
   }
   if (benchmark.round !== ctx.round.id || digest(detector) !== benchmark.detectorLockSha256 ||
-      JSON.parse(detector).referenceLockSha256 !== reference.lockSha256 ||
+      lock.referenceLockSha256 !== reference.lockSha256 ||
       !isDeepStrictEqual(benchmark.referenceLock, reference.lock.hashes) ||
       reference.lock.counts[ctx.round.evaluationRole]?.scored !== report.gate.measured.scored) {
     throw Error('the passing score or exception must match the frozen detector and independently marked source sample');
@@ -81,6 +109,18 @@ function verifyReleaseSample(ctx, report, retained) {
       throw Error(`the source windows of the previously scored ${pin.round} benchmark changed`);
     }
     spent.push(...JSON.parse(windows).windows);
+  }
+  const receipt = readReceipt(ctx, 'candidates');
+  const groupPath = receipt?.result?.groupReview;
+  if (groupPath && receipt.result.round === ctx.round.id) {
+    const groupFile = safePath(ctx.root, groupPath);
+    const pin = receipt.inputs.find(input => input.path === groupPath);
+    const bytes = fs.readFileSync(groupFile);
+    if (!pin || digest(bytes) !== pin.sha256) throw Error('reviewed crown group evidence changed');
+    const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
+    for (const { bbox: [west, south, east, north] } of JSON.parse(bytes).groups) {
+      spent.push({ bbox: [west - radius, south - radius, east + radius, north + radius] });
+    }
   }
   const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   if (!unseen.length || unseen.some(window => spent.some(previous => overlaps(window.bbox, previous.bbox)))) {
@@ -119,7 +159,17 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
     if (promoted.status === 'automatic') {
       return [`${groundId} tree release blocked: ${ctx.round.id} evaluates a detector, but this candidate still uses automatic planting. Stage the reviewed candidates covered by that benchmark.`];
     }
-    verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report);
+    if (vegetation.reviewed) verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report);
+    const candidate = { ...ctx, paths: { ...ctx.paths, publicDir: safePath(ctx.root, candidateRoot) } };
+    const benchmark = readJson(ctx.root, report.benchmark.path);
+    if (publishedGround(candidate).groundManifestUrl !== benchmark.publishedGroundManifest) {
+      throw Error('the staged ground differs from the one scored in both players');
+    }
+    const sampled = samplePlayerPopulation(candidate, reference);
+    verifyPlayerPlacements(ctx, reference, sampled, benchmark, report.verdict.ownerException ? {
+      precision: report.gate.measured.tp / (report.gate.measured.tp + report.gate.measured.extra),
+      recall: report.gate.measured.tp / (report.gate.measured.tp + report.gate.measured.missed),
+    } : HELD_OUT_GATE);
     return [];
   } catch (error) {
     return [`${groundId} tree release evidence: ${error.message}`];

@@ -44,6 +44,14 @@ node tools/tree-pipeline.mjs --ground <id> --stage <stage>
 | `review` | person and owner | Spot panels, the species spot check, screened-crown chips, `species-mix.json` and `review-checklist.json`. |
 | `publish` | gate | Gate PASS or the owner's recorded exception, a closed checklist and unchanged receipts; then a staging root, never the live one. |
 
+### Touching tree crowns
+
+Run `review --only groups` after the candidates stage to list possible splits and merges across the ground. Each queue entry has one owner window. Run `review --only groups --bbox west,south,east,north` on a listed window. The clean and numbered sheets show the laser, the native leaf-off photo and the native leaf-on photo. Photo markers use the measured displacement for the height of each peak. The files stay in the private tree cache.
+
+Generate all review windows from the same unedited detector run. Record a group only when the dated views establish a count. In the decision file, copy the window, source hashes and detector owner IDs from `peaks.json`. Set `keep` to the laser **cell** of each distinct tree, using the numbered peaks to find the cells. Include the observation that supports the decision. Unresolved pairs keep their existing placement. The candidates stage verifies the sources and partitions the existing footprint among the selected peaks. Positive surveyed landmarks retain their source, ID and measured footprint when the detector changes.
+
+Use `candidates --population-root <staged-public> --group-review <decision-file>` to apply the decisions against the same registry the compiler will replace. Use the existing cache and review-directory options to keep development runs separate. Course Doctor replays the locked population on the fresh evaluation plots in both players at final admission. Tjusta’s first trial removed two extras on 230 development crowns. [Tjusta decisions](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/development-crown-group-merges.json)
+
 **Rules the pipeline enforces.**
 
 - Lantmäteriet's laser and photos, and since 25 November 2026 (the owner's decision) also

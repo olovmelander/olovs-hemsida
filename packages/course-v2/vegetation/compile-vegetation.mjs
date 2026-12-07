@@ -18,7 +18,7 @@
    individuals' crowns and the semantic exclusions removed), published as its
    own chunk kind.                                                            */
 import fs from 'node:fs';
-import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE } from '../object-registry.mjs';
+import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE, isSurveyedFairwayTree, isSurveyedIsolatedCrown } from '../object-registry.mjs';
 import { matchIsolatedCrowns, subtractIsolatedCrowns } from './isolated-crowns.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -649,6 +649,8 @@ export async function compileReviewedVegetation({
     const records = readChunk(await readAsset(tile.layers.objects.url)).content.records;
     (inScope(tile) ? replacedRecords : retainedRecords).push(...records);
   }
+  const surveyedById = new Map(replacedRecords.filter(record => isSurveyedFairwayTree(record) || isSurveyedIsolatedCrown(record))
+    .map(record => [record.id, record]));
   const retainedIds = new Set(retainedRecords.map(record => record.id));
   const seen = new Set();
   const records = [];
@@ -667,6 +669,16 @@ export async function compileReviewedVegetation({
     if (!base || base.nodata) { baseHeightMisses.push(row.id); continue; }
     const zone = provisionalZone(row.easting, row.northing, geometry.holes || [], zones);
     const { sourceId, capturedAt } = sourceIdFor(campaigns, row.easting, row.northing);
+    if (row.source === 'surveyed-baseline') {
+      const record = surveyedById.get(row.id);
+      if (!record || row.decision !== 'retain' || ['easting','northing','radiusMetres','objectHeightMetres'].some(k => row[k] !== record[k]) ||
+          (record.subtype ?? 'unknown') !== row.type) throw Error(row.id + ': surveyed placement differs from the baseline record');
+      records.push({ ...record, heightRH2000: round(base.heightRH2000), play: row.play, typeConfidence: record.typeConfidence ?? null });
+      counts.placed++;
+      counts.byType[row.type] = (counts.byType[row.type] || 0) + 1;
+      counts.byPlay[row.play] = (counts.byPlay[row.play] || 0) + 1;
+      continue;
+    }
     const confidence = REVIEWED_CONFIDENCE[row.source];
     if (!Number.isFinite(confidence)) throw new Error(`${row.id}: unknown source ${row.source}`);
     records.push(treeRecord({

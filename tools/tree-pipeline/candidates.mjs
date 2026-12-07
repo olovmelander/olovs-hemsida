@@ -59,6 +59,10 @@ import { buildingMask, buildingRings, nearPlay, playGeometry } from './geometry.
 import { readCampaigns } from './acquire.mjs';
 import { partBoxes, partIndexAt } from './laser-parts.mjs';
 import { publishedGround, publishedPopulation } from './published-population.mjs';
+import { subtractIsolatedCrowns } from '../../packages/course-v2/vegetation/isolated-crowns.mjs';
+import { retainedSurvey } from './retained-survey.mjs';
+import { applyGroupReviews, sha256 } from './crown-groups.mjs';
+import { groupPhotos } from './crown-group-panels.mjs';
 import { writeReceipt } from './receipts.mjs';
 
 const round = (v, d = 2) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -87,7 +91,7 @@ export function presenceScore(june, scale) {
   return round(0.4 * veg + 0.4 * texture + 0.2 * shade, 3);
 }
 
-export function buildCandidates(ctx) {
+export function buildCandidates(ctx, { groupReviewFile = null } = {}) {
   const started = performance.now();
   /* evidence keys name each photo by its month and year (april2021, june2025) */
   const leafOffKey = photoEvidenceKey(ctx.leafOff), presenceKey = photoEvidenceKey(ctx.presence);
@@ -130,6 +134,15 @@ export function buildCandidates(ctx) {
       ? detectTreesTyped(grid, chm.values, typeMapEarly, lock.selected.parameters)
       : detectTreesV2(grid, chm.values, { parameters: lock.selected.parameters });
   if (refined) console.log(`refined: ${detected.suppressed} suppressed tops refereed, ${detected.recovered} recovered${fused ? `, ${detected.confirmed} confirmed by a photo crown` : ''}${detected.split ? `, ${detected.split} split from crowns too wide for one tree` : ''}`);
+  const groupFile = groupReviewFile ?? ctx.reviewFile(ctx.sampleFile('crown-group-review'));
+  if (groupReviewFile && !fs.existsSync(groupFile)) throw Error('Crown group review missing: ' + groupFile);
+  const groupInputs = [];
+  if (fs.existsSync(groupFile)) {
+    const review = JSON.parse(fs.readFileSync(groupFile));
+    groupInputs.push(groupFile, ctx.reviewFile('relief-displacement.json'));
+    applyGroupReviews(detected, chm, review, { groundId: ctx.groundId, detectorSha256: sha256(fs.readFileSync(lockPath)),
+      photos: (bbox, tops) => groupPhotos(ctx, bbox, tops).map(photo => photo.pin) });
+  }
   const position = c => (typed ? c.position : lock.selected.position === 'centroid' ? c.centroid : c.apex);
   const positionWord = typed ? 'per-type position (conifer and broadleaf: crown centroid)' : lock.selected.position;
   /* owned by the inner window as the table records it (2 decimals): a crown
@@ -203,9 +216,13 @@ export function buildCandidates(ctx) {
   };
   /* presence scale from the reference crowns' June statistics (all present) */
   const typeExamples = typeRule.examplesTable;
-  const referencePath = ctx.reviewFile(ctx.sampleFile('reference', 'geojson'));
-  const reference = JSON.parse(fs.readFileSync(referencePath, 'utf8')).features.filter(f => f.properties.scored);
-  const refJune = reference.map(f => photoDisc(m25, f.properties.easting, f.properties.northing, (f.properties.segment?.equivalentRadiusMetres || 2) + displacementAllowance(f.properties.heightMetres))).filter(Boolean);
+  // The placement pass can run before a new evaluation is annotated. Estimate
+  // its photo thresholds only from the fixed type-training round's calibration.
+  const referencePath = ctx.reviewFile(ctx.sampleFile('reference', 'geojson', ctx.config.typeRule.round));
+  const calibration = JSON.parse(fs.readFileSync(referencePath, 'utf8')).features
+    .filter(f => f.properties.scored && f.properties.role === 'calibration');
+  const refJune = calibration.map(f => photoDisc(m25, f.properties.easting, f.properties.northing, (f.properties.segment?.equivalentRadiusMetres || 2) + displacementAllowance(f.properties.heightMetres))).filter(Boolean);
+  if (!refJune.length) throw Error('Presence calibration requires dated photo coverage of the type-training calibration crowns');
   const median = values => { const s = [...values].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
   const scale = { vegetatedShare: median(refJune.map(j => j.vegetatedShare)), nirTexture: median(refJune.map(j => j.nirTexture)), darkShare: median(refJune.map(j => j.darkShare)) };
   const refScores = refJune.map(j => presenceScore(j, scale)).sort((a, b) => a - b);
@@ -220,7 +237,7 @@ export function buildCandidates(ctx) {
   const keyOf = (e, n) => `${e.toFixed(1)}_${n.toFixed(1)}`;
   const screened = [];
   const holds = [];
-  const trees = crowns.map(crown => {
+  let trees = crowns.map(crown => {
     const at = position(crown);
     const returns = returnMetrics.get(crown.id);
     const radius = crown.equivalentRadiusMetres + displacementAllowance(crown.heightMetres);
@@ -250,6 +267,7 @@ export function buildCandidates(ctx) {
         structureSuspect: Boolean(structure),
         closedness: round(closed, 2), [shadowLeafOffKey]: round(shadow21, 3), [shadowPresenceKey]: round(shadow25, 3),
         fellingScreen,
+        ...(crown.groupObservation ? { groupObservation: crown.groupObservation } : {}),
         ...(crown.recovered ? { recoveredTop: 'a top the type-aware detector suppressed, taken back on its laser cone and apex and a separate crown in the photo' } : {}),
       },
       source: 'detector',
@@ -431,7 +449,13 @@ export function buildCandidates(ctx) {
   const population = publishedPopulation(ctx, { bbox: [W.minEasting, W.minNorthing, W.maxEasting, W.maxNorthing], groundManifestUrl: baselineManifest });
   const allRecords = publishedPopulation(ctx, { groundManifestUrl: baselineManifest }).records;
   let sequence = allRecords.reduce((max, r) => Math.max(max, parseTreeId(r.id)?.sequence || 0), 0);
-  const records = population.records;
+  const retained = retainedSurvey(ctx, population.records);
+  const reserved = new Set(retained.entries.map(({ record }) => record.id));
+  const records = population.records.filter(record => !reserved.has(record.id));
+  // An individual can share a low canopy with its neighbour. Only the
+  // measured cells of the confirmed tree can supersede a fresh proposal.
+  if (reserved.size) trees = trees.filter(t => !retained.entries.some(({ crown }) =>
+    crown.contains(t.easting, t.northing) && crown.contains(t.apex.easting, t.apex.northing)));
   const pass1 = matchOneToOne(records, trees, 1.5);
   const recordFor = new Map();
   for (const m of pass1.matches) recordFor.set(m.pi, { record: records[m.ri], distance: m.d, pass: 1 });
@@ -564,6 +588,12 @@ export function buildCandidates(ctx) {
       ...(lineage.has(r.id) ? { lineage: { previousGenerationId: lineage.get(r.id), previousGeneration: lineageConfig.label } } : {}),
     });
   }
+  for (const { record, crown } of retained.entries) {
+    out.push({ id: record.id, decision: 'retain', source: 'surveyed-baseline', easting: record.easting, northing: record.northing,
+      objectHeightMetres: record.objectHeightMetres, radiusMetres: record.radiusMetres, heightRH2000: record.heightRH2000,
+      play: record.play ?? playOf(record.easting, record.northing), type: record.subtype ?? 'unknown',
+      typeConfidence: record.typeConfidence ?? null, evidence: { observation: crown.id, baselineManifest } });
+  }
   /* counts */
   const count = (list, key) => list.reduce((a, t) => { const k = key(t); a[k] = (a[k] || 0) + 1; return a; }, {});
   const placed = out.filter(t => ['retain', 'adjust', 'add'].includes(t.decision));
@@ -575,7 +605,7 @@ export function buildCandidates(ctx) {
     innerWindowEpsg3006: [W.minEasting, W.minNorthing, W.maxEasting, W.maxNorthing],
     detectorLockSha256: lock.selected,
     publishedGroundManifest: population.groundManifestUrl,
-    today: { individualRecords: records.length, standTreesHighQuality: population.standTrees.length, total: records.length + population.standTrees.length },
+    today: { individualRecords: population.records.length, standTreesHighQuality: population.standTrees.length, total: population.records.length + population.standTrees.length },
     notPlacedOrRemovedByReview: count(out.filter(t => t.decision === 'not-placed' || (t.decision === 'remove' && /felled|not a tree/.test((t.reasons || [''])[0]))), t => `${t.decision}:${/felled/.test(t.reasons[0]) ? `felled after ${laserYear}` : 'not a tree'}`),
     candidates: { total: out.length, byDecision: count(out, t => t.decision), placedTrees: placed.length, placedByType: count(placed, t => t.type), placedBySource: count(placed, t => t.source), holdByReason: count(out.filter(t => t.decision === 'hold'), t => { const r = (t.reasons || ['?'])[0]; return /pole-like/.test(r) ? 'pole-like crown' : /crown disc \(roof, vehicle/.test(r) ? `no ${presenceLabel} vegetation (unreviewed)` : /crown disc, reviewed/.test(r) ? `no ${presenceLabel} vegetation (reviewed unclear)` : /building, reviewed/.test(r) ? 'on a mapped building (reviewed unclear)' : /played surface/.test(r) ? 'crown over a played surface' : /building/.test(r) ? 'on a mapped building' : /structure/.test(r) ? 'structure suspect' : /felling/.test(r) ? 'felling screen' : /mapped (water|road|path|railway)/.test(r) ? 'on water, road or path' : /no placed crown/.test(r) ? 'record without crown' : 'other'; }) },
     fellingScreen: { screened: screened.length, byVerdict: count(screened, t => t.verdict) },
@@ -632,6 +662,8 @@ export function buildCandidates(ctx) {
       chmOut[r * width + c] = chm.values[i];
       labelOut[r * width + c] = detected.labels[i] >= 0 ? detected.labels[i] : -1;
     }
+    subtractIsolatedCrowns(retained.entries.map(e => e.crown), [{ individualExtents: labelOut,
+      raster: { width, height, sampleSpacingMetres: s, originEasting: W.minEasting, originNorthing: W.maxNorthing } }], 1 << 30);
     let recoveredCells = 0;
     for (const t of out.filter(x => x.source === 'sparse-laser-recovery')) {
       const reach = Math.ceil(t.radiusMetres / s);
@@ -647,9 +679,9 @@ export function buildCandidates(ctx) {
     fs.writeFileSync(path.join(dir, 'residual-chm-050.bin'), Buffer.from(chmOut.buffer));
     fs.writeFileSync(path.join(dir, 'residual-chm-050.json'), JSON.stringify({ ...sidecar, layer: 'pit-free CHM, inner window', dtype: 'float32' }, null, 2) + '\n');
     fs.writeFileSync(path.join(dir, 'residual-labels-050.bin'), Buffer.from(labelOut.buffer));
-    fs.writeFileSync(path.join(dir, 'residual-labels-050.json'), JSON.stringify({ ...sidecar, layer: 'crown claims: detected crown id, 1<<30 for a sparse-laser recovery disc, -1 none', dtype: 'int32', recoveredCells }, null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'residual-labels-050.json'), JSON.stringify({ ...sidecar, layer: 'crown claims: detected crown id, 1<<30 for a sparse-laser recovery disc or retained surveyed crown, -1 none', dtype: 'int32', recoveredCells }, null, 2) + '\n');
   }
-  return { summary, out, screened, poles, holds, files, inputs: [lockPath, typeRulePath, referencePath, fellingReviewPath, poleReviewPath, holdReviewPath, path.join(ctx.paths.rasters, 'chm-pitfree-050.bin'), path.join(ctx.paths.rasters, 'points.bin')] };
+  return { summary, out, screened, poles, holds, files, groupReviewFile: groupInputs.length ? groupFile : null, inputs: [...retained.inputs, ...groupInputs, lockPath, typeRulePath, referencePath, fellingReviewPath, poleReviewPath, holdReviewPath, path.join(ctx.paths.rasters, 'chm-pitfree-050.bin'), path.join(ctx.paths.rasters, 'points.bin')] };
   }
 }
 
@@ -755,11 +787,18 @@ export function typeCheck(ctx, full, summaryPath) {
   return result;
 }
 
-export async function run(ctx) {
-  for (const [what, file] of [['detector lock', ctx.reviewFile(ctx.sampleFile('detector-lock', 'json', ctx.round.publishes || ctx.round.id))], ['type rule', ctx.reviewFile(ctx.sampleFile('type-rule', 'json', ctx.config.typeRule.round))], ['frozen reference', ctx.reviewFile(ctx.sampleFile('reference', 'geojson'))]]) {
+export async function run(ctx, options = {}) {
+  if (options['population-root']) {
+    const publicDir = path.resolve(ctx.root, options['population-root']);
+    ctx = { ...ctx, paths: { ...ctx.paths, publicDir } };
+    const { groundManifestUrl } = publishedGround(ctx);
+    ctx = { ...ctx, config: { ...ctx.config, published: { ...ctx.config.published, baselineGroundManifest: groundManifestUrl } } };
+  }
+  for (const [what, file] of [['detector lock', ctx.reviewFile(ctx.sampleFile('detector-lock', 'json', ctx.round.publishes || ctx.round.id))], ['type rule', ctx.reviewFile(ctx.sampleFile('type-rule', 'json', ctx.config.typeRule.round))], ['calibration reference', ctx.reviewFile(ctx.sampleFile('reference', 'geojson', ctx.config.typeRule.round))]]) {
     if (!fs.existsSync(file)) return { status: 'stop', message: `no ${what} (${ctx.rel(file)}): run the reference and benchmark stages first` };
   }
-  const built = await buildCandidates(ctx);
+  const groupReviewFile = options['group-review'] ? path.resolve(ctx.root, options['group-review']) : null;
+  const built = await buildCandidates(ctx, { groupReviewFile });
   const check = typeCheck(ctx, built.out, built.files.summary);
   console.log(JSON.stringify({ candidates: built.summary.candidates, typeCheck: check }, null, 1));
   const f = built.files;
@@ -767,7 +806,7 @@ export async function run(ctx) {
     inputs: built.inputs.filter(file => fs.existsSync(file)),
     outputs: [f.csv, f.summary, f.unresolved, f.full, f.outlines, f.felling, ...(ctx.config.holds.poleLike ? [f.poles] : []), f.residualChm, f.residualLabels],
     perRound: false,
-    result: { round: ctx.round.id, byDecision: built.summary.candidates.byDecision, placedByType: built.summary.candidates.placedByType, fellingScreen: built.summary.fellingScreen, poleScreen: built.summary.poleScreen ?? null },
+    result: { round: ctx.round.id, ...(built.groupReviewFile ? { groupReview: ctx.rel(built.groupReviewFile) } : {}), byDecision: built.summary.candidates.byDecision, placedByType: built.summary.candidates.placedByType, fellingScreen: built.summary.fellingScreen, poleScreen: built.summary.poleScreen ?? null },
   });
   const unreviewedFelling = built.screened.filter(s => s.verdict === 'unreviewed').length;
   const unreviewedPoles = built.poles.filter(s => s.verdict === 'unreviewed').length;
