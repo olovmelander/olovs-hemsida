@@ -740,3 +740,5 @@ Stage 1 records the checksum of each acquired local source. After verifying a re
 A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.
 
 When a machine vegetation update changes canopy inputs or its course model, the pin step retains the preceding published ground for tree identities. The vegetation stage and Course Doctor compare IDs at unchanged coordinates. For a recovery from an already promoted bad candidate, pin the independently identified preceding ground with `pin-production.mjs --ground <id> --tree-baseline <ground-sha256>`.
+
+Each blind hole overview has its native phone map and original tee, overhead and dated photo panels in the isolated review folder. The independent reviewer can inspect an ambiguous cut or a small channel at full scale. Standalone native approach sheets already supply that panel.

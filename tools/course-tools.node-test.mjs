@@ -1379,3 +1379,25 @@ test('Doctor checks the registered green before a course has a pack', () => {
     ['tjusta-green-03', 'tjusta-green-08', 'tjusta-green-10', 'tjusta-green-13',
       'tjusta-green-06', 'tjusta-green-11', 'tjusta-green-02', 'tjusta-green-16']);
 });
+
+test('the isolated blind room contains native hole details without prior verdicts or private source labels', async t => {
+  const { copyBlindReleasePictures } = await import('./course-review-run.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-native-look-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const target = path.join(root, 'blind');
+  fs.mkdirSync(target);
+  const pictures = ['h01.jpg', 'h01-approach.jpg', 'phone.jpg', 'dated-source.png', 'verdicts.json'];
+  for (const file of pictures) fs.writeFileSync(path.join(root, file), 'bytes of ' + file);
+  const panels = [
+    { role: 'map', file: 'phone.jpg', sha256: 'phone' },
+    { role: 'photo', file: 'dated-source.png', sha256: 'photo' },
+    { role: 'approach', file: 'h01-approach.jpg', sha256: 'approach' },
+  ];
+  copyBlindReleasePictures(root, target, { sheets: [
+    { id: 'h01', file: 'h01.jpg', sha256: 'overview', panels },
+    { id: 'h01-approach', file: 'h01-approach.jpg', sha256: 'approach', panels: [panels[2]] },
+  ] });
+  assert.deepEqual(fs.readdirSync(target).sort(), ['h01-approach.jpg', 'h01.jpg', 'native']);
+  assert.deepEqual(fs.readdirSync(path.join(target, 'native')).sort(), ['h01-map.jpg', 'h01-photo.png']);
+  assert.deepEqual(fs.readFileSync(path.join(target, 'native/h01-map.jpg')), fs.readFileSync(path.join(root, 'phone.jpg')));
+});
