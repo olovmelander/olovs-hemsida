@@ -267,3 +267,7 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+### 7 December 2026 · Field boundaries can contain woodland
+
+The Detailed approach to Tjusta 2 showed a bare ridge. Its sampled heights agreed with the 1 m terrain survey within 4 cm. The original OpenStreetMap farmland relation r401226 contains four islands. The compiler discarded all four, and the vegetation stage excluded seven measured canopy cells on the 4.75 ha wooded island. Preserve the interior rings from mapping through vegetation exclusions, the pack and both players. Compare the pack with the source at the normal quality gate. An overlapping road, building or separate field still excludes its own footprint.

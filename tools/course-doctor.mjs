@@ -33,6 +33,7 @@ import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
+import { landuseIslandErrors } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
@@ -91,6 +92,7 @@ export function buildingFindings(groundId) {
     say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.join('; ') : 'can be traced', `node packages/course-geo/mapping/check-decisions.mjs --config ${config}`);
   } catch (error) { say('broken', 'decisions', error.message); }
   for (const build of [...new Set(builds)]) {
+    out.push(...landuseFindings(build));
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
     for (const [about, errors, run] of [
       ['ring review', ringReviewErrors(build), `node packages/course-geo/mapping/ring-review.mjs --build ${build}`],
@@ -163,6 +165,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
+      out.push(...landuseFindings(x.build));
       out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build))));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
@@ -268,6 +271,21 @@ export function sandAgeFindings(routing, before, build) {
     text: `${slug}: ${flat.length} without a measured bowl in the terrain${before ? ', ' + changed.length + ' changed since the ' + before.captured + ' photo' : ''}`,
     run: 'compare the marked bunker footprints against a newer dated terrain survey' });
   return findings;
+}
+
+function landuseFindings(build) {
+  const mapping = path.join(build, 'mapping'), config = path.join(mapping, 'course-input.json');
+  if (!exists(config)) return [];
+  const input = json(config);
+  if (!input.context) return [];
+  const source = path.normalize(path.join(mapping, input.context)), model = path.join(build, 'course-model.json');
+  const finding = { about: 'land-use islands', evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
+  if (!exists(source)) return [{ ...finding, level: 'broken', text: `Missing declared land-use source ${source}` }];
+  if (!exists(model)) return [{ ...finding, level: 'todo', text: `Run the source compiler to check ${model}` }];
+  const context = json(source);
+  const compiled = json(model);
+  const errors = landuseIslandErrors(context, input.frame, compiled.infra?.landuse, compiled.vegetation);
+  return errors.map(text => ({ ...finding, level: 'broken', text }));
 }
 
 export function fairwayFindings(routing, report) {
@@ -461,7 +479,7 @@ function print(title, findings) {
 
 // Named scopes use the same findings the overview prints. Stage numbers follow docs/pipeline-v2.md.
 const stages = {
-  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3,
+  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'land-use islands': 4,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
   water: 4, 'traced water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
@@ -469,7 +487,7 @@ const stages = {
   'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
 };
 const readyScopes = {
-  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
+  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'land-use islands', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
