@@ -331,12 +331,18 @@ showed; a ground that sets none is traced as Bro Hof was:
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
-Dated mowing controls live in each routing’s `mapping/fairway-edges.json`. Set `fairwayEdgeEvidence` on the routing
-to fit continuous RGBI and texture profiles through the finished mower-smoothed ring. The final centimetre-rounded
-polygon must pass every readable reference station at trace and review. A routing can use `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
---build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
-and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
-needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
+The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed fairway. Castle keeps
+its established outline with `fitFairwayEdges: false`. Dated controls normally live in the routing’s `mapping/fairway-edges.json`.
+Use `fairwayEdgeEvidence` to register a different path. The registered path takes precedence and must exist.
+
+| Stage | Fairway evidence |
+| --- | --- |
+| Trace and review | Run `node packages/course-geo/mapping/fairway-edge.mjs --build <build> --check --require-measured --json`. Each playing piece needs a dated boundary arc or a recorded source limitation with its feature ID, reason, next observation and dated flight IDs. A genuine short layout with greens and no fairways has a separate result. |
+| Join a partially reviewed fairway | Put the observed perimeter under `reviewedFairwayOutlines[featureId]`. Record the same primary photo, seed digest, reviewer and uncertainty used for a reviewed arc. Supply the distinct comparison flight's `sourceId`, `captured`, `path` and `sha256` in `crosscheck`. Use `applyWithinBounds` for one or more EPSG:3006 rectangles covering the photographed reach. The normal trace stops when a new rectangular connector exceeds one fit-grid pixel (0.32 m) or a tighter recorded uncertainty. Place the extent where the source fits meet and review the new ring on both dated sheets. |
+| Export and both modes | `fairway-edge-export.mjs` verifies the compiled vertices and tests the actual Detailed and Lätt boundaries against the same survey. Use `turfControls` to retain an observed approach or exclude a photographed rear collar. A one-sided observation can supply a single point. |
+
+The output reports sided displacement, absolute normal median/p95, adjacent failing length and coverage by piece
+and hole. Counts of passed stations apply to the sampled arcs. Every changed ring still needs both visual looks.
 
 Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
 Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py

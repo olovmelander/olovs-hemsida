@@ -224,6 +224,19 @@ one change with one bake:
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)
 
+Tjusta’s original fairways on holes 10, 11 and 12 included observed rear collars while retaining the genuine approach.
+Check those two surfaces separately, including the final polygons each mode draws. At Castle, one passing measured
+arc accounted for one of twenty playing pieces. The stage must name the other nineteen. An unreadable edge needs a
+dated source, an explanation of what obscured it and a next observation. Keep its uncertainty visible alongside the
+count of measured arcs. [Fairway checks in the normal rebuild](pipeline-v2.md)
+
+The southern edge of Tjusta’s fourteenth fairway was continuous on the May 2023 and July 2019 flights.
+The June 2025 image had strong interior stripes. The rectangular limit of a partial observation
+introduced a 1.82 m right-angle step at E669176 that passed its two-metre position tolerance.
+The two fitted lines meet 9.3 m farther east. Check the join at the fit grid's resolution, keep
+the other arcs, and retain the separate uncertainty in where the physical edge was mown.
+[Real failing join and labelled Bro Hof control](../packages/course-geo/mapping/fairway_edge_fit_test.py)
+
 - **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
 independent survey controls. The map bake verified the number of campus parts without establishing who
 operates each building. Reference qualification now reports those outstanding source and facility facts
