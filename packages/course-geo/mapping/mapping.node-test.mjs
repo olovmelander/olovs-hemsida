@@ -540,10 +540,68 @@ test('dated fairway references reject the original bows and retain their neighbo
   assert.match(assessFairwayEdges(stadium.surfaces, stadium.evidence).errors[0], /imagery changed/);
 });
 
+test('the original three collar overlaps fail the photographic turf controls while a measured Stadium edge passes', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json');
+  const { evidence } = historic;
+  const surfaces = { type: 'FeatureCollection', crs: { type: 'name', properties: { name: evidence.crs } },
+    provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources },
+    features: Object.entries(historic.clippedPolygons).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-')[2]) },
+      geometry: { type: 'Polygon', coordinates: [ring] } })) };
+  const report = assessFairwayEdges(surfaces, evidence);
+  assert.equal(report.turfControls.length, 3);
+  for (const control of report.turfControls) {
+    assert.ok(control.insideClearanceMetres > 0);
+    assert.ok(control.outsideClearanceMetres < 0);
+    assert.equal(control.status, 'failed');
+  }
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson'), reference = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = reference.arcs.find(a => a.id === '1-east-open'), { station, cut } = arc.stations[2];
+  const point = { id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile, inside: [cut - 5, station],
+    outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' };
+  for (const control of [point, { ...point, outside: undefined }, { ...point, inside: undefined }]) {
+    assert.equal(assessFairwayEdges(stadium, { ...reference, turfControls: [control] }).turfControls[0].status, 'passed');
+  }
+});
+
 test('fairway evidence distinguishes a missing registered set, unsupported layouts and unreadable pieces', t => {
   const empty = tempDir(t);
   assert.equal(fairwayEdgeAssessment(empty).status, 'unmeasured');
   fs.mkdirSync(path.join(empty, 'mapping'));
+  const strict = { requireMeasured: true }, mapping = path.join(empty, 'mapping');
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  const published = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/playing-surfaces.geojson')));
+  const reference = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/fairway-edges.json')));
+  const green = published.features.find(f => f.properties.kind === 'green');
+  const checked = published.features.find(f => f.id === reference.arcs[0].featureId);
+  const other = published.features.find(f => f.properties.kind === 'fairway' && f.id !== checked.id);
+  const surfacesPath = path.join(mapping, 'playing-surfaces.geojson'), evidencePath = path.join(mapping, 'fairway-edges.json');
+  const save = (file, value) => fs.writeFileSync(file, JSON.stringify(value));
+  save(surfacesPath, { ...published, features: [] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  save(surfacesPath, { ...published, features: [green] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'no-fairways');
+  save(surfacesPath, { ...published, features: [green, checked, other] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).features.length, 2);
+  save(evidencePath, reference);
+  assert.deepEqual(fairwayEdgeAssessment(empty, strict).features.filter(f => f.coverage === 'missing').map(f => f.id), [other.id]);
+  const surfaces = { ...published, features: [checked, other] }, frame = { easting: 648000, northing: 6598000 };
+  const model = { holes: [...new Set(surfaces.features.map(f => f.properties.hole))].map(n => ({ n,
+    fairway: { rings: surfaces.features.filter(f => f.properties.hole === n).map(f =>
+      f.geometry.coordinates[0].slice(0, -1).map(([e, north]) => [e - frame.easting, frame.northing - north])) } })),
+    infra: { preserveMappedBoundaries: true } };
+  const exported = checkExportedFairways(surfaces, frame, model, model, reference, strict);
+  for (const mode of ['detailed', 'light']) assert.ok(exported.errors.some(error => error.startsWith(mode + ':') && error.includes(other.id)));
+  const note = { featureId: other.id, finding: 'uncertain', reason: 'Tree shadow in the calibration fixture', next: 'A new clear view', sources: [reference.sourceId] };
+  save(evidencePath, { ...reference, uncertain: [note] });
+  const covered = fairwayEdgeAssessment(empty, strict);
+  assert.equal(covered.status, 'sampled');
+  assert.equal(covered.features.find(f => f.id === other.id).coverage, 'source-limited');
+  assert.deepEqual(checkExportedFairways(surfaces, frame, model, model, { ...reference, uncertain: [note] }, strict).errors, []);
+  save(evidencePath, { ...reference, arcs: [], uncertain: [note, { ...note, featureId: checked.id }] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'source-limited');
+  save(evidencePath, { ...reference, uncertain: [{ ...note, sources: ['unregistered-flight'] }] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
   fs.writeFileSync(path.join(empty, 'mapping/trace-config.json'), JSON.stringify({ courses: [
     { outDir: path.basename(empty) + '/mapping', fairwayEdgeEvidence: 'missing.json' }] }));
   assert.equal(fairwayEdgeAssessment(empty).status, 'failed');
