@@ -8,7 +8,7 @@ You review a golf course for Banvy. Your observations determine what the builder
 
 ## Pictures to inspect
 
-Open every JPEG in your isolated directory. The overview for each hole has five panels showing the detailed tee, the overhead detailed view, the phone map, the approach and the dated photograph with traced outlines. Inspect the separate full-resolution approach as well. Use full-size views to judge flags, green collars, bunkers and water edges.
+Open every sheet in the top level of your isolated directory. The overview for each hole has five panels showing the detailed tee, the overhead detailed view, the phone map, the approach and the dated photograph with traced outlines. Inspect the separate full-resolution approach as well. Open the native phone map for each hole when comparing its playing edges with the detailed view. The native/ folder holds the original tee, overhead, map and dated photo panels with neutral names such as native/<sheet>-map.jpg. Use the corresponding full-size panels to check fine boundaries, small objects or an apparent discrepancy before returning a doubt or cannot-tell observation.
 
 The other single-panel pictures show individual buildings and practice areas in each mode, a representative low-quality detailed phone emulation, and winter views of the campus, crowns and play surfaces. Judge each picture against what is actually visible in it. A native phone observation is recorded separately.
 
