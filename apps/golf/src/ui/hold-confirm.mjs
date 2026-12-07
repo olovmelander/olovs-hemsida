@@ -143,6 +143,12 @@ export function bindHoldConfirm(
     startHold();
   };
 
+  // Confirmation can replace the button before the finger lifts. Consume the
+  // armed touch so its compatibility click cannot activate the newly exposed row.
+  const onTouchStart = e => {
+    if (armed) e.preventDefault();
+  };
+
   const onPointerEnd = e => {
     if (!holding) return;
     if (activePointerId != null && e.pointerId != null && e.pointerId !== activePointerId) return;
@@ -178,6 +184,7 @@ export function bindHoldConfirm(
 
   button.addEventListener('click', onClick);
   button.addEventListener('pointerdown', onPointerDown);
+  button.addEventListener('touchstart', onTouchStart, { passive: false });
   button.addEventListener('pointerup', onPointerEnd);
   button.addEventListener('pointercancel', onPointerEnd);
   button.addEventListener('lostpointercapture', onPointerEnd);
@@ -192,6 +199,7 @@ export function bindHoldConfirm(
       disarm();
       button.removeEventListener('click', onClick);
       button.removeEventListener('pointerdown', onPointerDown);
+      button.removeEventListener('touchstart', onTouchStart);
       button.removeEventListener('pointerup', onPointerEnd);
       button.removeEventListener('pointercancel', onPointerEnd);
       button.removeEventListener('lostpointercapture', onPointerEnd);
