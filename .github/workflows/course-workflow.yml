@@ -2,6 +2,7 @@ name: course production
 
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -42,12 +43,8 @@ jobs:
       - name: Audit every published ground and routing
         run: node packages/course-workflow/cli.mjs audit --check --out output/course-production/audit.json --markdown output/course-production/audit.md
       - name: Require evidence for new, visually changed and previously qualified courses
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            BASE_SHA=$(git rev-parse HEAD^)
-          fi
+          BASE_SHA=$(node packages/course-workflow/comparison-base.mjs)
           node packages/course-workflow/cli.mjs check-new --base-ref "$BASE_SHA"
       - name: Save the current catalogue audit
         if: always()

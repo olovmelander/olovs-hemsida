@@ -12,6 +12,7 @@ import { plan, runThrough, runStage } from './runner.mjs';
 import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
 import { checkNewCourses } from './check-new.mjs';
+import { comparisonBase } from './comparison-base.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
 import { admitAdvisory, admitReviewed, answer, recordVerdicts, verifyHistoricalReview, verdictProblems, visualReviewPath } from './visual-review.mjs';
 import { main } from './cli.mjs';
@@ -215,6 +216,45 @@ test('candidate identity and build receipts survive promotion without retaining 
   writeJson(root, w.sourceManifest, source);
   assert.ok(releaseCheck(root, w, { publicRoot: 'apps/golf/public' }).errors.some(e => e.includes('independent control')));
 });
+test('PR admission compares the actual merge with its base while pushes and grouped changes retain their full range', t => {
+  const root = repo(t);
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const commit = message => { git('add', '.'); git('commit', '-qm', message); return git('rev-parse', 'HEAD'); };
+  const course = { slug: 'fixture', groundId: 'fixture' };
+  const pack = character => writeJson(root, 'apps/golf/public/courses/index.json', {
+    courses: [{ slug: course.slug, sha256: character.repeat(64) }],
+  });
+  git('init', '-q', '-b', 'main');
+  git('config', 'user.name', 'Course test'); git('config', 'user.email', 'course@example.invalid');
+  writeJson(root, 'apps/golf/public/courses/v2-index.json', { courses: [course] });
+  pack('a');
+  const old = commit('original pack');
+  git('switch', '-qc', 'method');
+  fs.writeFileSync(path.join(root, 'method.txt'), 'updated method');
+  const method = commit('method change');
+  git('switch', '-q', 'main');
+  pack('b');
+  const current = commit('new pack on main');
+  git('merge', '-q', '--no-ff', 'method', '-m', 'test merge');
+  const event = { pull_request: { base: { sha: old }, head: { sha: method } } };
+  assert.equal(checkNewCourses(root, old).ready, false, 'the stale payload wrongly charges main’s pack to the PR');
+  assert.equal(comparisonBase(root, 'pull_request', event), current);
+  assert.deepEqual(checkNewCourses(root, current), { ready: true, grounds: [] });
+  assert.equal(comparisonBase(root, 'push', { before: old }), old);
+  assert.equal(comparisonBase(root, 'merge_group', { merge_group: { base_sha: old } }), old);
+  assert.equal(comparisonBase(root, 'workflow_dispatch', {}), current);
+  assert.equal(comparisonBase(root, 'push', { before: '0'.repeat(40) }), current);
+  assert.throws(() => comparisonBase(root, 'pull_request', { pull_request: { head: { sha: old } } }), /second parent/);
+  assert.throws(() => comparisonBase(root, 'merge_group', {}), /no comparison base/);
+  git('switch', '-qc', 'visible', current);
+  pack('c');
+  const changed = commit('genuine visible change in the PR');
+  git('switch', '--detach', '-q', current);
+  git('merge', '-q', '--no-ff', 'visible', '-m', 'visible merge');
+  const selected = comparisonBase(root, 'pull_request', { pull_request: { head: { sha: changed } } });
+  assert.deepEqual(checkNewCourses(root, selected).grounds.map(g => [g.groundId, g.ready]), [['fixture', false]]);
+});
+
 test('CI requires new-course reviews and preserves mandatory policy from the base commit', t => {
   const root = repo(t);
   const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
