@@ -54,7 +54,7 @@ const answerKey = a => `${a.inputsSha256}:${a.easting}:${a.northing}`;
 
 function supportedAnswer(record, component, answer) {
   if (!answerKinds.includes(answer?.interpretation) || !answer?.reason?.trim() || !Array.isArray(answer.photos)) return false;
-  const windows = new Set((component.flights ?? []).flatMap(f => f.sourceIds));
+  const windows = new Set((component.flights ?? []).filter(f => Number.isFinite(f.centreProbability)).flatMap(f => f.sourceIds));
   const sources = new Map(record.photos.filter(p => windows.has(p.id)).map(p => [p.sha256, p.capturedAt?.slice(0, 10)]));
   const dates = answer.photos.map(sha => sources.get(sha));
   return dates.every(Boolean) && new Set(dates).size >= 2;
