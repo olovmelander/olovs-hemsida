@@ -64,6 +64,7 @@ MATERIALS = {
     'facade_silo_red': (linear(0xdc534b), 0.78),  # calibrated against the filmed cylinder under side lighting
     'facade_silo_cap': (linear(0x444443), 0.80),
     'facade_silo_mast': (linear(0x71443a), 0.80),
+    'facade_silo_rail': (linear(0x474549), 0.80),
 }
 
 
@@ -420,10 +421,28 @@ def yard_silo():
 def yard_mast():
     f = Frame(ORIGIN, 669160.07, 6611310.93, 90)
     m = yard_upright(f, MAST_PLAN, 'facade_silo_mast', 'facade_silo_cap', 36.45, 36.51)
-    # The upper external rail and ties are visible at 16:45. Their spacing is estimated.
-    m.box('facade_silo_mast', 0.57, 0.63, -0.035, 0.035, 30.15, 36.48)
-    for level in [30.26, 31.52, 32.78, 34.04, 35.30, 36.40]:
-        m.box('facade_silo_mast', 0.15, 0.61, -0.035, 0.035, level, level+0.07)
+    # Tjusta-gard22.jpg separates the head frame, the wider guard with its low hoop,
+    # and the narrow rungs still visible beneath that hoop, down to the foreground roof.
+    rail = 'facade_silo_rail'
+    for v in [-0.16, 0.16]:
+        m.box(rail, 0.34, 0.38, v-0.018, v+0.018, 24.50, 36.26)
+        for z in [25.4, 27.2, 29.0, 30.8, 32.6, 34.4, 36.15]:
+            m.box(rail, 0.14, 0.36, v-0.022, v+0.022, z, z+0.045)
+    for i in range(29):
+        z = 24.70 + i*0.41
+        m.box(rail, 0.34, 0.38, -0.16, 0.16, z, z+0.035)
+    # The source provides projected extents. The depths and plan shape are estimated.
+    for outer, half_width, bottom, top, rails in [
+        (0.85, 0.27, 30.15, 34.72, [30.15, 31.70, 33.25, 34.67]),
+        (1.10, 0.34, 34.72, 36.28, [34.72, 35.47, 36.23]),
+    ]:
+        for v in [-half_width, half_width]:
+            m.box(rail, outer-0.025, outer+0.025, v-0.020, v+0.020, bottom, top)
+            for z in rails:
+                m.box(rail, 0.32, outer, v-0.020, v+0.020, z, z+0.042)
+        for z in rails:
+            m.box(rail, outer-0.025, outer+0.025, -half_width, half_width, z, z+0.042)
+    m.box(rail, 0.32, 0.36, -0.34, 0.34, 34.72, 34.77)
     return m, f
 
 
@@ -467,8 +486,8 @@ def main():
                       estimated='diameter 4.6 m, small cap rise, hidden foot and opposite sides; title unverified'))
     add(yard_mast, id='farm-silo-mast', node='Tjusta-FarmSiloMast', sources=[], mapSourceMesh=True, anchor=(0, 0), corners=MAST_PLAN,
         evidence=dict(levels=f'{laser}: separate upper return at 36.51 m RH 2000', plan='narrow upright northwest of the silo; distinct long shadows across dated flights',
-                      walls='8 April 2025 H9 film at 16:45: narrower rust-coloured column with an exposed upper side rail',
-                      estimated='shaft width, rail orientation and spacing, hidden foot, material and purpose; title unverified'))
+                      walls='H9 film at 16:45 and the farm machinery photograph: rust-coloured shaft with a narrow ladder, wider upper guard and open head frame',
+                      estimated='hardware elevations and plan depths from two projected views; narrow ladder shown to the lower visible band of the April roof. Lower access, foot and purpose unverified'))
     add(grey_hall, id='grey-hall', node='Tjusta-GreyHall', sources=['w189730445'], mapSourceMesh=True, anchor=(0, 0), corners=[(-21.2, -9.6), (9.0, -9.6), (9.0, -16.9), (25.1, -16.9), (25.1, 10.0), (-21.2, 9.6)],
         evidence=dict(levels=f'{laser}: ridge 30.2 (three returns), east eave 22.9; the main eaves 26.0 from four returns', plan='orthophotos of 2025 and 2019: a gabled hall and a cross hall whose roofs meet in two valleys',
                       north='28 October 2025 range photograph: red north cross-gable around a grey sectional door, a red long wall and pale fascia',

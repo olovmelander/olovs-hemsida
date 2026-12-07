@@ -118,18 +118,18 @@
    ]
   },
   "tjusta": {
-   "file": "models/map-buildings/tjusta-5d5391fdb3115474.json",
-   "sha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
-   "bytes": 98969,
+   "file": "models/map-buildings/tjusta-af0ac1ab4b230a8b.json",
+   "sha256": "af0ac1ab4b230a8b9fe86f0b50bc34e15d6b6de261eeb45ce04d9cb5477840f5",
+   "bytes": 118147,
    "buildings": 7,
    "sources": [
     {
      "path": "apps/golf/public/models/tjusta/facilities-v1.json",
-     "sha256": "f7690ef13d88f9c9d02237ac2ac8f527b365da4fe3216f062562c8e7e9fdc800"
+     "sha256": "71bafc255f1221b0eeaec43fd6eb5888ebea9ef1bd0bf1158656399d13dfaeec"
     },
     {
-     "path": "apps/golf/public/models/tjusta/facilities-0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670.glb",
-     "sha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670"
+     "path": "apps/golf/public/models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+     "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6"
     }
    ]
   },

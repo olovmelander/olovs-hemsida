@@ -45,7 +45,7 @@ export function checkGeometry(parts, checks, origin) {
     const pts = localCoordinates(parts.get(c.part) ?? [], c.frame, origin);
     if (!pts.length) { errors.push(c.id + ': missing mesh ' + c.part); continue; }
     if (c.required && !c.required.every(box => pts.some(p => inside(p, box)))) errors.push(c.id + ': missing measured part or level');
-    if (c.forbidden && pts.some(p => inside(p, c.forbidden))) errors.push(c.id + ': roof crosses the documented join');
+    if (c.forbidden && pts.some(p => inside(p, c.forbidden))) errors.push(c.id + ': geometry enters the excluded source volume');
     if (c.clearance) {
       const wall = pts.filter(p => inside(p, c.clearance.bounds ?? c.clearance.partition));
       const roof = localCoordinates(parts.get(c.clearance.roof) ?? [], c.frame, origin);
