@@ -31,6 +31,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
 import { atSurveyedWaterLevel, visitSurveyedWater } from '../apps/golf/src/engine/surveyed-vista-water.mjs';
+import { markLandArea, projectLandArea } from './map-land-polygons.mjs';
 import { ringSD } from '../apps/golf/src/engine/geom.js';
 import { decodeLandcover, isTreeClass, LANDCOVER, landcoverSampler } from '../apps/golf/src/engine/landcover.mjs';
 import { detectFlatWater, mappedFields, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
