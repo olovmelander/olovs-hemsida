@@ -132,7 +132,9 @@ export function buildWoods(ctx, { pins = true } = {}) {
       heights.sort((a, b) => a - b);
       return {
         id: tileId('wood', bbox, k), hole: holeOf(...centre(cellIndexes)), treatment: 'stand',
-        note: `Closed canopy on the ${laserDate} laser, more than ${rule.fringeMetres} m inside its edge, and ${photoWords} on the ${photoDate} photo. Drawn by rule. The fringe, the landmarks, single trees a person confirmed and the hand-read areas are outside it.`,
+        note: rule.fringeMetres > 0
+          ? `Closed canopy on the ${laserDate} laser, more than ${rule.fringeMetres} m inside its edge, and ${photoWords} on the ${photoDate} photo. Drawn by rule. The fringe, the landmarks, single trees a person confirmed and the hand-read areas are outside it.`
+          : `Closed canopy on the ${laserDate} laser and ${photoWords} on the ${photoDate} photo: a wood, a group or an edge. Drawn by rule. A tree whose top lies outside it, the landmarks, single trees a person confirmed and the hand-read areas stay single trees.`,
         ...(heights.length ? { independentHeight: { p95Metres: Math.round(heights[Math.ceil(0.95 * heights.length) - 1] * 100) / 100, date: laserDate, source: 'laser canopy model inside the outline' } } : {}),
         laserCoverPercent: Math.round(10000 * laser / cellIndexes.length) / 100, areaM2: cellIndexes.length,
         geometry: { type: 'Polygon', coordinates },

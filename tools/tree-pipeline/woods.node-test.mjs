@@ -13,7 +13,9 @@ import { readUncertainGround, spentWoodlandPatches, UNCERTAIN_KIND } from './woo
 import { canopyCells, clearDisc, clearPolygon, closedCanopy, dropSmall, insideEdge, outlineTiles, photoCanopy, polygonArea, standingCanopy, woodsProblems } from './woods-rule.mjs';
 
 const RULE = { canopyMetres: 3, windowHalfMetres: 8, cover: 0.75, measured: 0.9, standing: { ndviAbove: 0.12, shadowBelowOpenGround: 0.7, share: 0.66 },
-  fringeMetres: 15, minimumAreaM2: 400, sliverM2: 25, tileMetres: 200, simplifyMetres: 1, keepClearMetres: 2 };
+  fringeMetres: 0, minimumAreaM2: 400, sliverM2: 25, tileMetres: 200, simplifyMetres: 1, keepClearMetres: 2 };
+/* the first rule's fringe, fitted to the hand-drawn wood on hole 9 (7 December, before the owner's decision that evening) */
+const FIRST_FRINGE = 15;
 
 /* A 160 x 120 m ground at 0.5 m: one block of 15 m canopy from (20, 20) to (140, 100), counted from the north-west corner.
    On the photo its western part is crowns, lit and shadowed pixel by pixel; east of x = 80 it is bright bare ground. */
@@ -79,12 +81,20 @@ test('closed canopy that is crowns and shadow on the photo stands; bright bare g
   /* without the shadow, half of a standing wood's pixels are not canopy and nothing stands */
   const greenOnly = standingCanopy(cells, closed, photoCanopy(cells, mosaic, { ndviAbove: RULE.standing.ndviAbove, shadowBelow: 0 }), RULE);
   assert.equal(count(greenOnly.standing), 0);
-  const wood = insideEdge(cells.W, cells.H, standing, RULE.fringeMetres);
+  const wood = insideEdge(cells.W, cells.H, standing, FIRST_FRINGE);
   dropSmall(wood, cells.W, cells.H, RULE.minimumAreaM2);
   assert.equal(at(wood, 50, 60), 1);
-  assert.equal(at(wood, 30, 60), 0, 'the fringe keeps its single trees');
+  assert.equal(at(wood, 30, 60), 0, 'a fringe keeps its single trees');
   assert.equal(at(wood, 72, 60), 0, 'so does the edge toward the logged ground');
   assert.ok(count(wood) > 400);
+  /* Tjusta's rule has no fringe: groups and edges are canopy too. The closed test
+     itself lies inside the crowns' edge, so the outer row stays single trees. */
+  const canopy = insideEdge(cells.W, cells.H, standing, RULE.fringeMetres);
+  dropSmall(canopy, cells.W, cells.H, RULE.minimumAreaM2);
+  assert.equal(at(canopy, 30, 60), 1);
+  assert.equal(at(canopy, 72, 60), 1);
+  assert.equal(at(canopy, 21, 60), 0, 'the outermost crowns are not closed canopy');
+  assert.equal(count(canopy), count(standing));
   const uncertain = closed.map((c, i) => (c && !standing[i] ? 1 : 0));
   assert.equal(at(uncertain, 110, 60), 1);
   assert.equal(at(uncertain, 50, 60), 0);
