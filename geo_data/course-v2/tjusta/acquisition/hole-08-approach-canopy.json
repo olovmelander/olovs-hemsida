@@ -51,7 +51,6 @@
         "e": 669134.0262527643,
         "n": 6610700.121476556,
         "height": 13.228028115141205,
-        "radius": 4.721841464576936,
         "foot": [
           1000.7364877816542,
           747.1383717190762
@@ -62,7 +61,13 @@
         ]
       },
       "distanceFromEyeMetres": 24.17,
-      "offsetRightOfShotLineMetres": 10.06
+      "offsetRightOfShotLineMetres": 10.06,
+      "crownRadiusMetres": {
+        "treeNearUniformHeightScale": 4.7218,
+        "standPlanAllometry": 4.5919,
+        "detailedDrawNominalHorizontal": 4.5919,
+        "drawMinusPlan": 0.0
+      }
     },
     {
       "stock": "tall",
@@ -84,7 +89,6 @@
         "e": 669130.4961592751,
         "n": 6610705.3559710365,
         "height": 15.006508245086298,
-        "radius": 8.650298229944676,
         "foot": [
           1001.3907340520972,
           602.4686579811874
@@ -95,7 +99,13 @@
         ]
       },
       "distanceFromEyeMetres": 30.49,
-      "offsetRightOfShotLineMetres": 12.61
+      "offsetRightOfShotLineMetres": 12.61,
+      "crownRadiusMetres": {
+        "treeNearUniformHeightScale": 8.6503,
+        "standPlanAllometry": 3.7756,
+        "detailedDrawNominalHorizontal": 6.4877,
+        "drawMinusPlan": 2.7122
+      }
     }
   ],
   "publishedObjectRecordsWithin12MetresOfEither": 0,
@@ -355,5 +365,11 @@
     "r2Recall": 0.725,
     "minimumPrecisionAndRecall": 0.9,
     "reviewedIndividualPlacementsOnGround": 0
+  },
+  "crownWidthInterpretation": {
+    "drawMethod": "The game treeNear diagnostic reports templateRadius times height scale. The full-detail planting list stores a separate horizontal factor from the stand plan. The draw loop clamps that horizontal scale to 0.75-1.30 times vertical scale, then accounts for the drawn variant. Nominal plan-view radius is clamp(planned radius, 0.75 times diagnostic radius, 1.30 times diagnostic radius). Projected crown silhouette varies with orientation and branch geometry.",
+    "front": "The stand radius 4.59 m lies within the clamp limits. Detailed uses 4.59 m nominal horizontal radius.",
+    "rear": "The 3.78 m stand radius is below 75 percent of the 8.65 m uniform-scale template radius. Detailed uses 6.49 m. That extends the nominal radius by 2.71 m beyond the stand allometry, which itself describes a representative tree in the cell.",
+    "sourceLimit": "In all four flights the nearby crowns form one adjoining canopy envelope. Visible texture and measured high points do not discriminate the individual stem axes, individual horizontal widths, stock labels or the separate silhouettes of this pair. Neither 3.78 m nor 6.49 m is a measured physical radius for the rear individual. The union supports canopy and its exposed field edge."
   }
 }
