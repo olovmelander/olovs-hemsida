@@ -1,0 +1,22 @@
+{
+  "$schema": "../../packages/course-geo/source-catalog.schema.json",
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "copernicus-sentinel-2-l2a",
+      "provider": "Copernicus",
+      "product": "Sentinel-2 Level-2A surface reflectance and scene classification",
+      "homepage": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+      "horizontalCrs": "WGS 84 / UTM zone of the scene",
+      "verticalCrs": null,
+      "licence": {
+        "id": "Copernicus Sentinel Data Legal Notice",
+        "attribution": "Contains modified Copernicus Sentinel data <years>",
+        "redistribution": "Include the attribution and the acquisition years with the derived report.",
+        "derivatives": "Project use is limited to reviewing possible woodland change since the newest dated Lantmäteriet photo.",
+        "reviewStatus": "approved",
+        "notes": "Free anonymous Earth Search assets. Each ground's report credits its actual years. Terms: https://dataspace.copernicus.eu/terms-and-conditions"
+      }
+    }
+  ]
+}

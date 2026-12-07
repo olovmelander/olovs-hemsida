@@ -29,6 +29,7 @@
      review     --only spots|types|screens|holds|mix
                   --only spots --tree ID (inspect one laser crown in both dated photographs)
                   --only photo-conflicts [--tree ID] (review individual trees beside play, sparse canopy first)
+                  --only woodland-change [--fetch] (anonymous Sentinel-2 review of the published ground; --fetch refreshes its dated report)
                   --only groups|woodland [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
                 [--pending-owner] (stage a round whose remaining blockers are the owner's own decisions, covered by a
@@ -37,6 +38,7 @@
    Exit codes: 0 done, 1 error, 2 usage, 3 stopped for a person (review or an
    owner decision), 4 held-out gate failed with no owner exception.
 
+   The woodland-change review uses anonymous Earth Search requests.
    Credentials: only `acquire --fetch` reads Lantmäteriet credentials, from the
    environment that node --env-file=<repository .env> loads. Nothing prints,
    logs or writes them. No stage uses the GPU, a browser or a deep-learning
@@ -101,6 +103,11 @@ async function main(argv) {
     console.log(`wrote ${configPath(options.ground)}: replace every TODO, then --status`);
     return EXIT.done;
   }
+  if (options.stage === 'review' && options.only === 'woodland-change') {
+    const { woodlandChangeReview } = await import('./tree-pipeline/woodland-change.mjs');
+    console.log(await woodlandChangeReview(ROOT, options.ground, options));
+    return EXIT.done;
+  }
   let ctx;
   try {
     ctx = loadGroundConfig(ROOT, options.ground, { cache: options.cache, raw: options.raw, reviewDir: options['review-dir'], round: options.round });
@@ -121,6 +128,8 @@ async function main(argv) {
   const started = performance.now();
   console.log(`== ${ctx.groundId} / ${options.stage} (round ${ctx.round.id}) ==`);
   const result = await module.run(ctx, options);
+  if (options.stage === 'review' && !options.only)
+    console.log(`Review woodland changes since the latest photo: node tools/tree-pipeline.mjs --ground ${ctx.groundId} --stage review --only woodland-change`);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(`\n[${options.stage}] ${result.status.toUpperCase()} in ${seconds} s\n${result.message}`);
   const inspection = options.stage === 'review' && (['groups', 'woodland', 'photo-conflicts'].includes(options.only)

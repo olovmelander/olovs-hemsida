@@ -29,6 +29,10 @@ config, `course-workflows/johannesberg/trees.json`, is the worked example.
   sample; and Naturvårdsverket's tree-species map (NMD2023, CC0,
   `tools/tree-pipeline/forest-species-map.py`), for the odds of a species in woodland.
   **Never** Skogsstyrelsen data. `source-policy.mjs` holds this; do not work around it.
+  Use free sources only. Sentinel-2 L2A may only flag possible woodland change since the newest dated
+  Lantmäteriet photo. Read the rebuild's woodland-change report, inspect the course evidence
+  and both views from the hole, then record any supported decision in the ground's existing review.
+  Tree positions, types, sizes, woodland boundaries and scoring use the existing course evidence.
 - **Credentials** load only through `node --env-file=C:/Users/olovm/repos/olovs-hemsida/.env`
   (in a worktree, that path in the main checkout). Never print, log, echo, copy or
   commit them, never read the .env file yourself, and never put them in a command

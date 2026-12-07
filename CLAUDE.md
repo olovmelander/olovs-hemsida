@@ -300,6 +300,10 @@ land cover's WATER class is a colour verdict: never paint from it. See
   `--stage woods`, the rule in the ground's `trees.json`). Fix that rule on ground whose state
   a person named, never on a tree score. Single trees outside dense forest are still traced
   and counted one by one, at the unchanged 90%.
+  Tree work uses free sources only. Each ground rebuild checks free Sentinel-2 L2A for possible woodland change since its newest
+  dated Lantmäteriet photo. Use repeated signals to prioritise a look near play. The laser and
+  dated course evidence determine any edits to trees, woodland outlines or scoring masks.
+  Record the decision separately after inspecting both game views from the hole.
 
 ## Rendering and performance verification
 

@@ -2,11 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { ROOT, chmGrid, configTemplate, createContext, haloWindow, loadGroundConfig, readGroundConfig, validateGroundConfig } from './config.mjs';
 import { HELD_OUT_GATE, assertHeldOutUnseen, evaluateGate, ownerExceptionFor, publicationVerdict, staleExceptions } from './gate.mjs';
 import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextStage, stageIndex } from './stages.mjs';
-import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
+import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems, SENTINEL_COLLECTION, SENTINEL_REVIEW, sentinelBandUrl } from './source-policy.mjs';
+import { detectReviewCells, reviewPatches, woodlandChangeReview } from './woodland-change.mjs';
+import { gridPointInTile, summerEnd } from './sentinel-scenes.mjs';
+import { validateSourceCatalog } from '../../packages/course-geo/manifest.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
+
 import { lacksSparseCrownSupport, poleLike } from './candidates.mjs';
 import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
 import { heldPhotoConflicts } from './photo-conflict-review.mjs';
@@ -28,6 +33,89 @@ import { windowProblems } from './reference.mjs';
 import { matchOneToOne } from '../../packages/course-v2/vegetation/tree-detect-v2.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
+
+test('Sentinel bands are anonymous, scene-bound and allowed only for post-photo woodland review', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT,'geo_data/course-v2/review-source-catalog.json')));
+  assert.deepEqual(validateSourceCatalog(catalog), []);
+  const product = catalog.products.find(p => p.id === 'copernicus-sentinel-2-l2a');
+  assert.equal(product.licence.attribution, 'Contains modified Copernicus Sentinel data <years>');
+  const id = 'S2C_33VXG_20250614_0_L2A';
+  const href = `https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/XG/2025/6/${id}/B04.tif`;
+  const item = { id, collection: SENTINEL_COLLECTION, assets: { red: { href } } };
+  assert.equal(sentinelBandUrl(item, 'red', SENTINEL_REVIEW).href, href);
+  for (const purpose of [undefined, 'place', 'size', 'type', 'move', 'edge', 'score', 'uncertain-ground'])
+    assert.throws(() => sentinelBandUrl(item, 'red', purpose), /restricted/);
+  assert.throws(() => sentinelBandUrl({ ...item, collection: 'sentinel-2-l1c' }, 'red', SENTINEL_REVIEW));
+  assert.throws(() => sentinelBandUrl(item, 'blue', SENTINEL_REVIEW));
+  for (const invalid of [href+'?token=a', href.replace('B04.tif', 'B11.tif'), href.replace('amazonaws.com', 'example.com')])
+    assert.throws(() => sentinelBandUrl({ ...item, assets: { red: { href: invalid } } }, 'red', SENTINEL_REVIEW));
+  assert.throws(() => safeOrthoUrl(href));
+  assert.throws(() => safeSurfaceUrl(href));
+  assert.ok(orthoPolicyProblems([{ collection: SENTINEL_COLLECTION }]).length);
+  assert.ok(laserPolicyProblems({ discovery: 'https://earth-search.aws.element84.com/v1', items: [] }, [id]).length);
+});
+
+test('woodland change needs clear forest on or after the photo and two distinct later observations', () => {
+  function scene(date, changed) {
+    return { date, red: changed.map(v => v ? 0.15 : 0.05), nir: changed.map(v => v ? 0.35 : 0.45),
+      swir: changed.map(v => v ? 0.25 : 0.1), scl: [4,5,4,4,4] };
+  }
+  const before = scene('2024-08-20',[0,0,0,0,0]), anchor = scene('2025-06-02',[0,0,1,0,0]);
+  const first = scene('2025-08-10',[1,0,1,1,0]), last = scene('2025-08-20',[1,1,1,1,0]);
+  first.scl[3] = 9;
+  const result = detectReviewCells({ before, anchor, after: [first,last] });
+  assert.deepEqual([...result.cells], [2,1,3,1,0]);
+  assert.deepEqual([...result.comparable], [1,1,1,0,1]);
+  assert.throws(() => detectReviewCells({ before, anchor, after: [first,first] }), /distinct/);
+  assert.equal(summerEnd('2026-03-15'), '2025-08-31');
+  assert.equal(summerEnd('2026-07-14'), '2026-07-14');
+  assert.deepEqual(gridPointInTile(600000,6600000,32633), [600000,6600000]);
+  // Independent PROJ transformation of the same EPSG:3006 coordinate.
+  for (const [epsg,e,n] of [[32632,938789.0893,6624365.2222],[32634,260675.7953,6606293.5500]]) {
+    const [east,north] = gridPointInTile(600000,6600000,epsg);
+    assert.ok(Math.hypot(east-e,north-n) < 0.1);
+  }
+});
+
+test('a woodland alert ends at occupied cells even where the neighbouring field has the same signal', () => {
+  const grid = { west: 0, north: 20, width: 7, height: 2 };
+  const tree = (easting,northing) => ({ easting,northing });
+  const population = { standTrees: [tree(5,15),tree(15,5),tree(25,5),tree(65,15)], records: [tree(15,5)] };
+  const { patches, comparedCells, occupiedCells } = reviewPatches(grid,new Uint8Array(14).fill(2),
+    [{ id:'hole/1', line:[[0,15],[10,15]] }],population,new Uint8Array(14).fill(1));
+  assert.equal(comparedCells,4);
+  assert.equal(occupiedCells,4);
+  assert.deepEqual(patches.map(p=>[p.status,p.areaM2,p.standTrees,p.individuals,p.besidePlayM2]),
+    [['repeated',300,3,1,300], ['small',100,1,0,100]]);
+  assert.deepEqual(patches[0].spans, [[0,0,0],[1,1,2]]);
+});
+
+test('a current woodland review replays offline and a newer course photo expires it without changing the saved evidence', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'woodland-review-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const put = (name, data) => {
+    const file = path.join(root,name);
+    fs.mkdirSync(path.dirname(file),{ recursive: true });
+    fs.writeFileSync(file,JSON.stringify(data));
+    return file;
+  };
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT,'geo_data/course-v2/tjusta/vegetation/sentinel-woodland-review.json')));
+  const source = 'geo_data/course-v2/trial/source-manifest.json';
+  const inputs = record.inputs;
+  inputs.groundId = 'trial';
+  inputs.through = summerEnd(new Date().toISOString().slice(0,10));
+  inputs.photo = { date: '2025-06-14', file: source };
+  inputs.identities = [['trial-course','routing-id','ground-id']];
+  put(source,{ sources: [{ productId:'lantmateriet-ortofoto', capturedAt:inputs.photo.date }] });
+  put('apps/golf/public/courses/v2-index.json',{ courses: [{ slug:'trial-course',groundId:'trial',manifest:{url:'course.json'} }] });
+  put('apps/golf/public/course.json',{ routing:{url:'missing.bvch',sha256:'routing-id'},groundManifest:{sha256:'ground-id'} });
+  const saved = put('geo_data/course-v2/trial/vegetation/sentinel-woodland-review.json',record);
+  const previous = fs.readFileSync(saved);
+  assert.match(await woodlandChangeReview(root,'trial'), /woodland cells compared/);
+  put(source,{ sources: [{ productId:'lantmateriet-ortofoto', capturedAt:'2026-06-18' }] });
+  assert.match(await woodlandChangeReview(root,'trial'), /Review unavailable.*previous dated report is retained/);
+  assert.deepEqual(fs.readFileSync(saved),previous);
+});
 
 test('placed-tree review distinguishes the logged Tjusta crown from weak evidence and the living Bro Hof control', () => {
   const compare = (n, before, after) => {

@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "bro-hof",
+    "photo": {
+      "date": "2025-06-14",
+      "file": "geo_data/course-v2/bro-hof/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "bro-hof-castle",
+        "51bde553a24d904273155f7630bc6c471ea3084d20454ddd878355a5d965ae84",
+        "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4"
+      ],
+      [
+        "bro-hof-stadium",
+        "2dcf767ba5bf2bad0155a646b7e49b2c83d8d003b54557ad2ced57c2d596e8ca",
+        "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4"
+      ]
+    ],
+    "grid": {
+      "west": 647940,
+      "north": 6599620,
+      "width": 238,
+      "height": 234
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2A_33VXF_20250613_0_L2A",
+      "date": "2025-06-13",
+      "epsg": 32633,
+      "clearFraction": 0.9753
+    },
+    "onOrAfterPhoto": {
+      "id": "S2A_33VXF_20250626_0_L2A",
+      "date": "2025-06-26",
+      "epsg": 32633,
+      "clearFraction": 0.9737
+    },
+    "after": [
+      {
+        "id": "S2A_33VXG_20260820_1_L2A",
+        "date": "2026-08-20",
+        "epsg": 32633,
+        "clearFraction": 0.9929
+      },
+      {
+        "id": "S2A_33VXF_20260827_1_L2A",
+        "date": "2026-08-27",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 1422,
+    "comparedCells": 1401
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+
+  ]
+}

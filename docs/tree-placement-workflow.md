@@ -59,6 +59,9 @@ Use `candidates --population-root <staged-public> --group-review <decision-file>
   Lantmäteriet's surface model matched from aerial photos and Naturvårdsverket's tree-species
   map; never Skogsstyrelsen data. The laser places the trees: the other sources add to it.
   Credentials only through `node --env-file`, never printed. See [species](#species).
+- Use free sources only. Sentinel-2 L2A can flag woodland change since the newest dated Lantmäteriet photo.
+  Use the existing laser and dated course evidence for tree placement, dimensions, type,
+  edges and uncertain ground. The satellite report has no role in scoring or admission.
 - No GPU, browser or deep-learning step. One heavy process at a time.
 - The held-out gate is fixed at 90% precision and recall on at least 30 unseen
   crowns. A failed gate stays failed; publication needs an owner exception in
@@ -642,6 +645,31 @@ For qualification, freeze a separate `woodlandQualification` file reference (`pa
 ## Trees inside fairways
 
 Run the same inventory search with `--fairway` to find isolated high canopy that the semantic fairway filter excluded. The search starts with machine candidates across the near-play zone. Inspect every result against dated photographs and a hole guide or located ground photograph. A group needs an independently supported count, distinct laser summits and a measured dip between them. The compiler attributes the shared lower canopy once. Each player checks the surveyed record and its actual fairway. Keep neighbouring mown ground, greens, bunkers and structures as controls. [Tjusta source and player measurements](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/fairway-crown-player-check.json)
+
+### Reviewing woodland change since the latest course photo
+
+The shared rebuild runs `woodland-change` once per physical ground, across all its routings.
+Read the report in `geo_data/course-v2/<ground>/vegetation/sentinel-woodland-review.json`.
+To run it alone use `node tools/tree-pipeline.mjs --ground <id> --stage review --only woodland-change`.
+A current report is reused. A new dated course photo, published routing or ground, or a later
+summer observation window triggers a new scan. Add `--fetch` to refresh it explicitly.
+An unavailable source is reported in the rebuild log and the last dated result is retained.
+
+The report selects June–August scenes with at least 85% clear land or water across the course
+window. Only clear land enters the comparison. The report records the scene IDs, dates, coverage and
+Copernicus credit from the [review source register](../geo_data/course-v2/review-source-catalog.json).
+The pre-photo baseline and the first clear observation on or after the
+photo must both show forest for a repeated alert. Two distinct later dates must both show
+the NDVI drop and SWIR rise on at least three connected 10 m pixels. The report lists
+smaller, single-date and timing-unresolved signals separately. Areas count only changed
+cells containing a published woodland representative. This keeps neighbouring fields out and
+can understate change in sparse woods. Thresholds come from Tjusta.
+
+Start with repeated changes within 90 m of a hole. Check the latest photo for standing
+woodland, compare with a known clearing and stable woods on that ground, then look from
+the fairway in both game views. Record any supported action in the ground's existing
+decision file. A coarse alert alone leaves the trees, outlines and scores as drawn.
+See the [hole 14 field trial](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/sentinel-woodland-change-development.json).
 
 ### Reviewing individual trees after canopy change
 

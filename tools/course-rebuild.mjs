@@ -6,7 +6,7 @@
    node tools/course-rebuild.mjs --ground <id> [--compare <older-photo.tif> --compare-captured <YYYY-MM-DD>]
 
    card  decisions  trace  decks  sand  sheets  review  layers  compile  facilities  tests  inventory  pin  configure  stages  promote
-   register  prune  roofs  map-land  map-buildings  quality  walkthrough  pictures  look  verdict
+   register  prune  roofs  map-land  map-buildings  quality  woodland-change  walkthrough  pictures  look  verdict
 
    Changing one tee deck means re-running most of this, and each step reads what the one before it wrote. At Bro
    Hof the order lived in a shell script outside the repository, and was run six times. Here it is derived from
@@ -161,6 +161,8 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
+    step('woodland-change', 'possible woodland changes since the latest course photo, for review', when(hasProfile || published,
+      [node('tools/tree-pipeline.mjs', '--ground', groundId, '--stage', 'review', '--only', 'woodland-change')]), { advisory: true }),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
     /* The release: every hole drawn in both modes on the GPU (a build of what is published must be in apps/golf/dist),
        the course-reviewer's blind look, run as its own Claude in a folder outside the repository so no CLAUDE.md or
@@ -202,8 +204,8 @@ function run(command, log) {
     try { os.setPriority(child.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* the priority is a courtesy */ }
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
-    child.on('close', code => { out.end(); resolve(code ?? 1); });
-    child.on('error', error => { out.end(`${error.message}\n`); resolve(1); });
+    child.on('error', error => out.write(`${error.message}\n`));
+    child.on('close', code => out.end(() => resolve(code ?? 1)));
   });
 }
 
@@ -229,6 +231,11 @@ async function main() {
     let code = 0;
     for (const command of commandsOf(step)) { code = await run(command, log); if (code) break; }
     const seconds = Math.round((Date.now() - started) / 1000);
+    if (step.advisory) {
+      const lastLine = fs.readFileSync(log, 'utf8').trim().split(/\r?\n/).at(-1);
+      console.log(' ' + (code ? `review unavailable (see ${log})` : lastLine));
+      continue;
+    }
     console.log(code ? `FAILED (${seconds} s)` : `ok (${seconds} s)`);
     if (code) {
       console.log(fs.readFileSync(log, 'utf8').trim().split('\n').slice(-14).join('\n'));

@@ -1,0 +1,133 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "puttom",
+    "photo": {
+      "date": "2024-06-27",
+      "file": "geo_data/course-v2/puttom/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "puttom",
+        "920fd1718546fc1be3cb561f7d0192ce725451e04c3d58a5cd4c6cf8acf3a6b2",
+        "fe68ef6aa152e6d6bcf835c6c6e7b069de75684013c651ac06e8304b12a2c803"
+      ]
+    ],
+    "grid": {
+      "west": 696680,
+      "north": 7025890,
+      "width": 160,
+      "height": 183
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2024, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2B_33VXL_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9954
+    },
+    "onOrAfterPhoto": {
+      "id": "S2B_33VXL_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9954
+    },
+    "after": [
+      {
+        "id": "S2C_33VXL_20260815_0_L2A",
+        "date": "2026-08-15",
+        "epsg": 32633,
+        "clearFraction": 1
+      },
+      {
+        "id": "S2C_33VXL_20260821_0_L2A",
+        "date": "2026-08-21",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 17116,
+    "comparedCells": 17115
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"repeated","areaM2":22000,"besidePlayM2":4600,"nearestHolesM2":{"puttom/6":4600},"standTrees":426,"individuals":21,"spans":[[37,98,101],[37,108,108],[37,110,111],[38,98,101],[38,108,109],[38,111,111],[39,100,102],[39,104,104],[39,106,107],[39,109,113],[40,100,103],[40,105,119],[41,104,111],[41,114,120],[42,104,105],[42,108,113],[42,115,121],[43,104,108],[43,110,110],[43,112,112],[43,114,120],[44,104,112],[44,114,115],[44,117,119],[44,121,121],[45,111,111],[45,113,113],[45,115,117],[45,119,121],[46,110,112],[46,115,116],[46,118,118],[46,120,120],[47,114,123],[48,114,116],[48,118,123],[49,118,118],[49,120,127],[50,118,122],[50,125,127],[51,120,127],[52,120,121],[52,123,124],[52,126,129],[53,122,129],[54,123,129],[55,122,129],[56,122,129],[57,124,124],[57,126,129],[58,124,129],[59,126,129],[60,126,129]]},
+    {"status":"one-date","areaM2":800,"besidePlayM2":500,"nearestHolesM2":{"puttom/2":500},"standTrees":16,"individuals":0,"spans":[[23,65,65],[24,64,65],[25,64,65],[26,64,66]]},
+    {"status":"repeated","areaM2":66600,"besidePlayM2":400,"nearestHolesM2":{"puttom/2":400},"standTrees":1343,"individuals":21,"spans":[[0,34,45],[0,47,56],[1,32,33],[1,35,46],[1,49,59],[2,33,50],[2,52,54],[2,56,61],[3,32,36],[3,40,40],[3,42,42],[3,44,46],[3,48,52],[3,54,54],[3,56,59],[3,62,62],[4,31,36],[4,38,38],[4,40,42],[4,44,50],[4,53,55],[4,57,57],[4,59,59],[4,61,61],[5,32,32],[5,34,37],[5,39,46],[5,48,56],[5,59,59],[5,61,63],[5,65,65],[6,32,33],[6,35,56],[6,58,62],[6,64,64],[7,33,35],[7,37,52],[7,54,65],[8,32,52],[8,54,62],[8,64,65],[8,67,67],[9,36,47],[9,50,50],[9,52,59],[9,61,62],[9,64,66],[9,68,70],[10,32,33],[10,36,37],[10,39,54],[10,57,60],[10,62,64],[10,67,69],[10,71,71],[11,33,33],[11,35,35],[11,38,40],[11,42,50],[11,52,53],[11,55,57],[11,59,71],[12,29,30],[12,33,36],[12,39,48],[12,50,52],[12,54,57],[12,59,61],[12,63,64],[12,66,67],[12,69,71],[12,73,73],[13,28,32],[13,34,34],[13,36,37],[13,40,53],[13,55,58],[13,61,67],[13,69,74],[14,29,29],[14,31,40],[14,42,60],[14,62,64],[14,66,69],[14,71,74],[15,27,36],[15,39,41],[15,45,56],[15,58,60],[15,62,65],[15,67,76],[16,26,35],[16,39,40],[16,47,52],[16,54,57],[16,59,60],[16,62,64],[16,66,66],[16,68,77],[17,28,33],[17,54,72],[17,74,77],[18,28,28],[18,30,33],[18,54,59],[18,61,62],[18,64,66],[18,69,76],[19,55,62],[19,64,70],[19,72,76],[20,54,54],[20,56,60],[20,62,62],[20,64,64],[20,66,70],[20,72,73],[20,75,75],[20,77,77],[21,57,59],[21,64,65],[21,68,71],[21,73,74],[21,77,78],[22,57,57],[22,64,65],[22,67,74],[22,77,78],[23,66,67],[23,70,73],[23,77,78],[24,66,69],[24,71,74],[24,77,79],[25,66,68],[25,70,70],[26,67,68]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":300,"nearestHolesM2":{"puttom/2":300},"standTrees":5,"individuals":0,"spans":[[27,68,69],[28,68,68]]},
+    {"status":"repeated","areaM2":34400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":663,"individuals":14,"spans":[[9,145,146],[10,146,147],[11,145,148],[12,148,149],[13,145,150],[14,145,146],[14,148,151],[15,145,147],[15,149,152],[16,145,153],[16,155,155],[17,145,155],[18,145,150],[18,152,152],[18,154,156],[19,145,155],[19,157,157],[20,145,145],[20,147,147],[20,149,154],[20,156,157],[21,145,157],[22,145,148],[22,151,154],[22,156,158],[23,145,159],[24,146,155],[24,157,159],[25,146,148],[25,150,157],[26,145,146],[26,149,150],[26,155,156],[26,158,159],[27,146,148],[27,150,152],[27,154,159],[28,146,154],[28,156,159],[29,146,156],[30,146,157],[31,146,148],[31,150,152],[31,154,155],[32,146,148],[32,150,154],[33,146,148],[33,150,155],[34,146,147],[34,149,154],[35,145,156],[36,145,156],[37,146,147],[37,149,157],[38,145,146],[38,148,152],[38,154,157],[39,146,157],[40,146,157],[41,148,148],[41,150,157],[42,148,148],[42,150,154],[42,156,157],[43,150,153],[43,156,156],[44,151,155],[44,157,157],[45,154,157],[46,154,157],[47,156,157],[48,156,157]]},
+    {"status":"repeated","areaM2":16600,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":356,"individuals":5,"spans":[[59,150,154],[59,159,159],[60,150,150],[60,152,152],[60,154,159],[61,150,155],[61,157,157],[61,159,159],[62,150,159],[63,150,159],[64,150,154],[64,156,159],[65,152,159],[66,152,155],[66,157,159],[67,152,152],[67,154,159],[68,152,153],[68,155,159],[69,152,154],[69,157,157],[69,159,159],[70,152,156],[70,158,159],[71,152,154],[71,156,159],[72,152,153],[72,156,159],[73,153,157],[74,153,159],[75,154,159],[76,154,159],[77,154,158],[78,154,155],[78,157,159],[79,154,158],[80,154,155],[80,157,158],[81,154,156],[81,158,159],[82,154,158],[83,156,159],[84,156,159]]},
+    {"status":"repeated","areaM2":8600,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":167,"individuals":4,"spans":[[13,91,92],[14,90,93],[15,90,91],[15,94,94],[15,97,97],[15,99,101],[16,90,92],[16,94,98],[16,100,103],[17,90,93],[17,95,96],[17,98,105],[17,107,107],[18,91,91],[18,94,95],[18,97,97],[18,99,100],[18,102,107],[19,96,98],[19,100,100],[19,102,109],[20,96,102],[20,104,105],[20,107,109],[21,102,103],[21,105,107],[22,102,106]]},
+    {"status":"repeated","areaM2":800,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":13,"individuals":1,"spans":[[0,1,2],[1,0,0],[1,2,2],[2,0,1],[3,0,1]]},
+    {"status":"one-date","areaM2":700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":15,"individuals":0,"spans":[[21,60,62],[22,60,63]]},
+    {"status":"one-date","areaM2":600,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":11,"individuals":0,"spans":[[0,32,32],[1,31,31],[2,30,30],[2,32,32],[3,31,31],[4,30,30]]},
+    {"status":"one-date","areaM2":600,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":15,"individuals":0,"spans":[[17,78,78],[18,78,79],[19,77,77],[20,76,76],[21,75,75]]},
+    {"status":"one-date","areaM2":500,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":14,"individuals":0,"spans":[[10,30,31],[11,30,30],[11,32,32],[12,31,31]]},
+    {"status":"repeated","areaM2":500,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":1,"spans":[[18,44,44],[19,44,45],[20,44,45]]},
+    {"status":"repeated","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":7,"individuals":0,"spans":[[1,9,9],[2,9,9],[3,8,9]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":0,"spans":[[3,3,4],[4,2,3]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":0,"spans":[[17,34,35],[18,34,35]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":14,"individuals":0,"spans":[[49,156,157],[50,156,157]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":11,"individuals":0,"spans":[[65,150,151],[66,150,151]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":8,"individuals":0,"spans":[[1,10,11],[2,10,10]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":1,"spans":[[17,40,41],[18,41,41]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[17,52,53],[18,53,53]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":1,"spans":[[19,95,95],[20,94,95]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":0,"spans":[[21,144,144],[22,144,144],[23,144,144]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":2,"spans":[[35,108,109],[36,109,109]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":2,"spans":[[38,144,144],[39,145,145],[40,145,145]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":1,"spans":[[2,8,8],[3,7,7]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[8,145,145],[9,144,144]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[12,28,28],[13,27,27]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[15,154,154],[16,154,154]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[16,144,144],[17,144,144]]},
+    {"status":"small","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[17,42,42],[18,42,42]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[33,156,156],[34,156,156]]},
+    {"status":"small","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":2,"spans":[[35,98,99]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":1,"spans":[[38,102,103]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":0,"spans":[[0,11,11]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[4,0,0]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[4,63,63]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[7,32,32]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":1,"spans":[[9,30,30]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[9,35,35]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[11,144,144]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[13,144,144]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":1,"spans":[[16,46,46]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[17,44,44]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[17,106,106]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[19,63,63]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[19,156,156]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[23,75,75]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[25,77,77]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[26,71,71]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[30,158,158]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[30,159,159]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[36,144,144]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[36,157,157]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[38,107,107]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[39,117,117]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[44,150,150]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":1,"spans":[[59,157,157]]}
+  ]
+}

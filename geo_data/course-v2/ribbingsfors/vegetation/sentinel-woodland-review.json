@@ -1,0 +1,83 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "ribbingsfors",
+    "photo": {
+      "date": "2026-04-30",
+      "file": "geo_data/course-v2/ribbingsfors/acquisition/orthophoto-water-2026.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "ribbingsfors",
+        "ccd75db83bc9fff5bcb9fdcb58d4cd741525e92cf26af4d76327e29505ed8b09",
+        "45c8d0edb7e6fd1c66106caee027d7f52636de594b24995588f1500097489d54"
+      ]
+    ],
+    "grid": {
+      "west": 448370,
+      "north": 6536770,
+      "width": 153,
+      "height": 145
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2A_33VVF_20250825_0_L2A",
+      "date": "2025-08-25",
+      "epsg": 32633,
+      "clearFraction": 1
+    },
+    "onOrAfterPhoto": {
+      "id": "S2A_33VVF_20260611_0_L2A",
+      "date": "2026-06-11",
+      "epsg": 32633,
+      "clearFraction": 0.9886
+    },
+    "after": [
+      {
+        "id": "S2C_33VVF_20260818_0_L2A",
+        "date": "2026-08-18",
+        "epsg": 32633,
+        "clearFraction": 1
+      },
+      {
+        "id": "S2B_33VVF_20260826_0_L2A",
+        "date": "2026-08-26",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 7368,
+    "comparedCells": 7367
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"timing-unresolved","areaM2":9800,"besidePlayM2":2800,"nearestHolesM2":{"ribbingsfors/2":200,"ribbingsfors/3":2600},"standTrees":169,"individuals":3,"spans":[[76,136,136],[77,126,128],[77,130,131],[77,133,137],[77,139,140],[78,125,132],[78,137,138],[78,140,140],[79,126,127],[79,129,130],[79,133,137],[79,139,140],[80,126,126],[80,128,132],[80,134,140],[81,126,126],[81,131,132],[81,134,138],[82,125,126],[82,128,129],[82,131,132],[82,134,135],[82,137,138],[83,125,126],[83,128,129],[83,131,132],[83,134,136],[84,126,132],[84,134,136],[85,125,126],[85,128,128],[85,131,131],[86,124,124],[86,126,128],[86,131,131],[87,125,126],[88,125,126]]},
+    {"status":"timing-unresolved","areaM2":3300,"besidePlayM2":1000,"nearestHolesM2":{"ribbingsfors/3":1000},"standTrees":57,"individuals":0,"spans":[[106,120,120],[107,120,120],[108,117,120],[109,113,118],[109,120,120],[110,114,114],[110,116,117],[110,119,120],[111,113,113],[111,116,119],[112,113,113],[112,115,116],[112,119,119],[113,114,114],[113,116,118],[114,116,117]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"ribbingsfors/2":100},"standTrees":1,"individuals":0,"spans":[[77,125,125]]},
+    {"status":"timing-unresolved","areaM2":2800,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":49,"individuals":0,"spans":[[65,142,142],[66,142,145],[67,142,143],[67,145,145],[68,141,141],[68,143,143],[68,146,146],[69,142,144],[70,142,144],[71,143,144],[72,143,143],[73,142,144],[74,142,144],[75,142,142],[76,142,142]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":8,"individuals":0,"spans":[[85,133,134],[86,133,134]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":0,"spans":[[85,130,130],[86,129,130]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[106,119,119]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[114,119,119]]}
+  ]
+}

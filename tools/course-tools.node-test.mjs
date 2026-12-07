@@ -339,7 +339,11 @@ test('every published ground\'s decision files can be traced, and a broken one s
 test('a rebuild runs the ground\'s own steps in the one order, with the ring review as a gate before the layers', () => {
   const ids = plan => plan.map(step => step.id);
   const full = rebuildPlan('bro-hof');
-  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'map-land', 'map-buildings', 'quality', 'walkthrough', 'pictures', 'look', 'verdict']);
+  assert.deepEqual(ids(full), ['card', 'decisions', 'trace', 'decks', 'sand', 'sheets', 'review', 'layers', 'compile', 'facilities', 'water', 'tests', 'inventory', 'pin', 'configure', 'stages', 'promote', 'register', 'prune', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough', 'pictures', 'look', 'verdict']);
+  const satellite = full.find(step => step.id === 'woodland-change');
+  assert.equal(satellite.gate, undefined);
+  assert.equal(satellite.advisory, true);
+  assert.deepEqual(satellite.commands[0].slice(1), ['tools/tree-pipeline.mjs', '--ground', 'bro-hof', '--stage', 'review', '--only', 'woodland-change']);
   assert.ok(full.find(step => step.id === 'review').gate);
   assert.ok(full.find(step => step.id === 'review').commands.some(command => command.join(' ').endsWith('deck-ground.mjs --config brohofbuild/mapping/trace-config.json --check')),
     'a ring redrawn after the decks were measured is found before the look, not in CI');
@@ -386,7 +390,7 @@ test('a rebuild serves a ground before it has a production profile, and an older
   // an older ground, published by its own builder: the looks at its exported outlines and what follows a republished pack
   assert.deepEqual(groundRoutings('angso'), { routings: [{ slug: 'angso', build: 'angsobuild' }], hasProfile: false, hasCard: true, published: true });
   const own = ids(rebuildPlan('angso'));
-  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'roofs', 'map-land', 'map-buildings', 'quality', 'walkthrough']);
+  assert.deepEqual(own, ['card', 'decks', 'sand', 'sheets', 'review', 'water', 'roofs', 'map-land', 'map-buildings', 'quality', 'woodland-change', 'walkthrough']);
   assert.ok(!own.includes('trace'), 'its outlines are an export of its model: the tracer must never run over them');
 
   // a new ground has its card and its decisions long before its profile: the outlines are traced from the card alone
