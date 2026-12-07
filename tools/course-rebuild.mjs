@@ -54,7 +54,12 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
   const builds = [...new Set(routings.map(r => r.build))];
   const config = builds.map(b => `${b}/mapping/trace-config.json`).find(has) ?? null;
   // an older ground's configuration points the looks at its exported outlines; it has no decisions to trace
-  const traced = config !== null && JSON.parse(fs.readFileSync(path.join(root, config), 'utf8')).courses.some(course => course.decisions);
+  const traceConfig = config && JSON.parse(fs.readFileSync(path.join(root, config), 'utf8'));
+  const traced = traceConfig?.courses.some(course => course.decisions);
+  const fairwayOptions = build => {
+    const course = traceConfig?.courses.find(c => c.outDir && path.posix.dirname(c.outDir) === build);
+    return [...(course?.decisions ? ['--require-measured'] : []), ...(course?.fairwayEdgeEvidence ? ['--evidence', course.fairwayEdgeEvidence] : [])];
+  };
   // one layer builder for every ground: what a ground brings is its layer decisions, beside its trace configuration
   const layers = config !== null && (has(`${path.posix.dirname(config)}/layer-decisions.json`) || has(`${path.posix.dirname(config)}/crossing-review.json`));
   const node = (...args) => [process.execPath, ...args], python = (...args) => [PIXI, ...TOOLCHAIN.slice(0, 3), '-e', 'mapping', '--frozen', 'python', ...args];
@@ -78,7 +83,8 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
             ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
-        ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check')),
+        ...builds.map(b => node('packages/course-geo/mapping/green-edge.mjs', '--build', b, '--check')),
+        ...builds.map(b => node('packages/course-geo/mapping/fairway-edge.mjs', '--build', b, '--check', ...fairwayOptions(b))),
         node('packages/course-geo/mapping/sand-audit.mjs', '--build', config.split('/')[0]),
         node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--check')],
         { gate: 'Inspect the rendered sheets and the flagged decks. Record the first receipt with ring-review.mjs --build <build> '
@@ -104,7 +110,10 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         + "(the builder's emit-pack, or the stages below), then continue with --from water." }),
     step('tests', 'the builds\' own tests', builds.filter(b => has(`${b}/course.node-test.mjs`)).map(b => node('--test', '--test-concurrency=1', `${b}/course.node-test.mjs`))),
     // only a ground compiled here from EPSG:3006 layers has models to inventory this way
-    step('inventory', 'the models in the source records', builds.some(b => has(`${b}/mapping/course-input.json`)) ? [toolchainNode('packages/course-geo/inventory-models.mjs', '--ground', groundId)] : []),
+    step('inventory', 'the models and checksums in the ground source records', when(builds.some(b => has(b + '/mapping/course-input.json')), [
+      toolchainNode('packages/course-geo/inventory-models.mjs', '--ground', groundId),
+      node('packages/course-geo/check-manifests.mjs', '--ground', groundId),
+    ])),
     step('pin', 'the production profile\'s checksums', when(hasProfile, [node('packages/course-workflow/pin-production.mjs', '--ground', groundId)])),
     step('configure', 'the workflow\'s stage inputs', when(hasProfile, [node('packages/course-workflow/production.mjs', '--ground', groundId, '--configure')])),
     step('stages', 'the six production stages', when(hasProfile, [toolchainNode('packages/course-workflow/cli.mjs', 'run', '--ground', groundId, '--through', 'validate')])),
@@ -127,8 +136,10 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
       node('tools/water-trace.mjs', '--ground', groundId, '--check'),
-      ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`)).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
-        '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))])),
+      ...when(config, routings.map(r => node('packages/course-geo/mapping/green-edge.mjs', '--build', r.build,
+        '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
+      ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
+        '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
     step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs')])),
     step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),

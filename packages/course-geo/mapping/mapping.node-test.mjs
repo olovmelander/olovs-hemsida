@@ -9,6 +9,7 @@ import { NEEDS_MAPPING, PIXI } from '../toolchain/mapping-environment.mjs';
 
 import { registerBanguide, transformPixelToEpsg3006, projectPixelAnnotations } from './register-banguide.mjs';
 import { checkExportedFairways } from './fairway-edge-export.mjs';
+import { assessGreenEdges, greenEdgeAssessment } from './green-edge.mjs';
 import { assessFairwayEdges, fairwayEdgeAssessment } from './fairway-edge.mjs';
 import { compileGridCourse, assertNoEpsg3006Leakage } from './compile-grid-course.mjs';
 
@@ -539,10 +540,68 @@ test('dated fairway references reject the original bows and retain their neighbo
   assert.match(assessFairwayEdges(stadium.surfaces, stadium.evidence).errors[0], /imagery changed/);
 });
 
+test('the original three collar overlaps fail the photographic turf controls while a measured Stadium edge passes', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json');
+  const { evidence } = historic;
+  const surfaces = { type: 'FeatureCollection', crs: { type: 'name', properties: { name: evidence.crs } },
+    provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources },
+    features: Object.entries(historic.clippedPolygons).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-')[2]) },
+      geometry: { type: 'Polygon', coordinates: [ring] } })) };
+  const report = assessFairwayEdges(surfaces, evidence);
+  assert.equal(report.turfControls.length, 3);
+  for (const control of report.turfControls) {
+    assert.ok(control.insideClearanceMetres > 0);
+    assert.ok(control.outsideClearanceMetres < 0);
+    assert.equal(control.status, 'failed');
+  }
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson'), reference = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = reference.arcs.find(a => a.id === '1-east-open'), { station, cut } = arc.stations[2];
+  const point = { id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile, inside: [cut - 5, station],
+    outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' };
+  for (const control of [point, { ...point, outside: undefined }, { ...point, inside: undefined }]) {
+    assert.equal(assessFairwayEdges(stadium, { ...reference, turfControls: [control] }).turfControls[0].status, 'passed');
+  }
+});
+
 test('fairway evidence distinguishes a missing registered set, unsupported layouts and unreadable pieces', t => {
   const empty = tempDir(t);
   assert.equal(fairwayEdgeAssessment(empty).status, 'unmeasured');
   fs.mkdirSync(path.join(empty, 'mapping'));
+  const strict = { requireMeasured: true }, mapping = path.join(empty, 'mapping');
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  const published = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/playing-surfaces.geojson')));
+  const reference = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/fairway-edges.json')));
+  const green = published.features.find(f => f.properties.kind === 'green');
+  const checked = published.features.find(f => f.id === reference.arcs[0].featureId);
+  const other = published.features.find(f => f.properties.kind === 'fairway' && f.id !== checked.id);
+  const surfacesPath = path.join(mapping, 'playing-surfaces.geojson'), evidencePath = path.join(mapping, 'fairway-edges.json');
+  const save = (file, value) => fs.writeFileSync(file, JSON.stringify(value));
+  save(surfacesPath, { ...published, features: [] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
+  save(surfacesPath, { ...published, features: [green] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'no-fairways');
+  save(surfacesPath, { ...published, features: [green, checked, other] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).features.length, 2);
+  save(evidencePath, reference);
+  assert.deepEqual(fairwayEdgeAssessment(empty, strict).features.filter(f => f.coverage === 'missing').map(f => f.id), [other.id]);
+  const surfaces = { ...published, features: [checked, other] }, frame = { easting: 648000, northing: 6598000 };
+  const model = { holes: [...new Set(surfaces.features.map(f => f.properties.hole))].map(n => ({ n,
+    fairway: { rings: surfaces.features.filter(f => f.properties.hole === n).map(f =>
+      f.geometry.coordinates[0].slice(0, -1).map(([e, north]) => [e - frame.easting, frame.northing - north])) } })),
+    infra: { preserveMappedBoundaries: true } };
+  const exported = checkExportedFairways(surfaces, frame, model, model, reference, strict);
+  for (const mode of ['detailed', 'light']) assert.ok(exported.errors.some(error => error.startsWith(mode + ':') && error.includes(other.id)));
+  const note = { featureId: other.id, finding: 'uncertain', reason: 'Tree shadow in the calibration fixture', next: 'A new clear view', sources: [reference.sourceId] };
+  save(evidencePath, { ...reference, uncertain: [note] });
+  const covered = fairwayEdgeAssessment(empty, strict);
+  assert.equal(covered.status, 'sampled');
+  assert.equal(covered.features.find(f => f.id === other.id).coverage, 'source-limited');
+  assert.deepEqual(checkExportedFairways(surfaces, frame, model, model, { ...reference, uncertain: [note] }, strict).errors, []);
+  save(evidencePath, { ...reference, arcs: [], uncertain: [note, { ...note, featureId: checked.id }] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'source-limited');
+  save(evidencePath, { ...reference, uncertain: [{ ...note, sources: ['unregistered-flight'] }] });
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
   fs.writeFileSync(path.join(empty, 'mapping/trace-config.json'), JSON.stringify({ courses: [
     { outDir: path.basename(empty) + '/mapping', fairwayEdgeEvidence: 'missing.json' }] }));
   assert.equal(fairwayEdgeAssessment(empty).status, 'failed');
@@ -572,4 +631,49 @@ test('a stale emitted vector fails the vertex check even when it has the right s
   const stale = structuredClone(model);
   stale.holes[0].fairway.rings[0][1][0] += 2;
   assert.match(checkExportedFairways({ features: [feature] }, frame, model, stale, null).errors[0], /changed in model or pack/);
+});
+
+test('native putting/collar stations reject the archived 427 m2 green and pass each current representation', t => {
+  const historical = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/course-geo/mapping/fixtures/tjusta-historical-outer-collar.json')));
+  const dir = path.join(ROOT, 'tjustabuild/mapping');
+  const surfaces = JSON.parse(fs.readFileSync(path.join(dir, 'playing-surfaces.geojson')));
+  const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'green-edges.json')));
+  const before = { ...surfaces, features: surfaces.features.map(f => f.id === historical.feature.id ? historical.feature : f) };
+  const failed = assessGreenEdges(before, evidence);
+  const archivedRing = historical.feature.geometry.coordinates[0];
+  const [e0, n0] = archivedRing[0];
+  const twiceArea = archivedRing.slice(1).reduce((sum, [e, n], i) => sum
+    + (archivedRing[i][0] - e0) * (n - n0) - (archivedRing[i][1] - n0) * (e - e0), 0);
+  assert.equal(Math.round(Math.abs(twiceArea) * 500000) / 1e6, historical.areaSquareMetres);
+  assert.equal(historical.areaSquareMetres, 427.41565);
+  const oldSurfaces = path.join(tempDir(t), 'outer-collar.geojson');
+  fs.writeFileSync(oldSurfaces, JSON.stringify(before));
+  const cli = spawnSync(process.execPath, ['packages/course-geo/mapping/green-edge.mjs', '--build', 'tjustabuild',
+    '--surfaces', oldSurfaces, '--check', '--json'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(cli.status, 1, cli.stderr);
+  assert.equal(JSON.parse(cli.stdout).errors.length, 3);
+  assert.equal(failed.status, 'failed');
+  assert.equal(failed.samples.filter(s => !s.ok).length, 3);
+  assert.ok(failed.samples.every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
+  for (const [build, slug, count] of [['tjustabuild','tjusta',3], ['brohofbuild','bro-hof-stadium',4]]) {
+    const report = greenEdgeAssessment(path.join(ROOT, build), { pack: path.join(ROOT, 'apps/golf/public/courses', slug, 'pack.bin') });
+    assert.equal(report.status, 'sampled', report.errors.join('\n'));
+    for (const mode of ['trace', 'model', 'light', 'detailed']) assert.equal(report.samples.filter(s => s.mode === mode && s.ok).length, count);
+    assert.equal(report.unmeasured.length, 17);
+  }
+  assert.equal(greenEdgeAssessment(path.join(ROOT, 'brohofcastlebuild')).status, 'unmeasured');
+  assert.equal(assessGreenEdges(surfaces, { ...evidence, sha256: '0'.repeat(64) }).status, 'failed');
+  const staleTile = { tile: 'mid-e-2025.tif', captured: evidence.captured, sha256: '0'.repeat(64) };
+  assert.equal(assessGreenEdges(surfaces, { ...evidence, additionalTiles: [staleTile] }).status, 'failed');
+  const elsewhere = { ...evidence, arcs: evidence.arcs.map(a => ({ ...a, tile: 'unverified.tif' })) };
+  assert.equal(assessGreenEdges(surfaces, elsewhere).status, 'failed');
+  const model = JSON.parse(fs.readFileSync(path.join(ROOT,'tjustabuild/course-model.json')));
+  const frame = JSON.parse(fs.readFileSync(path.join(dir,'course-input.json'))).frame;
+  const vectors = structuredClone(model);
+  const oldLocal = historical.feature.geometry.coordinates[0].slice(0,-1).map(([e,n]) => [e - frame.easting, frame.northing - n]);
+  vectors.holes.find(h => h.n === 3).green.ring = oldLocal;
+  const exportedRed = assessGreenEdges(surfaces, evidence, { model, vectors, frame });
+  assert.equal(exportedRed.status, 'failed');
+  assert.deepEqual(new Set(exportedRed.samples.filter(s => !s.ok).map(s => s.mode)), new Set(['light','detailed']));
+  assert.ok(exportedRed.samples.filter(s => ['model','trace'].includes(s.mode)).every(s => s.ok));
 });
