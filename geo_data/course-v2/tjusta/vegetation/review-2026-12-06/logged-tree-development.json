@@ -562,5 +562,57 @@
     "eligible": false,
     "minimumPrecisionAndRecall": 0.9,
     "reason": "Development precision is below the admission target both near play and across the full plots. Fresh independent qualification, final Tjusta GPU bake and blind visual release remain outstanding."
+  },
+  "hole11PlayingView": {
+    "earlierCanopy": {
+      "source": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "flight": "2023-05-10T08:14:19Z",
+      "finding": "The standing canopy on the thinned development plot predates the opening seen in June 2025."
+    },
+    "field": {
+      "creator": "StefanosGolf",
+      "published": "2025-11-16",
+      "captureDate": "unverified",
+      "url": "https://www.youtube.com/watch?v=2H3m1FarwVI&t=350s",
+      "observations": [
+        {
+          "seconds": 320,
+          "view": "From the rough toward the surviving stand. Daylight is visible between trunks."
+        },
+        {
+          "seconds": 350,
+          "view": "The flag reads 11. Tall trunks frame the green with open space underneath and between crowns."
+        }
+      ]
+    },
+    "native": {
+      "ground": "e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c",
+      "detailed": {
+        "eyeEpsg3006": [
+          668695.3,
+          6610696.5
+        ],
+        "heightAboveGroundMetres": 1.7,
+        "towardEpsg3006": [
+          668708.8,
+          6610721.7
+        ],
+        "localEye": [
+          -435.1999999999535,
+          18.420000000006986,
+          554
+        ]
+      },
+      "map": {
+        "view": "Green, through the player menu",
+        "localEye": [
+          -433.9709771208038,
+          28.004683173936964,
+          497.1775766745847
+        ]
+      }
+    },
+    "result": "The detailed camera shows foliage extending low in front of the green-side stand. The field camera has an unknown pose and the visible stand is more open between trunks. The native map view shows the placement around the green. Use the exposed edge and sightline for review. Individual trees deep in the stand cannot be identified from the footage."
   }
 }
