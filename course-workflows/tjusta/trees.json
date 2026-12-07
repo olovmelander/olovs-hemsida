@@ -195,6 +195,12 @@
         }
       ],
       "next": "Obtain a current canopy-height survey that resolves lower crowns, or develop a different detector using the spent calibration plots. The latest unseen sample found only 6 of 15 crowns at 3–8 m. Freeze the next method before scoring new, geographically disjoint unseen plots."
+    },
+    {
+      "decidedOn": "2026-12-07",
+      "status": "pairing-rule",
+      "decision": "The owner adopted the most-pairs pairing rule for rounds marked after this date. Their reference windows declare matchingRule.pairing \"most-pairs\", and a zone such as the ground beside play is applied after pairing. Rounds r1 and r2 keep their recorded nearest-first results.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pairing-rule-development.json"
     }
   ],
   "geometryDir": "geo_data/course-v2/tjusta"

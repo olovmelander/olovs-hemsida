@@ -47,6 +47,7 @@ import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
 import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
 import { insidePolygon } from './woodland.mjs';
+import { PAIRINGS, pairMostTrees } from './pairing.mjs';
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 3) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -79,8 +80,14 @@ function inAmbiguity(easting, northing, areas) {
   return areas.some(({ ring, rings }) => insidePolygon(easting, northing, rings ?? [ring]));
 }
 
-/** Score one method's predictions [{easting, northing, radius, height}] over windows. */
-export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false } = {}) {
+/**
+ * Score one method's predictions [{easting, northing, radius, height}] over windows.
+ * `pairing` is the round's declared rule (see pairing.mjs). `counted(easting, northing)` narrows what is counted
+ * to a zone, such as the ground beside play, after the trees have been paired over the whole plot.
+ */
+export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null } = {}) {
+  if (!PAIRINGS.includes(pairing)) throw Error(`unknown pairing rule ${pairing}`);
+  const on = point => !counted || counted(point.easting, point.northing);
   const rows = [];
   const pairs = [];
   let tp = 0, missed = 0, extra = 0;
@@ -95,26 +102,29 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     const draws = (predictionsByWindow.get(id) || []).filter(p => p.easting >= we - radius && p.easting < ee + radius && p.northing >= wn - radius && p.northing < en + radius);
     if (individualsOnly && draws.some(p => !p.id || !['individual', 'stand'].includes(p.kind))) throw Error(id + ': missing drawn tree identity');
     const predicted = individualsOnly ? draws.filter(p => p.kind === 'individual') : draws;
-    const { matches, unmatchedReference, unmatchedPredicted } = matchOneToOne(refs, predicted, radius);
+    /* A drawn tree left over is an extra inside the plot, outside its ambiguity masks. */
+    const countsAsExtra = p => {
+      if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) return false;
+      const inCore = individualsOnly && inAmbiguity(p.easting, p.northing, cores);
+      return !(inCore ? p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes));
+    };
+    const { matches, unmatchedReference, unmatchedPredicted } = pairing === 'most-pairs'
+      ? pairMostTrees(refs, predicted, radius, { countedReference: r => Boolean(r.scored), countedPredicted: countsAsExtra })
+      : matchOneToOne(refs, predicted, radius);
     let wtp = 0, wmissed = 0, wextra = 0;
     const matchedRef = new Set(matches.map(m => m.ri));
     for (const m of matches) {
       const ref = refs[m.ri];
-      if (!ref.scored) continue;
+      if (!ref.scored || !on(ref)) continue;
       wtp++;
       const p = predicted[m.pi];
       pairs.push({ ref: ref.id, offset: m.d, iou: circleIoU({ easting: p.easting, northing: p.northing, radius: Math.max(0.5, p.radius) }, { easting: ref.easting, northing: ref.northing, radius: ref.radius }), heightError: Number.isFinite(p.height) ? p.height - ref.heightMetres : null });
     }
-    for (const ri of unmatchedReference) if (refs[ri].scored) wmissed++;
-    for (const ref of refs.filter(r => r.scored)) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
+    for (const ri of unmatchedReference) if (refs[ri].scored && on(refs[ri])) wmissed++;
+    for (const ref of refs.filter(r => r.scored && on(r))) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
     const extras = unmatchedPredicted.map(i => predicted[i]);
     if (individualsOnly) extras.push(...draws.filter(p => p.kind === 'stand'));
-    for (const p of extras) {
-      if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) continue;
-      const inCore = individualsOnly && inAmbiguity(p.easting, p.northing, cores);
-      if (inCore ? p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes)) continue;
-      wextra++;
-    }
+    for (const p of extras) if (countsAsExtra(p) && on(p)) wextra++;
     tp += wtp; missed += wmissed; extra += wextra;
     rows.push({ window: id, role: window.role, ...detectionScores(wtp, wextra, wmissed) });
   }

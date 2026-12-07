@@ -1,0 +1,252 @@
+{
+  "purpose": "The pairing rule the owner adopted on 7 December 2026, and the same staged trees counted under it on the 14 development plots. No fresh qualification data were opened.",
+  "decision": {
+    "decidedOn": "2026-12-07",
+    "asked": "Should we count matches with the fairer pairing rule (judge the 90 m play zone after pairing, and pair as many trees with marks as possible)? No trees change. It must be fixed before the fresh test areas are marked.",
+    "answer": "Adopt it",
+    "appliesTo": "Rounds whose reference windows are declared after this date. Rounds r1 and r2 keep their recorded nearest-first results."
+  },
+  "rule": {
+    "declaredAs": "matchingRule.pairing: \"most-pairs\" in the round's reference windows",
+    "radiusMetres": 4,
+    "pairing": "The largest number of one-to-one pairs within the radius. A drawn tree that would not count as extra if left over (outside the plot, or in an ambiguity mask), or a mark that is not scored, is paired only where no counted one can take its place. Of the pairings left, the shortest total distance.",
+    "zone": "A zone such as the 90 m beside play is applied after the whole plot is paired: a match is a paired scored mark in the zone, an extra an unpaired counted tree in the zone.",
+    "implementation": {
+      "tools/tree-pipeline/pairing.mjs": "d99bfc38404eef94e8aeacc2d9364296554a57fb167fdb3ecae92f159c2c927d",
+      "tools/tree-pipeline/benchmark.mjs": "398799d6959834513f9ca16754960aa4038d8ebe261bfeee03e3bf515ae26f1c"
+    },
+    "tests": "tools/tree-pipeline/tree-pipeline.node-test.mjs"
+  },
+  "inputs": {
+    "reference-windows-r2.json": "04cd8c1af011a4a123314807bbd6a1be9d3f43aa2b09a6c194adbb0ed1455cc4",
+    "reference-lock-r2.json": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+    "hold-review.json": "0825540ca0a32ed665a89d597f47d66ed91752d69111150e8a4374e9fb64f7c3",
+    "development-crown-group-merges.json": "ef61f7dbcd6da5ee0f5014d945a093e9e97d59593d3333caad558166605da579"
+  },
+  "baselineCommit": "94a71bd9",
+  "populations": {
+    "before": {
+      "ground": "grounds/tjusta/ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json",
+      "playerPopulationSha256": "5ce599b00ad2a2d6ef9bccb72f9012e38485bd466b583e8d275d756d1f6a8da4",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "recorded": {
+            "all": {
+              "matched": 203,
+              "extra": 42,
+              "missed": 27,
+              "precision": 0.829,
+              "recall": 0.883
+            },
+            "near": {
+              "matched": 90,
+              "extra": 14,
+              "missed": 7,
+              "precision": 0.865,
+              "recall": 0.928
+            }
+          },
+          "adopted": {
+            "all": {
+              "matched": 207,
+              "extra": 37,
+              "missed": 23,
+              "precision": 0.848,
+              "recall": 0.9
+            },
+            "near": {
+              "matched": 90,
+              "extra": 11,
+              "missed": 7,
+              "precision": 0.891,
+              "recall": 0.928
+            },
+            "closedWoodland": {
+              "matched": 136,
+              "extra": 29,
+              "missed": 19,
+              "precision": 0.824,
+              "recall": 0.877
+            },
+            "elsewhere": {
+              "matched": 71,
+              "extra": 8,
+              "missed": 4,
+              "precision": 0.899,
+              "recall": 0.947
+            }
+          }
+        },
+        "player-detailed:tjusta": {
+          "recorded": {
+            "all": {
+              "matched": 203,
+              "extra": 42,
+              "missed": 27,
+              "precision": 0.829,
+              "recall": 0.883
+            },
+            "near": {
+              "matched": 90,
+              "extra": 14,
+              "missed": 7,
+              "precision": 0.865,
+              "recall": 0.928
+            }
+          },
+          "adopted": {
+            "all": {
+              "matched": 207,
+              "extra": 37,
+              "missed": 23,
+              "precision": 0.848,
+              "recall": 0.9
+            },
+            "near": {
+              "matched": 90,
+              "extra": 11,
+              "missed": 7,
+              "precision": 0.891,
+              "recall": 0.928
+            },
+            "closedWoodland": {
+              "matched": 136,
+              "extra": 29,
+              "missed": 19,
+              "precision": 0.824,
+              "recall": 0.877
+            },
+            "elsewhere": {
+              "matched": 71,
+              "extra": 8,
+              "missed": 4,
+              "precision": 0.899,
+              "recall": 0.947
+            }
+          }
+        }
+      }
+    },
+    "current": {
+      "ground": "grounds/tjusta/ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json",
+      "playerPopulationSha256": "ce20fcf4b0ce7ff952d29f9d7e5316c9496bcfc6fc18874b448143153bba865c",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "recorded": {
+            "all": {
+              "matched": 204,
+              "extra": 41,
+              "missed": 26,
+              "precision": 0.833,
+              "recall": 0.887
+            },
+            "near": {
+              "matched": 91,
+              "extra": 13,
+              "missed": 6,
+              "precision": 0.875,
+              "recall": 0.938
+            }
+          },
+          "adopted": {
+            "all": {
+              "matched": 208,
+              "extra": 36,
+              "missed": 22,
+              "precision": 0.852,
+              "recall": 0.904
+            },
+            "near": {
+              "matched": 91,
+              "extra": 10,
+              "missed": 6,
+              "precision": 0.901,
+              "recall": 0.938
+            },
+            "closedWoodland": {
+              "matched": 136,
+              "extra": 28,
+              "missed": 19,
+              "precision": 0.829,
+              "recall": 0.877
+            },
+            "elsewhere": {
+              "matched": 72,
+              "extra": 8,
+              "missed": 3,
+              "precision": 0.9,
+              "recall": 0.96
+            }
+          }
+        },
+        "player-detailed:tjusta": {
+          "recorded": {
+            "all": {
+              "matched": 204,
+              "extra": 41,
+              "missed": 26,
+              "precision": 0.833,
+              "recall": 0.887
+            },
+            "near": {
+              "matched": 91,
+              "extra": 13,
+              "missed": 6,
+              "precision": 0.875,
+              "recall": 0.938
+            }
+          },
+          "adopted": {
+            "all": {
+              "matched": 208,
+              "extra": 36,
+              "missed": 22,
+              "precision": 0.852,
+              "recall": 0.904
+            },
+            "near": {
+              "matched": 91,
+              "extra": 10,
+              "missed": 6,
+              "precision": 0.901,
+              "recall": 0.938
+            },
+            "closedWoodland": {
+              "matched": 136,
+              "extra": 28,
+              "missed": 19,
+              "precision": 0.829,
+              "recall": 0.877
+            },
+            "elsewhere": {
+              "matched": 72,
+              "extra": 8,
+              "missed": 3,
+              "precision": 0.9,
+              "recall": 0.96
+            }
+          }
+        }
+      }
+    }
+  },
+  "areaTypes": {
+    "closedWoodland": [
+      "closed-west",
+      "standing-east",
+      "thinned",
+      "felled",
+      "east-edge"
+    ],
+    "note": "A split of the development plots by what stands in them, for the woodland question. It is not a declared stratum of the round."
+  },
+  "spentRounds": {
+    "r2": "benchmark-r2.json keeps its nearest-first result on the unseen plots. Those plots are spent and are not recounted here."
+  },
+  "release": {
+    "allowed": false,
+    "requiredPrecision": 0.9,
+    "requiredRecall": 0.9,
+    "freshQualificationUsed": false
+  }
+}

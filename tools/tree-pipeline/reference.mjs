@@ -42,6 +42,7 @@ import { HELD_OUT_GATE } from './gate.mjs';
 import { laserParts } from './laser-parts.mjs';
 import { estimateDisplacement, medianCanopyHeight } from './relief.mjs';
 import { writeReceipt } from './receipts.mjs';
+import { PAIRINGS } from './pairing.mjs';
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
@@ -52,6 +53,7 @@ export function windowProblems(windows, roundConfig) {
   if (!windows || !Array.isArray(windows.windows) || !windows.windows.length) return ['no windows declared'];
   const rule = windows.matchingRule || {};
   if (!(rule.radiusMetres > 0) || rule.declaredBeforeScoring !== true) problems.push('matchingRule must give radiusMetres and declaredBeforeScoring: true');
+  if (rule.pairing !== undefined && !PAIRINGS.includes(rule.pairing)) problems.push(`matchingRule.pairing must be one of ${PAIRINGS.join(', ')}`);
   if (!(windows.minimumScoredHeightMetres > 0)) problems.push('minimumScoredHeightMetres must be declared');
   const ids = new Set();
   for (const w of windows.windows) {

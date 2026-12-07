@@ -264,6 +264,10 @@ ponds and retained the two seasonal farmland flats. The four water-island rings 
 
 - **6 December 2026:** the owner reported a bridge over the water on the 7th; it is drawn where the three photo
   years put it, as a concrete deck, from its neutral grey (no planks resolve at 16 cm).
+- **7 December 2026:** asked whether trees should be counted with the most-pairs rule, with the 90 m play zone
+  applied after pairing, the owner adopted it for rounds marked from now on. The owner declined Lantmäteriet's
+  fee-based surface model from aerial photos, and asked for a test of automatic woodland outlines before
+  deciding whether closed woodland is judged as woodland.
 
 For this rebuild the owner delegated the tree decision. The pipeline retains the 90% precision and recall requirement on independently marked trees. The owner-delegated choice keeps the automatic planting method and grants no exception to either failed candidate. Changes to the played surfaces affect the resulting counts. [Decision and benchmark identities](../../course-workflows/tjusta/trees.json) The red tee marks on 4 and 18 and the front of the 10th green still need ground measurements. The five posters were chosen by the agent from eight candidates.
 
@@ -460,3 +464,9 @@ Three of the 21 are plausibly a tree drawn a little away from its mark. In the e
 Both players now match 91 trees beside play, with 13 extra and six missed. Precision rose from 86.5% to 87.5% and recall from 92.8% to 93.8%. Across all 14 development plots each player matches 204 trees, with 41 extra and 26 missed: 83.3% precision and 88.7% recall, from 82.9% and 88.3%. The nine known landmarks pass in both modes, and the 15 woodland cover readings on holes 9 to 11 are unchanged. Reading the 21 locations and recording the decisions took 18.7 minutes of the agreed 30, the staged rebuild and scoring 75 seconds, and the whole round 23.8 minutes. This candidate remains below release requirements, and no fresh qualification plot was opened.
 
 Counting the same staged trees with the 90 m zone judged after pairing, and with the most pairs, gives 90.1% precision and 93.8% recall beside play and 85.2% and 90.4% across the plots. That count is a diagnostic. The pairing rule is declared before scoring, so a change to it belongs before the next fresh round is marked. [Each location's reading, the timings and source fingerprints](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/near-tree-errors-development.json)
+
+### The pairing rule from 7 December
+
+On 7 December the owner adopted the most-pairs rule for rounds marked from then on. A plot's trees and marks are paired so that as many as possible have a partner within 4 m. A tree outside the plot's edge, or a mark below the scored height, is used only where no counted one can take its place. The 90 m zone beside play is applied after the whole plot is paired. Rounds r1 and r2 keep their recorded results.
+
+Counted this way, each player has 91 matched, 10 extra and six missed beside play on the development plots: 90.1% precision and 93.8% recall. Across all 14 plots each has 208, 36 and 22: 85.2% and 90.4%. The five closed-woodland plots hold 28 of the 36 extras, at 82.9% precision and 87.7% recall, against 90.0% and 96.0% on the other nine. No tree moved. These are development counts on plots the method was tuned on. [Rule, decision and both players' counts](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pairing-rule-development.json)

@@ -22,6 +22,10 @@ import { readReceipt, sha256File } from './receipts.mjs';
 import { sameVegetation, treePromotion } from './promotion.mjs';
 import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
+import { pairMostTrees } from './pairing.mjs';
+import { scoreWindows } from './benchmark.mjs';
+import { windowProblems } from './reference.mjs';
+import { matchOneToOne } from '../../packages/course-v2/vegetation/tree-detect-v2.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
 
@@ -904,4 +908,64 @@ test('a tree on a logging stack gets the reflectance of its own displaced crown;
   assert.throws(() => readUpperCrown(patch, 3, spring), /missing/);
   assert.throws(() => readUpperCrown(patch, 1, {...spring,field:{...field,blocks:[]}}), /registration/);
   assert.throws(() => readUpperCrown(patch, 1, {field,mosaic:{...mosaic,valid:new Uint8Array(96)}}), /coverage/);
+});
+
+test('the most-pairs rule pairs every tree that has a mark of its own, whatever order they are listed in', () => {
+  const at = (easting, northing = 0, more = {}) => ({ easting, northing, ...more });
+  /* Nearest first gives the middle tree to the right-hand mark and strands the left-hand one. */
+  const marks = [at(0), at(5)], trees = [at(3), at(8.5)];
+  assert.equal(matchOneToOne(marks, trees, 4).matches.length, 1);
+  const paired = pairMostTrees(marks, trees, 4);
+  assert.deepEqual(paired.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+  assert.deepEqual([paired.unmatchedReference, paired.unmatchedPredicted], [[], []]);
+  const reversed = pairMostTrees([...marks].reverse(), [...trees].reverse(), 4);
+  assert.deepEqual(reversed.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+  /* Nothing pairs beyond the radius, and no tree or mark is used twice. */
+  assert.equal(pairMostTrees([at(0)], [at(4.01)], 4).matches.length, 0);
+  assert.equal(pairMostTrees([at(0), at(1)], [at(0.5)], 4).matches.length, 1);
+  assert.deepEqual(pairMostTrees([], [at(0)], 4), { matches: [], unmatchedReference: [], unmatchedPredicted: [0] });
+  /* Of equally many pairs, the shortest total distance: 1 + 1 instead of 3 + 3. */
+  const tied = pairMostTrees([at(0), at(4)], [at(1), at(3)], 4);
+  assert.deepEqual(tied.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+});
+
+test('a tree outside the plot or an unscored mark is paired only where no counted one can take its place', () => {
+  const bbox = [0, 0, 20, 20];
+  const crown = (id, easting, northing, scored = true) => ({ id, window: 'p', scored, easting, northing, heightMetres: 9, radius: 2, stratum: 'edge', type: 'conifer' });
+  const tree = (id, easting, northing) => ({ id, kind: 'individual', easting, northing, radius: 2, height: 9 });
+  const reference = (crowns, rule = {}) => ({ windows: { matchingRule: { radiusMetres: 4, ...rule }, windows: [{ id: 'p', bbox, role: 'unseen' }] }, crowns, ambiguity: [], standCores: [] });
+  const count = (ref, trees, options) => { const s = scoreWindows(ref, new Map([['p', trees]]), ['p'], options); return [s.tp, s.extra, s.missed]; };
+  /* The mark is 2 m from a tree just outside the plot and 3 m from one inside it. */
+  const edge = [crown('m', 1, 10)], edgeTrees = [tree('outside', -1, 10), tree('inside', 4, 10)];
+  assert.deepEqual(count(reference(edge), edgeTrees), [1, 1, 0]);
+  assert.deepEqual(count(reference(edge, { pairing: 'most-pairs' }), edgeTrees), [1, 0, 0]);
+  assert.deepEqual(count(reference(edge), edgeTrees, { pairing: 'most-pairs' }), [1, 0, 0]);
+  /* With no tree inside, the one outside still saves the mark from being missed. */
+  assert.deepEqual(count(reference(edge, { pairing: 'most-pairs' }), [tree('outside', -1, 10)]), [1, 0, 0]);
+  /* One tree between a sapling's mark, 1 m away, and a scored mark, 3 m away. */
+  const sapling = [crown('small', 9, 10, false), crown('m', 13, 10)], between = [tree('t', 10, 10)];
+  assert.deepEqual(count(reference(sapling), between), [0, 0, 1]);
+  assert.deepEqual(count(reference(sapling, { pairing: 'most-pairs' }), between), [1, 0, 0]);
+  /* A real extra and a real miss stay what they are. */
+  assert.deepEqual(count(reference([crown('m', 5, 5)], { pairing: 'most-pairs' }), [tree('far', 15, 15)]), [0, 1, 1]);
+  assert.throws(() => count(reference(edge, { pairing: 'best-looking' }), edgeTrees), /unknown pairing rule/);
+  const declared = pairing => windowProblems({ matchingRule: { radiusMetres: 4, declaredBeforeScoring: true, pairing }, minimumScoredHeightMetres: 3, windows: [{ id: 'p', role: 'unseen', bbox }] }, { roles: ['unseen'] });
+  assert.ok(declared('best-looking').some(problem => /matchingRule\.pairing/.test(problem)));
+  assert.ok(!declared('most-pairs').some(problem => /matchingRule\.pairing/.test(problem)));
+});
+
+test('a zone is applied after pairing, so a tree whose mark lies just across its edge is not an extra', () => {
+  const bbox = [0, 0, 20, 20];
+  const reference = { windows: { matchingRule: { radiusMetres: 4, pairing: 'most-pairs' }, windows: [{ id: 'p', bbox, role: 'unseen' }] }, ambiguity: [], standCores: [],
+    crowns: [{ id: 'far', window: 'p', scored: true, easting: 11, northing: 10, heightMetres: 9, radius: 2 }, { id: 'near', window: 'p', scored: true, easting: 5, northing: 5, heightMetres: 9, radius: 2 }] };
+  const trees = new Map([['p', [{ id: 'a', kind: 'individual', easting: 9, northing: 10, radius: 2, height: 9 }, { id: 'b', kind: 'individual', easting: 5, northing: 6, radius: 2, height: 9 }, { id: 'c', kind: 'individual', easting: 3, northing: 15, radius: 2, height: 9 }]]]);
+  const zone = easting => easting < 10;
+  const whole = scoreWindows(reference, trees, ['p']);
+  assert.deepEqual([whole.tp, whole.extra, whole.missed], [2, 1, 0]);
+  /* Tree a is in the zone and its mark is not: it is paired, so it is neither an extra nor a match of the zone. */
+  const inZone = scoreWindows(reference, trees, ['p'], { counted: zone });
+  assert.deepEqual([inZone.tp, inZone.extra, inZone.missed], [1, 1, 0]);
+  /* Filtering to the zone before pairing, as the development counts did, calls tree a an extra. */
+  const before = scoreWindows({ ...reference, crowns: reference.crowns.filter(c => zone(c.easting)) }, new Map([['p', trees.get('p').filter(t => zone(t.easting))]]), ['p']);
+  assert.deepEqual([before.tp, before.extra, before.missed], [1, 2, 0]);
 });
