@@ -211,7 +211,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       else {
         const issues = nearPlayWaterProblems(groundId, record, survey);
         if (issues.length) say('broken', 'near-play water', issues.slice(0, 3).join('; '), run);
-        else say('ok', 'near-play water', `${survey.measuredM2} m? of play corridors checked across ${survey.years.length} flight years, ${survey.components.length} off-shore signals accounted for`);
+        else say('ok', 'near-play water', `${survey.measuredM2} m² of play corridors checked across ${survey.years.length} flight years, ${survey.components.length} signals outside mapped water accounted for`);
       }
     }
     if (!record) say('todo', 'traced water', "its water is its builders' outlines: trace every body from the photos and the laser",
