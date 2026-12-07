@@ -68,7 +68,7 @@ export function grounds() {
 }
 
 /** A ground being built (a workflow, not yet in the catalogue): where it stands in the stages, from its own records. */
-export function buildingFindings(groundId) {
+export function buildingFindings(groundId, { reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const workflow = `course-workflows/${groundId}/workflow.json`;
   if (!exists(workflow)) return [{ level: 'broken', about: 'workflow', text: `no ${workflow}: start with packages/course-workflow/cli.mjs init` }];
@@ -97,6 +97,7 @@ export function buildingFindings(groundId) {
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
     for (const routing of card.routings.filter(r => r.build === build)) {
       out.push(...greenEdgeFindings(routing, greenEdgeAssessment(path.join(ROOT, build)), { packed: false }));
+      out.push(...tracedFairwayFindings(routing, { reference }));
     }
     for (const [about, errors, run] of [
       ['ring review', ringReviewErrors(build), `node packages/course-geo/mapping/ring-review.mjs --build ${build}`],
@@ -172,7 +173,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     for (const x of facts.routings) {
       const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
       out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
-      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported })));
+      out.push(...tracedFairwayFindings(x, { reference }));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
         evidence: `${x.build}/mapping/ring-review.json`, run: `node packages/course-geo/mapping/ring-review.mjs --build ${x.build}` });
@@ -293,6 +294,11 @@ export function greenEdgeFindings(routing, report, { packed = true } = {}) {
     observed: report.samples, unmeasuredFeatures: report.unmeasured }] : [];
   return [...failures, ...summary, ...report.limits.map(l => ({ ...common, level: 'known', status: 'needs-data',
     feature: l.featureId, text: `${l.featureId} ${l.arc}: ${l.reason}`, next: l.next, run: l.next }))];
+}
+
+function tracedFairwayFindings(routing, options) {
+  const report = fairwayEdgeAssessment(path.join(ROOT, routing.build), { requireMeasured: !isExported(routing.build) });
+  return fairwayFindings(routing, report, options);
 }
 
 export function fairwayFindings(routing, report, { reference = false } = {}) {
@@ -614,7 +620,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       }
       findings = crossingFindings(groundId, groundCrossings(routings.map(r => r.build))?.report);
     } else if (!published) {
-      findings = buildingFindings(groundId);
+      findings = buildingFindings(groundId, { reference });
       if (reviewingRelease) {
         const manifest = `geo_data/course-v2/${groundId}/source-manifest.json`;
         if (exists(manifest)) findings.push(...sourceFindings(groundId, (json(manifest).blockers ?? []).filter(b => b.severity === 'release-blocking'), reference));

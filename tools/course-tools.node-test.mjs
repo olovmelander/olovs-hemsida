@@ -608,6 +608,21 @@ test('real rounds name a place only where enough good shots agree, and say how l
   assert.ok(columns.length > 80 && !/user_id|round_id|played_date|club|\bat\b|record_json/i.test(columns), 'the extract names no player, round, time or club');
 });
 
+test('new grounds expose the same surveyed fairway findings before and after registration', async () => {
+  for (const id of ['bro-hof', 'tjusta']) {
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'ground.json')));
+    const unpublished = await inspectReadiness(id, 'outlines', { published: false });
+    const published = await inspectReadiness(id, 'outlines');
+    for (const route of card.routings) {
+      const byRoute = rows => rows.filter(row => row.about === 'fairway edges' && row.routing === route.slug);
+      const measured = byRoute(published.findings);
+      assert.ok(measured.length, route.slug);
+      assert.deepEqual(byRoute(unpublished.findings), measured, route.slug);
+      assert.ok(measured.every(f => f.stage === 3 && f.evidence && f.run));
+    }
+  }
+});
+
 test('the doctor names the missing pieces and the flight/next observation for documented source limitations', () => {
   const route = { build: 'brohofcastlebuild', slug: 'bro-hof-castle' };
   const report = fairwayEdgeAssessment(path.join(ROOT, route.build), { requireMeasured: true });
