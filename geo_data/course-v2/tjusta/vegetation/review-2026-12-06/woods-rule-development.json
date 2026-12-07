@@ -2236,6 +2236,54 @@
    "parentCandidateCsvSha256": "f3378f1920d47df5d6c840879d76a14620c4aa3c8b3a1ee801e92d03a754ae0d",
    "developmentDrawCsvSha256": "ccc3d2316ee1eb127216f1bd88845ae9d050cca39c0132533e7384dcd6527bb2"
   },
-  "next": "Use the southern-only build for development. Read the observed part of the felled practice plot against the dated sources and from its nearest hole. It fails cover, edge and height. Establish which surviving boundary and height can be measured there before changing placement. Preserve the frozen r2 plots and the fresh qualification sample."
+  "felledPracticeReading": {
+   "date": "2026-12-08",
+   "groundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "practiceBbox": [668839.5, 6611155.5, 668880.5, 6611195.5],
+   "sourceBbox": [668829.5, 6611145.5, 668890.5, 6611205.5],
+   "sourcePins": {
+    "pitFreeLaser": "e9c4c88a35bdd1102347bd9226aa961b3dd1a0a3b7d386b5c0a8b98826557efc",
+    "highestLaser": "9eac7239fdb3778d816ea80431642b6e46b65641521b58bbb3a674f80ff80473",
+    "rgbir20210418": "8abe4465fce2aff6ffbcf9d87f47c00e00b16db47d559a5d88c5dd1c63cd862e",
+    "rgbir20250614": "1cfd91276413895206ad27d7fda9fd28c1836a1e43dbfacdb7557a0783eb3c01"
+   },
+   "extent": "Of 1640 square metres, 1433 are inside the frozen uncertainty mask. Four-neighbour connectivity leaves a western component of 167 cells and an eastern component of 40. The old canopy proxy covers 59 western and 39 eastern cells.",
+   "west": "The June ground-plane image shows timber on the recorded h10-west-timber opening. Fifteen observed one-metre cell centres lie in that trace. All 15 are clear of submitted crown discs in every mode. Five historical crowns contribute to the map and detailed height in the western component. All of their upper laser cells show foliage on the registered April 2021 photo. At June offsets of 1 or 2 m, each crown ranges from zero to all upper cells showing foliage. The June block borrows its displacement estimate. The two dates establish the opening and provide insufficient support for a current height or whole canopy edge here.",
+   "east": "The remaining 40-cell fragment reaches the edge of the practice window. Two measured crowns intersect its old canopy proxy. At their own projected heights, all 13 upper cells of 015556 and all five of 020395 read as foliage on both dates and for every neighbouring measured June displacement. The laser peaks are 20.90 and 18.85 m. These are historical heights. At additional June offsets of 1 and 2 m the green counts range from 6 to 13 and 2 to 5. The fragment does not enclose a complete surviving crown group.",
+   "camera": "Nearest point on the hole 10 routing to the observed-cell centroid is E668893.78 N6611282.95, 110.80 m away. At a 1.7 m eye height the camera faces 90 degrees to play. Both native views show foreground foliage across the sightline. The surveyed timber outline cannot be distinguished from here.",
+   "decision": "Keep the mapped timber opening, the eastern crowns and the current development ground. Preserve the cover, edge and height failures on the spent plot. This is a canopy check with zero free-standing extras."
+  },
+  "precisionPracticeTrial": {
+   "date": "2026-12-08",
+   "kind": "Counterfactual omission from the submitted individual-tree lists in each player on the 22 spent r2 windows. Both the free-standing scorer and canopy measurement use the same filtered list. Placement, stand generation, thresholds and reference records are held fixed.",
+   "groundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "candidateEvidenceSha256": "59a28c9de82feb3fc0cbc6bfc3d961b48e2bf03016d960b513bdfff059f8303f",
+   "registrySha256": "892a47a32aec6f3c9b437011667fb57d3537438af3ec7b3bbe9946d768db310c",
+   "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+   "method": "Join the parent candidates to the retained stage's registry by ID. Exclude confirmed singles from both selections. Compute non-ground returns as round(returns * (1 - groundShare)). Selection uses source candidate dimensions. Each ID-set digest hashes the lexically sorted IDs joined by LF with a trailing LF.",
+   "woodlandTops": "Of the newly added detector candidates shorter than 5 m, select a radius at most 0.29 m, known return statistics with at most one non-ground return, and the existing woodland play zone beyond the near-play corridor. This selects 136 of the 167 one-return candidates previously tested across both zones. Four selected tree centres are in r2 windows. The two counted extras are 035881 and 035911 by hole 13. The existing dated regrowth polygon leaves these two centres outside its boundary.",
+   "sparseOverlap": "Select sparse laser recoveries when the estimated disc overlaps a taller placed detector crown with at least two non-ground returns. This selects 96 trees, including 13 beside play. Only 040775 is centred in a spent r2 window. Its estimated radius is 2.29 m, the neighbouring detector 033818 has a 1.38 m laser radius, and the centres are 2.75 m apart. Twenty-nine of the 96 have less than half a metre of radial overlap with even their most overlapping qualifying neighbour. Overlap alone cannot establish duplicate stems.",
+   "nearPlayOverlapReviewIds": [
+    "tree-tjusta-040716", "tree-tjusta-040748", "tree-tjusta-040759", "tree-tjusta-040768", "tree-tjusta-040771",
+    "tree-tjusta-040775", "tree-tjusta-040779", "tree-tjusta-040780", "tree-tjusta-040782", "tree-tjusta-040798",
+    "tree-tjusta-040809", "tree-tjusta-040811", "tree-tjusta-040824"
+   ],
+   "omittedIdSetsSha256": {
+    "woodlandTops": "98e27cdeb89774f7ab4d78077e8e68c4a298fe2effec9a255d4f414d385afd17",
+    "sparseOverlap": "dacc21d4dad3a635c8de2ba06738faa8f59b9173cb30aa34933aa7db1e9928eb",
+    "combined": "a93fd42b7a0314b615218c3f50279883351d93227b64a7d98b564d6cd7b1ceff"
+   },
+   "mapAndDetailed": {
+    "baseline": {"matched":16,"extra":4,"missed":0},
+    "woodlandTops": {"matched":16,"extra":2,"missed":0},
+    "sparseOverlap": {"matched":16,"extra":3,"missed":0},
+    "combined": {"matched":16,"extra":1,"missed":0}
+   },
+   "lowDetail": "The baseline has three extras. Woodland tops alone or sparse overlap alone leaves two. Combined leaves one. All four comparisons retain 16 matches and zero misses.",
+   "checks": "The combined replay changes only the south-group and mixed windows. Eight of 14 canopy windows still pass in all four comparisons. Of 684 fixed woodland findings, four change in projected cover by 0.45 to 0.81 percentage points and none change pass status. The additional six hole 11 findings and three hole 12 findings agree exactly. Neither previously confirmed single is selected.",
+   "viewOfSparseCrown": "From E669176.05 N6611097.31 on hole 16, looking sideways toward 040775 at 74.40 m and a 1.7 m eye height, hide and restore its crown and trunk in the detailed native player. One of 5472 pixels in the projected tree box changed above repeat noise plus eight RGB levels. Neither repeat nor restore changed any pixel there by more than eight. This view gives little evidence about how many trees stand inside the group.",
+   "decision": "Use these conditions to select locations for source review. The combined replay reaches 16/17 precision and 16/16 recall. Only five of the 232 proposed omissions are centred in the 22 windows. Retain the current placement at 16/20 precision, 16/16 recall and eight of fourteen canopy passes."
+  },
+  "next": "Check a preselected spread of the near-play overlaps and woodland one-return cases against dated source imagery, including clearly distinct crowns. Prioritise the 13 near-play cases. Keep that development inspection geographically separate from fresh qualification. Apply a placement change only where a separate crown or a dated group boundary can be judged, then rebuild and replay both players."
  }
 }
