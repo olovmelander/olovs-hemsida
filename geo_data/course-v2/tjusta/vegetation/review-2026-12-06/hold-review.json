@@ -306,6 +306,33 @@
       ],
       "patchSha256": "3d1b7dbfdbe5deb833e4e9322fc8f344c6dc6938238a5b26868c979babcd2925",
       "note": "The April crown stood on what the June image shows as a cleared extraction lane with cut stems along it. None of the 20 upper laser cells is on June vegetation at the registered position or at twelve offsets of one and two metres, and four percent of the whole crown is. The April shadow is gone in June. The surviving crowns around the lane have their own placements."
+    },
+    "668843.5_6611169.3": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668843.52,
+      "northing": 6611169.35,
+      "sourceTreeId": "tree-tjusta-015718",
+      "bbox": [
+        668833,
+        6611161,
+        668853,
+        6611179
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "6ea3ec03e5154bba625cf13dd698ae25c677d14012e9245bb2e59927ee9cc730",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "44ef4e24f5fce5fed2cf2ca61762a0779f6e62946e751dccbd43489e013bce57",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "dbc8b88917cc93839d6be7b0eea6d5b8fbee252312b4a1e08aed6a4c2ca866c1",
+      "note": "The 21.45 m April 2021 crown stood at the western timber stack on hole 10. The June 2025 photo shows timber and cleared ground at the former top, with foliage on the southern edge and no distinct crown or associated shadow. All 16 measured cells at least 19 m high land on vegetation in April. Two do in June, or two to three using each adjoining measured displacement block. The neighbouring southern tree 012760 has a separate laser top and a vegetated June crown. The mapped position is the centroid of the former crown."
     }
   }
 }

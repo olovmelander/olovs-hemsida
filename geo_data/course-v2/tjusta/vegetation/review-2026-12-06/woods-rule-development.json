@@ -2104,6 +2104,43 @@
    "westernDiagonal": "The timber is exposed in June, while the outlined ground lies under foliage in the overhead map and high-detail captures. One individual crown disc (015718, 4.13 m radius) accounts for complete cover in the map and high-detail footprint check. Low detail reports zero projected cover. No trunk stands in the opening.",
    "northwest": "The photographed stack has two overlapping nominal discs, 012006 and 014960. The map shows gaps between crowns around the outline while the high-detail scene has dense foliage. No trunk stands in this opening either."
   },
-  "next": "Isolate the contribution of the western hole 10 crown 015718 with identical cameras on the staged ground. Compare the visible crown extent with the dated imagery before deciding whether its placement or size needs a correction. Recheck both openings and protected landmarks on any candidate. Leave the uncertain hole 6 footprint and the fresh release sample alone."
+  "westernStackCrownIsolation": {
+   "parentGroundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "stagedGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "treeId": "tree-tjusta-015718",
+   "decision": "Record this historical conifer as absent in the existing spot review. Retain the measured dimensions of neighbouring crowns. This staged decision uses the dated sources and the tree's own upper returns.",
+   "holdReviewSha256": "cae52baccccb6759a798368fa63403b9ec7a574cbde81d7890cd764b4f2902c6",
+   "laser": {
+    "segment": 8852, "returns": 143, "firstReturns": 98, "centroidEN": [668843.52, 6611169.35],
+    "highestMeasuredCellEN": [668843.25, 6611171.25], "heightMetres": 21.45, "equivalentRadiusMetres": 4.13
+   },
+   "photographs": {
+    "method": "Read both native 0.16 m RGB and infrared photos. Project each measured laser cell at its own height. Count vegetation where (NIR - red) / (NIR + red) exceeds the existing 0.12 threshold. The June block borrows its displacement estimate from a neighbouring measured block.",
+    "measuredCellsAtLeast19m": 16, "greenInApril2021": 16, "greenInJune2025": 2,
+    "juneGreenAcrossThreeAdjacentMeasuredDisplacements": [2, 3],
+    "juneGreenAcrossSixteenOffsetsAt1mAnd2m": [0, 7],
+    "reading": "The April top and its shadow disappear into a June clearing with exposed timber. Vegetation remains toward the southern edge. The wider June photo sample passed the automatic presence rule. The individually registered top, absence of a distinct crown or shadow, and the separately placed southern neighbour support removal."
+   },
+   "nativeCameraTest": {
+    "method": "On the parent ground, hide and restore only the identified tree's submitted map instance or detailed crown and trunk. Keep the camera fixed within each sequence. Count a pixel when its smallest RGB difference from the hidden frame across three shown frames exceeds their largest repeat difference by more than eight levels in the maximum channel. Map shadows baked into the ground remain in place during the toggle.",
+    "openingOverhead": {
+     "map": {"changed": 806, "sampled": 916},
+     "detailed": {"changed": 247, "sampled": 337},
+     "shownRepeatOrRestoredDifferencesAbove8": 0
+    },
+    "hole10Tee": {
+     "eyeEN": [668976.6, 6611248.92], "eyeHeightMetres": 1.7, "distanceToTreeMetres": 155.05,
+     "changedPixelsInProjectedTreeBox": 0, "sampledPixels": 7938,
+     "reading": "Intervening trees hide this crown when looking from the routing tee towards the stack."
+    }
+   },
+   "rebuild": {
+    "candidateChanges": "Only 015718 changed among 34581 candidate records, from add to not-placed. Its 205 previously claimed half-metre cells became open or excluded ground. The compiler refit the local woodland crown model.",
+    "westStack": "The projected crown-disc coverage fell from 100% to 0% in map and detailed, with zero trunks in all three modes. Low detail stayed at 0%. Fresh overhead images of the rebuilt ground show the break in the map and remaining foliage in the detailed view.",
+    "otherControls": "All 13 other photographed openings retained their measurements, including the still-flagged northwest stack. All nine landmarks passed in both players. Across 684 Course Doctor findings the only other numerical changes were two decreases of 0.03 percentage points in projected cover on wood-e9647-n1535-01. No new check failed.",
+    "practice": "All per-plot measurements match the parent replay on the same 22 r2 plots. Map and detailed find 16 free-standing references with four extras and no misses. Nine of 14 canopy plots pass together. The fresh release round remains sealed."
+   }
+  },
+  "next": "Check the north edge of hole 3 at golfer height against the dated laser and photos. The practice outline passes cover and edge, while the map draws its upper canopy at 22.39 m against 19.31 m measured. Check which trees set the height and whether they belong to the same visible edge. Use the hole 10 spot correction in the next staged comparison."
  }
 }
