@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { deployCloudflare } from './deploy-cloudflare.mjs';
 import { describe, expect, it } from 'vitest';
 import worker from '../apps/worker/src/index.mjs';
 import { deployedCourseBase, unmarkedReleaseBase } from './deployed-course-base.mjs';
@@ -29,5 +31,34 @@ describe('the course comparison before Worker publication', () => {
       null, { ok: false, devAuth: false }, { ok: true }, { ok: true, devAuth: true },
       ...[null, '', 'HEAD^', '1af5db18', '0'.repeat(40)].map(courseReleaseSha => ({ ...publicHealth, courseReleaseSha })),
     ]) expect(() => deployedCourseBase(health)).toThrow();
+  });
+});
+
+describe('manual production deployment', () => {
+  it('sends both package commands through the admitted remote main workflow and waits for that exact run', () => {
+    const scripts = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')).scripts;
+    expect(scripts('../package.json')['deploy:cloudflare']).toBe('pnpm --filter @banvy/worker run deploy');
+    expect(scripts('../apps/worker/package.json').deploy).toBe('node ../../tools/deploy-cloudflare.mjs');
+    const flow = readFileSync(new URL('../.github/workflows/cloudflare.yml', import.meta.url), 'utf8');
+    expect(flow).toContain("if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'");
+    expect(flow).toContain('wrangler deploy --var "COURSE_RELEASE_SHA:$GITHUB_SHA"');
+    const calls = [];
+    deployCloudflare((command, args) => {
+      expect(command).toBe('gh');
+      calls.push(args);
+      return JSON.stringify({ workflow_run_id: 47719436067 });
+    });
+    expect(calls[0]).toContain('repos/{owner}/{repo}/actions/workflows/cloudflare.yml/dispatches');
+    expect(calls[0]).toContain('ref=main');
+    expect(calls[1]).toEqual(['run', 'watch', '47719436067', '--exit-status']);
+    expect(calls).toHaveLength(2);
+  });
+
+  it('propagates a rejected release and never watches an unrelated run', () => {
+    expect(() => deployCloudflare(() => '{}')).toThrow('did not identify');
+    expect(() => deployCloudflare((_, args) => {
+      if (args[0] === 'run') throw new Error('release gate failed');
+      return '{"workflow_run_id":47719436067}';
+    })).toThrow('release gate failed');
   });
 });
