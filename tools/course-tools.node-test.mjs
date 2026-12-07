@@ -1383,8 +1383,11 @@ test('real club model replacements distinguish masses from site pieces and rejec
     for (const foot of clubhouse.feet) foot[0] += metres;
   };
   moveEast(10);
-  assert.deepEqual(buildingDrawProof(args).errors, ['clubhouse: map building shape or position differs from detailed GLB']);
+  assert.match(buildingDrawProof(args).errors.join('\n'), /clubhouse: map building differs from detailed GLB in (?=.*feet)(?=.*openMesh)/);
   moveEast(-10);
+  const noGround = buildingDrawProof({ ...args, heightAtWorld: () => NaN });
+  assert.ok(noGround.errors.includes('clubhouse: map building has no drawable faces at the sampled terrain heights'));
+
   assert.deepEqual(buildingDrawProof(args).errors, []);
   record.replaces.ids = record.replaces.ids.filter(id => id !== 'w48232863');
   assert.match(buildingDrawProof(args).errors.join('\n'), /w48232863: footprint remains/);

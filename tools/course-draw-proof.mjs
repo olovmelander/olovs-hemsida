@@ -228,8 +228,18 @@ export function buildingDrawProof({ ground, map, publicRoot, heightAtWorld, reco
   if (hash(record.replaces) !== hash(expected.replaces)) errors.push('replacement footprint IDs or positions differ from detailed GLB receipt');
   for (const building of expected.buildings) {
     const actual = record.buildings.find(b => b.id === building.id);
-    if (!actual || hash(actual) !== hash(building) || !raiseClubBuilding(actual, heightAtWorld).length) {
-      errors.push(`${building.id}: map building shape or position differs from detailed GLB`);
+    if (!actual) {
+      errors.push(`${building.id}: map building is missing from the detailed GLB comparison`);
+      continue;
+    }
+    const fields = new Set([...Object.keys(building), ...Object.keys(actual)]);
+    const changed = [...fields].filter(key => JSON.stringify(actual[key]) !== JSON.stringify(building[key]));
+    if (changed.length) {
+      errors.push(`${building.id}: map building differs from detailed GLB in ${changed.join(', ')}`);
+      continue;
+    }
+    if (!raiseClubBuilding(actual, heightAtWorld).length) {
+      errors.push(`${building.id}: map building has no drawable faces at the sampled terrain heights`);
       continue;
     }
     const point = actual.feet[4];
