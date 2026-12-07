@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { validatedNewPreparation, preliminaryResult, checkGroundQuality } from './check-course-quality.mjs';
 import { crossingInputs, crossingReview } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { routingDrawProof, buildingDrawProof } from './course-draw-proof.mjs';
+import { routingDrawProof, buildingDrawProof, surveyedChannelDrawProof } from './course-draw-proof.mjs';
 import { treeDrawProof, readTreeRaster } from './course-tree-draw-proof.mjs';
 import { treePlacementRecord } from './bake-map-tree-placement.mjs';
 import { compilePack } from '../packages/course-pack/compile-pack.mjs';
@@ -1199,6 +1199,44 @@ test('rebuilt grid models publish the source IDs and unique water pieces, histor
   assert.equal(fresh.holes[0].bunkers[0].id, model.holes[0].bunkers[0].sourceFeatureId);
   assert.ok(fresh.water.length && fresh.water.every(w => w.id));
   assert.equal(new Set(fresh.water.map(w => w.id)).size, fresh.water.length);
+});
+
+test('surveyed ditch reaches retain the observed wet, vegetated and dry treatments in both players', () => {
+  const fixture = drawingFixture('tjusta');
+  const source = file => JSON.parse(fs.readFileSync(path.join(ROOT, fixture.meta.build, 'mapping', file)));
+  const input = source('course-input.json');
+  const survey = source(input.reviewedStreams);
+  const check = () => surveyedChannelDrawProof(survey, input.frame, fixture.vectors, buildMapCourse(fixture));
+  const result = check();
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.checked.length, survey.features.length);
+  const bed = fixture.vectors.streams.find(s => s.id === 'eighth-vegetated-channel');
+  // The earlier one-metre display lost the photographed reach and showed blue across hole 8.
+  bed.id = 'original-unsurveyed-fallback';
+  assert.match(check().errors.join('\n'), /eighth-vegetated-channel: photographed reach missing/);
+  bed.id = 'eighth-vegetated-channel';
+  bed.contextOnly = false;
+  assert.match(check().errors.join('\n'), /eighth-vegetated-channel: a player draws the wrong channel/);
+  bed.contextOnly = true;
+  const wet = fixture.vectors.streams.find(s => s.id === 'northern-field-exposed-core');
+  wet.reviewedBanks[0][0][0] += 1;
+  assert.match(check().errors.join('\n'), /northern-field-exposed-core: published channel banks differ/);
+});
+
+test('the same dry-reach check leaves neighbouring real Bro Hof channels alone', () => {
+  const fixture = drawingFixture('bro-hof-stadium');
+  const reach = fixture.vectors.streams[0], frame = fixture.sourceFrame;
+  // Replay the Tjusta fault on a copy of an existing Stadium line. No Bro Hof survey is asserted.
+  const type = 'no-distinct-open-water', id = 'bro-hof-test-interval', sourceWayId = reach.id;
+  const survey = { type: 'FeatureCollection', crs: { properties: { name: 'EPSG:3006' } }, features: [{
+    id, properties: { sourceWayId, observation: { type } },
+    geometry: { type: 'LineString', coordinates: reach.line.map(([x, z]) => [frame.easting + x, frame.northing - z]) },
+  }] };
+  const check = () => surveyedChannelDrawProof(survey, frame, fixture.vectors, buildMapCourse(fixture)).errors;
+  assert.match(check().join('\n'), /photographed reach missing/);
+  Object.assign(reach, { id, sourceWayId, observation: { type }, waterSurfaceStatus: type, contextOnly: true });
+  assert.deepEqual(check(), []);
+  assert.ok(buildMapCourse(fixture).features.streams.length > 1);
 });
 
 test('real Tjusta water must clear the measured hole 7 deck after waterways are painted', () => {

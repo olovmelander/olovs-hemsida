@@ -587,7 +587,7 @@ function drawFindings(groundId, summary) {
     const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION && text !== proof.water?.preparationIssue);
     if (!errors.length && proof.errors.length) return [];
     return errors.length ? errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
-      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree`, evidence, run }];
+      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree${proof.channels ? ` · ${proof.channels.checked.length} surveyed channel reaches checked in both players` : ''}`, evidence, run }];
   });
 }
 

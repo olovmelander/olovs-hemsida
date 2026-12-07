@@ -7,6 +7,8 @@ import zlib from 'node:zlib';
 import { decodePreparedWater } from '../apps/golf/src/engine/prepared-water.mjs';
 import { waterModesDisagree, MODES_AGREE, nearPlay, reachableInSimulator } from './map-shores-bake.mjs';
 import { waterReach, waterDryGround } from '../apps/golf/src/engine/water-reach.mjs';
+import { buildStreamWater } from '../apps/golf/src/engine/stream-water.mjs';
+import { makeLocalProjector, requireEpsg3006Collection } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { buildMapCourse } from '../apps/golf/src/map/map-course.mjs';
 import { MAP_COLOURS } from '../apps/golf/src/map/map-paint.mjs';
 import { buildGroundSurfaceFeatures } from '../apps/golf/src/engine/surface-features.mjs';
@@ -40,10 +42,63 @@ function indexCalls(tiles) {
   return calls;
 }
 
+// Check the dated source against the published pack and the actual player geometry.
+export function surveyedChannelDrawProof(survey, sourceFrame, vectors, map) {
+  const local = makeLocalProjector(sourceFrame);
+  const errors = [], checked = [];
+  const rings = items => new Set(items.map(points => hash(points)));
+  const wet = rings(map.features.water.filter(b => b.surveyedChannel).map(b => b.ring));
+  const wetland = rings(map.features.wetland);
+  const detailedWetland = rings(vectors.veg?.wetland ?? []);
+  const mapLines = new Set(map.features.streams.map(s => s.id));
+  for (const feature of requireEpsg3006Collection(survey, 'reviewed channel reaches')) {
+    const { id, properties, geometry } = feature;
+    const type = properties.observation?.type;
+    const reaches = (vectors.streams ?? []).filter(s => s.id === id);
+    if (reaches.length !== 1 || reaches[0].sourceWayId !== properties.sourceWayId || reaches[0].observation?.type !== type) {
+      errors.push(id + ': photographed reach missing, repeated or differently classified in the pack');
+      continue;
+    }
+    const reach = reaches[0], open = type === 'observed-open-water';
+    if (!['observed-open-water', 'vegetated-channel', 'no-distinct-open-water'].includes(type)) {
+      errors.push(id + ': unknown photographed channel treatment');
+      continue;
+    }
+    checked.push(id);
+    // Flat finite control ground isolates the drawn horizontal extent from lake masking and missing terrain.
+    const mesh = buildStreamWater([reach], () => 0);
+    if (mapLines.has(id) || Boolean(reach.contextOnly) === open || Boolean(mesh.indices.length) !== open) errors.push(id + ': a player draws the wrong channel treatment');
+    if (type === 'no-distinct-open-water') {
+      const expected = geometry?.type === 'LineString' ? geometry.coordinates.map(local) : [];
+      if (expected.length < 2 || expected.length !== reach.line.length ||
+        expected.some(([x, z], i) => Math.hypot(x - reach.line[i][0], z - reach.line[i][1]) > .02))
+        errors.push(id + ': published dry interval moved off the photographed reach');
+      continue;
+    }
+    const banks = geometry?.type === 'MultiLineString' ? geometry.coordinates.map(pair => pair.map(local)) : [];
+    if (banks.length < 2 || hash(reach.reviewedBanks ?? []) !== hash(banks)) {
+      errors.push(id + ': published channel banks differ from the dated survey');
+      continue;
+    }
+    const points = [...banks.map(b => b[0]), ...banks.map(b => b[1]).reverse()];
+    const key = hash(points.map(p => map.frame.toWorld(...p)));
+    if (wet.has(key) !== open || (!open && (!wetland.has(key) || !detailedWetland.has(hash(points)))))
+      errors.push(id + ': surveyed bank polygon missing or assigned the wrong player material');
+    if (open && (mesh.positions.length !== 9 * banks.length || banks.some(([a, b], k) => {
+      const i = k * 9;
+      return Math.hypot(a[0] - mesh.positions[i], a[1] - mesh.positions[i + 2]) > .01 ||
+        Math.hypot(b[0] - mesh.positions[i + 6], b[1] - mesh.positions[i + 8]) > .01;
+    }))) errors.push(id + ': Detailed water strip differs from the photographed banks');
+  }
+  return { checked, errors };
+}
+
 export function routingDrawProof({ meta, geo, vectors, model, ground, course, traced, heightAtWorld, inventory = [],
-  sourceFrame, publicRoot, buildings, facility, deriveTreePlacement = false, paint = paintTiles }) {
+  sourceFrame, channelSurvey, publicRoot, buildings, facility, deriveTreePlacement = false, paint = paintTiles }) {
   const errors = [], byHole = Object.fromEntries(model.holes.map(h => [h.n, []]));
   const map = buildMapCourse({ meta, geo, vectors, ground, course });
+  const channels = channelSurvey ? surveyedChannelDrawProof(channelSurvey, sourceFrame, vectors, map) : null;
+  if (channels) errors.push(...channels.errors);
   const targets = [], detailed = buildGroundSurfaceFeatures({ holes: vectors.holes, model: vectors });
   const known = new Map();
   for (const feature of detailed) {
@@ -157,7 +212,7 @@ export function routingDrawProof({ meta, geo, vectors, model, ground, course, tr
     trees = treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld });
     errors.push(...trees.errors);
   }
-  return { errors, byHole, records: targets.length, building, water, trees, identity: requireId ? 'published IDs' : 'legacy exact whole geometry against source IDs',
+  return { errors, byHole, records: targets.length, building, water, trees, ...(channels ? { channels } : {}), identity: requireId ? 'published IDs' : 'legacy exact whole geometry against source IDs',
     islands: targets.reduce((n, t) => n + t.rings.length - 1, 0) };
 }
 

@@ -174,10 +174,13 @@ export function checkGroundQuality({
     let draw = null;
     if (crossing) {
       const buildDir = path.join(repoRoot, packEntry.build);
+      const mapping = path.join(buildDir, 'mapping');
+      const input = readJson(path.join(mapping, 'course-input.json'));
+      const channelSurvey = input.reviewedStreams ? readJson(path.resolve(mapping, input.reviewedStreams)) : null;
       draw = routingDrawProof({ meta: packEntry, geo: header.GEO, vectors, model: readJson(path.join(buildDir, 'course-model.json')),
         ground: groundManifest, course: readJson(path.join(publicRoot, entry.manifest.url)), traced: tracedWaterFor(traced, entry.slug),
         heightAtWorld, publicRoot, buildings, facility, deriveTreePlacement, inventory: crossing.review?.inventory ?? [],
-        sourceFrame: readJson(path.join(buildDir, 'mapping/course-input.json')).frame });
+        sourceFrame: input.frame, channelSurvey });
       errors.push(...draw.errors.map(e => /^h\d+:/.test(e) ? `${entry.slug} ${e}` : `${entry.slug}: ${e}`));
     }
     // Legacy grounds have no reviewed-crossing draw proof, but they still need current GPU water.
