@@ -219,16 +219,19 @@ const guidance = () => page.evaluate(() => {
     shots: V3DMap.shots().length,
   };
 });
-async function checkGuidance(mode, message) {
-  await page.waitForFunction(wanted => {
+async function checkGuidance(mode, message, expectedOrigin = null) {
+  await page.waitForFunction(({ wanted, expected }) => {
     const g = V3DMap.state.guidance;
     const list = document.querySelector('[data-wheel-list]');
     const centred = list.children[Math.round(list.scrollTop / list.firstElementChild.offsetHeight)];
-    return g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
+    // Close GPS fixes can retain the previous completed plan while the next is calculated.
+    const atFix = !expected || (g?.origin && Math.hypot(g.origin[0] - expected[0], g.origin[1] - expected[1]) < 0.05);
+    return atFix && g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
       && list.querySelector('[aria-selected="true"]')?.dataset.club === g.recommendedClub.id;
-  }, mode, { timeout: 60000 }).catch(async error => {
+  }, { wanted: mode, expected: expectedOrigin }, { timeout: 60000 }).catch(async error => {
     const g = await guidance();
-    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}`, { cause: error });
+    const position = expectedOrigin ? ` GPS ${g.player}, plan ${g.origin}, expected ${expectedOrigin}.` : '';
+    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}${position}`, { cause: error });
   });
   const g = await guidance(), first = g.legs[0], club = g.recommendedClub;
   expect(samePoint(g.origin, g.player) && samePoint(first?.from, g.origin) && samePoint(first?.point, g.target),
@@ -1219,9 +1222,10 @@ async function checkSavedCourse() {
       if (await page.isVisible('[data-prompt]')) await page.click('[data-prompt-close]');
     }
     await standAt(approach);
-    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal');
-    await standAt(outsideGreen(1));
-    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline');
+    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal', approach);
+    const nextFix = outsideGreen(1);
+    await standAt(nextFix);
+    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline', nextFix);
     expect(!samePoint(offlineApproach.origin, offlineWalk.origin) && offlineApproach.shots === offlineWalk.shots,
       'walking offline recalculates guidance and preserves the shot log');
     await shot(page, 'offline');
