@@ -443,6 +443,14 @@ journeys, checks for a changed live revision before applying migrations, and ver
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
 
+On 7 December the live health endpoint explicitly returned a null revision. Cloudflare reported
+deployment `4db85d99-1c56-4eaf-b942-ab7d76c29462` sending 100% of traffic to version
+`5aec8c78-bb6e-4d5c-9dae-bc9b559153e4`. The local Wrangler upload receipt independently named
+that version, and the public asset smoke matched the retained local build. Two uploads followed
+the last admitted version. The deployment check recognizes this exact full-traffic deployment
+and still compares all intervening changes from `949a9d64`. An unknown or split deployment with
+a null marker stops publication. [Last admitted public smoke](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261)
+
 A rehearsal of Tjusta’s reference branch correctly stopped for a stale walkthrough and catalogue, but its receipt cited “unpublished gallery course”. A passing gallery test had deliberately printed that error. Use the runner’s final failure report and its last retry for the reason shown by Course Doctor. Keep the original step log and both attempts.
 
 The shared road drawing fit initially lived beside material classification, which also feeds the forest and water raster recipes. A five-line drawing change then rejected all 12 map-land receipts. Keeping the fit with the runtime geometry restored every unaffected receipt. Only the changed Tjusta source pack required a new land row, and all 12 grounds passed their picture digest checks.

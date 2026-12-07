@@ -26,6 +26,22 @@ describe('the course comparison before Worker publication', () => {
     expect(deployedCourseBase(publicHealth)).toBe('949a9d64f6fee2e36e3f951163ff9efc0d1975b8');
   });
 
+  it('recovers the cumulative admission base only for the identified unbound deployment at full traffic', () => {
+    const health = { ...publicHealth, courseReleaseSha: null };
+    const version = { version_id: '5aec8c78-bb6e-4d5c-9dae-bc9b559153e4', percentage: 100 };
+    const deployment = { id: '4db85d99-1c56-4eaf-b942-ab7d76c29462', versions: [version] };
+    expect(deployedCourseBase(health, () => deployment)).toBe(unmarkedReleaseBase);
+    for (const other of [null, { ...deployment, id: 'another-deployment' }, { ...deployment, versions: [] },
+      { ...deployment, versions: [{ ...version, version_id: 'another-version' }] },
+      { ...deployment, versions: [{ ...version, percentage: 50 }] },
+      { ...deployment, versions: [version, version] }]) {
+      expect(() => deployedCourseBase(health, () => other)).toThrow('Cannot identify');
+    }
+    const unavailable = () => { throw new Error('Cloudflare status unavailable'); };
+    expect(() => deployedCourseBase(health, unavailable)).toThrow('status unavailable');
+    expect(deployedCourseBase({ ...publicHealth, courseReleaseSha: earlierDeployment }, unavailable)).toBe(earlierDeployment);
+  });
+
   it('rejects unsuccessful health, local development and a broken marker', () => {
     for (const health of [
       null, { ok: false, devAuth: false }, { ok: true }, { ok: true, devAuth: true },
