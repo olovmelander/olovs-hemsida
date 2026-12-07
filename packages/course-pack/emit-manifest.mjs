@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { retainedPreparation } from './retained-preparation.mjs';
+import { courseSourceRevisions } from '../../tools/course-source-revision.mjs';
 import { publishScorecard } from './publish-scorecard.mjs';
 import { readPack, sha256, readCard } from './lib.mjs';
 
@@ -207,15 +209,25 @@ const entries = COURSES.filter(c => !only || c.slug === only).map(c => {
 });
 
 let manifest = { fmt: 1, courses: entries };
-/* The same pack keeps its startup package and its baked records: a new poster or a renamed tee must not lose them. */
-const keepBaked = (entry, before) => before.sha256 !== entry.sha256 ? entry
-  : { ...entry, ...Object.fromEntries(Object.entries(before).filter(([key]) => key === 'startup' || key.startsWith('prepared'))) };
+// A provenance correction can change the ground while leaving all GPK bytes identical.
+async function keepBaked(entry, before) {
+  if (before.sha256 !== entry.sha256) return entry;
+  const pub = path.join(ROOT, 'apps/golf/public');
+  const read = file => JSON.parse(fs.readFileSync(path.join(pub, file), 'utf8'));
+  const published = read('courses/v2-index.json').courses.find(c => c.slug === entry.slug);
+  if (!published) return entry;
+  const ground = read(published.manifest.url).groundManifest.sha256;
+  const startup = before.startup && read(before.startup.url).groundSha256 === ground ? before.startup : null;
+  const revision = courseSourceRevisions(ROOT, [entry.slug])[entry.slug];
+  return { ...entry, ...(startup ? { startup } : {}), ...await retainedPreparation(entry, before, ground, revision) };
+}
 if (only) {
   const previous = JSON.parse(fs.readFileSync(OUT, 'utf8'));
   if (previous.fmt !== 1 || !Array.isArray(previous.courses) ||
       new Set(previous.courses.map(c => c.slug)).size !== previous.courses.length) throw new Error('Invalid existing course manifest');
   const found = previous.courses.some(c => c.slug === only);
-  manifest = { ...previous, courses: previous.courses.map(c => c.slug === only ? keepBaked(entries[0], c) : c) };
+  const refreshed = found ? await keepBaked(entries[0], previous.courses.find(c => c.slug === only)) : entries[0];
+  manifest = { ...previous, courses: previous.courses.map(c => c.slug === only ? refreshed : c) };
   if (!found) manifest.courses.push(entries[0]);
 }
 fs.writeFileSync(OUT, JSON.stringify(manifest, null, 1) + '\n');

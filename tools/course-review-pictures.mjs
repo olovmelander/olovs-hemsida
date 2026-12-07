@@ -17,6 +17,7 @@ import { fileDigest } from '../packages/course-workflow/io.mjs';
 import { identity, reviewCandidate, verifyServed } from '../packages/course-workflow/visual-candidate.mjs';
 import { collectCases } from '../packages/course-workflow/render-cases.mjs';
 import { decodeReviewImage, displayedPanels, displayedPanelProof, imageReceipt, reviewReportProblems } from '../packages/course-workflow/visual-proof.mjs';
+import { detailedSitePoints, fitDetailedSite, measureDetailedSite } from '../packages/course-workflow/site-camera.mjs';
 import { groundRoutings } from './course-rebuild.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 
@@ -225,11 +226,22 @@ async function main() {
           await detailed.evaluate(([v,winter])=>{
             V3D.goHole(v.hole,true,true);
             if(winter)V3D.setPreset('winter');
-            if(v.at){const [x,z]=v.at, span=Math.max(v.span,14);V3D.setView(x-span*.52,V3D.probeH(x,z)+span*.56+(v.targetHeight??0)*.4,z-span*.95,x,V3D.probeH(x,z)+(v.targetHeight??0)*.42,z);}
-            else V3D.setCam(v.kind==='winter-crowns'?'green':'tee',true);
+            if(!v.at)V3D.setCam(v.kind==='winter-crowns'?'green':'tee',true);
           },[v,winter]);
+          let sitePoints;
+          if(v.at) {
+            sitePoints=await detailed.evaluate(detailedSitePoints,v);
+            const setup=await detailed.evaluate(v=>{
+              const [x,z]=v.at, span=Math.max(v.span,14), y=V3D.probeH(x,z), height=v.targetHeight??0;
+              return {pos:[x-span*.52,y+span*.56+height*.4,z-span*.95],look:[x,y+height*.42,z],
+                fov:V3D.flightState().fov,viewport:[innerWidth,innerHeight]};
+            },v);
+            const pose=fitDetailedSite({...setup,points:sitePoints});
+            await detailed.evaluate(({pos,look})=>V3D.setView(...pos,...look),pose);
+          }
           await settle();
           const info=await detailed.evaluate(()=>({camera:V3D.camInfo(),winter:V3D.winter().snow>0}));
+          if(sitePoints) Object.assign(info.camera,await detailed.evaluate(measureDetailedSite,sitePoints));
           single(v,imageReceipt(out,v.id+'.jpg',await detailed.locator('body > canvas').screenshot({type:'jpeg',quality:90}),v.panels[0]),info);
         }
       }

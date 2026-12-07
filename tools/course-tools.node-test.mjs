@@ -170,6 +170,12 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
     { groundId: 'tjusta', ready: false, errors: ['review refers to the previous candidate'] },
   ] });
   assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
+  const fixture = 'Error: unpublished gallery course: missing-course\n✔ gallery rejects a missing course';
+  const finalReport = '✖ failing tests:\n\ntest at tools/course-walkthrough.node-test.mjs:27:1\n'
+    + '✖ every walkthrough is current\n  AssertionError [ERR_ASSERTION]: tjusta-walkthrough.md is stale';
+  assert.match(failedRehearsalReason('suite', fixture + '\n' + finalReport, 'tjusta'), /tjusta-walkthrough.md is stale/);
+  const retry = '\n--- the step failed; run once more ---\n';
+  assert.match(failedRehearsalReason('suite', finalReport + retry + fixture + '\n\x1b[31m FAIL \x1b[0m Bro Hof bank widths', 'bro-hof'), /Bro Hof bank widths/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
   assert.match(inspect({ ...data, checkout: undefined }).text, /observed checkout/);
@@ -360,6 +366,8 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.equal(full.find(step => step.id === 'compile').commands.length, 2, 'one compile a routing');
   assert.ok(!full.find(step => step.id === 'prune').commands[0].includes('--apply'), 'a rebuild never removes files by itself');
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
+  assert.deepEqual(full.find(step => step.id === 'inventory').commands.at(-1).slice(1),
+    ['packages/course-geo/check-manifests.mjs', '--ground', 'bro-hof']);
   assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
@@ -604,6 +612,21 @@ test('real rounds name a place only where enough good shots agree, and say how l
   assert.ok(query.includes('PARTITION BY user_id'), 'the first shot of a hole is found a round at a time');
   const columns = query.slice(0, query.indexOf('FROM (')); // what the extract hands over; the inner query may read more to find a hole's first shot
   assert.ok(columns.length > 80 && !/user_id|round_id|played_date|club|\bat\b|record_json/i.test(columns), 'the extract names no player, round, time or club');
+});
+
+test('new grounds expose the same surveyed fairway findings before and after registration', async () => {
+  for (const id of ['bro-hof', 'tjusta']) {
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'ground.json')));
+    const unpublished = await inspectReadiness(id, 'outlines', { published: false });
+    const published = await inspectReadiness(id, 'outlines');
+    for (const route of card.routings) {
+      const byRoute = rows => rows.filter(row => row.about === 'fairway edges' && row.routing === route.slug);
+      const measured = byRoute(published.findings);
+      assert.ok(measured.length, route.slug);
+      assert.deepEqual(byRoute(unpublished.findings), measured, route.slug);
+      assert.ok(measured.every(f => f.stage === 3 && f.evidence && f.run));
+    }
+  }
 });
 
 test('the doctor names the missing pieces and the flight/next observation for documented source limitations', () => {
@@ -1234,4 +1257,26 @@ test('Doctor checks the registered green before a course has a pack', () => {
   assert.doesNotMatch(measured.run, /--pack/);
   assert.deepEqual(findings.filter(f => f.status === 'needs-data').map(f => f.feature),
     ['tjusta-green-03', 'tjusta-green-08', 'tjusta-green-10', 'tjusta-green-13']);
+});
+
+test('the isolated blind room contains native hole details without prior verdicts or private source labels', async t => {
+  const { copyBlindReleasePictures } = await import('./course-review-run.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-native-look-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const target = path.join(root, 'blind');
+  fs.mkdirSync(target);
+  const pictures = ['h01.jpg', 'h01-approach.jpg', 'phone.jpg', 'dated-source.png', 'verdicts.json'];
+  for (const file of pictures) fs.writeFileSync(path.join(root, file), 'bytes of ' + file);
+  const panels = [
+    { role: 'map', file: 'phone.jpg', sha256: 'phone' },
+    { role: 'photo', file: 'dated-source.png', sha256: 'photo' },
+    { role: 'approach', file: 'h01-approach.jpg', sha256: 'approach' },
+  ];
+  copyBlindReleasePictures(root, target, { sheets: [
+    { id: 'h01', file: 'h01.jpg', sha256: 'overview', panels },
+    { id: 'h01-approach', file: 'h01-approach.jpg', sha256: 'approach', panels: [panels[2]] },
+  ] });
+  assert.deepEqual(fs.readdirSync(target).sort(), ['h01-approach.jpg', 'h01.jpg', 'native']);
+  assert.deepEqual(fs.readdirSync(path.join(target, 'native')).sort(), ['h01-map.jpg', 'h01-photo.png']);
+  assert.deepEqual(fs.readFileSync(path.join(target, 'native/h01-map.jpg')), fs.readFileSync(path.join(root, 'phone.jpg')));
 });
