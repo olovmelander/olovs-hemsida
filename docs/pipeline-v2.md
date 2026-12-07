@@ -742,3 +742,5 @@ A bounded manifest refresh compares the registered water, tint, vista and scatte
 When a machine vegetation update changes canopy inputs or its course model, the pin step retains the preceding published ground for tree identities. The vegetation stage and Course Doctor compare IDs at unchanged coordinates. For a recovery from an already promoted bad candidate, pin the independently identified preceding ground with `pin-production.mjs --ground <id> --tree-baseline <ground-sha256>`.
 
 Each blind hole overview has its native phone map and original tee, overhead and dated photo panels in the isolated review folder. The independent reviewer can inspect an ambiguous cut or a small channel at full scale. Standalone native approach sheets already supply that panel.
+
+The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
