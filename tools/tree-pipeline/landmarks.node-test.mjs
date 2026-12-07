@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadGround } from '../../packages/course-workflow/audit.mjs';
+import { digest, fileDigest, inventory, writeJson } from '../../packages/course-workflow/io.mjs';
+import { gateReport } from './benchmark.mjs';
+import { loadGroundConfig } from './config.mjs';
+import { promote } from '../../packages/course-workflow/promote.mjs';
+import { assetReferenceForChunk, readChunk, writeCanonicalJsonChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { assertCompiledLandmarks, measureLandmarks, treeLandmarks } from './landmarks.mjs';
 
 test('a tree can satisfy only one independently confirmed crown and poles stay clear', () => {
@@ -38,9 +46,74 @@ test('vegetation reports the classified Tjusta crown and rejects a Bro Hof lamp 
 test('the frozen Tjusta detector recovers the measured third-green tree missed by the automatic pack', () => {
   const file = 'geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json';
   const survey = JSON.parse(fs.readFileSync(file));
+  assert.equal(fileDigest(process.cwd(), 'tools/tree-pipeline/fixtures/tjusta-h03-detector-lock.json'), survey.lockedR2.detectorSha256);
   const measured = survey.observations.find(row => row.role === 'east green tree');
+  assert.equal(measured.laserWithinTwoMetres['chm-highest-050'].aboveTwoMetres, 8);
+  assert.equal(measured.laserWithinTwoMetres['chm-highest-050'].maximumHeightMetres, 5.831);
   const controls = [{ id: 'east', expect: 'tree', easting: measured.easting, northing: measured.northing }];
   const record = row => ({ ...row, class: 'tree', id: 'candidate' });
   assert.equal(measureLandmarks(controls, [record(measured.currentNearestIncludingUnfilteredStandRepresentatives)], 4)[0].ok, false);
-  assert.equal(measureLandmarks(controls, [record(measured.lockedR2Nearest)], 4)[0].ok, true);
+  const located = measureLandmarks(controls, [record(measured.lockedR2Nearest)], 4)[0];
+  assert.ok(located.ok && Math.abs(located.distanceMetres - measured.lockedR2Nearest.distance) < .001);
+  const open = survey.observations.find(row => row.role === 'open putting surface control');
+  assert.equal(open.laserWithinTwoMetres['chm-highest-050'].aboveTwoMetres, 0);
+  assert.equal(measureLandmarks([{ ...open, id: 'open', expect: 'no-tree' }], [record(open.lockedR2Nearest)], 4)[0].ok, true);
+});
+
+test('reviewed promotion reads the staged tree tiles before touching the published population', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-staged-landmarks-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const groundId = 'bro-hof', live = 'apps/golf/public', staged = 'output/course-workflow/bro-hof/public';
+  const data = loadGround(process.cwd(), groundId);
+  const control = treeLandmarks(process.cwd(), groundId);
+  const planted = control.checks.find(c => c.expect === 'tree');
+  const copy = relative => {
+    const target = path.join(root, relative);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(relative, target);
+  };
+  for (const file of ['production.json', 'workflow.json', 'trees.json']) copy(`course-workflows/${groundId}/${file}`);
+  const treeContext = loadGroundConfig(process.cwd(), groundId);
+  copy(treeContext.config.historicalTreeAcceptance.path);
+  copy(gateReport(treeContext).benchmark.path);
+  copy(control.file);
+  copy(control.source.path);
+  copy(live + '/courses/index.json');
+  writeJson(root, live + '/courses/v2-index.json', { ...data.index, courses: data.entries });
+  const groundRef = data.courses[0].groundManifest;
+  copy(`${live}/${groundRef.url}`);
+  for (const entry of data.entries) copy(`${live}/${entry.manifest.url}`);
+  for (const tile of data.ground.tiles.filter(t => t.lod === 0 && t.layers.objects)) copy(`${live}/${tile.layers.objects.url}`);
+  fs.mkdirSync(path.dirname(path.join(root, staged)), { recursive: true });
+  fs.cpSync(path.join(root, live), path.join(root, staged), { recursive: true });
+  const seal = () => writeJson(root, 'output/course-workflow/bro-hof/stages/validate/validation.json',
+    { groundId, structuralMappingErrors: [], candidateFiles: inventory(root, [staged]) });
+  seal();
+  assert.equal(promote(root, groundId, { dryRun: true }).dryRun, true);
+
+  const tile = data.ground.tiles.find(t => t.lod === 0 && planted.easting >= t.bounds.minEasting &&
+    planted.easting < t.bounds.maxEasting && planted.northing >= t.bounds.minNorthing && planted.northing < t.bounds.maxNorthing);
+  const oldObjects = tile.layers.objects;
+  const chunk = readChunk(fs.readFileSync(path.join(root, staged, oldObjects.url)));
+  const records = chunk.content.records.filter(r => r.id !== planted.treeId);
+  assert.equal(records.length + 1, chunk.content.records.length);
+  const newBytes = writeCanonicalJsonChunk({ header: { ...chunk.header, records: { ...chunk.header.records, count: records.length } },
+    value: { ...chunk.content, records } });
+  tile.layers.objects = assetReferenceForChunk(newBytes, { kind: 'objects', directory: path.posix.dirname(oldObjects.url) });
+  fs.writeFileSync(path.join(root, staged, tile.layers.objects.url), newBytes);
+  const replaceManifest = (old, value) => {
+    const bytes = Buffer.from(JSON.stringify(value)), sha256 = digest(bytes);
+    const ref = { ...old, bytes: bytes.length, sha256, url: old.url.replace(old.sha256, sha256) };
+    fs.writeFileSync(path.join(root, staged, ref.url), bytes);
+    return ref;
+  };
+  const stripped = replaceManifest(groundRef, data.ground);
+  const entries = data.entries.map((entry, i) => ({ ...entry,
+    manifest: replaceManifest(entry.manifest, { ...data.courses[i], groundManifest: stripped }) }));
+  writeJson(root, staged + '/courses/v2-index.json', { ...data.index, courses: entries });
+  seal();
+  assert.throws(() => promote(root, groundId, { emit: false }), /reviewed tree landmarks differ at 648505.8_6598185.1/);
+  assert.equal(treeLandmarks(root, groundId).checks.find(c => c.id === planted.id).treeId, planted.treeId,
+    'the incumbent still contains the identified tree after the refusal');
+  assert.equal(fs.existsSync(path.join(root, live, stripped.url)), false, 'no rejected candidate file was published');
 });

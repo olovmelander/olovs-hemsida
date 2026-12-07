@@ -845,6 +845,9 @@ test('named tree readiness reads the active benchmark and its actual authority',
   assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
   assert.equal(tjusta.next.level, 'broken');
   assert.equal(tjusta.next.status, 'failed');
+  const missing = tjusta.findings.find(row => row.feature === 'hole-03-east-green');
+  assert.equal(missing.observed.ok, false);
+  assert.match(missing.text, /no individual tree within 4 m/);
   assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
   assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, true);

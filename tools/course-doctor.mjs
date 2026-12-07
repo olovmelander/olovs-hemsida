@@ -428,16 +428,17 @@ export function mapFindings(groundId, root = ROOT, { verifyLand = false } = {}) 
   return out;
 }
 
-/** Whether the ground is released on the reviewer's verdict, and what is still open in it. */
+/** Source-identified individual trees and verified non-tree landmarks in the published registry. */
 function treeLandmarkFindings(groundId) {
   const common = { about: 'trees', stage: 7, evidence: landmarkFile(groundId),
-    run: `node tools/tree-pipeline.mjs --ground ${groundId} --stage candidates` };
+    run: exists(`course-workflows/${groundId}/trees.json`) ? `node tools/tree-pipeline.mjs --ground ${groundId} --stage candidates`
+      : `node tools/tree-pipeline.mjs --init --ground ${groundId}` };
   try {
     const result = treeLandmarks(ROOT, groundId);
     if (!result) return [];
     return result.checks.map(row => ({ ...common, level: row.ok ? 'ok' : 'broken', feature: row.id, observed: row,
       expected: row.expect === 'tree' ? 'A registered individual at the measured crown.' : 'No registered tree at the measured location.',
-      text: `${row.id}: ${row.treeId ?? 'no individual tree'} within ${result.radiusMetres} m (${row.expect}).` }));
+      text: `${row.id} (E${row.easting}, N${row.northing}): ${row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m'} (${row.expect}).` }));
   } catch (error) {
     return [{ ...common, level: 'broken', text: error.message }];
   }
