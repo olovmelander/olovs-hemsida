@@ -93,6 +93,12 @@ The 7 December candidate `26c51e2cf8f8` completed all 780 steps in four local Wo
   0.83, 0.67 and 0.04 m and have 4 m horizontal uncertainty. Three surveyed directions to two identifiable
   road junctions locate the road centres within 1.3–3.3 m on the photos. Approval of sub-metre alignment
   still needs survey points distributed across the playing ground. [Station records and residuals](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
+- **Nobody can say which trees still stand on 10.6 ha of logged ground.** That ground was closed forest on the
+  April 2021 laser and is not standing forest on the June 2025 photo: mostly the thinned wood west of holes 10
+  to 12, and a patch east of hole 5. 3.7 ha of it lies beside play. The tree candidate draws 1,395 trees there,
+  477 of them beside play, and holds another 1,394 back. No free source says which survive, so the ground is
+  marked uncertain and its trees are not counted one by one until a newer laser scan exists (owner,
+  7 December). [Map of the woods and the uncertain ground](images/tjusta-woods-rule-map.jpg)
 
 The H4 round shows a red cup on a lower terrace and a yellow cup at the upper striking mat. The camera lacks fixed surveyed corners for the proposed 04-2. At H11 the golfer plays beside a yellow marker with a mat just ahead, pine bank on the left and field on the right. At H12 both coloured cups stand together on one mat in the season-ending video. Another view shows a taped-off turf area ahead. These observations locate historical playing setups. The concealed permanent tee edges still need independent measurements. [H4 at 06:52](https://www.youtube.com/watch?v=urEq4xGfWoE&t=412s) [H11 at 03:59](https://www.youtube.com/watch?v=2H3m1FarwVI&t=239s) [H12 at 06:40](https://www.youtube.com/watch?v=2H3m1FarwVI&t=400s) [H12 forward turf at 01:45](https://www.youtube.com/watch?v=U1EApJQVjgQ&t=105s)
 
@@ -267,7 +273,11 @@ ponds and retained the two seasonal farmland flats. The four water-island rings 
 - **7 December 2026:** asked whether trees should be counted with the most-pairs rule, with the 90 m play zone
   applied after pairing, the owner adopted it for rounds marked from now on. The owner declined Lantmäteriet's
   fee-based surface model from aerial photos, and asked for a test of automatic woodland outlines before
-  deciding whether closed woodland is judged as woodland.
+  deciding whether closed woodland is judged as woodland. Shown the trial the same day, the owner said yes
+  to both points ("i say yes that this is the way to go!"): dense forest is drawn by rule and judged as
+  forest, by its cover, height and edge; and ground that was closed forest in 2021 and is not standing in
+  2025 is marked uncertain, its trees not counted one by one until a newer laser scan. Single trees outside
+  dense forest stay traced and counted one by one, and the 90% thresholds are unchanged.
 
 For this rebuild the owner delegated the tree decision. The pipeline retains the 90% precision and recall requirement on independently marked trees. The owner-delegated choice keeps the automatic planting method and grants no exception to either failed candidate. Changes to the played surfaces affect the resulting counts. [Decision and benchmark identities](../../course-workflows/tjusta/trees.json) The red tee marks on 4 and 18 and the front of the 10th green still need ground measurements. The five posters were chosen by the agent from eight candidates.
 
@@ -482,3 +492,30 @@ Rebuilt with these woods, 6,418 trees become part of a wood, 811 of them beside 
 The woods do not hold the errors. Under the adopted pairing rule the development plots have 36 extra and 22 missed trees, and five of the extras and one of the misses stand inside the woods. Outside them each player has 178 matched, 31 extra and 21 missed: 85.2% precision and 89.4% recall. Twelve extras and 12 misses stand on ground that was closed canopy in 2021 and is not green in June 2025, mostly the logged ground on holes 10 and 11, at 79.7% on both measures. That ground is 16.1 ha and carries 2,383 placed trees, 602 of them beside play. Outside the woods and that ground the count is 131, 19 and nine: 87.3% and 93.6%. Beside play it is 85, eight and five: 91.4% and 94.4%.
 
 The green test is strict on dark conifers and leaves holes in standing wood, as in the western closed plot. Counting shadowed pixels as canopy fills them and still leaves the thinned and felled plots out. Scored that way without a rebuild, the ground outside the woods and the logged ground reads 90.3% and 93.6% at a 0.6 share, and 89.1% and 95.3% at 0.7. Those two variants were tried after the scores were seen, on plots the method was tuned on. The outlines were not blind-reviewed, no fresh qualification plot was opened, and the release requirement is unchanged. [Rule, timings, both players' readings and the counts](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-outline-development.json)
+
+### The woods rule in the pipeline, 7 December
+
+After the trial the owner decided that dense forest is judged as forest and that logged ground is marked uncertain. The rule is now a step of the tree pipeline, `--stage woods`, with every setting stated in [the ground's tree settings](../../course-workflows/tjusta/trees.json). For the whole ground it takes 23 seconds.
+
+The settings were fixed on ground whose state a person had named, and on the wood drawn by hand on hole 9. No tree count was used. On the four standing plots and the two hand-drawn woods, 95% of the closed ground has at least 69% of the June photo within 8 m as crowns or the shadow between them. On the thinned and felled plots 95% of it has at most 63%. The rule's share is the middle of that gap, 66%. Green alone does not separate them: a tenth of the western closed plot reads below the logged plots' top. The fringe is 15 m. At that width the rule's edge runs a median 1.0 m inside the hand-drawn course-facing edge, and the two woods overlap by 0.80.
+
+| | Area | Beside play |
+|---|---|---|
+| Woods drawn by rule (63) | 16.0 ha | 1.7 ha |
+| Uncertain ground (50 areas) | 10.6 ha | 3.7 ha |
+
+[The woods and the uncertain ground over the laser canopy](images/tjusta-woods-rule-map.jpg)
+
+In the rebuilt candidate 4,531 trees are drawn as part of a wood, 426 of them beside play, and 26,957 stay single trees. Both players draw 39 of the woods. The drawn crowns cover 94.6% there in Lätt 3D and 94.5% in Detaljerad 3D, against 93.9% on the laser. With every tree placed singly they covered 83.3% and 83.1%. At low quality Detaljerad 3D rises from 57.6% to 93.4%. Drawn height is a median 0.02 m over the laser's, from 1.48 m. Twenty-nine of the 39 woods are within 10 cover points, from 15. Most of the rest are pieces of 27 to 60 m² cut by a tile border. The other 24 woods lie outside the detailed player's surface atlas, and in Lätt 3D they cover 96.2% against 95.6%. The nine landmarks pass in both players.
+
+On the development plots the uncertain ground is the thinned plot, the felled plot and 14 m² of one more. Their 51 marks are no longer counted. Both players then have 166 matched, 30 extra and 13 missed trees: 84.7% precision and 92.7% recall.
+
+| Development plots, both players | Matched | Extra | Missed | Precision | Recall |
+|---|---|---|---|---|---|
+| Beside play | 85 | 8 | 5 | 91.4% | 94.4% |
+| Outside the woods | 129 | 17 | 10 | 88.4% | 92.8% |
+| Inside the woods | 37 | 13 | 3 | 74.0% | 92.5% |
+
+Outside the woods three extra trees too many stand between this candidate and 90%. Inside the woods the rule draws a quarter more trees than were marked. A round marked from now on does not count those one by one. It judges them against a forest outline two independent readers trace, and these plots have none. The fresh release test stays closed until the single trees outside the woods reach 90% on both measures.
+
+A round that uses the rule declares the uncertain ground and "woods judged as forest" in its plots before anything is marked. Woods the rule drew are not treated as ground a person has already read, so a fresh plot may contain one. The readers still trace the forest's outline and an opening there, and both players' cover and height are measured against them. [Settings, evidence and every count](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) · [How the step works](../tree-placement-workflow.md#dense-woodland-and-recent-clearing)

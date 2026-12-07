@@ -10,6 +10,7 @@ import { publishedGround, publishedPopulation } from '../../tools/tree-pipeline/
 import { parseCandidateCsv, REVIEWED_PLACED_DECISIONS } from '../course-v2/vegetation/compile-vegetation.mjs';
 import { qualificationSource } from '../../tools/tree-pipeline/woodland-qualification.mjs';
 import { woodlandProof } from '../../tools/tree-pipeline/woodland-proof.mjs';
+import { readUncertainGround, spentWoodlandPatches } from '../../tools/tree-pipeline/woods.mjs';
 
 export function retainedPlacements(config) {
   return (config?.ownerDecisions ?? []).filter(item => item.status === 'retain-placement-gate')
@@ -140,7 +141,11 @@ function verifyReleaseSample(ctx, report, retained) {
     const annotations = JSON.parse(fs.readFileSync(ctx.reviewFile(ctx.sampleFile('reference-annotations'))));
     reference.woodlandFile = qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification, unseen);
     const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
-    for (const {bbox: [w,s,e,n]} of placement.patches) spent.push({bbox: [w-radius,s-radius,e+radius,n+radius]});
+    // Ground a person read is spent. A wood the declared rule drew was read by nobody (woods.mjs).
+    const pin = reference.windows.uncertainGround;
+    const read = spentWoodlandPatches({ placement, file, sha256: digest(bytes), round: ctx.round.id, statedRule: ctx.config.woods?.rule,
+      receipt: readReceipt(ctx, 'woods', { perRound: true }), uncertainRecord: pin ? readUncertainGround(ctx.root, ctx.groundId, pin).record : null });
+    for (const {bbox: [w,s,e,n]} of read) spent.push({bbox: [w-radius,s-radius,e+radius,n+radius]});
   }
   const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   if (!unseen.length || unseen.some(window => spent.some(previous => overlaps(window.bbox, previous.bbox)))) {

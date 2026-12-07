@@ -171,7 +171,7 @@ test('rounds: unique suffixes, a typed round starts from an earlier v2 round', (
 /* ---------------- stage ordering ---------------- */
 
 test('the stages run in the declared order', () => {
-  assert.deepEqual(STAGE_NAMES, ['acquire', 'canopy', 'detect', 'verify', 'reference', 'photo-detect', 'benchmark', 'candidates', 'review', 'publish']);
+  assert.deepEqual(STAGE_NAMES, ['acquire', 'canopy', 'detect', 'verify', 'woods', 'reference', 'photo-detect', 'benchmark', 'candidates', 'review', 'publish']);
   assert.equal(stageIndex('acquire'), 0);
   assert.equal(nextStage('candidates').name, 'review');
   assert.equal(nextStage('publish'), null);

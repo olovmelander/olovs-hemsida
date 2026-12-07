@@ -38,6 +38,7 @@ node tools/tree-pipeline.mjs --ground <id> --stage <stage>
 | `canopy` | automatic | Pit-free 0.5 m CHM, return rasters, the 1 m published-method CHM; cloud ground against the published terrain. Stops on a terrain disagreement. |
 | `detect` | automatic | A detector-neutral treetop census and strata (isolated, group, edge, closed; leaf-off type; near play) for choosing reference windows; warns when closed canopy dominates. |
 | `verify` | automatic | Photo registration on open ground; the credential-free source inventory. |
+| `woods` | automatic, optional | With `woods` in `trees.json`: the closed woods drawn by rule from the laser canopy and the newest leaf-on photo, and the ground logged since the scan marked uncertain. See [Dense woodland and recent clearing](#dense-woodland-and-recent-clearing). |
 | `reference` | person | Interpretation panels for the declared windows, then the frozen reference and its lock. |
 | `benchmark` | gate | Tuning on calibration windows only, the type rule, every method on every role, and the held-out gate. |
 | `candidates` | automatic, then person | Locked detector, per-tree evidence, stable IDs, decisions, holds and residual rasters. Stops while felling-screened or pole-like crowns are unreviewed. |
@@ -573,6 +574,34 @@ The report starts with the ten highest-ranked unreviewed locations. It looks for
 To carry a reading forward, copy the site signature to the active round’s `near-tree-reviews` JSON file (`near-tree-reviews-r2.json` in round two). Set `groundId` and add an entry in `sites` keyed by that signature, with a `retained` or `unresolved` verdict and an explanatory `note`. Course Doctor reuses the reading only while the photographs, coverage, registration, laser patch, nearby draws and flagged locations still match. An unresolved reading counts as unresolved on every update. Release qualification uses independent plots.
 
 ## Dense woodland and recent clearing
+
+### Woods drawn by rule (7 December 2026)
+
+Dense forest is drawn by rule and judged as forest, by its cover, height and edge. It is no longer placed or counted tree by tree. Single trees outside dense forest are still traced and counted one by one. The owner decided this on 7 December 2026 after [a trial on Tjusta](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-outline-development.json); the 90% thresholds did not change.
+
+`node tools/tree-pipeline.mjs --ground GROUND --stage woods` reads the laser canopy model and the newest leaf-on photo and writes two records for the round. It takes about 25 seconds for a 2 km ground, most of it hashing the photo pixels each patch pins.
+
+| Term | Rule ([woods-rule.mjs](../tools/tree-pipeline/woods-rule.mjs)) |
+|---|---|
+| Closed | The laser's canopy covers at least `cover` of the measured cells within `windowHalfMetres`. |
+| Standing | Closed, and at least `standing.share` of the photo's cells in the same window are canopy: green, or darker than `standing.shadowBelowOpenGround` of the photo's open ground. A closed wood from above is lit crowns and the shadow between them. |
+| Wood | Standing ground more than `fringeMetres` inside the standing canopy's edge, at least `minimumAreaM2`. The fringe keeps its single trees. |
+| Uncertain ground | Closed on the laser and not standing on the photo: logged or thinned since the scan. |
+
+- **`woodland-review<suffix>.json`** is the woodland review `candidates` reads, with `purpose: "placement"`. Each wood is a `stand` polygon in a patch marked `drawnBy: "rule"`. Landmarks, surveyed trees, single trees a person confirmed and hand-read areas are cut out. The openings and unresolved strips of an earlier hand-read review (`woods.handRead`) are kept beside the rule's woods; its hand-drawn stands are not.
+- **`uncertain-ground<suffix>.json`** holds the uncertain ground as polygons. Nothing reads it to draw: the trees there are drawn as before. No free source says which of them survive.
+
+Every setting of the rule is stated in the ground's `trees.json` (`woods.rule`), with `woods.chosenBy` saying what evidence fixed it. Fix the settings on ground whose status a person named and on a hand-drawn edge, never on a tree score. [Tjusta's record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) shows the method: counting shadow as canopy was the only photo test that separated its standing sites from its logged plots, and the fringe is the one whose edge lies nearest the wood drawn by hand.
+
+A round that uses the rule names itself in `woods.rounds` and declares three things in its reference windows before anything is marked:
+
+1. `"uncertainGround": { "path", "sha256" }` pins the uncertain ground record. Its outline is drawn on the panels. A crown marked on it is matchable and never scored, as in an ambiguity box, and a drawn tree left over there is no extra. The reference lock records how many square metres of each plot it takes.
+2. `matchingRule.woods: "as-forest"`. A wood's drawn tree left over inside a stand core the readers traced is then no extra, whichever way the population is counted. A stand tree outside every core is still an extra, and an identifiable tree a reader marks inside a core still needs a single tree of its own.
+3. `matchingRule.pairing: "most-pairs"`, as every round marked since 7 December does.
+
+Rule-drawn patches are not spent ground for the held-out sample, because nobody read the photo there. Admission accepts that only when the placement file is the `woods` stage's own output for the round, drawn by the rule `trees.json` states, and that rule is the one the windows pinned. Patches a person read stay spent. The independent readers still trace the forest outline and an opening inside the fresh windows (the qualification below), and both players' cover and height are measured there.
+
+### Hand-read woodland
 
 Use individual records for distinguishable crowns, including leaders inside forest. A reviewed stand describes continuous canopy whose internal crowns cannot be separated. Draw its outline in EPSG:3006 and cut out distinct trees, skyline landmarks and glades. Mark a photographed clearing as `open` and mark conflicting evidence as `unresolved`. An earlier laser scan on its own cannot establish that woodland survived a later harvest.
 

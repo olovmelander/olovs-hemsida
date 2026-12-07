@@ -60,6 +60,9 @@ const benchmarkPathOf = (ctx, roundId) => ctx.reviewFile(ctx.sampleFile('benchma
 export const typeRulePath = ctx => ctx.reviewFile(ctx.sampleFile('type-rule', 'json', ctx.config.typeRule.round));
 const readJsonIf = file => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
 
+/** matchingRule.woods of a round that judges dense forest by its cover, height and edge, not tree by tree. */
+export const WOODS_AS_FOREST = 'as-forest';
+
 /** The frozen reference of a round; refuses a reference changed after its freeze. */
 export function loadReference(ctx, roundId = ctx.round.id) {
   const file = name => ctx.reviewFile(name);
@@ -84,10 +87,15 @@ function inAmbiguity(easting, northing, areas) {
  * Score one method's predictions [{easting, northing, radius, height}] over windows.
  * `pairing` is the round's declared rule (see pairing.mjs). `counted(easting, northing)` narrows what is counted
  * to a zone, such as the ground beside play, after the trees have been paired over the whole plot.
+ * A round that declares matchingRule.woods "as-forest" (owner decision, 7 December 2026) judges dense forest as
+ * forest: a wood's drawn tree left over inside a stand core the readers traced is no extra, whichever way the
+ * population is counted. A stand tree outside every core is an extra, and an identifiable tree a reader marked
+ * inside a core still wants a single tree of its own when individuals are counted.
  */
 export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null } = {}) {
   if (!PAIRINGS.includes(pairing)) throw Error(`unknown pairing rule ${pairing}`);
   const on = point => !counted || counted(point.easting, point.northing);
+  const coresExempt = individualsOnly || reference.windows.matchingRule?.woods === WOODS_AS_FOREST;
   const rows = [];
   const pairs = [];
   let tp = 0, missed = 0, extra = 0;
@@ -105,7 +113,7 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     /* A drawn tree left over is an extra inside the plot, outside its ambiguity masks. */
     const countsAsExtra = p => {
       if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) return false;
-      const inCore = individualsOnly && inAmbiguity(p.easting, p.northing, cores);
+      const inCore = coresExempt && inAmbiguity(p.easting, p.northing, cores);
       return !(inCore ? p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes));
     };
     const { matches, unmatchedReference, unmatchedPredicted } = pairing === 'most-pairs'

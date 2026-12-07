@@ -99,6 +99,12 @@ owner exception": both mean stop and report.
    the numbered panels; interpret every window on all four panels and write
    `reference-annotations<suffix>.json`; drop a window that cannot be interpreted crown
    by crown *before* scoring and say why; then `--freeze`.
+   Where the ground states a woods rule (`woods` in trees.json), run `--stage woods`
+   first and declare its uncertain ground, `matchingRule.woods: "as-forest"` and
+   `matchingRule.pairing: "most-pairs"` in the windows before anything is marked.
+   Dense forest is then judged as forest: trace its outline as a stand core, mark
+   only identifiable trees inside it, and never fix the rule's settings on a tree
+   score (the workflow's "Woods drawn by rule").
 6. **benchmark** (gate): `--tune` (calibration only), `--types` (the type round),
    `--score`, `--gate`, then `--subtypes` (pine/spruce, published only if the
    held-out conifers meet SUBTYPE_PUBLICATION). Report the stratified recall, not

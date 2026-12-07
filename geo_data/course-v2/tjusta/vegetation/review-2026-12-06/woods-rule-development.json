@@ -1,0 +1,1078 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-woods-rule-development",
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-07",
+ "purpose": "How the woods rule was fixed and what it measures on the spent development plots. Nothing here is a release score.",
+ "ownerDecision": {
+  "decidedOn": "2026-12-07",
+  "words": "i say yes that this is the way to go!",
+  "means": [
+   "Dense forest is drawn by rule and judged as forest, by its cover, height and edge, and no longer tree by tree.",
+   "Ground that was closed forest on the April 2021 laser and is not standing on the June 2025 photo is marked uncertain. Its trees are not counted one by one until a newer laser scan exists.",
+   "Single trees outside dense forest stay traced and counted one by one. The 90% thresholds are unchanged."
+  ]
+ },
+ "rule": {
+  "canopyMetres": 3,
+  "windowHalfMetres": 8,
+  "cover": 0.75,
+  "measured": 0.9,
+  "standing": {
+   "ndviAbove": 0.12,
+   "shadowBelowOpenGround": 0.7,
+   "share": 0.66
+  },
+  "fringeMetres": 15,
+  "minimumAreaM2": 400,
+  "sliverM2": 25,
+  "tileMetres": 200,
+  "simplifyMetres": 1,
+  "keepClearMetres": 2,
+  "shadowBelowBrightness": 59.68,
+  "statedIn": "course-workflows/tjusta/trees.json (woods.rule)",
+  "code": [
+   "tools/tree-pipeline/woods-rule.mjs",
+   "tools/tree-pipeline/woods.mjs"
+  ]
+ },
+ "settings": {
+  "chosenFrom": "Ground a person named standing or logged, and the wood drawn by hand on hole 9. No tree score was read to choose a setting. The trial of the same day tried two shadow-aware variants after its scores were seen; they are not the source of these values.",
+  "photoTest": {
+   "measured": "Over the laser's closed canopy on each site: the share of photo cells within 8 m that are canopy, for each test (5th, 25th, 50th, 75th, 95th percentile).",
+   "openGroundBrightness": 85.3,
+   "sites": [
+    {
+     "status": "standing",
+     "label": "h09 wood, drawn by hand",
+     "closedCells": 6153,
+     "share": {
+      "green": {
+       "p05": 0.7,
+       "p25": 0.9,
+       "median": 0.95,
+       "p75": 0.97,
+       "p95": 0.99
+      },
+      "green or shadow 0.6": {
+       "p05": 0.8,
+       "p25": 0.92,
+       "median": 0.97,
+       "p75": 0.98,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.84,
+       "p25": 0.94,
+       "median": 0.97,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.88,
+       "p25": 0.95,
+       "median": 0.98,
+       "p75": 0.99,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "h09 interior, drawn by hand",
+     "closedCells": 235,
+     "share": {
+      "green": {
+       "p05": 0.95,
+       "p25": 0.97,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.6": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot closed-west",
+     "closedCells": 1600,
+     "share": {
+      "green": {
+       "p05": 0.42,
+       "p25": 0.61,
+       "median": 0.76,
+       "p75": 0.85,
+       "p95": 0.97
+      },
+      "green or shadow 0.6": {
+       "p05": 0.57,
+       "p25": 0.72,
+       "median": 0.82,
+       "p75": 0.89,
+       "p95": 0.99
+      },
+      "green or shadow 0.7": {
+       "p05": 0.69,
+       "p25": 0.79,
+       "median": 0.86,
+       "p75": 0.91,
+       "p95": 0.99
+      },
+      "green or shadow 0.8": {
+       "p05": 0.76,
+       "p25": 0.85,
+       "median": 0.9,
+       "p75": 0.94,
+       "p95": 0.99
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot standing-east",
+     "closedCells": 1189,
+     "share": {
+      "green": {
+       "p05": 0.52,
+       "p25": 0.64,
+       "median": 0.77,
+       "p75": 0.87,
+       "p95": 0.92
+      },
+      "green or shadow 0.6": {
+       "p05": 0.63,
+       "p25": 0.74,
+       "median": 0.84,
+       "p75": 0.89,
+       "p95": 0.93
+      },
+      "green or shadow 0.7": {
+       "p05": 0.72,
+       "p25": 0.82,
+       "median": 0.88,
+       "p75": 0.91,
+       "p95": 0.95
+      },
+      "green or shadow 0.8": {
+       "p05": 0.79,
+       "p25": 0.88,
+       "median": 0.91,
+       "p75": 0.94,
+       "p95": 0.97
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot east-canopy",
+     "closedCells": 192,
+     "share": {
+      "green": {
+       "p05": 0.79,
+       "p25": 0.84,
+       "median": 0.9,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.6": {
+       "p05": 0.79,
+       "p25": 0.87,
+       "median": 0.92,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.85,
+       "p25": 0.92,
+       "median": 0.94,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.88,
+       "p25": 0.94,
+       "median": 0.97,
+       "p75": 1,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot closed-eighth",
+     "closedCells": 1281,
+     "share": {
+      "green": {
+       "p05": 0.66,
+       "p25": 0.75,
+       "median": 0.81,
+       "p75": 0.86,
+       "p95": 0.93
+      },
+      "green or shadow 0.6": {
+       "p05": 0.75,
+       "p25": 0.81,
+       "median": 0.86,
+       "p75": 0.91,
+       "p95": 0.95
+      },
+      "green or shadow 0.7": {
+       "p05": 0.79,
+       "p25": 0.85,
+       "median": 0.9,
+       "p75": 0.93,
+       "p95": 0.96
+      },
+      "green or shadow 0.8": {
+       "p05": 0.85,
+       "p25": 0.9,
+       "median": 0.94,
+       "p75": 0.96,
+       "p95": 0.98
+      }
+     }
+    },
+    {
+     "status": "logged",
+     "label": "plot thinned",
+     "closedCells": 1806,
+     "share": {
+      "green": {
+       "p05": 0.09,
+       "p25": 0.15,
+       "median": 0.2,
+       "p75": 0.24,
+       "p95": 0.29
+      },
+      "green or shadow 0.6": {
+       "p05": 0.15,
+       "p25": 0.23,
+       "median": 0.3,
+       "p75": 0.35,
+       "p95": 0.4
+      },
+      "green or shadow 0.7": {
+       "p05": 0.29,
+       "p25": 0.36,
+       "median": 0.45,
+       "p75": 0.51,
+       "p95": 0.59
+      },
+      "green or shadow 0.8": {
+       "p05": 0.43,
+       "p25": 0.5,
+       "median": 0.58,
+       "p75": 0.64,
+       "p95": 0.72
+      }
+     }
+    },
+    {
+     "status": "logged",
+     "label": "plot felled",
+     "closedCells": 1476,
+     "share": {
+      "green": {
+       "p05": 0.08,
+       "p25": 0.2,
+       "median": 0.27,
+       "p75": 0.36,
+       "p95": 0.43
+      },
+      "green or shadow 0.6": {
+       "p05": 0.09,
+       "p25": 0.22,
+       "median": 0.31,
+       "p75": 0.41,
+       "p95": 0.53
+      },
+      "green or shadow 0.7": {
+       "p05": 0.14,
+       "p25": 0.3,
+       "median": 0.38,
+       "p75": 0.48,
+       "p95": 0.63
+      },
+      "green or shadow 0.8": {
+       "p05": 0.21,
+       "p25": 0.37,
+       "median": 0.45,
+       "p75": 0.55,
+       "p95": 0.72
+      }
+     }
+    }
+   ],
+   "gapBetweenLeastStandingAndMostLogged": {
+    "green": {
+     "leastStandingP05": 0.42,
+     "mostLoggedP95": 0.43,
+     "gap": -0.01,
+     "middle": 0.42
+    },
+    "green or shadow 0.6": {
+     "leastStandingP05": 0.57,
+     "mostLoggedP95": 0.53,
+     "gap": 0.04,
+     "middle": 0.55
+    },
+    "green or shadow 0.7": {
+     "leastStandingP05": 0.69,
+     "mostLoggedP95": 0.63,
+     "gap": 0.06,
+     "middle": 0.66
+    },
+    "green or shadow 0.8": {
+     "leastStandingP05": 0.76,
+     "mostLoggedP95": 0.72,
+     "gap": 0.04,
+     "middle": 0.74
+    }
+   },
+   "chosen": {
+    "test": "green, or darker than 0.7 of open ground",
+    "share": 0.66,
+    "why": "The only tests with a gap count shadow as canopy. At 0.7 the gap is widest (0.63 to 0.69) and the share is its middle. Green alone has no gap: a tenth of the closed-west plot reads below every logged plot's top."
+   },
+   "groundWide": "The share has no valley over all 81.8 ha of closed canopy: it is one long tail, so the sites, not the histogram, set the share."
+  },
+  "fringe": {
+   "measured": "Each fringe against the hand-drawn wood h09-woodland-above-access-road: the rule's edge beyond the hand-drawn course-facing edge (positive: toward the course).",
+   "byFringeMetres": {
+    "8": {
+     "handInsideRuleShare": 1,
+     "overlapOverUnion": 0.741,
+     "ruleBeyondHandMetres": {
+      "p05": -1,
+      "median": 7.2,
+      "p95": 32.3
+     },
+     "absoluteMetres": {
+      "median": 7.2,
+      "p95": 32.3
+     },
+     "samples": 142
+    },
+    "10": {
+     "handInsideRuleShare": 0.994,
+     "overlapOverUnion": 0.767,
+     "ruleBeyondHandMetres": {
+      "p05": -2.8,
+      "median": 5.1,
+      "p95": 30.1
+     },
+     "absoluteMetres": {
+      "median": 5.1,
+      "p95": 30.1
+     },
+     "samples": 142
+    },
+    "12": {
+     "handInsideRuleShare": 0.984,
+     "overlapOverUnion": 0.786,
+     "ruleBeyondHandMetres": {
+      "p05": -4.5,
+      "median": 3.2,
+      "p95": 28.2
+     },
+     "absoluteMetres": {
+      "median": 4,
+      "p95": 28.2
+     },
+     "samples": 142
+    },
+    "13": {
+     "handInsideRuleShare": 0.974,
+     "overlapOverUnion": 0.794,
+     "ruleBeyondHandMetres": {
+      "p05": -5.4,
+      "median": 2,
+      "p95": 26.9
+     },
+     "absoluteMetres": {
+      "median": 4.1,
+      "p95": 26.9
+     },
+     "samples": 142
+    },
+    "14": {
+     "handInsideRuleShare": 0.963,
+     "overlapOverUnion": 0.8,
+     "ruleBeyondHandMetres": {
+      "p05": -6.3,
+      "median": 1,
+      "p95": 26
+     },
+     "absoluteMetres": {
+      "median": 4.2,
+      "p95": 26
+     },
+     "samples": 142
+    },
+    "15": {
+     "handInsideRuleShare": 0.95,
+     "overlapOverUnion": 0.803,
+     "ruleBeyondHandMetres": {
+      "p05": -7.3,
+      "median": -1,
+      "p95": 25.1
+     },
+     "absoluteMetres": {
+      "median": 4.1,
+      "p95": 25.1
+     },
+     "samples": 142
+    },
+    "16": {
+     "handInsideRuleShare": 0.936,
+     "overlapOverUnion": 0.804,
+     "ruleBeyondHandMetres": {
+      "p05": -8.2,
+      "median": -1.4,
+      "p95": 24.2
+     },
+     "absoluteMetres": {
+      "median": 5,
+      "p95": 24.2
+     },
+     "samples": 142
+    },
+    "17": {
+     "handInsideRuleShare": 0.918,
+     "overlapOverUnion": 0.801,
+     "ruleBeyondHandMetres": {
+      "p05": -9.2,
+      "median": -2.2,
+      "p95": 23.1
+     },
+     "absoluteMetres": {
+      "median": 5.8,
+      "p95": 23.1
+     },
+     "samples": 142
+    },
+    "18": {
+     "handInsideRuleShare": 0.9,
+     "overlapOverUnion": 0.795,
+     "ruleBeyondHandMetres": {
+      "p05": -10.2,
+      "median": -3.2,
+      "p95": 22.1
+     },
+     "absoluteMetres": {
+      "median": 6.3,
+      "p95": 22.1
+     },
+     "samples": 142
+    },
+    "20": {
+     "handInsideRuleShare": 0.853,
+     "overlapOverUnion": 0.768,
+     "ruleBeyondHandMetres": {
+      "p05": -12.2,
+      "median": -5.4,
+      "p95": 20.1
+     },
+     "absoluteMetres": {
+      "median": 8,
+      "p95": 20.1
+     },
+     "samples": 142
+    },
+    "22": {
+     "handInsideRuleShare": 0.805,
+     "overlapOverUnion": 0.736,
+     "ruleBeyondHandMetres": {
+      "p05": -14.1,
+      "median": -7.3,
+      "p95": 18
+     },
+     "absoluteMetres": {
+      "median": 9.8,
+      "p95": 18
+     },
+     "samples": 142
+    }
+   },
+   "chosen": {
+    "fringeMetres": 15,
+    "why": "The signed median crosses zero between 14 m (+1.0) and 15 m (-1.0). Of the two, 15 m overlaps the hand-drawn wood more (0.803) and leaves the rule's edge inside the hand's, so the edge trees stay single trees."
+   }
+  },
+  "closedCanopy": "Unchanged from the trial: at least 75% of the measured cells within 8 m at 3 m and over, 90% measured."
+ },
+ "stage": {
+  "command": "node tools/tree-pipeline.mjs --ground tjusta --stage woods",
+  "secondsWholeGround": 22.6,
+  "secondsByStep": {
+   "fields": 0.52,
+   "inside the fringe": 0.14,
+   "kept clear": 0.15,
+   "outlines": 1.51,
+   "source pins": 18.16,
+   "summary": 1.66
+  },
+  "thenCandidatesSeconds": 78.8,
+  "thenCompilePublishScoreSeconds": 17.2,
+  "outputs": {
+   "woodland-review-r2.json": {
+    "sha256": "9c51bf017796b9ca79e4ad6ff2e0f4b23cacbd5f8409fa9e099bb07f56a281b9",
+    "bytes": 185985
+   },
+   "uncertain-ground-r2.json": {
+    "sha256": "f36124cba0010f45e442ed10beca7109f4a2884c944982b53453501c2f31d7f2",
+    "bytes": 208519
+   }
+  },
+  "keptOutOfTheRepository": "Both records and their receipt are in the ignored output folder with the staged build. A round that uses the rule commits its own.",
+  "areasHa": {
+   "canopy": 132.5,
+   "closed": 91.9,
+   "closedAndStanding": 69.8,
+   "wood": 16,
+   "woodBesidePlay": 1.7,
+   "uncertain": 10.6,
+   "uncertainBesidePlay": 3.7
+  },
+  "woods": {
+   "patches": 40,
+   "polygons": 63,
+   "vertices": 1673,
+   "cellsClearedForValidOutlines": 36
+  },
+  "uncertain": {
+   "patches": 25,
+   "polygons": 50,
+   "vertices": 3205,
+   "cellsClearedForValidOutlines": 16
+  },
+  "handReadPatchesKept": 4,
+  "keptClear": {
+   "landmarks": 0,
+   "surveyed": 0,
+   "confirmedSingles": 0,
+   "handReadAreas": 1
+  }
+ },
+ "stagedBuild": {
+  "ground": "grounds/tjusta/ground-v2-2b9963ae61e36241085f5ba55903fd72bb0cd126bb453f8bdc8f403ad8f6d93c.json",
+  "decisionsBefore": {
+   "add": 28858,
+   "hold": 2748,
+   "adjust": 2165,
+   "not-placed": 9,
+   "stand": 193,
+   "remove": 1,
+   "retain": 272,
+   "merge": 335
+  },
+  "decisionsAfter": {
+   "add": 24595,
+   "stand": 4531,
+   "hold": 2756,
+   "adjust": 2093,
+   "not-placed": 9,
+   "remove": 1,
+   "retain": 269,
+   "merge": 327
+  },
+  "drawnAsPartOfAWoodBesidePlay": 426,
+  "placedBefore": 31488,
+  "placedAfter": 31488,
+  "placedInsideWoods": {
+   "placed": 4683,
+   "byDecision": {
+    "stand": 4498,
+    "add": 184,
+    "hold": 40,
+    "retain": 1,
+    "merge": 2
+   },
+   "byType": {
+    "conifer": 4625,
+    "unknown": 58
+   }
+  },
+  "onUncertainGround": {
+   "all": 2805,
+   "placed": 1395,
+   "placedBesidePlay": 477,
+   "held": 1394,
+   "byDecision": {
+    "add": 1369,
+    "hold": 1394,
+    "not-placed": 9,
+    "adjust": 25,
+    "remove": 1,
+    "retain": 1,
+    "merge": 6
+   }
+  }
+ },
+ "woodsAsForest": {
+  "method": "Course Doctor reads each wood in both players: projected crown cover against the laser's, and drawn height against the laser's 95th percentile. Tolerances: 10 cover points; height 2 m or 15%.",
+  "woods": {
+   "total": 63,
+   "inBothPlayers": 39,
+   "mapOnly": 24
+  },
+  "landmarks": {
+   "before": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   },
+   "after": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   }
+  },
+  "otherFindings": {
+   "before": [
+    "detailed h10-stack-northwest: flagged",
+    "map h10-stack-northwest: flagged",
+    "detailedLow h10-stack-northwest: flagged",
+    "detailed h10-stack-west-diagonal: flagged",
+    "map h10-stack-west-diagonal: flagged"
+   ],
+   "after": [
+    "detailed h10-stack-northwest: flagged",
+    "map h10-stack-northwest: flagged",
+    "detailedLow h10-stack-northwest: flagged",
+    "detailed h10-stack-west-diagonal: flagged",
+    "map h10-stack-west-diagonal: flagged"
+   ]
+  },
+  "players": {
+   "map": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 2317,
+     "representatives": 238,
+     "drawnCoverPercent": 83.3,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -25.67,
+      "median": -10.91,
+      "p95": -0.05
+     },
+     "woodsWithin10Points": 15,
+     "heightDifferenceMetres": {
+      "p05": 0.3,
+      "median": 1.48,
+      "p95": 2.81
+     },
+     "woodsWithHeight": 37,
+     "woodsHeightWithinTolerance": 37
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 75,
+     "representatives": 3192,
+     "drawnCoverPercent": 94.6,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -34.11,
+      "median": -1.19,
+      "p95": 5.24
+     },
+     "woodsWithin10Points": 29,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": 0.02,
+      "p95": 2.1
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 33
+    }
+   },
+   "map (outside the detailed atlas)": {
+    "before": {
+     "woods": 24,
+     "areaHa": 7.35,
+     "individuals": 2165,
+     "representatives": 0,
+     "drawnCoverPercent": 84.2,
+     "laserCoverPercent": 95.6,
+     "coverDifferencePoints": {
+      "p05": -13.6,
+      "median": -11.55,
+      "p95": -8.8
+     },
+     "woodsWithin10Points": 6,
+     "heightDifferenceMetres": {
+      "p05": 0.75,
+      "median": 1.68,
+      "p95": 3.49
+     },
+     "woodsWithHeight": 24,
+     "woodsHeightWithinTolerance": 22
+    },
+    "after": {
+     "woods": 24,
+     "areaHa": 7.35,
+     "individuals": 61,
+     "representatives": 3127,
+     "drawnCoverPercent": 96.2,
+     "laserCoverPercent": 95.6,
+     "coverDifferencePoints": {
+      "p05": -8.41,
+      "median": 0.3,
+      "p95": 3.4
+     },
+     "woodsWithin10Points": 22,
+     "heightDifferenceMetres": {
+      "p05": -1.79,
+      "median": 0.03,
+      "p95": 1.37
+     },
+     "woodsWithHeight": 24,
+     "woodsHeightWithinTolerance": 24
+    }
+   },
+   "detailed": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 2315,
+     "representatives": 238,
+     "drawnCoverPercent": 83.1,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -30.56,
+      "median": -10.91,
+      "p95": -0.05
+     },
+     "woodsWithin10Points": 15,
+     "heightDifferenceMetres": {
+      "p05": 0.3,
+      "median": 1.48,
+      "p95": 2.81
+     },
+     "woodsWithHeight": 37,
+     "woodsHeightWithinTolerance": 37
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 75,
+     "representatives": 3192,
+     "drawnCoverPercent": 94.5,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -34.3,
+      "median": -1.63,
+      "p95": 4.2
+     },
+     "woodsWithin10Points": 29,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": 0.02,
+      "p95": 2.1
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 33
+    }
+   },
+   "detailedLow": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 1451,
+     "representatives": 238,
+     "drawnCoverPercent": 57.6,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -66.88,
+      "median": -38,
+      "p95": -11.08
+     },
+     "woodsWithin10Points": 1,
+     "heightDifferenceMetres": {
+      "p05": 0.36,
+      "median": 1.45,
+      "p95": 2.64
+     },
+     "woodsWithHeight": 36,
+     "woodsHeightWithinTolerance": 36
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 47,
+     "representatives": 3192,
+     "drawnCoverPercent": 93.4,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -41.19,
+      "median": -4.75,
+      "p95": 3.84
+     },
+     "woodsWithin10Points": 26,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": -0.2,
+      "p95": 1.21
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 32
+    }
+   }
+  },
+  "note": "The woods out of tolerance after are small pieces cut by a tile border (27 to 60 m2) and three larger woods (381 to 991 m2) 10 to 21 cover points low."
+ },
+ "developmentPlots": {
+  "what": "The 14 spent calibration plots of round r2, both players, most-pairs pairing. The two players count the same.",
+  "marks": {
+   "scored": 230,
+   "scoredWithUncertainGroundDeclared": 179,
+   "onUncertainGround": 51
+  },
+  "uncertainGroundInPlotsM2": {
+   "thinned": 1806,
+   "felled": 1433,
+   "standing-east": 14
+  },
+  "everyMarkCounted": {
+   "all": {
+    "matched": 206,
+    "extra": 40,
+    "missed": 24,
+    "precision": 0.837,
+    "recall": 0.896
+   },
+   "besidePlay": {
+    "matched": 91,
+    "extra": 10,
+    "missed": 6,
+    "precision": 0.901,
+    "recall": 0.938
+   },
+   "inWood": {
+    "matched": 37,
+    "extra": 13,
+    "missed": 3,
+    "precision": 0.74,
+    "recall": 0.925
+   },
+   "outsideWood": {
+    "matched": 169,
+    "extra": 27,
+    "missed": 21,
+    "precision": 0.862,
+    "recall": 0.889
+   },
+   "besidePlayOutsideWood": {
+    "matched": 91,
+    "extra": 10,
+    "missed": 6,
+    "precision": 0.901,
+    "recall": 0.938
+   }
+  },
+  "uncertainGroundDeclared": {
+   "all": {
+    "matched": 166,
+    "extra": 30,
+    "missed": 13,
+    "precision": 0.847,
+    "recall": 0.927
+   },
+   "besidePlay": {
+    "matched": 85,
+    "extra": 8,
+    "missed": 5,
+    "precision": 0.914,
+    "recall": 0.944
+   },
+   "inWood": {
+    "matched": 37,
+    "extra": 13,
+    "missed": 3,
+    "precision": 0.74,
+    "recall": 0.925
+   },
+   "outsideWood": {
+    "matched": 129,
+    "extra": 17,
+    "missed": 10,
+    "precision": 0.884,
+    "recall": 0.928
+   },
+   "besidePlayOutsideWood": {
+    "matched": 85,
+    "extra": 8,
+    "missed": 5,
+    "precision": 0.914,
+    "recall": 0.944
+   }
+  },
+  "byPlotUncertainGroundDeclared": [
+   [
+    "farm",
+    0,
+    0,
+    0
+   ],
+   [
+    "south-group",
+    6,
+    4,
+    0
+   ],
+   [
+    "rough-hedge",
+    7,
+    0,
+    0
+   ],
+   [
+    "planting",
+    6,
+    0,
+    2
+   ],
+   [
+    "road",
+    8,
+    0,
+    1
+   ],
+   [
+    "mixed",
+    23,
+    2,
+    0
+   ],
+   [
+    "north-edge",
+    12,
+    2,
+    0
+   ],
+   [
+    "east-edge",
+    23,
+    3,
+    2
+   ],
+   [
+    "closed-west",
+    37,
+    11,
+    4
+   ],
+   [
+    "thinned",
+    0,
+    0,
+    0
+   ],
+   [
+    "felled",
+    3,
+    0,
+    2
+   ],
+   [
+    "first-tee",
+    8,
+    0,
+    0
+   ],
+   [
+    "open-grass",
+    2,
+    0,
+    0
+   ],
+   [
+    "standing-east",
+    31,
+    8,
+    2
+   ]
+  ],
+  "recordedNearestFirstRule": {
+   "matched": 202,
+   "extra": 44,
+   "missed": 28,
+   "precision": 0.821,
+   "recall": 0.878
+  },
+  "throughTheFrozenReference": {
+   "check": "A scratch copy of the r2 reference frozen with the uncertain ground pinned, then scored through loadReference.",
+   "withoutThePinIdenticalToTheCommittedReference": true,
+   "counts": {
+    "scored": 179,
+    "window": 186,
+    "margin": 17,
+    "ambiguous": 1,
+    "uncertain": 51,
+    "smallUnder3m": 7
+   },
+   "players": {
+    "player-map:tjusta": {
+     "matched": 166,
+     "extra": 30,
+     "missed": 13,
+     "precision": 0.847,
+     "recall": 0.927
+    },
+    "player-detailed:tjusta": {
+     "matched": 166,
+     "extra": 30,
+     "missed": 13,
+     "precision": 0.847,
+     "recall": 0.927
+    }
+   }
+  },
+  "reading": "With the uncertain ground declared and every other mark counted: 84.7% precision and 92.7% recall. Beside play 91.4% and 94.4%. Outside the rule's woods 88.4% and 92.8%: 17 extra trees where 14 would reach 90%. Inside the woods the plots have 37 matched, 13 extra and 3 missed; a round marked from now on judges that ground by cover, height and edge, and these plots have no independently traced forest outline to judge it by."
+ },
+ "release": {
+  "allowed": false,
+  "why": "Development has not reached 90% precision outside the woods on all plots. The fresh release test stays closed, as the owner asked.",
+  "freshPlotsMarked": 0,
+  "freshQualificationUsed": false
+ },
+ "limits": [
+  "Two logged plots and six standing sites fixed the photo test. The gap they leave is 0.06 wide.",
+  "One hand-drawn wood fixed the fringe.",
+  "The uncertain ground is what the photo test calls not standing. Regrowth that is green and shadowed would read as standing.",
+  "The staged build is a development candidate. Nothing here is released."
+ ]
+}

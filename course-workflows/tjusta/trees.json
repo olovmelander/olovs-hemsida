@@ -201,7 +201,37 @@
       "status": "pairing-rule",
       "decision": "The owner adopted the most-pairs pairing rule for rounds marked after this date. Their reference windows declare matchingRule.pairing \"most-pairs\", and a zone such as the ground beside play is applied after pairing. Rounds r1 and r2 keep their recorded nearest-first results.",
       "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pairing-rule-development.json"
+    },
+    {
+      "decidedOn": "2026-12-07",
+      "status": "woods-by-rule",
+      "decision": "The owner said yes to both points after the trial of 7 December. Dense forest is drawn by rule from the laser and the newest photo and judged as forest, by its cover, height and edge, and no longer tree by tree. Ground that was closed forest on the April 2021 laser and is not standing on the June 2025 photo is marked uncertain, and its trees are not counted one by one until a newer laser scan exists. Single trees outside dense forest stay traced and counted one by one. The 90% precision and 90% recall thresholds are unchanged. Rounds r1 and r2 keep their recorded results.",
+      "ownerWords": "i say yes that this is the way to go!",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
     }
   ],
+  "woods": {
+    "rounds": [],
+    "rule": {
+      "canopyMetres": 3,
+      "windowHalfMetres": 8,
+      "cover": 0.75,
+      "measured": 0.9,
+      "standing": {
+        "ndviAbove": 0.12,
+        "shadowBelowOpenGround": 0.7,
+        "share": 0.66
+      },
+      "fringeMetres": 15,
+      "minimumAreaM2": 400,
+      "sliverM2": 25,
+      "tileMetres": 200,
+      "simplifyMetres": 1,
+      "keepClearMetres": 2
+    },
+    "handRead": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+    "chosenBy": "Ground a person named standing or logged, and the wood drawn by hand on hole 9: never a tree score. Counting shadow as canopy is the only photo test that separates the six standing sites from the two logged plots (least standing 5th percentile 0.69, most logged 95th percentile 0.63), and the share is the middle of that gap. The fringe is the whole metre whose edge lies nearest the hand-drawn course-facing edge (15 m: median 1.0 m inside it, overlap 0.80). See woods-rule-development.json.",
+    "note": "Fixed on 7 December 2026, before any fresh plot is marked. A round that uses the rule is named in rounds, and its reference windows pin the uncertain ground."
+  },
   "geometryDir": "geo_data/course-v2/tjusta"
 }

@@ -21,6 +21,7 @@
    Stage options:
      acquire    --fetch [--only laser|ortho] [--campaigns k1,k2]   (network; run through node --env-file=<.env>)
      verify     --decide-only | --pairs a@b,... | --relief (the canopy's relief displacement per photo)
+     woods      [--masks dir]   (woods in trees.json: closed woods and uncertain ground by rule; --masks writes the 1 m masks for pictures)
      reference  --prepare [--only w1,w2] [--mpp 0.12] [--native] | --freeze [--note text] [--interpreter text]
      photo-detect [--only s1,s2 | --redo-all] [--reexport]   (GPU; by default keeps every source an earlier record holds unchanged)
      benchmark  --tune | --types | --subtypes | --score | --gate   (none: whatever is missing, then the gate)
