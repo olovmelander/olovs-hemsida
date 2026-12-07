@@ -681,3 +681,5 @@ the best place to start improving it.
 - `tools/check-map-field.mjs` and two start-menu checks failed on 24 November for reasons older than Bro Hof;
   they have not been run again since.
 - Three of the twelve grounds have no walkthrough (Johannesberg, Norrfällsviken, Tortuna).
+
+A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.
