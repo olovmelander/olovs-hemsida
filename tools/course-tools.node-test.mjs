@@ -122,7 +122,7 @@ test('an ordinary Windows status reader can hold a live execution receipt', { sk
   const file = path.join(dir, 'receipt.json');
   writeExecution(file, { status: 'running' });
   for (const temporary of [true, false]) {
-    const hold = temporary ? 'Start-Sleep -Milliseconds 400' : '[Console]::ReadLine() | Out-Null';
+    const hold = '[Console]::ReadLine() | Out-Null' + (temporary ? '; Start-Sleep -Milliseconds 400' : '');
     const command = 'Get-Content -LiteralPath $env:BANVY_TEST_RECEIPT -ReadCount 1 | ForEach-Object { '
       + 'if (++$line -eq 1) { [Console]::WriteLine("reading"); [Console]::Out.Flush(); ' + hold + ' } }';
     const reader = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], {
@@ -134,8 +134,12 @@ test('an ordinary Windows status reader can hold a live execution receipt', { sk
         throw Error('PowerShell exited before reading the receipt');
       })]);
       assert.equal(signal.toString().trim(), 'reading');
-      if (temporary) writeExecution(file, { status: 'passed' });
-      else assert.throws(() => writeExecution(file, { status: 'overwritten' }), { code: 'EPERM' });
+      if (temporary) {
+        reader.stdin.write('release after 400 ms\n');
+        writeExecution(file, { status: 'passed' });
+      } else {
+        assert.throws(() => writeExecution(file, { status: 'overwritten' }), { code: 'EPERM' });
+      }
       assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { status: 'passed' });
       assert.deepEqual(fs.readdirSync(dir), ['receipt.json']);
     } finally {
