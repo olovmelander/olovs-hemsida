@@ -40,6 +40,26 @@ function openingCover(area, draws) {
     ...(area.visibleFromAbove && cells && cells === covered ? { fullOverhangIds: [...owners].sort() } : {}) };
 }
 
+/* the gaps of a raster mask that do not reach its border, each as its cells (4-connected) */
+function enclosedGaps(mask, width, height) {
+  const seen = new Uint8Array(width * height), gaps = [];
+  for (let start = 0; start < mask.length; start++) {
+    if (mask[start] || seen[start]) continue;
+    const stack = [start], cells = [];
+    let open = false;
+    seen[start] = 1;
+    while (stack.length) {
+      const i = stack.pop(), x = i % width, y = (i - x) / width;
+      cells.push(i);
+      if (x === 0 || y === 0 || x === width - 1 || y === height - 1) open = true;
+      for (const j of [x > 0 ? i - 1 : -1, x + 1 < width ? i + 1 : -1, y > 0 ? i - width : -1, y + 1 < height ? i + width : -1])
+        if (j >= 0 && !mask[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+    }
+    if (!open) gaps.push(cells);
+  }
+  return gaps;
+}
+
 // Rasterize the union of the crowns actually submitted by this player in
 // one-metre cells. This measures plan-view crown discs, not pixel opacity.
 export function measureWoodland(area, draws) {
@@ -68,26 +88,31 @@ export function measureWoodland(area, draws) {
     covered = 0,
     extra = 0,
     missed = 0;
-  for (let y = 0; y < height; y++)
-    for (let x = 0; x < width; x++) {
-      const e = west + x + 0.5,
-        n = north - y - 0.5;
-      if (e >= east || n < south) continue;
-      const i = y * width + x;
-      reference[i] = Number(insidePolygon(e, n, shape));
-      if (reference[i]) {
-        for (const p of draws) if ((p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2) { canopy[i] = 1; over.add(p); }
-        cells++;
-        covered += canopy[i];
-      } else canopy[i] = Number(draws.some((p) => (p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2));
-      if (canopy[i] && !reference[i]) extra++;
-      if (reference[i] && !canopy[i]) missed++;
-      const key = Math.floor(x / 20) + ',' + Math.floor(y / 20);
-      const block = blocks.get(key) ?? { n: 0, difference: 0 };
-      block.n++;
-      block.difference += canopy[i] - reference[i];
-      blocks.set(key, block);
-    }
+  const at = (i) => [west + (i % width) + 0.5, north - Math.floor(i / width) - 0.5];
+  const sampled = (i) => { const [e, n] = at(i); return e < east && n >= south; };
+  for (let i = 0; i < width * height; i++) {
+    if (!sampled(i)) continue;
+    const [e, n] = at(i);
+    reference[i] = Number(insidePolygon(e, n, shape));
+    if (reference[i]) for (const p of draws) if ((p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2) over.add(p);
+  }
+  // The outline's drawing is the crowns that reach it. A crown clear of the outline is a tree of its own, counted one
+  // by one; read into the canopy it made a free-standing tree in the reading's tile the canopy's edge (Tjusta, 7
+  // December 2026).
+  const own = [...over];
+  for (let i = 0; i < width * height; i++) {
+    if (!sampled(i)) continue;
+    const [e, n] = at(i);
+    canopy[i] = Number(own.some((p) => (p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2));
+    if (reference[i]) { cells++; covered += canopy[i]; }
+    if (canopy[i] && !reference[i]) extra++;
+    if (reference[i] && !canopy[i]) missed++;
+    const key = Math.floor((i % width) / 20) + ',' + Math.floor(Math.floor(i / width) / 20);
+    const block = blocks.get(key) ?? { n: 0, difference: 0 };
+    block.n++;
+    block.difference += canopy[i] - reference[i];
+    blocks.set(key, block);
+  }
   result.sampledAreaM2 = cells;
   result.projectedCoverPercent = cells ? round((100 * covered) / cells) : null;
   // The drawn height is the p95 of the trees whose crowns cover the outline, each once. Read off the trunks standing
@@ -113,8 +138,13 @@ export function measureWoodland(area, draws) {
           ? 1
           : 0;
       });
+    // The edge is the canopy's outline. A gap between drawn crowns inside the outline is the cover's to judge: read
+    // as edge, every gap in a wood stood metres from the traced line and a wood of any size failed its edge (Tjusta,
+    // 7 December 2026). A gap that opens past the outline, and a glade the outline leaves out, stay edges.
+    const outline = Uint8Array.from(canopy);
+    for (const hole of enclosedGaps(canopy, width, height)) for (const i of hole) if (reference[i]) outline[i] = 1;
     const expected = edge(reference),
-      drawn = edge(canopy);
+      drawn = edge(outline);
     const distances = (from, to) => {
       if (!from.some(Boolean) || !to.some(Boolean)) return null;
       const d = distanceToCells(width, height, (i) => to[i]);

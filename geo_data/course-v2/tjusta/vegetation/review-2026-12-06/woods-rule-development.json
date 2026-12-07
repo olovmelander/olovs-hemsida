@@ -1498,7 +1498,7 @@
  },
  "release": {
   "allowed": false,
-  "why": "On the 14 plots every setting was chosen on, single trees outside the woods are at 88.4% precision and 92.8% recall. On the eight other spent plots they are at 89.7% and 70.9%, and on all 22 at 88.8% and 84.4%. The fresh release test stays closed, as the owner asked.",
+  "why": "On the 14 plots every setting was chosen on, single trees outside the woods are at 88.4% precision and 92.8% recall. On the eight other spent plots they are at 89.7% and 70.9%, and on all 22 at 88.8% and 84.4%. Judged as canopy (7 December, evening) it is still short: with the rule's woods as the canopy, single trees on all 22 read 91.5% precision and 86.7% recall (held out 97.1% and 70.8%); with the readers' own groups and edges as the canopy, free-standing trees read 100% recall and 55.2% precision, and 7 of 15 plots' canopy holds its cover, edge and height. The fresh release test stays closed, as the owner asked.",
   "freshPlotsMarked": 0,
   "freshQualificationUsed": false
  },
@@ -1565,6 +1565,66 @@
   "tests": [
    "tools/tree-pipeline/woods.node-test.mjs",
    "tools/tree-pipeline/woodland.node-test.mjs"
-  ]
+  ],
+  "measure": "Corrected before any round used it (measureWoodland in tools/tree-pipeline/woodland-proof.mjs): an outline's drawing is the crowns that reach it, so a free-standing tree in the reading's tile is counted one by one and no longer as the canopy's edge; and its edge is its outline, so a gap between crowns inside it is judged by the cover and never as edge. Read with every gap as edge, the crowns of a wood of any size stood metres from its traced line (closed-eighth 26 m, standing-east 25 m on the estimate below). A gap that opens past the outline and a glade it leaves out stay edges. Test: woodland.node-test.mjs, \"a canopy's edge is its outline\".",
+  "developmentEstimate": {
+   "plots": "the 22 spent plots of round r2 (14 tuning, 8 held out), uncertain ground declared, most pairs; both players read the same",
+   "playerPopulationSha256": "b9811e42de8a66478ed75f1730f80b0a76cf575a94ab0b26a592784f14eba595",
+   "ruleWoodsAsCanopy": {
+    "canopy": "the woods rule's own woods of the staged build (fringe 0)",
+    "all22": {
+     "matched": 130,
+     "extra": 12,
+     "missed": 20,
+     "precision": 0.915,
+     "recall": 0.867
+    },
+    "tuning14": {
+     "matched": 96,
+     "extra": 11,
+     "missed": 6,
+     "precision": 0.897,
+     "recall": 0.941
+    },
+    "heldOut8": {
+     "matched": 34,
+     "extra": 1,
+     "missed": 14,
+     "precision": 0.971,
+     "recall": 0.708
+    },
+    "mainCause": "east-canopy (held out): its north half is a 15 m band of touching broadleaf crowns that the closed-canopy test (75% cover in a 17 m square) does not take, and the detector draws 17 trees where the readers marked 27. The readers class all ten it misses as edge trees."
+   },
+   "readersCanopy": {
+    "canopy": "stood in for by the laser's canopy (1 m cells half at 3 m or more) joined to any r2 mark the readers put in a group, an edge or closed canopy, with the rule's woods, gaps under 50 m2 traced over and uncertain ground left out; the free-standing trees are the readers' isolated marks outside it",
+    "freeStanding": {
+     "matched": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "canopyPlots": {
+     "judged": 15,
+     "passed": 7,
+     "failing": {
+      "north-edge": "height",
+      "east-edge": "edge",
+      "closed-west": "edge",
+      "felled": "edge, height",
+      "standing-east": "edge",
+      "north-stand": "edge",
+      "range-side": "cover, edge",
+      "closed-eighth": "edge"
+     }
+    }
+   },
+   "blockers": [
+    "Free-standing precision: 9 of the 13 extras are tops under 5 m whose crown the laser cannot measure (radius at the 0.28 m floor). On the 22 plots 12 such trees are drawn; 3 pair with a reader's tree and 9 with none. Six stand on south-group, ground clear-felled before the 2021 laser that is a dense young wood on the 2025 photo: ground grown since the laser, which no free source measures yet.",
+    "Canopy edge: on 7 of 15 plots the drawn crowns reach 5-17 m (p95) past the laser's canopy edge, most of them the woods' fill, sized by Puttom's allometry, which draws 1.23-1.43 times Tjusta's own measured crowns of the same height. A ground's own allometry would need carrying in its stand field.",
+    "The release reads every outline alone: one outline outside its limits blocks it. The rule's own woods hold cover on 103 of 121 outlines and height on 110 of 121, so a round of ten outlines would seldom pass whole. Whether outlines must each pass, or pass at 90% as the trees do, is the owner's to say."
+   ],
+   "tools": "scratch scripts of the evening (rescore-canopy.mjs, canopy-dev.mjs); development only"
+  }
  }
 }

@@ -200,6 +200,26 @@ test('an independently traced glade contributes to both canopy error and edge di
   assert.equal(m.outline.sourceToPlayerP95Metres, null);
 });
 
+test('a canopy\'s edge is its outline: gaps between its crowns are its cover\'s, and a crown clear of it is a tree of its own', () => {
+  const wood = { ...area('stand', [rect(0, 0, 30, 24)]), bbox: [-4, -4, 46, 28], completeCanopyOutline: true };
+  /* crowns 3 m round on a 5 by 6 m lattice: they overlap along each row and leave a gap between every four */
+  const crowns = [2.5, 7.5, 12.5, 17.5, 22.5, 27.5].flatMap((e, i) => [3, 9, 15, 21].map((n, j) => ({ id: `c${i}${j}`, kind: 'stand', easting: e, northing: n, radius: 3, height: 15 })));
+  const m = measureWoodland(wood, crowns);
+  assert.ok(m.outline.meanAbsoluteCoverErrorPoints > 0, 'the gaps are missing cover');
+  /* read as edges, the inner gaps stood up to 9 m from the traced line */
+  assert.ok(m.outline.playerToSourceP95Metres <= 1, `drawn edge ${m.outline.playerToSourceP95Metres} m from the outline`);
+  assert.ok(m.outline.sourceToPlayerP95Metres <= 1);
+  /* a free-standing tree in the same tile, its crown clear of the outline, is counted one by one, not as this edge */
+  const withSingle = measureWoodland(wood, [...crowns, { id: 'single', kind: 'individual', easting: 40, northing: 12, radius: 3, height: 9 }]);
+  assert.deepEqual(withSingle.outline, m.outline);
+  assert.deepEqual(withSingle.height, m.height);
+  assert.equal(withSingle.projectedCoverPercent, m.projectedCoverPercent);
+  /* a crown that reaches over the outline is still its edge */
+  const over = measureWoodland(wood, [...crowns, { id: 'leaning', kind: 'individual', easting: 34, northing: 12, radius: 6, height: 9 }]);
+  assert.ok(over.outline.excessM2 > m.outline.excessM2);
+  assert.ok(over.outline.playerToSourceP95Metres > m.outline.playerToSourceP95Metres);
+});
+
 test('canopy is as tall as the trees whose crowns cover it, each counted once, not only the trunks inside', () => {
   const group = { ...area('stand', [rect(0, 0, 4, 2)]), independentHeight: { p95Metres: 11, date: '2021-04-16', source: 'laser canopy model inside the outline' } };
   /* a group smaller than one crown: its tree stands beside it, and still makes its height */
