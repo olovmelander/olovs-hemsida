@@ -2080,6 +2080,30 @@
    "results": "The same nine of 14 canopy plots passed in all three modes. Map and detailed retained 16 clearly free-standing matches, four extras and zero misses. Of the fixed 121 woods, cover passes fell from 105 to 103 in map and detailed, and rose from 97 to 99 in low detail. Height pass counts held at 110, 108 and 108 respectively. One hole 6 woodland previously within height tolerance now failed it.",
    "openingsAndLandmarks": "All 14 photographed openings had identical measured results in each mode. Two existing hole 10 openings still flagged complete projected crown cover in at least one mode. All nine landmarks passed in map and detailed."
   },
-  "next": "On the used hole 6 plot, trace the course-facing boundary and any opening supported by the dated laser and photos before another placement trial. Record sections hidden by shadow as uncertain observations. Compare the trace with the current tee view. The remaining four extra individual draws can be investigated on the spent mixed and south-group plots."
+  "rangeSideSourceReading": {
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "bounds": [669353, 6611156, 669390, 6611191],
+   "laserSeedEastingNorthing": [669362.5, 6611174.5],
+   "trace": "Four-connected finite native 0.5 m cells below 3 m in the April 2021 pit-free CHM at the seed, bounded by the spent range-side window. The patch closes fully within this window. At the same seed, cutoffs of 2.5 and 3.5 m give 62.5 and 75.75 square metres. On the 3 m footprint the raw highest-return raster has 153 measured cells, all below 3 m.",
+   "lowCanopyAreaM2": 72.25,
+   "boundsOfLowCanopy": [669355.5, 6611166.0, 669369.5, 6611182.5],
+   "insideOriginalPracticeCanopyM2": 72.25,
+   "projectedPlayerCrownAreaInTraceM2": {"baseline": 52.25, "edgeFillTrial": 52.5},
+   "sourceDates": ["2021-04-18", "2025-06-14"],
+   "reading": "The April photo and laser locate a low pocket between crowns. The June photo shows intervening shade and foliage on both the ground and displaced crown planes. The visible parts of the woods and the tee view do not establish the present open area or a whole course-facing outline within this crop.",
+   "sensitivityOnly": "In the original practice mask remove a 1 m cell when at least two of its four native samples belong to the traced pocket. The player's 95th-percentile edge distance on the baseline then falls from 9.43 to 5.66 m, and the reverse direction from 5 to 4.47 m in all three modes. The 4 m edge limit is still exceeded. Treat the two readings as diagnostic alternatives. The original 22-plot scores, frozen reference and uncertainty polygons remain the record."
+  },
+  "remainingSinglesSourceReading": {
+   "south-group": "The 4.05 m and 3.74 m proposals 035881 and 035911 each have a native one-pixel footprint and one non-ground laser return. The 2021 clearing and the young foliage in 2025 do not identify two surviving isolated trees.",
+   "mixed": "The 7.16 m sparse proposal 040775 and 8.76 m detector crown 033818 are 2.75 m apart. The detector segment has 16 returns and the sparse proposal has four elevated returns. The dated photos show grouped foliage. An independent count of two free-standing trees is unresolved.",
+   "practiceFilter": "Counterfactual player replay only. Among new placed detector trees below 5 m with at most a one-native-pixel equivalent radius, keep records with absent return statistics as drawn and omit proposals with at most one non-ground return. This selects 167 proposals across the ground. It removes both south-group extras and loses one of the eight correctly matched first-tee trees. The map and detailed each score 15 matches, two extras and one miss. Canopy stays at nine of 14. Retain the current placement."
+  },
+  "timberStackViews": {
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "method": "Registered the existing opening polygons to the June 2025 ground-plane photo and projected those same vertices onto the terrain using the native map and high-detail cameras. Captured each from directly above on the staged ground. Checked the nearby crown tops on the height-corrected photo plane. A rendered leaf can come from an adjacent tree even when its circular footprint is clear of the opening.",
+   "westernDiagonal": "The timber is exposed in June, while the outlined ground lies under foliage in the overhead map and high-detail captures. One individual crown disc (015718, 4.13 m radius) accounts for complete cover in the map and high-detail footprint check. Low detail reports zero projected cover. No trunk stands in the opening.",
+   "northwest": "The photographed stack has two overlapping nominal discs, 012006 and 014960. The map shows gaps between crowns around the outline while the high-detail scene has dense foliage. No trunk stands in this opening either."
+  },
+  "next": "Isolate the contribution of the western hole 10 crown 015718 with identical cameras on the staged ground. Compare the visible crown extent with the dated imagery before deciding whether its placement or size needs a correction. Recheck both openings and protected landmarks on any candidate. Leave the uncertain hole 6 footprint and the fresh release sample alone."
  }
 }
