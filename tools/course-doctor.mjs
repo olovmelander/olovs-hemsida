@@ -92,7 +92,8 @@ export function buildingFindings(groundId) {
     say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.join('; ') : 'can be traced', `node packages/course-geo/mapping/check-decisions.mjs --config ${config}`);
   } catch (error) { say('broken', 'decisions', error.message); }
   for (const build of [...new Set(builds)]) {
-    out.push(...landuseFindings(build));
+    const routings = card.routings.filter(routing => routing.build === build);
+    for (const routing of routings) out.push(...landuseFindings(routing));
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
     for (const [about, errors, run] of [
       ['ring review', ringReviewErrors(build), `node packages/course-geo/mapping/ring-review.mjs --build ${build}`],
@@ -165,7 +166,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
-      out.push(...landuseFindings(x.build));
+      out.push(...landuseFindings(x));
       out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build))));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
@@ -273,13 +274,13 @@ export function sandAgeFindings(routing, before, build) {
   return findings;
 }
 
-function landuseFindings(build) {
+function landuseFindings({ build, slug }) {
   const mapping = path.join(build, 'mapping'), config = path.join(mapping, 'course-input.json');
   if (!exists(config)) return [];
   const input = json(config);
   if (!input.context) return [];
   const source = path.normalize(path.join(mapping, input.context)), model = path.join(build, 'course-model.json');
-  const finding = { about: 'land-use islands', evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
+  const finding = { about: 'land-use islands', routing: slug, evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
   if (!exists(source)) return [{ ...finding, level: 'broken', text: `Missing declared land-use source ${source}` }];
   const context = json(source);
   if (!exists(model)) {
@@ -288,7 +289,7 @@ function landuseFindings(build) {
   }
   const compiled = json(model);
   const errors = landuseIslandErrors(context, input.frame, compiled.infra?.landuse, compiled.vegetation);
-  return errors.map(text => ({ ...finding, level: 'broken', text }));
+  return errors.map(error => ({ ...finding, level: 'broken', text: `${slug}: ${error}` }));
 }
 
 export function fairwayFindings(routing, report) {
