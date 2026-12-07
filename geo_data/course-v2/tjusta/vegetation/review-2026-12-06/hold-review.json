@@ -279,6 +279,33 @@
       ],
       "patchSha256": "294bdb26f60756b35231ea6664ba0ff689e78a024ff85ab9086a2489bc4f2286",
       "note": "The June image shows an exposed extraction track and a felled stem across the former placement, with the log deck to its southwest. None of the 23 old upper cells shows foliage. The crown north of the track has its own placement."
+    },
+    "668751.1_6610778.2": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668751.09,
+      "northing": 6610778.22,
+      "sourceTreeId": "tree-tjusta-012246",
+      "bbox": [
+        668746,
+        6610773,
+        668756.5,
+        6610783.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "caf6df23b0d8065bbc8bc62ee32a67883014420f8faa7ed867eaf3ef184bc07f",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "3be1b7f31c854bb14c10d5c60de156807562ea552202183e6bee62e1f87ec9c4",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "3d1b7dbfdbe5deb833e4e9322fc8f344c6dc6938238a5b26868c979babcd2925",
+      "note": "The April crown stood on what the June image shows as a cleared extraction lane with cut stems along it. None of the 20 upper laser cells is on June vegetation at the registered position or at twelve offsets of one and two metres, and four percent of the whole crown is. The April shadow is gone in June. The surviving crowns around the lane have their own placements."
     }
   }
 }

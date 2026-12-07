@@ -1,0 +1,568 @@
+{
+  "purpose": "Review of every extra and missed tree beside play on the 14 existing development plots. No fresh qualification data were opened.",
+  "baselineCommit": "13e1d32b",
+  "photos": [
+    "2021-04-18",
+    "2025-06-14"
+  ],
+  "matchToleranceMetres": 4,
+  "nearPlayMetres": 90,
+  "stagedRebuildFrom": "candidates",
+  "inputs": {
+    "hold-review.json": "0825540ca0a32ed665a89d597f47d66ed91752d69111150e8a4374e9fb64f7c3",
+    "development-crown-group-merges.json": "ef61f7dbcd6da5ee0f5014d945a093e9e97d59593d3333caad558166605da579",
+    "near-tree-reviews-r2.json": "98dedfbaa2569b2d603e4ac21f156b49478ceb6a4c5ea13054c1a5e15d9f0c53",
+    "reference-windows-r2.json": "04cd8c1af011a4a123314807bbd6a1be9d3f43aa2b09a6c194adbb0ed1455cc4"
+  },
+  "populations": {
+    "before": {
+      "ground": "grounds/tjusta/ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json",
+      "playerPopulationSha256": "5ce599b00ad2a2d6ef9bccb72f9012e38485bd466b583e8d275d756d1f6a8da4",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 42,
+            "missed": 27,
+            "precision": 0.829,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 14,
+            "missed": 7,
+            "precision": 0.865,
+            "recall": 0.928
+          }
+        },
+        "player-detailed:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 42,
+            "missed": 27,
+            "precision": 0.829,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 14,
+            "missed": 7,
+            "precision": 0.865,
+            "recall": 0.928
+          }
+        }
+      }
+    },
+    "after": {
+      "ground": "grounds/tjusta/ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json",
+      "playerPopulationSha256": "ce20fcf4b0ce7ff952d29f9d7e5316c9496bcfc6fc18874b448143153bba865c",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "all": {
+            "matched": 204,
+            "extra": 41,
+            "missed": 26,
+            "precision": 0.833,
+            "recall": 0.887
+          },
+          "near": {
+            "matched": 91,
+            "extra": 13,
+            "missed": 6,
+            "precision": 0.875,
+            "recall": 0.938
+          }
+        },
+        "player-detailed:tjusta": {
+          "all": {
+            "matched": 204,
+            "extra": 41,
+            "missed": 26,
+            "precision": 0.833,
+            "recall": 0.887
+          },
+          "near": {
+            "matched": 91,
+            "extra": 13,
+            "missed": 6,
+            "precision": 0.875,
+            "recall": 0.938
+          }
+        }
+      }
+    }
+  },
+  "reviewed": {
+    "extras": 14,
+    "misses": 7,
+    "map": "docs/courses/images/tjusta-near-tree-errors-map.jpg",
+    "dispositions": {
+      "removed": "Tree removed on the evidence of both flights and the laser.",
+      "recovered": "Missed tree now drawn.",
+      "samePlausible": "An extra and a miss that are plausibly one tree. Nothing was moved.",
+      "counting": "A correctly placed tree counted as extra by the zone edge or the pairing order.",
+      "reference": "A real tree the marks do not cover.",
+      "unresolved": "The existing photos and laser do not settle it."
+    },
+    "tally": {
+      "removed": 1,
+      "unresolved": 12,
+      "counting": 2,
+      "samePlausible": 3,
+      "reference": 2,
+      "recovered": 1
+    },
+    "items": [
+      {
+        "label": "E1",
+        "kind": "extra",
+        "plot": "thinned",
+        "hole": 11,
+        "id": "tree-tjusta-012246",
+        "easting": 668751.09,
+        "northing": 6610778.22,
+        "heightMetres": 23.2,
+        "disposition": "removed",
+        "evidence": "A cleared extraction lane in June 2025 with cut stems along it. None of the 20 upper laser cells is on June vegetation at the registered position or at twelve offsets of one and two metres, and the April shadow is gone. No marked tree stands within 5.6 m."
+      },
+      {
+        "label": "E2",
+        "kind": "extra",
+        "plot": "thinned",
+        "hole": 11,
+        "id": "tree-tjusta-009712",
+        "easting": 668755.15,
+        "northing": 6610766.94,
+        "heightMetres": 26.2,
+        "disposition": "unresolved",
+        "evidence": "A log stack lies beside the foot in June and 14% of the upper laser cells are on June vegetation, but the reading changes when the photo is moved by one or two metres."
+      },
+      {
+        "label": "E3",
+        "kind": "extra",
+        "plot": "thinned",
+        "hole": 11,
+        "id": "tree-tjusta-010805",
+        "easting": 668763.44,
+        "northing": 6610768.17,
+        "heightMetres": 24.4,
+        "disposition": "counting",
+        "evidence": "A surviving tree. Its mark, thinned-18, is 2.09 m away on the far side of the 90 m line, so the near-play count leaves the mark out and keeps the tree."
+      },
+      {
+        "label": "E4",
+        "kind": "extra",
+        "plot": "thinned",
+        "hole": 11,
+        "id": "tree-tjusta-014096",
+        "easting": 668771.4,
+        "northing": 6610759.86,
+        "heightMetres": 21.6,
+        "disposition": "unresolved",
+        "evidence": "10% of the upper laser cells are on June vegetation, but the June image still shows a shadow at the foot."
+      },
+      {
+        "label": "M1",
+        "kind": "miss",
+        "plot": "thinned",
+        "hole": 11,
+        "id": "thinned-24",
+        "easting": 668741.7,
+        "northing": 6610784.4,
+        "heightMetres": 23,
+        "disposition": "unresolved",
+        "evidence": "A held candidate stands 1.30 m from the mark. The June image shows logs and bare ground there, so it stays held."
+      },
+      {
+        "label": "E5",
+        "kind": "extra",
+        "plot": "east-edge",
+        "hole": 5,
+        "id": "tree-tjusta-011296",
+        "easting": 669563.42,
+        "northing": 6611507.31,
+        "heightMetres": 23.8,
+        "disposition": "unresolved",
+        "evidence": "Closed canopy. The nearest mark is 4.21 m away and is below the scored height."
+      },
+      {
+        "label": "E6",
+        "kind": "extra",
+        "plot": "east-edge",
+        "hole": 5,
+        "id": "tree-tjusta-017350",
+        "easting": 669579.6,
+        "northing": 6611511.03,
+        "heightMetres": 21.4,
+        "disposition": "unresolved",
+        "evidence": "Closed canopy. Neither photo separates the crown from its neighbours."
+      },
+      {
+        "label": "E7",
+        "kind": "extra",
+        "plot": "east-edge",
+        "hole": 5,
+        "id": "tree-tjusta-025322",
+        "easting": 669582.6,
+        "northing": 6611497.8,
+        "heightMetres": 19.7,
+        "disposition": "samePlausible",
+        "evidence": "Drawn 4.03 m from the missed mark east-edge-15, just past the 4 m tolerance. The laser top is at the drawn position, so the tree was not moved."
+      },
+      {
+        "label": "M2",
+        "kind": "miss",
+        "plot": "east-edge",
+        "hole": 5,
+        "id": "east-edge-15",
+        "easting": 669586.6,
+        "northing": 6611497.3,
+        "heightMetres": 13.8,
+        "disposition": "samePlausible",
+        "evidence": "Marked 4.03 m from the extra tree-tjusta-025322. Plausibly the same tree."
+      },
+      {
+        "label": "M3",
+        "kind": "miss",
+        "plot": "east-edge",
+        "hole": 5,
+        "id": "east-edge-23",
+        "easting": 669582.9,
+        "northing": 6611478.8,
+        "heightMetres": 18.3,
+        "disposition": "samePlausible",
+        "evidence": "The nearest drawn tree, tree-tjusta-017048, is 4.41 m from the mark and 0.65 m from the centre of the laser crown the mark lies in. Plausibly the same tree, marked at the crown edge."
+      },
+      {
+        "label": "E8",
+        "kind": "extra",
+        "plot": "mixed",
+        "hole": 16,
+        "id": "tree-tjusta-032414",
+        "easting": 669242.51,
+        "northing": 6611080.87,
+        "heightMetres": 10.8,
+        "disposition": "counting",
+        "evidence": "A real tree 2.72 m from the mark mixed-02. Nearest-first pairing gave that mark to a tree outside the plot, 2.63 m away, where an extra is not counted."
+      },
+      {
+        "label": "E9",
+        "kind": "extra",
+        "plot": "mixed",
+        "hole": 16,
+        "id": "tree-tjusta-040774",
+        "easting": 669250.24,
+        "northing": 6611091.75,
+        "heightMetres": 7.2,
+        "disposition": "unresolved",
+        "evidence": "A 7.2 m record from the sparse-laser recovery, 2.75 m from the next extra, in a low broadleaf patch. It has no laser segment to read against the photos."
+      },
+      {
+        "label": "E10",
+        "kind": "extra",
+        "plot": "mixed",
+        "hole": 16,
+        "id": "tree-tjusta-033818",
+        "easting": 669251.67,
+        "northing": 6611089.4,
+        "heightMetres": 8.8,
+        "disposition": "unresolved",
+        "evidence": "An 8.8 m record in the same low broadleaf patch. The photos show foliage but no separate crown."
+      },
+      {
+        "label": "E11",
+        "kind": "extra",
+        "plot": "north-edge",
+        "hole": 3,
+        "id": "tree-tjusta-036345",
+        "easting": 669653.21,
+        "northing": 6612078.87,
+        "heightMetres": 8.9,
+        "disposition": "unresolved",
+        "evidence": "A lobe 4.41 m from a spruce top with 18% of its upper cells on June vegetation. The photos do not show whether it is its own tree."
+      },
+      {
+        "label": "E12",
+        "kind": "extra",
+        "plot": "north-edge",
+        "hole": 3,
+        "id": "tree-tjusta-036344",
+        "easting": 669659.41,
+        "northing": 6612070.84,
+        "heightMetres": 8.8,
+        "disposition": "reference",
+        "evidence": "A small broadleaf visible in both photos, 0.34 m inside the plot edge, with no mark."
+      },
+      {
+        "label": "M4",
+        "kind": "miss",
+        "plot": "road",
+        "hole": 5,
+        "id": "road-02",
+        "easting": 669545.8,
+        "northing": 6611635.7,
+        "heightMetres": 12,
+        "disposition": "unresolved",
+        "evidence": "No laser saddle separates it from its neighbour, so there is no measured second top to place."
+      },
+      {
+        "label": "M5",
+        "kind": "miss",
+        "plot": "road",
+        "hole": 5,
+        "id": "road-03",
+        "easting": 669549.9,
+        "northing": 6611629.8,
+        "heightMetres": 17.9,
+        "disposition": "recovered",
+        "evidence": "Two laser tops 3.5 m apart at 18.9 m and 17.9 m with a 2.05 m saddle. The leaf-off April image shows a separate trunk shadow from each foot. The crown is drawn as two trees."
+      },
+      {
+        "label": "M6",
+        "kind": "miss",
+        "plot": "planting",
+        "hole": 12,
+        "id": "planting-01",
+        "easting": 668556,
+        "northing": 6610698.3,
+        "heightMetres": 4.6,
+        "disposition": "unresolved",
+        "evidence": "No laser saddle separates it from its neighbour."
+      },
+      {
+        "label": "M7",
+        "kind": "miss",
+        "plot": "planting",
+        "hole": 12,
+        "id": "planting-03",
+        "easting": 668563,
+        "northing": 6610699.8,
+        "heightMetres": 5.7,
+        "disposition": "unresolved",
+        "evidence": "A second laser top exists with a 0.92 m saddle, but neither photo separates two crowns, so it was not split."
+      },
+      {
+        "label": "E13",
+        "kind": "extra",
+        "plot": "rough-hedge",
+        "hole": 14,
+        "id": "tree-tjusta-039986",
+        "easting": 669374.33,
+        "northing": 6610559.67,
+        "heightMetres": 4.6,
+        "disposition": "unresolved",
+        "evidence": "The fourth lobe of a hedge. The recorded pairing leaves it over; the most-pairs diagnostic pairs it with a hedge mark."
+      },
+      {
+        "label": "E14",
+        "kind": "extra",
+        "plot": "south-group",
+        "hole": 13,
+        "id": "tree-tjusta-035838",
+        "easting": 668591.75,
+        "northing": 6610489.75,
+        "heightMetres": 2.7,
+        "disposition": "reference",
+        "evidence": "A 2.7 m sapling from one laser return. Marks under 3 m are not scored, so no mark can pair with it."
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "label": "E1",
+      "idInBaseline": "tree-tjusta-012246",
+      "hole": 11,
+      "description": "Tree on a cleared extraction lane",
+      "easting": 668751.09,
+      "northing": 6610778.22,
+      "decision": "hold-review.json 668751.1_6610778.2",
+      "players": {
+        "map": {
+          "before": {
+            "count": 1,
+            "ground": "ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json"
+          },
+          "after": {
+            "count": 0,
+            "positions": [],
+            "ground": "ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json"
+          },
+          "radiusMetres": 2,
+          "pageErrors": 0
+        },
+        "detailed": {
+          "before": {
+            "count": 1,
+            "ground": "ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json"
+          },
+          "after": {
+            "count": 0,
+            "positions": [],
+            "ground": "ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json"
+          },
+          "radiusMetres": 2,
+          "pageErrors": 0
+        }
+      }
+    },
+    {
+      "label": "M5",
+      "reference": "road-03",
+      "hole": 5,
+      "description": "Two stems in one crown",
+      "bbox": [
+        669528.5,
+        6611612.5,
+        669572.5,
+        6611652.5
+      ],
+      "decision": "development-crown-group-merges.json owner 16692, tops 3821 and 3916",
+      "players": {
+        "map": {
+          "before": {
+            "count": 1,
+            "ground": "ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json"
+          },
+          "after": {
+            "count": 2,
+            "positions": [
+              [
+                669550.51,
+                6611629.36
+              ],
+              [
+                669545.42,
+                6611631.48
+              ]
+            ],
+            "ground": "ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json"
+          },
+          "radiusMetres": 5,
+          "pageErrors": 0
+        },
+        "detailed": {
+          "before": {
+            "count": 1,
+            "ground": "ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json"
+          },
+          "after": {
+            "count": 2,
+            "positions": [
+              [
+                669545.42,
+                6611631.48
+              ],
+              [
+                669550.51,
+                6611629.36
+              ]
+            ],
+            "ground": "ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json"
+          },
+          "radiusMetres": 5,
+          "pageErrors": 0
+        }
+      }
+    }
+  ],
+  "calibration": {
+    "note": "In the thinned plot the June photo is registered by interpolation. There, three trees that match their marks read 0% to 5% June vegetation in their upper laser cells, so a low share alone does not show a felled tree. Only the removal that held at all thirteen photo offsets, had lost its shadow and stood on a visibly cleared lane was made.",
+    "matchedTreesReadingLow": [
+      "tree-tjusta-018005",
+      "tree-tjusta-010418",
+      "tree-tjusta-015362"
+    ]
+  },
+  "scoringDiagnostic": {
+    "note": "Not adopted. The recorded rule filters marks and trees to the 90 m zone before pairing and pairs nearest first. These rows recount the same staged population under two other rules to size the counting effects.",
+    "population": "ce20fcf4b0ce7ff952d29f9d7e5316c9496bcfc6fc18874b448143153bba865c",
+    "recorded": {
+      "near": {
+        "matched": 91,
+        "extra": 13,
+        "missed": 6,
+        "precision": 0.875,
+        "recall": 0.938
+      },
+      "all": {
+        "matched": 204,
+        "extra": 41,
+        "missed": 26,
+        "precision": 0.833,
+        "recall": 0.887
+      }
+    },
+    "zoneJudgedAfterPairing": {
+      "near": {
+        "matched": 91,
+        "extra": 12,
+        "missed": 6,
+        "precision": 0.883,
+        "recall": 0.938
+      },
+      "all": {
+        "matched": 204,
+        "extra": 41,
+        "missed": 26,
+        "precision": 0.833,
+        "recall": 0.887
+      }
+    },
+    "zoneAfterPairingAndMostPairs": {
+      "near": {
+        "matched": 91,
+        "extra": 10,
+        "missed": 6,
+        "precision": 0.901,
+        "recall": 0.938
+      },
+      "all": {
+        "matched": 208,
+        "extra": 36,
+        "missed": 22,
+        "precision": 0.852,
+        "recall": 0.904
+      }
+    },
+    "decisionNeeded": "The pairing rule is declared before scoring. Any change has to be decided before a fresh qualification round is marked."
+  },
+  "timings": {
+    "started": "2026-12-07T17:08:07+01:00",
+    "reviewAndDecisionsMinutes": 18.7,
+    "itemsReviewed": 21,
+    "rebuildSeconds": {
+      "candidates": 57.4,
+      "compilePublishScore": 17
+    },
+    "scoresAndLandmarksDoneMinutes": 20.2,
+    "nativeCaptureSeconds": 72,
+    "measuredWorkMinutes": 23.8,
+    "agreedMinutes": 30
+  },
+  "controls": {
+    "tjustaLandmarks": {
+      "tjusta": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      }
+    },
+    "woodland": {
+      "review": "woodland-pilot-r2.json",
+      "findings": 15,
+      "failures": 0,
+      "identicalToBaseline": true
+    }
+  },
+  "release": {
+    "allowed": false,
+    "requiredPrecision": 0.9,
+    "requiredRecall": 0.9,
+    "freshQualificationUsed": false
+  }
+}
