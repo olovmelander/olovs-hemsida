@@ -4,10 +4,23 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { piecesOfOneWater, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
+import { piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
 import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('recording a targeted result cannot replace the other Tjusta or Bro Hof water bodies and looks', () => {
+  for (const groundId of ['tjusta', 'bro-hof']) {
+    const accepted = readRecord(groundId), bodies = [...accepted.bodies, ...accepted.untraced];
+    const job = { groundId, bodies, trace: null };
+    assert.doesNotThrow(() => requireWholeWaterTrace(groundId, job, accepted, bodies));
+    const single = accepted.bodies.at(-1), subset = { ...accepted, bodies: [single], untraced: [] };
+    assert.throws(() => requireWholeWaterTrace(groundId, { ...job, trace: [single.id] }, subset, bodies), /targeted trace.*without --body/);
+    assert.throws(() => requireWholeWaterTrace(groundId, job, subset, bodies), /proposal.*missing/);
+    assert.throws(() => requireWholeWaterTrace(groundId, { ...job, bodies: [single] }, subset, bodies), /job.*missing/);
+    assert.throws(() => requireWholeWaterTrace(groundId, null, subset, bodies), /missing or mismatched water trace job/);
+  }
+});
 
 test('a traced body is drawn with its trace, every other body as its builder made it', () => {
   const pond = { ring: [[0, 0], [10, 0], [10, 10], [0, 10]], level: 3, isLake: true, area: 100, innerRings: [[[4, 4], [5, 4], [5, 5]]] };
