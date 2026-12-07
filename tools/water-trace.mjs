@@ -380,12 +380,12 @@ export function waterToLookAt(record) {
 }
 
 /** Why a ground's water record does not hold: a look owed, a doubt open, or a pack that does not draw it. */
-export function waterRecordProblems(groundId, { packs = true, proposal = null, out = null } = {}) {
+export function waterRecordProblems(groundId, { packs = true, proposal = null, out = null, checkSurvey = true } = {}) {
   const record = readRecord(groundId);
   if (!record) return proposal ? [`${groundId}: the water is traced and not yet looked at; look at its sheets and record it (--record)`] : [];
   const errors = [], ids = new Set(record.bodies.map(b => b.id));
   const acceptedSurvey = readWaterSurvey(groundId);
-  if (acceptedSurvey) errors.push(...nearPlayWaterProblems(groundId, record, acceptedSurvey));
+  if (checkSurvey && acceptedSurvey) errors.push(...nearPlayWaterProblems(groundId, record, acceptedSurvey));
   /* a trace again, against the record: what it moved is looked at again before it is drawn */
   if (proposal) {
     const measured = out && path.join(out, 'near-play-water.json');

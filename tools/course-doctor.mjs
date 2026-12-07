@@ -200,14 +200,20 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   const catalogue = json('apps/golf/public/courses/index.json').courses;
   if (facts.routings.some(x => catalogue.some(course => course.slug === x.slug))) {
     const record = readTracedWater(groundId);
+    if (reference) {
+      const survey = readWaterSurvey(groundId);
+      const run = `node tools/water-trace.mjs --ground ${groundId} --discover --attach (reuse a full trace or run the full water trace first)`;
+      if (!record || !survey) say('todo', 'near-play water', 'Not checked: a full water trace and its dated near-play survey are required.', run);
+      else {
+        const issues = nearPlayWaterProblems(groundId, record, survey);
+        if (issues.length) say('broken', 'near-play water', issues.slice(0, 3).join('; '), run);
+        else say('ok', 'near-play water', `${survey.measuredM2} m? of play corridors checked across ${survey.years.length} flight years, ${survey.components.length} off-shore signals accounted for`);
+      }
+    }
     if (!record) say('todo', 'traced water', "its water is its builders' outlines: trace every body from the photos and the laser",
       `node tools/water-trace.mjs --ground ${groundId} (no photos on this machine: node --env-file=<checkout>/.env tools/water-photos.mjs --ground ${groundId} first)`);
     else {
-      const problems = waterRecordProblems(groundId);
-      if (reference && !readWaterSurvey(groundId)) {
-        say('todo', 'near-play water', nearPlayWaterProblems(groundId, record)[0],
-          `node tools/water-trace.mjs --ground ${groundId} --discover --attach (reuse a full trace or run the full water trace first)`);
-      }
+      const problems = waterRecordProblems(groundId, { checkSurvey: !reference });
       if (problems.length) say('broken', 'traced water', problems.slice(0, 3).join('; '), `node tools/water-trace.mjs --ground ${groundId} --check (see docs/water-tracing-2026-12-05.md)`);
       else say('ok', 'traced water', `${record.bodies.length} bodies traced and looked at twice, drawn by every layout; ${record.untraced.length} kept as their builder drew them`);
       for (const [id, doubt] of Object.entries(record.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced water', `${id}: ${doubt.fault}`);
