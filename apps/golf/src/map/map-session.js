@@ -200,6 +200,7 @@ root.innerHTML = `
       <button data-next aria-label="Nästa hål">›</button>
       <span class="map-terrain-bar" data-terrain-bar aria-hidden="true"></span>
     </div>
+    <span class="map-hole-preview" data-hole-preview aria-hidden="true" hidden></span>
   </header>
   <div class="map-side">
     <button class="map-green" data-green aria-label="Avstånd till greenen. Tryck för att se greenen nära.">
@@ -543,7 +544,7 @@ root.addEventListener('scroll', event => {
 }, { capture: true, passive: true });
 addEventListener('resize', () => root.querySelectorAll('.map-card-part').forEach(markCardOverflow));
 const ui = {
-  hole: $('[data-hole-title]'), holeScore: $('[data-hole-score]'), facts: $('[data-hole-facts]'), prev: $('[data-prev]'), next: $('[data-next]'),
+  hole: $('[data-hole-title]'), holeScore: $('[data-hole-score]'), facts: $('[data-hole-facts]'), preview: $('[data-hole-preview]'), prev: $('[data-prev]'), next: $('[data-next]'),
   back: $('[data-back-number]'), mid: $('[data-mid-number]'), front: $('[data-front-number]'), greenPlays: $('[data-green-plays]'), greenCueText: $('[data-green-cue-text]'), from: $('[data-from]'),
   greenWind: $('[data-green-wind]'), greenWindArrow: $('[data-green-wind-arrow]'), greenWindText: $('[data-green-wind-text]'), gpsDot: $('[data-gps-dot]'),
   reading: $('[data-reading]'), status: $('[data-status]'),
@@ -1132,12 +1133,17 @@ async function start() {
     if (!ui.menuSheet.hidden && !state.pressingSheet) refreshMenu();
     if (!ui.holeSheet.hidden && !state.pressingSheet) refreshHole();
     const percent = value => `${(value * 100).toFixed(1).replace('.', ',')} %`;
-    ui.facts.textContent = previewing() ? (roundUnderWay() ? `Förhandsvisning · spelar hål ${state.playing}` : `Förhandsvisning · Par ${h.par}`) : state.greenGrid
+    const preview = previewing();
+    ui.preview.hidden = !preview;
+    ui.preview.textContent = preview ? (roundUnderWay() ? `Förhandsvisning · spelar hål ${state.playing}` : 'Förhandsvisning') : '';
+    ui.facts.textContent = !preview && state.greenGrid
       ? `Snitt ${percent(state.greenGrid.mean)} · max ${percent(state.greenGrid.max)}`
       : state.mode === 'course'
       ? `${course.holes.length} hål · par ${course.par} · Tryck på ett hål`
       : [`Par ${h.par}`, length ? `${length} m` : null, h.index ? `Index ${h.index}` : null].filter(Boolean).join(' · ');
-    ui.holeText.setAttribute('aria-label', [ui.hole.textContent, ui.facts.textContent, 'Öppna hålinformation'].join('. '));
+    ui.holeText.setAttribute('aria-label', [
+      ui.hole.textContent, ui.facts.textContent, ui.preview.textContent, 'Öppna hålinformation',
+    ].filter(Boolean).join('. '));
     const detailedTarget = `${BASE}${detailedUrl(slug, { hole: h.n, tee: state.tee + 1 })}`;
     const playTarget = `${BASE}${playUrl(slug, { hole: h.n, tee: state.tee + 1 })}`;
     if (ui.play.getAttribute('href') !== playTarget) {

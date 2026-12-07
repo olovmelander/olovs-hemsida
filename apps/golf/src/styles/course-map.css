@@ -84,7 +84,7 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
 }
 .map-hole button { flex: 0 0 44px; height: 48px; background: none; font-size: var(--bv-type-title2); line-height: 1; }
 .map-hole button[hidden] { display: none; }
-.map-hole button.map-hole-text { flex: 0 1 auto; min-width: 0; padding: 0 6px; text-align: left; line-height: 1.15; font-size: inherit; }
+.map-hole button.map-hole-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex: 0 1 auto; min-width: 0; padding: 0 6px; text-align: left; line-height: 1; font-size: inherit; }
 .map-hole-title-row { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
 .map-hole-text b { display: block; font-size: var(--bv-type-headline); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-hole-score {
@@ -101,7 +101,21 @@ html:has(body.course-map), body.course-map { height: 100%; overflow: hidden; ove
   font-variant-numeric: tabular-nums;
 }
 .map-hole-score[hidden] { display: none; }
-.map-hole-text > span:last-child { display: block; font-size: var(--bv-type-footnote); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-hole-text > [data-hole-facts] {
+  display: block; font-size: var(--bv-type-footnote); color: var(--ink-soft);
+}
+.map-top > .map-hole-preview {
+  position: absolute;
+  top: 100%;
+  padding: 0 5px;
+  border-radius: 0 0 4px 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .map-terrain-bar {
   position: absolute;
   left: 0;
@@ -886,7 +900,7 @@ button.map-shot:focus-visible, .map-tool:focus-visible, .map-club-all:focus-visi
   .map-top { top: calc(env(safe-area-inset-top, 0px) + 6px); }
   .map-hole { min-height: 44px; }
   .map-hole button { height: 44px; }
-  .map-hole button.map-hole-text { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+  .map-hole button.map-hole-text { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; }
   .map-hole-text b { font-size: var(--bv-type-body); }
   .map-side { top: calc(env(safe-area-inset-top, 0px) + 6px); }
   .map-green { padding: 5px 4px; }

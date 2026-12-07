@@ -449,6 +449,7 @@ written into it. An unseen sample can be used once.
 | --- | --- |
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
 | Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
+| Hole card while browsing the phone map | The normal D1 round journey opens a standalone preview and browses away from an active hole. Check the selected tee’s card length, par and stroke index, the hole being played, and the space between the card and the rangefinder. The rangefinder reports direct distances to the green. [Map round journey](../tools/check-map-round.mjs) |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |

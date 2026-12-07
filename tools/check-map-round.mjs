@@ -47,6 +47,38 @@ async function courseCard(page) {
   assert.equal(await page.locator(`${sheet}[open] input[name="cs-layout"]:checked`).inputValue(), slug);
 }
 
+async function assertHoleHeader(page, number, previewStatus = '') {
+  const expected = await page.evaluate(n => {
+    const { course, state } = V3DMap, h = course.holes[n - 1];
+    const tee = h.tees[state.tee] ?? h.tees[course.tees?.def ?? 0] ?? h.tees[0];
+    const metres = tee?.metres ?? h.lengths[0];
+    return [`Par ${h.par}`, metres ? `${metres} m` : null, h.index ? `Index ${h.index}` : null].filter(Boolean).join(' · ');
+  }, number);
+  assert.equal(await page.locator('[data-hole-title]').innerText(), `Hål ${number}`);
+  assert.equal(await page.locator('[data-hole-facts]').innerText(), expected);
+  const status = page.locator('[data-hole-preview]');
+  assert.equal(await status.isVisible(), Boolean(previewStatus));
+  if (previewStatus) assert.equal(await status.innerText(), previewStatus);
+  const clipped = await page.evaluate(() => {
+    const header = document.querySelector('.map-top').getBoundingClientRect();
+    const card = document.querySelector('[data-hole-text]').getBoundingClientRect();
+    const status = document.querySelector('[data-hole-preview]');
+    const range = document.createRange();
+    for (const selector of ['[data-hole-title]', '[data-hole-facts]']) {
+      range.selectNodeContents(document.querySelector(selector));
+      for (const r of range.getClientRects()) {
+        if (r.left < card.left || r.right > card.right || r.top < header.top || r.bottom > header.bottom) return selector;
+      }
+    }
+    if (!status.hidden) {
+      const box = status.getBoundingClientRect();
+      if (box.left < header.left || box.right > header.right || box.top < header.bottom || box.bottom > Math.ceil(header.bottom) + 12) return 'preview status';
+    }
+    return null;
+  });
+  assert.equal(clipped, null, 'The hole card and preview status must fit inside the reserved header area');
+}
+
 async function openScoreSheet(page) {
   await tap(page, '[data-menu]');
   await tap(page, '[data-menu-score]');
@@ -158,6 +190,12 @@ try {
   previewURL.search = new URLSearchParams({ bana: slug, karta: '1', hal: '18', runda: 'visa', utm_source: 'hole-guide' });
   await preview.page.goto(previewURL.href, { waitUntil: 'domcontentloaded' });
   await wait(preview.page, () => globalThis.V3DMap?.state.hole === 18 && V3DMap.state.guidance);
+  await assertHoleHeader(preview.page, 18, 'Förhandsvisning');
+  for (const size of [{ width: 320, height: 568 }, { width: 568, height: 320 }, { width: 390, height: 844 }]) {
+    await preview.page.setViewportSize(size);
+    await wait(preview.page, w => V3DMap.camera.state.width === w, size.width);
+    await assertHoleHeader(preview.page, 18, 'Förhandsvisning');
+  }
   const railAction = preview.page.locator('[data-wheel-lock]');
   const startSheet = preview.page.locator('[data-start-sheet]');
   assert.match(await railAction.innerText(), /^Starta runda\b/);
@@ -199,6 +237,7 @@ try {
   await railAction.tap();
   await startSheet.locator('[data-start-go]').tap();
   await wait(preview.page, () => V3DMap.round().begunAt && V3DMap.round().playingHole === 18 && V3DMap.state.hole === 18);
+  await assertHoleHeader(preview.page, 18);
   assert.match(await railAction.innerText(), /^Logga\b/);
   assert.equal(await scoreTool.getAttribute('hidden'), null);
   assert.ok(await preview.page.locator('[data-wheel-list]').isVisible());
@@ -279,6 +318,7 @@ try {
 
   await tap(page, '[data-next]');
   await wait(page, () => V3DMap.state.hole === 11 && V3DMap.state.playing === 10);
+  await assertHoleHeader(page, 11, 'Förhandsvisning · spelar hål 10');
   await openScoreSheet(page);
   assert.match(await page.locator('[data-score-title]').innerText(), /^Hål 10\b/);
   const par = await page.evaluate(() => V3DMap.course.holes[9].par);
