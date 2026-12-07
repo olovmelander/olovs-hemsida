@@ -10,6 +10,7 @@ export const MAX_ROUNDS_PER_USER = 500;
 export const MAX_SHOTS_PER_ROUND = 400;
 export const MAX_TOTAL_SHOTS = 6000;
 export const MAX_CLUBS = 30;
+export const MAX_FAVORITE_CLUBS = 100;
 
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 
@@ -45,6 +46,21 @@ export function normalizeHcpProfile(raw) {
     }
   }
   return { exact, gender, targetHcp };
+}
+
+export function normalizeFavoriteClubs(raw) {
+  if (raw === null || raw === undefined) return null;
+  if (!Array.isArray(raw)) return null;
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    const id = typeof item === 'string' ? item.trim() : '';
+    if (!SLUG_RE.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+    if (out.length >= MAX_FAVORITE_CLUBS) break;
+  }
+  return out;
 }
 
 export function normalizeBag(bag) {
@@ -158,6 +174,33 @@ export function shotDistanceMetres(shot) {
   return Math.round(Math.hypot(dx, dy) * 10) / 10;
 }
 
+export function normalizeShotWeather(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const windMs = Number(raw.windMs);
+  const windFromDeg = Number(raw.windFromDeg);
+  if (!Number.isFinite(windMs) || windMs < 0 || windMs > 80) return null;
+  if (!Number.isFinite(windFromDeg)) return null;
+  const round1 = v => Math.round(v * 10) / 10;
+  const out = {
+    windMs: round1(windMs),
+    windFromDeg: ((Math.round(windFromDeg) % 360) + 360) % 360,
+  };
+  const tempC = Number(raw.tempC);
+  if (raw.tempC !== null && raw.tempC !== undefined && Number.isFinite(tempC) && tempC >= -50 && tempC <= 65) out.tempC = round1(tempC);
+  const gustMs = Number(raw.gustMs);
+  if (raw.gustMs !== null && raw.gustMs !== undefined && Number.isFinite(gustMs) && gustMs >= 0 && gustMs <= 100) out.gustMs = round1(gustMs);
+  const code = Number(raw.code);
+  if (Number.isInteger(code) && code >= 0 && code <= 99) out.code = code;
+  const precipMm = Number(raw.precipMm);
+  if (raw.precipMm !== null && raw.precipMm !== undefined && Number.isFinite(precipMm) && precipMm > 0 && precipMm <= 200) out.precipMm = round1(precipMm);
+  const cloudPct = Number(raw.cloudPct);
+  if (raw.cloudPct !== null && raw.cloudPct !== undefined && Number.isFinite(cloudPct) && cloudPct >= 0 && cloudPct <= 100) out.cloudPct = Math.round(cloudPct);
+  const obs = Number(raw.observedAt);
+  if (Number.isSafeInteger(obs) && obs > 0) out.observedAt = obs;
+  if (raw.stale === true) out.stale = true;
+  return out;
+}
+
 export function normalizeShotSetEntry(entry) {
   if (!entry || typeof entry !== 'object') return null;
   const course = typeof entry.course === 'string' ? entry.course.trim() : '';
@@ -176,8 +219,11 @@ export function normalizeShotSetEntry(entry) {
     const club = typeof shot.club === 'string' ? shot.club.trim().slice(0, 64) : '';
     const at = nonNegInt(shot.at, 0);
     if (!Number.isInteger(hole) || hole < 1 || hole > 36 || !club) continue;
+    const { weather: rawWeather, ...rest } = shot;
+    const weather = normalizeShotWeather(rawWeather);
     shots.push({
-      ...shot,
+      ...rest,
+      ...(weather ? { weather } : {}),
       course,
       round: roundId,
       hole,
@@ -208,6 +254,8 @@ export function validateSyncPayload(body) {
     hcpProfileUpdatedAt: nonNegInt(rawProfile.hcpProfileUpdatedAt, 0),
     bag: normalizeBag(rawProfile.bag),
     bagUpdatedAt: nonNegInt(rawProfile.bagUpdatedAt, 0),
+    favoriteClubs: normalizeFavoriteClubs(rawProfile.favoriteClubs),
+    favoriteClubsUpdatedAt: nonNegInt(rawProfile.favoriteClubsUpdatedAt, 0),
   };
 
   const rawRounds = Array.isArray(body.rounds) ? body.rounds : [];
@@ -243,6 +291,8 @@ export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
     hcpProfileUpdatedAt: 0,
     bag: null,
     bagUpdatedAt: 0,
+    favoriteClubs: null,
+    favoriteClubsUpdatedAt: 0,
     ...(serverState.profile || {}),
   };
 
@@ -262,6 +312,11 @@ export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
   if (clientPayload.profile.bagUpdatedAt > existingProfile.bagUpdatedAt) {
     mergedProfile.bag = clientPayload.profile.bag;
     mergedProfile.bagUpdatedAt = clientPayload.profile.bagUpdatedAt;
+    dirtyProfile = true;
+  }
+  if ((clientPayload.profile.favoriteClubsUpdatedAt || 0) > (existingProfile.favoriteClubsUpdatedAt || 0)) {
+    mergedProfile.favoriteClubs = clientPayload.profile.favoriteClubs ?? [];
+    mergedProfile.favoriteClubsUpdatedAt = clientPayload.profile.favoriteClubsUpdatedAt;
     dirtyProfile = true;
   }
 

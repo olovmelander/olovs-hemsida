@@ -9,7 +9,7 @@ function safeJson(text, fallback = null) {
 export async function loadUserState(db, userId) {
   const [profileRes, roundsRes, setsRes, shotsRes] = await db.batch([
     db.prepare(
-      'SELECT handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at FROM player_profile WHERE user_id = ?',
+      'SELECT handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at, favorite_clubs_json, favorite_clubs_updated_at FROM player_profile WHERE user_id = ?',
     ).bind(userId),
     db.prepare(
       'SELECT course_slug, round_id, record_json, updated_at, deleted_at FROM rounds WHERE user_id = ? ORDER BY ended_at ASC, round_id ASC',
@@ -30,6 +30,8 @@ export async function loadUserState(db, userId) {
     hcpProfileUpdatedAt: Number(row.hcp_profile_updated_at) || 0,
     bag: safeJson(row.bag_json, null),
     bagUpdatedAt: Number(row.bag_updated_at) || 0,
+    favoriteClubs: safeJson(row.favorite_clubs_json, null),
+    favoriteClubsUpdatedAt: Number(row.favorite_clubs_updated_at) || 0,
   } : {
     handicap: null,
     handicapUpdatedAt: 0,
@@ -37,6 +39,8 @@ export async function loadUserState(db, userId) {
     hcpProfileUpdatedAt: 0,
     bag: null,
     bagUpdatedAt: 0,
+    favoriteClubs: null,
+    favoriteClubsUpdatedAt: 0,
   };
 
   const rounds = (roundsRes.results || []).map(r => ({
@@ -85,8 +89,8 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
   if (dirty.profile) {
     group('profile').push(
       db.prepare(`
-        INSERT INTO player_profile (user_id, handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO player_profile (user_id, handicap, handicap_updated_at, hcp_profile_json, hcp_profile_updated_at, bag_json, bag_updated_at, favorite_clubs_json, favorite_clubs_updated_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id) DO UPDATE SET
           handicap = CASE WHEN excluded.handicap_updated_at > handicap_updated_at THEN excluded.handicap ELSE handicap END,
           handicap_updated_at = MAX(handicap_updated_at, excluded.handicap_updated_at),
@@ -94,6 +98,8 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
           hcp_profile_updated_at = MAX(hcp_profile_updated_at, excluded.hcp_profile_updated_at),
           bag_json = CASE WHEN excluded.bag_updated_at > bag_updated_at THEN excluded.bag_json ELSE bag_json END,
           bag_updated_at = MAX(bag_updated_at, excluded.bag_updated_at),
+          favorite_clubs_json = CASE WHEN excluded.favorite_clubs_updated_at > favorite_clubs_updated_at THEN excluded.favorite_clubs_json ELSE favorite_clubs_json END,
+          favorite_clubs_updated_at = MAX(favorite_clubs_updated_at, excluded.favorite_clubs_updated_at),
           updated_at = MAX(updated_at, excluded.updated_at)
       `).bind(
         userId,
@@ -103,6 +109,8 @@ export async function persistDirtyState(db, userId, dirty, now = Date.now()) {
         dirty.profile.hcpProfileUpdatedAt || 0,
         dirty.profile.bag ? JSON.stringify(dirty.profile.bag) : null,
         dirty.profile.bagUpdatedAt,
+        Array.isArray(dirty.profile.favoriteClubs) ? JSON.stringify(dirty.profile.favoriteClubs) : null,
+        dirty.profile.favoriteClubsUpdatedAt || 0,
         now,
       ),
     );

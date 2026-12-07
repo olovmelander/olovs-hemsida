@@ -2,7 +2,7 @@ import '../styles/hub.css';
 import '../styles/shell.css';
 import { isPhone } from './map-default.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
-import { LAST_MODE_KEY, MAP_KEYS, MODES, courseSessions, lastLaunch, recentLaunches, sessionBadge, sessionPosition, readText, writeText } from './settings-store.mjs';
+import { LAST_MODE_KEY, MAP_KEYS, MODES, courseSessions, lastLaunch, readFavoriteClubs, recentLaunches, sessionBadge, sessionPosition, readText, writeText } from './settings-store.mjs';
 import { clubIdFor, clubLayouts, groupCourses, layoutLabel } from './course-clubs.mjs';
 import { COURSE_LOCATIONS } from './course-places.mjs';
 import { coursesByDistance, distanceText } from './nearest-course.mjs';
@@ -10,7 +10,7 @@ import { CATEGORIES, COURSE_LINES } from './club-search.mjs';
 import { sortClubs } from './club-sort.mjs';
 import { LOBBY_SHORT_LIST, LOBBY_SHORT_LIST_PHONE, catalogueIsLarge, dayText, lobbyClubs, recentCourses, searchClubs } from './lobby-model.mjs';
 import { ICONS } from './icons.js';
-import { subscribeCloud } from './cloud.mjs';
+import { subscribeCloud, toggleFavoriteClub } from './cloud.mjs';
 import { showLiveRounds } from './live-round-panel.mjs';
 import { discardLocalRound, dismissLive, localRoundId } from './live-rounds.mjs';
 import { MORE_ICON, bindRoundActions, openRoundSheet, removalPending, removeWithUndo, roundsChanged } from './round-actions.mjs';
@@ -33,7 +33,7 @@ const PIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke=
 const USER_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.8 3.6-5.6 7-5.6s6 1.8 7 5.6"/></svg>';
 
 const SORT_LABELS = { name: 'A–Ö', distance: 'Närmast', recent: 'Senast' };
-const FILTER_LABELS = { all: 'Alla', kust: 'Kust & Hav', skog: 'Skog & Park', slott: 'Slott & Herrgård' };
+const FILTER_LABELS = { all: 'Alla', favorites: 'Favoriter', kust: 'Kust & Hav', skog: 'Skog & Park', slott: 'Slott & Herrgård' };
 
 /* Short label for inline multi-course pills on club cards (e.g. "Stadium", "Castle") */
 function pillLabel(course) {
@@ -106,6 +106,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
             <p class="lfp-title">Bantyp</p>
             <div class="lfp-pills" role="group" aria-label="Bantyp">
               <button type="button" class="lfp-chip" data-filter="all" aria-pressed="true">Alla</button>
+              <button type="button" class="lfp-chip is-fav-chip" data-filter="favorites" aria-pressed="false">${ICONS.star(13, true)}<span>Favoriter</span><em class="lobby-fav-count" data-fav-count hidden></em></button>
               <button type="button" class="lfp-chip" data-filter="kust" aria-pressed="false">${ICONS.wave(13)} Kust &amp; Hav</button>
               <button type="button" class="lfp-chip" data-filter="skog" aria-pressed="false">${ICONS.tree(13)} Skog &amp; Park</button>
               <button type="button" class="lfp-chip" data-filter="slott" aria-pressed="false">${ICONS.castle(13)} Slott &amp; Herrgård</button>
@@ -141,6 +142,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
           </div>
           <div class="lobby-cat-rail" data-cat-rail role="group" aria-label="Filtrera på bantyp">
             <button type="button" class="lobby-cat-chip" data-cat-chip="all" aria-pressed="true">Alla</button>
+            <button type="button" class="lobby-cat-chip is-fav-chip" data-cat-chip="favorites" aria-pressed="false">${ICONS.star(14, true)}<span>Favoriter</span><em class="lobby-fav-count" data-fav-count hidden></em></button>
             <button type="button" class="lobby-cat-chip" data-cat-chip="kust" aria-pressed="false">${ICONS.wave(14)}<span>Kust &amp; Hav</span></button>
             <button type="button" class="lobby-cat-chip" data-cat-chip="skog" aria-pressed="false">${ICONS.tree(14)}<span>Skog &amp; Park</span></button>
             <button type="button" class="lobby-cat-chip" data-cat-chip="slott" aria-pressed="false">${ICONS.castle(14)}<span>Slott &amp; Herrgård</span></button>
@@ -167,7 +169,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         <div id="lobbyListWrap" class="lobby-list-wrap">
           <ul class="home-club-list" id="homeClubList" data-club-list aria-labelledby="homeClubsTitle"></ul>
           <div class="lobby-empty" data-lobby-empty hidden>
-            <p>Inga klubbar matchar sökningen eller filtret.</p>
+            <p data-empty-msg>Inga klubbar matchar sökningen eller filtret.</p>
             <button type="button" class="bv-btn-primary" data-empty-reset>Visa alla klubbar</button>
           </div>
           <div class="home-clubs-more" data-clubs-more hidden>
@@ -196,6 +198,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   const listWrap = el.querySelector('#lobbyListWrap');
   const mapWrap = el.querySelector('#lobbyMapWrap');
   const emptyBox = el.querySelector('[data-lobby-empty]');
+  const emptyMsg = el.querySelector('[data-empty-msg]');
   const queryInput = el.querySelector('[data-club-query]');
   const queryClear = el.querySelector('[data-club-query-clear]');
   const clubsNote = el.querySelector('[data-clubs-note]');
@@ -239,6 +242,18 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   let viewMode = 'list';
   let swedenMapInstance = null, mapVersion = 0, mapKey = '';
   let currentFilteredClubs = [];
+  let favoriteIds = new Set(readFavoriteClubs(storage()));
+  let togglingLocalFavorite = false;
+
+  function syncFavoriteChips() {
+    const validCount = lobby.clubs.length
+      ? lobby.clubs.filter(club => favoriteIds.has(club.id)).length
+      : favoriteIds.size;
+    for (const badge of el.querySelectorAll('[data-fav-count]')) {
+      badge.hidden = validCount === 0;
+      badge.textContent = validCount ? String(validCount) : '';
+    }
+  }
 
   let shownBackdrop = null;
   function paintBackdrop(slug) {
@@ -490,7 +505,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       ? `<span class="hc-single-foot" aria-hidden="true"><span class="hcsf-tag">${esc(courseLine || singleMeta)}</span><span class="hcsf-cta">Utforska${ARROW}</span></span>`
       : '';
 
-    return `<li class="home-club-card${multi ? ' is-multi' : ''}">
+    const isFav = favoriteIds.has(club.id);
+    return `<li class="home-club-card${multi ? ' is-multi' : ''}${isFav ? ' is-favorite' : ''}">
       <button type="button" class="home-club" id="homeClub-${esc(club.id)}" data-club="${esc(club.id)}"${directHitSlug ? ` data-direct-slug="${esc(directHitSlug)}"` : ''}>
         <span class="hc-media">
           ${heroImg ? `<span class="hc-poster" style="background-image:url('${esc(heroImg)}')" aria-hidden="true"></span>` : '<span class="hc-poster" aria-hidden="true"></span>'}
@@ -506,6 +522,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         <span class="hc-go" aria-hidden="true">${ARROW}</span>
         ${singleFoot}
       </button>
+      <button type="button" class="bv-icon-btn hc-fav${isFav ? ' is-on' : ''}" id="homeFav-${esc(club.id)}" data-fav-club="${esc(club.id)}" aria-pressed="${isFav}" aria-label="${esc(isFav ? `Ta bort ${club.name} från favoriter` : `Spara ${club.name} som favorit`)}" title="${esc(isFav ? 'Ta bort favorit' : 'Spara som favorit')}">${ICONS.star(15, isFav)}</button>
       ${pills}
     </li>`;
   }
@@ -517,7 +534,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     const catOf = course => CATEGORIES[course.slug]?.id || 'all';
     const filteredClubs = activeFilter === 'all'
       ? clubs
-      : clubs.filter(club => club.courses.some(course => catOf(course) === activeFilter));
+      : activeFilter === 'favorites'
+        ? clubs.filter(club => favoriteIds.has(club.id))
+        : clubs.filter(club => club.courses.some(course => catOf(course) === activeFilter));
     const query = queryInput.value.trim();
     el.classList.toggle('is-searching', Boolean(query));
     queryClear.hidden = !query;
@@ -529,7 +548,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     let note = '';
 
     if (query) {
-      const found = searchClubs(clubs, query, { limit: clubs.length, filter: activeFilter });
+      const searchPool = activeFilter === 'favorites' ? filteredClubs : clubs;
+      const searchFilter = activeFilter === 'favorites' ? 'all' : activeFilter;
+      const found = searchClubs(searchPool, query, { limit: clubs.length, filter: searchFilter });
       const allHits = found?.rows ?? [];
       totalFound = found?.total ?? 0;
       if (sortOrder !== 'name' && allHits.length > 1) {
@@ -561,7 +582,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     }
 
     currentFilteredClubs = query
-      ? (searchClubs(clubs, query, { limit: clubs.length, filter: activeFilter })?.rows ?? []).map(r => r.club)
+      ? (searchClubs(activeFilter === 'favorites' ? filteredClubs : clubs, query, { limit: clubs.length, filter: activeFilter === 'favorites' ? 'all' : activeFilter })?.rows ?? []).map(r => r.club)
       : filteredClubs;
 
     clubsHeading.textContent = heading;
@@ -570,6 +591,11 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     clubsNote.hidden = !note;
 
     const showEmpty = rows.length === 0 && Boolean(query || activeFilter !== 'all');
+    if (emptyMsg) {
+      emptyMsg.textContent = activeFilter === 'favorites' && !query
+        ? 'Inga favoritklubbar än. Tryck på stjärnan på en klubb för att spara den här.'
+        : 'Inga klubbar matchar sökningen eller filtret.';
+    }
     emptyBox.hidden = !showEmpty;
     clubList.hidden = showEmpty;
 
@@ -611,7 +637,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
 
   async function renderMap() {
     const version = ++mapVersion;
-    const groups = currentFilteredClubs.length ? currentFilteredClubs : lobby.clubs;
+    const groups = (activeFilter !== 'all' || queryInput.value.trim()) ? currentFilteredClubs : lobby.clubs;
     const key = groups.map(g => g.id).sort().join(',');
     if (!swedenMapInstance || mapKey !== key) {
       swedenMapInstance?.map.remove();
@@ -644,6 +670,32 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   viewQuickBtn.addEventListener('click', () => setViewMode(viewMode === 'map' ? 'list' : 'map'));
 
   clubList.addEventListener('click', e => {
+    const favBtn = e.target.closest('[data-fav-club]');
+    if (favBtn) {
+      e.stopPropagation();
+      const clubId = favBtn.dataset.favClub;
+      togglingLocalFavorite = true;
+      const { favorites, active } = toggleFavoriteClub(clubId);
+      togglingLocalFavorite = false;
+      favoriteIds = new Set(favorites);
+      syncFavoriteChips();
+      if (activeFilter === 'favorites') {
+        renderClubList();
+      } else {
+        const club = lobby.clubs.find(c => c.id === clubId);
+        const name = club?.name || 'klubben';
+        favBtn.classList.toggle('is-on', active);
+        favBtn.classList.remove('is-pop');
+        if (active) { void favBtn.offsetWidth; favBtn.classList.add('is-pop'); }
+        favBtn.setAttribute('aria-pressed', String(active));
+        favBtn.setAttribute('aria-label', active ? `Ta bort ${name} från favoriter` : `Spara ${name} som favorit`);
+        favBtn.title = active ? 'Ta bort favorit' : 'Spara som favorit';
+        favBtn.innerHTML = ICONS.star(15, active);
+        favBtn.closest('.home-club-card')?.classList.toggle('is-favorite', active);
+        shownClubs = clubList.innerHTML;
+      }
+      return;
+    }
     const pill = e.target.closest('[data-club-layout]');
     if (pill) {
       const slug = pill.dataset.clubLayout;
@@ -704,11 +756,23 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     };
     const recentBtn = filterPop.querySelector('[data-sort="recent"]');
     if (recentBtn) recentBtn.disabled = !lobby.lastSlug;
+    favoriteIds = new Set(readFavoriteClubs(storage()));
+    syncFavoriteChips();
     updateFilterIndicators();
     renderResume(clubs, sessions, last);
     renderClubList();
     lookNear();
   }
+
+  const refreshFavorites = () => {
+    if (togglingLocalFavorite) return;
+    favoriteIds = new Set(readFavoriteClubs(storage()));
+    syncFavoriteChips();
+    if (lobby.clubs.length) renderClubList();
+  };
+  window.addEventListener('banvy-favorites-changed', refreshFavorites);
+  window.addEventListener('banvy-sync-changed', refreshFavorites);
+  window.addEventListener('banvy-account-changed', refreshFavorites);
 
   function renderResume(clubs, sessions, last) {
     /* A GPS round on its way out (its undo still showing) is not drawn again. */
@@ -751,20 +815,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       return;
     }
     if (resumeSlot.querySelector('[data-near]')) return;
-    if (!last) { resumeSlot.innerHTML = ''; return; }
-    const { course, mode } = last;
-    resumeSlot.innerHTML = `
-      <button class="home-resume" type="button" data-resume data-club-id="${esc(clubIdFor(course.slug))}">
-        <span class="hr-thumb" style="background-image:url('${poster(course.slug)}')" aria-hidden="true"></span>
-        <span class="hr-text">
-          <span class="hr-kicker">Senast öppnad · ${MODES[mode].label}</span>
-          <span class="hr-name">${esc(courseCaption(course))}</span>
-        </span>
-        <span class="hr-go" aria-hidden="true">${ARROW}</span>
-      </button>`;
-    const btn = resumeSlot.querySelector('[data-resume]');
-    btn.setAttribute('aria-label', `Öppna ${layoutLabel(course)} i ${MODES[mode].label}`);
-    btn.addEventListener('click', () => onResume(course.slug, mode));
+    resumeSlot.innerHTML = '';
   }
 
   /* The sheet of this device's own GPS round: end it and keep it (when holes are played), or remove it. */

@@ -55,6 +55,7 @@ export function holeStrokes(shots, toCourse, cup, { scored = true } = {}) {
     strokes.push({ club: s.club, putt: false, from, to, measured: Boolean(s.to || next?.from), outcome: s.outcome || 'played',
       penalty: Number(s.penalty) || 0, inHazard: Boolean(s.inHazard), fromLie: s.fromLie, toLie: s.toLie,
       distance: to ? Math.hypot(to[0] - from[0], to[1] - from[1]) : null, counted: false, holed: ended,
+      ...(s.weather ? { weather: s.weather } : {}),
       ...(review ? { recordedShot: s, target: toCourse(review.aim.target), measuredOutcome: review.actual !== null } : {}) });
     last = to;
   }
@@ -100,6 +101,124 @@ export function reliveFromRecord(archive, shots, slug, { toCourse, cupOf, parOf 
     plays: holeStrokes(byHole.get(card.n) ?? [], toCourse, cupOf(card.n), { scored: Number.isFinite(card.strokes) && !card.picked }),
   }));
   return { id: record.id ?? null, slug, courseName: record.courseName, date: record.date, tee: record.tee, totals: record.totals ?? null, holes };
+}
+
+/**
+ * Reconstruct a live in-progress round snapshot from GET /api/friends/:userId/live/...
+ * into the same shape relive.mjs plays back.
+ *
+ * - Earlier holes with shots replay normally and can be toggled to anytime.
+ * - On `playingHole` (while unscored), a trailing open shot without a landing point
+ *   is tagged `pending: true`, and a 0-shot hole receives a tee `standby` anchor so
+ *   the 3D golfer stands calmly at the live ball / tee while waiting for updates.
+ */
+export function reliveFromLiveSnapshot(
+  payload,
+  { toCourse, cupOf, teePointOf = null, parOf = () => null, teeNameOf = () => null, courseName = null, holeCount = 18 } = {},
+) {
+  const card = payload?.card;
+  if (!card || typeof card !== 'object') return null;
+  const maxHole = Math.max(1, Number(holeCount) || 18);
+  const playingHole = Math.max(1, Math.min(maxHole, Number(card.playingHole) || 1));
+  const shots = Array.isArray(payload.shots) ? payload.shots : [];
+  const byHole = new Map();
+  for (const s of shots) {
+    const n = Number(s?.hole);
+    if (!Number.isInteger(n) || n < 1 || n > maxHole) continue;
+    if (!byHole.has(n)) byHole.set(n, []);
+    byHole.get(n).push(s);
+  }
+
+  const cards = new Map();
+  if (card.scores && typeof card.scores === 'object') {
+    for (const [key, sc] of Object.entries(card.scores)) {
+      const n = Number(key);
+      if (!Number.isInteger(n) || n < 1 || n > maxHole || !sc) continue;
+      const picked = Boolean(sc.picked);
+      const strokes = picked ? null : (Number.isInteger(sc.strokes) ? sc.strokes : null);
+      const putts = Number.isInteger(sc.putts) ? sc.putts : null;
+      if (strokes === null && !picked) continue;
+      cards.set(n, { n, par: parOf(n) ?? 4, strokes, putts, picked });
+    }
+  }
+  for (const n of byHole.keys()) {
+    if (!cards.has(n)) cards.set(n, { n, par: parOf(n) ?? 4, strokes: null, putts: null, picked: false });
+  }
+  if (!cards.has(playingHole)) {
+    cards.set(playingHole, { n: playingHole, par: parOf(playingHole) ?? 4, strokes: null, putts: null, picked: false });
+  }
+
+  const firstAt = n => {
+    const list = byHole.get(n);
+    if (!list?.length) return Infinity;
+    return Math.min(...list.map(s => (Number.isFinite(s.at) ? s.at : Infinity)));
+  };
+  const isUnscoredPlaying = c => c.n === playingHole && !Number.isFinite(c.strokes) && !c.picked && !(byHole.get(c.n)?.length);
+
+  const ordered = [...cards.values()].sort((a, b) => {
+    const aTail = isUnscoredPlaying(a) ? 1 : 0;
+    const bTail = isUnscoredPlaying(b) ? 1 : 0;
+    if (aTail !== bTail) return aTail - bTail;
+    const ta = firstAt(a.n), tb = firstAt(b.n);
+    if (ta !== tb) return ta - tb;
+    return a.n - b.n;
+  });
+
+  const teeIdx = Number.isInteger(payload.tee) ? payload.tee : null;
+  const holes = ordered.map(c => {
+    const scored = Number.isFinite(c.strokes) && !c.picked;
+    const cup = cupOf(c.n);
+    const plays = holeStrokes(byHole.get(c.n) ?? [], toCourse, cup, { scored });
+    if (c.n === playingHole && !scored) {
+      if (!plays.length) {
+        const teePos = teePointOf?.(c.n, teeIdx) ?? cup.slice();
+        plays.push({
+          club: (c.par ?? 4) <= 3 ? 'iron-7' : 'driver',
+          putt: false,
+          from: teePos,
+          to: null,
+          measured: false,
+          outcome: 'open',
+          penalty: 0,
+          inHazard: false,
+          fromLie: 'tee',
+          toLie: null,
+          distance: null,
+          counted: false,
+          holed: false,
+          pending: true,
+          standby: true,
+        });
+      } else if (!plays.at(-1).to) {
+        plays[plays.length - 1] = { ...plays.at(-1), pending: true };
+      }
+    }
+    return { n: c.n, par: c.par, strokes: c.strokes, putts: c.putts, picked: c.picked, plays };
+  });
+
+  const scoredHoles = holes.filter(x => Number.isFinite(x.strokes) && !x.picked);
+  const playedCount = holes.filter(x => Number.isFinite(x.strokes) || x.picked).length;
+  const totalStrokes = scoredHoles.reduce((sum, x) => sum + x.strokes, 0);
+  const totalPar = scoredHoles.reduce((sum, x) => sum + (Number.isFinite(x.par) ? x.par : 0), 0);
+  const begun = new Date(Number(card.begunAt) || NaN);
+
+  return {
+    id: card.id ?? payload.roundId ?? null,
+    slug: payload.course || '',
+    courseName: courseName || null,
+    date: Number.isFinite(begun.getTime()) ? begun.toISOString().slice(0, 10) : '',
+    tee: teeNameOf(teeIdx),
+    teeIndex: teeIdx,
+    totals: {
+      played: playedCount,
+      strokes: totalStrokes,
+      par: totalPar,
+      toPar: scoredHoles.length && totalPar ? totalStrokes - totalPar : null,
+    },
+    holes,
+    playingHole,
+    live: true,
+  };
 }
 
 /**
