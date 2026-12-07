@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { measureIsolatedCrown } from '../../packages/course-v2/vegetation/isolated-crowns.mjs';
+import { measureSurveyCrowns } from '../../packages/course-v2/vegetation/isolated-crowns.mjs';
 
 const [surveyPath, rasterPath, option, ...extra] = process.argv.slice(2);
 assert(surveyPath && rasterPath && (!option || option === '--write') && !extra.length,
@@ -36,8 +36,7 @@ try {
     const cut = { heightsFloat32: bytes.toString('base64'), floatWindowSha256: createHash('sha256').update(bytes).digest('hex') };
     if (option === '--write') Object.assign(w, cut);
     else for (const key of Object.keys(cut)) assert.ok(w[key] === cut[key], w.id + ': changed ' + key);
-    const crown = measureIsolatedCrown(w);
-    console.log(w.id, JSON.stringify({ heightMetres: crown.heightMetres, areaSquareMetres: crown.areaSquareMetres,
+    for (const crown of measureSurveyCrowns(w)) console.log(crown.id, JSON.stringify({ heightMetres: crown.heightMetres, areaSquareMetres: crown.areaSquareMetres,
       radiusMetres: crown.radiusMetres }));
   }
 } finally { fs.closeSync(fd); }

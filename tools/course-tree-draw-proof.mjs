@@ -4,7 +4,7 @@
    separately. Far lattice trees and billboards are outside this view. */
 import fs from 'node:fs';
 import { measureLandmarks } from './tree-pipeline/landmarks.mjs';
-import { isSurveyedIsolatedCrown } from '../packages/course-v2/object-registry.mjs';
+import { isSurveyedIsolatedCrown, isSurveyedFairwayTree } from '../packages/course-v2/object-registry.mjs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -73,11 +73,12 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const [x, z] = map.frame.toPack(wx, wz), i = Math.floor(x - CORE.x0), j = Math.floor(z - CORE.z0);
     if (i < 0 || j < 0 || i >= raster.bounds.w || j >= raster.bounds.h) return 'outside detailed atlas';
     const surface = raster.classes[j * raster.bounds.w + i];
-    if (played.has(surface)) return `detailed atlas ${className.get(surface)}`;
-    if (mownAt?.(x, z) === 1) return 'photographic mowing mask';
+    const fairwayTree = surface === SURFACE.FAIRWAY && isSurveyedFairwayTree(record);
+    if (!fairwayTree && played.has(surface)) return `detailed atlas ${className.get(surface)}`;
+    if (!fairwayTree && mownAt?.(x, z) === 1) return 'photographic mowing mask';
     const foot = feet.find(f => withinRing(x, z, f.footprintLocal, 0.2));
     if (foot) return `campus exclusion ${foot.id}`;
-    if (surface === SURFACE.ROUGH && isSurveyedIsolatedCrown(record)) return null;
+    if (fairwayTree || (surface === SURFACE.ROUGH && isSurveyedIsolatedCrown(record))) return null;
     const apron = aprons.find(a => nearBox(x, z, a.box, a.pad) && (1 - smooth(a.inside, a.pad, ringSD(x, z, a.ring))) * a.weight > 0.05);
     return apron ? 'detailed green or tee apron' : null;
   };

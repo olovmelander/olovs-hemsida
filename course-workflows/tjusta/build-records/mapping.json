@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "mapping",
   "status": "passed",
-  "startedAt": "2026-12-07T09:37:06.659Z",
-  "finishedAt": "2026-12-07T09:37:07.597Z",
+  "startedAt": "2026-12-07T10:26:13.918Z",
+  "finishedAt": "2026-12-07T10:26:14.880Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,10 +13,10 @@
     "mapping"
   ],
   "inputsBefore": {
-    "course-workflows/tjusta/production.json": "9f9ef256d2ca613293226986976b7edcb02907ffde58787a1f07321f76641413",
+    "course-workflows/tjusta/production.json": "b115b021e15b8179bc118b866ace2cc25d96c1d931b277a917b8b1ff03849239",
     "geo_data/course-v2/tjusta/source-manifest.json": "5dcd83dcca849978b05dfa56999a7cf33fff7dab42a31fa4272cee2e6070bf6d",
     "geo_data/course-v2/tjusta/water/traced-water.json": "56c872ac08d48c1c412a2f92605b478ab8a329755e4e8185223ee76b03d4a1dd",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "5567f19cc363949a2b2b21d31a0c87a1581f022ae8edae3c4f687960af6dc6ee",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "28d399d93a2bbce781cbb3f9c1080efe245aa71362e0e1d7f206afaefa44ae3a",
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf.bvch": "02c57ecd91225834066504c333583ec5f79929044e593576ff0c93b4b54cb2bf",
@@ -512,7 +512,7 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "579c0090734b7457e79b387ab13971f4dfedb710b3fb62f458ae91a39d2e92dc",
+  "fingerprint": "3731abc3fd068eff7aa40cec0d554ce84b571c676fa6f3830d489cf8198588e7",
   "outputs": {
     "output/course-workflow/tjusta/stages/mapping/mapping-report.json": "e62c3549c19c50fbb60dd1683d2f264cf5bcece400aa68750951248fbfc59a18",
     "output/course-workflow/tjusta/stages/mapping/models/tjusta.epsg3006.json": "001f4c47227d9005d75652aad2a0ab71db6b14de00f124a52417b613862febfc",

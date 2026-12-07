@@ -18,7 +18,7 @@
    individuals' crowns and the semantic exclusions removed), published as its
    own chunk kind.                                                            */
 import fs from 'node:fs';
-import { ISOLATED_CROWN_SOURCE } from '../object-registry.mjs';
+import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE } from '../object-registry.mjs';
 import { matchIsolatedCrowns, subtractIsolatedCrowns } from './isolated-crowns.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -451,7 +451,7 @@ export async function compileVegetation({
       if (!decision.approved && surveyed.has(candidate.key)) {
         const observation = surveyed.get(candidate.key);
         recovered.push({ observationId: observation.id, candidateKey: candidate.key, originalReasons: decision.reasons,
-          heightMetres: round(observation.heightMetres), radiusMetres: round(observation.radiusMetres), leafType: observation.leafType });
+          heightMetres: round(observation.heightMetres), radiusMetres: round(observation.radiusMetres), leafType: observation.leafType, playingSurface: observation.playingSurface });
         return true;
       }
       return decision.approved;
@@ -498,7 +498,7 @@ export async function compileVegetation({
     baseHeightRH2000: draft.base.heightRH2000,
     sourceId: `laser-lm-skog-${draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,
     ...(recoveries.has(draft.candidate.key) ? {
-      sourceId: ISOLATED_CROWN_SOURCE + draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+      sourceId: (recoveries.get(draft.candidate.key).playingSurface === 'fairway' ? FAIRWAY_CROWN_SOURCE : ISOLATED_CROWN_SOURCE) + draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
       placementMethod: 'survey', subtype: recoveries.get(draft.candidate.key).leafType,
     } : {}),
     capturedAt: draft.candidate.capturedAt,

@@ -7,32 +7,32 @@
   "stages": {
     "sources": {
       "path": "course-workflows/tjusta/build-records/sources.json",
-      "sha256": "ce625178b783ee927a60cafd44bc92bb7154d54d6cef30f387b17e8404ccfefc",
+      "sha256": "98d26d83c2f4894aa29f5da6497e59bb85abc38496d32c0d19d4c68d1c5cfbb2",
       "status": "passed"
     },
     "terrain": {
       "path": "course-workflows/tjusta/build-records/terrain.json",
-      "sha256": "ea28ce4028e52fc632405d8617f09c8d71a1492beb5e3d3632d9bdc37e608ecc",
+      "sha256": "16dfb8c48e0ce9e4129e2d6f4adc1c400965d6ff7599d04e5ab92b45349fe2fd",
       "status": "passed"
     },
     "mapping": {
       "path": "course-workflows/tjusta/build-records/mapping.json",
-      "sha256": "2b9d344373e51b2c0fb97df731a999773b7889ff7e2dbf8fecb6da2e417ac4fe",
+      "sha256": "510a0b4efc952e380b462c155fd5e980dec0a258cb019728ccd433265cfe23d6",
       "status": "passed"
     },
     "vegetation": {
       "path": "course-workflows/tjusta/build-records/vegetation.json",
-      "sha256": "c432641ae53c6afeb6f2d248f6ed01769655609a1e834f9a4569447b14ef6f14",
+      "sha256": "4d42dc936e9787d1b6fa75c716193d2bbd4d4c37f737d9daf89d0e14eae65590",
       "status": "passed"
     },
     "assemble": {
       "path": "course-workflows/tjusta/build-records/assemble.json",
-      "sha256": "1b2e67a30bd7ef80ba06bc829d1e4efc8dfa55909a70553382c2fb924c592552",
+      "sha256": "08c3f24a6c00609b1868d36f7c68e4803448c5514312a8ba3c920971824bb304",
       "status": "passed"
     },
     "validate": {
       "path": "course-workflows/tjusta/build-records/validate.json",
-      "sha256": "e1f80d04b6a8cd7542b1de330f173fc0880b8c08e2ac3db7f563e82816206706",
+      "sha256": "0547c02d863b5f165ddc183fe242b9281edd73a00390122096db1f4734dce601",
       "status": "passed"
     }
   },
@@ -67,11 +67,12 @@
     "minimumEach": 0.9
   },
   "crownDiagnosis": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/crown-selection-diagnosis.json",
-  "next": "Resolve distinct crowns in overlapping groups and verify the isolated-crown review queue against dated photographs. Freeze the staged player placements before scoring fresh independent geography. Both players must meet the 90 percent precision and recall gate before promotion and the release bake.",
+  "next": "Review distinct crowns in close groups from free sources across additional geography. Freeze the resulting staged population before independent scoring. Run the final bake and release review once both actual players meet 90 percent precision and recall.",
   "earlierVegetationStop": {
     "error": "Vegetation landmark check: hole-03-east-green: no matching individual tree within 4 m; candidate 21c038-66100_6675_25/669671/6611924 at 0.79 m was classified as stand (too-small, not-prominent)",
     "stageLogSha256": "6b2bd895d194f15c45d4e8a1efb6d4a0ce7cd312a0f26e6fbc2834fc592c30d8"
   },
-  "stagedGroundManifest": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json",
-  "treePlayerEvidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/isolated-crown-player-check.json"
+  "stagedGroundManifest": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+  "treePlayerEvidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/isolated-crown-player-check.json",
+  "fairwayTreePlayerEvidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/fairway-crown-player-check.json"
 }

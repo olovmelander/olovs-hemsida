@@ -13,6 +13,9 @@ export const OBJECT_REGISTRY_CLASSES = Object.freeze([
 // A laser-derived crown confirmed individually on dated photographs. Its source
 // retains the laser campaign and distinguishes it from conventional survey records.
 export const ISOLATED_CROWN_SOURCE = 'photo-confirmed-laser-';
+export const FAIRWAY_CROWN_SOURCE = 'surveyed-fairway-laser-';
+export const isSurveyedFairwayTree = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
+  record.sourceId?.startsWith(FAIRWAY_CROWN_SOURCE);
 export const isSurveyedIsolatedCrown = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
   record.sourceId?.startsWith(ISOLATED_CROWN_SOURCE);
 

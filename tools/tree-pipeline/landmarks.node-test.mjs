@@ -159,6 +159,17 @@ test('discovery recovers both independently reported omissions from the machine 
       sampleSpacingMetres: w.spacing, dtype: 'float32', sha256: w.floatWindowSha256 };
     const bytes = Buffer.from(w.heightsFloat32, 'base64');
     const locate = candidates => findIsolatedCrowns(candidates, grid, bytes, w.campaignId);
+    if (w.playingSurface) {
+      const centres = w.members ?? [w.seed];
+      const candidates = centres.map((centre, i) => ({ ...c, key: 'fairway-' + i, centroid: centre, apex: centre,
+        heightMetres: w.members ? [5.2, 3.9][i] : 3.33, representation: 'excluded', exclusionReason: 'fairway' }));
+      const scan = rows => findIsolatedCrowns(rows, grid, bytes, w.campaignId, { fairway: true });
+      assert.deepEqual(scan(candidates).map(q => q.candidate), candidates.map(q => q.key));
+      assert.deepEqual(scan(candidates.map(q => ({ ...q, exclusionReason: 'green' }))), []);
+      assert.deepEqual(scan([...candidates, { ...candidates[0], key: 'tree', representation: 'individual', exclusionReason: null }]), []);
+      assert.deepEqual(locate([{ ...c, exclusionReason: w.playingSurface, representation: 'excluded' }]), []);
+      continue;
+    }
     assert.deepEqual(locate([c]).map(row => row.candidate), ['stand']);
     assert.deepEqual(locate([{ ...c, exclusionReason: 'fairway' }]), []);
     assert.deepEqual(locate([c, { ...c, key: 'other', representation: 'individual' }]), []);

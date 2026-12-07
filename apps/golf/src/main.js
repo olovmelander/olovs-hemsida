@@ -1,4 +1,4 @@
-import { isSurveyedIsolatedCrown } from '../../../packages/course-v2/object-registry.mjs';
+import { isSurveyedIsolatedCrown, isSurveyedFairwayTree } from '../../../packages/course-v2/object-registry.mjs';
 import { createBagEditor } from './ui/bag-editor.mjs';
 import { polygonSignedDistance, pointInPolygon } from './engine/polygon-geometry.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
@@ -5543,10 +5543,11 @@ if (V2_VEGETATION) {
          course with no rule of its own cannot change forest at the edge of
          the measured coverage */
       defaultSpecies: defaultTreeSpecies,
-      /* and no measured tree stands on a played surface -- the course's own
-         greens, fairways, tees, bunkers and paths, plus (where a course has
-         one) the ground the orthophoto measures as mown */
-      excludeAt: (x, z, record) => onPlayedSurface(x, z, record) || (isMownGround ? isMownGround(x, z) : false),
+      // A surveyed fairway tree can occupy the fairway identified by the course atlas.
+      excludeAt: (x, z, record) => {
+        if (isSurveyedFairwayTree(record) && groundAtlas?.contains(x, z) && groundAtlas.sampleAt(x, z).surface === SURFACE.FAIRWAY) return false;
+        return onPlayedSurface(x, z, record) || isMownGround?.(x, z);
+      },
     });
   } else {
     /* the registry is placed through the v2 terrain's own bridge; without

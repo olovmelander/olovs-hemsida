@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
-export function measureIsolatedCrown(window) {
+export function measureSurveyCrowns(window) {
   const { id, width, height, spacing, west, north, seed, heightsFloat32 } = window;
   const require = (condition, message) => assert(condition, id + ': ' + message);
   require(typeof id === 'string' && id.length, 'missing observation ID');
@@ -50,6 +50,43 @@ export function measureIsolatedCrown(window) {
       } else require(at(k) < 2, 'open margin contains another crown');
     });
   }
+  const describe = (name, cells, peak) => {
+    const area = cells.size * spacing ** 2, radius = Math.sqrt(area / Math.PI);
+    require(peak >= 3 && radius >= 1, 'insufficient measured height or crown area');
+    require(window.leafType == null || ['broadleaf', 'conifer'].includes(window.leafType), 'unknown measured leaf type');
+    return { id: name, leafType: window.leafType ?? null, heightMetres: peak, areaSquareMetres: area, radiusMetres: radius,
+      contains: (e, n) => cells.has(cell(e, n)), bounds: [west, north - height * spacing, west + width * spacing, north] };
+  };
+  if (window.members) {
+    // A guide supplies the count; two high points alone can belong to one tree.
+    // Upper canopies must disconnect at least 0.4 m below the shorter summit.
+    const members = window.members;
+    require(Array.isArray(members) && members.length >= 2 && members.every(p => typeof p.id === 'string' && p.id.length) &&
+      new Set(members.map(p => p.id)).size === members.length, 'invalid crown group');
+    const seeds = members.map(p => cell(p.easting, p.northing));
+    for (const k of seeds) {
+      require(included.has(k), 'member outside the connected canopy');
+      visit(k, 1, j => require(!(at(j) > at(k)), 'member is not a local laser maximum'));
+    }
+    const distance = (a, b) => Math.hypot(a % width - b % width, Math.floor(a / width) - Math.floor(b / width));
+    for (let a = 0; a < seeds.length; a++) for (let b = a + 1; b < seeds.length; b++) {
+      const left = seeds[a], right = seeds[b];
+      require(distance(left, right) * spacing >= 2, 'indistinct member centres');
+      const floor = Math.min(at(left), at(right)) - .4, connected = new Set([left]), pending = [left];
+      for (let i = 0; i < pending.length; i++) visit(pending[i], 1, k => {
+        if (included.has(k) && !connected.has(k) && at(k) >= floor) { connected.add(k); pending.push(k); }
+      });
+      require(!connected.has(right), 'no measured saddle separating the member peaks');
+    }
+    // Allocate the shared lower canopy once, to the nearest corroborated peak.
+    const parts = seeds.map(() => new Set());
+    for (const k of queue) {
+      let owner = 0;
+      for (let j = 1; j < seeds.length; j++) if (distance(k, seeds[j]) < distance(k, seeds[owner])) owner = j;
+      parts[owner].add(k);
+    }
+    return parts.map((part, i) => describe(members[i].id, part, at(seeds[i])));
+  }
   // Two substantial upper crowns can touch lower down. A photograph of the group
   // cannot establish which one owns the single machine candidate in that case.
   const upper = new Set(queue.filter(k => at(k) >= maximum * .65));
@@ -64,13 +101,12 @@ export function measureIsolatedCrown(window) {
     if (lobe.length * spacing ** 2 >= 1 && peak >= maximum * .8) summits++;
   }
   require(summits === 1, 'upper canopy does not resolve to one crown');
-  const area = included.size * spacing ** 2;
-  const radius = Math.sqrt(area / Math.PI);
-  require(maximum >= 3 && radius >= 1, 'insufficient measured height or crown area');
-  require(window.leafType == null || ['broadleaf', 'conifer'].includes(window.leafType), 'unknown measured leaf type');
-  return { id, leafType: window.leafType ?? null, heightMetres: maximum, areaSquareMetres: area, radiusMetres: radius,
-    contains: (e, n) => included.has(cell(e, n)),
-    bounds: [west, north - height * spacing, west + width * spacing, north] };
+  return [describe(id, included, maximum)];
+}
+
+export function measureIsolatedCrown(window) {
+  assert(!window.members, 'group requires individual crown measurements');
+  return measureSurveyCrowns(window)[0];
 }
 
 export function matchIsolatedCrowns(survey, groundId, candidates) {
@@ -85,17 +121,28 @@ export function matchIsolatedCrowns(survey, groundId, candidates) {
     const photos = (window.photoEvidence ?? []).map(key => survey.photos?.[key]);
     assert(photos.every(p => /^\d{4}-\d{2}-\d{2}$/.test(p?.captured) && /^[a-f0-9]{64}$/.test(p?.windowSha256)) &&
       new Set(photos.map(p => p.captured)).size >= 2, window.id + ': corroborating dated imagery missing');
-    const crown = measureIsolatedCrown(window);
-    const inside = candidates.filter(c => crown.contains(c.centroid.easting, c.centroid.northing) ||
-      (c.apex && crown.contains(c.apex.easting, c.apex.northing)));
-    assert(inside.length === 1, window.id + ': expected one distinct laser candidate, found ' + inside.length);
-    const candidate = inside[0];
-    assert(crown.contains(candidate.centroid.easting, candidate.centroid.northing) &&
-      candidate.campaignId === window.campaignId && candidate.radiusMetres > 0 && !candidate.touchesRasterEdge &&
-      !candidate.exclusionReason && candidate.representation !== 'excluded', window.id + ': unmatched campaign, extent or excluded location');
-    assert(Math.abs(candidate.heightMetres - crown.heightMetres) <= 1.5, window.id + ': candidate and measured crown height differ');
-    assert(!matches.has(candidate.key), window.id + ': two observations claim the same tree');
-    matches.set(candidate.key, crown);
+    const crowns = measureSurveyCrowns(window);
+    const guide = survey.groundEvidence?.[window.groundEvidence];
+    if (window.members || window.playingSurface) {
+      assert(guide?.treeCount === crowns.length && /^[a-f0-9]{64}$/.test(guide.frameSha256) && guide.url &&
+        guide.surface === (window.playingSurface ?? 'rough') && (!window.playingSurface || window.playingSurface === 'fairway'),
+        window.id + ': corroborating on-course surface and count required');
+    }
+    for (const crown of crowns) {
+      const inside = candidates.filter(c => crown.contains(c.centroid.easting, c.centroid.northing) ||
+        (c.apex && crown.contains(c.apex.easting, c.apex.northing)));
+      assert(inside.length === 1, crown.id + ': expected one distinct laser candidate, found ' + inside.length);
+      const candidate = inside[0];
+      const surfaceMatches = window.playingSurface
+        ? candidate.exclusionReason === window.playingSurface && candidate.representation === 'excluded'
+        : !candidate.exclusionReason && candidate.representation !== 'excluded';
+      assert(crown.contains(candidate.centroid.easting, candidate.centroid.northing) &&
+        candidate.campaignId === window.campaignId && candidate.radiusMetres > 0 && !candidate.touchesRasterEdge &&
+        surfaceMatches, crown.id + ': unmatched campaign, extent or excluded location');
+      assert(Math.abs(candidate.heightMetres - crown.heightMetres) <= 1.5, crown.id + ': candidate and measured crown height differ');
+      assert(!matches.has(candidate.key), crown.id + ': two observations claim the same tree');
+      matches.set(candidate.key, { ...crown, playingSurface: window.playingSurface ?? null });
+    }
   }
   return matches;
 }
