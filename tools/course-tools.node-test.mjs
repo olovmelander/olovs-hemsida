@@ -1162,6 +1162,21 @@ test('reference readiness includes outstanding sources, facilities, crossings an
   }
 });
 
+test('new grounds expose the same surveyed fairway findings before and after registration', async () => {
+  for (const id of ['bro-hof', 'tjusta']) {
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'ground.json')));
+    const unpublished = await inspectReadiness(id, 'outlines', { published: false });
+    const published = await inspectReadiness(id, 'outlines');
+    for (const route of card.routings) {
+      const byRoute = rows => rows.filter(row => row.about === 'fairway edges' && row.routing === route.slug);
+      const measured = byRoute(published.findings);
+      assert.ok(measured.length, route.slug);
+      assert.deepEqual(byRoute(unpublished.findings), measured, route.slug);
+      assert.ok(measured.every(f => f.stage === 3 && f.evidence && f.run));
+    }
+  }
+});
+
 test('an unpublished ground keeps its release and reference evidence outstanding', async () => {
   for (const scope of ['release', 'reference']) {
     const report = await inspectReadiness('tjusta', scope, { published: false });

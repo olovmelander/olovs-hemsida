@@ -351,6 +351,8 @@ readable reference station. Set `fitFairwayEdges: false` to measure an establish
 and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
 needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
 
+As soon as a new routing has traced polygons, `node tools/course-doctor.mjs --ground <id> --ready outlines` reports its measured fairway errors and source limitations. The same stage 3 findings follow the routing through catalogue registration.
+
 A visually confirmed approach and collar can also supply a pair of interior control points.
 Each `turfControls` entry names the feature, dated tile, the observed inside or outside points and the reason.
 Keep an obscured side unscored and record what prevented identification.
