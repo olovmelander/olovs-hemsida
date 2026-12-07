@@ -95,6 +95,7 @@ used up their unseen sample. Plan a ground as four sittings instead:
 | 1. Sources and outlines | 0 to 3 | CPU | every ring has been looked at and the look is recorded |
 | 2. A first course | 4 to 6 | CPU, then a short GPU look | the first pictures are clean, with automatic trees |
 | 3. Trees | 7 | CPU, half a day or more | the benchmark is scored, and the owner has decided if it missed |
+| Release of a ground with a retained placement gate | 7, 9 | CPU, during admission | The active benchmark and publication authority must agree. The served individual tree positions must match the reviewed table and meet the decision's precision and recall against the frozen evaluation windows. Local staging can still produce pictures. Before migrations and Worker deployment, `node tools/check-worker-tree-admission.mjs` compares the built assets with the live course, its serving indexes and previously deployed placement decisions. |
 | 4. Release | 8 and 9 | one GPU sitting | four green pipelines and a look at the live site |
 
 Sitting 3 can come after a first release: a ground is complete with automatic trees, and placed trees are an
@@ -145,7 +146,7 @@ photo for tracing, and a leaf-off one, which shows tee decks under crowns and an
 | Do | Tool |
 | --- | --- |
 | Club sources, card, OSM, photo windows, dense laser by the buildings | `packages/course-geo/intake/*` |
-| Check the card: sums, stroke indexes, a second source | `intake/verify-scorecard.mjs` |
+| Check the card’s sums, stroke indexes and tee lengths against a second source | `packages/course-geo/intake/verify-scorecard.mjs --card <card> --compare <independent-card>`. A dated, handicap-qualifying GIT tournament can establish the course used in competition. Record the event, course, tees and per-hole values. [Tjusta example](../tjustabuild/reference/club-scorecard-git-2026.json) |
 | Write the dossier and the source manifest | `docs/courses/<ground>-source-research.md`, `geo_data/course-v2/<ground>/source-manifest.json` |
 
 **Gate:** `node packages/course-geo/check-manifests.mjs` passes; the card's totals agree with its holes; every
@@ -170,6 +171,10 @@ flown in 2020-21). The walkthrough prints the flights' range from the discovery 
 Greens, tees, fairways, bunkers and waste areas are traced from decisions. Each routing has a `decisions.json`
 (hole lines, tee decks by name, a seed per green, any ring a reviewer drew); the ground has `sand-decisions.json`
 and `layer-decisions.json` (practice areas, walls, bridges, plates, cart rows). Each entry says why.
+
+If dated imagery distinguishes vegetated drainage from open water, register the surveyed bank controls and private native rasters under `channelBedSurvey` in the routing's `mapping/course-input.json`. The compile step remeasures the registered sections before consuming the rings. A shifted section, stale flight or missing raster stops the rebuild. The two views use the same source footprint and observed surface. [Tjusta's wet, vegetated and dry controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md)
+
+If a reviewed bank crosses another bank or transect, compile reports the reach and the two segment indices. Inspect the native flights at the bend. Where the source way turns too sharply for perpendicular sections, register local `photoTransects` with their station index, origin and unit normal. Remeasure with `verify_channel_beds.py --config <course-input.json> --write`, check the sections on either side, then rerun compile.
 
 On a ground with the shared layer builder, record water crossings in the adjacent `crossing-review.json`. Run
 `node packages/course-geo/mapping/crossing-review.mjs --config <build>/mapping/trace-config.json`.
@@ -202,9 +207,10 @@ source record and the command to run after correcting it.
 | --- | --- |
 | Where no club map gives the routing: put a guide's hole plates on the photo and read each plate's tee and flag in SWEREF 99 TM | `$PX -e mapping python packages/course-geo/mapping/register-guide-plates.py --config <build>/mapping/trace-config.json --plates '<dir>/h{hole:02d}.webp' --out <build>/mapping/guide-plates.json` |
 | Check that the decision files can be traced (every card tee has a deck, every OSM id exists, nothing leaves the box) | `node packages/course-geo/mapping/check-decisions.mjs --config <build>/mapping/trace-config.json` |
-| Trace | `$PX -e mapping python packages/course-geo/mapping/trace-course-surfaces.py --config <build>/mapping/trace-config.json --cache <build>/cache/mapping` |
+| Trace | `$PX -e mapping python packages/course-geo/mapping/trace-course-surfaces.py --config <build>/mapping/trace-config.json --cache <build>/cache/mapping` The CLI pins the BLAS count before importing NumPy. Its cache includes the training code, numerical environment, lattice, and the hole numbers and pars used for teaching. |
 | Measure the terrain under every tee deck | `node packages/course-geo/mapping/deck-ground.mjs --config <build>/mapping/trace-config.json --record` (`--around <ring id>` prints the heights round one; `--check`, in the rebuild's `review` step, fails when a ring was redrawn after the decks were measured: then `--from decks`) |
 | Read the photo round every hole against the model's sand, both ways | `$PX -e mapping python packages/course-geo/mapping/audit-sand.py --config <build>/mapping/trace-config.json --compare <leaf-off photo>` |
+| Correct a sand lip or shaded face identified on two dated photos | Keep its extracted candidate in `sand-decisions.json`. Its optional `reviewedBoundary` binds a surveyed ring to the seed and both photo checksums. Compare distinct points along the disputed side before running the trace and sand audit. |
 | Say what each thing it named is | `node packages/course-geo/mapping/sand-audit.mjs --build <build> --verdict id="what it is"` or `--fault id="what is wrong, and what will put it right"` |
 | Water, facilities, infrastructure, from the ground's `layer-decisions.json` | `mapping/prepare-osm-context.py`, then `$PX -e mapping python packages/course-geo/mapping/build-layers.py --config <build>/mapping/trace-config.json` (one builder for every ground: a ground brings decisions, not a script) |
 | Every water body traced from the photos and the laser, on a published ground (its packs drawn from the record, whatever builder made them) | `node tools/water-trace.mjs --ground <ground>`, then `--record`, the blind sheets to the `ring-reviewer` agent and `--second`, each doubt answered (a decision in `geo_data/course-v2/<ground>/water/water-decisions.json` and a trace again, or `--resolve`/`--fault`), `--check --looked`; see [the water tracing](water-tracing-2026-12-05.md) |
@@ -336,19 +342,39 @@ showed; a ground that sets none is traced as Bro Hof was:
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
+The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed ring by default.
+It reads dated controls from the routing’s `mapping/fairway-edges.json`. A routing can name a different evidence
+file with `fairwayEdgeEvidence`. Draft tracing can run before a survey exists. Review and export require the dated
+controls for a shared-tracer routing with playing fairways. The final centimetre-rounded polygon must pass every
+readable reference station. Set `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
+--build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
+and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
+needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
+
 The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed fairway. Castle keeps
 its established outline with `fitFairwayEdges: false`. Dated controls normally live in the routing’s `mapping/fairway-edges.json`.
 Use `fairwayEdgeEvidence` to register a different path. The registered path takes precedence and must exist.
 
 | Stage | Fairway evidence |
-| --- | --- |
+
 | Course Doctor before registration | As soon as a routing has traced polygons, `course-doctor.mjs --ground <id> --ready outlines` evaluates its photographed fairway edges. The same finding follows the routing through registration. |
+
 | Trace and review | Run `node packages/course-geo/mapping/fairway-edge.mjs --build <build> --check --require-measured --json`. Each playing piece needs a dated boundary arc or a recorded source limitation with its feature ID, reason, next observation and dated flight IDs. A genuine short layout with greens and no fairways has a separate result. |
+
 | Join a partially reviewed fairway | Put the observed perimeter under `reviewedFairwayOutlines[featureId]`. Record the same primary photo, seed digest, reviewer and uncertainty used for a reviewed arc. Supply the distinct comparison flight's `sourceId`, `captured`, `path` and `sha256` in `crosscheck`. Use `applyWithinBounds` for one or more EPSG:3006 rectangles covering the photographed reach. The normal trace stops when a new rectangular connector exceeds one fit-grid pixel (0.32 m) or a tighter recorded uncertainty. Place the extent where the source fits meet and review the new ring on both dated sheets. |
+
 | Export and both modes | `fairway-edge-export.mjs` verifies the compiled vertices and tests the actual Detailed and Lätt boundaries against the same survey. Use `turfControls` to retain an observed approach or exclude a photographed rear collar. A one-sided observation can supply a single point. |
 
 The output reports sided displacement, absolute normal median/p95, adjacent failing length and coverage by piece
 and hole. Counts of passed stations apply to the sampled arcs. Every changed ring still needs both visual looks.
+
+As soon as a new routing has traced polygons, `node tools/course-doctor.mjs --ground <id> --ready outlines` reports its measured fairway errors and source limitations. The same stage 3 findings follow the routing through catalogue registration.
+
+A visually confirmed approach and collar can also supply a pair of interior control points.
+Each `turfControls` entry names the feature, dated tile, the observed inside or outside points and the reason.
+Keep an obscured side unscored and record what prevented identification.
+The trace and both exported mode boundaries must retain the approach and leave the excluded turf clear of
+every playing fairway. Course Doctor identifies the hole, feature and measured distance when either point fails.
 
 Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
 Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py
@@ -379,6 +405,7 @@ The putting edge has its own check during outline review and again on the compil
 
 Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
 
+An unrestricted second edge search can still return to the outside of a bright collar after its starting ring moves inward. For a documented local discrepancy a green decision may supply `reviewedArc` with the dated primary/comparison bytes, old centimetre-rounded polygon hash, photographed window and the line between two retained vertices. The tracer checks both joins, containment, the existing target of the route and the transition at the window. All rounded edges outside the local arc remain unchanged. The Tjusta source records the three recovered arcs and old coordinates. [Independent observations and original arc segments](../geo_data/course-v2/tjusta/acquisition/putting-collar-arcs.json)
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
 strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or a fairway will not settle.
@@ -389,6 +416,7 @@ The full water trace also searches within 80 m of all play lines, including comp
 
 | Do | Tool |
 | --- | --- |
+| Field islands in the source, compiler and served pack | Compile and course quality compare each mapped land-use island to its dated input. The vegetation exclusion mask and both players preserve those islands, including wooded ground inside a farmland relation. |
 | Compile each routing | `node packages/course-geo/mapping/compile-grid-course.mjs --config <build>/mapping/course-input.json` |
 | Inventory the models in the source records | `$PX node packages/course-geo/inventory-models.mjs --ground <ground>` |
 
@@ -403,6 +431,7 @@ With automatic trees, so that everything else can be looked at.
 | --- | --- |
 | Terrain before anything is published, then canopy | `course-workflow/bootstrap-terrain.mjs`, `packages/course-geo/copc-reader/build-canopy.mjs --ground-document <bootstrap ground.json>` (the rasters are bound to the finest tiles: 4,096 cells a side, never the 16 km world) |
 | Pin the inputs, run the six stages, promote | `pin-production.mjs --ground <ground>` (the checksums in `production.json`), `production.mjs --ground <ground> --configure`, `$PX node packages/course-workflow/cli.mjs run --ground <ground> --through validate`, `promote.mjs` |
+| Verify the sources of the model being built | List the dated edge controls, both ring looks, crossing review, deck and sand measurements, and the campus and footage evidence under `mappingEvidence`. The stage runner watches terrain and canopy rasters under the directories named by the profile. Model inventory projects each surveyed stream-bank pair together with the centreline. |
 | Register the ground | the rebuild's `register` step, after `promote`, runs all of this with no hand step, the phone map's frame (`MAP_GROUND_FRAMES`) among the tables. `ground-card.mjs --ground <ground> --apply` adds the card's row to every table the ground is missing from (ten files; it adds at a table's end, never changes a row, and waits with the scenery registry until the scenery module is written), then `ground-card.mjs --ground <ground> --check` and `node tools/sync-course-registries.mjs --check`. A new club changes the start menu's list and the Sverigekarta's groups: on a served build run `tools/check-chooser-ui.mjs` and `tools/check-lobby-scale.mjs` |
 | Scenery: roofs, sand, buildings, species, water, campus | `geobuild/facilities/roof-colours.py`, `<build>/facilities/build_campus.py` on `tools/facility-pipeline/campus_mesh.py` (frames, faces that know which way they look, roofs, the export), `tools/facility-pipeline/*` |
 | A building's own axes, eaves and roof levels from the laser, before modelling it | `node tools/facility-pipeline/measure-building.mjs --points <points.json> --context <context.geojson> --building <id>` |
@@ -410,6 +439,9 @@ With automatic trees, so that everything else can be looked at.
 | Campus and practice evidence before publishing | With the ground card's facilities inventory and builder, `node tools/course-rebuild.mjs --ground <ground> --from facilities --to facilities` builds locally, pairs the photographed sides with the candidate on the CPU, and gates copying on a recorded look. See [the facility stage](../tools/facility-pipeline/README.md). |
 | Read the facility evidence without opening Blender | `node tools/course-doctor.mjs --ground <ground> --ready facilities --private-root <checkout>` verifies the same candidate, photographs and comparison receipt. The result lists unresolved equipment positions and building use separately. |
 | The campus model as pictures, on the CPU | `blender --background --factory-startup --python tools/facility-pipeline/preview-facility-glb.py -- --manifest <facilities-v1.json> --out <dir>` |
+| Outdoor practice mats and their paving | A measured bay line may name a `matFootprintSurvey` alongside its `matInventory` in the layer decisions. The layers stage matches the survey’s ordered `centres` against the individual stations and carries `modelMetres` into the bay feature. The compiler validates those dimensions and both modes draw its oriented mats and paving. The map test compares all fifteen Tjusta footprints and both ends of the strip. For paving that follows terrain, use shared-edge subdivision and sample the ground inside each panel. Its footprint also excludes grass. [Survey format, dated measurements and uncertainty](../geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json) |
+| A road overlaps a correctly traced playing surface | Survey the travelled edges across two dated flights. An optional `reviewedRoads` entry in the context config identifies the source way, its original coordinates and the observed reaches. The normal compile regenerates the context before either mode reads it. Tjusta hole 6 checks the sand clearance. Roads beyond the observed reaches keep their original path and width. [Road observations](../tjustabuild/mapping/reviewed-roads.json) |
+| Dated wet width, dry crossings and far surveyed lakes | Review full-width banks against two dated flights and test the compiled reach in both modes. Keep the rest of each source way at its own evidence level. Far water needs a levelled survey polygon with its islands, a separate land-cover control and a real map bake. Cover the full visible shoreline and keep independent photo checks for its dry side. [Tjusta source review](../geo_data/course-v2/tjusta/water/review-2026-12-06/README.md) |
 | Lätt 3D: the map's pictures and its copy of the club's own buildings | `node tools/bake-map-land.mjs --ground <id>` verifies the input and published picture bytes against a ground receipt covering every routing. `--check` reports a stale receipt and `--force` recomputes the pictures. `node tools/bake-map-buildings.mjs` refreshes the club buildings. The rebuild runs both. |
 
 The six stages watch the code they run and nothing else: the stage adapter and the runner with every module they
@@ -436,6 +468,8 @@ bake.
 
 ### 6. The first look
 
+When water looks wider on the phone map, project normals through the observed bank pairs into the actual camera. Compare the coloured terrain and water mask separately. Ordinary lakes retain their shore treatment. The Tjusta 13 regression also checks ordinary lakes on both Bro Hof routings. [Measured map widths and crossing controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks.json)
+
 The release reviewer examines all routings in both modes. Each hole has a dated photograph, a tee view, an overhead view, a phone map and a native approach along the shot plan within 80 m of the pin. The plan also covers individual campus buildings, the range, practice greens, low-quality phone emulation and winter. The served build, source overlays and measured render cases must verify before the blind reviewer opens the pictures. An actionable observation blocks release until a repaired candidate receives a fresh look or evidence resolves the observation. The `pictures` and `verdict` steps run the process for changed advisory grounds as well as new ones. [Release pictures and the blind verdict](course-visual-review.md)
 
 ```sh
@@ -461,15 +495,25 @@ window loses its trees.
 on the same sample and put both scores in front of the owner; the gate is never loosened and no exception is
 written into it. An unseen sample can be used once.
 
+If the latest aerial and the laser disagree in a logging or construction area, carry that area as a negative example. A photo-presence round can calibrate the current leaf-on foliage test against a previous typed detector, then compare both locks on new holes. Tjusta preserved two failed trials, including the fresh-sample comparison, in its [tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
+
+When a render check calls a strip of ground dry, tie the checked pixels to the dated source. The hole 12 bend is wet on both surveyed flights. The release case also checks both banks and the dry reach on 15. [Tjusta controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/rendered-bend.json)
+
+The review and both render exports require a measurement or a documented source limitation on every fairway piece. Course Doctor reports the number of measured pieces and stations, names any missing work and gives the field observation needed for each unreadable cut. The reference check keeps an entirely source-limited piece open.
+
+For an apparent bump on a fairway outline, use the independent edge stations to cut cross-sections through the native height grid and published triangles. `tools/measure-fairway-sections.mjs` records heights, source hashes and spacing from the played ground. The [Tjusta sections](../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json) cover six stations at 0.5 m intervals.
+
 ### 8. Release build
 
 | Do | Tool |
 | --- | --- |
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
-| Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Pine canopy in the approach and original camera | The existing normal, repeat and removed-crown images must show needles across the width and height of each identified crown's visible area. A small isolated tuft fails. |
+| Bare trees in the winter release pictures | The native temporal camera inspects the actual broadleaf billboard materials in the playing area and distance. An opaque batch fails the capture and names the tree group. The existing summer and multisample paths keep their original coverage. |
+| Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Check a gallery view that still draws a picture | Run `BANVY_GPU=1 node tools/gfx-gallery.mjs --base <origin> --views <view-id>` for Detailed or `BANVY_GPU=1 node tools/map-gallery.mjs --url <origin>/ --views <view-id>` for Lätt. Each writes its failed view and error URL in the labelled `gallery.json`. An HTTP failure, browser console error or page exception fails either command. A loopback static server can return 404 on its own `GET /api/health` probe. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
+| A map building differs from the Detailed model | `node tools/check-course-quality.mjs --ground <id>` reports the building and changed fields, a missing building, or failure to draw faces at the measured terrain heights. |
 | A measured tree disappears during a rebuild | The vegetation stage checks measured trees and clear ground against its finished tree registry. For automatic trees it reports the nearest contributing candidate and its classification. The tree inventory and its source observation are stage inputs. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |
@@ -576,8 +620,13 @@ Each row is a fault that happened, and what stands in its way now.
 | Qualify a reference course | `node tools/course-doctor.mjs --ground <id> --ready reference --json` checks the same candidate, draw, review and public-journey evidence as release. Open source survey gates and unresolved facility facts also block reference qualification. Each row points to its source and next observation. The first actionable repair is listed before work that needs external evidence. | 1–9 |
 | Verify hardware boot coverage | On the current build, run `BANVY_GPU=1 node tools/gpu-pass.mjs --only <routing>[,<routing>] --steps boot-hi,boot-lo`. The reference Doctor matches the served player and prepared routing to the real WebGPU and WebGL2 results for both quality settings. Each result includes the actual adapter, routing, quality lock and rendered frames. | 8 |
 | Verify the final checkout and documentation | Run `node tools/course-rehearsal.mjs --ground <id> --ref HEAD --base origin/main` on the release commit. Simultaneous runs reserve separate short checkout paths. The actual checkout root, commit and tree are checked at the start and end. The reference Doctor checks the complete step list and individual log hashes, reports the first failed step, and compares the ground walkthrough and catalogue with their current generated content. The normal tools write their evidence under ignored output. | 6–9 |
+| Check a hole preview against the competition card | Open the phone map from its normal bookmark, browse during a round and change tees. The preview names the selected tee’s card metres, par and index. The active hole receives the score. The front, centre and back readouts measure directly from the player’s position. Run `node tools/check-map-round.mjs` against the local D1 Worker. [Tjusta card and camera measurements](courses/tjusta-walkthrough.md) |
 | Diagnose a failed rehearsal suite | The rehearsal reads the final test report from the last attempt. Course Doctor shows that assertion or failing test name alongside the hashed full log. | 8 |
 | Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
+| Keep the dates of the comparison flights on an ordinary rebuild | Set `reviewComparisons.sheets` and `reviewComparisons.sand` in the trace configuration. Each records its capture date and private rasters. Both ring reviewers see the date below each image. An explicit `--compare` overrides the stored flight for that run. | 3 |
+| Keep a reviewed fairway's identity after retraining | Match classified pieces to the routing's recorded footprints. A missing, split or absorbed piece needs a disposition before an old decision can follow it. A measured whole perimeter can reacquire a misplaced terminal. Limit its geographic extent when adjacent cuts already have independent evidence. | 3 |
+| Join a partially reviewed fairway to its retained edge | Inspect both banks where the review extent ends on the primary and comparison photographs. A new connector longer than one fit pixel (0.32 m), or longer than a tighter recorded uncertainty, stops the trace. Place the extent where the two fits meet on the photographed reach and retain the independent control stations. | 3 |
+| Decide which round tours to run on a release | `course-field-evidence.mjs --changed-from <commit>` reads pack, manifest, map-land and map-building changes, selects every routing on an affected ground and adds a different ground as a control. Shared map changes replay Tjusta and Bro Hof Stadium. Round and offline scenarios start in separate browser processes. | 9 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |
 | A tee or green in water, a tee on ground at a water's own level | the build's tests; `check-course-quality.mjs` | 4, 5 |
 | Ground in a pack that the phone map does not paint | `MAP_KNOWS` and its test on every pack | 5 |
@@ -587,7 +636,10 @@ Each row is a fault that happened, and what stands in its way now.
 | White stakes drawn across a hole's play, so Spela calls a ball on its own fairway or green out (Veckefjärden's 2nd, 3rd, 5th, 12th and 14th, found playing) | the quality gate, item 8: every tee shot and approach onto the hole's own ground replayed against the stakes (`tools/out-of-bounds-shots.mjs`) | 5 |
 | Ponds standing low inside their banks because the engine read its level from carved ground (Bro Hof, 24 November; Ängsö's 15th and four other grounds until 5 December) | the frontier carves no bed under a world (`worldCarvesWater`), and `check-prepared-water.mjs` sets every lake's level in Detaljerad 3D against the map's bake | 8 |
 | Water drawn past its outline onto a fairway, up a ditch or over a saddle into the next hollow, in both modes (Upsala's 3rd and 13th, Veckefjärden's 6th and 9th, Ängsö's 15th, found by the owner on 5 December) | the outline bounds the water: the band of its own precision and the ground mapped dry (`water-reach.mjs` `band`, `waterDryGround`), held by `water-reach.test.mjs` | 5 |
+| An ordinary water line remained where dated flights showed a vegetated drain on Tjusta’s eighth | The quality check reads each registered `reviewedStreams` survey, compares the packed reach and both players’ geometry with its source banks, and identifies the failing reach. A separate open reach and its measured wet width remain independent controls. | 5 |
+| The phone listed an extra crossing where two mapped water features meet | Follow the selected tee's played route through the actual water polygons. One continuous wet passage has one near bank and one far bank. Compare the phone's hole sheet with the measured banks and a dry interval between real crossings. [Tjusta and Bro Hof controls](../geo_data/course-v2/tjusta/water/review-2026-12-06/hole-13-phone-water-carry.json) | 8 |
 | A water outline that was a builder's sketch, a plate, a hand ring or a lake cut into pieces (every ground until 5 December) | `water-trace.mjs`: every body under the photos traced, looked at and blind-reviewed, its record drawn by every pack (`water-trace.node-test.mjs`) | 3 |
+| Close-mown range turf covers a measured vegetated channel. On Tjusta 308.05 m² of the bed disappeared under the old field polygon. | The grid compiler checks the range against the paired banks before writing the model. The quality check repeats the same calculation on the exported pack. Course Doctor identifies the source survey and the rebuild from layers to compile. A measured mown channel can carry its own observation. [Survey and independent transects](../geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json) | 4–5 |
 | A mapped surface painted by the ground and laid as a sheet as well | `mapped-surface-once.test.mjs`, on every published course | 5 |
 | A surface wrong at a distance for another reason | **a picture only** | 6 |
 | The water's reflection finding ground under an opaque sheet (Visby's 32 m squares, 27 November) | **a picture only**; compare `?waterreflect=0` | 6 |
@@ -644,13 +696,13 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | Ground | Holes | Outlines | Ring review | Trees | Quality gate | Walkthrough | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
-| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
+| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 18 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
 | `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 0 errors, 0 warnings | none | advisory, 4 open |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
+| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (tjusta-site-farm-silo-detailed: actionable visual fault still blocks release: The signed model stops its ladder too high. The free farm photograph and April footage distinguish the narrow rails down to 24.50 m RH2000 below the upper guard at 30.15 m. The rebuilt source implements these separate sections. Both actual players loaded the repaired models during local comparison. This signed candidate still contains the original mast.). Actionable views: tjusta-site-farm-silo-detailed, tjusta-site-farm-silo-mast-detailed, tjusta-site-farm-silo-map, tjusta-site-farm-silo-mast-map, tjusta-h15, tjusta-h03 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |
@@ -706,15 +758,17 @@ the best place to start improving it.
 - `tools/check-map-field.mjs` and two start-menu checks failed on 24 November for reasons older than Bro Hof;
   they have not been run again since.
 - Three of the twelve grounds have no walkthrough (Johannesberg, Norrfällsviken, Tortuna).
+
 Stage 1 records the checksum of each acquired local source. After verifying a refreshed download, run `record-artifact-checksum.mjs --ground <id> --path <repo-relative file>` to update every registration of that file. Course Doctor checks those bytes with `--ground <id> --ready sources`. The rebuild checks them after model inventory. The ordinary production source preflight also verifies them when run directly.
 
 A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.
-The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
 
 When a machine vegetation update changes canopy inputs or its course model, the pin step retains the preceding published ground for tree identities. The vegetation stage and Course Doctor compare IDs at unchanged coordinates. For a recovery from an already promoted bad candidate, pin the independently identified preceding ground with `pin-production.mjs --ground <id> --tree-baseline <ground-sha256>`.
 
-Run `pnpm deploy:cloudflare` to publish remote main manually. The root and Worker package commands both dispatch the ordinary Cloudflare workflow through the authenticated GitHub CLI and wait for its exact result. That workflow checks course evidence, tests the release, binds the deployed Git revision and checks the public site.
-
 Each blind hole overview has its native phone map and original tee, overhead and dated photo panels in the isolated review folder. The independent reviewer can inspect an ambiguous cut or a small channel at full scale. Standalone native approach sheets already supply that panel.
 
-A measured greenside crown or a confirmed false tree can be registered in the ground’s `vegetation/landmarks.json`. Course Doctor checks those coordinates against individual trees in the published ground. When promoting a reviewed tree population, the production workflow checks the same controls on the staged object tiles before it copies any files. A missed crown or a tree at a confirmed pole names the landmark and holds promotion. The independent held-out crown benchmark still evaluates the full placement method.
+The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
+
+Run `pnpm deploy:cloudflare` to publish remote main manually. The root and Worker package commands both dispatch the ordinary Cloudflare workflow through the authenticated GitHub CLI and wait for its exact result. That workflow checks course evidence, tests the release, binds the deployed Git revision and checks the public site.
+
+A photographed landmark that shapes a golf shot can be recorded in the ground’s `vegetation/landmarks.json`. Course Doctor checks coordinates against individual tree records in the registered ground. Promotion also checks the staged records when moving to reviewed tree placement. A missed crown or a tree on a confirmed lamp post names the coordinate and fails its check. The ordinary unseen-crown benchmark still measures the whole placement method.

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "scope": "Local release candidate with both Bro Hof routings and the independent Veckefjärden control.",
+  "loopback": "http://127.0.0.1:8856/",
+  "served": {
+    "entry": "/assets/main-CGf8zJv9.js",
+    "candidateDigest": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+    "rendererBuild": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+    "registeredWorkerProofSha256": "151ec1ccb21e49871373d89e204674294cccf961d6966d0a25bebf52a26366d8",
+    "filesChecked": 105,
+    "bytesChecked": 67613194,
+    "distMatchesWorker": true,
+    "campus": {
+      "glbSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "lightweightSha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
+      "retainedBuildingReplacements": [
+        "w48232863",
+        "w48232860",
+        "w189730445",
+        "w293867832"
+      ],
+      "surveyedParts": {
+        "farm-silo": {
+          "node": "Tjusta-FarmSilo",
+          "lightweightFaces": 96,
+          "detailedTriangles": 96,
+          "topRh2000M": 33.85
+        },
+        "farm-silo-mast": {
+          "node": "Tjusta-FarmSiloMast",
+          "lightweightFaces": 106,
+          "detailedTriangles": 106,
+          "topRh2000M": 36.51
+        }
+      }
+    },
+    "fullAssetReceiptSha256": "3ec87c06f9b00f360ee18a28b88b7ecc5112f36d7aecf634b3b07e8750c8e258",
+    "afterReceiptSha256": "a495e27240aa307bcbcdb96f5dfc47d0fc750552c4731f52fc9cb57240573041",
+    "beforeAfterAssetIdentity": true,
+    "d1Migrations": [
+      "0001_initial.sql",
+      "0002_active_rounds.sql",
+      "0003_social_and_course_stats.sql",
+      "0004_hcp_and_sharing.sql",
+      "0005_favorite_clubs.sql"
+    ],
+    "migrationReceiptSha256": "f33eaec9d1300fb39d75e920bb49ae74871b087a64682d959cdf63d487115363",
+    "favoriteSync": {
+      "status": "passed",
+      "checks": [
+        "new local account has no favorites",
+        "set favorite clubs through authenticated sync",
+        "second sign-in loads both clubs and their revision",
+        "older edit preserves newer clubs and revision"
+      ],
+      "receiptSha256": "10f34b5f5be895f053e915d4b5764070a611c3ecd775ca6bb3125c5ee971752d"
+    },
+    "publicEndpoints": {
+      "status": "passed",
+      "coverage": "Worker health, hub entry, service worker and prepared course assets",
+      "logSha256": "d1861c9dc3567d76b055188085c07e5c722b4d878867deb38931af905febf1be"
+    },
+    "completeFinalDist": {
+      "status": "identical",
+      "fileCount": 16237,
+      "bytes": 1083661485,
+      "orderedPathDigestPairsSha256": "127daac14f9e8025eef2c1627ca7f80e465fd8de84c20bddb7230366b59c0bd2",
+      "receiptSha256": "908a6c66dde0afd4885a51b5c6a4131cabe10abe43c4257e63e66a94728bd593"
+    },
+    "signedParentRegistrationSha256": "a5976b0363c030c44ac2ef7d1ed74e4a8634fe18fa2babeaf6aeff8e912d508a"
+  },
+  "field": {
+    "browser": "Chromium SwiftShader",
+    "status": "passed",
+    "coverage": "Full walking-round and offline circuits on each routing, including a real Detailed first frame and saved-course restart.",
+    "routes": {
+      "tjusta": {
+        "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "course": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a",
+        "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+        "startup": "74d6b3031e14ab41831f5cb0a57a6becc5692b62405aa9fc0c8680e315355016",
+        "revision": "41718c486a7cda09c565ff090f49694c2ad1ab84613cc74d5287a03a30c2c9db",
+        "startupPackCount": 9,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 40.1,
+          "desktop": 44.2
+        },
+        "offlineSavedFiles": 403,
+        "offlineMetreTiles": 6,
+        "elapsedSeconds": 320,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "9857b83ec02166a29befff70057b3a3d99e147a23fea088880a00481f87dc4d9",
+        "rawLogSha256": "fb6c9ccc36d1b24dc570a190e91c88075dd1140cfda9ffa42a9eadfb7f7bfab6"
+      },
+      "veckefjarden": {
+        "pack": "670762f057cad0b5bcfab957326b4da8ded3db6f4e812b6bb5cd43d88e503a86",
+        "course": "ea9f53a7864e04ee3e5faf2d88118bdb03ead085670c118a86cb460f288f9d33",
+        "ground": "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83",
+        "startup": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc",
+        "revision": "4da1ba314e9e6fa10ea09ecf38fbda04646677c0828db7bf9ee55c057422af51",
+        "startupPackCount": 9,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 41.2,
+          "desktop": 57.8
+        },
+        "offlineSavedFiles": 393,
+        "offlineMetreTiles": 8,
+        "elapsedSeconds": 359,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "5b52f63226907e8305c3528c236ba1f547ae480fe7ca28ab03ee406bf9fe4251",
+        "rawLogSha256": "e707ec4272702178c90a9981539cd47932bbad148efe53f5f1e861500ab4cdbf"
+      },
+      "bro-hof-stadium": {
+        "pack": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+        "course": "f901bb9533fff11415e191d00ee0cea3c192c5425b5f6e55ebef647bb5590dae",
+        "ground": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+        "startup": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c",
+        "revision": "7c4686b96ebbefa258c61c9b8c81335267a9f5dfff3017099c4c1695cc1027ac",
+        "startupPackCount": 7,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 50.8,
+          "desktop": 127.4
+        },
+        "offlineSavedFiles": 391,
+        "offlineMetreTiles": 11,
+        "elapsedSeconds": 567,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "3a75aa3bb773aa09fb3d784515972755c9b3826677f67109f7023b2a97f02de7",
+        "rawLogSha256": "59780a83c91b85eef311634ee52aac3078d5d49054c8879294d0648469a68fed"
+      },
+      "bro-hof-castle": {
+        "pack": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
+        "course": "6af8096d350062a0c096150763c4fc0888fa63067c7f500d092989c3642d684e",
+        "ground": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+        "startup": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c",
+        "revision": "a5018bf53df341cdd8e0bcd5f047a4868cd1aeed658aafa7531d6c70612375ad",
+        "startupPackCount": 7,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 48.3,
+          "desktop": 96.9
+        },
+        "offlineSavedFiles": 502,
+        "offlineMetreTiles": 9,
+        "elapsedSeconds": 503,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "86bbe1d1e512ab4b9ed13d81d849be3101170d535c47581e0c7c2ae49aed3f7e",
+        "rawLogSha256": "bfb3582632e28f315f7c19445618ee6f79383392dfda5354637e641b8198d39c"
+      }
+    }
+  },
+  "live": {
+    "browser": "Chromium ANGLE D3D11",
+    "status": "passed",
+    "checkCount": 14,
+    "target": "tjusta",
+    "control": "veckefjarden",
+    "elapsedSeconds": 78,
+    "toolSha256": "99801cab5a9c99238efb925f1f953b0d86ea3427946f3ff439fd1cc414d6b9dc",
+    "receiptSha256": "a8aee5f11aaff47c65a42d7ec80c542f46cf3bc724a407a27cea3d09b9962e67",
+    "rawLogSha256": "af42be20a5906517697f9bfa0da81c55807359c1d65a6c3b6b371b99dccee594"
+  },
+  "earlierFailedAttempts": [],
+  "before": {
+    "loopback": "http://127.0.0.1:8846/",
+    "previousRecord": "course-workflows/tjusta/local-worker-field-review-r4.json",
+    "previousRecordSha256": "6aaddfb1020033159723b29b034d13db3a4d58d6643508854b54280b7db86fad",
+    "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "course": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a",
+    "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "observation": "R4 completed the same four tours and native smoke on its own registered player and four-migration Worker; the original R4 Stadium red remains in its receipt."
+  }
+}

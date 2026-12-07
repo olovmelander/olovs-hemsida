@@ -4,9 +4,9 @@ import json
 
 import numpy as np
 from scipy import ndimage as nd
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
-from shapely.ops import linemerge, unary_union
+from shapely.ops import linemerge, split, unary_union
 
 import turf_tracing as tt
 
@@ -59,6 +59,20 @@ def _gradient(image, polygon, guide, normals, spacing):
 def seed_hash(poly):
     coords = json.dumps(tt.clean_rings(poly), separators=(',', ':')).encode('ascii')
     return hashlib.sha256(coords).hexdigest()
+
+
+def match_fairway_footprint(poly, hole, footprints, seen):
+    """Keep the identity of a mowing patch when a different component disappears or changes order."""
+    matches = []
+    for fid, (previous_hole, outline, _) in footprints.items():
+        if previous_hole == hole and outline.intersects(poly):
+            common = outline.intersection(poly).area
+            if common > .5 * (poly.area + outline.area - common):
+                matches.append(fid)
+    if len(matches) != 1 or matches[0] in seen:
+        raise ValueError(f'hole {hole} at {poly.centroid.wkt}: new, split or ambiguous fairway; review its footprint identity')
+    seen[matches[0]] = poly
+    return matches[0]
 
 
 def splice_reviewed_outline(prior, observed, extent, uncertainty):
@@ -137,7 +151,33 @@ def validate_perimeter_comparison(check, flights, primary_date, digest):
                    and (not f.get('sourceId') or f['sourceId'] == check.get('sourceId')) for f in flights)
     if (not matching or not path or not check.get('sourceId') or not check.get('captured')
             or check['captured'] == primary_date or not check.get('sha256') or digest(path) != check['sha256']):
-        raise ValueError('the reviewed fairway perimeter requires a dated, matching comparison flight')
+        raise ValueError('the reviewed fairway boundary requires a dated, matching comparison flight')
+
+
+def cut_reviewed_terminal(fairway, decision, image):
+    """Keep the playing side of a photographed finish without refitting the other banks."""
+    points = np.asarray(decision.get('points', []), dtype=float)
+    controls = np.asarray([decision.get('playingSide'), decision.get('excludedSide')], dtype=float)
+    if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 3 or not np.isfinite(points).all()
+            or controls.shape != (2, 2) or not np.isfinite(controls).all()
+            or not decision.get('reviewer') or not decision.get('reason')):
+        raise ValueError('incomplete reviewed fairway terminal or side landmarks')
+    line = LineString(points)
+    if not line.is_simple or line.length == 0:
+        raise ValueError('invalid photographed fairway terminal')
+    _, _, have = image.read(*line.buffer(decision['boundaryInterpretationUncertaintyMetres']).bounds, .5)
+    if not have.all():
+        raise ValueError('incomplete photo coverage around the reviewed terminal')
+    parts = list(split(fairway, line).geoms)
+    playing_side, excluded_side = map(Point, controls)
+    kept = [p for p in parts if p.contains(playing_side)]
+    removed = [p for p in parts if p.contains(excluded_side)]
+    if len(parts) != 2 or len(kept) != 1 or len(removed) != 1 or kept[0].equals(removed[0]):
+        raise ValueError('reviewed terminal must separate the two photographed side landmarks on this fairway')
+    rounded = Polygon(tt.clean_rings(kept[0])[0])
+    if not rounded.is_valid or rounded.is_empty or not rounded.contains(playing_side) or rounded.covers(excluded_side):
+        raise ValueError('reviewed terminal fails at published precision')
+    return rounded
 
 
 def validate_decisions(arcs, poly, source_id, captured, raster_sha):

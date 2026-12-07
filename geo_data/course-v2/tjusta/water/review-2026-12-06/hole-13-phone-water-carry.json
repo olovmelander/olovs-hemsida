@@ -1,0 +1,252 @@
+{
+  "baseline": {
+    "releaseCandidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "mapRevision": "ade237dc5d93aef94c30e435980545e2bbe1d3e82d97d43362401bca95087d16"
+  },
+  "proposal": {
+    "status": "Local software-browser test, using the ordinary Vite app on the unchanged R4 public data. A release needs its own native verdicts.",
+    "mapMeasureSha256": "0e4efc99c24641933dbbeb75544a7595858695864ab7a1f66c6a562c289c8350"
+  },
+  "nativePhone": {
+    "action": "Open the normal map at hole 13 on the yellow tee, then tap the hole header to read Hålet.",
+    "viewportCssPx": [
+      412,
+      915
+    ],
+    "deviceScaleFactor": 2,
+    "results": {
+      "baseline": {
+        "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "sheetScreenshotSha256": "c9f56cbe7726e38ac1f142d6aa28408edb24d3d596ce70fb48c238a375002edd",
+        "mapScreenshotSha256": "b495c3b20229fce0db5d81fde7792f7376d2fe3cf43a0688fecce89aff92ab33",
+        "actualRows": [
+          "Vatten, mitt i79 mförbi 92 m",
+          "Vatten, mitt i106 mförbi 111 m",
+          "Vatten, mitt i111 mförbi 112 m",
+          "Bunker, vänster208 mförbi 215 m",
+          "Bunker, höger215 mförbi 229 m"
+        ],
+        "pageErrors": []
+      },
+      "proposed": {
+        "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "sheetScreenshotSha256": "e52cd847dc9c049b9a267bb6881d3eccda948c17250b716516b3cd5e683f3a67",
+        "mapScreenshotSha256": "a252b4ea067547c49c030f156ad7c90da81d87e9653f425bc6c286dd9998f880",
+        "actualRows": [
+          "Vatten, mitt i79 mförbi 92 m",
+          "Vatten, mitt i106 mförbi 112 m",
+          "Bunker, vänster208 mförbi 215 m",
+          "Bunker, höger215 mförbi 229 m",
+          "Vatten, höger259 m"
+        ],
+        "pageErrors": []
+      }
+    },
+    "gameOnlyComparison": {
+      "path": "docs/courses/images/tjusta-h13-map-carry-before-after.jpg",
+      "sha256": "8976521cbf760eb4c5f252be9636aec1d950d3377800cd74fe3e2253438cae29",
+      "cropInBoth824x1830Screenshots": [
+        28,
+        905,
+        796,
+        1475
+      ]
+    }
+  },
+  "source": "The surveyed reach and its continuation meet on the selected route. Their intervals overlap by 1.06 mm. There are 14.616 m of dry ground between the preceding crossing and this one.",
+  "teeTests": {
+    "tjusta": {
+      "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+      "holes": 18,
+      "teeRoutes": 36,
+      "changedTeeRoutes": [
+        [
+          13,
+          1
+        ]
+      ],
+      "routesWithWater": 17,
+      "identicalRoutesWithWater": 16,
+      "unchangedWaterExamples": [
+        {
+          "hole": 5,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              145.639,
+              307.893,
+              "mitt"
+            ]
+          ]
+        },
+        {
+          "hole": 7,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              382.068,
+              383.069,
+              "mitt"
+            ]
+          ]
+        }
+      ]
+    },
+    "bro-hof-castle": {
+      "packSha256": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
+      "holes": 18,
+      "teeRoutes": 72,
+      "changedTeeRoutes": [],
+      "routesWithWater": 9,
+      "identicalRoutesWithWater": 9,
+      "unchangedWaterExamples": [
+        {
+          "hole": 5,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              71.496,
+              72.552,
+              "mitt"
+            ]
+          ]
+        },
+        {
+          "hole": 9,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              457.821,
+              466.463,
+              "mitt"
+            ]
+          ]
+        }
+      ]
+    },
+    "bro-hof-stadium": {
+      "packSha256": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+      "holes": 18,
+      "teeRoutes": 90,
+      "changedTeeRoutes": [],
+      "routesWithWater": 63,
+      "identicalRoutesWithWater": 63,
+      "unchangedWaterExamples": [
+        {
+          "hole": 1,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              94.433,
+              null,
+              "höger"
+            ]
+          ]
+        },
+        {
+          "hole": 2,
+          "teeIndex": 1,
+          "waterFrontCarrySide": [
+            [
+              350.76,
+              null,
+              "höger"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "admission": {
+    "command": "node packages/course-workflow/cli.mjs check-new --base-ref a511f56e",
+    "exitCode": 1,
+    "requiresNativeMapReview": [
+      "angso",
+      "bro-hof",
+      "johannesberg",
+      "lidingo",
+      "norrfallsviken",
+      "puttom",
+      "ribbingsfors",
+      "tjusta",
+      "tortuna",
+      "upsala",
+      "veckefjarden",
+      "visby"
+    ]
+  },
+  "standaloneMainComparison": {
+    "baseSha": "0a7566855ba1e11db753ae1058ec0240883a6ead",
+    "comparison": "Decode the 16 indexed GPK files and build the published map course. Replay each tee and played route with code exported from the immutable Git object for the original map module and its imports, then the proposed module. Compare all water records, plus the normal five displayed hazards including bunkers. The intervening water-survey tooling merge did not change any pack or the map module.",
+    "holes": 252,
+    "teeRoutes": 1098,
+    "teeRoutesWithWater": 470,
+    "changes": 2,
+    "limits": "Tee origins only. The R4 reference pack contains more detailed bank data than public Tjusta on this main revision. The normal native release check still applies.",
+    "runtimeBaseSha": "b1499b351d3edd5bea679c1a9fb42df458c6f213",
+    "oldMapMeasureGitBlob": "a1f678a5ce8a2b804117f8e70fcf380e5983cb1f",
+    "newMapMeasureGitBlob": "943fce9a92198458253080e0ef753af1964d7861",
+    "unchangedTeeRoutes": 1096,
+    "normalFiveRowListsChanged": 2,
+    "waterControls": [
+      {
+        "course": "angso",
+        "hole": 17,
+        "teeIndex": 1,
+        "previousCrossingsMetres": [
+          [
+            11.612,
+            47.578
+          ],
+          [
+            25.282,
+            31.435
+          ]
+        ],
+        "proposedCrossingsMetres": [
+          [
+            11.612,
+            47.578
+          ]
+        ]
+      },
+      {
+        "course": "veckefjarden",
+        "hole": 9,
+        "teeIndex": 1,
+        "previousCrossingsMetres": [
+          [
+            99.742,
+            99.954
+          ],
+          [
+            100.219,
+            102.057
+          ],
+          [
+            100.704,
+            102.709
+          ],
+          [
+            109.779,
+            111.939
+          ]
+        ],
+        "proposedCrossingsMetres": [
+          [
+            99.742,
+            99.954
+          ],
+          [
+            100.219,
+            102.709
+          ],
+          [
+            109.779,
+            111.939
+          ]
+        ]
+      }
+    ]
+  }
+}

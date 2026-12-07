@@ -8,6 +8,15 @@ import { caseProblems } from './render-cases.mjs';
 import { identity, sha } from './visual-candidate.mjs';
 const require = createRequire(import.meta.url);
 const digest = /^[a-f0-9]{64}$/;
+// x points east, z points south. The map uses viewing direction clockwise from north
+// and tilt from vertical. The same calculation also checks the camera it actually used.
+export function siteCameraAngles({pos,look} = {}) {
+  if (![pos,look].every(point => point?.length===3 && point.every(Number.isFinite))) return null;
+  const dx=look[0]-pos[0], dz=look[2]-pos[2], horizontal=Math.hypot(dx,dz);
+  if (!horizontal || pos[1]<=look[1]) return null;
+  return {bearing:Math.atan2(dx,-dz), tilt:Math.atan2(horizontal,pos[1]-look[1])};
+}
+
 export function decodeReviewImage(bytes) {
   const { PNG, jpegjs } = require('playwright-core/lib/utilsBundle');
   return bytes[0] === 137 ? PNG.sync.read(bytes) : jpegjs.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 120 });
@@ -247,6 +256,11 @@ export function reviewReportProblems(report, { candidate, views }, dir) {
     if ((view.kind === 'detailed' || view.kind === 'winter-campus') && !detailedSiteFits(view,s.camera))
       problems.push(view.id + ': measured site top and base do not fit the detailed camera');
     if (view.kind === 'map') {
+      const paired=list.find(other=>other.id===view.id.replace(/-map$/, '-detailed'));
+      const detailedAngles=siteCameraAngles(paired?.camera ?? {}), mapAngles=siteCameraAngles(s.camera ?? {});
+      if (!detailedAngles || !mapAngles || Math.cos(detailedAngles.bearing-mapAngles.bearing)<Math.cos(Math.PI/180) ||
+          Math.abs(detailedAngles.tilt-mapAngles.tilt)>Math.PI/180)
+        problems.push(view.id + ': map and detailed site cameras show different sides or elevations');
       const [width, height] = s.camera?.viewport ?? [],
         box = s.camera?.projected;
       if (
@@ -263,19 +277,27 @@ export function reviewReportProblems(report, { candidate, views }, dir) {
         problems.push(view.id + ': measured site does not fit the map camera');
     }
     if (
-      view.kind === 'approach' &&
+      (view.kind === 'approach' || view.kind === 'phone-low-approach') &&
       (!s.camera ||
         !Number.isFinite(s.camera.distance) ||
         s.camera.distance <= 0 ||
         s.camera.distance > 80.1 ||
-        !s.camera.fromShotPlan ||
+        !s.camera.fromShotPlan || s.camera.shotGuide !== false ||
         !(s.camera.tee === 'player-default' || (Number.isInteger(s.camera.tee) && s.camera.tee >= 0)) ||
         ![s.camera.pin, s.camera.surveyedPin].every((p) => p?.length === 2 && p.every(Number.isFinite)) ||
         Math.hypot(s.camera.pin[0] - s.camera.surveyedPin[0], s.camera.pin[1] - s.camera.surveyedPin[1]) > 1)
     )
       problems.push(view.id + ': approach missing its measured shot-plan position');
-    if (view.kind === 'phone-low' && (s.device !== 'browser-emulation' || s.quality !== 'low'))
+    if (view.kind.startsWith('phone-low') && (s.device !== 'browser-emulation' || s.quality !== 'low'))
       problems.push(view.id + ': undocumented device or quality');
+    if (view.kind === 'phone-low' && s.shotGuide !== true) problems.push(view.id + ': mobile player view lost its shot guide');
+    if (view.kind === 'phone-low-approach') {
+      const {flag,viewport,greenInFrame}=s.camera??{};
+      if (viewport?.[0]!==view.width || viewport?.[1]!==view.height || !Number.isFinite(greenInFrame) || greenInFrame<=0 || greenInFrame>1 ||
+          flag?.length!==4 || !flag.every(Number.isFinite) || flag[0]<0 || flag[1]<0 || flag[2]>view.width || flag[3]>view.height ||
+          flag[2]-flag[0]<1 || flag[3]-flag[1]<1)
+        problems.push(view.id + ': green or rendered flag missing from the low-phone approach');
+    }
     if (view.kind.startsWith('winter-') && !s.winter) problems.push(view.id + ': winter setting unverified');
   }
   return problems;

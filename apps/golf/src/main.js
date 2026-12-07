@@ -1,6 +1,11 @@
 import { createBagEditor } from './ui/bag-editor.mjs';
+import { polygonSignedDistance, pointInPolygon } from './engine/polygon-geometry.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
+import { rangeMowing } from './engine/range-mowing.mjs';
+import { RANGE_POLE_COLOUR, rangePoleFaces, practiceFlagFaces } from './engine/range-poles.mjs';
+import { CAR_ROOFS, surveyedParkingSpots } from './engine/surveyed-parking.mjs';
+import { matLineFaces, measuredMatLine } from './engine/range-mat-line.mjs';
 
 /* ===========================================================================
    Ängsö Golfklubb — a course on a Mälaren peninsula at Stora Bodarna.
@@ -67,7 +72,7 @@ import { TAU, clampf, hyp, lerp, smooth, rightOf, polyLen, alongLine, lineBearin
    threshold, or feeds a smoothstep that has saturated, passes the threshold
    and stops paying for an answer it would not use. */
 import { ringSDIndexed as ringSD, distToLineIndexed as distToLine, inRingIndexed } from './engine/ring-index.mjs';
-import { bakeImpostorAtlas, createImpostorMaterial, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
+import { bakeImpostorAtlas, createImpostorMaterial, setBareBranchBlending, inspectBareBranchBlending, createImpostorGeometry, impostorDebugMode, impostorBend } from './engine/tree-impostor.mjs';
 import { makeGhibliFoliageMaterial, makeGhibliBirchBarkMaterial, setFoliageLighting, foliageBack, barkSurface, shadeShrubSprigs } from './engine/ghibli-foliage-material.mjs';
 import { treeTemplateBounds, includeTreeBounds } from './engine/tree-bounds.mjs';
 import { drawOutOfBoundsOverlay } from './engine/ob-map-overlay.mjs';
@@ -93,6 +98,7 @@ import { buildCoastalWater, buildSeaShoreField, SEA_SHORE } from './engine/coast
 import { coastalWorldBounds, seaLevelInWorld, excludeOceanFromFlatWater } from './engine/coastal-runtime.mjs';
 import { createCoastalTerrainMask } from './engine/coastal-terrain-mask.mjs';
 import { buildGroundSurfaceFeatures, mappedPathSurface, isTurfRangeTarget, mappedLineHalfWidth } from './engine/surface-features.mjs';
+import { fittedTransportLine } from './engine/transport-line.mjs';
 import { roadSurface, parkingSurface, splitRoadCoverage } from './engine/road-surface.mjs';
 import { createRoadAsphalt, createRoadGravel, createBridgeFinish, loadBridgeRelief, createRetainingWallFinish, loadBankGranite } from './engine/road-material.mjs';
 import { measuredRoofGeometry } from './engine/measured-roof.mjs';
@@ -173,7 +179,6 @@ import { createPackedGroundDetailTexture } from './engine/ground-detail-upload.m
 import { bindCameraGestureInterrupt } from './engine/camera-gesture-interrupt.mjs';
 import { renderActivePipeline as renderPipeline } from './engine/active-render-pipeline.mjs';
 import { smoothShore, curveShore } from './engine/ring-smoothing.mjs';
-import { fitLine } from './engine/exact-class-sdf.mjs';
 import { smoothMownEdges } from './engine/ring-smoothing.mjs';
 import { deriveTeeBearings, inferSynthTeePads } from './engine/tee-pads.mjs';
 import { deriveTeePlayingPositions } from './engine/tee-playing-position.mjs';
@@ -536,7 +541,9 @@ if (SURR) {
      bench and shallows, a sea lays a plane across the whole world. */
   for (const w of SURR.water) {
     if (!Number.isFinite(w.level) || !Array.isArray(w.ring) || w.ring.length < 3) continue;
-    M.water.push({ id: w.id, name: w.name || null, ring: w.ring, level: w.level, isLake: false, isSea: false, kind: w.kind, surr: true });
+    M.water.push({ id: w.id, name: w.name || null, ring: w.ring, level: w.level, isLake: false, isSea: false, kind: w.kind, surr: true,
+      ...(w.surveyedBreak ? { surveyedBreak: true } : {}),
+      ...(WATER_ISLANDS_ON && w.innerRings?.length ? { innerRings: w.innerRings } : {}) });
     SURR_STATS.water++;
   }
   M.infra.landuse = (M.infra.landuse || []).concat(SURR.landuse.map(l => ({ ...l, surr: true })));
@@ -982,6 +989,7 @@ function reachWaters(bodies, heightAt, near = null) {
     for (const w of M.water) {
       if (w.stream || !w.ring?.length) continue;
       if (CONTINUOUS_OCEAN && w.isSea) { w.level=SEA_WORLD_LEVEL; continue; }
+      if (w.surveyedBreak) { w.exactShore = true; continue; }
       const reviewed = SCENERY?.reviewedWaterLevel?.(w, groundProbe, TERRAIN_PREVIEW.bridge.verticalDatumOffsetMetres);
       if (reviewed) {
         w.level = reviewed.level;
@@ -1187,7 +1195,7 @@ function reachWaters(bodies, heightAt, near = null) {
     for (const group of ['roads', 'tracks', 'paths', 'railway']) {
       for (const item of M.infra[group] || []) {
         if (!(item?.line?.length > 2)) continue;
-        item.line = fitLine(item.line, { cornerDeg: 60, chordError: 0.05 });
+        item.line = fittedTransportLine(item.line);
         linesCurved++;
       }
     }
@@ -1213,9 +1221,14 @@ for (const r of M.scenery.bunkers) { const q = { ring: r, bb: ringBBox(r) }; BI.
 const MOWN_BANK_ON = new URLSearchParams(location.search).get('mownbanks') !== '0';
 const MOWN_BANKS = MOWN_BANK_ON && SCENERY?.mownBanks?.length ? mownBankWaters(M.water, SCENERY.mownBanks, inRingIndexed) : null;
 for (const w of M.water) { const q = { ring: w.ring, bb: ringBBox(w.ring), level: w.level, isLake: w.isLake, isSea: w.isSea, vegetatedBank: w.vegetatedBank,
-  ...(w.innerRings?.length ? { innerRings: w.innerRings } : {}), ...(MOWN_BANKS?.marked.has(w) ? { mownBank: MOWN_BANKS.marked.get(w) } : {}) }; WI.add(q, q.bb, 30); }
-for (const [k, rs] of Object.entries(M.veg))
-  for (const r of rs) { const q = { ring: r, bb: ringBBox(r), kind: k }; VI.add(q, q.bb, 6); }
+  ...(w.surveyedBreak ? { surveyedBreak: true } : {}), ...(w.innerRings?.length ? { innerRings: w.innerRings } : {}), ...(MOWN_BANKS?.marked.has(w) ? { mownBank: MOWN_BANKS.marked.get(w) } : {}) }; WI.add(q, q.bb, 30); }
+for (const [kind, areas] of Object.entries(M.veg)) {
+  for (const area of areas) {
+    const ring = area.ring ?? area;
+    const q = { ring, innerRings: area.innerRings, bb: ringBBox(ring), kind };
+    VI.add(q, q.bb, 6);
+  }
+}
 for (const p of M.infra.paths.concat(M.infra.tracks)) {
   const q = { line: p.line, bb: ringBBox(p.line), w: mappedLineHalfWidth(p, p.kind === 'track' ? 1.7 : p.kind === 'service' ? 1.9 : 1.5) };
   PI.add(q, q.bb, Math.max(6, q.w + 2));
@@ -1240,7 +1253,7 @@ for (const b of M.infra.buildings) { const q = { ring: b.ring, bb: ringBBox(b.ri
 for (const p of (M.infra.parking || [])) { const q = { ring: p.ring, bb: ringBBox(p.ring) }; II.add(q, q.bb, 8); }
 for (const f of M.scenery.mappedFeatures || []) { const ring = f.rings?.[0]; if (ring) { const q = { ring, bb: ringBBox(ring) }; II.add(q, q.bb, 1); } }
 const LI = new Grid();      // landuse: fields, gardens, industry -- ground tint and scatter policy
-for (const l of (M.infra.landuse || [])) { const q = { ring: l.ring, bb: ringBBox(l.ring), kind: l.kind, appearanceSeed: l.appearanceSeed }; LI.add(q, q.bb, 6); }
+for (const l of (M.infra.landuse || [])) { const q = { ring: l.ring, innerRings: l.innerRings, bb: ringBBox(l.ring), kind: l.kind, appearanceSeed: l.appearanceSeed }; LI.add(q, q.bb, 6); }
 const SI = new Grid();      // traced surroundings: clear-fells, the machinery yard, the hayfields
 if (M.surround) {
   for (const ring of (M.surround.clearfells || [])) { const q = { ring, bb: ringBBox(ring), kind: 'cut' }; SI.add(q, q.bb, 6); }
@@ -1484,7 +1497,7 @@ function microClass(x, z) {
   for (const f of FI.at(x, z)) { const sd = ringSD(x, z, f.ring); if (sd < 4) fair = Math.max(fair, 1 - smooth(-2, 4, sd)); }
   for (const v of VI.at(x, z)) {
     if (v.kind !== 'forest' && v.kind !== 'wood') continue;
-    const sd = ringSD(x, z, v.ring);
+    const sd = polygonSignedDistance(x, z, v, ringSD);
     if (sd < 0) forest = Math.max(forest, 1);
   }
   const mown = Math.max(green, tee, fair);
@@ -1788,7 +1801,7 @@ function groundAt(x, z, h, { surfacesOwned = false } = {}) {
   const EDGE = 6;
   const coverOf = ring => 1 - smooth(-EDGE, EDGE, ringSD(x, z, ring, EDGE + 2));
   for (const q of LI.at(x, z)) {
-    const cover = coverOf(q.ring);
+    const cover = 1 - smooth(-EDGE, EDGE, polygonSignedDistance(x, z, q, ringSD, EDGE + 2));
     if (cover <= 0) continue;
     if (q.kind === 'farmland' || q.kind === 'farmyard') {
       const k = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
@@ -2494,7 +2507,7 @@ lightingEnvironment.setPreset(INITIAL_NU ? `${INITIAL_PRESET}:${JSON.stringify(I
    drawn and their impostors are baked again from the wood alone, at the next frame, so a bake never
    runs inside a compile (applyBareTrees). The ice on a lake takes the light level snow takes. */
 const WINTER = { snow: false, bare: false, bareDrawn: false, rebake: false, rebakes: 0, rebakeMs: 0,
-  crowns: [], cover: [], water: [], impostors: [] };
+  crowns: [], cover: [], water: [], impostors: [], temporalBranches: [] };
 const uIceLight = uniform(new THREE.Color(1, 1, 1));
 function applyWinter(p) {
   WINTER.snow = SNOW_ON && (p.snow ?? 0) > 0.5;
@@ -2507,12 +2520,21 @@ function applyWinter(p) {
   uIceLight.value.copy(sun.color).multiplyScalar(sun.intensity * sunUp)
     .add(hemi.color.clone().multiplyScalar(hemi.intensity)).multiplyScalar(1 / Math.PI);
 }
+function treeImpostorMaterial(atlas, options) {
+  const material = createImpostorMaterial(atlas, options);
+  if (TEMPORAL_AA && atlas.foliage && isBroadleaf(atlas.foliage.key)) {
+    WINTER.temporalBranches.push(material);
+    if (WINTER.bareDrawn) setBareBranchBlending(material, true);
+  }
+  return material;
+}
 function applyBareTrees() {
   if (!WINTER.rebake || !TREE_LOD.ready) return;
   WINTER.rebake = false;
   const started = performance.now(), bare = WINTER.bare;
   for (const im of WINTER.crowns) im.visible = !bare;
   for (const { atlas, args } of WINTER.impostors) bakeImpostorAtlas(renderer, { ...args, into: atlas, bare });
+  for (const material of WINTER.temporalBranches) setBareBranchBlending(material, bare);
   WINTER.bareDrawn = bare;
   WINTER.rebakes++;
   WINTER.rebakeMs = Math.round(performance.now() - started);
@@ -3009,12 +3031,19 @@ const SHORE_BED = L(0x6e6650);
    two agree instead of meeting at a colour step. Terrain alone cannot rescue the
    class: a sweep of flatness and basin-floor tests over five coastal grounds
    found no setting that keeps the real water while dropping the false. */
-const farSurveyedWater = (x, z, h) => {
+const hasSurveyedVistaWater = Boolean(SURR?.water.some(body => body.surveyedBreak));
+const farSurveyedWater = (x, z, h, requireBreak) => {
+  if (requireBreak && !hasSurveyedVistaWater) return false;
   for (const w of WI.at(x, z)) {
-    if (w.stream) continue;
-    if (ringSD(x, z, w.ring) < 0 && h < w.level + 0.5) return true;
+    if (w.stream || (requireBreak && !w.surveyedBreak)) continue;
+    if (!inRingIndexed(x, z, w.ring)) continue;
+    if (w.innerRings?.some(ring => inRingIndexed(x, z, ring))) {
+      if (w.surveyedBreak) return false;
+      continue;
+    }
+    if (h < w.level + 0.5) return true;
   }
-  return typeof terrainV2.isFlatWaterAt === 'function' && terrainV2.isFlatWaterAt(x, z);
+  return !requireBreak && typeof terrainV2.isFlatWaterAt === 'function' && terrainV2.isFlatWaterAt(x, z);
 };
 function vistaGround(x, z, h, dx, Hf) {
   const sl = Math.hypot(Hf(x + dx, z) - h, Hf(x, z + dx) - h) / dx;
@@ -3032,9 +3061,9 @@ function vistaGround(x, z, h, dx, Hf) {
   const lc = landAt(x, z);
   const trees = isTreeClass(lc);
   /* the class alone never paints water; something that measured the ground must agree */
-  const wet = lc === LANDCOVER.WATER && farSurveyedWater(x, z, h);
+  const wet = farSurveyedWater(x, z, h, lc !== LANDCOVER.WATER);
   let base;
-  if (lc === LANDCOVER.UNKNOWN || (lc === LANDCOVER.WATER && !wet)) {
+  if (!wet && (lc === LANDCOVER.UNKNOWN || lc === LANDCOVER.WATER)) {
     const t = clampf((h - 24) / 150, 0, 1);
     base = C.forest.map((v, k) => lerp(lerp(v, C.rough[k], t * 0.5), C.rock[k], rocky * 0.8));
   } else if (wet) {
@@ -3059,7 +3088,7 @@ function vistaGround(x, z, h, dx, Hf) {
     return q.kind === 'piste' ? base.map((v, k) => lerp(v, C.fescue[k], 0.8)) : base.map((v, k) => lerp(v, C.fair[k], 0.8));
   }
   for (const q of LI.at(x, z)) {
-    if (ringSD(x, z, q.ring) > 0) continue;
+    if (polygonSignedDistance(x, z, q, ringSD) > 0) continue;
     if (trees || wet) break;   /* landuse never tints water; a refused cell is land */
     if (q.kind === 'farmland' || q.kind === 'farmyard') {
       const k2 = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
@@ -3391,34 +3420,7 @@ const under = (R, by) => ({ x0: R.x0 + by, x1: R.x1 - by, z0: R.z0 + by, z1: R.z
      DRAW comes from here. `?edges=pair` is every course as it was: the A/B
      control and the way back. */
   const exactEdges = requestedSurfaceEdges(location.search) === 'exact' && TERRAIN_PREVIEW.ready;
-  /* WHICH WAY A RANGE IS MOWN: away from its tee line. The tee end is measured
-     where a course has one (scenery.rangeTee), else it is the end you walk to from
-     the clubhouse -- the rule the target flags already use -- and with neither,
-     the field's own long axis. The sign does not matter to a mowing pass. */
-  const rangeMowing = (M.scenery.range || []).map(entry => {
-    const ring = entry?.ring || entry;
-    if (!(ring?.length >= 3)) return null;
-    const cen = centroidOf(ring);
-    let from = M.scenery.rangeTee || null;
-    if (!from) {
-      const B = M.infra.buildings || [];
-      const cb = B.find(q => q.amenity === 'clubhouse') || B.find(q => q.name && /golfklubb|klubbhus/i.test(q.name));
-      if (cb?.ring?.length) {
-        const ref = centroidOf(cb.ring);
-        let bd = Infinity;
-        for (const p of ring) { const d = hyp(p, ref); if (d < bd) { bd = d; from = p; } }
-      }
-    }
-    let axis = from ? [cen[0] - from[0], cen[1] - from[1]] : null;
-    if (!axis || Math.hypot(axis[0], axis[1]) < 20) {
-      let sxx = 0, szz = 0, sxz = 0;
-      for (const p of ring) { const dx = p[0] - cen[0], dz = p[1] - cen[1]; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; }
-      const angle = 0.5 * Math.atan2(2 * sxz, sxx - szz);
-      axis = [Math.cos(angle), Math.sin(angle)];
-    }
-    return { ring, axis };
-  }).filter(Boolean);
-  groundAtlas = createGroundAtlas({ CORE, HOLES, features, res: 1, ranges: rangeMowing,
+  groundAtlas = createGroundAtlas({ CORE, HOLES, features, res: 1, ranges: rangeMowing(M.scenery, M.infra.buildings),
     canopyFloor: SCENERY?.canopyFloor ? M.cover : null,
     edges: exactEdges ? 'exact' : 'pair',
     /* the shorelines AS DRAWN (curved above), for the damp bank beside them */
@@ -4080,7 +4082,7 @@ if (SCENERY?.loadFacilitiesBeforeSurfaces) await installFacilityArchitecture();
       : isSand ? shadeSand
         : isMat ? () => ({ col: L(0x43675a), det: 2.4, bmp: 0.04, gls: 0.1, str: 0 })
           : kind === 'range_tee_pad' ? shadeTee()
-            : () => ({ col: kind === 'range_target_surface' ? [0.62, 0.62, 0.58] : C.gravel.slice(), det: 1, bmp: 0.1, gls: 0.12, str: 0 });
+            : () => ({ col: kind === 'range_target_surface' ? (material === 'dark-marker' ? L(0x45473c) : [0.62, 0.62, 0.58]) : C.gravel.slice(), det: 1, bmp: 0.1, gls: 0.12, str: 0 });
     // The 3.5 cm separation from the platform is a rendering estimate, not a
     // surveyed mat thickness. Keep the exact quad; never sink its boundary.
     const g = surfaceMesh(polygons, isMat ? 0.12 : 0.085, isMat ? 0.5 : 1.0, shade, false);
@@ -4112,6 +4114,12 @@ const PARKING_RENDER_PROOFS = [];
     renderer: 'terrain' })));
   const posts = [];
   for (const p of lots) {
+    if (p.observedCars) {
+      for (const { id, c: [x,z], yaw, roof } of surveyedParkingSpots(p)) {
+        carSpots.push({ id, x, z, yaw, roof, h: terrainH(x,z) + 0.05 });
+      }
+      continue;
+    }
     /* an entrance square is gravel without cars, and a motorhome lot gets its
        motorhomes from the scenery batch instead of cars */
     if (M.infra.objectPlacement === 'mapped-only' || p.cars === false || p.vehicles === 'motorhome') continue;
@@ -4154,7 +4162,7 @@ const PARKING_RENDER_PROOFS = [];
    built in Blender) in the same places, its body in the same three paints with
    a little of each car's own, two instanced draws; ?props=0 is the boxes */
 const PARKED_CARS_MODELLED = new URLSearchParams(location.search).get('props') !== '0';
-const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== 'mapped-only'
+const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && (M.infra.objectPlacement !== 'mapped-only' || carSpots.length)
   ? loadPaintedProp({ asset: PARKED_CAR_ASSET, baseUrl: import.meta.env.BASE_URL })
     .catch(error => { console.warn('parked car:', error.message); return null; })
   : Promise.resolve(null);
@@ -4177,8 +4185,9 @@ const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== '
       const pick = hash2(Math.round(csp.x * 5), Math.round(csp.z * 5));
       const bucket = pick < 0.55 ? 0 : pick < 0.85 ? 1 : 2;
       /* each bucket's two paints, and a little of each car's own between them */
-      const colour = new THREE.Color(PAINTS[bucket][0]).lerp(new THREE.Color(PAINTS[bucket][1]), hash2(k, 31) * (bucket === 2 ? 1 : 0.35));
-      const sc = 0.94 + hash2(k, bucket) * 0.14;
+      const colour = csp.roof ? new THREE.Color(CAR_ROOFS[csp.roof])
+        : new THREE.Color(PAINTS[bucket][0]).lerp(new THREE.Color(PAINTS[bucket][1]), hash2(k, 31) * (bucket === 2 ? 1 : 0.35));
+      const sc = csp.roof ? 1 : 0.94 + hash2(k, bucket) * 0.14;
       return { colour, matrix: new THREE.Matrix4().compose(new THREE.Vector3(csp.x, csp.h, csp.z),
         new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), csp.yaw), new THREE.Vector3(sc, sc, sc)) };
     });
@@ -4188,23 +4197,23 @@ const PARKED_CAR_LOADING = PARKED_CARS_MODELLED && M.infra.objectPlacement !== '
   } else if (carSpots.length) {
     const body = mergeGeos([(() => { const g = new THREE.BoxGeometry(1.76, 0.6, 4.35); g.translate(0, 0.58, 0); return g; })(),
                             (() => { const g = new THREE.BoxGeometry(1.6, 0.52, 2.05); g.translate(0, 1.12, -0.15); return g; })()]);
-    const PALETTES = [[0xd8d9d6, 0xb4b6b8], [0x2b2d30, 0x6f7275], [0x7e2a24, 0x2a3a55]];
-    const buckets = [[], [], []];
+    const palette = [0xd8d9d6, 0x2b2d30, 0x7e2a24];
+    const buckets = new Map();
     for (const csp of carSpots) {
       const k = hash2(Math.round(csp.x * 5), Math.round(csp.z * 5));
-      buckets[k < 0.55 ? 0 : k < 0.85 ? 1 : 2].push(csp);
+      const colour = CAR_ROOFS[csp.roof] ?? palette[k < 0.55 ? 0 : k < 0.85 ? 1 : 2];
+      if (!buckets.has(colour)) buckets.set(colour, []);
+      buckets.get(colour).push(csp);
     }
-    for (let bkt = 0; bkt < 3; bkt++) {
-      const list = buckets[bkt];
-      if (!list.length) continue;
+    for (const [colour, list] of buckets) {
       const mat = new THREE.MeshStandardNodeMaterial({
-        color: new THREE.Color(PALETTES[bkt][0]), roughness: 0.35, metalness: 0.55, flatShading: true });
+        color: new THREE.Color(colour), roughness: 0.35, metalness: 0.55, flatShading: true });
       const im = new THREE.InstancedMesh(body, mat, list.length);
       const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
       for (let k = 0; k < list.length; k++) {
         const csp = list[k];
         v3.set(csp.x, csp.h, csp.z);
-        const sc = 0.94 + hash2(k, bkt) * 0.14;
+        const sc = csp.roof ? 1 : 0.94 + hash2(k, palette.indexOf(colour)) * 0.14;
         s3.set(sc, sc, sc);
         q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), csp.yaw);
         im.setMatrixAt(k, m4.compose(v3, q, s3));
@@ -4906,7 +4915,9 @@ if (COASTAL_WATER?.indices.length) {
   stats.draws++;
 }
 
-const mappedDeckFootprints = new Grid();
+const grassExclusions = new Grid();
+const photographedMats = measuredMatLine(M.scenery.rangeFacilities);
+for (const ring of photographedMats?.paving ?? []) grassExclusions.add(ring, ringBBox(ring), 0);
 /* Confirmed bridge decks use their observed footprints and end axes. Only the
    horizontal geometry is mapped: elevation, deck thickness and the neutral
    material below are rendering estimates. Unmeasured rails are left undetailed. */
@@ -4966,7 +4977,7 @@ const mappedDeckFootprints = new Grid();
         quad(lift(pA0), lift(pB0), lift(pB1), lift(pA1), deckTop);
       }
     }
-    mappedDeckFootprints.add(ring, ringBBox(ring), 0);
+    grassExclusions.add(ring, ringBBox(ring), 0);
     // Grain runs across the deck and along its edge boards. These UVs
     // follow the existing local span; they never feed back into a vertex.
     for (let i = deckStart; i < V.length; i += 3) {
@@ -5565,13 +5576,13 @@ lap('v2 vegetation: plan individuals + stand trees');
     let wood = 0, kindScrub = false, why = 0;
     for (const v of VI.at(px, pz)) {
       if (v.kind === 'forest' || v.kind === 'wood') {
-        const sd = ringSD(px, pz, v.ring, 26);   /* exact to where the smoothstep saturates */
+        const sd = polygonSignedDistance(px, pz, v, ringSD, 26);   /* exact to where the smoothstep saturates */
         if (sd < 3.5) {
           const w = sd < 0 ? 0.42 + 0.58 * smooth(-26, -12, sd) : 0.3 * (1 - sd / 3.5);
           if (w > wood) { wood = w; why = WHY_FOREST_RING; }
         }
       }
-      else if (v.kind === 'scrub') { const sd = ringSD(px, pz, v.ring, 1); if (sd < 0) { if (0.4 > wood) { wood = 0.4; why = WHY_SCRUB_RING; } kindScrub = true; } }
+      else if (v.kind === 'scrub') { const sd = polygonSignedDistance(px, pz, v, ringSD, 1); if (sd < 0) { if (0.4 > wood) { wood = 0.4; why = WHY_SCRUB_RING; } kindScrub = true; } }
     }
     /* The imagery is the authority in BOTH directions now. Satellite canopy plants
        where no polygon was surveyed -- and where the satellite sees open ground
@@ -5616,7 +5627,7 @@ lap('v2 vegetation: plan individuals + stand trees');
       for (const q of SI.at(px, pz)) if (ringSD(px, pz, q.ring, 1) < 0)
         wood *= q.kind === 'cut' ? 0.06 : 0;
       for (const q of LI.at(px, pz))
-        if ((q.kind === 'farmland' || q.kind === 'farmyard') && ringSD(px, pz, q.ring, 1) < 0) wood = 0;
+        if ((q.kind === 'farmland' || q.kind === 'farmyard') && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) wood = 0;
     }
     /* thin toward the ring's edge, where the far cones take over */
     wood *= midrEdgeFade(px, pz);
@@ -5927,7 +5938,7 @@ const TREE_LOD = {
   }
   const impostorBatch = (s, atlas, capacity, label) => {
     const geo = createImpostorGeometry(capacity);
-    const mat = createImpostorMaterial(atlas, {
+    const mat = treeImpostorMaterial(atlas, {
       /* the authored birches turn to deep amber, so their impostors take the preset's gold darkened to match */
       crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, fade: true,
       backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic,
@@ -6554,7 +6565,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     if (SCENERY?.isLandmarkTreeObstruction?.(px, pz, 5,
       landmarkArchitecture?.replacedLandmarkIds)) return true;
     for (const q of LI.at(px, pz))
-      if (q.kind !== 'industrial' && q.kind !== 'commercial' && ringSD(px, pz, q.ring, 1) < 0) return true;
+      if (q.kind !== 'industrial' && q.kind !== 'commercial' && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) return true;
     for (const q of SI.at(px, pz)) if (ringSD(px, pz, q.ring, 1) < 0) return true;
     return false;
   };
@@ -6621,7 +6632,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     let wooded = cvv === 3;
     /* the surveyed rings only speak where the imagery has no answer */
     if (!wooded && cvv === 0) for (const v of VI.at(px, pz)) {
-      if ((v.kind === 'forest' || v.kind === 'wood') && ringSD(px, pz, v.ring, 1) < 0) { wooded = true; break; }
+      if ((v.kind === 'forest' || v.kind === 'wood') && polygonSignedDistance(px, pz, v, ringSD, 1) < 0) { wooded = true; break; }
     }
     if (!wooded) return;
     if (openLand(px, pz)) return;
@@ -6870,7 +6881,7 @@ if (!MEASURED_ONLY || LANDCOVER_REC) {
     for (const [s, groups] of vistaForms.entries()) for (const [v, list] of groups.entries()) {
       if (!list.length) continue;
       const geo = createImpostorGeometry(list.length);
-      const mat = createImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
+      const mat = treeImpostorMaterial(TREE_LOD.atlases[s][v], { crownBase: s === 2 ? mix(uLeaf, uLeaf.mul(0.7), uAutumn) : color(SPECIES[s].cc), sunDirection: uSun, autumn: uAutumn, debug: TREE_LOD.debug, backLight: CROWN_BACK_LIGHT, sunlit: SUNLIT, canopy: CANOPY_ON && !GHIBLI.species[s].foliage.realistic, crownSun: CROWN_SUN_FITS.get(TREE_LOD.atlases[s][v]) ?? null });
       const posA = geo.getAttribute('aImpostorPos'), parA = geo.getAttribute('aImpostorParam');
       const form = GHIBLI.species[s].variants[v];
       const th = GHIBLI.summary.woodland ? form.templateHeight : SPECIES[s].templateHeight || 13;
@@ -6987,7 +6998,7 @@ if (M.infra.vegetationPlacement !== 'measured-only') {
     let yard = false;
     for (const q of II.at(px, pz)) if (ringSD(px, pz, q.ring, 3) < 3) { yard = true; break; }
     if (!yard) for (const q of LI.at(px, pz))
-      if (q.kind !== 'industrial' && q.kind !== 'commercial' && ringSD(px, pz, q.ring, 1) < 0) { yard = true; break; }
+      if (q.kind !== 'industrial' && q.kind !== 'commercial' && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) { yard = true; break; }
     if (!yard) for (const q of SI.at(px, pz))
       if (q.kind === 'yard' && ringSD(px, pz, q.ring, 1) < 0) { yard = true; break; }
     if (yard) return;                                  /* mown, cropped or worked ground */
@@ -7222,8 +7233,8 @@ if (NEAR_GRASS_ON && M.infra.vegetationPlacement !== 'measured-only' && groundAt
     ground: { relief: GROUND_RELIEF_ON, wear: GROUND_WEAR_ON, grain: TURF_GRAIN_ON, gloss: SURFACE_GLOSS },
     groundAt: (x, z) => {
       const h = terrainH(x, z);
-      const underDeck = stats.mappedBridges > 0 && mappedDeckFootprints.at(x, z).some(ring => inRing(x, z, ring));
-      return { h, grass: Number.isFinite(h) && !underDeck && !wetAt(x, z, h) };
+      const covered = grassExclusions.list.length > 0 && grassExclusions.at(x, z).some(ring => inRing(x, z, ring));
+      return { h, grass: Number.isFinite(h) && !covered && !wetAt(x, z, h) };
     },
   });
   scene.add(nearGrass.mesh);
@@ -7663,6 +7674,9 @@ if (M.infra.objectPlacement !== 'mapped-only') {
   }
   instancedFurniture(postGeo, postMat, postInst, { cast: true, into: furnitureGroup, tag: 'plates' });
   if (FURNITURE_SHADOW) addFootContacts(furnitureGroup, postInst, 0.09, meshH, DEPTH_SIGN);
+}
+// These representative signs are generated from the next tee's bearing. Surveyed grounds can omit them independently of other furniture.
+if (M.infra.objectPlacement !== 'mapped-only' && M.infra.wayfindingPlacement !== 'mapped-only') {
   /* a small sign at each green pointing at the next tee, so the walk reads */
   const signPlate = new THREE.BoxGeometry(0.5, 0.2, 0.05);
   signPlate.translate(0, 1.02, 0);
@@ -7692,6 +7706,7 @@ if (M.infra.objectPlacement !== 'mapped-only') {
     const gr = Math.max(...h.green.ring.map(q => hyp(q, h.green.c)));
     const x = h.green.c[0] + Math.sin(b) * (gr + 5), z = h.green.c[1] + Math.cos(b) * (gr + 5);
     const g = new THREE.Group();
+    g.name = 'representative-next-tee-' + h.n;
     g.position.set(x, terrainH(x, z), z);
     g.rotation.y = b;
     /* both faces read: the plate is passed on one side and met on the other, and a
@@ -8155,7 +8170,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
   const houseKitGenericHouse = genericHouseTag(M.infra.buildings);
   /* the inner ring: the course's own extract (the surroundings record's inner box), not the town beyond it */
   const houseKitInner = (x, z) => !SURR || (x > SURR.inner.x0 && x < SURR.inner.x1 && z > SURR.inner.z0 && z < SURR.inner.z1);
-  const houseKitLanduse = (M.infra.landuse || []).filter(q => !q.surr).map(q => ({ kind: q.kind, ring: q.ring, bb: ringBBox(q.ring) }));
+  const houseKitLanduse = (M.infra.landuse || []).filter(q => !q.surr).map(q => ({ ...q, bb: ringBBox(q.ring) }));
   const houseKitGround = groundCache(terrainH);
   /* the roofs' real colours, read off Lantmäteriet's orthophoto (scenery/<course>-roof-colours.json); ?roofs=palette is the before */
   const houseKitRoofs = houseKit && measuredRoofsAllowed() ? measuredRoofs(SCENERY?.roofColours) : new Map();
@@ -8168,7 +8183,7 @@ if (M.infra.objectPlacement === 'mapped-only') {
   /* the house type of one footprint, from its tags, size and land use, and the would-be blocks near it */
   function kitType(ring, { kind = 'yes', name = null, subtype = null, amenity = null }, company) {
     const [cx, cz] = centroidOf(ring);
-    const lu = houseKitLanduse.find(q => cx > q.bb.x0 && cx < q.bb.x1 && cz > q.bb.z0 && cz < q.bb.z1 && insideRing(cx, cz, q.ring));
+    const lu = houseKitLanduse.find(q => cx > q.bb.x0 && cx < q.bb.x1 && cz > q.bb.z0 && cz < q.bb.z1 && pointInPolygon(cx, cz, q, insideRing));
     const box = orientedBox(ring);
     return classifyBuilding({ kind: houseKitGenericHouse && kind === 'house' ? 'yes' : kind, name, area: houseArea(ring),
       landuse: lu?.kind ?? null, seed: seedOf(cx, cz), subtype, amenity, depth: box ? 2 * box.hd : null, company });
@@ -8547,14 +8562,14 @@ if (M.infra.objectPlacement === 'mapped-only') {
     let real = 0;
     for (const b of M.infra.buildings) {
       const [cx, cz] = centroidOf(b.ring);
-      if (cx > bb.x0 && cx < bb.x1 && cz > bb.z0 && cz < bb.z1 && ringSD(cx, cz, q.ring) < 0) real++;
+      if (cx > bb.x0 && cx < bb.x1 && cz > bb.z0 && cz < bb.z1 && polygonSignedDistance(cx, cz, q, ringSD) < 0) real++;
     }
     if (real > 2) continue;                       /* OSM already furnished this one */
     for (let z = bb.z0; z < bb.z1; z += 32) for (let x = bb.x0; x < bb.x1; x += 32) {
       const i = Math.floor(x / 32), j = Math.floor(z / 32);
       if (LOWQ && hash2(i + 3, j + 9) < 0.4) continue;
       const px = x + (hash2(i, j) - 0.5) * 22, pz = z + (hash2(i + 91, j + 17) - 0.5) * 22;
-      if (ringSD(px, pz, q.ring) > -9) continue;
+      if (polygonSignedDistance(px, pz, q, ringSD) > -9) continue;
       if (hash2(i + 31, j + 5) > 0.62) continue;
       let road = null, rd = 26;
       for (const p of PI.at(px, pz)) {
@@ -8829,14 +8844,39 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
      net on its poles along the sides the trace names. The net is its own
      mesh because it is see-through; everything else joins the batch. */
   const RF = M.scenery.rangeFacilities;
-  stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, nets: (RF.nets || []).length,
+  for (const { c, height } of RF?.poles ?? []) {
+    const ground = terrainH(...c);
+    for (const { corners } of rangePoleFaces(c, height)) {
+      quad(...corners.map(([x, up, z]) => [x, ground + up, z]), L(RANGE_POLE_COLOUR));
+    }
+  }
+  for (const target of M.scenery.mappedFeatures ?? []) {
+    if (!target.practiceFlag) continue;
+    const c = target.practiceFlag.c, ground = terrainH(...c);
+    for (const { corners, colour } of practiceFlagFaces(c)) {
+      const vertices = corners.map(([x, up, z]) => [x, ground + up, z]);
+      if (vertices.length === 3) tri(...vertices, L(colour));
+      else quad(...vertices, L(colour));
+    }
+  }
+  stats.rangeFacilities = RF ? { bays: (RF.bays || []).length, poles: (RF.poles || []).length, nets: (RF.nets || []).length,
     netHeight: RF.netHeight ?? null, netPostPitch: RF.netPostPitch ?? null } : null;
-  stats.authoredRangeFacilities = !!(SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded');
-  if (RF && RF.bays && RF.bays.length >= 2 && !stats.authoredRangeFacilities) {
+  const authoredMats = RF?.authoredPart && facilityArchitecture?.report.status === 'loaded' &&
+    facilityArchitecture.report.facilities?.some(f => f.id === RF.authoredPart);
+  stats.authoredRangeFacilities = !!((SCENERY?.replacesRangeFacilities && facilityArchitecture?.report.status === 'loaded') || authoredMats);
+  if (photographedMats && !stats.authoredRangeFacilities) {
+    const colours = { paving: C.hard.map(v => v * 1.18), mat: L(0x2c5a2b), edge: L(0x323535) };
+    for (const { surface, corners } of matLineFaces(photographedMats, terrainH)) {
+      if (corners.length === 3) tri(...corners, colours[surface]);
+      else quad(...corners, colours[surface]);
+    }
+  }
+  if (RF?.bays?.length >= 2 && !stats.authoredRangeFacilities && (!photographedMats || RF.dividers !== false)) {
     const MAT = L(0x2c5a2b), DIV = L(0xe8e6df), DIVCAP = L(0x2f6f3a), KERB = L(0x8d8a82), STEEL = L(0x4a4d50);
     const STRIP = C.hard.map(v => v * 1.18);
     const pitch = RF.bayPitch || 3;
-    const { P: TL } = resamp(RF.bays, pitch);
+    const measured = RF.placement === 'mat-centres';
+    const TL = measured ? RF.bays : resamp(RF.bays, pitch).P;
     const fieldC = centroidOf(rng || RF.bays);
     /* The tee line is one prepared strip -- pale hardstanding four metres
        deep along the whole line, a kerb at its back -- and the mats and
@@ -8849,7 +8889,7 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
       if ((fieldC[0] - p[0]) * nx + (fieldC[1] - p[1]) * nz < 0) { nx = -nx; nz = -nz; }
       return { p, ux, uz, nx, nz, y: terrainH(p[0], p[1]) + 0.05 };
     };
-    for (let i = 0; i < TL.length - 1; i++) {
+    for (let i = 0; !photographedMats && i < TL.length - 1; i++) {
       const a = side(i), b = side(i + 1);
       const A = (bb, yy) => [a.p[0] + a.nx * bb, yy ?? a.y, a.p[1] + a.nz * bb];
       const Bq = (bb, yy) => [b.p[0] + b.nx * bb, yy ?? b.y, b.p[1] + b.nz * bb];
@@ -8861,15 +8901,16 @@ if (new URLSearchParams(location.search).get('lilies') !== '0') {
     for (let i = 0; i < TL.length; i++) {
       const { p, ux, uz, nx, nz, y } = side(i);
       const M4 = (a, bb, yy) => [p[0] + ux * a + nx * bb, yy ?? y + 0.03, p[1] + uz * a + nz * bb];
-      if (i < TL.length - 1) {
+      if (!photographedMats && (measured || i < TL.length - 1)) {
         /* the mat, and a white tee-marker line at its front edge */
-        quad(M4(-0.9, -0.1), M4(0.9, -0.1), M4(0.9, 1.7), M4(-0.9, 1.7), MAT);
-        quad(M4(-0.9, 1.7), M4(0.9, 1.7), M4(0.9, 1.85), M4(-0.9, 1.85), DIV);
+        const back = measured ? -0.9 : -0.1, front = back + 1.8;
+        quad(M4(-0.9, back), M4(0.9, back), M4(0.9, front), M4(-0.9, front), MAT);
+        if (!measured) quad(M4(-0.9, front), M4(0.9, front), M4(0.9, 1.85), M4(-0.9, 1.85), DIV);
       }
       /* the divider on the bay boundary: a white panel standing across the
          line with a green cap, 1.1 m tall and a metre and a half deep */
       const D = (bb, yy) => [p[0] + ux * (-pitch / 2 + 0.02) + nx * bb, yy, p[1] + uz * (-pitch / 2 + 0.02) + nz * bb];
-      if (i > 0) {
+      if (i > 0 && RF.dividers !== false) {
         quad(D(-0.4, y), D(1.3, y), D(1.3, y + 1.05), D(-0.4, y + 1.05), DIV);
         quad(D(1.3, y), D(-0.4, y), D(-0.4, y + 1.05), D(1.3, y + 1.05), DIV);
         quad(D(-0.4, y + 1.05), D(1.3, y + 1.05), D(1.3, y + 1.15), D(-0.4, y + 1.15), DIVCAP);
@@ -12151,14 +12192,18 @@ const miniBase = document.createElement('canvas');
 miniBase.width = mini.width; miniBase.height = mini.height;
 {
   const g = miniBase.getContext('2d');
-  const path2 = (pts, close) => {
-    g.beginPath();
+  const path2 = (pts, close, start = true) => {
+    if (start) g.beginPath();
     pts.forEach((p, i) => i ? g.lineTo(MX(p[0]), MZ(p[1])) : g.moveTo(MX(p[0]), MZ(p[1])));
     if (close) g.closePath();
   };
   g.fillStyle = '#101c14'; g.fillRect(0, 0, mini.width, mini.height);
   g.fillStyle = 'rgba(46,72,44,.85)';
-  for (const r of M.veg.forest.concat(M.veg.wood)) { path2(r, true); g.fill(); }
+  for (const area of M.veg.forest.concat(M.veg.wood)) {
+    path2(area.ring ?? area, true);
+    for (const island of area.innerRings ?? []) path2(island, true, false);
+    g.fill('evenodd');
+  }
   g.fillStyle = 'rgba(38,88,116,.95)';
   for (const w of M.water) { if (w.area < 400) continue; path2(w.ring, true); g.fill(); }
   g.fillStyle = 'rgba(68,111,62,.9)';
@@ -13011,6 +13056,7 @@ window.V3D = {
   chooseLight: name => chooseLight(name),
   /* winter on the scene: whether snow lies and the broadleaves are bare, and their impostors' last bake (applyWinter) */
   winter: () => ({ on: SNOW_ON, snow: WINTER.snow, bare: WINTER.bare, bareDrawn: WINTER.bareDrawn, pending: WINTER.rebake,
+    branchCoverage: TEMPORAL_AA && WINTER.bareDrawn ? inspectBareBranchBlending(scene) : null,
     rebakes: WINTER.rebakes, rebakeMs: WINTER.rebakeMs, crowns: WINTER.crowns.length, impostors: WINTER.impostors.length,
     cover: WINTER.cover.length, water: WINTER.water.length }),
   /* Read and drive the developer overlay from a harness or the console:
@@ -13348,7 +13394,7 @@ window.V3D = {
       ocean: CONTINUOUS_OCEAN?.isSeaAt(x, z) ?? null,
       island: CONTINUOUS_OCEAN?.isIslandAt?.(x,z) ?? null,
       rings: WI.at(x, z).filter(w => !w.stream && ringSD(x, z, w.ring) < 0).map(w => w.level),
-      landuse: LI.at(x, z).filter(q => ringSD(x, z, q.ring) < 0).map(q => q.kind),
+      landuse: LI.at(x, z).filter(q => polygonSignedDistance(x, z, q, ringSD) < 0).map(q => q.kind),
       cover: typeof coverAt === 'function' ? coverAt(x, z) : null,
     };
   },
@@ -13658,6 +13704,23 @@ window.V3D = {
   cups: () => ({ radius: CUP.radius, depth: CUP.depth, linerInset: CUP.linerInset,
     maskBytes: CUP_MASK.field.data.byteLength, legacyGreenOverlays: cupGreenSurfaces.length,
     positions: FURN.cups.map(p => ({ ...p })) }),
+  // CSS-pixel bounds of the live cloth vertices; the phone review needs the flag itself inside the frame.
+  flagScreen: number => {
+    const cloth = pins.find(p => p.hole === number)?.cloth;
+    if (!cloth || !cloth.visible || !flagGroup.visible) return null;
+    const positions = cloth.geometry.getAttribute('position'), point = new THREE.Vector3();
+    const el = renderer.domElement, box = [Infinity, Infinity, -Infinity, -Infinity];
+    cloth.updateWorldMatrix(true, false);
+    camera.updateMatrixWorld(true);
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(cloth.matrixWorld).project(camera);
+      if (point.z < -1 || point.z > 1) return null;
+      const x = (1 + point.x) * el.clientWidth / 2, y = (1 - point.y) * el.clientHeight / 2;
+      box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y);
+      box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y);
+    }
+    return box;
+  },
   /* the wind the flags fly in, and the world bearing each cloth actually points
      (pole to free end, compass degrees): a gate compares the two */
   flags: () => ({ fromDeg: FLAG_WIND.fromDeg, ms: FLAG_WIND.ms, gust: FLAG_WIND.gust, source: FLAG_WIND.source,

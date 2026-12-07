@@ -1,0 +1,217 @@
+{
+  "extent": [
+    662730.5,
+    6604850.5,
+    675530.5,
+    6617650.5
+  ],
+  "sampleSpacingMetres": 10,
+  "comparison": "Connected 2023 NMD lake at each place-name seed. V0.x and V2.x water class agree on every selected cell. Fysingen continues south outside this landcover window.",
+  "old": [
+    {
+      "lake": "Fysingen",
+      "band": "all",
+      "cells": 41287,
+      "nmdV0Water": 41287,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 40279,
+      "mapWet": 38187,
+      "mapForestAlpha": 2854,
+      "mapDryForest": 2854
+    },
+    {
+      "lake": "Fysingen",
+      "band": "20m-interior",
+      "cells": 38766,
+      "nmdV0Water": 38766,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 37997,
+      "mapWet": 37843,
+      "mapForestAlpha": 842,
+      "mapDryForest": 842
+    },
+    {
+      "lake": "Fysingen",
+      "band": "inside-20m",
+      "cells": 2521,
+      "nmdV0Water": 2521,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 2282,
+      "mapWet": 344,
+      "mapForestAlpha": 2012,
+      "mapDryForest": 2012
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "all",
+      "cells": 3358,
+      "nmdV0Water": 3358,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 3345,
+      "mapWet": 3004,
+      "mapForestAlpha": 346,
+      "mapDryForest": 346
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "20m-interior",
+      "cells": 2926,
+      "nmdV0Water": 2926,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 2926,
+      "mapWet": 2881,
+      "mapForestAlpha": 45,
+      "mapDryForest": 45
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "inside-20m",
+      "cells": 432,
+      "nmdV0Water": 432,
+      "legacyCoverWater": 0,
+      "legacyCoverWood": 419,
+      "mapWet": 123,
+      "mapForestAlpha": 301,
+      "mapDryForest": 301
+    }
+  ],
+  "candidate": [
+    {
+      "lake": "Fysingen",
+      "band": "all",
+      "cells": 41287,
+      "nmdV0Water": 41287,
+      "legacyCoverWater": 41061,
+      "legacyCoverWood": 196,
+      "mapWet": 41142,
+      "mapForestAlpha": 77,
+      "mapDryForest": 77
+    },
+    {
+      "lake": "Fysingen",
+      "band": "20m-interior",
+      "cells": 38766,
+      "nmdV0Water": 38766,
+      "legacyCoverWater": 38764,
+      "legacyCoverWood": 2,
+      "mapWet": 38761,
+      "mapForestAlpha": 1,
+      "mapDryForest": 1
+    },
+    {
+      "lake": "Fysingen",
+      "band": "inside-20m",
+      "cells": 2521,
+      "nmdV0Water": 2521,
+      "legacyCoverWater": 2297,
+      "legacyCoverWood": 194,
+      "mapWet": 2381,
+      "mapForestAlpha": 76,
+      "mapDryForest": 76
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "all",
+      "cells": 3358,
+      "nmdV0Water": 3358,
+      "legacyCoverWater": 3295,
+      "legacyCoverWood": 57,
+      "mapWet": 3293,
+      "mapForestAlpha": 33,
+      "mapDryForest": 33
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "20m-interior",
+      "cells": 2926,
+      "nmdV0Water": 2926,
+      "legacyCoverWater": 2924,
+      "legacyCoverWood": 2,
+      "mapWet": 2921,
+      "mapForestAlpha": 2,
+      "mapDryForest": 2
+    },
+    {
+      "lake": "Halmsjön",
+      "band": "inside-20m",
+      "cells": 432,
+      "nmdV0Water": 432,
+      "legacyCoverWater": 371,
+      "legacyCoverWood": 55,
+      "mapWet": 372,
+      "mapForestAlpha": 31,
+      "mapDryForest": 31
+    }
+  ],
+  "matchedInputControl": {
+    "matchedCurrentClassifierChange": {
+      "changed": 30976,
+      "inside": 30976,
+      "outside": 0,
+      "outsideFartherThan24m": 0
+    },
+    "matchedCurrentBakerWaterChange": {
+      "changed": 6941,
+      "inside": 6941,
+      "outside": 0,
+      "outsideFartherThan24m": 0
+    },
+    "matchedCurrentBakerForestChange": {
+      "changed": 6852,
+      "inside": 5549,
+      "outside": 1303,
+      "outsideFartherThan24m": 0
+    },
+    "incumbentVsCurrentLandcoverWithoutTheCorrection": {
+      "changed": 3624,
+      "inside": 4,
+      "outside": 3620,
+      "outsideFartherThan24m": 3610
+    }
+  },
+  "lanes": [
+    "published incumbent",
+    "candidate refit on current stands",
+    "current stands and original rules as a paired negative control"
+  ],
+  "placeNames": {
+    "Fysingen": "https://www.sigtunafvf.se/fysingen2/",
+    "Halmsjön": "https://fiskeprognos.se/sjo/halmsjon-sigtuna/"
+  },
+  "lakes": [
+    {
+      "id": "lm-break-660_66-32",
+      "name": "Fysingen",
+      "kind": "lake",
+      "level": 2.52,
+      "area": 4481989,
+      "levelSamples": 2160,
+      "surveyedBreak": {
+        "sourceItem": "660_66",
+        "sourceFid": 32,
+        "sha256": "f0baf5185d675a6d9fa009a9fbe499bfeb138d690c0b6ce39bf17685eb0f03d4",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/mhm/66_6/m660_66_brytgeometri.gpkg",
+        "horizontal": "EPSG:3006",
+        "vertical": "RH2000"
+      },
+      "surveyedIslands": 5
+    },
+    {
+      "id": "lm-break-661_66-116",
+      "name": "Halmsjön",
+      "kind": "lake",
+      "level": 24.08,
+      "area": 332571,
+      "levelSamples": 314,
+      "surveyedBreak": {
+        "sourceItem": "661_66",
+        "sourceFid": 116,
+        "sha256": "5866ae330fd52ea827635dc974668047270ad90164faa4f86e6f5c71a7a6b251",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/mhm/66_6/m661_66_brytgeometri.gpkg",
+        "horizontal": "EPSG:3006",
+        "vertical": "RH2000"
+      },
+      "surveyedIslands": 2
+    }
+  ]
+}

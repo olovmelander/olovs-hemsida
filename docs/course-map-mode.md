@@ -599,6 +599,13 @@ map. Run it on more than one course: it took Visby's holes to show that. From th
 the way a golfer does, through Meny, the header and Logga slag (the map's wheel only chooses
 since then: `holdToLock: false`).
 
+The field tour uses a 412 × 915 touch viewport. On hardware it renders at device pixel ratio 2,
+checks for at least nine completed green-pulse draws in one second and opens both detailed
+links through the real engine. On SwiftShader it renders at device pixel ratio 1 and allows
+ten seconds for three completed pulse draws. It boots the engine through the 3D button,
+then verifies the historical detailed URL selects the same course and mode. Both paths
+require zero idle frames and exercise the saved course offline.
+
 The timing tool is the phone proxy of `docs/load-times-2026-11-04.md` (4x CPU, 20 Mbps,
 80 ms) on this GPU. On Veckefjärden, 5 November: first picture 4.0 s cold and 2.5 s on
 reopen with nothing downloaded, all 1 m ground at 5.5 s and 3.7 s, against 40 s and 8 s

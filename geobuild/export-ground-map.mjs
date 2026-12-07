@@ -241,6 +241,7 @@ export async function exportGroundMap({ root = process.cwd(), builds, ground = n
       bunkers: 'bunker', grass: 'grass', range: 'driving-range', practiceGreens: 'practice-green',
       hardstanding: 'hardstanding', greenExclusions: 'green-exclusion', rangeTargets: 'range-target' };
     for (const [key, kind] of Object.entries(surfaceKinds)) geometries(m.scenery?.[key], `scenery.${key}`, kind);
+    geometries(m.scenery?.rangeFacilities?.poles, 'scenery.rangeFacilities.poles', 'range-pole');
     for (const [key, records] of Object.entries(m.vegetation || {})) {
       if (Array.isArray(records)) geometries(records, `vegetation.${key}`, key, 'model-vegetation-unrated');
     }

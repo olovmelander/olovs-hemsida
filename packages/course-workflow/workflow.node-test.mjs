@@ -13,6 +13,8 @@ import { safePath, writeJson, readJson, fileDigest, importClosure, codeInventory
 import { plan, runThrough, runStage } from './runner.mjs';
 import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
+import { workerTreeAdmission } from '../../tools/check-worker-tree-admission.mjs';
+import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
 import { checkNewCourses } from './check-new.mjs';
 import { comparisonBase } from './comparison-base.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
@@ -157,6 +159,111 @@ test('failed adapters and absent outputs never receive a successful receipt', t 
   fs.writeFileSync(safePath(root, 'course-workflows/new-ground/.run-lock'), '');
   assert.throws(() => runStage(root, w, 'sources'), /EEXIST/);
 });
+test('a retained tree gate blocks final admission even with a fully qualified mandatory candidate', t => {
+  const marks = Array.from({ length: 40 }, (_, i) => [600006 + (i % 8) * 11, 6600006 + Math.floor(i / 8) * 11]);
+  const trees = [...marks.slice(0, 39), [600094, 6600075]].map(([easting, northing], i) =>
+    treeRecord({ id: `tree-fixture-ground-${String(i + 1).padStart(6, '0')}`, groundId: 'fixture-ground', easting, northing,
+    candidate: { heightMetres: 5, radiusMetres: 2 }, baseHeightRH2000: 20, sourceId: 'fixture-laser', capturedAt: '2021-04-17',
+    truthZone: 'A', confidence: 0.9, subtype: 'broadleaf', typeConfidence: 0.95, play: 'near' }));
+  const root = repo(t), { w } = buildCandidateFixture(root, { objects: trees });
+  assert.equal(releaseCheck(root, w).ready, true);
+  const from = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const source = readJson(from, 'course-workflows/tjusta/trees.json');
+  const config = JSON.parse(JSON.stringify(source).replaceAll('tjusta', w.groundId));
+  const file = `course-workflows/${w.groundId}/trees.json`;
+  writeJson(root, file, config);
+  const original = source.ownerDecisions[0].benchmarks.find(item => item.round === source.activeRound);
+  const target = config.ownerDecisions[0].benchmarks.find(item => item.round === config.activeRound);
+  fs.mkdirSync(path.dirname(safePath(root, target.path)), { recursive: true });
+  fs.copyFileSync(safePath(from, original.path), safePath(root, target.path));
+  const report = releaseCheck(root, w);
+  assert.equal(report.ready, false);
+  assert.equal(report.reviewReady, false);
+  assert.equal(report.errors.length, 1);
+  assert.match(report.errors[0], /tree release blocked.*precision 0.908, recall 0.725 on 109 unseen crowns/);
+  assert.ok(admitAdvisory(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  assert.ok(admitAccepted(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  assert.ok(!admitReviewed(root, w, { publicRoot: w.publicRoot }).errors.includes(report.errors[0]));
+  fs.appendFileSync(safePath(root, target.path), ' ');
+  assert.match(releaseCheck(root, w).errors.join('\n'), /benchmark differs from the retained decision/);
+  fs.unlinkSync(safePath(root, target.path));
+  assert.match(releaseCheck(root, w).errors.join('\n'), /tree release evidence:.*benchmark-r2/);
+
+  // A new synthetic round on a disjoint window can clear the hold while keeping both original scores.
+  const dir = config.reviewDir;
+  for (const pin of source.ownerDecisions[0].benchmarks) {
+    const suffix = source.rounds.find(round => round.id === pin.round).sampleSuffix;
+    for (const name of [`benchmark${suffix}.json`, `reference-windows${suffix}.json`]) {
+      fs.copyFileSync(safePath(from, `${source.reviewDir}/${name}`), safePath(root, `${dir}/${name}`));
+    }
+  }
+  const round = { ...config.rounds.at(-1), id: 'r3', methodName: 'r3-detector', sampleSuffix: '-r3' };
+  config.rounds.push(round);
+  config.activeRound = round.id;
+  config.publication.scope = [600000, 6600000, 600100, 6600090];
+  writeJson(root, file, config);
+  const save = (name, value) => {
+    const rel = `${dir}/${name}`;
+    writeJson(root, rel, value);
+    return fileDigest(root, rel);
+  };
+  const mark = box => {
+    const hashes = {
+      windows: save('reference-windows-r3.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
+      annotations: save('reference-annotations-r3.json', { fixture: 'synthetic independent markings' }),
+      reference: save('reference-r3.geojson', { features: marks.map(([easting, northing], i) => ({
+        properties: { id: `reference-${i}`, easting, northing, heightMetres: 5, window: 'new', scored: true },
+        geometry: { type: 'Point', coordinates: [easting, northing] },
+      })) }),
+    };
+    const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
+    const detectorLockSha256 = save('detector-lock-r3.json', { referenceLockSha256: referenceLock });
+    save('benchmark-r3.json', { round: 'r3', referenceLock: hashes, detectorLockSha256, results: { 'r3-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } } });
+  };
+  mark(readJson(root, `${dir}/reference-windows-r2.json`).windows[0].bbox);
+  assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
+  mark(config.publication.scope);
+  const production = `course-workflows/${w.groundId}/production.json`;
+  writeJson(root, production, { vegetation: {} });
+  assert.match(releaseCheck(root, w).errors.join('\n'), /still uses automatic planting/);
+  const publishRows = (targetRoot, objects) => {
+    const candidates = { path: `${dir}/candidates.csv` };
+    const header = 'id,decision,play,easting,northing,objectHeightMetres,radiusMetres,type';
+    const rows = objects.map(r => [r.id, 'retain', r.play, r.easting, r.northing, r.objectHeightMetres, r.radiusMetres, r.subtype].join(','));
+    fs.writeFileSync(safePath(targetRoot, candidates.path), [header, ...rows, ''].join('\n'));
+    candidates.sha256 = fileDigest(targetRoot, candidates.path);
+    writeJson(targetRoot, `${dir}/pipeline/candidates.json`, { result: { round: 'r3' }, outputs: [candidates] });
+    writeJson(targetRoot, production, { vegetation: { reviewed: { candidates, scope: config.publication.scope } } });
+    return candidates;
+  };
+  publishRows(root, trees);
+  const qualified = releaseCheck(root, w);
+  assert.deepEqual(qualified.errors, []);
+  assert.equal(qualified.ready, true);
+  const benchmarkName = 'benchmark-r3.json';
+  const passing = readJson(root, `${dir}/${benchmarkName}`);
+  const excepted = structuredClone(passing);
+  excepted.results['r3-detector'].unseen = { tp: 39, missed: 1, extra: 5, precision: 0.886, recall: 0.975 };
+  const exceptedSha = save(benchmarkName, excepted);
+  assert.match(releaseCheck(root, w).errors.join('\n'), /precision 0.886, recall 0.975/);
+  writeJson(root, file, { ...config, ownerExceptions: [{ gate: 'held-out-precision-recall', round: 'r3', decidedBy: 'owner',
+    decidedOn: '2026-12-06', record: 'synthetic exception for this fixture', decision: 'Accept the synthetic measured false positives in the fixture.',
+    benchmark: { path: `${dir}/${benchmarkName}`, sha256: exceptedSha }, measured: { precision: 0.886, recall: 0.975 } }] });
+  assert.deepEqual(releaseCheck(root, w).errors, []);
+  save(benchmarkName, passing);
+  writeJson(root, file, config);
+  const sparseRoot = repo(t);
+  const sparse = buildCandidateFixture(sparseRoot, { objects: trees.slice(0, 1) });
+  fs.cpSync(safePath(root, dir), safePath(sparseRoot, dir), { recursive: true });
+  writeJson(sparseRoot, file, config);
+  publishRows(sparseRoot, trees.slice(0, 1));
+  assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements score precision 1, recall 0.025.*1 matched, 0 extra, 39 missed/);
+  const candidates = publishRows(root, [{ ...trees[0], easting: trees[0].easting + 10 }, ...trees.slice(1)]);
+  assert.match(releaseCheck(root, w).errors.join('\n'), /released tree.*differs from its reviewed coordinates/);
+  fs.appendFileSync(safePath(root, candidates.path), 'another-tree,placed\n');
+  assert.match(releaseCheck(root, w).errors.join('\n'), /differ from the reviewed candidates/);
+});
+
 test('complete synthetic candidate passes release; stale reviews, corrupt bytes and regressions fail', t => {
   const root = repo(t), fixture = buildCandidateFixture(root), { w, review, candidateDigest } = fixture;
   assert.deepEqual(reviewErrors(root, w, review, candidateDigest), []);
@@ -363,7 +470,7 @@ test('the reviewer\'s verdict admits a ground on its own: every hole looked at, 
 });
 
 import { identity, reviewCandidate } from './visual-candidate.mjs';
-import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
+import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, siteCameraAngles, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
 import { caseProblems, renderCasesFor } from './render-cases.mjs';
 import { PNG } from 'playwright-core/lib/utilsBundle';
 import { crownCoverage, dryMutation, shotPineSupport, waterRuns } from '../../tools/course-render-coverage.mjs';
@@ -384,9 +491,12 @@ function testCases(candidate){
       for(const suffix of ['','-repeat','-without-crown','-mask'])files[view+suffix+'.png']=hash64;
     }
     const wet={columns:100,wet:100,longestDry:0},gap={columns:100,wet:72,longestDry:28},dry={columns:30,wet:0,longestDry:30};
-    if(name==='pine-ditch'){coverage['ditch-draped']=[wet,wet,dry];coverage['ditch-undraped']=[gap,gap,dry];}
+    if(name==='pine-ditch'){
+      coverage['ditch-draped']=[wet,wet,wet,dry,dry];coverage['ditch-undraped']=[gap,gap,gap,dry,dry];
+      coverage.dryCrossing15=Array.from({length:19},()=>({columns:3,wet:0,longestDry:3}));
+    }
     if(name==='stadium-island'){coverage.island=[wet,wet,dry];coverage.islandGap=[gap,wet,dry];}
-    if(name==='pine-ditch')for(const file of ['ditch-draped.png','ditch-undraped.png'])files[file]=hash64;
+    if(name==='pine-ditch')for(const file of ['ditch-draped.png','ditch-undraped.png','dry-crossing-15.png'])files[file]=hash64;
     if(name==='stadium-island')files['bro-h17-island.png']=hash64;
     groups[name]={files,coverage,metadataSha256:hash64};
   }
@@ -403,12 +513,22 @@ function syntheticCapture(expected){
       ...(kind==='hole'?{onSheet:{bounds:[55,60,500,375],samples:81,matched:81,correlation:.99,meanChannelError:1.2,visibleFraction:1}}:{}),
       ...(role==='photo'?{source:{acquisitionSha256:candidate.photo.acquisition.sha256,rendererSha256:candidate.photo.rendererSha256,reviewSha256:hash64,coverage:1,sha256:hash64,windows:[structuredClone(candidate.photo.windows[0])]}}:{})}));
     return {id,plan,...image(id+'.jpg',kind,w,h),panels,winter:kind.startsWith('winter-'),
-      camera:kind==='approach'?{distance:75,fromShotPlan:true,tee:'player-default',pin:[0,0],surveyedPin:[0,0]}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595]}:(kind==='detailed'||kind==='winter-campus')?{
+      camera:(kind==='approach'||kind==='phone-low-approach')?{distance:75,fromShotPlan:true,shotGuide:false,tee:'player-default',pin:[0,0],surveyedPin:[0,0],
+        ...(kind==='phone-low-approach'?{viewport:[412,915],flag:[204,399,209,403],greenInFrame:1}:{})}:kind==='map'?{viewport:[412,915],projected:[35,238,371,595],pos:[-12,9,-14],look:[0,1,1]}:(kind==='detailed'||kind==='winter-campus')?{
         pos:[-12,9,-14],look:[0,1,1],viewport:[1280,720],corners:plan.corners.flatMap(([x,z],i)=>
-          (plan.facilityId?[0,plan.modelHeight]:[0]).map(y=>({world:[x,y,z],screen:[360+30*i,410-2*i-y],depth:0.9,forwardMetres:35})))}:null,...(kind==='phone-low'?{device:'browser-emulation',quality:'low'}:{})};
+          (plan.facilityId?[0,plan.modelHeight]:[0]).map(y=>({world:[x,y,z],screen:[360+30*i,410-2*i-y],depth:0.9,forwardMetres:35})))}:null,
+      ...(kind.startsWith('phone-low')?{device:'browser-emulation',quality:'low',shotGuide:kind==='phone-low'}:{})};
   });
   return {schemaVersion:2,groundId:candidate.ground,gpu:true,candidate,served:{candidateDigest:identity(candidate),rendererBuild:hash64,base:'http://localhost/'},cases:testCases(candidate),problems:[],sheets};
 }
+test('A source-side camera keeps the measured face and its pitch in the map frame',()=>{
+  const northWest=siteCameraAngles({pos:[26.4,52.9,-122.8],look:[52.9,24.7,-74.5]});
+  assert.ok(Math.abs(northWest.bearing*180/Math.PI-151.25)<.2);
+  assert.ok(Math.abs(northWest.tilt*180/Math.PI-62.89)<.2);
+  const eastern=siteCameraAngles({pos:[20,20,10],look:[10,10,10]});
+  assert.ok(Math.abs(eastern.bearing+Math.PI/2)<1e-10);
+  assert.ok(Math.abs(eastern.tilt-Math.PI/4)<1e-10);
+});
 
 test('Detailed native gallery keeps the full Tjusta silo and mast and the original ordinary views',()=>{
   const {PerspectiveCamera, Vector3, WebGPUCoordinateSystem}=createRequire(path.resolve('apps/golf/package.json'))('three');
@@ -418,12 +538,7 @@ test('Detailed native gallery keeps the full Tjusta silo and mast and the origin
     ['tjusta','farm-silo-mast',{pos:[22.5,35,-73.7],look:[29.8,27.5,-60.4]},true],
     ['tjusta','machine-hall',null,false],['bro-hof','castle-terrace',null,false]
   ]) {
-    // Measured on 0c033378. The shared regression also runs before the reference campus is published.
-    const surveyed={
-      'farm-silo':{groundAnchorRh2000M:21.51,boundsLocalRh2000:{min:[31.7,20.908,-57.1],max:[36.3,33.85,-52.5]}},
-      'farm-silo-mast':{groundAnchorRh2000M:20.91,boundsLocalRh2000:{min:[29.37,20.625,-60.63],max:[30.2,36.51,-60.23]}}
-    };
-    const facility=surveyed[id]??sites(ground).find(f=>f.id===id);
+    const facility=sites(ground).find(f=>f.id===id);
     const {min,max}=facility.boundsLocalRh2000;
     const corners=[min[0],max[0]].flatMap(x=>[min[2],max[2]].map(z=>[x,z]));
     const points=corners.flatMap(([x,z])=>[min[1],max[1]].map(y=>[x,y,z]));
@@ -446,8 +561,8 @@ test('Detailed native gallery keeps the full Tjusta silo and mast and the origin
     const fit=fitDetailedSite({...old,points,viewport:[1280,720],fov:48});
     assert.ok(detailedSiteFits(view,projection(fit)),id);
     if(!wasClipped) assert.deepEqual(fit,old,id);
-    const direction=pose=>new Vector3(...pose.look).sub(new Vector3(...pose.pos)).normalize();
-    assert.ok(direction(fit).distanceTo(direction(old))<1e-10,id);
+    const after=siteCameraAngles(fit), original=siteCameraAngles(old);
+    assert.ok(Math.abs(after.tilt-original.tilt)<1e-10 && Math.abs(after.bearing-original.bearing)<1e-10,id);
   }
 });
 
@@ -463,6 +578,10 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>delete r.sheets[0].panels.at(-1).onSheet,/missing displayed panel proof/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').width=700,/undersized/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.distance=113,/shot-plan/],
+      [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.shotGuide=true,/shot-plan/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low-approach').camera.flag=[542,390,547,385],/rendered flag/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low-approach').camera.greenInFrame=0,/rendered flag/],
+      [r=>r.sheets.find(s=>s.plan.kind==='phone-low').shotGuide=false,/lost its shot guide/],
       [r=>r.sheets.find(s=>s.plan.kind==='approach').camera.pin=[70,80],/shot-plan/],
       [r=>r.sheets[0].panels.at(-1).source.coverage=.2,/source photograph/],
       [r=>r.sheets[0].panels.at(-1).source.rendererSha256='0'.repeat(64),/source photograph/],
@@ -473,6 +592,7 @@ test('Both real routing plans require full-resolution approaches, source photos,
       [r=>r.sheets.find(s=>s.plan.kind==='detailed').camera.corners[1].world[1]=0,/top and base do not fit/],
       [r=>r.sheets.find(s=>s.plan.kind==='map').camera.projected[0]=-150,/does not fit the map camera/],
       [r=>r.sheets.splice(r.sheets.findIndex(s=>s.plan.id.includes('-site-range-map')),1),/missing or duplicate/],
+      [r=>{r.sheets.find(s=>s.plan.kind==='map').camera.pos=[15,9,10];},/different sides or elevations/],
       [r=>r.served.candidateDigest='0'.repeat(64),/another served candidate/],
       [r=>r.candidate.mapRevision='0'.repeat(64),/another served candidate/],
     ]){
@@ -485,9 +605,16 @@ test('Both real routing plans require full-resolution approaches, source photos,
     const first=Object.keys(report.cases.groups)[0],c=report.cases.groups[first].coverage;
     c.ground.interior=0;
     assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/insufficient visible crown/);
-    if(ground==='tjusta')c['ditch-draped'][1].longestDry=34;
-    else c.island[2].wet=29;
-    assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/dry interval|dry island/);
+    if(ground==='tjusta'){
+      c['ditch-draped'][2]={columns:31,wet:0,longestDry:31};
+      c['ditch-draped'][3]={columns:31,wet:31,longestDry:0};
+      c.dryCrossing15[8].wet=1;
+      const problems=caseProblems(ground,report.cases,expected.candidate).join('\n');
+      for(const reason of ['reach or bend','dry bank','dry interval'])assert.ok(problems.includes(reason));
+    }else{
+      c.island[2].wet=29;
+      assert.match(caseProblems(ground,report.cases,expected.candidate).join('\n'),/dry island/);
+    }
   }
 });
 test('Preflight decodes the observed image and rejects changed bytes or a flat placeholder',t=>{
@@ -567,6 +694,60 @@ test('release selection scopes the measured-mat renderer to its ground and prese
   assert.notDeepEqual(visualPlayerEntry(old),visualPlayerEntry(refreshed));
 });
 
+test('Worker deployment compares the built course with live serving state on every push or dispatch', async () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), pub = 'apps/golf/public';
+  const list = 'courses/v2-index.json', state = 'course-placement-release.json';
+  const stored = new Map();
+  const live = async file => {
+    if (stored.has(file)) return stored.get(file);
+    if (file === state) return null;
+    const path = `${pub}/${file}`;
+    return fs.existsSync(safePath(root, path)) ? readJson(root, path) : null;
+  };
+  const original = await live(list);
+  const same = await workerTreeAdmission(root, pub, live);
+  assert.equal(same.ready, true);
+  assert.equal(same.grounds.find(row => row.groundId === 'tjusta').status, 'unchanged-live-generation');
+  stored.set(state, same.state);
+  const before = structuredClone(original);
+  before.courses.find(c => c.groundId === 'tjusta').manifest.sha256 = 'f'.repeat(64);
+  stored.set(list, before);
+  // The earlier failed push leaves the Worker untouched. A subsequent UI-only change sees the same mismatch.
+  for (const trigger of ['course push', 'later docs push', 'manual or multicommit deployment']) {
+    const result = await workerTreeAdmission(root, pub, live);
+    assert.equal(result.ready, false, trigger);
+    assert.match(result.errors.join('\n'), /tjusta tree release blocked.*0.908, recall 0.725/);
+  }
+  stored.set(list, original);
+  stored.set(state, { version: 1, grounds: { ...same.state.grounds, previous: [{ decidedOn: '2026-12-05', benchmarks: [] }] } });
+  assert.match((await workerTreeAdmission(root, pub, live)).errors.join('\n'), /previous: retain the previously deployed/);
+  assert.equal((await workerTreeAdmission(root, pub, async () => null)).ready, false, 'first deployment requires its own qualifying evidence');
+  await assert.rejects(workerTreeAdmission(root, pub, file => file === list ? null : live(file)), /indexes are incomplete/);
+  const workflow = fs.readFileSync(safePath(root, '.github/workflows/cloudflare.yml'), 'utf8');
+  const guard = workflow.indexOf('node tools/check-worker-tree-admission.mjs --record');
+  assert.ok(guard > 0 && guard < workflow.indexOf('wrangler d1 migrations apply') && guard < workflow.indexOf('wrangler deploy'));
+});
+
+test('CI preserves a retained placement decision across commits without rechecking unrelated automatic grounds', t => {
+  const root = repo(t);
+  const file = 'course-workflows/example/trees.json';
+  const decision = { status: 'retain-placement-gate', decidedOn: '2026-12-06', benchmarks: [{ round: 'r1', path: 'historic.json', sha256: '3'.repeat(64) }] };
+  writeJson(root, 'apps/golf/public/courses/index.json', { courses: [] });
+  writeJson(root, 'apps/golf/public/courses/v2-index.json', { courses: [] });
+  writeJson(root, file, { ownerDecisions: [decision] });
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  git('init', '-q'); git('add', 'apps', 'course-workflows');
+  git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'retained policy');
+  const base = git('rev-parse', 'HEAD');
+  assert.deepEqual(checkNewCourses(root, base), { ready: true, grounds: [] });
+  writeJson(root, file, { ownerDecisions: [{ ...decision, benchmarks: [] }] });
+  assert.equal(checkNewCourses(root, base).ready, false);
+  writeJson(root, file, { ownerDecisions: [] });
+  assert.match(checkNewCourses(root, base).grounds[0].errors[0], /keep the recorded placement decision/);
+  fs.unlinkSync(safePath(root, file));
+  assert.equal(checkNewCourses(root, base).ready, false);
+});
+
 test('CI rechecks an existing advisory routing when its rendered metadata changes and leaves its neighbour alone', t => {
   const root=repo(t),tjusta='tjusta',bro='bro-hof';
   const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
@@ -591,20 +772,27 @@ test('a later blind look cannot erase an actionable fault on either ground by re
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
   for(const ground of ['tjusta','bro-hof']){
     const expected=reviewCandidate(root,ground),report=syntheticCapture(expected);
-    const previous=readJson(root,visualReviewPath(ground)), w=readJson(root,'course-workflows/'+ground+'/workflow.json');
+    const published=readJson(root,visualReviewPath(ground)), w=readJson(root,'course-workflows/'+ground+'/workflow.json');
     const graph={courses:expected.candidate.routes.map(r=>({slug:r.slug,groundManifest:{sha256:expected.candidate.groundSha256}}))};
     const sheet=ground==='tjusta'?'tjusta-h13':'bro-hof-stadium-h17';
-    previous.doubts[sheet]={reason:'The visible crown appears sparse in this native approach.',fault:'An actionable rendering fault must be examined at the original pose.',resolution:null};
+    const originalKey='doubts@'+sheet;
+    const first={sheet,reason:'The first observer could not distinguish the older crown from its background.',previousSheetSha256:published.drawn.sheets[sheet],resolution:null,fault:'The original camera still requires a source comparison.'};
+    const second={reason:'The visible crown appears sparse in this native approach.',fault:'An actionable rendering fault must be examined at the original pose.',resolution:null};
+    const previous={drawn:published.drawn,doubts:{[sheet]:second},cannotTell:{},carried:{[originalKey]:first}};
     const verdicts={reviewer:'independent fixture reviewer',reviewedOn:'2026-12-06',manifestSha256:reviewManifestDigest(report),sheets:report.sheets.map(s=>s.id),looked:Object.fromEntries(report.sheets.map(s=>[s.id,s.panels.length])),doubts:{},cannotTell:{}};
     const next=recordVerdicts({groundId:ground,graph,report,verdicts,previous});
-    const key='doubts@'+sheet;
+    assert.deepEqual(next.carried[originalKey],first);
+    const key=Object.keys(next.carried).find(k=>next.carried[k].reason===second.reason);
+    assert.ok(key && key!==originalKey);
     assert.equal(next.carried[key].previousSheetSha256,previous.drawn.sheets[sheet]);
     assert.match(verdictProblems(root,w,next).join('\n'),/actionable visual fault/);
     const file='course-workflows/'+ground+'/visual-case-baseline.json';
     answer(next,key,'resolution','The fixed camera and measured crown now document the observation.');
     assert.match(verdictProblems(root,w,next).join('\n'),/requires current, named evidence/);
     next.carried[key].evidence={path:file,sha256:fileDigest(root,file)};
-    assert.ok(!verdictProblems(root,w,next).some(e=>e.startsWith(sheet+':')));
+    const remaining=verdictProblems(root,w,next).filter(e=>e.startsWith(sheet+':'));
+    assert.equal(remaining.length,1);
+    assert.ok(remaining[0].includes(first.fault));
   }
 });
 

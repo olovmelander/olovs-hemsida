@@ -59,6 +59,28 @@ void main() {
   gl_Position = uClip * vec4(world, 1.0);
 }`;
 
+// An equal-height area has no unique contour path. Include the same two-pixel
+// fringe used to draw the line, so the adjacent cell cannot outline its edge.
+export const PLATEAU_CONTOUR_GLSL = `
+bool flatContourCell(sampler2D heights, ivec2 cell, ivec2 last, float target, float tolerance) {
+  if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, last))) return false;
+  float first = texelFetch(heights, cell, 0).r;
+  if (abs(first - target) > tolerance) return false;
+  vec3 rest = vec3(texelFetch(heights, cell + ivec2(1, 0), 0).r,
+                   texelFetch(heights, cell + ivec2(0, 1), 0).r,
+                   texelFetch(heights, cell + ivec2(1, 1), 0).r);
+  return all(equal(rest, vec3(first)));
+}
+bool onContourPlateau(sampler2D heights, vec2 post, vec2 fringe, float target, float tolerance) {
+  ivec2 cell = ivec2(floor(post)), last = textureSize(heights, 0) - 1;
+  if (flatContourCell(heights, cell, last, target, tolerance)) return true;
+  vec2 within = fract(post);
+  ivec2 side = ivec2(greaterThan(within, 1.0 - fringe)) - ivec2(lessThan(within, fringe));
+  if (side.x != 0 && flatContourCell(heights, cell + ivec2(side.x, 0), last, target, tolerance)) return true;
+  if (side.y != 0 && flatContourCell(heights, cell + ivec2(0, side.y), last, target, tolerance)) return true;
+  return side.x != 0 && side.y != 0 && flatContourCell(heights, cell + side, last, target, tolerance);
+}`;
+
 const GROUND_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -70,7 +92,7 @@ uniform sampler2D uMask;     /* water, mown turf, sand; all three is forest */
 uniform sampler2D uRelief;
 uniform sampler2D uHeights;
 uniform sampler2D uDetail;
-uniform float uBaseHeight;
+uniform vec2 uHeightEncoding;    /* tile minimum, native height increment in metres */
 uniform float uMaskTexel;    /* metres a texel of this tile's mask covers */
 uniform float uToneMetres;   /* how wide the shore's tone is read; 0 is the before, a fixed mip */
 uniform sampler2D uShoreField; /* how much of the ground round a point is water, the whole ground's */
@@ -104,6 +126,8 @@ uniform float uHillDark;  /* how much sun a hill's shadow takes; 0 for a high su
 out vec4 colour;
 
 const float SLOPE_LIMIT = ${SLOPE_LIMIT.toFixed(1)};
+
+${PLATEAU_CONTOUR_GLSL}
 
 void main() {
   vec3 ground = texture(uPaint, vUv).rgb;
@@ -213,11 +237,15 @@ void main() {
     shown = mix(shown, mix(open_water, ice, uIce), clamp(water * 1.4, 0.0, 1.0));
   }
 
-  float height = texture(uHeights, vSample).r + uBaseHeight;
+  float height = texture(uHeights, vSample).r + uHeightEncoding.x;
   float level = height / uContour.x;
   float across = fwidth(level);
   /* Wide enough on a dense screen to stay a line instead of breaking into dots. */
   float line = 1.0 - smoothstep(0.9, 2.0, abs(fract(level - 0.5) - 0.5) / max(across, 1e-5));
+  vec2 post = vSample * vec2(textureSize(uHeights, 0)) - 0.5;
+  vec2 fringe = min(vec2(0.49), 2.0 * fwidth(post));
+  if (uContour.y > 0.0 && line > 0.0 && onContourPlateau(uHeights, post, fringe,
+        round(level) * uContour.x - uHeightEncoding.x, uHeightEncoding.y * 0.5)) line = 0.0;
   /* Contours thin out rather than fill in where the ground is too steep for
      the eye to separate them. */
   float room = 1.0 - smoothstep(0.16, 0.34, across);
@@ -529,6 +557,7 @@ layout(location = 1) in float aGround;
 layout(location = 2) in vec3 aNormal;
 layout(location = 3) in vec3 aColour;
 layout(location = 4) in float aModel;  /* 1 for a club's own building, which takes the lighter foot */
+layout(location = 5) in float aReliefOffset;
 uniform mat4 uClip;
 uniform float uExaggeration;
 uniform vec3 uEye;
@@ -544,7 +573,8 @@ out vec3 vColour;
 void main() {
   float reach = distance(aPlace.xz, uEye.xz);
   float grown = 1.0 - smoothstep(uFade.x, uFade.y, reach);
-  vec3 world = vec3(aPlace.x, aGround * uExaggeration + aPlace.y * grown, aPlace.z);
+  float height = aPlace.y + (uExaggeration - 1.0) * aReliefOffset;
+  vec3 world = vec3(aPlace.x, aGround * uExaggeration + height * grown, aPlace.z);
   float sun = max(dot(aNormal, uSun), 0.0);
   /* A wall darkens at its foot, by the detailed course's rule (engine/building-paint.mjs
      wallFootAt): a share of its colour at the ground, all of it a little higher up. */
@@ -566,12 +596,14 @@ const HOUSE_SHADOW_VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 aPlace;
 layout(location = 1) in float aGround;
+layout(location = 5) in float aReliefOffset;
 uniform mat4 uClip;
 uniform float uExaggeration;
 uniform vec3 uSun;
 void main() {
-  vec3 world = vec3(aPlace.x, aGround * uExaggeration + aPlace.y, aPlace.z);
-  gl_Position = uClip * vec4(world - uSun * (aPlace.y / uSun.y), 1.0);
+  float height = aPlace.y + (uExaggeration - 1.0) * aReliefOffset;
+  vec3 world = vec3(aPlace.x, aGround * uExaggeration + height, aPlace.z);
+  gl_Position = uClip * vec4(world - uSun * (height / uSun.y), 1.0);
 }`;
 const HOUSE_SHADOW_FRAGMENT = `#version 300 es
 precision mediump float;
@@ -954,6 +986,8 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
     gl.vertexAttribPointer(2, 3, gl.FLOAT, false, stride, 16);
     gl.enableVertexAttribArray(4);
     gl.vertexAttribPointer(4, 1, gl.FLOAT, false, stride, 40);
+    gl.enableVertexAttribArray(5);
+    gl.vertexAttribPointer(5, 1, gl.FLOAT, false, stride, 44);
     gl.enableVertexAttribArray(3);
     gl.vertexAttribPointer(3, 3, gl.FLOAT, false, stride, 28);
     gl.bindVertexArray(null);
@@ -1135,7 +1169,7 @@ export function createMapRenderer(canvas, { onLost, onRestored } = {}) {
           gl.bindTexture(gl.TEXTURE_2D, node.gpu.maskTexture);
           gl.activeTexture(gl.TEXTURE7);
           gl.bindTexture(gl.TEXTURE_2D, node.gpu.shadeTexture ?? noShade);
-          gl.uniform1f(u.uBaseHeight, node.minHeight);
+          gl.uniform2f(u.uHeightEncoding, node.minHeight, node.decoded.heightScaleMetres);
           gl.uniform1f(u.uMaskTexel, node.gpu.maskTexel);
           bound = node;
         }

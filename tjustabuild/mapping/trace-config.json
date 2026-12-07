@@ -1,6 +1,27 @@
 {
   "schemaVersion": 1,
   "groundId": "tjusta",
+  "reviewComparisons": {
+    "sand": {
+      "captured": "2021-04-18",
+      "rasters": [
+        "tjustabuild/cache/ortho/2021/overview-2021.tif"
+      ]
+    },
+    "sheets": {
+      "captured": "2023-05-10",
+      "rasters": [
+        "tjustabuild/cache/ortho/2023/course-2023.tif"
+      ]
+    },
+    "fairwayEdges": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "rasters": [
+        "tjustabuild/cache/ortho/2019/course-2019.tif"
+      ]
+    }
+  },
   "box": [
     668500,
     6610400,
@@ -72,7 +93,10 @@
     "semiRough": {
       "keepWhole": [
         {
-          "at": [669118, 6610612],
+          "at": [
+            669118,
+            6610612
+          ],
           "why": "The 14th's mown ground north of the pond is striped, its stripes curving round the corner, all of it cut as fairway; the hole's line runs along its south edge, by the pond, so the split was taught fairway from that edge alone and kept a 12 m strip of it (the blind second look of 6 December doubted it, rightly)."
         }
       ]
@@ -122,6 +146,7 @@
       "decisions": "tjustabuild/mapping/decisions.json",
       "card": "tjustabuild/reference/club-scorecard.json",
       "fairwayEdgeEvidence": "tjustabuild/mapping/fairway-edges.json",
+      "fairwayIdentities": "tjustabuild/mapping/fairway-identities.json",
       "greenEdgeEvidence": "tjustabuild/mapping/green-edges.json",
       "outDir": "tjustabuild/mapping"
     }

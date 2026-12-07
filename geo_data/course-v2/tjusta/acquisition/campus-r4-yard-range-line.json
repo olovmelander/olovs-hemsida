@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "coordinateSystem": "EPSG:3006 horizontal, RH2000 vertical. Native pixel coordinates are measured from top left.",
+  "archive": "23ef3b366825-SaaqKH",
+  "archiveReportSha256": "1f7f2395fddbf5628c9258b63f807efcedc97f7f11faee6c19869b4bc3f56e1f",
+  "candidateDigest": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+  "rendererBuild": "ad84bfdfc3434d51eea48bb3b37efb0d4c3822ff23fe9a960cd7efd7f13f4653",
+  "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "nativeViews": {
+    "clubhouse-map": {
+      "camera": {
+        "position": [
+          -149.37576040121988,
+          157.38443003443373,
+          -353.25563488920204
+        ],
+        "look": [
+          -5.768890880481429,
+          3.8423865208936023,
+          -90.89693095708374
+        ]
+      },
+      "sha256": "f3f8a63829f4486e8853eef5eced7bfe4919d6d466322dce3a3339297220a225",
+      "viewportNativePixels": [
+        824,
+        1830
+      ]
+    },
+    "clubhouse-terrace-map": {
+      "camera": {
+        "position": [
+          -74.30089827578755,
+          50.792616454150426,
+          -209.419407261763
+        ],
+        "look": [
+          -26.59402974377717,
+          0.07530145936393529,
+          -122.262628212898
+        ]
+      },
+      "sha256": "0554c837e97476801dcb38f110644166f9e642a56b90472c9a883126d74dda8b",
+      "viewportNativePixels": [
+        824,
+        1830
+      ]
+    },
+    "clubhouse-detailed": {
+      "camera": {
+        "position": [
+          -48.1503196405098,
+          68.2655492560297,
+          -165.12962242016215
+        ],
+        "look": [
+          -8.74,
+          26.128700000000006,
+          -93.13000000000001
+        ]
+      },
+      "sha256": "dccd3ffd2965dd16f1dbeaf44343cb358cc5eb05a443c3a86c51a2a208430797",
+      "viewportNativePixels": [
+        1280,
+        720
+      ]
+    },
+    "grey-hall-detailed": {
+      "camera": {
+        "position": [
+          23.590941404888458,
+          55.975808898603304,
+          -128.02231858722303
+        ],
+        "look": [
+          52.86000000000001,
+          24.666469999999997,
+          -74.55
+        ]
+      },
+      "sha256": "9709ae70ab7fb6dc83bec0ea3742d4e17d0931caad697b30a994488bbc98401e",
+      "viewportNativePixels": [
+        1280,
+        720
+      ]
+    },
+    "farm-silo-detailed": {
+      "camera": {
+        "position": [
+          25.463637542181928,
+          35.592413655865954,
+          -70.39527756716762
+        ],
+        "look": [
+          34,
+          26.6888,
+          -54.8
+        ]
+      },
+      "sha256": "42f10350fb817224aed11524bcd85551ef7d3bc4e81d5cc323f270ff0acf4dfe",
+      "viewportNativePixels": [
+        1280,
+        720
+      ]
+    },
+    "range-map": {
+      "camera": {
+        "position": [
+          -775.6361811006113,
+          657.9328545248203,
+          -1501.7444098550764
+        ],
+        "look": [
+          -153.0232303439193,
+          -12.573400136232376,
+          -364.2784421265043
+        ]
+      },
+      "sha256": "032dc88ba266207893b351387b17ecdcff29d4bf9062d406ae2d189e30797a97",
+      "viewportNativePixels": [
+        824,
+        1830
+      ]
+    },
+    "range-detailed": {
+      "camera": {
+        "position": [
+          -293.42,
+          152.59669999999997,
+          -615.3600000000001
+        ],
+        "look": [
+          -165.5,
+          14.836700000000002,
+          -381.6600000000001
+        ]
+      },
+      "sha256": "e5ecee3d9f1a5150106232081394262b6bf9b96cf98157249fa0f80403c867c4",
+      "viewportNativePixels": [
+        1280,
+        720
+      ]
+    }
+  },
+  "publicGameOnlyComparison": {
+    "path": "docs/courses/images/tjusta-r4-yard-and-range-line.jpg",
+    "sha256": "73b5e0336114387c009f2e234ec836ce307354a789a1c8ece33b34ea5825e49a"
+  },
+  "yard": {
+    "reviewRole": "tjusta-site-clubhouse-map",
+    "observation": "The map shows markedly more relief in a patch of hardstanding by the silo. Both modes draw the same measured rise. The 1 m terrain tile in the two Detailed facility views climbs 1.56 m over the 3 m western section. The light on the Detailed surface gives the rise little tonal contrast; the map exaggerates its vertical scale and emphasizes slopes and contours.",
+    "nativeRegisteredCrestPixels": {
+      "clubhouseMap": [
+        375,
+        720
+      ],
+      "terraceMap": [
+        275,
+        221
+      ],
+      "clubhouseDetailed": [
+        606,
+        258
+      ],
+      "greyHallDetailed": [
+        1107,
+        393
+      ],
+      "siloDetailedOutsideFrame": [
+        1467,
+        869
+      ]
+    },
+    "phonePatchRegistration": {
+      "clubhouse-map": [
+        {
+          "softwarePoint": [
+            374.62276358335157,
+            720.9198304917817
+          ],
+          "nativeMatchedXY": [
+            375,
+            720
+          ],
+          "normalizedCrossCorrelation": 0.988
+        },
+        {
+          "softwarePoint": [
+            419.62276358335157,
+            755.9198304917817
+          ],
+          "nativeMatchedXY": [
+            420,
+            755
+          ],
+          "normalizedCrossCorrelation": 0.9742
+        },
+        {
+          "softwarePoint": [
+            336.62276358335157,
+            790.9198304917817
+          ],
+          "nativeMatchedXY": [
+            337,
+            790
+          ],
+          "normalizedCrossCorrelation": 0.9898
+        }
+      ],
+      "clubhouse-terrace-map": [
+        {
+          "softwarePoint": [
+            274.8449781984534,
+            225.60773850556433
+          ],
+          "nativeMatchedXY": [
+            275,
+            221
+          ],
+          "normalizedCrossCorrelation": 0.9687
+        },
+        {
+          "softwarePoint": [
+            319.8449781984534,
+            260.6077385055643
+          ],
+          "nativeMatchedXY": [
+            319,
+            255
+          ],
+          "normalizedCrossCorrelation": 0.9811
+        },
+        {
+          "softwarePoint": [
+            236.84497819845342,
+            295.6077385055643
+          ],
+          "nativeMatchedXY": [
+            236,
+            290
+          ],
+          "normalizedCrossCorrelation": 0.966
+        }
+      ]
+    },
+    "actualFrame": {
+      "defaultMapVerticalScale": 2,
+      "mapSingleScaleControl": {
+        "clubhouse-map": {
+          "exaggeration": 1,
+          "contours": false,
+          "sha256": "4209e40ad954446868d8894b9ef582cf3f914bef76c69c95e81a40e930bfc987"
+        },
+        "clubhouse-terrace-map": {
+          "exaggeration": 1,
+          "contours": false,
+          "sha256": "eb36d65f16d87c6e60f86aded11f60b1cbfbb778099640a2b5ddcb4b9b88ab39"
+        }
+      },
+      "detailedMeshRead": "Read the actual v2 batch instance transforms and texture bytes. Decode the fine and parent 16-bit heights stored in the RGBA8 pair and morph, then interpolate the selected triangle using the geometry index diagonal and apply the batch world transform. Both different facility cameras selected the same 1 m tile. The finest source probe interpolates bilinearly and therefore differs by up to 2 cm here.",
+      "ordinaryMeshOverlayCheck": {
+        "visibleStandardMeshesScanned": 148,
+        "nearbyPossibleMeshes": 12,
+        "trianglesChecked": 195479,
+        "hitsAtFivePointsBetween15And32m": 0,
+        "scope": "Conventional visible noninstanced surface meshes. The instanced shader-displaced terrain is evaluated separately above."
+      },
+      "stations": [
+        {
+          "localXZ": [
+            17.509,
+            -56.839
+          ],
+          "epsg3006": [
+            669148.009,
+            6611307.339
+          ],
+          "mapRawRH2000": 22.2605,
+          "detailedHeightProbeRH2000": 22.2605,
+          "actualDetailedDrawnTriangleRH2000": 22.2498,
+          "tileId": "l0/8/7",
+          "sampleSpacingM": 1,
+          "parentMorph": 0
+        },
+        {
+          "localXZ": [
+            14.5,
+            -56.839
+          ],
+          "epsg3006": [
+            669145.0,
+            6611307.339
+          ],
+          "mapRawRH2000": 20.6908,
+          "detailedHeightProbeRH2000": 20.6908,
+          "actualDetailedDrawnTriangleRH2000": 20.6884,
+          "tileId": "l0/8/7",
+          "sampleSpacingM": 1,
+          "parentMorph": 0
+        },
+        {
+          "localXZ": [
+            20.5,
+            -56.839
+          ],
+          "epsg3006": [
+            669151.0,
+            6611307.339
+          ],
+          "mapRawRH2000": 21.9451,
+          "detailedHeightProbeRH2000": 21.9451,
+          "actualDetailedDrawnTriangleRH2000": 21.9435,
+          "tileId": "l0/8/7",
+          "sampleSpacingM": 1,
+          "parentMorph": 0
+        },
+        {
+          "localXZ": [
+            17.509,
+            -52.839
+          ],
+          "epsg3006": [
+            669148.009,
+            6611303.339
+          ],
+          "mapRawRH2000": 21.2164,
+          "detailedHeightProbeRH2000": 21.2164,
+          "actualDetailedDrawnTriangleRH2000": 21.2246,
+          "tileId": "l0/8/7",
+          "sampleSpacingM": 1,
+          "parentMorph": 0
+        },
+        {
+          "localXZ": [
+            17.509,
+            -60.839
+          ],
+          "epsg3006": [
+            669148.009,
+            6611311.339
+          ],
+          "mapRawRH2000": 21.8798,
+          "detailedHeightProbeRH2000": 21.8798,
+          "actualDetailedDrawnTriangleRH2000": 21.8626,
+          "tileId": "l0/8/7",
+          "sampleSpacingM": 1,
+          "parentMorph": 0
+        }
+      ]
+    },
+    "source": "farm-silo-and-yard-height.json",
+    "sourceSha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1",
+    "sourceLimits": "The mound lies 16.6 m west of the surveyed silo centre. In the 2019/2021/2023/2025 flights storage and stock occupy the vicinity. Present bare-earth height and the exact hardstanding boundary below stored material require a cleared ground survey. No separate rock or current stock profile is established."
+  },
+  "powerLine": {
+    "reviewRole": "tjusta-site-range-detailed",
+    "observation": "The phone map’s dark diagonal follows the ground-projected centreline of OSM minor power line w293867853. Detailed draws two overhead conductors above the same route. Their coverage is fractional at this camera distance. The three short practice poles are separate surveyed objects farther east. Their possible netting remains unresolved.",
+    "mappedWay": {
+      "id": "w293867853",
+      "url": "https://www.openstreetmap.org/way/293867853",
+      "tag": "power=minor_line",
+      "sourceRecord": "tjustabuild/mapping/context.geojson",
+      "coordinates": [
+        [
+          668920.16,
+          6611733.0
+        ],
+        [
+          668896.52,
+          6611597.04
+        ],
+        [
+          668874.11,
+          6611475.57
+        ],
+        [
+          668858.38,
+          6611375.21
+        ]
+      ]
+    },
+    "actualDetailed": {
+      "mesh": "power-wires",
+      "segmentsAlongThisRoute": 96,
+      "visible": true,
+      "totalSegmentsInEntireMesh": 1328,
+      "twoModelledConductors": true,
+      "modelledDiameterM": 0.03,
+      "nativeProjectedUnbroadenedDiameterPx": [
+        0.05428417915336255,
+        0.12234326766950444
+      ],
+      "firstAndLastRouteEndsPx": [
+        [
+          599.9860081480043,
+          536.9996605373999
+        ],
+        [
+          1031.1685144307282,
+          202.3413557591885
+        ]
+      ],
+      "maxGalleryCornerReprojectionError": 0,
+      "pixelControls": {
+        "line-1px": {
+          "pixels": 865,
+          "repeatMean": 1.51,
+          "offMean": 4.69,
+          "meanLightening": 3.13,
+          "above3": 469,
+          "lighterThreshold3": 414
+        },
+        "line-3px": {
+          "pixels": 2594,
+          "repeatMean": 1.53,
+          "offMean": 3.02,
+          "meanLightening": 1.17,
+          "above3": 715,
+          "lighterThreshold3": 596
+        },
+        "parallel-control": {
+          "pixels": 865,
+          "repeatMean": 1.01,
+          "offMean": 1.55,
+          "meanLightening": 0.43,
+          "above3": 101,
+          "lighterThreshold3": 80
+        },
+        "stable-line": {
+          "pixels": 781,
+          "repeatMean": 1.02,
+          "offMean": 4.5,
+          "meanLightening": 3.37,
+          "above3": 428,
+          "lighterThreshold3": 393
+        },
+        "stable-parallel-control": {
+          "pixels": 824,
+          "repeatMean": 0.7,
+          "offMean": 1.34,
+          "meanLightening": 0.49,
+          "above3": 77,
+          "lighterThreshold3": 70
+        }
+      },
+      "pixelsMethod": "At the unchanged native camera, render a normal frame, repeat it, then hide only the overhead wire mesh. Compare the projected conductor-line pixels with an equal sample shifted 8 px vertically. Stable pixels had a maximum channel change ≤2 in the repeated normal frame. Some temporal variation is present.",
+      "drawBytes": {
+        "normal": "5e3dbd4ca6451591b5a2b2a1f65973af514ba12ad79173c84768e046b518a0bc",
+        "repeat": "f129858a026cea4bda31932da2d48a6ae1b0c93dffa2c6508a434df95b835b04",
+        "without-utility": "937a0729095f235c59f8b1053b5d33ea2f12284496c66232c4161676dda437fc"
+      }
+    },
+    "actualMap": {
+      "symbolWidthMetres": 0.6,
+      "style": "rgba(30,32,34,.5)",
+      "nativeSourceVerticesPx": [
+        [
+          395.52616081454966,
+          1073.9828572273566
+        ],
+        [
+          600.4149523619571,
+          950.9868964261844
+        ],
+        [
+          765.6319166231671,
+          826.4247847444448
+        ],
+        [
+          881.8042702689303,
+          763.6326730976737
+        ]
+      ],
+      "sourceLineStrokeOff": {
+        "pairedViewsChangedPixels": 31988,
+        "lineSamplePixels": 3575,
+        "lineChanged": 896,
+        "lineMeanAbsDelta": 6.59,
+        "elseMeanAbsDelta": 0.56,
+        "projection": [
+          [
+            395.52616081454966,
+            1073.9828572273566
+          ],
+          [
+            600.4149523619571,
+            950.9868964261844
+          ],
+          [
+            765.6319166231671,
+            826.4247847444448
+          ],
+          [
+            881.8042702689303,
+            763.6326730976737
+          ]
+        ]
+      },
+      "normalAndStrokeOffSha256": [
+        "fea8813216ba84c370bfaff5d2f1480bf7a100fda57982d4390b8c55141d197a",
+        "d87079d2ecc0c7245206130560896305eb1e869417a659af9f8c444dcd26d023"
+      ]
+    },
+    "limits": "The OSM source supplies a route. The conductor gauge and count, support spacing, height and sag used in the overview are renderer conventions; this view does not measure them in the field. The independent evidence for the range-equipment poles and the inconclusive netting is in on-course-footage.json and range-facilities-2025-10.json."
+  },
+  "privateProbe": {
+    "directory": "r4-campus-source",
+    "filesSha256": {
+      "campus-confirm.mjs": "b81e51027b04b8aa791b7bc1f092313d47c60e02a45e32ffcd9fa3207f91e3c1",
+      "detailed-locked.json": "943ee445cf995aa226027b5595aa83887e2254549d35f2f4530b6f53660d4048",
+      "map.json": "cf00d42862f6f3c470568d012b1ca183afc371c55932d7f003e04c2db5f00d37",
+      "map-off.json": "1cd158d650e679ddfeeb6620dc798f5d54efb5ba5c858c704f91e2343cd1b143",
+      "map-registration.json": "e80355839e31045f1952f60125ecdec90dc1d7d9419aeea4f03d58b0486e72f7",
+      "map-scale.json": "0bd7cd371eadf898d6976152761e7b485878a849f042004f1c2225f5ae670dc7",
+      "yard-draw.mjs": "fe2451677d4452898ddd1a43f5f8d7be0fc002fa12099f3341a905cbd8a7da80",
+      "yard-draw.json": "e181901d3a58ffa17509705e5b38097ab20b903cc44008b0a3cc803f661179ad",
+      "yard-mesh.json": "e987e26df7e044e91bd11669dd7c5a4ab7a6bd6397e0c87f694f6f735765f5e6",
+      "wire-pixels.json": "c473f85f699e494ec850f549f93be5478cb5a4c1bd05c8c8be1566c1896ec9ce"
+    }
+  }
+}

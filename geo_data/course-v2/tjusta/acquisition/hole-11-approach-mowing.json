@@ -1,0 +1,261 @@
+{
+  "featureId": "tjusta-fairway-11-2",
+  "coordinateSystem": "EPSG:3006",
+  "referenceDate": "2025-06-14",
+  "originalSourceCommit": "235bed34",
+  "evidence": [
+    {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "file": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "nativeResolutionMetres": 0.16,
+      "stationsEastingNorthingSignedContrast": [
+        [
+          668645.5,
+          6610720.45,
+          8.5
+        ],
+        [
+          668649.5,
+          6610719.75,
+          12.74
+        ],
+        [
+          668653.5,
+          6610719.15,
+          12.12
+        ],
+        [
+          668657.5,
+          6610718.65,
+          10.27
+        ],
+        [
+          668661.5,
+          6610717.8,
+          11.94
+        ],
+        [
+          668665.5,
+          6610716.4,
+          14.45
+        ],
+        [
+          668669.5,
+          6610715.75,
+          17.74
+        ],
+        [
+          668673.5,
+          6610714.3,
+          15.53
+        ],
+        [
+          668677.5,
+          6610713.0,
+          13.18
+        ],
+        [
+          668681.5,
+          6610711.3,
+          7.1
+        ]
+      ]
+    },
+    {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "file": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "nativeResolutionMetres": 0.25,
+      "stationsEastingNorthingSignedContrast": [
+        [
+          668645.5,
+          6610720.2,
+          9.66
+        ],
+        [
+          668649.5,
+          6610719.75,
+          3.8
+        ],
+        [
+          668653.5,
+          6610718.75,
+          13.24
+        ],
+        [
+          668657.5,
+          6610718.5,
+          15.19
+        ],
+        [
+          668661.5,
+          6610716.05,
+          10.17
+        ],
+        [
+          668665.5,
+          6610716.65,
+          8.81
+        ],
+        [
+          668669.5,
+          6610715.85,
+          8.24
+        ],
+        [
+          668673.5,
+          6610714.35,
+          11.57
+        ],
+        [
+          668677.5,
+          6610712.5,
+          8.27
+        ],
+        [
+          668681.5,
+          6610710.25,
+          12.93
+        ]
+      ]
+    },
+    {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "file": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "nativeResolutionMetres": 0.25,
+      "stationsEastingNorthingSignedContrast": [
+        [
+          668645.5,
+          6610715.0,
+          27.65
+        ],
+        [
+          668649.5,
+          6610714.2,
+          25.73
+        ],
+        [
+          668653.5,
+          6610713.4,
+          24.48
+        ],
+        [
+          668657.5,
+          6610712.75,
+          19.92
+        ],
+        [
+          668661.5,
+          6610712.15,
+          19.02
+        ],
+        [
+          668665.5,
+          6610711.5,
+          18.97
+        ],
+        [
+          668669.5,
+          6610710.95,
+          16.26
+        ],
+        [
+          668673.5,
+          6610710.3,
+          12.0
+        ],
+        [
+          668677.5,
+          6610709.6,
+          10.63
+        ],
+        [
+          668681.5,
+          6610707.5,
+          14.52
+        ]
+      ]
+    }
+  ],
+  "observation": "The light, longitudinally striped playing cut continues from the northwest towards the green. A separate darker mown belt separates it from the exterior rough and exposed rock. A transverse wheel mark crosses both. The old contour followed that wheel mark from one mowing edge to the other. The 2025 cut is the reference. The band is visible on the July 2019 and May 2023 flights but its position changes, especially in July. Actual grass heights remain unknown.",
+  "method": "Ten author stations at eastings 668645.5 to 668681.5, spaced at 4 m. Across a 1.5 m-wide swath compare the north and south strips 0.35–1.15 m from candidate cuts at 0.05 m intervals. Choose the signed contrast toward the bright playing side, with RGBI weights [0.32,0.36,0.25,0.07], within a source-interpreted longitudinal band. The last 4 m of measured tangent runs a further 2.49 m toward the independently measured green surround. Beyond it an axial sample crosses a different material pair. The junction position is interpreted within 1.5 m. No held-out stations entered the fit.",
+  "junctionEPSG3006": [
+    668683.988,
+    6610710.243
+  ],
+  "previousSouthernSurroundObservation": {
+    "station": 6610708,
+    "bracket": [
+      668683.0,
+      668686.5
+    ],
+    "cut": 668684.375
+  },
+  "previousSideControl": {
+    "featureId": "tjusta-fairway-11-2",
+    "tile": "mid-w-2025.tif",
+    "id": "11-approach-independent",
+    "role": "held-out",
+    "inside": [
+      668674.9,
+      6610712.0
+    ],
+    "outside": [
+      668718.75,
+      6610702.0
+    ],
+    "observation": "Observed 2025-06-14 (checked against Jul 2019 and May 2023). Play runs west to east: the straight-striped fairway narrows from the west edge of the plot to the peanut-shaped green at about [668690-668715, 6610700-6610715]. The inside point is at px (305,450). It is in the fairway band about 12.5 m west of the green's west edge and shows fairway stripes in 2019 and 2025 and mown fairway in 2023. The outside point is at px (656,530). It is behind the green to the east, about 5.5 m past the putting surface and outside its narrow collar ring. It lies inside a separately mown surround that follows the green's outline, mown in rings that match its shape (clearest in 2019, also seen in 2023 and 2025). The outer edge of that surround is about 4 m further east.",
+    "comparison": "Inside: straight, parallel fairway stripes running along the line of play. Outside: a surround mown in rings that follow the green's outline, a different mowing unit with its own pattern and edge in all three flights. The two are told apart by mowing pattern and boundaries, not colour alone. The surround's outer edge is about 0-2 m closer to the green in 2025 than in 2019/2023.",
+    "approximateUncertaintyMetres": 2,
+    "bounds": [
+      668645,
+      6610650,
+      668755,
+      6610760
+    ]
+  },
+  "sideControlReread": "The previous inside point lies 1.5–2 m inside the July playing cut but just south of the June cut. A seasonal change of mowing width accounts for the two readings. The previous outside point behind the green remains valid.",
+  "oldAndNewInteriorClearanceMetresAtPreviousInside": [
+    9.255,
+    -1.755
+  ],
+  "heldOutSouthernStations": [
+    {
+      "easting": 668658,
+      "juneBracket": [
+        6610717.6,
+        6610718.6
+      ],
+      "fiveTransectCut": 6610718.225,
+      "originalSouth": 6610703.575,
+      "correctedSouth": 6610718.544
+    },
+    {
+      "easting": 668666,
+      "juneBracket": [
+        6610715.6,
+        6610716.7
+      ],
+      "fiveTransectCut": 6610716.225,
+      "originalSouth": 6610700.604,
+      "correctedSouth": 6610716.319
+    },
+    {
+      "easting": 668674,
+      "juneBracket": [
+        6610713.1,
+        6610714.4
+      ],
+      "fiveTransectCut": 6610713.975,
+      "originalSouth": 6610697.165,
+      "correctedSouth": 6610714.138
+    }
+  ],
+  "changedAreaSquareMetres": 470.74,
+  "sourceLimits": "The tire mark across the two mown surfaces gives no measured change of class. The dark belt is retained as adjacent turf; the archive carries no mowing height. July and June use different cuts and the aerials cannot establish a single year-round playing boundary."
+}

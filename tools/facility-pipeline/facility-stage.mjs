@@ -45,7 +45,11 @@ export function checkInventory(inv, manifest, parts, layer, models) {
   for (const id of expected) if (!built.has(id)) errors.push('missing required facility '+id);
   for (const id of built) if (!expected.has(id)) errors.push('facility missing from inventory: '+id);
   const photos = unique(inv.photos,'photo'), views = unique(inv.views,'view');
-  unique(inv.buildings,'building'); unique(inv.unresolvedFootprints,'unresolved footprint');
+  unique(inv.buildings,'building');
+  const identifiedFootprints=inv.identifiedFootprints ?? [];
+  unique([...inv.unresolvedFootprints,...identifiedFootprints],'source footprint');
+  for (const b of identifiedFootprints) if (!b.use || !b.legalTitle || !b.source || !inv.surveys.some(s=>s.file===b.source))
+    errors.push(b.id+': identified footprint needs a documented use, legal title disposition and source survey');
   unique(inv.practiceSurfaces,'practice surface'); unique(inv.geometry,'geometry probe');
   for (const p of inv.photos) if (!p.source || !p.file || !/^[0-9a-f]{64}$/.test(p.sha256) ||
     !p.dateBasis || (p.captured!==null && !/^\d{4}-\d{2}-\d{2}$/.test(p.captured))) errors.push('incomplete source/date evidence '+p.id);
@@ -58,22 +62,46 @@ export function checkInventory(inv, manifest, parts, layer, models) {
     for (const side of sides) {
       const s=b.facades?.[side];
       if (s?.status==='from-photo') {
-        if (!views.has(s.view) || !inv.views.some(v=>v.id===s.view && v.facility===b.id))
+        if (![s.view,...(s.additionalViews??[])].every(id=>views.has(id) && inv.views.some(v=>v.id===id && v.facility===b.id)))
           errors.push(b.id+' '+side+': missing associated photo and CPU view');
       } else if (s?.status!=='estimated' || !s.detail) errors.push(b.id+' '+side+': give the photographed side or describe the estimate');
     }
   }
-  for (const v of inv.views) if (!inv.buildings.some(b=>Object.values(b.facades).some(s=>s.view===v.id))) errors.push('unassociated photo view '+v.id);
+  for (const v of inv.views) if (!inv.buildings.some(b=>Object.values(b.facades).some(s=>s.view===v.id || s.additionalViews?.includes(v.id)))) errors.push('unassociated photo view '+v.id);
   const features = new Map(layer.features.map(f=>[f.id,f]));
   const frame = manifest.coordinateFrame;
   const station = layer.features.filter(f=>f.properties.kind==='range_bay_line');
   const equipment = inv.equipment;
+  const flags = equipment.practiceFlags ?? [];
+  const flagIds = unique(flags, 'practice flag');
+  for (const f of layer.features.filter(f => f.properties.kind === 'practice_flag')) {
+    if (!flagIds.has(f.id)) errors.push('unlisted practice flag in mapped layer: ' + f.id);
+  }
+  for (const flag of flags) {
+    const f = features.get(flag.id);
+    if (!equipment.practiceFlagSurvey || f?.properties.kind !== 'practice_flag' || f?.geometry.type !== 'Point' ||
+        !eq(f.geometry.coordinates, flag.centre) || f.properties.parentFacilityId !== flag.targetId ||
+        f.properties.sourceId !== equipment.practiceFlagSurvey) errors.push('practice flag differs from its surveyed target: ' + flag.id);
+  }
+  const poles = equipment.poles ?? [];
+  const poleIds = unique(poles,'range pole');
+  for (const f of layer.features.filter(f=>f.properties.kind==='range_pole')) {
+    if (!poleIds.has(f.id)) errors.push('unlisted range pole in mapped layer: '+f.id);
+  }
+  for (const pole of poles) {
+    const f=features.get(pole.id);
+    if (!equipment.poleSurvey || f?.properties.kind!=='range_pole' || f?.geometry.type!=='Point' ||
+      !eq(f.geometry.coordinates,pole.centre) || f.properties.heightMetres!==pole.heightMetres ||
+      f.properties.sourceId!==equipment.poleSurvey) errors.push('range pole differs from measured inventory: '+pole.id);
+  }
   if (!equipment.baysBasis || !equipment.nets || !equipment.boards || !equipment.targets ||
     !Array.isArray(equipment.matCentres) || equipment.matCentres.length!==equipment.bays || station.length!==1 ||
     station[0]?.properties?.placement!=='mat-centres' || !eq(station[0]?.geometry.coordinates,equipment.matCentres))
     errors.push('range stations, board/net/target disposition or traced station positions differ from the inventory');
   for (const {slug,model} of models) {
     const scenery = model.scenery;
+    for (const b of identifiedFootprints) if (!model.infra.buildings.some(x=>x.id===b.id))
+      errors.push(slug+': identified building missing its source footprint '+b.id);
     for (const b of inv.unresolvedFootprints) if (!b.use || b.ownership!=='unresolved' || !model.infra.buildings.some(x=>x.id===b.id))
       errors.push(slug+': unresolved building missing its source footprint or use disposition '+b.id);
     for (const {id,kind,material} of inv.practiceSurfaces) {
@@ -91,6 +119,20 @@ export function checkInventory(inv, manifest, parts, layer, models) {
       if (bounds && (squareMetres<bounds[0] || squareMetres>bounds[1])) errors.push(slug+': '+id+' area '+squareMetres.toFixed(1)+' m² exceeds the photo-measured range '+bounds.join('–'));
     }
     const bays=scenery.rangeFacilities;
+    const flagged = (scenery.mappedFeatures ?? []).filter(f => f.practiceFlag);
+    if (flagged.length !== flags.length) errors.push(slug + ': wrong number of practice flags');
+    for (const flag of flags) {
+      const point = flagged.find(f => f.id === flag.targetId && f.kind === 'practice_green')?.practiceFlag;
+      if (point?.id !== flag.id || point.sourceId !== equipment.practiceFlagSurvey || !eq(point.c, offset([flag.centre],frame)[0]))
+        errors.push(slug + ': compiled practice flag differs from survey ' + flag.id);
+    }
+    const compiledPoles=bays?.poles??[];
+    if (compiledPoles.length!==poles.length) errors.push(slug+': wrong number of range poles');
+    for (const pole of poles) {
+      const row=compiledPoles.find(x=>x.id===pole.id);
+      if (!row || !eq(row.c,offset([pole.centre],frame)[0]) || row.height!==pole.heightMetres ||
+          row.sourceId!==equipment.poleSurvey) errors.push(slug+': compiled range pole differs from survey '+pole.id);
+    }
     if (bays?.placement!=='mat-centres' || !cornersMatch(offset(equipment.matCentres,frame),bays?.bays??[]) ||
       bays.dividers!==station[0]?.properties.dividers || bays.authoredPart!==station[0]?.properties.authoredPart)
       errors.push(slug+': both modes need the individually placed mats from the inventory');
@@ -133,9 +175,32 @@ export function facilityReadiness(ground, { root=ROOT, privateRoot=process.env.C
     if (!ctx) return {configured:false,ok:false,errors:['no facilities inventory on the ground card'],findings:[{level:'todo',about:'facilities',text:'Inventory and ground builder need a source-backed disposition.',run}]};
     if (!fs.existsSync(ctx.builder)) throw Error('missing ground builder '+ctx.builder);
     const inv=json(ctx.inventory);
+    if (inv.equipment.poleSurvey) {
+      const survey=json(path.join(root,inv.equipment.poleSurvey)).rangePoleSurvey;
+      const measured=survey?.poles.map(({id,centre,heightMetres})=>({id,centre,heightMetres}));
+      if (!eq(measured,inv.equipment.poles)) errors.push('range pole inventory differs from its surveyed footing and height receipt');
+    }
+    if (inv.equipment.officialPhotoSurvey) {
+      const survey = json(path.join(root, inv.equipment.officialPhotoSurvey));
+      for (const photo of inv.photos.filter(p => p.nativeCrop)) {
+        const original = survey.sources.find(s => s.url === photo.source);
+        if (!original || original.originalSha256 !== photo.sourceSha256 || !eq(photo.nativeCrop, survey.crops[photo.id])) {
+          errors.push(photo.id + ': native photo crop differs from the original in the acquisition survey');
+        }
+      }
+    }
     for (const survey of inv.surveys) {
       const file=path.join(root,survey.file);
-      if (!fs.existsSync(file) || sha(file)!==survey.sha256 || !survey.captured) errors.push('missing or stale measured levels: '+survey.file);
+      if (!fs.existsSync(file) || sha(file)!==survey.sha256 || !survey.captured) {
+        errors.push('missing or stale facility survey: '+survey.file);
+        continue;
+      }
+      const observations=json(file).identifiedFootprints;
+      if (observations) {
+        const actual=(inv.identifiedFootprints ?? []).filter(b=>b.source===survey.file);
+        const use=rows=>rows.map(b=>[b.id,b.use,b.legalTitle]).sort((a,b)=>a[0].localeCompare(b[0]));
+        if (!eq(use(actual),use(observations))) errors.push('identified yard footprints differ from their source survey: '+survey.file);
+      }
     }
     const manifestPath=from ? path.join(from,'facilities-v1.json') : path.join(ctx.publicRoot,'models',ground,'facilities-v1.json');
     const manifest=json(manifestPath), candidateGlb=from && path.join(from,'facilities.glb');

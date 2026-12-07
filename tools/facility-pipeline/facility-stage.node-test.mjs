@@ -32,6 +32,19 @@ test('Both real campuses pass the inventory; every routing has the same document
   }
 });
 
+test('A source-identified yard building remains on the map independently of legal title',()=>{
+  const {inv,manifest,parts,layer,models}=campus('tjusta');
+  const row=inv.identifiedFootprints.find(b=>b.id==='w48232870');
+  assert.match(row.use,/residential/);
+  assert.equal(row.legalTitle,'unverified');
+  assert.ok(read(row.source).identifiedFootprints.some(b=>b.id===row.id && b.use===row.use));
+  inv.unresolvedFootprints.push({...row,ownership:'unresolved'});
+  assert.match(checkInventory(inv,manifest,parts,layer,models).join(' '),/duplicate source footprint/);
+  inv.unresolvedFootprints.pop();
+  row.source='undocumented';
+  assert.match(checkInventory(inv,manifest,parts,layer,models).join(' '),/source survey/);
+});
+
 test('Lost traced target, missing facade association and the old oversize putting green fail',()=>{
   const {inv,manifest,parts,layer,models}=campus('tjusta');
   const check=()=>checkInventory(inv,manifest,parts,layer,models);
@@ -45,6 +58,10 @@ test('Lost traced target, missing facade association and the old oversize puttin
   assert.match(check().join('\n'),/missing traced practice_green chipping-target-1/);
   models[0].model.scenery.mappedFeatures.find(f=>f.id==='field-marker-3').material='turf';
   assert.match(check().join('\n'),/wrong material for field-marker-3/);
+  models[0].model.scenery.rangeFacilities.poles[0].height++;
+  assert.match(check().join('\n'),/compiled range pole differs from survey range-pole-south/);
+  layer.features.find(f=>f.id==='range-pole-north').geometry.coordinates[0]++;
+  assert.match(check().join('\n'),/range pole differs from measured inventory: range-pole-north/);
   models[0].model.scenery.rangeFacilities.bays.pop();
   assert.match(check().join('\n'),/both modes need the individually placed mats/);
 });
@@ -58,11 +75,37 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
     return [e-frame.originEasting + u*Math.sin(a)-v*Math.cos(a), h, frame.originNorthing-n-u*Math.cos(a)-v*Math.sin(a)];
   }
   assert.deepEqual(check(),[]);
+  // The tall return belongs to a separate mast. Moving the cap onto the yard's gravel rise fails.
+  const silo = inv.geometry.find(x => x.id === 'silo-cap-laser-top');
+  const moved = new Map(parts);
+  moved.set(silo.part, parts.get(silo.part).map(([x,y,z]) => [x - 16.49,y,z - 2.04]));
+  assert.match(checkGeometry(moved, [silo], frame).join('\n'), /silo-cap-laser-top: missing measured part or level/);
+  moved.delete('farm-silo-mast/facade_silo_cap');
+  assert.match(checkGeometry(moved, inv.geometry, frame).join('\n'), /mast-separate-laser-top: missing mesh/);
   const c=inv.geometry.find(x=>x.id==='wing-eaves-and-two-valleys');
   const roof=parts.get(c.part);
   roof.push(...Array(3).fill(point(c.frame,28.65,5.4,25.55)));
   assert.match(check().join('\n'),/roof crosses the documented join/);
   roof.splice(-3);
+  parts.delete('machine-hall/hall_opening');
+  assert.match(check().join('\n'),/hall-east-opening: missing mesh/);
+  parts.delete('machine-hall/falu');
+  assert.match(check().join('\n'),/hall-red-cladding: missing mesh/);
+  parts.delete('grey-hall/facade_sectional');
+  assert.match(check().join('\n'),/cross-hall-north-sectional: missing mesh/);
+  // The earlier sign sat at 20.96 m at both upper corners. A visible triangle
+  // crossed the black roof near the rear corner. Probe both actual lower verges.
+  for (const [end,v] of [['rear',0.15],['field',2.67]]) {
+    const control=inv.geometry.find(x=>x.id==='range-board-'+end+'-clearance');
+    const source=parts.get(control.part);
+    const wrong=new Map([...parts,[control.part,[...source,point(control.frame,2.04,v,20.96)]]]);
+    assert.match(checkGeometry(wrong,[control],frame).join('\n'),/measured face lacks the required roof clearance/);
+  }
+  parts.delete('range-shelter/facade_board');
+  assert.match(check().join('\n'),/range-mat-side-distance-board: missing mesh/);
+  const floors=inv.geometry.find(x=>x.id==='two-range-bay-thresholds');
+  const previous=parts.get(floors.part).map(([x,y,z])=>[x, y>17.7 ? 17.74617 : y,z]);
+  assert.match(checkGeometry(new Map([...parts,[floors.part,previous]]),[floors],frame).join('\n'),/two-range-bay-thresholds/);
   const s=inv.geometry.find(x=>x.id==='shelter-divider-under-roof');
   const partition=parts.get(s.part);
   partition.push(...Array(3).fill(point(s.frame,-3.3,-1.34,21.6)));

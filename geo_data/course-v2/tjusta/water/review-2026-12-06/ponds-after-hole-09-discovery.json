@@ -1,0 +1,508 @@
+{
+  "ground": "tjusta",
+  "date": "2026-12-07",
+  "source": "Output of the whole-ground retrace after adding the pond beside the ninth fairway. Every flight covering the full control window sampled on the same 0.5 m ground grid in EPSG:3006. Each median is near-infrared reflectance in original 8-bit values. The one-metre inner buffer avoids the line; the terrestrial reference band is 4–8 m outside it. A low return can also be shade or submerged plants.",
+  "blindSheets": {
+    "tjusta-w02": "3041ccbe961a560fe86e9d0dc163c4dc783ce4603ae23baa7eccaab5e2ce6e70",
+    "tjusta-w03": "bfeed8950759eca119a953872a2ddf8c45190d8a79be102182f3b6d4d38cf94d",
+    "tjusta-w06": "bbea14e76be8ec4818bd721b772b1734b07f4c1baa1fda40ff0fb9e6a8d279a6",
+    "tjusta-w16": "3739e8694348a46a74eb480a12ea37c8400869c4f3418b972dec2b710e5d4af2",
+    "tjusta-w18": "e04cc5546660be8ee6d04728d0d5133e5be2e2945beb9b7ca1e291b0e677e72a",
+    "tjusta-w27": "68b091284382f9321d3250af67935f2fd7ee82ba194060bc0dd71e0a48fadf0f",
+    "tjusta-w30": "35a704ebf3c43c76c54ba6a04a43a2bae3bcddacbb83aa45a83d7c51e01f5ab4"
+  },
+  "bodies": {
+    "tjusta-w02": {
+      "areaM2": 528.95,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 1688,
+            "nearInfraredQuartiles": [
+              15.0,
+              16.0,
+              18.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2296,
+            "nearInfraredQuartiles": [
+              31.0,
+              65.0,
+              121.2
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1769,
+            "nearInfraredQuartiles": [
+              31.0,
+              41.0,
+              76.0
+            ]
+          }
+        },
+        {
+          "source": "south-e-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26",
+          "retainedInterior": {
+            "n": 1688,
+            "nearInfraredQuartiles": [
+              53.0,
+              60.0,
+              68.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2296,
+            "nearInfraredQuartiles": [
+              67.0,
+              94.0,
+              123.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1769,
+            "nearInfraredQuartiles": [
+              82.0,
+              92.0,
+              109.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w03": {
+      "areaM2": 452.15,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 1479,
+            "nearInfraredQuartiles": [
+              24.0,
+              27.0,
+              36.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1993,
+            "nearInfraredQuartiles": [
+              137.0,
+              156.0,
+              163.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1050,
+            "nearInfraredQuartiles": [
+              50.0,
+              62.0,
+              128.0
+            ]
+          }
+        },
+        {
+          "source": "south-w-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a",
+          "retainedInterior": {
+            "n": 1479,
+            "nearInfraredQuartiles": [
+              27.0,
+              46.0,
+              61.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1993,
+            "nearInfraredQuartiles": [
+              104.0,
+              116.0,
+              127.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1050,
+            "nearInfraredQuartiles": [
+              60.0,
+              91.0,
+              105.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w06": {
+      "areaM2": 827.54,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 2586,
+            "nearInfraredQuartiles": [
+              13.0,
+              14.0,
+              15.0
+            ]
+          },
+          "outsideBand": {
+            "n": 3322,
+            "nearInfraredQuartiles": [
+              59.0,
+              106.0,
+              145.0
+            ]
+          }
+        },
+        {
+          "source": "south-w-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a",
+          "retainedInterior": {
+            "n": 2586,
+            "nearInfraredQuartiles": [
+              17.0,
+              19.0,
+              22.0
+            ]
+          },
+          "outsideBand": {
+            "n": 3322,
+            "nearInfraredQuartiles": [
+              59.0,
+              81.5,
+              110.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w16": {
+      "areaM2": 8590.85,
+      "innerRings": 2,
+      "years": [
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 32071,
+            "nearInfraredQuartiles": [
+              18.0,
+              19.0,
+              20.0
+            ]
+          },
+          "outsideBand": {
+            "n": 7555,
+            "nearInfraredQuartiles": [
+              133.0,
+              144.0,
+              160.0
+            ]
+          }
+        },
+        {
+          "source": "overview-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36",
+          "retainedInterior": {
+            "n": 32071,
+            "nearInfraredQuartiles": [
+              26.0,
+              29.0,
+              36.0
+            ]
+          },
+          "outsideBand": {
+            "n": 7555,
+            "nearInfraredQuartiles": [
+              113.0,
+              118.0,
+              127.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w18": {
+      "areaM2": 2338.93,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 8361,
+            "nearInfraredQuartiles": [
+              17.0,
+              18.0,
+              19.0
+            ]
+          },
+          "outsideBand": {
+            "n": 4405,
+            "nearInfraredQuartiles": [
+              53.0,
+              132.0,
+              148.0
+            ]
+          }
+        },
+        {
+          "source": "mid-e-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+          "retainedInterior": {
+            "n": 8361,
+            "nearInfraredQuartiles": [
+              17.0,
+              19.0,
+              25.0
+            ]
+          },
+          "outsideBand": {
+            "n": 4405,
+            "nearInfraredQuartiles": [
+              60.0,
+              113.0,
+              123.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w27": {
+      "areaM2": 612.81,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "course-2019",
+          "capturedAt": "2019-07-20T07:05:46Z",
+          "sourceSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "retainedInterior": {
+            "n": 1995,
+            "nearInfraredQuartiles": [
+              86.0,
+              97.0,
+              104.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2301,
+            "nearInfraredQuartiles": [
+              89.0,
+              120.0,
+              136.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1864,
+            "nearInfraredQuartiles": [
+              78.0,
+              102.0,
+              122.0
+            ]
+          }
+        },
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 1995,
+            "nearInfraredQuartiles": [
+              15.0,
+              15.0,
+              16.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2301,
+            "nearInfraredQuartiles": [
+              74.0,
+              117.0,
+              143.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1864,
+            "nearInfraredQuartiles": [
+              16.0,
+              19.5,
+              83.0
+            ]
+          }
+        },
+        {
+          "source": "course-2023",
+          "capturedAt": "2023-05-10T08:14:19Z",
+          "sourceSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "retainedInterior": {
+            "n": 1995,
+            "nearInfraredQuartiles": [
+              45.0,
+              49.0,
+              53.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2301,
+            "nearInfraredQuartiles": [
+              81.0,
+              101.0,
+              118.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1864,
+            "nearInfraredQuartiles": [
+              52.0,
+              67.0,
+              102.0
+            ]
+          }
+        },
+        {
+          "source": "north-w-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+          "retainedInterior": {
+            "n": 1995,
+            "nearInfraredQuartiles": [
+              37.5,
+              51.0,
+              69.0
+            ]
+          },
+          "outsideBand": {
+            "n": 2301,
+            "nearInfraredQuartiles": [
+              95.0,
+              107.0,
+              115.0
+            ]
+          },
+          "previouslyExcludedTerrestrialAreas": {
+            "n": 1864,
+            "nearInfraredQuartiles": [
+              89.0,
+              100.0,
+              109.0
+            ]
+          }
+        }
+      ]
+    },
+    "tjusta-w30": {
+      "areaM2": 235.5,
+      "innerRings": 0,
+      "years": [
+        {
+          "source": "course-2019",
+          "capturedAt": "2019-07-20T07:05:46Z",
+          "sourceSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "retainedInterior": {
+            "n": 690,
+            "nearInfraredQuartiles": [
+              46.0,
+              64.0,
+              80.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1575,
+            "nearInfraredQuartiles": [
+              130.0,
+              137.0,
+              148.0
+            ]
+          }
+        },
+        {
+          "source": "overview-2021",
+          "capturedAt": "2021-04-18T09:10:18Z",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "retainedInterior": {
+            "n": 690,
+            "nearInfraredQuartiles": [
+              18.0,
+              18.0,
+              21.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1575,
+            "nearInfraredQuartiles": [
+              80.0,
+              133.0,
+              157.0
+            ]
+          }
+        },
+        {
+          "source": "course-2023",
+          "capturedAt": "2023-05-10T08:14:19Z",
+          "sourceSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "retainedInterior": {
+            "n": 690,
+            "nearInfraredQuartiles": [
+              28.0,
+              32.0,
+              39.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1575,
+            "nearInfraredQuartiles": [
+              96.0,
+              118.0,
+              128.0
+            ]
+          }
+        },
+        {
+          "source": "mid-w-2025",
+          "capturedAt": "2025-06-14T07:19:41Z",
+          "sourceSha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+          "retainedInterior": {
+            "n": 690,
+            "nearInfraredQuartiles": [
+              27.0,
+              30.5,
+              36.0
+            ]
+          },
+          "outsideBand": {
+            "n": 1575,
+            "nearInfraredQuartiles": [
+              118.0,
+              124.0,
+              129.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "limits": {
+    "tjusta-w02": "April open water and June mottled emergent cover occupy the same basin. The evergreen and shrub margins on the west and northeast are already excluded. The dated photographs do not measure free-surface coverage below the June vegetation.",
+    "tjusta-w03": "The northwest shrub tongue is outside the present trace. April water reached farther toward the road. June retains open dark water in the southeast, interspersed emergent plants farther west, so its June free-surface fraction remains unverified.",
+    "tjusta-w27": "The southern advancing or retreating sedges and aquatic vegetation change between spring and summer. The northern nib was clipped at three earlier measured stations; June crowns still conceal adjacent shore. A simultaneous bank and water-level survey would determine the seasonal line.",
+    "tjusta-w06": "Crown and shadow obscure the southern bank.",
+    "tjusta-w18": "Canopy and shadow obscure the eastern edge.",
+    "tjusta-w30": "Four flights agree on the pond and its basin. The ability to distinguish floating plants, open water and tree shadows varies by season. An in-season level or depth measurement is unavailable."
+  }
+}

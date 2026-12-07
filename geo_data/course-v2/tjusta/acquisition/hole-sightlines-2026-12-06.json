@@ -1,0 +1,557 @@
+{
+  "observedOn": "2026-12-06",
+  "ground": "tjusta",
+  "candidateDigest": "6be0ec3e6c132516a9c62dc44096a4976163a9322e0d59df1dc384108c6f5676",
+  "rendererBuild": "041757b8250a6cb41b9090e9aca0886db0a7b18b64b0ed89924ef869aa6c7f7a",
+  "pack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+  "groundSha256": "9d8ebd940e45e1de3ec6673ac91fefdf625411bd21c10da7090676c55a2c83af",
+  "frame": {
+    "crs": "EPSG:3006",
+    "localOriginEN": [
+      669130.5,
+      6611250.5
+    ],
+    "axes": "Local x increases east and z south. Map pixels are physical pixels from top left of an 824 by 1830 image."
+  },
+  "methods": {
+    "cameras": "Native game panels use the binding hardware capture. Replayed the preserved build via ordinary hole navigation on Chromium SwiftShader, phone 412 by 915 CSS pixels at device scale factor 2 and Detailed 1280 by 720 pixels. Each approach eye is 80 m from the pin and 15 m above the surveyed ground. The tee camera uses the normal player tee pose.",
+    "forest": "At 1 m longitudinal stations including both endpoints, select the patch actually drawn in Lätt 3D and take the minimum RGB channel of its uploaded 1 m forest-mask texel. Inspect original accepted tree-instance centres and crown radii. Crown edge uses a plan-view circle. The same normal player with forest instances suppressed gives a pixel difference which includes tree shadows. Map surface heights and camera matrices provide the screen registration.",
+    "detailedTrees": "Count unique world-space x/z translations of visible tree InstancedMesh draws, including the near and band meshes, inside 25 m of the sampled route. Match horizontal centres within 0.1 m. This checks local plant placement; foliage shapes and projected occlusion vary by renderer and position.",
+    "laser": "Lantmäteriet 2021-04-17 April canopy-height layer. At each 1 m route station, choose the nearest native 1 m RH2000 survey post and the maximum finite canopy height from four overlapping campaign rasters. At 1 m lateral spacing, count longitudinal stations with any valid height inside the perpendicular cross-section. Missing returns stay missing.",
+    "photos": "Independently inspected north-up source crops, followed by station overlays. Dark tones can be foliage or its shadow. Seasonal photographs alone do not measure canopy height. The 2021 laser cannot date subsequent growth.",
+    "heights": "Paired V3D.probeH world heights and Lätt groundAt at the same stations use vertical origins offset by 21.75 m. Do not compare the exaggerated map eye directly to a Detailed ground-level photograph."
+  },
+  "laserInputs": [
+    "chm-21c038-66075-6675-25.json",
+    "chm-21c038-66075-6700-25.json",
+    "chm-21c038-66100-6675-25.json",
+    "chm-21c038-66100-6700-25.json"
+  ],
+  "holes": {
+    "9": {
+      "nativePanels": {
+        "tjusta-h09-tee.jpg": "7c407a6a69e3a1a387e98c6acd8b38ecf36418bd22e37c8ab8a40968d661c0ab",
+        "tjusta-h09-map.jpg": "47e42a91bba66915de372efabcf2bbf99d63e3b9efd27cdc45e1c3ed477248dc",
+        "tjusta-h09-approach.jpg": "5455e16ec5845501d47dbcb5ee86f6894329abbc7f52884d1cfab1966e2dabc9"
+      },
+      "photoCrops": [
+        {
+          "source": "course-2019.tif",
+          "date": "2019-07-20",
+          "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            669046.5,
+            6611076.5,
+            669174.5,
+            6611228.5
+          ]
+        },
+        {
+          "source": "overview-2021.tif",
+          "date": "2021-04-18",
+          "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "metresPerPixel": 0.32,
+          "bounds": [
+            669046.5,
+            6611076.5,
+            669174.5,
+            6611228.5
+          ]
+        },
+        {
+          "source": "course-2023.tif",
+          "date": "2023-05-10",
+          "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            669046.5,
+            6611076.5,
+            669174.5,
+            6611228.5
+          ]
+        },
+        {
+          "source": "overview-2025.tif",
+          "date": "2025-06-14",
+          "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36",
+          "metresPerPixel": 0.32,
+          "bounds": [
+            669046.5,
+            6611076.5,
+            669174.5,
+            6611228.5
+          ]
+        }
+      ],
+      "cameraRole": "approach",
+      "detailedEyeXYZ": [
+        -17.79,
+        45.61,
+        108.34
+      ],
+      "localPathEndpointsXZ": [
+        [
+          -17.79,
+          108.34
+        ],
+        [
+          15.31,
+          35.5
+        ]
+      ],
+      "phoneMapEndpointsPx": [
+        [
+          341.9,
+          381.8
+        ],
+        [
+          496.9,
+          255.6
+        ]
+      ],
+      "heightEndpointsMetresRH2000": [
+        30.609,
+        23.221
+      ],
+      "maximumGroundDifferenceAfterDatumOffsetMetres": 0.0,
+      "mapForestOnPath": {
+        "stations": 81,
+        "maximum": 0,
+        "over128": 0
+      },
+      "crownPlanFromMap": {
+        "closestCentre": 13.97,
+        "minToCrownEdge": 8.33,
+        "reachesLine": 0,
+        "numberOfStationsInsideCrown": 0,
+        "directTreeOrShadowPixelStations": 13,
+        "samples": 81
+      },
+      "actualVisibleTreeCentresWithin25m": {
+        "near25mMap": 8,
+        "near25mDetailed": 7,
+        "mapWithin0.1mOfDetailed": 7,
+        "nearestDetailedMetres": 13.97
+      },
+      "doglegLegForest": [
+        {
+          "stations": 225,
+          "maximum": 0,
+          "over128": 0
+        },
+        {
+          "stations": 171,
+          "maximum": 0,
+          "over128": 0
+        }
+      ],
+      "teeToPinChordForest": {
+        "stations": 370,
+        "maximum": 255,
+        "over128": 197
+      },
+      "approachCHM": {
+        "halfWidth0m": {
+          "stationsWithValidReturns": 64,
+          "maxMetres": 0.03,
+          "stationsAbove5m": 0
+        },
+        "halfWidth5m": {
+          "stationsWithValidReturns": 81,
+          "maxMetres": 0.07,
+          "stationsAbove5m": 0
+        },
+        "halfWidth15m": {
+          "stationsWithValidReturns": 81,
+          "maxMetres": 23.74,
+          "stationsAbove5m": 20
+        }
+      },
+      "fairwayEndToPinCHM": {
+        "halfWidth0m": {
+          "stationsWithValidReturns": 85,
+          "maxMetres": 9.96,
+          "stationsAbove5m": 1
+        },
+        "halfWidth5m": {
+          "stationsWithValidReturns": 115,
+          "maxMetres": 15.58,
+          "stationsAbove5m": 11
+        },
+        "halfWidth15m": {
+          "stationsWithValidReturns": 115,
+          "maxMetres": 15.58,
+          "stationsAbove5m": 32
+        }
+      },
+      "guidanceTargetToPinCHM": {
+        "halfWidth0m": {
+          "stationsWithValidReturns": 146,
+          "maxMetres": 6.24,
+          "stationsAbove5m": 1
+        },
+        "halfWidth5m": {
+          "stationsWithValidReturns": 191,
+          "maxMetres": 11.16,
+          "stationsAbove5m": 11
+        },
+        "halfWidth15m": {
+          "stationsWithValidReturns": 191,
+          "maxMetres": 23.97,
+          "stationsAbove5m": 110
+        }
+      },
+      "directChordCrown": {
+        "closestCentre": 0.26,
+        "minToCrownEdge": -4.72,
+        "reachesLine": 24,
+        "numberOfStationsInsideCrown": 123,
+        "directTreeOrShadowPixelStations": 192,
+        "samples": 370
+      },
+      "lateralForestControls": [
+        {
+          "pixel": [
+            465,
+            480
+          ],
+          "localXZ": [
+            1.62,
+            134.71
+          ],
+          "forestByte": 221
+        },
+        {
+          "pixel": [
+            414,
+            610
+          ],
+          "localXZ": [
+            -9.85,
+            180.6
+          ],
+          "forestByte": 225
+        }
+      ],
+      "interpretation": "The whole-hole overview contains genuine dark woodland on the inside of the dogleg. All four flights show shade near the start of the final 80 m. The low 2021 returns across the route and nearby high returns support an open sightline flanked by trees. The shortest line from the nearest fairway edge passes one 9.96 m return around station 4. A direct line from the guidance target to the pin passes one 6.24 m return around station 77."
+    },
+    "11": {
+      "nativePanels": {
+        "tjusta-h11-tee.jpg": "8a787e8f34e426ba81e87a092a7b92462c1b852e1037bb4d54bcd3f5d28c6c61",
+        "tjusta-h11-map.jpg": "49e0125c22c5e0b92e82da672b8d9e2cb3976bfaf5d329d420fbb68fd8dc4c0d",
+        "tjusta-h11-approach.jpg": "e810a7f4261c753e16c9f55dfb93f21d015a2559ad9088c6863390508df1140c"
+      },
+      "photoCrops": [
+        {
+          "source": "course-2019.tif",
+          "date": "2019-07-20",
+          "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            668621.5,
+            6610755.5,
+            668670.5,
+            6610801.5
+          ]
+        },
+        {
+          "source": "overview-2021.tif",
+          "date": "2021-04-18",
+          "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "metresPerPixel": 0.32,
+          "bounds": [
+            668621.5,
+            6610755.5,
+            668670.5,
+            6610801.5
+          ]
+        },
+        {
+          "source": "course-2023.tif",
+          "date": "2023-05-10",
+          "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            668621.5,
+            6610755.5,
+            668670.5,
+            6610801.5
+          ]
+        },
+        {
+          "source": "mid-w-2025.tif",
+          "date": "2025-06-14",
+          "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+          "metresPerPixel": 0.16,
+          "bounds": [
+            668621.5,
+            6610755.5,
+            668670.5,
+            6610801.5
+          ]
+        }
+      ],
+      "cameraRole": "approach",
+      "detailedEyeXYZ": [
+        -476.46,
+        29.39,
+        478.58
+      ],
+      "localPathEndpointsXZ": [
+        [
+          -476.46,
+          478.58
+        ],
+        [
+          -430.81,
+          544.28
+        ]
+      ],
+      "phoneMapEndpointsPx": [
+        [
+          323.8,
+          468.2
+        ],
+        [
+          167.9,
+          327.9
+        ]
+      ],
+      "heightEndpointsMetresRH2000": [
+        14.388,
+        17.213
+      ],
+      "maximumGroundDifferenceAfterDatumOffsetMetres": 0.0,
+      "mapForestOnPath": {
+        "stations": 81,
+        "maximum": 53,
+        "over128": 0
+      },
+      "crownPlanFromMap": {
+        "closestCentre": 10.56,
+        "minToCrownEdge": 6.93,
+        "reachesLine": 0,
+        "numberOfStationsInsideCrown": 0,
+        "directTreeOrShadowPixelStations": 0,
+        "samples": 81
+      },
+      "actualVisibleTreeCentresWithin25m": {
+        "near25mMap": 16,
+        "near25mDetailed": 14,
+        "mapWithin0.1mOfDetailed": 14,
+        "nearestDetailedMetres": 10.56
+      },
+      "doglegLegForest": [
+        {
+          "stations": 362,
+          "maximum": 255,
+          "over128": 42
+        },
+        {
+          "stations": 78,
+          "maximum": 0,
+          "over128": 0
+        },
+        {
+          "stations": 70,
+          "maximum": 0,
+          "over128": 0
+        }
+      ],
+      "teeToPinChordForest": {
+        "stations": 459,
+        "maximum": 255,
+        "over128": 285
+      },
+      "bunker": {
+        "id": "tjusta-bunker-11-1",
+        "centroidEN": [
+          668648.68,
+          6610780.03
+        ],
+        "distanceToPinMetres": 89.72,
+        "leftOfSurveyedRouteMetres": 18.72,
+        "leftOfLocalFairwayMidlineMetres": 20.36,
+        "outsideLeftFairwayEdgeMetres": 5.98,
+        "widthOfFairwayAtCentroidMetres": 28.76,
+        "vertices": 26,
+        "behindEyePlaneMetres": [
+          4.22,
+          10.96
+        ],
+        "interpretation": "East of the local fairway in north-up imagery is left for the southbound player. 2023 and 2025 show bright sand at this location; 2019 and 2021 show grass or dark tones. None of the rim vertices is in front of this specific 80 m approach camera."
+      }
+    },
+    "16": {
+      "nativePanels": {
+        "tjusta-h16-tee.jpg": "43f1362bc624c147990cc787a8ff0e8043afb50063bee584440aac26ca3548e1",
+        "tjusta-h16-map.jpg": "39bf0ee7fd12e30553cb69c5eb144d0fcbadefef1e1455cf41f8199df7d25361",
+        "tjusta-h16-approach.jpg": "b8c4364f4191ef1308d438184a5e67ba059f7e8189b86a26833ed96e2e3c19f2"
+      },
+      "photoCrops": [
+        {
+          "source": "course-2019.tif",
+          "date": "2019-07-20",
+          "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            669129.5,
+            6610847.5,
+            669209.5,
+            6611039.5
+          ]
+        },
+        {
+          "source": "overview-2021.tif",
+          "date": "2021-04-18",
+          "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "metresPerPixel": 0.32,
+          "bounds": [
+            669129.5,
+            6610847.5,
+            669209.5,
+            6611039.5
+          ]
+        },
+        {
+          "source": "course-2023.tif",
+          "date": "2023-05-10",
+          "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "metresPerPixel": 0.25,
+          "bounds": [
+            669129.5,
+            6610847.5,
+            669209.5,
+            6611039.5
+          ]
+        },
+        {
+          "source": "mid-w-2025.tif",
+          "date": "2025-06-14",
+          "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+          "metresPerPixel": 0.16,
+          "bounds": [
+            669129.5,
+            6610847.5,
+            669209.5,
+            6611039.5
+          ]
+        }
+      ],
+      "cameraRole": "tee",
+      "detailedEyeXYZ": [
+        32.4,
+        34.04,
+        392.75
+      ],
+      "localPathEndpointsXZ": [
+        [
+          32.74,
+          386.76
+        ],
+        [
+          34.5,
+          300.5
+        ]
+      ],
+      "phoneMapEndpointsPx": [
+        [
+          453.6,
+          1690.0
+        ],
+        [
+          323.5,
+          1220.3
+        ]
+      ],
+      "heightEndpointsMetresRH2000": [
+        32.341,
+        28.41
+      ],
+      "maximumGroundDifferenceAfterDatumOffsetMetres": 0.0,
+      "mapForestOnPath": {
+        "stations": 88,
+        "maximum": 0,
+        "over128": 0
+      },
+      "crownPlanFromMap": {
+        "closestCentre": 11.11,
+        "minToCrownEdge": 7.19,
+        "reachesLine": 0,
+        "numberOfStationsInsideCrown": 0,
+        "directTreeOrShadowPixelStations": 0,
+        "samples": 88
+      },
+      "actualVisibleTreeCentresWithin25m": {
+        "near25mMap": 28,
+        "near25mDetailed": 28,
+        "mapWithin0.1mOfDetailed": 28,
+        "nearestDetailedMetres": 11.11
+      },
+      "doglegLegForest": [
+        {
+          "stations": 88,
+          "maximum": 0,
+          "over128": 0
+        },
+        {
+          "stations": 202,
+          "maximum": 0,
+          "over128": 0
+        },
+        {
+          "stations": 101,
+          "maximum": 0,
+          "over128": 0
+        }
+      ],
+      "teeToPinChordForest": {
+        "stations": 375,
+        "maximum": 255,
+        "over128": 82
+      },
+      "teeToNearestFairwayDistanceMetres": 162.92,
+      "teeToNearestFairwayForest": {
+        "stations": 164,
+        "maximum": 0,
+        "over128": 0
+      },
+      "teeToNearestFairwayCHM": {
+        "halfWidth0m": {
+          "stationsWithValidReturns": 116,
+          "maxMetres": 0.0,
+          "stationsAbove5m": 0
+        },
+        "halfWidth5m": {
+          "stationsWithValidReturns": 135,
+          "maxMetres": 1.28,
+          "stationsAbove5m": 0
+        },
+        "halfWidth15m": {
+          "stationsWithValidReturns": 164,
+          "maxMetres": 21.72,
+          "stationsAbove5m": 32
+        }
+      },
+      "guidanceFirstCHM": {
+        "halfWidth0m": {
+          "stationsWithValidReturns": 137,
+          "maxMetres": 0.08,
+          "stationsAbove5m": 0
+        },
+        "halfWidth5m": {
+          "stationsWithValidReturns": 158,
+          "maxMetres": 1.33,
+          "stationsAbove5m": 0
+        },
+        "halfWidth15m": {
+          "stationsWithValidReturns": 160,
+          "maxMetres": 21.72,
+          "stationsAbove5m": 44
+        }
+      },
+      "interpretation": "A narrow grassy carry with a paved crossing separates the tee and the mown fairway in the photos. Lateral trees approach the lane and naked tee-to-pin geometry cuts inside the marked bends."
+    }
+  }
+}

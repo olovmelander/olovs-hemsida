@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "observed": "2026-12-06",
+  "captures": {
+    "earlier": {
+      "revision": "1a358a51",
+      "servedPack": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+      "rendererEntry": "9d16247397f3146c08986ba05176643682fb46d80533bb74e812aa4f8b2c6f46"
+    },
+    "rebuilt": {
+      "revision": "3c98c673",
+      "servedPack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+      "rendererEntry": "58f0afd06ad766ce1422d64b67765989a284e5d050b8cf8d065ae0195c1e7b7b"
+    }
+  },
+  "framePx": [
+    1024,
+    720
+  ],
+  "clipXYWH": [
+    140,
+    236,
+    744,
+    260
+  ],
+  "surfaceMeasurement": "Detailed: luma vertical-gradient extremum (Rec709, axis-aligned Gaussian 2 x 4 px SD y,x). Map: first outer material B/G crossing .520 (Gaussian y2,x5; thresholds .516/.524 for sensitivity), linear interpolation between rows. Median across 15 columns per tabulated x. Map contour-off sensitivity excluded by on/off comparison where supplied. Scale at the camera centre is indicative at 36 m: 22.453 pixels/metre detailed (48 deg), 37.321 pixels/metre map (30 deg).",
+  "screenDirection": "Negative screen change is north. The Detailed turf texture blends across the polygon boundary.",
+  "panels": [
+    {
+      "hole": 1,
+      "mode": "detailed",
+      "targetSWEREF99TM": [
+        669298,
+        6611616
+      ],
+      "camera": {
+        "pos": [
+          167.5,
+          55.5,
+          -364.6
+        ],
+        "look": [
+          167.5,
+          19.5,
+          -365.5
+        ],
+        "mode": "tee"
+      },
+      "originalPngSha256": "66df91e9ab99752b9d51f1c36d22110189739293a02a7826c5283c0aa3e307c0",
+      "rebuiltPngSha256": "fd8c3a4f7ca39e645d9eb6186c3c16f826142f65a0179ffaac04c4846bb90b1f",
+      "stations": [
+        {
+          "part": "same ground A",
+          "eastingApprox": 669294.9,
+          "originalAndRebuiltNorthing": [
+            6611615.719,
+            6611616.022
+          ],
+          "changeNorthM": 0.303,
+          "screenChangePx": -3.0
+        },
+        {
+          "part": "same ground B",
+          "eastingApprox": 669297.14,
+          "originalAndRebuiltNorthing": [
+            6611615.553,
+            6611616.219
+          ],
+          "changeNorthM": 0.666,
+          "screenChangePx": -1.0
+        },
+        {
+          "part": "east control",
+          "eastingApprox": 669302.5,
+          "originalAndRebuiltNorthing": [
+            6611616.22,
+            6611616.22
+          ],
+          "changeNorthM": 0.0,
+          "screenChangePx": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 1,
+      "mode": "map",
+      "targetSWEREF99TM": [
+        669298,
+        6611616
+      ],
+      "camera": {
+        "x": 167.5,
+        "y": -4.415000081062317,
+        "z": -365.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "originalPngSha256": "e93b4857dd51636a5806260e09f91563807b9768adf6cdfa512a1a810679e20a",
+      "rebuiltPngSha256": "058c7264b551529dffea5a0c3d171b3318464f8a1a4c0455efa07150154ef4f9",
+      "stations": [
+        {
+          "part": "same ground A",
+          "eastingApprox": 669294.9,
+          "originalAndRebuiltNorthing": [
+            6611615.719,
+            6611616.022
+          ],
+          "changeNorthM": 0.303,
+          "screenChangePx": -12.74
+        },
+        {
+          "part": "same ground B",
+          "eastingApprox": 669297.14,
+          "originalAndRebuiltNorthing": [
+            6611615.553,
+            6611616.219
+          ],
+          "changeNorthM": 0.666,
+          "screenChangePx": -24.46
+        },
+        {
+          "part": "east control",
+          "eastingApprox": 669302.5,
+          "originalAndRebuiltNorthing": [
+            6611616.22,
+            6611616.22
+          ],
+          "changeNorthM": 0.0,
+          "screenChangePx": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 14,
+      "mode": "detailed",
+      "targetSWEREF99TM": [
+        669176,
+        6610584
+      ],
+      "camera": {
+        "pos": [
+          45.5,
+          49.8,
+          667.4
+        ],
+        "look": [
+          45.5,
+          13.8,
+          666.5
+        ],
+        "mode": "tee"
+      },
+      "originalPngSha256": "835e79a325f308e2aed176a8b38d0e386e606241334df505c61eefa3e8828590",
+      "rebuiltPngSha256": "fa33cdad1ae95740e295ad9dc5de5a05311a9ef1713601264a06f5785f8f64f2",
+      "stations": [
+        {
+          "part": "same ground A",
+          "eastingApprox": 669176.75,
+          "originalAndRebuiltNorthing": [
+            6610582.687,
+            6610584.182
+          ],
+          "changeNorthM": 1.495,
+          "screenChangePx": -24.0
+        },
+        {
+          "part": "same ground B",
+          "eastingApprox": 669177.1,
+          "originalAndRebuiltNorthing": [
+            6610582.818,
+            6610584.174
+          ],
+          "changeNorthM": 1.356,
+          "screenChangePx": -25.0
+        },
+        {
+          "part": "west control",
+          "eastingApprox": 669168.0,
+          "originalAndRebuiltNorthing": [
+            6610583.965,
+            6610583.965
+          ],
+          "changeNorthM": 0.0,
+          "screenChangePx": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 14,
+      "mode": "map",
+      "targetSWEREF99TM": [
+        669176,
+        6610584
+      ],
+      "camera": {
+        "x": 45.5,
+        "y": -15.278105357312597,
+        "z": 666.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "originalPngSha256": "f6720b911794378261ad7d54dd1a437e3b769731f68179e5da75d4c1a0a47bfb",
+      "rebuiltPngSha256": "5d2fcbf84e192867a65059be4d62b1b221d0e459ac74c27c7895cb9c0d0b15f4",
+      "stations": [
+        {
+          "part": "same ground A",
+          "eastingApprox": 669176.75,
+          "originalAndRebuiltNorthing": [
+            6610582.687,
+            6610584.182
+          ],
+          "changeNorthM": 1.495,
+          "screenChangePx": -56.35
+        },
+        {
+          "part": "same ground B",
+          "eastingApprox": 669177.1,
+          "originalAndRebuiltNorthing": [
+            6610582.818,
+            6610584.174
+          ],
+          "changeNorthM": 1.356,
+          "screenChangePx": -51.64
+        },
+        {
+          "part": "west control",
+          "eastingApprox": 669171.2,
+          "originalAndRebuiltNorthing": [
+            6610584.13,
+            6610584.13
+          ],
+          "changeNorthM": 0.0,
+          "screenChangePx": 0.01
+        }
+      ]
+    }
+  ],
+  "hole14SurfaceHeights": {
+    "nativeSource": "l0.f32",
+    "nativeSourceSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "pitchM": 1,
+    "packScaleM": 0.01,
+    "absoluteDatumOffsetM": 21.75,
+    "nativeHeightRangeM": 0.006049156188964844,
+    "nodes": [
+      {
+        "e": 669174.5,
+        "n": 6610585.5,
+        "rawRH2000": 13.75434684753418,
+        "decodedMapY": -8,
+        "pixel": [
+          316.14,
+          68.19
+        ]
+      },
+      {
+        "e": 669175.5,
+        "n": 6610585.5,
+        "rawRH2000": 13.752049446105957,
+        "decodedMapY": -8,
+        "pixel": [
+          353.38,
+          68.19
+        ]
+      },
+      {
+        "e": 669174.5,
+        "n": 6610584.5,
+        "rawRH2000": 13.753190040588379,
+        "decodedMapY": -8,
+        "pixel": [
+          316.1,
+          105.41
+        ]
+      },
+      {
+        "e": 669175.5,
+        "n": 6610584.5,
+        "rawRH2000": 13.75,
+        "decodedMapY": -8,
+        "pixel": [
+          353.37,
+          105.41
+        ]
+      },
+      {
+        "e": 669176.5,
+        "n": 6610584.5,
+        "rawRH2000": 13.753636360168457,
+        "decodedMapY": -8,
+        "pixel": [
+          390.63,
+          105.41
+        ]
+      },
+      {
+        "e": 669177.5,
+        "n": 6610584.5,
+        "rawRH2000": 13.754793167114258,
+        "decodedMapY": -8,
+        "pixel": [
+          427.9,
+          105.41
+        ]
+      },
+      {
+        "e": 669175.5,
+        "n": 6610583.5,
+        "rawRH2000": 13.748744010925293,
+        "decodedMapY": -8,
+        "pixel": [
+          353.35,
+          142.68
+        ]
+      },
+      {
+        "e": 669176.5,
+        "n": 6610583.5,
+        "rawRH2000": 13.751443862915039,
+        "decodedMapY": -8,
+        "pixel": [
+          390.65,
+          142.68
+        ]
+      },
+      {
+        "e": 669177.5,
+        "n": 6610583.5,
+        "rawRH2000": 13.75054931640625,
+        "decodedMapY": -8,
+        "pixel": [
+          427.94,
+          142.68
+        ]
+      }
+    ]
+  }
+}

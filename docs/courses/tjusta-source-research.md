@@ -30,6 +30,13 @@ derivatives are committed.
 - **Terrain:** `build-ground-rings.mjs --ground tjusta` (2026-11-26): seven levels, LOD0 9.7-62.7 m RH 2000,
   every sample finite. The record's date (2025-06-14) is the mosaic's newest patch; the items' flights run
   from 2021-03-23 to 2025-06-14.
+- **Independent checks, December 2026.** The national geodetic archive identifies three levelled rock
+  marks in the course area and two surrounding GNSS stations. The ground differs from the GNSS monument
+  heights by −0.20 and −0.19 m. The nearby marks have 4 m horizontal uncertainty. The Kimsta and Kvarntorpet
+  road junctions are identifiable in both the leaf-off and summer images. Three published offsets to these
+  two junctions differ from the interpreted road centres by 1.3–3.3 m. These results bound the present
+  checks. The precision and distribution still fall short of approving the entire playing frame.
+  [Survey stations and measurement method](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
 - **Laser:** one leaf-off campaign, 21c038 (2021-04-17), four COPC tiles, 55.2 M points, 1.48-2.24
   returns/m². Pinned without Skogsstyrelsen's scan-area layer.
 - **Water:** 29 break-geometry polygons in the square, 11.4-30.0 m RH 2000: the farm pond on 18, the west pond (10, 12),
@@ -51,7 +58,9 @@ derivatives are committed.
 
 ## 4. The card
 
-The club publishes **no hole-by-hole card and no hole map**. What it publishes:
+The club’s public media archive includes the July 2020 printed par-71 card, 18 individual hole guides and two April 2023 copies of the Caddee overview. The overview identifies the clubhouse, range and practice area. Its schematic turf and tree symbols have no survey precision. [Club archive and checksums](../../tjustabuild/reference/club-archive-2026-12-06.json)
+
+The other club sources include
 
 - the SGF slope tables (`slopekalkylator`, PDFs of 2023-03 and a poster of 2026-04): Tjusta GK, **par 72** for
   men and women, rated **2020-08-01**; Gul CR 71.2 / slope 127 (men) and 77.3 / 142 (women), Röd 66.9 / 117 and
@@ -65,20 +74,23 @@ Hole by hole (`tjustabuild/reference/club-scorecard.json`, verified by `verify-s
 
 | Source | Par | Tees | Notes |
 | --- | --- | --- | --- |
+| Arninge’s handicap-qualifying GIT tournament at Tjusta, 27 August 2026 | 72 | Gul 5,878 m and Röd 4,959 m | All 18 indexes, all 18 pars and all 36 tee lengths match the adopted card. The tournament identifies the venue, course and round. [Official competition](https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results) |
 | **Golf i Sverige** (golfisverige.com, scorecard and hole plates) and **Caddee** (caddee.se), read 2026-11-26 | 72 | Gul 5,878 m and Röd 4,959 m, per hole | agree cell for cell; **the card used** |
-| Hole19 | 72 | Röd per hole (5,011 m); Gul 5,906 m total | differs on 16 of 18 indexes and on Röd 4, 6 and 16 (`club-scorecard-hole19.json`) |
+| Hole19 | 72 | Röd per hole (5,011 m), Gul 5,906 m total | differs on 12 of 18 indexes and on Röd 4, 6 and 16 (`club-scorecard-hole19.json`) |
+| Golf GameBook in a filmed round, 8 April 2025 | 72 | Gul, CR 71.2 and slope 127 | all 18 per-hole pars agree with the adopted card. All 18 indexes agree with Hole19. Hole 1 is index 11 here, 5 in the adopted card and 3 on the club’s July 2020 tee sign. |
 | All Square, GolfPass, 18Birdies | 71 | Vit 6,064, Gul 5,833, Röd 4,905 m per hole | the older layout: 16 a par 4 at 350/290 m (`club-scorecard-par71.json`) |
 
-Two guide publishers agreeing cell for cell outweigh one user-maintained card, and Golf i Sverige's plates
-print each hole's lengths beside its drawing. A first draft took Hole19's card and derived Gul 16 from its
-total (423 m); that was replaced when the guide publishers were found, and nothing is derived now.
+The adopted lengths come from the guide publishers’ printed rows. Their two columns agree with the club’s
+archived card on 33 of 36 marks. The changes are 6 Röd and both tees on 16, where the older layout played
+as a par 4. The documented competing par-72 stroke indexes affect handicap allocation.
 
-**Open for the club or the owner:** a printed card from the club, to confirm the guide publishers' index.
+The competition record establishes the index allocation used in August 2026, including index 5 on hole 1. The source receipt lists the GolfBox course and tee identifiers and the digest of the 18-hole course record. [Tournament and historic card comparison](../../tjustabuild/reference/club-archive-2026-12-06.json)
 
 ## 5. Mapping (stage 3, 2026-11-26)
 
 OSM has the course's outline, 19 greens, 6 tees, 8 fairways and 4 bunkers traced from Bing (about 2012), and
-no `golf=hole` ways. The routing (`tjustabuild/mapping/decisions.json`, written by `make-decisions.mjs`) was
+no `golf=hole` ways. The baseline routing was written by `make-decisions.mjs`. Later source reviews revised
+`tjustabuild/mapping/decisions.json`. The routing was
 first read on both photos: every green a component of the turf model and every tee a level deck of the 1 m
 terrain, both from the tracer's own detectors, ordered by the card's lengths, the local rules, the coffee
 break after 9 and the club's photo of 18. The first look and a blind second look then doubted many tees, and
@@ -101,6 +113,13 @@ clearing south of the row house, not the farm yard; 15 tees from the north arm o
 
 The plates are drawings and never place an outline: they say which deck and which green, and the photo and the
 laser say where they lie.
+
+On the club's illustrated 2023 overview, each of the 18 tee labels and each green is closest to the corresponding
+end of the measured route. Thirteen green centres fixed the transformation. The five greens held out on holes
+1, 3, 9, 12 and 15 had an RMS error of 10.6 m. A separate registration of the older scorecard reverse gave 24.1 m
+on the same five and confirmed every green. Holes 8 and 15 share a small tee symbol there. These results establish
+which corridor the two par 3s use. Tee-marker positions and metre-scale turf edges still come from field and aerial
+evidence. [Source dimensions, pixel marks and transforms](../../tjustabuild/reference/club-archive-2026-12-06.json)
 
 Two changes to the shared tools were needed, both data-driven and neutral for Bro Hof:
 
@@ -200,9 +219,6 @@ The walkthrough ([tjusta-walkthrough.md](tjusta-walkthrough.md)) carries what is
 
 ### Open for the club or the owner
 
-1. **The routing.** Confirmed by golfisverige.com's plates on 16 holes and by eye on the two par 3s whose plates
-   do not register; no club source. A club map, or the owner's rounds extract (`tools/rounds-evidence.mjs`),
-   would settle it.
+1. **The routing.** The 16 registered guide plates and two visually identified par 3s can now be checked against the club archive. Current tee colours and daily cup locations still require dated site evidence.
 2. **The red tees on 4 and 18,** which no plate draws.
 3. **The 10th green's front,** which no photo shows (see Greens above): a walk round it, or a round's putts.
-4. **The card:** a printed card from the club, to confirm the guide publishers' index.

@@ -29,18 +29,22 @@
     "maximumBaselineDifferenceMetres": 0.011
   },
   "vegetation": {
-    "directory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation",
+    "directory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core",
     "campaigns": {
       "path": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
       "sha256": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757"
     },
     "evidence": {
       "path": "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json",
-      "sha256": "7cc21e3216118488037e4079be74b9ac1ff3426fb99ae8e2476112b58135c07f"
+      "sha256": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8"
     },
     "reviewMode": "machine-v1",
     "observedOn": "2026-11-26",
-    "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees."
+    "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees.",
+    "identityBaseline": {
+      "path": "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json",
+      "sha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0"
+    }
   },
   "courses": [
     {
@@ -48,7 +52,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "3663694f10c139217901526ef1c871361c00220070ae45682fc5fdd29a8f32cc"
+        "sha256": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -56,10 +60,10 @@
       },
       "card": {
         "path": "tjustabuild/card.json",
-        "sha256": "794051184589b9bd901cb662a030360f57e9d6615768bc5b7576c8d58cb5b931"
+        "sha256": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5"
       },
       "cover": null,
-      "strokeIndexStatus": "unverified",
+      "strokeIndexStatus": "verified",
       "accuracyTier": "unrated",
       "player": {
         "slug": "tjusta",
@@ -85,7 +89,7 @@
       "sidecars": {
         "landcover": {
           "path": "tjustabuild/landcover.json",
-          "sha256": "625a3ea12659c91b68183d203f738d855a7989141168b06b0983d6e4a1cc69a4"
+          "sha256": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c"
         }
       }
     }
@@ -93,19 +97,19 @@
   "mappingEvidence": [
     {
       "path": "tjustabuild/mapping/decisions.json",
-      "sha256": "f6275e6d3b0c94f6f2f36bb4462c98506e308ca660c475f2bbeee60105f5bf0a"
+      "sha256": "f952dbf8685cc51b34b57b9361b53af72e2fd4798e414f9c74df0579c4ee1db3"
     },
     {
       "path": "tjustabuild/mapping/sand-decisions.json",
-      "sha256": "7f9bb64593c5c0999625585502b110a33b1003d7d2f1f099c763cd9af3883f37"
+      "sha256": "46827832871003f1ab28361e41233fa4a7481ac28582831980044aff8363b8df"
     },
     {
       "path": "tjustabuild/mapping/layer-decisions.json",
-      "sha256": "ae7e58739ea955ef7e64980fee49dcbbd261fbcaab96b1c3c7bd775ee44a6aa9"
+      "sha256": "4023fe36f3c5e20f774af1d198f8d5c38d0a4046e520010f8fde5b4fb6d42108"
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
-      "sha256": "80dd89abfdd56d1f6cf331ca08f1fbbce5bc699c141a4c6c4380248326bfa42b"
+      "sha256": "cb1e10120b7865cc844dd575ea9975c92ace87dd52248acf7cac0591f156889d"
     },
     {
       "path": "tjustabuild/mapping/guide-plates.json",
@@ -113,7 +117,107 @@
     },
     {
       "path": "tjustabuild/reference/club-scorecard.json",
-      "sha256": "65ac97c876abc3135fd03948a8bc6856bb61bf4085263d7b98f114659d9945c1"
+      "sha256": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
+    },
+    {
+      "path": "tjustabuild/mapping/fairway-edges.json",
+      "sha256": "f7a7d9895d356cc4098fe6f134ea21372e79ad2ee108022b373973e1df86e2c0"
+    },
+    {
+      "path": "tjustabuild/mapping/fairway-identities.json",
+      "sha256": "8e3ce03bc9c63af4d5469079ed376367a218e163a0e34e88040b9ff4ca43ce3a"
+    },
+    {
+      "path": "tjustabuild/mapping/ring-review.json",
+      "sha256": "4967329f3d7f5b772ea37c662a47fd63e808f311aa2f497b343bfeb0b2831fe7"
+    },
+    {
+      "path": "tjustabuild/mapping/sand-audit.json",
+      "sha256": "8065ec845c8d923b56f8b04f644d8ee75a7e8fa3f4773e9bb65365b5ba039146"
+    },
+    {
+      "path": "tjustabuild/mapping/deck-ground.json",
+      "sha256": "152c8b8cb40aa27bce27fc385e791ed3195ae6437088e332c61757979ae4a32a"
+    },
+    {
+      "path": "tjustabuild/mapping/crossing-review.json",
+      "sha256": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be"
+    },
+    {
+      "path": "tjustabuild/mapping/reviewed-stream-banks.geojson",
+      "sha256": "cad2f3eed50940995e2258f653eba277e31bf4b50bb138db72111370993c47e0"
+    },
+    {
+      "path": "tjustabuild/facilities/inventory.json",
+      "sha256": "3f3489753bdba345c86d33f1e06804d50d00385f13f840878f105f38b1db9f87"
+    },
+    {
+      "path": "tjustabuild/facilities/photo-review.json",
+      "sha256": "0907feb39478e3a467f28097d7afe44d5f6fa221fb4c53d1a7b0e4044d0dd4e5"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "sha256": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80"
+    },
+    {
+      "path": "tjustabuild/reference/club-archive-2026-12-06.json",
+      "sha256": "3e9ef75c2fdc0593b783cfa555b4dc3f707e6106b65684f6b07b74d298ff1c85"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json",
+      "sha256": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
+      "sha256": "ad41030bfeadd27ef0b91e57a9b544b306b8b57fe0d73d94a16b26a6c938c97b"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/water/water-decisions.json",
+      "sha256": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json",
+      "sha256": "be8bab7c33a8844667772f19dd6db8f046f3ca478b90d35ee41cfc706606b525"
+    },
+    {
+      "path": "tjustabuild/mapping/reviewed-roads.json",
+      "sha256": "bd021967b0f89ef7fc7c7072a298ae711ee763cf8120881c57c2f0e64ad32c96"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json",
+      "sha256": "fbc5295467eb94859b29ebbce9c50f2c9d65bdfe8f1d86c632bfbc8fffcab070"
+    },
+    {
+      "path": "tjustabuild/reference/club-scorecard-git-2026.json",
+      "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+      "sha256": "254e6bb966cf78790998cae4e1e7f98f5dc2aa3a1deeff7210aa3d7af024ed43"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",
+      "sha256": "aa0eae40aa717be5b53003dee161a045214c02e75d4a3e2b703f1bc417720a24"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "sha256": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json",
+      "sha256": "cc0a7b8679f871fde1f0b7897459eeb9d37a4d072f3912603ad03f5f50ac61c9"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
+      "sha256": "aef13ebe805bfa726499851fc0f1c8c96b004ebcad80feef9af472b483ba1680"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1"
     }
   ],
   "review": {
@@ -133,7 +237,7 @@
     "notes": "Imagery source pixels and captures stay local. Empty or unknown categories require review; counts never approve geography.",
     "acquisition": {
       "path": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
-      "sha256": "3cef7bd241bd1cf19c5c5469e0f22fff46c601a4ac9a061e8374e72891162d6a"
+      "sha256": "818398b86d8ffdbaa06084fb795194ce0573f6f268be8b36fd4a0a7f446aba28"
     }
   }
 }

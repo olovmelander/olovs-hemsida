@@ -1,0 +1,1623 @@
+{
+  "method": "Normal Lätt game camera at 412 x 915 CSS pixels and device scale 2, using SwiftShader. Each registered comparison fits the same ground bounds with the same north-up angle. Geometry-only crops hide the SVG navigation overlay after a normal and immediate repeat. Crop and sample coordinates are in the original 824 x 1830 PNG. Mask RGB is the actual bound feature texture from texture unit 3 of the node drawn over the point, sampled at the observed metre per texel. The pixel measurement counts B − R > 45 and B − G > 10 in the specified crop; the background control is a separate nearby window.",
+  "before": {
+    "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "rendererDocumentSha256": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5"
+  },
+  "after": {
+    "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "rendererDocumentSha256": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+    "course": "ed9560fc930b488eb13bfc0f99f39b14a08aacc115bf03fb41b4dd71d9aead0d",
+    "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1"
+  },
+  "cases": {
+    "h02-registered": {
+      "crop": [
+        60,
+        590,
+        700,
+        1300
+      ],
+      "backgroundControlCrop": [
+        195,
+        680,
+        215,
+        700
+      ],
+      "states": [
+        {
+          "camera": {
+            "x": 54.56469701806905,
+            "y": -17.126455817199844,
+            "z": -817.1884125378276,
+            "distance": 948.6522510763251,
+            "bearing": 0,
+            "tilt": 0.22,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h02-registered.png",
+              "sha256": "14608567afb1290d2380c6e21be7a24d07bb361be2f35bf2365660c0c55937b9"
+            },
+            {
+              "file": "h02-registered-repeat.png",
+              "sha256": "14608567afb1290d2380c6e21be7a24d07bb361be2f35bf2365660c0c55937b9"
+            },
+            {
+              "file": "h02-registered-no-navigation.png",
+              "sha256": "14608567afb1290d2380c6e21be7a24d07bb361be2f35bf2365660c0c55937b9"
+            }
+          ],
+          "observations": [
+            {
+              "id": "s867.3",
+              "world": [
+                103.7023596286308,
+                -901.5397346196696
+              ],
+              "ground": -8.909508758101051,
+              "pixel": [
+                585.390866109164,
+                625.0590035986387
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s896.5",
+              "world": [
+                112.28221261303406,
+                -873.6041852738708
+              ],
+              "ground": -9.318863186267379,
+              "pixel": [
+                616.7873889668768,
+                720.8261165595355
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s926.1",
+              "world": [
+                121.96116616588552,
+                -845.6591872107238
+              ],
+              "ground": -9.32180035691717,
+              "pixel": [
+                652.6527078609129,
+                816.97187730384
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s973.0",
+              "world": [
+                93.8102122428827,
+                -814.5024492647499
+              ],
+              "ground": -8.770119083150304,
+              "pixel": [
+                553.2977141781676,
+                924.7624816925361
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s1061.8",
+              "world": [
+                29.43130604038015,
+                -753.3524355124682
+              ],
+              "ground": -9.305205105776013,
+              "pixel": [
+                320.3219827503082,
+                1143.4208068996638
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  64,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s1125.5",
+              "world": [
+                -17.447469791048206,
+                -710.1394368289039
+              ],
+              "ground": -9.412529110835877,
+              "pixel": [
+                146.71124585964478,
+                1301.2228614401124
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            }
+          ],
+          "bluePixels": 5157,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            133.0,
+            151.0,
+            96.0
+          ],
+          "immediateRepeatChangedPixels": 0
+        },
+        {
+          "camera": {
+            "x": 54.56469701806905,
+            "y": -17.126455817199844,
+            "z": -817.1884125378276,
+            "distance": 948.6522510763251,
+            "bearing": 0,
+            "tilt": 0.22,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h02-registered.png",
+              "sha256": "5f3c1693e18597d7f92585fb137d1f3287dcd63cfd29ec0bd753d62f952ea178"
+            },
+            {
+              "file": "h02-registered-repeat.png",
+              "sha256": "5f3c1693e18597d7f92585fb137d1f3287dcd63cfd29ec0bd753d62f952ea178"
+            },
+            {
+              "file": "h02-registered-no-navigation.png",
+              "sha256": "5f3c1693e18597d7f92585fb137d1f3287dcd63cfd29ec0bd753d62f952ea178"
+            }
+          ],
+          "observations": [
+            {
+              "id": "s867.3",
+              "world": [
+                103.7023596286308,
+                -901.5397346196696
+              ],
+              "ground": -8.909508758101051,
+              "pixel": [
+                585.390866109164,
+                625.0590035986387
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s896.5",
+              "world": [
+                112.28221261303406,
+                -873.6041852738708
+              ],
+              "ground": -9.318863186267379,
+              "pixel": [
+                616.7873889668768,
+                720.8261165595355
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s926.1",
+              "world": [
+                121.96116616588552,
+                -845.6591872107238
+              ],
+              "ground": -9.32180035691717,
+              "pixel": [
+                652.6527078609129,
+                816.97187730384
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s973.0",
+              "world": [
+                93.8102122428827,
+                -814.5024492647499
+              ],
+              "ground": -8.770119083150304,
+              "pixel": [
+                553.2977141781676,
+                924.7624816925361
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s1061.8",
+              "world": [
+                29.43130604038015,
+                -753.3524355124682
+              ],
+              "ground": -9.305205105776013,
+              "pixel": [
+                320.3219827503082,
+                1143.4208068996638
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            },
+            {
+              "id": "s1125.5",
+              "world": [
+                -17.447469791048206,
+                -710.1394368289039
+              ],
+              "ground": -9.412529110835877,
+              "pixel": [
+                146.71124585964478,
+                1301.2228614401124
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              }
+            }
+          ],
+          "bluePixels": 0,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            133.0,
+            151.0,
+            96.0
+          ],
+          "immediateRepeatChangedPixels": 0
+        }
+      ]
+    },
+    "h08-release": {
+      "crop": [
+        405,
+        948,
+        521,
+        1064
+      ],
+      "backgroundControlCrop": [
+        408,
+        1036,
+        424,
+        1052
+      ],
+      "states": [
+        {
+          "camera": {
+            "x": 101.81503446389439,
+            "y": -14.92234769891829,
+            "z": 566.8754007604748,
+            "distance": 519.0226001632933,
+            "bearing": 4.91383389355062,
+            "tilt": 0.9,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h08-release.png",
+              "sha256": "f27ddc256ed2e5bab84fb17cc208bc447739b165e18ac4249a830d68e2c1d9e3"
+            },
+            {
+              "file": "h08-release-repeat.png",
+              "sha256": "f27ddc256ed2e5bab84fb17cc208bc447739b165e18ac4249a830d68e2c1d9e3"
+            },
+            {
+              "file": "h08-release-no-navigation.png",
+              "sha256": "3da02de868d7a32ab1b3bb79165d3613801d00848264519e5bf73541996e0e5b"
+            }
+          ],
+          "observations": [
+            {
+              "id": "H8-route",
+              "world": [
+                122.24600742838811,
+                563.3531483002007
+              ],
+              "ground": -8.311241854077764,
+              "pixel": [
+                462.9836499570659,
+                1005.1936975102186
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  255,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              },
+              "across": [
+                [
+                  -4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1,
+                  {
+                    "rgb": [
+                      64,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -0.5,
+                  {
+                    "rgb": [
+                      255,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0,
+                  {
+                    "rgb": [
+                      255,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ]
+              ]
+            }
+          ],
+          "bluePixels": 741,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            92.0,
+            134.0,
+            64.0
+          ],
+          "immediateRepeatChangedPixels": 0
+        },
+        {
+          "camera": {
+            "x": 101.78506725673475,
+            "y": -14.920126303790164,
+            "z": 566.8642586544755,
+            "distance": 519.140236406835,
+            "bearing": 4.91383389355062,
+            "tilt": 0.9,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h08-release.png",
+              "sha256": "dd1f475cdb1b2ab4d034251ec4da1e8a40578a0cc2a7a20c15cd9adfedebac22"
+            },
+            {
+              "file": "h08-release-repeat.png",
+              "sha256": "dd1f475cdb1b2ab4d034251ec4da1e8a40578a0cc2a7a20c15cd9adfedebac22"
+            },
+            {
+              "file": "h08-release-no-navigation.png",
+              "sha256": "48ca89d4264faab912a8eb0fb29036b45ad698dfa20735bafe0626c6d3acc70b"
+            }
+          ],
+          "observations": [
+            {
+              "id": "H8-route",
+              "world": [
+                122.24600742838811,
+                563.3531483002007
+              ],
+              "ground": -8.311241854077764,
+              "pixel": [
+                462.9410696377968,
+                1005.3213831811495
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              },
+              "across": [
+                [
+                  -4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ]
+              ]
+            }
+          ],
+          "bluePixels": 0,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            92.0,
+            134.0,
+            64.0
+          ],
+          "immediateRepeatChangedPixels": 0
+        }
+      ]
+    },
+    "h08-registered": {
+      "crop": [
+        336,
+        842,
+        536,
+        1042
+      ],
+      "backgroundControlCrop": [
+        344,
+        862,
+        360,
+        878
+      ],
+      "states": [
+        {
+          "camera": {
+            "x": 120.55709359277755,
+            "y": -16.031556384342515,
+            "z": 561.5220894557234,
+            "distance": 239.608770412738,
+            "bearing": 0,
+            "tilt": 0.22,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h08-registered.png",
+              "sha256": "6b9d30abb958b18f145c910a61efb25fd4b0f38976f256f5841cb3ae62b3457d"
+            },
+            {
+              "file": "h08-registered-repeat.png",
+              "sha256": "6b9d30abb958b18f145c910a61efb25fd4b0f38976f256f5841cb3ae62b3457d"
+            },
+            {
+              "file": "h08-registered-no-navigation.png",
+              "sha256": "2c8d5a5dfe7c1d1346699eafa7ca7991c7eb5c4afcc2930ceea6d54313ecdee3"
+            }
+          ],
+          "observations": [
+            {
+              "id": "H8-route",
+              "world": [
+                122.24600742838811,
+                563.3531483002007
+              ],
+              "ground": -8.311241854077764,
+              "pixel": [
+                436.052165461837,
+                942.2844278381309
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  255,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              },
+              "across": [
+                [
+                  -4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1,
+                  {
+                    "rgb": [
+                      64,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -0.5,
+                  {
+                    "rgb": [
+                      255,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0,
+                  {
+                    "rgb": [
+                      255,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ]
+              ]
+            }
+          ],
+          "bluePixels": 5595,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            92.0,
+            135.0,
+            65.5
+          ],
+          "immediateRepeatChangedPixels": 0
+        },
+        {
+          "camera": {
+            "x": 120.55708935129039,
+            "y": -16.03154837419081,
+            "z": 561.5220536782236,
+            "distance": 239.60876379758736,
+            "bearing": 0,
+            "tilt": 0.22,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "fullImages": [
+            {
+              "file": "h08-registered.png",
+              "sha256": "1b76ea660f79ae87e1127dddd141c46f05b16b26f1cd30efa0077df691ea33a9"
+            },
+            {
+              "file": "h08-registered-repeat.png",
+              "sha256": "1b76ea660f79ae87e1127dddd141c46f05b16b26f1cd30efa0077df691ea33a9"
+            },
+            {
+              "file": "h08-registered-no-navigation.png",
+              "sha256": "017754f331269cb1f47cf82ace67990d81303c0d22b9115b2df7a66bfb51bc30"
+            }
+          ],
+          "observations": [
+            {
+              "id": "H8-route",
+              "world": [
+                122.24600742838811,
+                563.3531483002007
+              ],
+              "ground": -8.311241854077764,
+              "pixel": [
+                436.052165461837,
+                942.2844278381309
+              ],
+              "inFrame": true,
+              "mask": {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "texelM": 1
+              },
+              "across": [
+                [
+                  -4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  -0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  0.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  1.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  2.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  3.5,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "rgb": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "texelM": 1
+                  }
+                ]
+              ]
+            }
+          ],
+          "bluePixels": 0,
+          "backgroundBluePixels": 0,
+          "backgroundMedianRGB": [
+            92.0,
+            135.0,
+            65.5
+          ],
+          "immediateRepeatChangedPixels": 0
+        }
+      ]
+    },
+    "h02-release": {
+      "note": "All six stations lie left of the released H02 Lätt view. Supplemental registered comparison above covers the northern ditch.",
+      "states": [
+        {
+          "camera": {
+            "x": 396.3299143202408,
+            "y": -8.836759254701118,
+            "z": -557.7699826527906,
+            "distance": 534.9622811979588,
+            "bearing": 0.48763682732781977,
+            "tilt": 0.9,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "observations": [
+            {
+              "id": "s867.3",
+              "world": [
+                103.7023596286308,
+                -901.5397346196696
+              ],
+              "ground": -8.8722741886468,
+              "pixel": [
+                -1723.3686334664928,
+                423.49465682084684
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s896.5",
+              "world": [
+                112.28221261303406,
+                -873.6041852738708
+              ],
+              "ground": -9.320024594361,
+              "pixel": [
+                -1666.5887451846274,
+                482.34467516730615
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s926.1",
+              "world": [
+                121.96116616588552,
+                -845.6591872107238
+              ],
+              "ground": -9.297312837250818,
+              "pixel": [
+                -1602.4205178031314,
+                538.3437073839132
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s973.0",
+              "world": [
+                93.8102122428827,
+                -814.5024492647499
+              ],
+              "ground": -8.777407784697772,
+              "pixel": [
+                -1768.1887874388847,
+                655.9481035475785
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s1061.8",
+              "world": [
+                29.43130604038015,
+                -753.3524355124682
+              ],
+              "ground": -9.305205105776013,
+              "pixel": [
+                -2208.85936468328,
+                959.8141945453498
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s1125.5",
+              "world": [
+                -17.447469791048206,
+                -710.1394368289039
+              ],
+              "ground": -9.080052902492254,
+              "pixel": [
+                -2606.3334170437797,
+                1219.9190934418727
+              ],
+              "inFrame": false,
+              "mask": null
+            }
+          ],
+          "name": "h02-release",
+          "images": [
+            {
+              "file": "h02-release.png",
+              "sha256": "692b89ca87a6a86233ae8635c0897c9b475e9a854c71c5cf90fab684b00520d8"
+            },
+            {
+              "file": "h02-release-repeat.png",
+              "sha256": "692b89ca87a6a86233ae8635c0897c9b475e9a854c71c5cf90fab684b00520d8"
+            },
+            {
+              "file": "h02-release-no-navigation.png",
+              "sha256": "d298c1366c9e16ef6f8b45ab3462cdab93099d0f9728b71af7258c88cfff2800"
+            }
+          ]
+        },
+        {
+          "camera": {
+            "x": 396.3299143202408,
+            "y": -8.836759254701118,
+            "z": -557.7699826527906,
+            "distance": 534.9622811979588,
+            "bearing": 0.48763682732781977,
+            "tilt": 0.9,
+            "fov": 30,
+            "atEyeLevel": false,
+            "width": 412,
+            "height": 915
+          },
+          "observations": [
+            {
+              "id": "s867.3",
+              "world": [
+                103.7023596286308,
+                -901.5397346196696
+              ],
+              "ground": -8.8722741886468,
+              "pixel": [
+                -1723.3686334664928,
+                423.49465682084684
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s896.5",
+              "world": [
+                112.28221261303406,
+                -873.6041852738708
+              ],
+              "ground": -9.320024594361,
+              "pixel": [
+                -1666.5887451846274,
+                482.34467516730615
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s926.1",
+              "world": [
+                121.96116616588552,
+                -845.6591872107238
+              ],
+              "ground": -9.297312837250818,
+              "pixel": [
+                -1602.4205178031314,
+                538.3437073839132
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s973.0",
+              "world": [
+                93.8102122428827,
+                -814.5024492647499
+              ],
+              "ground": -8.777407784697772,
+              "pixel": [
+                -1768.1887874388847,
+                655.9481035475785
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s1061.8",
+              "world": [
+                29.43130604038015,
+                -753.3524355124682
+              ],
+              "ground": -9.305205105776013,
+              "pixel": [
+                -2208.85936468328,
+                959.8141945453498
+              ],
+              "inFrame": false,
+              "mask": null
+            },
+            {
+              "id": "s1125.5",
+              "world": [
+                -17.447469791048206,
+                -710.1394368289039
+              ],
+              "ground": -9.080052902492254,
+              "pixel": [
+                -2606.3334170437797,
+                1219.9190934418727
+              ],
+              "inFrame": false,
+              "mask": null
+            }
+          ],
+          "name": "h02-release",
+          "images": [
+            {
+              "file": "h02-release.png",
+              "sha256": "95a9249958de971d5159546abde65f62cf110e356ddf8435aa4aa9e6b98a4096"
+            },
+            {
+              "file": "h02-release-repeat.png",
+              "sha256": "95a9249958de971d5159546abde65f62cf110e356ddf8435aa4aa9e6b98a4096"
+            },
+            {
+              "file": "h02-release-no-navigation.png",
+              "sha256": "52941384655a3176131a95d82741ed4c2c3ee25c3610ed06b46916b9c9d16c58"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "comparisonPngSha256": "a1d81f5f2e81451e443959a17e3bbd657355ced474cb107d6a934066e4508afe",
+  "interpretation": {
+    "hole2": "The older mapped 1 m blue stroke disappears from the measured northern agricultural corridor, and the incised, vegetated line remains visible. This view cannot establish water below the canopy or year-round flow.",
+    "hole8": "The old water mask and blue stroke cross the route at E669252.75 N6610687.15. The final texture is zero over all 17 half-metre samples from −4 to +4 m; two were previously fully painted and one partly painted. The photograph-supported vegetated bed remains a darker ground feature. Standard phone projection changes under 0.14 device pixels; registered projection changes under 0.001."
+  }
+}

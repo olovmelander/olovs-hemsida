@@ -41,9 +41,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { applyVistaCover } from './apply-vista-cover.mjs';
 import { decodePNG, encodePNG } from '../geobuild/png.mjs';
 import { latLonToSweref99Tm } from '../packages/course-geo/chmv2/projection.mjs';
 import { LANDCOVER, packNibbles, isTreeClass as isTree } from '../apps/golf/src/engine/landcover.mjs';
+import { visitSurveyedWater } from '../apps/golf/src/engine/surveyed-vista-water.mjs';
 import { readChunk } from '../packages/course-v2/chunk-node.mjs';
 import { decodeStandField, STAND_FLAG_MEASURED, STAND_FLAG_EXCLUDED } from '../packages/course-v2/stand-field.mjs';
 
@@ -55,12 +57,14 @@ const argv = process.argv.slice(2);
 const build = argv.find(a => !a.startsWith('--'));
 if (!build) { console.error('usage: node tools/build-landcover.mjs <build> [--half 6400] [--cell 12] [--px 4]'); process.exit(2); }
 const num = (flag, d) => { const i = argv.indexOf('--' + flag); return i >= 0 ? +argv[i + 1] : d; };
-const HALF = num('half', 6400), CELL = num('cell', 12), PX = num('px', 4);
+const DIR = path.join(ROOT, build);
+const vistaFile = path.join(DIR, 'mapping/vista-landcover.json');
+const vista = fs.existsSync(vistaFile) ? JSON.parse(fs.readFileSync(vistaFile, 'utf8')) : null;
+const HALF = num('half', vista?.halfMetres ?? 6400), CELL = num('cell', 12), PX = num('px', 4);
 const MIN_AGREE = num('min-agree', 0.75);
 const NO_FETCH = argv.includes('--no-fetch');
 /* a new ground's stands live in its staged public tree until it is promoted */
 const PUBLIC = path.resolve(ROOT, (() => { const i = argv.indexOf('--public'); return i >= 0 ? argv[i + 1] : 'apps/golf/public'; })());
-const DIR = path.join(ROOT, build);
 const model = JSON.parse(fs.readFileSync(path.join(DIR, 'course-model.json'), 'utf8'));
 const CACHE = path.join(DIR, 'cache', 'landcover');
 fs.mkdirSync(CACHE, { recursive: true });
@@ -367,6 +371,18 @@ for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) {
   if (bestN >= 5 && bestC !== LANDCOVER.UNKNOWN) smoothed[k] = bestC;
 }
 
+/* Keep the classifier trained on its original labels. Surveyed far-water footprints
+   override only their mapped wet cells after smoothing. Island cover stays image-derived. */
+const grid = { x0: X0, z0: Z0, spacing: CELL, width: N, height: N };
+if (vista) applyVistaCover(smoothed, grid, vista.sheets);
+const surroundingsFile = path.join(DIR, 'surroundings.json');
+if (fs.existsSync(surroundingsFile)) {
+  const surroundings = JSON.parse(fs.readFileSync(surroundingsFile, 'utf8'));
+  for (const body of surroundings.water ?? []) {
+    visitSurveyedWater(body, grid, (index, wet) => { if (wet) smoothed[index] = LANDCOVER.WATER; });
+  }
+}
+
 /* ---- the record --------------------------------------------------------- */
 const counts = new Uint32Array(8);
 for (let k = 0; k < N * N; k++) counts[smoothed[k]]++;
@@ -376,6 +392,7 @@ const out = {
   cell: CELL, x0: X0, z0: Z0, nx: N, nz: N,
   legend: { 0: 'unknown', 1: 'water', 2: 'open-green', 3: 'trees', 4: 'open-pale', 5: 'light-trees', 6: 'hard' },
   source: `Lantmäteriet Ortofoto_0.5 via minkarta.lantmateriet.se WMS at ${PX} m/px, classified per ${CELL} m cell; fetched ${new Date().toISOString().slice(0, 10)}`,
+  ...(vista ? { surveyedDryCover: { provider: vista.provider, sources: vista.sheets.map(s => ({ name: s.name, sha256: s.sha256 })) } } : {}),
   calibration: { labels: labelSource, method: 'Fisher LDA on (Y, excess green, B-R, saturation, texture)',
     treeRecall: +best.treeRecall.toFixed(4), openRecall: +best.openRecall.toFixed(4), waterRecall: best.waterRecall === null ? null : +best.waterRecall.toFixed(4),
     balanced: +best.bal.toFixed(4), labelledTrees: best.tn, labelledOpen: best.on, labelledWater: best.wn,

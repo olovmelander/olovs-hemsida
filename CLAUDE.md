@@ -11,9 +11,10 @@ every traced ring that is recorded (`ring-review.mjs`), the first pictures befor
 and a rehearsal of CI in a clean worktree before the pull request. Each ground has a
 walkthrough (`node tools/course-walkthrough.mjs --ground <id>`): its numbers are generated,
 its known faults are written by hand, and a test fails when it is stale. Start an upgrade
-there. Bro Hof (24 November) is the first ground built this way; see
-[its walkthrough](docs/courses/bro-hof-walkthrough.md); Tjusta (26 November) is the second, and the first
-with no club hole map ([its walkthrough](docs/courses/tjusta-walkthrough.md)). Since 25 November the steps are tools
+there. Bro Hof was the first ground built this way on 24 November. [Bro Hof walkthrough](docs/courses/bro-hof-walkthrough.md)
+Tjusta followed on 26 November. The club's 18-hole map and a current competition scorecard
+with both tee lengths and all stroke indexes were recovered on 6 December. [Tjusta source records](tjustabuild/reference/club-archive-2026-12-06.json)
+Since 25 November the steps are tools
 in the repository: `tools/course-rebuild.mjs --ground <id>` runs them in their one order
 (`--dry-run` lists them), a ground's hand-chosen facts live in its card
 (`course-workflows/<id>/ground.json`, held to every table by `ground-card.mjs --check`), a
@@ -21,15 +22,17 @@ second reviewer looks at the rings blind (`.claude/agents/ring-reviewer.md`; its
 `deck-ground.mjs` measures the terrain under every tee deck and bunker, `audit-sand.py` reads
 the photo round every hole against the model's sand (and, with an older photo, says which
 bunkers were built since: together the ground's age, hole by hole), `tools/rounds-evidence.mjs`
-reads where golfers really tee off and putt from an extract only the owner may make, and a
-course is released on the reviewer's verdict alone (the owner's decision, 27 November): every
-hole drawn in both modes (`tools/course-review-pictures.mjs`), looked at blind by
+reads where golfers really tee off and putt from an extract only the owner may make. The
+blind reviewer's verdict decides visual admission (the owner's decision of 27 November).
+A retained tree-placement gate also applies at final release. Every hole is drawn in both modes (`tools/course-review-pictures.mjs`), looked at blind by
 `.claude/agents/course-reviewer.md` run as its own Claude outside the repository
 (`tools/course-review-run.mjs`: no CLAUDE.md or memory reaches it; its doubts bind), recorded and admitted by
 `packages/course-workflow/visual-review.mjs`; never write an acceptance in the owner's name.
 The owner's own page (`tools/course-review-page.mjs`) stays theirs to use. Begin a sitting with `node tools/course-doctor.mjs --ground
 <id>` (every record of the ground, sorted into broken, to do, the owner's and known), or hand
-the work to `.claude/agents/course-builder.md`. Never import a gallery or poster tool to read
+the work to `.claude/agents/course-builder.md`. For a tracing update, use
+`node tools/course-doctor.mjs --ground <id> --ready outlines`. Use `--ready reference`
+to see the first blocking stage and the supporting evidence for each finding. Never import a gallery or poster tool to read
 its table: importing one starts a browser. Since the review of 27 November
 ([what building the courses taught](docs/pipeline-v2-lessons.md): where the time of nine
 sessions went, and what is still heavier than it earns) a look is kept ring by ring and photo by

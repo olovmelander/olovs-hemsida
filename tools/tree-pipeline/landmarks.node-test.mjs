@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { digest, fileDigest, inventory, writeJson } from '../../packages/course-workflow/io.mjs';
+import { gateReport } from './benchmark.mjs';
+import { loadGroundConfig } from './config.mjs';
 import { promote } from '../../packages/course-workflow/promote.mjs';
 import { assetReferenceForChunk, readChunk, writeCanonicalJsonChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { assertCompiledLandmarks, measureLandmarks, treeLandmarks } from './landmarks.mjs';
@@ -70,7 +72,10 @@ test('reviewed promotion reads the staged tree tiles before touching the publish
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(relative, target);
   };
-  for (const file of ['production.json', 'workflow.json']) copy(`course-workflows/${groundId}/${file}`);
+  for (const file of ['production.json', 'workflow.json', 'trees.json']) copy(`course-workflows/${groundId}/${file}`);
+  const treeContext = loadGroundConfig(process.cwd(), groundId);
+  copy(treeContext.config.historicalTreeAcceptance.path);
+  copy(gateReport(treeContext).benchmark.path);
   copy(control.file);
   copy(control.source.path);
   copy(live + '/courses/index.json');
@@ -107,7 +112,7 @@ test('reviewed promotion reads the staged tree tiles before touching the publish
     manifest: replaceManifest(entry.manifest, { ...data.courses[i], groundManifest: stripped }) }));
   writeJson(root, staged + '/courses/v2-index.json', { ...data.index, courses: entries });
   seal();
-  assert.throws(() => promote(root, groundId, { emit: false }), /staged reviewed tree landmarks differ at 648505.8_6598185.1/);
+  assert.throws(() => promote(root, groundId, { emit: false }), /reviewed tree landmarks differ at 648505.8_6598185.1/);
   assert.equal(treeLandmarks(root, groundId).checks.find(c => c.id === planted.id).treeId, planted.treeId,
     'the incumbent still contains the identified tree after the refusal');
   assert.equal(fs.existsSync(path.join(root, live, stripped.url)), false, 'no rejected candidate file was published');

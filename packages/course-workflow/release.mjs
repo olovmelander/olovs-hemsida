@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { treeReleaseErrors } from './tree-admission.mjs';
 import { verifyAssetGraph } from '../course-v2/graph-node.mjs';
 import { readPack, inflateStream } from '../course-pack/lib.mjs';
 import { candidate, inspectGround } from './audit.mjs';
@@ -108,7 +109,7 @@ export function verifyCandidateBytes(root, w, graph, publicRoot) {
   return verified;
 }
 export function releaseCheck(root, w, { publicRoot = w.publicRoot, verifyBytes = true } = {}) {
-  const errors = [];
+  const errors = treeReleaseErrors(root, w.groundId, publicRoot);
   let candidateDigest = null, byteVerification = null;
   try {
     const graph = candidate(root, w, { publicRoot });

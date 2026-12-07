@@ -3,6 +3,7 @@
    identify every panel, and resolve or accurately bound each observation.
    See docs/course-visual-review.md for ordinary commands and the evidence format. */
 import fs from 'node:fs';
+import { treeReleaseErrors } from './tree-admission.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reviewCandidate, reviewPhotoInput, identity } from './visual-candidate.mjs';
@@ -83,8 +84,7 @@ export function verdictProblems(root, w, record, { publicRoot = 'apps/golf/publi
 }
 
 /** A new ground admitted on the reviewer's verdict: its record holds and every published byte is the candidate's. */
-function inspectReview(root,w,publicRoot,historical){
-  const errors = [];
+function inspectReview(root,w,publicRoot,historical,errors = []){
   let record = null, byteVerification = 'not-run';
   try {
     const file = visualReviewPath(w.groundId);
@@ -104,7 +104,9 @@ function inspectReview(root,w,publicRoot,historical){
 export function admitReviewed(root,w,{publicRoot='apps/golf/public'}={}){
   return inspectReview(root,w,publicRoot,false);
 }
-export const admitAdvisory=admitReviewed;
+export function admitAdvisory(root, w, { publicRoot = 'apps/golf/public' } = {}) {
+  return inspectReview(root, w, publicRoot, false, treeReleaseErrors(root, w.groundId, publicRoot));
+}
 
 /** Historical integrity can be inspected without admitting a release on an old verdict. */
 export function verifyHistoricalReview(root,w,{publicRoot='apps/golf/public'}={}){
@@ -218,7 +220,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   for (const [id, text] of pairs('--open')) { if (!nonempty(text) || text.length < ANSWER) throw new Error(`${id}: say why it is open in a sentence`); record.open[id] = text; }
   if (changed) writeRecord(root, groundId, record);
-  const admitted = admitReviewed(root, w);
+  const admitted = admitAdvisory(root, w);
   const doubts = [...Object.entries(record.doubts??{}),...Object.entries(record.cannotTell??{}),...Object.entries(record.carried??{})];
   console.log(JSON.stringify({ groundId, reviewedOn: record.reviewedOn, looked: record.looked.length, sheets: Object.keys(record.drawn.sheets).length,
     doubts: doubts.length, answered: doubts.filter(([, d]) => d.resolution || d.fault).length, faults: doubts.filter(([, d]) => d.fault).map(([id, d]) => `${id}: ${d.fault}`),

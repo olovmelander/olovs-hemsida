@@ -20,7 +20,7 @@
     },
     "metresPerLatitude": 111320,
     "metresPerLongitude": 56323.13,
-    "heightReference": "Absolute RH 2000 from Lantmäteriet native 1 m DTM; independent local controls pending",
+    "heightReference": "National 1 m terrain in RH 2000, checked against five independent archived survey marks. Distributed on-course plan/height validation is pending.",
     "frame": "local metres from EPSG:3006; east +x, north -z; origin E669130.5 N6611250.5; heights RH 2000",
     "projectedOriginEpsg3006": {
       "easting": 669130.5,
@@ -121,13 +121,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2025-06-14",
-      "checksum": "3cef7bd241bd1cf19c5c5469e0f22fff46c601a4ac9a061e8374e72891162d6a",
+      "checksum": "818398b86d8ffdbaa06084fb795194ce0573f6f268be8b36fd4a0a7f446aba28",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2025 (2025-06-14T07:14-07:20Z, native 0.16 m 4-band RGBI): six 0.16 m windows over the 18 holes and one 0.32 m overview (tjustabuild/run-ortho-intake.mjs). Raw GeoTIFFs stay in ignored tjustabuild/cache/ortho/2025/."
+      "notes": "orto-o2-2025 (2025-06-14T07:14-07:20Z, native 0.16 m 4-band RGBI): six 0.16 m windows over the 18 holes and one 0.32 m overview (tjustabuild/run-ortho-intake.mjs). Raw GeoTIFFs stay in ignored tjustabuild/cache/ortho/2025/. The northern seasonal pond (W28) has its own complete 0.16 m window. The annular W29 pond also has a complete 0.16 m shore window."
     },
     {
       "id": "imagery-lm-ortho-2021-leafoff",
@@ -148,13 +148,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2021-04-18",
-      "checksum": "2260f82696ecb185c24c2fbd1e017e596a3436313e2a3a4282c674f073f20a34",
+      "checksum": "0ae36d60c59e59fb92b53d811dc0851ea485eee1fa4578f0772a196d215b57da",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2021 (2021-04-18, leaf-off spring RGBI, the day after the laser flight): one 0.32 m overview of the course box. The mown turf stands out green and striped against the dry ground: the routing was first read from it, it is one of the three flights whose agreement draws the fairways, and the fairways' edges are measured on it. Kept in ignored tjustabuild/cache/ortho/2021/."
+      "notes": "orto-o2-2021 (2021-04-18, leaf-off spring RGBI, the day after the laser flight): one 0.32 m overview of the course box. The mown turf stands out green and striped against the dry ground: the routing was first read from it, it is one of the three flights whose agreement draws the fairways, and the fairways' edges are measured on it. Kept in ignored tjustabuild/cache/ortho/2021/. The northern seasonal pond (W28) has its own complete 0.16 m window. The annular W29 pond also has a complete 0.16 m shore window."
     },
     {
       "id": "imagery-lm-ortho-2023",
@@ -175,13 +175,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2023-05-10",
-      "checksum": "00d84d48aaefb24fc8f434b9f47c83847e5b6a00ba61c62f9efd52adce5ae870",
+      "checksum": "00142ca85e0680647f70300b87e28db544850c3053360a736e1677b2d23caa15",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2023 (2023-05-10, the grass started and the rough not): one 0.25 m window over the 18 holes. One of the three flights whose agreement draws the fairways, and the photo that showed the 4th hole's yellow tee deck. Kept in ignored tjustabuild/cache/ortho/2023/."
+      "notes": "orto-o2-2023 (2023-05-10, the grass started and the rough not): one 0.25 m window over the 18 holes. One of the three flights whose agreement draws the fairways, and the photo that showed the 4th hole's yellow tee deck. Kept in ignored tjustabuild/cache/ortho/2023/. The northern seasonal pond (W28) has its own complete 0.16 m window."
     },
     {
       "id": "imagery-lm-ortho-2019",
@@ -202,13 +202,13 @@
       ],
       "acquiredAt": "2026-11-26",
       "capturedAt": "2019-07-20",
-      "checksum": "724de44ef50d61802fa00e10e0d8cc0d399f48797a32163dd3d8ba1c84ae924a",
+      "checksum": "9aa2611a7292cfd8846a45cdb5cd96038dd80a67736791583c11787bcc0aea9f",
       "checksumReason": null,
       "replacementSourceId": null,
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "orto-o2-2019 (2019-07-20, an ordinary summer): one 0.25 m window over the 18 holes. Looked at beside the other three years for the tees on 4 and 18; tried for the fairways and left out, since it added nothing to the three later flights. Kept in ignored tjustabuild/cache/ortho/2019/."
+      "notes": "orto-o2-2019 (2019-07-20, an ordinary summer): one 0.25 m window over the 18 holes. Looked at beside the other three years for the tees on 4 and 18; tried for the fairways and left out, since it added nothing to the three later flights. Kept in ignored tjustabuild/cache/ortho/2019/. The northern seasonal pond (W28) has its own complete 0.16 m window."
     },
     {
       "id": "laser-lm-skog",
@@ -291,7 +291,28 @@
       "accuracyTier": "unrated",
       "horizontalAccuracyMetres": null,
       "verticalAccuracyMetres": null,
-      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The club publishes no hole-by-hole card and no hole map."
+      "notes": "66 club, guide and scorecard sources harvested into ignored tjustabuild/cache/club-sources/: the club's pages, the SGF slope tables (par 72, rated 2020-08-01), the 2023 local rules and the club's photographs; Golf i Sverige's scorecard and 18 hole plates and Caddee's card and hole previews (the par-72 card used, identical in both); and Hole19's, All Square's and GolfPass's cards. The 6 December archive search found the club-hosted 18-hole map, 18 hole guides, and an older printed scorecard. A handicap-qualifying GIT competition at Tjusta on 27 August 2026 independently confirms all 18 guide indexes, all 18 pars and 36 tee lengths. Sources and dates are in tjustabuild/reference/club-archive-2026-12-06.json."
+    },
+    {
+      "id": "geodetic-archive-2026-12-06",
+      "productId": "lantmateriet-geodetic-archive",
+      "roles": [
+        "control"
+      ],
+      "lifecycle": "acquired",
+      "use": "supporting",
+      "sourceUri": "https://stompunkt.lantmateriet.se/",
+      "localPath": "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json",
+      "bboxWgs84": null,
+      "acquiredAt": "2026-12-06",
+      "capturedAt": null,
+      "checksum": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738",
+      "checksumReason": null,
+      "replacementSourceId": null,
+      "accuracyTier": "unrated",
+      "horizontalAccuracyMetres": null,
+      "verticalAccuracyMetres": null,
+      "notes": "Three local levelled rock marks with 4 m plan uncertainty and two surrounding GNSS stations. Dates, monument types, uncertainties and per-station production-ground differences are recorded individually."
     }
   ],
   "artifacts": [
@@ -347,7 +368,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "tjustabuild/course-model.json",
-      "sha256": "3663694f10c139217901526ef1c871361c00220070ae45682fc5fdd29a8f32cc",
+      "sha256": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -357,7 +378,8 @@
         "imagery-lm-ortho-2019",
         "laser-lm-skog",
         "tjusta-osm-2026-11-26",
-        "tjusta-club-2026-11-26"
+        "tjusta-club-2026-11-26",
+        "geodetic-archive-2026-12-06"
       ],
       "use": "migration-only",
       "notes": "Compiled from EPSG:3006 layers by compile-grid-course.mjs: exact projected local metres and RH 2000 heights. Survey gates remain open."
@@ -366,7 +388,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-      "sha256": "9c8dbb8f0df25ae9d8baf0a4a51446535d23467df1e90feeda832c6052fa99bc",
+      "sha256": "7f3d011e582d82c4a65a5d9cbb0468cee6822ed497165fa6633f45b0571ec521",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -376,7 +398,8 @@
         "imagery-lm-ortho-2019",
         "laser-lm-skog",
         "tjusta-osm-2026-11-26",
-        "tjusta-club-2026-11-26"
+        "tjusta-club-2026-11-26",
+        "geodetic-archive-2026-12-06"
       ],
       "use": "migration-only",
       "notes": "Exact translation back to EPSG:3006, preserving source coordinates and RH 2000 heights."
@@ -385,7 +408,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-      "sha256": "1287fab64f521b5135c7082110e0635a16b99a91e1e2680d4a2ad15a2bc0f74e",
+      "sha256": "15f64d9a54bd9af9b324a6ae3004210fcd8b01caeb7c8bcd8009ed9b1bf9c96c",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -395,30 +418,60 @@
         "imagery-lm-ortho-2019",
         "laser-lm-skog",
         "tjusta-osm-2026-11-26",
-        "tjusta-club-2026-11-26"
+        "tjusta-club-2026-11-26",
+        "geodetic-archive-2026-12-06"
       ],
       "use": "migration-only",
       "notes": "Deterministic frame translation audit, not independent survey controls."
+    },
+    {
+      "id": "hole-11-approach-mowing",
+      "kind": "acquisition",
+      "path": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
+      "sha256": "aef13ebe805bfa726499851fc0f1c8c96b004ebcad80feef9af472b483ba1680",
+      "derivedFrom": [
+        "imagery-lm-ortho-2025",
+        "imagery-lm-ortho-2023",
+        "imagery-lm-ortho-2019"
+      ],
+      "use": "discovery-evidence",
+      "notes": "Mowing boundaries and the crossing wheel track on the eleventh approach. The June reference has three independent edge checks."
+    },
+    {
+      "id": "farm-silo-and-yard-height",
+      "kind": "acquisition",
+      "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1",
+      "derivedFrom": [
+        "terrain-lm-1m",
+        "laser-lm-skog",
+        "imagery-lm-ortho-2025",
+        "imagery-lm-ortho-2023",
+        "imagery-lm-ortho-2019",
+        "imagery-lm-ortho-2021-leafoff"
+      ],
+      "use": "discovery-evidence",
+      "notes": "Surveyed silo and mast dimensions. The linked on-course film identifies the structures and their colours. Its frames stay in the local reference cache."
     }
   ],
   "blockers": [
     {
       "id": "canonical-control-pending",
       "severity": "release-blocking",
-      "description": "Independent horizontal and RH 2000 ground control points are not yet acquired.",
-      "exitGate": "Acquire independent controls and approve residuals."
+      "description": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces.",
+      "exitGate": "Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations."
     },
     {
       "id": "routing-unconfirmed",
       "severity": "release-blocking",
-      "description": "The club publishes no hole map and no hole-by-hole card: the routing is read from four photo years and the laser's tee decks against the par-72 card Golf i Sverige and Caddee print alike, the local rules, and Golf i Sverige's 18 hole plates registered on the photo (16 fit; the two par 3s were read by eye). The red tees of holes 4 and 18 are on no plate.",
-      "exitGate": "The owner, the club or a recorded round confirms the hole order and the tees."
+      "description": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard.",
+      "exitGate": "Locate the disputed tee marks on a dated photograph or field survey."
     },
     {
       "id": "surface-intake-pending",
       "severity": "release-blocking",
-      "description": "The traced surfaces have their recorded ring review and a blind second look with every doubt answered (26 November 2026); the owner's paired overlay review of all 18 holes is still to come. Seven outlines are stated faults: six bunkers and the 18th tee's extension are newer than the laser's ground.",
-      "exitGate": "Complete paired RGBI source-overlay review and owner acceptance."
+      "description": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements.",
+      "exitGate": "Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
     },
     {
       "id": "media-rights-review",

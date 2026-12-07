@@ -1,0 +1,83 @@
+{
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "coordinateSystem": "EPSG:3006, heights in metres RH2000",
+  "detailedGlbSha256": "ef07cd0f1267947a5336b27f819a79a9640168d691113b0f52c35c194e56df46",
+  "initialReview": "9a8c4e4b8fb5",
+  "oldSiteCameras": {
+    "greyHallDetailedEye": [
+      26.4,
+      52.9,
+      -122.8
+    ],
+    "greyHallDetailedLook": [
+      52.9,
+      24.7,
+      -74.5
+    ],
+    "eyeAzimuthFromTargetDegrees": 331.25,
+    "phoneMapEyeAzimuthFromTargetDegrees": 205.78,
+    "differenceDegrees": 125.47,
+    "interpretation": "The detailed image showed the north face. The phone map showed the opposite south face. Additional differences came from the majority-colour wall extrusion, stepped roof boundary and variable foundation datum."
+  },
+  "sources": {
+    "northernGreyHall": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
+    "machineHall": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+    "levels": "geo_data/course-v2/tjusta/acquisition/microterrain-summary.json"
+  },
+  "machineHall": {
+    "gridOrigin": [
+      669109.23,
+      6611285.33
+    ],
+    "alongRidgeBearingDeg": 106.91,
+    "alongRidgeExtentM": [
+      -33.7,
+      28.9
+    ],
+    "eaveM": 26.09,
+    "ridgeM": 31.54,
+    "roofHalfRunM": 11.63,
+    "roofPitchDegrees": 25.11,
+    "wallFootM": 21.011,
+    "roofColour": "#232528",
+    "southAndEast": "Observed red cladding in the 8 April 2025 on-course view. The open lower edge of the boards and a continuously surveyed foundation sill cannot be read in this image.",
+    "northAndWest": "Red cladding and positions of the yard openings are estimates.",
+    "terrain": {
+      "nativeMosaicSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "sampling": "252 evenly spaced bilinear samples including each endpoint on each wall (approximately 0.25 m). u runs along the ridge. v is positive towards its north side.",
+      "south": {
+        "v": -11.2,
+        "rangeM": [
+          21.719,
+          22.447
+        ],
+        "maxDepartureFromLinearGradeM": 0.511,
+        "minBurialM": 0.707
+      },
+      "north": {
+        "v": 11.2,
+        "rangeM": [
+          21.284,
+          21.814
+        ],
+        "maxDepartureFromLinearGradeM": 0.326,
+        "minBurialM": 0.273
+      }
+    }
+  },
+  "greyHall": {
+    "northLongWall": "October club photo shows a red lower face with a pale band under the north eave; red cross-gable around a broad grey door.",
+    "otherFaces": "Unphotographed walls retain the estimated grey sheet. The north side source does not establish their colour."
+  },
+  "clubhouse": {
+    "westCanopy": "April 2021 laser identifies a flat 9.6 m canopy at 24.15 m. The 3.6 m depth and four posts are estimated. Both modes use the same roof and supports."
+  },
+  "terrace": {
+    "ridgeM": 26.58,
+    "eavesM": 23.86,
+    "roofHalfRunM": 4.4,
+    "roofPitchDegrees": 31.72,
+    "source": "3 July 2025 club photograph and April 2021 laser. The dark terrace roof consists of two opposite planes. Darkness and occlusion from other roof faces can hide the ridge in a single view."
+  }
+}

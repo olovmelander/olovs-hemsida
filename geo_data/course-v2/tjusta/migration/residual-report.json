@@ -22,111 +22,111 @@
   "independentControlAnchors": 0,
   "canonicalOriginPromoted": false,
   "aggregate": {
-    "coordinatePairCount": 17217,
+    "coordinatePairCount": 18502,
     "outsideCourseVicinity5km": 0,
     "scopes": {
       "playingGeometry": {
-        "coordinatePairCount": 8950,
+        "coordinatePairCount": 5561,
         "directFrameDelta": {
-          "count": 8950,
+          "count": 5561,
           "biasMetres": {
-            "x": -0.000001,
+            "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.00003,
+          "rmseMetres": 0.000035,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
-          "maxMetres": 0.000651
+          "maxMetres": 0.000619
         },
         "bestFitSimilarity": {
-          "scale": 1,
-          "rotationDegrees": 2.1e-8,
+          "scale": 0.999999999,
+          "rotationDegrees": 8.6e-8,
           "translationMetres": {
-            "x": -0.000001,
+            "x": 0,
             "z": 0
           },
           "residuals": {
-            "count": 8950,
+            "count": 5561,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00003,
+            "rmseMetres": 0.000035,
             "p50Metres": 0.000001,
-            "p95Metres": 0.000001,
-            "p99Metres": 0.000001,
-            "maxMetres": 0.000651
+            "p95Metres": 0.000002,
+            "p99Metres": 0.000002,
+            "maxMetres": 0.000618
           }
         }
       },
       "courseVicinity5km": {
-        "coordinatePairCount": 17217,
+        "coordinatePairCount": 18502,
         "directFrameDelta": {
-          "count": 17217,
+          "count": 18502,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.000021,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
-          "maxMetres": 0.000651
+          "maxMetres": 0.000619
         },
         "bestFitSimilarity": {
           "scale": 1,
-          "rotationDegrees": 2e-9,
+          "rotationDegrees": 6e-9,
           "translationMetres": {
             "x": 0,
             "z": 0
           },
           "residuals": {
-            "count": 17217,
+            "count": 18502,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000021,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
-            "maxMetres": 0.000651
+            "maxMetres": 0.000619
           }
         }
       },
       "allInventoriedGeometry": {
-        "coordinatePairCount": 17217,
+        "coordinatePairCount": 18502,
         "directFrameDelta": {
-          "count": 17217,
+          "count": 18502,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.000021,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
-          "maxMetres": 0.000651
+          "maxMetres": 0.000619
         },
         "bestFitSimilarity": {
           "scale": 1,
-          "rotationDegrees": 2e-9,
+          "rotationDegrees": 6e-9,
           "translationMetres": {
             "x": 0,
             "z": 0
           },
           "residuals": {
-            "count": 17217,
+            "count": 18502,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000021,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
-            "maxMetres": 0.000651
+            "maxMetres": 0.000619
           }
         }
       }
@@ -136,180 +136,190 @@
     {
       "source": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "3663694f10c139217901526ef1c871361c00220070ae45682fc5fdd29a8f32cc"
+        "sha256": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110"
       },
       "output": {
         "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-        "sha256": "9c8dbb8f0df25ae9d8baf0a4a51446535d23467df1e90feeda832c6052fa99bc"
+        "sha256": "7f3d011e582d82c4a65a5d9cbb0468cee6822ed497165fa6633f45b0571ec521"
       },
-      "coordinatePairCount": 17217,
+      "coordinatePairCount": 18502,
       "ignoredMetadataPairCount": 18,
       "coordinatePathCounts": {
-        "holes.[].bunkers.[].ring.[]": 365,
-        "holes.[].fairway.rings.[].[]": 5789,
+        "holes.[].bunkers.[].ring.[]": 313,
+        "holes.[].fairway.rings.[].[]": 3032,
         "holes.[].green.c": 18,
-        "holes.[].green.ring.[]": 1824,
+        "holes.[].green.ring.[]": 1801,
         "holes.[].line.[]": 48,
         "holes.[].pin": 18,
         "holes.[].tees.marks.[].c": 36,
-        "holes.[].tees.pads.[].ring.[]": 852,
+        "holes.[].tees.pads.[].ring.[]": 295,
         "infra.bridges.[].line.[]": 2,
         "infra.buildings.[].ring.[]": 1081,
+        "infra.landuse.[].innerRings.[].[]": 119,
         "infra.landuse.[].ring.[]": 2543,
-        "infra.parking.[].ring.[]": 25,
+        "infra.parking.[].observedCars.[].c": 24,
+        "infra.parking.[].ring.[]": 35,
         "infra.paths.[].line.[]": 66,
         "infra.power.lines.[].line.[]": 20,
         "infra.power.towers.[]": 12,
-        "infra.roads.[].line.[]": 599,
+        "infra.roads.[].line.[]": 630,
         "infra.tracks.[].line.[]": 594,
         "scenery.bunkers.[].[]": 35,
         "scenery.fairways.[].[]": 33,
-        "scenery.mappedFeatures.[].rings.[].[]": 165,
-        "scenery.practiceGreens.[].[]": 141,
-        "scenery.range.[].[]": 11,
+        "scenery.mappedFeatures.[].practiceFlag.c": 3,
+        "scenery.mappedFeatures.[].rings.[].[]": 351,
+        "scenery.practiceGreens.[].[]": 137,
+        "scenery.range.[].[]": 22,
         "scenery.rangeFacilities.bays.[]": 15,
-        "streams.[].line.[]": 204,
-        "vegetation.forest.[].[]": 986,
+        "scenery.rangeFacilities.poles.[].c": 3,
+        "streams.[].line.[]": 1212,
+        "streams.[].reviewedBanks.[].[]": 2022,
+        "vegetation.forest.[].[]": 589,
+        "vegetation.forest.[].innerRings.[].[]": 63,
+        "vegetation.forest.[].ring.[]": 397,
         "vegetation.scrub.[].[]": 76,
-        "vegetation.wood.[].[]": 727,
+        "vegetation.wetland.[].[]": 1152,
+        "vegetation.wood.[].[]": 646,
+        "vegetation.wood.[].innerRings.[].[]": 8,
+        "vegetation.wood.[].ring.[]": 81,
         "water.[].innerRings.[].[]": 41,
-        "water.[].ring.[]": 891
+        "water.[].ring.[]": 929
       },
       "directFrameDelta": {
-        "count": 17217,
+        "count": 18502,
         "biasMetres": {
           "x": 0,
           "z": 0
         },
-        "rmseMetres": 0.000021,
+        "rmseMetres": 0.000019,
         "p50Metres": 0,
         "p95Metres": 0,
         "p99Metres": 0,
-        "maxMetres": 0.000651
+        "maxMetres": 0.000619
       },
       "bestFitSimilarity": {
         "scale": 1,
-        "rotationDegrees": 2e-9,
+        "rotationDegrees": 6e-9,
         "translationMetres": {
           "x": 0,
           "z": 0
         },
         "residuals": {
-          "count": 17217,
+          "count": 18502,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 0.000021,
+          "rmseMetres": 0.000019,
           "p50Metres": 0,
           "p95Metres": 0,
           "p99Metres": 0,
-          "maxMetres": 0.000651
+          "maxMetres": 0.000619
         }
       },
       "scopes": {
         "playingGeometry": {
-          "coordinatePairCount": 8950,
+          "coordinatePairCount": 5561,
           "directFrameDelta": {
-            "count": 8950,
+            "count": 5561,
             "biasMetres": {
-              "x": -0.000001,
+              "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.00003,
+            "rmseMetres": 0.000035,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
-            "maxMetres": 0.000651
+            "maxMetres": 0.000619
           },
           "bestFitSimilarity": {
-            "scale": 1,
-            "rotationDegrees": 2.1e-8,
+            "scale": 0.999999999,
+            "rotationDegrees": 8.6e-8,
             "translationMetres": {
-              "x": -0.000001,
+              "x": 0,
               "z": 0
             },
             "residuals": {
-              "count": 8950,
+              "count": 5561,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.00003,
+              "rmseMetres": 0.000035,
               "p50Metres": 0.000001,
-              "p95Metres": 0.000001,
-              "p99Metres": 0.000001,
-              "maxMetres": 0.000651
+              "p95Metres": 0.000002,
+              "p99Metres": 0.000002,
+              "maxMetres": 0.000618
             }
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 17217,
+          "coordinatePairCount": 18502,
           "directFrameDelta": {
-            "count": 17217,
+            "count": 18502,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000021,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
-            "maxMetres": 0.000651
+            "maxMetres": 0.000619
           },
           "bestFitSimilarity": {
             "scale": 1,
-            "rotationDegrees": 2e-9,
+            "rotationDegrees": 6e-9,
             "translationMetres": {
               "x": 0,
               "z": 0
             },
             "residuals": {
-              "count": 17217,
+              "count": 18502,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000021,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
-              "maxMetres": 0.000651
+              "maxMetres": 0.000619
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 17217,
+          "coordinatePairCount": 18502,
           "directFrameDelta": {
-            "count": 17217,
+            "count": 18502,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 0.000021,
+            "rmseMetres": 0.000019,
             "p50Metres": 0,
             "p95Metres": 0,
             "p99Metres": 0,
-            "maxMetres": 0.000651
+            "maxMetres": 0.000619
           },
           "bestFitSimilarity": {
             "scale": 1,
-            "rotationDegrees": 2e-9,
+            "rotationDegrees": 6e-9,
             "translationMetres": {
               "x": 0,
               "z": 0
             },
             "residuals": {
-              "count": 17217,
+              "count": 18502,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 0.000021,
+              "rmseMetres": 0.000019,
               "p50Metres": 0,
               "p95Metres": 0,
               "p99Metres": 0,
-              "maxMetres": 0.000651
+              "maxMetres": 0.000619
             }
           }
         }

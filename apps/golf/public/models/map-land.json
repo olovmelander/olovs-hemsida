@@ -30,7 +30,7 @@
      "sha256": "14592b4a94914e34392ef43da43ddacdf1a22f6cef79a287c851be4fb1ab9d87",
      "bytes": 2633
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "angso": "28edf4759d943c1268afdf920636964ba5640f112685480754082144154b64e3"
     }
@@ -66,7 +66,7 @@
      "sha256": "f5b519cbdc0e7c4779e54e3428f64e6d5d52d3d89a54395efdf2273f384c4960",
      "bytes": 11556
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "bro-hof-castle": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
      "bro-hof-stadium": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916"
@@ -103,7 +103,7 @@
      "sha256": "29d15d5dc7bd5ce9408aafbdba57a2be4a15dbd55dfccb34a339788ffbfa9cb1",
      "bytes": 680
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "johannesberg": "a34b1940feaeba6d4a33dc00f106c6d3121753d6847680000c30fbdaee8ee4ec",
      "johannesberg-9": "6b4ee3888810bb985b8fb794cf069b563ab1ee8a976784a5cbeaa73ea87ccf24"
@@ -169,7 +169,7 @@
      "sha256": "986b81924c5f600d4133b620d84334d5ca3851146169de965040ac8dbaa1e4d7",
      "bytes": 1517
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "norrfallsviken": "a608072b46d885343c8f1bb2bbde7a455adc85c9cc27d6724be9598c8520141d"
     }
@@ -205,7 +205,7 @@
      "sha256": "f43bf6ff18ee18f25fa3817bee92f76c8725ecd12f94e558ab1c21e64a92a2a8",
      "bytes": 2752
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "puttom": "fe82a3a8c28e625407ae691d86f43f733c4a2f7442b900a874add1aa01a18414"
     }
@@ -241,7 +241,7 @@
      "sha256": "8748bec3b1d8964c3a4d8d8e6f06c49af3ab3df1b0e2f26dc5e3b8ad930b6d47",
      "bytes": 2963
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "ribbingsfors": "17d0fc3f8f7540f5e78488402e15e39412aaab35c9e3eea9c6491980350e9210"
     }
@@ -251,14 +251,14 @@
   },
   "tjusta": {
    "water": {
-    "file": "models/map-land/tjusta-water-7bbc25d04b065b22.png",
-    "sha256": "7bbc25d04b065b225366cbadfae2d307522e99c720bb57ed61e512582acb5945",
-    "bytes": 11384
+    "file": "models/map-land/tjusta-water-0288e0f58040cd8f.png",
+    "sha256": "0288e0f58040cd8f2033b0c0d068216d395d1b6f0c00ec891bd4cf9d8f115a5a",
+    "bytes": 11348
    },
    "forest": {
-    "file": "models/map-land/tjusta-forest-493c99d79e8c0701.png",
-    "sha256": "493c99d79e8c070123cc72d23339494584bd275e1b8e66dbcbc376f6a4aa9c20",
-    "bytes": 115111
+    "file": "models/map-land/tjusta-forest-b187eeb4f27c4286.png",
+    "sha256": "b187eeb4f27c4286a20b1d46b50e5ed838baef15461184cdee02846b8b946402",
+    "bytes": 165365
    },
    "width": 2049,
    "height": 2049,
@@ -266,24 +266,30 @@
    "x0": -8192,
    "z0": -8192,
    "dry": [],
+   "surveyedWaterSources": {
+    "tjusta": {
+     "surroundings": "a163664702d9c91cf1fb538e2e4a699140bc61cf0bababf59965b09aa527da63",
+     "landcover": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c"
+    }
+   },
    "shores": {
     "picture": {
-     "file": "models/map-land/tjusta-shores-f2a3767f313518d2.png",
-     "sha256": "f2a3767f313518d2bf3ce9e59cc2c989a32ad1e1bcd3abfbdc12fb968ab4df93",
-     "bytes": 4541
+     "file": "models/map-land/tjusta-shores-6cb89ea3e901c556.png",
+     "sha256": "6cb89ea3e901c556de2f3a32da732374ca1a026c91611a684b2c4a60811b25d2",
+     "bytes": 4629
     },
     "lakes": {
-     "file": "models/map-land/tjusta-shores-ee709112abf3e5f9.json",
-     "sha256": "ee709112abf3e5f995f6087a9be4ce667bd5563a8dce7387e0c46e7b45d4c4fc",
-     "bytes": 5529
+     "file": "models/map-land/tjusta-shores-60a5f4667e87e39e.json",
+     "sha256": "60a5f4667e87e39ea95b8077fa9da053361d28b744b737718d231b0114ed314b",
+     "bytes": 5523
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
-     "tjusta": "e1d711dbaaafba6dd3cb72710f48895995617069c2870f4c316a950e74b74ffd"
+     "tjusta": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
     }
    },
    "ground": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad",
-   "terrain": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e"
+   "terrain": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
   },
   "tortuna": {
    "water": {
@@ -333,7 +339,7 @@
      "sha256": "a060f2961dceaac45090863a02fd7bcb7eef4d5f35e2cea962a6fd1e7fe59b61",
      "bytes": 7954
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "upsala": "9db6d01142b47c2c2e878064ce2fcb6f0c316a2d07e38eb457290e52fda85ed3",
      "upsala-mellanbanan": "94991a4130c6e97a839058288c4714d65285978f3414d8e54d8002669e108bb6"
@@ -370,7 +376,7 @@
      "sha256": "d256f2970d8e86f9546501520236ee0d3cc0528ef67aa51fd1e8ddd9b8dba6a9",
      "bytes": 5810
     },
-    "rules": "402a5910d4759f8871d294c96d9b129d900b2d48d6d93ee523e596c7fef72949",
+    "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
      "veckefjarden": "670762f057cad0b5bcfab957326b4da8ded3db6f4e812b6bb5cd43d88e503a86",
      "veckefjarden-korthalsbanan": "86b7771d4b0224c3ea2ae415f0dc53ec144bcfed6f99eb99d1ac0fbbec766d02"

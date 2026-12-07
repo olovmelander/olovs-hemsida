@@ -1,14 +1,51 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
+import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
 import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
 import { discoveryProblems, retainSurveyAnswers, updateSurveyAnswers } from './water-survey.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('a newly compiled routing supplies the dry land, streams and play bounds before its pack is promoted', t => {
+  const buildRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-water-build-'));
+  t.after(() => fs.rmSync(buildRoot, { recursive: true, force: true }));
+  for (const groundId of ['tjusta', 'bro-hof']) {
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', groundId, 'ground.json')));
+    const control = groundBodies(groundId);
+    assert.ok(control.bodies.some(b => b.near), groundId);
+    const expected = new Map();
+    for (const [index, { slug, build }] of card.routings.entries()) {
+      const model = JSON.parse(fs.readFileSync(path.join(ROOT, build, 'course-model.json')));
+      const x = 170.125 + 20 * index, line = [[x, 165.375], [x + 4.5, 165.375]];
+      const ring = [...line, [x + 4.5, 169.625]];
+      model.holes[0].fairway.rings.push(ring);
+      model.streams.push({ line, w: 4.5 + index });
+      for (const h of model.holes) h.line = [[90000, 90000], [90100, 90000]];
+      const dir = path.join(buildRoot, build);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'course-model.json'), JSON.stringify(model));
+      fs.copyFileSync(path.join(ROOT, build, 'heightfields.json'), path.join(dir, 'heightfields.json'));
+      expected.set(slug, { line, ring, half: (4.5 + index) / 2 });
+    }
+    const candidate = groundBodies(groundId, null, buildRoot);
+    assert.equal(candidate.dry.areas.length, control.dry.areas.length + expected.size);
+    assert.equal(candidate.streams.length, control.streams.length + expected.size);
+    assert.equal(candidate.bodies.filter(b => b.near).length, 0, 'use the candidate approach bounds');
+    for (const [slug, { line, ring, half }] of expected) {
+      const en = r => r.map(p => candidate.frames.toEN(...p).map(v => Math.round(v * 100) / 100));
+      assert.ok(candidate.dry.areas.some(r => JSON.stringify(r) === JSON.stringify(en(ring))), slug);
+      assert.ok(candidate.streams.some(s => s.half === half && JSON.stringify(s.line) === JSON.stringify(en(line))), slug);
+      assert.deepEqual(candidate.vectorsBySlug.get(slug).holes[0].fairway.rings.at(-1), ring, 'runtime shore check uses its own routing');
+    }
+    assert.deepEqual(candidate.bodies.map(b => b.seed), control.bodies.map(b => b.seed), 'unchanged water seeds');
+  }
+});
 
 test('water discovery keeps missing evidence, changing geometry and unresolved signals actionable', () => {
   const record = readRecord('tjusta'), id = 'a'.repeat(64), candidate = {
@@ -113,6 +150,44 @@ test("a large body's look is held tile by tile: a stretch redrawn in one tile as
   const before = { seen: look.seen };
   assert.deepEqual(sheetsOwed(before, lake, tiles), [], 'a look from before tiles were held saw every tile of the ring it saw');
   assert.deepEqual(sheetsOwed(before, reed, tiles), ['g-w01~01', 'g-w01~02'], '...and none of a ring it did not see');
+});
+
+test('a blind second look must include the required body and shore tiles on the current pictures', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-water-photos-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const files = ['tjusta-w15.png', 'bro-hof-w02~03.png'];
+  for (const name of files) fs.writeFileSync(path.join(dir, name), 'sheet');
+  assert.throws(() => checkBlindWaterSheets(files, { sheets: files.slice(0, 1) }, dir), /still unseen.*~03/);
+  assert.throws(() => checkBlindWaterSheets(files, { sheets: [] }, dir), /must name/);
+  assert.throws(() => checkBlindWaterSheets(files, { sheets: files, sheetSha256: {} }, dir), /changed since the look/);
+  assert.doesNotThrow(() => checkBlindWaterSheets(files, { sheets: files }, dir));
+});
+
+test('a material local move on Tjusta W15 invalidates its old look, while a subpixel repeat keeps it', () => {
+  const fixture = JSON.parse(fs.readFileSync(path.join(ROOT, 'geo_data/course-v2/tjusta/water/review-2026-12-06/w15-local-control.json')));
+  const deltas = JSON.parse(inflateRawSync(Buffer.from(fixture.originalDeflatedDeltaCentimetres, 'base64')));
+  const ring = [];
+  let x = 0, y = 0;
+  for (let i = 0; i < deltas.length; i += 2) {
+    x += deltas[i]; y += deltas[i + 1]; ring.push([x / 100, y / 100]);
+  }
+  const changed = [...ring];
+  for (const [at, removed, added] of [...fixture.candidateReplacements].reverse()) changed.splice(at, removed, ...added);
+  assert.equal(ring.length, fixture.originalVertices);
+  assert.equal(changed.length, fixture.candidateVertices);
+  const old = { id: fixture.body, ring, islands: [] };
+  const proposal = { ...old, ring: changed };
+  const originalSig = ringSignature({ id: old.id, geometry: { type: 'Polygon', coordinates: [[...ring, ring[0]]] } });
+  const look = { seen: { [old.id]: originalSig } };
+  assert.deepEqual(sheetsOwed(look, proposal), [], 'the eight-number change alone misses the measured 1.76 m shift');
+  assert.deepEqual(sheetsOwed(look, proposal, null, old), [old.id]);
+  assert.deepEqual(sheetsOwed(look, old, null, old), []);
+  const jitter = { ...old, ring: ring.map(([e, n]) => [e + .04, n - .02]) };
+  assert.deepEqual(sheetsOwed(look, jitter, null, old), []);
+  const bro = JSON.parse(fs.readFileSync(path.join(ROOT, tracedWaterPath('bro-hof'))));
+  const held = bro.bodies.find(b => b.status === 'traced' && !b.parts?.length && b.ring.length < 500);
+  assert.ok(held);
+  assert.deepEqual(sheetsOwed(bro.look, held, null, held), [], 'unchanged Stadium/Castle ground control');
 });
 
 test("pieces of one water are seeds in another's trace at one height, never a neighbour", () => {

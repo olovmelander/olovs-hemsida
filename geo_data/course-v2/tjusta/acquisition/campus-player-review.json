@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "coordinateSystem": "EPSG:3006; metres RH2000",
+  "earlierIndependentReview": {
+    "directoryId": "e10cd314d426-JKlqYr",
+    "verdictsSha256": "2860cbb2323c89b4a45d71e3d679d8afa8f6109e6a5a75dba52fa1a8052793b0",
+    "reportSha256": "b8630ee261b2f74087364f6d92cf87b83989b4cf822d69b0d2f73d438c2b1418",
+    "manifestSha256": "f658f5d4c1175363fc49b9d798def149c1e05d21df75b96df938e7f24f5e7553",
+    "candidatePackSha256": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "groundSha256": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a"
+  },
+  "campusRoad": {
+    "wayId": "w189731690-after-survey",
+    "originalNativePanel": {
+      "id": "tjusta-site-machine-hall-map",
+      "sha256": "bd81f11e179d530211b45e0933a8f424ad1e12a3997cc25c1f680d5741867ebe",
+      "width": 824,
+      "height": 1830,
+      "camera": {
+        "viewport": [
+          412,
+          915
+        ],
+        "projected": [
+          24.00000739040994,
+          383.49525436391156,
+          387.9999925831377,
+          569.5047428014822
+        ],
+        "distance": 375.5117607799897,
+        "pos": [
+          -180.8608451030103,
+          176.50856403371813,
+          -323.6522464095152
+        ],
+        "look": [
+          -20.753145694631858,
+          4.93183171643015,
+          -30.503765257785155
+        ]
+      }
+    },
+    "detailedNativeControl": {
+      "id": "tjusta-site-machine-hall-detailed",
+      "sha256": "a6115a597f46d12792afad7f90117b2a2c58b2e109d37d813b61232f2c644c82",
+      "width": 1280,
+      "height": 720,
+      "camera": {
+        "pos": [
+          -58.5,
+          63.3,
+          -99.4
+        ],
+        "look": [
+          -23.6,
+          25.9,
+          -35.5
+        ],
+        "mode": "green"
+      }
+    },
+    "comparison": {
+      "path": "docs/courses/images/tjusta-campus-road-comparison.jpg",
+      "sha256": "a7696d7fc9324565c211f42dce254809f02a032c619620496a6d3e569bd85d1c",
+      "pixels": [
+        1648,
+        1874
+      ]
+    },
+    "nativeInputs": [
+      {
+        "variant": "old",
+        "path": "docs/courses/images/tjusta-campus-road-old.jpg",
+        "sha256": "3a9d0411bc916d9b447cf0f6a76d3bcd4a579b0592c61b5446d0bd6adf8d7cc5",
+        "pixels": [
+          824,
+          1830
+        ],
+        "polylineVertices": 11,
+        "viewEyeFromFinalDraw": [
+          -180.8608451030103,
+          172.5634208350641,
+          -323.6522464095152
+        ]
+      },
+      {
+        "variant": "repaired",
+        "path": "docs/courses/images/tjusta-campus-road-repaired.jpg",
+        "sha256": "4d43198175fc49fd3a69fbc2f9f2721ed5f1b40b29321ff65c49a11c10ec7851",
+        "pixels": [
+          824,
+          1830
+        ],
+        "polylineVertices": 71,
+        "viewEyeFromFinalDraw": [
+          -180.8608451030103,
+          173.73395782807137,
+          -323.6522464095152
+        ]
+      }
+    ],
+    "method": "Capture both phone views with real Chromium SwiftShader and the same reviewed GPK1 bytes at 412 x 915 CSS pixels, DPR 2, the recorded site orientation, distance and target. Record the settled camera eye in local map coordinates and capture the full native JPEG. The material and centreline fit are the only changed road inputs. The later three hardstanding additions are a separate geometry survey.",
+    "geometry": "The baseline draws 11 survey vertices as chords. The corrected core road uses 71 points and passes through each source vertex. At E669108.93 N6611306.43 the fitted centreline lies 2.275 m from the previous nearest chord; at E669088.51 N6611316.59 it lies 0.945 m from that chord. Both modes retain the measured T junction. Detailed and the phone use the same material classifier; paving material is unverified at Tjusta.",
+    "physicalSurvey": {
+      "path": "geo_data/course-v2/tjusta/acquisition/campus-hardstanding.json",
+      "sha256": "ecec212303177db509c2d164a0cd9ceed66463696ae24a8c013d8a175a591653"
+    }
+  },
+  "rangeOverviews": {
+    "mapPanel": {
+      "id": "tjusta-site-range-map",
+      "sha256": "c03470603910b4c9c8c9593957317ff9c62fea8b35df9d7d5a59658fb2c1ea91",
+      "width": 824,
+      "height": 1830,
+      "camera": {
+        "viewport": [
+          412,
+          915
+        ],
+        "projected": [
+          23.999998526546833,
+          393.53202727967226,
+          388.0000038895436,
+          559.4679824864573
+        ],
+        "distance": 1459.7903267705965,
+        "pos": [
+          -775.5125813635143,
+          658.0950540277263,
+          -1501.6953298141489
+        ],
+        "look": [
+          -153.02712934921612,
+          -12.573400136232376,
+          -364.28446088731914
+        ]
+      }
+    },
+    "detailedPanel": {
+      "id": "tjusta-site-range-detailed",
+      "sha256": "dc0aebaf546348d5baf6aa1201943a60733d91fcbd72716938c374714cb349c4",
+      "width": 1280,
+      "height": 720,
+      "camera": {
+        "pos": [
+          -293.4,
+          152.6,
+          -615.4
+        ],
+        "look": [
+          -165.5,
+          14.8,
+          -381.7
+        ],
+        "mode": "green"
+      }
+    },
+    "softwareReplay": {
+      "detailedCamera": {
+        "pos": [
+          -293.4,
+          152.6,
+          -615.4
+        ],
+        "look": [
+          -165.5,
+          14.8,
+          -381.7
+        ],
+        "mode": "tee"
+      },
+      "mapSettledEye": [
+        -775.5125813635143,
+        657.765778770335,
+        -1501.6953298141489
+      ],
+      "nativeMapDpr": 2,
+      "mapViewportCss": [
+        412,
+        915
+      ],
+      "detailedViewportCss": [
+        1280,
+        720
+      ]
+    },
+    "measurements": [
+      {
+        "id": "field-marker-1",
+        "sourceMaterial": "dark-marker",
+        "centreEastingNorthing": [
+          669039.79,
+          6611573.58
+        ],
+        "extentMetres": [
+          1.6,
+          1.28
+        ],
+        "mapCssBounds": [
+          165.933,
+          420.22,
+          167.552,
+          420.985
+        ],
+        "mapWidthHeightCss": [
+          1.619,
+          0.765
+        ],
+        "detailedCssBounds": [
+          558.008,
+          269.735,
+          561.135,
+          270.873
+        ],
+        "detailedWidthHeightCss": [
+          3.127,
+          1.138
+        ],
+        "detailedAllVerticesInFrame": true
+      },
+      {
+        "id": "field-marker-3",
+        "sourceMaterial": "dark-marker",
+        "centreEastingNorthing": [
+          668938.97,
+          6611588.42
+        ],
+        "extentMetres": [
+          0.64,
+          0.64
+        ],
+        "mapCssBounds": [
+          259.763,
+          456.819,
+          260.484,
+          457.199
+        ],
+        "mapWidthHeightCss": [
+          0.722,
+          0.38
+        ],
+        "detailedCssBounds": [
+          748.968,
+          330.892,
+          750.474,
+          331.611
+        ],
+        "detailedWidthHeightCss": [
+          1.506,
+          0.718
+        ],
+        "detailedAllVerticesInFrame": true
+      },
+      {
+        "id": "field-marker-4",
+        "sourceMaterial": "dark-marker",
+        "centreEastingNorthing": [
+          668952.38,
+          6611624.15
+        ],
+        "extentMetres": [
+          0.64,
+          0.48
+        ],
+        "mapCssBounds": [
+          226.399,
+          469.683,
+          227.069,
+          470.004
+        ],
+        "mapWidthHeightCss": [
+          0.67,
+          0.321
+        ],
+        "detailedCssBounds": [
+          679.363,
+          358.735,
+          680.908,
+          359.414
+        ],
+        "detailedWidthHeightCss": [
+          1.544,
+          0.679
+        ],
+        "detailedAllVerticesInFrame": true
+      }
+    ],
+    "method": "At the recorded view after drawing has settled, project each of the eight vertices of each source polygon. In Detailed use V3D.project(x,V3D.terrainH(x,z),z); in the map use the published rangeMarkers vertices, V3DMap.store.heightAt times the current exaggeration (2) and V3DMap.camera.project. Bounds and spans below use CSS pixels, rounded to 0.001. The three polygons are hard dark marks, not identified yardage numbers.",
+    "separatePortableStand": "Club photo 12026 shows the rear of an inclined perforated stand on two slender supports. The three repeat-located dark marks lie outside that photo. The registration bounds the stand to E669064-669074 and N6611539-6611557; neither the June 2025 nor May 2023 nor April 2021 overhead resolves its footing. It has no surveyed point or invented distance label."
+  },
+  "greyHall": {
+    "footprint": "w189730445",
+    "officialPanels": [
+      {
+        "id": "tjusta-site-grey-hall-map",
+        "sha256": "89a6b591c894294cfd28aec6c4939ebc33ff860b64ade475dfcfceb166e40e37",
+        "width": 824,
+        "height": 1830,
+        "camera": {
+          "viewport": [
+            412,
+            915
+          ],
+          "projected": [
+            23.99999068542274,
+            368.72022755883245,
+            388.00000386812764,
+            584.2797803048707
+          ],
+          "distance": 302.9465259522723,
+          "pos": [
+            -75.08885095110995,
+            141.56111254225843,
+            -308.60528722159046
+          ],
+          "look": [
+            54.62636409068648,
+            3.524544082686412,
+            -72.18095188125963
+          ]
+        }
+      },
+      {
+        "id": "tjusta-site-grey-hall-detailed",
+        "sha256": "fbca0825582210b2bd7746d44bfc733186b7591ec6216a31a02577b362c13619",
+        "width": 1280,
+        "height": 720,
+        "camera": {
+          "pos": [
+            26.4,
+            52.9,
+            -122.8
+          ],
+          "look": [
+            52.9,
+            24.7,
+            -74.5
+          ],
+          "mode": "green"
+        }
+      }
+    ],
+    "photoRecord": {
+      "path": "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json",
+      "sha256": "ad41030bfeadd27ef0b91e57a9b544b306b8b57fe0d73d94a16b26a6c938c97b"
+    },
+    "meshAndFaceRecord": {
+      "path": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "sha256": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e"
+    },
+    "otherFarmBuildingEvidence": {
+      "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "sha256": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80"
+    },
+    "referencePhoto": {
+      "publisher": "Tjusta Golf / Johanna Hennerberg",
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg",
+      "mediaId": 12026,
+      "originalSha256": "029621a0b2fbe9cc0b434f328347c0e97dd4daa5f022b083d30de5f0ea10808a",
+      "capturedLocal": "2025-10-28T11:19:30",
+      "pixels": [
+        6000,
+        4000
+      ],
+      "sourceCropLTRB": [
+        1770,
+        2070,
+        2790,
+        2560
+      ],
+      "photoAzimuthDegreesEstimated": 157.4,
+      "scope": "View from north-northwest toward south-southeast. The north cross-gable has red vertical cladding around a single broad grey sectional door and dark frame. The adjoining long north facade shows red below a pale strip at the eave. Upright stakes are on a trailer in front. Door dimensions are estimates. This source does not establish wall cladding on the east, south or west faces."
+    },
+    "cameraReading": "Both current native panels look from the north-northwest (approximately 331 degrees from the target). Their red lower long wall, pale eave band and red gable with grey door accord with the October source. Grey cladding on the unseen gable and opposite sides remains estimated. The early mismatched phone view in campus-map-parity.json came from the south-southwest. The April 2025 film showing red south and east faces identifies a different, long machine hall, w48232860."
+  }
+}

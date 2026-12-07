@@ -65,6 +65,17 @@ test('the stages watch the code they run, and they run next to none of the app',
   assert(closure.length < 120, `the stages' code grew to ${closure.length} modules; see what was imported`);
 });
 
+test('the vegetation stage watches each source raster and sidecar in the configured canopy directory', () => {
+  const ctx = loadProduction(REAL, 'tjusta'), workflow = configuredWorkflow(ctx);
+  const directory = ctx.config.vegetation.directory + '/';
+  const canopy = workflow.stages.sources.inputs.filter(file => file.startsWith(directory));
+  const campaigns = readPinned(REAL, ctx.config.vegetation.evidence).campaigns;
+  assert.ok(campaigns.length > 0);
+  assert.equal(canopy.filter(file => file.endsWith('.f32')).length, campaigns.length);
+  assert.equal(canopy.filter(file => file.endsWith('.json')).length, campaigns.length);
+  assert.deepEqual(workflow.stages.vegetation.inputs.filter(file => file.startsWith(directory)), canopy);
+});
+
 test('fresh compilation of all three retained layout inputs matches published pack bytes by hash', () => {
   const published = readJson(REAL, 'apps/golf/public/courses/index.json');
   for (const ground of ['puttom', 'johannesberg']) {

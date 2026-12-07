@@ -9,16 +9,23 @@ import { describe, expect, it, vi } from 'vitest';
 import { parseChunkEnvelope } from '../../../../packages/course-v2/chunk.mjs';
 import { decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { nearestHole } from '../engine/caddie.js';
+import { buildGroundSurfaceFeatures } from '../engine/surface-features.mjs';
+import { SURFACE } from '../engine/surface.js';
+import { fitLine } from '../engine/exact-class-sdf.mjs';
 import { inRing, ringSD } from '../engine/geom.js';
+import { matLineFaces, measuredMatLine } from '../engine/range-mat-line.mjs';
 import { planV2Vegetation } from '../engine/v2-vegetation.mjs';
 import treeCatalogues from '../../public/models/map-trees.json';
-import { softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
+import { paintTiles } from '../../../../tools/course-paint-calls.mjs';
+import { RANGE_PASS_METRES, rangeMowing } from '../engine/range-mowing.mjs';
+import { MAP_COLOURS, softened, STREAM_MASK_TEXELS } from './map-paint.mjs';
 import { createCamera, createFlight, EYE_FOV_DEGREES } from './map-camera.mjs';
 import { createDetailTexture } from './map-detail.mjs';
 import { bakeHillShade, SHADE_SIZE, shadeKey, SHADOW_REACH } from './map-horizon.mjs';
-import { HOUSE_FLOATS, raiseHouses } from './map-houses.mjs';
+import { HOUSE_FLOATS, raiseHouses, raiseRangePoles, raisePracticeFlags } from './map-houses.mjs';
 import { hitGreen, newRound, parseRound, roundTotals, scoreName, stablefordPoints, strokeKeys, strokesReceived } from './map-score.mjs';
 import { buildMapCourse, validSurroundings, MAP_KNOWS } from './map-course.mjs';
+import { MAP_GROUND_FRAMES } from './map-frames.mjs';
 import { createTeeWatch, nextHole, TEE_DWELL_MS } from './map-follow.mjs';
 import { buildGreenGrid, GRID_VERTEX_FLOATS, PULSE_FLOATS, slopeAt, slopeColor } from './map-greengrid.mjs';
 import { landRecord, outlineOverLand } from './map-land.mjs';
@@ -76,6 +83,63 @@ function miniGround() {
 
 const everyPlane = () => [[0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1]];
 const coverage = patches => patches.reduce((sum, { node, span }) => sum + (node.size * span) ** 2, 0);
+
+describe('core transport in the walking map', () => {
+  it.each([
+    ['tjusta', 'w189731690-after-survey', MAP_COLOURS.gravel],
+    ['bro-hof-stadium', 'w14591098', MAP_COLOURS.road],
+    ['bro-hof-stadium', 'w14591280', MAP_COLOURS.gravel],
+  ])('draws the detailed road through its surveyed vertices on %s (%s)', (slug, id, colour) => {
+    let source;
+    const course = courseFor(slug, vectors => { source = vectors.infra.roads.find(road => road.id === id); });
+    const target = course.features.roads.find(road => road.id === id);
+    const expected = fitLine(source.line, { cornerDeg: 60, chordError: 0.05 }).map(p => course.frame.toWorld(...p));
+    expect(target.line).toEqual(expected);
+    expect(target.line.length).toBeGreaterThan(source.line.length);
+    const paints = paintTiles(course, [expected.at(-3)]).flatMap(tile => tile.colour);
+    const hits = paints.filter(call => call.method === 'stroke' && call.rings[0].length === expected.length
+      && call.rings[0][0][0] === expected[0][0] && call.rings[0][0][1] === expected[0][1]);
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ width: target.width, colour });
+    expect(hits[0].rings[0]).toEqual(expected);
+  });
+
+  it('paints the surveyed Tjusta hardstanding in both modes with the machine hall cut out', () => {
+    const model = JSON.parse(fs.readFileSync(path.join(PUBLIC, '../../../tjustabuild/course-model.json'), 'utf8'));
+    const survey = 'geo_data/course-v2/tjusta/acquisition/campus-hardstanding.json';
+    const measured = model.scenery.mappedFeatures.filter(f => f.sourceId === survey);
+    expect(measured).toHaveLength(3);
+    const detailed = buildGroundSurfaceFeatures({ holes: model.holes, model });
+    const map = courseFor('tjusta', vectors => {
+      vectors.scenery.mappedFeatures = model.scenery.mappedFeatures;
+    });
+    for (const feature of measured) {
+      expect(detailed.find(f => f.sourceId === feature.id)).toMatchObject({
+        surface: SURFACE.GRAVEL, polygons: [{ rings: feature.rings }],
+      });
+      const rings = feature.rings.map(ring => ring.map(p => map.frame.toWorld(...p)));
+      const calls = paintTiles(map, [rings[0][0]])[0].colour;
+      expect(calls.some(c => c.method === 'fill' && c.rule === 'evenodd' && c.colour === MAP_COLOURS.gravel
+        && JSON.stringify(c.rings) === JSON.stringify(rings))).toBe(true);
+    }
+  });
+
+  it('uses the parking surface assigned by the pack', () => {
+    const make = surface => {
+      let lot;
+      const course = courseFor('tjusta', vectors => {
+        lot = vectors.infra.parking.find(item => item.id === 'w189730446');
+        lot.surface = surface;
+      });
+      const ring = lot.ring.map(p => course.frame.toWorld(...p));
+      const paints = paintTiles(course, [ring[0]])[0].colour;
+      return paints.find(call => call.method === 'fill' && call.rings[0].length === ring.length
+        && call.rings[0][0][0] === ring[0][0] && call.rings[0][0][1] === ring[0][1])?.colour;
+    };
+    expect(make('unknown')).toBe(MAP_COLOURS.gravel);
+    expect(make('asphalt')).toBe(MAP_COLOURS.road);
+  });
+});
 
 describe('choosing tiles', () => {
   it('links the ground into a quadtree by position', () => {
@@ -815,6 +879,7 @@ describe('hazards ahead', () => {
   const path = [[0, 0], [0, -400]];
   const bunkers = rings => groupBunkers(rings);
   const ahead = input => hazardsAhead({ origin: [0, 0], path, bunkers: [], waters: [], ...input });
+  const bank = (entry, exit) => waterShape([[-2, -entry], [2, -entry], [2, -exit], [-2, -exit]]);
 
   it('gives a bunker its reach and its carry, nearest first', () => {
     const found = ahead({ bunkers: bunkers([square(20, -300), square(-20, -200)]) });
@@ -845,6 +910,42 @@ describe('hazards ahead', () => {
   it('stops at the five nearest', () => {
     const many = Array.from({ length: 9 }, (_, i) => square(25, -60 - i * 40));
     expect(ahead({ bunkers: bunkers(many) }).length).toBe(5);
+  });
+
+  it('gives a continuous crossing one carry when the surveyed banks meet a separately published stream', () => {
+    // Both R4 water features on Tjusta 13, clipped to 40 cm either side of the
+    // actual yellow-tee route. The clip preserves the three bank intersections.
+    const origin = [-547.43, 656.49], path = [origin, [-357.5, 750.5]];
+    const first = [[-467.48, 696.48], [-465.59, 697.15], [-463.817813, 697.429359], [-475.478157, 691.657818],
+      [-475.69, 691.63], [-477.68, 691.37], [-477.965538, 691.31927], [-467.589045, 696.455342]];
+    const second = [[-452.26, 703.32], [-451.68864, 704.325594], [-448.165951, 706.069226], [-447.19, 705.71],
+      [-447.219442, 705.645086], [-452.306259, 703.127255]];
+    const continuation = [[-448.031012, 706.136017], [-446.725826, 706.782047], [-447.130013, 705.689351],
+      [-447.133711, 705.68752], [-448.068946, 706.033463]];
+    const waters = [waterShape(first, second), waterShape(continuation)];
+    const crossings = ahead({ origin, path, waters });
+    expect(crossings).toHaveLength(2);
+    expect(crossings[0].front).toBeCloseTo(78.916102, 4);
+    expect(crossings[0].carry).toBeCloseTo(91.817741, 4);
+    expect(crossings[1].front).toBeCloseTo(106.434006, 4);
+    expect(crossings[1].carry).toBeCloseTo(112.139657, 4);
+  });
+
+  it('preserves even a centimetre of genuine dry ground between separate water records', () => {
+    expect(ahead({ waters: [bank(106.434, 111.335), bank(111.345, 112.140)] })).toHaveLength(2);
+  });
+
+  it('uses the outside banks when a short mapped crossing lies entirely inside another, as on Ängsö 17', () => {
+    const found = ahead({ waters: [bank(25.282, 31.435), bank(11.612, 47.578)] });
+    expect(found).toHaveLength(1);
+    expect(found[0].front).toBeCloseTo(11.612, 6);
+    expect(found[0].carry).toBeCloseTo(47.578, 6);
+  });
+
+  it('keeps separated water on different dogleg segments at the same distance from the tee', () => {
+    const turn = [[0, 0], [0, -100], [100, -100], [100, 0]];
+    const waters = [waterShape(square(0, -98, 1)), waterShape(square(100, -3, 1))];
+    expect(ahead({ path: turn, waters }).filter(h => h.carry !== null)).toHaveLength(2);
   });
 
   it('gives water across the line a carry, and water beside it none', () => {
@@ -1258,6 +1359,13 @@ describe('what covers the ground', () => {
       const ground = readJson(groundManifest.url);
       expect(record.terrain, `${groundId}: its terrain was republished, rerun tools/bake-map-land.mjs`).toBe(groundManifest.sha256);
       expect(record.ground).toBe(ground.frame.fingerprint);
+      for (const { slug } of index.filter(row => row.groundId === groundId)) {
+        const layout = packs.find(row => row.slug === slug);
+        const far = layout.surroundings && readJson(layout.surroundings.url);
+        if (!far?.water?.some(body => body.surveyedBreak)) continue;
+        expect(record.surveyedWaterSources?.[slug], `${slug}: re-bake the map after a survey or land-cover change`)
+          .toEqual({ surroundings: layout.surroundings.sha256, landcover: layout.landcover?.sha256 ?? null });
+      }
       for (const picture of [record.water, record.forest]) {
         const bytes = fs.readFileSync(path.join(PUBLIC, picture.file));
         expect(bytes.length).toBe(picture.bytes);
@@ -1278,13 +1386,214 @@ describe('what covers the ground', () => {
     expect(outlineOverLand('visby', [[1, 2], [3, 4], [5, 6]])).toBe(false);
   });
 
+  it.each(['tjusta', 'bro-hof-stadium', 'bro-hof-castle'])('%s keeps a generic lake margin off surveyed stream banks', slug => {
+    const course = courseFor(slug);
+    const { vectors } = packFor(packs.find(entry => entry.slug === slug));
+    const surveyed = vectors.streams.find(stream => !stream.contextOnly && stream.reviewedBanks?.length > 1);
+    const banks = surveyed?.reviewedBanks;
+    const outline = banks
+      ? [...banks.map(pair => pair[0]), ...banks.map(pair => pair[1]).reverse()].map(p => course.frame.toWorld(...p))
+      : course.features.water.find(body => body.shoreKey && !body.overLand).ring;
+    const [tile] = paintTiles(course, [outline[0]]);
+    const matches = call => JSON.stringify(call.rings[0]) === JSON.stringify(outline);
+    expect(tile.colour.some(call => call.method === 'fill' && call.colour === MAP_COLOURS.water && matches(call))).toBe(true);
+    expect(tile.mask.some(call => call.method === 'fill' && call.colour === '#f00' && matches(call))).toBe(true);
+    expect(tile.colour.some(call => call.method === 'stroke' && call.colour === MAP_COLOURS.shallows && matches(call))).toBe(!banks);
+  });
+
+  it('paints the two measured vegetated channel beds as wetland and the surveyed twelfth-hole channel as water', () => {
+    const map = courseFor('tjusta');
+    const { vectors } = packFor(packs.find(entry => entry.slug === 'tjusta'));
+    const waters = map.features.water.map(body => body.ring);
+    for (const id of ['fifth-approach-channel', 'range-boundary-channel', 'wet-reach-12-13']) {
+      const { reviewedBanks, contextOnly } = vectors.streams.find(stream => stream.id === id);
+      const ring = [...reviewedBanks.map(pair => pair[0]), ...reviewedBanks.map(pair => pair[1]).reverse()]
+        .map(([x, z]) => map.frame.toWorld(x, z));
+      if (id === 'wet-reach-12-13') {
+        expect(waters).toContainEqual(ring);
+      } else {
+        expect(contextOnly).toBe(true);
+        expect(map.features.wetland).toContainEqual(ring);
+        expect(waters).not.toContainEqual(ring);
+      }
+      expect(map.features.streams.some(line => line.id === id)).toBe(false);
+    }
+    expect(map.features.streams.some(line => line.id === 'tee-three-boundary')).toBe(false);
+  });
+
+  it('draws the fifteen surveyed Tjusta mats on the same curved, fully supported strip in both modes', () => {
+    const candidate = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
+    const range = candidate.scenery.rangeFacilities;
+    const survey = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../geo_data/course-v2/tjusta/acquisition/outdoor-range-mats.json'), 'utf8'));
+    const { easting, northing } = MAP_GROUND_FRAMES.tjusta.legacyOriginEpsg3006;
+    const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
+    const layout = measuredMatLine(range);
+    const slope = (x, z) => 12 + x * 0.13 - z * 0.21;
+    const faces = matLineFaces(layout, slope);
+    const footprint = ring => ring.map(([x, z]) => course.frame.toWorld(x, z));
+    expect(course.features.mats).toEqual(layout.mats.map(footprint));
+    expect(layout.mats).toHaveLength(15);
+    expect(layout.paving).toHaveLength(31);
+    for (const ring of layout.paving) {
+      expect(course.features.paved).toContainEqual(footprint(ring));
+      const [[x0, z0], , , [x3, z3]] = ring;
+      expect(Math.hypot(x3 - x0, z3 - z0)).toBeCloseTo(survey.modelMetres.pavingAcross, 8);
+    }
+    const area = ring => Math.abs(ring.reduce((sum, [x, z], i) => {
+      const [x1, z1] = ring[(i + 1) % ring.length];
+      return sum + x * z1 - x1 * z;
+    }, 0)) / 2;
+    const painted = { mat: 0, paving: 0 };
+    let sideLength = 0;
+    for (const { surface, corners } of faces) {
+      if (surface === 'edge') {
+        const [lowA, lowB, highB, highA] = corners;
+        expect(highB[1] - lowB[1]).toBeCloseTo(survey.modelMetres.backingHeight, 8);
+        expect(highA[1] - lowA[1]).toBeCloseTo(survey.modelMetres.backingHeight, 8);
+        sideLength += Math.hypot(lowB[0] - lowA[0], lowB[2] - lowA[2]);
+        continue;
+      }
+      const ring = corners.map(([x, , z]) => [x, z]);
+      painted[surface] += area(ring);
+      for (const [i, [x, y, z]] of corners.entries()) {
+        const [nx, nz] = ring[(i + 1) % ring.length];
+        expect(Math.hypot(nx - x, nz - z)).toBeLessThanOrEqual(0.400001);
+        expect(y - slope(x, z)).toBeCloseTo(surface === 'mat' ? 0.075 : 0.035, 8);
+      }
+    }
+    expect(painted.mat).toBeCloseTo(15 * survey.modelMetres.matAlong * survey.modelMetres.matAcross, 6);
+    expect(painted.paving).toBeCloseTo(layout.paving.reduce((sum, ring) => sum + area(ring), 0), 6);
+    expect(sideLength).toBeCloseTo(15 * 2 * (survey.modelMetres.matAlong + survey.modelMetres.matAcross), 6);
+    for (const [i, ring] of layout.mats.entries()) {
+      const [[x0, z0], [x1, z1], [x2, z2]] = ring;
+      expect((x0 + x2) / 2).toBeCloseTo(range.bays[i][0], 8);
+      expect((z0 + z2) / 2).toBeCloseTo(range.bays[i][1], 8);
+      expect(easting + (x0 + x2) / 2).toBeCloseTo(survey.centres[i][0], 2);
+      expect(northing - (z0 + z2) / 2).toBeCloseTo(survey.centres[i][1], 2);
+      expect(Math.hypot(x1-x0, z1-z0)).toBeCloseTo(survey.modelMetres.matAlong, 8);
+      expect(Math.hypot(x2-x1, z2-z1)).toBeCloseTo(survey.modelMetres.matAcross, 8);
+    }
+    // Both terminal corners must sit behind a real end cap, even on the first and last station.
+    for (const [i, end, outward] of [[0, layout.paving[0], -1], [14, layout.paving.at(-1), 1]]) {
+      const [[x0, z0], [x1, z1]] = layout.mats[i];
+      const [x, z] = range.bays[i];
+      const beyondCentre = ([px, pz]) => outward * ((px-x) * (x1-x0) + (pz-z) * (z1-z0)) / 1.6;
+      expect(Math.max(...end.map(beyondCentre)) - Math.max(...layout.mats[i].map(beyondCentre))).toBeCloseTo(survey.modelMetres.terminalMargin, 8);
+    }
+    const legacy = { ...range };
+    delete legacy.matFootprint;
+    expect(measuredMatLine(legacy)).toBeNull();
+    const groundWithoutMatSurvey = courseFor('tjusta', vectors => { vectors.scenery = { ...candidate.scenery, rangeFacilities: legacy }; });
+    expect(groundWithoutMatSurvey.features.mats[0]).toEqual([[-1.2,-1.2],[1.2,-1.2],[1.2,1.2],[-1.2,1.2]].map(([x,z]) =>
+      course.frame.toWorld(range.bays[0][0] + x, range.bays[0][1] + z)));
+  });
+
+  it('keeps the photographed paving above the real 1 m terrain rise at Tjusta’s tenth outdoor mat', () => {
+    const model = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
+    const layout = measuredMatLine(model.scenery.rangeFacilities);
+    const ring = layout.paving[19];
+    // Native Tjusta level 0, SHA-256 1440dad3…55aecb. Columns x=-40..-36, rows z=-316..-312.
+    const hills = [
+      [17.201, 17.268, 17.316, 17.302, 17.288],
+      [17.185, 17.271, 17.347, 17.288, 17.278],
+      [17.164, 17.265, 17.343, 17.258, 17.265],
+      [17.130, 17.204, 17.240, 17.205, 17.210],
+      [17.100, 17.128, 17.151, 17.158, 17.157],
+    ];
+    const height = (x, z) => {
+      const ix = Math.floor(x), iz = Math.floor(z);
+      const mix = (a, b, t) => a + (b - a) * t;
+      const row = dz => mix(hills[iz + 316 + dz][ix + 40], hills[iz + 316 + dz][ix + 41], x - ix);
+      return mix(row(0), row(1), z - iz);
+    };
+    const clearance = faces => {
+      let lowest = Infinity;
+      for (const { corners: [a, b, c] } of faces) {
+        for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20 - i; j++) {
+          const [x, y, z] = a.map((v, k) => v + (b[k] - v) * i / 20 + (c[k] - v) * j / 20);
+          lowest = Math.min(lowest, y - height(x, z));
+        }
+      }
+      return lowest;
+    };
+    const oldCorners = ring.map(([x, z]) => [x, height(x, z) + layout.pavingLift, z]);
+    const oldFaces = [[0, 1, 2], [0, 2, 3]].map(ids => ({ corners: ids.map(i => oldCorners[i]) }));
+    expect(clearance(oldFaces)).toBeLessThan(-0.035);
+    expect(clearance(matLineFaces({ ...layout, paving: [ring], mats: [] }, height))).toBeGreaterThan(0.014);
+  });
+
   it('paints the three surviving dark range-field marks separately from short-game turf', () => {
     const candidate = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/course-model.json'), 'utf8'));
     const course = courseFor('tjusta', vectors => { vectors.scenery = candidate.scenery; });
     expect(course.features.rangeMarkers).toHaveLength(3);
     expect(course.features.mats).toHaveLength(15);
+    const poles = course.features.rangePoles;
+    expect(poles.map(pole => [pole.id, pole.height])).toEqual([
+      ['range-pole-south', 5.5], ['range-pole-middle', 6], ['range-pole-north', 5.5],
+    ]);
+    for (const { id, c, height } of poles) {
+      expect(course.features.poles).not.toContainEqual(c);
+      const mesh = raiseRangePoles([{ id, c, height }], () => 17);
+      const vertices = Array.from({ length: mesh.length / HOUSE_FLOATS }, (_, i) => mesh.slice(i * HOUSE_FLOATS, (i + 1) * HOUSE_FLOATS));
+      expect(vertices).toHaveLength(48);
+      expect(Math.max(...vertices.map(v => v[1]))).toBe(height);
+      expect(vertices.every(v => v[3] === 17 && Math.hypot(v[0] - c[0], v[2] - c[1]) < 0.1)).toBe(true);
+    }
+    expect(course.features.nets).toHaveLength(0);
     expect(course.features.rangeMarkers.every(r => r.length === 8)).toBe(true);
   });
+
+  it('raises a pennant only at the separately sourced centres, retaining the two unflagged practice greens', () => {
+    const inv = JSON.parse(fs.readFileSync(path.resolve(HERE, '../../../../tjustabuild/facilities/inventory.json')));
+    const { frame, features } = courseFor('tjusta', vectors => {
+      for (const { id, targetId, centre: [e, n] } of inv.equipment.practiceFlags) {
+        const surface = vectors.scenery.mappedFeatures.find(target => target.id === targetId);
+        surface.practiceFlag = { id, sourceId: inv.equipment.practiceFlagSurvey, c: [e - 669130.5, 6611250.5 - n] };
+      }
+    });
+    expect(features.practiceFlags.map(f => f.targetId)).toEqual(['chipping-target-1', 'chipping-target-2', 'chipping-target-3']);
+    for (const flag of features.practiceFlags) {
+      const survey = inv.equipment.practiceFlags.find(f => f.id === flag.id), p = frame.toPack(...flag.c);
+      expect(669130.5 + p[0]).toBeCloseTo(survey.centre[0], 5);
+      expect(6611250.5 - p[1]).toBeCloseTo(survey.centre[1], 5);
+      const vertices = raisePracticeFlags([flag], () => 17);
+      expect(vertices.length / HOUSE_FLOATS).toBe(54);
+      expect(vertices[3]).toBe(17);
+      expect(raisePracticeFlags([flag], () => null)).toHaveLength(0);
+    }
+  });
+
+  it.each([['tjusta', 5], ['bro-hof-stadium', 15], ['bro-hof-castle', 15]])(
+    '%s paints each practice cut once, without the played-green collar, and mows its photographed range', (slug, expected) => {
+      const course = courseFor(slug);
+      const features = course.features;
+      expect(features.practiceGreens).toHaveLength(expected);
+      const [range] = features.range;
+      const { vectors } = packFor(packs.find(p => p.slug === slug));
+      const ranges = rangeMowing(vectors.scenery, vectors.infra.buildings);
+      expect(Math.abs(range.axis[0] * ranges[0].axis[0] + range.axis[1] * ranges[0].axis[1])).toBeCloseTo(1);
+      const points = [range.ring[0], ...features.practiceGreens.map(r => r[0][0]), course.holes[0].green.ring[0]];
+      const tiles = paintTiles(course, points);
+      const calls = tiles.flatMap(t => t.colour), mask = tiles.flatMap(t => t.mask);
+      const painted = (calls, rings) => calls.filter(c => JSON.stringify(c.rings) === JSON.stringify(rings));
+      for (const rings of features.practiceGreens) {
+        expect(painted(calls, rings).filter(c => c.colour === MAP_COLOURS.green).length).toBeGreaterThan(0);
+        expect(painted(calls, rings).some(c => c.method === 'stroke')).toBe(false);
+        expect(painted(mask, rings).some(c => c.colour === '#0f0')).toBe(true);
+      }
+      expect(painted(calls, [course.holes[0].green.ring]).some(c => c.colour === MAP_COLOURS.collar)).toBe(true);
+      expect(painted(calls, [range.ring]).some(c => c.colour === MAP_COLOURS.fairway)).toBe(true);
+      expect(painted(mask, [range.ring]).some(c => c.colour === '#0f0')).toBe(true);
+      const passes = calls.find(c => c.colour === MAP_COLOURS.fairwayStripe && c.width === RANGE_PASS_METRES &&
+        JSON.stringify(c.clipRings) === JSON.stringify([range.ring]));
+      expect(passes.rings.length).toBeGreaterThan(4);
+      const [[a, b], [c]] = passes.rings;
+      const dx = b[0] - a[0], dz = b[1] - a[1], length = Math.hypot(dx, dz);
+      expect(Math.abs(dx * range.axis[0] + dz * range.axis[1]) / length).toBeCloseTo(1);
+      expect(Math.abs((c[1]-a[1])*dx - (c[0]-a[0])*dz) / length).toBeCloseTo(2 * RANGE_PASS_METRES);
+      if (slug === 'tjusta') expect(range.axis[0]).toBeLessThan(-0.9);
+      else expect(features.practiceFlags).toHaveLength(0);
+    });
 
   it('draws what stands on the ground beside the course', () => {
     const veckefjarden = courseFor('veckefjarden');
@@ -1453,4 +1762,16 @@ describe('islands in a lake', () => {
     const paint = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'map-paint.mjs'), 'utf8');
     expect(paint).toMatch(/islandedPath\(\[item\.ring, \.\.\.item\.islands\]\)/);
   });
+});
+
+it('retains the same wooded island in a mapped field and the clear ground inside a wood', () => {
+  const ring = [[0, 0], [60, 0], [60, 60], [0, 60]];
+  const island = [[12, 12], [36, 12], [36, 36], [12, 36]];
+  const course = courseFor('tjusta', vectors => {
+    vectors.infra.landuse = [{ id: 'field', kind: 'farmland', ring, innerRings: [island] }];
+    vectors.veg = { forest: [{ ring, innerRings: [island] }] };
+  });
+  const expected = island.map(point => course.frame.toWorld(...point));
+  expect(course.features.landuse[0].innerRings).toEqual([expected]);
+  expect(course.features.forest[0].innerRings).toEqual([expected]);
 });

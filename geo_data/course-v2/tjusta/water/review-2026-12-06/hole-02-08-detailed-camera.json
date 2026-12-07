@@ -1,0 +1,364 @@
+{
+  "capture": "Each displayed image is an original 1280 × 720 Detailed release-route JPEG. The original and corrected native pictures both use the same physical GPU. Separate controls use the ordinary Detailed player, with an immediate repeat and a targeted toggle of every object named stream-water. The historical control uses hardware, the corrected control uses SwiftShader. These independent controls each use their own matching normal, repeat, and suppression frames. Pixels are compared within each capture, never subtracted across rendering backends.",
+  "packs": [
+    {
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "nativeReviewDigest": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+      "nativeImagesSha256": {
+        "h02-top": "f5c168c8963d900a78fa726af3d1abdabc4294d0eb2e5978ca75ed6f415d0e78",
+        "h08-tee": "648d1eff4f13eba0b010c0d0d695a92833b099470c329e0c59baef963f929746"
+      }
+    },
+    {
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "nativeReviewDigest": "575ebcf156892295b60eb5c01f191f2cd006c293a9f3cc99e88f0427a30917f3",
+      "nativeImagesSha256": {
+        "h02-top": "fa03deea90cd5d9100a2dcdd96e400408a51b80ab3cc6aadcc249066608c4bd3",
+        "h08-tee": "6edf7dc4ca80716084b80363a0bd3671e8fe8eec393931852f5763993ae5fbed"
+      },
+      "course": "ed9560fc930b488eb13bfc0f99f39b14a08aacc115bf03fb41b4dd71d9aead0d",
+      "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+      "renderer": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0"
+    }
+  ],
+  "hole2": {
+    "states": [
+      {
+        "camera": {
+          "pos": [
+            386.4,
+            531.1,
+            -595.6
+          ],
+          "look": [
+            386.4,
+            16.6,
+            -595.7
+          ],
+          "mode": "top"
+        },
+        "sourcePngs": {
+          "normal": "103ba9c900dc6db4d934799bd8ea5771e0ccdb20f8f4a8ddaef121b3902095eb",
+          "repeat": "402db880800ff5005a99566d381aa9a6df279cd9e7f65645d7a5cb1620ee62f8",
+          "stream-water-off": "9247e7cd3e96c4967cd7eb4dceeb0c032ed5c12843fe0ded1a8493efb43ea5c3"
+        },
+        "removedStreamMeshes": [
+          {
+            "name": "stream-water",
+            "vertices": 13710
+          }
+        ],
+        "normalTerrainRays": [
+          {
+            "u": 18,
+            "v": 170,
+            "x": 103.70235962864473,
+            "z": -901.5397346193204,
+            "easting": 669234.2023596286,
+            "northing": 6612152.03973462,
+            "range": 664.9335765838623
+          },
+          {
+            "u": 52,
+            "v": 201,
+            "x": 112.28221261308721,
+            "z": -873.6041852735625,
+            "easting": 669242.782212613,
+            "northing": 6612124.104185274,
+            "range": 649.207971572876
+          },
+          {
+            "u": 87,
+            "v": 231,
+            "x": 121.96116616589285,
+            "z": -845.6591872104779,
+            "easting": 669252.4611661659,
+            "northing": 6612096.159187211,
+            "range": 633.6440105438232
+          },
+          {
+            "u": 73,
+            "v": 295,
+            "x": 93.81021224283819,
+            "z": -814.5024492646018,
+            "easting": 669224.3102122429,
+            "northing": 6612065.002449265,
+            "range": 634.0345325469971
+          },
+          {
+            "u": 35,
+            "v": 428,
+            "x": 29.431306040357185,
+            "z": -753.3524355121538,
+            "easting": 669159.9313060404,
+            "northing": 6612003.8524355125,
+            "range": 649.1028423309326
+          },
+          {
+            "u": 6,
+            "v": 523,
+            "x": -17.447469791058268,
+            "z": -710.1394368284386,
+            "easting": 669113.052530209,
+            "northing": 6611960.639436829,
+            "range": 667.3390808105469
+          }
+        ],
+        "nativeBluePixels": 1104,
+        "nativeGroundControlBluePixels": 0,
+        "controlBluePixels": {
+          "normal": 1411,
+          "repeat": 1417,
+          "stream-water-off": 0
+        }
+      },
+      {
+        "camera": {
+          "pos": [
+            386.4,
+            531.1,
+            -595.6
+          ],
+          "look": [
+            386.4,
+            16.6,
+            -595.7
+          ],
+          "mode": "top"
+        },
+        "sourcePngs": {
+          "normal": "7aa16327e211e0098c5c3e1d73a2ad0a1307ea61d12fd3fc5f7acba629af9b36",
+          "repeat": "f846677bb9364074fc81aad5645834bdec47083aa163043c386639a1e8e1624f",
+          "stream-water-off": "5cd7754e4fac807003cadc0947abacc1d296939390f1c0c71eb82efece2782b0"
+        },
+        "removedStreamMeshes": [
+          {
+            "name": "stream-water",
+            "vertices": 12783
+          }
+        ],
+        "normalTerrainRays": [
+          {
+            "u": 18,
+            "v": 170,
+            "x": 103.70235962864473,
+            "z": -901.5397346193204,
+            "easting": 669234.2023596286,
+            "northing": 6612152.03973462,
+            "range": 664.9335765838623
+          },
+          {
+            "u": 52,
+            "v": 201,
+            "x": 112.28221261308721,
+            "z": -873.6041852735625,
+            "easting": 669242.782212613,
+            "northing": 6612124.104185274,
+            "range": 649.207971572876
+          },
+          {
+            "u": 87,
+            "v": 231,
+            "x": 121.96116616589285,
+            "z": -845.6591872104779,
+            "easting": 669252.4611661659,
+            "northing": 6612096.159187211,
+            "range": 633.6440105438232
+          },
+          {
+            "u": 73,
+            "v": 295,
+            "x": 93.81021224283819,
+            "z": -814.5024492646018,
+            "easting": 669224.3102122429,
+            "northing": 6612065.002449265,
+            "range": 634.0345325469971
+          },
+          {
+            "u": 35,
+            "v": 428,
+            "x": 29.431306040357185,
+            "z": -753.3524355121538,
+            "easting": 669159.9313060404,
+            "northing": 6612003.8524355125,
+            "range": 649.1028423309326
+          },
+          {
+            "u": 6,
+            "v": 523,
+            "x": -17.447469791058268,
+            "z": -710.1394368284386,
+            "easting": 669113.052530209,
+            "northing": 6611960.639436829,
+            "range": 667.3390808105469
+          }
+        ],
+        "nativeBluePixels": 0,
+        "nativeGroundControlBluePixels": 0,
+        "controlBluePixels": {
+          "normal": 0,
+          "repeat": 0,
+          "stream-water-off": 0
+        }
+      }
+    ],
+    "leftBorderCrop": [
+      0,
+      0,
+      100,
+      540
+    ],
+    "nearbyGroundControlCrop": [
+      120,
+      370,
+      145,
+      395
+    ],
+    "bluePixelRule": "B − R > 35 and B − G > 6",
+    "terrainRays": "Six rays under the suspect dashed/blue stroke from the original native capture. The actual surveyed bed is offset from the old water line.",
+    "interpretation": "The projected strip lies along the left edge of the ordinary overhead Detailed camera. Suppressing only stream-water removes the former blue pixels. The corrected hardware picture leaves relief and a dark agricultural cut, with zero blue pixels in this crop."
+  },
+  "hole8": {
+    "states": [
+      {
+        "camera": {
+          "pos": [
+            255.8,
+            17.4,
+            590.7
+          ],
+          "look": [
+            33.3,
+            19.2,
+            545.2
+          ],
+          "mode": "tee"
+        },
+        "sourcePngs": {
+          "normal": "fe5f81d8c52155d8deb468a8aa9f69e71065fa857e2f7539ac3423aa5c5201dd",
+          "repeat": "5dda6e742f209001b47640014ce14ffebbfa829cd9039af2d5deed372bcb679a",
+          "stream-water-off": "69a217fc7c75574bac64cd119ded2cc578bc26f47a143f84ba26ad5d70290dc0"
+        },
+        "removedStreamMeshes": [
+          {
+            "name": "stream-water",
+            "vertices": 13710
+          }
+        ],
+        "crossing": {
+          "x": 122.24600742838811,
+          "z": 563.3531483002007,
+          "y": 13.438758294536894,
+          "range": 136.42133620654533,
+          "eye": [
+            255.84867198298866,
+            17.43415999999999,
+            590.6505064416425
+          ],
+          "css": [
+            640.0804205097015,
+            389.87511136452923
+          ],
+          "projectedDepth": 0.007264323747530708,
+          "groundObstructedSteps": 187,
+          "largestGroundOcclusion": 1.7301052347347152,
+          "water": {
+            "inWater": false,
+            "depth": 0,
+            "level": null,
+            "flat": false,
+            "ground": 13.438758294536894,
+            "adapter": 13.438758294536894,
+            "world": 13.438758294536894
+          },
+          "classification": {
+            "green": 0,
+            "fringe": 0,
+            "tee": 0,
+            "sand": 0,
+            "waste": 0,
+            "fair": 0,
+            "path": 0,
+            "forest": 0,
+            "wet": 0,
+            "dLine": 0.07950302958488464,
+            "hole": 8,
+            "surface": 0,
+            "inBounds": true,
+            "apron": 0
+          }
+        }
+      },
+      {
+        "camera": {
+          "pos": [
+            255.8,
+            17.4,
+            590.7
+          ],
+          "look": [
+            33.3,
+            19.2,
+            545.2
+          ],
+          "mode": "tee"
+        },
+        "sourcePngs": {
+          "normal": "3e20c2d3400c219185e5f68997c816ed4c772252a9b5596e8ed84baaed0a7f84",
+          "repeat": "45bf728005a5818e3a6f8d8aa002f6708f65a5c1747033bd48495c86ab727834",
+          "stream-water-off": "34eca5cec14cdc9a994485d393a51e4e648a38b23c3865478517b139d738b2c9"
+        },
+        "removedStreamMeshes": [
+          {
+            "name": "stream-water",
+            "vertices": 12783
+          }
+        ],
+        "crossing": {
+          "x": 122.24600742838811,
+          "z": 563.3531483002007,
+          "y": 13.438758294536894,
+          "range": 136.42133620654533,
+          "eye": [
+            255.84867198298866,
+            17.43415999999999,
+            590.6505064416425
+          ],
+          "css": [
+            640.0804205097015,
+            389.87511136452923
+          ],
+          "groundObstructedSteps": 187,
+          "largestGroundOcclusion": 1.7301052347347152,
+          "water": {
+            "inWater": false,
+            "depth": 0,
+            "level": null,
+            "flat": false,
+            "ground": 13.438758294536894,
+            "adapter": 13.438758294536894,
+            "world": 13.438758294536894
+          },
+          "classification": {
+            "green": 0,
+            "fringe": 0,
+            "tee": 0,
+            "sand": 0,
+            "waste": 0,
+            "fair": 0,
+            "path": 0,
+            "forest": 0,
+            "wet": 0.7214785027291337,
+            "dLine": 0.07950302958488464,
+            "hole": 8,
+            "surface": 11,
+            "inBounds": true,
+            "apron": 0
+          }
+        }
+      }
+    ],
+    "interpretation": "The release tee camera projects the exact route crossing near the image centre, but the intervening terrain hides it from this eye. The terrain occlusion measurement uses 0.25 m stations, counting rays at least 0.025 m below terrain. Lätt supplies the visible positive before-and-after test."
+  },
+  "comparisonPngSha256": "f00a472b22ea38ae58e5294edfc080dfe39697effdce54cb84c2128f911f0421"
+}

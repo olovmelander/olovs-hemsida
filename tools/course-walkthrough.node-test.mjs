@@ -34,6 +34,21 @@ test('every walkthrough is current with the records it is written from, and has 
   }
 });
 
+test('a tree sitting does not describe unpromoted candidates as published trees', () => {
+  const tjusta = groundFacts('tjusta'), bro = groundFacts('bro-hof');
+  assert.equal(tjusta.trees.placed, 0);
+  assert.equal(tjusta.trees.gate, false);
+  assert.match(blocks(tjusta).get('summary'), /published trees are automatic/);
+  assert.equal(bro.trees.placed, 15199);
+  assert.equal(bro.trees.population.individualRecords, 17697);
+  assert.equal(bro.trees.population.potentialStandTrees, 41730);
+  assert.equal(tjusta.trees.population.scoredBaseline, 'grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json');
+  assert.match(tjusta.trees.population.manifest, new RegExp(tjusta.trees.population.sha256));
+  assert.ok(tjusta.trees.population.individualRecords > tjusta.trees.population.reviewed);
+  assert.ok(tjusta.trees.population.potentialStandTrees > 0);
+  assert.match(blocks(bro).get('summary'), /15,199 placed one by one/);
+});
+
 test('the status of every ground in pipeline v2 is current', () => {
   const page = read('docs/pipeline-v2.md');
   assert.equal(merge(page, new Map([['catalogue', catalogueTable()]])), page, 'run node tools/course-walkthrough.mjs --catalogue');
@@ -60,4 +75,19 @@ test('the first pictures include the practice ground, which no hole\'s view show
   const plan = picturePlan(groundFacts('tjusta'));
   assert.match(plan, /# 5\. The practice ground\./);
   assert.match(plan, /\?bana=tjusta&hal=1 {3}V3D\.setView\(-?\d+, \d+, -?\d+, -?\d+, 0, -?\d+\) {3}\/\/ 1 range, 5 practice greens/);
+});
+
+test('Doctor shows the retained decision and remedy only for the exact failed placement benchmark', async () => {
+  const { treeFacts } = await import('./course-walkthrough.mjs');
+  const { treeFinding } = await import('./course-doctor.mjs');
+  const facts = treeFacts('tjusta');
+  const current = treeFinding('tjusta', facts);
+  assert.equal(current.level, 'broken');
+  assert.match(current.text, /90% precision and 90% recall.*no exception/);
+  assert.equal(current.decision.benchmark.sha256, 'e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71');
+  assert.match(current.next, /6 of 15 crowns at 3–8 m.*new, geographically disjoint unseen plots/);
+  assert.match(current.run, /--stage benchmark --gate$/);
+  const uncovered = treeFinding('tjusta', { ...facts, retainedGate: null });
+  assert.equal(uncovered.decision, undefined);
+  assert.equal(uncovered.next, undefined);
 });

@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "reviewedOn": "2026-12-06",
+  "sources": [
+    {
+      "id": "urEq4xGfWoE",
+      "publisher": "Svenska Golfbanor",
+      "url": "https://www.youtube.com/watch?v=urEq4xGfWoE",
+      "published": "2025-04-14",
+      "filmed": "2025-04-08",
+      "dateBasis": "On-screen Tjusta, Gul scorecard reads 2025-04-08 at 17:20 and 31:39. Linked to the played round.",
+      "referenceEncoding": {
+        "pixels": [
+          1280,
+          720
+        ],
+        "bytes": 401256440,
+        "sha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b",
+        "formatId": "136"
+      }
+    },
+    {
+      "id": "2H3m1FarwVI",
+      "publisher": "StefanosGolf",
+      "url": "https://www.youtube.com/watch?v=2H3m1FarwVI",
+      "published": "2025-11-16",
+      "filmed": null,
+      "dateBasis": "Publisher describes the season-ending nine at Tjusta. The numbered holes appear on screen.",
+      "referenceEncoding": {
+        "pixels": [
+          1280,
+          676
+        ],
+        "bytes": 124892938,
+        "sha256": "a67ca36ea4aed77ce3ad780030f9dad84e044589e1f174ff07ec83235f640540"
+      }
+    },
+    {
+      "id": "U1EApJQVjgQ",
+      "publisher": "Niclas Golf",
+      "url": "https://www.youtube.com/watch?v=U1EApJQVjgQ",
+      "published": "2025-06-25",
+      "filmed": null,
+      "dateBasis": "Publisher identifies Tjusta GK. Hole numbers and card lengths appear in this edited montage.",
+      "referenceEncoding": {
+        "pixels": [
+          1080,
+          1920
+        ],
+        "bytes": 59637915,
+        "sha256": "4bdd6d3bcda87d9adaea1b55924e273476388f67716b00a01592b9e733ecf909"
+      }
+    }
+  ],
+  "frameCheck": "Private review of player-delivered video. Frame hashes refer to JPEGs saved with FFmpeg using -ss <integer second> -i <encoding> -an -vframes 1 -q:v 2 -threads 1. No frames are distributed.",
+  "observations": [
+    {
+      "feature": "driving-range",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        63,
+        67
+      ],
+      "observed": "A single row of uncovered green mats with recessed dark trays beside the gravel walk, a timber picnic table on the grass and at least two upright poles along the back of the walk.",
+      "spatialLimit": "Table lacks a unique match to the later orthophoto. Tray positions are constrained to the mats. Net attachment, field signage and net extent are unreadable.",
+      "frameSha256": [
+        "fae177b98f12d5ee4a1895e1bd612bfdb48307345507da1fa7983ad6c40b5413",
+        "45ac8e24787c099b10856e8ed5a4c495e484e34f1f1167fe9675d926259c9c97"
+      ]
+    },
+    {
+      "feature": "hole-01",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        124,
+        175
+      ],
+      "observed": "Hole marker 1 precedes the tee shot. On the played corridor the right side has a continuous curved cut as the camera looks toward the sand and tree line.",
+      "spatialLimit": "The oblique view does not identify a metre-level H1 audit control or the detached car-park patch 01-2.",
+      "frameSha256": [
+        "c93e653d7d56b5f0b87fa1963365014ed03681881af5c698d2d01e042ec62d5d",
+        "e0154513cd0e308a3b7f879030b73578f86297287d532628d3ccc0da0fa2ee7a"
+      ]
+    },
+    {
+      "feature": "hole-04-tees",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        412,
+        424
+      ],
+      "observed": "The yellow cup marker is on the rear starting terrace. A bright red cup-shaped marker sits on the downhill terrace in front. At 06:52 the red marker is near x1159/y700 in this rendition.",
+      "spatialLimit": "Trees and perspective hide other pad edges. These views cannot choose between the mapped forward pad candidates.",
+      "frameSha256": [
+        "3a25f00be40a9e0f197440c72e495d20efd93d839628d2d91b04ce4c4f187449",
+        "5c6cb64e0020fbcd5467c21671a668856424a489ba3c5e2d7c71f26fe2a57882"
+      ]
+    },
+    {
+      "feature": "hole-04-tees",
+      "source": "U1EApJQVjgQ",
+      "atSeconds": [
+        75
+      ],
+      "observed": "Captioned H4 yellow 257 / red 201. From the upper striking mat, another mown rectangular area lies along the downhill path.",
+      "spatialLimit": "Card distances and the presence of a second terrace do not fix its surveyed polygon.",
+      "frameSha256": [
+        "3dff60db8a935696b6edb22125ac614ccd58b36b01253fba6edd1859e9e7e1a3"
+      ]
+    },
+    {
+      "feature": "hole-09-2-upper-west",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        949,
+        969,
+        991
+      ],
+      "observed": "Broad corridor between pines leading to crest, a pond-side section and long cast shadows crossing the cut turf. A distinct tall single pine marks the crest.",
+      "spatialLimit": "Ground perspective and deep overlapping shadows do not place a metre-scale upper-west edge against the registered June polygon.",
+      "frameSha256": [
+        "3dee96efc99520b6e7dd8440bc448c1a04b779876f48efffc3ea4c3e12db9b5d",
+        "a0c2606929accd2af7416298bb589a6ebc0d137a4eed22f3859d5b38a3bde641",
+        "1aeef4fe25f79704f1e341ad2f577e3f294626154cc4a1ffcf13d8d1d908d28d"
+      ]
+    },
+    {
+      "feature": "hole-09-tee-and-sign",
+      "source": "U1EApJQVjgQ",
+      "atSeconds": [
+        24,
+        51
+      ],
+      "observed": "Physical H9 Par 4 sign reads yellow 393 pointing right, red 335 pointing left. A freestanding food-order board stands beside it. The played drive looks uphill between pines.",
+      "spatialLimit": "The food-order board belongs to H9. The video does not locate range distance signs.",
+      "frameSha256": [
+        "fc7bdb3f82bca72ee6cf35afd24ae56d02ea96b120456ef64e6c67fcd9f89d92",
+        "5a8f35b450c6c4711ad46fe191fc03243608f7fe1b42f8271fb7469585129602"
+      ]
+    },
+    {
+      "feature": "farm-by-hole-09",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        1005,
+        1014
+      ],
+      "observed": "H9 green is south of the long simple roof w48232860. The film shows its south wall in shade and the east gable in sun, both in red vertical cladding. Grey sliding leaves flank a dark opening on the east gable. A slim pipe, red cylinder and rows of white-wrapped material and containers lie to its east.",
+      "spatialLimit": "The 14 June 2025 aerial independently matches the wide bale stacks, row of coloured containers, silo shadows, unbranched hall and green. The north wall, west gable, legal use and present position of movable equipment are unverified.",
+      "frameSha256": [
+        "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+        "a749bd15ed69266eac43c48ac61771d74b523c647a801b7d7f45d049dde27098"
+      ]
+    },
+    {
+      "feature": "hole-11-tees",
+      "source": "2H3m1FarwVI",
+      "atSeconds": [
+        239
+      ],
+      "observed": "At the played station a yellow cup stands beside the golfer with a rectangular synthetic mat ahead, a smaller red object just beyond its right edge, mature pines left and the field and channel right.",
+      "spatialLimit": "The red object alone cannot establish the red tee polygon. The canopy hides the full extent of the rear pad.",
+      "frameSha256": [
+        "2e668b3625e549fdce34ce271a27e331749a70df1ecb09738c77999fb54b618d"
+      ]
+    },
+    {
+      "feature": "hole-11-tees",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        1125,
+        1141
+      ],
+      "observed": "A second view shows the station framed by the forest and arable field. The golfer hits off the mat on this April round.",
+      "spatialLimit": "The view identifies the station and orientation but lacks surveyed corners.",
+      "frameSha256": [
+        "bc67f834c408c4b4678e42d60db5736127c1bd7466c40f5b8b684a7dfcfcd893",
+        "20351ce7dac0a759c974d3f55e2db898179ef4472ccee8fc01296618b6025e9f"
+      ]
+    },
+    {
+      "feature": "hole-12-tees",
+      "source": "2H3m1FarwVI",
+      "atSeconds": [
+        400
+      ],
+      "observed": "Yellow and red cup markers touch on the left of the same starting mat. A red and yellow marker stands at the right. Water appears beyond to the right of the raised turf.",
+      "spatialLimit": "Both colours used one mat in this filmed setup. They cannot establish permanent red and yellow pad extents.",
+      "frameSha256": [
+        "2df8ed2684e59340f21ee2d74a4b000b9a96e5b13da7222a8d1ec473997f63b2"
+      ]
+    },
+    {
+      "feature": "hole-12-tees",
+      "source": "U1EApJQVjgQ",
+      "atSeconds": [
+        105
+      ],
+      "observed": "H12 reads yellow 130 / red 105. The station has a mat and a rectangular cordoned patch of grass in front, with a pond to the right.",
+      "spatialLimit": "Temporary markings and published lengths do not determine the outline of a separate red tee.",
+      "frameSha256": [
+        "71066a21a7d96115dfcd91b0c20f5f58369646a8adf37e5fa9964d47e0570f87"
+      ]
+    },
+    {
+      "feature": "hole-15-2",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        1463,
+        1476,
+        1480
+      ],
+      "observed": "The yellow tee looks across mixed-colour near ground and a worn diagonal track towards the uphill bright landing area.",
+      "spatialLimit": "A continuous before-ditch fairway edge is unreadable. The footage cannot promote 15-2 as a separate fairway.",
+      "frameSha256": [
+        "f9135cf2004ad6214cf215a49bdb61f8864816b382bfdf838386139bd8325419",
+        "73bbe93551e7d57f24eaafbdb60b1d4595f2d8cd18fa457d9ca62d335ecc2cb2",
+        "34bd47eb7fae2873d0fd9d3f1efbf70e936240727ff642f61931e5ceabd0f18a"
+      ]
+    },
+    {
+      "feature": "hole-15-2",
+      "source": "2H3m1FarwVI",
+      "atSeconds": [
+        724,
+        740,
+        752
+      ],
+      "observed": "The H15 travel and ground-level views show the track across the start, contrasting grass/vegetation and green uphill play. Later shots are edited cuts.",
+      "spatialLimit": "The edited views do not give independent registered corners for the short segment before the ditch.",
+      "frameSha256": [
+        "b8dc39b6660bea5bc9fbc00f048ff28f6e6a85a5cf1e67fd7780981f67ef2688",
+        "884fa4dbac3808b4bccfa9c619635c534684c392a09d80b823aa53e621fecef2",
+        "a39f6612e531a50fc8a96bdf30aada540b418cb624d05e517e10f2a5e32e7fb8"
+      ]
+    },
+    {
+      "feature": "hole-18-clubhouse",
+      "source": "urEq4xGfWoE",
+      "atSeconds": [
+        1838,
+        1847
+      ],
+      "observed": "Looking across water toward the final green, a red building, covered deck and lighter adjoining facade are visible.",
+      "spatialLimit": "Oblique view supports setting and appearance, not dimensions or legal use.",
+      "frameSha256": [
+        "aaa2f2f81b354baa33c69be258e79b03c2e65154698d596143f22f59e50c24a6",
+        "a325768045541557fb08e6632bbd19ad88ecbc5b6667d644ed3e2c27c40ab7b7"
+      ]
+    }
+  ],
+  "rangePoleSurvey": {
+    "horizontalCrs": "EPSG:3006",
+    "orderedSurveys": [
+      {
+        "id": "orto-o2-2025",
+        "raster": "north-w-2025.tif",
+        "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+        "date": "2025-06-14",
+        "resolutionMetres": 0.16,
+        "sunElevationDeg": 38.77
+      },
+      {
+        "id": "orto-o2-2023",
+        "raster": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+        "date": "2023-05-10",
+        "resolutionMetres": 0.25,
+        "sunElevationDeg": 39.84
+      }
+    ],
+    "terrainL0Sha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "method": "Follow the three narrow rotating shadows on the gravel at the east side of the mat row. Fit both shadow axes on the gravel and intersect per pole. Read the end of each narrow shadow against adjacent turf or paving, before unrelated bright mat edges. Height = horizontal shadow length × tan(solar elevation) + terrain at shadow tip minus terrain at footing. Use 1 m DTM bilinear heights. Arrays follow survey order.",
+    "limits": "Footings rounded to 1 m, allow about 1 m in plan. Heights rounded to 0.5 m, allow roughly 0.75 m for soft tips, parallax and terrain sampling. The small pole diameter, finish and tip details cannot be measured. No netting or field boards are implied.",
+    "poles": [
+      {
+        "id": "range-pole-south",
+        "centre": [
+          669089,
+          6611535
+        ],
+        "heightMetres": 5.5,
+        "shadowLengthsMetres": [
+          7.2,
+          6.9
+        ],
+        "tipGroundMinusBaseMetres": [
+          -0.04,
+          -0.07
+        ],
+        "heightEstimatesMetres": [
+          5.74,
+          5.69
+        ],
+        "shadowSlopesNorthOverEast": [
+          -0.348,
+          -0.802
+        ]
+      },
+      {
+        "id": "range-pole-middle",
+        "centre": [
+          669095,
+          6611558
+        ],
+        "heightMetres": 6,
+        "shadowLengthsMetres": [
+          7.5,
+          7.0
+        ],
+        "tipGroundMinusBaseMetres": [
+          -0.09,
+          -0.01
+        ],
+        "heightEstimatesMetres": [
+          5.93,
+          5.84
+        ],
+        "shadowSlopesNorthOverEast": [
+          -0.36,
+          -0.801
+        ]
+      },
+      {
+        "id": "range-pole-north",
+        "centre": [
+          669101,
+          6611581
+        ],
+        "heightMetres": 5.5,
+        "shadowLengthsMetres": [
+          6.9,
+          6.9
+        ],
+        "tipGroundMinusBaseMetres": [
+          -0.05,
+          -0.02
+        ],
+        "heightEstimatesMetres": [
+          5.49,
+          5.74
+        ],
+        "shadowSlopesNorthOverEast": [
+          -0.364,
+          -0.769
+        ]
+      }
+    ]
+  },
+  "ringReviewNotes": [
+    {
+      "featureIds": [
+        "tjusta-tee-04-2"
+      ],
+      "disposition": "unresolved-location-and-extent",
+      "observationGroups": [
+        "hole-04-tees"
+      ],
+      "finding": "The 8 April 2025 red cup is visible on the lower H4 terrace, the yellow cup on the upper tee. Neither filmed angle registers the small mapped 04-2 outline or its four sides."
+    },
+    {
+      "featureIds": [
+        "tjusta-tee-11-1"
+      ],
+      "disposition": "historical-station-confirmed-edge-partial",
+      "observationGroups": [
+        "hole-11-tees"
+      ],
+      "finding": "April and the season-ending round place the yellow playing station between the pine bank and field. They show grass and synthetic starts, with no view of the entire concealed rear deck."
+    },
+    {
+      "featureIds": [
+        "tjusta-tee-12-1",
+        "tjusta-tee-12-2"
+      ],
+      "disposition": "historical-setup-confirmed-forward-edge-partial",
+      "observationGroups": [
+        "hole-12-tees"
+      ],
+      "finding": "Red and yellow cups share a mat in the season-ending round. The separately published June montage shows cordoned grass ahead and labels yellow 130 / red 105. The forward boundary and permanent allocation of each colour remain unestablished."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-09-2"
+      ],
+      "disposition": "upper-west-edge-unresolved",
+      "observationGroups": [
+        "hole-09-2-upper-west",
+        "hole-09-tee-and-sign"
+      ],
+      "finding": "The pine crest and woodland establish the H9 corridor. Cast shadows cross the upper-west side. The historical yellow/right and red/left arrows and separate restaurant board identify tee access; neither places that fairway boundary."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-15-2"
+      ],
+      "disposition": "pre-ditch-fairway-identity-unresolved",
+      "observationGroups": [
+        "hole-15-2"
+      ],
+      "finding": "Both films show changing turf and a diagonal worn track before the uphill landing. Neither registers a continuous short-turf edge or a corner of 15-2 on the near side of the ditch."
+    },
+    {
+      "featureIds": [
+        "tjusta-fairway-01-1"
+      ],
+      "disposition": "played-edge-visible-without-registered-station",
+      "observationGroups": [
+        "hole-01"
+      ],
+      "finding": "The played fairway has a clearly curved cut on the golfer’s right. The camera does not independently register a control station or see the detached car-park patch."
+    }
+  ]
+}

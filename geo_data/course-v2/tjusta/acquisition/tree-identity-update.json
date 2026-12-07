@@ -1,0 +1,159 @@
+{
+  "ground": "tjusta",
+  "publicBaseline": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e",
+  "previousCandidate": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+  "firstWoodlandRebuild": "88d1611747c139d92bc6554e0b03b62841fd76c22a684a716e641ad41a51b6e0",
+  "rebuilt": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+  "source": "The public /courses/tjusta/course-v2-e15452f57801e1754369a433422beacd44bf11d559bd4de452f0124e9677d849.json named the retained ground bfa6f9771aea. Each object chunk and each manifest was hash-verified before comparing the actual tree records.",
+  "method": "Match unique surveyed easting/northing pairs independent of the generated ID. Duplicate positions are excluded from this comparison. Rebuild uses the ordinary registry matcher including its existing distance limits.",
+  "initialToWood": {
+    "previous": 9155,
+    "current": 9243,
+    "unchangedLocations": 9155,
+    "renumbered": 4599,
+    "examples": [
+      {
+        "location": "669700.827,6612434",
+        "before": "tree-tjusta-005417",
+        "current": "tree-tjusta-005500"
+      },
+      {
+        "location": "669707.546,6612495.287",
+        "before": "tree-tjusta-005458",
+        "current": "tree-tjusta-005544"
+      },
+      {
+        "location": "669715.617,6612487.592",
+        "before": "tree-tjusta-005507",
+        "current": "tree-tjusta-005593"
+      },
+      {
+        "location": "669721.014,6612497.452",
+        "before": "tree-tjusta-005531",
+        "current": "tree-tjusta-005618"
+      },
+      {
+        "location": "669730.916,6612483.675",
+        "before": "tree-tjusta-005559",
+        "current": "tree-tjusta-005646"
+      }
+    ]
+  },
+  "publicToUnanchored": {
+    "previous": 9185,
+    "current": 9243,
+    "unchangedLocations": 9146,
+    "renumbered": 8545,
+    "examples": [
+      {
+        "location": "667624.232,6612421.986",
+        "before": "tree-tjusta-000574",
+        "current": "tree-tjusta-000573"
+      },
+      {
+        "location": "667624.963,6612302.98",
+        "before": "tree-tjusta-000578",
+        "current": "tree-tjusta-000577"
+      },
+      {
+        "location": "667625.608,6612374",
+        "before": "tree-tjusta-000582",
+        "current": "tree-tjusta-000581"
+      },
+      {
+        "location": "667626.68,6612396.432",
+        "before": "tree-tjusta-000586",
+        "current": "tree-tjusta-000585"
+      },
+      {
+        "location": "667626.847,6612365.605",
+        "before": "tree-tjusta-000587",
+        "current": "tree-tjusta-000586"
+      }
+    ]
+  },
+  "publicToRebuilt": {
+    "previous": 9185,
+    "current": 9243,
+    "unchangedLocations": 9146,
+    "renumbered": 0,
+    "examples": []
+  },
+  "broHofControl": {
+    "ground": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+    "routings": [
+      "bro-hof-stadium",
+      "bro-hof-castle"
+    ],
+    "result": {
+      "previous": 17697,
+      "current": 17697,
+      "unchangedLocations": 17697,
+      "renumbered": 0,
+      "examples": []
+    }
+  },
+  "secondGreen": {
+    "public": {
+      "id": "tree-tjusta-005065",
+      "easting": 669603.38,
+      "northing": 6611983.94,
+      "measuredHeight": 9.319,
+      "radius": 4.222,
+      "headingDegrees": 46.48,
+      "subtype": null
+    },
+    "previousCandidate": {
+      "id": "tree-tjusta-005044",
+      "easting": 669603.38,
+      "northing": 6611983.94,
+      "measuredHeight": 9.319,
+      "radius": 4.222,
+      "headingDegrees": 166.49,
+      "subtype": null
+    },
+    "firstWoodlandRebuild": {
+      "id": "tree-tjusta-005106",
+      "easting": 669603.38,
+      "northing": 6611983.94,
+      "measuredHeight": 9.319,
+      "radius": 4.222,
+      "headingDegrees": 74.04,
+      "subtype": null
+    },
+    "rebuilt": {
+      "id": "tree-tjusta-005065",
+      "easting": 669603.38,
+      "northing": 6611983.94,
+      "measuredHeight": 9.319,
+      "radius": 4.222,
+      "headingDegrees": 46.48,
+      "subtype": null
+    }
+  },
+  "groundComparison": {
+    "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+    "courseManifest": "24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2",
+    "tiles": 469,
+    "layers": {
+      "objects": {
+        "matched": 310,
+        "changed": 159
+      },
+      "stands": {
+        "matched": 469,
+        "changed": 0
+      },
+      "surface": {
+        "matched": 469,
+        "changed": 0
+      },
+      "terrain": {
+        "matched": 469,
+        "changed": 0
+      }
+    },
+    "previousCoverage": "geo_data/course-v2/tjusta/acquisition/mowing-and-woodland-rebuild.json",
+    "note": "The two generations have byte-identical terrain and stand layers and the same playing pack. The stable-ID rebuild changed the object registry."
+  }
+}

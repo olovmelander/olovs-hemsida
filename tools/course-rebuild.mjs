@@ -6,7 +6,7 @@
    node tools/course-rebuild.mjs --ground <id> [--compare <older-photo.tif> --compare-captured <YYYY-MM-DD>]
 
    card  decisions  trace  decks  sand  sheets  review  layers  compile  facilities  tests  inventory  pin  configure  stages  promote
-   register  prune  roofs  quality  map-land  map-buildings  walkthrough  pictures  look  verdict
+   register  prune  roofs  map-land  map-buildings  quality  walkthrough  pictures  look  verdict
 
    Changing one tee deck means re-running most of this, and each step reads what the one before it wrote. At Bro
    Hof the order lived in a shell script outside the repository, and was run six times. Here it is derived from
@@ -60,6 +60,15 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     const course = traceConfig?.courses.find(c => c.outDir && path.posix.dirname(c.outDir) === build);
     return [...(course?.decisions ? ['--require-measured'] : []), ...(course?.fairwayEdgeEvidence ? ['--evidence', course.fairwayEdgeEvidence] : [])];
   };
+  const comparisonArgs = stage => {
+    const saved = traceConfig?.reviewComparisons?.[stage];
+    if (!compare.length && !saved) return [];
+    if (!compare.length && (!saved.rasters?.length || !/^\d{4}-\d{2}-\d{2}$/.test(saved.captured)))
+      throw new Error(`${config}: the ${stage} comparison needs dated source rasters`);
+    const rasters = compare.length ? compare : saved.rasters;
+    const captured = compare.length ? compareCaptured : saved.captured;
+    return ['--compare', ...rasters, ...(captured ? ['--compare-captured', captured] : [])];
+  };
   // one layer builder for every ground: what a ground brings is its layer decisions, beside its trace configuration
   const layers = config !== null && (has(`${path.posix.dirname(config)}/layer-decisions.json`) || has(`${path.posix.dirname(config)}/crossing-review.json`));
   const node = (...args) => [process.execPath, ...args], python = (...args) => [PIXI, ...TOOLCHAIN.slice(0, 3), '-e', 'mapping', '--frozen', 'python', ...args];
@@ -75,12 +84,12 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
       step('decisions', 'the decision files can be traced', when(traced, [node('packages/course-geo/mapping/check-decisions.mjs', '--config', config)])),
       step('trace', 'greens, tees, fairways, bunkers and waste areas from the photo', when(traced, [python('packages/course-geo/mapping/trace-course-surfaces.py', '--config', config, '--cache', `${path.posix.dirname(path.posix.dirname(config))}/cache/mapping`)])),
       step('decks', 'every tee deck against the terrain under it', [node('packages/course-geo/mapping/deck-ground.mjs', '--config', config, '--record')]),
-      step('sand', 'the sand on the photo against the model, both ways', [python('packages/course-geo/mapping/audit-sand.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []), ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []))]),
+      step('sand', 'the sand on the photo against the model, both ways', [python('packages/course-geo/mapping/audit-sand.py', '--config', config, ...comparisonArgs('sand'))]),
       // which rings are drawn is known only once the trace before it has run, so this step's commands are asked for late
       step('sheets', 'the rings that are new or moved since they were looked at, on the photo, and again blind for a second reviewer',
         () => sheetCommands(builds.filter(b => has(`${b}/mapping/playing-surfaces.geojson`)).map(looksOwed),
-          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...(compare.length ? ['--compare', ...compare] : []),
-            ...(compare.length && compareCaptured ? ['--compare-captured', compareCaptured] : []), ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
+          (blind, only) => python('packages/course-geo/mapping/render-ring-sheets.py', '--config', config, ...comparisonArgs('sheets'),
+            ...(blind ? ['--blind'] : []), ...(only ? ['--only', only.join(',')] : [])))),
       // the deck record is held to the outlines too: a ring redrawn after `decks` ran is measured again (--from decks)
       step('review', 'the look at every ring is recorded for these outlines, and the decks are measured for them', [...builds.filter(b => has(`${b}/mapping/trace-report.json`) || config).map(b => node('packages/course-geo/mapping/ring-review.mjs', '--build', b)),
         ...builds.map(b => node('packages/course-geo/mapping/green-edge.mjs', '--build', b, '--check')),
@@ -95,7 +104,15 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     ...(layers ? [step('layers', 'photographed crossings, then water, facilities and infrastructure', [
       node('packages/course-geo/mapping/crossing-review.mjs', '--config', config),
       python('packages/course-geo/mapping/build-layers.py', '--config', config)])] : []),
-    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).map(b => node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', `${b}/mapping/course-input.json`))),
+    step('compile', 'each routing\'s course model', builds.filter(b => has(`${b}/mapping/course-input.json`)).flatMap(b => {
+      const file = `${b}/mapping/context-config.json`;
+      const survey = has(file) && JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).reviewedRoads;
+      const input = `${b}/mapping/course-input.json`;
+      const banks = JSON.parse(fs.readFileSync(path.join(root, input), 'utf8')).channelBedSurvey;
+      return [...(survey ? [python('packages/course-geo/mapping/prepare-osm-context.py', '--config', file)] : []),
+        ...(banks ? [python('packages/course-geo/mapping/verify_channel_beds.py', '--config', input)] : []),
+        node('packages/course-geo/mapping/compile-grid-course.mjs', '--config', input)];
+    })),
     step('facilities', 'the club campus and measured practice equipment, photographed sides reviewed before publishing',
       facilityCommands(groundId,root), { gate: 'Inspect the private photo/model comparisons and record each photographed side before copying the campus.' }),
     /* every published ground's water, traced again from its photos and its laser, and looked at (5 December 2026). After
@@ -132,6 +149,10 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
     // step refuses when a footprint changed, and the roofs are then measured again (roof-colours.py).
     step('roofs', 'the measured roof colours, pinned to the republished pack', when((hasProfile || published) && has(`apps/golf/src/engine/scenery/${groundId}-roof-colours.json`),
       [node('tools/rebind-roof-colours.mjs', '--ground', groundId, '--slug', routings[0].slug, '--write')])),
+    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs', '--ground', groundId)])),
+    step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
+    // The correction record reads the current map-buildings campus identity.
+    // Rebuilding the campus map after this point would invalidate every measured exclusion.
     step('quality', 'the quality gate, and every pack drawing the traced water', when(hasProfile || published, [
       ...when(layers, [node('tools/bake-map-tree-placement.mjs', '--ground', groundId)]),
       node('tools/check-course-quality.mjs', '--ground', groundId, '--phase', 'before-bake'),
@@ -140,8 +161,6 @@ export function rebuildPlan(groundId, { from = null, to = null, compare = [], co
         '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check'))),
       ...routings.filter(r => has(`${r.build}/mapping/fairway-edges.json`) || fairwayOptions(r.build).length).map(r => node('packages/course-geo/mapping/fairway-edge-export.mjs',
         '--build', r.build, '--pack', `apps/golf/public/courses/${r.slug}/pack.bin`, '--check', ...fairwayOptions(r.build)))])),
-    step('map-land', 'the phone map\'s water and forest', when(hasProfile || published, [node('tools/bake-map-land.mjs', '--ground', groundId)])),
-    step('map-buildings', 'the phone map\'s copy of the club\'s own buildings', when(hasProfile || published, [node('tools/bake-map-buildings.mjs')])),
     step('walkthrough', 'the walkthrough\'s generated parts', when(hasProfile || published, [node('tools/course-walkthrough.mjs', '--ground', groundId), node('tools/course-walkthrough.mjs', '--catalogue')])),
     /* The release: every hole drawn in both modes on the GPU (a build of what is published must be in apps/golf/dist),
        the course-reviewer's blind look, run as its own Claude in a folder outside the repository so no CLAUDE.md or

@@ -94,3 +94,11 @@ test('migration residual report separates direct movement from shape error', () 
   assert.ok(Math.abs(result.direct.rmseMetres - Math.hypot(5, -3)) < 1e-6);
   assert.ok(result.bestFitSimilarity.residuals.maxMetres < 1e-9);
 });
+test('both measured stream banks migrate with the centreline', () => {
+  const reviewedBanks = [[[-483.25, 125.68], [-479.51, 126.8]], [[-483.72, 127.63], [-480.14, 128.7]]];
+  const model = { streams: [{ line: [[-481.38, 126.24], [-481.93, 128.16]], reviewedBanks }] };
+  const { coordinates } = collectCoordinatePairs(model);
+  assert.deepEqual(coordinates.filter(row => row.path === 'streams.[].reviewedBanks.[].[]').map(row => row.pair), reviewedBanks.flat());
+  assert.equal(coordinates.length, 6);
+  assert.throws(() => collectCoordinatePairs({ streams: [{ otherMeasurement: [1, 2] }] }), /Unclassified/);
+});

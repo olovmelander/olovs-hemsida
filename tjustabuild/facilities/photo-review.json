@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewer": "Codex facility reviewer, individual CPU source/model comparisons",
-  "reviewedOn": "2026-12-06",
+  "reviewedOn": "2026-12-07",
   "views": [
     {
       "id": "barn-north",
       "photoSha256": "2a27e79f4d34a98b939e87da1e1d41c3f3fb1fa6c5339e01efd44d1aabdd2167",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "2962b9e472802a964bc92ea190e3d6f86f947e9d1bfa64189067e99b92dcfeb2",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "12bd03fa2b6b178107eaff753cdca773706543d68efcb7076990507c133f66c6",
       "outcome": "qualified",
       "observation": "North gable has the two round vents above its low door. The two lower roof wings terminate at the gambrel, and the windowed west wing and deck are on the correct side.",
       "limitation": "The photograph is oblique and the preview uses a level ground plane. Dock, roof patina, east wall, south annex and yard elevations are not verified by this view."
@@ -15,20 +15,74 @@
     {
       "id": "terrace-north",
       "photoSha256": "118469a5d4dd7c7ceb10c34a1b87ca00baa062fa99f43a7743a6badb944ec22f",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "ceaf916085d4ecfbe2cea2dd94026003506410fc9a55bf05a3521624e1b7878d",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "4d9a2a8a70315ead8d34d4ca603008c2b3ee89c4f7f27031ead8111d7f40258e",
       "outcome": "qualified",
       "observation": "The deck and slatted rail run before the low roof on the right of the entrance wing. Open space under the deck and the end stair read in the model.",
       "limitation": "The right end, post spacing and landing are partly concealed by the trees in the photograph."
     },
     {
+      "id": "hall-from-hole-09",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "fc0df4848ecb8625b2451717ecc87af258fffd00d5a8f20564368aeab88df762",
+      "outcome": "qualified",
+      "observation": "The formerly blue-black south wall now reads as red ribbed cladding under a dark roof. The red east gable surrounds grey sliding leaves and a dark central opening on the side nearest the bale stacks in the reference.",
+      "limitation": "The hall close-up has a different standoff from the actual ground frame. Corners, sliding leaves, unobserved facades and parked equipment remain limited as documented. The silo and mast have separate H9 comparison views."
+    },
+    {
+      "id": "yard-silo-h9",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "59b39691dd6c6a0b04377db4333cdda4ddcd7e548feaf702763c8c86d13afc88",
+      "outcome": "qualified",
+      "observation": "The curved red shell has a darker shaded side and a distinctly lit red face, as in the April H9 ground frame. The broader cylinder stands to the right of the separate, taller narrow mast. The full cap and visible foot are both inside the model frame.",
+      "limitation": "The source establishes the ring and silhouette from this side. Working equipment, bales, hidden footing, plate seams and opposite face are outside the comparison."
+    },
+    {
+      "id": "yard-mast-h9",
+      "photoSha256": "e21fd9a06ee8db383b4628e8e12e4e8edbda5813f1c5e2037c1b13b8b1a2b66f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "930b2732b50841a88503d56d9ec7c300fa4ec5d9bfdbd1270fd5ad31118b1b02",
+      "outcome": "qualified",
+      "observation": "The narrow reddish shaft rises higher than the neighbouring cylinder and carries a separate upper side rail. The two structures are separated on the ground, with the wider silo to the right in the H9 view.",
+      "limitation": "The laser has one high mast return. The rail orientation, cross-tie spacing and shaft width are estimates. Bales and vegetation hide the base in the field frame."
+    },
+    {
+      "id": "cross-hall-north-october",
+      "photoSha256": "b2dfad324771acc040b8c0d34d6cf01ebd1a3943f55f6162ba295cfb66d72a5d",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "5524d4527920b9dcb0035bbd0b8ff8c7abd8d01eb070a757d1c9a26cd61f9a1d",
+      "outcome": "qualified",
+      "observation": "The small cross-gable to the left of the long wall now has red cladding around the broad grey door; a lighter band runs above the long red wall.",
+      "limitation": "Source camera looks across a timber trailer toward the building. Trailer uprights obscure some door divisions. East eave asymmetry in the survey and hidden sides remain uncertain; this render retains the deposited laser profiles."
+    },
+    {
       "id": "shelter-field",
       "photoSha256": "dd2c7a37048aef5dd5bc397c0bb4d50106493e54428ea6382795ee0eb392da2a",
-      "modelSha256": "04ef53c37734d876feb6037d99bda8945cc0a52e431e7ddaf85eeb6e1e2b311d",
-      "sheetSha256": "af076e04baa6f8f552fab0b3d4c3000a3a65947fa700e99258baf4f2d199b93f",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "9a7c4ff0d90825a2cae7b49485f131e3098b86b21514c6868999e6b0442d46f0",
       "outcome": "qualified",
       "observation": "Two open bays sit under the single-pitch roof. The dividing wall now ends under the soffit. The revised rear frame and two translucent bands are visible on the same side as the dated club photograph.",
       "limitation": "Lighting, translucent material, exact mullion widths and occluded glazing adjacent to the partition are estimates. The rear exterior is unseen."
+    },
+    {
+      "id": "shelter-north-october",
+      "photoSha256": "2b14cd7f49ee19d6b0986c7d6754b237786fbeca04cfb70efecd08832970cf86",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "1bf7f2cf37bc1b864659f3626a7a5803d6a1c7f34bb2644852a99499dbe37273",
+      "outcome": "qualified",
+      "observation": "The distance board and green door sit on the red north end. Red cladding separates both upper corners from the lower black verge. Paired amber, red and pale marks flank the central orange and blue marks. Both field-facing bays are open.",
+      "limitation": "The model uses a plain face with coloured markers. Fine lettering, logos, weathering, plank relief and the door steps are simplified. The two estimated absolute sign levels are uncertain by about 0.15 m."
+    },
+    {
+      "id": "shelter-bay-thresholds-october",
+      "photoSha256": "1685ec1e2cf5cfbe32c0ef18284f5f14b47faa9da962a6d13f53ed2e0d11ae99",
+      "modelSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "sheetSha256": "a9119b50103e7d35b6e4051cb241f67d06a584c14197083226d22c2599c2fb66",
+      "outcome": "qualified",
+      "observation": "The mat-side floor is lower than the far bay. Both have visible concrete lips at the centre post. Raised far deck, open fronts, knee braces, gutter and bent north downpipe agree with the original. The nearby terrain rises across the far concrete face. The four overhead fittings and side bracing are visible in both comparisons.",
+      "limitation": "Absolute indoor deck levels, brace and fixture sizes are inferred. Camera 313 degrees is approximate. The southern rear door is partly hidden by the central partition at this angle and visible in the field-side render. The isolated render uses level ground."
     }
   ]
 }

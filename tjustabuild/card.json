@@ -5,14 +5,15 @@
   ],
   "source": {
     "primary": "https://www.golfisverige.com/klubb/tjusta-golf/",
-    "primaryEdition": "Golf i Sverige's par-72 scorecard and hole plates (read 2026-11-26): par, index, Röd and Gul per hole. The club publishes no hole-by-hole card.",
+    "primaryEdition": "Golf i Sverige's par-72 scorecard and hole plates (read 2026-11-26): par, index, Röd and Gul per hole. The club archive has the older par-71 printed card. Its current published slope poster confirms par 72.",
     "secondary": "https://www.caddee.se/klubb/tjusta-golf",
     "secondaryEdition": "Caddee's par-72 card (read 2026-11-26): the same par, index and lengths on every hole.",
+    "competitionCard": "https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results",
     "slopeMenPdf": "https://tjustagolf.se/wp-content/uploads/2023/03/TJUSTA_Golf_Course_Men-1.pdf",
     "slopeWomenPdf": "https://tjustagolf.se/wp-content/uploads/2023/03/TJUSTA_Golf_Course_Women-1.pdf",
     "sgfRatedOn": "2020-08-01",
     "retrievedOn": "2026-11-26",
-    "notes": "Par 72 is the SGF's own (both slope tables, rated 2020-08-01). Golf i Sverige and Caddee agree cell for cell; Hole19's par-72 card (Röd 5011 m, Gul 5906 m) differs on 16 of 18 indexes and on Röd 4, 6 and 16 and Gul 16, and the older par-71 card (All Square, GolfPass, 18Birdies) has 16 as a par 4. The two guide publishers are kept as the card; club-scorecard-hole19.json and club-scorecard-par71.json keep the others."
+    "notes": "The 27 August 2026 handicap-qualifying GIT competition at Tjusta confirms every adopted par, stroke index and Gul and Röd distance. The club-hosted WHS posters confirm the ratings. The filmed 2025 Golf GameBook card and Hole19 disagree on twelve indexes. See club-archive-2026-12-06.json for the tournament and historical editions."
   },
   "holes": [
     {

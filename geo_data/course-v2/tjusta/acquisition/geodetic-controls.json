@@ -1,0 +1,222 @@
+{
+  "groundId": "tjusta",
+  "retrievedOn": "2026-12-06",
+  "provider": "Lantmäteriet, Digitalt geodetiskt arkiv (CC0)",
+  "service": "https://stompunkt.lantmateriet.se/",
+  "crs": "EPSG:3006 horizontal and EPSG:5613 vertical, metres",
+  "query": {
+    "bounds": [
+      666500,
+      6608500,
+      672000,
+      6614000
+    ],
+    "excludeDestroyed": true,
+    "returned": 13,
+    "listSha256": "bde03b1df546570f55f6bc2d625860f479fb341394d66dd84b3d7e6df88e0c49",
+    "descriptionsSha256": "8bfd059ebd1f3d0cd9a8b982ca39c6c69a8c4745b7bc0d43436ac18892b8e90b"
+  },
+  "selection": "The three national levelled marks in the course area and the two static GNSS stations bracketing the terrain were selected by location and survey method, before looking at residuals.",
+  "measurement": "Bilinear interpolation on the finest production ground ring that contains each mark. The nearby range uses all grid nodes within the larger of horizontal survey uncertainty and one cell. Survey heights refer to the metal mark. Rock underneath, the height of the monument, canopy and the ground grid resolution affect this comparison. The levelling archive reports 0.000 m in its uncertainty field.",
+  "stations": [
+    {
+      "id": "202100-4888_1182590",
+      "name": "Vreta",
+      "swerefRH2000": [
+        671050.084,
+        6611230.147,
+        17.198
+      ],
+      "surveyMethod": "statisk GNSS",
+      "surveyYear": 2001,
+      "mark": {
+        "markeringTyp": "dubb",
+        "underlag": "berg",
+        "material": "stål"
+      },
+      "surveyHorizontalUncertaintyMetres": 0.015,
+      "surveyVerticalUncertaintyMetres": 0.025,
+      "gridLod": 0,
+      "gridSpacingMetres": 1,
+      "gridSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "terrainRH2000": 16.999,
+      "terrainMinusMarkMetres": -0.199,
+      "nearbyTerrainRH2000": [
+        16.849,
+        17.041
+      ],
+      "sourceUrl": "https://stompunkt.lantmateriet.se/#202100-4888_1182590"
+    },
+    {
+      "id": "202100-4888_118240",
+      "name": "Järnberget",
+      "swerefRH2000": [
+        667026.549,
+        6613024.933,
+        65.345
+      ],
+      "surveyMethod": "statisk GNSS",
+      "surveyYear": 2001,
+      "mark": {
+        "markeringTyp": "rör",
+        "underlag": "berg",
+        "tillbehor": [
+          "triangel"
+        ]
+      },
+      "surveyHorizontalUncertaintyMetres": 0.015,
+      "surveyVerticalUncertaintyMetres": 0.025,
+      "gridLod": 2,
+      "gridSpacingMetres": 4,
+      "gridSha256": "529435d1a5e19feb1010bbb7ebb8e42d62de3570b9c51ef174ebc1119636c50e",
+      "terrainRH2000": 65.153,
+      "terrainMinusMarkMetres": -0.192,
+      "nearbyTerrainRH2000": [
+        65.041,
+        65.333
+      ],
+      "sourceUrl": "https://stompunkt.lantmateriet.se/#202100-4888_118240"
+    },
+    {
+      "id": "202100-4888_118*1*2410",
+      "name": "Kimsta",
+      "swerefRH2000": [
+        668774.0,
+        6611879.0,
+        20.4616
+      ],
+      "surveyMethod": "avvägning",
+      "surveyYear": 2023,
+      "mark": {
+        "markeringTyp": "dubb",
+        "underlag": "berg",
+        "material": "stål"
+      },
+      "surveyHorizontalUncertaintyMetres": 4.0,
+      "surveyVerticalUncertaintyMetres": 0.0,
+      "gridLod": 0,
+      "gridSpacingMetres": 1,
+      "gridSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "terrainRH2000": 19.635,
+      "terrainMinusMarkMetres": -0.827,
+      "nearbyTerrainRH2000": [
+        18.696,
+        20.211
+      ],
+      "sourceUrl": "https://stompunkt.lantmateriet.se/#202100-4888_118*1*2410"
+    },
+    {
+      "id": "202100-4888_118*1*2411",
+      "name": "Kvarntorpet",
+      "swerefRH2000": [
+        669660.0,
+        6611527.0,
+        25.534
+      ],
+      "surveyMethod": "avvägning",
+      "surveyYear": 2023,
+      "mark": {
+        "markeringTyp": "dubb",
+        "underlag": "berg",
+        "material": "stål"
+      },
+      "surveyHorizontalUncertaintyMetres": 4.0,
+      "surveyVerticalUncertaintyMetres": 0.0,
+      "gridLod": 0,
+      "gridSpacingMetres": 1,
+      "gridSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "terrainRH2000": 24.862,
+      "terrainMinusMarkMetres": -0.672,
+      "nearbyTerrainRH2000": [
+        24.167,
+        25.927
+      ],
+      "sourceUrl": "https://stompunkt.lantmateriet.se/#202100-4888_118*1*2411"
+    },
+    {
+      "id": "202100-4888_118*345*2403",
+      "name": "Kvarntorpet",
+      "swerefRH2000": [
+        669670.0,
+        6611546.0,
+        27.2776
+      ],
+      "surveyMethod": "avvägning",
+      "surveyYear": 1986,
+      "mark": {
+        "markeringTyp": "dubb",
+        "underlag": "berg",
+        "material": "koppar"
+      },
+      "surveyHorizontalUncertaintyMetres": 4.0,
+      "surveyVerticalUncertaintyMetres": 0.0,
+      "gridLod": 0,
+      "gridSpacingMetres": 1,
+      "gridSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+      "terrainRH2000": 27.242,
+      "terrainMinusMarkMetres": -0.036,
+      "nearbyTerrainRH2000": [
+        26.225,
+        27.338
+      ],
+      "sourceUrl": "https://stompunkt.lantmateriet.se/#202100-4888_118*345*2403"
+    }
+  ],
+  "junctions": [
+    {
+      "place": "Kimsta",
+      "readFrom": "2025-06-14 RGB, checked against 2021-04-18 leaf-off RGB",
+      "interpretedRoadCentre": [
+        668784.07,
+        6611855.77
+      ],
+      "readingUncertaintyMetres": 2,
+      "interpretation": "Axis of the side road extended to the through-road centre, on an orthophoto. The archive directions are used as grid bearings. Road widths, shadows, curve interpretation, bearing reference and 4 m monument plan uncertainty limit the result.",
+      "checks": [
+        {
+          "markId": "202100-4888_118*1*2410",
+          "distanceMetres": 24.7,
+          "directionGon": 170,
+          "projectedJunction": [
+            668785.21,
+            6611856.99
+          ],
+          "distanceToPhotoMetres": 1.67
+        }
+      ]
+    },
+    {
+      "place": "Kvarntorpet",
+      "readFrom": "2025-06-14 RGB, checked against 2021-04-18 leaf-off RGB",
+      "interpretedRoadCentre": [
+        669675.28,
+        6611515.61
+      ],
+      "readingUncertaintyMetres": 3,
+      "interpretation": "Axis of the side road extended to the through-road centre, on an orthophoto. The archive directions are used as grid bearings. Road widths, shadows, curve interpretation, bearing reference and 4 m monument plan uncertainty limit the result.",
+      "checks": [
+        {
+          "markId": "202100-4888_118*1*2411",
+          "distanceMetres": 18.4,
+          "directionGon": 130,
+          "projectedJunction": [
+            669676.39,
+            6611518.65
+          ],
+          "distanceToPhotoMetres": 3.24
+        },
+        {
+          "markId": "202100-4888_118*345*2403",
+          "distanceMetres": 29.6,
+          "directionGon": 190,
+          "projectedJunction": [
+            669674.63,
+            6611516.76
+          ],
+          "distanceToPhotoMetres": 1.32
+        }
+      ]
+    }
+  ],
+  "disposition": "Keep the frame pending independent control approval. The two precise GNSS marks are outside the playing corridors. The three closer levelled heights have horizontal uncertainty of 4 m. The road junction checks locate the archive in the dated imagery. Survey distributed, readily identifiable points on the playing ground in both axes and height to approve sub-metre registration."
+}

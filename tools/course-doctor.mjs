@@ -26,7 +26,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PIXI, MAPPING_ENVIRONMENT } from '../packages/course-geo/toolchain/mapping-environment.mjs';
-import { groundFacts, treeFacts, blocks, catalogueTable, documentFinding, currentVisualAdmission } from './course-walkthrough.mjs';
+import { groundFacts, treeFacts, treePopulationText, blocks, catalogueTable, documentFinding, currentVisualAdmission } from './course-walkthrough.mjs';
 import { gpuReferenceFindings, rehearsalReferenceFinding } from './course-reference-execution.mjs';
 import { rehearsalPlan } from './course-rehearsal.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
@@ -35,6 +35,7 @@ import { groundCardErrors, groundCardPath, registration } from '../packages/cour
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
 import { greenEdgeAssessment } from '../packages/course-geo/mapping/green-edge.mjs';
+import { landuseIslandErrors } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
@@ -96,8 +97,10 @@ export function buildingFindings(groundId, { reference = false } = {}) {
     say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.join('; ') : 'can be traced', `node packages/course-geo/mapping/check-decisions.mjs --config ${config}`);
   } catch (error) { say('broken', 'decisions', error.message); }
   for (const build of [...new Set(builds)]) {
+    const routings = card.routings.filter(routing => routing.build === build);
+    for (const routing of routings) out.push(...landuseFindings(routing));
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
-    for (const routing of card.routings.filter(r => r.build === build)) {
+    for (const routing of routings) {
       out.push(...greenEdgeFindings(routing, greenEdgeAssessment(path.join(ROOT, build)), { packed: false }));
       out.push(...tracedFairwayFindings(routing, { reference }));
     }
@@ -143,7 +146,6 @@ export function waterFindings(facts) {
 export async function examine(groundId, facts = groundFacts(groundId), { water = false, verifyLand = false, reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
-
   out.push(...sourceIntegrityFindings(groundId), ...sourceFindings(groundId, facts.release.blockers, reference));
 
   // the card and the tables
@@ -173,6 +175,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
+      out.push(...landuseFindings(x));
       const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
       out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
       out.push(...tracedFairwayFindings(x, { reference }));
@@ -233,7 +236,9 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   for (const message of facts.quality.errorMessages) {
     if (owned.has(message)) continue;
     const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
-    say('broken', 'quality gate', message, command);
+    const rerun = message.includes('of its surveyed exposed bed (source ')
+      ? `node tools/course-rebuild.mjs --ground ${groundId} --from layers --to compile` : command;
+    say('broken', 'quality gate', message, rerun);
   }
   if (!facts.quality.errors) say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
   for (const x of facts.routings) {
@@ -290,6 +295,24 @@ export function sandAgeFindings(routing, before, build) {
     text: `${slug}: ${flat.length} without a measured bowl in the terrain${before ? ', ' + changed.length + ' changed since the ' + before.captured + ' photo' : ''}`,
     run: 'compare the marked bunker footprints against a newer dated terrain survey' });
   return findings;
+}
+
+function landuseFindings({ build, slug }) {
+  const mapping = path.join(build, 'mapping'), config = path.join(mapping, 'course-input.json');
+  if (!exists(config)) return [];
+  const input = json(config);
+  if (!input.context) return [];
+  const source = path.normalize(path.join(mapping, input.context)), model = path.join(build, 'course-model.json');
+  const finding = { about: 'land-use islands', routing: slug, evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
+  if (!exists(source)) return [{ ...finding, level: 'broken', text: `Missing declared land-use source ${source}` }];
+  const context = json(source);
+  if (!exists(model)) {
+    if (!landuseIslandErrors(context, input.frame, [], {}).length) return [];
+    return [{ ...finding, level: 'todo', text: `Run the source compiler to check ${model}` }];
+  }
+  const compiled = json(model);
+  const errors = landuseIslandErrors(context, input.frame, compiled.infra?.landuse, compiled.vegetation);
+  return errors.map(error => ({ ...finding, level: 'broken', text: `${slug}: ${error}` }));
 }
 
 export function greenEdgeFindings(routing, report, { packed = true } = {}) {
@@ -450,9 +473,20 @@ export function treeFinding(groundId, tree) {
   const { precision, recall, scored } = tree.score;
   const result = `${tree.round}: precision ${precision.toFixed(3)}, recall ${recall.toFixed(3)} on ${scored} unseen crowns`;
   if (tree.gate) return { level: 'ok', about: 'trees', text: `${result}; gate met`, observed: tree.score, evidence: tree.benchmark };
+  const inventory = tree.population ? ' ' + treePopulationText(tree.population) : '';
+  if (tree.acceptedTrees) return { level: 'known', status: 'historical-acceptance', about: 'trees',
+    text: `${result}. Placement gate missed. This exact tree generation has the archived owner publication decision.${inventory}`,
+    population: tree.population,
+    observed: tree.score, evidence: tree.benchmark, history: { ...tree.history, acceptance: tree.acceptedTrees }, run };
+  if (tree.retainedGate) return { level: 'broken', about: 'trees',
+    text: `${result}. Placement gate missed. ${tree.retainedGate.decision} Decision of ${tree.retainedGate.decidedOn}.${inventory}`,
+    population: tree.population,
+    decision: tree.retainedGate, observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample',
+    history: tree.history, evidence: tree.benchmark, run,
+    next: tree.retainedGate.next ?? 'Develop a new method on calibration data and score it on a fresh unseen sample.' };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
-  return { level: tree.exception ? 'known' : 'owner', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
+  return { level: tree.exception ? 'known' : tree.pending ? 'owner' : 'broken', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
     observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample', history: tree.history, evidence: tree.benchmark, run };
 }
 
@@ -556,7 +590,7 @@ function print(title, findings) {
 
 // Named scopes use the same findings the overview prints. Stage numbers follow docs/pipeline-v2.md.
 const stages = {
-  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3,
+  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3, 'land-use islands': 4,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
   water: 4, 'traced water': 4, 'near-play water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
@@ -565,7 +599,7 @@ const stages = {
 };
 const readyScopes = {
   sources: new Set(['sources']),
-  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
+  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'land-use islands', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
@@ -641,7 +675,7 @@ function drawFindings(groundId, summary) {
     const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION && text !== proof.water?.preparationIssue);
     if (!errors.length && proof.errors.length) return [];
     return errors.length ? errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
-      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree`, evidence, run }];
+      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree${proof.channels ? ` · ${proof.channels.checked.length} surveyed channel reaches checked in both players` : ''}`, evidence, run }];
   });
 }
 
@@ -656,7 +690,7 @@ function readinessFinding(groundId, finding) {
 export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot, catalogue = catalogueTable } = {}) {
   if (!Object.hasOwn(readyScopes, scope)) throw new Error(`unknown readiness scope ${scope}; use ${Object.keys(readyScopes).join(', ')}`);
   const reference = scope === 'reference';
-  const reviewingRelease = reference || scope === 'release';
+  const reviewingRelease = scope === 'release' || reference;
   let findings = [], candidate = null;
   try {
     if (scope === 'sources') {

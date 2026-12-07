@@ -20,6 +20,7 @@
  *   node tools/check-course-quality.mjs --ground visby [--public-root apps/golf/public] [--phase before-bake|after-bake]
  */
 import fs from 'node:fs';
+import { landuseIslandErrors } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { execFileSync } from 'node:child_process';
 import { digest, fileDigest } from '../packages/course-workflow/io.mjs';
 import { preparedWaterIdentity } from '../apps/golf/src/engine/prepared-water.mjs';
@@ -38,6 +39,7 @@ import { goodShotsCalledOut } from './out-of-bounds-shots.mjs';
 import { groundCrossings } from '../packages/course-geo/mapping/crossing-review.mjs';
 import { tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { MISSING_WATER_PREPARATION, registeredWaterBytes, routingDrawProof } from './course-draw-proof.mjs';
+import { groundRangeMowingSurveys, surveyedRangeBedErrors } from '../packages/course-geo/mapping/range-bed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -132,6 +134,8 @@ export function checkGroundQuality({
   const firstCourse = readJson(path.join(publicRoot, entries[0].manifest.url));
   const reviewed = groundCrossings(entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build), repoRoot);
   const crossing = reviewed?.inputs, crossings = reviewed?.report;
+  const mowingSurveys = groundRangeMowingSurveys(repoRoot, groundId,
+    entries.map(e => packIndex.courses.find(c => c.slug === e.slug)?.build));
   if (crossings) errors.push(...crossings.errors);
   const traceFile = path.join(repoRoot, tracedWaterPath(groundId));
   const traced = crossing && fs.existsSync(traceFile) ? readJson(traceFile) : null;
@@ -167,13 +171,25 @@ export function checkGroundQuality({
       continue;
     }
     const { vectors, header } = readPackVectors(path.join(publicRoot, packEntry.packUrl));
+    errors.push(...surveyedRangeBedErrors(vectors, mowingSurveys).map(message => entry.slug + ': ' + message));
+    const inputPath = packEntry.build && path.join(repoRoot, packEntry.build, 'mapping/course-input.json');
+    if (inputPath && fs.existsSync(inputPath)) {
+      const input = readJson(inputPath);
+      if (input.context) {
+        const context = readJson(path.resolve(path.dirname(inputPath), input.context));
+        errors.push(...landuseIslandErrors(context, input.frame, vectors.infra?.landuse, vectors.veg).map(error => `${entry.slug}: ${error}`));
+      }
+    }
     let draw = null;
     if (crossing) {
       const buildDir = path.join(repoRoot, packEntry.build);
+      const mapping = path.join(buildDir, 'mapping');
+      const input = readJson(path.join(mapping, 'course-input.json'));
+      const channelSurvey = input.reviewedStreams ? readJson(path.resolve(mapping, input.reviewedStreams)) : null;
       draw = routingDrawProof({ meta: packEntry, geo: header.GEO, vectors, model: readJson(path.join(buildDir, 'course-model.json')),
         ground: groundManifest, course: readJson(path.join(publicRoot, entry.manifest.url)), traced: tracedWaterFor(traced, entry.slug),
         heightAtWorld, publicRoot, buildings, facility, deriveTreePlacement, inventory: crossing.review?.inventory ?? [],
-        sourceFrame: readJson(path.join(buildDir, 'mapping/course-input.json')).frame });
+        sourceFrame: input.frame, channelSurvey });
       errors.push(...draw.errors.map(e => /^h\d+:/.test(e) ? `${entry.slug} ${e}` : `${entry.slug}: ${e}`));
     }
     // Legacy grounds have no reviewed-crossing draw proof, but they still need current GPU water.

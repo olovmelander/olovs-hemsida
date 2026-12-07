@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "kind": "calibration-feasibility-study",
+  "groundId": "tjusta",
+  "date": "2026-12-06",
+  "sourceRevision": "6060a1e6",
+  "status": "no-candidate-to-freeze",
+  "detectorLock": null,
+  "newEvaluationWindows": 0,
+  "ownerDecision": null,
+  "calibration": {
+    "windows": 22,
+    "primaryHoles": 18,
+    "scoredCrowns": 339,
+    "previousUse": "All 14 R1 windows (including its original held-out set) and the eight additional unseen windows first used in R2; each now counts only as calibration.",
+    "rule": "One-to-one within 4 m. Unmatched predictions in ambiguity boxes or outside the score rectangle are excluded as in scoreWindows.",
+    "gate": {
+      "precisionAtLeast": 0.9,
+      "recallAtLeast": 0.9,
+      "minimumTruePositivesHere": 306
+    }
+  },
+  "priorCombined": {
+    "published-individuals+stands": {
+      "tp": 154,
+      "extra": 107,
+      "missed": 185
+    },
+    "published-individuals": {
+      "tp": 24,
+      "extra": 1,
+      "missed": 315
+    },
+    "current-detector-all-crowns": {
+      "tp": 132,
+      "extra": 25,
+      "missed": 207
+    },
+    "r1-typed": {
+      "tp": 290,
+      "extra": 80,
+      "missed": 49
+    },
+    "r2-detector": {
+      "tp": 289,
+      "extra": 52,
+      "missed": 50
+    }
+  },
+  "typedAndRefined": {
+    "geometryFamilies": 16,
+    "evaluations": 1648,
+    "passing": 0,
+    "bestBalanced": {
+      "method": "strict-h8",
+      "rule": "R2 presence",
+      "tp": 289,
+      "extra": 51,
+      "missed": 50
+    },
+    "bestAtPrecision90": {
+      "method": "loose-h100",
+      "rule": "leave-hole-out logistic(1),cut=0.80",
+      "tp": 240,
+      "extra": 24,
+      "missed": 99
+    },
+    "bestAtRecall90": null,
+    "classifier": "Regularized logistic regression on 0.32 m June RGBI and crown/roof features. Eighteen leave-one-primary-hole-out predictions. Threshold choice on the combined scores is calibration."
+  },
+  "nativePhotoFusion": {
+    "geometryFamilies": 12,
+    "evaluations": 960,
+    "passing": 0,
+    "deepforest": {
+      "model": "weecology/deepforest-tree",
+      "revision": "cc21436bc5d572dde8ff5f93c1e71a32f563cace",
+      "weightsSha256": "d37a7af0b5ba2754282a80d41b4c7b66e8c7149234df5bf3f41bdaf57d329fc8",
+      "licence": "MIT",
+      "cpuVersions": {
+        "torch": "2.11.0+cpu",
+        "torchvision": "0.26.0+cpu",
+        "safetensors": "0.8.0"
+      },
+      "resolutionMetres": 0.16,
+      "patchMetres": 40,
+      "overlap": 0.25,
+      "minimumProposalScore": 0.05,
+      "nms": 0.2,
+      "proposalsIncludingHalos": 2095
+    },
+    "bestBalanced": {
+      "geometry": "strict-h8",
+      "noRoof": false,
+      "share": 0.1,
+      "support": 0,
+      "near": false,
+      "tp": 289,
+      "extra": 51,
+      "missed": 50
+    },
+    "bestAtPrecision90": {
+      "geometry": "medium-h8",
+      "noRoof": false,
+      "share": 0.1,
+      "support": 0.5,
+      "near": true,
+      "tp": 72,
+      "extra": 8,
+      "missed": 267
+    },
+    "bestAtRecall90": null,
+    "highestRecall": {
+      "geometry": "loose-h12",
+      "noRoof": false,
+      "share": 0,
+      "support": 0,
+      "near": false,
+      "tp": 293,
+      "extra": 89,
+      "missed": 46
+    },
+    "recallBy": {
+      "height:15+": {
+        "tp": 199,
+        "missed": 25,
+        "recall": 0.888
+      },
+      "height:3-8": {
+        "tp": 35,
+        "missed": 12,
+        "recall": 0.745
+      },
+      "height:8-15": {
+        "tp": 55,
+        "missed": 13,
+        "recall": 0.809
+      },
+      "stratum:closed": {
+        "tp": 121,
+        "missed": 9,
+        "recall": 0.931
+      },
+      "stratum:edge": {
+        "tp": 110,
+        "missed": 25,
+        "recall": 0.815
+      },
+      "stratum:group": {
+        "tp": 41,
+        "missed": 16,
+        "recall": 0.719
+      },
+      "stratum:isolated": {
+        "tp": 17,
+        "missed": 0,
+        "recall": 1
+      },
+      "type:broadleaf": {
+        "tp": 70,
+        "missed": 22,
+        "recall": 0.761
+      },
+      "type:conifer": {
+        "tp": 203,
+        "missed": 22,
+        "recall": 0.902
+      },
+      "type:unknown": {
+        "tp": 16,
+        "missed": 6,
+        "recall": 0.727
+      }
+    }
+  },
+  "R2ErrorsByWindow": {
+    "farm": [
+      0,
+      0,
+      0
+    ],
+    "south-group": [
+      6,
+      5,
+      0
+    ],
+    "rough-hedge": [
+      7,
+      1,
+      0
+    ],
+    "planting": [
+      6,
+      0,
+      2
+    ],
+    "road": [
+      7,
+      0,
+      2
+    ],
+    "mixed": [
+      23,
+      1,
+      0
+    ],
+    "north-edge": [
+      12,
+      0,
+      0
+    ],
+    "east-edge": [
+      23,
+      2,
+      2
+    ],
+    "closed-west": [
+      40,
+      11,
+      1
+    ],
+    "thinned": [
+      25,
+      12,
+      1
+    ],
+    "felled": [
+      22,
+      6,
+      8
+    ],
+    "first-tee": [
+      8,
+      0,
+      0
+    ],
+    "open-grass": [
+      2,
+      0,
+      0
+    ],
+    "standing-east": [
+      29,
+      6,
+      4
+    ],
+    "north-stand": [
+      12,
+      0,
+      4
+    ],
+    "range-side": [
+      14,
+      6,
+      9
+    ],
+    "gully": [
+      1,
+      0,
+      0
+    ],
+    "east-canopy": [
+      17,
+      0,
+      10
+    ],
+    "practice-yard": [
+      0,
+      0,
+      0
+    ],
+    "open-tee": [
+      0,
+      0,
+      0
+    ],
+    "closed-eighth": [
+      29,
+      2,
+      4
+    ],
+    "meadow-copse": [
+      6,
+      0,
+      3
+    ]
+  },
+  "windowCountOrder": [
+    "matched",
+    "extra",
+    "missed"
+  ],
+  "decision": "No tested candidate clears the calibration precondition. Do not select or spend another independent reference sample on one of these variants, replace either previous held-out result or infer a publication exception.",
+  "sourceSha256": {
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/reference-lock-r2.json": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/detector-lock-r2.json": "2653bb80dc4f60fdda78931280c7f80e6580a8e4b802aef7d82f2ad9844adde8",
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/detector-lock.json": "8a96fdc67aea6a546f701a1b358b5dbb6b56d9cbcd4ecfe0244fc724719efcfd",
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/source-inventory.json": "4c479148cb86e1b5d8aa2bd508761fbe1be02ac7b74cc428916d6e9f5a5b2039",
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/relief-displacement.json": "c78ee0fa33c85b30153e266da6630a5f68ed14e0a9ccb840f79f22a49459293b"
+  },
+  "privateReplaySha256CanonicalJson": {
+    "native-windows.json": "a9cf7f37b7b0b383e14580201f3844e2eb985e47a774a7f13fd3243694525dbe",
+    "cpu-pretrained-crowns.json": "4dcb7df2d30baa318c20ab5a618b2517e6afb64c9735aebf01ea65fe5567bd4d",
+    "screen-summary.json": "3ea8c8b09c76e718b5fdadcdbdc1b4a94648b74c01eed65d8b291a283b648508",
+    "fused-summary.json": "ed7f0aa135d5b34ac6e86336bee4c920cfa47f3794b1ea6dcc19cac041602033"
+  },
+  "privateDigestConvention": "Parse JSON, sort keys recursively, encode compact UTF-8 with Python json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False). Native image and model bytes stay private."
+}

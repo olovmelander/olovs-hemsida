@@ -47,15 +47,18 @@ export function checkGeometry(parts, checks, origin) {
     if (c.required && !c.required.every(box => pts.some(p => inside(p, box)))) errors.push(c.id + ': missing measured part or level');
     if (c.forbidden && pts.some(p => inside(p, c.forbidden))) errors.push(c.id + ': roof crosses the documented join');
     if (c.clearance) {
-      const wall = pts.filter(p => inside(p, c.clearance.partition));
+      const wall = pts.filter(p => inside(p, c.clearance.bounds ?? c.clearance.partition));
       const roof = localCoordinates(parts.get(c.clearance.roof) ?? [], c.frame, origin);
-      // The top face has two levels, at the ends of the single-pitch roof.
+      // At each end of a single-pitch roof, the upper and lower verge vertices
+      // provide independent profiles for its top and underside.
       const vs = roof.map(p => p[1]), lowV = Math.min(...vs), highV = Math.max(...vs);
-      const heightAt = v => Math.max(...roof.filter(p => Math.abs(p[1] - v) < 0.02).map(p => p[2]));
+      const edge = c.clearance.surface === 'underside' ? Math.min : Math.max;
+      const heightAt = v => edge(...roof.filter(p => Math.abs(p[1] - v) < 0.02).map(p => p[2]));
       const low = heightAt(lowV), high = heightAt(highV);
       if (!roof.length || !wall.length || highV - lowV < 1 ||
           wall.some(([,v,z]) => z > low + (high - low) * (v-lowV) / (highV-lowV) - c.clearance.below))
-        errors.push(c.id + ': missing partition/roof or partition stands through the roof');
+        errors.push(c.id + (c.clearance.bounds ? ': measured face lacks the required roof clearance'
+          : ': missing partition/roof or partition stands through the roof'));
     }
     // Project the whole triangle, not just its end vertices. A mat is a single
     // continuous interval along the tee line even when its faces share no vertices.

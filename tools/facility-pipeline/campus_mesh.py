@@ -243,7 +243,10 @@ def write_campus(out, *, ground_id, course_slugs, origin, scene_name, materials,
                             groundAnchorLocal=[round(spec['anchor'][0] - origin[0], 2), round(origin[1] - spec['anchor'][1], 2)],
                             groundAnchorRh2000M=round(terrain(*spec['anchor']), 2), placement='absolute-rh2000',
                             boundsLocalRh2000=dict(min=[round(lo[0], 3), round(lo[2], 3), round(-hi[1], 3)], max=[round(hi[0], 3), round(hi[2], 3), round(-lo[1], 3)]),
-                            excludeVegetation=not spec.get('plants', False), triangles=mesh.triangles(), evidence=spec['evidence']))
+                            excludeVegetation=not spec.get('plants', False), triangles=mesh.triangles(), evidence=spec['evidence'],
+                            **({'mapFacades': True} if spec.get('mapFacades') else {}),
+                            **({'mapSourceMesh': True} if spec.get('mapSourceMesh') else {}),
+                            **({'mapOpenStructure': True} if spec.get('mapOpenStructure') else {})))
         print(spec['id'], 'triangles', mesh.triangles())
     glb = out / 'facilities.glb'
     win = bpy.context.window_manager.windows[0] if bpy.context.window_manager.windows else None

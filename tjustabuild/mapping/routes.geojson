@@ -58,7 +58,695 @@
     "reachMetres": 8
    },
    "mowerRadiusMetres": 3
-  }
+  },
+  "fairwayIdentitiesSha256": "8e3ce03bc9c63af4d5469079ed376367a218e163a0e34e88040b9ff4ca43ce3a",
+  "retiredFairways": [
+   {
+    "featureId": "tjusta-fairway-02-2",
+    "seedSha256": "b73c856a651a87cd879858131b279cb57ed50f7c95a21fc71e18b8ea2b7a0404",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "Both the rear and forward tee decks lie entirely or partly inside this detached funnel immediately north of the paved road. The persistent outer mowing line connects the two tee stations. The registered hole guide puts the starting mark on the southern deck and the playing fairway beyond the road-side teeing ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h02-diagram",
+      "sha256": "ad3cf0c8ba5921df997c2972488a944779893e4964e8e3a59a5296cb9455031e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "b95c4bd8cb13d5e012a9f68a178e818c56cb0fdba1ca9d435e514af5ad05a1ed"
+   },
+   {
+    "featureId": "tjusta-fairway-03-1",
+    "seedSha256": "2c6b83fe49a0d3ca79fd861fcf101c6538850a8461111008e0a4bbf87d730a6a",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The par-3 back tee and the mown access corridor ahead of it are identifiable in all four flights. The proposed ring crosses tyre tracks and overruns the tee. The line at the east is the mown-to-woodland edge. No separate fairway cut is visible on the west. The hole diagram registration was rejected and did not determine this decision.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "b569019bc61f85bfb2fe5927f7ec2b948e59db518fc563394732c43f47740507"
+   },
+   {
+    "featureId": "tjusta-fairway-03-2",
+    "seedSha256": "7b50e9612902f6db22c017506bd0804635b774afff43f7db859874999f6ce69f",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "At the other end of the par 3 the visible ring is the putting green and concentric apron. The candidate extends into the mown access strip north and forest shadow east. July 2019, May 2023 and June 2025 do not identify a discrete playable fairway following its boundary. Keep the separately mapped green. A shade-free summer survey is needed to assign any separate approach.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "fb63be0260c768623a8a59de0d38ef89c692f5db667f1b330563fe6863624b0c"
+   },
+   {
+    "featureId": "tjusta-fairway-05-1",
+    "seedSha256": "9dca13ceb32655c6ebf1f7b85018cc997cde95c0181f25f3b98083b837e8e5bb",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The ring follows a worn north-south access strip between the previous green and the two hole 5 tee stations. The forward tee is at its southern end and the registered rear tee is east of its northern end. The longitudinal worn track and outside rough boundary are visible in 2019, 2021, 2023 and 2025, with no separate fairway cut following the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h05-diagram",
+      "sha256": "c944bd609ed8ee84db377316ecc430f08c4db793248a81cabb00d2de3e7f905e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ec249de17d92fd419641626cbef322abeea840825cf3e7736d2f80768e550165"
+   },
+   {
+    "featureId": "tjusta-fairway-06-1",
+    "seedSha256": "9b5fe2018df4f44d1c7694644804e96d52f14bb9cd8f83e3e9ca4182439e9ca3",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The yellow tee and its mat are southeast of the green played on this par 3. The four dates show a broad area of common mown ground and cart tracks between them instead of a separate landing surface. The oval green of neighbouring hole 5 and the sharply defined striped fairway leading to it are to the east. Do not assign their mowing boundary to hole 6.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h06-diagram",
+      "sha256": "7a0aa7f6660e1c8c0c38db60af1745c3c2bdcaf0d3b1ac5958b2a7682da872b3",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "5431073b8512ab1a778b0a938b26baf7d40b0e23aecc987e0a51fcac41658286"
+   },
+   {
+    "featureId": "tjusta-fairway-07-1",
+    "seedSha256": "770f2a2132f151aac0bf4f12ca6d70392c50c720aee732833ad0af6657125cec",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "A narrow mown access corridor connects the rear and forward tee decks in the woods. The 251 m² classified oval lies on the route only 27 m from the rear tee, before the forward deck at 81 m. Neither endpoint matches the visible corridor on the four flights. The two sides continue past the oval and the path joins on its east. The photographed playing fairway begins much farther south.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h07-diagram",
+      "sha256": "56aa21247a4743d25b8f211038e6241d2fbfe735008de9423b3acd1d23294821",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ff40add56103c1d2bab996950986db01089d0857fffc2b6c34368681ea033df7"
+   },
+   {
+    "featureId": "tjusta-fairway-08-2",
+    "seedSha256": "316c417fd0370251c8e3ae66b056477fd72d94254cf6f5f8d6b4a78c27db2557",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The east-west access track crosses this detached lobe between the teeing ground and the striped landing fairway. Its northwest and southeast edges pass across strips of coarser turf. Four dated images and the registered diagram show the track continuing through the entire component and no surrounding fairway-height cut.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "e91ea3eb736290e9dea823db57a061bf9664d3f5c6b8b822ad1ba37ae585b368"
+   },
+   {
+    "featureId": "tjusta-fairway-08-3",
+    "seedSha256": "938a04ed80173c862d5b74340d4c323c176526939e21a077bf7945a7c986fc97",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "At the east end of the hole the candidate follows the perimeter of three tee decks, their mown surrounds and the adjacent access path. The registered diagram marks the start at the eastern station. The apparent second landing surface is the connected teeing area, separate from the striped fairway west of it.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "bfe780d008a70cc81dbfae2a91ee047f0537c2339b33ea4d1de4131ef0a05506"
+   },
+   {
+    "featureId": "tjusta-fairway-09-1",
+    "seedSha256": "9721cf48d755c48ab242e75d9249e6a1e98f326a676779510dd035f3539b0b64",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The oval green and concentric apron are visible throughout. The July 2019 photograph also shows a narrow straight approach tongue to its southwest. The tongue does not delimit a separately identifiable fairway in May 2023 or June 2025. None of those sources supports the large classified lobe encircling the green and reaching the forest. The active green remains mapped. Confirm current approach mowing on the ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "fdbce17c27970e7d49e9eed5dcd70002917abde89a83a6e4e3c05800c0c5098b"
+   },
+   {
+    "featureId": "tjusta-fairway-09-3",
+    "seedSha256": "21b5fb4226fae0c29bc9e59e29c29ee758411d33bdf49f866fd54c04734b2936",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval encloses the rectangular tee pad beside the north-south path, just north of the east-west gravel road and west of the rock outcrop. The uniform outer short turf is the tee surround in all four years. The hole fairway lies farther north beyond this isolated teeing station.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "303688edae47a10aec47f06bc883ae605b1596247ba551c70908ddafd0f43f76"
+   },
+   {
+    "featureId": "tjusta-fairway-14-3",
+    "seedSha256": "e78af8f91cdc19bae3ae9cbf24c838d2718abec120c6fbad82205491aacbdb05",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This isolated ring is the strip between two parallel paths surrounding the rear rectangular tee. The guide puts its tee mark on that deck. The outer line intersects the deck on the north and crosses the mown strip on the south without delimiting a landing fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h14-diagram",
+      "sha256": "f3babd17dd00e3e53af3b213f962a7501e8fb160deff2af7fb7278cd4b509834",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "82af3c6cacaa692e841e3679ccad6aea0308fef12f84ed87530b239da9671db6"
+   },
+   {
+    "featureId": "tjusta-fairway-15-2",
+    "seedSha256": "63f4b0c109b4c514aba7561d8114507bf917e127816856318fffc3ed3feb6ccf",
+    "footprintIdentitySha256": "c5f7393285d87ff1b921a8f817cd2d9406e6d97ce42291669f2ff287f5a2b12a",
+    "reviewer": "Independent original-club-photo readings by reference and facilities reviewers, 6 December 2026; checked against dated vertical photography and two filmed rounds.",
+    "reason": "Two independent readings of the original 20 October 2025 club DJI image locate the striped oval on 07-3 and the broad uphill striped landing on 15-1. The proposed separate 15-2 footprint crosses a continuous less-striped corridor. The diagonal line follows a worn wheel track beside the rough/rock island; neither end closes a fairway. Three summer/spring orthophotos and two on-course films also failed to separate this piece from its surroundings.",
+    "next": "Leave the corridor without a separate playing fairway. Other seasons remain unverified. A dated mowing plan or independently located photo showing two cut edges and endcaps could reopen the decision.",
+    "sources": [
+     {
+      "sourceId": "tjusta-club-dji-11369",
+      "captured": "2025-10-20",
+      "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "tile": "mid-e-2025.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr23",
+      "captured": "2023-05-10",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "tile": "course-2023.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr19",
+      "captured": "2019-07-20",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "tile": "course-2019.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json"
+     },
+     {
+      "manifest": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "observationGroup": "hole-15-2"
+     }
+    ]
+   },
+   {
+    "featureId": "tjusta-fairway-16-2",
+    "seedSha256": "f84603cbaeb16028181b08a8dae6db96c09c500d80de2f6e37fa2aadd3985f00",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The detached strip is in the tee/access corridor at the east edge of the woods north of the east-west road. The pad lies within its west edge, the worn access strip continues north and the golf guide routes the tee shot out from here. No discrete landing surface with these boundaries can be identified in the four photos.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h16-diagram",
+      "sha256": "eacca266c4243d1652e42947270831916c3c75120cf4143ec82d5afca6b462c2",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "55d4766b3643c213823b1922b1696c861dd26814489c8a50c2cb2b94e7733b78"
+   },
+   {
+    "featureId": "tjusta-fairway-17-1",
+    "seedSha256": "3c4c70a4d1da169983681b49aa63b43fa836e9955839b63074ae2363b9f06b80",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This 110 m patch crosses the independently visible rocky and shrubby hollow centred near E669420 N6611455, reaches the round green, and extends into the mottled rough south of it. All four flights separate the green and its concentric surround from that hollow. The registered par-3 diagram joins the tee to that green across open rough. The long combined component is unsupported as fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "d82daadebbe0a2550c3a6a2450ba09969d8f83548398076c679bc0d78014c113"
+   },
+   {
+    "featureId": "tjusta-fairway-17-3",
+    "seedSha256": "662df10a0dcc5e4614733ff14c523ae99285ff4fb75da9d7d7782e124ecd5ec4",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval surrounds the forward rectangular par-3 tee and overlaps its mown margins beside the pale path. The terrace and pad are separately recognizable in every flight and on the registered hole guide. There is no independent fairway boundary around the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "65ba3789a2a60906aed1191b868783e2d87b87485df2412278d5238dc4535878"
+   },
+   {
+    "featureId": "tjusta-fairway-01-2",
+    "seedSha256": "345b42ffbfb056cdcc62c187565fb233029cdcefe1035fcf4c4bcf9d4564c507",
+    "reviewer": "First and blind ring reviews, two orthophoto years and separate club guide registration, 6 December 2026",
+    "reason": "First and blind looks could not identify a triangular cut beside the car-park road on the June 2025 and May 2023 orthophotos. The Golf i Sverige plate independently places this piece behind/beside the gold tee along the brown verge, between the deck and the separate chipping green/apron.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "id": "golfisverige-h01-diagram",
+      "sha256": "3a9455c12d1393a4982c353d39ab69723dc481b7582090ccf049e1246fea3727",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": []
+   },
+   {
+    "featureId": "tjusta-fairway-04-1",
+    "seedSha256": "3c86b3d3061c5e762ca07d3c9b2df27336baba77ee608500e18eae6aa16da95f",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "A small ring is drawn on uniformly mottled turf southeast of the scrub island at E669578 N6611725. Its oval crosses the curved mowing passes and follows no cut on any of the four dates. The clearly striped playing fairway is a separate leg west of the island, also identifiable on the registered hole diagram.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h04-diagram",
+      "sha256": "bc408f9b7f2fc396caf38457aaac59901b4acb7e1411c59b4474d9b8c555be61",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": []
+   },
+   {
+    "featureId": "tjusta-fairway-17-2",
+    "seedSha256": "b1a8de0f0f65ce1484d0cb06790dd5e0591d3e161217a1864492361f3de350c2",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The small kidney at E669373 N6611445 cuts through a mottled strip west of the rocky hollow. Four dates show the vegetation and patchy rough extending across the line. The registered diagram locates the par-3 shot here without a separate short-turf landing patch.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": [
+     "tjusta-fairway-17-1"
+    ]
+   }
+  ]
  },
  "features": [
   {
@@ -68,14 +756,14 @@
     "kind": "hole",
     "hole": 1,
     "par": 4,
-    "lengthMetres": 399.9
+    "lengthMetres": 397.4
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669117.95,
-      6611460.0
+      669119.24,
+      6611462.32
      ],
      [
       669250,
@@ -95,14 +783,14 @@
     "kind": "hole",
     "hole": 2,
     "par": 4,
-    "lengthMetres": 370.1
+    "lengthMetres": 370.0
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669426.8,
-      6611686.06
+      669428.45,
+      6611684.65
      ],
      [
       669490,
@@ -113,8 +801,8 @@
       6611900
      ],
      [
-      669601.76,
-      6612010.4
+      669601.11,
+      6612010.2
      ]
     ]
    }
@@ -132,8 +820,8 @@
     "type": "LineString",
     "coordinates": [
      [
-      669626.82,
-      6612057.46
+      669625.86,
+      6612057.16
      ],
      [
       669657.74,
@@ -155,12 +843,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      669687.49,
+      669687.48,
       6611889.36
      ],
      [
-      669536.95,
-      6611676.86
+      669536.63,
+      6611677.06
      ]
     ]
    }
@@ -172,18 +860,18 @@
     "kind": "hole",
     "hole": 5,
     "par": 5,
-    "lengthMetres": 436.0
+    "lengthMetres": 435.8
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669515.31,
-      6611615.41
+      669515.25,
+      6611615.94
      ],
      [
-      669467.35,
-      6611182.08
+      669467.41,
+      6611182.82
      ]
     ]
    }
@@ -195,14 +883,14 @@
     "kind": "hole",
     "hole": 6,
     "par": 3,
-    "lengthMetres": 126.9
+    "lengthMetres": 127.0
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669453.34,
-      6611141.46
+      669453.54,
+      6611141.41
      ],
      [
       669373.8,
@@ -218,14 +906,14 @@
     "kind": "hole",
     "hole": 7,
     "par": 5,
-    "lengthMetres": 505.1
+    "lengthMetres": 505.0
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669323.39,
-      6611194.83
+      669323.66,
+      6611194.77
      ],
      [
       669403.89,
@@ -264,22 +952,22 @@
     "kind": "hole",
     "hole": 9,
     "par": 4,
-    "lengthMetres": 393.0
+    "lengthMetres": 392.9
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669122.67,
-      6610847.55
+      669122.8,
+      6610847.03
      ],
      [
       669069,
       6611064
      ],
      [
-      669146.2,
-      6611215.44
+      669145.81,
+      6611214.99
      ]
     ]
    }
@@ -291,14 +979,14 @@
     "kind": "hole",
     "hole": 10,
     "par": 4,
-    "lengthMetres": 346.0
+    "lengthMetres": 344.3
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      668977.97,
-      6611247.7
+      668976.6,
+      6611248.92
      ],
      [
       668772,
@@ -318,7 +1006,7 @@
     "kind": "hole",
     "hole": 11,
     "par": 5,
-    "lengthMetres": 506.4
+    "lengthMetres": 506.2
    },
    "geometry": {
     "type": "LineString",
@@ -336,8 +1024,8 @@
       6610734
      ],
      [
-      668699.88,
-      6610706.23
+      668699.69,
+      6610706.22
      ]
     ]
    }
@@ -355,8 +1043,8 @@
     "type": "LineString",
     "coordinates": [
      [
-      668713.25,
-      6610672.05
+      668713.43,
+      6610671.45
      ],
      [
       668587.52,
@@ -378,8 +1066,8 @@
     "type": "LineString",
     "coordinates": [
      [
-      668583.17,
-      6610594.24
+      668583.07,
+      6610594.01
      ],
      [
       668773,
@@ -403,18 +1091,18 @@
     "kind": "hole",
     "hole": 14,
     "par": 4,
-    "lengthMetres": 365.1
+    "lengthMetres": 365.0
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669015.49,
-      6610564.9
+      669015.37,
+      6610562.53
      ],
      [
-      669376.23,
-      6610621.13
+      669375.72,
+      6610620.44
      ]
     ]
    }
@@ -449,14 +1137,14 @@
     "kind": "hole",
     "hole": 16,
     "par": 5,
-    "lengthMetres": 394.9
+    "lengthMetres": 386.8
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669161.74,
-      6610855.63
+      669163.24,
+      6610863.74
      ],
      [
       669165,
@@ -486,12 +1174,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      669317.66,
-      6611347.51
+      669317.37,
+      6611348.47
      ],
      [
-      669420.98,
-      6611494.85
+      669421.12,
+      6611495.6
      ]
     ]
    }
@@ -503,14 +1191,14 @@
     "kind": "hole",
     "hole": 18,
     "par": 4,
-    "lengthMetres": 369.7
+    "lengthMetres": 369.1
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      669429.81,
-      6611552.31
+      669429.65,
+      6611551.59
      ],
      [
       669272,

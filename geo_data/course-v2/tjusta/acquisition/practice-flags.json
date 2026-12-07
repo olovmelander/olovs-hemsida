@@ -1,0 +1,77 @@
+{
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "crs": "EPSG:3006",
+  "operator": {
+    "url": "https://tjustagolf.se/ovningsomraden/",
+    "section": "Närspelsområde",
+    "privateArchivedPageSha256": "a238e47d58becee55515ba3ff88a7bf5d5d6c4eb77b4b858bac49e2aa434b7b5",
+    "observation": "The club describes four shorter-mown circles beyond the putting green, each with a flag in the centre and a bunker alongside."
+  },
+  "imagery": [
+    {
+      "item": "o66100_6675_25_mr25",
+      "capturedAt": "2025-06-14T07:19:41Z",
+      "metresPerPixel": 0.16,
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+    },
+    {
+      "item": "o66100_6675_25_mr23",
+      "capturedAt": "2023-05-10T08:14:19Z",
+      "metresPerPixel": 0.25,
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    }
+  ],
+  "targets": [
+    {
+      "id": "chipping-target-1",
+      "centre": [
+        669068.08,
+        6611672.2
+      ],
+      "areaM2": 68.06
+    },
+    {
+      "id": "chipping-target-2",
+      "centre": [
+        669100.28,
+        6611663.96
+      ],
+      "areaM2": 68.07
+    },
+    {
+      "id": "chipping-target-3",
+      "centre": [
+        669092.21,
+        6611646.71
+      ],
+      "areaM2": 59.8
+    }
+  ],
+  "method": "Rounded area centroids of the three traced June mowing circles. The 2023 survey has weaker or patchier mowing definition. Both flights have insufficient detail to measure the flagstick positions, height, pole colour or cloth colour. Seasonal flag positions are represented by the operator-described centre of the maintained circle.",
+  "unlocated": "The fourth circle described by the club does not have a supported position in the two photographs.",
+  "separateGreens": "The operator describes the putting green beside the range. Neither the separate putting nor chipping green has a fixed cup count, marker position or flag colour corroborated across these photographs. Their summer turf markers can move.",
+  "publishedPhotographs": [
+    {
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/Img-Fancy-Shoes.jpg",
+      "sha256": "1c2a3f2a6c50a48bf7edf273ea81280bbe60d2c32070b40b158f651f11db2eed",
+      "pixels": [
+        1202,
+        700
+      ],
+      "dateBasis": "July 2020 upload path. Capture date unverified.",
+      "observation": "A white pennant on a dark/light shaft stands on shorter turf in the foreground. A bunker and three large range targets are visible behind it. The photo supports a historical white practice pennant in this setting. The flag cannot be assigned uniquely to one of the three named June 2025 mowing circles."
+    },
+    {
+      "url": "https://tjustagolf.se/wp-content/uploads/2020/07/IMG_8530.jpg",
+      "sha256": "e4c7dfea51362e33976d6b9cbe590585d6e338fc8c09a10c9f8407b9c21b46dd",
+      "pixels": [
+        1920,
+        1440
+      ],
+      "dateBasis": "July 2020 upload path. Capture date unverified.",
+      "observation": "A red pennant stands on a putting surface in front of trees. The setting does not uniquely identify either current standalone practice green or a repeatable cup coordinate."
+    }
+  ],
+  "modelAppearance": "An approximate 1.25 m stick and neutral off-white pennant indicate the club-described training flags. The older source photograph supports white cloth in this setting. Current cloth colour, pole height, exact annual pin positions and dimensions are unmeasured."
+}

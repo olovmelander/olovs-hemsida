@@ -1,3 +1,4 @@
+import { polygonSignedDistance } from './polygon-geometry.mjs';
 /* ===========================================================================
    Banvy Surface Registry & Classification
    Formal registry of all course surface types, overlap priorities,
@@ -174,15 +175,15 @@ export function createClassifier({ GI, TI, BI, FI, PI, VI, HOLES, ringSD, distTo
     if (VI) {
       for (const v of VI.at(x, z)) {
         if (v.kind === 'forest' || v.kind === 'wood' || v.kind === 'scrub') {
-          const sd = ringSD(x, z, v.ring, CUTOFF.forest);
+          const sd = polygonSignedDistance(x, z, v, ringSD, CUTOFF.forest);
           /* a 12 m ramp into the stand: a forest edge is a fringe of thinning
              trees and litter, not a line, and an 8 m one drew the line */
           if (sd < 2) forest = Math.max(forest, 1 - smooth(-10, 2, sd));
         } else if (v.kind === 'sand') {
-          const sd = ringSD(x, z, v.ring, CUTOFF.sand);
+          const sd = polygonSignedDistance(x, z, v, ringSD, CUTOFF.sand);
           if (sd < 0.5) sand = Math.max(sand, 1 - smooth(-0.9, 0.5, sd));
         } else if (v.kind === 'wetland') {
-          const sd = ringSD(x, z, v.ring, CUTOFF.wetland);
+          const sd = polygonSignedDistance(x, z, v, ringSD, CUTOFF.wetland);
           if (sd < 2) wet = Math.max(wet, 1 - smooth(-4, 2, sd));
         }
       }

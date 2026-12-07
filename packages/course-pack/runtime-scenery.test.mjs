@@ -19,6 +19,14 @@ describe('reviewed scenery in course packs', () => {
     expect(JSON.stringify(model)).toBe(before);
   });
 
+  it('keeps the surveyed flag attached to its practice cut in mapped-only packs', () => {
+    const practiceFlag = { id: 'target-flag', c: [5, 6], sourceId: 'native-survey' };
+    const flag = { id: 'target', kind: 'practice_green', practiceFlag };
+    const plain = { id: 'practice', kind: 'practice_green' };
+    const packed = runtimeScenery({ infra: { objectPlacement: 'mapped-only' }, scenery: { mappedFeatures: [flag, plain] } });
+    expect(packed.mappedFeatures).toEqual([flag, plain]);
+  });
+
   it('leaves existing non-mapped scenery untouched', () => {
     const scenery = { sourceFeatures: [{ id: 'legacy' }], greens: [] };
     expect(runtimeScenery({ scenery })).toBe(scenery);
