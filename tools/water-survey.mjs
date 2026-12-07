@@ -49,6 +49,40 @@ export function discoveryInputs(root, groundId, record, { frames, streams }) {
   return { inputsSha256, sourcePhotos, routes, roofs, ponds, streams };
 }
 
+const answerKinds = ['existing-channel', 'shadow', 'mapped-land', 'seasonal-limit'];
+const answerKey = a => `${a.inputsSha256}:${a.easting}:${a.northing}`;
+
+function supportedAnswer(record, component, answer) {
+  if (!answerKinds.includes(answer?.interpretation) || !answer?.reason?.trim() || !Array.isArray(answer.photos)) return false;
+  const windows = new Set((component.flights ?? []).filter(f => Number.isFinite(f.centreProbability)).flatMap(f => f.sourceIds));
+  const sources = new Map(record.photos.filter(p => windows.has(p.id)).map(p => [p.sha256, p.capturedAt?.slice(0, 10)]));
+  const dates = answer.photos.map(sha => sources.get(sha));
+  return dates.every(Boolean) && new Set(dates).size >= 2;
+}
+
+export function updateSurveyAnswers(record, survey, updates) {
+  if (!Array.isArray(updates) || !updates.length) throw new Error('Supply an array of dated near-play water interpretations');
+  const answers = new Map((survey.answers ?? []).map(a => [answerKey(a), a]));
+  const submitted = new Set();
+  for (const a of updates) {
+    const component = survey.components.find(c => c.easting === a.easting && c.northing === a.northing);
+    if (!component || component.status !== 'needs-source-review' || a.inputsSha256 !== survey.inputsSha256)
+      throw new Error('Near-play water answer does not match an unresolved component of the current measurement');
+    if (!supportedAnswer(record, component, a))
+      throw new Error('Near-play water answer requires a documented interpretation and photo windows covering this component on two distinct dates');
+    if (submitted.has(answerKey(a))) throw new Error('Duplicate near-play water answer in the same submission');
+    submitted.add(answerKey(a));
+    answers.set(answerKey(a), { inputsSha256: a.inputsSha256, easting: a.easting, northing: a.northing,
+      interpretation: a.interpretation, reason: a.reason.trim(), photos: [...new Set(a.photos)] });
+  }
+  return { ...survey, answers: [...answers.values()] };
+}
+
+// Keep dated interpretations under their original input identity, including those superseded by a new survey.
+export function retainSurveyAnswers(survey, prior) {
+  return prior?.answers?.length ? { ...survey, answers: prior.answers } : survey;
+}
+
 export function discoveryProblems(groundId, record, survey, expectedHash) {
   const rerun = 'node tools/water-trace.mjs --ground ' + groundId + ' --discover';
   if (!survey) return ['no near-play survey outside the existing water-body windows; ' + rerun];
@@ -58,21 +92,19 @@ export function discoveryProblems(groundId, record, survey, expectedHash) {
     return ['near-play water survey has no component inventory; ' + rerun];
   if (!(survey.years?.length >= 2 && survey.corridorM2 > 0 && survey.measuredM2 === survey.corridorM2))
     return ['near-play water survey has insufficient dated photo coverage (' + survey.measuredM2 + '/' + survey.corridorM2 + ' m²); obtain two calibrated flights and rerun the full water trace'];
-  const sources = new Map(record.photos.map(p => [p.sha256, p.capturedAt?.slice(0, 10)]));
-  const answers = record.decisions?.nearPlayWater ?? [];
+  const answers = survey.answers ?? [];
   const errors = [];
   for (const c of survey.components) {
     if (c.status === 'mapped-roof' && c.roofFraction >= .9) continue;
     const answer = answers.find(a => a.easting === c.easting && a.northing === c.northing && a.inputsSha256 === expectedHash);
-    const dates = new Set((answer?.photos ?? []).map(sha => sources.get(sha)).filter(Boolean));
-    if (answer?.reason?.trim() && dates.size >= 2) {
+    if (supportedAnswer(record, c, answer)) {
       if (['existing-channel', 'shadow', 'mapped-land'].includes(answer.interpretation)) continue;
       if (answer.interpretation === 'seasonal-limit') {
         errors.push(c.route + ' at E' + c.easting + ' N' + c.northing + ': seasonal source limit remains unresolved: ' + answer.reason);
         continue;
       }
     }
-    errors.push(c.route + ' at E' + c.easting + ' N' + c.northing + ': ' + c.areaM2 + ' m² of persistent unassigned water signature; inspect the dated photos, add supported water to the ground or record a source-bound interpretation in water-decisions.json');
+    errors.push(c.route + ' at E' + c.easting + ' N' + c.northing + ': ' + c.areaM2 + ' m² of persistent unassigned water signature; inspect the dated photos, add supported water to the ground or use --survey-answers to record a dated interpretation for this measurement');
   }
   return errors;
 }

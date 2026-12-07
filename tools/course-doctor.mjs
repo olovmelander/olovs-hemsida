@@ -41,6 +41,7 @@ import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { exportErrors, isExported } from '../packages/course-geo/mapping/export-model-surfaces.mjs';
 import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from '../packages/course-workflow/tree-identity-baseline.mjs';
+import { landmarkFile, treeLandmarks } from './tree-pipeline/landmarks.mjs';
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
@@ -214,7 +215,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       else {
         const issues = nearPlayWaterProblems(groundId, record, survey);
         if (issues.length) say('broken', 'near-play water', issues.slice(0, 3).join('; '), run);
-        else say('ok', 'near-play water', `${survey.measuredM2} m? of play corridors checked across ${survey.years.length} flight years, ${survey.components.length} off-shore signals accounted for`);
+        else say('ok', 'near-play water', `${survey.measuredM2} m² of play corridors checked across ${survey.years.length} flight years, ${survey.components.length} signals outside mapped water accounted for`);
       }
     }
     if (!record) say('todo', 'traced water', "its water is its builders' outlines: trace every body from the photos and the laser",
@@ -247,7 +248,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     const tests = `${x.build}/course.node-test.mjs`;
     if (exists(tests) && !json('package.json').scripts.test.includes(tests)) say('broken', 'tests', `${tests} is not in the suite`, 'add it to package.json scripts.test');
   }
-  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId));
+  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId));
 
   // the walkthrough
   const page = `docs/courses/${groundId}-walkthrough.md`;
@@ -428,6 +429,20 @@ export function mapFindings(groundId, root = ROOT, { verifyLand = false } = {}) 
 }
 
 /** Whether the ground is released on the reviewer's verdict, and what is still open in it. */
+function treeLandmarkFindings(groundId) {
+  const common = { about: 'trees', stage: 7, evidence: landmarkFile(groundId),
+    run: `node tools/tree-pipeline.mjs --ground ${groundId} --stage candidates` };
+  try {
+    const result = treeLandmarks(ROOT, groundId);
+    if (!result) return [];
+    return result.checks.map(row => ({ ...common, level: row.ok ? 'ok' : 'broken', feature: row.id, observed: row,
+      expected: row.expect === 'tree' ? 'A registered individual at the measured crown.' : 'No registered tree at the measured location.',
+      text: `${row.id}: ${row.treeId ?? 'no individual tree'} within ${result.radiusMetres} m (${row.expect}).` }));
+  } catch (error) {
+    return [{ ...common, level: 'broken', text: error.message }];
+  }
+}
+
 function treeIdentityFindings(groundId) {
   const file = 'course-workflows/' + groundId + '/production.json';
   if (!exists(file)) return [];
@@ -698,7 +713,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
-      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId)];
+      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId)];
       if (scope === 'map') {
         const { summary } = checkGroundQuality({ groundId });
         const preparation = await preparationForPictures({ groundId }, (summary?.courses ?? []).map(row => row.slug));

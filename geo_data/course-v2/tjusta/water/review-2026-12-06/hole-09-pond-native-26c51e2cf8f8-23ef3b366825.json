@@ -1,0 +1,1324 @@
+{
+  "centreEPSG3006": [669049.48, 6611014.79],
+  "phase": "after-bake paired with earlier post-bake R3",
+  "sourceAreaM2": 235.5,
+  "shoreLevelEstimateRH2000": 37.7,
+  "viewInputs": {
+    "fairway": {"from": [-49.896, 246.005], "eyeHeight": 6.5, "aim": [-81.02, 235.71], "aimAboveGround": 0.8},
+    "overhead": {"from": [-81.02, 235.79000000000002], "eyeHeight": 64, "aim": [-81.02, 235.71], "aimAboveGround": 0.3}
+  },
+  "fairwayEyeChainageM": 162.99,
+  "sourcePhotometry": {
+    "reference": "ponds-after-hole-09-discovery.json",
+    "sha256": "f04de34b958e37d1251a55ddfdd3a5d6ddd85e523436e677efaef3df40d352d8",
+    "method": "At the exact registered station, take the median RGB and near-infrared values from a native 3 by 3 pixel patch. Pixel radiometry and colour depend on the date, shade and vegetation.",
+    "stations": [
+      {"name": "survey-centre", "epsg": [669049.48, 6611014.79], "expectedNewPond": true, "signedShoreDistance": 6.4},
+      {"name": "pond--3-0", "epsg": [669046.48, 6611014.79], "expectedNewPond": true, "signedShoreDistance": 4.32},
+      {"name": "pond-3-0", "epsg": [669052.48, 6611014.79], "expectedNewPond": true, "signedShoreDistance": 5.97},
+      {"name": "pond-0-3", "epsg": [669049.48, 6611017.79], "expectedNewPond": true, "signedShoreDistance": 3.57},
+      {"name": "pond-0--3", "epsg": [669049.48, 6611011.79], "expectedNewPond": true, "signedShoreDistance": 4.5},
+      {"name": "pond--1--1", "epsg": [669048.48, 6611013.79], "expectedNewPond": true, "signedShoreDistance": 5.32},
+      {"name": "land-16-0", "epsg": [669065.48, 6611014.79], "expectedNewPond": false, "signedShoreDistance": -6.23},
+      {"name": "land-14-6", "epsg": [669063.48, 6611020.79], "expectedNewPond": false, "signedShoreDistance": -5.53},
+      {"name": "land-0--17", "epsg": [669049.48, 6610997.79], "expectedNewPond": false, "signedShoreDistance": -6.14},
+      {"name": "land--17-0", "epsg": [669032.48, 6611014.79], "expectedNewPond": false, "signedShoreDistance": -9.38},
+      {"name": "land-0-19", "epsg": [669049.48, 6611033.79], "expectedNewPond": false, "signedShoreDistance": -11.14},
+      {"name": "unchanged-tjusta-w23", "epsg": [668767.383, 6611269.575], "expectedNewPond": false, "signedShoreDistance": -370.38}
+    ],
+    "flights": [
+      {
+        "source": "course-2019",
+        "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+        "capturedAt": "2019-07-20T07:05:46Z",
+        "stationMediansRGBNIR": [
+          [49, 53, 59, 56],
+          [49, 56, 65, 58],
+          [48, 52, 57, 55],
+          [37, 39, 49, 38],
+          [37, 41, 49, 38],
+          [52, 55, 63, 61],
+          [110, 116, 101, 144],
+          [111, 114, 103, 145],
+          [62, 69, 67, 147],
+          [73, 83, 80, 136],
+          [84, 95, 83, 141],
+          [75, 77, 75, 33]
+        ],
+        "sourceWetQuartiles": [46.0, 64.0, 80.0],
+        "sourceTerrestrialQuartiles": [130.0, 137.0, 148.0]
+      },
+      {
+        "source": "overview-2021",
+        "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+        "capturedAt": "2021-04-18T09:10:18Z",
+        "stationMediansRGBNIR": [
+          [31, 37, 59, 17],
+          [30, 36, 57, 17],
+          [31, 37, 60, 18],
+          [31, 36, 59, 18],
+          [30, 36, 59, 17],
+          [30, 36, 59, 18],
+          [93, 107, 97, 160],
+          [94, 108, 99, 159],
+          [73, 69, 79, 82],
+          [55, 63, 68, 83],
+          [97, 105, 95, 154],
+          [48, 58, 66, 16]
+        ],
+        "sourceWetQuartiles": [18.0, 18.0, 21.0],
+        "sourceTerrestrialQuartiles": [80.0, 133.0, 157.0]
+      },
+      {
+        "source": "course-2023",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+        "capturedAt": "2023-05-10T08:14:19Z",
+        "stationMediansRGBNIR": [
+          [48, 53, 65, 35],
+          [60, 65, 73, 45],
+          [50, 55, 67, 34],
+          [57, 61, 68, 41],
+          [38, 46, 62, 29],
+          [48, 55, 66, 35],
+          [103, 116, 103, 134],
+          [108, 119, 105, 134],
+          [103, 103, 101, 102],
+          [68, 78, 82, 87],
+          [105, 112, 101, 126],
+          [42, 53, 65, 20]
+        ],
+        "sourceWetQuartiles": [28.0, 32.0, 39.0],
+        "sourceTerrestrialQuartiles": [96.0, 118.0, 128.0]
+      },
+      {
+        "source": "mid-w-2025",
+        "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+        "capturedAt": "2025-06-14T07:19:41Z",
+        "stationMediansRGBNIR": [
+          [46, 51, 62, 35],
+          [51, 55, 64, 42],
+          [41, 47, 58, 29],
+          [48, 53, 65, 35],
+          [47, 53, 61, 37],
+          [49, 54, 64, 40],
+          [76, 90, 77, 128],
+          [87, 97, 82, 127],
+          [59, 71, 69, 120],
+          [59, 73, 71, 99],
+          [81, 89, 77, 121],
+          null
+        ],
+        "sourceWetQuartiles": [27.0, 30.5, 36.0],
+        "sourceTerrestrialQuartiles": [118.0, 124.0, 129.0]
+      }
+    ]
+  },
+  "candidateInputs": [
+    {
+      "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+      "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+      "tjustaWaterCount": 26,
+      "rendererBuild": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+      "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+      "mapRevision": "ade237dc5d93aef94c30e435980545e2bbe1d3e82d97d43362401bca95087d16",
+      "mapLand": "603efeadf02ba0df9780211715d1f4cfd78d840d20465fc0db28b6de13864f84",
+      "mapBuildings": "37131c9f09fdadf6ec8ed2b3280a61f1a8e4d4d2f6787984312c756dd9ef2dfc",
+      "views": "77bcd60809718d1139f7f5714d4ae4a69e6260f90242d9c383afd090851a82f3",
+      "verifiedAtUtc": "2026-12-07T04:05:55.122Z",
+      "completedAtUtc": "2026-12-07T04:05:18.127Z",
+      "receivedPackMatches": {"map": true, "detailed": true}
+    },
+    {
+      "candidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+      "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+      "tjustaWaterCount": 27,
+      "rendererBuild": "ad84bfdfc3434d51eea48bb3b37efb0d4c3822ff23fe9a960cd7efd7f13f4653",
+      "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+      "mapRevision": "ade237dc5d93aef94c30e435980545e2bbe1d3e82d97d43362401bca95087d16",
+      "mapLand": "d22c855a9ba7a62f4a6d2b84269ddf980d2b88f181d0c4d93f7331b32f10c0ff",
+      "mapBuildings": "37131c9f09fdadf6ec8ed2b3280a61f1a8e4d4d2f6787984312c756dd9ef2dfc",
+      "views": "77bcd60809718d1139f7f5714d4ae4a69e6260f90242d9c383afd090851a82f3",
+      "verifiedAtUtc": "2026-12-07T04:20:05.268Z",
+      "completedAtUtc": "2026-12-07T04:15:07.226Z",
+      "receivedPackMatches": {"map": true, "detailed": true}
+    }
+  ],
+  "packAtCentre": [
+    [
+      "survey-centre",
+      {
+        "id": "lm-water-661_66-8",
+        "edge": 356.0425682414956,
+        "level": 11.49,
+        "vertices": 240,
+        "ringsSha256": "41a78ae692a8223085d270bb3e1877d0b22e0c10894b70336679a175a7ecb7fb"
+      }
+    ],
+    [
+      "survey-centre",
+      {
+        "id": "ortho-pond-tjusta-09-west",
+        "edge": 6.401327987222651,
+        "level": 37.62,
+        "vertices": 97,
+        "ringsSha256": "98a511f8f5f2f9e21caef787ac4bfe073ff0567df5951df0d5eb5490784acb21"
+      }
+    ]
+  ],
+  "otherPondControlEvidence": {
+    "lm-water-661_66-8": {"vertices": [240, 240], "packLevel": [11.49, 11.49], "maxShoreMovementM": 0.246, "symmetricDifferenceM2": 0.502, "sameGeometry": false},
+    "lm-water-661_66-5": {"vertices": [196, 196], "packLevel": [13.19, 13.19], "maxShoreMovementM": 0.0, "symmetricDifferenceM2": 0.0, "sameGeometry": true}
+  },
+  "sampleMethod": "For an in-frame station inspect 9 by 9 pixels at its projected water or terrain height. The map blue test uses B minus R above 40 and B at least 0.91 times G. For Detailed, first repeat the ordinary view, then disable only a visible water sheet whose registered ring contains the survey centre. Count a responding pixel when its maximum channel changes by at least 15 and exceeds its own ordinary repeat difference by at least 8. Crowns can obscure water in either normal image.",
+  "views": {
+    "detailed-fairway": {
+      "configured": {"pos": [-49.896, 44.777914800000005, 246.005], "look": [-81.02, 38.4702, 235.71]},
+      "observedPose": {"pos": [-49.9, 44.8, 246], "look": [-81, 38.5, 235.7], "mode": "tee"},
+      "viewport": [1152, 768],
+      "R3Captures": {
+        "normal": "676ad877f8b2d792cb3e0a3048ceee17c01a8301f9ceb3fa3a7a0147d1b2e6dd",
+        "repeat": "b7fc1241c093ce2b0cf02e6cbf00356513a4c6282a4aa576a661422152f96d00",
+        "without": "2dcfd32298b9ba152741ac224c41a4d217e0819aa8d4765f4a897e04a823e2c7",
+        "disabledForControl": []
+      },
+      "R4Captures": {
+        "normal": "873ae031e00fba14c8cd5de4592881991c5cc25e33ac3edb0211316a04285c4b",
+        "repeat": "a327e1ed8cd6e09c74b0a8291acdb59641750ce6e407cef3345585c90d750fe0",
+        "without": "ec168267c8ec19d310c0682e558c4f3a678df566be925d53ca8467ac285ded19",
+        "disabledForControl": [{"id": "ortho-pond-tjusta-09-west", "vertices": 622}]
+      },
+      "stations": [
+        {
+          "station": "survey-centre",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 404],
+            "medianRGB": [55, 84, 47],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.67,
+            "projectedSurfaceHeight": 37.67
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 400],
+            "medianRGB": [11, 95, 134],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 95,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.77,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond--3-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [554, 389],
+            "medianRGB": [63, 87, 52],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.69,
+            "projectedSurfaceHeight": 37.69
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [554, 386],
+            "medianRGB": [30, 103, 134],
+            "bluePixels": 70,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 78,
+            "maximumPondMeshDelta": 116,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.869,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-3-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [602, 423],
+            "medianRGB": [82, 108, 56],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.62,
+            "projectedSurfaceHeight": 37.62
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [602, 417],
+            "medianRGB": [11, 99, 136],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 84,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.865,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-0-3",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [647, 399],
+            "medianRGB": [100, 121, 65],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.673,
+            "projectedSurfaceHeight": 37.673
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [647, 396],
+            "medianRGB": [43, 112, 136],
+            "bluePixels": 78,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 80,
+            "maximumPondMeshDelta": 98,
+            "carvedWaterBed": true,
+            "groundAtStation": 37.084,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-0--3",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [501, 410],
+            "medianRGB": [59, 87, 49],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.66,
+            "projectedSurfaceHeight": 37.66
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [501, 406],
+            "medianRGB": [18, 103, 135],
+            "bluePixels": 74,
+            "ordinaryRepeatMedianMaxChannelDelta": 2.0,
+            "pondMeshSensitivePixels": 77,
+            "maximumPondMeshDelta": 90,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.884,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond--1--1",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [544, 401],
+            "medianRGB": [59, 87, 49],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.68,
+            "projectedSurfaceHeight": 37.68
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [544, 397],
+            "medianRGB": [29, 102, 135],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 2.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 80,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.764,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "land-16-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [811, 516],
+            "medianRGB": [126, 162, 90],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.515,
+            "projectedSurfaceHeight": 38.515
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [811, 516],
+            "medianRGB": [126, 162, 90],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.515,
+            "projectedSurfaceHeight": 38.515
+          }
+        },
+        {
+          "station": "land-14-6",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [969, 463],
+            "medianRGB": [127, 162, 92],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.604,
+            "projectedSurfaceHeight": 38.604
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [969, 463],
+            "medianRGB": [127, 162, 92],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.604,
+            "projectedSurfaceHeight": 38.604
+          }
+        },
+        {
+          "station": "land-0--17",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [82, 423],
+            "medianRGB": [98, 117, 68],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.211,
+            "projectedSurfaceHeight": 38.211
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [82, 423],
+            "medianRGB": [91, 108, 63],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.211,
+            "projectedSurfaceHeight": 38.211
+          }
+        },
+        {
+          "station": "land--17-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [483, 338],
+            "medianRGB": [92, 116, 69],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.031,
+            "projectedSurfaceHeight": 38.031
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [483, 338],
+            "medianRGB": [83, 106, 63],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.031,
+            "projectedSurfaceHeight": 38.031
+          }
+        },
+        {
+          "station": "land-0-19",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [973, 353],
+            "medianRGB": [105, 130, 71],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.776,
+            "projectedSurfaceHeight": 38.776
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [973, 353],
+            "medianRGB": [105, 130, 71],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.776,
+            "projectedSurfaceHeight": 38.776
+          }
+        },
+        {
+          "station": "unchanged-tjusta-w23",
+          "R3": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": true,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          },
+          "R4": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": true,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          }
+        }
+      ]
+    },
+    "detailed-overhead": {
+      "configured": {"pos": [-81.02, 101.6702, 235.79000000000002], "look": [-81.02, 37.9702, 235.71]},
+      "observedPose": {"pos": [-81, 101.7, 235.8], "look": [-81, 38, 235.7], "mode": "tee"},
+      "viewport": [1152, 768],
+      "R3Captures": {
+        "normal": "0447d14483b679067c570952034f6c1313871b0b75b8233e558d9c32442ab1ad",
+        "repeat": "d6f50ff568b0ccb2065c5f6589ac5e81bceb3e20e7b65bf2448d44dfa5b99159",
+        "without": "0d4e6c20cb74e55538ff83d3ceb8562dc5611b324b1ee77a81792c49fcd5010b",
+        "disabledForControl": []
+      },
+      "R4Captures": {
+        "normal": "021de7cf1281bc5eec150ce8dced09c790cd9128b7d3cb3f801dfd2c255dda03",
+        "repeat": "4e2230aad19a819f5b8585999f9eccbf21fb850bdaedc3c29a5b3e55458a7677",
+        "without": "196d0730fc6521d111528dc39c02643f5a277c9b5df7f1ae726faa7c6e0e5f3c",
+        "disabledForControl": [{"id": "ortho-pond-tjusta-09-west", "vertices": 622}]
+      },
+      "stations": [
+        {
+          "station": "survey-centre",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 384],
+            "medianRGB": [43, 67, 34],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.67,
+            "projectedSurfaceHeight": 37.67
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 384],
+            "medianRGB": [0, 115, 156],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 121,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.77,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond--3-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [536, 384],
+            "medianRGB": [47, 67, 37],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.69,
+            "projectedSurfaceHeight": 37.69
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [535, 384],
+            "medianRGB": [0, 117, 156],
+            "bluePixels": 75,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 77,
+            "maximumPondMeshDelta": 121,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.869,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-3-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [616, 384],
+            "medianRGB": [54, 79, 38],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.62,
+            "projectedSurfaceHeight": 37.62
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [617, 384],
+            "medianRGB": [10, 122, 160],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 122,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.865,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-0-3",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 344],
+            "medianRGB": [75, 95, 47],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.673,
+            "projectedSurfaceHeight": 37.673
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 343],
+            "medianRGB": [26, 131, 160],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 111,
+            "carvedWaterBed": true,
+            "groundAtStation": 37.084,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond-0--3",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 424],
+            "medianRGB": [43, 68, 35],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.66,
+            "projectedSurfaceHeight": 37.66
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 425],
+            "medianRGB": [0, 122, 161],
+            "bluePixels": 65,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 72,
+            "maximumPondMeshDelta": 126,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.884,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "pond--1--1",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [563, 397],
+            "medianRGB": [45, 69, 36],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 37.68,
+            "projectedSurfaceHeight": 37.68
+          },
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [562, 398],
+            "medianRGB": [0, 114, 157],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 81,
+            "maximumPondMeshDelta": 122,
+            "carvedWaterBed": true,
+            "groundAtStation": 36.764,
+            "projectedSurfaceHeight": 37.82
+          }
+        },
+        {
+          "station": "land-16-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [795, 384],
+            "medianRGB": [121, 155, 84],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.515,
+            "projectedSurfaceHeight": 38.515
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [795, 384],
+            "medianRGB": [121, 155, 84],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.515,
+            "projectedSurfaceHeight": 38.515
+          }
+        },
+        {
+          "station": "land-14-6",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [767, 302],
+            "medianRGB": [127, 162, 89],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.604,
+            "projectedSurfaceHeight": 38.604
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [767, 302],
+            "medianRGB": [127, 162, 89],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.604,
+            "projectedSurfaceHeight": 38.604
+          }
+        },
+        {
+          "station": "land-0--17",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 615],
+            "medianRGB": [76, 93, 50],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.211,
+            "projectedSurfaceHeight": 38.211
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 615],
+            "medianRGB": [70, 85, 46],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.211,
+            "projectedSurfaceHeight": 38.211
+          }
+        },
+        {
+          "station": "land--17-0",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [346, 384],
+            "medianRGB": [34, 71, 23],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 4.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 38,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.031,
+            "projectedSurfaceHeight": 38.031
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [346, 384],
+            "medianRGB": [34, 73, 23],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 4.0,
+            "pondMeshSensitivePixels": 3,
+            "maximumPondMeshDelta": 19,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.031,
+            "projectedSurfaceHeight": 38.031
+          }
+        },
+        {
+          "station": "land-0-19",
+          "R3": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 124],
+            "medianRGB": [80, 103, 50],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.776,
+            "projectedSurfaceHeight": 38.776
+          },
+          "R4": {
+            "inFrame": true,
+            "records": [],
+            "px": [576, 124],
+            "medianRGB": [80, 103, 50],
+            "bluePixels": 0,
+            "ordinaryRepeatMedianMaxChannelDelta": 1.0,
+            "pondMeshSensitivePixels": 0,
+            "maximumPondMeshDelta": 1,
+            "carvedWaterBed": false,
+            "groundAtStation": 38.776,
+            "projectedSurfaceHeight": 38.776
+          }
+        },
+        {
+          "station": "unchanged-tjusta-w23",
+          "R3": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": true,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          },
+          "R4": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": true,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          }
+        }
+      ],
+      "shoreProfiles": [
+        {
+          "ray": "east",
+          "sourceBankEPSG": [669059.25, 6611014.79],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25],
+          "lastOffsetOfLongestContinuousResponseM": -0.25
+        },
+        {
+          "ray": "north",
+          "sourceBankEPSG": [669049.48, 6611021.976],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25],
+          "lastOffsetOfLongestContinuousResponseM": -0.25
+        },
+        {
+          "ray": "west",
+          "sourceBankEPSG": [669042, 6611014.79],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-2.75, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 2.75],
+          "lastOffsetOfLongestContinuousResponseM": 0.75
+        },
+        {
+          "ray": "south",
+          "sourceBankEPSG": [669049.48, 6611004.575],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0],
+          "lastOffsetOfLongestContinuousResponseM": 0
+        }
+      ]
+    },
+    "map-fairway": {
+      "configured": {
+        "x": -81.02,
+        "y": 32.640400161743166,
+        "z": 235.71,
+        "distance": 33.503933843492305,
+        "bearing": -1.2513512271385465,
+        "tilt": 1.3628953528994885,
+        "fov": 48,
+        "atEyeLevel": false,
+        "width": 1152,
+        "height": 768
+      },
+      "observedPose": {
+        "x": -81.02,
+        "y": 32.640400161743166,
+        "z": 235.71,
+        "distance": 33.503933843492305,
+        "bearing": -1.2513512271385465,
+        "tilt": 1.3628953528994885,
+        "fov": 48,
+        "atEyeLevel": false,
+        "width": 1152,
+        "height": 768
+      },
+      "viewport": [1152, 768],
+      "R3Captures": {"normal": "376f361ab00d6aa4dd393360a4b4069d3d9dd01c12b34f294ddc382d37589933", "repeat": "48e3f02f2988c30dd728c0fd0e8108ab0a17bbd6c2fa2ea2f0910210d65266f4"},
+      "R4Captures": {"normal": "e06bfde3157f0ab53833266ed764adc7bc2d1ea1108325091f475f80e075f180", "repeat": "22d7801df32c980b5a36ad840f0dc16b6340362fbd44fe662f143936443b6c1d"},
+      "stations": [
+        {
+          "station": "survey-centre",
+          "R3": {"inFrame": true, "records": [], "px": [576, 404], "medianRGB": [66, 100, 50], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 404],
+            "medianRGB": [68, 131, 177],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond--3-0",
+          "R3": {"inFrame": true, "records": [], "px": [554, 388], "medianRGB": [35, 59, 33], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [554, 388],
+            "medianRGB": [33, 70, 114],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-3-0",
+          "R3": {"inFrame": true, "records": [], "px": [602, 425], "medianRGB": [71, 113, 56], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [602, 425],
+            "medianRGB": [66, 137, 178],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-0-3",
+          "R3": {"inFrame": true, "records": [], "px": [647, 399], "medianRGB": [79, 114, 55], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [647, 399],
+            "medianRGB": [90, 155, 190],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-0--3",
+          "R3": {"inFrame": true, "records": [], "px": [501, 410], "medianRGB": [40, 75, 41], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [501, 410],
+            "medianRGB": [70, 140, 180],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond--1--1",
+          "R3": {"inFrame": true, "records": [], "px": [544, 400], "medianRGB": [57, 95, 46], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [544, 400],
+            "medianRGB": [91, 150, 189],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "land-16-0",
+          "R3": {"inFrame": true, "records": [], "px": [811, 490], "medianRGB": [144, 189, 100], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [811, 490], "medianRGB": [144, 189, 100], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-14-6",
+          "R3": {"inFrame": true, "records": [], "px": [970, 435], "medianRGB": [153, 200, 106], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [970, 435], "medianRGB": [153, 200, 106], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-0--17",
+          "R3": {"inFrame": true, "records": [], "px": [83, 409], "medianRGB": [42, 79, 43], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [83, 409], "medianRGB": [43, 80, 44], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land--17-0",
+          "R3": {"inFrame": true, "records": [], "px": [483, 327], "medianRGB": [33, 63, 32], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [483, 327], "medianRGB": [33, 63, 32], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-0-19",
+          "R3": {"inFrame": true, "records": [], "px": [974, 326], "medianRGB": [49, 77, 42], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [974, 326], "medianRGB": [49, 77, 42], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "unchanged-tjusta-w23",
+          "R3": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": null,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          },
+          "R4": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": null,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          }
+        }
+      ]
+    },
+    "map-overhead": {
+      "configured": {
+        "x": -81.02,
+        "y": 32.140400161743166,
+        "z": 235.71,
+        "distance": 63.700050235459,
+        "bearing": 0,
+        "tilt": 0.0012558863098900597,
+        "fov": 48,
+        "atEyeLevel": false,
+        "width": 1152,
+        "height": 768
+      },
+      "observedPose": {
+        "x": -81.02,
+        "y": 32.140400161743166,
+        "z": 235.71,
+        "distance": 63.700050235459,
+        "bearing": 0,
+        "tilt": 0.0012558863098900597,
+        "fov": 48,
+        "atEyeLevel": false,
+        "width": 1152,
+        "height": 768
+      },
+      "viewport": [1152, 768],
+      "R3Captures": {"normal": "e8194c27ccf1803b0999ea18b33e082469cd6994280a19183578588060b09bf3", "repeat": "e8194c27ccf1803b0999ea18b33e082469cd6994280a19183578588060b09bf3"},
+      "R4Captures": {"normal": "1b4b3645d0ed4b1e74e95e7239e76627a58897bae3232697af9549396312a19f", "repeat": "1b4b3645d0ed4b1e74e95e7239e76627a58897bae3232697af9549396312a19f"},
+      "stations": [
+        {
+          "station": "survey-centre",
+          "R3": {"inFrame": true, "records": [], "px": [576, 384], "medianRGB": [64, 98, 49], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 384],
+            "medianRGB": [24, 92, 151],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond--3-0",
+          "R3": {"inFrame": true, "records": [], "px": [536, 384], "medianRGB": [34, 58, 32], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [536, 384],
+            "medianRGB": [11, 47, 97],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-3-0",
+          "R3": {"inFrame": true, "records": [], "px": [616, 384], "medianRGB": [69, 110, 55], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [616, 384],
+            "medianRGB": [27, 110, 157],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-0-3",
+          "R3": {"inFrame": true, "records": [], "px": [576, 344], "medianRGB": [76, 110, 53], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 344],
+            "medianRGB": [28, 114, 159],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond-0--3",
+          "R3": {"inFrame": true, "records": [], "px": [576, 424], "medianRGB": [39, 74, 40], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [576, 424],
+            "medianRGB": [27, 108, 157],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "pond--1--1",
+          "R3": {"inFrame": true, "records": [], "px": [563, 397], "medianRGB": [51, 87, 44], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {
+            "inFrame": true,
+            "records": ["ortho-pond-tjusta-09-west"],
+            "px": [563, 397],
+            "medianRGB": [21, 81, 138],
+            "bluePixels": 81,
+            "ordinaryRepeatMedianMaxChannelDelta": 0.0
+          }
+        },
+        {
+          "station": "land-16-0",
+          "R3": {"inFrame": true, "records": [], "px": [797, 384], "medianRGB": [141, 186, 99], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [797, 384], "medianRGB": [141, 186, 99], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-14-6",
+          "R3": {"inFrame": true, "records": [], "px": [770, 301], "medianRGB": [150, 197, 105], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [770, 301], "medianRGB": [150, 197, 105], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-0--17",
+          "R3": {"inFrame": true, "records": [], "px": [576, 617], "medianRGB": [38, 74, 40], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [576, 617], "medianRGB": [39, 75, 41], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land--17-0",
+          "R3": {"inFrame": true, "records": [], "px": [344, 384], "medianRGB": [77, 113, 48], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [344, 384], "medianRGB": [77, 113, 48], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "land-0-19",
+          "R3": {"inFrame": true, "records": [], "px": [576, 119], "medianRGB": [87, 126, 59], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0},
+          "R4": {"inFrame": true, "records": [], "px": [576, 119], "medianRGB": [87, 126, 59], "bluePixels": 0, "ordinaryRepeatMedianMaxChannelDelta": 0.0}
+        },
+        {
+          "station": "unchanged-tjusta-w23",
+          "R3": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": null,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          },
+          "R4": {
+            "records": ["lm-water-661_66-8"],
+            "carvedWaterBed": null,
+            "opticalScope": "The intact-pond station is outside the H9 scene footprint. Its geographic membership is checked separately."
+          }
+        }
+      ],
+      "shoreProfiles": [
+        {
+          "ray": "east",
+          "sourceBankEPSG": [669059.25, 6611014.79],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75],
+          "lastOffsetOfLongestContinuousResponseM": 0.75
+        },
+        {
+          "ray": "north",
+          "sourceBankEPSG": [669049.48, 6611021.976],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1],
+          "lastOffsetOfLongestContinuousResponseM": 1
+        },
+        {
+          "ray": "west",
+          "sourceBankEPSG": [669042, 6611014.79],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75],
+          "lastOffsetOfLongestContinuousResponseM": 1.75
+        },
+        {
+          "ray": "south",
+          "sourceBankEPSG": [669049.48, 6611004.575],
+          "testedQuarterMetres": 25,
+          "respondingOffsetsM": [-3, -2.75, -2.5, -2.25, -2, -1.75, -1.5, -1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25],
+          "lastOffsetOfLongestContinuousResponseM": 1.25
+        }
+      ]
+    }
+  },
+  "comparison": {"path": "docs/courses/images/tjusta-h09-pond-r3-r4.jpg", "sha256": "747a3df2ed60b6b2f90a3bfffd03c0c328cfa877cade73a5580c1c070ac7b92c"},
+  "qualification": "Four flights and the terrain establish the pond. Water depth, seasonal level, and the precise edge beneath vegetation remain unresolved. The new pack retains its source seed height of 37.62 m. The reviewed outline-ground estimate is 37.70 m. The standard pack writer applies the calibrated ring and preserves the seed body level.",
+  "mapCamera": "Both phases use the native 1,152 by 768 player with the standard side panel folded and the ordinary relief setting. A fixed camera flight retains the registered 48-degree vertical perspective as the terrain tiles stream. Only the camera is fixed.",
+  "shoreProfileMethod": "On the calibrated perimeter take the first intersection of each cardinal ray from the source centre. Project stations at 0.25 m intervals to the overhead view. Positive offsets lie outside the traced shore. Each responding offset satisfies the single-pixel map colour or Detailed sheet-suppression rule. Raster filtering, shadows and crowns affect these tests.",
+  "shoreInterpretation": "The continuous Detailed response ends 0.25 m inside the east and north source banks, 0.75 m outside on the west and on the south bank. A single farther western pixel at +2.75 m responds after a 2 m gap. Lätt shoreline colour reaches 0.75 to 1.75 m beyond the traced edge on these four rays. The packed water record retains the 97-vertex ring.",
+  "bankVegetation": {
+    "candidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "projection": {"pos": [-49.9, 44.8, 246], "look": [-81, 38.5, 235.7], "mode": "tee"},
+    "method": "Find the single visible instanced mesh matching the ordinary reed population count and every position in the shared three-blade reed geometry. Repeat the normal view and hide only that mesh. Within 25 m of the source centre, project the world-space vertices of each individual triangle through the registered 48-degree camera. Check that projection against the twelve independently returned native station pixels. Count instances that respond on at least 6 pixels and 20% of their projected silhouette. The maximum colour difference must exceed 15 and the same-camera repeat by at least 8. Positive shore distance is landward.",
+    "projectionResidualMaximumPx": 0.0,
+    "rendererReferences": ["apps/golf/src/engine/ground-cover.mjs#reedBlades", "apps/golf/src/main.js#coverDrawn"],
+    "actualMeshPopulation": 3330,
+    "verticesPerClump": 9,
+    "membersWithin25m": 30,
+    "visiblyConfirmedClumps": 28,
+    "verticesAndOrigin": {"eyeLocal": [-49.896, 246.005], "centreEPSG": [669049.48, 6611014.79]},
+    "minMedianMax": {"heightM": [0.91, 1.52, 2.13], "projectedHeightPx": [19.71, 33.09, 60.66], "respondingPixels": [40.0, 129.0, 387.0], "shoreDistanceM": [0.24, 3.98, 9.04]},
+    "sourceFlights": ["2019-07-20T07:05:46Z", "2021-04-18T09:10:18Z", "2023-05-10T08:14:19Z", "2025-06-14T07:19:41Z"],
+    "sourceNirCrossBankOffsetsM": [-2, 0, 2, 4],
+    "sourceNirCrossBank": {
+      "east": {"edgeEPSG": [669059.25, 6611014.79], "nirByFlight": [[81, 152, 122, 130], [37, 113, 147, 151], [40, 84, 119, 130], [31, 74, 126, 118]]},
+      "north": {"edgeEPSG": [669049.48, 6611021.976], "nirByFlight": [[106, 163, 141, 132], [27, 102, 167, 163], [36, 97, 134, 132], [31, 65, 106, 129]]},
+      "west": {"edgeEPSG": [669042.0, 6611014.79], "nirByFlight": [[32, 70, 162, 167], [17, 22, 150, 81], [40, 33, 121, 116], [30, 65, 98, 100]]},
+      "south": {"edgeEPSG": [669049.48, 6611004.575], "nirByFlight": [[134, 115, 159, 177], [22, 46, 80, 71], [44, 91, 72, 81], [33, 60, 94, 96]]}
+    },
+    "largestVisibleExamples": [
+      {
+        "id": 1397,
+        "e": 669056.95,
+        "n": 6611010.15,
+        "shoreDistanceM": 0.24,
+        "heightM": 1.5,
+        "projectedHeightPx": 52.55,
+        "respondingPixels": 387,
+        "projectedSilhouettePixels": 489,
+        "nir3pxMedianByFlight": [140, 90, 82, 79]
+      },
+      {
+        "id": 1406,
+        "e": 669043.13,
+        "n": 6611005.21,
+        "shoreDistanceM": 4.11,
+        "heightM": 1.64,
+        "projectedHeightPx": 39.73,
+        "respondingPixels": 237,
+        "projectedSilhouettePixels": 313,
+        "nir3pxMedianByFlight": [141, 107, 100, 122]
+      },
+      {
+        "id": 1409,
+        "e": 669047.4,
+        "n": 6611000.51,
+        "shoreDistanceM": 4.57,
+        "heightM": 2.13,
+        "projectedHeightPx": 60.66,
+        "respondingPixels": 237,
+        "projectedSilhouettePixels": 614,
+        "nir3pxMedianByFlight": [95, 44, 75, 104]
+      },
+      {
+        "id": 1389,
+        "e": 669040.49,
+        "n": 6611014.79,
+        "shoreDistanceM": 1.51,
+        "heightM": 1.89,
+        "projectedHeightPx": 39.77,
+        "respondingPixels": 185,
+        "projectedSilhouettePixels": 253,
+        "nir3pxMedianByFlight": [162, 148, 119, 96]
+      },
+      {
+        "id": 1412,
+        "e": 669046.57,
+        "n": 6610997.99,
+        "shoreDistanceM": 7.19,
+        "heightM": 1.62,
+        "projectedHeightPx": 46.14,
+        "respondingPixels": 172,
+        "projectedSilhouettePixels": 439,
+        "nir3pxMedianByFlight": [163, 41, 93, 113]
+      },
+      {
+        "id": 1394,
+        "e": 669040.41,
+        "n": 6611011.87,
+        "shoreDistanceM": 1.36,
+        "heightM": 1.78,
+        "projectedHeightPx": 37.93,
+        "respondingPixels": 164,
+        "projectedSilhouettePixels": 222,
+        "nir3pxMedianByFlight": [151, 110, 109, 103]
+      }
+    ],
+    "normalRepeatReedsOffHashes": {
+      "normal": "d3c6962afcaadd7c2c0d64f88c0fb827e9521b9e019b34f1e40a8b25a13e3cba",
+      "repeat": "19f3794dabd6766f9320b50cf07025f503b99fdc0ee56d49cc1cdc5ab5d2d47d",
+      "without": "13abc1cee33c4cd7e01ff5613c570c031be8bd6ca3adc5f316c5392235a9e88f"
+    },
+    "interpretation": "All four orthophotos show a single basin. Trees and uneven vegetation border the west side. The east side has a far narrower margin beside maintained grass. Summer cover extends into the water; April 2021 exposes a continuous bank. The model scatters repeated tapered clumps around this margin. Their individual positions, species and 3D heights were never measured by the overhead imagery. The water surface stays drawn during the reed-only control.",
+    "disposition": {
+      "kind": "needs-data",
+      "source": "Four dated registered RGB and near-infrared orthophotos, and the isolated Detailed reed-mesh control",
+      "next": "Use a registered ground-level or low oblique view to establish marginal vegetation height and form at Hole 9 before authoring a site-specific distribution. The repeated three-triangle silhouettes belong to the shared Detailed reed renderer."
+    }
+  }
+}

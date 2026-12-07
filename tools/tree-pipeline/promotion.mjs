@@ -6,6 +6,7 @@ import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { loadGroundConfig } from './config.mjs';
 import { gateReport } from './benchmark.mjs';
 import { readReceipt } from './receipts.mjs';
+import { treeLandmarks } from './landmarks.mjs';
 
 /** Reuse the owner's historical decision only over the same placed trees and stands. */
 export function sameVegetation(previous, candidate, readPrevious, readCandidate) {
@@ -42,6 +43,9 @@ export function previouslyAccepted(root, groundId, publicRoot, candidateRoot, re
 
 export function treePromotion(root, groundId, { publicRoot, candidateRoot, vegetation }) {
   if (!vegetation?.reviewed && vegetation?.reviewMode !== 'reviewed-candidates-v1') return { status: 'automatic' };
+  const landmarks = treeLandmarks(root, groundId, candidateRoot);
+  const missed = landmarks?.checks.filter(row => !row.ok) ?? [];
+  if (missed.length) throw Error(`${groundId}: reviewed tree landmarks differ at ${missed.map(row => row.id).join(', ')}; see ${landmarks.file}`);
   const ctx = loadGroundConfig(root, groundId);
   const gate = gateReport(ctx);
   const history = ctx.config.historicalTreeAcceptance;

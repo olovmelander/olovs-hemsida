@@ -1,0 +1,43 @@
+{
+  "scope": "Public incumbent, independent of the local reference candidate. The two tours used anonymous isolated browser storage.",
+  "base": "https://banvy.olovmelander.workers.dev/",
+  "fieldEndedUtc": "2026-12-07T04:29:26.161341+00:00",
+  "identityRecheckedUtc": "2026-12-07T04:44:56.835048+00:00",
+  "groundSha256": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e",
+  "courseSha256": "e15452f57801e1754369a433422beacd44bf11d559bd4de452f0124e9677d849",
+  "packSha256": "e1d711dbaaafba6dd3cb72710f48895995617069c2870f4c316a950e74b74ffd",
+  "liveHardware": {
+    "command": "node tools/check-live-course.mjs --base https://banvy.olovmelander.workers.dev/ --ground tjusta --control veckefjarden",
+    "passed": 14,
+    "logSha256": "bafd6e0f3630e3642db14492024dc141755436c874692cedcce54b29d7a8afbc"
+  },
+  "field": {
+    "command": [
+      "node",
+      "tools/check-map-field.mjs",
+      "--url",
+      "https://banvy.olovmelander.workers.dev/",
+      "--slug",
+      "tjusta"
+    ],
+    "exit": 1,
+    "passedAssertionsBeforeAndAfterSeparateScenarios": 180,
+    "onlineFailure": "The saved-rounds back control [data-rounds-back] was hidden for the full 30-second click deadline immediately after the test confirmed that a held press removed only the selected round.",
+    "offline": "The independent offline scenario completed including cached restart, walking with GPS, shot guidance and no console errors.",
+    "logSha256": "1b9ba789fe4d9a9086ce6bb1a3c4d174f0d5af693b643e9c92c645b0bd4a2899"
+  },
+  "providerAtRecordedObservation": {
+    "versionId": "5aec8c78-bb6e-4d5c-9dae-bc9b559153e4",
+    "sharePercent": 100,
+    "deployedAtUtc": "2026-12-07T00:00:07.393657Z",
+    "uploadedAtUtc": "2026-12-07T00:00:05.734168Z",
+    "source": "wrangler",
+    "workerScriptEtag": "1e88785736210057773412f174b8443c81630dfea949a3fb6f5aecba871957b3",
+    "hasCourseReleaseShaBinding": false
+  },
+  "guardedMainRun": "https://github.com/olovmelander/olovs-hemsida/actions/runs/47747824124",
+  "earlierHardwareDataAndPublicJSMatch": {
+    "cleanCommit": "81c54907425256af5ed7df5981c60d4de8f3faba",
+    "modulesAndEntry": 183
+  }
+}
