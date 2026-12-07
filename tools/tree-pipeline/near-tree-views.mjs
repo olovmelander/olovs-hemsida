@@ -37,10 +37,11 @@ export async function captureNearTreeViews(ctx, publicRoot, base, sites, dir) {
         const [, response] = await Promise.all([page.goto(url.href, { waitUntil: 'domcontentloaded' }), manifest]);
         if (sha256(await response.body()) !== ref.sha256) throw Error(slug + ' served a different ground');
         await page.waitForFunction(
-          (mode) =>
-            mode === 'map'
-              ? window.V3DMap?.stats().frames > 1
-              : window.V3D?.harness && document.querySelector('#boot.done'),
+          (mode) => {
+            const boot = document.getElementById('boot');
+            const ready = mode === 'map' ? window.V3DMap?.stats().frames > 1 : window.V3D?.harness;
+            return ready && (!boot || (boot.classList.contains('done') && Number(getComputedStyle(boot).opacity) === 0));
+          },
           mode
         );
         for (const site of selected) {
