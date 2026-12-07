@@ -9437,31 +9437,47 @@
   },
   "doubts@tjusta-site-clubhouse-terrace-map": {
    "reason": "Phone map panel, upper left beyond the main barn roof: a raised, pointed mound textured as grey gravel sticks up out of the gravel yard. In the matching detailed terrace view the same yard is flat, so this looks like a terrain spike or a gravel texture painted onto a grass hump.",
-   "resolution": null,
-   "fault": "The source laser measured a 1.6 m local rise beside the stored materials. Its class-2 returns do not reveal the ground underneath the old stock. The separate photographed upright silo and mast also require models in the replacement candidate.",
+   "resolution": "The laser also records the rise in the photographed storage yard. Its height and position and the separate red silo and mast were checked against April 2025 footage and dated orthophotos. The two players show the measured structures from cameras containing their full extent. The substrate below the stored material remains unmeasured.",
+   "fault": null,
    "sheet": "tjusta-site-clubhouse-terrace-map",
-   "previousSheetSha256": "cad18d22cfeb024a42a48e4e4e6a8251cf415e3110622ecf8ecdf93bf6ea8fdb"
+   "previousSheetSha256": "cad18d22cfeb024a42a48e4e4e6a8251cf415e3110622ecf8ecdf93bf6ea8fdb",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-player.json",
+    "sha256": "0756eb463c4f83b12de7a5d964625cf8d2a0159318b57b81781238afa1c9a9cd"
+   }
   },
   "doubts@tjusta-site-clubhouse-map": {
    "reason": "Phone map panel, gravel yard between the grey hall and the main barn (left of centre, above the clubhouse): a grey gravel-textured hump rises out of the yard. The detailed clubhouse view shows that yard flat. This is probably the same terrain or texture fault seen on the terrace map sheet.",
-   "resolution": null,
-   "fault": "The source laser measured a 1.6 m local rise beside the stored materials. Its class-2 returns do not reveal the ground underneath the old stock. The separate photographed upright silo and mast also require models in the replacement candidate.",
+   "resolution": "The laser also records the rise in the photographed storage yard. Its height and position and the separate red silo and mast were checked against April 2025 footage and dated orthophotos. The two players show the measured structures from cameras containing their full extent. The substrate below the stored material remains unmeasured.",
+   "fault": null,
    "sheet": "tjusta-site-clubhouse-map",
-   "previousSheetSha256": "a7f82baf5be122d6c5d15fec66849e20c75d7e9f37ab0859a223affacfff4715"
+   "previousSheetSha256": "a7f82baf5be122d6c5d15fec66849e20c75d7e9f37ab0859a223affacfff4715",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-player.json",
+    "sha256": "0756eb463c4f83b12de7a5d964625cf8d2a0159318b57b81781238afa1c9a9cd"
+   }
   },
   "doubts@tjusta-h02-approach": {
    "reason": "Detailed approach, background left of the green: a long, straight, raised embankment with a sharp crest runs across the open field toward the treeline. In the photograph on the h02 sheet this area is a flat field edge with no ridge, so the terrain step looks artificial.",
-   "resolution": null,
-   "fault": "The 35 camera rays agree with the surveyed terrain within 4 cm. The real ridge is wooded: the compiler dropped four field islands, removing canopy at all seven measured crest stations. Restore the mapped island, regenerate vegetation and verify the replacement photographs.",
+   "resolution": "The rebuilt agricultural polygon retains the surveyed woodland island. Both actual players now show the wooded ridge. On the Detailed crop 7,198 of 7,511 terrain and tree pixels changed, and zero of 11,700 untouched control pixels changed. The original surveyed ground surface was retained.",
+   "fault": null,
    "sheet": "tjusta-h02-approach",
-   "previousSheetSha256": "31c3054d43d036c013e840bf901e709199bc267fa2e886d3edd804c6084c9b21"
+   "previousSheetSha256": "31c3054d43d036c013e840bf901e709199bc267fa2e886d3edd804c6084c9b21",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-02-woodland-players.json",
+    "sha256": "d8729ac4013fd1b4c58ceead89e11241e61c6815567c3fe5cc65c348baf1436d"
+   }
   },
   "doubts@tjusta-h02": {
    "reason": "Detailed approach panel: the same artificial-looking straight ridge or step runs across the field behind and left of the green. The traced photograph shows only a flat field boundary there.",
-   "resolution": null,
-   "fault": "The 35 camera rays agree with the surveyed terrain within 4 cm. The real ridge is wooded: the compiler dropped four field islands, removing canopy at all seven measured crest stations. Restore the mapped island, regenerate vegetation and verify the replacement photographs.",
+   "resolution": "The rebuilt agricultural polygon retains the surveyed woodland island. Both actual players now show the wooded ridge. On the Detailed crop 7,198 of 7,511 terrain and tree pixels changed, and zero of 11,700 untouched control pixels changed. The original surveyed ground surface was retained.",
+   "fault": null,
    "sheet": "tjusta-h02",
-   "previousSheetSha256": "ac500700fff28c253722a8a9ffdce9763c0a174dc42859f563e5b3f7ec365a87"
+   "previousSheetSha256": "ac500700fff28c253722a8a9ffdce9763c0a174dc42859f563e5b3f7ec365a87",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-02-woodland-players.json",
+    "sha256": "d8729ac4013fd1b4c58ceead89e11241e61c6815567c3fe5cc65c348baf1436d"
+   }
   },
   "cannotTell@tjusta-h08-approach": {
    "reason": "Detailed approach: a very close conifer and dense trees fill the right third of the frame and frame the green tightly. The dated photograph is too coarse to confirm whether trees really stand this close to the right of the approach line.",
@@ -9652,46 +9668,80 @@
  "doubts": {
   "tjusta-h03": {
    "reason": "Phone map panel: along the left side of the play line (the east side in the north-up photo), from roughly 40 m to 110 m off the tee, the map shows open rough with only one tree group near the green. The dated photo shows dense tree cover and forest edge about 12-35 m left of the line along that stretch, and the detailed overhead panel shows a large tree cluster in the same place. The phone map appears to be missing those trees.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The laser confirms tall trees east of the route. All 14 tree bases in the stated corridor are in the phone rendering buffers. Twelve project left of its 412-pixel view. The same aim at 1.8 times the distance shows all 14. Removing just these 14 changes 44,160 native pixels with zero change in the mirrored and play-line controls.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-03-phone-woodland.json",
+    "sha256": "8be089dfd6c4668a92a94c347d911348329302b581f8366735b5620cbc3932e6"
+   }
   },
   "tjusta-h08": {
    "reason": "Drainage ditch crossing the hole about 115-130 m from the tee: in the dated photo the ditch is traced in blue as one continuous diagonal running from south-west of the corridor across the play line and on to the north-east. In the phone map the ditch is broken. The right-hand segment starts at the play line (127 m label), but the left-hand segment only begins about 60 m further on, beside the fairway. The detailed overhead panel likewise shows separate disconnected ditch pieces, with an L-bend on the right, instead of a continuous diagonal.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The dated photo annotates all 34 endpoints of the measured vegetated channel tan. Across the playing line 22 of 22 grass stations remain dry. The blue 127 m distance badge covers its centre. With just the labels hidden, all 15 interior samples are dry and all 40 wetted flanking controls still read blue. Detailed draws the same dry interval and downstream bend.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks-4e6450e4b475-ade237dc5d93-26c51e2cf8f8.json",
+    "sha256": "b91f461dd7a33e630f376d6e6d942ba103fb4ecd834f1b390b9e13eb96d8a2a0"
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Left of the grey hall at about x=60-100, y=230-285 there is a dark, vertically smeared blob on the snow beside the small trees. It looks like a stray shadow or texture fault, not a real object.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The marked 41 by 56 pixel area repeats the release view at 0.9934 correlation. Hiding trees removes its elevated canopy. The lower diagonal mark survives both tree and sun-shadow removal and disappears when only terrain snow on slopes changes. The photographed mark follows the ground.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-and-hole-11-release-26c51e2c.json",
+    "sha256": "b1ec3953a30eef541952f9cd44c87dfad82a1bc6d42a6900899d00c0fd8a5b93"
+   }
   },
   "tjusta-winter-play": {
    "reason": "Tee view in snow: there are elongated dark-green smears on the snow surface left of the tee (about x=95-150, y=340-360 and x=0-40, y=320-330) and on the right slope (about x=1220-1270, y=335-345). They look like stretched or half-buried shrub geometry, not plausible winter vegetation.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Both left rectangles respond to the trees and the underlying ground-snow slope. The right-hand mark changes zero of 561 pixels when trees or shadows are removed but 488 when only the snow slope response changes. The same-camera repeat changes zero right-hand pixels. The two sides have different physical contributors.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-and-hole-11-release-26c51e2c.json",
+    "sha256": "b1ec3953a30eef541952f9cd44c87dfad82a1bc6d42a6900899d00c0fd8a5b93"
+   }
   }
  },
  "cannotTell": {
   "tjusta-h06": {
    "reason": "Dated photo panel: a grey-roofed, roughly round structure with bare ground around it sits about 40 m west-north-west of the green. Nothing appears there in the detailed overhead or the approach. From the photo alone I cannot tell whether it is a small building or shelter that should be modelled or just a rock outcrop.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The grey shape is on a gravel access spur in a working storage clearing. It changes from connected north–south lobes in July 2019 and April 2021 to pale ground and tracks in May 2023 and separate heaps in June 2025. None has a consistent roof or eave. No permanent shelter is supported at this site.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-06-storage-and-hole-09-pond.json",
+    "sha256": "b2cfd6176997c4a5938f8beefbb940cac2412f800454b8e96374540312ae731f"
+   }
   },
   "tjusta-h09": {
    "reason": "Dated photo panel: a dark, irregular patch lies just west of the fairway at about mid-hole (left half x~55, y~425 in the native photo). It looks like a small pond but is not traced as water, and neither renderer shows it. I cannot tell from the images whether it is open water.",
    "resolution": null,
-   "fault": null
+   "fault": "All four official flights show a real pond immediately west of the fairway. Its water persists across the spring and summer photographs. The nearest prior source pond is 356.62 m away. This candidate omits it in both modes. Rebuild the photographed body, check its native players, and submit new sheets."
   },
   "tjusta-h11": {
    "reason": "The phone map and dated photo place a pond about 100 m south-west of the green (right of and slightly behind the green). The detailed approach shows no water there, only fairway and rough. I cannot tell whether the pond is hidden by terrain at that camera angle or is missing from the detailed renderer.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The existing pond mesh has 3,410 vertices in the actual Detailed player. All project beyond the right edge of the recorded 80 m approach, the closest by 207.26 pixels. The map and the overhead source show a wider field of view.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/winter-and-hole-11-release-26c51e2c.json",
+    "sha256": "b1ec3953a30eef541952f9cd44c87dfad82a1bc6d42a6900899d00c0fd8a5b93"
+   }
   },
   "tjusta-h15": {
    "reason": "Dated photo panel: where the ditch crosses the play line about 120 m from the tee, it is traced in tan (drainage context, open water unconfirmed) between two blue segments. The phone map shows a gap in the ditch around the play line, and its left segment runs straight left instead of turning back toward the tee as the photo's ditch does. I cannot tell from the images whether the crossing should be shown as open water.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Four flights show grass on the documented crossing. The photographed crossing is tan with zero blue. All twelve visible unoccluded stations on the western reach hit map water. Only 25.12 of its 122.11 m fit the native phone view. The major 67-degree bend lies 63 pixels beyond the left edge. Seasonal water under trees is unverified.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks-4e6450e4b475-ade237dc5d93-26c51e2cf8f8.json",
+    "sha256": "b91f461dd7a33e630f376d6e6d942ba103fb4ecd834f1b390b9e13eb96d8a2a0"
+   }
   }
  },
- "open": {}
+ "open": {
+  "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
+  "canonical-frame": "Distributed surveyed ground controls are needed to verify the course frame on the playing ground.",
+  "release-review": "The blind review found a missing pond beside hole nine. A fresh capture and independent review are due on its replacement. Automatic tree placement also misses the independent recall requirement.",
+  "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
+  "surface-intake-pending": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements. Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
+ }
 }
