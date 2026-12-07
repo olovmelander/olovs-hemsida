@@ -27,7 +27,7 @@ export const COURSE_MODEL_PATHS = Object.freeze({
 // Keep the immutable migration candidates fail-closed even when CI has to
 // reconstruct a model from an already committed legacy course model.
 export const COURSE_MODEL_SHA256 = Object.freeze({
-  tjusta: 'd2acb6f9452a8f1d37f9e969b7c23794b9f79a38439b651afa427bab820bf6f7',
+  tjusta: 'ce84e9a0c5ea771cbf8b571fa2f8630d01ea191725d4a1adca93af9c82b5850c',
   'bro-hof-stadium': '0089d6a8c49d2e140e0b218a9d30f32f62d4d2794a02634fe665665763b2afe9',
   'bro-hof-castle': 'd03f442d98a0aba47f004f8d33e7bd558d5b3a764824b5e6f0b2e234908ab042',
   tortuna: 'de4db215cfb5a918566eb5cd7042b2b5376a3dd2061105d3a5b193585376cd2a',
