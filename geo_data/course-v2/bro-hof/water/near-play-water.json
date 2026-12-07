@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "inputsSha256": "cd1be549c4b7a62616134f820130161ab6b8255b7c54f57fbed9c345a83e733a",
+  "rules": {
+    "corridorMetres": 80,
+    "metresPerPixel": 1,
+    "probability": 0.8,
+    "shareOfObservedYears": 0.6666666666666666,
+    "minimumAreaM2": 28,
+    "minimumInteriorRadiusM": 2,
+    "shoreAllowanceM": 5,
+    "roofOverlap": 0.9
+  },
+  "years": [
+    2021,
+    2025
+  ],
+  "corridorM2": 1922315,
+  "measuredM2": 1922315,
+  "components": [],
+  "calibrationModelsSha256": "cff687a0b911c72139438038a6c66105f11ce79b06bb702cfb5a8a16890fbb3e"
+}
