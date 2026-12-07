@@ -18,6 +18,8 @@ node tools/water-trace.mjs --ground <id> --resolve <id>="why" | --fault <id>="wh
 node tools/water-trace.mjs --ground <id> --check [--looked]
 ```
 
+A run restricted with `--body` produces diagnostic sheets for those bodies. Recording a ground requires the complete trace. Run the first command again without the body selector, then review and record it. The recorder checks every current traced, merged and untraced ID before replacing the ground file.
+
 The driver gathers the job from the published ground: every layout's pack, its water matched across the
 layouts, the runtime's own level for each body (`shoreLevel`, as the boot reads it) and the published ground
 under a window round each. The seeds are the rings each layout's builder made, read from the model the card names

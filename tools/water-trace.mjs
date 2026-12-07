@@ -661,11 +661,30 @@ async function trace({ groundId, photosRoot, out, only }) {
     toLookAt: moved, sheets: path.relative(ROOT, path.join(out, 'sheets')), blind: path.relative(ROOT, path.join(out, 'blind')) }, null, 1));
 }
 
+/** Recording replaces the entire ground file, including the first and second looks. A targeted trace is diagnostic. */
+export function requireWholeWaterTrace(groundId, job, proposed, currentBodies) {
+  const recovery = `run node tools/water-trace.mjs --ground ${groundId} without --body, then review and record the full trace`;
+  if (!job || job.groundId !== groundId || proposed.groundId !== groundId)
+    throw new Error(`${groundId}: missing or mismatched water trace job; ${recovery}`);
+  if (job.trace != null)
+    throw new Error(`${groundId}: --record would replace the whole water record with a targeted trace (${job.trace.join(', ')}); ${recovery}`);
+  const expected = new Set(currentBodies.map(body => body.id));
+  for (const [label, rows] of [['job', job.bodies], ['proposal', [...proposed.bodies, ...proposed.untraced]]]) {
+    const actual = new Set(rows.map(body => body.id));
+    const missing = [...expected].filter(id => !actual.has(id));
+    const unexpected = [...actual].filter(id => !expected.has(id));
+    if (missing.length || unexpected.length || actual.size !== rows.length)
+      throw new Error(`${groundId}: water ${label} does not cover the current bodies (${rows.length} records, ${expected.size} expected; missing ${missing.join(', ') || 'none'}; unexpected ${unexpected.join(', ') || 'none'}); ${recovery}`);
+  }
+}
+
 /** The first look, recorded: the proposed trace becomes the ground's record. A body whose look still held keeps what
  * that look saw, as the ring review keeps it, and the second look's answers stay with the bodies that did not move. */
 function recordLook(groundId, out, reviewer) {
   if (!(reviewer?.length >= 12)) throw new Error('--reviewer "<who, on what>" is needed');
   const proposed = json(path.join(out, 'traced-water.json')), previous = readRecord(groundId);
+  const jobFile = path.join(out, 'job.json');
+  requireWholeWaterTrace(groundId, fs.existsSync(jobFile) ? json(jobFile) : null, proposed, groundBodies(groundId, previous).bodies);
   const ids = new Set(proposed.bodies.map(b => b.id));
   const oldBodies = new Map((previous?.bodies ?? []).map(b => [b.id, b]));
   const owed = new Map(proposed.bodies.map(b => [b.id, previous ? sheetsOwed(previous.look, b, tilesDrawn(out, b.id), oldBodies.get(b.id)) : [b.id]]));

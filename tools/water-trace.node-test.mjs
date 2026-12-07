@@ -6,7 +6,7 @@ import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
-import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
+import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
 import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +43,19 @@ test('a newly compiled routing supplies the dry land, streams and play bounds be
       assert.deepEqual(candidate.vectorsBySlug.get(slug).holes[0].fairway.rings.at(-1), ring, 'runtime shore check uses its own routing');
     }
     assert.deepEqual(candidate.bodies.map(b => b.seed), control.bodies.map(b => b.seed), 'unchanged water seeds');
+  }
+});
+
+test('recording a targeted result cannot replace the other Tjusta or Bro Hof water bodies and looks', () => {
+  for (const groundId of ['tjusta', 'bro-hof']) {
+    const accepted = readRecord(groundId), bodies = [...accepted.bodies, ...accepted.untraced];
+    const job = { groundId, bodies, trace: null };
+    assert.doesNotThrow(() => requireWholeWaterTrace(groundId, job, accepted, bodies));
+    const single = accepted.bodies.at(-1), subset = { ...accepted, bodies: [single], untraced: [] };
+    assert.throws(() => requireWholeWaterTrace(groundId, { ...job, trace: [single.id] }, subset, bodies), /targeted trace.*without --body/);
+    assert.throws(() => requireWholeWaterTrace(groundId, job, subset, bodies), /proposal.*missing/);
+    assert.throws(() => requireWholeWaterTrace(groundId, { ...job, bodies: [single] }, subset, bodies), /job.*missing/);
+    assert.throws(() => requireWholeWaterTrace(groundId, null, subset, bodies), /missing or mismatched water trace job/);
   }
 });
 
