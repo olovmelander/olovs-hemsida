@@ -12,7 +12,7 @@
   "sandOutsideShare": 0.02
  },
  "surfaces": {
-  "tjusta": "f24a62866bf0a1d179f79ee0a1dca9ac127f508bf1a0cb8f1aa76bf103152d25"
+  "tjusta": "7ae6f17b8776042f8ec8671891639f06d1639435fbfcb2a760dc513bdfb9ddec"
  },
  "modelled": {
   "bunker": 14,
@@ -1152,20 +1152,6 @@
    "verdict": "a soil heap in the farm yard"
   },
   {
-   "kind": "bunker",
-   "at": [
-    669074.2,
-    6611315.1
-   ],
-   "areaM2": 5724.2,
-   "slug": "tjusta",
-   "hole": 18,
-   "metresFromHole": 17,
-   "on": null,
-   "id": "sand-081",
-   "verdict": "the farm yard and its gravel south of the barns"
-  },
-  {
    "kind": "waste_sand",
    "at": [
     669544.8,
@@ -1176,7 +1162,7 @@
    "hole": 5,
    "metresFromHole": 58,
    "on": null,
-   "id": "sand-082",
+   "id": "sand-081",
    "verdict": "the gravel yard by Kimstavägen east of the 5th"
   },
   {
@@ -1190,7 +1176,7 @@
    "hole": 6,
    "metresFromHole": 7.6,
    "on": null,
-   "id": "sand-083",
+   "id": "sand-082",
    "verdict": "the gravel service road south of the 6th green"
   },
   {
@@ -1204,7 +1190,7 @@
    "hole": 13,
    "metresFromHole": 22.3,
    "on": null,
-   "id": "sand-084",
+   "id": "sand-083",
    "verdict": "cleared bare ground south-west of the 13th tees, outside the course"
   },
   {
@@ -1218,22 +1204,8 @@
    "hole": 14,
    "metresFromHole": 9,
    "on": null,
-   "id": "sand-085",
+   "id": "sand-084",
    "verdict": "the gravel road along the wood edge by the 8th green"
-  },
-  {
-   "kind": "waste_sand",
-   "at": [
-    669073.8,
-    6611314.2
-   ],
-   "areaM2": 7297,
-   "slug": "tjusta",
-   "hole": 16,
-   "metresFromHole": 12.7,
-   "on": null,
-   "id": "sand-086",
-   "verdict": "the farm yard round the barns"
   },
   {
    "kind": "bunker",
@@ -1246,7 +1218,7 @@
    "hole": 1,
    "metresFromHole": 16.3,
    "on": "a road or a path",
-   "id": "sand-087",
+   "id": "sand-085",
    "verdict": "gravel path by the car park"
   },
   {
@@ -1260,7 +1232,7 @@
    "hole": 5,
    "metresFromHole": 23.3,
    "on": "a shore",
-   "id": "sand-088",
+   "id": "sand-086",
    "verdict": "dry reed bank of the wetland east of the 5th"
   },
   {
@@ -1274,7 +1246,7 @@
    "hole": 10,
    "metresFromHole": 58.8,
    "on": "a building",
-   "id": "sand-089",
+   "id": "sand-087",
    "verdict": "gravel by a farm house"
   },
   {
@@ -1288,8 +1260,22 @@
    "hole": 10,
    "metresFromHole": 22.4,
    "on": "a road or a path",
-   "id": "sand-090",
+   "id": "sand-088",
    "verdict": "gravel path west of the farm"
+  },
+  {
+   "kind": "bunker",
+   "at": [
+    669074.2,
+    6611315.1
+   ],
+   "areaM2": 5724.2,
+   "slug": "tjusta",
+   "hole": 18,
+   "metresFromHole": 17,
+   "on": "a practice surface",
+   "id": "sand-089",
+   "verdict": "the farm yard and its gravel south of the barns"
   },
   {
    "kind": "waste_sand",
@@ -1302,7 +1288,7 @@
    "hole": 10,
    "metresFromHole": 61.5,
    "on": "a building",
-   "id": "sand-091",
+   "id": "sand-090",
    "verdict": "the roof of a farm house west of the barn"
   },
   {
@@ -1316,8 +1302,22 @@
    "hole": 10,
    "metresFromHole": 35.8,
    "on": "a building",
-   "id": "sand-092",
+   "id": "sand-091",
    "verdict": "the roof of a farm house south of the yard"
+  },
+  {
+   "kind": "waste_sand",
+   "at": [
+    669073.8,
+    6611314.2
+   ],
+   "areaM2": 7297,
+   "slug": "tjusta",
+   "hole": 16,
+   "metresFromHole": 12.7,
+   "on": "a practice surface",
+   "id": "sand-092",
+   "verdict": "the farm yard round the barns"
   }
  ],
  "before": {
