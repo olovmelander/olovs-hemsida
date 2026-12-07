@@ -50,6 +50,22 @@ export function blindFolderProblems(folder) {
   return problems;
 }
 
+/** Copy the verified native panels that the reviewer would otherwise see only in a composite. */
+export function copyBlindReleasePictures(sheets, folder, report) {
+  const fullSheets = new Set(report.sheets.map(sheet => sheet.sha256));
+  const native = path.join(folder, 'native');
+  fs.mkdirSync(native, { recursive: true });
+  for (const sheet of report.sheets) {
+    fs.copyFileSync(path.join(sheets, sheet.file), path.join(folder, sheet.file));
+    if (sheet.panels.length < 2) continue;
+    for (const panel of sheet.panels) {
+      if (fullSheets.has(panel.sha256)) continue;
+      const name = sheet.id + '-' + panel.role + path.extname(panel.file);
+      fs.copyFileSync(path.join(sheets, panel.file), path.join(native, name));
+    }
+  }
+}
+
 export const briefOf = text => text.replace(/^---[\s\S]*?\n---\n/, '').trim();
 
 /** Give the independent reviewer only the identified JPEGs. Source paths and panel metadata stay with the builder. */
@@ -84,7 +100,11 @@ async function main() {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-blind-review-'));
   const problems = blindFolderProblems(folder);
   if (problems.length) throw new Error(`the review would not be blind: ${problems.join('; ')}`);
-  for (const sheet of report.sheets) fs.copyFileSync(path.join(sheets, sheet.file), path.join(folder, sheet.file));
+  if (rings) {
+    for (const sheet of report.sheets) fs.copyFileSync(path.join(sheets, sheet.file), path.join(folder, sheet.file));
+  } else {
+    copyBlindReleasePictures(sheets, folder, report);
+  }
   const brief = briefOf(fs.readFileSync(path.join(ROOT, rings ? '.claude/agents/ring-reviewer.md' : '.claude/agents/course-reviewer.md'), 'utf8'));
   const keys = report.sheets.map(s => rings ? s.file : s.id);
   const prompt = `${brief}\n\n## This review\n\nThe sheets are the ${report.sheets.length} .jpg files in your working folder (${keys.join(', ')}). `
