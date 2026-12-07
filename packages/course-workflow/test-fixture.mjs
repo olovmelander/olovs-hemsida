@@ -40,8 +40,8 @@ export function emptyRepository() {
   fs.writeFileSync(path.join(root, 'implementation/adapter.mjs'), '// synthetic adapter v1\n');
   return root;
 }
-export function buildCandidateFixture(root, { objects = [] } = {}) {
-  const w = workflowTemplate({ groundId: 'fixture-ground', name: 'Synthetic workflow fixture', courses: [{ slug: 'fixture-main', holes: 2 }] });
+export function buildCandidateFixture(root, { objects = [], groundId = 'fixture-ground', playerFrame } = {}) {
+  const w = workflowTemplate({ groundId, name: 'Synthetic workflow fixture', courses: [{ slug: 'fixture-main', holes: 2 }] });
   w.watch = ['implementation'];
   for (const stage of STAGES) {
     const script = `implementation/${stage}.mjs`, output = `output/receipts/${stage}.json`;
@@ -50,15 +50,15 @@ export function buildCandidateFixture(root, { objects = [] } = {}) {
   }
   const source = sourceTemplate(root, w, [16, 59, 16.1, 59.1]);
   writeJson(root, `course-workflows/${w.groundId}/intake-plan.json`, intakePlan(w, [16, 59, 16.1, 59.1]));
-  const origin = { easting: 600000.5, northing: 6600000.5, heightRH2000: 20 };
+  const origin = { ...(playerFrame?.legacyOriginEpsg3006 ?? { easting: 600000.5, northing: 6600000.5 }), heightRH2000: 20 };
   source.canonicalFrame.originStatus = 'approved';
   source.canonicalFrame.origin = origin;
   source.blockers = [];
   for (const s of source.sources) { s.lifecycle = 'acquired'; s.acquiredAt = '2026-09-01'; s.capturedAt = '2026-09-01'; s.checksum = digest('synthetic source'); s.checksumReason = null; }
   writeJson(root, w.sourceManifest, source);
-  writeJson(root, 'course-workflows/fixture-ground/workflow.json', w);
+  writeJson(root, `course-workflows/${groundId}/workflow.json`, w);
   const frame = { compoundCrs: 'EPSG:5845', horizontalCrs: 'EPSG:3006', verticalCrs: 'EPSG:5613', origin,
-    axisMapping: source.canonicalFrame.axisMapping, fingerprint: digest('synthetic frame') };
+    axisMapping: source.canonicalFrame.axisMapping, fingerprint: playerFrame?.frameFingerprint ?? digest('synthetic frame') };
   const bounds = { minEasting: origin.easting - 8192, maxEasting: origin.easting + 8192,
     minNorthing: origin.northing - 8192, maxNorthing: origin.northing + 8192, minHeightRH2000: 20, maxHeightRH2000: 20 };
   const resources = new Map(), tiles = [];
@@ -88,8 +88,15 @@ export function buildCandidateFixture(root, { objects = [] } = {}) {
     for (const tile of tiles) tile.layers.objects = compiled.layers.get(tile.id) ?? null;
     for (const chunk of compiled.chunks) resources.set(chunk.reference.url, chunk.bytes);
   }
+  const ring = (x, z) => [[x, z], [x + 2, z], [x + 2, z + 2], [x, z + 2]];
+  const holes = [1, 2].map(n => ({
+    n, par: 3, line: [[-60 * n, 35], [-60 * n, -95]],
+    green: { ring: ring(-60 * n, -95), c: [-60 * n + 1, -94] },
+    tees: { pads: [] }, fairways: [], bunkers: [],
+  }));
+  const vectors = { holes, scenery: { greens: [], tees: [], range: [] }, infra: {}, veg: {}, water: [] };
   const fallback = writePack({ slug: 'fixture-main', geo: {}, hf0: {}, hf1: {},
-    streams: [deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.from('{}'))] });
+    streams: [deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.alloc(8)), deflateRawSync(Buffer.from(JSON.stringify(vectors)))] });
   const graph = emitGroundGraph({ compilation: { groundId: w.groundId, courseSlugs: ['fixture-main'], resources, tiles, bounds,
     shell: chunk('shell', bounds, 64) }, frame, sourceManifestSha256: fileDigest(root, w.sourceManifest),
     course: { slug: 'fixture-main', name: w.name, holes: [1, 2].map(n => ({ number: n, par: 3, strokeIndex: n,
@@ -102,15 +109,15 @@ export function buildCandidateFixture(root, { objects = [] } = {}) {
   fs.writeFileSync(safePath(root, `${w.publicRoot}/courses/fixture-main/pack.bin`), fallback);
   w.stages.assemble.outputs.push(w.publicRoot);
   w.stages.validate.inputs.push(`${w.publicRoot}/courses/v2-index.json`);
-  writeJson(root, 'course-workflows/fixture-ground/workflow.json', w);
+  writeJson(root, `course-workflows/${groundId}/workflow.json`, w);
   runThrough(root, w, 'validate');
   const c = candidate(root, w);
   const review = reviewTemplate(w, c.candidateDigest);
   fs.writeFileSync(safePath(root, 'implementation/evidence.txt'), 'SYNTHETIC TEST EVIDENCE ONLY');
   // Evidence is deliberately outside the watched implementation in real use.
   // Exclude this one from the fixture implementation identity by moving it.
-  fs.renameSync(safePath(root, 'implementation/evidence.txt'), safePath(root, 'course-workflows/fixture-ground/evidence.txt'));
-  const evidence = [{ path: 'course-workflows/fixture-ground/evidence.txt', sha256: fileDigest(root, 'course-workflows/fixture-ground/evidence.txt') }];
+  fs.renameSync(safePath(root, 'implementation/evidence.txt'), safePath(root, `course-workflows/${groundId}/evidence.txt`));
+  const evidence = [{ path: `course-workflows/${groundId}/evidence.txt`, sha256: fileDigest(root, `course-workflows/${groundId}/evidence.txt`) }];
   for (const g of Object.values(review.gates)) Object.assign(g, { status: 'passed', reviewer: 'Synthetic test', reviewedAt: '2026-09-01T12:00:00Z', notes: 'Synthetic evidence, not a real course approval.', evidence });
   for (const h of review.holes) for (const r of Object.values(h.categories)) Object.assign(r, { status: 'reviewed', notes: 'Synthetic fixture category inspected.', evidence });
   review.performance = ['webgpu', 'webgl2', 'mobile'].map(target => ({ target, device: 'Synthetic test device', scenario: 'Fixed test scene',

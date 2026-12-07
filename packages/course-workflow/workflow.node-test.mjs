@@ -14,6 +14,10 @@ import { plan, runThrough, runStage } from './runner.mjs';
 import { candidate, inspectGround, terrainErrors } from './audit.mjs';
 import { reviewErrors, releaseCheck } from './release.mjs';
 import { workerTreeAdmission } from '../../tools/check-worker-tree-admission.mjs';
+import { MAP_GROUND_FRAMES } from '../../apps/golf/src/map/map-frames.mjs';
+import { loadGroundConfig } from '../../tools/tree-pipeline/config.mjs';
+import { loadReference, samplePlayerPopulation, scoreWindows } from '../../tools/tree-pipeline/benchmark.mjs';
+import { publishedGround } from '../../tools/tree-pipeline/published-population.mjs';
 import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
 import { checkNewCourses } from './check-new.mjs';
 import { comparisonBase } from './comparison-base.mjs';
@@ -160,12 +164,15 @@ test('failed adapters and absent outputs never receive a successful receipt', t 
   assert.throws(() => runStage(root, w, 'sources'), /EEXIST/);
 });
 test('a retained tree gate blocks final admission even with a fully qualified mandatory candidate', t => {
-  const marks = Array.from({ length: 40 }, (_, i) => [600006 + (i % 8) * 11, 6600006 + Math.floor(i / 8) * 11]);
-  const trees = [...marks.slice(0, 39), [600094, 6600075]].map(([easting, northing], i) =>
-    treeRecord({ id: `tree-fixture-ground-${String(i + 1).padStart(6, '0')}`, groundId: 'fixture-ground', easting, northing,
+  // Both production planters require a registered map frame. The terrain, pack and trees here are synthetic.
+  const groundId = 'bro-hof', playerFrame = MAP_GROUND_FRAMES[groundId];
+  const { easting, northing } = playerFrame.legacyOriginEpsg3006;
+  const marks = Array.from({ length: 40 }, (_, i) => [easting + 6 + (i % 8) * 11, northing + 6 + Math.floor(i / 8) * 11]);
+  const trees = [...marks.slice(0, 39), [easting + 94, northing + 75]].map(([easting, northing], i) =>
+    treeRecord({ id: `tree-${groundId}-${String(i + 1).padStart(6, '0')}`, groundId, easting, northing,
     candidate: { heightMetres: 5, radiusMetres: 2 }, baseHeightRH2000: 20, sourceId: 'fixture-laser', capturedAt: '2021-04-17',
     truthZone: 'A', confidence: 0.9, subtype: 'broadleaf', typeConfidence: 0.95, play: 'near' }));
-  const root = repo(t), { w } = buildCandidateFixture(root, { objects: trees });
+  const root = repo(t), { w } = buildCandidateFixture(root, { objects: trees, groundId, playerFrame });
   assert.equal(releaseCheck(root, w).ready, true);
   const from = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const source = readJson(from, 'course-workflows/tjusta/trees.json');
@@ -198,9 +205,10 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
     }
   }
   const round = { ...config.rounds.at(-1), id: 'r3', methodName: 'r3-detector', sampleSuffix: '-r3' };
+  config.courseSlugs = w.courses.map(course => course.slug);
   config.rounds.push(round);
   config.activeRound = round.id;
-  config.publication.scope = [600000, 6600000, 600100, 6600090];
+  config.publication.scope = [easting, northing, easting + 100, northing + 90];
   writeJson(root, file, config);
   const save = (name, value) => {
     const rel = `${dir}/${name}`;
@@ -217,8 +225,18 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
       })) }),
     };
     const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
-    const detectorLockSha256 = save('detector-lock-r3.json', { referenceLockSha256: referenceLock });
-    save('benchmark-r3.json', { round: 'r3', referenceLock: hashes, detectorLockSha256, results: { 'r3-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } } });
+    const configured = loadGroundConfig(root, w.groundId);
+    const ctx = { ...configured, paths: { ...configured.paths, publicDir: safePath(root, w.publicRoot) } };
+    const reference = loadReference(ctx);
+    const sampled = samplePlayerPopulation(ctx, reference);
+    const playerPopulation = { methods: sampled.names, sha256: sampled.sha256 };
+    const publishedGroundManifest = publishedGround(ctx).groundManifestUrl;
+    const detectorLockSha256 = save('detector-lock-r3.json', {
+      referenceLockSha256: referenceLock, playerPopulation, populationGroundManifest: publishedGroundManifest,
+    });
+    const results = { 'r3-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } };
+    for (const name of sampled.names) results[name] = { unseen: scoreWindows(reference, sampled.methods[name], ['new']) };
+    save('benchmark-r3.json', { round: 'r3', referenceLock: hashes, detectorLockSha256, publishedGroundManifest, playerPopulation, results });
   };
   mark(readJson(root, `${dir}/reference-windows-r2.json`).windows[0].bbox);
   assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
@@ -240,6 +258,16 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   const qualified = releaseCheck(root, w);
   assert.deepEqual(qualified.errors, []);
   assert.equal(qualified.ready, true);
+  const receiptPath = `${dir}/pipeline/candidates.json`;
+  const receipt = readJson(root, receiptPath);
+  const groupPath = `${dir}/crown-group-review-r3.json`;
+  const groupSha = save('crown-group-review-r3.json', { groups: [{ bbox: config.publication.scope }] });
+  writeJson(root, receiptPath, { ...receipt, inputs: [{ path: groupPath, sha256: groupSha }],
+    result: { ...receipt.result, groupReview: groupPath } });
+  assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
+  fs.appendFileSync(safePath(root, groupPath), ' ');
+  assert.match(releaseCheck(root, w).errors.join('\n'), /crown group evidence changed/);
+  writeJson(root, receiptPath, receipt);
   const benchmarkName = 'benchmark-r3.json';
   const passing = readJson(root, `${dir}/${benchmarkName}`);
   const excepted = structuredClone(passing);
@@ -253,7 +281,7 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   save(benchmarkName, passing);
   writeJson(root, file, config);
   const sparseRoot = repo(t);
-  const sparse = buildCandidateFixture(sparseRoot, { objects: trees.slice(0, 1) });
+  const sparse = buildCandidateFixture(sparseRoot, { objects: trees.slice(0, 1), groundId, playerFrame });
   fs.cpSync(safePath(root, dir), safePath(sparseRoot, dir), { recursive: true });
   writeJson(sparseRoot, file, config);
   publishRows(sparseRoot, trees.slice(0, 1));
