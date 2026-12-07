@@ -18,7 +18,7 @@ import {
   PREFERENCE_KEYS, BAG_KEY, SETTINGS_KEY, TEE_KEY, ROUND_KEY, HOLE_KEY, liveRound, exportBackup, readBackup, restoreBackup, detailedParams, lastLaunch, launchUrl, mapDetail, mapLight, modeOfRoute,
   readFrameCap, readSettings, rememberLaunch, savedTee, settingsSummary, teeColour, withSettings, writeSettings,
   OFFLINE_PREFIX, offlineCourses, hasBackupUndo, undoBackup, writeText, replaceStoredValues, courseSessions,
-  RECENT_COURSES_KEY, recentLaunches,
+  RECENT_COURSES_KEY, recentLaunches, FAVORITE_CLUBS_KEY, readFavoriteClubs, nextFavoriteClubs,
 } from './settings-store.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -183,6 +183,13 @@ describe('the last way played', () => {
     expect(recentLaunches(st)).toEqual([{ slug: 'visby', at: 7 }]);
     expect(lastLaunch(st, courses).course.slug).toBe('visby');
   });
+  it('reads, toggles, and validates favorite clubs cleanly', () => {
+    expect(readFavoriteClubs(memory())).toEqual([]);
+    expect(readFavoriteClubs(memory({ [FAVORITE_CLUBS_KEY]: 'bad json' }))).toEqual([]);
+    expect(readFavoriteClubs(memory({ [FAVORITE_CLUBS_KEY]: JSON.stringify(['angso', 'angso', '../evil', 'bro-hof']) }))).toEqual(['angso', 'bro-hof']);
+    expect(nextFavoriteClubs(['angso'], 'bro-hof')).toEqual(['angso', 'bro-hof']);
+    expect(nextFavoriteClubs(['angso', 'bro-hof'], 'angso')).toEqual(['bro-hof']);
+  });
 });
 
 describe('the backup', () => {
@@ -213,6 +220,7 @@ describe('the backup', () => {
     [ROUND_KEY + ':visby', '{"version":1,"scores":{"1":{"strokes":"four"}}}'],
     [BAG_KEY, '{"clubs":[{"name":"Järn 7","carry":151},{"name":"Trasig"}]}'],
     [MAP_KEYS.handicap, '200'],
+    [FAVORITE_CLUBS_KEY, '["../evil"]'],
   ])('rejects an invalid record (%s) before changing any entry', (key, bad) => {
     const st = memory({ 'banvy-fps': '60' });
     const data = { 'banvy-fps': '30', [key]: bad };
