@@ -1,0 +1,826 @@
+{
+  "captured": "2026-12-07",
+  "sourceCandidate": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+  "archive": "e5bc363c2512-2GSBRI",
+  "ground": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+  "frame": "EPSG:3006; metres RH2000",
+  "hole2": {
+    "approachImage": "31c3054d43d036c013e840bf901e709199bc267fa2e886d3edd804c6084c9b21",
+    "eye": [
+      437.6854177512171,
+      32.67289497942828,
+      -686.7838078390788
+    ],
+    "method": "Project each named native pixel through the current Detailed camera, step 0.5 m to the first ground intersection, refine by bisection and sample the native 1 m DTM bilinearly. Compare each crest to the four native 2021 conifer canopy-height rasters, published 4 m stand cell and source land-use relation. Missing laser returns remain unknown.",
+    "dtmSource": "tjustabuild/mapping/trace-config.json",
+    "dtmSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "fullSource": "tjustabuild/mapping/context.geojson",
+    "fullSourceSha256": "2e95b4595bf7cbfd29b933848aee5eed0cb0e51946ddd211b4e0d0ec46613237",
+    "sourceRelation": "r401226",
+    "sourceInteriorRings": 4,
+    "woodlandAreaM2": 47522,
+    "worstNativeHeightDifferenceMetresRounded": 0.03999999999999915,
+    "rayStations": [
+      {
+        "screenX": 30,
+        "packedGroundSectionsRH2000": [
+          [
+            669445.7,
+            6612491.5,
+            14.18,
+            14.14
+          ],
+          [
+            669498.5,
+            6612251.5,
+            20.31,
+            20.31
+          ],
+          [
+            669502.1,
+            6612234.7,
+            19.79,
+            19.78
+          ],
+          [
+            669511.0,
+            6612194.2,
+            20.51,
+            20.52
+          ],
+          [
+            669512.9,
+            6612184.9,
+            19.47,
+            19.47
+          ]
+        ],
+        "crestScreenY": 255,
+        "laserMaximumMetresWithinFiveCells": 23.04,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 94,
+        "packedGroundSectionsRH2000": [
+          [
+            669492.7,
+            6612387.9,
+            14.0,
+            14.03
+          ],
+          [
+            669502.1,
+            6612330.3,
+            13.97,
+            14.0
+          ],
+          [
+            669527.6,
+            6612178.3,
+            20.21,
+            20.21
+          ],
+          [
+            669528.6,
+            6612171.7,
+            19.59,
+            19.59
+          ],
+          [
+            669529.4,
+            6612165.9,
+            18.5,
+            18.5
+          ]
+        ],
+        "crestScreenY": 262,
+        "laserMaximumMetresWithinFiveCells": 22.52,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 135,
+        "packedGroundSectionsRH2000": [
+          [
+            669512.9,
+            6612358.1,
+            14.05,
+            14.05
+          ],
+          [
+            669520.3,
+            6612300.7,
+            14.31,
+            14.32
+          ],
+          [
+            669534.7,
+            6612190.5,
+            18.82,
+            18.82
+          ],
+          [
+            669537.1,
+            6612171.7,
+            18.86,
+            18.86
+          ],
+          [
+            669538.1,
+            6612163.1,
+            17.95,
+            17.95
+          ]
+        ],
+        "crestScreenY": 264,
+        "laserMaximumMetresWithinFiveCells": 24.19,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 252,
+        "packedGroundSectionsRH2000": [
+          [
+            669562.5,
+            6612198.0,
+            14.19,
+            14.19
+          ],
+          [
+            669562.9,
+            6612173.8,
+            14.33,
+            14.33
+          ],
+          [
+            669563.1,
+            6612162.4,
+            14.21,
+            14.21
+          ],
+          [
+            669563.5,
+            6612138.6,
+            15.27,
+            15.27
+          ],
+          [
+            669563.8,
+            6612121.8,
+            15.49,
+            15.49
+          ]
+        ],
+        "crestScreenY": 286,
+        "laserMaximumMetresWithinFiveCells": 23.46,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 386,
+        "packedGroundSectionsRH2000": [
+          [
+            669605.0,
+            6612238.6,
+            13.82,
+            13.82
+          ],
+          [
+            669601.2,
+            6612208.6,
+            13.78,
+            13.78
+          ],
+          [
+            669592.3,
+            6612135.7,
+            17.92,
+            17.92
+          ],
+          [
+            669590.9,
+            6612124.8,
+            17.84,
+            17.84
+          ],
+          [
+            669590.1,
+            6612118.2,
+            17.08,
+            17.07
+          ]
+        ],
+        "crestScreenY": 275,
+        "laserMaximumMetresWithinFiveCells": 17.69,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 568,
+        "packedGroundSectionsRH2000": [
+          [
+            669670.5,
+            6612230.0,
+            13.71,
+            13.71
+          ],
+          [
+            669636.2,
+            6612131.9,
+            18.56,
+            18.56
+          ],
+          [
+            669634.1,
+            6612126.0,
+            18.0,
+            18.0
+          ],
+          [
+            669631.2,
+            6612117.6,
+            17.72,
+            17.72
+          ],
+          [
+            669624.2,
+            6612097.7,
+            18.12,
+            18.12
+          ]
+        ],
+        "crestScreenY": 272,
+        "laserMaximumMetresWithinFiveCells": 22.37,
+        "publishedStand": {
+          "tile": "l0/9/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      },
+      {
+        "screenX": 737,
+        "packedGroundSectionsRH2000": [
+          [
+            669764.4,
+            6612262.2,
+            13.68,
+            13.67
+          ],
+          [
+            669679.3,
+            6612121.3,
+            20.35,
+            20.35
+          ],
+          [
+            669677.5,
+            6612118.2,
+            19.53,
+            19.54
+          ],
+          [
+            669674.2,
+            6612112.7,
+            18.93,
+            18.93
+          ],
+          [
+            669669.7,
+            6612105.3,
+            18.08,
+            18.08
+          ]
+        ],
+        "crestScreenY": 263,
+        "laserMaximumMetresWithinFiveCells": 18.87,
+        "publishedStand": {
+          "tile": "l0/10/4",
+          "cellMetres": 4,
+          "canopyFraction": 0,
+          "p95": 0,
+          "mean": 0,
+          "flags": 7,
+          "measured": true,
+          "excluded": true
+        }
+      }
+    ],
+    "assessment": "The raised ground matches the national terrain. All seven crest samples fall inside the second interior ring, a strip of woodland visible on the 2021 and 2025 flights. The compiled farmland had lost the island. Every sampled stand cell was excluded and the wood appeared as bare ground. Repair the input geometry and recompile before release."
+  },
+  "winter": {
+    "Campus bank": {
+      "panel": "tjusta-winter-campus.jpg",
+      "presentJpeg": "c6f3fc5a9ce3f02f70fd5653a81f2c9f59493000cdd84b8ea998a7926fad3604",
+      "comparisonJpeg": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713",
+      "area": [
+        9,
+        218,
+        63,
+        269
+      ],
+      "sameCameraLuminanceCorrelation": 0.9832,
+      "originalOpticalControl": {
+        "scene": "winter-campus",
+        "patch": "Campus bank",
+        "nativeBounds": [
+          9,
+          218,
+          63,
+          269
+        ],
+        "pixels": 2754,
+        "repeatNoise": 35,
+        "removingTrees": 956,
+        "removingShadowAfterTrees": 251,
+        "changingSlopeResponseAfterTrees": 645,
+        "darkFractionTreesHidden": 0.0338,
+        "darkFractionSlopeDisabled": 0.0
+      }
+    },
+    "Campus dark stroke": {
+      "panel": "tjusta-winter-campus.jpg",
+      "presentJpeg": "c6f3fc5a9ce3f02f70fd5653a81f2c9f59493000cdd84b8ea998a7926fad3604",
+      "comparisonJpeg": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713",
+      "area": [
+        15,
+        252,
+        31,
+        266
+      ],
+      "sameCameraLuminanceCorrelation": 0.9976,
+      "originalOpticalControl": {
+        "scene": "winter-campus",
+        "patch": "Campus dark stroke",
+        "nativeBounds": [
+          15,
+          252,
+          31,
+          266
+        ],
+        "pixels": 224,
+        "repeatNoise": 0,
+        "removingTrees": 0,
+        "removingShadowAfterTrees": 3,
+        "changingSlopeResponseAfterTrees": 137,
+        "darkFractionTreesHidden": 0.2321,
+        "darkFractionSlopeDisabled": 0.0
+      }
+    },
+    "Tee view, left": {
+      "panel": "tjusta-winter-play.jpg",
+      "presentJpeg": "f49ebd1647b086c5817b9c3b7d50a3ee424953858d596db8eb806236851faa0d",
+      "comparisonJpeg": "b3fc440685697ab94d1f0e73fba72f25d81746ded533887a854da7bd16e736f4",
+      "area": [
+        0,
+        320,
+        61,
+        346
+      ],
+      "sameCameraLuminanceCorrelation": 0.9951,
+      "originalOpticalControl": {
+        "scene": "winter-play",
+        "patch": "Tee view, left",
+        "nativeBounds": [
+          0,
+          320,
+          61,
+          346
+        ],
+        "pixels": 1586,
+        "repeatNoise": 35,
+        "removingTrees": 1222,
+        "removingShadowAfterTrees": 0,
+        "changingSlopeResponseAfterTrees": 831,
+        "darkFractionTreesHidden": 0.1255,
+        "darkFractionSlopeDisabled": 0.0
+      }
+    },
+    "Tee view, right": {
+      "panel": "tjusta-winter-play.jpg",
+      "presentJpeg": "f49ebd1647b086c5817b9c3b7d50a3ee424953858d596db8eb806236851faa0d",
+      "comparisonJpeg": "b3fc440685697ab94d1f0e73fba72f25d81746ded533887a854da7bd16e736f4",
+      "area": [
+        1209,
+        320,
+        1271,
+        348
+      ],
+      "sameCameraLuminanceCorrelation": 0.9994,
+      "originalOpticalControl": {
+        "scene": "winter-play",
+        "patch": "Tee view, right",
+        "nativeBounds": [
+          1209,
+          320,
+          1271,
+          348
+        ],
+        "pixels": 1736,
+        "repeatNoise": 0,
+        "removingTrees": 0,
+        "removingShadowAfterTrees": 0,
+        "changingSlopeResponseAfterTrees": 629,
+        "darkFractionTreesHidden": 0.0467,
+        "darkFractionSlopeDisabled": 0.0
+      }
+    }
+  },
+  "yard": {
+    "mapShots": {
+      "tjusta-site-clubhouse-terrace-map": {
+        "source": "cad18d22cfeb024a42a48e4e4e6a8251cf415e3110622ecf8ecdf93bf6ea8fdb",
+        "expected": {
+          "viewport": [
+            412,
+            915
+          ],
+          "projected": [
+            23.999984705234287,
+            359.96126990902,
+            387.9999761379212,
+            593.0387477625517
+          ],
+          "distance": 111.55947137708665,
+          "pos": [
+            -74.29812096602095,
+            50.88885309406892,
+            -209.3740220536787
+          ],
+          "look": [
+            -26.59560310486934,
+            0.07530145936393529,
+            -122.26507639418458
+          ]
+        },
+        "result": {
+          "eye": [
+            -74.29812621752549,
+            47.71729137387607,
+            -209.3740319355212
+          ],
+          "exaggeration": 2,
+          "probes": [
+            {
+              "u": 274,
+              "v": 165,
+              "pack": [
+                17.50908771808946,
+                -56.83947598114372
+              ],
+              "e": 669148.0090877181,
+              "n": 6611307.339475981,
+              "h": 0.5105030589991237,
+              "world": [
+                17.50908771808946,
+                -56.83947598114372
+              ]
+            },
+            {
+              "u": 225,
+              "v": 195,
+              "pack": [
+                17.947774865478806,
+                -61.082042087921536
+              ],
+              "e": 669148.4477748654,
+              "n": 6611311.582042088,
+              "h": 0.18706628417075727,
+              "world": [
+                17.947774865478806,
+                -61.082042087921536
+              ]
+            },
+            {
+              "u": 326,
+              "v": 204,
+              "pack": [
+                15.50499363297736,
+                -54.89356774568097
+              ],
+              "e": 669146.004993633,
+              "n": 6611305.393567746,
+              "h": -0.6328178447291274,
+              "world": [
+                15.50499363297736,
+                -54.89356774568097
+              ]
+            },
+            {
+              "u": 267,
+              "v": 232,
+              "pack": [
+                15.789881515224153,
+                -60.524571941636395
+              ],
+              "e": 669146.2898815152,
+              "n": 6611311.024571941,
+              "h": -0.71157275278333,
+              "world": [
+                15.789881515224153,
+                -60.524571941636395
+              ]
+            },
+            {
+              "u": 260,
+              "v": 139,
+              "pack": [
+                24.413323297553205,
+                -46.8344878060029
+              ],
+              "e": 669154.9133232975,
+              "n": 6611297.334487806,
+              "h": -0.34167306670623127,
+              "world": [
+                24.413323297553205,
+                -46.8344878060029
+              ]
+            }
+          ]
+        }
+      },
+      "tjusta-site-clubhouse-map": {
+        "source": "a7f82baf5be122d6c5d15fec66849e20c75d7e9f37ab0859a223affacfff4715",
+        "expected": {
+          "viewport": [
+            412,
+            915
+          ],
+          "projected": [
+            24.00000159965718,
+            352.6735095575384,
+            387.99999107943944,
+            600.3264920965283
+          ],
+          "distance": 336.18317970692345,
+          "pos": [
+            -149.3655471157211,
+            157.27043163453703,
+            -353.30354262386726
+          ],
+          "look": [
+            -5.767153917436396,
+            3.8423865208936023,
+            -90.89457410081123
+          ]
+        },
+        "result": {
+          "eye": [
+            -149.3655469474416,
+            151.18424659571113,
+            -353.30354305288273
+          ],
+          "exaggeration": 2,
+          "probes": [
+            {
+              "u": 374,
+              "v": 711,
+              "pack": [
+                20.635331031286768,
+                -51.40449053937783
+              ],
+              "e": 669151.1353310313,
+              "n": 6611301.90449054,
+              "h": -0.5744779738487781,
+              "world": [
+                20.635331031286768,
+                -51.40449053937783
+              ]
+            },
+            {
+              "u": 350,
+              "v": 736,
+              "pack": [
+                18.113744595098836,
+                -61.19013450945596
+              ],
+              "e": 669148.6137445951,
+              "n": 6611311.6901345095,
+              "h": 0.10821805964495147,
+              "world": [
+                18.113744595098836,
+                -61.19013450945596
+              ]
+            },
+            {
+              "u": 395,
+              "v": 736,
+              "pack": [
+                15.61069771444889,
+                -55.69111192242457
+              ],
+              "e": 669146.1106977145,
+              "n": 6611306.191111922,
+              "h": -0.7038926362861947,
+              "world": [
+                15.61069771444889,
+                -55.69111192242457
+              ]
+            },
+            {
+              "u": 374,
+              "v": 738,
+              "pack": [
+                16.4430330931298,
+                -58.88246385098711
+              ],
+              "e": 669146.9430330931,
+              "n": 6611309.382463851,
+              "h": -0.2844214404598933,
+              "world": [
+                16.4430330931298,
+                -58.88246385098711
+              ]
+            },
+            {
+              "u": 372,
+              "v": 688,
+              "pack": [
+                23.511540442318875,
+                -46.724172053874554
+              ],
+              "e": 669154.0115404424,
+              "n": 6611297.224172054,
+              "h": -0.37606475721065036,
+              "world": [
+                23.511540442318875,
+                -46.724172053874554
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "crossSectionsOn2021Grid": [
+      [
+        -7,
+        20.63,
+        20.99
+      ],
+      [
+        -6,
+        20.62,
+        20.93
+      ],
+      [
+        -5,
+        20.63,
+        20.98
+      ],
+      [
+        -4,
+        20.65,
+        21.26
+      ],
+      [
+        -3,
+        20.69,
+        21.67
+      ],
+      [
+        -2,
+        20.92,
+        22.05
+      ],
+      [
+        -1,
+        21.6,
+        22.29
+      ],
+      [
+        0,
+        22.25,
+        22.25
+      ],
+      [
+        1,
+        22.4,
+        22.21
+      ],
+      [
+        2,
+        22.18,
+        22.07
+      ],
+      [
+        3,
+        21.99,
+        21.99
+      ],
+      [
+        4,
+        22.0,
+        21.86
+      ],
+      [
+        5,
+        22.14,
+        21.24
+      ],
+      [
+        6,
+        22.31,
+        20.77
+      ],
+      [
+        7,
+        22.29,
+        20.6
+      ]
+    ],
+    "sectionCentreEN": [
+      669148,
+      6611307.5
+    ],
+    "columns": [
+      "offsetMetres",
+      "eastWestHeight",
+      "northSouthHeight"
+    ],
+    "surfaceModelChecks": [
+      {
+        "id": "2025_o2-661_66_0075",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2025_o2/y2025_o2-661_66_0075_dsm.tif",
+        "captured": "2025-06-14T00:00:00Z",
+        "status": "403",
+        "errorType": "RasterioIOError"
+      },
+      {
+        "id": "2023_o2-661_66_0075",
+        "url": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2023_o2/y2023_o2-661_66_0075_dsm.tif",
+        "captured": "2023-05-10T00:00:00Z",
+        "status": "403",
+        "errorType": "RasterioIOError"
+      }
+    ],
+    "observation": "The map intersects a real local rise in the 2021 ground model close to a changing stock/storage site. Its relationship to present bare earth beneath equipment is unresolved. The current silo is a different object farther east."
+  },
+  "winterRoof": {
+    "source": "tjustabuild/facilities/build_campus.py",
+    "shader": "apps/golf/src/engine/snow.mjs",
+    "sourceSha256": "27db425a14d50ab8369fe71b2c9f18d0e9a7da093089c09635b8661d81097b89",
+    "shaderSha256": "95878a91a64de986346ab83acf620068e62b1820659d51a9188d306d6a77c518",
+    "planes": {
+      "upper": {
+        "horizontalRunMetres": 5.5,
+        "riseMetres": 2.79,
+        "pitchDegrees": 26.9,
+        "upwardNormal": 0.8918,
+        "snowBlendAtFullWinter": 0.9
+      },
+      "lower": {
+        "horizontalRunMetres": 2.55,
+        "riseMetres": 4.35,
+        "pitchDegrees": 59.62,
+        "upwardNormal": 0.5057,
+        "snowBlendAtFullWinter": 0.257
+      }
+    },
+    "interpretation": "Both lower planes receive less simulated snow than the shallow upper planes. Actual accumulation for a particular winter date remains unknown."
+  }
+}

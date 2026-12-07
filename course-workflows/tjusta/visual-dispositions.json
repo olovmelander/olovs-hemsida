@@ -92,6 +92,27 @@
       "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
       "next": "A dated oblique photograph of the east, south and west walls or a site survey is needed to verify their cladding and openings.",
       "observation": "The grey hall has red long walls with a grey near gable and a red far gable carrying a grey door; there is no photograph of the facility, so it cannot be told whether this mixed cladding is accurate or a material assignment error."
+    },
+    {
+      "sheet": "tjusta-h08-approach",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/hole-08-approach-canopy.json",
+      "next": "Obtain individually located stems and species on the right of the eighth approach, or a georeferenced ground-level inventory, to verify the two rendered trees.",
+      "observation": "Detailed approach: a very close conifer and dense trees fill the right third of the frame and frame the green tightly. The dated photograph is too coarse to confirm whether trees really stand this close to the right of the approach line."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "Detailed view, centre: the practice putting green has no collar or fringe ring and shows no cups or flags, unlike the course greens. No photograph of this green is supplied, so I cannot tell whether that matches the real green."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation.",
+      "observation": "Detailed view: the grey hall has red long walls and grey gable walls, with an irregular hip-and-gable junction at the left end. Without a photograph of the building I cannot confirm that the colours and roof form are correct."
     }
   ]
 }

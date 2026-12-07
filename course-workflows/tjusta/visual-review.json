@@ -7798,47 +7798,47 @@
   },
   "doubts@tjusta-h13": {
    "reason": "In the phone-map panel, the stream beside the line of play from the tee to about the 111 m mark is rendered as a broad blue river band several times wider than the narrow ditch traced in the photograph and the thin stream shown in the detailed approach; the water boundary width is inconsistent between the phone map, the detailed renderer and the photograph.",
-   "resolution": null,
-   "fault": "The 2.97 m surveyed channel was drawn 9.75 m wide. A real painter replay of the repair measured 3.62 m. Repeat the fix on the next full candidate camera and submit that independent view.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks.json",
-    "sha256": "605f93d389628a52fb29fea7f2a884de7fa02ff950dd1971ce15408f7745510a"
-   },
+   "resolution": "The native map at the surveyed channel now shows 3.38–3.88 m across its 2.97 m bank controls, compared with 9.75–10.50 m before. Its geometry and camera are registered. The earlier excessive band is corrected.",
+   "fault": null,
    "sheet": "tjusta-h13",
-   "previousSheetSha256": "1c3180b5af00a3678f8ad5a8bc942579855fea11402ddc4a450e86f0295495a0"
+   "previousSheetSha256": "1c3180b5af00a3678f8ad5a8bc942579855fea11402ddc4a450e86f0295495a0",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/map-native-banks-0a28394b16cb-e310c1418a6c-26547984d73d.json",
+    "sha256": "993f83ab4c9421ca120120b0d93710cfd28651af93ede89608132e45d08c0922"
+   }
   },
   "doubts@tjusta-site-machine-hall-map": {
    "reason": "The cart path between the clubhouse and the machine hall (lower-left quarter of the map) runs in sharp right-angled zigzag segments, whereas the detailed machine-hall and clubhouse views show a single smooth sweeping curve there; path geometry disagrees between the two renderers.",
-   "resolution": null,
-   "fault": "The phone painter used straight chords and a generic dark surface where Detailed fitted a gravel turn through the same actual junctions. The camera replay and two dated aerial flights support the shared curve. The next candidate needs native release pictures.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
-    "sha256": "636139cd7fdaa62f8fdc3e4f8d0c24741afbb3b897e808d381be54d478d592af"
-   },
+   "resolution": "Both players now follow the same fitted curves at the photographed yard junctions. The paired native images show the sweep continuing into the mapped apron. The later mound observation is separately recorded.",
+   "fault": null,
    "sheet": "tjusta-site-machine-hall-map",
-   "previousSheetSha256": "bd81f11e179d530211b45e0933a8f424ad1e12a3997cc25c1f680d5741867ebe"
+   "previousSheetSha256": "bd81f11e179d530211b45e0933a8f424ad1e12a3997cc25c1f680d5741867ebe",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-hardstanding-player.json",
+    "sha256": "de288f24a20302177c24c6bc62df486771f99d1136d66b22493dddc8d9ae4919"
+   }
   },
   "doubts@tjusta-site-clubhouse-map": {
    "reason": "The path network around the clubhouse (from below the terrace towards the machine hall and the parking) has angular branches and corners that do not match the smooth curved gravel path seen in the detailed clubhouse view.",
-   "resolution": null,
-   "fault": "The phone painter used straight chords and a generic dark surface where Detailed fitted a gravel turn through the same actual junctions. The camera replay and two dated aerial flights support the shared curve. The next candidate needs native release pictures.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
-    "sha256": "636139cd7fdaa62f8fdc3e4f8d0c24741afbb3b897e808d381be54d478d592af"
-   },
+   "resolution": "Both players now follow the same fitted curves at the photographed yard junctions. The paired native images show the sweep continuing into the mapped apron. The later mound observation is separately recorded.",
+   "fault": null,
    "sheet": "tjusta-site-clubhouse-map",
-   "previousSheetSha256": "cc07bb07152d203cb19b002d690e7cba19cf60ec51c399ef6c8d72cf5b41eb27"
+   "previousSheetSha256": "cc07bb07152d203cb19b002d690e7cba19cf60ec51c399ef6c8d72cf5b41eb27",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-hardstanding-player.json",
+    "sha256": "de288f24a20302177c24c6bc62df486771f99d1136d66b22493dddc8d9ae4919"
+   }
   },
   "doubts@tjusta-winter-campus": {
    "reason": "Several bare broadleaf shrubs and trees (the shrub cluster upper centre behind the grey hall, and along the forest edge at the top) are rendered as flat, solid brown or beige silhouettes without branch structure, so they read as cut-out cards rather than bare crowns; a dark blurred smudge also floats on the snow at the left edge about one third down.",
-   "resolution": null,
-   "fault": "The source atlas was bare, but the temporal player drew fractional wood as opaque. An isolated hardware comparison reduced the cluster from 2,559 to 233 visible wood pixels. The floating stroke is the snow response on a surveyed bank. The fleet bake and new native view are needed before the fixed playing camera can be admitted.",
+   "resolution": "Corrected temporal coverage preserved the fine winter branches. The current native campus shows the changed silhouettes and the isolated bank control identifies the separate dark mark at the left.",
+   "fault": null,
+   "sheet": "tjusta-winter-campus",
+   "previousSheetSha256": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713",
    "evidence": {
     "path": "geo_data/course-v2/tjusta/acquisition/winter-bare-branch-player-controls.json",
     "sha256": "2b693fc4060cbe0456dea0a861a70fc707f6f88eac8e23363af54727482b3e69"
-   },
-   "sheet": "tjusta-winter-campus",
-   "previousSheetSha256": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713"
+   }
   },
   "cannotTell-15f1d4f19e9c@tjusta-site-grey-hall-detailed": {
    "reason": "The grey hall has red long walls with a grey near gable and a red far gable carrying a grey door; there is no photograph of the facility, so it cannot be told whether this mixed cladding is accurate or a material assignment error.",
@@ -7918,14 +7918,14 @@
   },
   "cannotTell@tjusta-h02": {
    "reason": "In the overhead detailed panel, a thin blue water line runs along the left field edge, where the photograph traces only a tan drainage line labelled as unconfirmed open water; it cannot be told whether rendering it as water is correct.",
-   "resolution": null,
-   "fault": "All six blue native ray positions belonged to a one-metre display fallback. Three native flights resolve a predominantly vegetated field bed and a separate narrower exposed core farther south. The source correction needs a new published-candidate rendering and blind review.",
-   "evidence": {
-    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-02-northern-field.json",
-    "sha256": "4b69428b926f426acafffcb1a263e739d47754a641ac09f1bb18432a7032e974"
-   },
+   "resolution": "The source-registered post-bake comparison found zero of the former 1,104 blue pixels at the northern field-bed position. The separate exposed core is retained farther south. Both results were checked on the current native photographs.",
+   "fault": null,
    "sheet": "tjusta-h02",
-   "previousSheetSha256": "768c92221698a94a697311c6f9ab49dec07b0078d6f8020337b065474ab0f351"
+   "previousSheetSha256": "768c92221698a94a697311c6f9ab49dec07b0078d6f8020337b065474ab0f351",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-02-08-post-bake.json",
+    "sha256": "cca74303096d6047370f6e15c9e4c956fbb8861b43477ea57df6abd5235a4f50"
+   }
   }
  },
  "groundId": "tjusta",
@@ -8073,60 +8073,97 @@
   "tjusta-site-clubhouse-terrace-map": {
    "reason": "Phone map panel, upper left beyond the main barn roof: a raised, pointed mound textured as grey gravel sticks up out of the gravel yard. In the matching detailed terrace view the same yard is flat, so this looks like a terrain spike or a gravel texture painted onto a grass hump.",
    "resolution": null,
-   "fault": null
+   "fault": "The source laser measured a 1.6 m local rise beside the stored materials. Its class-2 returns do not reveal the ground underneath the old stock. The separate photographed upright silo and mast also require models in the replacement candidate."
   },
   "tjusta-site-clubhouse-map": {
    "reason": "Phone map panel, gravel yard between the grey hall and the main barn (left of centre, above the clubhouse): a grey gravel-textured hump rises out of the yard. The detailed clubhouse view shows that yard flat. This is probably the same terrain or texture fault seen on the terrace map sheet.",
    "resolution": null,
-   "fault": null
+   "fault": "The source laser measured a 1.6 m local rise beside the stored materials. Its class-2 returns do not reveal the ground underneath the old stock. The separate photographed upright silo and mast also require models in the replacement candidate."
   },
   "tjusta-h02-approach": {
    "reason": "Detailed approach, background left of the green: a long, straight, raised embankment with a sharp crest runs across the open field toward the treeline. In the photograph on the h02 sheet this area is a flat field edge with no ridge, so the terrain step looks artificial.",
    "resolution": null,
-   "fault": null
+   "fault": "The 35 camera rays agree with the surveyed terrain within 4 cm. The real ridge is wooded: the compiler dropped four field islands, removing canopy at all seven measured crest stations. Restore the mapped island, regenerate vegetation and verify the replacement photographs."
   },
   "tjusta-h02": {
    "reason": "Detailed approach panel: the same artificial-looking straight ridge or step runs across the field behind and left of the green. The traced photograph shows only a flat field boundary there.",
    "resolution": null,
-   "fault": null
+   "fault": "The 35 camera rays agree with the surveyed terrain within 4 cm. The real ridge is wooded: the compiler dropped four field islands, removing canopy at all seven measured crest stations. Restore the mapped island, regenerate vegetation and verify the replacement photographs."
   },
   "tjusta-winter-play": {
    "reason": "Winter tee view, left screen edge just above the snow horizon and right edge near the hillside: blurred grey-green smears float on the snow. They look like billboard or impostor vegetation that did not get the winter treatment, not real bushes.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Both patches reappear at the previously isolated camera locations, with luminance correlations of 0.995 and 0.999. The left includes a tree and a surveyed slope. Hiding all trees and sun shadows leaves the right-hand mark unchanged while changing the terrain snow response changes 629 pixels.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-02-and-campus-release-rays.json",
+    "sha256": "8dc6a229bf1100f2ed18b56c2343bed271f714fef8cec360f1ee44d9ed6fc0fe"
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Winter campus view, far left middle at the edge of the snowfield: a blurred dark green smear lies on the snow next to the small frosted trees. It looks like an untreated impostor or shadow artifact.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The native patch repeats the measured bank. Its isolated dark stroke correlates at 0.998 with the controlled photograph. Hiding all trees changed zero pixels over threshold on this stroke, while the slope response changed 137 of 224 pixels.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-02-and-campus-release-rays.json",
+    "sha256": "8dc6a229bf1100f2ed18b56c2343bed271f714fef8cec360f1ee44d9ed6fc0fe"
+   }
   }
  },
  "cannotTell": {
   "tjusta-h08-approach": {
    "reason": "Detailed approach: a very close conifer and dense trees fill the right third of the frame and frame the green tightly. The dated photograph is too coarse to confirm whether trees really stand this close to the right of the approach line.",
    "resolution": null,
-   "fault": null
+   "fault": "The two visible conifers are deterministic representatives of separate surveyed canopy cells 6.31 m apart. Their feet project within 0.66 px horizontally. Four flights support the protruding canopy edge on this side of the approach. Neither individual stem nor species is independently identified.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/hole-08-approach-canopy.json",
+    "next": "Obtain individually located stems and species on the right of the eighth approach, or a georeferenced ground-level inventory, to verify the two rendered trees."
+   }
   },
   "tjusta-h11-approach": {
    "reason": "Detailed approach: the small pond that the photograph and phone map place behind and right of the green is not visible. These images do not show whether terrain or trees hide it or whether it is missing in the detailed renderer.",
-   "resolution": null,
-   "fault": null
+   "resolution": "The same 80 m camera and unchanged pond geometry place all 3,410 measured pond vertices off frame to the right. The nearest point is 207 pixels beyond the edge. The current native approach is bound in native-review-controls-337398b2.json.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/release-camera-controls-2026-12-06.json",
+    "sha256": "9ca93f15198b31c2ede3032ea326f8398a65833b910f9150397839ce5d768a38"
+   }
   },
   "tjusta-site-practice-green-range-detailed": {
    "reason": "Detailed view, centre: the practice putting green has no collar or fringe ring and shows no cups or flags, unlike the course greens. No photograph of this green is supplied, so I cannot tell whether that matches the real green.",
    "resolution": null,
-   "fault": null
+   "fault": "Club photos and the site plan locate the short-game greens. Current cups and the fringe on this specific practice putting green have no dated surveyed evidence.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+    "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green."
+   }
   },
   "tjusta-site-grey-hall-detailed": {
    "reason": "Detailed view: the grey hall has red long walls and grey gable walls, with an irregular hip-and-gable junction at the left end. Without a photograph of the building I cannot confirm that the colours and roof form are correct.",
    "resolution": null,
-   "fault": null
+   "fault": "The October 2025 north-facing subject shows the red lower facade, pale band and grey door. Its opposite gable and end junction are estimated; the available photo does not establish these elevations.",
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+    "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation."
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Winter campus view: the steep lower slopes of the main barn's gambrel roof are bare grey while the other roofs are snow-covered. This may be intended shedding or shading, but these images cannot confirm it.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Surveyed roof planes have pitches of 26.90 and 59.62 degrees. The same winter shader applies a 0.900 snow blend to the upper plane and 0.257 to the lower one. That gives the photographed difference between roof surfaces. A separate weather observation would be needed to reproduce an actual snowy day.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-02-and-campus-release-rays.json",
+    "sha256": "8dc6a229bf1100f2ed18b56c2343bed271f714fef8cec360f1ee44d9ed6fc0fe"
+   }
   }
  },
- "open": {}
+ "open": {
+  "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
+  "canonical-frame": "Distributed surveyed ground controls are needed to verify the course frame on the actual playing ground.",
+  "release-review": "The blind review identified missing woodland and the campus source check identified an omitted silo. The automatic tree detector also misses the independent recall requirement.",
+  "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
+  "surface-intake-pending": "Both dated-photo looks cover the current 88 polygons on all 18 holes. The 19 fairways have 29 measured arcs, 106 stations and explicit source-limited stretches. Six bunkers on 7, 11, 13 and 16 postdate their sampled bare ground. Some concealed tee boundaries and the front of the 10th green still need ground measurements. Obtain post-construction terrain for the six bunker bowls and independent measurements for the source-limited tees and green. Reopen the affected polygons when those inputs arrive."
+ }
 }
