@@ -619,6 +619,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
   // The packed players independently report the same source islands found in the two compiled models.
+  const { preparationForPictures } = await import('./check-course-quality.mjs');
+  const { preparationFindings } = await import('./course-doctor.mjs');
+  const preparation = await preparationForPictures({ groundId: 'bro-hof' }, ['bro-hof-castle', 'bro-hof-stadium']);
+  const expectedPreparation = preparationFindings('bro-hof', preparation)
+    .filter(row => ['broken', 'todo'].includes(row.level)).map(row => row.about + ': ' + row.text);
   const expectedIslands = quality.errors.filter(message => /^bro-hof-(stadium|castle): [wr]\d+: compiled /.test(message));
   for (const issue of broHof.filter(f => f.about === 'land-use islands' && f.level === 'broken'))
     assert.ok(issue.text.startsWith(issue.routing + ': '), 'name the routing that needs recompiling');
@@ -627,11 +632,11 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
   assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
   assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...expectedPreparation, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
-  assert.ok(broHof.every(finding => !finding.run || !/BANVY_GPU|gpu-pass|make-posters/.test(finding.run) || finding.level === 'owner'), 'anything on the GPU is the owner\'s');
+  assert.ok(broHof.every(finding => !finding.run || !/BANVY_GPU|gpu-pass|make-posters/.test(finding.run) || finding.level === 'owner' || (finding.about === 'prepared data' && expectedPreparation.includes('prepared data: ' + finding.text))), 'GPU actions are confined to owner work and verified stale prepared records');
   const older = await examine('ribbingsfors'); // built before the shared tracer
   assert.ok(older.some(finding => finding.about === 'outlines' && finding.level === 'known' && /own older builder/.test(finding.text)));
   const written = fs.existsSync(path.join(ROOT, 'docs/courses/ribbingsfors-walkthrough.md'));
