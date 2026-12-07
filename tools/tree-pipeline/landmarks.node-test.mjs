@@ -9,7 +9,7 @@ import { gateReport } from './benchmark.mjs';
 import { loadGroundConfig } from './config.mjs';
 import { promote } from '../../packages/course-workflow/promote.mjs';
 import { assetReferenceForChunk, readChunk, writeCanonicalJsonChunk } from '../../packages/course-v2/chunk-node.mjs';
-import { measureLandmarks, treeLandmarks } from './landmarks.mjs';
+import { assertCompiledLandmarks, measureLandmarks, treeLandmarks } from './landmarks.mjs';
 
 test('a tree can satisfy only one independently confirmed crown and poles stay clear', () => {
   const at = (id, expect, easting) => ({ id, expect, easting, northing: 0 });
@@ -25,6 +25,22 @@ test('Bro Hof retains the photographed car-park tree and excludes both photograp
   assert.equal(report.checks.length, 3);
   assert.ok(report.checks.every(row => row.ok));
   assert.equal(report.checks.find(row => row.expect === 'tree').treeId, 'tree-bro-hof-016671');
+});
+
+test('vegetation reports the classified Tjusta crown and rejects a Bro Hof lamp in its completed registry', () => {
+  const root = process.cwd();
+  const evidence = JSON.parse(fs.readFileSync('geo_data/course-v2/tjusta/acquisition/hole-03-machine-tree-decision.json'));
+  const missed = evidence.points[0].nearestCandidate;
+  const candidate = { key: missed.key, centroid: missed.coordinates, representation: missed.classification, standReasons: missed.classificationReasons };
+  assert.throws(() => assertCompiledLandmarks(root, 'tjusta', [], [candidate]),
+    /hole-03-east-green: no matching individual tree within 4 m; candidate .* at 0\.79 m was classified as stand \(too-small, not-prominent\)/);
+  const known = treeLandmarks(root, 'bro-hof').checks;
+  const planted = known.find(control => control.expect === 'tree');
+  const lamp = known.find(control => control.expect === 'no-tree');
+  const records = [{ id: planted.treeId, class: 'tree', easting: planted.easting, northing: planted.northing }];
+  assert.doesNotThrow(() => assertCompiledLandmarks(root, 'bro-hof', records));
+  records.push({ id: 'mistaken-lamp', class: 'tree', easting: lamp.easting, northing: lamp.northing });
+  assert.throws(() => assertCompiledLandmarks(root, 'bro-hof', records), /excluded location contains mistaken-lamp/);
 });
 
 test('the frozen Tjusta detector recovers the measured third-green tree missed by the automatic pack', () => {

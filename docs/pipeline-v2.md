@@ -55,7 +55,7 @@ is kept ring by ring, so a trace again asks for a look at the rings that moved a
    what only it imports, its terrain contract) turns off that ground's. A new ground bakes itself. Code no player
    loads (the tree compilers, the ground specs) bakes nothing. Finish the edits, look, then bake once, with
    `gpu-pass.mjs --only <slugs>` when the change was a ground's own.
-   The command compares each routing's engine revision with its preparation at the branch's merge
+   The command compares each routing's current pack, terrain, surroundings and engine revision with its preparation at the branch's merge
    base (`--base-ref` defaults to `origin/main`). A shared engine change therefore covers every affected course,
    even after the current candidate has been baked. Each scoped gallery includes the affected views and one
    control from another ground. A shared map-code change runs the full map gallery. To see the exact camera
@@ -514,6 +514,7 @@ For an apparent bump on a fairway outline, use the independent edge stations to 
 | Check a gallery view that still draws a picture | Run `BANVY_GPU=1 node tools/gfx-gallery.mjs --base <origin> --views <view-id>` for Detailed or `BANVY_GPU=1 node tools/map-gallery.mjs --url <origin>/ --views <view-id>` for Lätt. Each writes its failed view and error URL in the labelled `gallery.json`. An HTTP failure, browser console error or page exception fails either command. A loopback static server can return 404 on its own `GET /api/health` probe. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
 | A map building differs from the Detailed model | `node tools/check-course-quality.mjs --ground <id>` reports the building and changed fields, a missing building, or failure to draw faces at the measured terrain heights. |
+| A measured tree disappears during a rebuild | The vegetation stage checks measured trees and clear ground against its finished tree registry. For automatic trees it reports the nearest contributing candidate and its classification. The tree inventory and its source observation are stage inputs. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |
 | Posters, then the catalogue row and scorecard | `tools/make-posters.mjs --candidates` then `--write`; `packages/course-pack/emit-manifest.mjs --only=<slug>` |
