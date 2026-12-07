@@ -23,20 +23,21 @@ describe('the measured roofs', () => {
     }
   });
 
-  it('read every ground\'s record to the colour the detailed course draws, in display terms', async () => {
-    const files = fs.readdirSync(SCENERY).filter(name => name.endsWith('-roof-colours.json'));
+  const files = fs.readdirSync(SCENERY).filter(name => name.endsWith('-roof-colours.json'));
+  it('includes the measured records for all twelve original grounds', () => {
     expect(files.length).toBeGreaterThanOrEqual(12);
-    for (const name of files) {
-      const record = JSON.parse(fs.readFileSync(path.join(SCENERY, name), 'utf8'));
-      const kit = measuredRoofs(record), map = roofTable(record);
-      expect(map.size, name).toBe(kit.size);
-      for (const [index, { check, roof }] of kit) {
-        expect(map.get(index).check).toBe(check);
-        map.get(index).roof.forEach((v, i) => expect(toLinear(v)).toBeCloseTo(Math.min(1, roof[i]), 6));
-      }
-      const loaded = await loadRoofColours(name.replace('-roof-colours.json', ''));
-      expect(loaded.size, `${name} through the map's loader`).toBe(kit.size);
+  });
+
+  it.each(files)('reads %s to the colour the detailed course draws, in display terms', async name => {
+    const record = JSON.parse(fs.readFileSync(path.join(SCENERY, name), 'utf8'));
+    const kit = measuredRoofs(record), map = roofTable(record);
+    expect(map.size, name).toBe(kit.size);
+    for (const [index, { check, roof }] of kit) {
+      expect(map.get(index).check).toBe(check);
+      map.get(index).roof.forEach((v, i) => expect(toLinear(v)).toBeCloseTo(Math.min(1, roof[i]), 6));
     }
+    const loaded = await loadRoofColours(name.replace('-roof-colours.json', ''));
+    expect(loaded.size, `${name} through the map's loader`).toBe(kit.size);
   });
 
   it('colour a house only while its footprint is the one the colour was read from', () => {
