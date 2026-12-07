@@ -262,10 +262,23 @@ the applicable GPU pass and strict post-bake verification. Preserve independent 
 in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
 the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
 queued the same player. That deployment was stopped before publication. Comparing the identical
-candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+candidate with the last successful normal deployment revision `949a9d64` recovered all twelve missing verdicts.
 Cloudflare now runs the ordinary course admission from the live revision before the browser
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
+from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
+`949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
+course imagery. Replaying both immutable checkouts and PR 259 selected 12 grounds with the stale event
+and zero with the tested first parent. The actual change on main (`1af5db18`) still selected all 12.
+PR admission verifies the submitted head is the second parent, then compares with the first. Pushes
+retain their full before-to-after range and a merge group retains its group base.
+[PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
+[PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
+and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
+
+On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
 
 The hole 2 survey at Tjusta added a verified northern ditch window to the 2021, 2023 and 2025 orthophoto records. All three source checksums remained on the earlier files while production already pinned the new bytes. The clean rehearsal first exposed the drift. Doctor now names the failing source at stage 1, the inventory and production source steps both stop on a mismatch, and the explicit per-path recorder updates both source and artifact registrations. Bro Hof’s ground-ring evidence exercises a file registered both ways.
