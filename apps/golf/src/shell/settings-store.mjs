@@ -22,6 +22,7 @@ import { OFFLINE_PREFIX, isDeviceOnlyKey, isOwnKey } from './backup-keys.mjs';
 export const SETTINGS_KEY = 'banvy-settings-v1';
 export const LAST_COURSE_KEY = 'banvy-last-course';
 export const LAST_MODE_KEY = 'banvy-last-mode';
+export const FAVORITE_CLUBS_KEY = 'banvy-favorite-clubs-v1';
 
 /* The ways to play, as the start menu names them. `route` is the hub's
    hash; `mode` is what a launch is asked for. Spela is the detailed course
@@ -212,6 +213,31 @@ export function withSettings(search, settings) {
    the detailed course -- adds to it. */
 export const RECENT_COURSES_KEY = 'banvy-recent-courses-v1';
 const RECENT_COURSES = 24;
+const FAVORITE_ID_RE = /^[a-z0-9-]{1,64}$/;
+
+export function readFavoriteClubs(storage) {
+  try {
+    const raw = JSON.parse(storage?.getItem(FAVORITE_CLUBS_KEY) ?? '[]');
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of raw) {
+      const id = typeof item === 'string' ? item.trim() : '';
+      if (!FAVORITE_ID_RE.test(id) || seen.has(id)) continue;
+      seen.add(id);
+      out.push(id);
+      if (out.length >= 100) break;
+    }
+    return out;
+  } catch { return []; }
+}
+
+export function nextFavoriteClubs(list, clubId) {
+  const id = typeof clubId === 'string' ? clubId.trim() : '';
+  if (!FAVORITE_ID_RE.test(id)) return [...list];
+  const exists = list.includes(id);
+  return exists ? list.filter(x => x !== id) : [...list, id].slice(0, 100);
+}
 
 export function rememberLaunch(storage, slug, mode, now = Date.now()) {
   try {
@@ -287,6 +313,7 @@ function validBackupValue(key, raw) {
   else if (key.startsWith(ROUND_KEY + ':')) validate = round => round?.version === 1 && object(round.scores)
     && Object.entries(round.scores).every(([n, score]) => positive(Number(n)) && validScore(score));
   else if (key === SETTINGS_KEY || key === MAP_KEYS.display || key === MAP_KEYS.hcpProfile) validate = object;
+  else if (key === FAVORITE_CLUBS_KEY) validate = list => Array.isArray(list) && list.every(id => typeof id === 'string' && FAVORITE_ID_RE.test(id));
   else return true;
   try { return validate(JSON.parse(raw)); } catch { return false; }
 }

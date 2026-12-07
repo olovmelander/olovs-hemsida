@@ -9,6 +9,7 @@ function fixture() {
   sql.exec(readFileSync(new URL('../migrations/0002_active_rounds.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0003_social_and_course_stats.sql', import.meta.url), 'utf8'));
   sql.exec(readFileSync(new URL('../migrations/0004_hcp_and_sharing.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0005_favorite_clubs.sql', import.meta.url), 'utf8'));
   sql.exec("INSERT INTO user (id,name,email,created_at,updated_at) VALUES ('u','Golfer','u@example.com',1,1)");
   return {
     sql, sizes: [],
@@ -25,8 +26,10 @@ function fixture() {
   };
 }
 
-const profile = (hcp, hpRevision, bagRevision, hcpProfile = null, hcpProfileUpdatedAt = 0) => ({
-  handicap: hcp, handicapUpdatedAt: hpRevision, hcpProfile, hcpProfileUpdatedAt, bag: { clubs: [{ id: 'iron', carry: bagRevision }] }, bagUpdatedAt: bagRevision,
+const profile = (hcp, hpRevision, bagRevision, hcpProfile = null, hcpProfileUpdatedAt = 0, favoriteClubs = null, favoriteClubsUpdatedAt = 0) => ({
+  handicap: hcp, handicapUpdatedAt: hpRevision, hcpProfile, hcpProfileUpdatedAt,
+  bag: { clubs: [{ id: 'iron', carry: bagRevision }] }, bagUpdatedAt: bagRevision,
+  favoriteClubs, favoriteClubsUpdatedAt,
 });
 const set = (updatedAt, count, id = 8) => ({
   course: 'visby', roundId: id, updatedAt, deletedAt: null,
@@ -106,5 +109,31 @@ describe('D1 concurrent sync writes', () => {
     const tombRow = db.sql.prepare('SELECT course_name, strokes, to_par, holes_scored, picked_holes, deleted_at FROM rounds WHERE round_id = 9').get();
     expect(tombRow).toEqual({ course_name: '', strokes: 0, to_par: 0, holes_scored: 0, picked_holes: 0, deleted_at: 60 });
     expect(db.sql.prepare('SELECT count(*) AS c FROM round_holes WHERE round_id = 9').get().c).toBe(0);
+  });
+
+  it('persists and reloads favoriteClubs without clobbering newer revisions', async () => {
+    const db = fixture();
+    await persistDirtyState(db, 'u', {
+      profile: {
+        handicap: null, handicapUpdatedAt: 0,
+        hcpProfile: null, hcpProfileUpdatedAt: 0,
+        bag: null, bagUpdatedAt: 0,
+        favoriteClubs: ['angso', 'bro-hof'], favoriteClubsUpdatedAt: 250,
+      },
+    }, 250);
+    expect((await loadUserState(db, 'u')).profile).toMatchObject({
+      favoriteClubs: ['angso', 'bro-hof'],
+      favoriteClubsUpdatedAt: 250,
+    });
+    // Older revision is ignored
+    await persistDirtyState(db, 'u', {
+      profile: {
+        handicap: null, handicapUpdatedAt: 0,
+        hcpProfile: null, hcpProfileUpdatedAt: 0,
+        bag: null, bagUpdatedAt: 0,
+        favoriteClubs: ['visby'], favoriteClubsUpdatedAt: 100,
+      },
+    }, 300);
+    expect((await loadUserState(db, 'u')).profile.favoriteClubs).toEqual(['angso', 'bro-hof']);
   });
 });
