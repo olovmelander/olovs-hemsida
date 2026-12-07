@@ -17,16 +17,17 @@ def main():
     root = Path(__file__).resolve().parents[3]
     review = root / "geo_data/course-v2/tjusta/vegetation/review-2026-12-06"
     windows = json.loads((review / "reference-windows-r2.json").read_bytes())["windows"]
-    rasters = args.cache / "rasters"
-    meta = json.loads((rasters / "chm-pitfree-050.json").read_bytes())
-    binary = rasters / "chm-pitfree-050.bin"
+    survey = json.loads((review / "canopy-rasters.json").read_bytes())
+    canopy = survey["files"]["chmPitFree"]
+    binary = args.cache / "rasters" / Path(canopy["file"]).name
     with binary.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    if digest != "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05":
+    if digest != canopy["sha256"]:
         raise ValueError("This comparison requires the registered Tjusta half-metre canopy")
-    chm = np.memmap(binary, dtype="<f4", mode="r", shape=(meta["height"], meta["width"]))
-    spacing = meta["sampleSpacingMetres"]
-    east, north = meta["originEasting"], meta["originNorthing"]
+    east, southern_edge, eastern_edge, north = survey["windowEpsg3006"]
+    spacing = 0.5
+    shape = (int((north - southern_edge) / spacing), int((eastern_edge - east) / spacing))
+    chm = np.memmap(binary, dtype="<f4", mode="r", shape=shape)
     output = {}
     for window in windows:
         west, south, right, top = window["bbox"]
