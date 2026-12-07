@@ -58,8 +58,11 @@ export async function changeLiveRound(db, user, input, now = Date.now()) {
     const status = { save: 'recording', offer: 'offered', end: 'ended' }[action];
     // The scorecard can legitimately reopen on the same phone. Its next save
     // must still match the exact ended revision and original writer.
-    await db.prepare("UPDATE live_rounds SET snapshot=?,status=?,share_with_friends=?,revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND writer=? AND (status='recording' OR (status='ended' AND ?='save'))")
-      .bind(action === 'end' ? null : snapshot, status, action === 'end' ? 0 : share, now, operation, ...key, revision, device, action).run();
+    // Preserve share_with_friends on 'end' so friends who opted into live sharing
+    // can still catch up on the finished round in 3D for 24 hours; explicit
+    // toggle-off ('save') and 'dismiss' still clear it to 0.
+    await db.prepare("UPDATE live_rounds SET snapshot=?,status=?,share_with_friends=CASE WHEN ?='end' THEN share_with_friends ELSE ? END,revision=revision+1,updated_at=?,last_operation=? WHERE user_id=? AND course=? AND round_id=? AND revision=? AND writer=? AND (status='recording' OR (status='ended' AND ?='save'))")
+      .bind(action === 'end' ? null : snapshot, status, action, share, now, operation, ...key, revision, device, action).run();
   }
   const row = await db.prepare('SELECT * FROM live_rounds WHERE user_id=? AND course=? AND round_id=?').bind(...key).first();
   const ours = row?.last_operation === operation && (action === 'dismiss' || row?.writer === device);

@@ -27,7 +27,7 @@ import {
 } from './friends.mjs';
 import { getCourseLeaderboard, getCourseStats } from './course-stats.mjs';
 import { compareFriends } from './compare.mjs';
-import { createShareLink, getSharedRound, listFriendsActivity, listUserShares, revokeShareLink } from './sharing.mjs';
+import { createShareLink, getFriendLiveRound, getSharedRound, listFriendsActivity, listUserShares, revokeShareLink } from './sharing.mjs';
 
 const app = new Hono();
 
@@ -273,6 +273,18 @@ app.get('/api/friends/activity', async c => {
   if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
   const data = await listFriendsActivity(c.env.DB, session.user.id);
   return c.json(data, 200, NO_STORE);
+});
+
+app.get('/api/friends/:userId/live/:course/:roundId', async c => {
+  const session = await requireSession(c);
+  if (!session) return c.json({ error: 'Inte inloggad.' }, 401, NO_STORE);
+  const result = await getFriendLiveRound(c.env.DB, session.user.id, c.req.param('userId'), {
+    course: c.req.param('course'),
+    roundId: c.req.param('roundId'),
+    since: c.req.query('since') ?? null,
+  });
+  if (!result.ok) return c.json({ error: result.error }, result.status || 404, NO_STORE);
+  return c.json(result, 200, NO_STORE);
 });
 
 app.get('/api/shared/:token', async c => {

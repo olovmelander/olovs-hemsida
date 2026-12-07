@@ -1,6 +1,7 @@
-import { getCloudState, savePlayerProfile } from './cloud.mjs';
+import { getCloudState, savePlayerProfile, toggleFavoriteClub } from './cloud.mjs';
 import { fetchCourseLeaderboard, fetchCourseStats } from './social-api.mjs';
 import { readPlayCheckpoint } from '../play/play-rules.mjs';
+import { ICONS } from './icons.js';
 /* ===========================================================================
    Club & Course View (shell/course-sheet.js).
    A native <dialog>: desktop two-column split (poster gallery + details tabs
@@ -14,14 +15,14 @@ import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
 import { savedCourseStatus } from '../map/map-offline-status.mjs';
 import { parseRounds } from '../map/map-rounds.mjs';
 import {
-  LIGHTS, MAP_KEYS, MODES, NOW_LIGHT, PLAYER_DEFAULT_LIGHT, PLAY_CHARACTERS, PLAY_PALETTES, TEE_KEY, courseSessions, liveRound, offlineCourses, readSettings, readText, savedTee,
+  LIGHTS, MAP_KEYS, MODES, NOW_LIGHT, PLAYER_DEFAULT_LIGHT, PLAY_CHARACTERS, PLAY_PALETTES, TEE_KEY, courseSessions, liveRound, offlineCourses, readFavoriteClubs, readSettings, readText, savedTee,
   sessionBadge, sessionPosition, teeColour, writeText,
 } from './settings-store.mjs';
 import { bestScorecard, perEighteen, perHole } from './stats-model.mjs';
 import { COURSE_LOCATIONS } from './course-places.mjs';
 import { loadScorecard } from './course-scorecard.mjs';
 import { hubUrl } from './router.js';
-import { clubLayouts, layoutLabel } from './course-clubs.mjs';
+import { clubIdFor, clubLayouts, layoutLabel } from './course-clubs.mjs';
 import { formatExactHcp, formatRating, parseHcpProfile, resolvePlayingHandicap } from './course-ratings.mjs';
 import { courseWeather, weatherLine } from './course-weather.mjs';
 
@@ -268,6 +269,7 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
               <span class="cs-close-back">${PREV}<span>Klubbar</span></span>
               <span class="cs-close-x">${CLOSE}</span>
             </button>
+            <button type="button" class="cs-round-btn cs-fav${readFavoriteClubs(storage()).includes(clubIdFor(c.slug)) ? ' is-on' : ''}" data-cs-fav aria-pressed="${readFavoriteClubs(storage()).includes(clubIdFor(c.slug))}" aria-label="${esc(readFavoriteClubs(storage()).includes(clubIdFor(c.slug)) ? `Ta bort ${c.club || layoutLabel(c)} från favoriter` : `Spara ${c.club || layoutLabel(c)} som favorit`)}" title="${esc(readFavoriteClubs(storage()).includes(clubIdFor(c.slug)) ? 'Ta bort favorit' : 'Spara som favorit')}">${ICONS.star(18, readFavoriteClubs(storage()).includes(clubIdFor(c.slug)))}</button>
             ${photos > 1 ? `<div class="cs-slide-nav">
               <button type="button" class="cs-round-btn" data-slide="-1" aria-label="Föregående bild">${PREV}</button>
               <span class="cs-sr" aria-live="polite" data-photo-count>Bild 1 av ${photos}</span>
@@ -465,6 +467,22 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       disclosure.addEventListener('toggle', () => {
         if (!dialog.open) return;
         onEdit?.();
+      });
+    }
+
+    const favBtn = dialog.querySelector('[data-cs-fav]');
+    if (favBtn) {
+      const clubKey = clubIdFor(c.slug);
+      const clubLabel = c.club || layoutLabel(c);
+      favBtn.addEventListener('click', () => {
+        const { active } = toggleFavoriteClub(clubKey);
+        favBtn.classList.toggle('is-on', active);
+        favBtn.classList.remove('is-pop');
+        if (active) { void favBtn.offsetWidth; favBtn.classList.add('is-pop'); }
+        favBtn.setAttribute('aria-pressed', String(active));
+        favBtn.setAttribute('aria-label', active ? `Ta bort ${clubLabel} från favoriter` : `Spara ${clubLabel} som favorit`);
+        favBtn.title = active ? 'Ta bort favorit' : 'Spara som favorit';
+        favBtn.innerHTML = ICONS.star(18, active);
       });
     }
 

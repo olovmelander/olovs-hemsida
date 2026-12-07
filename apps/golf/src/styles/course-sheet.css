@@ -83,7 +83,18 @@
   touch-action: manipulation;
   transition: background-color var(--bv-dur-state), border-color var(--bv-dur-state);
 }
-.cs-close { position: static; flex: none; order: 2; }
+.cs-close { position: static; flex: none; order: 3; }
+.cs-fav { position: static; flex: none; order: 2; color: var(--bv-ink-2); }
+.cs-fav.is-on { color: var(--bv-flag); border-color: var(--bv-selected-border); }
+.cs-fav.is-pop svg { animation: cs-star-pop 220ms var(--bv-ease); }
+@keyframes cs-star-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-fav.is-pop svg { animation: none; }
+}
 .cs-close-back { display: none; }
 .cs-close-x { display: grid; place-items: center; }
 .cs-dots { display: flex; align-items: center; gap: 5px; }
@@ -607,6 +618,7 @@
   .cs-mode:not(:has(input:checked)):hover, .cs-tee:not(:has(input:checked)):hover span { border-color: var(--bv-selected-border); background: var(--bv-surface-3); }
   .cs-light:not(:has(input:checked)):hover .cs-light-sky { box-shadow: 0 0 0 2px var(--cs-surface), 0 0 0 4px var(--bv-selected-border); }
   .cs-round-btn:hover, .cs-close:hover { background: var(--bv-surface-3); }
+  .cs-fav.is-on:hover { color: var(--bv-flag); }
 }
 
 /* --------------------------------------------------------------- phone */
