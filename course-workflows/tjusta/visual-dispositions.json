@@ -113,6 +113,13 @@
       "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
       "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation.",
       "observation": "Detailed view: the grey hall has red long walls and grey gable walls, with an irregular hip-and-gable junction at the left end. Without a photograph of the building I cannot confirm that the colours and roof form are correct."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+      "next": "Locate the range-side practice cups using a dated, freely available geolocated photograph or a published club pin plan.",
+      "observation": "Practice putting green by the range shows no cups or flags; the images cannot tell whether practice holes are intended there."
     }
   ]
 }
