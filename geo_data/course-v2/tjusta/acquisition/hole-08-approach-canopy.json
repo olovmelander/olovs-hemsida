@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "hole": 8,
+  "role": "tjusta-h08-approach",
+  "groundSha256": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+  "question": "Which physical observation supports the prominent pair of rendered conifers on the right of the registered 80 m approach?",
+  "finding": "Four flights and the laser support a high canopy lobe projecting towards the approach from the north. Both rendered trees are representatives of distinct occupied 4 m stand cells. Their crowns overlap in plan and the template axes coincide on this view. Neither stem count, individual position nor species is resolved. No individual removal or relocation follows from this observation.",
+  "nativeCamera": {
+    "archive": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+    "originalJpegSha256": "ad6076b854b58f053981c29ca9940dacae9a2aa3b9ac1d14c6b2f86343af7fa7",
+    "imagePixels": [
+      1280,
+      720
+    ],
+    "camera": [
+      16.780060626704334,
+      30.9126085316409,
+      570.5950515436834
+    ],
+    "pin": [
+      -50.937594990922314,
+      528.0002265334488
+    ],
+    "shotGuide": false,
+    "sourceRayReportSha256": "f33edc90bd6b918ab69882c3d1280830a193d0e287623a9ea51403e525902401",
+    "cameraFrame": "course world x,y,z in metres. E = 669130.5 + x, N = 6611250.5 - z. Camera pose and projected axes measured in the original game view.",
+    "planSeparationMetres": 6.314,
+    "footXSeparationPixels": 0.655,
+    "topXSeparationPixels": 0.355,
+    "frontFootBelowImagePixels": 27.1
+  },
+  "drawnTrees": [
+    {
+      "stock": "gran",
+      "tile": "l0/8/10",
+      "standSha": "44401a275463f350b9a7d2d9cb0e3c336f1e9a6b4e60b30da3893e23c3f8925d",
+      "objectsSha": "1389c586440c1f652a063cd4294c0ae1027c8f188b9dbfbd72e2a777d6bbab43",
+      "cell": {
+        "size": 4,
+        "meanM": 15.25,
+        "p95M": 17.75,
+        "fraction": 0.8313725590705872,
+        "flags": 3
+      },
+      "exactMatchingDistanceM": 0,
+      "kind": "stand",
+      "registryId": null,
+      "templateTree": {
+        "key": "gran",
+        "e": 669134.0262527643,
+        "n": 6610700.121476556,
+        "height": 13.228028115141205,
+        "radius": 4.721841464576936,
+        "foot": [
+          1000.7364877816542,
+          747.1383717190762
+        ],
+        "top": [
+          1011.4358568359171,
+          270.60479037009213
+        ]
+      },
+      "distanceFromEyeMetres": 24.17,
+      "offsetRightOfShotLineMetres": 10.06
+    },
+    {
+      "stock": "tall",
+      "tile": "l0/7/10",
+      "standSha": "4baa8dee7e782282373f897704d43d2e79db22869fadec13ac222cac79eee729",
+      "objectsSha": "64405edc31c8f3bed71dbcca03533aaba9d0e0a80c0543884ea65a5a109530d6",
+      "cell": {
+        "size": 4,
+        "meanM": 13.5,
+        "p95M": 16,
+        "fraction": 1,
+        "flags": 3
+      },
+      "exactMatchingDistanceM": 0,
+      "kind": "stand",
+      "registryId": null,
+      "templateTree": {
+        "key": "tall",
+        "e": 669130.4961592751,
+        "n": 6610705.3559710365,
+        "height": 15.006508245086298,
+        "radius": 8.650298229944676,
+        "foot": [
+          1001.3907340520972,
+          602.4686579811874
+        ],
+        "top": [
+          1011.0805689735929,
+          167.80050897873133
+        ]
+      },
+      "distanceFromEyeMetres": 30.49,
+      "offsetRightOfShotLineMetres": 12.61
+    }
+  ],
+  "publishedObjectRecordsWithin12MetresOfEither": 0,
+  "populationReplay": "Decode both finest adjacent source tiles with readChunk and decodeStandField. Replay planV2Vegetation at full density with an identity EPSG:3006 mapper and flat ground. Compare each actual game x/z and height with the resulting instances. Both reproduce exactly. The regular stock key is a rendering choice; stand instances have no registry ID.",
+  "photos": {
+    "source": "Lantmateriet Ortofoto RGBI, EPSG:3006",
+    "boundsMetres": [
+      669112,
+      6610681,
+      669154,
+      6610723
+    ],
+    "seasons": {
+      "2019": {
+        "flight": "o66100_6675_25_mr19",
+        "capturedUtc": "2019-07-20T07:05:46Z",
+        "windowFile": "course-2019.tif",
+        "windowSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+        "sourceSpacingMetres": 0.25,
+        "studyRgbiSha256": "066c5a5ad2670c3c76a9e94ac2df874744d61cbd348ad61a2a40922577693b30"
+      },
+      "2021": {
+        "flight": "o66100_6675_25_mr21",
+        "capturedUtc": "2021-04-18T09:10:18Z",
+        "windowFile": "overview-2021.tif",
+        "windowSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+        "sourceSpacingMetres": 0.32,
+        "studyRgbiSha256": "c82fe4461e324e0edce62d4153b1e8423b4b10dece191227faccda8a858b5af1"
+      },
+      "2023": {
+        "flight": "o66100_6675_25_mr23",
+        "capturedUtc": "2023-05-10T08:14:19Z",
+        "windowFile": "course-2023.tif",
+        "windowSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+        "sourceSpacingMetres": 0.25,
+        "studyRgbiSha256": "de808aae87c7bf3c6fe6f864dd2abc70e0102b0564860a2560869aab4b08fbc1"
+      },
+      "2025": {
+        "flight": "o66100_6675_25_mr25",
+        "capturedUtc": "2025-06-14T07:19:41Z",
+        "windowFile": "mid-w-2025.tif",
+        "windowSha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+        "sourceSpacingMetres": 0.16,
+        "studyRgbiSha256": "529b1debb6ac778d242f58ddbd2be213023f7c3fb1d2110b6778ab6e19bfa14a"
+      }
+    },
+    "method": "Read the highest-resolution cached TIFF covering the whole 42 m square. RGB inspected at actual source scale. Hash covers its four bands, bilinearly resampled to 336 by 336 interleaved uint8 pixels. The rounded protruding crown envelope overlaps the two ground positions on each flight; the individual bases are hidden. The spring and summer wood textures extend into contiguous canopy north of the two marks.",
+    "crownReliefDisplacement": {
+      "2021": {
+        "i": 16,
+        "j": 25,
+        "kx": -0.04,
+        "ky": -0.14,
+        "correlation": 0.323,
+        "zeroCorrelation": 0.165,
+        "cells": 3473,
+        "state": "measured",
+        "offsetOf16mTopMetres": [
+          -0.64,
+          -2.24
+        ]
+      },
+      "2025": {
+        "i": 16,
+        "j": 25,
+        "kx": -0.05,
+        "ky": -0.17,
+        "correlation": 0.362,
+        "zeroCorrelation": 0.169,
+        "cells": 3473,
+        "state": "measured",
+        "offsetOf16mTopMetres": [
+          -0.8,
+          -2.72
+        ]
+      }
+    },
+    "displacementSource": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/relief-displacement.json. The shift of a 16 m crown is about 2.3 m in 2021 and 2.8 m in 2025 on the measured 64 m local block."
+  },
+  "laser": {
+    "source": "Lantmateriet aerial laser campaign 21C038, 17-18 April 2021, tile 21c038-66100_6675_25",
+    "metadata": {
+      "21c038-66100_6675_25": {
+        "gridMetaSha256": "0fe0e5f17523a7bdcba2c0ebd1855e1bc4b3f5b224e4166dffd4952e27f3f18b",
+        "windowRawFloat32Sha256": "60a62fb7a1ae611b17188a985dc610535b33a300291c36a6872f2f191bca7af6",
+        "validPositiveCount": 416
+      }
+    },
+    "sampleMethod": "Use 1 m EPSG:3006 cell centres, highest non-noise return above local ground. A ground-only cell is zero. A no-return cell is missing and is excluded from all height medians, counts above threshold and smoothing weights. Count first and all returns at each nearest cell.",
+    "nearTrees": {
+      "gran": {
+        "cell": {
+          "e": 669134.5,
+          "n": 6610700.5,
+          "heightM": null,
+          "first": 0,
+          "all": 0
+        },
+        "radiusMetres": {
+          "2": {
+            "cells": 12,
+            "observed": 6,
+            "over8m": 6,
+            "groundOrLowUnder1m": 0,
+            "medianHeightM": 14.32,
+            "maxHeightM": 15.73
+          },
+          "3": {
+            "cells": 29,
+            "observed": 18,
+            "over8m": 14,
+            "groundOrLowUnder1m": 4,
+            "medianHeightM": 15.08,
+            "maxHeightM": 18.22
+          },
+          "5": {
+            "cells": 78,
+            "observed": 53,
+            "over8m": 30,
+            "groundOrLowUnder1m": 23,
+            "medianHeightM": 11.03,
+            "maxHeightM": 20.7
+          }
+        }
+      },
+      "tall": {
+        "cell": {
+          "e": 669130.5,
+          "n": 6610705.5,
+          "heightM": 16.02,
+          "first": 1,
+          "all": 2
+        },
+        "radiusMetres": {
+          "2": {
+            "cells": 10,
+            "observed": 9,
+            "over8m": 9,
+            "groundOrLowUnder1m": 0,
+            "medianHeightM": 16.02,
+            "maxHeightM": 19.54
+          },
+          "3": {
+            "cells": 27,
+            "observed": 25,
+            "over8m": 24,
+            "groundOrLowUnder1m": 0,
+            "medianHeightM": 16.02,
+            "maxHeightM": 20.7
+          },
+          "5": {
+            "cells": 77,
+            "observed": 69,
+            "over8m": 61,
+            "groundOrLowUnder1m": 7,
+            "medianHeightM": 15.98,
+            "maxHeightM": 20.82
+          }
+        }
+      }
+    },
+    "controls": {
+      "open rough south": {
+        "e": 669135.5,
+        "n": 6610693.5,
+        "radiusMetres": 3,
+        "cells": 29,
+        "observed": 25,
+        "over8m": 0,
+        "groundOrLowUnder1m": 25,
+        "medianHeightM": 0.0,
+        "maxHeightM": 0.0
+      },
+      "canopy north": {
+        "e": 669132.5,
+        "n": 6610709.5,
+        "radiusMetres": 3,
+        "cells": 29,
+        "observed": 27,
+        "over8m": 23,
+        "groundOrLowUnder1m": 3,
+        "medianHeightM": 18.84,
+        "maxHeightM": 21.03
+      },
+      "open ground east": {
+        "e": 669142.5,
+        "n": 6610700.5,
+        "radiusMetres": 3,
+        "cells": 29,
+        "observed": 16,
+        "over8m": 0,
+        "groundOrLowUnder1m": 16,
+        "medianHeightM": 0.0,
+        "maxHeightM": 0.0
+      }
+    },
+    "apexMethod": "Within 9 m of either rendered centre, smooth CHM by Gaussian divided by smoothed finite-data weights, retaining weight >0.45. Report >8 m maxima over a 5 by 5 neighbourhood. At 1.25 and 1.6 m sigma one peak remains, >6 m north of the front stock centre. The number of peaks changes with smoothing. They are canopy elevations, not measured individual stems.",
+    "apicesBySigmaMetres": {
+      "0.5": [
+        {
+          "e": 669132.5,
+          "n": 6610710.5,
+          "heightM": 19.67,
+          "rawHeightM": 20.26
+        },
+        {
+          "e": 669135.5,
+          "n": 6610709.5,
+          "heightM": 18.55,
+          "rawHeightM": 18.7
+        },
+        {
+          "e": 669133.5,
+          "n": 6610705.5,
+          "heightM": 20.49,
+          "rawHeightM": 20.82
+        }
+      ],
+      "0.85": [
+        {
+          "e": 669132.5,
+          "n": 6610710.5,
+          "heightM": 17.61,
+          "rawHeightM": 20.26
+        },
+        {
+          "e": 669133.5,
+          "n": 6610706.5,
+          "heightM": 19.64,
+          "rawHeightM": 20.6
+        }
+      ],
+      "1.25": [
+        {
+          "e": 669133.5,
+          "n": 6610706.5,
+          "heightM": 18.71,
+          "rawHeightM": 20.6
+        }
+      ],
+      "1.6": [
+        {
+          "e": 669133.5,
+          "n": 6610706.5,
+          "heightM": 18.11,
+          "rawHeightM": 20.6
+        }
+      ]
+    }
+  },
+  "admission": {
+    "status": "Unresolved individual placement. Current published automatic stand representation retained.",
+    "candidateGround": "337398b2744e",
+    "scope": "--ready trees",
+    "unseenIndividualReferenceCount": 109,
+    "r2Precision": 0.908,
+    "r2Recall": 0.725,
+    "minimumPrecisionAndRecall": 0.9,
+    "reviewedIndividualPlacementsOnGround": 0
+  }
+}
