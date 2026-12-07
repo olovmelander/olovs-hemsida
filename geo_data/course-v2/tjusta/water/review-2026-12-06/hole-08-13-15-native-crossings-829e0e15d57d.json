@@ -1,0 +1,398 @@
+{
+  "ground": "tjusta",
+  "verification": "registered frozen R5 player",
+  "candidateDigest": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "rendererBuild": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+  "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "mapRevision": "7681415ac251625f5b8e09345f1967ebb7ccd5a70d431017287a915ecdb19369",
+  "reportSha256": "240f2dbf2e70a3ed6fa22edc57d5303f991080906ee7b52536ca17a3db13d3f9",
+  "blindVerdictsSha256": "9c46895ffb6908244bfb4fe06c8744280bfe4e1a3aa5be032f3033aa86c77801",
+  "method": "Use the ordinary 412 × 915 touch map at scale two. Navigate from hole one in sequence, let the camera settle, then capture twice and suppress only the overlaid labels. For Detailed use the ordinary 1280 × 720 overhead camera, take an immediate repeat, suppress just stream-water, then restore it. A map patch is blue where B minus R exceeds 40 and B is at least 0.91G. A Detailed pixel responds where a change of at least 15 exceeds the ordinary repeat variation by another 8. Count positive patches at three of 25 map pixels or five of 49 Detailed pixels. Samples with no projected on-screen centre are omitted from patch counts.",
+  "holes": {
+    "8": {
+      "sheetSha256": "c6cbf9bb931f06acd2818425d11c2dd82092c7c17d20ba84fea39ddd7256d9a4",
+      "photoPanelSha256": "e21e073d0703384ea60c7991b4b28c2ff01a588a2f4f6b202052fda2e93bdc1e",
+      "nativePhoneSha256": "72f19205bf9bfd20d41ccf04519addbdf9b752b577adfe6dff18cee032ae0025",
+      "nativeDetailedSha256": "e2e0a0735bcc69ae0bb5b90dee6d1d7e7282fb618e8bf9a2f77d6a94b437e5e1",
+      "mapCamera": {
+        "x": 101.84346508471441,
+        "y": -14.924409466497178,
+        "z": 566.8846611957234,
+        "distance": 518.9119676202569,
+        "bearing": 4.91383389355062,
+        "tilt": 0.9,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 412,
+        "height": 915
+      },
+      "detailedCamera": {"pos": [99.6, 460.4, 558.7], "look": [99.5, 14.4, 558.7], "mode": "top"},
+      "nativePhoneReplayRgbMeanError": 2.035,
+      "nativeDetailedReplayRgbMeanError": 3.098,
+      "sourceWaterMeshOffVertices": [12783],
+      "replayHashes": {
+        "h8-detailed-normal.png": "809037c04aa4ecdfc9c8d1e830d1a6b45ac7120d14cfb62c35d3fd7b32030595",
+        "h8-detailed-repeat.png": "327652f78cc740a8808bb60173e14d588bc80d57eedf70c8fdab13b96f9d2125",
+        "h8-detailed-without.png": "db8cae37b30e30136fb1846bfbab31db330590d2c4fd490bf4d7e6af84d00eae",
+        "h8-map-normal.png": "db5b23b16cc0498e75e9c7f9fe4cce7f7dbf33267c9b24994915cee8ad858438",
+        "h8-map-repeat.png": "db5b23b16cc0498e75e9c7f9fe4cce7f7dbf33267c9b24994915cee8ad858438",
+        "h8-map-unlabelled.png": "374bebdb08c4b501fd5bc80280f6c16180ae583b8352c6da3dc31b710e24357b"
+      },
+      "phoneWaterCards": [{"nearM": 127.3182338629936, "farM": null, "side": "höger"}],
+      "features": [
+        {
+          "feature": "w293867826",
+          "lengthM": 78.495,
+          "ends": [
+            {"epsg": [669154.85, 6610602.6], "nativeMapPx": [-159.9, 697.9], "nativeTopPx": [454.7, 259.0]},
+            {"epsg": [669214.8, 6610653.27], "nativeMapPx": [197.2, 876.3], "nativeTopPx": [566.2, 347.0]}
+          ],
+          "phonePositiveOfTested": [20, 20],
+          "detailedPositiveOfTested": [23, 37]
+        },
+        {
+          "feature": "eighth-grassed-crossing",
+          "lengthM": 47.509,
+          "ends": [
+            {"epsg": [669214.8, 6610653.27], "nativeMapPx": [197.2, 876.3], "nativeTopPx": [566.2, 347.0]},
+            {"epsg": [669250.34, 6610684.75], "nativeMapPx": [443.8, 994.4], "nativeTopPx": [634.9, 398.6]}
+          ],
+          "phonePositiveOfTested": [0, 21],
+          "detailedPositiveOfTested": [0, 21]
+        },
+        {
+          "feature": "eighth-vegetated-channel",
+          "lengthM": 16.003,
+          "ends": [
+            {"epsg": [669250.81, 6610684.26], "nativeMapPx": [441.2, 996.3], "nativeTopPx": [634.2, 399.6]},
+            {"epsg": [669257.95, 6610697.91], "nativeMapPx": [542.1, 1015.3], "nativeTopPx": [661.0, 407.3]}
+          ],
+          "phonePositiveOfTested": [0, 6],
+          "detailedPositiveOfTested": [0, 6]
+        },
+        {
+          "feature": "w293867826-from-142",
+          "lengthM": 122.113,
+          "ends": [
+            {"epsg": [669258.08, 6610697.89], "nativeMapPx": [542.1, 1015.6], "nativeTopPx": [661.0, 407.6]},
+            {"epsg": [669304.04, 6610797.32], "nativeMapPx": [1304.6, 1118.9], "nativeTopPx": [854.5, 453.3]}
+          ],
+          "phonePositiveOfTested": [19, 19],
+          "detailedPositiveOfTested": [59, 59]
+        }
+      ],
+      "dryOrVegetatedLengthM": 63.51,
+      "phoneGapPx": 372.0,
+      "detailedGapPx": 112.5,
+      "actualSourcePanel": {
+        "file": "hole-08-r5-native-source.json",
+        "sha256": "a8d1ce49327c328a3a98a820da8b34aabf9b54fa579386580511c42462aaabcc",
+        "rasterBlueRangesM": [[0, 79.4], [141.0, 225.6]],
+        "zeroBlueBetweenM": 61.6
+      },
+      "conclusion": "The ~60 m break is visible in the actual R5 source panel as well as both players. It contains 47.51 m of grassed crossing and 16.00 m of surveyed vegetated bed. The four registered flights support these surface distinctions. Water under plants, underground continuity and year-round flow are unresolved. The 127 m phone card measures nearby water on the right, with no carry."
+    },
+    "13": {
+      "sheetSha256": "d46c89862add7e8fe91e967988263fce91706515c21eb02f3be23d8f44e0800e",
+      "photoPanelSha256": "0ed05093aa0eb4bfcfcfc9386482086144cdcfd84749db11724998944c840ffd",
+      "nativePhoneSha256": "21bfd5f95389a57b92c2da4ca03ba9ad53157e5738c05e367fa4b81960e2a6f1",
+      "nativeDetailedSha256": "0978f579c50eda32c09bf173a2bfd3289523d65ace8cd3ac2fe939c1f55e979b",
+      "mapCamera": {
+        "x": -428.6495173426261,
+        "y": -20.247135117499955,
+        "z": 730.1646999275251,
+        "distance": 475.09807797921445,
+        "bearing": 1.8850860999522387,
+        "tilt": 0.9,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 412,
+        "height": 915
+      },
+      "detailedCamera": {"pos": [-398.9, 460.3, 704.8], "look": [-398.8, 12, 704.8], "mode": "top"},
+      "nativePhoneReplayRgbMeanError": 2.241,
+      "nativeDetailedReplayRgbMeanError": 3.914,
+      "sourceWaterMeshOffVertices": [12783],
+      "replayHashes": {
+        "h13-detailed-normal.png": "3e72d03d06a23237288f0fe0a12e1edf3d45a3d4d0a1bb3285e69b30a73e3bc6",
+        "h13-detailed-repeat.png": "1f130d9b5f518a417c58f1b96ef82489cda25fa505136e4c42d59b4f97e70095",
+        "h13-detailed-without.png": "4c3193cfa116f5c8f72dac4e2f9ee7b89d281ad11b7eb549414f9b2f7705ecf6",
+        "h13-map-normal.png": "e58fdeeb8a54d3b8a71bcc786df1c75ea323b2b532caed5a456e8fc1de3dd1aa",
+        "h13-map-repeat.png": "e58fdeeb8a54d3b8a71bcc786df1c75ea323b2b532caed5a456e8fc1de3dd1aa",
+        "h13-map-unlabelled.png": "10979441114e85653f01703947a9a098e1c76fd4d9de41e33617167db360c90c",
+        "h13-opened-card.png": "40e89e2b51ecb35d6c76b8673cd5b8a9c2983ccbc5f28c57ef2d2951e0cb9c19"
+      },
+      "phoneWaterCards": [
+        {"nearM": 78.91610203600894, "farM": 91.8177408047771, "side": "mitt"},
+        {"nearM": 106.43400631574282, "farM": 112.13965749405514, "side": "mitt"},
+        {"nearM": 258.81640108780334, "farM": null, "side": "höger"}
+      ],
+      "openedActualHoleSheet": ["Vatten, mitt i79 mförbi 92 m", "Vatten, mitt i106 mförbi 112 m", "Bunker, vänster208 mförbi 215 m", "Bunker, höger215 mförbi 229 m", "Vatten, höger259 m"],
+      "openedPhonePngSha256": "40e89e2b51ecb35d6c76b8673cd5b8a9c2983ccbc5f28c57ef2d2951e0cb9c19",
+      "geometry": "The two contiguous source reaches overlap by 1.06 mm along the dogleg. Dry ground separates the two actual crossings for 14.616 m. The direct tee-green chord remains at least 9.20 m from the upstream surveyed water.",
+      "samplesAtMetres": [
+        ["reference-route", 85, [668659.249, 6610556.304], 25, 38, [94, 37, 33, 31]],
+        ["direct-chord", 85, [668663.906, 6610567.733], 0, 0, [128, 152, 118, 116]],
+        ["reference-route", 101, [668673.588, 6610549.206], 0, 7, [129, 86, 85, 114]],
+        ["direct-chord", 101, [668679.123, 6610562.787], 0, 0, [126, 150, 122, 112]],
+        ["reference-route", 108, [668679.862, 6610546.101], 25, 30, [133, 28, 34, 51]],
+        ["direct-chord", 108, [668685.78, 6610560.623], 0, 0, [120, 142, 121, 112]],
+        ["reference-route", 111.5, [668682.999, 6610544.548], 25, 29, [109, 33, 32, 36]],
+        ["direct-chord", 111.5, [668689.108, 6610559.541], 0, 0, [110, 131, 116, 103]],
+        ["reference-route", 120, [668690.617, 6610540.777], 0, 0, [111, 108, 102, 99]],
+        ["direct-chord", 120, [668697.192, 6610556.913], 0, 0, [116, 145, 123, 108]]
+      ],
+      "sampleColumns": ["routeOrChord", "metresFromTee", "eastingNorthing", "mapBlueOf25", "detailedRespondingOf49", "nativeNIR2019_2021_2023_2025"],
+      "conclusion": "The registered R5 phone sheet reports two carries. The 111–112 m source split that produced a third R4 carry is resolved on this viewer. The wet geometry still crosses its played dogleg twice."
+    },
+    "15": {
+      "sheetSha256": "2d4f5c874a858609363b283fdd3c684bce3af59207a7f36f78a57925c7897692",
+      "photoPanelSha256": "20d201a561d48a595a684cce3e87bde451d560039a14970a8098fcc6bc0f67b6",
+      "nativePhoneSha256": "2e87b89cc0039d875790c8eec840fa7e869a647fa394d57b3d95810c01ecedfb",
+      "nativeDetailedSha256": "ff4f69aa2f92bd51820097626d099533e3ffd9ced6640d37db9d41143a529ffa",
+      "mapCamera": {
+        "x": 206.38983919228286,
+        "y": -12.733586617238622,
+        "z": 424.7026981038788,
+        "distance": 553.578532850756,
+        "bearing": -0.404021084197296,
+        "tilt": 0.9,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 412,
+        "height": 915
+      },
+      "detailedCamera": {"pos": [182.5, 489.6, 426.1], "look": [182.5, 15.6, 426], "mode": "top"},
+      "nativePhoneReplayRgbMeanError": 2.001,
+      "nativeDetailedReplayRgbMeanError": 4.8,
+      "sourceWaterMeshOffVertices": [12783],
+      "replayHashes": {
+        "h15-detailed-normal.png": "46ed5d73b27b60f618e64f9ae8ecf24911606b13ebbdd93a733b7821e1412c27",
+        "h15-detailed-repeat.png": "b561086ee224d17e23bc03e9ef648f2b68432c7758c304f927ec9f5704c73368",
+        "h15-detailed-without.png": "56875401d1670ce88ea95beb5692a405ba8a56ad498ae278a01d5cda6f74bf05",
+        "h15-map-normal.png": "f9447ebfb746f4929abee88936eef1da7ec5e5906fd18223e89600b8bbc8deac",
+        "h15-map-repeat.png": "8b492a43bd88af1ad1029fd4be0d1950726be97795d0ad90ec317744814db6ca",
+        "h15-map-unlabelled.png": "6adea6f07ed4537d4f99d351470ccc9769e00b214f953e0a83ca8bea5b427c30"
+      },
+      "phoneWaterCards": [],
+      "features": [
+        {
+          "feature": "westWet",
+          "lengthM": 122.113,
+          "ends": [
+            {"epsg": [669258.08, 6610697.89], "nativeMapPx": [-447.3, 1310.2], "nativeTopPx": [469.5, 521.0]},
+            {"epsg": [669304.04, 6610797.32], "nativeMapPx": [152.1, 972.5], "nativeTopPx": [607.8, 396.5]}
+          ],
+          "phonePositiveOfTested": [23, 23],
+          "detailedPositiveOfTested": [118, 118]
+        },
+        {
+          "feature": "unmappedEndpointSeparation",
+          "lengthM": 15.318,
+          "ends": [
+            {"epsg": [669304.04, 6610797.32], "nativeMapPx": [152.1, 972.5], "nativeTopPx": [607.8, 396.5]},
+            {"epsg": [669317.68, 6610804.29], "nativeMapPx": [248.2, 967.1], "nativeTopPx": [633.8, 394.8]}
+          ],
+          "phonePositiveOfTested": [0, 11],
+          "detailedPositiveOfTested": [0, 11]
+        },
+        {
+          "feature": "dry-crossing-15",
+          "lengthM": 23.999,
+          "ends": [
+            {"epsg": [669317.68, 6610804.29], "nativeMapPx": [248.2, 967.1], "nativeTopPx": [633.8, 394.8]},
+            {"epsg": [669341.2, 6610809.06], "nativeMapPx": [395.5, 991.0], "nativeTopPx": [673.8, 403.0]}
+          ],
+          "phonePositiveOfTested": [0, 20],
+          "detailedPositiveOfTested": [0, 20]
+        },
+        {
+          "feature": "eastWet",
+          "lengthM": 71.189,
+          "ends": [
+            {"epsg": [669341.2, 6610809.06], "nativeMapPx": [395.5, 991.0], "nativeTopPx": [673.8, 403.0]},
+            {"epsg": [669410.19, 6610823.61], "nativeMapPx": [841.1, 1039.5], "nativeTopPx": [791.8, 426.6]}
+          ],
+          "phonePositiveOfTested": [64, 66],
+          "detailedPositiveOfTested": [66, 67]
+        }
+      ],
+      "R5Gap": {"endpointChordM": 38.97, "alongContextAndBetweenOriginalWaysM": 39.317, "phoneGapPx": 244.1, "detailedGapPx": 66.3},
+      "samples": [
+        {
+          "feature": "westWet",
+          "metresFromItsStart": 106,
+          "epsg": [669288.355, 6610793.63],
+          "phonePx": [54.7, 971.5],
+          "mapBlueOf25": 25,
+          "detailPx": [580.9, 391.7],
+          "detailedRespondingOf49": 27,
+          "sourcePanelBlueTanCounts": [4, 0]
+        },
+        {
+          "feature": "westWet",
+          "metresFromItsStart": 112,
+          "epsg": [669294.195, 6610795.004],
+          "phonePx": [91.1, 975.7],
+          "mapBlueOf25": 25,
+          "detailPx": [590.9, 393.5],
+          "detailedRespondingOf49": 23,
+          "sourcePanelBlueTanCounts": [4, 0]
+        },
+        {
+          "feature": "westWet",
+          "metresFromItsStart": 118,
+          "epsg": [669300.036, 6610796.378],
+          "phonePx": [126.9, 969.8],
+          "mapBlueOf25": 25,
+          "detailPx": [600.9, 395.3],
+          "detailedRespondingOf49": 25,
+          "sourcePanelBlueTanCounts": [3, 0]
+        },
+        {
+          "feature": "westWet",
+          "metresFromItsStart": 120,
+          "epsg": [669301.983, 6610796.836],
+          "phonePx": [139.1, 971.0],
+          "mapBlueOf25": 25,
+          "detailPx": [604.2, 395.9],
+          "detailedRespondingOf49": 17,
+          "sourcePanelBlueTanCounts": [3, 0]
+        },
+        {
+          "feature": "westWet",
+          "metresFromItsStart": 122.113,
+          "epsg": [669304.04, 6610797.32],
+          "phonePx": [152.1, 972.5],
+          "mapBlueOf25": 23,
+          "detailPx": [607.8, 396.5],
+          "detailedRespondingOf49": 1,
+          "sourcePanelBlueTanCounts": [3, 0]
+        },
+        {
+          "feature": "unmappedEndpointSeparation",
+          "metresFromItsStart": 4,
+          "epsg": [669307.602, 6610799.14],
+          "phonePx": [177.2, 970.4],
+          "mapBlueOf25": 0,
+          "detailPx": [614.6, 396.1],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 0]
+        },
+        {
+          "feature": "unmappedEndpointSeparation",
+          "metresFromItsStart": 8,
+          "epsg": [669311.164, 6610800.96],
+          "phonePx": [202.3, 969.0],
+          "mapBlueOf25": 0,
+          "detailPx": [621.4, 395.6],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 0]
+        },
+        {
+          "feature": "unmappedEndpointSeparation",
+          "metresFromItsStart": 12,
+          "epsg": [669314.726, 6610802.78],
+          "phonePx": [227.4, 967.6],
+          "mapBlueOf25": 0,
+          "detailPx": [628.2, 395.1],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 0]
+        },
+        {
+          "feature": "dry-crossing-15",
+          "metresFromItsStart": 0,
+          "epsg": [669317.68, 6610804.29],
+          "phonePx": [248.2, 967.1],
+          "mapBlueOf25": 0,
+          "detailPx": [633.8, 394.8],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 3]
+        },
+        {
+          "feature": "dry-crossing-15",
+          "metresFromItsStart": 3.71,
+          "epsg": [669321.316, 6610805.027],
+          "phonePx": [270.9, 971.2],
+          "mapBlueOf25": 0,
+          "detailPx": [640.0, 396.0],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 3]
+        },
+        {
+          "feature": "dry-crossing-15",
+          "metresFromItsStart": 12,
+          "epsg": [669329.441, 6610806.675],
+          "phonePx": [321.6, 978.7],
+          "mapBlueOf25": 0,
+          "detailPx": [653.8, 398.9],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 4]
+        },
+        {
+          "feature": "dry-crossing-15",
+          "metresFromItsStart": 20,
+          "epsg": [669337.281, 6610808.265],
+          "phonePx": [370.8, 986.3],
+          "mapBlueOf25": 0,
+          "detailPx": [667.2, 401.6],
+          "detailedRespondingOf49": 0,
+          "sourcePanelBlueTanCounts": [0, 4]
+        },
+        {
+          "feature": "eastWet",
+          "metresFromItsStart": 0,
+          "epsg": [669341.2, 6610809.06],
+          "phonePx": [395.5, 991.0],
+          "mapBlueOf25": 25,
+          "detailPx": [673.8, 403.0],
+          "detailedRespondingOf49": 2,
+          "sourcePanelBlueTanCounts": [4, 0]
+        },
+        {
+          "feature": "eastWet",
+          "metresFromItsStart": 2,
+          "epsg": [669343.16, 6610809.457],
+          "phonePx": [407.9, 997.4],
+          "mapBlueOf25": 25,
+          "detailPx": [677.1, 403.7],
+          "detailedRespondingOf49": 14,
+          "sourcePanelBlueTanCounts": [4, 0]
+        },
+        {
+          "feature": "eastWet",
+          "metresFromItsStart": 4,
+          "epsg": [669345.12, 6610809.854],
+          "phonePx": [420.2, 1001.3],
+          "mapBlueOf25": 19,
+          "detailPx": [680.4, 404.3],
+          "detailedRespondingOf49": 22,
+          "sourcePanelBlueTanCounts": [3, 0]
+        },
+        {
+          "feature": "eastWet",
+          "metresFromItsStart": 8,
+          "epsg": [669349.041, 6610810.648],
+          "phonePx": [444.9, 1003.8],
+          "mapBlueOf25": 25,
+          "detailPx": [687.1, 405.7],
+          "detailedRespondingOf49": 30,
+          "sourcePanelBlueTanCounts": [4, 0]
+        },
+        {
+          "feature": "eastWet",
+          "metresFromItsStart": 12,
+          "epsg": [669352.961, 6610811.443],
+          "phonePx": [469.7, 1007.0],
+          "mapBlueOf25": 25,
+          "detailPx": [693.7, 407.1],
+          "detailedRespondingOf49": 26,
+          "sourcePanelBlueTanCounts": [4, 0]
+        }
+      ],
+      "sourceJunction": "The played route crosses at E669321.31 N6610805.03, 3.71 m into the original 24.00 m dry reach. A separate 15.32 m lies between the ends of the two OSM ways. Spring 2021 and spring 2023 each show cut banks facing turf across a wider interval; independent end estimates are E669297.8 N6610794.0 and E669343.4 N6610808.6, about 47.9 m apart. Summer vegetation limits the bank. No dated photograph supports a continuous open channel between these ends or gives a buried culvert length.",
+      "conclusion": "Keep the visible break. The R5 native phone and Detailed nonetheless paint the western tip into repeatedly photographed grass. At E669300.036 N6610796.378 (118 m) 25/25 phone pixels were blue and 25/49 overhead pixels responded to stream-water suppression. The unmeasured axis on the approach to the west bank lies about 2 m north of the darkest spring floor. The eastern start reaches the edge of an uncertain 1–3 m pale verge before the spring channel. These are endpoint source issues on R5; it has no newly repaired bank here."
+    }
+  }
+}
