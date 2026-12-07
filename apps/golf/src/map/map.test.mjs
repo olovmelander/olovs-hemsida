@@ -847,6 +847,36 @@ describe('hazards ahead', () => {
     expect(ahead({ bunkers: bunkers(many) }).length).toBe(5);
   });
 
+  it('gives a continuous crossing one carry when the surveyed banks meet a separately published stream', () => {
+    // Both R4 water features on Tjusta 13, clipped to 40 cm either side of the
+    // actual yellow-tee route. The clip preserves the three bank intersections.
+    const origin = [-547.43, 656.49], path = [origin, [-357.5, 750.5]];
+    const first = [[-467.48, 696.48], [-465.59, 697.15], [-463.817813, 697.429359], [-475.478157, 691.657818],
+      [-475.69, 691.63], [-477.68, 691.37], [-477.965538, 691.31927], [-467.589045, 696.455342]];
+    const second = [[-452.26, 703.32], [-451.68864, 704.325594], [-448.165951, 706.069226], [-447.19, 705.71],
+      [-447.219442, 705.645086], [-452.306259, 703.127255]];
+    const continuation = [[-448.031012, 706.136017], [-446.725826, 706.782047], [-447.130013, 705.689351],
+      [-447.133711, 705.68752], [-448.068946, 706.033463]];
+    const waters = [waterShape(first, second), waterShape(continuation)];
+    const crossings = ahead({ origin, path, waters });
+    expect(crossings).toHaveLength(2);
+    expect(crossings[0].front).toBeCloseTo(78.916102, 4);
+    expect(crossings[0].carry).toBeCloseTo(91.817741, 4);
+    expect(crossings[1].front).toBeCloseTo(106.434006, 4);
+    expect(crossings[1].carry).toBeCloseTo(112.139657, 4);
+  });
+
+  it('preserves even a centimetre of genuine dry ground between separate water records', () => {
+    const bank = (entry, exit) => waterShape([[-2, -entry], [2, -entry], [2, -exit], [-2, -exit]]);
+    expect(ahead({ waters: [bank(106.434, 111.335), bank(111.345, 112.140)] })).toHaveLength(2);
+  });
+
+  it('keeps separated water on different dogleg segments at the same distance from the tee', () => {
+    const turn = [[0, 0], [0, -100], [100, -100], [100, 0]];
+    const waters = [waterShape(square(0, -98, 1)), waterShape(square(100, -3, 1))];
+    expect(ahead({ path: turn, waters }).filter(h => h.carry !== null)).toHaveLength(2);
+  });
+
   it('gives water across the line a carry, and water beside it none', () => {
     const across = waterShape([[-80, -200], [80, -200], [80, -260], [-80, -260]]);
     const crossing = ahead({ waters: [across] });
