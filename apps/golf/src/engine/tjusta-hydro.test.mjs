@@ -19,7 +19,8 @@ const observed = streams.find(s => s.id === 'wet-reach-12-13');
 describe('observed stream reaches', () => {
   it('keeps the grassed and vegetated eighth crossing out of the water mesh and retains the downstream reach', () => {
     const source = 'w293867826';
-    const [upstream, path, bed, downstream] = streams.filter(stream => stream.sourceWayId === source);
+    const reaches = streams.filter(stream => stream.sourceWayId === source);
+    const [upstream, path, bed, downstream] = reaches;
     expect(upstream.id).toBe(source);
     expect(path.waterSurfaceStatus).toBe('no-distinct-open-water');
     expect(bed.waterSurfaceStatus).toBe('vegetated-channel');
@@ -27,7 +28,8 @@ describe('observed stream reaches', () => {
     expect(buildStreamWater([path, bed], () => 10).runs).toBe(0);
     const ring = [...bed.reviewedBanks.map(pair => pair[0]), ...bed.reviewedBanks.map(pair => pair[1]).reverse()];
     expect(read('course-model.json').vegetation.wetland).toContainEqual(ring);
-    expect(downstream.line.at(-1)).toEqual(ways.find(stream => stream.id === source).line.at(-1));
+    expect(reaches.slice(4).map(s => s.id)).toEqual(['fifteenth-west-bank', 'fifteenth-west-grassed-tip']);
+    expect(reaches.at(-1).line.at(-1)).toEqual(ways.find(stream => stream.id === source).line.at(-1));
     expect(downstream.id).toBe('w293867826-from-142');
     expect(downstream.w).toBe(1);
   });
@@ -94,7 +96,11 @@ describe('observed stream reaches', () => {
     expect(streams.filter(s => s.sourceWayId === 'w34627498')).toHaveLength(3);
     const seventh = streams.filter(s => s.sourceWayId === 'w293867846');
     expect(seventh[0].contextOnly).toBe(true);
-    expect(seventh[1].line.at(-1)).toEqual(ways.find(w => w.id === 'w293867846').line.at(-1));
+    expect(seventh.map(s => s.id)).toEqual([
+      'dry-crossing-15', 'fifteenth-east-grassed-lip', 'fifteenth-east-bank', 'w293867846-from-31.2',
+    ]);
+    expect(seventh.at(-1).contextOnly).toBeFalsy();
+    expect(seventh.at(-1).line.at(-1)).toEqual(ways.find(w => w.id === 'w293867846').line.at(-1));
     expect(streams.find(s => s.sourceWayId === 'w293875994-1').waterSurfaceStatus).toBe('no-distinct-open-water');
     const changed = structuredClone(ways);
     changed.find(s => s.id === 'w34627498').line[0][0] += .2;

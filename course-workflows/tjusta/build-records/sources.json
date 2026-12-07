@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-12-07T03:49:25.276Z",
-  "finishedAt": "2026-12-07T03:49:26.657Z",
+  "startedAt": "2026-12-07T07:10:10.798Z",
+  "finishedAt": "2026-12-07T07:10:12.109Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,7 +13,7 @@
     "sources"
   ],
   "inputsBefore": {
-    "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
     "apps/golf/public/grounds/tjusta/objects/0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c.bvch": "0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c",
     "apps/golf/public/grounds/tjusta/objects/015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b.bvch": "015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b",
     "apps/golf/public/grounds/tjusta/objects/0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1.bvch": "0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1",
@@ -187,11 +187,11 @@
     "apps/golf/public/grounds/tjusta/objects/ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3.bvch": "ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3",
     "apps/golf/public/grounds/tjusta/objects/ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf.bvch": "ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf",
     "course-workflows/tjusta/intake-plan.json": "030861b5f9e3a1f687cd73e9d634b79897b856894498fea87a3011c53ed12787",
-    "course-workflows/tjusta/production.json": "87d5ff0d365da0cbe66e7cd964a2bee4e944c93eba20386873eaf39d6732c671",
+    "course-workflows/tjusta/production.json": "b04d15a57ea01916d12914e25a1c4e3f78dfc8804b4f2a7c4734369b4d41fb1e",
     "geo_data/course-v2/source-catalog.json": "e54968afb59f7103b11132321e682ee2c760bc6830727e2f15ca1533f3397c9d",
     "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e",
     "geo_data/course-v2/tjusta/acquisition/d2-discovery.json": "aa71d622e9c00423d127b9c88b5cbde38e6b2c38c32bc7da0d1e928145622b17",
-    "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1",
+    "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0",
     "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json": "aa0eae40aa717be5b53003dee161a045214c02e75d4a3e2b703f1bc417720a24",
     "geo_data/course-v2/tjusta/acquisition/geodetic-controls.json": "2ffa4eb43ef372496390a3921d11e5b6819225c77eac4d75ae6adb37bcc03738",
     "geo_data/course-v2/tjusta/acquisition/ground-rings.json": "43445533482a0bae9efe3221e04d73c9e464ff855cf5b3be72fdc1067494dd6e",
@@ -204,11 +204,11 @@
     "geo_data/course-v2/tjusta/acquisition/practice-flags.json": "6414fc608eef33791174f23ff439eb90f90e5a1e13096eae4555c9619dda650c",
     "geo_data/course-v2/tjusta/acquisition/range-facilities-2025-10.json": "ad41030bfeadd27ef0b91e57a9b544b306b8b57fe0d73d94a16b26a6c938c97b",
     "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json": "cc0a7b8679f871fde1f0b7897459eeb9d37a4d072f3912603ad03f5f50ac61c9",
-    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "7f3d011e582d82c4a65a5d9cbb0468cee6822ed497165fa6633f45b0571ec521",
-    "geo_data/course-v2/tjusta/migration/residual-report.json": "15f64d9a54bd9af9b324a6ae3004210fcd8b01caeb7c8bcd8009ed9b1bf9c96c",
-    "geo_data/course-v2/tjusta/source-manifest.json": "e2f012958a77eec1212c7b92d45b6c5d35975b2360d8a30377d8e60003a1a7f2",
+    "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json": "badf3d5257050118d67c057f7334001383a6d42c87ffa99acfb600314136927a",
+    "geo_data/course-v2/tjusta/migration/residual-report.json": "367707767ab2984caa4ab4af312f227b288c6be11420abf79632a0a6b6b1fe82",
+    "geo_data/course-v2/tjusta/source-manifest.json": "5dcd83dcca849978b05dfa56999a7cf33fff7dab42a31fa4272cee2e6070bf6d",
     "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8",
-    "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json": "254e6bb966cf78790998cae4e1e7f98f5dc2aa3a1deeff7210aa3d7af024ed43",
+    "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json": "cfa22be0882fd91991d60ac32ce48b9b486e7800a83483b33afbc205ae77669a",
     "geo_data/course-v2/tjusta/water/water-decisions.json": "670250e3d417f8aced5e28fd31ef4dbad60fb0ca9a09b17887fcad115f327628",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l1.f32": "31a5677a4a8915dc7b0b559de6d67cfca92b62ef616476ada352f4cec88a1da6",
@@ -226,9 +226,9 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json": "12b928a5b9442225c530afbc7853d98cd88129e3572acfb0f9772372a938afa0",
     "tjustabuild/card.json": "5ae72104d9d7de1e051e95d96f856f32a210005b8dc7d0f976f2a4d0cf94fef5",
-    "tjustabuild/course-model.json": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110",
-    "tjustabuild/facilities/inventory.json": "3f3489753bdba345c86d33f1e06804d50d00385f13f840878f105f38b1db9f87",
-    "tjustabuild/facilities/photo-review.json": "0907feb39478e3a467f28097d7afe44d5f6fa221fb4c53d1a7b0e4044d0dd4e5",
+    "tjustabuild/course-model.json": "7932f75a24430ac31c4576a97b19ac846288a14ad9636c05ee78952c7c15a327",
+    "tjustabuild/facilities/inventory.json": "cb31bcd7a9f2e235115f3c273ed4a20bc7bb2438e214ea16ed59664cfc93614a",
+    "tjustabuild/facilities/photo-review.json": "d9e0e3b9d5996c0e4a421da79d6b82cbf860bfd8ce2213bb809b5ffc9fd00414",
     "tjustabuild/heightfields.json": "814bc438c0f23696a3334a374ab8a829ad7dc757b1e559dc862abbf44e887ec1",
     "tjustabuild/landcover.json": "1952fc4dd4b602f0867b3a297416777748849995ce362ed0ab29c00486ff935c",
     "tjustabuild/mapping/crossing-review.json": "c36905f0da6c55b3d0235b83772f6f83a874ed3c3639bdb261223b8ca88ae2be",
@@ -239,7 +239,7 @@
     "tjustabuild/mapping/guide-plates.json": "65a9764f098e08a1e5e34220c8e409de58ed6f2f50808797e89e8910b31c572f",
     "tjustabuild/mapping/layer-decisions.json": "4023fe36f3c5e20f774af1d198f8d5c38d0a4046e520010f8fde5b4fb6d42108",
     "tjustabuild/mapping/reviewed-roads.json": "bd021967b0f89ef7fc7c7072a298ae711ee763cf8120881c57c2f0e64ad32c96",
-    "tjustabuild/mapping/reviewed-stream-banks.geojson": "cad2f3eed50940995e2258f653eba277e31bf4b50bb138db72111370993c47e0",
+    "tjustabuild/mapping/reviewed-stream-banks.geojson": "077dde0f5ad94bab84646f98aa71f2c4ecf8503e647218174207d7e5d3496681",
     "tjustabuild/mapping/ring-review.json": "4967329f3d7f5b772ea37c662a47fd63e808f311aa2f497b343bfeb0b2831fe7",
     "tjustabuild/mapping/sand-audit.json": "8065ec845c8d923b56f8b04f644d8ee75a7e8fa3f4773e9bb65365b5ba039146",
     "tjustabuild/mapping/sand-decisions.json": "46827832871003f1ab28361e41233fa4a7481ac28582831980044aff8363b8df",
@@ -248,8 +248,8 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "9550f85a7853b9ad61c887e2181cc878a2aed2cce89b41e00e2c90fa4cfbe607",
+  "fingerprint": "c2f86f877f647abfbaeed69868e9c30923cf70a12eb1660e42597aea321bf77b",
   "outputs": {
-    "output/course-workflow/tjusta/stages/sources/sources.json": "6e117e03563af2ebbe39d44abad7ece53f6ca04882bdcf4561f53c37d352be37"
+    "output/course-workflow/tjusta/stages/sources/sources.json": "e64269139ec9b5d25314dafc3820289184d7b8afb5e5d90e5f6285ae920cb1e9"
   }
 }

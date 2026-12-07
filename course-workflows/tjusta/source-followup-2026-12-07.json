@@ -1,0 +1,55 @@
+{
+  "ground": "tjusta",
+  "date": "2026-12-07",
+  "registeredReview": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "releaseStatus": "held at vegetation",
+  "command": "node packages/course-workflow/cli.mjs run --ground tjusta --through validate",
+  "error": "Vegetation landmark check: hole-03-east-green: no matching individual tree within 4 m; candidate 21c038-66100_6675_25/669671/6611924 at 0.79 m was classified as stand (too-small, not-prominent)",
+  "stageLogSha256": "6b2bd895d194f15c45d4e8a1efb6d4a0ce7cd312a0f26e6fbc2834fc592c30d8",
+  "stages": {
+    "sources": {
+      "path": "course-workflows/tjusta/build-records/sources.json",
+      "sha256": "7261e7fb5b178047511a1faa11135c45170a9eca0619d5b41b6b3035897fa98b",
+      "status": "passed"
+    },
+    "terrain": {
+      "path": "course-workflows/tjusta/build-records/terrain.json",
+      "sha256": "c1021545bba07f8ec412c5d4fdc05b6cd4cbc51430aa7b89bb13b333fee3bde9",
+      "status": "passed"
+    },
+    "mapping": {
+      "path": "course-workflows/tjusta/build-records/mapping.json",
+      "sha256": "78bba367501852020a2eb040b5134715c99729a2721ede361bf7b288b26c1771",
+      "status": "passed"
+    },
+    "vegetation": {
+      "path": "course-workflows/tjusta/build-records/vegetation.json",
+      "sha256": "e85532f986ade3dee0f278bed903ef0431fd96ccbb6de2963931f7e9ac4e7ba6",
+      "status": "failed"
+    }
+  },
+  "mappingStagePack": {
+    "sha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+    "playerComparison": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-15-mapping-stage-player-controls.json"
+  },
+  "localSourceChecks": {
+    "courseModelTestsPassed": 16,
+    "nativeWaterEngineTestsPassed": 10,
+    "waterTrace": "passed with all near-play signals accounted for",
+    "reviewedBanks": {
+      "newWestCrossSections": 14,
+      "newEastCrossSections": 6,
+      "interpolatedInTheseSections": 0
+    },
+    "facility": "Seven modelled parts and ten photographed sides. Seven ownership questions remain.",
+    "photos": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json"
+  },
+  "unseenBenchmark": {
+    "matched": 79,
+    "reference": 109,
+    "precision": 0.908,
+    "recall": 0.725,
+    "minimumEach": 0.9
+  },
+  "next": "Use a materially better free crown source or a method that qualifies on calibration. Freeze the population method before a new independent holdout. Resume at vegetation after the landmark and population criteria pass."
+}

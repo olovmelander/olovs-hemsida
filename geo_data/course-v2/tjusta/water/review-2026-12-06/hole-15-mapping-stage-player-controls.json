@@ -1,0 +1,283 @@
+{
+  "method": "Controlled source comparison on the registered player. Each fresh context loads the registered pack and ground. At the single matching vector decode the harness supplies only streams and wetland from the ordinary mapping output. Both compressed terrain streams, all holes and every other vector field are byte- or value-identical. Screenshots are diagnostic source previews. A full successor release still requires vegetation, validation and independent review.",
+  "packs": [
+    "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a"
+  ],
+  "terrain": [
+    "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac",
+    "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff"
+  ],
+  "sourceFields": [
+    "streams",
+    "veg.wetland"
+  ],
+  "measurements": {
+    "map-registered": {
+      "decodes": 1,
+      "camera": {
+        "pos": [
+          194,
+          46.16210960554032,
+          549.6261030419573
+        ],
+        "look": [
+          194,
+          -14.07810100516031,
+          447
+        ]
+      },
+      "pixels": [
+        [
+          208.54966145294796,
+          401.2684155252501
+        ],
+        [
+          689.0659311049985,
+          336.5463460521865
+        ],
+        [
+          464.41457408660324,
+          349.37815384183335
+        ],
+        [
+          105.31770883352043,
+          450.78907210575557
+        ],
+        [
+          720.9222872301813,
+          351.2813795416132
+        ],
+        [
+          1111.7399160971745,
+          303.9149614850966
+        ]
+      ],
+      "confirmedResponses": [
+        "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
+      ],
+      "roles": [
+        "west grass",
+        "east grass",
+        "crossing",
+        "west bed",
+        "east bed",
+        "seventh-hole control"
+      ],
+      "hashes": {
+        "normal": "14718cf7724c602ebdb73645a4ce7341acab6d197eba4a79a6d7b6546e3f9c49",
+        "repeat": "14718cf7724c602ebdb73645a4ce7341acab6d197eba4a79a6d7b6546e3f9c49"
+      },
+      "waterPixels": {
+        "west grass": 25,
+        "east grass": 25,
+        "crossing": 0,
+        "west bed": 0,
+        "east bed": 0
+      }
+    },
+    "map-source": {
+      "decodes": 1,
+      "camera": {
+        "pos": [
+          194,
+          46.169495725167884,
+          549.6261030419573
+        ],
+        "look": [
+          194,
+          -14.070714885532745,
+          447
+        ]
+      },
+      "pixels": [
+        [
+          208.55928305127748,
+          401.34284192000734
+        ],
+        [
+          689.0602708592924,
+          336.61577787871454
+        ],
+        [
+          464.41567617914546,
+          349.44958256850197
+        ],
+        [
+          105.33099064136259,
+          450.8632728102168
+        ],
+        [
+          720.9156898422674,
+          351.35019737117506
+        ],
+        [
+          1111.7225951390308,
+          303.98155158691713
+        ]
+      ],
+      "confirmedResponses": [
+        "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
+      ],
+      "roles": [
+        "west grass",
+        "east grass",
+        "crossing",
+        "west bed",
+        "east bed",
+        "seventh-hole control"
+      ],
+      "hashes": {
+        "normal": "d7553149e2bcb4614509e50cae8a47d857e0fe0b19b294522b07ae34a7d02bf6",
+        "repeat": "d7553149e2bcb4614509e50cae8a47d857e0fe0b19b294522b07ae34a7d02bf6"
+      },
+      "waterPixels": {
+        "west grass": 0,
+        "east grass": 0,
+        "crossing": 0,
+        "west bed": 0,
+        "east bed": 0
+      }
+    },
+    "detailed-registered": {
+      "decodes": 1,
+      "camera": {
+        "pos": [
+          194,
+          113.7,
+          447
+        ],
+        "look": [
+          194,
+          14.7,
+          447
+        ],
+        "mode": "orbit"
+      },
+      "pixels": [
+        [
+          300.00349551724247,
+          418.2232350203382
+        ],
+        [
+          642.340440953726,
+          313.47534659086875
+        ],
+        [
+          473.96508909674543,
+          347.51394220008393
+        ],
+        [
+          237.46019447085087,
+          448.86051952556727
+        ],
+        [
+          665.6315745334282,
+          317.17905624847367
+        ],
+        [
+          985.1363787570866,
+          250.202780972527
+        ]
+      ],
+      "hidden": 1,
+      "confirmedResponses": [
+        "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
+      ],
+      "roles": [
+        "west grass",
+        "east grass",
+        "crossing",
+        "west bed",
+        "east bed",
+        "seventh-hole control"
+      ],
+      "hashes": {
+        "normal": "4f3b35adbc2e30315bc43c95e478d332a6d8b8f59ca0c2f927ad2d44625edf7f",
+        "repeat": "13715812601d849a2d5b0e3d472ec163fc292b7e347425b1c3bdb984f07ce4c9",
+        "withoutWater": "92ca626e58a24c4c8a8f91741cb383b3db4dd3a63ff7d4fed3a47f5b4881ce38"
+      },
+      "waterPixels": {
+        "west grass": 22,
+        "east grass": 0,
+        "crossing": 0,
+        "west bed": 49,
+        "east bed": 49,
+        "seventh-hole control": 22
+      }
+    },
+    "detailed-source": {
+      "decodes": 1,
+      "camera": {
+        "pos": [
+          194,
+          113.7,
+          447
+        ],
+        "look": [
+          194,
+          14.7,
+          447
+        ],
+        "mode": "orbit"
+      },
+      "pixels": [
+        [
+          300.00349551724247,
+          418.2232350203382
+        ],
+        [
+          642.340440953726,
+          313.47534659086875
+        ],
+        [
+          473.96508909674543,
+          347.51394220008393
+        ],
+        [
+          237.46019447085087,
+          448.86051952556727
+        ],
+        [
+          665.6315745334282,
+          317.17905624847367
+        ],
+        [
+          985.1363787570866,
+          250.202780972527
+        ]
+      ],
+      "hidden": 1,
+      "confirmedResponses": [
+        "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
+      ],
+      "roles": [
+        "west grass",
+        "east grass",
+        "crossing",
+        "west bed",
+        "east bed",
+        "seventh-hole control"
+      ],
+      "hashes": {
+        "normal": "27ede1ce6506616006809ce6e96de54f8d8ae46184687c43b6599732410e9e65",
+        "repeat": "671ea68871b3951f46116f27b15246a2f10acdf4c3b375c21032183542abab2c",
+        "withoutWater": "54ce1134d6d96449b8701e13de98ffd8fabf4ce57e65d75e92b9d9474197f823"
+      },
+      "waterPixels": {
+        "west grass": 0,
+        "east grass": 0,
+        "crossing": 0,
+        "west bed": 0,
+        "east bed": 0,
+        "seventh-hole control": 22
+      }
+    }
+  },
+  "comparison": {
+    "path": "docs/courses/images/tjusta-h15-channel-ends-source-preview.jpg",
+    "sha256": "bac21cedda16a7c0c06d0b687e6202e1a6b033b2245e6bcebb51398ac7f3e9b4"
+  },
+  "scoring": "Map: blue pixels in a 5 by 5 native patch (B - R > 40 and B >= 0.91G). Detailed: a 7 by 7 patch with a 15-level change when the stream mesh is hidden, exceeding the immediate repeat variation by over 8. Only on-screen stations are scored.",
+  "sourceControls": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-15-reviewed-bank-ends.json"
+}

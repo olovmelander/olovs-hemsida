@@ -42,8 +42,8 @@
     "observedOn": "2026-11-26",
     "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees.",
     "identityBaseline": {
-      "path": "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json",
-      "sha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0"
+      "path": "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
+      "sha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
     }
   },
   "courses": [
@@ -52,7 +52,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110"
+        "sha256": "7932f75a24430ac31c4576a97b19ac846288a14ad9636c05ee78952c7c15a327"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -145,15 +145,15 @@
     },
     {
       "path": "tjustabuild/mapping/reviewed-stream-banks.geojson",
-      "sha256": "cad2f3eed50940995e2258f653eba277e31bf4b50bb138db72111370993c47e0"
+      "sha256": "077dde0f5ad94bab84646f98aa71f2c4ecf8503e647218174207d7e5d3496681"
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
-      "sha256": "3f3489753bdba345c86d33f1e06804d50d00385f13f840878f105f38b1db9f87"
+      "sha256": "cb31bcd7a9f2e235115f3c273ed4a20bc7bb2438e214ea16ed59664cfc93614a"
     },
     {
       "path": "tjustabuild/facilities/photo-review.json",
-      "sha256": "0907feb39478e3a467f28097d7afe44d5f6fa221fb4c53d1a7b0e4044d0dd4e5"
+      "sha256": "d9e0e3b9d5996c0e4a421da79d6b82cbf860bfd8ce2213bb809b5ffc9fd00414"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
@@ -193,7 +193,7 @@
     },
     {
       "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
-      "sha256": "254e6bb966cf78790998cae4e1e7f98f5dc2aa3a1deeff7210aa3d7af024ed43"
+      "sha256": "cfa22be0882fd91991d60ac32ce48b9b486e7800a83483b33afbc205ae77669a"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/farm-yard-source-check.json",
@@ -217,7 +217,7 @@
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
-      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1"
+      "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
     }
   ],
   "review": {

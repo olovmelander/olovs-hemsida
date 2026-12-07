@@ -368,7 +368,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "tjustabuild/course-model.json",
-      "sha256": "690de54ea28139ae47eb7598ad86993b2e6b22a72b900eda0125cb10539c8110",
+      "sha256": "7932f75a24430ac31c4576a97b19ac846288a14ad9636c05ee78952c7c15a327",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -388,7 +388,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-      "sha256": "7f3d011e582d82c4a65a5d9cbb0468cee6822ed497165fa6633f45b0571ec521",
+      "sha256": "badf3d5257050118d67c057f7334001383a6d42c87ffa99acfb600314136927a",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -408,7 +408,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-      "sha256": "15f64d9a54bd9af9b324a6ae3004210fcd8b01caeb7c8bcd8009ed9b1bf9c96c",
+      "sha256": "367707767ab2984caa4ab4af312f227b288c6be11420abf79632a0a6b6b1fe82",
       "derivedFrom": [
         "terrain-lm-1m",
         "water-breaks-lm-1m",
@@ -441,7 +441,7 @@
       "id": "farm-silo-and-yard-height",
       "kind": "acquisition",
       "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
-      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1",
+      "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0",
       "derivedFrom": [
         "terrain-lm-1m",
         "laser-lm-skog",

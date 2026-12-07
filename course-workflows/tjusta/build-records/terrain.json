@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "terrain",
   "status": "passed",
-  "startedAt": "2026-12-07T03:49:28.336Z",
-  "finishedAt": "2026-12-07T03:49:33.942Z",
+  "startedAt": "2026-12-07T07:10:13.498Z",
+  "finishedAt": "2026-12-07T07:10:18.888Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -13,7 +13,7 @@
     "terrain"
   ],
   "inputsBefore": {
-    "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
     "apps/golf/public/grounds/tjusta/objects/0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c.bvch": "0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c",
     "apps/golf/public/grounds/tjusta/objects/015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b.bvch": "015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b",
     "apps/golf/public/grounds/tjusta/objects/0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1.bvch": "0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1",
@@ -186,8 +186,8 @@
     "apps/golf/public/grounds/tjusta/objects/f7f5a1d4cfd4141f8fa45625ced4fe842685b173930f2bfe0150855a3d695033.bvch": "f7f5a1d4cfd4141f8fa45625ced4fe842685b173930f2bfe0150855a3d695033",
     "apps/golf/public/grounds/tjusta/objects/ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3.bvch": "ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3",
     "apps/golf/public/grounds/tjusta/objects/ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf.bvch": "ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf",
-    "course-workflows/tjusta/production.json": "87d5ff0d365da0cbe66e7cd964a2bee4e944c93eba20386873eaf39d6732c671",
-    "output/course-workflow/tjusta/stages/sources/sources.json": "6e117e03563af2ebbe39d44abad7ece53f6ca04882bdcf4561f53c37d352be37",
+    "course-workflows/tjusta/production.json": "b04d15a57ea01916d12914e25a1c4e3f78dfc8804b4f2a7c4734369b4d41fb1e",
+    "output/course-workflow/tjusta/stages/sources/sources.json": "e64269139ec9b5d25314dafc3820289184d7b8afb5e5d90e5f6285ae920cb1e9",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l0.f32": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l1.f32": "31a5677a4a8915dc7b0b559de6d67cfca92b62ef616476ada352f4cec88a1da6",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l2.f32": "529435d1a5e19feb1010bbb7ebb8e42d62de3570b9c51ef174ebc1119636c50e",
@@ -196,7 +196,7 @@
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l5.f32": "b0638ba1420ad4f62c3275bf76361d0b2ace83be2d811c5c7fc480a34578192f",
     "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings/l6.f32": "8dfcb4abd8f48e96da16bd56c9184b9e451747861f70040473e9001aad2fc948"
   },
-  "fingerprint": "14bc6a03510ed8d4177cebbee3acc18fd048e2a6f11c4b1c2034eeae22b555e3",
+  "fingerprint": "b4431b8dd34d24f2ad49eab4b6a9084da62076809ad5ee31e72f30977eb40a70",
   "outputs": {
     "output/course-workflow/tjusta/stages/terrain/compilation.json": "43920aec4ebc53b67b37aca77309935bdb15a3ce09e3a0c15eb64b57d151ad2f",
     "output/course-workflow/tjusta/stages/terrain/grounds/tjusta/terrain/027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2.bvch": "027147fee437bed57158477cf466de2c7361a787baf93932689267a5ef3ad1f2",
