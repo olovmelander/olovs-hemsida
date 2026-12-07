@@ -963,7 +963,7 @@
         "status": "projected-source-frame-pending-independent-control",
         "source": "legacyFrame.projectedOriginEpsg3006"
       },
-      "coordinatePairCount": 18502,
+      "coordinatePairCount": 18606,
       "outsideCourseVicinity5km": 0,
       "scopes": {
         "playingGeometry": {
@@ -1002,9 +1002,9 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 18502,
+          "coordinatePairCount": 18606,
           "directFrameDelta": {
-            "count": 18502,
+            "count": 18606,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1023,7 +1023,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 18502,
+              "count": 18606,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1037,9 +1037,9 @@
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 18502,
+          "coordinatePairCount": 18606,
           "directFrameDelta": {
-            "count": 18502,
+            "count": 18606,
             "biasMetres": {
               "x": 0,
               "z": 0
@@ -1058,7 +1058,7 @@
               "z": 0
             },
             "residuals": {
-              "count": 18502,
+              "count": 18606,
               "biasMetres": {
                 "x": 0,
                 "z": 0
@@ -1074,12 +1074,12 @@
       },
       "report": {
         "path": "geo_data/course-v2/tjusta/migration/residual-report.json",
-        "sha256": "15f64d9a54bd9af9b324a6ae3004210fcd8b01caeb7c8bcd8009ed9b1bf9c96c"
+        "sha256": "367707767ab2984caa4ab4af312f227b288c6be11420abf79632a0a6b6b1fe82"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/tjusta/migration/course-model.epsg3006.json",
-          "sha256": "7f3d011e582d82c4a65a5d9cbb0468cee6822ed497165fa6633f45b0571ec521"
+          "sha256": "badf3d5257050118d67c057f7334001383a6d42c87ffa99acfb600314136927a"
         }
       ]
     },

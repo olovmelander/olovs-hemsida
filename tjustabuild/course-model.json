@@ -41200,13 +41200,251 @@
           458.05
         ],
         [
+          154.94,
+          457.56
+        ]
+      ],
+      "w": 1,
+      "kind": "drain",
+      "sourceWayId": "w293867826"
+    },
+    {
+      "id": "fifteenth-west-bank",
+      "kind": "drain",
+      "sourceWayId": "w293867826",
+      "line": [
+        [
+          155.49,
+          459.87
+        ],
+        [
+          156.51,
+          459.98
+        ],
+        [
+          157.53,
+          460.05
+        ],
+        [
+          158.49,
+          459.84
+        ],
+        [
+          159.44,
+          459.62
+        ],
+        [
+          160.36,
+          459.28
+        ],
+        [
+          161.3,
+          458.97
+        ],
+        [
+          162.25,
+          458.74
+        ],
+        [
+          163.16,
+          458.35
+        ],
+        [
+          164.1,
+          458.1
+        ],
+        [
+          164.98,
+          457.58
+        ],
+        [
+          165.93,
+          457.36
+        ],
+        [
+          166.93,
+          457.33
+        ],
+        [
+          167.93,
+          457.3
+        ]
+      ],
+      "w": 3.75,
+      "reviewedBanks": [
+        [
+          [
+            156.03,
+            462.17
+          ],
+          [
+            154.94,
+            457.57
+          ]
+        ],
+        [
+          [
+            156.99,
+            461.99
+          ],
+          [
+            156.04,
+            457.97
+          ]
+        ],
+        [
+          [
+            157.93,
+            461.73
+          ],
+          [
+            157.14,
+            458.37
+          ]
+        ],
+        [
+          [
+            158.88,
+            461.5
+          ],
+          [
+            158.1,
+            458.18
+          ]
+        ],
+        [
+          [
+            159.83,
+            461.28
+          ],
+          [
+            159.05,
+            457.96
+          ]
+        ],
+        [
+          [
+            160.72,
+            460.82
+          ],
+          [
+            160,
+            457.74
+          ]
+        ],
+        [
+          [
+            161.68,
+            460.59
+          ],
+          [
+            160.91,
+            457.35
+          ]
+        ],
+        [
+          [
+            162.63,
+            460.37
+          ],
+          [
+            161.86,
+            457.1
+          ]
+        ],
+        [
+          [
+            163.58,
+            460.15
+          ],
+          [
+            162.73,
+            456.54
+          ]
+        ],
+        [
+          [
+            164.53,
+            459.92
+          ],
+          [
+            163.67,
+            456.27
+          ]
+        ],
+        [
+          [
+            165.44,
+            459.52
+          ],
+          [
+            164.52,
+            455.64
+          ]
+        ],
+        [
+          [
+            166.39,
+            459.3
+          ],
+          [
+            165.47,
+            455.41
+          ]
+        ],
+        [
+          [
+            167.43,
+            459.47
+          ],
+          [
+            166.42,
+            455.18
+          ]
+        ],
+        [
+          [
+            168.48,
+            459.64
+          ],
+          [
+            167.38,
+            454.96
+          ]
+        ]
+      ],
+      "observation": {
+        "type": "vegetated-channel",
+        "source": "Lantmäteriet dated orthophotos",
+        "evidence": "approach-drains-2026-12-06",
+        "note": "April 2021 and May 2023 distinguish the channel floor and banks in this terminal bend. July 2019 and June 2025 cover the floor with shrubs and vegetation. Retain the photographed footprint here; the depth and open-water width under growth are unresolved."
+      },
+      "contextOnly": true,
+      "waterSurfaceStatus": "vegetated-channel"
+    },
+    {
+      "id": "fifteenth-west-grassed-tip",
+      "line": [
+        [
+          167.3,
+          454.65
+        ],
+        [
           173.54,
           453.18
         ]
       ],
       "w": 1,
       "kind": "drain",
-      "sourceWayId": "w293867826"
+      "sourceWayId": "w293867826",
+      "observation": {
+        "type": "no-distinct-open-water",
+        "source": "Lantmäteriet dated orthophotos",
+        "evidence": "approach-drains-2026-12-06",
+        "note": "The original national mapped way continues east of the tapered cut bank onto the travel-side turf. The two spring flights bracket the visible end near E669298; 2019 and 2025 limit the precise water edge. Keep this final alignment as context."
+      },
+      "contextOnly": true,
+      "waterSurfaceStatus": "no-distinct-open-water"
     },
     {
       "id": "w293867836",
@@ -41279,11 +41517,137 @@
       "waterSurfaceStatus": "no-distinct-open-water"
     },
     {
-      "id": "w293867846-from-24",
+      "id": "fifteenth-east-grassed-lip",
       "line": [
         [
           210.7,
           441.44
+        ],
+        [
+          213.1,
+          440.96
+        ]
+      ],
+      "w": 1,
+      "kind": "drain",
+      "sourceWayId": "w293867846",
+      "observation": {
+        "type": "no-distinct-open-water",
+        "source": "Lantmäteriet dated orthophotos",
+        "evidence": "approach-drains-2026-12-06",
+        "note": "The pale field-facing rim extends another 2–3 m beyond the earlier 24 m dry decision. The cut floor becomes distinguishable in spring just east of the rim near E669344. Subsurface drainage is unresolved."
+      },
+      "contextOnly": true,
+      "waterSurfaceStatus": "no-distinct-open-water"
+    },
+    {
+      "id": "fifteenth-east-bank",
+      "kind": "drain",
+      "sourceWayId": "w293867846",
+      "line": [
+        [
+          213.56,
+          443.23
+        ],
+        [
+          214.5,
+          443.04
+        ],
+        [
+          215.43,
+          442.86
+        ],
+        [
+          216.36,
+          442.68
+        ],
+        [
+          217.29,
+          442.5
+        ],
+        [
+          218.22,
+          442.33
+        ]
+      ],
+      "w": 3.87,
+      "reviewedBanks": [
+        [
+          [
+            213.95,
+            445.13
+          ],
+          [
+            213.18,
+            441.33
+          ]
+        ],
+        [
+          [
+            214.88,
+            444.94
+          ],
+          [
+            214.11,
+            441.14
+          ]
+        ],
+        [
+          [
+            215.81,
+            444.75
+          ],
+          [
+            215.04,
+            440.96
+          ]
+        ],
+        [
+          [
+            216.74,
+            444.56
+          ],
+          [
+            215.98,
+            440.8
+          ]
+        ],
+        [
+          [
+            217.67,
+            444.37
+          ],
+          [
+            216.91,
+            440.62
+          ]
+        ],
+        [
+          [
+            218.6,
+            444.18
+          ],
+          [
+            217.85,
+            440.48
+          ]
+        ]
+      ],
+      "observation": {
+        "type": "vegetated-channel",
+        "source": "Lantmäteriet dated orthophotos",
+        "evidence": "approach-drains-2026-12-06",
+        "note": "Spring 2021 and 2023 show a dark bed set south of the old one-metre sketch. The two summer pictures cover the lip and do not resolve exposed water here. Survey the locally repeating footprint; neighbouring reaches retain their individual source decisions."
+      },
+      "contextOnly": true,
+      "waterSurfaceStatus": "vegetated-channel"
+    },
+    {
+      "id": "w293867846-from-31.2",
+      "line": [
+        [
+          217.76,
+          440.01
         ],
         [
           244.86,
@@ -54697,6 +55061,170 @@
         [
           119.08,
           565
+        ]
+      ],
+      [
+        [
+          156.03,
+          462.17
+        ],
+        [
+          156.99,
+          461.99
+        ],
+        [
+          157.93,
+          461.73
+        ],
+        [
+          158.88,
+          461.5
+        ],
+        [
+          159.83,
+          461.28
+        ],
+        [
+          160.72,
+          460.82
+        ],
+        [
+          161.68,
+          460.59
+        ],
+        [
+          162.63,
+          460.37
+        ],
+        [
+          163.58,
+          460.15
+        ],
+        [
+          164.53,
+          459.92
+        ],
+        [
+          165.44,
+          459.52
+        ],
+        [
+          166.39,
+          459.3
+        ],
+        [
+          167.43,
+          459.47
+        ],
+        [
+          168.48,
+          459.64
+        ],
+        [
+          167.38,
+          454.96
+        ],
+        [
+          166.42,
+          455.18
+        ],
+        [
+          165.47,
+          455.41
+        ],
+        [
+          164.52,
+          455.64
+        ],
+        [
+          163.67,
+          456.27
+        ],
+        [
+          162.73,
+          456.54
+        ],
+        [
+          161.86,
+          457.1
+        ],
+        [
+          160.91,
+          457.35
+        ],
+        [
+          160,
+          457.74
+        ],
+        [
+          159.05,
+          457.96
+        ],
+        [
+          158.1,
+          458.18
+        ],
+        [
+          157.14,
+          458.37
+        ],
+        [
+          156.04,
+          457.97
+        ],
+        [
+          154.94,
+          457.57
+        ]
+      ],
+      [
+        [
+          213.95,
+          445.13
+        ],
+        [
+          214.88,
+          444.94
+        ],
+        [
+          215.81,
+          444.75
+        ],
+        [
+          216.74,
+          444.56
+        ],
+        [
+          217.67,
+          444.37
+        ],
+        [
+          218.6,
+          444.18
+        ],
+        [
+          217.85,
+          440.48
+        ],
+        [
+          216.91,
+          440.62
+        ],
+        [
+          215.98,
+          440.8
+        ],
+        [
+          215.04,
+          440.96
+        ],
+        [
+          214.11,
+          441.14
+        ],
+        [
+          213.18,
+          441.33
         ]
       ],
       [

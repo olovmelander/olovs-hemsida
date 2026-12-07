@@ -107,6 +107,21 @@ describe('loadV2Vegetation', () => {
 });
 
 describe('planning', () => {
+  it('passes the measured record only for individuals when excluding tree positions', async () => {
+    const { graph, fetchImpl } = fakeGraph();
+    const loaded = await loadV2Vegetation({ graph, baseUrl: BASE, fetchImpl });
+    const mapper = createFrameMapper({ bridge: identityBridge, frameOrigin: loaded.frameOrigin });
+    const seen = new Set();
+    const planned = planV2Vegetation(loaded, { mapper, groundHeightAt: () => 21.4, excludeAt: (_x, _z, record) => {
+      seen.add(record?.id);
+      return record?.id === 'tree-001';
+    } });
+    expect([...seen]).toContain('tree-001');
+    expect(seen.has(undefined)).toBe(true);
+    expect(planned.instances.some(t => t.kind === 'individual')).toBe(false);
+    expect(planned.instances.some(t => t.kind === 'stand')).toBe(true);
+  });
+
   it('draws one instance per tree record on the visible ground and reports the base mismatch', async () => {
     const { graph, fetchImpl } = fakeGraph();
     const loaded = await loadV2Vegetation({ graph, baseUrl: BASE, fetchImpl });

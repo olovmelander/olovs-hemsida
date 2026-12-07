@@ -5,6 +5,7 @@
    LiDAR tiles, under the same local rules as main.js. So a tree on the map is the
    tree in the simulator, not a similar one. It is drawn as that tree's own impostor,
    baked from the player by tools/bake-map-trees.mjs: two triangles for each. */
+import { isSurveyedFairwayTree } from '../../../../packages/course-v2/object-registry.mjs';
 import { hash2, ringSD } from '../engine/geom.js';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { planV2Vegetation, SPECIES_INDEX } from '../engine/v2-vegetation.mjs';
@@ -60,15 +61,15 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
   const corrections = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
     .every(([k, digest]) => placementRecord.inputs?.[k] === digest) ? placementRecord.exclude : null;
 
-  /* The same test main.js makes before a measured tree may stand: nothing on a
-     played surface, by the course's own outlines, or on ground measured as mown. */
+  // Check each playing surface so a verified fairway tree still respects an overlapping green or bunker.
   const played = [...course.holes.flatMap(hole => [...hole.fairways, hole.green.ring, ...hole.teePads, ...hole.bunkers]),
     ...course.features.otherFairways, ...course.features.otherGreens, ...course.features.otherTees, ...course.features.otherBunkers];
+  const fairways = new Set([...course.holes.flatMap(h => h.fairways), ...course.features.otherFairways]);
   const playedSurfaces = [...played.map(ring => [ring]), ...(course.features.practiceGreens ?? [])]
     .map(([ring, ...islands]) => {
       let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
       for (const [x, z] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-      return { ring, islands, x0, z0, x1, z1 };
+      return { ring, islands, fairway: fairways.has(ring), x0, z0, x1, z1 };
     });
 
   const species = ({ r, x, z, h }) => {
@@ -98,9 +99,16 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
       const absent = omitted?.length ? new Set(omitted.map(([x, z]) => `${x},${z}`)) : null;
       const near = playedSurfaces.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
         && item.z1 >= node.z0 - 2 && item.z0 <= node.z0 + node.size + 2);
-      return (x, z) => {
+      return (x, z, record) => {
         if (absent?.has(`${Math.fround(x)},${Math.fround(z)}`)) return true;
-        for (const item of near) if (ringSD(x, z, item.ring) < 1.2 && !item.islands.some(inner => ringSD(x, z, inner) < -1.2)) return true;
+        let onSurveyedFairway = false;
+        for (const item of near) {
+          const distance = ringSD(x, z, item.ring);
+          if (distance >= 1.2 || item.islands.some(inner => ringSD(x, z, inner) < -1.2)) continue;
+          if (!item.fairway || distance >= 0 || !isSurveyedFairwayTree(record)) return true;
+          onSurveyedFairway = true;
+        }
+        if (onSurveyedFairway) return false;
         if (mownAt) {
           const [px, pz] = course.frame.toPack(x, z);
           return mownAt(px, pz) === 1;

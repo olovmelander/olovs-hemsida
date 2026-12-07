@@ -41,6 +41,9 @@ import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { exportErrors, isExported } from '../packages/course-geo/mapping/export-model-surfaces.mjs';
 import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from '../packages/course-workflow/tree-identity-baseline.mjs';
+import { loadGround } from '../packages/course-workflow/audit.mjs';
+import { loadGroundConfig } from './tree-pipeline/config.mjs';
+import { surveyedPopulationGate } from './tree-pipeline/benchmark.mjs';
 import { landmarkFile, treeLandmarks } from './tree-pipeline/landmarks.mjs';
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
@@ -436,9 +439,41 @@ function treeLandmarkFindings(groundId) {
   try {
     const result = treeLandmarks(ROOT, groundId);
     if (!result) return [];
-    return result.checks.map(row => ({ ...common, level: row.ok ? 'ok' : 'broken', feature: row.id, observed: row,
-      expected: row.expect === 'tree' ? 'A registered individual at the measured crown.' : 'No registered tree at the measured location.',
-      text: `${row.id} (E${row.easting}, N${row.northing}): ${row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m'} (${row.expect}).` }));
+    const stage = `output/course-workflow/${groundId}`;
+    const validation = stage + '/stages/validate/validation.json', receipt = `course-workflows/${groundId}/build-records/validate.json`;
+    const index = stage + '/public/courses/v2-index.json';
+    const hash = file => createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex');
+    let staged;
+    if (exists(validation) && exists(receipt) && exists(index) &&
+        json(receipt).outputs?.[validation] === hash(validation) && json(validation).candidateFiles?.[index] === hash(index)) {
+      staged = new Map(treeLandmarks(ROOT, groundId, stage + '/public').checks.map(row => [row.id, row]));
+    }
+    const describe = row => row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m';
+    const findings = result.checks.map(row => {
+      const candidate = staged?.get(row.id);
+      return { ...common, level: row.ok && (!candidate || candidate.ok) ? 'ok' : 'broken', feature: row.id,
+        observed: candidate ? { ...row, staged: candidate } : row,
+        expected: row.expect === 'tree' ? 'An individual at the measured crown.' : 'Clear ground at the measured location.',
+        text: `${row.id} (E${row.easting}, N${row.northing}). Registered: ${describe(row)}. ` +
+          (candidate ? `Validated candidate: ${describe(candidate)}. ` : '') + `Expected ${row.expect}.` };
+    });
+    const profile = 'course-workflows/' + groundId + '/production.json';
+    const evidence = staged && exists(profile) && json(profile).vegetation?.isolatedCrowns;
+    if (evidence) {
+      const { courses } = loadGround(ROOT, groundId, stage + '/public');
+      const manifest = courses[0].groundManifest.url;
+      const finding = { ...common, feature: 'staged-player-population', evidence: evidence.path, observed: { manifest },
+        expected: 'At least 90% precision and recall in each player on fresh independent plots.',
+        run: `node packages/course-workflow/promote.mjs --ground ${groundId} --dry-run` };
+      try {
+        if (hash(evidence.path) !== evidence.sha256) throw Error('Surveyed crown evidence changed.');
+        const gate = surveyedPopulationGate(loadGroundConfig(ROOT, groundId), manifest, json(evidence.path), courses.map(c => c.slug));
+        findings.push({ ...finding, level: 'ok', text: 'Validated candidate passed the independent placement gate in both players.', measured: gate });
+      } catch (error) {
+        findings.push({ ...finding, level: 'broken', text: error.message, next: 'Resolve errors on calibration plots before freezing a fresh evaluation.' });
+      }
+    }
+    return findings;
   } catch (error) {
     return [{ ...common, level: 'broken', text: error.message }];
   }

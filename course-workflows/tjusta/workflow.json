@@ -31,7 +31,7 @@
         "sources"
       ],
       "inputs": [
-        "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json",
+        "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
         "apps/golf/public/grounds/tjusta/objects/0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c.bvch",
         "apps/golf/public/grounds/tjusta/objects/015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b.bvch",
         "apps/golf/public/grounds/tjusta/objects/0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1.bvch",
@@ -215,6 +215,7 @@
         "geo_data/course-v2/tjusta/acquisition/ground-rings.json",
         "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
         "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json",
+        "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
         "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
         "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
         "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
@@ -280,7 +281,7 @@
         "terrain"
       ],
       "inputs": [
-        "apps/golf/public/grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json",
+        "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
         "apps/golf/public/grounds/tjusta/objects/0098aa71c5ff4475a3e8abf654c6fb7773a56c3a1ea95188467b9027a585841c.bvch",
         "apps/golf/public/grounds/tjusta/objects/015a143bcfe86e332f77a0d11d9ee6c751ea3fe419ef9c3a029e36f48d10218b.bvch",
         "apps/golf/public/grounds/tjusta/objects/0328315c079dd0dbbcf0ab8a8c5f8d99e3cfdcbadf6775adb031ef4813f272c1.bvch",
@@ -693,6 +694,7 @@
         "apps/golf/public/grounds/tjusta/objects/ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf.bvch",
         "course-workflows/tjusta/production.json",
         "geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json",
+        "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
         "geo_data/course-v2/tjusta/vegetation/landmarks.json",
         "output/course-workflow/tjusta/stages/mapping",
         "output/course-workflow/tjusta/stages/sources",

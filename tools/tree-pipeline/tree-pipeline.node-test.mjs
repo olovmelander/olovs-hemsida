@@ -25,7 +25,10 @@ const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'joh
 test('promotion reports the actual benchmark and treats Bro Hof’s archived decision as generation-specific', () => {
   const pub = 'apps/golf/public', where = { publicRoot: pub, candidateRoot: pub };
   const production = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'production.json'))).vegetation;
-  assert.equal(treePromotion(ROOT, 'tjusta', { ...where, vegetation: production('tjusta') }).status, 'automatic');
+  // The automatic fallback applies to a machine-only profile. Tjusta's
+  // production profile now includes surveyed crowns and must enter the gate.
+  const machineOnly = { reviewMode: 'machine-v1' };
+  assert.equal(treePromotion(ROOT, 'tjusta', { ...where, vegetation: machineOnly }).status, 'automatic');
   assert.deepEqual(treePromotion(ROOT, 'bro-hof', { ...where, vegetation: production('bro-hof') }), {
     status: 'historical-acceptance', gate: 'FAIL', evidence: 'course-workflows/bro-hof/owner-acceptance.json' });
   for (const [id, status, gate] of [['norrfallsviken', 'passed', 'PASS'], ['johannesberg', 'owner-exception', 'FAIL']]) {

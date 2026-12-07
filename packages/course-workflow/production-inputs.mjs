@@ -29,7 +29,7 @@ export function loadProduction(root, groundId) {
      the canopy rasters; reviewed-candidates-v1 imports a reviewed candidate
      table (docs/tree-placement-workflow.md) with its residual-canopy rasters */
   const reviewed = config.vegetation?.reviewMode === 'reviewed-candidates-v1';
-  keys(config.vegetation, ['directory', 'campaigns', 'evidence', 'reviewMode', 'observedOn', 'reviewNote', ...(reviewed ? ['reviewed'] : []), ...(!reviewed && config.vegetation.identityBaseline ? ['identityBaseline'] : [])], 'vegetation');
+  keys(config.vegetation, ['directory', 'campaigns', 'evidence', 'reviewMode', 'observedOn', 'reviewNote', ...(reviewed ? ['reviewed'] : []), ...(!reviewed && config.vegetation.identityBaseline ? ['identityBaseline'] : []), ...(!reviewed && config.vegetation.isolatedCrowns ? ['isolatedCrowns'] : [])], 'vegetation');
   if (reviewed) {
     keys(config.vegetation.reviewed, ['candidates', 'residualChm', 'residualLabels', 'scope', 'review'], 'vegetation.reviewed');
     const scope = config.vegetation.reviewed.scope;
@@ -85,7 +85,7 @@ export function inputReferences(ctx) {
   const c = ctx.config;
   const reviewed = c.vegetation.reviewMode === 'reviewed-candidates-v1'
     ? [c.vegetation.reviewed.candidates, c.vegetation.reviewed.residualChm, c.vegetation.reviewed.residualLabels] : [];
-  return [c.baselineGround, c.vegetation.identityBaseline, c.terrain.evidence, c.vegetation.campaigns, c.vegetation.evidence, ...reviewed,
+  return [c.baselineGround, c.vegetation.identityBaseline, c.vegetation.isolatedCrowns, c.terrain.evidence, c.vegetation.campaigns, c.vegetation.evidence, ...reviewed,
     ...c.courses.flatMap(x => [x.model, x.card, x.heightfields, x.cover, ...Object.values(x.sidecars)].filter(Boolean)),
     ...c.mappingEvidence, c.review.acquisition].filter(Boolean);
 }

@@ -18,3 +18,16 @@ node --max-old-space-size=6144 tjustabuild/reference/low-tree-study/fused-candid
 ```
 
 The fusion step uses the shared `confirmedFromPrepared` detector and `scoreWindows` benchmark. It also checks the baseline and selected laser search results against the ordinary one-to-one matcher, including margin crowns and ambiguous polygons. Compare `screen-summary.json`, `fused-summary.json`, `native-windows.json` and `cpu-pretrained-crowns.json` with the canonical digests in the receipt. The photographic proposal count includes the 8 m context margin used at each window.
+
+### Diagnose the 30 misses from the scored second round
+
+These commands use the registered half-metre laser canopy and the geometry from the laser search above. Run them from the repository root with the mapping Python environment. The output names the reason for each missed reference, verifies all 79 original matched identities and calculates how many distinct trees the candidate coordinates could possibly explain. Raw peaks stay in the private tree cache.
+
+```sh
+cache=tjustabuild/cache/trees-2026-12-06
+study=tjustabuild/reference/low-tree-study
+python "$study/split-peaks.py" "$cache" "$cache/low-tree-study/split-peaks.json"
+node "$study/diagnose-misses.mjs" "$cache" "$cache/low-tree-study/split-peaks.json"
+```
+
+The original coordinates can explain at most 81 of the 109 marked trees. The expanded search has a different peak within 4 m for every marked tree when the correct choices are supplied. Extra placements still count in the production benchmark. The dated images, experimental classifications, original airborne returns and aligned 2020 satellite comparison are summarized in the [diagnosis](../../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/crown-selection-diagnosis.json). Its private replay directory contains the source-only experiment archive and the original evaluation sheets.

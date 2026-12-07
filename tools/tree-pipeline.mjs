@@ -15,6 +15,7 @@
      --round <id>        a reference round other than the config's activeRound
      --cache <dir>       derived rasters, panels and candidates (default: the config's cacheDir)
      --raw <dir>         the acquired laser and orthophoto cache to READ (default: --cache)
+     --population-root <dir>  benchmark the shared ground registered in this staged public directory
      --review-dir <dir>  the review directory to write (default: the config's reviewDir)
 
    Stage options:

@@ -1,3 +1,4 @@
+import { isSurveyedIsolatedCrown, isSurveyedFairwayTree } from '../../../packages/course-v2/object-registry.mjs';
 import { createBagEditor } from './ui/bag-editor.mjs';
 import { polygonSignedDistance, pointInPolygon } from './engine/polygon-geometry.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
@@ -5502,8 +5503,13 @@ const defaultTreeSpecies = r => (r < 0.58 ? 1 : r < 0.94 ? 0 : 2);
    inside hole 4's own fairway ring). The course's own survey is the record
    that has to win there, and it is the same test, at the same thresholds, as
    the lattice's -- shared so the two cannot drift. */
-const onPlayedSurface = (x, z) => {
-  const c = classify(x, z);
+const onPlayedSurface = (x, z, record) => {
+  // The conservative apron protects unverified vegetation. An independently
+  // located crown on measured rough may stand there; the mapped playing
+  // surfaces, photographic mowing mask and facility footprints still apply.
+  const measuredRough = isSurveyedIsolatedCrown(record) && groundAtlas?.contains(x, z) &&
+    groundAtlas.sampleAt(x, z).surface === SURFACE.ROUGH;
+  const c = measuredRough ? groundAtlas.classifyAt(x, z) : classify(x, z);
   return c.fair > 0.05 || c.green > 0.02 || c.tee > 0.02 || c.sand > 0.05 || c.path > 0.15;
 };
 const mappedTreeSpecies = ({ r, x, z, h }) => {
@@ -5537,10 +5543,11 @@ if (V2_VEGETATION) {
          course with no rule of its own cannot change forest at the edge of
          the measured coverage */
       defaultSpecies: defaultTreeSpecies,
-      /* and no measured tree stands on a played surface -- the course's own
-         greens, fairways, tees, bunkers and paths, plus (where a course has
-         one) the ground the orthophoto measures as mown */
-      excludeAt: (x, z) => onPlayedSurface(x, z) || (isMownGround ? isMownGround(x, z) : false),
+      // A surveyed fairway tree can occupy the fairway identified by the course atlas.
+      excludeAt: (x, z, record) => {
+        if (isSurveyedFairwayTree(record) && groundAtlas?.contains(x, z) && groundAtlas.sampleAt(x, z).surface === SURFACE.FAIRWAY) return false;
+        return onPlayedSurface(x, z, record) || isMownGround?.(x, z);
+      },
     });
   } else {
     /* the registry is placed through the v2 terrain's own bridge; without

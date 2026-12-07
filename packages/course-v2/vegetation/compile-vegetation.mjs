@@ -18,6 +18,8 @@
    individuals' crowns and the semantic exclusions removed), published as its
    own chunk kind.                                                            */
 import fs from 'node:fs';
+import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE } from '../object-registry.mjs';
+import { matchIsolatedCrowns, subtractIsolatedCrowns } from './isolated-crowns.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assetReferenceForChunk, readChunk, writeChunk } from '../chunk-node.mjs';
@@ -299,6 +301,7 @@ export async function compileVegetation({
   approvals = null,
   approveAllIndividuals = false,
   machineReview = null,
+  isolatedCrownSurvey = null,
   minimumConfidence = DEFAULT_MINIMUM_CONFIDENCE,
   parameters = CROWN_PARAMETERS,
   zones = PROVISIONAL_ZONES,
@@ -437,11 +440,20 @@ export async function compileVegetation({
      distinct crown standing clear; the two records never entered each other.
      A promoted record keeps the laser's own height and radius. */
   const promotedKeys = approvals ? new Set(approvals.filter(entry => entry && typeof entry === 'object' && entry.promote).map(entry => entry.key)) : null;
+  const surveyed = matchIsolatedCrowns(isolatedCrownSurvey, groundId, candidates);
+  if (surveyed.size && !machineReview) throw Error('isolated crown observations require the machine review adapter');
+  const recovered = [];
   const reviewRejections = {};
   const eligible = candidates.filter(candidate => {
     if (machineReview) {
       const decision = machineReviewDecision(candidate, machineReview);
       for (const reason of decision.reasons) reviewRejections[reason] = (reviewRejections[reason] || 0) + 1;
+      if (!decision.approved && surveyed.has(candidate.key)) {
+        const observation = surveyed.get(candidate.key);
+        recovered.push({ observationId: observation.id, candidateKey: candidate.key, originalReasons: decision.reasons,
+          heightMetres: round(observation.heightMetres), radiusMetres: round(observation.radiusMetres), leafType: observation.leafType, playingSurface: observation.playingSurface });
+        return true;
+      }
       return decision.approved;
     }
     if (candidate.representation === 'excluded') return false;
@@ -454,7 +466,10 @@ export async function compileVegetation({
   });
   const baseHeightMisses = [];
   const drafts = [];
-  for (const candidate of eligible) {
+  const recoveries = new Map(recovered.map(row => [row.candidateKey, row]));
+  for (const detected of eligible) {
+    const recovery = recoveries.get(detected.key);
+    const candidate = recovery ? { ...detected, heightMetres: recovery.heightMetres, radiusMetres: recovery.radiusMetres } : detected;
     /* a stand crown promoted on an independent record may have no extent of
        its own (its cells went to a neighbour), so no centroid: the apex is the
        measured point and stands in for it */
@@ -471,6 +486,8 @@ export async function compileVegetation({
   }
   /* the stand field leaves out exactly the crowns that became records */
   markRecordExtents(drafts, campaignFields);
+  const recoveredExtents = drafts.filter(d => recoveries.has(d.candidate.key)).map(d => surveyed.get(d.candidate.key));
+  subtractIsolatedCrowns(recoveredExtents, campaignFields);
   const identity = assignStableIds({ groundId, previous: previousRecords, candidates: drafts });
   const records = identity.records.map(draft => treeRecord({
     id: draft.id,
@@ -480,6 +497,10 @@ export async function compileVegetation({
     northing: draft.northing,
     baseHeightRH2000: draft.base.heightRH2000,
     sourceId: `laser-lm-skog-${draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,
+    ...(recoveries.has(draft.candidate.key) ? {
+      sourceId: (recoveries.get(draft.candidate.key).playingSurface === 'fairway' ? FAIRWAY_CROWN_SOURCE : ISOLATED_CROWN_SOURCE) + draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+      placementMethod: 'survey', subtype: recoveries.get(draft.candidate.key).leafType,
+    } : {}),
     capturedAt: draft.candidate.capturedAt,
     truthZone: draft.candidate.truthZone,
     confidence: draft.candidate.confidence,
@@ -514,7 +535,8 @@ export async function compileVegetation({
       ? 'HARNESS AUTO-APPROVAL: every eligible individual was approved without review; not for publication'
       : machineReview ? machineReview.statement
         : approvals ? `approvals file with ${approvedKeys.size} keys` : 'no approvals: no records compiled',
-    machineReview: machineReview ? { rules: machineReview, approved: eligible.length, rejectedByRule: reviewRejections } : null,
+    machineReview: machineReview ? { rules: machineReview, approved: eligible.length - recovered.length, rejectedByRule: reviewRejections } : null,
+    ...(surveyed.size ? { isolatedCrowns: { measured: surveyed.size, recovered } } : {}),
     campaigns: campaignEvidence,
     candidates: {
       total: candidates.length,

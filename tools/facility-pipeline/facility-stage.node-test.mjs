@@ -20,6 +20,19 @@ function campus(ground) {
   return {inv,manifest,parts,layer,models};
 }
 
+test('Tjusta mast keeps the separate narrow ladder below the wider guard',()=>{
+  const {inv,manifest,parts}=campus('tjusta');
+  const check=inv.geometry.find(c=>c.id==='mast-guard-and-lower-access');
+  const source=parts.get(check.part);
+  const verify=()=>checkGeometry(parts,[check],manifest.coordinateFrame);
+  assert.deepEqual(verify(),[]);
+  parts.set(check.part,source.filter(([,height])=>height>=30));
+  assert.match(verify().join(' '),/missing measured part or level/);
+  parts.set(check.part,[...source,[669160.07-manifest.coordinateFrame.originEasting+0.85,27,
+    manifest.coordinateFrame.originNorthing-6611310.93]]);
+  assert.match(verify().join(' '),/excluded source volume/);
+});
+
 test('Both real campuses pass the inventory; every routing has the same documented practice surfaces and mat centres',()=>{
   for (const [ground,count] of [['tjusta',15],['bro-hof',30]]) {
     const {inv,manifest,parts,layer,models}=campus(ground);
@@ -85,7 +98,7 @@ test('A measured crest and valid wing valleys pass; the original buried eaves an
   const c=inv.geometry.find(x=>x.id==='wing-eaves-and-two-valleys');
   const roof=parts.get(c.part);
   roof.push(...Array(3).fill(point(c.frame,28.65,5.4,25.55)));
-  assert.match(check().join('\n'),/roof crosses the documented join/);
+  assert.match(check().join('\n'),/geometry enters the excluded source volume/);
   roof.splice(-3);
   parts.delete('machine-hall/hall_opening');
   assert.match(check().join('\n'),/hall-east-opening: missing mesh/);

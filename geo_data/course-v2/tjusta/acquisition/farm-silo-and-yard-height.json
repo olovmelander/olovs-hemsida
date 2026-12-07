@@ -112,7 +112,84 @@
     ],
     "highReturnRh2000": 36.51,
     "adoptedDiameterM": 0.4,
-    "basis": "The thin column and its separate shadow are visible in the dated orthophotos. The highest local laser return fixes its top. Diameter, rail orientation/spacing and hidden lower shaft are estimated from the ground frame."
+    "basis": "The thin column and its separate shadow are visible in the dated orthophotos. The highest local laser return fixes its top. Diameter, rail orientation/spacing and hidden lower shaft are estimated from the ground frame.",
+    "hardware": {
+      "publisher": "Tjusta Gård",
+      "sourceUrl": "https://xn--tjustagrd-c3a.se/wp-content/uploads/2025/10/Tjusta-gard22.jpg",
+      "privateOriginalSha256": "2dd6de8728aad0d0e397dde935dca08aacc4f2b91690670cabca5c15b2eb92f1",
+      "originalPixels": [
+        2100,
+        1575
+      ],
+      "dateBasis": "October 2025 WordPress path. Capture date and camera geolocation are unavailable.",
+      "nativeBoundsPx": {
+        "shaftTop": [
+          1853,
+          143,
+          1871,
+          154
+        ],
+        "openHead": [
+          1805,
+          151,
+          1848,
+          226
+        ],
+        "outerGuardHoopsY": [
+          291,
+          360,
+          431
+        ],
+        "outerGuardBottom": [
+          1820,
+          429,
+          1850,
+          433
+        ],
+        "innerRungsY": [
+          237,
+          255,
+          274,
+          293,
+          311,
+          330,
+          348,
+          367,
+          385,
+          404,
+          423,
+          441,
+          460,
+          479
+        ],
+        "innerRailReachesForegroundRoof": [
+          1840,
+          531,
+          1852,
+          537
+        ]
+      },
+      "aprilControl": "The 8 April H9 frame independently shows the higher shaft at x~771 y219–222, and the wide cylinder cap at x~841 y240–244. Two narrow lines continue past the skyline at y297 against the grey roof down to near its eave y330–334. At y301, 305, 309 and 313, x778 is 25–36 levels darker than the neighbouring roof at x785; a transverse tie is visible near y311. The specific lower rung count and rails become ambiguous against darker siding and equipment. Brush and farm stock prevent locating the lower endpoint.",
+      "interpretation": "The four upper corners outline an open head. The wider guard actually ends above the roof with a visible lower hoop. Through and below it, a narrow ladder-like rail and repeated transverse rungs are visible down to the roof, with no photographed end. The shaft and silo are separate in the four orthophotos and two April/laser observations.",
+      "modelEstimates": {
+        "verticalScalePxPerMetre": 45,
+        "scaleBasis": "Approximate transfer from the nominal 0.4 m shaft and its roughly 18–22 px farmyard silhouette. Side perspective and the estimated shaft diameter prevent survey-grade height estimates.",
+        "highReturnRh2000": 36.51,
+        "headRh2000": [
+          34.72,
+          36.28
+        ],
+        "guardBottomRh2000": 30.15,
+        "farmyardRoofSightlineRh2000": 27.85,
+        "aprilVisibleNarrowRailToRh2000": 24.5,
+        "rungPitchM": 0.41,
+        "rungPitchPhotoPx": [
+          18,
+          19
+        ],
+        "uncertainty": "Approximate local profile; camera distance and component depths are unmeasured. Relative to the 36.51m shaft top and about 20.6m yard, the April lower roof band is near 24–25m. The model represents the narrow rail through that visible height. Its lower endpoint, any access to grade, and any process connection are unknown."
+      }
+    }
   },
   "yard": {
     "renderCandidateDigest": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
@@ -289,5 +366,23 @@
     ]
   },
   "useAndOwnership": "The sources establish the appearance and location of two farmyard structures. Their operator, legal owner and intended process are unverified.",
-  "shadowCheck": "All four flights show a roughly circular cap at the east end of a much longer dark area. The long area rotates around the cap between dates. Along the recorded down-sun bearings the dark signal gives way to bright yard about 17–21 m from the centre. This is a seasonal shadow and storage check, not a second cylindrical footprint."
+  "shadowCheck": "All four flights show a roughly circular cap at the east end of a much longer dark area. The long area rotates around the cap between dates. Along the recorded down-sun bearings the dark signal gives way to bright yard about 17–21 m from the centre. This is a seasonal shadow and storage check, not a second cylindrical footprint.",
+  "sources": [
+    {
+      "url": "https://xn--tjustagrd-c3a.se/wp-content/uploads/2025/10/Tjusta-gard22.jpg",
+      "originalSha256": "2dd6de8728aad0d0e397dde935dca08aacc4f2b91690670cabca5c15b2eb92f1",
+      "size": [
+        2100,
+        1575
+      ]
+    }
+  ],
+  "crops": {
+    "mast-from-farmyard": [
+      1755,
+      112,
+      1920,
+      565
+    ]
+  }
 }

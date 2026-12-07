@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { pointInPoly, polyArea, polyLen } from '../geobuild/lib.mjs';
+import { distToLine, pointInPoly, polyArea, polyLen } from '../geobuild/lib.mjs';
 import { verifyScorecard } from '../packages/course-geo/intake/verify-scorecard.mjs';
 import { fileURLToPath } from 'node:url';
 import { makeLocalProjector } from '../packages/course-geo/mapping/compile-grid-course.mjs';
@@ -69,6 +69,37 @@ test('the photographed field drain behind the fourth green stays vegetated while
   const open = model.streams.find(stream => stream.id === 'wet-reach-12-13');
   assert.equal(open.observation.type, 'observed-open-water');
   assert.ok(open.reviewedBanks.length > 300 && !open.contextOnly);
+});
+
+test('the fifteenth crossing preserves the two photographed drain ends and the grass between them', () => {
+  const local = makeLocalProjector(read('./mapping/course-input.json').frame);
+  const onLine = (point, stream) => distToLine(...local(point), stream.line) < stream.w / 2;
+  const open = model.streams.filter(stream => !stream.contextOnly);
+  // Independent spring image readings, held back from the transect fit. These
+  // identify sides of the physical bed. Its water beneath summer cover is unresolved.
+  for (const [id, floor, bank] of [
+    ['fifteenth-west-bank', [669292,6610792.5], [669293.5,6610797]],
+    ['fifteenth-east-bank', [669345,6610808.8], [669342,6610810.5]],
+  ]) {
+    const stream = model.streams.find(stream => stream.id === id);
+    assert.ok(stream?.contextOnly && stream.waterSurfaceStatus === 'vegetated-channel', id);
+    const pairs = stream.reviewedBanks;
+    const bed = [...pairs.map(pair => pair[0]), ...pairs.toReversed().map(pair => pair[1])];
+    assert.ok(model.vegetation.wetland.some(ring => JSON.stringify(ring) === JSON.stringify(bed)), id);
+    assert.equal(pointInPoly(...local(floor), bed), true, id + ' photographed bed');
+    assert.equal(pointInPoly(...local(bank), bed), false, id + ' exposed bank');
+  }
+  for (const [id, point] of [
+    ['fifteenth-west-grassed-tip', [669300.036,6610796.378]],
+    ['fifteenth-east-grassed-lip', [669342,6610809.22]],
+    ['dry-crossing-15', [669321.316,6610805.027]],
+  ]) {
+    const context = model.streams.find(stream => stream.id === id);
+    assert.ok(context?.contextOnly && onLine(point, context), id + ' retains drainage alignment');
+    assert.equal(open.some(stream => onLine(point, stream)), false, id + ' has no open-water stroke');
+    assert.equal(inWater(local(point)), false);
+  }
+  assert.ok(open.some(stream => onLine([669384.37,6610817.05], stream)), 'seventh-hole bridge channel stays open');
 });
 
 test('the card is the guide publishers\' par-72 card, cell by cell, in the model and in the pack card', () => {

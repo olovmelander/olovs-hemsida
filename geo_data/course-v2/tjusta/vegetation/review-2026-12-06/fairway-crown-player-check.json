@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "ground": "tjusta",
+  "source": {
+    "path": "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
+    "sha256": "937e4a4263330f156ea39d76cfab6d0cd0427813999d9350da216f1da84be109"
+  },
+  "surveyScope": "Near-play zone A in the registered 2021 campaign. Query the machine inventory before supplying photographed locations.",
+  "searchedFairwayCandidates": [
+    {
+      "candidate": "21c038-66100_6675_25/669230/6611559",
+      "easting": 669230,
+      "northing": 6611559,
+      "distanceToHoleLineMetres": 2.23,
+      "heightMetres": 5.207027435302734,
+      "areaSquareMetres": 38.5,
+      "radiusMetres": 3.500704303147574,
+      "surface": "fairway",
+      "group": [
+        "21c038-66100_6675_25/669230/6611559",
+        "21c038-66100_6675_25/669235/6611563"
+      ]
+    },
+    {
+      "candidate": "21c038-66100_6675_25/669235/6611563",
+      "easting": 669235,
+      "northing": 6611563,
+      "distanceToHoleLineMetres": 2.602,
+      "heightMetres": 3.898123264312744,
+      "areaSquareMetres": 24.75,
+      "radiusMetres": 2.806807738882166,
+      "surface": "fairway",
+      "group": [
+        "21c038-66100_6675_25/669230/6611559",
+        "21c038-66100_6675_25/669235/6611563"
+      ]
+    },
+    {
+      "candidate": "21c038-66100_6675_25/669539/6611877",
+      "easting": 669539,
+      "northing": 6611877,
+      "distanceToHoleLineMetres": 5.369,
+      "heightMetres": 3.3342103958129883,
+      "areaSquareMetres": 10.25,
+      "radiusMetres": 1.8062879984608917,
+      "surface": "fairway",
+      "group": [
+        "21c038-66100_6675_25/669539/6611877"
+      ]
+    }
+  ],
+  "nativePlayerChecks": {
+    "hole01": {
+      "map": {
+        "beforeGround": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json",
+        "afterGround": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "before": [],
+        "after": [
+          [
+            669235,
+            6611563
+          ],
+          [
+            669230,
+            6611559
+          ]
+        ],
+        "unchangedCamera": true
+      },
+      "detailed": {
+        "beforeGround": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json",
+        "afterGround": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "before": [],
+        "after": [
+          [
+            669230,
+            6611559
+          ],
+          [
+            669235,
+            6611563
+          ]
+        ],
+        "unchangedCamera": true
+      }
+    },
+    "hole02": {
+      "map": {
+        "beforeGround": "ground-v2-eadc79a8c1b518f7d97b25edc86873284137fd60bf5fd3e152f96e553464b5b1.json",
+        "afterGround": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "before": [],
+        "after": [
+          [
+            669539,
+            6611877
+          ]
+        ],
+        "unchangedCamera": true
+      },
+      "detailed": {
+        "beforeGround": "ground-v2-eadc79a8c1b518f7d97b25edc86873284137fd60bf5fd3e152f96e553464b5b1.json",
+        "afterGround": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "before": [],
+        "after": [
+          [
+            669539,
+            6611877
+          ]
+        ],
+        "unchangedCamera": true
+      }
+    }
+  },
+  "landmarks": {
+    "detailed": [
+      {
+        "id": "hole-03-east-green",
+        "expect": "tree",
+        "easting": 669670.75,
+        "northing": 6611924.75,
+        "ok": true,
+        "treeId": "tree-tjusta-009282",
+        "distanceMetres": 0.7905694150420949
+      },
+      {
+        "id": "hole-01-southwest",
+        "expect": "tree",
+        "easting": 669257.25,
+        "northing": 6611539.25,
+        "ok": true,
+        "treeId": "tree-tjusta-004472",
+        "distanceMetres": 2.4340949038480293
+      },
+      {
+        "id": "hole-01-northeast",
+        "expect": "tree",
+        "easting": 669271.25,
+        "northing": 6611544.75,
+        "ok": true,
+        "treeId": "tree-tjusta-009280",
+        "distanceMetres": 0.39128122876844507
+      },
+      {
+        "id": "hole-01-fairway-southwest",
+        "easting": 669230.75,
+        "northing": 6611560.25,
+        "expect": "tree",
+        "ok": true,
+        "treeId": "tree-tjusta-009278",
+        "distanceMetres": 1.457737973711325
+      },
+      {
+        "id": "hole-01-fairway-northeast",
+        "easting": 669234.25,
+        "northing": 6611562.75,
+        "expect": "tree",
+        "ok": true,
+        "treeId": "tree-tjusta-009279",
+        "distanceMetres": 0.7905694150420949
+      },
+      {
+        "id": "hole-02-fairway-tree",
+        "expect": "tree",
+        "easting": 669538.25,
+        "northing": 6611875.25,
+        "ok": true,
+        "treeId": "tree-tjusta-009281",
+        "distanceMetres": 1.9039432764659772
+      },
+      {
+        "id": "hole-03-open-putting-surface",
+        "expect": "no-tree",
+        "easting": 669658,
+        "northing": 6611928,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      },
+      {
+        "id": "hole-01-open-rough",
+        "expect": "no-tree",
+        "easting": 669245,
+        "northing": 6611515,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      },
+      {
+        "id": "hole-01-fairway-open",
+        "expect": "no-tree",
+        "easting": 669222,
+        "northing": 6611561,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      }
+    ],
+    "map": [
+      {
+        "id": "hole-03-east-green",
+        "expect": "tree",
+        "easting": 669670.75,
+        "northing": 6611924.75,
+        "ok": true,
+        "treeId": "tree-tjusta-009282",
+        "distanceMetres": 0.7905694150420949
+      },
+      {
+        "id": "hole-01-southwest",
+        "expect": "tree",
+        "easting": 669257.25,
+        "northing": 6611539.25,
+        "ok": true,
+        "treeId": "tree-tjusta-004472",
+        "distanceMetres": 2.4341087548368194
+      },
+      {
+        "id": "hole-01-northeast",
+        "expect": "tree",
+        "easting": 669271.25,
+        "northing": 6611544.75,
+        "ok": true,
+        "treeId": "tree-tjusta-009280",
+        "distanceMetres": 0.39127728480005636
+      },
+      {
+        "id": "hole-01-fairway-southwest",
+        "easting": 669230.75,
+        "northing": 6611560.25,
+        "expect": "tree",
+        "ok": true,
+        "treeId": "tree-tjusta-009278",
+        "distanceMetres": 1.457737973711325
+      },
+      {
+        "id": "hole-01-fairway-northeast",
+        "easting": 669234.25,
+        "northing": 6611562.75,
+        "expect": "tree",
+        "ok": true,
+        "treeId": "tree-tjusta-009279",
+        "distanceMetres": 0.7905694150420949
+      },
+      {
+        "id": "hole-02-fairway-tree",
+        "expect": "tree",
+        "easting": 669538.25,
+        "northing": 6611875.25,
+        "ok": true,
+        "treeId": "tree-tjusta-009281",
+        "distanceMetres": 1.9039432764659772
+      },
+      {
+        "id": "hole-03-open-putting-surface",
+        "expect": "no-tree",
+        "easting": 669658,
+        "northing": 6611928,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      },
+      {
+        "id": "hole-01-open-rough",
+        "expect": "no-tree",
+        "easting": 669245,
+        "northing": 6611515,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      },
+      {
+        "id": "hole-01-fairway-open",
+        "expect": "no-tree",
+        "easting": 669222,
+        "northing": 6611561,
+        "ok": true,
+        "treeId": null,
+        "distanceMetres": null
+      }
+    ]
+  },
+  "nearPlayDifferences": 0,
+  "mapExclusions": 24,
+  "identityComparison": {
+    "baseline": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "previous": 9243,
+    "current": 9248,
+    "unchangedLocations": 9243,
+    "renumbered": 0,
+    "examples": []
+  },
+  "broHofControls": {
+    "bro-hof-castle": {
+      "detailed": 3,
+      "map": 3
+    },
+    "bro-hof-stadium": {
+      "detailed": 3,
+      "map": 3
+    }
+  },
+  "playerScoreOnPreviouslyUsedPlots": {
+    "plotPlacementsSha256": "bfc0661346e1e9ea469fb8966cab5e2cab9aaecde5cdbdb9cf60aa664fb14f68",
+    "stats": {
+      "player-map:tjusta": {
+        "calibration": {
+          "tp": 108,
+          "missed": 122,
+          "extra": 81,
+          "precision": 0.571,
+          "recall": 0.47
+        },
+        "unseen": {
+          "tp": 51,
+          "missed": 58,
+          "extra": 31,
+          "precision": 0.622,
+          "recall": 0.468
+        }
+      },
+      "player-detailed:tjusta": {
+        "calibration": {
+          "tp": 108,
+          "missed": 122,
+          "extra": 81,
+          "precision": 0.571,
+          "recall": 0.47
+        },
+        "unseen": {
+          "tp": 51,
+          "missed": 58,
+          "extra": 31,
+          "precision": 0.622,
+          "recall": 0.468
+        }
+      }
+    }
+  },
+  "freeImageryExperiment": {
+    "method": "Free pretrained DeepForest on source RGB. Select by lower of unrounded precision and recall on fourteen development plots. Evaluate the selected settings on eight previously scored geographic plots.",
+    "model": "weecology/deepforest-tree@cc21436bc5d572dde8ff5f93c1e71a32f563cace",
+    "windows": {
+      "development": 14,
+      "previouslyScored": 8
+    },
+    "settings": 300,
+    "developmentPassing": 0,
+    "baseline": {
+      "tp": 79,
+      "extra": 8,
+      "missed": 30,
+      "precision": 0.908,
+      "recall": 0.725
+    },
+    "best": {
+      "source": "2025-64",
+      "threshold": 0.55,
+      "correction": 0,
+      "spacing": 5,
+      "laser": 0,
+      "dev": {
+        "tp": 210,
+        "extra": 44,
+        "missed": 20,
+        "precision": 0.827,
+        "recall": 0.913
+      },
+      "spent": {
+        "tp": 79,
+        "extra": 9,
+        "missed": 30,
+        "precision": 0.898,
+        "recall": 0.725
+      }
+    },
+    "photoAlone": {
+      "source": "2025-64",
+      "threshold": 0.1,
+      "correction": 1,
+      "spacing": 0,
+      "laser": 3,
+      "dev": {
+        "tp": 169,
+        "extra": 100,
+        "missed": 61,
+        "precision": 0.628,
+        "recall": 0.735
+      },
+      "spent": {
+        "tp": 64,
+        "extra": 37,
+        "missed": 45,
+        "precision": 0.634,
+        "recall": 0.587
+      }
+    },
+    "weightsSha256": "d37a7af0b5ba2754282a80d41b4c7b66e8c7149234df5bf3f41bdaf57d329fc8",
+    "imagery": {
+      "years": [
+        2019,
+        2021,
+        2025
+      ],
+      "cropMetres": [
+        64,
+        96
+      ],
+      "inputPixels": 400,
+      "channels": "RGB",
+      "torch": "2.6.0 CPU",
+      "torchvision": "0.21.0",
+      "suppressionIoU": 0.2,
+      "proposalScoreMinimum": 0.04
+    },
+    "fusion": {
+      "method": "Train on 14 development plots using RGB detections across dates, raw laser maxima, crown heights and locked detector positions. Hold out entire primary holes and exclude a 96 m neighbourhood when fitting. Set the threshold and spacing on out-of-fold development predictions. Use an independently fitted model on the eight previously scored plots.",
+      "settings": 72,
+      "developmentPassing": 0,
+      "best": {
+        "threshold": 0.5,
+        "spacing": 4.8,
+        "priorBias": 0.3,
+        "dev": {
+          "tp": 194,
+          "extra": 28,
+          "missed": 36,
+          "precision": 0.874,
+          "recall": 0.843
+        },
+        "spent": {
+          "tp": 76,
+          "extra": 2,
+          "missed": 33,
+          "precision": 0.974,
+          "recall": 0.697
+        }
+      }
+    },
+    "releaseDecision": "Development evidence only. Both variants fell below the course release gate."
+  },
+  "remaining": "Both actual players require 90% precision and recall on fresh independent geography. The previous eight plots remain diagnostic. Wider release checks include prepared detailed water and independent review.",
+  "largestPreviouslyScoredOmission": {
+    "plot": "closed-eighth",
+    "hole": 8,
+    "reference": 33,
+    "stagedPlayers": {
+      "matched": 8,
+      "extra": 4
+    },
+    "lockedExperimentalDetector": {
+      "matched": 29,
+      "extra": 2
+    },
+    "allUnfilteredLaserSummits": {
+      "matched": 33,
+      "extra": 75
+    },
+    "interpretation": "The dense plot contributes 25 of the 58 actual-player misses. The unfiltered laser supplies possible locations for all 33. Geographic selection and duplicate rejection remain necessary before publishing any replacements."
+  }
+}

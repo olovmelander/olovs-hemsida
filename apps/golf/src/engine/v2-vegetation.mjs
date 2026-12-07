@@ -324,7 +324,7 @@ export function planV2Vegetation(loaded, {
       const [x, z] = mapper.toWorld(record.easting, record.northing);
       const y = groundHeightAt(x, z);
       if (!Number.isFinite(y)) continue;
-      if (excludeAt && excludeAt(x, z)) { excludedByGround++; continue; }
+      if (excludeAt && excludeAt(x, z, record)) { excludedByGround++; continue; }
       if (!keepWoodlandRecord(record, lowQuality, planting.lowQualityKeep)) { woodlandThinned++; continue; }
       mismatches.push(Math.abs(y - (record.heightRH2000 + verticalDatumOffsetMetres)));
       const r = stringHash(record.id) / 4294967296;

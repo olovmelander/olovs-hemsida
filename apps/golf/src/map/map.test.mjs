@@ -599,6 +599,27 @@ describe('planting trees', () => {
     expect(alpha[7]).toBe(0);
   });
 
+  it('admits a surveyed tree inside a fairway and keeps overlapping surfaces and baked exclusions clear', () => {
+    const square = n => [[-n, -n], [n, -n], [n, n], [-n, n]];
+    const course = {
+      ground: { groundId: 'tjusta', frame: { origin: { easting: 0, northing: 0, heightRH2000: 0 } } },
+      frame: { verticalDatumOffsetMetres: 0, toPack: (x, z) => [x, z] },
+      holes: [{ fairways: [square(10)], green: { ring: square(2) }, bunkers: [], teePads: [] }],
+      features: { otherFairways: [], otherGreens: [], otherTees: [], otherBunkers: [] },
+      mown: { x0: -20, z0: -20, nx: 1, nz: 1, cell: 40, cells: new Uint8Array([1]) },
+      treePlacementInputs: { ground: 'test' },
+    };
+    const placement = { version: 1, inputs: { ground: 'test' }, exclude: { t: [[6, 6]] } };
+    const exclude = createTreeRules(course, placement).excludeFor({ id: 't', x0: -20, z0: -20, size: 40 });
+    const tree = { class: 'tree', placementMethod: 'survey', sourceId: 'surveyed-fairway-laser-test' };
+    expect(exclude(5, 5, tree)).toBe(false);
+    expect(exclude(5, 5)).toBe(true);
+    expect(exclude(5, 5, { ...tree, placementMethod: 'automatic' })).toBe(true);
+    expect(exclude(0, 0, tree)).toBe(true);
+    expect(exclude(6, 6, tree)).toBe(true);
+    expect(exclude(12, 12, tree)).toBe(true);
+  });
+
   it('keeps each course\'s species rule exactly as the simulator has it', () => {
     const ring = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
     const RES = [{ ring, bb: { x0: -10, z0: -10, x1: 10, z1: 10 } }];

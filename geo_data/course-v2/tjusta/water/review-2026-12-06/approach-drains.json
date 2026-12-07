@@ -648,6 +648,72 @@
         "may",
         "midWestJune"
       ]
+    },
+    {
+      "id": "fifteenth-west-bank",
+      "sourceWayId": "w293867826",
+      "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+      "fromMetres": 245,
+      "toMetres": 257.7,
+      "type": "vegetated-channel",
+      "note": "April 2021 and May 2023 distinguish the channel floor and banks in this terminal bend. July 2019 and June 2025 cover the floor with shrubs and vegetation. Retain the photographed footprint here; the depth and open-water width under growth are unresolved.",
+      "sections": 14,
+      "flights": [
+        "april",
+        "may"
+      ],
+      "searchCentres": [
+        [
+          245,
+          -2.3
+        ],
+        [
+          257.7,
+          -2
+        ]
+      ]
+    },
+    {
+      "id": "fifteenth-west-grassed-tip",
+      "sourceWayId": "w293867826",
+      "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+      "fromMetres": 257.7,
+      "toMetres": 264.108,
+      "type": "no-distinct-open-water",
+      "note": "The original national mapped way continues east of the tapered cut bank onto the travel-side turf. The two spring flights bracket the visible end near E669298; 2019 and 2025 limit the precise water edge. Keep this final alignment as context."
+    },
+    {
+      "id": "fifteenth-east-grassed-lip",
+      "sourceWayId": "w293867846",
+      "sourceLineSha256": "0dbf9cc2f0a2e4b2b206462836107284410771229d8796edde202874b7e77b9b",
+      "fromMetres": 24,
+      "toMetres": 26.45,
+      "type": "no-distinct-open-water",
+      "note": "The pale field-facing rim extends another 2–3 m beyond the earlier 24 m dry decision. The cut floor becomes distinguishable in spring just east of the rim near E669344. Subsurface drainage is unresolved."
+    },
+    {
+      "id": "fifteenth-east-bank",
+      "sourceWayId": "w293867846",
+      "sourceLineSha256": "0dbf9cc2f0a2e4b2b206462836107284410771229d8796edde202874b7e77b9b",
+      "fromMetres": 26.45,
+      "toMetres": 31.2,
+      "type": "vegetated-channel",
+      "note": "Spring 2021 and 2023 show a dark bed set south of the old one-metre sketch. The two summer pictures cover the lip and do not resolve exposed water here. Survey the locally repeating footprint; neighbouring reaches retain their individual source decisions.",
+      "sections": 6,
+      "flights": [
+        "april",
+        "may"
+      ],
+      "searchCentres": [
+        [
+          26.45,
+          -1.7
+        ],
+        [
+          31.2,
+          -1.7
+        ]
+      ]
     }
   ],
   "nativeReleaseCameraObservations": {

@@ -119,6 +119,22 @@
         4120,
         2760
       ]
+    },
+    {
+      "id": "mast-from-farmyard",
+      "file": "tjustabuild/cache/club-sources/farm-mast-upper.png",
+      "sha256": "0034fa6859475cb574ffaf8ee3bcf6d617e3c444c9721ab11e6969810fbb22e0",
+      "captured": null,
+      "dateBasis": "Farm operator page; October 2025 upload path. Original file has no camera date or position.",
+      "source": "https://xn--tjustagrd-c3a.se/wp-content/uploads/2025/10/Tjusta-gard22.jpg",
+      "sourceSha256": "2dd6de8728aad0d0e397dde935dca08aacc4f2b91690670cabca5c15b2eb92f1",
+      "nativeCrop": [
+        1755,
+        112,
+        1920,
+        565
+      ],
+      "originalSurvey": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json"
     }
   ],
   "buildings": [
@@ -293,19 +309,23 @@
       "facades": {
         "north": {
           "status": "estimated",
-          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+          "detail": "Farm close photograph shows a square open head, upper guard and a narrow access ladder continuing below its bottom. Hardware depths, orientation, obscured lower ladder and footing remain estimated."
         },
         "east": {
           "status": "estimated",
-          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+          "detail": "Farm close photograph shows a square open head, upper guard and a narrow access ladder continuing below its bottom. Hardware depths, orientation, obscured lower ladder and footing remain estimated."
         },
         "south": {
           "status": "from-photo",
-          "view": "yard-mast-h9"
+          "view": "yard-mast-h9",
+          "detail": "Farm close photograph shows a square open head, upper guard and a narrow access ladder continuing below its bottom. Hardware depths, orientation, obscured lower ladder and footing remain estimated.",
+          "additionalViews": [
+            "mast-farmyard-head"
+          ]
         },
         "west": {
           "status": "estimated",
-          "detail": "Width, rail orientation/spacing and hidden lower shaft are estimated."
+          "detail": "Farm close photograph shows a square open head, upper guard and a narrow access ladder continuing below its bottom. Hardware depths, orientation, obscured lower ladder and footing remain estimated."
         }
       }
     }
@@ -381,10 +401,18 @@
       "bearing": 200,
       "elevation": 0.035,
       "photo": "hall-from-hole-09",
-      "detail": "Compare the thinner, taller reddish shaft left of the silo in the real frame, with an exposed rail and ties at its upper end.",
+      "detail": "Check the separate higher shaft to the left of the tank, open head, wider upper guard and slim rail. The far-field April film cannot resolve each rung.",
       "sunBearing": 115,
       "sunElevation": 34,
       "lightBasis": "Approximate source lighting from the right of the H9 view, as seen across the curved body. The time of day of the filming is unknown."
+    },
+    {
+      "id": "mast-farmyard-head",
+      "facility": "farm-silo-mast",
+      "bearing": 345,
+      "elevation": 0.1,
+      "photo": "mast-from-farmyard",
+      "detail": "Open upper head with two depths; wider guard ends while a narrower access rail continues to the foreground roof. This comparison angle separates the rail and shaft on the photographed side. The original camera position is unknown."
     }
   ],
   "unresolvedFootprints": [
@@ -1198,6 +1226,87 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "mast-guard-and-lower-access",
+      "part": "farm-silo-mast/facade_silo_rail",
+      "frame": [
+        669160.07,
+        6611310.93,
+        90
+      ],
+      "required": [
+        [
+          [
+            1.05,
+            1.15
+          ],
+          [
+            -0.4,
+            -0.28
+          ],
+          [
+            36.18,
+            36.31
+          ]
+        ],
+        [
+          [
+            0.79,
+            0.92
+          ],
+          [
+            0.21,
+            0.34
+          ],
+          [
+            30.1,
+            30.23
+          ]
+        ],
+        [
+          [
+            0.32,
+            0.4
+          ],
+          [
+            0.12,
+            0.19
+          ],
+          [
+            24.44,
+            24.57
+          ]
+        ],
+        [
+          [
+            0.32,
+            0.4
+          ],
+          [
+            -0.19,
+            -0.12
+          ],
+          [
+            24.44,
+            24.57
+          ]
+        ]
+      ],
+      "forbidden": [
+        [
+          0.6,
+          1.18
+        ],
+        [
+          -0.43,
+          0.43
+        ],
+        [
+          20.7,
+          29.9
+        ]
+      ]
     }
   ],
   "surveys": [
@@ -1214,7 +1323,7 @@
     {
       "file": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
       "captured": "2025-06-14",
-      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1"
+      "sha256": "780ccd74f877ffd98307f6a6d0867a4b1cdd65bf749880c2e5ba59e7c0f9b4f0"
     }
   ],
   "identifiedFootprints": [

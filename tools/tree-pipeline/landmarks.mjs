@@ -33,7 +33,11 @@ export function readLandmarkSurvey(root, groundId) {
     typeof row.id !== 'string' || !row.id || !['tree', 'no-tree'].includes(row.expect) ||
     ![row.easting, row.northing].every(Number.isFinite)))
     throw Error(`${file}: each landmark needs a unique ID, measured coordinates and a tree or no-tree decision`);
-  return { file, source, radiusMetres, controls };
+  const sources = [source, ...(survey.additionalSources ?? [])];
+  for (const ref of sources.slice(1)) {
+    if (!ref?.path || fileDigest(root, ref.path) !== ref.sha256) throw Error(file + ': changed landmark source evidence');
+  }
+  return { file, source, sources, radiusMetres, controls };
 }
 
 /** Apply the same measured controls to the completed in-memory registry before the vegetation stage can pass. */
