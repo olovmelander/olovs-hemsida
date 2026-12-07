@@ -42,7 +42,14 @@
       "interpolatedInTheseSections": 0
     },
     "facility": "Seven modelled parts and ten photographed sides. Seven ownership questions remain.",
-    "photos": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json"
+    "photos": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "mapTreePlacement": {
+      "ground": "tjusta",
+      "excludedPositions": 24,
+      "previousPositionsIdentical": true,
+      "changedInput": "campus",
+      "record": "apps/golf/public/models/map-tree-placement/tjusta.json"
+    }
   },
   "unseenBenchmark": {
     "matched": 79,
