@@ -700,3 +700,5 @@ the best place to start improving it.
 Stage 1 records the checksum of each acquired local source. After verifying a refreshed download, run `record-artifact-checksum.mjs --ground <id> --path <repo-relative file>` to update every registration of that file. Course Doctor checks those bytes with `--ground <id> --ready sources`. The rebuild checks them after model inventory. The ordinary production source preflight also verifies them when run directly.
 
 A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.
+
+The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
