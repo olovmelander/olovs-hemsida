@@ -46,6 +46,7 @@ describe('bindHoldConfirm', () => {
     expect(btn.classList.contains('is-armed')).toBe(false);
 
     // First tap arms the button (never deletes immediately)
+    expect(btn.emit('touchstart').preventDefault).not.toHaveBeenCalled();
     btn.emit('click');
     expect(btn.textContent).toBe('Säker? Håll inne');
     expect(btn.classList.contains('is-armed')).toBe(true);
@@ -53,6 +54,7 @@ describe('bindHoldConfirm', () => {
 
     // Quick second tap does NOT delete
     btn.emit('pointerdown', { pointerType: 'touch', pointerId: 1, button: 0 });
+    expect(btn.emit('touchstart').preventDefault).toHaveBeenCalledOnce();
     vi.advanceTimersByTime(400);
     btn.emit('pointerup', { pointerType: 'touch', pointerId: 1 });
     expect(onConfirm).not.toHaveBeenCalled();
