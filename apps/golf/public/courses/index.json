@@ -3111,6 +3111,176 @@
     "url": "grounds/tjusta/startup/manifest-8cd5fdd8b1772db9d8c1b9c36495c989d61661aee37a42fb5b32813672703d7d.json",
     "bytes": 155482,
     "sha256": "8cd5fdd8b1772db9d8c1b9c36495c989d61661aee37a42fb5b32813672703d7d"
+   },
+   "preparedWater": {
+    "identity": "6cf4f32e01b5c8da2f2dd60258df0f705c21d9aa1a2f4da23d6e1f0c867287a4",
+    "url": "courses/tjusta/prepared/water-f38fae0a02316cd3c64717b0aeb4edaad2d355f7a163c90f75edba4c30cd3360.bin",
+    "bytes": 451403,
+    "decodedBytes": 63214569,
+    "sha256": "f38fae0a02316cd3c64717b0aeb4edaad2d355f7a163c90f75edba4c30cd3360",
+    "decodedSha256": "2424aa516de55b5ff2636dc2e58a61b487434acb4dbde03aa326336a54c1afe3"
+   },
+   "preparedTint": {
+    "painted-hi": {
+     "identity": "be505aed6b97c4e893dde36ecd741743d6bb86cad5e934a3731f0f0aacc0b3b4",
+     "url": "courses/tjusta/prepared/tint-5e9694439168f55e324efbc9fe2b22c57e2b9483df3425aec4c9bf45b392f223.bin",
+     "bytes": 1566379,
+     "decodedBytes": 2929576,
+     "sha256": "5e9694439168f55e324efbc9fe2b22c57e2b9483df3425aec4c9bf45b392f223",
+     "decodedSha256": "48b5585686c5b6a9b3124f0682ce709744d837c6ba1d23260198ecd1d3514fe0",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1539,
+        "z0": -1563,
+        "x1": 1539,
+        "z1": 1515
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 685,
+       "dx": 24,
+       "bounds": {
+        "x0": -8220,
+        "z0": -8220,
+        "x1": 8220,
+        "z1": 8220
+       },
+       "offset": 1052676,
+       "bytes": 1876900
+      }
+     ]
+    },
+    "painted-lo": {
+     "identity": "a69512c85bd665faa66a84ce2dafd229a25270d56a434edc5e6d9ddd8e1eec28",
+     "url": "courses/tjusta/prepared/tint-5e9694439168f55e324efbc9fe2b22c57e2b9483df3425aec4c9bf45b392f223.bin",
+     "bytes": 1566379,
+     "decodedBytes": 2929576,
+     "sha256": "5e9694439168f55e324efbc9fe2b22c57e2b9483df3425aec4c9bf45b392f223",
+     "decodedSha256": "48b5585686c5b6a9b3124f0682ce709744d837c6ba1d23260198ecd1d3514fe0",
+     "layers": [
+      {
+       "n": 513,
+       "dx": 6,
+       "bounds": {
+        "x0": -1539,
+        "z0": -1563,
+        "x1": 1539,
+        "z1": 1515
+       },
+       "offset": 0,
+       "bytes": 1052676
+      },
+      {
+       "n": 685,
+       "dx": 24,
+       "bounds": {
+        "x0": -8220,
+        "z0": -8220,
+        "x1": 8220,
+        "z1": 8220
+       },
+       "offset": 1052676,
+       "bytes": 1876900
+      }
+     ]
+    }
+   },
+   "preparedVista": {
+    "vista-hi": {
+     "identity": "c379edb25e33ee4178f1cabf9301db66343fed97b042aa7a664130a16d0ac235",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":29605,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
+     "url": "courses/tjusta/prepared/vista-4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a.bin",
+     "bytes": 10023,
+     "decodedBytes": 16200,
+     "sha256": "4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a",
+     "decodedSha256": "a1349430cf836c204b59cec244dd63dd7c782f0cd5c9e15344ad80cf1a789688",
+     "candidates": 129600,
+     "digest": "b8a32db20c87f47ea5fec6747adf60a4299102753415de5149f4e2dd99686668",
+     "skipped": 13032,
+     "points": 65819
+    },
+    "vista-lo": {
+     "identity": "d3ab66e17c94ec94435cb929c3593d5f25f2b8926c00b292193224130b531a8f",
+     "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":16221,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
+     "url": "courses/tjusta/prepared/vista-4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c.bin",
+     "bytes": 5723,
+     "decodedBytes": 8321,
+     "sha256": "4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c",
+     "decodedSha256": "9805a3956a5d23f1e4190331e060a0d0abece60e979a2392e1ebbe84fa235fbe",
+     "candidates": 66564,
+     "digest": "d68961fd063744cad3d03b21f69e17c4ea17aa229716c891a8d7e2e918cbfc02",
+     "skipped": 6626,
+     "points": 33748
+    }
+   },
+   "preparedScatter": {
+    "scatter-hi": {
+     "identity": "c62dc94fe34362fd4af9ef4dc1c4785f69d3a8fd85e362e7c13789cccadedaf5",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/tjusta/prepared/scatter-17bcb571530b73542b7cbdbe93a1ce252c631c075a84415c40f1bfd9a13914d2.bin",
+     "bytes": 19645,
+     "decodedBytes": 1144002,
+     "sha256": "17bcb571530b73542b7cbdbe93a1ce252c631c075a84415c40f1bfd9a13914d2",
+     "decodedSha256": "f5deade4f13eea13b1b4c8b457d09549286bc4cc57620991fbf73a895eb18122",
+     "sections": {
+      "reeds": {
+       "candidates": 5832225,
+       "offset": 0,
+       "digest": "c60d03afd285dc0d55c332b3389a8114aba6e2acc06b6a51515037d2d4c3f65b",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 624100,
+       "offset": 729029,
+       "digest": "73211a2b3187479779a712ab35c821d5dd146043a035f9cb6c609f7f61c296c8",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2695680,
+       "offset": 807042,
+       "digest": "bc4edc863a14d14909fd18b1b35fa795f6ceb257b6c800ffc430add1e31dfec8",
+       "extra": {}
+      }
+     }
+    },
+    "scatter-lo": {
+     "identity": "3fc50259a46559c42f7257996f88dc790515c0fb965182728192d8cb61e8f82e",
+     "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
+     "url": "courses/tjusta/prepared/scatter-ea8f56733149452b42ba84229175dfe0b8a785b97f525b6d675bffcb6643efaf.bin",
+     "bytes": 18462,
+     "decodedBytes": 1144002,
+     "sha256": "ea8f56733149452b42ba84229175dfe0b8a785b97f525b6d675bffcb6643efaf",
+     "decodedSha256": "aeddc987291492a9166712065d0d4afa48877fb42491b3ca1822ccf9603bbee9",
+     "sections": {
+      "reeds": {
+       "candidates": 5832225,
+       "offset": 0,
+       "digest": "121765ce0adc36e5e47e5b4855f5b5678d3cb3419319a7902cd5941ba2e9d9bc",
+       "extra": {}
+      },
+      "cover": {
+       "candidates": 624100,
+       "offset": 729029,
+       "digest": "9f727dc35105d9b5a4e43d61e10ba26b4e78cfdbb3d1890ea77b4622483acab4",
+       "extra": {
+        "facilityExcludedClutter": 0
+       }
+      },
+      "edge": {
+       "candidates": 2695680,
+       "offset": 807042,
+       "digest": "532400a0fb437f3af022677f9ce53fa6753106bdde5dfd8aebf08a04c0301b32",
+       "extra": {}
+      }
+     }
+    }
    }
   }
  ]
