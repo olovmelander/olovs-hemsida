@@ -11632,8 +11632,8 @@
     "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
    },
    "boundaryInterpretationUncertaintyMetres": 2,
-   "reviewer": "Codex, native source digitisation using 1.3 m-wide transverse strips at independent 2.25 m station spacing, June 2025, May 2023 and July 2019, 6 December 2026",
-   "reason": "June 2025 and July 2019 show the west-facing outer edge of the lighter green surround as a distinct arc. At northings 6610707.50, 6610709.75, 6610712.00, 6610714.25 and 6610716.50 the June four-band transects locate that arc at eastings 668684.3, 668683.9, 668684.3, 668684.5 and 668685.7. July offers the same outer bright transition within 0.3 m at those stations. The putting edge is farther east. The dark colour change running diagonally across the approach is a separate internal band. Keep the existing banks on the broad approach and stop only at the near surround, without taking in its far and southern bands. The north connection above N6610719 is interpreted within two metres; cloudless flights still show different stripe directions and shade.",
+   "reviewer": "Codex, native RGBI approach cut and surround measurements, 6–7 December 2026",
+   "reason": "June 2025 and July 2019 show the west-facing outer edge of the lighter green surround as a distinct arc. At northings 6610707.50, 6610709.75, 6610712.00, 6610714.25 and 6610716.50 the June four-band transects locate that arc at eastings 668684.3, 668683.9, 668684.3, 668684.5 and 668685.7. July offers the same outer bright transition within 0.3 m at those stations. The putting edge is farther east. The dark colour change running diagonally across the approach is a separate internal band. Keep the existing banks on the broad approach and stop only at the near surround, without taking in its far and southern bands. The north connection above N6610719 is interpreted within two metres; cloudless flights still show different stripe directions and shade. The 7 December source reread follows the same bright, striped playing turf around the southwest bend. Ten transverse June RGBI measurements follow its south edge from E668645.5 to E668681.5. The final measured tangent continues 2.49 m east into the earlier observed collar at E668683.99/N6610710.24. At E668655 the old line switched across a 10–16 m separately mown belt at a transverse wheel mark. The belt lies between the June short-turf edge and the exterior rough or rock; its mowing height is unverified. In July 2019 the playing cut lay farther south. The exact material junction is interpreted to about 1.5 m. See the dated approach receipt.",
    "playingSide": [
     668675,
     6610718
@@ -11644,28 +11644,48 @@
    ],
    "points": [
     [
-     668681,
-     6610694
+     668645.5,
+     6610720.45
     ],
     [
-     668683.7,
-     6610700.2
+     668649.5,
+     6610719.75
     ],
     [
-     668686.1,
-     6610703.7
+     668653.5,
+     6610719.15
     ],
     [
-     668685.8,
-     6610705.25
+     668657.5,
+     6610718.65
     ],
     [
-     668684.3,
-     6610707.5
+     668661.5,
+     6610717.8
     ],
     [
-     668683.9,
-     6610709.75
+     668665.5,
+     6610716.4
+    ],
+    [
+     668669.5,
+     6610715.75
+    ],
+    [
+     668673.5,
+     6610714.3
+    ],
+    [
+     668677.5,
+     6610713.0
+    ],
+    [
+     668681.5,
+     6610711.3
+    ],
+    [
+     668683.988,
+     6610710.243
     ],
     [
      668684.3,
@@ -11696,10 +11716,11 @@
      6610723.2
     ],
     [
-     668698,
-     6610729
+     668698.0,
+     6610729.0
     ]
-   ]
+   ],
+   "approachEdgeSource": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json"
   },
   "tjusta-fairway-12-1": {
    "sourceId": "orto-o2-2025",

@@ -577,6 +577,14 @@ test('fairway turf controls preserve the approach and exclude a confirmed collar
   assert.equal(wrapped.turfControls.filter(c => c.role === 'calibration' && c.insideClearanceMetres > 0 && c.outsideClearanceMetres < 0).length, 3);
 
   const corrected = assessFairwayEdges(surfaces, evidence);
+  const southernCut = result => result.arcs.find(a => a.id === '11-2-southern-approach-cut');
+  // The November fixture ends before the westernmost station. Its two remaining
+  // sections followed the outside of the darker mown belt, beside the rock.
+  assert.deepEqual(southernCut(wrapped).samples.map(s => s.axisErrorMetres), [null, 15.621, 16.81]);
+  assert.equal(southernCut(corrected).status, 'passed');
+  const firstCut = result => result.turfControls.find(c => c.id === '11-2-june-short-turf-and-first-cut');
+  assert.equal(firstCut(wrapped).status, 'failed');
+  assert.equal(firstCut(corrected).status, 'passed');
   assert.equal(corrected.turfControls.filter(c => c.status === 'passed').length, evidence.turfControls.length);
 
   const stadium = read('brohofbuild/mapping/playing-surfaces.geojson');

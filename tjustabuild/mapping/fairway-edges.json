@@ -1197,14 +1197,6 @@
       "limitMetres": 1.5,
       "stations": [
         {
-          "station": 6610708,
-          "bracket": [
-            668683.0,
-            668686.5
-          ],
-          "cut": 668684.375
-        },
-        {
           "station": 6610712,
           "bracket": [
             668682.5,
@@ -1222,11 +1214,51 @@
         }
       ],
       "visualReadings": [
-        668684.5,
         668683.9,
         668684.7
       ],
-      "selection": "A separate interpreter read 64 m plots at 15 pixels/metre on all three flights with the model and earlier interpretations hidden. Use the end of the approach stripes at the outer edge of the separately mown surround. The northernmost transect has no unambiguous crossing."
+      "selection": "A separate interpreter read 64 m plots at 15 pixels/metre on all three flights with the model and earlier interpretations hidden. Use the end of the approach stripes at the outer edge of the separately mown surround. The northernmost transect has no unambiguous crossing. Northings 6610712 and 6610716 compare the approach with the surround. The N6610708 observation is retained separately under sourceReadings because the playing cut joins the collar around N6610710 in June."
+    },
+    {
+      "id": "11-2-southern-approach-cut",
+      "featureId": "tjusta-fairway-11-2",
+      "role": "held-out",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "method": "median-of-five-transects",
+      "limitMetres": 1.5,
+      "stations": [
+        {
+          "station": 668658,
+          "bracket": [
+            6610717.6,
+            6610718.6
+          ],
+          "cut": 6610718.225
+        },
+        {
+          "station": 668666,
+          "bracket": [
+            6610715.6,
+            6610716.7
+          ],
+          "cut": 6610716.225
+        },
+        {
+          "station": 668674,
+          "bracket": [
+            6610713.1,
+            6610714.4
+          ],
+          "cut": 6610713.975
+        }
+      ],
+      "selection": "A separate reviewer inspected unmarked registered June pixels at reserved eastings, apart from the source fit. The June transition separates the continuing striped interior from the separately mown outer belt. The normal five-transect RGBI reading runs inside each independently observed bracket. July 2019 shows the same two materials with a different cut.",
+      "visualReadings": [
+        6610718.1,
+        6610716.15,
+        6610713.75
+      ]
     }
   ],
   "uncertain": [
@@ -3420,6 +3452,28 @@
       ],
       "comparison": "2019-07-20: Strong, high-contrast diagonal fairway stripes run ESE and end against a distinct curved surround ring at almost the same position, about E668683-668685 across N6610708-6610716. The surround outline and the shape of the green match 2025, so the layout looks stable. This was used only as a check, not as the source of the 2025 values. 2023-05-10: The image is softer, with a spring-season tone, and the stripes are weak. A surround arc is faintly visible, perhaps slightly further west (about E668682-668684 at N6610712-6610716), but it cannot be told apart from blur reliably. It is consistent with 2025 within about 1-2 m. None of the three dates shows a measurable fairway/surround seam at N6610720.",
       "reason": "The boundary was identified as the outer edge of the separately mown surround ring, where the directional fairway striping from the W/NW stops. It was kept separate from the inner putting green/collar edge, which is about 3-5 m further east. Values are read from the 2025 image (x = 62 + (E-668647)*15 px). Older dates were used only to compare and corroborate. Accuracy is about ±1.5 m because the seam is soft in the 2025 image."
+    },
+    {
+      "featureId": "tjusta-fairway-11-2",
+      "id": "11-2-surround-at-0708",
+      "disposition": "June first cut to green surround",
+      "side": "east",
+      "tile": "mid-w-2025.tif",
+      "stations": [
+        {
+          "station": 6610708,
+          "bracket": [
+            668683.0,
+            668686.5
+          ],
+          "cut": 668684.375
+        }
+      ],
+      "visualReadings": [
+        668684.5
+      ],
+      "method": "median-of-five-transects",
+      "reason": "The measured rim is present. In June the inner playing stripe ends at the triple junction above this northing. The two sides at N6610708 are the outer mown belt and the collar. The playing-fairway test uses the two northern stations. See geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json."
     }
   ],
   "otherComparisons": [
@@ -3569,15 +3623,15 @@
       "id": "11-approach-independent",
       "role": "held-out",
       "inside": [
-        668674.9,
-        6610712.0
+        668666,
+        6610720
       ],
       "outside": [
         668718.75,
         6610702.0
       ],
-      "observation": "Observed 2025-06-14 (checked against Jul 2019 and May 2023). Play runs west to east: the straight-striped fairway narrows from the west edge of the plot to the peanut-shaped green at about [668690-668715, 6610700-6610715]. The inside point is at px (305,450). It is in the fairway band about 12.5 m west of the green's west edge and shows fairway stripes in 2019 and 2025 and mown fairway in 2023. The outside point is at px (656,530). It is behind the green to the east, about 5.5 m past the putting surface and outside its narrow collar ring. It lies inside a separately mown surround that follows the green's outline, mown in rings that match its shape (clearest in 2019, also seen in 2023 and 2025). The outer edge of that surround is about 4 m further east.",
-      "comparison": "Inside: straight, parallel fairway stripes running along the line of play. Outside: a surround mown in rings that follow the green's outline, a different mowing unit with its own pattern and edge in all three flights. The two are told apart by mowing pattern and boundaries, not colour alone. The surround's outer edge is about 0-2 m closer to the green in 2025 than in 2019/2023.",
+      "observation": "The held-out June inside point is four metres north of the continuing southern short-turf transition. The retained eastern outside point is beyond the green on its surround. The earlier inside location falls on different sides in July 2019 and June 2025; its original reading is retained in geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json.",
+      "comparison": "June 2025 fixes playing class. May 2023 corroborates the local cut; July 2019 put the cut farther south.",
       "approximateUncertaintyMetres": 2,
       "bounds": [
         668645,
@@ -3607,6 +3661,29 @@
         6610585,
         668645,
         6610695
+      ]
+    },
+    {
+      "id": "11-2-june-short-turf-and-first-cut",
+      "featureId": "tjusta-fairway-11-2",
+      "role": "held-out",
+      "tile": "mid-w-2025.tif",
+      "inside": [
+        668666,
+        6610720
+      ],
+      "outside": [
+        668666,
+        6610710.5
+      ],
+      "observation": "On the unmarked June swath the northern point lies on pale, short playing turf. The southern point lies within the darker, separately mown belt before the unmown rough/rock. Grass heights are unknown.",
+      "comparison": "The outer belt is independently visible in July 2019 and May 2023. The July short cut lies south of the June one.",
+      "approximateUncertaintyMetres": 1.5,
+      "bounds": [
+        668638,
+        6610693,
+        668690,
+        6610730
       ]
     }
   ]
