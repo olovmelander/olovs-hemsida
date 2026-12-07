@@ -230,12 +230,21 @@ arc accounted for one of twenty playing pieces. The stage must name the other ni
 dated source, an explanation of what obscured it and a next observation. Keep its uncertainty visible alongside the
 count of measured arcs. [Fairway checks in the normal rebuild](pipeline-v2.md)
 
+The southern edge of Tjusta’s fourteenth fairway was continuous on the May 2023 and July 2019 flights.
+The June 2025 image had strong interior stripes. The rectangular limit of a partial observation
+introduced a 1.82 m right-angle step at E669176 that passed its two-metre position tolerance.
+The two fitted lines meet 9.3 m farther east. Check the join at the fit grid's resolution, keep
+the other arcs, and retain the separate uncertainty in where the physical edge was mown.
+[Real failing join and labelled Bro Hof control](../packages/course-geo/mapping/fairway_edge_fit_test.py)
+
 - **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
 independent survey controls. The map bake verified the number of campus parts without establishing who
 operates each building. Reference qualification now reports those outstanding source and facility facts
 alongside the candidate's actual draw checks and public evidence. Each source row carries the dated
 manifest's exit condition. When a builder can fix a defect now, Doctor lists it ahead of an outside survey
 or an owner decision. An unpublished ground keeps an explicit missing candidate in the report.
+
+On the 13th at Tjusta, the native approach clipped 61% of the foreground pine's needles. Shifting the frame at the same camera position exposed the full crown and separated its dark foliage from the forest behind it. The original positive pixel count would also accept one isolated tuft. Check the horizontal and vertical spread of the stable needle pixels across the visible crown window as well as their area. All twenty measurements in five genuine captures passed with the existing pictures. The partial-crown regression fails. [Source and optical measurements](https://github.com/olovmelander/olovs-hemsida/blob/c61097df/geo_data/course-v2/tjusta/acquisition/hole-13-pine-coverage.json)
 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
@@ -273,7 +282,6 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
-
 GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
 from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
 `949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
@@ -288,6 +296,17 @@ and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/4771
 On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
 
 **6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+An ordinary PowerShell status read interrupted the scoped-course rehearsal while it published its result. The process exited with Windows error EPERM, and the previous receipt still said the suite was running. The shared writer for rehearsals and GPU boots now retries a brief sharing conflict. A Windows test holds the actual file with Get-Content, first briefly and then through the retry limit. A permanent write error preserves the previous complete receipt and removes the temporary file.
+
+The hole 2 survey at Tjusta added a verified northern ditch window to the 2021, 2023 and 2025 orthophoto records. All three source checksums remained on the earlier files while production already pinned the new bytes. The clean rehearsal first exposed the drift. Doctor now names the failing source at stage 1, the inventory and production source steps both stop on a mismatch, and the explicit per-path recorder updates both source and artifact registrations. Bro Hof’s ground-ring evidence exercises a file registered both ways.
+
+Running the pre-publication outline check on the Bro Hof records once omitted Stadium’s fourth-hole fairway entirely. Its northern boundary was 7.56 m from the dated cut. Tjusta’s pre-publication check also omitted all its measured fairway arcs. Course Doctor now evaluates each available routing at stage 3 and carries its measured errors and source limitations through registration.
+
+After Tjusta’s photo records were re-pinned, all 469 tile entries and the playing pack were identical. The ground manifest changed. Promotion carried four prepared product families for the earlier ground, and the first-picture gate stopped on stale water. A bounded manifest refresh now checks the identities used by the actual player. Both Bro Hof routes retain their products on a label change.
+
+A rehearsal of Tjusta’s reference branch correctly stopped for a stale walkthrough and catalogue, but its receipt cited “unpublished gallery course”. A passing gallery test had deliberately printed that error. Use the runner’s final failure report and its last retry for the reason shown by Course Doctor. Keep the original step log and both attempts.
+
+Restoring the 4.75 ha woodland at Tjusta 2 added 88 detected crowns. First-generation numbering reassigned 4,599 of 9,155 unchanged tree locations between two candidates. In the previous public registry comparison 8,545 of 9,146 unchanged locations had new IDs, which also changed drawn species, heading and variation. Machine updates now retain the immutable preceding registry independently of terrain control. Use the existing spatial ID matcher and verify the actual emitted records before assembly. Repeated inputs retain the same baseline.
 
 ### 7 December 2026 · Manual production uploads and the live revision
 

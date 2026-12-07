@@ -13,7 +13,7 @@
        --ground angso --id copc-hierarchy-census [--id canopy-evidence]
        --ground visby --path geo_data/course-v2/visby/vegetation/canopy-evidence.json
 
-   Only an artifact the manifest already registers is touched: an id the
+   A path re-pins every matching artifact and local source. Only registered records are touched: an id the
    manifest does not carry is reported and skipped, so the same workflow step
    serves grounds that pin the census (Puttom, Johannesberg, Ängsö) and grounds
    that do not (Upsala). The manifest is written back in the same 2-space JSON
@@ -31,7 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sha256File } from '../manifest.mjs';
+import { registeredFilePins, sha256File } from '../manifest.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -48,32 +48,30 @@ const manifest = JSON.parse(text);
 if (JSON.stringify(manifest, null, 2) + '\n' !== text.replace(/\r\n/g, '\n')) {
   throw new Error(`${path.relative(REPO_ROOT, manifestPath)} is not in the 2-space JSON this tool writes; refusing to reformat it`);
 }
-/* Resolve every selector to the artifact records it names, keeping the order
-   the caller gave and never re-pinning the same record twice. */
-const normalise = value => value.replaceAll('\\', '/');
-const selected = [];
+// A file may also supply the evidence for one or more local sources.
+const pins = registeredFilePins(manifest);
+const selected = new Set();
 for (const id of ids) {
-  const artifact = (manifest.artifacts || []).find(entry => entry.id === id);
-  if (!artifact) { console.log(`  ${groundId}: no registered artifact ${id}; nothing to re-pin`); continue; }
-  if (!selected.includes(artifact)) selected.push(artifact);
+  const match = pins.find(pin => pin.key === 'sha256' && pin.record.id === id);
+  if (match) selected.add(match);
+  else console.log('  ' + groundId + ': no registered artifact ' + id);
 }
-for (const wanted of paths.map(normalise)) {
-  const matches = (manifest.artifacts || []).filter(entry => normalise(entry.path) === wanted);
-  if (!matches.length) { console.log(`  ${groundId}: no registered artifact at ${wanted}; nothing to re-pin`); continue; }
-  for (const artifact of matches) if (!selected.includes(artifact)) selected.push(artifact);
+for (const file of paths) {
+  const wanted = file.replaceAll('\\', '/');
+  const matches = pins.filter(pin => pin.file.replaceAll('\\', '/') === wanted);
+  if (!matches.length) console.log('  ' + groundId + ': no registered file at ' + wanted);
+  for (const pin of matches) selected.add(pin);
 }
 let changed = 0;
-for (const artifact of selected) {
-  const id = artifact.id;
-  const file = path.join(REPO_ROOT, artifact.path);
-  if (!fs.existsSync(file)) throw new Error(`registered artifact ${id} is missing at ${artifact.path}`);
-  const actual = sha256File(file);
-  if (actual === artifact.sha256) { console.log(`  ${groundId}: ${id} unchanged (${actual.slice(0, 12)}…)`); continue; }
-  console.log(`  ${groundId}: ${id} ${artifact.sha256.slice(0, 12)}… -> ${actual.slice(0, 12)}…`);
-  artifact.sha256 = actual;
+for (const { record, file, key } of selected) {
+  if (path.isAbsolute(file) || file.split(/[\\/]/).includes('..')) throw new Error('invalid registered path: ' + file);
+  const actual = sha256File(path.join(REPO_ROOT, file));
+  if (actual === record[key]) continue;
+  console.log('  ' + groundId + ': ' + record.id + ' ' + record[key] + ' -> ' + actual);
+  record[key] = actual;
   changed++;
 }
 if (changed) {
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`  wrote ${path.relative(REPO_ROOT, manifestPath)} (${changed} artifact${changed === 1 ? '' : 's'} re-pinned)`);
+  console.log(`  wrote ${path.relative(REPO_ROOT, manifestPath)} (${changed} registered checksum${changed === 1 ? '' : 's'} re-pinned)`);
 }

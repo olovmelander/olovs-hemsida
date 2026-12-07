@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { stripVTControlCharacters } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { localBootIdentity, writeExecution } from './course-reference-execution.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
@@ -117,6 +118,20 @@ export function actualRehearsalCheckout(worktree, expectedCommit, expectedTree) 
 }
 
 export function failedRehearsalReason(step, output, ground) {
+  // The retry appends to the same log. Its cause may differ from the first.
+  output = stripVTControlCharacters(output).split(/^--- the step failed; run once more ---\r?$/m).at(-1).trim();
+  if (step === 'suite') {
+    // Successful tests deliberately print errors while exercising failing children.
+    // Node's spec reporter repeats actual failures in a separate final section.
+    const finalReport = output.split(/^✖ failing tests:\s*$/m).at(-1);
+    const lines = finalReport.split(/\r?\n/);
+    const index = lines.findIndex(line => /^\s*(?:✖ |FAIL\s+\S|not ok \d+)/.test(line));
+    if (index >= 0) {
+      const diagnosis = lines[index + 1]?.trim();
+      const test = lines[index].trim();
+      return (/^(?:AssertionError|Error|TypeError|RangeError)\b/.test(diagnosis) ? diagnosis : test).slice(0, 360);
+    }
+  }
   if (step === 'check-new') {
     try {
       const report = JSON.parse(output.slice(output.indexOf('\n{') + 1));

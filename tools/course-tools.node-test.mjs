@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { assessBoots, assessRehearsal, gpuBootIdentity } from './course-reference-execution.mjs';
+import { assessBoots, assessRehearsal, gpuBootIdentity, writeExecution } from './course-reference-execution.mjs';
 import { documentFinding } from './course-walkthrough.mjs';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,7 +20,8 @@ import { plantTile } from '../apps/golf/src/map/map-trees.mjs';
 import { paintTiles } from './course-paint-calls.mjs';
 import { buildMapCourse } from '../apps/golf/src/map/map-course.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { pinnedFiles, pinProduction } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan, prune } from '../packages/course-workflow/promote.mjs';
 import { decisionErrors, loadDecisionFiles, traceConfigs } from '../packages/course-geo/mapping/check-decisions.mjs';
@@ -102,6 +103,52 @@ test('simultaneous rehearsal reservations cannot inherit another checkout or its
   assert.throws(() => actualRehearsalCheckout(b.worktree, first, firstTree), /expected its own checkout/);
 });
 
+test('execution receipts preserve the prior complete record on a permanent write failure', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-receipt-error-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'receipt.json');
+  writeExecution(file, { status: 'running' });
+  const full = Object.assign(new Error('disk full'), { code: 'ENOSPC' });
+  const rename = t.mock.method(fs, 'renameSync', () => { throw full; });
+  assert.throws(() => writeExecution(file, { status: 'passed' }), error => error === full);
+  assert.equal(rename.mock.callCount(), 1);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { status: 'running' });
+  assert.deepEqual(fs.readdirSync(dir), ['receipt.json']);
+});
+
+test('an ordinary Windows status reader can hold a live execution receipt', { skip: process.platform !== 'win32' }, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banvy-receipt-read-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'receipt.json');
+  writeExecution(file, { status: 'running' });
+  for (const temporary of [true, false]) {
+    const hold = '[Console]::ReadLine() | Out-Null' + (temporary ? '; Start-Sleep -Milliseconds 400' : '');
+    const command = 'Get-Content -LiteralPath $env:BANVY_TEST_RECEIPT -ReadCount 1 | ForEach-Object { '
+      + 'if (++$line -eq 1) { [Console]::WriteLine("reading"); [Console]::Out.Flush(); ' + hold + ' } }';
+    const reader = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', command], {
+      windowsHide: true, env: { ...process.env, BANVY_TEST_RECEIPT: file }, stdio: ['pipe', 'pipe', 'inherit'],
+    });
+    const closed = once(reader, 'close');
+    try {
+      const [signal] = await Promise.race([once(reader.stdout, 'data'), closed.then(() => {
+        throw Error('PowerShell exited before reading the receipt');
+      })]);
+      assert.equal(signal.toString().trim(), 'reading');
+      if (temporary) {
+        reader.stdin.write('release after 400 ms\n');
+        writeExecution(file, { status: 'passed' });
+      } else {
+        assert.throws(() => writeExecution(file, { status: 'overwritten' }), { code: 'EPERM' });
+      }
+      assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), { status: 'passed' });
+      assert.deepEqual(fs.readdirSync(dir), ['receipt.json']);
+    } finally {
+      reader.stdin.end('\n');
+      await closed;
+    }
+  }
+});
+
 test('reference rehearsal and generated documentation reject partial, stale, failed and changed evidence', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'reference-execution-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -123,6 +170,12 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
     { groundId: 'tjusta', ready: false, errors: ['review refers to the previous candidate'] },
   ] });
   assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
+  const fixture = 'Error: unpublished gallery course: missing-course\n✔ gallery rejects a missing course';
+  const finalReport = '✖ failing tests:\n\ntest at tools/course-walkthrough.node-test.mjs:27:1\n'
+    + '✖ every walkthrough is current\n  AssertionError [ERR_ASSERTION]: tjusta-walkthrough.md is stale';
+  assert.match(failedRehearsalReason('suite', fixture + '\n' + finalReport, 'tjusta'), /tjusta-walkthrough.md is stale/);
+  const retry = '\n--- the step failed; run once more ---\n';
+  assert.match(failedRehearsalReason('suite', finalReport + retry + fixture + '\n\x1b[31m FAIL \x1b[0m Bro Hof bank widths', 'bro-hof'), /Bro Hof bank widths/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
   assert.match(inspect({ ...data, checkout: undefined }).text, /observed checkout/);
@@ -313,6 +366,8 @@ test('a rebuild runs the ground\'s own steps in the one order, with the ring rev
   assert.equal(full.find(step => step.id === 'compile').commands.length, 2, 'one compile a routing');
   assert.ok(!full.find(step => step.id === 'prune').commands[0].includes('--apply'), 'a rebuild never removes files by itself');
   assert.ok(!full.some(step => commandsOf(step).flat().some(part => /gpu-pass|bake-(water|ground-tints|vista)|make-posters|git/.test(part))), 'no GPU work, no bake, no push');
+  assert.deepEqual(full.find(step => step.id === 'inventory').commands.at(-1).slice(1),
+    ['packages/course-geo/check-manifests.mjs', '--ground', 'bro-hof']);
   assert.deepEqual(ids(rebuildPlan('bro-hof', { from: 'compile', to: 'pin' })), ['compile', 'facilities', 'water', 'tests', 'inventory', 'pin']);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'promote', to: 'compile' }), /comes before/);
   assert.throws(() => rebuildPlan('bro-hof', { from: 'paint' }), /has no step paint/);
@@ -557,6 +612,21 @@ test('real rounds name a place only where enough good shots agree, and say how l
   assert.ok(query.includes('PARTITION BY user_id'), 'the first shot of a hole is found a round at a time');
   const columns = query.slice(0, query.indexOf('FROM (')); // what the extract hands over; the inner query may read more to find a hole's first shot
   assert.ok(columns.length > 80 && !/user_id|round_id|played_date|club|\bat\b|record_json/i.test(columns), 'the extract names no player, round, time or club');
+});
+
+test('new grounds expose the same surveyed fairway findings before and after registration', async () => {
+  for (const id of ['bro-hof', 'tjusta']) {
+    const card = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'ground.json')));
+    const unpublished = await inspectReadiness(id, 'outlines', { published: false });
+    const published = await inspectReadiness(id, 'outlines');
+    for (const route of card.routings) {
+      const byRoute = rows => rows.filter(row => row.about === 'fairway edges' && row.routing === route.slug);
+      const measured = byRoute(published.findings);
+      assert.ok(measured.length, route.slug);
+      assert.deepEqual(byRoute(unpublished.findings), measured, route.slug);
+      assert.ok(measured.every(f => f.stage === 3 && f.evidence && f.run));
+    }
+  }
 });
 
 test('the doctor names the missing pieces and the flight/next observation for documented source limitations', () => {
