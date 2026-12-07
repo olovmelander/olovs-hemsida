@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { compileGridCourse } from './compile-grid-course.mjs';
+import { fittedTransportLine } from '../../../apps/golf/src/engine/transport-line.mjs';
 import { mappedLineHalfWidth } from '../../../apps/golf/src/engine/surface-features.mjs';
 import { buildMapCourse } from '../../../apps/golf/src/map/map-course.mjs';
 import { rebuildPlan } from '../../../tools/course-rebuild.mjs';
@@ -33,10 +34,15 @@ test('a normal compile regenerates photo-surveyed road reaches before either pla
   assert.equal(mappedLineHalfWidth(detailed, 3), 1.95);
   const light = map.features.roads.find(road => road.id === id);
   assert.equal(light.width, 3.9);
+  const fitted = fittedTransportLine(detailed.line);
+  assert.ok(fitted.length > detailed.line.length, 'the real surveyed bend needs intermediate drawing points');
+  assert.deepEqual(light.line, fitted.map(([x, z]) => map.frame.toWorld(x, z)));
   for (const [i, [e, n]] of survey.geometry.coordinates.entries()) {
     const [x, z] = detailed.line[i];
     assert.ok(Math.hypot(e - config.frame.easting - x, config.frame.northing - n - z) < 0.02);
-    assert.deepEqual(light.line[i], map.frame.toWorld(x, z));
+    const [wx, wz] = map.frame.toWorld(x, z);
+    assert.ok(light.line.some(([mx, mz]) => Math.hypot(mx - wx, mz - wz) < 0.02),
+      'both fitted players pass through surveyed control ' + i);
   }
   assert.equal(model.infra.roads.filter(road => road.id === id).length, 1);
 });
