@@ -44,6 +44,9 @@ jobs:
       - name: Require course evidence since the live Worker release
         id: course-review
         if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           base=$(node tools/deployed-course-base.mjs)
           echo "Checking course evidence from $base to $GITHUB_SHA"
@@ -73,6 +76,8 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           REVIEWED_BASE: ${{ steps.course-review.outputs.base }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           live=$(node tools/deployed-course-base.mjs)
           if [[ "$live" != "$REVIEWED_BASE" ]]; then

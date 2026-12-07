@@ -282,6 +282,14 @@ Cloudflare now runs the ordinary course admission from the live revision before 
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
 December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+
+On 7 December the live health endpoint explicitly returned a null revision. Cloudflare reported
+deployment `4db85d99-1c56-4eaf-b942-ab7d76c29462` sending 100% of traffic to version
+`5aec8c78-bb6e-4d5c-9dae-bc9b559153e4`. The local Wrangler upload receipt independently named
+that version, and the public asset smoke matched the retained local build. Two uploads followed
+the last admitted version. The deployment check recognizes this exact full-traffic deployment
+and still compares all intervening changes from `949a9d64`. An unknown or split deployment with
+a null marker stops publication. [Last admitted public smoke](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261)
 GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
 from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
 `949a9d64`. Each stale comparison attributed an intervening main change to the PR and reopened
