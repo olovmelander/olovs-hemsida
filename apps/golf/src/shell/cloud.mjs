@@ -11,6 +11,7 @@ import {
   selectSyncUser,
   writePlayerProfile,
   markBagDirty,
+  markFavoriteClubsDirty,
   markHandicapDirty,
   markHcpProfileDirty,
   markRestoredDataDirty,
@@ -19,7 +20,7 @@ import {
   markShotsDirty,
   readSyncMeta,
 } from './sync-model.mjs';
-import { readText } from './settings-store.mjs';
+import { nextFavoriteClubs, readFavoriteClubs, readText } from './settings-store.mjs';
 
 const CACHED_USER_KEY = 'banvy_sync_user_v1';
 const API_BASE = '/api';
@@ -378,6 +379,17 @@ export function savePlayerProfile(field, value, writeValue = null) {
   }
 }
 
+export function toggleFavoriteClub(clubId) {
+  const st = storage();
+  const prev = readFavoriteClubs(st);
+  const next = nextFavoriteClubs(prev, clubId);
+  const active = next.includes(clubId);
+  if (savePlayerProfile('favoriteClubs', next)) {
+    announce('banvy-favorites-changed', { favorites: next, clubId, active });
+  }
+  return { favorites: next, active };
+}
+
 function scheduleSync(delayMs = 400) {
   if (!state.user) return;
   clearTimeout(syncTimer);
@@ -394,6 +406,7 @@ export function notifyLocalChange(kind, detail = {}) {
   if (kind === 'handicap') markHandicapDirty(st, now);
   else if (kind === 'hcpProfile') markHcpProfileDirty(st, now);
   else if (kind === 'bag') markBagDirty(st, now);
+  else if (kind === 'favoriteClubs') markFavoriteClubsDirty(st, now);
   else if (kind === 'round') markRoundDirty(st, detail.course, detail.id, now);
   else if (kind === 'round-deleted') markRoundDeleted(st, detail.course, detail.id, now);
   else if (kind === 'shots') markShotsDirty(st, detail.course, detail.id, now);

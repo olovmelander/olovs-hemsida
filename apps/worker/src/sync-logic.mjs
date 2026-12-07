@@ -10,6 +10,7 @@ export const MAX_ROUNDS_PER_USER = 500;
 export const MAX_SHOTS_PER_ROUND = 400;
 export const MAX_TOTAL_SHOTS = 6000;
 export const MAX_CLUBS = 30;
+export const MAX_FAVORITE_CLUBS = 100;
 
 const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 
@@ -45,6 +46,21 @@ export function normalizeHcpProfile(raw) {
     }
   }
   return { exact, gender, targetHcp };
+}
+
+export function normalizeFavoriteClubs(raw) {
+  if (raw === null || raw === undefined) return null;
+  if (!Array.isArray(raw)) return null;
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    const id = typeof item === 'string' ? item.trim() : '';
+    if (!SLUG_RE.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+    if (out.length >= MAX_FAVORITE_CLUBS) break;
+  }
+  return out;
 }
 
 export function normalizeBag(bag) {
@@ -238,6 +254,8 @@ export function validateSyncPayload(body) {
     hcpProfileUpdatedAt: nonNegInt(rawProfile.hcpProfileUpdatedAt, 0),
     bag: normalizeBag(rawProfile.bag),
     bagUpdatedAt: nonNegInt(rawProfile.bagUpdatedAt, 0),
+    favoriteClubs: normalizeFavoriteClubs(rawProfile.favoriteClubs),
+    favoriteClubsUpdatedAt: nonNegInt(rawProfile.favoriteClubsUpdatedAt, 0),
   };
 
   const rawRounds = Array.isArray(body.rounds) ? body.rounds : [];
@@ -273,6 +291,8 @@ export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
     hcpProfileUpdatedAt: 0,
     bag: null,
     bagUpdatedAt: 0,
+    favoriteClubs: null,
+    favoriteClubsUpdatedAt: 0,
     ...(serverState.profile || {}),
   };
 
@@ -292,6 +312,11 @@ export function mergeSyncState(serverState, clientPayload, now = Date.now()) {
   if (clientPayload.profile.bagUpdatedAt > existingProfile.bagUpdatedAt) {
     mergedProfile.bag = clientPayload.profile.bag;
     mergedProfile.bagUpdatedAt = clientPayload.profile.bagUpdatedAt;
+    dirtyProfile = true;
+  }
+  if ((clientPayload.profile.favoriteClubsUpdatedAt || 0) > (existingProfile.favoriteClubsUpdatedAt || 0)) {
+    mergedProfile.favoriteClubs = clientPayload.profile.favoriteClubs ?? [];
+    mergedProfile.favoriteClubsUpdatedAt = clientPayload.profile.favoriteClubsUpdatedAt;
     dirtyProfile = true;
   }
 
