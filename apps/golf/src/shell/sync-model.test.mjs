@@ -308,4 +308,29 @@ describe('offline writes while a sync is pending', () => {
     expect(meta.roundUpdatedAt).toEqual({});
     expect(st.getItem(SYNC_META_KEY)).toBeNull();
   });
+
+  it('writes, builds, applies, and isolates favoriteClubs per signed-in account', () => {
+    const st = memory();
+    selectSyncUser(st, 'alice');
+    expect(writePlayerProfile(st, 'favoriteClubs', ['angso', 'bro-hof'], 500)).toBe(true);
+    const sent = buildSyncPayload(st);
+    expect(sent.profile.favoriteClubs).toEqual(['angso', 'bro-hof']);
+    expect(sent.profile.favoriteClubsUpdatedAt).toBe(500);
+
+    // Server sends newer list from another device
+    const res = applySyncResponse(st, {
+      syncedAt: 700,
+      profile: { ...sent.profile, favoriteClubs: ['angso', 'visby'], favoriteClubsUpdatedAt: 650 },
+      rounds: [],
+      shotSets: [],
+    }, 'alice', sent);
+    expect(res.changed).toBe(true);
+    expect(JSON.parse(st.getItem('banvy-favorite-clubs-v1'))).toEqual(['angso', 'visby']);
+
+    // Switching account isolates favorites
+    selectSyncUser(st, 'bob');
+    expect(st.getItem('banvy-favorite-clubs-v1')).toBeNull();
+    selectSyncUser(st, 'alice');
+    expect(JSON.parse(st.getItem('banvy-favorite-clubs-v1'))).toEqual(['angso', 'visby']);
+  });
 });

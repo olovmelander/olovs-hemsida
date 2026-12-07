@@ -40,6 +40,12 @@ export const ICONS = {
     </svg>
   `,
 
+  star: (s = 15, filled = false, sw = 2) => `
+    <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2.4 15.05 8.58 21.88 9.57 16.94 14.39 18.1 21.19 12 17.98 5.9 21.19 7.06 14.39 2.12 9.57 8.95 8.58 12 2.4"></polygon>
+    </svg>
+  `,
+
   golfBall: (s = 14, sw = 2) => `
     <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9"></circle>
