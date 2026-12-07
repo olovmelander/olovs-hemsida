@@ -115,13 +115,6 @@ export function prunePlan(root, groundId, { publicRoot = 'apps/golf/public' } = 
   };
   walk(player.filter(c => slugs.includes(c.slug)));
   walk(v2);
-  const profilePath = path.join(root, 'course-workflows', groundId, 'production.json');
-  if (fs.existsSync(profilePath)) {
-    const profile = JSON.parse(fs.readFileSync(profilePath, 'utf8'));
-    for (const baseline of [profile.baselineGround, profile.vegetation?.identityBaseline]) {
-      if (baseline?.path.startsWith('apps/golf/public/')) refs.add(baseline.path.slice('apps/golf/public/'.length));
-    }
-  }
   const all = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? all(path.join(dir, e.name)) : [path.join(dir, e.name)])) : []);
   const files = folders.flatMap(folder => all(path.join(root, publicRoot, folder))).map(file => path.relative(path.join(root, publicRoot), file).split(path.sep).join('/'));
   for (const file of files) if (/^grounds\/[^/]+\/ground-v2-[a-f0-9]{64}\.json$/.test(file)) refs.add(file); // every generation still on disk is kept

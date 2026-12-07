@@ -41,6 +41,10 @@ test('pinning a changed model captures the registered ground once and verifies i
   const first = pinProduction(profile, { root });
   assert.equal(first.profile.vegetation.identityBaseline.sha256, sha);
   assert.deepEqual(pinProduction(first.profile, { root }).moved, []);
+  // A changed file at the previous generation's immutable URL cannot become a new input.
+  put(pub + address, { ...ground, version: 2 });
+  assert.throws(() => pinProduction(first.profile, { root }), /immutable tree identity baseline/);
+  put(pub + address, ground);
   put(pub + 'courses/control.json', { different: true });
   assert.throws(() => publishedTreeBaseline(root, 'tjusta'), /checksum mismatch/);
 });

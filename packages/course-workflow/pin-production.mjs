@@ -9,7 +9,9 @@
    moves its checksum, and the six stages refuse inputs that do not match their pin. At Bro Hof this was a
    scratch script run before every build; it is a step of the pipeline, so it lives here.
 
-   Only checksums are written. A path that does not exist is an error when writing (the profile names a file
+   A machine update also pins the preceding tree registry when its inputs change. Use --tree-baseline
+   <ground-sha256> to recover from a later local promotion. Its immutable checksum is verified at every pin.
+   A path that does not exist is an error when writing (the profile names a file
    that is gone) and is listed, not failed, under --check: the raw caches a profile may name are private and
    are not in CI. After a write, run `production.mjs --ground <id> --configure`. */
 import fs from 'node:fs';
@@ -37,6 +39,9 @@ export function pinProduction(profile, { root = ROOT, treeBaselineSha = null } =
     const file = path.join(root, ref.path);
     if (!fs.existsSync(file)) { missing.push({ at, path: ref.path }); continue; }
     const sha256 = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    if (at === 'vegetation.identityBaseline') {
+      assert.equal(sha256, ref.sha256, 'immutable tree identity baseline checksum mismatch');
+    }
     if (sha256 !== ref.sha256) { moved.push({ at, path: ref.path, from: ref.sha256, to: sha256 }); ref.sha256 = sha256; }
   }
   if (next.vegetation?.reviewMode === 'machine-v1') {
