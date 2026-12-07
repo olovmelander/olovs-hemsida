@@ -39,6 +39,7 @@ import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-ed
 import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { exportErrors, isExported } from '../packages/course-geo/mapping/export-model-surfaces.mjs';
+import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from '../packages/course-workflow/tree-identity-baseline.mjs';
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
@@ -231,7 +232,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     const tests = `${x.build}/course.node-test.mjs`;
     if (exists(tests) && !json('package.json').scripts.test.includes(tests)) say('broken', 'tests', `${tests} is not in the suite`, 'add it to package.json scripts.test');
   }
-  out.push(treeFinding(groundId, facts.trees));
+  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId));
 
   // the walkthrough
   const page = `docs/courses/${groundId}-walkthrough.md`;
@@ -394,6 +395,28 @@ export function mapFindings(groundId, root = ROOT, { verifyLand = false } = {}) 
 }
 
 /** Whether the ground is released on the reviewer's verdict, and what is still open in it. */
+function treeIdentityFindings(groundId) {
+  const file = 'course-workflows/' + groundId + '/production.json';
+  if (!exists(file)) return [];
+  const profile = json(file);
+  const reference = profile.vegetation?.identityBaseline ?? profile.baselineGround;
+  if (profile.vegetation?.reviewMode !== 'machine-v1' || !reference) return [];
+  const finding = { about: 'trees', stage: 5, evidence: reference.path,
+    run: `node packages/course-workflow/pin-production.mjs --ground ${groundId} --tree-baseline ${reference.sha256}` };
+  try {
+    const current = publishedTreeBaseline(ROOT, groundId);
+    if (!current) return [];
+    const old = baselineTrees(ROOT, reference);
+    const comparison = treeIdentityComparison(old, current.sha256 === reference.sha256 ? old : baselineTrees(ROOT, current));
+    return [{ ...finding, level: comparison.renumbered ? 'broken' : 'ok', observed: comparison,
+      expected: 'No existing tree at the same unique coordinates changes ID.',
+      text: `${comparison.renumbered} of ${comparison.unchangedLocations} unchanged tree locations received a different ID since ${reference.sha256.slice(0, 12)}.`,
+      next: comparison.renumbered ? 'Configure and rebuild from vegetation on the preceding published registry.' : undefined }];
+  } catch (error) {
+    return [{ ...finding, level: 'broken', text: error.message }];
+  }
+}
+
 export function treeFinding(groundId, tree) {
   const run = `node tools/tree-pipeline.mjs --ground ${groundId} --stage benchmark --gate`;
   if (!tree) return { level: 'todo', about: 'trees', text: 'automatic trees; no held-out placement benchmark', run: 'see docs/tree-placement-workflow.md (its own sitting)' };
@@ -631,7 +654,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
-      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId))];
+      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId)];
       if (scope === 'map') {
         const { summary } = checkGroundQuality({ groundId });
         const preparation = await preparationForPictures({ groundId }, (summary?.courses ?? []).map(row => row.slug));
