@@ -331,12 +331,19 @@ showed; a ground that sets none is traced as Bro Hof was:
   few metres deep, taken by a shadow, a dry patch or a pixel, is not the edge. `mower_smooth` blurs the
   fairway's signed distance over the radius and cuts it again at the level that keeps its area (Tjusta: 3 m).
 
-Dated mowing controls live in each routing’s `mapping/fairway-edges.json`. Set `fairwayEdgeEvidence` on the routing
-to fit continuous RGBI and texture profiles through the finished mower-smoothed ring. The final centimetre-rounded
-polygon must pass every readable reference station at trace and review. A routing can use `fitFairwayEdges: false` to measure an established outline, as on Castle. Use `node packages/course-geo/mapping/fairway-edge.mjs
---build tjustabuild --check --json` to see each sided displacement, absolute normal median/p95, adjacent failing length,
-and evidence coverage by piece and hole. A `sampled` result applies only to those dated arcs. Every changed ring still
-needs both visual looks. For each uncertain edge record the reason, the missing evidence and a disposition.
+The shared tracer fits continuous RGBI and texture profiles through each finished mower-smoothed fairway. Castle keeps
+its established outline with `fitFairwayEdges: false`. Dated controls normally live in the routing’s `mapping/fairway-edges.json`.
+Use `fairwayEdgeEvidence` to register a different path. The registered path takes precedence and must exist.
+
+| Stage | Fairway evidence |
+| --- | --- |
+| Course Doctor before registration | As soon as a routing has traced polygons, `course-doctor.mjs --ground <id> --ready outlines` evaluates its photographed fairway edges. The same finding follows the routing through registration. |
+| Trace and review | Run `node packages/course-geo/mapping/fairway-edge.mjs --build <build> --check --require-measured --json`. Each playing piece needs a dated boundary arc or a recorded source limitation with its feature ID, reason, next observation and dated flight IDs. A genuine short layout with greens and no fairways has a separate result. |
+| Join a partially reviewed fairway | Put the observed perimeter under `reviewedFairwayOutlines[featureId]`. Record the same primary photo, seed digest, reviewer and uncertainty used for a reviewed arc. Supply the distinct comparison flight's `sourceId`, `captured`, `path` and `sha256` in `crosscheck`. Use `applyWithinBounds` for one or more EPSG:3006 rectangles covering the photographed reach. The normal trace stops when a new rectangular connector exceeds one fit-grid pixel (0.32 m) or a tighter recorded uncertainty. Place the extent where the source fits meet and review the new ring on both dated sheets. |
+| Export and both modes | `fairway-edge-export.mjs` verifies the compiled vertices and tests the actual Detailed and Lätt boundaries against the same survey. Use `turfControls` to retain an observed approach or exclude a photographed rear collar. A one-sided observation can supply a single point. |
+
+The output reports sided displacement, absolute normal median/p95, adjacent failing length and coverage by piece
+and hole. Counts of passed stations apply to the sampled arcs. Every changed ring still needs both visual looks.
 
 Choose a new control on the photo with the model hidden. Record the flight, tile hash, the edge side and brackets.
 Reproduce the measurements privately with the mapping Pixi environment and `python packages/course-geo/mapping/measure-fairway-edges.py
@@ -362,6 +369,10 @@ summer's photo, and a search begun there stays there. Tjusta's greens came out 2
 the putting surface, its collar and the rough then stand apart, and a spring photo shows the surface as one even
 colour. A green whose rim a shadow or an approach hides is drawn by hand as an oval or a closed curve, with what
 it was read from. A kept bunker's `trimMetres` (in the sand decisions) takes a bare patch off its lip the same way.
+
+The putting edge has its own check during outline review and again on the compiled model and both packed player boundaries during quality. On a native, dated photograph, identify the putting surface and the adjacent collar before looking at the traced ring. At each unmistakable station record one point on each turf type. The cut must fall between that pair. Register the survey with the routing's `greenEdgeEvidence`. The comparison flight and tracing tile must match their acquisition receipts. Record shadowed sectors separately with the observation needed to resolve them.
+
+Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
 
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
@@ -449,6 +460,7 @@ written into it. An unseen sample can be used once.
 | --- | --- |
 | Final six stages and promotion | `cli.mjs run`, `promote.mjs` |
 | Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
+| Pine canopy in the approach and original camera | The existing normal, repeat and removed-crown images must show needles across the width and height of each identified crown's visible area. A small isolated tuft fails. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |
@@ -463,6 +475,8 @@ and its prepared data, the migration check, the workflow checks, `check-new` aga
 check; about two minutes. `--dry-run` lists the steps and the three commands it leaves out, with why. A test
 holds its list to the workflow files. Commit first: uncommitted changes are not in it. Open the pull request
 only when it and the GPU pass have finished.
+
+Each rehearsal and clean boot publishes its progress by replacing a complete JSON receipt. On Windows the writer waits up to one second for a status reader to release the file. If the write still fails, close the reader and rerun the command. The last complete receipt remains available.
 
 **The Cloudflare deploy has a gate no pull request runs:** the browser journeys of
 `tools/check-release-journeys.sh` (the start menu, the lobby at a hundred clubs, a round on the map, a played
@@ -539,6 +553,7 @@ Each row is a fault that happened, and what stands in its way now.
 
 | Fault | Caught by | Stage |
 | --- | --- | --- |
+| A PR asks for review of changes already on main | In the tested pull-request merge, verify the second parent equals the submitted head. Run `node packages/course-workflow/cli.mjs check-new --base-ref <first-parent-sha>` to reproduce its actual review scope. | 8 |
 | A tool-only push would publish an earlier player whose visual review failed | Before Cloudflare runs the browser journeys, read the public Worker revision with `node tools/deployed-course-base.mjs` and run `node packages/course-workflow/cli.mjs check-new --base-ref <live-commit>`. A changed live revision is checked again before migrations. The public smoke verifies the admitted commit and the served assets. | 9 |
 | An outline off the photo (an old OSM sketch, a deck since rebuilt) | ring sheets and the recorded review | 3 |
 | A tee far from its card length | the card column of the walkthrough and the trace report | 3 |
@@ -682,3 +697,6 @@ the best place to start improving it.
 - `tools/check-map-field.mjs` and two start-menu checks failed on 24 November for reasons older than Bro Hof;
   they have not been run again since.
 - Three of the twelve grounds have no walkthrough (Johannesberg, Norrfällsviken, Tortuna).
+Stage 1 records the checksum of each acquired local source. After verifying a refreshed download, run `record-artifact-checksum.mjs --ground <id> --path <repo-relative file>` to update every registration of that file. Course Doctor checks those bytes with `--ground <id> --ready sources`. The rebuild checks them after model inventory. The ordinary production source preflight also verifies them when run directly.
+
+A bounded manifest refresh compares the registered water, tint, vista and scatter products with their runtime identities. A source-registry change can create a new ground even when the playing pack is identical. The normal promotion retains each still-current product and schedules only the missing products for baking.
