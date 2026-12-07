@@ -1,0 +1,180 @@
+/* Detaljerad 3D's caddie tools (ui/detailed-caddie-tools.mjs): the green's slope
+   legend over the camera bar (above the navigation hint and the toasts), the hole's height profile in the hole guide, the
+   hazards ahead in the rail, and the distance rings' labels. Tokens only. */
+
+.det-slope-legend {
+  position: fixed;
+  left: 50%;
+  bottom: calc(150px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 21;
+  width: min(420px, calc(100vw - 24px));
+}
+@media (max-width: 768px) {
+  .det-slope-legend { bottom: calc(146px + env(safe-area-inset-bottom)); }
+}
+
+#note .det-note-profile { margin: 2px 0 var(--bv-space-2); }
+@media (min-width: 769px) {
+  #note.folded .det-note-profile { display: none; }
+  #note.folded:hover .det-note-profile, #note.folded:focus-within .det-note-profile { display: grid; }
+}
+
+.det-hazards { display: grid; gap: var(--bv-space-1); margin: 0 0 var(--bv-space-2); }
+.det-hazards[hidden], .det-hazards [hidden] { display: none; }
+.det-hazard-list { list-style: none; display: grid; gap: 3px; margin: 0; padding: 0; }
+.det-hazard-btn {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--bv-space-2);
+  width: 100%;
+  min-height: 34px;
+  padding: 3px var(--bv-space-2);
+  border: 1px solid var(--bv-hairline);
+  border-radius: var(--bv-radius-control);
+  background: var(--bv-surface-2);
+  color: var(--bv-ink-1);
+  font: 600 var(--bv-type-caption)/1.25 var(--bv-font);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--bv-dur-state) var(--bv-ease), border-color var(--bv-dur-state) var(--bv-ease);
+}
+.det-hazard-btn:hover { background: var(--bv-surface-3); }
+.det-hazard-btn[aria-pressed="true"] { border-color: var(--bv-signal); background: var(--bv-surface-3); }
+.det-hazard-btn i {
+  grid-row: span 2;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--bv-radius-pill);
+  background: var(--bv-sand);
+}
+.det-hazard-btn.is-water i { background: var(--bv-water); }
+.det-hazard-btn b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.det-hazard-btn small { grid-column: 2 / 4; color: var(--bv-ink-3); font-size: var(--bv-type-caption); font-variant-numeric: tabular-nums; }
+.det-hazard-readout {
+  padding: var(--bv-space-1) var(--bv-space-2);
+  border-left: 3px solid var(--bv-signal);
+  color: var(--bv-ink-1);
+  font-size: var(--bv-type-caption);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The green card (ui/detailed-green-card.mjs), as Lätt 3D's: in the course's top
+   right corner under the [?] [◧] buttons, beside the rail while the rail is open;
+   on a phone under the hole bar, and under the GPS pill while GPS is on. */
+.det-green-card {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
+  z-index: 21;
+  display: grid;
+  justify-items: center;
+  width: 104px;
+  padding: 7px 4px 6px;
+  border: 0;
+  border-radius: var(--bv-radius-card);
+  background: var(--bv-surface-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: var(--bv-shadow-hud);
+  color: var(--bv-ink-1);
+  font: inherit;
+  font-family: var(--bv-font);
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow var(--bv-dur-state) var(--bv-ease);
+}
+body:not(.rail-folded) .det-green-card { right: calc(14px + 258px + 10px + env(safe-area-inset-right)); }
+.det-green-card[hidden], .det-green-card [hidden], body.tour .det-green-card { display: none; }
+.det-green-card:hover { box-shadow: inset 0 0 0 1px var(--bv-selected-border), var(--bv-shadow-hud); }
+.det-green-card:focus-visible { outline: 2px solid var(--bv-signal); outline-offset: 2px; }
+.det-green-card.is-green-view { box-shadow: inset 0 0 0 2px var(--bv-signal), var(--bv-shadow-hud); }
+.dgc-row { display: block; padding: 2px 0; line-height: 1; }
+.dgc-row i {
+  display: block;
+  font: 700 11.5px/1.1 var(--bv-font);
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--bv-ink-2);
+}
+.dgc-row b { font: 700 21px/1 var(--bv-font); font-variant-numeric: tabular-nums; }
+.dgc-mid { padding: 3px 0; }
+.dgc-mid i, .dgc-mid b, .dgc-mid u { color: var(--bv-signal); }
+.dgc-mid b { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+.dgc-mid u { margin-left: 1px; font: 700 13px/1 var(--bv-font); text-decoration: none; opacity: .88; }
+.dgc-plays {
+  display: block;
+  margin: 4px 2px 0;
+  padding: 2px 6px;
+  border-radius: var(--bv-radius-pill);
+  background: var(--bv-surface-2);
+  font: 700 11px/1.2 var(--bv-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dgc-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: calc(100% - 12px);
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--bv-hairline);
+}
+.dgc-wind {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 700 var(--bv-type-caption)/1.2 var(--bv-font);
+  font-variant-numeric: tabular-nums;
+}
+.dgc-wind svg { color: var(--bv-link); transition: transform .2s; }
+.dgc-from { display: inline-flex; align-items: center; gap: 4px; }
+.dgc-from small { font-size: 11.5px; color: var(--bv-ink-2); white-space: nowrap; }
+.dgc-dot { width: 7px; height: 7px; flex: none; border-radius: var(--bv-radius-pill); background: var(--bv-ink-3); }
+.dgc-dot[data-state="live"] { background: var(--bv-turf); }
+.dgc-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 2px 7px;
+  border-radius: var(--bv-radius-pill);
+  background: var(--bv-surface-2);
+  color: var(--bv-ink-2);
+  font: 700 var(--bv-type-caption)/1.4 var(--bv-font);
+  letter-spacing: .02em;
+}
+.det-green-card.is-green-view .dgc-cue { background: var(--bv-surface-3); color: var(--bv-ink-1); box-shadow: inset 0 0 0 1px var(--bv-selected-border); }
+@media (prefers-reduced-motion: reduce) { .dgc-wind svg, .det-green-card { transition: none; } }
+/* Kikaren's own green row says the same numbers: it stands down while the card shows */
+body.det-green-card-on #kikGreen { display: none !important; }
+@media (max-width: 768px) {
+  .det-green-card, body:not(.rail-folded) .det-green-card { right: calc(8px + env(safe-area-inset-right)); width: 92px; padding: 5px 4px; }
+  body.gps-on .det-green-card { top: calc(112px + env(safe-area-inset-top)); }
+  .dgc-mid b { font-size: 30px; }
+  .dgc-row b { font-size: 18px; }
+  .dgc-cue { display: none; }
+}
+
+.det-ring-labels { position: fixed; inset: 0; z-index: 19; pointer-events: none; }
+.det-ring-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px var(--bv-space-1);
+  border-radius: var(--bv-radius-chip);
+  background: var(--bv-surface-glass);
+  color: var(--bv-ink-1);
+  font: 700 var(--bv-type-caption)/1.3 var(--bv-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.det-ring-label[hidden] { display: none; }

@@ -1,4 +1,5 @@
 import { createBagEditor } from './ui/bag-editor.mjs';
+import { createGreenBeads, greenBead, greenBeadsLook } from './ui/green-beads.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
 import { buildBulkheadGeometry, bridgeOutlineFromLine, isNearBulkhead } from './engine/water-bulkheads.mjs';
 
@@ -10750,8 +10751,9 @@ function strategyLabel(title, subtitle, point, colour = '#b7dfc0', scale = 1, qu
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (!quiet) {
     const fill = ctx.createLinearGradient(0, 0, 512, 120);
-    fill.addColorStop(0, 'rgba(4,12,8,.88)');
-    fill.addColorStop(1, 'rgba(10,24,16,.76)');
+    /* opaque: at .76 a dark crown behind the card read as a patch inside it (7 December) */
+    fill.addColorStop(0, 'rgb(4,12,8)');
+    fill.addColorStop(1, 'rgb(10,24,16)');
     ctx.fillStyle = fill;
     ctx.beginPath(); ctx.roundRect(3, 3, 506, 114, 25); ctx.fill();
     ctx.strokeStyle = 'rgba(220,240,225,.22)'; ctx.lineWidth = 2; ctx.stroke();
@@ -10774,7 +10776,7 @@ function strategyLabel(title, subtitle, point, colour = '#b7dfc0', scale = 1, qu
   const width = quiet ? 13 : 30, height = quiet ? 4.15 : 7.05;
   sprite.scale.set(width * scale, height * scale, 1);
   sprite.position.set(point[0], terrainH(point[0], point[1]) + (quiet ? 2.2 : 3.8) * scale, point[1]);
-  sprite.userData.baseOpacity = quiet ? 0.68 : 0.92;
+  sprite.userData.baseOpacity = quiet ? 0.68 : 1;
   sprite.userData.restY = sprite.position.y;
   /* its drawn size in the world, and where it stands, for fitStrategyLabels */
   Object.assign(sprite.userData, { worldW: width * scale, worldH: height * scale, groundY: terrainH(point[0], point[1]),
@@ -11010,6 +11012,9 @@ function buildStrategy() {
    height wide (0.26 is about 280 px at 1080), and stands 44 px above its
    target on screen, clear of the pin's marker. ?labelcap=0 is the before. */
 const STRATEGY_LABEL_SCREEN = Object.freeze({ full: 0.26, quiet: 0.12 }), STRATEGY_LABEL_GAP_PX = 44;
+/* the least share of the view's height a card is drawn at: below it the words are a smudge
+   (from above, 7 December), and the HUD's own chip says them (ui/detailed-hud.mjs) */
+const STRATEGY_LABEL_LEAST = 0.02;
 const STRATEGY_LABEL_CAP = new URLSearchParams(location.search).get('labelcap') !== '0';
 function fitStrategyLabels() {
   if (!STRATEGY_LABEL_CAP || !strategyAnimation || !strategyOn) return;
@@ -11021,6 +11026,7 @@ function fitStrategyLabels() {
     /* the widest the card may be here: maxScreen of the screen's height, in metres at this distance */
     const f = Math.min(1, u.maxScreen * 2 * halfTan * distance / u.worldW);
     label.scale.set(u.worldW * f, u.worldH * f, 1);
+    label.visible = u.worldH * f / (2 * halfTan * distance) >= STRATEGY_LABEL_LEAST;
     /* it stands a gap of STRATEGY_LABEL_GAP_PX on screen above its target, clear of the pin's marker */
     const metresPerPixel = 2 * halfTan * distance / Math.max(1, renderer.domElement.clientHeight || innerHeight);
     u.restY = u.groundY + u.worldH * f * 0.5 + STRATEGY_LABEL_GAP_PX * metresPerPixel;
@@ -11548,9 +11554,9 @@ kikOut.addEventListener('keydown', e => {
    - Refined concentric pin proximity target rings with compass crosshairs */
 let gridOn = false;
 let gridGroup = null;
-let beadsMesh = null;
-let beadsData = [];
-const beadDummy = new THREE.Object3D();
+/* the beads are drawn by ui/green-beads.mjs, as in Spela (?greengrid=before: the old bead) */
+let gridBeads = null;
+const GRID_BEADS_LOOK = greenBeadsLook(location.search);
 
 function getSlopeAt(x, z) {
   const delta = 0.45;
@@ -11604,36 +11610,11 @@ function gridClear() {
     });
     gridGroup = null;
   }
-  beadsMesh = null;
-  beadsData = [];
+  gridBeads = null;
 }
 
 function updateGreenGrid(dt, now) {
-  if (!beadsMesh || beadsData.length === 0) return;
-  const timeSec = now * 0.001;
-
-  for (let i = 0; i < beadsData.length; i++) {
-    const b = beadsData[i];
-    // Smooth progress along downhill cycle
-    const u = ((timeSec * b.speed + b.phase) % 1.0 + 1.0) % 1.0;
-    const sinU = Math.sin(u * Math.PI);
-    // Smooth cosine/power envelope so pulses fade in from uphill and fade out downhill seamlessly
-    const envelope = Math.pow(sinU, 1.6);
-
-    const travel = (u - 0.5) * b.travelDist;
-    const curX = b.cx + b.vx * travel;
-    const curZ = b.cz + b.vz * travel;
-    const curY = meshH(curX, curZ) + 0.036;
-
-    const s = envelope * b.baseScale;
-    beadDummy.position.set(curX, curY, curZ);
-    beadDummy.rotation.y = b.angle;
-    // Directional aerodynamic pulse: low profile against grass, stretched along fall-line (Z)
-    beadDummy.scale.set(s * 0.72, s * 0.38, s * (1.8 + b.slope * 14.0));
-    beadDummy.updateMatrix();
-    beadsMesh.setMatrixAt(i, beadDummy.matrix);
-  }
-  beadsMesh.instanceMatrix.needsUpdate = true;
+  gridBeads?.update(now * 0.001, cameraMotionPreference.matches, camera);
 }
 
 function buildGreenGrid() {
@@ -11736,28 +11717,10 @@ function buildGreenGrid() {
       slopeCount++;
       if (s > maxSlope) maxSlope = s;
 
-      // Emit directional pulses where there is a readable break
+      // Emit directional pulses where there is a readable break; pulses along the same
+      // contour tier ripple downhill in unison (greenBead's phase)
       if (s >= 0.003) {
-        const col = slopeColor(s);
-        const curY = meshH(cx, cz);
-
-        // Global wave synchronization: derive phase from elevation and fall-line projection
-        // This causes pulses along the same contour tier to ripple downhill in unison!
-        const elevCycle = (curY * 1.35) % 1.0;
-        const fallLineCoord = ((cx * dirX + cz * dirZ) * 0.22) % 1.0;
-        const wavePhase = ((elevCycle + fallLineCoord) % 1.0 + 1.0) % 1.0;
-
-        beadsList.push({
-          cx, cz,
-          vx: dirX, vz: dirZ,
-          angle: Math.atan2(dirX, dirZ),
-          slope: s,
-          speed: clampf(s * 14.0 + 0.35, 0.38, 1.6),
-          phase: wavePhase,
-          travelDist: Math.min(dx, dz) * 1.15,
-          baseScale: clampf(0.85 + s * 5.0, 0.80, 1.30),
-          color: col,
-        });
+        beadsList.push(greenBead({ cx, cz, cy: meshH(cx, cz), slope: s, dirX, dirZ, cell: Math.min(dx, dz), color: slopeColor(s) }));
       }
     }
   }
@@ -11782,24 +11745,8 @@ function buildGreenGrid() {
 
   // Create Animated Pulses InstancedMesh (Directional Luminous Streaks)
   if (beadsList.length > 0) {
-    beadsData = beadsList;
-    const bGeo = new THREE.SphereGeometry(0.062, 12, 8);
-    const bMat = new THREE.MeshBasicNodeMaterial({
-      transparent: true,
-      opacity: 0.94,
-      depthWrite: false,
-    });
-    bMat.polygonOffset = true;
-    bMat.polygonOffsetFactor = DEPTH_SIGN * 7;
-    bMat.polygonOffsetUnits = DEPTH_SIGN * 14;
-    beadsMesh = new THREE.InstancedMesh(bGeo, bMat, beadsList.length);
-    const cObj = new THREE.Color();
-    for (let k = 0; k < beadsList.length; k++) {
-      cObj.setRGB(...beadsList[k].color);
-      beadsMesh.setColorAt(k, cObj);
-    }
-    if (beadsMesh.instanceColor) beadsMesh.instanceColor.needsUpdate = true;
-    gridGroup.add(beadsMesh);
+    gridBeads = createGreenBeads(beadsList, { depthSign: DEPTH_SIGN, look: GRID_BEADS_LOOK });
+    gridGroup.add(gridBeads.mesh);
   }
 
   // 3. Pin Proximity Target Rings (Broadcast silver/pearl rings around cup)

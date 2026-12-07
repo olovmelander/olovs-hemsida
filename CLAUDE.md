@@ -129,8 +129,12 @@ this guide or the current production workflow.
   the old preset on five faces and every rough mip (`check-lighting-reuse.mjs`
   gates against a fresh bake). The bare chooser route hides the player HUD
   (`body.hub`), and the menu's shortcut list renders from
-  `keyboard-shortcuts.mjs`: add a key there, with its test. See
-  [the r187 upgrade](docs/three-r187-upgrade-2026-11-02.md).
+  `keyboard-shortcuts.mjs`: add a key there, with its test. r187 also turns a
+  polygon offset round itself under reversed depth, on both backends: give an
+  offset as for ordinary depth, negative toward the eye. `DEPTH_SIGN` (September)
+  now pushes a triangle away on WebGPU; it buried the green grid's beads until
+  7 December (`ui/green-beads.mjs`, `?greengrid=before`), and its other users are
+  not yet checked. See [the r187 upgrade](docs/three-r187-upgrade-2026-11-02.md).
 - The mouse and the keyboard move through the detailed course by
   `ui/camera-navigation.mjs` (owner request, 27 November), bound from `entry.js`
   once the course is up. It is outside the hashed folders and reaches the course
@@ -193,6 +197,13 @@ this guide or the current production workflow.
 
   Its screen is a broadcast layout in the course's language (`play-hud.mjs`). See
   [Spela and Återupplev](docs/play-mode.md).
+- Lätt 3D's caddie stands in Detaljerad 3D too (owner request, 7 December), outside the
+  hashed folders: `ui/detailed-caddie-tools.mjs` (the slope legend, the height profile,
+  the hazards ahead, the distance rings) and its green card (`ui/detailed-green-card.mjs`).
+  The card shows Bak, Mitt and Fram from Kikaren's own `V3D.rangefinder()`, the wind turned
+  to the view, and Greenvy. While it shows, Kikaren's green row stands down. Spela takes
+  the same hazards and profile. See
+  [Lätt 3D's caddie in the other modes](docs/latt-features-detailed-2026-12-07.md).
 - All seven historical public HTML URLs redirect to the app with their course
   and supported view settings. Vite generates these redirects. Root HTML sources
   remain course-pack validation inputs; never copy them over the built redirects.

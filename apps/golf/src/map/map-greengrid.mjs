@@ -4,7 +4,10 @@
    so its numbers are copied here: the 1 m cells, the slope read over 0.45 m either
    way, the five-step heat colours, and each pulse's speed, phase and travel down
    the fall line, so that pulses on one contour ripple downhill together.
-   map.test.mjs compares them with main.js's own text, so a change there fails. */
+   map.test.mjs compares them with main.js's own text and with the beads' rules
+   (ui/green-bead-rules.mjs, greenBead), so a change there fails. A pulse's size and
+   run are each mode's own: since 7 December Detaljerad 3D's and Spela's hold their
+   size most of the run and a share of the view; the map's keep sin^1.6 (map-gl.mjs). */
 import { ringSD } from '../engine/geom.js';
 
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));

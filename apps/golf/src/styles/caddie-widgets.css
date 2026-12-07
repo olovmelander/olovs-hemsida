@@ -1,0 +1,84 @@
+/* The caddie's shared widgets (ui/green-slope-legend.mjs, ui/elevation-profile.mjs):
+   the green's slope legend and the hole's height profile, as Lätt 3D draws them,
+   for Detaljerad 3D and Spela. Tokens only (styles/tokens.css). */
+
+.bv-slope-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bv-space-1) var(--bv-space-2);
+  padding: var(--bv-space-2) var(--bv-space-3);
+  border-radius: var(--bv-radius-control-touch);
+  background: var(--bv-surface-glass);
+  box-shadow: var(--bv-shadow-hud);
+  color: var(--bv-ink-2);
+  font-family: var(--bv-font);
+  font-size: var(--bv-type-caption);
+  font-weight: 600;
+  pointer-events: none;
+}
+.bv-slope-legend[hidden], .bv-slope-legend [hidden] { display: none; }
+.bv-slope-legend-title { flex: none; }
+.bv-slope-legend-steps {
+  flex: 1 1 220px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  min-width: 0;
+}
+.bv-slope-legend-steps span {
+  padding: 3px var(--bv-space-1);
+  border-radius: var(--bv-radius-chip);
+  color: var(--bv-on-turf);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.bv-slope-legend-summary {
+  flex: 1 0 100%;
+  color: var(--bv-ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.bv-profile {
+  display: grid;
+  min-width: 0;
+  gap: var(--bv-space-1);
+  font-family: var(--bv-font);
+  font-size: var(--bv-type-caption);
+  color: var(--bv-ink-2);
+}
+.bv-profile[hidden], .bv-profile [hidden] { display: none; }
+.bv-profile-plot {
+  position: relative;
+  height: 44px;
+  border-radius: var(--bv-radius-chip);
+  overflow: hidden;
+  background: var(--bv-surface-track);
+}
+.bv-profile--compact .bv-profile-plot { height: 32px; }
+/* Laid over the plot, so the drawing's 300-wide viewBox never widens the panel it sits in. */
+.bv-profile-plot svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.bv-profile-fill { fill: rgba(120, 205, 120, 0.32); }
+.bv-profile-line { fill: none; stroke: var(--bv-turf-hi); stroke-width: 2; }
+.bv-profile-walked { fill: rgba(12, 24, 18, 0.62); }
+.bv-profile-mark {
+  position: absolute;
+  left: calc(var(--x, 0) * 100%);
+  top: calc(var(--y, 0.5) * 100%);
+  width: 9px;
+  height: 9px;
+  border-radius: var(--bv-radius-pill);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--bv-rim-outer);
+}
+.bv-profile-you { background: var(--bv-ink-1); }
+.bv-profile-aim { background: var(--bv-signal); }
+.bv-profile-words {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bv-space-2);
+  font-variant-numeric: tabular-nums;
+}
+.bv-profile-plays { color: var(--bv-ink-1); font-weight: 700; }
+.bv-profile--compact .bv-profile-words { display: none; }

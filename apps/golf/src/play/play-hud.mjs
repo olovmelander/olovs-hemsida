@@ -13,7 +13,14 @@
      them, after a shot, its numbers as one strip.
    - The flyover and the replays are letterboxed, with a lower third.
 
-   The detailed course's own panels step aside while a game is on (body.pl-on). */
+   The detailed course's own panels step aside while a game is on (body.pl-on).
+
+   Lätt 3D's caddie (7 December): the green's slope legend over the quick pills
+   while the grid is drawn, the hole's height profile in the course guide (and a
+   compact one under the distances in Målvy, Översikt and Ovanifrån), the hazards
+   ahead as rows to aim at, and the whole bag behind the club's name. */
+import { createSlopeLegend } from '../ui/green-slope-legend.mjs';
+import { createElevationProfile } from '../ui/elevation-profile.mjs';
 
 const HIDDEN = ['#courseNav', '#menuToggle', '#card', '#railBackdrop', '#rail', '#leftStack', '#kikGreen', '#kikOut',
   '#note', '#holesContainer', '#mini', '#hint', '#mobileHudBar', '#uiToggle', '#cleanExit', '#tourCard', '#kikTag',
@@ -348,7 +355,33 @@ body.pl-clean .pl-clean-hint{display:block}
 .pl-help-list li:first-child{border-top:0}
 .pl-help-list b{color:var(--ink);font-weight:600;white-space:nowrap}
 .pl-help-list kbd{display:inline-block;padding:1px 5px;border-radius:var(--bv-radius-chip);background:var(--bv-surface-3);border:1px solid var(--bv-hairline-strong);font:700 var(--bv-type-caption)/1.3 var(--bv-font);color:var(--ink)}
-.pl-cond [data-cond-row]{display:none}
+.pl-quick-bar .pl-slope-legend{flex:1 0 100%;order:-1}
+.pl-guide .pl-guide-profile{margin:8px 0 4px}
+.pl-dist .pl-dist-profile{grid-column:1/-1}
+.pl-row-item.pl-hazard{width:100%;border:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background var(--bv-dur-state)}
+.pl-row-item.pl-hazard:hover{background:var(--bv-surface-2)}
+.pl-row-item.pl-hazard small{margin-left:auto;color:var(--faint);font-size:var(--bv-type-caption);font-variant-numeric:tabular-nums;white-space:nowrap}
+button.pl-club{border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;border-radius:var(--bv-radius-control);transition:background var(--bv-dur-state)}
+button.pl-club:hover,button.pl-club[aria-expanded=true]{background:var(--bv-surface-2)}
+.pl-club-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:min(380px,calc(100vw - 28px));padding:14px 16px;background:var(--bv-surface-solid);box-shadow:var(--bv-shadow-2);z-index:26}
+.pl-club-pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pl-club-pop-head strong{font:700 var(--bv-type-body)/1.2 var(--bv-font)}
+.pl-club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pl-club-grid button{position:relative;display:grid;gap:2px;min-height:var(--bv-hit);padding:6px 10px;border:1px solid var(--bv-hairline);border-radius:var(--bv-radius-control);background:var(--bv-surface-2);color:var(--ink);font:600 var(--bv-type-footnote)/1.15 var(--bv-font);text-align:left;cursor:pointer}
+.pl-club-grid button:hover{background:var(--bv-surface-3)}
+.pl-club-grid button[aria-pressed=true]{border-color:var(--bv-selected-border);background:var(--bv-surface-3)}
+.pl-club-grid b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-club-grid small{color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums}
+.pl-club-grid i,.pl-club-pop-note i{display:inline-block;width:7px;height:7px;border-radius:var(--bv-radius-pill);background:var(--bv-turf)}
+.pl-club-grid i{position:absolute;top:7px;right:7px}
+.pl-club-pop-note{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:var(--bv-type-caption);color:var(--dim)}
+.pl-shotlog{margin-top:12px}
+.pl-shotlog summary{cursor:pointer;font:650 var(--bv-type-footnote)/1.3 var(--bv-font);color:var(--ink)}
+.pl-shotlog h4{margin:10px 0 4px;font:700 var(--bv-type-caption)/1.2 var(--bv-font);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pl-shotlog ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pl-shotlog li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:8px;padding:3px 0;border-top:1px solid var(--bv-hairline);font-size:var(--bv-type-caption);color:var(--dim);font-variant-numeric:tabular-nums}
+.pl-shotlog li b{color:var(--ink);font-weight:600}
+.pl-shotlog li em{font-style:normal;color:var(--bv-warn)}
 .pl-map-toggle{display:none}
 .pl-bug-dist{display:none}
 .pl-dist-toggle{display:none}
@@ -646,6 +679,7 @@ const DIAL = `<svg class="pl-dial" viewBox="-32 -32 64 64" aria-hidden="true">
 export function createPlayHud({
   onMenu, onResult, onCloseResult, onClub, onView, onSetup, onSetupReset, onSetupToggle, onReplay, onSkip, onGuide, onClearTarget, onCleanExit, onPracticeExit,
   onHolePicker, onTargetZoom, onGridToggle, onPracticeSwing, onMulligan, onPinToggle, onDropToggle, onSpinNudge,
+  onHazard, onClubGrid, onClubPick,
 }) {
   const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
   const bars = document.createElement('div'); bars.className = 'pl-bars'; bars.innerHTML = '<i></i><i></i>'; document.body.append(bars);
@@ -686,7 +720,7 @@ export function createPlayHud({
           <button class="pl-btn pl-live-btn" data-replay type="button" hidden title="Repris (R)" aria-label="Repris">${ICON.replay}<span>Repris</span></button>
           <button class="pl-btn" data-grid-btn type="button" hidden aria-pressed="true" title="Greengrid på/av (Y)" aria-label="Greengrid">${ICON.grid}<span data-grid-label>Grid</span></button>
           <button class="pl-btn" data-zoom-btn type="button" aria-pressed="false" title="Målvy / Låg putt (F)" aria-label="Målvy">${ICON.target}<span data-zoom-label>Målvy</span></button>
-          <button class="pl-btn" data-view type="button" title="Kamera: bakom bollen, översikt, greenen, fri (C)" aria-label="Kamera: Bakom">${ICON.camera}<span data-view-label>Bakom</span></button>
+          <button class="pl-btn" data-view type="button" title="Kamera: bakom bollen, målvy, översikt, ovanifrån, greenen, fri (C)" aria-label="Kamera: Bakom">${ICON.camera}<span data-view-label>Bakom</span></button>
         </div>
         <button class="pl-btn pl-glass pl-map-toggle" data-map-toggle type="button" aria-pressed="false" aria-label="Visa hålkarta" title="Hålkarta (M)">${ICON.map}<span>Karta</span></button>
         <button class="pl-btn pl-glass" data-help-btn type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Kortkommandon (?)" title="Kortkommandon (?)">?</button>
@@ -710,7 +744,7 @@ export function createPlayHud({
     <div class="pl-dock">
       <div class="pl-clubs pl-glass" role="group" aria-label="Klubba">
         <button type="button" data-club="-1" aria-label="Längre klubba" title="Längre klubba (↑)">‹</button>
-        <div class="pl-club"><span class="pl-k">Klubba</span><b data-club-name>–</b><span class="pl-n" data-club-carry></span></div>
+        <button type="button" class="pl-club" data-club-grid aria-haspopup="dialog" aria-expanded="false" aria-controls="pl-club-pop" title="Alla klubbor"><span class="pl-k">Klubba</span><b data-club-name>–</b><span class="pl-n" data-club-carry></span></button>
         <button type="button" data-club="1" aria-label="Kortare klubba" title="Kortare klubba (↓)">›</button>
       </div>
       <button class="pl-glass pl-setup-btn" data-setup type="button" aria-expanded="false" aria-controls="pl-setup-panel" title="Slagets typ, form, höjd och spinn (T)"><span class="pl-setup-top"><span class="pl-k">Slag</span><i class="pl-chev" aria-hidden="true">▾</i></span><b data-setup-text>Full</b></button>
@@ -721,6 +755,11 @@ export function createPlayHud({
         <div class="pl-row" data-row="height"><span class="pl-k">Höjd</span><div class="pl-seg" data-pick="height"></div></div>
         <div class="pl-row" data-row="spin"><span class="pl-k">Spinn</span><div class="pl-seg" data-pick="spin"></div></div>
         <p class="pl-keys">Tangenter: T typ · Q E form · W S höjd · Z X spinn</p>
+      </div>
+      <div class="pl-club-pop pl-glass" id="pl-club-pop" data-club-pop hidden role="dialog" aria-label="Alla klubbor">
+        <div class="pl-club-pop-head"><strong>Alla klubbor</strong><button type="button" class="pl-help-close" data-club-pop-close aria-label="Stäng">×</button></div>
+        <div class="pl-club-grid" data-club-grid-list></div>
+        <p class="pl-club-pop-note"><i aria-hidden="true"></i>Caddiens förslag härifrån</p>
       </div>
     </div>
     <div class="pl-help-pop pl-glass" data-help-pop hidden role="dialog" aria-label="Tangentbordsgenvägar">
@@ -780,6 +819,15 @@ export function createPlayHud({
   sheet.innerHTML = `<div class="pl-sheet-box pl-glass" ></div>`;
   document.body.append(sheet);
   const q = s => root.querySelector(s);
+  const listeners = new AbortController();
+  /* Lätt 3D's caddie: the slope legend above the quick pills, the hole's profile in the
+     guide and, compact, under the distances */
+  const legend = createSlopeLegend(document, { className: 'pl-slope-legend' });
+  q('[data-quick-bar]').prepend(legend.el);
+  const guideProfile = createElevationProfile(document, { className: 'pl-guide-profile' });
+  q('[data-guide-note]').before(guideProfile.el);
+  const distProfile = createElevationProfile(document, { compact: true, className: 'pl-dist-profile' });
+  q('[data-rows]').after(distProfile.el);
   q('[data-menu]').onclick = onMenu;
   q('[data-clean-exit]').onclick = onCleanExit;
   q('[data-practice-exit]').onclick = onPracticeExit;
@@ -843,10 +891,15 @@ export function createPlayHud({
   };
   guideButton.onclick = () => toggleGuide();
   q('[data-guide-close]').onclick = () => toggleGuide(false);
-  q('[data-rows]').addEventListener('click', e => { if (e.target.closest('[data-clear-target]')) onClearTarget?.(); });
+  q('[data-rows]').addEventListener('click', e => {
+    if (e.target.closest('[data-clear-target]')) { onClearTarget?.(); return; }
+    const hazard = e.target.closest('[data-hazard]');
+    if (hazard) onHazard?.(Number(hazard.dataset.hazard));
+  });
   const setupButton = q('[data-setup]'), setupPanel = q('[data-setup-panel]');
   const toggleSetup = force => {
     const open = force ?? setupPanel.hidden;
+    if (open) closeClubGrid();
     setupPanel.hidden = !open; setupButton.setAttribute('aria-expanded', String(open));
     if (!open && setupPanel.contains(document.activeElement)) setupButton.focus();
     onSetupToggle?.(open);
@@ -858,6 +911,27 @@ export function createPlayHud({
     const b = e.target.closest('button[data-v]'); if (!b) return;
     onSetup?.(b.closest('[data-pick]').dataset.pick, b.dataset.v);
   });
+  /* the whole bag behind the club's name: it closes on Esc, a tap outside it, a
+     swing or the shot's setup */
+  const clubButton = q('[data-club-grid]'), clubPop = q('[data-club-pop]');
+  function closeClubGrid({ focus = false } = {}) {
+    if (!clubPop || clubPop.hidden) return;
+    const inside = clubPop.contains(document.activeElement);
+    clubPop.hidden = true;
+    clubButton.setAttribute('aria-expanded', 'false');
+    if (focus || inside) clubButton.focus({ preventScroll: true });
+  }
+  clubButton.addEventListener('click', () => { if (!clubPop.hidden) closeClubGrid(); else onClubGrid?.(); });
+  q('[data-club-pop-close]').addEventListener('click', () => closeClubGrid({ focus: true }));
+  clubPop.addEventListener('click', e => {
+    const b = e.target.closest('button[data-pick-club]');
+    if (!b) return;
+    onClubPick?.(Number(b.dataset.pickClub));
+    closeClubGrid({ focus: true });
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!clubPop.hidden && !clubPop.contains(e.target) && !clubButton.contains(e.target)) closeClubGrid();
+  }, { capture: true, signal: listeners.signal });
   const help = text => { q('[data-help]').innerHTML = esc(text).replace(/(^|· )([^·]+?) ((?:[←→↑↓A-ZÅÄÖ](?: |$))+)/g, (all, lead, word, keys) => `${lead}${word} ${keys.trim().split(' ').map(k => `<kbd>${k}</kbd>`).join(' ')} `); };
   let bannerTimer = 0, flashTimer = 0, lastResult = null, opener = null, attempts = null;
   const resultButton = q('[data-stats]');
@@ -916,11 +990,13 @@ export function createPlayHud({
       if (green) for (const key of ['back', 'centre', 'front']) greenEl.querySelector(`[data-g="${key}"]`).textContent = Number.isFinite(green[key]) ? Math.round(green[key]) : '–';
       const rows = [];
       if (target) rows.push(`<div class="pl-row-item target">${ICON.target}<span>Mål <b>${metres(target.dist)} m</b>${target.plays != null ? ` · spelas <b>${Math.round(target.plays)}</b>` : ''}</span><button type="button" data-clear-target aria-label="Ta bort målet" title="Ta bort målet (Backsteg)">×</button></div>`);
-      for (const z of hazards.slice(0, 2)) {
-        rows.push(z.type === 'vatten'
-          ? `<div class="pl-row-item water">${ICON.water}<span>Vatten · kort om <b>${Math.round(z.from)}</b> · bär <b>${Math.round(z.to)}</b> m</span></div>`
-          : `<div class="pl-row-item sand">${ICON.sand}<span>Bunker ${z.to - z.from < 3 ? `vid <b>${Math.round(z.from)}</b>` : `<b>${Math.round(z.from)}–${Math.round(z.to)}</b>`} m</span></div>`);
-      }
+      /* the hazards ahead on the way the hole is played (ui/course-hazards.mjs), as
+         Lätt 3D lists them: a tap aims there */
+      hazards.slice(0, 3).forEach((z, i) => {
+        const water = z.kind === 'water';
+        rows.push(`<button type="button" class="pl-row-item pl-hazard ${water ? 'water' : 'sand'}" data-hazard="${i}" title="Sikta hit"
+          aria-label="${esc(`Sikta på ${z.title}, ${z.front}${z.far ? `, ${z.far}` : ''}`)}">${water ? ICON.water : ICON.sand}<span>${esc(z.title)} <b>${esc(z.front)}</b></span>${z.far ? `<small>${esc(z.far)}</small>` : ''}</button>`);
+      });
       q('[data-rows]').innerHTML = rows.join('');
       const wind = q('[data-wind]');
       wind.querySelector('.pl-dial').style.setProperty('--deg', `${windDeg}deg`);
@@ -953,7 +1029,7 @@ export function createPlayHud({
       if (cadEl) { cadEl.textContent = caddie || ''; cadEl.hidden = !caddie; }
     },
     /** Contextual quick action pills and top-right view/grid toggles. */
-    quick({ putting = false, zoomActive = false, gridAvailable = false, gridOn = true, pinIn = true, dropAvailable = false, dropActive = false, mulliganAvailable = false } = {}) {
+    quick({ putting = false, zoomActive = false, gridAvailable = false, gridOn = true, gridAway = false, pinIn = true, dropAvailable = false, dropActive = false, mulliganAvailable = false } = {}) {
       if (isPutting !== putting) { isPutting = putting; syncDistToggle(); }
       const zoomBtn = q('[data-zoom-btn]');
       if (zoomBtn) {
@@ -967,9 +1043,11 @@ export function createPlayHud({
       const gridBtn = q('[data-grid-btn]');
       if (gridBtn) {
         gridBtn.hidden = !gridAvailable;
-        gridBtn.setAttribute('aria-pressed', String(gridOn));
+        gridBtn.setAttribute('aria-pressed', String(gridOn && !gridAway));
+        /* far from the green the button takes the player to it with the grid drawn */
+        gridBtn.title = gridAway ? 'Visa greenen med greengrid (Y)' : 'Greengrid på/av (Y)';
         const span = gridBtn.querySelector('[data-grid-label]');
-        if (span) span.textContent = gridOn ? 'Grid' : 'Grid av';
+        if (span) span.textContent = gridOn || gridAway ? 'Grid' : 'Grid av';
       }
       const pinBtn = q('[data-pin-btn]');
       if (pinBtn) {
@@ -985,6 +1063,26 @@ export function createPlayHud({
       const mulBtn = q('[data-mulligan-btn]');
       if (mulBtn) mulBtn.hidden = !mulliganAvailable;
     },
+    /** The green's slope legend while the grid is drawn: its summary ({ meanSlope, maxSlope }
+        in per cent), or null to hide it. */
+    slopeLegend(summary) {
+      if (summary) legend.show(summary.count ? summary : null);
+      else legend.hide();
+    },
+    /** The hole's height profile (ui/elevation-profile.mjs view models; null hides). */
+    guideProfile(model) { guideProfile.update(model); },
+    distProfile(model) { distProfile.update(model); },
+    /** The whole bag: { clubs: [{ index, name, reach, selected, suggested }] }. */
+    clubGrid({ clubs = [] } = {}) {
+      if (!setupPanel.hidden) toggleSetup(false);
+      q('[data-club-grid-list]').innerHTML = clubs.map(c => `<button type="button" data-pick-club="${c.index}" aria-pressed="${Boolean(c.selected)}"
+        aria-label="${esc(`${c.name}${c.reach != null ? `, ${Math.round(c.reach)} meter` : ''}${c.suggested ? ', caddiens förslag' : ''}`)}"><b>${esc(c.name)}</b><small>${c.reach != null ? `${Math.round(c.reach)} m` : 'Putt'}</small>${c.suggested ? '<i aria-hidden="true"></i>' : ''}</button>`).join('');
+      clubPop.hidden = false;
+      clubButton.setAttribute('aria-expanded', 'true');
+      (clubPop.querySelector('[aria-pressed=true]') || clubPop.querySelector('button[data-pick-club]'))?.focus({ preventScroll: true });
+    },
+    closeClubGrid,
+    get clubGridOpen() { return !clubPop.hidden; },
     /** Floating projected target yardage/elevation badge for Målvy and putt aim distance. */
     targetTag(data) {
       const el = q('[data-target-tag]');
@@ -1185,7 +1283,7 @@ export function createPlayHud({
       document.body.classList.toggle('pl-clean', on);
       q(on ? '[data-clean-exit]' : '[data-menu]').focus({ preventScroll: true });
     },
-    dispose() { root.remove(); fade.remove(); sheet.remove(); bars.remove(); style.remove(); document.body.classList.remove('pl-clean', 'pl-cinema'); },
+    dispose() { listeners.abort(); root.remove(); fade.remove(); sheet.remove(); bars.remove(); style.remove(); document.body.classList.remove('pl-clean', 'pl-cinema'); },
   };
   function openResult() {
     if (!lastResult) return false;
