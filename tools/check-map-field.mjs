@@ -1032,12 +1032,33 @@ await golfer.locator('.map-round-row').last().click();
 await golfer.waitForSelector('[data-round-sheet]:not([hidden])');
 expect(await golfer.isVisible('[data-round-back]'), 'an old round opens, with a way back');
 expect(await golfer.isVisible('[data-round-drop]') && !(await golfer.isVisible('[data-round-new]')), 'an old round offers to go, and no new round');
-await golfer.click('[data-round-drop]');
-expect(await golfer.textContent('[data-round-drop]') === 'Säker? Tryck igen', 'taking one out asks first');
-const roundsHeld = await golfer.evaluate(() => V3DMap.rounds().length);
-await golfer.click('[data-round-drop]');
-await golfer.waitForSelector('[data-rounds-sheet]:not([hidden])');
-expect(await golfer.evaluate(() => V3DMap.rounds().length) === roundsHeld - 1 && await golfer.locator('.map-round-row').count() === roundsHeld - 1, 'and then it is gone from the list');
+const roundDrop = golfer.locator('[data-round-drop]');
+const savedIds = () => golfer.evaluate(() => V3DMap.rounds().map(r => r.id));
+const roundsHeld = await savedIds();
+const shownId = await golfer.locator('.map-round-row').last().getAttribute('data-review-round');
+await roundDrop.tap();
+expect(await roundDrop.textContent() === 'Säker? Håll inne' && await roundDrop.getAttribute('aria-pressed') === 'true',
+  'taking one out asks the player to hold');
+const dropBox = await roundDrop.boundingBox();
+const dropTouch = await roundContext.newCDPSession(golfer);
+const pressDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touchStart',
+  touchPoints: [{ x: dropBox.x + dropBox.width / 2, y: dropBox.y + dropBox.height / 2 }] });
+const releaseDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+try {
+  await pressDrop();
+  await golfer.waitForSelector('[data-round-drop].is-holding');
+  await releaseDrop();
+  expect(await roundDrop.textContent() === 'Säker? Håll inne' && JSON.stringify(await savedIds()) === JSON.stringify(roundsHeld),
+    'releasing early keeps every saved round');
+  await pressDrop();
+  await golfer.waitForSelector('[data-rounds-sheet]:not([hidden])');
+} finally {
+  await releaseDrop();
+  await dropTouch.detach();
+}
+const remaining = roundsHeld.filter(id => String(id) !== shownId);
+expect(remaining.length === roundsHeld.length - 1 && JSON.stringify(await savedIds()) === JSON.stringify(remaining)
+  && await golfer.locator('.map-round-row').count() === remaining.length, 'holding removes only the chosen round');
 await golfer.click('[data-rounds-back]');
 
 /* The display, for the sun, the hand and the eyes. */
