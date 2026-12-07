@@ -130,4 +130,24 @@ describe('worker sync validation & normalization', () => {
     });
     expect(res.payload.shotSets[0].shots[1].weather).toBeUndefined();
   });
+
+  it('validates and merges favoriteClubs with last-write-wins semantics', () => {
+    const validated = validateSyncPayload({
+      profile: {
+        favoriteClubs: ['angso', 'bro-hof', 'angso', '../bad', 42],
+        favoriteClubsUpdatedAt: 200,
+      },
+    });
+    expect(validated.ok).toBe(true);
+    expect(validated.payload.profile.favoriteClubs).toEqual(['angso', 'bro-hof']);
+
+    const merged = mergeSyncState(
+      { profile: { favoriteClubs: ['visby'], favoriteClubsUpdatedAt: 100 }, rounds: [], shotSets: [] },
+      validated.payload,
+      300,
+    );
+    expect(merged.dirty.profile).toBeTruthy();
+    expect(merged.merged.profile.favoriteClubs).toEqual(['angso', 'bro-hof']);
+    expect(merged.merged.profile.favoriteClubsUpdatedAt).toBe(200);
+  });
 });
