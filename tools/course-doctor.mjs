@@ -44,7 +44,7 @@ import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from '..
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
 import { waterOffTheLine } from './water-line.mjs';
-import { readRecord as readTracedWater, waterRecordProblems } from './water-trace.mjs';
+import { nearPlayWaterProblems, readRecord as readTracedWater, readWaterSurvey, waterRecordProblems } from './water-trace.mjs';
 import { hasModelledBuildings } from './bake-map-buildings.mjs';
 import { facilityReadiness } from './facility-pipeline/facility-stage.mjs';
 import { reachableInSimulator, shoreRuleHash } from './map-shores-bake.mjs';
@@ -211,6 +211,10 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       `node tools/water-trace.mjs --ground ${groundId} (no photos on this machine: node --env-file=<checkout>/.env tools/water-photos.mjs --ground ${groundId} first)`);
     else {
       const problems = waterRecordProblems(groundId);
+      if (reference && !readWaterSurvey(groundId)) {
+        say('todo', 'near-play water', nearPlayWaterProblems(groundId, record)[0],
+          `node tools/water-trace.mjs --ground ${groundId} --discover --attach (reuse a full trace or run the full water trace first)`);
+      }
       if (problems.length) say('broken', 'traced water', problems.slice(0, 3).join('; '), `node tools/water-trace.mjs --ground ${groundId} --check (see docs/water-tracing-2026-12-05.md)`);
       else say('ok', 'traced water', `${record.bodies.length} bodies traced and looked at twice, drawn by every layout; ${record.untraced.length} kept as their builder drew them`);
       for (const [id, doubt] of Object.entries(record.second?.doubts ?? {})) if (doubt.fault) say('known', 'traced water', `${id}: ${doubt.fault}`);
@@ -566,7 +570,7 @@ function print(title, findings) {
 const stages = {
   workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3, 'land-use islands': 4,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
-  water: 4, 'traced water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
+  water: 4, 'traced water': 4, 'near-play water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
   walkthrough: 6, trees: 7, 'prepared data': 8, posters: 8, release: 8, review: 8,
   'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
