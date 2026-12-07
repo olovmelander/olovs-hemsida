@@ -468,6 +468,8 @@ check; about two minutes. `--dry-run` lists the steps and the three commands it 
 holds its list to the workflow files. Commit first: uncommitted changes are not in it. Open the pull request
 only when it and the GPU pass have finished.
 
+Each rehearsal and clean boot publishes its progress by replacing a complete JSON receipt. On Windows the writer waits up to one second for a status reader to release the file. If the write still fails, close the reader and rerun the command. The last complete receipt remains available.
+
 **The Cloudflare deploy has a gate no pull request runs:** the browser journeys of
 `tools/check-release-journeys.sh` (the start menu, the lobby at a hundred clubs, a round on the map, a played
 round, the hand-over). They run on main after the merge, and a failure stops the deploy: the course is then on
