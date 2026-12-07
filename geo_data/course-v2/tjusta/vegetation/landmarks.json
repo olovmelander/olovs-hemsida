@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "radiusMetres": 4,
+  "source": {
+    "path": "geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json",
+    "sha256": "40868887baae16bf53cef02a95e59134c1ed770ef6c0c7d5a1354b478f6294b7"
+  },
+  "controls": [
+    {
+      "id": "hole-03-east-green",
+      "expect": "tree",
+      "easting": 669670.75,
+      "northing": 6611924.75
+    },
+    {
+      "id": "hole-03-open-putting-surface",
+      "expect": "no-tree",
+      "easting": 669658,
+      "northing": 6611928
+    }
+  ]
+}

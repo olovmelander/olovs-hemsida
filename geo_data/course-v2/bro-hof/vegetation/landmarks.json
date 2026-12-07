@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "groundId": "bro-hof",
+  "radiusMetres": 2,
+  "source": {
+    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/pole-review.json",
+    "sha256": "4ae2f5f09e28d56ae438c1deaf736c32d3b2f823214eea1f9cd57bf3cb1df124"
+  },
+  "controls": [
+    {
+      "id": "648550.3_6598170.8",
+      "expect": "no-tree",
+      "easting": 648550.25,
+      "northing": 6598170.75
+    },
+    {
+      "id": "648776.8_6598012.8",
+      "expect": "no-tree",
+      "easting": 648776.75,
+      "northing": 6598012.75
+    },
+    {
+      "id": "648505.8_6598185.1",
+      "expect": "tree",
+      "easting": 648505.81,
+      "northing": 6598185.06
+    }
+  ]
+}

@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 import { loadProduction } from './production-inputs.mjs';
 import { digest, inventory, readJson, safePath } from './io.mjs';
 import { canonicalJson } from '../course-v2/canonical-json.mjs';
+import { treeLandmarks } from '../../tools/tree-pipeline/landmarks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CATALOGUES = new Set(['courses/index.json', 'courses/v2-index.json', 'assembly-report.json']);
@@ -71,6 +72,11 @@ export function promote(root, groundId, { dryRun = false, publicRoot = 'apps/gol
   assert.equal(validation.groundId, groundId);
   assert.equal(validation.structuralMappingErrors.length, 0);
   assert.deepEqual(inventory(root, [ctx.workflow.publicRoot]), validation.candidateFiles, 'the candidate changed since it was validated');
+  if (ctx.config.vegetation.reviewMode === 'reviewed-candidates-v1') {
+    const landmarks = treeLandmarks(root, groundId, ctx.workflow.publicRoot);
+    const missed = landmarks?.checks.filter(control => !control.ok) ?? [];
+    if (missed.length) throw Error(`${groundId}: staged reviewed tree landmarks differ at ${missed.map(c => c.id).join(', ')}; see ${landmarks.file}`);
+  }
   const plan = promotionPlan(root, ctx.workflow.publicRoot, publicRoot);
   const rootFile = path.join(root, publicRoot, 'courses/v2-index.json');
   const published = JSON.parse(fs.readFileSync(rootFile, 'utf8'));
