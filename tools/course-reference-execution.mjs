@@ -9,12 +9,28 @@ const hash = data => createHash('sha256').update(data).digest('hex');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const bootDir = 'output/gpu-pass/boot-receipts';
 const rehearsalDir = 'output/course-rehearsal';
+const receiptRetryPause = new Int32Array(new SharedArrayBuffer(4));
 
 export function writeExecution(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temp = file + '.' + randomUUID() + '.tmp';
-  fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n');
-  fs.renameSync(temp, file);
+  try {
+    fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
+    const deadline = Date.now() + 1000;
+    for (;;) {
+      try {
+        fs.renameSync(temp, file);
+        return;
+      } catch (error) {
+        // Windows readers can briefly hold the destination without sharing delete/rename.
+        if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || Date.now() >= deadline) throw error;
+        Atomics.wait(receiptRetryPause, 0, 0, 50);
+      }
+    }
+  } catch (error) {
+    fs.rmSync(temp, { force: true });
+    throw error;
+  }
 }
 
 /** Match the player that actually served the boots, including changes confined to a prepared sidecar or stylesheet. */

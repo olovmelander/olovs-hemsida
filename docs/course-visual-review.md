@@ -2,6 +2,8 @@
 
 A visual review covers one served candidate across every routing on a ground. The capture checks the deployed app entry, built JavaScript and CSS, routing packs, course and ground manifests, ready-to-load prepared assets, and the ground's map, tree and facility assets. Each view records the camera specification and the digest and size of each image. The photographs, originals and comparison masks remain in the private build archive. The repository receives the hashes, measurements and observations.
 
+The landscape site view starts at its original eye and aim. When a subject would clip, the photographer backs along the same sightline until every corner has a 5% frame margin. After settling, the player projects the eight corners of the loaded facility mesh, or the four ground corners of a practice area. The report checks positive camera depth, position and margins before the photograph enters review.
+
 ## Capture and review
 
 Build the player from the same checkout as the candidate. Prepare the current pinned survey images through the mapping stage and keep the private cache available. In PowerShell, run these commands from the repository root.

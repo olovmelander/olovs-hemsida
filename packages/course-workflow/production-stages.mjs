@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from './tree-identity-baseline.mjs';
 import assert from 'node:assert/strict';
 import { compileTerrainRings } from '../course-v2/terrain-rings.mjs';
 import { decodeTerrainGrid } from '../course-v2/terrain-grid.mjs';
@@ -169,10 +170,19 @@ async function vegetation(ctx, out) {
     validateCanopySidecar(ctx, ref, readJson(ctx.root, ref.sidecar));
     return { campaignId: ref.campaignId, raster: readRawRaster(pinned(ctx.root, ref), safePath(ctx.root, ref.sidecar)) };
   });
+  const priorTrees = c.identityBaseline ? baselineTrees(ctx.root, c.identityBaseline) : previous.filter(r => r.class === 'tree');
   const result = await compileVegetation({ groundId: ctx.groundId, observedOn: c.observedOn,
     campaigns: readPinned(ctx.root, c.campaigns), rasters, geometry, ground,
-    readAsset: async url => ground.resources.get(url), previousRecords: previous.filter(r => r.class === 'tree'),
+    readAsset: async url => ground.resources.get(url), previousRecords: priorTrees,
     machineReview: MACHINE_REVIEW_RULES });
+  // A direct production run can bypass pin-production. Check the existing player in that case.
+  const reference = c.identityBaseline ?? ctx.config.baselineGround ?? publishedTreeBaseline(ctx.root, ctx.groundId);
+  if (reference) {
+    const control = c.identityBaseline || ctx.config.baselineGround ? priorTrees : baselineTrees(ctx.root, reference);
+    const comparison = treeIdentityComparison(control, result.records);
+    assert.equal(comparison.renumbered, 0, `${comparison.renumbered} unchanged tree locations received different IDs. Pin the preceding published registry with pin-production.mjs --ground ${ctx.groundId} --tree-baseline ${reference.sha256}, then configure and rebuild.`);
+    result.evidence.identityComparison = { baseline: reference.sha256, ...comparison };
+  }
   assert.equal(result.evidence.records.baseHeightMisses.length, 0, 'candidate tree bases missing terrain');
   // Preserve unrelated classes as records and recompile; never replace a mixed registry with trees alone.
   const other = previous.filter(r => r.class !== 'tree');
