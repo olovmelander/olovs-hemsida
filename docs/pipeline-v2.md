@@ -363,6 +363,10 @@ the putting surface, its collar and the rough then stand apart, and a spring pho
 colour. A green whose rim a shadow or an approach hides is drawn by hand as an oval or a closed curve, with what
 it was read from. A kept bunker's `trimMetres` (in the sand decisions) takes a bare patch off its lip the same way.
 
+The putting edge has its own check during outline review and again on the compiled model and both packed player boundaries during quality. On a native, dated photograph, identify the putting surface and the adjacent collar before looking at the traced ring. At each unmistakable station record one point on each turf type. The cut must fall between that pair. Register the survey with the routing's `greenEdgeEvidence`. The comparison flight and tracing tile must match their acquisition receipts. Record shadowed sectors separately with the observation needed to resolve them.
+
+Run `node packages/course-geo/mapping/green-edge.mjs --build tjustabuild --pack apps/golf/public/courses/tjusta/pack.bin --check --json` or `node tools/course-doctor.mjs --ground tjusta --ready outlines`. Tjusta 3's three western pairs reject the archived November 427.416 m² outer-collar polygon and pass the current 212.744 m² putting green. Four western pairs on Bro Hof Stadium 3 provide an independent routing control. Other sectors and unsampled greens retain their stated limits.
+
 **A third and a fourth photo year are cheap, and each showed something.** Tjusta's May 2023 photo showed the 4th
 hole's yellow tee deck, built after the laser was flown and in shade on the tracing photo, and that a sand-bright
 strip by the 18th tees is a 2.5 m trench and not a tee. Fetch them when a tee or a fairway will not settle.
