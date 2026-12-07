@@ -29,7 +29,7 @@ import { commandsOf, groundRoutings, rebuildPlan, sheetCommands } from './course
 import { NOT_REHEARSED, actualRehearsalCheckout, reserveRehearsalPaths, failedRehearsalReason, rehearsalPlan, shown as shownCommand } from './course-rehearsal.mjs';
 import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/measure-building.mjs';
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
-import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
+import { buildingFindings, examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
@@ -1154,4 +1154,15 @@ test('release doctor counts native views and holes separately and keeps carried 
   record.carried['doubts@tjusta-h13']={sheet:'tjusta-h13',fault:'The approach crown is visibly sparse.'};
   const open=releaseFindings('tjusta',ROOT,{review:record,ready:false,errors:['tjusta-h13: actionable visual fault still blocks release']});
   assert.ok(open.some(f=>f.feature==='tjusta-h13' && f.status==='unresolved' && f.blocking));
+});
+
+
+test('Doctor checks the registered green before a course has a pack', () => {
+  const findings = buildingFindings('tjusta').filter(f => f.about === 'green edges');
+  const measured = findings.find(f => f.level === 'ok');
+  assert.equal(measured.observed.length, 3);
+  assert.ok(measured.observed.every(s => s.mode === 'trace'));
+  assert.doesNotMatch(measured.run, /--pack/);
+  assert.deepEqual(findings.filter(f => f.status === 'needs-data').map(f => f.feature),
+    ['tjusta-green-03', 'tjusta-green-08', 'tjusta-green-10', 'tjusta-green-13']);
 });

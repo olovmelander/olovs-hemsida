@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006",
+  "sourceId": "orto-o2-2025",
+  "tile": "north-e-2025.tif",
+  "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+  "captured": "2025-06-14",
+  "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+  "resolutionMetres": 0.16,
+  "comparison": {
+    "tile": "course-2023.tif",
+    "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+    "captured": "2023-05-10",
+    "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+    "resolutionMetres": 0.25
+  },
+  "surveyedBy": "Codex, source-only green/collar reader",
+  "surveyedOn": "2026-12-06",
+  "method": "The routing endpoint located the green. On unmarked, locally contrast-stretched native RGB photographs first identify the putting surface and the separate band outside it, then record one unmistakable point on each side per station. All seven pairs were frozen together before opening either routing's traced ring. Coordinates are metres on the station axis. A boundary must pass strictly between the two different turf samples. The observed interval supplies the uncertainty.",
+  "observations": "On the west flank in June the brightest outer transition leads into the pale/brown band. Its inner boundary, visible again in May, meets the shorter central turf. The three pairs span four metres of northing.",
+  "arcs": [
+    {
+      "id": "tjusta-03-west-putting-collar",
+      "featureId": "tjusta-green-03",
+      "side": "west",
+      "stations": [
+        {
+          "station": 6611926,
+          "collar": 669648.7,
+          "putting": 669651.1
+        },
+        {
+          "station": 6611928,
+          "collar": 669648.7,
+          "putting": 669651.1
+        },
+        {
+          "station": 6611930,
+          "collar": 669648.9,
+          "putting": 669651.5
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "featureId": "tjusta-green-03",
+      "arc": "east",
+      "reason": "A narrow tree shadow masks part of the eastern rim on both June 2025 and May 2023 flights. The July 2019 flight corroborates other sectors.",
+      "next": "Obtain a differently illuminated growing-season view or an on-site measured cut before fixing its position."
+    },
+    {
+      "featureId": "tjusta-green-08",
+      "arc": "northeast shoulder",
+      "reason": "Moving canopy shade affects the shoulder next to the wood. The southeastern pale patch is apron.",
+      "next": "Obtain a differently illuminated growing-season view or an on-site measured cut before fixing its position."
+    },
+    {
+      "featureId": "tjusta-green-10",
+      "arc": "east and southern approach",
+      "reason": "The June and May flights both have shadows over the east and south. April and July reveal portions of the front. The previous roughly 3 m front uncertainty remains.",
+      "next": "Obtain a differently illuminated growing-season view or an on-site measured cut before fixing its position."
+    },
+    {
+      "featureId": "tjusta-green-13",
+      "arc": "east and south",
+      "reason": "June and May canopy conceals part of both rims. April restores portions of the southern edge. The eastern tip still meets a tree shadow.",
+      "next": "Obtain a differently illuminated growing-season view or an on-site measured cut before fixing its position."
+    }
+  ]
+}
