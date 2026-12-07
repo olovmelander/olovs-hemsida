@@ -292,8 +292,11 @@ function landuseFindings(build) {
   const source = path.normalize(path.join(mapping, input.context)), model = path.join(build, 'course-model.json');
   const finding = { about: 'land-use islands', evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
   if (!exists(source)) return [{ ...finding, level: 'broken', text: `Missing declared land-use source ${source}` }];
-  if (!exists(model)) return [{ ...finding, level: 'todo', text: `Run the source compiler to check ${model}` }];
   const context = json(source);
+  if (!exists(model)) {
+    if (!landuseIslandErrors(context, input.frame, [], {}).length) return [];
+    return [{ ...finding, level: 'todo', text: `Run the source compiler to check ${model}` }];
+  }
   const compiled = json(model);
   const errors = landuseIslandErrors(context, input.frame, compiled.infra?.landuse, compiled.vegetation);
   return errors.map(text => ({ ...finding, level: 'broken', text }));

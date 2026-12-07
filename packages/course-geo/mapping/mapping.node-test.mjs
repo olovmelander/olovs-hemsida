@@ -513,6 +513,11 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   const context = { features: [{ id: 'field', properties: { tags: { landuse: 'farmland' } },
     geometry: { type: 'Polygon', coordinates: [rect(0, 0, 60, 60), rect(20, 20, 35, 40)] } }] };
   assert.deepEqual(landuseIslandErrors(context, frame, model.infra.landuse), []);
+  const wood = { features: [{ ...context.features[0], id: 'wood', properties: { tags: { natural: 'wood' } } }] };
+  const compiledField = model.infra.landuse.find(area => area.id === 'field');
+  assert.match(landuseIslandErrors(wood, frame, [], { wood: [compiledField.ring] })[0], /wood:.*island/);
+  assert.deepEqual(landuseIslandErrors(wood, frame, [], { wood: [compiledField] }), []);
+
   assert.match(landuseIslandErrors(context, frame, [{ id: 'field', ring: model.infra.landuse[0].ring }])[0], /field:.*island/);
   assert.equal(model.scenery.fairways.length, 1);
   // a range's bay line becomes its bays, one every pitch along the line and across its bends, and is no mapped feature
