@@ -113,7 +113,7 @@ export function measureIsolatedCrown(window) {
 // reviewed compiler already consumes. The review CSV carries only the pins.
 export function measuredRoughSingle(row, observation, raster) {
   const { window, photos } = observation;
-  assert(row.source === 'detector' && row.play === 'near' && row.id === window.id &&
+  assert(row.source === 'detector' && row.id === window.id &&
     window.seed.easting === row.easting && window.seed.northing === row.northing, 'isolated review belongs to a different tree');
   assert(Array.isArray(photos) && photos.length >= 2 && photos.every((p, i) =>
     /^\d{4}-\d{2}-\d{2}$/.test(p.date) && (!i || photos[i - 1].date < p.date) &&

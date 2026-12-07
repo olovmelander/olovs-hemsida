@@ -309,13 +309,16 @@ test('a dated individual rough tree retains its measured placement through revie
   }
   window.floatWindowSha256 = createHash('sha256').update(Buffer.from(cut.buffer)).digest('hex');
   const photos = ['2021-04-18', '2025-06-14'].map(date => ({date, pixelsSha256: 'a'.repeat(64), fieldSha256: 'b'.repeat(64)}));
-  const run = (observations, extra = []) => compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS,
-    rows: [{...row, confirmedSingle: JSON.stringify(observations)}, ...extra], scope: [650128, 6640000, 650256, 6640128],
+  const run = (observations, extra = [], play = row.play) => compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS,
+    rows: [{...row, play, confirmedSingle: JSON.stringify(observations)}, ...extra], scope: [650128, 6640000, 650256, 6640128],
     residual: {raster, labels}, geometry: GEOMETRY, ground, readAsset, review: 'Photo and laser review' });
   const [record] = (await run({window, photos})).records;
   assert.ok(isSurveyedIsolatedCrown(record));
   assert.equal(isSurveyedFairwayTree(record), false);
   assert.ok(Math.abs(record.radiusMetres - Math.sqrt(9 / Math.PI)) < 0.001);
+  const [landmark] = (await run({window, photos}, [], 'woodland')).records;
+  assert.ok(isSurveyedIsolatedCrown(landmark));
+  assert.equal(landmark.play, 'woodland');
   await assert.rejects(run({window, photos: [photos[0]]}), /photographs/);
   await assert.rejects(run({window: {...window, floatWindowSha256: '0'.repeat(64)}, photos}), /digest/);
   await assert.rejects(run({window, photos}, [{...row, id: 'tree-synthetic-ground-000102'}]), /multiple individual records/);
