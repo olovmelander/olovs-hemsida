@@ -287,7 +287,7 @@ the applicable GPU pass and strict post-bake verification. Preserve independent 
 in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
 the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
 queued the same player. That deployment was stopped before publication. Comparing the identical
-candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
+candidate with the last successful normal deployment revision `949a9d64` recovered all twelve missing verdicts.
 Cloudflare now runs the ordinary course admission from the live revision before the browser
 journeys, checks for a changed live revision before applying migrations, and verifies the new
 revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
@@ -303,3 +303,5 @@ retain their full before-to-after range and a merge group retains its group base
 [PR 249 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47686191493),
 [PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
 and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
+
+On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
