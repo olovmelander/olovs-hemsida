@@ -9662,32 +9662,56 @@
   "tjusta-site-farm-silo-detailed": {
    "reason": "Silo: the ladder hanging from the top of the mast beside the silo stops in mid-air at roughly half the silo height, with no lower section or support reaching the ground.",
    "resolution": null,
-   "fault": null
+   "fault": "The signed model stops its ladder too high. The free farm photograph and April footage distinguish the narrow rails down to 24.50 m RH2000 below the upper guard at 30.15 m. The rebuilt source implements these separate sections. Both actual players loaded the repaired models during local comparison. This signed candidate still contains the original mast.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-site-farm-silo-mast-detailed": {
    "reason": "Silo mast: the mast stands as a free pole in front of the silo with no visible connection to it, and its ladder runs only from the top down to about the upper third of the silo before ending in mid-air.",
    "resolution": null,
-   "fault": null
+   "fault": "The signed model stops its ladder too high. The free farm photograph and April footage distinguish the narrow rails down to 24.50 m RH2000 below the upper guard at 30.15 m. The rebuilt source implements these separate sections. Both actual players loaded the repaired models during local comparison. This signed candidate still contains the original mast.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-site-farm-silo-map": {
    "reason": "Phone map silo: the ladder runs from the silo top only to about 60 % of the height and ends in mid-air beside the free-standing mast, matching the detailed view's truncated ladder.",
    "resolution": null,
-   "fault": null
+   "fault": "The signed model stops its ladder too high. The free farm photograph and April footage distinguish the narrow rails down to 24.50 m RH2000 below the upper guard at 30.15 m. The rebuilt source implements these separate sections. Both actual players loaded the repaired models during local comparison. This signed candidate still contains the original mast.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-site-farm-silo-mast-map": {
    "reason": "Phone map silo mast: the ladder attached beside the mast ends in mid-air at about half the silo height, and the mast itself is a separate post with no visible fixing to the silo.",
    "resolution": null,
-   "fault": null
+   "fault": "The signed model stops its ladder too high. The free farm photograph and April footage distinguish the narrow rails down to 24.50 m RH2000 below the upper guard at 30.15 m. The rebuilt source implements these separate sections. Both actual players loaded the repaired models during local comparison. This signed candidate still contains the original mast.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-site-clubhouse-map": {
    "reason": "Phone map: a grey, sharply peaked cone-shaped mound sits at the edge of the gravel yard between the silo and the clubhouse (centre-left of the picture); the detailed clubhouse view shows flat gravel and grass at that place.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Five ground controls in both players locate the surveyed yard rise. From the west flank to the crest the ground rises 1.57 m, from 20.69 to 22.26 m RH2000. Lätt 3D displays twice the relief. The silo close-up crops this part of the yard. The material beneath changing stored stock is unknown.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-site-clubhouse-terrace-map": {
    "reason": "Phone map, top left beside the silo: the same grey, sharp-ridged mound appears at the gravel/grass edge, which is not present in the detailed clubhouse or terrace views.",
-   "resolution": null,
-   "fault": null
+   "resolution": "Five ground controls in both players locate the surveyed yard rise. From the west flank to the crest the ground rises 1.57 m, from 20.69 to 22.26 m RH2000. Lätt 3D displays twice the relief. The silo close-up crops this part of the yard. The material beneath changing stored stock is unknown.",
+   "fault": null,
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   }
  },
  "cannotTell": {
@@ -9730,7 +9754,11 @@
   "tjusta-site-practice-green-range-detailed": {
    "reason": "Practice putting green by the range shows no cups or flags; the images cannot tell whether practice holes are intended there.",
    "resolution": null,
-   "fault": null
+   "fault": "Two club photographs dated 28 October 2025 show putting flags and a putting-only sign. Neither supplies a camera position or uniquely identifies this green. Both mapped practice greens admit the filmed sightline. Published imagery does not locate a current cup on the range-side green. Keep the missing practice detail recorded until a free geolocated photograph or a club plan establishes its position.",
+   "evidence": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   }
   },
   "tjusta-winter-campus": {
    "reason": "Lower-right broadleaf tree keeps a dense green, leafy crown dusted with snow while neighbouring broadleaves are bare; cannot tell from the image whether this species is meant to stay in leaf in winter.",
@@ -9754,7 +9782,7 @@
  "open": {
   "canonical-control-pending": "Five independently surveyed national control marks have been acquired. The two precise GNSS marks are outside the playing corridors. Three nearby levelled marks have 4 m uncertainty in plan. Their RH 2000 heights locate the terrain datum but cannot establish sub-metre alignment of all 18 playing surfaces. Measure identifiable controls distributed across the playing ground, compare horizontal and vertical residuals to the dated sources, and approve the frame against those observations.",
   "canonical-frame": "Distributed surveyed ground controls are needed to verify the course frame on the playing ground.",
-  "release-review": "The current reviewer found the split hole 13 crossing label and a confirmed missing tree beside the third green. The tree replacement needs 90% precision and recall on unseen crowns. R4 also retains documented source limitations.",
+  "release-review": "The blind review of 829e0e15 found incorrect hole 15 bank ends and a truncated silo ladder. Separate source repairs exist. The registered player also omits the verified evergreen east of the third green. The tree population remains below the required recall. Site-specific survey and practice details remain open.",
   "routing-unconfirmed": "The club archive identifies the 18-hole routing and the practice campus. Four photo years, tee terrain, the two guides and ground-level films constrain playing positions. The exact H4 and H18 red marks and some concealed deck edges remain uncertain. The 27 August 2026 GIT tournament at Tjusta independently confirms the adopted 18-hole scorecard. Locate the disputed tee marks on a dated photograph or field survey.",
   "surface-intake-pending": "All 88 retained rings have both looks. The current record has 30 arcs and 108 fairway measurements on 18 of 19 pieces. Source-limited cuts, concealed tees, the front of the tenth green and six post-survey bunker bowls still need dated ground observations."
  }
