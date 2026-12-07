@@ -620,6 +620,27 @@ describe('planting trees', () => {
     expect(exclude(12, 12, tree)).toBe(true);
   });
 
+  it('stands a measured crown where the detailed planter seated it, and only while the record is current', () => {
+    const course = {
+      ground: { groundId: 'tjusta', frame: { origin: { easting: 0, northing: 0, heightRH2000: 0 } } },
+      frame: { verticalDatumOffsetMetres: 0, toPack: (x, z) => [x, z] },
+      holes: [{ fairways: [], green: { ring: [[90, 90], [91, 90], [91, 91]] }, bunkers: [], teePads: [] }],
+      features: { otherFairways: [], otherGreens: [], otherTees: [], otherBunkers: [] },
+      treePlacementInputs: { ground: 'test' },
+    };
+    const tile = { id: 't', x0: -20, z0: -20, size: 40 };
+    const placement = { version: 1, inputs: { ground: 'test' }, exclude: {}, seats: { t: [[Math.fround(5.3), Math.fround(6.1), 6.55, 6.1]] } };
+    const tree = { class: 'tree', placementMethod: 'derived-lidar' };
+    const fresh = createTreeRules(course, placement);
+    expect(fresh.excludeFor(tile)(5.3, 6.1, tree)).toBe(true);
+    expect(fresh.excludeFor(tile)(5.3, 6.1)).toBe(false);
+    expect(fresh.seatFor(tile)(5.3, 6.1, tree)).toEqual([6.55, 6.1]);
+    expect(fresh.seatFor({ ...tile, id: 'u' })).toBe(null);
+    const stale = createTreeRules(course, { ...placement, inputs: { ground: 'before' } });
+    expect(stale.excludeFor(tile)(5.3, 6.1, tree)).toBe(false);
+    expect(stale.seatFor(tile)).toBe(null);
+  });
+
   it('keeps each course\'s species rule exactly as the simulator has it', () => {
     const ring = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
     const RES = [{ ring, bb: { x0: -10, z0: -10, x1: 10, z1: 10 } }];

@@ -1422,6 +1422,21 @@ test('near-play tree comparison exposes a dropped actual GPU-input buffer and ac
   assert.throws(() => treePlacementRecord(changed), /cannot resolve/);
 });
 
+test('a measured crown the detailed planter seats moves the map tree with it instead of omitting it', () => {
+  const at = [Math.fround(5.3), Math.fround(6.1)];
+  const seats = [{ id: 'tree-1', tile: 't', at, seat: [6.55, 6.1] }];
+  const differences = [
+    { id: 'tree-1', tile: 't', hole: 1, mode: 'map only or different height/species', at, reason: 'detailed atlas gravel' },
+    { id: 'tree-1', tile: 't', hole: 1, mode: 'detailed only or different height/species', at: [6.55, 6.1] },
+    { id: 'tree-2', tile: 't', hole: 1, mode: 'map only or different height/species', at: [1, 2], reason: 'detailed atlas green' },
+  ];
+  assert.deepEqual(treePlacementRecord({ inputs: { ground: 'g' }, differences, seats }),
+    { version: 1, inputs: { ground: 'g' }, exclude: { t: [[1, 2]] }, seats: { t: [[...at, 6.55, 6.1]] } });
+  // a tree the detailed planter draws somewhere the map does not, unexplained by a seat
+  assert.throws(() => treePlacementRecord({ inputs: {}, differences: differences.slice(1, 2) }), /cannot resolve/);
+  assert.deepEqual(treePlacementRecord({ inputs: {}, differences: [] }), { version: 1, inputs: {}, exclude: {} });
+});
+
 test('release doctor counts native views and holes separately and keeps carried findings attached to their hole',()=>{
   const bounded={source:'survey.json',next:'Obtain a post-construction terrain survey.'};
   const record={reviewedOn:'2026-12-06',looked:Array.from({length:62},(_,i)=>'view-'+i),capture:{candidate:{routes:[{slug:'tjusta',holes:18}]}},

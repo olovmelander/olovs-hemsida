@@ -58,8 +58,16 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
   const RES = course.reserves;
   const landAt = landcoverSampler(course.landcover);
   const mownAt = course.mown ? landcoverSampler(course.mown) : null;
-  const corrections = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
-    .every(([k, digest]) => placementRecord.inputs?.[k] === digest) ? placementRecord.exclude : null;
+  const current = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
+    .every(([k, digest]) => placementRecord.inputs?.[k] === digest);
+  const corrections = current ? placementRecord.exclude : null;
+  /* a measured crown the detailed planter stood beside the played ground it leans
+     over: [origin x, origin z, seat x, seat z] per tile, as the bake recorded them */
+  const seatsByTile = current && placementRecord.seats ? placementRecord.seats : null;
+  const tileSeats = node => {
+    const rows = seatsByTile?.[node.id];
+    return rows?.length ? new Map(rows.map(([x, z, sx, sz]) => [`${Math.fround(x)},${Math.fround(z)}`, [sx, sz]])) : null;
+  };
 
   // Check each playing surface so a verified fairway tree still respects an overlapping green or bunker.
   const played = [...course.holes.flatMap(hole => [...hole.fairways, hole.green.ring, ...hole.teePads, ...hole.bunkers]),
@@ -97,10 +105,12 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
     excludeFor(node) {
       const omitted = corrections?.[node.id];
       const absent = omitted?.length ? new Set(omitted.map(([x, z]) => `${x},${z}`)) : null;
+      const seated = tileSeats(node);
       const near = playedSurfaces.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
         && item.z1 >= node.z0 - 2 && item.z0 <= node.z0 + node.size + 2);
       return (x, z, record) => {
-        if (absent?.has(`${Math.fround(x)},${Math.fround(z)}`)) return true;
+        const at = `${Math.fround(x)},${Math.fround(z)}`;
+        if (absent?.has(at) || (record && seated?.has(at))) return true;
         let onSurveyedFairway = false;
         for (const item of near) {
           const distance = ringSD(x, z, item.ring);
@@ -115,6 +125,10 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
         }
         return false;
       };
+    },
+    seatFor(node) {
+      const seated = tileSeats(node);
+      return seated ? (x, z) => seated.get(`${Math.fround(x)},${Math.fround(z)}`) ?? null : null;
     },
   };
 }
@@ -138,6 +152,7 @@ export function plantTile({ node, heights, stand, objects, ground, rules, ground
     species: rules.species,
     defaultSpecies: rules.defaultSpecies,
     excludeAt: rules.excludeFor(node),
+    seatAt: rules.seatFor?.(node) ?? null,
   });
   const templates = rules.catalogue.species;
   /* Shuffled, so a far tile can draw the first few and still be the same wood. */

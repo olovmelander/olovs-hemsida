@@ -42,6 +42,39 @@ export const STAND_PLANTING = Object.freeze({
   lowQualityKeep: 0.55,
 });
 
+/* A MEASURED CROWN'S TRUNK. The laser places a crown's centre, not its stem: a
+   crown that leans over a path, a road or the edge of a played surface has its
+   centre above that ground while its trunk stands beside it (Tjusta and Bro Hof,
+   7 December: crowns by the club's car park, over narrow paths and at a tee's
+   edge, all present on the laser and the June photo, all refused). Such a tree
+   stands on the nearest ground the course does not play, within the record's own
+   stated position accuracy or half its crown's radius, whichever is larger, and
+   never further than maxMetres; its crown keeps the laser's height and radius.
+   The search walks rings outward and takes the first clear point in a fixed
+   order, so every planter that asks the same ground the same question gets the
+   same seat. */
+export const TRUNK_SEAT = Object.freeze({ maxMetres: 3, stepMetres: 0.25, directions: 16 });
+
+export function trunkSeatReach(record) {
+  const accuracy = Number.isFinite(record?.horizontalAccuracyMetres) ? record.horizontalAccuracyMetres : 0;
+  const half = Number.isFinite(record?.radiusMetres) ? record.radiusMetres / 2 : 0;
+  return Math.min(TRUNK_SEAT.maxMetres, Math.max(accuracy, half));
+}
+
+/* `clear(x, z)` says whether a trunk may stand there; null when none within reach */
+export function nearestTrunkSeat(x, z, reach, clear) {
+  const rings = Math.floor(reach / TRUNK_SEAT.stepMetres + 1e-9);
+  for (let ring = 1; ring <= rings; ring++) {
+    const r = ring * TRUNK_SEAT.stepMetres;
+    for (let k = 0; k < TRUNK_SEAT.directions; k++) {
+      const angle = (k / TRUNK_SEAT.directions) * Math.PI * 2;
+      const sx = x + Math.cos(angle) * r, sz = z + Math.sin(angle) * r;
+      if (clear(sx, sz)) return [sx, sz];
+    }
+  }
+  return null;
+}
+
 // Ordered dithering spreads fractional representatives over adjacent cells.
 // World-grid coordinates keep the pattern continuous across tile boundaries.
 const STAND_ORDER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -298,6 +331,10 @@ export function planV2Vegetation(loaded, {
      this runtime never reads a course file.
      Counted, never silent: stats.excludedByGround says how many it refused. */
   excludeAt = null,
+  /* Where a refused registry record's trunk stands instead (see TRUNK_SEAT):
+     `seatAt(x, z, record)` returns [x, z] or null. The caller decides which
+     records may be seated and on what ground; stats.seated counts them. */
+  seatAt = null,
 } = {}) {
   if (typeof groundHeightAt !== 'function') throw new TypeError('groundHeightAt is required');
   /* The course rule wins where one exists; the pine-led hash is only the
@@ -320,14 +357,22 @@ export function planV2Vegetation(loaded, {
   let cellsPlanted = 0;
   let cellsSkipped = 0;
   let excludedByGround = 0;
+  let seated = 0;
   let woodlandThinned = 0;
   for (const tile of loaded.tiles) {
     for (const record of tile.objects || []) {
       if (record.class !== 'tree') continue;
-      const [x, z] = mapper.toWorld(record.easting, record.northing);
-      const y = groundHeightAt(x, z);
+      let [x, z] = mapper.toWorld(record.easting, record.northing);
+      let y = groundHeightAt(x, z);
       if (!Number.isFinite(y)) continue;
-      if (excludeAt && excludeAt(x, z, record)) { excludedByGround++; continue; }
+      if (excludeAt && excludeAt(x, z, record)) {
+        const seat = seatAt ? seatAt(x, z, record) : null;
+        const seatY = seat ? groundHeightAt(seat[0], seat[1]) : NaN;
+        if (!Number.isFinite(seatY)) { excludedByGround++; continue; }
+        [x, z] = seat;
+        y = seatY;
+        seated++;
+      }
       if (!keepWoodlandRecord(record, lowQuality, planting.lowQualityKeep)) { woodlandThinned++; continue; }
       mismatches.push(Math.abs(y - (record.heightRH2000 + verticalDatumOffsetMetres)));
       const r = stringHash(record.id) / 4294967296;
@@ -413,6 +458,8 @@ export function planV2Vegetation(loaded, {
       speciesSource: species ? 'course' : 'default',
       /* refused because the course's own orthophoto says that ground is mown */
       excludedByGround,
+      /* measured trees whose trunk stands beside played ground they lean over */
+      seated,
       /* woodland records a low-quality device left out (keepWoodlandRecord) */
       woodlandThinned,
       baseMismatch: Object.freeze({

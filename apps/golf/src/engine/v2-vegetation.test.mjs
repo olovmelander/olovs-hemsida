@@ -15,8 +15,11 @@ import {
   isConiferSpecies,
   keepWoodlandRecord,
   loadV2Vegetation,
+  nearestTrunkSeat,
   planV2Vegetation,
   speciesForType,
+  TRUNK_SEAT,
+  trunkSeatReach,
 } from './v2-vegetation.mjs';
 
 const BASE = 'https://banvy.test/app/';
@@ -120,6 +123,43 @@ describe('planning', () => {
     expect(seen.has(undefined)).toBe(true);
     expect(planned.instances.some(t => t.kind === 'individual')).toBe(false);
     expect(planned.instances.some(t => t.kind === 'stand')).toBe(true);
+  });
+
+  it('stands a refused measured crown on the seat its caller finds, and refuses it without one', async () => {
+    const { graph, fetchImpl } = fakeGraph();
+    const loaded = await loadV2Vegetation({ graph, baseUrl: BASE, fetchImpl });
+    const mapper = createFrameMapper({ bridge: identityBridge, frameOrigin: loaded.frameOrigin });
+    const record = loaded.tiles.flatMap(tile => tile.objects || []).find(r => r.id === 'tree-001');
+    const [ox, oz] = mapper.toWorld(record.easting, record.northing);
+    /* a path two metres wide runs north-south through the crown's centre */
+    const onPath = x => Math.abs(x - ox) < 1;
+    const excludeAt = (x, _z, r) => Boolean(r) && onPath(x);
+    const clear = (x, z) => !onPath(x);
+    const seated = planV2Vegetation(loaded, { mapper, groundHeightAt: () => 21.4, excludeAt,
+      seatAt: (x, z, r) => nearestTrunkSeat(x, z, trunkSeatReach(r), clear) });
+    const tree = seated.instances.find(t => t.id === 'tree-001');
+    expect(tree).toBeTruthy();
+    expect(Math.abs(tree.x - ox)).toBeGreaterThanOrEqual(1);
+    expect(Math.hypot(tree.x - ox, tree.z - oz)).toBeLessThanOrEqual(1.25 + 1e-9);
+    expect([tree.height, tree.radius]).toEqual([12, 3.5]);
+    expect(seated.stats.seated).toBe(1);
+    expect(seated.stats.excludedByGround).toBe(0);
+    const refused = planV2Vegetation(loaded, { mapper, groundHeightAt: () => 21.4, excludeAt, seatAt: () => null });
+    expect(refused.instances.some(t => t.id === 'tree-001')).toBe(false);
+    expect([refused.stats.seated, refused.stats.excludedByGround]).toEqual([0, 1]);
+  });
+
+  it('reaches the record accuracy or half the crown, never past three metres, ring by ring', () => {
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 2 })).toBe(1.5);
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 5.68 })).toBeCloseTo(2.84, 6);
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 9 })).toBe(TRUNK_SEAT.maxMetres);
+    expect(trunkSeatReach({})).toBe(0);
+    /* the nearest ring wins; within a ring a fixed order of directions */
+    const seat = nearestTrunkSeat(0, 0, 3, x => x >= 0.7);
+    expect(seat[0]).toBeCloseTo(0.75, 9);
+    expect(seat[1]).toBeCloseTo(0, 9);
+    expect(nearestTrunkSeat(0, 0, 0.2, () => true)).toBe(null);
+    expect(nearestTrunkSeat(0, 0, 3, () => false)).toBe(null);
   });
 
   it('draws one instance per tree record on the visible ground and reports the base mismatch', async () => {
