@@ -174,5 +174,14 @@
       "veckefjarden",
       "visby"
     ]
+  },
+  "standaloneMainComparison": {
+    "baseSha": "0a7566855ba1e11db753ae1058ec0240883a6ead",
+    "comparison": "Decode each of the 16 indexed GPK files, build the published map course, run hazardsAhead on every selected tee and its played route without a five-row cutoff. Compare water distance, carry, side and uncertainty in order.",
+    "holes": 252,
+    "teeRoutes": 1098,
+    "teeRoutesWithWater": 470,
+    "changes": 0,
+    "limits": "Tee origins only. The R4 reference pack contains more detailed bank data than public Tjusta on this main revision. The normal native release check still applies."
   }
 }
