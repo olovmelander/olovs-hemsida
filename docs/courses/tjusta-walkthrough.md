@@ -93,6 +93,12 @@ The 7 December candidate `26c51e2cf8f8` completed all 780 steps in four local Wo
   0.83, 0.67 and 0.04 m and have 4 m horizontal uncertainty. Three surveyed directions to two identifiable
   road junctions locate the road centres within 1.3–3.3 m on the photos. Approval of sub-metre alignment
   still needs survey points distributed across the playing ground. [Station records and residuals](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
+- **One tree in three is not found in groups and along forest edges.** On the eight spent plots that no
+  setting was chosen on, the tree candidate finds 61 of 86 marked single trees outside the woods (70.9%): 22 of
+  32 in groups, 28 of 42 on edges, and 19 of 34 broadleaf trees. The 14 plots the settings were chosen on read
+  92.8%, which flatters it. Free-standing trees are found on both sets, 17 of 17. The laser was flown in April 2021, before the leaves, and shows a broadleaf
+  crown as bare branches. The fresh release test would fail on recall, so it stays closed.
+  [Counts by plot and kind of tree](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json)
 - **Nobody can say which trees still stand on 10.6 ha of logged ground.** That ground was closed forest on the
   April 2021 laser and is not standing forest on the June 2025 photo: mostly the thinned wood west of holes 10
   to 12, and a patch east of hole 5. 3.7 ha of it lies beside play. The tree candidate draws 1,395 trees there,
@@ -516,6 +522,29 @@ On the development plots the uncertain ground is the thinned plot, the felled pl
 | Outside the woods | 129 | 17 | 10 | 88.4% | 92.8% |
 | Inside the woods | 37 | 13 | 3 | 74.0% | 92.5% |
 
-Outside the woods three extra trees too many stand between this candidate and 90%. Inside the woods the rule draws a quarter more trees than were marked. A round marked from now on does not count those one by one. It judges them against a forest outline two independent readers trace, and these plots have none. The fresh release test stays closed until the single trees outside the woods reach 90% on both measures.
+Inside the woods the rule draws a quarter more trees than were marked. A round marked from now on does not count those one by one. It judges them against a forest outline two independent readers trace, and these plots have none.
+
+These 14 plots flatter the candidate. The detector was searched on them, round r2 fitted its photo test on them, and every screen since was judged on them. Round r2 also had eight held-out plots, all beside play, spent when it was scored on 6 December. Nothing was chosen on those. Counted the same way, the candidate finds far fewer of their trees.
+
+| Single trees outside the woods | Matched | Extra | Missed | Precision | Recall |
+|---|---|---|---|---|---|
+| The 14 plots the settings were chosen on | 129 | 17 | 10 | 88.4% | 92.8% |
+| The eight other spent plots | 61 | 7 | 25 | 89.7% | 70.9% |
+| All 22 | 190 | 24 | 35 | 88.8% | 84.4% |
+
+| Found outside the woods, by the readers' own grouping | The 14 | The eight | All 22 |
+|---|---|---|---|
+| Free-standing trees | 15 of 15 | 2 of 2 | 17 of 17 |
+| Trees in a group | 22 of 25 | 22 of 32 | 77.2% |
+| Trees on a forest edge | 38 of 42 | 28 of 42 | 78.6% |
+| Trees in closed canopy outside a wood | 54 of 57 | 9 of 10 | 94.0% |
+| Broadleaf | 53 of 58 | 19 of 34 | 78.3% |
+| Conifer | 68 of 73 | 40 of 48 | 89.3% |
+
+The weak side is finding trees, and the trees not found are mostly broadleaf trees in groups and along edges. The laser was flown in April 2021, before the leaves, and shows those crowns as bare branches. Of the 35 missed trees, 19 have no candidate of any kind within 4 m, and 15 stand beside drawn trees that were all paired with other marks. Round r2 recorded the same on its held-out plots: 72.5% recall, with 18 of 34 broadleaf trees found.
+
+The 24 extra trees were each looked at on the laser and both photo years. Eighteen are one more top on canopy the readers counted as fewer trees: in the fringe of dense forest, in groups and on edges. Four are one-cell crowns under 4 m on ground logged before 2021 that has since regrown. Two were recovered from sparse laser returns beside a crown.
+
+The fresh release test stays closed. It would fail on recall today.
 
 A round that uses the rule declares the uncertain ground and "woods judged as forest" in its plots before anything is marked. Woods the rule drew are not treated as ground a person has already read, so a fresh plot may contain one. The readers still trace the forest's outline and an opening there, and both players' cover and height are measured against them. [Settings, evidence and every count](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) · [How the step works](../tree-placement-workflow.md#dense-woodland-and-recent-clearing)
