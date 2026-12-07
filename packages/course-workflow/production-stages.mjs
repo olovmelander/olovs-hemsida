@@ -147,14 +147,6 @@ async function reviewedVegetation(ctx, out) {
     campaigns: readPinned(ctx.root, c.campaigns), rows: parseCandidateCsv(fs.readFileSync(pinned(ctx.root, r.candidates), 'utf8')),
     scope: r.scope, residual: { raster, labels: labels.values }, geometry, ground: target,
     readAsset: async url => ground.resources.get(url) ?? asset(ctx, 'apps/golf/public', url), review: r.review });
-  // A direct production run can bypass pin-production. Check the existing player in that case.
-  const reference = c.identityBaseline ?? ctx.config.baselineGround ?? publishedTreeBaseline(ctx.root, ctx.groundId);
-  if (reference) {
-    const control = c.identityBaseline || ctx.config.baselineGround ? priorTrees : baselineTrees(ctx.root, reference);
-    const comparison = treeIdentityComparison(control, result.records);
-    assert.equal(comparison.renumbered, 0, `${comparison.renumbered} unchanged tree locations received different IDs. Pin the preceding published registry with pin-production.mjs --ground ${ctx.groundId} --tree-baseline ${reference.sha256}, then configure and rebuild.`);
-    result.evidence.identityComparison = { baseline: reference.sha256, ...comparison };
-  }
   assert.equal(result.evidence.records.baseHeightMisses.length, 0, 'candidate tree bases missing terrain');
   writeCompilation(safePath(ctx.root, out), result);
   writeJson(ctx.root, `${out}/review-status.json`, { geographicApproval: false, mode: c.reviewMode, notes: c.reviewNote,
@@ -183,6 +175,14 @@ async function vegetation(ctx, out) {
     campaigns: readPinned(ctx.root, c.campaigns), rasters, geometry, ground,
     readAsset: async url => ground.resources.get(url), previousRecords: priorTrees,
     machineReview: MACHINE_REVIEW_RULES });
+  // A direct production run can bypass pin-production. Check the existing player in that case.
+  const reference = c.identityBaseline ?? ctx.config.baselineGround ?? publishedTreeBaseline(ctx.root, ctx.groundId);
+  if (reference) {
+    const control = c.identityBaseline || ctx.config.baselineGround ? priorTrees : baselineTrees(ctx.root, reference);
+    const comparison = treeIdentityComparison(control, result.records);
+    assert.equal(comparison.renumbered, 0, `${comparison.renumbered} unchanged tree locations received different IDs. Pin the preceding published registry with pin-production.mjs --ground ${ctx.groundId} --tree-baseline ${reference.sha256}, then configure and rebuild.`);
+    result.evidence.identityComparison = { baseline: reference.sha256, ...comparison };
+  }
   assert.equal(result.evidence.records.baseHeightMisses.length, 0, 'candidate tree bases missing terrain');
   // Preserve unrelated classes as records and recompile; never replace a mixed registry with trees alone.
   const other = previous.filter(r => r.class !== 'tree');
