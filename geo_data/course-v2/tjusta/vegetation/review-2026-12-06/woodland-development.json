@@ -316,5 +316,13 @@
     }
   },
   "broHofDifference": "Two map-only representative centres fall outside the detailed terrain atlas on both routings.",
+  "southernTimberCameraCheck": {
+    "hole": 10,
+    "ground": "1122f349d90fc4ab1c2dc8acd861a9d5b4fc5929109329210d91f227b5d45b0c",
+    "gameViews": "docs/courses/images/tjusta-h10-woodland-opening.jpg",
+    "observation": "The near-vertical cameras in both players show foliage across the southern timber polygon. The unshifted June 2025 ground image shows exposed stacked timber there.",
+    "registeredSourceLimit": "At the roughly 24 m historical crown height the June displacement is about 3.1 m west and 0.9 m south. This block uses a filled displacement estimate. The two April 2021 laser summits are offset from the candidate centres. The matched views establish a canopy-shape or persistence fault, but cannot attribute it to removal of a particular trunk.",
+    "disposition": "Retain the two adjacent tree identities for review against independent dated canopy evidence. Keep the failed opening in Course Doctor."
+  },
   "qualification": "Retain the individual placement gate. Fresh independent structural outlines and individual qualification are outstanding."
 }

@@ -80,7 +80,9 @@ export function encodeStandField({ width, height, cellMetres, fraction, meanHeig
 
 export function decodeStandField(payload, standField) {
   const bytes = byteView(payload);
-  if (![1, 2].includes(standField.standRegistryVersion)) throw Error('unsupported stand registry version');
+  if (standField.standRegistryVersion !== undefined && ![1, 2].includes(standField.standRegistryVersion)) {
+    throw Error('unsupported stand registry version');
+  }
   const count = dimensions(standField.width, standField.height);
   if (bytes.byteLength !== count * STAND_FIELD_BYTES_PER_SAMPLE) {
     throw new RangeError(`stand field payload has ${bytes.byteLength} bytes; expected ${count * STAND_FIELD_BYTES_PER_SAMPLE}`);
