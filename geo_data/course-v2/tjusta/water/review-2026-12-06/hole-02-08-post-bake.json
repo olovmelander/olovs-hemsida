@@ -1,0 +1,520 @@
+{
+  "basis": "Four ordinary native release-route archives. The three surveyed captures use the same view specification; the initial archive has an earlier specification. Separate same-spot H02 ray and H08 tee controls verified that the two particular original cameras were reproduced. Each raw photo digest is checked against its report. Companion on/off and terrain-ray controls bind to the same surveyed pack and identical height, surface, object and stand tile records.",
+  "postBakeMarkerSha256": "e54fbc29e9ba6f0ea6c212d52373edee7fc10fda363a6ff52fe26b14fc960c43",
+  "registeredGround": {
+    "before": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+    "after": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+    "differentGroundManifestFields": [
+      "sourceManifestSha256"
+    ],
+    "identicalTiles": 469,
+    "identicalLayerTypes": [
+      "terrain",
+      "surface",
+      "objects",
+      "stands"
+    ]
+  },
+  "states": [
+    {
+      "phase": "old",
+      "archive": "e10cd314d426-JKlqYr",
+      "reportSha256": "b8630ee261b2f74087364f6d92cf87b83989b4cf822d69b0d2f73d438c2b1418",
+      "candidateDigest": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+      "rendererBuild": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5",
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "ground": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+      "imageSha256": {
+        "tjusta-h02-top.jpg": "f5c168c8963d900a78fa726af3d1abdabc4294d0eb2e5978ca75ed6f415d0e78",
+        "tjusta-h02-map.jpg": "acf544021270a7d8a925468dae48cd97f3edbb843ad574b2fc104fa821719d82",
+        "tjusta-h08-tee.jpg": "648d1eff4f13eba0b010c0d0d695a92833b099470c329e0c59baef963f929746",
+        "tjusta-h08-map.jpg": "19e508b399fb7fa3bf053e453e3b441c3217e3a34a81eded038bced909d8d1e9"
+      },
+      "viewSpecification": "bced6edb89069e9d759c0ac609d37fa4ed7db0d71383ce6c1332cb0d7734cd88",
+      "blueH2Left100x540": 1104,
+      "blueAdjacentH2Ground25x25": 0
+    },
+    {
+      "phase": "surveyedBeforeSourceRegistration",
+      "archive": "575ebcf15689-RwwPvs",
+      "reportSha256": "48d895cf2973cad63ae4d324b5c58ce6a9275de1c3a7d5334a70352608140a3e",
+      "candidateDigest": "575ebcf156892295b60eb5c01f191f2cd006c293a9f3cc99e88f0427a30917f3",
+      "rendererBuild": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+      "imageSha256": {
+        "tjusta-h02-top.jpg": "fa03deea90cd5d9100a2dcdd96e400408a51b80ab3cc6aadcc249066608c4bd3",
+        "tjusta-h02-map.jpg": "f72767faafc4ef349fe7177625ffbd53e27aef85c985c9333bb9f22620c3c21a",
+        "tjusta-h08-tee.jpg": "6edf7dc4ca80716084b80363a0bd3671e8fe8eec393931852f5763993ae5fbed",
+        "tjusta-h08-map.jpg": "91ecfa2e68b0f3f7fd48bfd16c0a6fc825bce75827131291595a5ede440d6816"
+      },
+      "viewSpecification": "378db92b34b3d0ca2f7bf8e195ad74a65fc62c2aa76ec1b269b899826a6da880",
+      "blueH2Left100x540": 0,
+      "blueAdjacentH2Ground25x25": 0
+    },
+    {
+      "phase": "registeredBeforeBake",
+      "archive": "e4d7b540c2d5-1d0vT7",
+      "reportSha256": "8afce1d9016a3c340ba0bd17320f826cb86781e96d82edc07319ff0104d18a79",
+      "candidateDigest": "e4d7b540c2d51c51119c6596709872b55dd583f02a77437458f795d1dc8f1448",
+      "rendererBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "ground": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+      "imageSha256": {
+        "tjusta-h02-top.jpg": "f5f4dfcefc5effbdd1b4eb05e3d5ad010056139fe52573ec4b599a74bd509433",
+        "tjusta-h02-map.jpg": "810d3e25b606f794213323b24a7eceada684d01417ab5e9317a7c9a2c3a2c183",
+        "tjusta-h08-tee.jpg": "9a4e24e9a4c50fb0325b440ab8f42a6c1fc43c717ff2bb18bb18a583935a9d0a",
+        "tjusta-h08-map.jpg": "eed182136cd7c900f2984abb79028165df5295b5968bc2a2091e623e3d564145"
+      },
+      "viewSpecification": "378db92b34b3d0ca2f7bf8e195ad74a65fc62c2aa76ec1b269b899826a6da880",
+      "blueH2Left100x540": 0,
+      "blueAdjacentH2Ground25x25": 0
+    },
+    {
+      "phase": "registeredAfterBake",
+      "archive": "e5bc363c2512-2GSBRI",
+      "reportSha256": "b90ae0faa59d5af17735a751b7d99d8c5e207fc937087cbbb47edd7d083c5f62",
+      "candidateDigest": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+      "rendererBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "ground": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+      "imageSha256": {
+        "tjusta-h02-top.jpg": "c1b5aa29618a3bea2c272529aef9c3f138a3d89370aee2218c70813caf695e75",
+        "tjusta-h02-map.jpg": "93274b4aefd0b9c3054f054bf6188283fc54622aca19c61392c638e0c54bccc2",
+        "tjusta-h08-tee.jpg": "4a8cab8f4d85efdd50c11b4f9bc8ca1f4a28d3026f3a093c620f7810022cb1c9",
+        "tjusta-h08-map.jpg": "5c654245de7144e0bd74e00bc1c70d4e8b8cd19db27a86c1c368598cd3857aa3"
+      },
+      "viewSpecification": "378db92b34b3d0ca2f7bf8e195ad74a65fc62c2aa76ec1b269b899826a6da880",
+      "blueH2Left100x540": 0,
+      "blueAdjacentH2Ground25x25": 0
+    }
+  ],
+  "sameCameraCrossCheck": {
+    "h02-top": {
+      "originalToFinal": [
+        {
+          "nativePixelBox": [
+            275,
+            160,
+            346,
+            230
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.96051
+        },
+        {
+          "nativePixelBox": [
+            655,
+            391,
+            727,
+            461
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99847
+        },
+        {
+          "nativePixelBox": [
+            1001,
+            250,
+            1074,
+            320
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99292
+        }
+      ],
+      "surveyedToFinal": [
+        {
+          "nativePixelBox": [
+            275,
+            160,
+            346,
+            230
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.96705
+        },
+        {
+          "nativePixelBox": [
+            655,
+            391,
+            727,
+            461
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99851
+        },
+        {
+          "nativePixelBox": [
+            1001,
+            250,
+            1074,
+            320
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99328
+        }
+      ],
+      "registeredPreBakeToFinal": [
+        {
+          "nativePixelBox": [
+            275,
+            160,
+            346,
+            230
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.96882
+        },
+        {
+          "nativePixelBox": [
+            655,
+            391,
+            727,
+            461
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99871
+        },
+        {
+          "nativePixelBox": [
+            1001,
+            250,
+            1074,
+            320
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99325
+        }
+      ]
+    },
+    "h08-tee": {
+      "originalToFinal": [
+        {
+          "nativePixelBox": [
+            96,
+            328,
+            168,
+            398
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99746
+        },
+        {
+          "nativePixelBox": [
+            233,
+            533,
+            305,
+            603
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99677
+        },
+        {
+          "nativePixelBox": [
+            932,
+            521,
+            1004,
+            591
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99883
+        }
+      ],
+      "surveyedToFinal": [
+        {
+          "nativePixelBox": [
+            96,
+            328,
+            168,
+            398
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99728
+        },
+        {
+          "nativePixelBox": [
+            233,
+            533,
+            305,
+            603
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99643
+        },
+        {
+          "nativePixelBox": [
+            932,
+            521,
+            1004,
+            591
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99784
+        }
+      ],
+      "registeredPreBakeToFinal": [
+        {
+          "nativePixelBox": [
+            96,
+            328,
+            168,
+            398
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99816
+        },
+        {
+          "nativePixelBox": [
+            233,
+            533,
+            305,
+            603
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99751
+        },
+        {
+          "nativePixelBox": [
+            932,
+            521,
+            1004,
+            591
+          ],
+          "shiftXY": [
+            0,
+            0
+          ],
+          "normalizedCorrelation": 0.99885
+        }
+      ]
+    }
+  },
+  "eighthPlanner": [
+    {
+      "refs": "309a2baf",
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "frame": [
+        "groundId",
+        "toWorld",
+        "toPack",
+        "rotationRadians",
+        "verticalDatumOffsetMetres"
+      ],
+      "tee": {
+        "point": [
+          249.97,
+          589.45
+        ],
+        "metres": 310
+      },
+      "water": [
+        {
+          "kind": "water",
+          "at": [
+            122.82262264762724,
+            563.4847401605022
+          ],
+          "front": 129.7715311080181,
+          "carry": 130.9721176944832,
+          "openWater": false,
+          "side": "mitt",
+          "epsg3006": [
+            669253.3226226476,
+            6610687.01525984
+          ],
+          "distanceToPlayedLineM": 1.4210854715202004e-14,
+          "distanceToSurveyedCrossingM": 0.5914402156839311
+        }
+      ],
+      "rows": [
+        {
+          "id": "w293867826",
+          "ends": [
+            [
+              24.35,
+              647.9
+            ],
+            [
+              173.54,
+              453.18
+            ]
+          ],
+          "hazards": [
+            {
+              "kind": "water",
+              "at": [
+                122.82262264762724,
+                563.4847401605022
+              ],
+              "front": 129.7715311080181,
+              "carry": 130.9721176944832,
+              "openWater": false,
+              "side": "mitt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refs": "52001cce",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "frame": [
+        "groundId",
+        "toWorld",
+        "toPack",
+        "rotationRadians",
+        "verticalDatumOffsetMetres"
+      ],
+      "tee": {
+        "point": [
+          249.97,
+          589.45
+        ],
+        "metres": 310
+      },
+      "water": [
+        {
+          "kind": "water",
+          "at": [
+            128.07302306337922,
+            552.6932361638723
+          ],
+          "front": 127.3182338629936,
+          "carry": null,
+          "side": "höger",
+          "epsg3006": [
+            669258.5730230634,
+            6610697.806763836
+          ],
+          "distanceToPlayedLineM": 11.623808619935044,
+          "distanceToSurveyedCrossingM": 12.148573495092371
+        }
+      ],
+      "rows": [
+        {
+          "id": "w293867826",
+          "ends": [
+            [
+              24.35,
+              647.9
+            ],
+            [
+              84.3,
+              597.23
+            ]
+          ],
+          "hazards": []
+        },
+        {
+          "id": "eighth-grassed-crossing",
+          "status": "no-distinct-open-water",
+          "ends": [
+            [
+              84.3,
+              597.23
+            ],
+            [
+              119.84,
+              565.75
+            ]
+          ],
+          "hazards": []
+        },
+        {
+          "id": "eighth-vegetated-channel",
+          "status": "vegetated-channel",
+          "ends": [
+            [
+              120.31,
+              566.24
+            ],
+            [
+              127.45,
+              552.59
+            ]
+          ],
+          "hazards": []
+        },
+        {
+          "id": "w293867826-from-142",
+          "ends": [
+            [
+              127.58,
+              552.61
+            ],
+            [
+              173.54,
+              453.18
+            ]
+          ],
+          "hazards": [
+            {
+              "kind": "water",
+              "at": [
+                128.07302306337922,
+                552.6932361638723
+              ],
+              "front": 127.3182338629936,
+              "carry": null,
+              "side": "höger"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eighthInterpretation": "The historical 130–131 m badge was a crossing of the mapped water strip. The surveyed 127 m badge has no carry distance. It measures the nearest point of the retained downstream reach beginning at source station 142 m, 11.62 m right of the played line and 12.15 m from the actual route crossing. The two surveyed sections provide no water badge. The normal Detailed tee sightline remains behind terrain; the map close-up with only the navigation overlay hidden directly tests its actual water texels. Visibility under the downstream crowns is unknown.",
+  "comparisonSha256": "756f8cbcb2f62a7ecef5fd921f396a3c7ad643c97af079a78c530f1091880b52"
+}
