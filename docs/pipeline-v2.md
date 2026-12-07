@@ -771,4 +771,8 @@ The roof-colour parity rehearsal reports each ground separately and exercises th
 
 Run `pnpm deploy:cloudflare` to publish remote main manually. The root and Worker package commands both dispatch the ordinary Cloudflare workflow through the authenticated GitHub CLI and wait for its exact result. That workflow checks course evidence, tests the release, binds the deployed Git revision and checks the public site.
 
-A photographed landmark that shapes a golf shot can be recorded in the ground’s `vegetation/landmarks.json`. Course Doctor checks coordinates against individual tree records in the registered ground. Promotion also checks the staged records when moving to reviewed tree placement. A missed crown or a tree on a confirmed lamp post names the coordinate and fails its check. The ordinary unseen-crown benchmark still measures the whole placement method.
+A photographed landmark that shapes a golf shot can be recorded in the ground’s `vegetation/landmarks.json`. Missing crowns and trees on confirmed open ground fail their individual checks. The independent placement benchmark covers the wider population.
+
+| Stage | Tree placement check | Tjusta and Bro Hof controls |
+|---|---|---|
+| 5 and 7 | The vegetation compiler validates photo-confirmed, isolated laser crowns. Course Doctor shows the registered and validated candidate positions. The quality gate measures distinct trees and open controls in the actual detailed and map planters. | The old first-hole population lost one of a pair and the detailed apron concealed a third-green evergreen. Both Bro Hof routings retain their car-park tree and exclude both lamp posts. [Workflow and commands](tree-placement-workflow.md#isolated-crowns-in-the-rough) |

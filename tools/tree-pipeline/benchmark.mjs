@@ -39,7 +39,8 @@ import { nativeBrightness, photoValley } from './relief.mjs';
 import { crownSubtypeFeatures, packPixel, writeSubtypeRule } from './subtype.mjs';
 import { HELD_OUT_GATE, assertHeldOutUnseen, evaluateGate, ownerExceptionFor, pendingApprovalFor, publicationVerdict, staleExceptions } from './gate.mjs';
 import { loadMosaic, loadRaster, openCampaignPacks } from './panels.mjs';
-import { publishedPopulation } from './published-population.mjs';
+import { publishedGround, publishedPopulation } from './published-population.mjs';
+import { checkGroundQuality } from '../check-course-quality.mjs';
 import { writeReceipt } from './receipts.mjs';
 import { buildingMask, buildingRings, playGeometry } from './geometry.mjs';
 import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_PRECISION, SPLIT_DEFAULTS, SPLIT_SEARCH, SPLIT_TUNE_GRID, centresNear, combinations, confirmedFromPrepared, loadPhotoCrowns, photoCentres, splitFromPrepared, typicalCrownRadius } from './photo-fusion.mjs';
@@ -889,12 +890,38 @@ function predictorFor(ctx, roundConfig, lock, { chm, entries, referee }) {
     : w => newDetector(crop(chm, w.bbox), lock.selected.parameters, { position: lock.selected.position });
 }
 
-function score(ctx, reference, lock, lockSha256) {
+/** Sample the real two player planters at full near LOD. The matching halo
+ * admits nearby crowns; scoreWindows counts extras only inside each plot. */
+export function samplePlayerPopulation(ctx, reference) {
+  const halo = reference.windows.matchingRule?.radiusMetres ?? 4;
+  const treePlots = reference.windows.windows.map(({ id, bbox: [w, s, e, n] }) =>
+    ({ id, bbox: [w - halo, s - halo, e + halo, n + halo] }));
+  const { summary } = checkGroundQuality({ groundId: ctx.groundId, repoRoot: ctx.root, publicRoot: ctx.paths.publicDir, treePlots });
+  const methods = {};
+  for (const course of summary.courses) {
+    const plots = course.drawProof?.trees?.plots;
+    if (!plots || treePlots.some(p => !plots[p.id])) throw Error(course.slug + ': missing tree placement plots');
+    for (const mode of ['map', 'detailed']) {
+      const byWindow = new Map(treePlots.map(({ id }) =>
+        [id, plots[id][mode].sort((a, b) => a.easting - b.easting || a.northing - b.northing || a.height - b.height || a.radius - b.radius)]));
+      methods['player-' + mode + ':' + course.slug] = byWindow;
+    }
+  }
+  const names = Object.keys(methods).sort();
+  if (!names.length) throw Error(ctx.groundId + ': missing playable routings');
+  const hash = crypto.createHash('sha256');
+  for (const name of names) hash.update(JSON.stringify([name, [...methods[name]]]));
+  return { methods, names, sha256: hash.digest('hex') };
+}
+
+function score(ctx, reference, lock, lockSha256, playerPopulation) {
   const chm = loadRaster(ctx, 'chm-pitfree-050');
   const legacy = loadRaster(ctx, 'chm-legacy-100');
   const m21 = loadMosaic(ctx, ctx.leafOff.key);
   const windows = reference.windows.windows;
   const all = windows.map(w => w.bbox).reduce((a, b) => [Math.min(a[0], b[0]) - 10, Math.min(a[1], b[1]) - 10, Math.max(a[2], b[2]) + 10, Math.max(a[3], b[3]) + 10]);
+  if (lock.populationGroundManifest && lock.populationGroundManifest !== ctx.config.published.baselineGroundManifest)
+    throw Error('The comparison ground changed after tuning. Freeze it in a fresh round before scoring.');
   const published = publishedPopulation(ctx, { bbox: all, groundManifestUrl: ctx.config.published.baselineGroundManifest });
   const byWindow = fn => new Map(windows.map(w => [w.id, fn(w)]));
   const entries = new Map(prepareWindows(windows, chm, m21).map(e => [e.window.id, e]));
@@ -903,6 +930,7 @@ function score(ctx, reference, lock, lockSha256) {
   const methods = {
     'published-individuals': byWindow(() => published.records.map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }))),
     'published-individuals+stands': byWindow(() => [...published.records, ...published.standTrees].map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }))),
+    ...playerPopulation?.methods,
     'current-detector-all-crowns': byWindow(w => currentDetector(crop(legacy, w.bbox))),
   };
   /* every earlier round with a lock, under the name later rounds compare it by */
@@ -917,6 +945,7 @@ function score(ctx, reference, lock, lockSha256) {
   const roles = Object.fromEntries(ctx.round.roles.map(role => [role, windows.filter(w => w.role === role).map(w => w.id)]));
   const out = { schemaVersion: 1, kind: 'tree-benchmark', round: ctx.round.id, scoredAt: new Date().toISOString(), referenceLock: reference.lock.hashes, detectorLockSha256: lockSha256, comparedLocks, publishedGroundManifest: published.groundManifestUrl, matchingRule: reference.windows.matchingRule,
     gate: { precision: HELD_OUT_GATE.precision, recall: HELD_OUT_GATE.recall, minimumScoredCrowns: HELD_OUT_GATE.minimumScoredCrowns, on: `${ctx.round.evaluationRole} (unseen held-out)`, method: ctx.round.methodName }, roles, results: {} };
+  if (playerPopulation) out.playerPopulation = { methods: playerPopulation.names, sha256: playerPopulation.sha256 };
   for (const [name, predictions] of Object.entries(methods)) {
     out.results[name] = {};
     for (const [role, ids] of Object.entries(roles)) {
@@ -943,6 +972,45 @@ function score(ctx, reference, lock, lockSha256) {
   return out;
 }
 
+/* Local photographic recoveries change the registered population but do not
+   qualify a detector. Use the existing whole-population comparison on fresh
+   geography, bound to the exact staged object/stand manifest. */
+export function surveyedPopulationGate(ctx, groundManifest, survey, slugs) {
+  const file = benchmarkPathOf(ctx, ctx.round.id), lockFile = lockPathOf(ctx, ctx.round.id);
+  const benchmark = JSON.parse(fs.readFileSync(file, 'utf8')), lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+  if (!groundManifest || benchmark.round !== ctx.round.id || benchmark.detectorLockSha256 !== sha(lockFile) ||
+      lock.populationGroundManifest !== groundManifest || benchmark.publishedGroundManifest !== groundManifest)
+    throw Error(ctx.groundId + ': changed tree population needs an independent score for its exact staged ground on a fresh round');
+  const reference = loadReference(ctx);
+  if (lock.referenceLockSha256 !== reference.lockSha256 || !Object.keys(reference.lock.hashes).every(k => benchmark.referenceLock?.[k] === reference.lock.hashes[k]))
+    throw Error(ctx.groundId + ': reference changed after the population was scored');
+  const plots = reference.windows.windows.filter(w => w.role === ctx.round.evaluationRole);
+  const ids = plots.map(w => w.id);
+  if (!ids.length || JSON.stringify(ids) !== JSON.stringify(benchmark.roles?.[ctx.round.evaluationRole]))
+    throw Error(ctx.groundId + ': independently scored plots differ');
+  const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
+  for (const w of survey.windows) for (const plot of plots) {
+    const [west, south, east, north] = plot.bbox;
+    if (w.west <= east + radius && w.west + w.width * w.spacing >= west - radius &&
+        w.north >= south - radius && w.north - w.height * w.spacing <= north + radius)
+      throw Error(w.id + ': photographic calibration overlaps an evaluation plot');
+  }
+  const modes = lock.playerPopulation?.methods;
+  const expectedModes = slugs.flatMap(slug => ['player-map:' + slug, 'player-detailed:' + slug]).sort();
+  if (!expectedModes.length || JSON.stringify(modes) !== JSON.stringify(expectedModes) ||
+      !/^[a-f0-9]{64}$/.test(lock.playerPopulation.sha256) || lock.playerPopulation.sha256 !== benchmark.playerPopulation?.sha256 ||
+      JSON.stringify(modes) !== JSON.stringify(benchmark.playerPopulation?.methods))
+    throw Error(ctx.groundId + ': both players need independently scored placements frozen before evaluation');
+  for (const methodName of modes) {
+    const gate = evaluateGate(benchmark, { ...ctx.round, methodName });
+    const m = gate.measured;
+    if (gate.status !== 'PASS' || ![m.tp, m.missed, m.extra].every(n => Number.isSafeInteger(n) && n >= 0) || m.tp === 0 ||
+        m.tp / (m.tp + m.extra) < HELD_OUT_GATE.precision || m.tp / (m.tp + m.missed) < HELD_OUT_GATE.recall)
+      throw Error(ctx.groundId + ': ' + methodName + ' misses the independent placement gate');
+  }
+  return { status: 'passed', gate: 'PASS', evidence: ctx.rel(file), populationGroundManifest: groundManifest, modes };
+}
+
 /** The gate report for the active round from its benchmark file. */
 export function gateReport(ctx) {
   const file = benchmarkPathOf(ctx, ctx.round.id);
@@ -962,6 +1030,12 @@ export function gateReport(ctx) {
 }
 
 export async function run(ctx, options) {
+  if (options['population-root']) {
+    const publicDir = path.resolve(ctx.root, options['population-root']);
+    ctx = { ...ctx, paths: { ...ctx.paths, publicDir } };
+    const { groundManifestUrl } = publishedGround(ctx);
+    ctx = { ...ctx, config: { ...ctx.config, published: { ...ctx.config.published, baselineGroundManifest: groundManifestUrl } } };
+  }
   const lockPath = lockPathOf(ctx, ctx.round.id);
   const benchmarkPath = benchmarkPathOf(ctx, ctx.round.id);
   const explicit = options.tune || options.types || options.subtypes || options.score || options.gate;
@@ -974,6 +1048,12 @@ export async function run(ctx, options) {
       assertHeldOutUnseen({ action: 'tune', existing: readJsonIf(benchmarkPath), roundId: ctx.round.id });
       const reference = loadReference(ctx);
       const lock = ctx.round.detector === 'photo-presence' ? tunePhotoPresence(ctx, reference) : ctx.round.detector === 'fused' ? tuneFused(ctx, reference) : ctx.round.detector === 'refined' ? tuneRefined(ctx, reference) : ctx.round.detector === 'typed' ? tuneTyped(ctx, reference) : tuneV2(ctx, reference);
+      // Freeze the comparison population before a fresh round sees its evaluation labels.
+      lock.populationGroundManifest = ctx.config.published.baselineGroundManifest;
+      if (options['population-root']) {
+        const { names, sha256 } = samplePlayerPopulation(ctx, reference);
+        lock.playerPopulation = { methods: names, sha256 };
+      }
       fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
       writeReceipt(ctx, 'benchmark-tune', { inputs: [ctx.reviewFile(ctx.sampleFile('reference-lock')), path.join(ctx.paths.rasters, 'chm-pitfree-050.bin')], outputs: [lockPath], perRound: true, result: { detector: ctx.round.detector, calibration: lock.selected.calibration } });
       messages.push(`tuned ${ctx.round.detector} on calibration windows only: ${JSON.stringify(lock.selected.calibration)}`);
@@ -1000,7 +1080,10 @@ export async function run(ctx, options) {
       if (lock.referenceLockSha256 !== reference.lockSha256) throw new Error(`the detector lock of round ${ctx.round.id} belongs to another reference`);
       const existing = readJsonIf(benchmarkPath);
       assertHeldOutUnseen({ action: 'score', existing, lockSha256, roundId: ctx.round.id });
-      const out = score(ctx, reference, lock, lockSha256);
+      const population = lock.playerPopulation || options['population-root'] ? samplePlayerPopulation(ctx, reference) : null;
+      if (population && population.sha256 !== lock.playerPopulation?.sha256)
+        throw Error('Player placements changed after tuning. Freeze both modes on a fresh round before scoring.');
+      const out = score(ctx, reference, lock, lockSha256, population);
       if (existing) {
         /* the same lock on the same sample: a reproduction. Keep the recorded
            file (an owner exception may pin its bytes); differing results mean

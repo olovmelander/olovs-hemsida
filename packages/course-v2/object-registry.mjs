@@ -10,6 +10,12 @@ export const OBJECT_REGISTRY_CLASSES = Object.freeze([
   'tree',
 ]);
 
+// A laser-derived crown confirmed individually on dated photographs. Its source
+// retains the laser campaign and distinguishes it from conventional survey records.
+export const ISOLATED_CROWN_SOURCE = 'photo-confirmed-laser-';
+export const isSurveyedIsolatedCrown = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
+  record.sourceId?.startsWith(ISOLATED_CROWN_SOURCE);
+
 export const OBJECT_PLACEMENT_METHODS = Object.freeze([
   'derived-lidar',
   'digitized',

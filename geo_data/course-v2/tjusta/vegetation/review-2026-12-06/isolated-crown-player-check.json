@@ -1,0 +1,742 @@
+{
+  "date": "2026-12-07",
+  "ground": "tjusta",
+  "scope": "Near-play tree locations at full detail. Local native previews used startup=0 and the staged ground. The two open controls are evaluated against individuals and stand trees.",
+  "sourceSurvey": "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
+  "hole1": {
+    "laserPeakSeparationMetres": 15.04,
+    "knownOpenMetresBetweenCanopies": 6.04,
+    "cloudflare": {
+      "map": {
+        "trees": [
+          [
+            669257.323,
+            6611536.817
+          ]
+        ],
+        "packSha256": "e1d711dbaaafba6dd3cb72710f48895995617069c2870f4c316a950e74b74ffd",
+        "groundManifest": "ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json"
+      },
+      "detailed": {
+        "trees": [
+          [
+            669257.32,
+            6611536.82
+          ]
+        ],
+        "packSha256": "e1d711dbaaafba6dd3cb72710f48895995617069c2870f4c316a950e74b74ffd",
+        "groundManifest": "ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json"
+      }
+    },
+    "registered": {
+      "map": {
+        "trees": [
+          [
+            669257.323,
+            6611536.817
+          ]
+        ],
+        "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "groundManifest": "ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json"
+      },
+      "detailed": {
+        "trees": [
+          [
+            669257.32,
+            6611536.82
+          ]
+        ],
+        "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "groundManifest": "ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json"
+      }
+    },
+    "rebuilt": {
+      "map": {
+        "trees": [
+          [
+            669257.323,
+            6611536.817
+          ],
+          [
+            669271.551,
+            6611545
+          ]
+        ],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json"
+      },
+      "detailed": {
+        "trees": [
+          [
+            669257.32,
+            6611536.82
+          ],
+          [
+            669271.55,
+            6611545
+          ]
+        ],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json"
+      }
+    },
+    "comparison": "docs/courses/images/tjusta-h01-tree-pair-player-comparison.jpg",
+    "wholeHole": "docs/courses/images/tjusta-h01-tree-overview.jpg"
+  },
+  "hole3": {
+    "oldEngineOnCorrectedRegistry": {
+      "map": {
+        "trees": [
+          [
+            669671,
+            6611924
+          ]
+        ],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-f554dbeb99d4891e15bc6d93cd4aa43de6f65e35356315fb4c4e07ad503e1416.json"
+      },
+      "detailed": {
+        "trees": [],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-f554dbeb99d4891e15bc6d93cd4aa43de6f65e35356315fb4c4e07ad503e1416.json"
+      }
+    },
+    "rebuilt": {
+      "map": {
+        "trees": [
+          [
+            669671,
+            6611924
+          ]
+        ],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json"
+      },
+      "detailed": {
+        "trees": [
+          [
+            669671,
+            6611924
+          ]
+        ],
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "groundManifest": "ground-v2-5d540e3a9faf9c9202d754ee1a522cd742bf00487cce13b7e55c6b25977db6d9.json"
+      }
+    },
+    "reason": "A synthetic 13 m apron suppressed a source-confirmed conifer on mapped rough, 5.47 m outside the green."
+  },
+  "identity": {
+    "retained": 9243,
+    "moved": 0,
+    "missing": 0,
+    "added": [
+      "tree-tjusta-009278",
+      "tree-tjusta-009279"
+    ]
+  },
+  "nativePlacement": {
+    "tjusta": {
+      "detailed": [
+        {
+          "id": "hole-03-east-green",
+          "expect": "tree",
+          "easting": 669670.75,
+          "northing": 6611924.75,
+          "ok": true,
+          "treeId": "tree-tjusta-009279",
+          "distanceMetres": 0.7905694150420949
+        },
+        {
+          "id": "hole-01-southwest",
+          "expect": "tree",
+          "easting": 669257.25,
+          "northing": 6611539.25,
+          "ok": true,
+          "treeId": "tree-tjusta-004472",
+          "distanceMetres": 2.4340949038480293
+        },
+        {
+          "id": "hole-01-northeast",
+          "expect": "tree",
+          "easting": 669271.25,
+          "northing": 6611544.75,
+          "ok": true,
+          "treeId": "tree-tjusta-009278",
+          "distanceMetres": 0.39128122876844507
+        },
+        {
+          "id": "hole-03-open-putting-surface",
+          "expect": "no-tree",
+          "easting": 669658,
+          "northing": 6611928,
+          "ok": true,
+          "treeId": null,
+          "distanceMetres": null
+        },
+        {
+          "id": "hole-01-open-rough",
+          "expect": "no-tree",
+          "easting": 669245,
+          "northing": 6611515,
+          "ok": true,
+          "treeId": null,
+          "distanceMetres": null
+        }
+      ],
+      "map": [
+        {
+          "id": "hole-03-east-green",
+          "expect": "tree",
+          "easting": 669670.75,
+          "northing": 6611924.75,
+          "ok": true,
+          "treeId": "tree-tjusta-009279",
+          "distanceMetres": 0.7905694150420949
+        },
+        {
+          "id": "hole-01-southwest",
+          "expect": "tree",
+          "easting": 669257.25,
+          "northing": 6611539.25,
+          "ok": true,
+          "treeId": "tree-tjusta-004472",
+          "distanceMetres": 2.4341087548368194
+        },
+        {
+          "id": "hole-01-northeast",
+          "expect": "tree",
+          "easting": 669271.25,
+          "northing": 6611544.75,
+          "ok": true,
+          "treeId": "tree-tjusta-009278",
+          "distanceMetres": 0.39127728480005636
+        },
+        {
+          "id": "hole-03-open-putting-surface",
+          "expect": "no-tree",
+          "easting": 669658,
+          "northing": 6611928,
+          "ok": true,
+          "treeId": null,
+          "distanceMetres": null
+        },
+        {
+          "id": "hole-01-open-rough",
+          "expect": "no-tree",
+          "easting": 669245,
+          "northing": 6611515,
+          "ok": true,
+          "treeId": null,
+          "distanceMetres": null
+        }
+      ]
+    },
+    "broHofControls": {
+      "bro-hof-castle": {
+        "detailed": 3,
+        "map": 3
+      },
+      "bro-hof-stadium": {
+        "detailed": 3,
+        "map": 3
+      }
+    },
+    "unchangedMapExclusions": 24,
+    "nearPlayTreeDifferencesAfterRegeneration": 0,
+    "otherStagedQualityErrors": [
+      "tjusta: published detailed water preparation missing"
+    ]
+  },
+  "retrospectiveTreePlacement": {
+    "round": "r2",
+    "referenceTreesInEightEvaluationPlots": 109,
+    "stagedAndRegistered": {
+      "registered": {
+        "plotPlacementsSha256": "bfc0661346e1e9ea469fb8966cab5e2cab9aaecde5cdbdb9cf60aa664fb14f68",
+        "stats": {
+          "player-map:tjusta": {
+            "calibration": {
+              "tp": 108,
+              "missed": 122,
+              "extra": 81,
+              "precision": 0.571,
+              "recall": 0.47
+            },
+            "unseen": {
+              "tp": 51,
+              "missed": 58,
+              "extra": 31,
+              "precision": 0.622,
+              "recall": 0.468
+            }
+          },
+          "player-detailed:tjusta": {
+            "calibration": {
+              "tp": 108,
+              "missed": 122,
+              "extra": 81,
+              "precision": 0.571,
+              "recall": 0.47
+            },
+            "unseen": {
+              "tp": 51,
+              "missed": 58,
+              "extra": 31,
+              "precision": 0.622,
+              "recall": 0.468
+            }
+          }
+        }
+      },
+      "staged": {
+        "plotPlacementsSha256": "bfc0661346e1e9ea469fb8966cab5e2cab9aaecde5cdbdb9cf60aa664fb14f68",
+        "stats": {
+          "player-map:tjusta": {
+            "calibration": {
+              "tp": 108,
+              "missed": 122,
+              "extra": 81,
+              "precision": 0.571,
+              "recall": 0.47
+            },
+            "unseen": {
+              "tp": 51,
+              "missed": 58,
+              "extra": 31,
+              "precision": 0.622,
+              "recall": 0.468
+            }
+          },
+          "player-detailed:tjusta": {
+            "calibration": {
+              "tp": 108,
+              "missed": 122,
+              "extra": 81,
+              "precision": 0.571,
+              "recall": 0.47
+            },
+            "unseen": {
+              "tp": 51,
+              "missed": 58,
+              "extra": 31,
+              "precision": 0.622,
+              "recall": 0.468
+            }
+          }
+        }
+      }
+    },
+    "officialDetector": {
+      "matched": 79,
+      "missed": 30,
+      "extra": 8,
+      "precision": 0.908,
+      "recall": 0.725
+    },
+    "purpose": "Diagnosis on previously scored geography. Both repaired sites lie outside the evaluation plots. No new blind evaluation was used."
+  },
+  "nearPlayDiscovery": {
+    "scan": "find-isolated-crowns.mjs",
+    "laserSha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+    "machineCandidates": 66263,
+    "isolatedStandCandidatesInPlayZoneA": 94,
+    "drawnTreeWithinFourMetresInBothPlayers": 38,
+    "missingInBothPlayers": 56,
+    "bothConfirmedSitesRediscovered": true,
+    "firstPhotoCheck": "In the first six locations by distance to a hole line, the distinct 2021 shadow at positions one and four weakens or disappears in later images. At positions three, five and six neighbouring crowns complicate the 2025 reading. Position two at E669620.5 N6611802 shows a persistent shadow without a drawn tree, and needs crown/ground identification. No position from this exploratory screen was planted.",
+    "nextPhotoReview": [
+      {
+        "candidate": "21c038-66100_6675_25/669620.5/6611802",
+        "easting": 669620.501,
+        "northing": 6611802,
+        "distanceToHoleLineMetres": 3.999,
+        "heightMetres": 4.361
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669103.4/6611115",
+        "easting": 669103.427,
+        "northing": 6611115,
+        "distanceToHoleLineMetres": 7.561,
+        "heightMetres": 4.132
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669657.4/6611961",
+        "easting": 669657.443,
+        "northing": 6611961,
+        "distanceToHoleLineMetres": 7.605,
+        "heightMetres": 4.878
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669441.5/6611728.5",
+        "easting": 669441.484,
+        "northing": 6611728.506,
+        "distanceToHoleLineMetres": 10.869,
+        "heightMetres": 5.197
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669314.6/6611180",
+        "easting": 669314.584,
+        "northing": 6611180,
+        "distanceToHoleLineMetres": 11.307,
+        "heightMetres": 9.97
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669315.2/6611202.6",
+        "easting": 669315.232,
+        "northing": 6611202.624,
+        "distanceToHoleLineMetres": 11.52,
+        "heightMetres": 6.108
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669321.5/6611124",
+        "easting": 669321.523,
+        "northing": 6611124,
+        "distanceToHoleLineMetres": 13.352,
+        "heightMetres": 5.419
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669126.5/6610892",
+        "easting": 669126.511,
+        "northing": 6610892,
+        "distanceToHoleLineMetres": 14.425,
+        "heightMetres": 6.91
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668713/6610714.5",
+        "easting": 668713.038,
+        "northing": 6610714.528,
+        "distanceToHoleLineMetres": 15.722,
+        "heightMetres": 6.157
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669367.4/6611222.8",
+        "easting": 669367.373,
+        "northing": 6611222.829,
+        "distanceToHoleLineMetres": 15.958,
+        "heightMetres": 8.691
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669580.7/6611903",
+        "easting": 669580.678,
+        "northing": 6611903,
+        "distanceToHoleLineMetres": 18.325,
+        "heightMetres": 6.456
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669607/6612055",
+        "easting": 669607,
+        "northing": 6612055,
+        "distanceToHoleLineMetres": 18.983,
+        "heightMetres": 4.363
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669608.9/6612034",
+        "easting": 669608.922,
+        "northing": 6612034,
+        "distanceToHoleLineMetres": 21.997,
+        "heightMetres": 8.664
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669687/6611847",
+        "easting": 669687,
+        "northing": 6611847,
+        "distanceToHoleLineMetres": 24.145,
+        "heightMetres": 4.445
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669097.7/6611475.5",
+        "easting": 669097.692,
+        "northing": 6611475.522,
+        "distanceToHoleLineMetres": 25.271,
+        "heightMetres": 6.291
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669149/6611162.5",
+        "easting": 669149,
+        "northing": 6611162.505,
+        "distanceToHoleLineMetres": 26.641,
+        "heightMetres": 4.455
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669114.4/6610551",
+        "easting": 669114.449,
+        "northing": 6610551,
+        "distanceToHoleLineMetres": 27.105,
+        "heightMetres": 3.982
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669418.5/6611721.5",
+        "easting": 669418.517,
+        "northing": 6611721.485,
+        "distanceToHoleLineMetres": 27.158,
+        "heightMetres": 5.754
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669541.4/6611931",
+        "easting": 669541.436,
+        "northing": 6611931,
+        "distanceToHoleLineMetres": 28.228,
+        "heightMetres": 3.697
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669302.1/6611321.8",
+        "easting": 669302.052,
+        "northing": 6611321.768,
+        "distanceToHoleLineMetres": 30.784,
+        "heightMetres": 5.732
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669091.9/6611448",
+        "easting": 669091.916,
+        "northing": 6611447.953,
+        "distanceToHoleLineMetres": 30.871,
+        "heightMetres": 5.843
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668684.8/6610508.9",
+        "easting": 668684.808,
+        "northing": 6610508.863,
+        "distanceToHoleLineMetres": 31.179,
+        "heightMetres": 5.853
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669354/6611211.7",
+        "easting": 669354.042,
+        "northing": 6611211.743,
+        "distanceToHoleLineMetres": 33.294,
+        "heightMetres": 3.414
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668880.5/6611252.2",
+        "easting": 668880.469,
+        "northing": 6611252.175,
+        "distanceToHoleLineMetres": 33.529,
+        "heightMetres": 15.382
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669481.7/6611707.2",
+        "easting": 669481.681,
+        "northing": 6611707.203,
+        "distanceToHoleLineMetres": 34.585,
+        "heightMetres": 6.067
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669222.1/6611000.8",
+        "easting": 669222.064,
+        "northing": 6611000.845,
+        "distanceToHoleLineMetres": 34.919,
+        "heightMetres": 6.145
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669478.9/6611649",
+        "easting": 669478.864,
+        "northing": 6611649.002,
+        "distanceToHoleLineMetres": 34.968,
+        "heightMetres": 9.568
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669697.8/6611923.8",
+        "easting": 669697.774,
+        "northing": 6611923.753,
+        "distanceToHoleLineMetres": 35.9,
+        "heightMetres": 6.506
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669302.5/6611315",
+        "easting": 669302.507,
+        "northing": 6611315,
+        "distanceToHoleLineMetres": 36.622,
+        "heightMetres": 5.426
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669478.6/6611693.2",
+        "easting": 669478.56,
+        "northing": 6611693.212,
+        "distanceToHoleLineMetres": 38.948,
+        "heightMetres": 5.347
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669103/6611502",
+        "easting": 669103,
+        "northing": 6611502,
+        "distanceToHoleLineMetres": 40.358,
+        "heightMetres": 4.369
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668915.2/6610476.1",
+        "easting": 668915.222,
+        "northing": 6610476.141,
+        "distanceToHoleLineMetres": 40.91,
+        "heightMetres": 4.911
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669255/6610855",
+        "easting": 669254.973,
+        "northing": 6610855.012,
+        "distanceToHoleLineMetres": 41.302,
+        "heightMetres": 3.579
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669551.5/6611566",
+        "easting": 669551.484,
+        "northing": 6611566,
+        "distanceToHoleLineMetres": 41.498,
+        "heightMetres": 4.63
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669211.2/6611260.3",
+        "easting": 669211.17,
+        "northing": 6611260.345,
+        "distanceToHoleLineMetres": 44.375,
+        "heightMetres": 5.983
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668952.7/6611307",
+        "easting": 668952.671,
+        "northing": 6611307.001,
+        "distanceToHoleLineMetres": 44.626,
+        "heightMetres": 5.183
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669481.1/6611683.9",
+        "easting": 669481.136,
+        "northing": 6611683.888,
+        "distanceToHoleLineMetres": 45.875,
+        "heightMetres": 5.306
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669677.9/6611796",
+        "easting": 669677.857,
+        "northing": 6611796,
+        "distanceToHoleLineMetres": 46.232,
+        "heightMetres": 4.506
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669211.4/6610907",
+        "easting": 669211.417,
+        "northing": 6610907,
+        "distanceToHoleLineMetres": 47.285,
+        "heightMetres": 6.482
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669242.9/6610864",
+        "easting": 669242.906,
+        "northing": 6610864,
+        "distanceToHoleLineMetres": 48.856,
+        "heightMetres": 6.533
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669172/6611360.5",
+        "easting": 669172.015,
+        "northing": 6611360.494,
+        "distanceToHoleLineMetres": 51.655,
+        "heightMetres": 3.224
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669241/6610853.4",
+        "easting": 669241.045,
+        "northing": 6610853.369,
+        "distanceToHoleLineMetres": 54.752,
+        "heightMetres": 7.613
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669264.7/6611331.9",
+        "easting": 669264.709,
+        "northing": 6611331.894,
+        "distanceToHoleLineMetres": 55.208,
+        "heightMetres": 5.764
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669123/6611541",
+        "easting": 669123,
+        "northing": 6611541,
+        "distanceToHoleLineMetres": 55.968,
+        "heightMetres": 5.691
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669032/6611266.8",
+        "easting": 669032,
+        "northing": 6611266.848,
+        "distanceToHoleLineMetres": 58.229,
+        "heightMetres": 5.394
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669573.5/6611575",
+        "easting": 669573.496,
+        "northing": 6611575,
+        "distanceToHoleLineMetres": 62.389,
+        "heightMetres": 6.73
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669368.6/6611662.7",
+        "easting": 669368.647,
+        "northing": 6611662.739,
+        "distanceToHoleLineMetres": 62.602,
+        "heightMetres": 4.313
+      },
+      {
+        "candidate": "21c038-66100_6675_25/668859.6/6611365.8",
+        "easting": 668859.563,
+        "northing": 6611365.774,
+        "distanceToHoleLineMetres": 63.597,
+        "heightMetres": 10.138
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669125/6611554",
+        "easting": 669125,
+        "northing": 6611554,
+        "distanceToHoleLineMetres": 64.293,
+        "heightMetres": 5.372
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669580/6611607",
+        "easting": 669579.999,
+        "northing": 6611607,
+        "distanceToHoleLineMetres": 65.339,
+        "heightMetres": 3.594
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669361/6611687.4",
+        "easting": 669360.994,
+        "northing": 6611687.359,
+        "distanceToHoleLineMetres": 67.51,
+        "heightMetres": 7.3
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669310/6611264.7",
+        "easting": 669310.01,
+        "northing": 6611264.694,
+        "distanceToHoleLineMetres": 68.302,
+        "heightMetres": 7.298
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669231.8/6610827.5",
+        "easting": 669231.795,
+        "northing": 6610827.532,
+        "distanceToHoleLineMetres": 73.427,
+        "heightMetres": 6.383
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669295/6611670",
+        "easting": 669294.99,
+        "northing": 6611670,
+        "distanceToHoleLineMetres": 81.603,
+        "heightMetres": 5.045
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669057.4/6611231.8",
+        "easting": 669057.444,
+        "northing": 6611231.811,
+        "distanceToHoleLineMetres": 82.635,
+        "heightMetres": 3.91
+      },
+      {
+        "candidate": "21c038-66100_6675_25/669132.9/6611595.4",
+        "easting": 669132.888,
+        "northing": 6611595.421,
+        "distanceToHoleLineMetres": 89.805,
+        "heightMetres": 5.494
+      }
+    ]
+  }
+}

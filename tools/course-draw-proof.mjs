@@ -93,8 +93,16 @@ export function surveyedChannelDrawProof(survey, sourceFrame, vectors, map) {
   return { checked, errors };
 }
 
+export function routingTreeDrawProof({ map, meta, vectors, publicRoot, facility, heightAtWorld, deriveTreePlacement, survey, treePlots }) {
+  map.landcover = readTreeRaster(publicRoot, meta.landcover);
+  map.mown = readTreeRaster(publicRoot, meta.mownSurface);
+  const placementFile = path.join(publicRoot, 'models/map-tree-placement', meta.slug + '.json');
+  if (!deriveTreePlacement && fs.existsSync(placementFile)) map.treePlacementRecord = JSON.parse(fs.readFileSync(placementFile));
+  return treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, survey, treePlots });
+}
+
 export function routingDrawProof({ meta, geo, vectors, model, ground, course, traced, heightAtWorld, inventory = [],
-  sourceFrame, channelSurvey, publicRoot, buildings, facility, deriveTreePlacement = false, paint = paintTiles }) {
+  sourceFrame, channelSurvey, publicRoot, buildings, facility, survey = null, treePlots, deriveTreePlacement = false, paint = paintTiles }) {
   const errors = [], byHole = Object.fromEntries(model.holes.map(h => [h.n, []]));
   const map = buildMapCourse({ meta, geo, vectors, ground, course });
   const channels = channelSurvey ? surveyedChannelDrawProof(channelSurvey, sourceFrame, vectors, map) : null;
@@ -205,11 +213,7 @@ export function routingDrawProof({ meta, geo, vectors, model, ground, course, tr
   if (water) errors.push(...water.errors);
   let trees = null;
   if (publicRoot) {
-    map.landcover = readTreeRaster(publicRoot, meta.landcover);
-    map.mown = readTreeRaster(publicRoot, meta.mownSurface);
-    const placementFile = path.join(publicRoot, 'models/map-tree-placement', meta.slug + '.json');
-    if (!deriveTreePlacement && fs.existsSync(placementFile)) map.treePlacementRecord = JSON.parse(fs.readFileSync(placementFile));
-    trees = treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld });
+    trees = routingTreeDrawProof({ map, meta, vectors, publicRoot, facility, heightAtWorld, deriveTreePlacement, survey, treePlots });
     errors.push(...trees.errors);
   }
   return { errors, byHole, records: targets.length, building, water, trees, ...(channels ? { channels } : {}), identity: requireId ? 'published IDs' : 'legacy exact whole geometry against source IDs',

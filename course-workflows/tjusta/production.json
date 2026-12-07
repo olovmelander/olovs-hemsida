@@ -44,6 +44,10 @@
     "identityBaseline": {
       "path": "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
       "sha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
+    },
+    "isolatedCrowns": {
+      "path": "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
+      "sha256": "d6b412c71cb3646915405b44343717a3d14cda8102130a04a7da84b105786699"
     }
   },
   "courses": [

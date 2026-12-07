@@ -4,7 +4,7 @@ import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { digest, safePath } from '../../packages/course-workflow/io.mjs';
 import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { loadGroundConfig } from './config.mjs';
-import { gateReport } from './benchmark.mjs';
+import { gateReport, surveyedPopulationGate } from './benchmark.mjs';
 import { readReceipt } from './receipts.mjs';
 import { treeLandmarks } from './landmarks.mjs';
 
@@ -42,11 +42,17 @@ export function previouslyAccepted(root, groundId, publicRoot, candidateRoot, re
 }
 
 export function treePromotion(root, groundId, { publicRoot, candidateRoot, vegetation }) {
-  if (!vegetation?.reviewed && vegetation?.reviewMode !== 'reviewed-candidates-v1') return { status: 'automatic' };
+  if (!vegetation?.isolatedCrowns && !vegetation?.reviewed && vegetation?.reviewMode !== 'reviewed-candidates-v1') return { status: 'automatic' };
   const landmarks = treeLandmarks(root, groundId, candidateRoot);
   const missed = landmarks?.checks.filter(row => !row.ok) ?? [];
   if (missed.length) throw Error(`${groundId}: reviewed tree landmarks differ at ${missed.map(row => row.id).join(', ')}; see ${landmarks.file}`);
   const ctx = loadGroundConfig(root, groundId);
+  if (vegetation.isolatedCrowns) {
+    const source = fs.readFileSync(safePath(root, vegetation.isolatedCrowns.path));
+    if (digest(source) !== vegetation.isolatedCrowns.sha256) throw Error(groundId + ': surveyed crown evidence changed');
+    const { courses } = loadGround(root, groundId, candidateRoot);
+    return surveyedPopulationGate(ctx, courses[0].groundManifest.url, JSON.parse(source), courses.map(c => c.slug));
+  }
   const gate = gateReport(ctx);
   const history = ctx.config.historicalTreeAcceptance;
   if (history && previouslyAccepted(root, groundId, publicRoot, candidateRoot, history))

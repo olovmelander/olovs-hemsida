@@ -42,7 +42,7 @@ export function configuredWorkflow(ctx) {
   w.watch = [...STAGE_CODE, ctx.configPath];
   const inputs = stageInputFiles(ctx);
   const survey = readLandmarkSurvey(ctx.root, ctx.groundId);
-  const landmarkInputs = survey ? [survey.file, survey.source.path] : [];
+  const landmarkInputs = survey ? [survey.file, ...survey.sources.map(ref => ref.path)] : [];
   /* the ground's traced water (tools/water-trace.mjs), once it has one: every pack the mapping stage compiles draws it */
   const water = fs.existsSync(safePath(ctx.root, tracedWaterPath(ctx.groundId))) ? [tracedWaterPath(ctx.groundId)] : [];
   for (const [i, stage] of STAGES.entries()) {
@@ -52,7 +52,7 @@ export function configuredWorkflow(ctx) {
       inputs: stage === 'sources' ? inputs : [ctx.configPath,
         ...(stage === 'terrain' ? inputs.filter(p => p.startsWith(ctx.config.terrain.directory + '/') || p.includes('/grounds/')) : []),
         ...(stage === 'mapping' ? [...inputs.filter(p => ctx.config.courses.some(c => p.startsWith(`${c.player.build}/`)) || p === ctx.workflow.sourceManifest), ...water] : []),
-        ...(stage === 'vegetation' ? [...inputs.filter(p => p.startsWith(ctx.config.vegetation.directory + '/') || p.includes('/objects/')), ...landmarkInputs] : []),
+        ...(stage === 'vegetation' ? [...inputs.filter(p => p.startsWith(ctx.config.vegetation.directory + '/') || p.includes('/objects/')), ...landmarkInputs, ...(ctx.config.vegetation.isolatedCrowns ? [ctx.config.vegetation.isolatedCrowns.path] : [])] : []),
         `${base}/sources`,
         ...(previous && previous !== 'sources' ? [previous === 'assemble' ? w.publicRoot : `${base}/${previous}`] : []),
         ...(['vegetation', 'assemble'].includes(stage) ? [`${base}/terrain`] : []),

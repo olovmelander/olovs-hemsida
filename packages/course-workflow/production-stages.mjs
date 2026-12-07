@@ -176,7 +176,7 @@ async function vegetation(ctx, out) {
   const result = await compileVegetation({ groundId: ctx.groundId, observedOn: c.observedOn,
     campaigns: readPinned(ctx.root, c.campaigns), rasters, geometry, ground,
     readAsset: async url => ground.resources.get(url), previousRecords: priorTrees,
-    machineReview: MACHINE_REVIEW_RULES });
+    machineReview: MACHINE_REVIEW_RULES, isolatedCrownSurvey: c.isolatedCrowns ? readPinned(ctx.root, c.isolatedCrowns) : null });
   // A direct production run can bypass pin-production. Check the existing player in that case.
   const reference = c.identityBaseline ?? ctx.config.baselineGround ?? publishedTreeBaseline(ctx.root, ctx.groundId);
   if (reference) {

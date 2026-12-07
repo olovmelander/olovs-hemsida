@@ -3,6 +3,8 @@
    shuffled instance buffer at full near LOD. Report the low-quality thinning
    separately. Far lattice trees and billboards are outside this view. */
 import fs from 'node:fs';
+import { measureLandmarks } from './tree-pipeline/landmarks.mjs';
+import { isSurveyedIsolatedCrown } from '../packages/course-v2/object-registry.mjs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -50,7 +52,7 @@ const bbox = ring => {
 };
 const nearBox = (x, z, [x0, z0, x1, z1], pad) => x >= x0 - pad && x <= x1 + pad && z >= z0 - pad && z <= z1 + pad;
 
-export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, plant = plantTile, placementRecord }) {
+export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorld, plant = plantTile, placementRecord, survey = null, treePlots = [] }) {
   const rules = createTreeRules(map, placementRecord), { easting, northing } = map.ground.frame.origin;
   const routeBoxes = map.holes.map(h => ({ h, box: bbox(h.line) }));
   const owners = teePadSurfaceOwners(vectors.holes);
@@ -67,7 +69,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   const features = buildGroundSurfaceFeatures({ holes: vectors.holes, model: { ...vectors, infra }, smoothEdges: true });
   const raster = rasterizeGroundAtlas({ CORE, features: detailedAtlasFeatures(features), classesOnly: true });
   const mownAt = map.mown ? landcoverSampler(map.mown) : null;
-  const exclude = (wx, wz) => {
+  const exclude = (wx, wz, record) => {
     const [x, z] = map.frame.toPack(wx, wz), i = Math.floor(x - CORE.x0), j = Math.floor(z - CORE.z0);
     if (i < 0 || j < 0 || i >= raster.bounds.w || j >= raster.bounds.h) return 'outside detailed atlas';
     const surface = raster.classes[j * raster.bounds.w + i];
@@ -75,16 +77,31 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     if (mownAt?.(x, z) === 1) return 'photographic mowing mask';
     const foot = feet.find(f => withinRing(x, z, f.footprintLocal, 0.2));
     if (foot) return `campus exclusion ${foot.id}`;
+    if (surface === SURFACE.ROUGH && isSurveyedIsolatedCrown(record)) return null;
     const apron = aprons.find(a => nearBox(x, z, a.box, a.pad) && (1 - smooth(a.inside, a.pad, ringSD(x, z, a.ring))) * a.weight > 0.05);
     return apron ? 'detailed green or tee apron' : null;
   };
   const byHole = Object.fromEntries(map.holes.map(h => [h.n, { individual: 0, stand: 0, detailedOnly: 0, mapOnly: 0, identities: [], mapIdentities: [] }]));
   const errors = [], differences = [];
+  const observed = { detailed: [], map: [] };
+  const plots = Object.fromEntries(treePlots.map(({ id }) => [id, { detailed: [], map: [] }]));
   let tiles = 0, woodlandThinned = 0, standThinned = 0, mapCount = 0;
   for (const t of map.ground.tiles.filter(t => t.lod === 0 && (t.layers.objects || t.layers.stands))) {
     const node = { id: t.id, x0: t.bounds.minEasting - easting, z0: northing - t.bounds.maxNorthing, size: t.bounds.maxEasting - t.bounds.minEasting };
     const nearby = routeBoxes.filter(r => nearBox(node.x0 + node.size / 2, node.z0 + node.size / 2, r.box, 90 + node.size / 2));
-    if (!nearby.length) continue;
+    const radius = survey?.radiusMetres ?? 0;
+    const controls = survey?.controls.filter(p => nearBox(p.easting, p.northing,
+      [t.bounds.minEasting, t.bounds.minNorthing, t.bounds.maxEasting, t.bounds.maxNorthing], radius)) ?? [];
+    const intersecting = treePlots.filter(({ bbox: [west, south, east, north] }) =>
+      t.bounds.minEasting <= east && t.bounds.maxEasting >= west && t.bounds.minNorthing <= north && t.bounds.maxNorthing >= south);
+    if (!nearby.length && !controls.length && !intersecting.length) continue;
+    const recordDraw = (mode, id, x, z, height, crownRadius) => {
+      const e = easting + x, n = northing - z;
+      for (const plot of intersecting) if (nearBox(e, n, plot.bbox, 0))
+        plots[plot.id][mode].push({ easting: e, northing: n, height, radius: crownRadius });
+      if (controls.some(p => Math.hypot(e - p.easting, n - p.northing) <= radius))
+        observed[mode].push({ id: id ?? t.id + '/stand/' + key(x, z), class: 'tree', stand: !id, easting: e, northing: n });
+    };
     tiles++;
     const owner = (x, z) => {
       let nearest = null, dist = 90;
@@ -98,6 +115,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const objects = readObjectRecords(publicRoot, t), s = layer(publicRoot, t.layers.stands, t.id);
     const stand = s ? { payload: s.payload, section: s.header.standField } : null;
     const objectAt = new Map(objects.filter(o => o.class === 'tree').map(o => [key(o.easting - easting, northing - o.northing), o.id]));
+    const byId = new Map(objects.map(o => [o.id, o]));
     const input = { tiles: [{ id: t.id, bounds: t.bounds, objects, stands: stand && decodeStandField(stand.payload, stand.section) }] };
     const placement = { mapper: { toWorld: (e, n) => [e - easting, northing - n] }, groundHeightAt: heightAtWorld, excludeAt: exclude,
       species: rules.species, defaultSpecies: rules.defaultSpecies, shoreDistanceAt: rules.shoreDistanceAt };
@@ -107,6 +125,10 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const light = new Map();
     for (let k = 0; k < data.length; k += TREE_FLOATS) {
       const x = data[k], z = data[k + 2], hole = owner(x, z);
+      if (controls.length || intersecting.length) {
+        const shape = rules.catalogue.species[data[k + 6]];
+        recordDraw('map', objectAt.get(key(x, z)), x, z, data[k + 5] * shape.templateHeight, data[k + 4] * shape.templateRadius);
+      }
       if (hole != null) {
         const pos = key(x, z), id = objectAt.get(pos) ?? `${t.id}/stand/${pos}`;
         light.set(pos, { id, x, z, hole, height: data[k + 5], species: data[k + 6] });
@@ -115,6 +137,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
       }
     }
     for (const tree of detail.instances) {
+      if (controls.length || intersecting.length) recordDraw('detailed', tree.kind === 'individual' ? tree.id : null, tree.x, tree.z, tree.height, tree.radius);
       const hole = owner(tree.x, tree.z);
       if (hole == null) continue;
       const pos = key(tree.x, tree.z), id = tree.id ?? `${t.id}/stand/${pos}`, l = light.get(pos), totals = byHole[hole];
@@ -129,7 +152,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     }
     for (const l of light.values()) {
       byHole[l.hole].mapOnly++;
-      differences.push({ id: l.id, tile: t.id, hole: l.hole, mode: 'map only or different height/species', at: [l.x, l.z], reason: exclude(l.x, l.z) ?? 'height, species or position' });
+      differences.push({ id: l.id, tile: t.id, hole: l.hole, mode: 'map only or different height/species', at: [l.x, l.z], reason: exclude(l.x, l.z, byId.get(l.id)) ?? 'height, species or position' });
     }
   }
   for (const [hole, counts] of Object.entries(byHole)) {
@@ -137,5 +160,14 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     counts.mapRecordSha256 = digest(counts.mapIdentities); delete counts.mapIdentities;
     if (counts.detailedOnly || counts.mapOnly) errors.push(`h${hole}: near tree draw differs, ${counts.detailedOnly} detailed only, ${counts.mapOnly} map only or changed`);
   }
-  return { errors, inputs: map.treePlacementInputs, tiles, mapCount, woodlandThinned, standThinned, byHole, differences, corridorMetres: 90 };
+  const landmarks = {};
+  if (survey) for (const [mode, drawn] of Object.entries(observed)) {
+    const positive = survey.controls.filter(c => c.expect === 'tree');
+    const negative = survey.controls.filter(c => c.expect === 'no-tree');
+    landmarks[mode] = [...measureLandmarks(positive, drawn.filter(t => !t.stand), survey.radiusMetres),
+      ...measureLandmarks(negative, drawn, survey.radiusMetres)];
+    for (const row of landmarks[mode]) if (!row.ok)
+      errors.push(row.id + ': ' + mode + ' player ' + (row.expect === 'tree' ? 'omits the surveyed individual tree' : 'draws a tree on the open control'));
+  }
+  return { errors, ...(survey ? { landmarks } : {}), ...(treePlots.length ? { plots } : {}), inputs: map.treePlacementInputs, tiles, mapCount, woodlandThinned, standThinned, byHole, differences, corridorMetres: 90 };
 }

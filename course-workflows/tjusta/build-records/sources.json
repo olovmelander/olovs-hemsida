@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "stage": "sources",
   "status": "passed",
-  "startedAt": "2026-12-07T07:10:10.798Z",
-  "finishedAt": "2026-12-07T07:10:12.109Z",
+  "startedAt": "2026-12-07T09:36:56.651Z",
+  "finishedAt": "2026-12-07T09:36:58.021Z",
   "command": [
     "node",
     "packages/course-workflow/production.mjs",
@@ -187,7 +187,7 @@
     "apps/golf/public/grounds/tjusta/objects/ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3.bvch": "ff09962f1ad58e4f33cd0ed76b7f8f0abea1b893ea2f3e05c5f3f568cc69d6c3",
     "apps/golf/public/grounds/tjusta/objects/ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf.bvch": "ff1ae93aee7b9d5d6d0c1b7a7f1572c0e3f88094cc87cb636f64fda9f535a0cf",
     "course-workflows/tjusta/intake-plan.json": "030861b5f9e3a1f687cd73e9d634b79897b856894498fea87a3011c53ed12787",
-    "course-workflows/tjusta/production.json": "b04d15a57ea01916d12914e25a1c4e3f78dfc8804b4f2a7c4734369b4d41fb1e",
+    "course-workflows/tjusta/production.json": "9f9ef256d2ca613293226986976b7edcb02907ffde58787a1f07321f76641413",
     "geo_data/course-v2/source-catalog.json": "e54968afb59f7103b11132321e682ee2c760bc6830727e2f15ca1533f3397c9d",
     "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json": "994b292494e2c3f8365a118467d22954361bb0688a1e233b3de20ac3be33082e",
     "geo_data/course-v2/tjusta/acquisition/d2-discovery.json": "aa71d622e9c00423d127b9c88b5cbde38e6b2c38c32bc7da0d1e928145622b17",
@@ -197,6 +197,7 @@
     "geo_data/course-v2/tjusta/acquisition/ground-rings.json": "43445533482a0bae9efe3221e04d73c9e464ff855cf5b3be72fdc1067494dd6e",
     "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json": "aef13ebe805bfa726499851fc0f1c8c96b004ebcad80feef9af472b483ba1680",
     "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json": "fbc5295467eb94859b29ebbce9c50f2c9d65bdfe8f1d86c632bfbc8fffcab070",
+    "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json": "d6b412c71cb3646915405b44343717a3d14cda8102130a04a7da84b105786699",
     "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757",
     "geo_data/course-v2/tjusta/acquisition/on-course-footage.json": "03cda8462e98889e1baab4f90ab24c974a7e062c7614ddc9707817f91abcea80",
     "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json": "818398b86d8ffdbaa06084fb795194ce0573f6f268be8b36fd4a0a7f446aba28",
@@ -248,8 +249,8 @@
     "tjustabuild/reference/club-scorecard-git-2026.json": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
     "tjustabuild/reference/club-scorecard.json": "55a5873c528d7bf1733ba28d2f9c77b2f41143b18a2a260c66af34564a5a246e"
   },
-  "fingerprint": "c2f86f877f647abfbaeed69868e9c30923cf70a12eb1660e42597aea321bf77b",
+  "fingerprint": "b18a5ce02961724a93604e451a4f08fe3742afdf10d7f99036a476454822c2b6",
   "outputs": {
-    "output/course-workflow/tjusta/stages/sources/sources.json": "e64269139ec9b5d25314dafc3820289184d7b8afb5e5d90e5f6285ae920cb1e9"
+    "output/course-workflow/tjusta/stages/sources/sources.json": "5567f19cc363949a2b2b21d31a0c87a1581f022ae8edae3c4f687960af6dc6ee"
   }
 }
