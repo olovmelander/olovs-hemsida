@@ -213,7 +213,8 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     if (t.broadleafMinimumPresenceShare !== undefined) p.check(finite(t.broadleafMinimumPresenceShare) && t.broadleafMinimumPresenceShare > 0 && t.broadleafMinimumPresenceShare < 1, 'typeRule.broadleafMinimumPresenceShare must be in (0, 1): a broadleaf call also needs a crown in leaf in the presence photo');
   }
 
-  if (keys(p, config.holds, ['poleLike', 'bank', 'note'], 'holds')) {
+  if (keys(p, config.holds, ['poleLike', 'bank', 'singlePixelSparsePair', 'note'], 'holds')) {
+    if (config.holds.singlePixelSparsePair !== undefined) p.check(typeof config.holds.singlePixelSparsePair === 'boolean', 'holds.singlePixelSparsePair must be a boolean');
     const pole = config.holds.poleLike;
     if (pole !== null && keys(p, pole, ['maximumRadiusMetres', 'minimumHeightMetres'], 'holds.poleLike')) {
       p.check(finite(pole.maximumRadiusMetres) && pole.maximumRadiusMetres > 0 && finite(pole.minimumHeightMetres) && pole.minimumHeightMetres > 0,

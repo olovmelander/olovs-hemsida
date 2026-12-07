@@ -7,7 +7,7 @@ import { digest } from '../../packages/course-workflow/io.mjs';
 import { qualificationCanopy, qualificationSource, verifyWoodlandFindings } from './woodland-qualification.mjs';
 import { readWoodlandAreas, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { suggestWoodland } from './woodland-panels.mjs';
-import { CANOPY_LIMITS, measureWoodland } from './woodland-proof.mjs';
+import { CANOPY_LIMITS, canopyEdgeDistances, measureWoodland } from './woodland-proof.mjs';
 import { scoreWindows } from './benchmark.mjs';
 import {
   OPEN_GROUND,
@@ -328,4 +328,19 @@ test('qualification pins two independent readings, the reconciled survey, its li
   assert.throws(() => verify({...record, limits: {}}), /limit/);
   fs.appendFileSync(path.join(root, 'B.json'), ' ');
   assert.throws(() => verify(record), /changed/);
+});
+
+test('cropped woods use the surrounding crowns to distinguish an interior gap from a lane open to play', () => {
+  const size = 17, inset = 4;
+  const source = Uint8Array.from({ length: size * size }, (_, i) => Number(i % size < 11));
+  const woods = source.slice();
+  for (let y = 2; y <= 5; y++) woods.fill(0, y * size + 4, y * size + 7);
+  const edges = drawn => canopyEdgeDistances(source, drawn, size, size, { inset });
+  assert.deepEqual(edges(woods), { sourceToPlayerP95Metres: 0, playerToSourceP95Metres: 0 });
+  for (let y = 7; y <= 9; y++) woods.fill(0, y * size + 4, y * size + 11);
+  assert.ok(edges(woods).playerToSourceP95Metres > 4);
+  const interior = new Uint8Array(size * size).fill(1);
+  assert.deepEqual(canopyEdgeDistances(interior, interior, size, size, { inset }), {
+    sourceToPlayerP95Metres: null, playerToSourceP95Metres: null,
+  });
 });

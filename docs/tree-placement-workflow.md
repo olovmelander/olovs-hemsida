@@ -620,6 +620,10 @@ Rule-drawn patches are not spent ground for the held-out sample, because nobody 
 
 **Regrowth since the laser.** Tjusta's `woods.regrowthReview` records dated hand-traced polygons on ground that was cut at the laser survey and wooded in the later photo. The woods stage verifies the laser, photo and displacement hashes against the source patch before adding the polygons to the uncertain-ground mask. The individual tree drawing is independent of this scoring mask. The whole inspected patch and matching margin are spent for a fresh test.
 
+Tjusta can hold a new sparse-laser proposal with `holds.singlePixelSparsePair`. The two elevated returns must occupy a single native laser pixel and the leaf-on disc must fall below the calibration crowns' medians for both infrared texture and dark-pixel share. A previously matched tree, a reviewed woodland area or a positive site review keeps its existing treatment. The held observation stays in the candidate ledger with its ID and source evidence.
+
+Replay the 22 spent Tjusta plots with `node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY [OUTPUT_JSON] [CONTEXT_METRES]`. The scorer uses the frozen ambiguity boxes and typed player draws. It traces connected groups and measures canopy edges with surrounding laser and player geometry. Only cells in the original window contribute to its score. A plot with no measurable edge stays unresolved. The output also counts all previously scored marks outside the estimated canopy, including historical group marks that the laser proxy leaves outside.
+
 ### Hand-read woodland
 
 Use individual records for distinguishable crowns, including leaders inside forest. A reviewed stand describes continuous canopy whose internal crowns cannot be separated. Draw its outline in EPSG:3006 and cut out distinct trees, skyline landmarks and glades. Mark a photographed clearing as `open` and mark conflicting evidence as `unresolved`. An earlier laser scan on its own cannot establish that woodland survived a later harvest.

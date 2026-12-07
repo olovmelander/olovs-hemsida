@@ -7,7 +7,7 @@ import { HELD_OUT_GATE, assertHeldOutUnseen, evaluateGate, ownerExceptionFor, pu
 import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextStage, stageIndex } from './stages.mjs';
 import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
-import { poleLike } from './candidates.mjs';
+import { lacksSparseCrownSupport, poleLike } from './candidates.mjs';
 import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
 import { heldPhotoConflicts } from './photo-conflict-review.mjs';
 import { readUpperCrown } from './tree-segment-review.mjs';
@@ -968,4 +968,13 @@ test('a zone is applied after pairing, so a tree whose mark lies just across its
   /* Filtering to the zone before pairing, as the development counts did, calls tree a an extra. */
   const before = scoreWindows({ ...reference, crowns: reference.crowns.filter(c => zone(c.easting)) }, new Map([['p', trees.get('p').filter(t => zone(t.easting))]]), ['p']);
   assert.deepEqual([before.tp, before.extra, before.missed], [1, 2, 0]);
+});
+
+test('two sparse echoes in one measured pixel need crown texture or shade at the ground calibration', () => {
+  const pair = { nirTexture: 5, darkShare: 0.02, referenceNirTexture: 6, referenceDarkShare: 0.1 };
+  assert.equal(lacksSparseCrownSupport(pair), true);
+  assert.equal(lacksSparseCrownSupport({ ...pair, nirTexture: 6 }), false);
+  assert.equal(lacksSparseCrownSupport({ ...pair, darkShare: 0.1 }), false);
+  assert.equal(lacksSparseCrownSupport(undefined), false);
+  assert.equal(lacksSparseCrownSupport({ ...pair, nirTexture: null }), false);
 });

@@ -60,6 +60,40 @@ function enclosedGaps(mask, width, height) {
   return gaps;
 }
 
+// Keep the surrounding crown topology when sampling a smaller practice window.
+// A hole cut by that window may close a few metres beyond it. Only edges in
+// the sampling window vote, and their nearest counterpart may lie outside it.
+export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0 } = {}) {
+  const source = Uint8Array.from(reference);
+  if (minimumGladeM2) {
+    for (const gap of enclosedGaps(source, width, height)) {
+      if (gap.length < minimumGladeM2) for (const i of gap) source[i] = 1;
+    }
+  }
+  const drawn = Uint8Array.from(canopy);
+  for (const gap of enclosedGaps(canopy, width, height)) {
+    for (const i of gap) if (source[i]) drawn[i] = 1;
+  }
+  const edge = mask => mask.map((v, i) => {
+    const x = i % width, y = Math.floor(i / width);
+    return Number(Boolean(v && ((x > 0 && !mask[i - 1]) || (x + 1 < width && !mask[i + 1]) ||
+      (y > 0 && !mask[i - width]) || (y + 1 < height && !mask[i + width]))));
+  });
+  const distances = (from, to) => {
+    if (!to.some(Boolean)) return null;
+    const d = distanceToCells(width, height, i => to[i]);
+    const samples = [];
+    for (let y = inset; y < height - inset; y++) for (let x = inset; x < width - inset; x++) {
+      const i = y * width + x;
+      if (from[i]) samples.push(d[i]);
+    }
+    return samples.length ? round(p95(samples)) : null;
+  };
+  const expectedEdge = edge(source), drawnEdge = edge(drawn);
+  return { sourceToPlayerP95Metres: distances(expectedEdge, drawnEdge),
+    playerToSourceP95Metres: distances(drawnEdge, expectedEdge) };
+}
+
 // Rasterize the union of the crowns actually submitted by this player in
 // one-metre cells. This measures plan-view crown discs, not pixel opacity.
 export function measureWoodland(area, draws) {
@@ -126,30 +160,6 @@ export function measureWoodland(area, draws) {
     // Only a fully surveyed window establishes where forest is absent outside
     // the polygon. Neither the edge of the survey window nor a partial core
     // is an observed forest boundary.
-    const edge = (mask) =>
-      mask.map((v, i) => {
-        const x = i % width,
-          y = Math.floor(i / width);
-        return v &&
-          ((x > 0 && !mask[i - 1]) ||
-            (x + 1 < width && !mask[i + 1]) ||
-            (y > 0 && !mask[i - width]) ||
-            (y + 1 < height && !mask[i + width]))
-          ? 1
-          : 0;
-      });
-    // The edge is the canopy's outline. A gap between drawn crowns inside the outline is the cover's to judge: read
-    // as edge, every gap in a wood stood metres from the traced line and a wood of any size failed its edge (Tjusta,
-    // 7 December 2026). A gap that opens past the outline, and a glade the outline leaves out, stay edges.
-    const outline = Uint8Array.from(canopy);
-    for (const hole of enclosedGaps(canopy, width, height)) for (const i of hole) if (reference[i]) outline[i] = 1;
-    const expected = edge(reference),
-      drawn = edge(outline);
-    const distances = (from, to) => {
-      if (!from.some(Boolean) || !to.some(Boolean)) return null;
-      const d = distanceToCells(width, height, (i) => to[i]);
-      return round(p95(Array.from(d).filter((_, i) => from[i])));
-    };
     result.outline = {
       excessM2: extra,
       missedM2: missed,
@@ -157,8 +167,7 @@ export function measureWoodland(area, draws) {
       meanAbsoluteCoverErrorPoints: round(
         [...blocks.values()].reduce((s, b) => s + Math.abs((100 * b.difference) / b.n), 0) / blocks.size
       ),
-      sourceToPlayerP95Metres: distances(expected, drawn),
-      playerToSourceP95Metres: distances(drawn, expected)
+      ...canopyEdgeDistances(reference, canopy, width, height)
     };
   }
   return result;

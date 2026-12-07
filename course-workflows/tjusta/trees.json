@@ -124,6 +124,7 @@
     "unknownBelowConfidence": 0.6
   },
   "holds": {
+    "singlePixelSparsePair": true,
     "poleLike": {
       "maximumRadiusMetres": 1,
       "minimumHeightMetres": 5
