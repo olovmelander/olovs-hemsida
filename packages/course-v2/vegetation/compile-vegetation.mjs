@@ -20,11 +20,11 @@
 import fs from 'node:fs';
 import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE, isSurveyedFairwayTree, isSurveyedIsolatedCrown } from '../object-registry.mjs';
 import { matchIsolatedCrowns, measuredRoughSingle, subtractIsolatedCrowns } from './isolated-crowns.mjs';
-import { CONFLICTING_CANOPY, OPEN_GROUND, SURVEYED_OR_SPARSE, UNRESOLVED_CANOPY } from './reviewed-canopy.mjs';
+import { CONFLICTING_CANOPY, OPEN_GROUND, SURVEYED_OR_SPARSE, UNRESOLVED_CANOPY, VERIFIED_STAND } from './reviewed-canopy.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assetReferenceForChunk, readChunk, writeChunk } from '../chunk-node.mjs';
-import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField, inspectStandFieldPayload } from '../stand-field.mjs';
+import { STAND_ALLOMETRY_FEATURE, STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField, inspectStandFieldPayload, validStandAllometry } from '../stand-field.mjs';
 import {
   cellOf,
   createRaster,
@@ -215,7 +215,7 @@ function intersects(bounds, extent) {
  * Stand chunks for every finest tile with measured forest, merged across
  * campaigns cell by cell (newest first). Returns chunks and a tile -> reference map.
  */
-export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres = STAND_CELL_METRES, canopyThresholdMetres = 2 }) {
+export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres = STAND_CELL_METRES, canopyThresholdMetres = 2, reviewedPlanting }) {
   const chunks = [];
   const layers = new Map();
   for (const tile of tiles) {
@@ -240,7 +240,7 @@ export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres
     let measured = 0;
     for (const flag of merged.measured) measured += flag;
     if (!measured) continue;
-    const { payload, standField: section } = encodeStandField({ ...merged, cellMetres });
+    const { payload, standField: section } = encodeStandField({ ...merged, cellMetres, reviewedPlanting });
     const header = {
       schemaVersion: 2,
       id: tile.id,
@@ -248,7 +248,7 @@ export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres
       owner: { type: 'ground', id: groundId },
       bounds: { ...tile.bounds },
       payloadFormat: STAND_FIELD_FORMAT,
-      requiredFeatures: ['chunk-envelope-v2', STAND_FIELD_FEATURE],
+      requiredFeatures: ['chunk-envelope-v2', ...(section.reviewedPlanting ? [STAND_ALLOMETRY_FEATURE] : []), STAND_FIELD_FEATURE],
       standField: section,
     };
     const chunk = writeChunk({ header, payload });
@@ -577,6 +577,40 @@ function countBy(list, key) {
 
 export const REVIEWED_IMPORT_VERSION = 1;
 export const REVIEWED_PLACED_DECISIONS = Object.freeze(['retain', 'adjust', 'add']);
+
+// Use the measured individual crowns from the same import. A one-pixel footprint
+// has no measurable width. Candidate radii are rounded to centimetres.
+function fitReviewedCrowns(crowns, spacing) {
+  const floor = Math.round(100 * spacing / Math.sqrt(Math.PI)) / 100;
+  const sample = crowns.filter(c => c.objectHeightMetres >= 5 && c.radiusMetres > floor);
+  if (sample.length < 30) return null;
+  const meanRadius = sample.reduce((sum, c) => sum + c.radiusMetres, 0) / sample.length;
+  const minHeight = sample.reduce((min, c) => Math.min(min, c.objectHeightMetres), Infinity);
+  const maxHeight = sample.reduce((max, c) => Math.max(max, c.objectHeightMetres), -Infinity);
+  // Crowns can stop widening as trees grow taller. Fit the height of that plateau
+  // on the individual measurements, including a straight line over the whole range.
+  let best = null, leastError = Infinity;
+  for (let top = Math.floor(minHeight) + 1; top <= Math.ceil(maxHeight); top++) {
+    const meanHeight = sample.reduce((sum, c) => sum + Math.min(top, c.objectHeightMetres), 0) / sample.length;
+    let variance = 0, covariance = 0;
+    for (const c of sample) {
+      const dh = Math.min(top, c.objectHeightMetres) - meanHeight;
+      variance += dh * dh;
+      covariance += dh * (c.radiusMetres - meanRadius);
+    }
+    if (!variance) continue;
+    const slope = covariance / variance, intercept = meanRadius - slope * meanHeight;
+    const model = { interceptMetres: round(intercept, 6), slope: round(slope, 6),
+      minimumRadius: round(intercept + slope * minHeight, 6), maximumRadius: round(intercept + slope * Math.min(top, maxHeight), 6) };
+    if (!validStandAllometry(model)) continue;
+    const error = sample.reduce((sum, c) => sum + (intercept + slope * Math.min(top, c.objectHeightMetres) - c.radiusMetres) ** 2, 0);
+    if (error < leastError) {
+      leastError = error;
+      best = { individuals: sample.length, minHeight, maxHeight, plateauHeight: Math.min(top, maxHeight), model };
+    }
+  }
+  return best;
+}
 /* record confidence by source: the round-2 detector's held-out precision
    (0.95) rounded down for laser crowns; a sparse leaf-off recovery has no
    crown structure and the photo only confirms it */
@@ -658,6 +692,7 @@ export async function compileReviewedVegetation({
   const baseHeightMisses = [];
   const counts = { rows: rows.length, placed: 0, byDecision: {}, byType: {}, byPlay: {} };
   const confirmedSingles = [];
+  const detectorCrowns = [];
   for (const row of rows) {
     counts.byDecision[row.decision] = (counts.byDecision[row.decision] || 0) + 1;
     if (!REVIEWED_PLACED_DECISIONS.includes(row.decision)) continue;
@@ -684,6 +719,7 @@ export async function compileReviewedVegetation({
     const confidence = REVIEWED_CONFIDENCE[row.source];
     if (!Number.isFinite(confidence)) throw new Error(`${row.id}: unknown source ${row.source}`);
     const single = row.confirmedSingle ? measuredRoughSingle(row, JSON.parse(row.confirmedSingle), residual.raster) : null;
+    if (row.source === 'detector') detectorCrowns.push(single ? { objectHeightMetres: single.heightMetres, radiusMetres: single.radiusMetres } : row);
     if (single) confirmedSingles.push(single);
     records.push(treeRecord({
       id: row.id, groundId,
@@ -739,8 +775,10 @@ export async function compileReviewedVegetation({
       else residualStats.residualCells++;
     }
   }
+  const crownFit = residual.labels.includes(VERIFIED_STAND) ? fitReviewedCrowns(detectorCrowns, raster.sampleSpacingMetres) : null;
   const standNew = compileStandChunks({
     groundId, tiles: scopeTiles, cellMetres: standCellMetres, canopyThresholdMetres,
+    reviewedPlanting: crownFit ? { allometry: crownFit.model, samplesPerCell: Math.round((standCellMetres / raster.sampleSpacingMetres) ** 2) } : undefined,
     campaignFields: [{ extent: scope, raster, voids, excludeMask: exclusions.mask, extentLabels: residual.labels, north: 0 }],
   });
   /* everything outside the scope, kept as published */
@@ -781,7 +819,7 @@ export async function compileReviewedVegetation({
       residualSquareMetres: Math.round(residualStats.residualCells * square),
       residualShareOfCanopy: residualStats.canopyCells ? Math.round((residualStats.residualCells / residualStats.canopyCells) * 1e4) / 1e4 : 0,
     },
-    stands: { cellMetres: standCellMetres, scopeTiles: standNew.chunks.length, retainedTiles: retained.stands.length },
+    stands: { cellMetres: standCellMetres, scopeTiles: standNew.chunks.length, retainedTiles: retained.stands.length, ...(crownFit ? { crownFit } : {}) },
     objects: { scopeTiles: compiledNew.chunks.length, retainedTiles: retained.objects.length },
   };
   return Object.freeze({

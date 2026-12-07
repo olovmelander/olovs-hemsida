@@ -4,6 +4,30 @@ import { digest, safePath } from '../../packages/course-workflow/io.mjs';
 import { readWoodlandAreas } from './woodland.mjs';
 import { CANOPY_LIMITS, woodlandLimits } from './woodland-proof.mjs';
 
+// Each outline casts one vote per routing. It needs all its measurements in every
+// player mode. Openings and other controls must pass individually.
+export function verifyWoodlandFindings(proof, canopy, passFraction = 1) {
+  const strict = proof.findings.find(row => row.failures.length && (!canopy || row.treatment !== 'stand'));
+  if (strict) throw Error(strict.course + ' hole ' + strict.hole + ' ' + strict.mode + ' ' + strict.feature + ': ' + strict.failures.join(', '));
+  if (!canopy) return;
+  if (![0.9, 1].includes(passFraction) || !canopy.length) throw Error('missing canopy or invalid canopy pass fraction');
+  const courses = Object.keys(proof.landmarks);
+  if (!courses.length) throw Error('missing woodland player measurements');
+  for (const slug of courses) {
+    const failed = [];
+    for (const { id } of canopy) {
+      const rows = proof.findings.filter(row => row.course === slug && row.feature === id && row.treatment === 'stand');
+      if (!['map', 'detailed', 'detailedLow'].every(mode => rows.some(row => row.mode === mode &&
+          row.measured.sampledAreaM2 > 0 && row.measured.outline && row.measured.height))) {
+        throw Error(slug + ' ' + id + ': incomplete canopy measurements');
+      }
+      if (rows.some(row => row.failures.length)) failed.push(id);
+    }
+    const passed = canopy.length - failed.length;
+    if (passed < Math.ceil(canopy.length * passFraction)) throw Error(`${slug}: ${passed}/${canopy.length} canopy outlines pass together in both views; need ${passFraction * 100}%. Failed: ${failed.join(', ')}`);
+  }
+}
+
 /**
  * The canopy a round that declares matchingRule.woods "as-canopy" judges as canopy: every stand outline of its
  * verified qualification file (`qualificationSource`). Each is judged by all three measures, so each needs its whole

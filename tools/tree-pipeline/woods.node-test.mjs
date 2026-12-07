@@ -9,7 +9,7 @@ import { uncertainInWindow, windowProblems } from './reference.mjs';
 import { sha256File } from './receipts.mjs';
 import { STAGES } from './stages.mjs';
 import { checkWoodlandPolygon, insidePolygon } from './woodland.mjs';
-import { readUncertainGround, spentWoodlandPatches, UNCERTAIN_KIND } from './woods.mjs';
+import { addRegrowth, readUncertainGround, spentWoodlandPatches, UNCERTAIN_KIND } from './woods.mjs';
 import { canopyCells, clearDisc, clearPolygon, closedCanopy, dropSmall, insideEdge, outlineTiles, photoCanopy, polygonArea, standingCanopy, woodsProblems } from './woods-rule.mjs';
 
 const RULE = { canopyMetres: 3, windowHalfMetres: 8, cover: 0.75, measured: 0.9, standing: { ndviAbove: 0.12, shadowBelowOpenGround: 0.7, share: 0.66 },
@@ -157,6 +157,22 @@ test('what is decided one by one is cut out of a wood', () => {
   assert.equal(count(small), 100);
 });
 
+test('dated regrowth adds only inspected cells inside the scope and preserves openings and earlier uncertainty', () => {
+  const grid = { W: 5, H: 5, E0: 0, N0: 5 };
+  const mask = new Uint8Array(25), scope = new Uint8Array(25).fill(1);
+  mask[24] = 1;
+  scope[0] = 0;
+  const area = { bbox: [0, 0, 5, 5], treatment: 'unresolved', rings: [
+    [[0,0],[4,0],[4,5],[0,5],[0,0]], [[1,1],[3,1],[3,3],[1,3],[1,1]],
+  ] };
+  addRegrowth(mask, grid, scope, [area]);
+  assert.equal(count(mask), 16);
+  assert.equal(mask[0], 0);
+  assert.equal(mask[2 * 5 + 2], 0);
+  assert.equal(mask[24], 1);
+  assert.throws(() => addRegrowth(mask, grid, scope, [{ ...area, treatment: 'stand' }]), /must be unresolved/);
+});
+
 test('a round pins its uncertain ground: its marks are matchable and not scored, and a tree left over there is no extra', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'woods-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -172,6 +188,9 @@ test('a round pins its uncertain ground: its marks are matchable and not scored,
   const declared = extra => windowProblems({ matchingRule: { radiusMetres: 4, declaredBeforeScoring: true, pairing: 'most-pairs' }, minimumScoredHeightMetres: 3, windows: [{ id: 'p', role: 'unseen', bbox: [20, 0, 60, 40] }], ...extra }, { roles: ['unseen'] });
   assert.ok(declared({ uncertainGround: { path: pin.path } }).some(p => /uncertainGround must pin/.test(p)));
   assert.ok(!declared({ uncertainGround: pin }).some(p => /uncertainGround/.test(p)));
+  const canopy = (woods, canopyPassFraction) => declared({ matchingRule: { radiusMetres: 4, declaredBeforeScoring: true, woods, canopyPassFraction } });
+  assert.ok(!canopy('as-canopy', 0.9).some(p => /canopyPassFraction/.test(p)));
+  for (const bad of [canopy('as-canopy', 0.89), canopy('as-forest', 0.9)]) assert.ok(bad.some(p => /canopyPassFraction/.test(p)));
 
   /* a plot whose west 10 m is uncertain ground */
   const bbox = [20, 0, 60, 40], inWindow = uncertainInWindow(areas, bbox);

@@ -215,9 +215,16 @@
       "decision": "The owner chose the recommended way after the eight spent plots showed one tree in three missed in groups and along edges. Tree groups and forest edges are drawn like the woods: filled to the canopy the laser measured, the outer row of trees kept on the laser's own tops, and judged by cover, height and edge. Only free-standing trees are counted one by one. The 90% precision and 90% recall thresholds are unchanged. A round marked from now on declares matchingRule.woods \"as-canopy\": the canopy its readers trace is judged by cover, height and edge, and only trees outside it are counted one by one.",
       "ownerWords": "Wee need to finish this so do it in the recommended way!",
       "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    },
+    {
+      "decidedOn": "2026-12-07",
+      "status": "regrowth-and-canopy-qualification",
+      "decision": "The owner delegated these two choices. Mark verified regrowth since the laser as uncertain and keep the individual tree evidence elsewhere. Freeze matchingRule.canopyPassFraction at 0.9 for the next as-canopy round. An outline passes when its cover, edge and height pass in all player modes. Every opening and landmark must pass. Precision and recall each require 90% on the free-standing trees.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
     }
   ],
   "woods": {
+    "regrowthReview": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/regrowth-review.json",
     "rounds": [],
     "rule": {
       "canopyMetres": 3,

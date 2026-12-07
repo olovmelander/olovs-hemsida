@@ -28,7 +28,9 @@ export function woodsProblems(woods, roundIds = []) {
   if (!isObject(woods)) return ['woods must be an object'];
   const problems = [];
   const check = (condition, message) => { if (!condition) problems.push(message); };
-  for (const key of Object.keys(woods)) check(['rounds', 'rule', 'handRead', 'chosenBy', 'note'].includes(key), `woods.${key} is not a known setting`);
+  for (const key of Object.keys(woods)) check(['rounds', 'rule', 'handRead', 'regrowthReview', 'chosenBy', 'note'].includes(key), `woods.${key} is not a known setting`);
+  if (woods.regrowthReview !== undefined) check(typeof woods.regrowthReview === 'string' && woods.regrowthReview.length > 0 && !woods.regrowthReview.split(/[\\/]/).includes('..') && !/^([a-zA-Z]:|[\\/])/.test(woods.regrowthReview),
+    'woods.regrowthReview must name a repository-relative dated source review');
   check(Array.isArray(woods.rounds) && woods.rounds.every(id => roundIds.includes(id)), 'woods.rounds must list declared rounds (empty until a round uses the rule)');
   check(typeof woods.chosenBy === 'string' && woods.chosenBy.length > 40, 'woods.chosenBy must say what evidence fixed the settings (never a tree score)');
   if (woods.handRead !== undefined) check(typeof woods.handRead === 'string' && woods.handRead.length > 0 && !woods.handRead.split(/[\\/]/).includes('..') && !/^([a-zA-Z]:|[\\/])/.test(woods.handRead),

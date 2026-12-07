@@ -237,8 +237,8 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
 
 /* The limits canopy is judged within, fixed with the owner's decision of 7 December 2026 before any fresh plot was
    marked for it, and the development checks' own: cover within 10 percentage points of the readers' outline, both
-   edges within the 4 m a single tree is matched within, and the height within 2 m or 15%, as wide as the spread a
-   reviewed wood's drawn trees take round its tops (0.9-1.05 of the cell's p95, v2-vegetation.mjs). A round that
+   edges within the 4 m a single tree is matched within, and the height within 2 m or 15%, the tolerance set for drawn treetops
+   against the independent canopy height. A round that
    judges groups and edges as canopy may tighten them, never widen them (qualificationCanopy). */
 export const CANOPY_LIMITS = Object.freeze({ coverErrorPoints: 10, edgeMetres: 4, heightMetres: 2, heightFraction: 0.15 });
 

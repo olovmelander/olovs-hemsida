@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { digest } from '../../packages/course-workflow/io.mjs';
-import { qualificationCanopy, qualificationSource } from './woodland-qualification.mjs';
+import { qualificationCanopy, qualificationSource, verifyWoodlandFindings } from './woodland-qualification.mjs';
 import { readWoodlandAreas, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { suggestWoodland } from './woodland-panels.mjs';
 import { CANOPY_LIMITS, measureWoodland } from './woodland-proof.mjs';
@@ -24,6 +24,9 @@ import {
   STAND_FLAG_REVIEWED
 } from '../../packages/course-v2/stand-field.mjs';
 import { planV2Vegetation } from '../../apps/golf/src/engine/v2-vegetation.mjs';
+import { compileStandChunks } from '../../packages/course-v2/vegetation/compile-vegetation.mjs';
+import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
+import { publishedPopulation } from './published-population.mjs';
 
 const rect = (w, s, e, n) => [
   [w, s],
@@ -187,6 +190,34 @@ test('a narrow opening can be partly visible even when its only one-metre sample
   assert.equal(all.sampledAreaM2, result.sampledAreaM2);
 });
 
+test('the offline population replays the reviewed chunk in survey coordinates and clips its requested bounds', t => {
+  const publicDir = fs.mkdtempSync(path.join(os.tmpdir(), 'published-stands-'));
+  t.after(() => fs.rmSync(publicDir, { recursive: true, force: true }));
+  const save = (url, bytes) => {
+    const file = path.join(publicDir, url);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, bytes);
+    return { url, sha256: digest(bytes) };
+  };
+  const bounds = { minEasting: 100, maxEasting: 116, minNorthing: 200, maxNorthing: 216, minHeightRH2000: 0, maxHeightRH2000: 20 };
+  const tile = { id: 'l0/0/0', lod: 0, bounds };
+  const raster = { width: 16, height: 16, sampleSpacingMetres: 1, originEasting: 100, originNorthing: 216, values: new Float32Array(256).fill(15) };
+  const [chunk] = compileStandChunks({ groundId: 'example', tiles: [tile],
+    reviewedPlanting: { samplesPerCell: 16, allometry: { interceptMetres: 1, slope: 0.1, minimumRadius: 1, maximumRadius: 4 } },
+    campaignFields: [{ extent: [100, 200, 116, 216], raster, voids: new Uint8Array(256), extentLabels: new Int32Array(256).fill(VERIFIED_STAND) }] }).chunks;
+  save(chunk.reference.url, chunk.bytes);
+  const groundManifest = save('ground.json', JSON.stringify({ tiles: [{ ...tile, layers: { stands: chunk.reference } }] }));
+  const manifest = save('course.json', JSON.stringify({ groundManifest }));
+  save('courses/v2-index.json', JSON.stringify({ courses: [{ groundId: 'example', manifest }] }));
+  const { header, payload } = readChunk(chunk.bytes);
+  const { instances } = planV2Vegetation({ tiles: [{ bounds, stands: decodeStandField(payload, header.standField) }] },
+    { mapper: { toWorld: (e, n) => [e - 100, 216 - n] }, groundHeightAt: () => 0 });
+  const expected = instances.filter(tree => tree.x < 8).map(tree => [tree.x + 100, 216 - tree.z, tree.height, tree.radius]);
+  assert.ok(expected.length && expected.length < instances.length);
+  const result = publishedPopulation({ groundId: 'example', paths: { publicDir } }, { bbox: [100, 200, 108, 216] });
+  assert.deepEqual(result.standTrees.map(tree => [tree.easting, tree.northing, tree.objectHeightMetres, tree.radiusMetres]), expected);
+});
+
 test('an independently traced glade contributes to both canopy error and edge distance', () => {
   const a = {
     ...area('stand', [rect(0, 0, 20, 20), rect(6, 6, 14, 14)]),
@@ -254,6 +285,25 @@ test('a round that judges canopy as canopy takes every stand outline of its qual
   assert.throws(() => qualificationCanopy(file(stand(), { ...CANOPY_LIMITS, coverErrorPoints: 15, rationale: 'Looser' }), 'example'), /coverErrorPoints 10/);
   assert.throws(() => qualificationCanopy(file(stand({ completeCanopyOutline: false })), 'example'), /whole edge/);
   assert.throws(() => qualificationCanopy(file(stand({ independentHeight: undefined })), 'example'), /laser's height/);
+});
+
+test('a joint canopy pass counts distinct outlines, checks every view and preserves the opening controls', () => {
+  const canopy = Array.from({ length: 10 }, (_, k) => ({ id: 'wood-' + k }));
+  const proof = { landmarks: { example: {} }, findings: canopy.flatMap(({ id }) =>
+    ['map', 'detailed', 'detailedLow'].map(mode => ({ course: 'example', feature: id, mode, treatment: 'stand',
+      measured: { sampledAreaM2: 100, height: {}, outline: {} }, failures: [] }))) };
+  proof.findings[0].failures.push('edge');
+  proof.findings[1].failures.push('height');
+  verifyWoodlandFindings(proof, canopy, 0.9);
+  assert.throws(() => verifyWoodlandFindings(proof, canopy), /9\/10/);
+  proof.findings[5].failures.push('cover');
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9), /8\/10/);
+  proof.findings[5].failures = [];
+  proof.findings.push({ course: 'example', mode: 'map', feature: 'gap', treatment: 'open', failures: ['obstructed'] });
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9), /obstructed/);
+  proof.findings.pop();
+  proof.findings.pop();
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9), /incomplete/);
 });
 
 test('qualification pins two independent readings, the reconciled survey, its limits and its unseen geography', t => {

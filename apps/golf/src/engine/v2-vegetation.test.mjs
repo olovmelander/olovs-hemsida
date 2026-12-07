@@ -353,6 +353,24 @@ describe('stand trees, drawn at their tops in a reviewed wood', () => {
       expect(tree.height).toBeLessThanOrEqual(12 * 1.2);
     }
   });
+
+  it('uses the ground fit for count and radius only on reviewed cells', () => {
+    const model = { interceptMetres: 1, slope: 0.1, minimumRadius: 1, maximumRadius: 3 };
+    const local = flags => {
+      const loaded = cells(flags);
+      loaded.tiles[0].stands.reviewedPlanting = { allometry: model, samplesPerCell: 64 };
+      return planV2Vegetation(loaded, { mapper: { toWorld: (e, n) => [e, -n] }, groundHeightAt: () => 1 }).instances;
+    };
+    const drawn = local(STAND_FLAG_MEASURED | STAND_FLAG_REVIEWED);
+    const radius = crownRadiusForHeight(16, model);
+    expect(Math.abs(drawn.length - -Math.log1p(-0.8) * 256 / (Math.PI * radius ** 2))).toBeLessThan(1);
+    for (const tree of drawn) {
+      expect(tree.height).toBe(16);
+      expect(tree.radius).toBeGreaterThanOrEqual(0.85 * radius);
+      expect(tree.radius).toBeLessThanOrEqual(1.15 * radius);
+    }
+    expect(local(STAND_FLAG_MEASURED)).toEqual(stand(STAND_FLAG_MEASURED));
+  });
 });
 
 describe('measured tree types and the woodland thinning', () => {

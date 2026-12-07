@@ -1498,7 +1498,7 @@
  },
  "release": {
   "allowed": false,
-  "why": "On the 14 plots every setting was chosen on, single trees outside the woods are at 88.4% precision and 92.8% recall. On the eight other spent plots they are at 89.7% and 70.9%, and on all 22 at 88.8% and 84.4%. Judged as canopy (7 December, evening) it is still short: with the rule's woods as the canopy, single trees on all 22 read 91.5% precision and 86.7% recall (held out 97.1% and 70.8%); with the readers' own groups and edges as the canopy, free-standing trees read 100% recall and 55.2% precision, and 7 of 15 plots' canopy holds its cover, edge and height. The fresh release test stays closed, as the owner asked.",
+  "why": "Development remains below the release thresholds. With the verified regrowth mask on the 22 spent r2 plots, both players match 16 free-standing trees with nine extras and zero misses (64% precision, 100% recall). Eight of 14 canopy plots pass. The rule-woods comparison reads 125 matches, ten extras and 20 misses (92.6% precision, 86.2% recall). No fresh ground was used.",
   "freshPlotsMarked": 0,
   "freshQualificationUsed": false
  },
@@ -1626,5 +1626,197 @@
    ],
    "tools": "scratch scripts of the evening (rescore-canopy.mjs, canopy-dev.mjs); development only"
   }
+ },
+ "localCrownDevelopment": {
+  "date": "2026-12-07",
+  "purpose": "Development only, on the 22 already spent plots of r2. The canopy estimate uses laser masks joined to existing reader group and edge marks as a proxy for fresh traced outlines.",
+  "groundSha256": "f9e13d57e75dc8b3e2b90c759fa8a44537bcc36a41075682899b8ce3a2701d1f",
+  "woodlandReviewSha256": "fa00fa01ca25c56786bbafe62f5c81900e3a5edf76b529ec867808d2b5c99577",
+  "playerPopulationSha256": "2dcb2d195b6dd4ce4dc7f65a9352c7f564dbe39863ae7697e7955db1f3767b2e",
+  "candidatesCsvSha256": "5321a3f7378a2663214f667da2bfcadffa92f28f4747b997f90d74e4a6e24ab2",
+  "crownFit": {
+   "individuals": 12343,
+   "minHeight": 5,
+   "maxHeight": 29.94,
+   "plateauHeight": 17,
+   "model": {
+    "interceptMetres": 1.349611,
+    "slope": 0.153015,
+    "minimumRadius": 2.114685,
+    "maximumRadius": 3.950862
+   }
+  },
+  "method": "Least squares on the placed detector crowns at least 5 m tall and wider than one laser pixel. Fit radius against height with an upper plateau at each whole-metre candidate height, retaining the smallest summed squared radius error. The source measurements alone select the coefficients. Reviewed cells use their p95 height, the local radius for the number of crowns, and the 4 m cell to 0.5 m source sample ratio to bound full cover at 64/65. Smaller crowns share the cell in equal strips. The older chunks keep their original planting.",
+  "developmentTrials": "A straight-line local fit with the former planting spread took map cover down to 101 and height to 109 on the fixed 121 outlines. The capped fit with the old 95% saturation limit held map cover at 103 but lost one low-detail cover pass. Alternative within-cell placements, including a laser centroid offset, also lost cover. The conservative full-cover count based on the source resolution met the original cover and height counts in every mode.",
+  "regrowth": {
+   "source": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/regrowth-review.json",
+   "sourceSha256": "9c934c1c1b7c84e7da133bd849634c8657299d366dd4b3fef23ef29d9e16eb15",
+   "uncertainGroundSha256": "ae60d70390e72976da8ed52dbded7ddecb317810b9fb6d762e41091f9fbf1f93",
+   "uncertainMaskAddedM2": 1560,
+   "reading": "The spent hole 13 source patch shows cut ground in April 2021 and a young stand in June 2025. The trace leaves out the track and visible clearings. Four previously unmatched drawings fall inside. The woods mask and placement geometry are identical. The south-group fragment left for canopy judgement falls below the practice estimator minimum of 25 square metres."
+  },
+  "onOriginalZones": {
+   "before": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "judged": 15,
+    "passed": 7
+   },
+   "localCrowns": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "judged": 15,
+    "passed": 9
+   }
+  },
+  "withRegrowth": {
+   "before": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 9,
+     "missed": 0,
+     "precision": 0.64,
+     "recall": 1
+    },
+    "judged": 14,
+    "passed": 6
+   },
+   "localCrowns": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 9,
+     "missed": 0,
+     "precision": 0.64,
+     "recall": 1
+    },
+    "judged": 14,
+    "passed": 8
+   },
+   "ruleWoods": {
+    "tuning14": {
+     "matched": 91,
+     "extra": 9,
+     "missed": 6,
+     "precision": 0.91,
+     "recall": 0.938
+    },
+    "heldOut8": {
+     "matched": 34,
+     "extra": 1,
+     "missed": 14,
+     "precision": 0.971,
+     "recall": 0.708
+    },
+    "all22": {
+     "matched": 125,
+     "extra": 10,
+     "missed": 20,
+     "precision": 0.926,
+     "recall": 0.862
+    }
+   },
+   "failedCanopyPlots": {
+    "north-edge": [
+     "height"
+    ],
+    "east-edge": [
+     "edge"
+    ],
+    "felled": [
+     "edge",
+     "height"
+    ],
+    "north-stand": [
+     "edge"
+    ],
+    "range-side": [
+     "cover",
+     "edge"
+    ],
+    "closed-eighth": [
+     "edge"
+    ]
+   },
+   "freeStandingExtras": "All nine are individual registry trees. Five have a one-pixel crown (radius 0.28 m) and height below 5 m. The other four have measured radii of 0.8 to 2.29 m. A blanket height or radius filter would also suppress real matches.",
+   "freeStandingCalibration": {
+    "tp": 15,
+    "extra": 5,
+    "missed": 0,
+    "precision": 0.75,
+    "recall": 1
+   },
+   "freeStandingPreviouslyHeldOut": {
+    "tp": 1,
+    "extra": 4,
+    "missed": 0,
+    "precision": 0.2,
+    "recall": 1
+   }
+  },
+  "courseDoctor": {
+   "cohort": "The same 121 rule-generated outlines used for the baseline, identified before changing the planter. The set stays fixed when a new crown crosses the detailed atlas boundary. Cover is within 10 points of the measured laser cover. Height is within 2 m or 15%.",
+   "before": {
+    "map": {
+     "outlines": 121,
+     "coverPass": 103,
+     "heightPass": 110,
+     "representativesInside": 12555
+    },
+    "detailed": {
+     "outlines": 121,
+     "coverPass": 103,
+     "heightPass": 108,
+     "representativesInside": 12555
+    },
+    "detailedLow": {
+     "outlines": 121,
+     "coverPass": 96,
+     "heightPass": 108,
+     "representativesInside": 12549
+    }
+   },
+   "after": {
+    "map": {
+     "outlines": 121,
+     "coverPass": 105,
+     "heightPass": 110,
+     "representativesInside": 20940
+    },
+    "detailed": {
+     "outlines": 121,
+     "coverPass": 105,
+     "heightPass": 108,
+     "representativesInside": 20939
+    },
+    "detailedLow": {
+     "outlines": 121,
+     "coverPass": 97,
+     "heightPass": 108,
+     "representativesInside": 20933
+    }
+   },
+   "landmarks": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   }
+  },
+  "releaseDecision": "The owner delegated the choice. Declare canopyPassFraction 0.9 before marking the next as-canopy round. Each outline counts once and passes only if all three limits hold in map, detailed and low detail. Every opening and landmark remains mandatory. The individual-tree gate is 90% precision and 90% recall in each view.",
+  "next": "On spent ground, inspect the nine unmatched detector records and the failing outlines. Range-side misses cover and edge, north-stand has the largest measured edge distance, and closed-eighth has no measurable edge pair in the cropped practice window. Retain the source-backed uncertainty boundary. The fresh round and the pre-promotion GPU run are pending."
  }
 }

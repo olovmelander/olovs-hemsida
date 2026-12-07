@@ -427,6 +427,9 @@ export function planV2Vegetation(loaded, {
     const field = tile.stands;
     if (!field) continue;
     const cellArea = field.cellMetres * field.cellMetres;
+    const samples = field.reviewedPlanting?.samplesPerCell;
+    // At full cover the finite laser grid can resolve a gap of about one sample.
+    const coverLimit = samples ? samples / (samples + 1) : 0.95;
     for (let row = 0; row < field.height; row++) {
       for (let column = 0; column < field.width; column++) {
         const index = row * field.width + column;
@@ -444,11 +447,12 @@ export function planV2Vegetation(loaded, {
         // thinning pass cuts visible holes through the verified interior.
         if (lowQuality && !reviewed && hash01(ce, cn, 7) > planting.lowQualityKeep) { cellsSkipped++; continue; }
         const p95 = Math.max(field.p95Height[index], mean);
-        const radius = crownRadiusForHeight(mean, planting.allometry);
+        const localModel = reviewed ? field.reviewedPlanting?.allometry : null;
+        const allometry = localModel ?? planting.allometry;
+        const radius = crownRadiusForHeight(localModel ? p95 : mean, allometry);
         const crownArea = Math.PI * radius * radius;
-        // Overlapping discs with total area A cover about 1-exp(-A) of a
-        // unit area. Cap at 95% to keep full-cover samples finite.
-        const expected = reviewed ? -Math.log1p(-Math.min(.95, fraction)) * cellArea / crownArea
+        // A random covering of discs with total area A covers about 1-exp(-A).
+        const expected = reviewed ? -Math.log1p(-Math.min(coverLimit, fraction)) * cellArea / crownArea
           : fraction * cellArea / crownArea * planting.overlapFactor;
         const gx = Math.floor(cellEasting / field.cellMetres), gy = Math.floor(cellNorthing / field.cellMetres);
         const threshold = reviewed ? (STAND_ORDER[(gy & 3) * 4 + (gx & 3)] + .5) / 16 : hash01(ce, cn, 1);
@@ -456,27 +460,28 @@ export function planV2Vegetation(loaded, {
         if (!count) { cellsSkipped++; continue; }
         cellsPlanted++;
         for (let k = 0; k < count; k++) {
-          const easting = cellEasting + hash01(ce, cn, 11 + k * 5) * field.cellMetres;
-          const northing = cellNorthing - hash01(ce, cn, 12 + k * 5) * field.cellMetres;
+          let u = hash01(ce, cn, 11 + k * 5), v = hash01(ce, cn, 12 + k * 5);
+          if (localModel) {
+            // Spread representatives over equal strips around their measured cell centre.
+            u = (k + 0.25 + 0.5 * u) / count;
+            v = 0.25 + 0.5 * v;
+            if ((gx + gy) & 1) [u, v] = [v, u];
+          }
+          const easting = cellEasting + u * field.cellMetres;
+          const northing = cellNorthing - v * field.cellMetres;
           const [x, z] = mapper.toWorld(easting, northing);
           const y = groundHeightAt(x, z);
           if (!Number.isFinite(y)) continue;
           if (excludeAt && excludeAt(x, z)) { excludedByGround++; continue; }
-          // A drawn tree's height is its top. A cell's mean is the canopy surface's,
-          // crown flanks and all, about a quarter under its trees' tops; its p95 lies
-          // within a twentieth of them (Tjusta's 192 rule-drawn woods, 7 December 2026:
-          // the laser's treetops 1.30 x the cells' mean, 1.04 x their p95). A reviewed
-          // wood stands at its tops. Its crowns keep the size and number the mean
-          // gives them, so its cover is as before: Puttom's allometry at the mean is
-          // about a sixth wider than Tjusta's measured crowns of that top, and at the
-          // top a quarter to a half wider. Unreviewed stands keep the mean until their
-          // ground's woods are reviewed.
+          // A local model sizes the representative at its measured top. The earlier
+          // planting uses the cell mean for crown size, including in reviewed woods.
           const spread = hash01(ce, cn, 13 + k * 5);
           const surfaceHeight = Math.min(p95 * 1.05, Math.max(planting.minimumHeightMetres, mean * (0.8 + 0.4 * spread)));
+          const height = localModel ? p95 : reviewed ? Math.max(planting.minimumHeightMetres, p95 * (0.9 + 0.15 * spread)) : surfaceHeight;
           instances.push({
             x, y, z,
-            height: reviewed ? Math.max(planting.minimumHeightMetres, p95 * (0.9 + 0.15 * spread)) : surfaceHeight,
-            radius: crownRadiusForHeight(surfaceHeight, planting.allometry) * (0.85 + 0.3 * hash01(ce, cn, 14 + k * 5)),
+            height,
+            radius: (localModel ? radius : crownRadiusForHeight(surfaceHeight, allometry)) * (0.85 + 0.3 * hash01(ce, cn, 14 + k * 5)),
             rotation: hash01(ce, cn, 15 + k * 5) * Math.PI * 2,
             species: pickSpecies(hash01(ce, cn, 16 + k * 5), x, y, z),
             kind: 'stand',

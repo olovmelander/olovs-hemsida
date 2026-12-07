@@ -60,6 +60,8 @@ export function windowProblems(windows, roundConfig) {
   if (rule.pairing !== undefined && !PAIRINGS.includes(rule.pairing)) problems.push(`matchingRule.pairing must be one of ${PAIRINGS.join(', ')}`);
   if (rule.woods !== undefined && !WOODS_RULES.includes(rule.woods))
     problems.push('matchingRule.woods must be "as-forest" (dense forest judged as forest), "as-canopy" (groups, edges and woods judged as canopy), or absent');
+  if (rule.canopyPassFraction !== undefined && (rule.woods !== WOODS_AS_CANOPY || ![0.9, 1].includes(rule.canopyPassFraction)))
+    problems.push('matchingRule.canopyPassFraction must be 0.9 or 1 on an as-canopy round');
   if (!(windows.minimumScoredHeightMetres > 0)) problems.push('minimumScoredHeightMetres must be declared');
   if (windows.uncertainGround !== undefined && !(typeof windows.uncertainGround?.path === 'string' && /^[a-f0-9]{64}$/.test(windows.uncertainGround.sha256 || '')))
     problems.push('uncertainGround must pin the round\'s uncertain ground record: { path, sha256 }');
@@ -324,7 +326,7 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
     if (uncertain) {
       uncertainM2[window.id] = squareMetres;
       for (const area of here) features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: area.rings },
-        properties: { window: window.id, ambiguity: 'uncertain ground: closed canopy on the laser that is not standing on the newest photo', uncertainGround: area.id } });
+        properties: { window: window.id, ambiguity: 'uncertain ground: forest changed between the laser and the newest photo', uncertainGround: area.id } });
     }
     const crowns = entry.crowns.map((crown, i) => {
       let easting, northing, height;

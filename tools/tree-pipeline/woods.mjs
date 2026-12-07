@@ -8,13 +8,11 @@
                                   openings and unresolved strips a person read earlier (woods.handRead). A tree
                                   inside a wood is drawn as part of the wood; the fringe, the landmarks, surveyed
                                   and confirmed single trees and the hand-read areas stay outside it.
-   uncertain-ground<suffix>.json  the ground that was closed canopy on the laser and is not standing on the photo.
-                                  Nothing reads it to draw: what stands there is drawn as before. A round's
-                                  reference windows pin it, so its trees are not counted one by one (reference.mjs).
+   uncertain-ground<suffix>.json  closed canopy since logged, and regrowth verified against dated sources.
+                                  A round pins these polygons as a scoring mask. Placement uses the woodland review.
 
-   Nobody reads the photo here, so a rule-drawn patch is not spent ground for a later held-out sample: what makes
-   that honest is that the rule's settings are in trees.json and pinned by the round's windows before anything is
-   marked (packages/course-workflow/tree-admission.mjs checks both).                                             */
+   The windows pin the automatic rule and any dated regrowth review before marking begins. A manual regrowth
+   inspection spends its entire patch for future fresh sampling (packages/course-workflow/tree-admission.mjs). */
 import fs from 'node:fs';
 import path from 'node:path';
 import { openGroundBrightness } from './crown-evidence.mjs';
@@ -54,6 +52,19 @@ export function woodsFields(ctx, rule = ctx.config.woods.rule) {
 }
 
 const count = mask => { let n = 0; for (let i = 0; i < mask.length; i++) n += mask[i]; return n; };
+
+/** Union only the source-reviewed regrowth into the scoring mask, respecting clearings and the publication scope. */
+export function addRegrowth(uncertain, { W, H, E0, N0 }, inScope, areas) {
+  for (const area of areas) {
+    if (area.treatment !== 'unresolved') throw Error(area.id + ': regrowth must be unresolved');
+    const [west, south, east, north] = area.bbox;
+    for (let y = Math.max(0, Math.floor(N0 - north)); y < Math.min(H, Math.ceil(N0 - south)); y++) {
+      for (let x = Math.max(0, Math.floor(west - E0)); x < Math.min(W, Math.ceil(east - E0)); x++) {
+        if (inScope[y * W + x] && insidePolygon(E0 + x + 0.5, N0 - y - 0.5, area.rings)) uncertain[y * W + x] = 1;
+      }
+    }
+  }
+}
 
 /** Both records for the context's round, and what they cover. Reads the cache; writes nothing. */
 export function buildWoods(ctx, { pins = true } = {}) {
@@ -105,6 +116,18 @@ export function buildWoods(ctx, { pins = true } = {}) {
   const uncertain = new Uint8Array(W * H);
   for (let i = 0; i < uncertain.length; i++) uncertain[i] = closed[i] && !standing[i] && inScope[i];
   dropSmall(uncertain, W, H, rule.minimumAreaM2);
+  let regrowth;
+  if (woods.regrowthReview) {
+    const file = path.resolve(ctx.root, woods.regrowthReview);
+    const record = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (record.purpose !== 'regrowth') throw Error('expected a dated regrowth review');
+    const areas = readWoodlandAreas(record, ctx.groundId, bbox => ({
+      photos: groupPhotos(ctx, bbox).map(p => p.pin), laserSha256: woodlandLaserPin(chm, bbox),
+    }));
+    addRegrowth(uncertain, cells, inScope, areas);
+    inputs.push(file);
+    regrowth = { path: woods.regrowthReview, sha256: sha256File(file), inspectedBounds: record.patches.map(p => p.bbox) };
+  }
 
   const geo = playGeometry(ctx);
   const holes = geo.groundCourses.flatMap(c => (c.geometry.holes || []).filter(h => Array.isArray(h.line) && h.line.length >= 2).map(h => ({ n: h.n, line: h.line })));
@@ -162,8 +185,9 @@ export function buildWoods(ctx, { pins = true } = {}) {
   if (pins && review.patches.length) readWoodlandAreas(review, ctx.groundId);
   const uncertainRecord = {
     schemaVersion: 1, kind: UNCERTAIN_KIND, groundId: ctx.groundId, round: ctx.round.id,
-    reason: `Closed canopy on the ${laserDate} laser that is not standing on the ${photoDate} photo: logged or thinned since the scan. No free source says which of its trees survive. They are drawn as before and not counted one by one until a newer laser scan.`,
-    rule: ruleRecord, sources, areaM2: count(uncertain), patches: uncertainPatches,
+    reason: `Closed canopy on the ${laserDate} laser that is not standing on the ${photoDate} photo: logged or thinned since the scan. No free source says which of its trees survive. They are drawn as before and not counted one by one until a newer laser scan.` +
+      (regrowth ? ' Also includes the dated review of young forest that grew after the laser survey.' : ''),
+    rule: ruleRecord, sources, ...(regrowth ? { regrowth } : {}), areaM2: count(uncertain), patches: uncertainPatches,
   };
   const besidePlay = mask => {
     let n = 0;
@@ -246,7 +270,7 @@ export async function run(ctx, options) {
   });
   const a = built.summary.areasM2, ha = m2 => (m2 / 1e4).toFixed(1);
   return { status: 'done', message: `woods by rule: ${built.summary.woods.polygons} woods, ${ha(a.wood)} ha (${ha(a.woodBesidePlay)} ha beside play) -> ${ctx.rel(reviewPath)}
-uncertain ground (closed on the laser, not standing on the photo): ${built.summary.uncertain.polygons} areas, ${ha(a.uncertain)} ha (${ha(a.uncertainBesidePlay)} ha beside play) -> ${ctx.rel(uncertainPath)}
+uncertain ground (logging or verified regrowth since the laser): ${built.summary.uncertain.polygons} areas, ${ha(a.uncertain)} ha (${ha(a.uncertainBesidePlay)} ha beside play) -> ${ctx.rel(uncertainPath)}
 kept clear: ${JSON.stringify(built.summary.keptClear)}; ${Object.entries(built.timings).map(([k, v]) => `${k} ${v} s`).join(', ')}
 Next: pin the uncertain ground in the round's reference windows before anything is marked ("uncertainGround": { "path", "sha256" }), then --stage candidates.` };
 }

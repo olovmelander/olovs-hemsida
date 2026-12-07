@@ -58,3 +58,16 @@ test('malformed payloads are refused', () => {
   assert.throws(() => encodeStandField({ ...field(), fraction: new Float32Array(2) }), /must hold 6/);
   assert.throws(() => standFieldHeaderSection({ width: 0, height: 1, cellMetres: 4 }), /integers/);
 });
+
+test('a local planting model is valid only on reviewed fields and must produce finite positive crown areas', () => {
+  const allometry = { interceptMetres: 1, slope: 0.1, minimumRadius: 1, maximumRadius: 4 };
+  const reviewedPlanting = { allometry, samplesPerCell: 64 };
+  const { payload, standField } = encodeStandField({ ...field(), reviewed: [1, 0, 0, 0, 0, 0], reviewedPlanting });
+  assert.deepEqual(decodeStandField(payload, standField).reviewedPlanting, reviewedPlanting);
+  assert.equal(encodeStandField({ ...field(), reviewedPlanting }).standField.reviewedPlanting, undefined);
+  assert.throws(() => decodeStandField(payload, { ...standField, standRegistryVersion: 1 }), /allometry/);
+  for (const invalid of [{ ...reviewedPlanting, samplesPerCell: 0 }, { ...reviewedPlanting, allometry: { ...allometry, minimumRadius: 0 } },
+    { ...reviewedPlanting, allometry: { ...allometry, slope: NaN } }]) {
+    assert.throws(() => decodeStandField(payload, { ...standField, reviewedPlanting: invalid }), /allometry/);
+  }
+});
