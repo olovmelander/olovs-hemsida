@@ -311,6 +311,10 @@ export function openItems(checklist) {
 }
 
 export async function run(ctx, options) {
+  if (options.only === 'groups') {
+    const { prepareGroupPanel } = await import('./crown-group-panels.mjs');
+    return prepareGroupPanel(ctx, options.bbox);
+  }
   const fullPath = path.join(ctx.paths.candidates, 'candidates-full.json');
   const candidates = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
   const only = options.only ? options.only.split(',') : ['spots', 'types', 'screens', 'mix'];

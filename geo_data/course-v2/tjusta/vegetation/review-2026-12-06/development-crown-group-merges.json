@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "groups": [
+    {
+      "bbox": [
+        668766.5,
+        6610951.5,
+        668807.5,
+        6611004.5
+      ],
+      "patchSha256": "260544c5dfbff484e6a00b166ab88acdc8e3ce3defe28362b5d140c10af5fcf3",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "9c5e9111e1811a6dfd5dd8b38cc58387754516806c3b1ae40859fac552c613d0",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "8b0f96d88b1b9d2288d230d7fb3cd13ed2022646442b8074eab252820d5dad39",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        11738,
+        9860
+      ],
+      "keep": [
+        5052
+      ],
+      "note": "The two peaks lie on the two sides of one rounded evergreen silhouette in both dates."
+    },
+    {
+      "bbox": [
+        668735.5,
+        6610750.5,
+        668789.5,
+        6610805.5
+      ],
+      "patchSha256": "454883e8291f516a8f68abc14f65dbfb09906c90c5566715f7919a17a47d3bca",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "14579c272fb45552edadcb56c684d1d47ace75562a9e9c5bb69462b042911a22",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5539e9560525aed6142745f9b308eb0214661d91413beeb1c3e109a6d8eaf484",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        5412,
+        2167
+      ],
+      "keep": [
+        5423
+      ],
+      "note": "One isolated rounded green crown spans the two upper points in the June clearing and the April scan and photo have a continuous crown here."
+    },
+    {
+      "bbox": [
+        668735.5,
+        6610750.5,
+        668789.5,
+        6610805.5
+      ],
+      "patchSha256": "454883e8291f516a8f68abc14f65dbfb09906c90c5566715f7919a17a47d3bca",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "14579c272fb45552edadcb56c684d1d47ace75562a9e9c5bb69462b042911a22",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5539e9560525aed6142745f9b308eb0214661d91413beeb1c3e109a6d8eaf484",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        2543,
+        1339
+      ],
+      "keep": [
+        4943
+      ],
+      "note": "The June image shows a single green cone at these two close maxima, with a continuous crown in the April image."
+    },
+    {
+      "bbox": [
+        668735.5,
+        6610750.5,
+        668789.5,
+        6610805.5
+      ],
+      "patchSha256": "454883e8291f516a8f68abc14f65dbfb09906c90c5566715f7919a17a47d3bca",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "14579c272fb45552edadcb56c684d1d47ace75562a9e9c5bb69462b042911a22",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5539e9560525aed6142745f9b308eb0214661d91413beeb1c3e109a6d8eaf484",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        1471,
+        4200
+      ],
+      "keep": [
+        5904
+      ],
+      "note": "The two high points lie on the same isolated rounded crown in the June clearing and the same April branch silhouette."
+    }
+  ],
+  "detectorSha256": "2653bb80dc4f60fdda78931280c7f80e6580a8e4b802aef7d82f2ad9844adde8"
+}

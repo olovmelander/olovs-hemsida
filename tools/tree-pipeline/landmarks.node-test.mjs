@@ -3,6 +3,8 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { applyGroupReviews, groupPatch, groupTops } from './crown-groups.mjs';
+import { verifyPlayerPlacements } from '../../packages/course-workflow/tree-admission.mjs';
 import { findIsolatedCrowns } from './find-isolated-crowns.mjs';
 import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { digest, fileDigest, inventory, writeJson } from '../../packages/course-workflow/io.mjs';
@@ -174,4 +176,97 @@ test('discovery recovers both independently reported omissions from the machine 
     assert.deepEqual(locate([{ ...c, exclusionReason: 'fairway' }]), []);
     assert.deepEqual(locate([c, { ...c, key: 'other', representation: 'individual' }]), []);
   }
+});
+
+test('a photographed group can split or merge without double-claiming area or crossing another crown', () => {
+  const width = 17,
+    height = 11;
+  const grid = { width, height, minEasting: 100, maxNorthing: 200, sampleSpacingMetres: 1 };
+  const cells = (n) => new Int32Array(n).fill(-1);
+  function example(split) {
+    const labels = cells(width * height),
+      values = new Float32Array(labels.length);
+    for (let y = 3; y <= 7; y++)
+      for (let x = 3; x <= 13; x++) {
+        const k = y * width + x;
+        labels[k] = split && x > 8 ? 1 : 0;
+        values[k] = Math.max(3, 12 - Math.min(Math.hypot(x - 5, y - 5), Math.hypot(x - 11, y - 5)) * 2);
+      }
+    const ids = split ? [0, 1] : [0];
+    return {
+      raster: { grid, values },
+      det: {
+        labels,
+        maxima: ids.map(() => ({})),
+        crowns: ids.map((id) => ({ id, cells: labels.filter((v) => v === id).length, type: 'broadleaf' }))
+      }
+    };
+  }
+  const photos = [{ date: '2021-04-18' }, { date: '2025-06-14' }];
+  const source = { groundId: 'test', detectorSha256: 'test-lock', photos: () => photos };
+  for (const wasSplit of [false, true]) {
+    const { det, raster } = example(wasSplit);
+    const bbox = [100, 189, 117, 200];
+    const patch = groupPatch(raster, det.labels, bbox),
+      tops = groupTops(patch);
+    assert.deepEqual(
+      tops.map((p) => p.cell),
+      [5 * width + 5, 5 * width + 11]
+    );
+    const entry = {
+      bbox,
+      photos,
+      patchSha256: patch.digest,
+      owners: wasSplit ? [0, 1] : [0],
+      keep: tops.slice(0, wasSplit ? 1 : 2).map((p) => p.cell),
+      note: 'independent source review'
+    };
+    const review = { schemaVersion: 1, groundId: 'test', detectorSha256: 'test-lock', groups: [entry] };
+    const initial = det.labels.slice();
+    assert.throws(() => applyGroupReviews(det, raster, { ...review, groups: [entry, entry] }, source), /exclusive/);
+    assert.throws(() => applyGroupReviews(det, raster, review, { ...source, photos: () => [] }), /dated photo/);
+    assert.throws(
+      () => applyGroupReviews(det, raster, { ...review, groups: [{ ...entry, patchSha256: 'stale' }] }, source),
+      /footprints changed/
+    );
+    assert.deepEqual(det.labels, initial);
+    applyGroupReviews(det, raster, review, source);
+    assert.equal(det.crowns.length, wasSplit ? 1 : 2);
+    assert.equal(
+      det.crowns.reduce((n, c) => n + c.cells, 0),
+      55
+    );
+    assert.deepEqual(
+      [...det.labels].map((v) => v >= 0),
+      [...initial].map((v) => v >= 0)
+    );
+    assert.deepEqual(new Set(det.labels).size, det.crowns.length + 1);
+  }
+});
+
+test('release replays the locked placements of both players and checks the unrounded counts', () => {
+  const id = 'plot',
+    ids = ['player-detailed:test', 'player-map:test'];
+  const ctx = { round: { evaluationRole: 'unseen' }, config: { courseSlugs: ['test'] } };
+  const coords = Array.from({ length: 31 }, (_, i) => ({ easting: i * 10 + 5, northing: 5, height: 10, radius: 2 }));
+  const reference = {
+    windows: { windows: [{ id, role: 'unseen', bbox: [0, 0, 320, 10] }] },
+    ambiguity: [],
+    crowns: coords.map((p, i) => ({ ...p, id: String(i), window: id, scored: true, heightMetres: 10 }))
+  };
+  const methods = Object.fromEntries(ids.map((n) => [n, new Map([[id, coords]])]));
+  const sampled = { methods, names: ids, sha256: 'frozen' };
+  const benchmark = {
+    playerPopulation: { methods: ids, sha256: 'frozen' },
+    results: Object.fromEntries(ids.map((n) => [n, { unseen: { tp: 31, extra: 0, missed: 0 } }]))
+  };
+  const verify = () => verifyPlayerPlacements(ctx, reference, sampled, benchmark, { precision: 0.9, recall: 0.9 });
+  assert.doesNotThrow(verify);
+  sampled.sha256 = 'new';
+  assert.throws(verify, /freeze and score/);
+  sampled.sha256 = 'frozen';
+  methods[ids[0]] = new Map([[id, coords.slice(4)]]);
+  assert.throws(verify, /counts differ/);
+  benchmark.results[ids[0]].unseen = { tp: 27, extra: 0, missed: 4 };
+  assert.throws(verify, /miss the release threshold/);
 });
