@@ -6,7 +6,7 @@
    node tools/course-doctor.mjs --machine            whether this machine can run the pipeline today
    node tools/course-doctor.mjs --private            the private data every ground depends on, which only this machine holds
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
-   node tools/course-doctor.mjs [--ground <id>] --ready outlines|crossings|facilities|trees|map|release|reference [--json]
+   node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -30,6 +30,7 @@ import { groundFacts, treeFacts, blocks, catalogueTable, documentFinding, curren
 import { gpuReferenceFindings, rehearsalReferenceFinding } from './course-reference-execution.mjs';
 import { rehearsalPlan } from './course-rehearsal.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
+import { registeredManifestErrors } from '../packages/course-geo/manifest.mjs';
 import { groundCardErrors, groundCardPath, registration } from '../packages/course-workflow/ground-card.mjs';
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
@@ -68,7 +69,7 @@ export function grounds() {
 }
 
 /** A ground being built (a workflow, not yet in the catalogue): where it stands in the stages, from its own records. */
-export function buildingFindings(groundId) {
+export function buildingFindings(groundId, { reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const workflow = `course-workflows/${groundId}/workflow.json`;
   if (!exists(workflow)) return [{ level: 'broken', about: 'workflow', text: `no ${workflow}: start with packages/course-workflow/cli.mjs init` }];
@@ -79,9 +80,10 @@ export function buildingFindings(groundId) {
   const manifest = `geo_data/course-v2/${groundId}/source-manifest.json`;
   if (!exists(manifest)) say('todo', 'sources', `no ${manifest}`);
   else {
+    out.push(...sourceIntegrityFindings(groundId));
     const sources = json(manifest).sources;
     const planned = sources.filter(s => s.lifecycle === 'planned').map(s => s.id);
-    say(planned.length ? 'todo' : 'ok', 'sources', planned.length ? `planned, not acquired: ${planned.join(', ')}` : `${sources.length} sources acquired, dated and checksummed`,
+    say(planned.length ? 'todo' : 'ok', 'sources', planned.length ? `planned, not acquired: ${planned.join(', ')}` : `${sources.length} registered sources with no planned acquisition`,
       'node packages/course-geo/check-manifests.mjs');
   }
   const builds = card ? card.routings.map(r => r.build) : [];
@@ -96,6 +98,7 @@ export function buildingFindings(groundId) {
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
     for (const routing of card.routings.filter(r => r.build === build)) {
       out.push(...greenEdgeFindings(routing, greenEdgeAssessment(path.join(ROOT, build)), { packed: false }));
+      out.push(...tracedFairwayFindings(routing, { reference }));
     }
     for (const [about, errors, run] of [
       ['ring review', ringReviewErrors(build), `node packages/course-geo/mapping/ring-review.mjs --build ${build}`],
@@ -140,7 +143,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
 
-  out.push(...sourceFindings(groundId, facts.release.blockers, reference));
+  out.push(...sourceIntegrityFindings(groundId), ...sourceFindings(groundId, facts.release.blockers, reference));
 
   // the card and the tables
   if (!exists(groundCardPath(groundId))) say('todo', 'card', 'no ground card: its facts live only in the tables', `write ${groundCardPath(groundId)} (copy bro-hof's), then node packages/course-workflow/ground-card.mjs --ground ${groundId}`);
@@ -158,7 +161,8 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   if (!home) say('known', 'outlines', 'built with its own older builder: no decision files, no ring sheets, no deck or sand measurement');
   else {
     // An older ground's outlines exported for the looks (export-model-surfaces.mjs) are its own builder's, not decisions.
-    if (isExported(home)) {
+    const exported = isExported(home);
+    if (exported) {
       const stale = exportErrors(home);
       say(stale.length ? 'broken' : 'known', 'outlines', stale.length ? stale.join('; ')
         : 'built with its own older builder; its published outlines are exported for the looks (ring sheets, decks, sand)',
@@ -170,7 +174,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     for (const x of facts.routings) {
       const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
       out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
-      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build))));
+      out.push(...tracedFairwayFindings(x, { reference }));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
         evidence: `${x.build}/mapping/ring-review.json`, run: `node packages/course-geo/mapping/ring-review.mjs --build ${x.build}` });
@@ -293,10 +297,16 @@ export function greenEdgeFindings(routing, report, { packed = true } = {}) {
     feature: l.featureId, text: `${l.featureId} ${l.arc}: ${l.reason}`, next: l.next, run: l.next }))];
 }
 
-export function fairwayFindings(routing, report) {
+function tracedFairwayFindings(routing, options) {
+  const report = fairwayEdgeAssessment(path.join(ROOT, routing.build), { requireMeasured: !isExported(routing.build) });
+  return fairwayFindings(routing, report, options);
+}
+
+export function fairwayFindings(routing, report, { reference = false } = {}) {
   const common = { about: 'fairway edges', routing: routing.slug, evidence: `${routing.build}/mapping/fairway-edges.json`,
-    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --json` };
+    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --require-measured --json` };
   if (report.status === 'unmeasured') return [{ ...common, level: 'todo', text: `${routing.slug}: no independent fairway boundary measurements` }];
+  if (report.status === 'no-fairways') return [{ ...common, level: 'ok', text: `${routing.slug}: the traced playing surfaces contain no fairways` }];
   const failed = report.arcs.filter(arc => arc.status === 'failed').map(arc => {
     const feature = report.features.find(f => f.id === arc.featureId);
     const residuals = arc.samples.map(s => s.normalErrorMetres).filter(Number.isFinite);
@@ -305,15 +315,29 @@ export function fairwayFindings(routing, report) {
       expected: `within ${arc.limitMetres} m of the independent reference`, observed: arc.samples,
       text: `${routing.slug} hole ${feature?.hole ?? '?'} ${arc.side} edge of ${arc.featureId}: ${worst} against the photographed cut (limit ${arc.limitMetres} m)` };
   });
-  const structural = report.errors.filter(message => !report.arcs.some(arc => arc.status === 'failed' && message.includes(arc.id)));
+  const wrongTurf = (report.turfControls ?? []).filter(c => c.status === 'failed');
+  for (const control of wrongTurf) {
+    const hole = report.features.find(f => f.id === control.featureId)?.hole;
+    const offsets = [];
+    if (control.inside && control.insideClearanceMetres <= 0) offsets.push(`the observed approach is ${-control.insideClearanceMetres} m outside`);
+    if (control.outside && control.outsideClearanceMetres <= 0) offsets.push(`the observed non-fairway turf is ${-control.outsideClearanceMetres} m inside`);
+    failed.push({ ...common, level: 'broken', hole, feature: control.featureId, observed: control,
+      expected: 'Keep the photographed approach and exclude the surveyed non-fairway turf.',
+      text: `${routing.slug} hole ${hole}: ${offsets.join(' and ')} the fairway. ${control.observation}` });
+  }
+  const diagnosed = [...report.arcs.filter(a => a.status === 'failed'), ...wrongTurf];
+  const structural = report.errors.filter(message => message !== report.coverageProblem && !diagnosed.some(check => message.includes(check.id)));
   if (structural.length) failed.push({ ...common, level: 'broken', text: structural.join('; ') });
-  const unsampled = report.features.filter(f => f.status === 'unmeasured');
-  if (unsampled.length) failed.push({ ...common, level: 'todo', text: `${unsampled.length} fairway pieces lack independent reference arcs`, features: unsampled.map(f => f.id) });
+  const sampled = new Set(report.arcs.map(arc => arc.featureId));
+  const missing = report.features.filter(f => !sampled.has(f.id) && f.coverage !== 'source-limited');
+  if (missing.length) failed.push({ ...common, level: 'todo', text: `${missing.length} fairway pieces still need an independent edge measurement or a dated explanation of what obscures the cut`, features: missing.map(f => f.id) });
   for (const piece of report.features.filter(f => f.uncertain?.length)) {
     failed.push({ ...common, level: 'known', status: 'needs-data', feature: piece.id, hole: piece.hole,
+      ...(piece.coverage === 'source-limited' ? { blocking: reference, sources: [...new Set(piece.uncertain.flatMap(note => note.sources ?? []))] } : {}),
       text: `${piece.id}: ${piece.uncertain.map(note => note.reason).join('; ')}`, next: piece.uncertain.map(note => note.next).join('; ') });
   }
-  if (!failed.length) failed.push({ ...common, level: 'ok', text: `${report.arcs.length} measured fairway arcs passed` });
+  if (report.arcs.length && !diagnosed.length && !structural.length) failed.push({ ...common, level: 'ok',
+    text: `${report.arcs.length} measured fairway arcs passed at ${report.arcs.reduce((n, arc) => n + arc.samples.length, 0)} stations across ${sampled.size} of ${report.features.length} fairway pieces` });
   return failed;
 }
 
@@ -514,10 +538,25 @@ const stages = {
   'full release review': 8, 'GPU boots': 8, 'clean rehearsal': 8, catalogue: 6, field: 9, live: 9,
 };
 const readyScopes = {
+  sources: new Set(['sources']),
   outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
+
+function sourceIntegrityFindings(groundId) {
+  const evidence = 'geo_data/course-v2/' + groundId + '/source-manifest.json';
+  const run = 'node packages/course-geo/check-manifests.mjs --ground ' + groundId;
+  try {
+    const errors = registeredManifestErrors(json(evidence), {
+      groundId, repoRoot: ROOT, catalog: json('geo_data/course-v2/source-catalog.json'),
+    });
+    if (!errors.length) return [{ about: 'sources', level: 'ok', evidence, text: 'Registered source and artifact checksums agree with the files.' }];
+    return errors.map(text => ({ about: 'sources', level: 'broken', evidence, text, run }));
+  } catch (error) {
+    return [{ about: 'sources', level: 'broken', evidence, text: error.message, run }];
+  }
+}
 
 function sourceFindings(groundId, blockers, reference) {
   return blockers.map(blocker => ({
@@ -594,7 +633,9 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
   const reviewingRelease = reference || scope === 'release';
   let findings = [], candidate = null;
   try {
-    if (scope === 'crossings') {
+    if (scope === 'sources') {
+      findings = sourceIntegrityFindings(groundId);
+    } else if (scope === 'crossings') {
       const { routings } = groundRoutings(groundId);
       if (published) {
         const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
@@ -602,7 +643,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       }
       findings = crossingFindings(groundId, groundCrossings(routings.map(r => r.build))?.report);
     } else if (!published) {
-      findings = buildingFindings(groundId);
+      findings = buildingFindings(groundId, { reference });
       if (reviewingRelease) {
         const manifest = `geo_data/course-v2/${groundId}/source-manifest.json`;
         if (exists(manifest)) findings.push(...sourceFindings(groundId, (json(manifest).blockers ?? []).filter(b => b.severity === 'release-blocking'), reference));

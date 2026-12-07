@@ -6,7 +6,7 @@ import { digest, fileDigest, readJson, safePath } from './io.mjs';
 import { ID, SHA } from './standard.mjs';
 import { ringSpecFor, ringLevelExtent } from '../course-v2/ground-rings-registry.mjs';
 import { canonicalJson } from '../course-v2/canonical-json.mjs';
-import { validateSourceManifest } from '../course-geo/manifest.mjs';
+import { registeredFilePins, validateSourceManifest } from '../course-geo/manifest.mjs';
 import { verifyChunkAsset } from '../course-v2/chunk-node.mjs';
 
 const keys = (value, allowed, label) => {
@@ -144,7 +144,11 @@ export function inspectInputs(ctx) {
     assert.deepEqual(validateSourceManifest(source, { catalog: readJson(root, 'geo_data/course-v2/source-catalog.json') }), []);
   });
   for (const ref of inputReferences(ctx)) check(ref.path, () => pinned(root, ref));
-  for (const a of source?.artifacts || []) check(a.path, () => pinned(root, { path: a.path, sha256: a.sha256 }));
+  if (Array.isArray(source?.sources) && Array.isArray(source?.artifacts)) {
+    for (const { file, record, key } of registeredFilePins(source)) {
+      check(file, () => pinned(root, { path: file, sha256: record[key] }));
+    }
+  }
   if (config.baselineGround) {
     check('baseline frame', () => assert.deepEqual(readPinned(root, config.baselineGround).frame, config.frame));
     check('baseline resource inventory', () => {

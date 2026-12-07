@@ -7,6 +7,25 @@ import { PNG } from 'playwright-core/lib/utilsBundle';
 const rgb = (a, i) => [a[i], a[i + 1], a[i + 2]];
 const delta = (a, b, i) =>
   Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+function centralSpan(histogram, total) {
+  if (!total) return 0;
+  let low = -1, sum = 0;
+  for (let i = 0; i < histogram.length; i++) {
+    sum += histogram[i];
+    if (low < 0 && sum >= total * .1) low = i;
+    if (sum >= total * .9) return (i - low) / histogram.length;
+  }
+  return 0;
+}
+
+// The measured hole 13 pines have separate needle pads around exposed upper wood.
+// Measure the central 80% of stable pixels in the projected visible crown window.
+// This also applies when the near pine extends beyond the left of the frame.
+export function shotPineSupport(view, row) {
+  const where = view.endsWith('-west-pine') ? [-295.016, 723.489] : [-263.4541, 737.7714];
+  return Math.hypot(row?.tree?.x - where[0], row?.tree?.z - where[1]) <= .3 &&
+    row.fraction >= .02 && row.crownSpan?.horizontal >= .30 && row.crownSpan?.vertical >= .50;
+}
 export function crownCoverage(a, repeat, hidden, observation) {
   if (a.width !== hidden.width || a.height !== repeat.height || a.width !== repeat.width || a.height !== hidden.height)
     throw Error('camera sizes differ');
@@ -47,6 +66,9 @@ export function crownCoverage(a, repeat, hidden, observation) {
     Math.min(a.height - 2, Math.ceil(cy + extent * 0.48))
   ];
   let interior = 0;
+  const shotPine = /^(recorded|current)-(west|east)-pine$/.test(observation.view);
+  const columns = shotPine ? new Uint32Array(Math.max(0, roi[1] - roi[0] + 1)) : null;
+  const rows = shotPine ? new Uint32Array(Math.max(0, roi[3] - roi[2] + 1)) : null;
   for (let y = roi[2]; y <= roi[3]; y++)
     for (let x = roi[0]; x <= roi[1]; x++) {
       let present = true;
@@ -56,10 +78,15 @@ export function crownCoverage(a, repeat, hidden, observation) {
             present = false;
             break;
           }
-      if (present) interior++;
+      if (present) {
+        interior++;
+        if (shotPine) { columns[x - roi[0]]++; rows[y - roi[2]]++; }
+      }
     }
   const pixels = (roi[1] - roi[0] + 1) * (roi[3] - roi[2] + 1);
-  return { changed, ambiguous, bounds: [x0, y0, x1, y1], roi, interior, pixels, fraction: interior / pixels, mask };
+  const crownSpan = shotPine ? { horizontal: centralSpan(columns, interior), vertical: centralSpan(rows, interior) } : null;
+  return { changed, ambiguous, bounds: [x0, y0, x1, y1], roi, interior, pixels, fraction: interior / pixels,
+    ...(shotPine ? { crownSpan } : {}), mask };
 }
 export function waterRuns(frame, windows) {
   // Over Tjusta 12's fairway the open water is lighter and bluer than either bank.

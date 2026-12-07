@@ -27,7 +27,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import fit_edge, seed_hash, validate_decisions
+from fairway_edge_fit import fit_edge, fit_reviewed_outline, seed_hash, validate_decisions, validate_perimeter_comparison
 
 TURF_RES = 0.4
 
@@ -577,7 +577,7 @@ def main():
         k = piece_counts[identity] = piece_counts.get(identity, 0) + 1
         fid = f"{c['prefix']}-fairway-{hn:02d}-{k}"
         poly = Polygon(poly.exterior)
-        if c.get('fairwayEdgeEvidence') and c.get('fitFairwayEdges', True):
+        if c.get('fitFairwayEdges', True):
             # Start at the final, centimetre-rounded polygon. All checks see the same geometry the compiler reads.
             poly = shape(tt.feature(fid, 'fairway', poly)['geometry'])
             retirement = c['out']['dec'].get('retiredFairways', {}).get(fid)
@@ -590,9 +590,18 @@ def main():
                 continue
             decision = c['out']['dec'].get('reviewedFairwayEdges', {})
             reviewed = decision.get(fid, [])
-            validate_decisions(reviewed, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
+            perimeter = c['out']['dec'].get('reviewedFairwayOutlines', {}).get(fid)
+            observations = [*reviewed, perimeter] if perimeter else reviewed
+            validate_decisions(observations, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
             seed_digest = seed_hash(poly)
-            poly, fit = fit_edge(poly, imagery, protected, reviewed)
+            if perimeter:
+                if reviewed:
+                    raise ValueError(f'{fid}: the reviewed perimeter conflicts with separate reviewed arcs')
+                comparisons = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+                validate_perimeter_comparison(perimeter.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
+                poly, fit = fit_reviewed_outline(poly, perimeter, imagery, protected)
+            else:
+                poly, fit = fit_edge(poly, imagery, protected, reviewed)
             st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}
         c['out']['features'].append(tt.feature(fid, 'fairway', poly, hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
@@ -623,14 +632,17 @@ def main():
             raise ValueError(f"{c['slug']}: a reviewed fairway retirement did not match a seed")
         if retirements:
             course_provenance['retiredFairways'] = retirements
-        tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=course_provenance))
         feats = sorted(out['features'], key=lambda f: (f['properties']['hole'] if f['properties']['hole'] is not None else 99, f['properties']['kind'], f['id']))
+        if out['dec'].get('reviewedFairwayOutlines') and not c.get('fitFairwayEdges', True):
+            raise ValueError(f"{c['slug']}: reviewed fairway perimeters require the photo fit")
+        reviewed_ids = set(out['dec'].get('reviewedFairwayEdges', {})) | set(out['dec'].get('reviewedFairwayOutlines', {}))
+        unmatched = reviewed_ids - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
+        if unmatched:
+            raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
+        tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'trace-report.json', dict(schemaVersion=1, slug=c['slug'], classifierAccuracy=dict(zip(('green', 'fairway', 'otherGrass'), [round(a, 4) for a in acc])),
                                                        provenance=course_provenance, rows=out['report']))
-        unmatched = set(out['dec'].get('reviewedFairwayEdges', {})) - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
-        if unmatched:
-            raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
         counts = {}
         for f in feats:
             counts[f['properties']['kind']] = counts.get(f['properties']['kind'], 0) + 1
@@ -638,10 +650,11 @@ def main():
     # Write every layout before the diagnostic exit, including those sharing a classifier with a failing layout.
     status = 0
     for c in courses:
-        if c.get('fairwayEdgeEvidence'):
+        evidence = Path(c.get('fairwayEdgeEvidence') or Path(c['outDir']) / 'fairway-edges.json')
+        if c.get('fairwayEdgeEvidence') or evidence.is_file():
             checked = subprocess.run(['node', str(Path(__file__).with_name('fairway-edge.mjs')), '--check',
                                       '--surfaces', str(Path(c['outDir']) / 'playing-surfaces.geojson'),
-                                      '--evidence', c['fairwayEdgeEvidence']])
+                                      '--evidence', str(evidence)])
             status = max(status, checked.returncode)
     if status:
         raise SystemExit(status)
