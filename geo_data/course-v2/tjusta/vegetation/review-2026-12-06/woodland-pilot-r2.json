@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "purpose": "development",
+  "use": "Development pilot. One new reading of dated source-only panels, checked against the earlier source annotations on these calibration plots. No independent woodland qualification.",
+  "patches": [
+    {
+      "bbox": [
+        668933.5,
+        6611049.5,
+        668973.5,
+        6611089.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "316ebd911f949935a864688df5e3a67421e4d5fefe1143f067aa4f814bd56c32",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "d415464dfbfbd2efffd92fef3c952ea8573fe731a726b4d38a15ec4db287278c",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "laserSha256": "25cc28f2be70e2f64aefb8b869e859aa62629f77eb7e49bdf0edb85733e2a19a",
+      "features": [
+        {
+          "id": "h09-southern-canopy",
+          "hole": 9,
+          "treatment": "unresolved",
+          "note": "Dark depression with adjacent crown shoulders. Only 6 of 17 square metres exceed 3 m in the April scan. The June image does not establish a continuous interior or distinct tree centres.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  668950.3,
+                  6611049.5
+                ],
+                [
+                  668955.9,
+                  6611049.5
+                ],
+                [
+                  668955.9,
+                  6611055.8
+                ],
+                [
+                  668955,
+                  6611055.8
+                ],
+                [
+                  668954.2,
+                  6611053.3
+                ],
+                [
+                  668953.9,
+                  6611051.6
+                ],
+                [
+                  668951.8,
+                  6611050.8
+                ],
+                [
+                  668950.3,
+                  6611050.8
+                ],
+                [
+                  668950.3,
+                  6611049.5
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "bbox": [
+        668839.5,
+        6611155.5,
+        668880.5,
+        6611195.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "0a223a4370dd0e25461e44f1f06e1a5e8864daaf38b7737f3a3f039c3f844b07",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "20ebefa99b6d54b96fbd071dae0470c917c891b2911aee776ea6bafb38e12d80",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "laserSha256": "6d8ffe7720c912f3288042a344788815d7d241dfdac7179dff8a2fdcbc4ace85",
+      "features": [
+        {
+          "id": "h10-west-timber",
+          "hole": 10,
+          "treatment": "open",
+          "note": "Pale stacked lengths on exposed ground on the June photo. The retained crowns beyond the pile are outside this outline.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  668844.3,
+                  6611182
+                ],
+                [
+                  668844.8,
+                  6611184.5
+                ],
+                [
+                  668847.7,
+                  6611184.5
+                ],
+                [
+                  668850.3,
+                  6611183
+                ],
+                [
+                  668849.6,
+                  6611181.9
+                ],
+                [
+                  668845.5,
+                  6611181.4
+                ],
+                [
+                  668844.3,
+                  6611182
+                ]
+              ]
+            ]
+          },
+          "visibleFromAbove": true
+        },
+        {
+          "id": "h10-south-timber",
+          "hole": 10,
+          "treatment": "open",
+          "note": "The June photo resolves pale parallel timber in an opening where the April laser recorded standing vegetation.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  668868.3,
+                  6611159.9
+                ],
+                [
+                  668869,
+                  6611163.1
+                ],
+                [
+                  668869.9,
+                  6611162.8
+                ],
+                [
+                  668872.1,
+                  6611160.9
+                ],
+                [
+                  668871.7,
+                  6611159.7
+                ],
+                [
+                  668870.2,
+                  6611159.3
+                ],
+                [
+                  668868.3,
+                  6611159.9
+                ]
+              ]
+            ]
+          },
+          "visibleFromAbove": true
+        }
+      ]
+    },
+    {
+      "bbox": [
+        668741.5,
+        6610756.5,
+        668783.5,
+        6610799.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "520091258fb32e827b6ab9e6d8141260646b02f4ba0f35102042ee34980596f6",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "4c154f7ae27364475c7c20443ca476a926bc29466ed263b2869585a490a96547",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "laserSha256": "2e6c8bd5841d95d3fc4823428e5cea5cf1fcc7d444f724355b7f8f2ea2ec7aa4",
+      "features": [
+        {
+          "id": "h11-track-overhang",
+          "hole": 11,
+          "treatment": "unresolved",
+          "note": "The two dates show a new logging track under adjacent crowns. A supported present-day stem or canopy height along this strip cannot be established.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  668752,
+                  6610776
+                ],
+                [
+                  668756.9,
+                  6610775.5
+                ],
+                [
+                  668765.5,
+                  6610773.6
+                ],
+                [
+                  668765.5,
+                  6610772.4
+                ],
+                [
+                  668758,
+                  6610774
+                ],
+                [
+                  668752,
+                  6610774.8
+                ],
+                [
+                  668752,
+                  6610776
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "bbox": [
+        668867.5,
+        6611017.5,
+        668933.5,
+        6611083.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "9b656ce2f9091a1b4ab770287250c546b2713206a23d3e8220e9ce5246e9fb97",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "130bc743e97e64dbbb7daf79c698cbdbaf84654539718612f878e221842250e4",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "laserSha256": "d6542dbc490c54fff7429214a023378596a8ccf62b02a6bfaf445911c5e3372c",
+      "features": [
+        {
+          "id": "h09-interior",
+          "hole": 9,
+          "treatment": "stand",
+          "note": "Continuous interior west of the existing hole 9 plot. Crowns merge across the central strip in June and the April scan supports tall connected canopy. Two distinguishable leaders have individual cutouts. The depressions to the west and east are outside the traced interior. Development interpretation only.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  668881.5,
+                  6611037.5
+                ],
+                [
+                  668886.5,
+                  6611035.5
+                ],
+                [
+                  668894.5,
+                  6611036.5
+                ],
+                [
+                  668899.5,
+                  6611039.5
+                ],
+                [
+                  668903.5,
+                  6611042.5
+                ],
+                [
+                  668902.5,
+                  6611048.5
+                ],
+                [
+                  668899.3928571428,
+                  6611050.985714286
+                ],
+                [
+                  668900.1,
+                  6611049.7
+                ],
+                [
+                  668899.5,
+                  6611047.7
+                ],
+                [
+                  668896.2,
+                  6611048
+                ],
+                [
+                  668896.2,
+                  6611051.1
+                ],
+                [
+                  668898.6056338028,
+                  6611051.615492958
+                ],
+                [
+                  668897.5,
+                  6611052.5
+                ],
+                [
+                  668891.5,
+                  6611053.5
+                ],
+                [
+                  668886.5,
+                  6611049.5
+                ],
+                [
+                  668884.5,
+                  6611045.5
+                ],
+                [
+                  668881.5,
+                  6611037.5
+                ]
+              ],
+              [
+                [
+                  668888,
+                  6611044
+                ],
+                [
+                  668888.5,
+                  6611047.5
+                ],
+                [
+                  668892.5,
+                  6611048.5
+                ],
+                [
+                  668893.5,
+                  6611045.5
+                ],
+                [
+                  668892,
+                  6611043.4
+                ],
+                [
+                  668888,
+                  6611044
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

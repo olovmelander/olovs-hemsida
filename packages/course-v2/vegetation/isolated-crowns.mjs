@@ -149,7 +149,7 @@ export function matchIsolatedCrowns(survey, groundId, candidates) {
 
 /* Subtract only the measured crown cells from every overlapping campaign's
    residual stand. An overlapping older scan must not replant the same crown. */
-export function subtractIsolatedCrowns(matches, fields, label = 0) {
+export function subtractIsolatedCrowns(matches, fields, label = 0, replace = current => current < 0) {
   for (const crown of matches.values()) for (const { raster, individualExtents } of fields) {
     const { width, height, sampleSpacingMetres: step, originEasting: east, originNorthing: north } = raster;
     const [left, bottom, right, top] = crown.bounds;
@@ -157,7 +157,7 @@ export function subtractIsolatedCrowns(matches, fields, label = 0) {
     const y0 = Math.max(0, Math.floor((north - top) / step)), y1 = Math.min(height, Math.ceil((north - bottom) / step));
     for (let row = y0; row < y1; row++) for (let col = x0; col < x1; col++) {
       const index = row * width + col;
-      if (individualExtents[index] < 0 && crown.contains(east + (col + .5) * step, north - (row + .5) * step)) individualExtents[index] = label;
+      if (replace(individualExtents[index]) && crown.contains(east + (col + .5) * step, north - (row + .5) * step)) individualExtents[index] = label;
     }
   }
 }

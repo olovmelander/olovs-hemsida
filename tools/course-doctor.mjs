@@ -7,6 +7,7 @@
    node tools/course-doctor.mjs --private            the private data every ground depends on, which only this machine holds
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
    node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
+   node tools/course-doctor.mjs --ground <id> --woodland-review <source polygons> [--public-root <candidate>] [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -251,7 +252,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     const tests = `${x.build}/course.node-test.mjs`;
     if (exists(tests) && !json('package.json').scripts.test.includes(tests)) say('broken', 'tests', `${tests} is not in the suite`, 'add it to package.json scripts.test');
   }
-  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId));
+  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId), ...woodlandPilotFindings(groundId));
 
   // the walkthrough
   const page = `docs/courses/${groundId}-walkthrough.md`;
@@ -477,6 +478,17 @@ function treeLandmarkFindings(groundId) {
   } catch (error) {
     return [{ ...common, level: 'broken', text: error.message }];
   }
+}
+
+function woodlandPilotFindings(groundId) {
+  if (!exists('course-workflows/' + groundId + '/trees.json')) return [];
+  const ctx = loadGroundConfig(ROOT, groundId);
+  const file = ctx.reviewFile(ctx.sampleFile('woodland-pilot'));
+  if (!fs.existsSync(file)) return [];
+  const evidence = ctx.rel(file);
+  return [{ about: 'trees', stage: 7, level: 'known', blocking: false, feature: 'woodland-development',
+    evidence, text: 'Dated woodland pilot available. Replay both players on the selected ground to inspect canopy, overhangs and open corridors.',
+    run: 'node tools/course-doctor.mjs --ground ' + groundId + ' --woodland-review ' + evidence + ' --json' }];
 }
 
 function treeIdentityFindings(groundId) {
@@ -749,7 +761,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
-      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId)];
+      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId), ...woodlandPilotFindings(groundId)];
       if (scope === 'map') {
         const { summary } = checkGroundQuality({ groundId });
         const preparation = await preparationForPictures({ groundId }, (summary?.courses ?? []).map(row => row.slug));
@@ -801,7 +813,15 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground');
-  if (argv.includes('--ready')) {
+  if (argv.includes('--woodland-review')) {
+    if (!groundId || !flag('woodland-review')) throw Error('woodland diagnostics need --ground and --woodland-review');
+    const { woodlandProof } = await import('./tree-pipeline/woodland-proof.mjs');
+    const report = woodlandProof(ROOT, groundId, path.resolve(flag('woodland-review')), path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else for (const f of report.findings) console.log('Hole '+f.hole+' '+f.feature+' '+f.course+' '+f.mode+' ('+f.date+') · '+f.measured.individuals+' individuals, '+f.measured.representatives+' representatives, '+f.measured.projectedCoverPercent+'% crown cover. '+f.failures.join('. '));
+    if (argv.includes('--check') && (report.findings.some(f=>f.failures.length) ||
+        Object.values(report.landmarks).some(modes=>Object.values(modes).some(m=>m.failed.length)))) process.exitCode = 1;
+  } else if (argv.includes('--ready')) {
     const value = flag('ready'), scope = !value || value.startsWith('--') ? 'release' : value;
     const all = [];
     let catalogueBody;

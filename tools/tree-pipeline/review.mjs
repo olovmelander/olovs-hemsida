@@ -311,6 +311,10 @@ export function openItems(checklist) {
 }
 
 export async function run(ctx, options) {
+  if (options.only === 'woodland') {
+    const { prepareWoodlandPanel } = await import('./woodland-panels.mjs');
+    return prepareWoodlandPanel(ctx, options.bbox);
+  }
   if (options.only === 'groups') {
     const { prepareGroupPanel } = await import('./crown-group-panels.mjs');
     return prepareGroupPanel(ctx, options.bbox);

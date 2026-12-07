@@ -30,6 +30,8 @@
       this stage refuses to re-freeze once the round has been scored.     */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { checkWoodlandPolygon } from './woodland.mjs';
+import { qualificationSource } from './woodland-qualification.mjs';
 import path from 'node:path';
 import { createRaster } from '../../packages/course-v2/vegetation/canopy-fields.mjs';
 import { crownStatistics, detectLocalMaxima } from '../../packages/course-v2/vegetation/crown-detect.mjs';
@@ -247,6 +249,10 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
   const annotationsPath = ctx.reviewFile(ctx.sampleFile('reference-annotations'));
   const windows = JSON.parse(fs.readFileSync(windowsPath, 'utf8'));
   const annotations = JSON.parse(fs.readFileSync(annotationsPath, 'utf8'));
+  if (annotations.woodlandQualification) {
+    qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification,
+      windows.windows.filter(w => w.role === ctx.round.evaluationRole));
+  }
   const chm = loadRaster(ctx, 'chm-pitfree-050');
   const features = [];
   const candidateHashes = {};
@@ -257,6 +263,13 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
     const candidatesPath = path.join(ctx.paths.referencePanels, `${window.id}.candidates.json`);
     const { candidates } = JSON.parse(fs.readFileSync(candidatesPath, 'utf8'));
     candidateHashes[window.id] = sha(candidatesPath);
+    // Source-only polygons committed and frozen with the crowns. The build's
+    // treatment masks must never be substituted for an evaluation reference.
+    for (const core of entry.standCores ?? []) {
+      if (!core.note?.trim() || core.geometry?.type !== 'Polygon') throw Error(window.id + ': explain the independent stand-core observation');
+      checkWoodlandPolygon(core.geometry.coordinates, window.bbox);
+      features.push({type:'Feature', geometry:core.geometry, properties:{window:window.id, standCore:core.note}});
+    }
     const byNumber = new Map(candidates.map(c => [c.number, c]));
     const [we, wn, ee, en] = window.bbox;
     const crowns = entry.crowns.map((crown, i) => {

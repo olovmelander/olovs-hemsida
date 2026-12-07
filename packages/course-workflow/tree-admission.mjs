@@ -8,6 +8,8 @@ import { previouslyAccepted, treePromotion } from '../../tools/tree-pipeline/pro
 import { digest, readJson, safePath } from './io.mjs';
 import { publishedGround, publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
 import { parseCandidateCsv, REVIEWED_PLACED_DECISIONS } from '../course-v2/vegetation/compile-vegetation.mjs';
+import { qualificationSource } from '../../tools/tree-pipeline/woodland-qualification.mjs';
+import { woodlandProof } from '../../tools/tree-pipeline/woodland-proof.mjs';
 
 export function retainedPlacements(config) {
   return (config?.ownerDecisions ?? []).filter(item => item.status === 'retain-placement-gate')
@@ -59,11 +61,17 @@ export function verifyPlayerPlacements(ctx, reference, sampled, benchmark, minim
   const names = ctx.config.courseSlugs.flatMap(slug => ['player-detailed:' + slug, 'player-map:' + slug]).sort();
   if (!names.length || !isDeepStrictEqual(sampled.names, names) ||
       !isDeepStrictEqual(benchmark.playerPopulation?.methods, names) ||
-      sampled.sha256 !== benchmark.playerPopulation?.sha256) {
+      sampled.sha256 !== benchmark.playerPopulation?.sha256 ||
+      (benchmark.playerPopulation.typedSha256 && sampled.typedSha256 !== benchmark.playerPopulation.typedSha256)) {
     throw Error('freeze and score both staged player populations before releasing the trees');
   }
   for (const name of names) {
-    const score = scoreWindows(reference, sampled.methods[name], ids);
+    const score = scoreWindows(reference, sampled.methods[name], ids, {individualsOnly: Boolean(benchmark.playerPopulation.typedSha256)});
+    if (benchmark.playerPopulation.typedSha256) {
+      const legacy = scoreWindows(reference, sampled.methods[name], ids);
+      if (!legacy.tp || legacy.tp/(legacy.tp+legacy.extra)<minimum.precision || legacy.tp/(legacy.tp+legacy.missed)<minimum.recall)
+        throw Error(name + ': original whole-population replay misses the retained release threshold');
+    }
     const recorded = benchmark.results?.[name]?.[role];
     if (!recorded || ['tp', 'missed', 'extra'].some(k => recorded[k] !== score[k])) {
       throw Error(name + ': drawn tree counts differ from the frozen benchmark');
@@ -122,6 +130,18 @@ function verifyReleaseSample(ctx, report, retained) {
       spent.push({ bbox: [west - radius, south - radius, east + radius, north + radius] });
     }
   }
+  if (receipt?.result?.woodlandReview && receipt.result.round === ctx.round.id) {
+    const file = receipt.result.woodlandReview;
+    const bytes = fs.readFileSync(safePath(ctx.root, file));
+    if (receipt.inputs.find(i => i.path === file)?.sha256 !== digest(bytes)) throw Error('woodland calibration evidence changed');
+    const placement = JSON.parse(bytes);
+    if (placement.purpose !== 'placement') throw Error('development woodland interpretation needs independent qualification before release');
+    if (!lock.playerPopulation.typedSha256) throw Error('woodland treatment requires typed player draws on a fresh round');
+    const annotations = JSON.parse(fs.readFileSync(ctx.reviewFile(ctx.sampleFile('reference-annotations'))));
+    reference.woodlandFile = qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification, unseen);
+    const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
+    for (const {bbox: [w,s,e,n]} of placement.patches) spent.push({bbox: [w-radius,s-radius,e+radius,n+radius]});
+  }
   const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   if (!unseen.length || unseen.some(window => spent.some(previous => overlaps(window.bbox, previous.bbox)))) {
     throw Error('the evaluation windows must be geographically disjoint from calibration and previously scored windows');
@@ -161,6 +181,14 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
     }
     if (vegetation.reviewed) verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report);
     const candidate = { ...ctx, paths: { ...ctx.paths, publicDir: safePath(ctx.root, candidateRoot) } };
+    if (reference.woodlandFile) {
+      const proof = woodlandProof(ctx.root, groundId, reference.woodlandFile, candidate.paths.publicDir);
+      for (const [slug, modes] of Object.entries(proof.landmarks))
+        for (const [mode, controls] of Object.entries(modes))
+          if (controls.failed.length) throw Error(slug + ' ' + mode + ': missing landmark or obstructed control ' + controls.failed.join(', '));
+      const fault = proof.findings.find(row => row.failures.length);
+      if (fault) throw Error(fault.course + ' hole ' + fault.hole + ' ' + fault.mode + ' ' + fault.feature + ': ' + fault.failures.join(', '));
+    }
     const benchmark = readJson(ctx.root, report.benchmark.path);
     if (publishedGround(candidate).groundManifestUrl !== benchmark.publishedGroundManifest) {
       throw Error('the staged ground differs from the one scored in both players');

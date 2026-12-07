@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE, isSurveyedFairwayTree, isSurveyedIsolatedCrown } from '../object-registry.mjs';
 import { matchIsolatedCrowns, subtractIsolatedCrowns } from './isolated-crowns.mjs';
+import { CONFLICTING_CANOPY, OPEN_GROUND, UNRESOLVED_CANOPY } from './reviewed-canopy.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assetReferenceForChunk, readChunk, writeChunk } from '../chunk-node.mjs';
@@ -704,7 +705,8 @@ export async function compileReviewedVegetation({
   const voids = new Uint8Array(raster.values.length);
   for (let i = 0; i < voids.length; i++) voids[i] = Number.isNaN(raster.values[i]) ? 1 : 0;
   const exclusions = rasterizeExclusions(raster, courseExclusionFeatures(geometry), { groundHeightAt: groundLookup.heightAt });
-  const residualStats = { canopyCells: 0, claimedCells: 0, excludedCells: 0, residualCells: 0, cellSquareMetres: raster.sampleSpacingMetres ** 2 };
+  const residualStats = { canopyCells: 0, claimedCells: 0, excludedCells: 0, unresolvedCells: 0, residualCells: 0, cellSquareMetres: raster.sampleSpacingMetres ** 2 };
+  let noDataCells = 0, lowCells = 0;
   for (let row = 0; row < raster.height; row++) {
     const northing = raster.originNorthing - (row + 0.5) * raster.sampleSpacingMetres;
     if (northing < sy0 || northing >= sy1) continue;
@@ -712,9 +714,15 @@ export async function compileReviewedVegetation({
       const easting = raster.originEasting + (column + 0.5) * raster.sampleSpacingMetres;
       if (easting < sx0 || easting >= sx1) continue;
       const i = row * raster.width + column;
-      if (!(raster.values[i] >= canopyThresholdMetres)) continue;
+      const label = residual.labels[i];
+      const unresolved = label === UNRESOLVED_CANOPY || label === CONFLICTING_CANOPY;
+      if (label === OPEN_GROUND || unresolved) exclusions.mask[i] = 1;
+      if (!Number.isFinite(raster.values[i])) { noDataCells++; continue; }
+      if (raster.values[i] < canopyThresholdMetres) { lowCells++; continue; }
       residualStats.canopyCells++;
-      if (residual.labels[i] >= 0) residualStats.claimedCells++;
+      if (label === OPEN_GROUND) residualStats.excludedCells++;
+      else if (unresolved) residualStats.unresolvedCells++;
+      else if (label >= 0) residualStats.claimedCells++;
       else if (exclusions.mask[i]) residualStats.excludedCells++;
       else residualStats.residualCells++;
     }
@@ -755,6 +763,9 @@ export async function compileReviewedVegetation({
       canopySquareMetres: Math.round(residualStats.canopyCells * square),
       claimedByCrownsSquareMetres: Math.round(residualStats.claimedCells * square),
       excludedSquareMetres: Math.round(residualStats.excludedCells * square),
+      ...(residualStats.unresolvedCells ? { unresolvedSquareMetres: residualStats.unresolvedCells * square } : {}),
+      cells: { noData: noDataCells, belowThreshold: lowCells, canopy: residualStats.canopyCells, individual: residualStats.claimedCells, openOrExcluded: residualStats.excludedCells,
+        unresolved: residualStats.unresolvedCells, stand: residualStats.residualCells, squareMetresPerCell: square },
       residualSquareMetres: Math.round(residualStats.residualCells * square),
       residualShareOfCanopy: residualStats.canopyCells ? Math.round((residualStats.residualCells / residualStats.canopyCells) * 1e4) / 1e4 : 0,
     },

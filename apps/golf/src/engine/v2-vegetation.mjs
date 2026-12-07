@@ -27,7 +27,7 @@
 import { createHttpByteFetcher, resolveV2AssetUrl } from '../../../../packages/course-v2/runtime/http.mjs';
 import { verifyChunkAssetWeb } from '../../../../packages/course-v2/runtime/decode-web.mjs';
 import { V2_SUPPORTED_FEATURES } from '../../../../packages/course-v2/schema.mjs';
-import { STAND_FLAG_EXCLUDED, STAND_FLAG_MEASURED, decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
+import { STAND_FLAG_EXCLUDED, STAND_FLAG_MEASURED, STAND_FLAG_REVIEWED, decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 
 export const V2_VEGETATION_VERSION = 1;
 
@@ -42,6 +42,9 @@ export const STAND_PLANTING = Object.freeze({
   lowQualityKeep: 0.55,
 });
 
+// Ordered dithering spreads fractional representatives over adjacent cells.
+// World-grid coordinates keep the pattern continuous across tile boundaries.
+const STAND_ORDER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 export const SPECIES_INDEX = Object.freeze({ spruce: 0, pine: 1, birch: 2 });
 
 export function crownRadiusForHeight(heightMetres, allometry = STAND_PLANTING.allometry) {
@@ -356,10 +359,19 @@ export function planV2Vegetation(loaded, {
         const cellEasting = tile.bounds.minEasting + column * field.cellMetres;
         const cellNorthing = tile.bounds.maxNorthing - row * field.cellMetres;
         const ce = Math.round(cellEasting), cn = Math.round(cellNorthing);
-        if (lowQuality && hash01(ce, cn, 7) > planting.lowQualityKeep) { cellsSkipped++; continue; }
+        const reviewed = flags & STAND_FLAG_REVIEWED;
+        // These representatives are already a reduced population. A second
+        // thinning pass cuts visible holes through the verified interior.
+        if (lowQuality && !reviewed && hash01(ce, cn, 7) > planting.lowQualityKeep) { cellsSkipped++; continue; }
         const radius = crownRadiusForHeight(mean, planting.allometry);
-        const expected = (fraction * cellArea / (Math.PI * radius * radius)) * planting.overlapFactor;
-        const count = Math.floor(expected) + (hash01(ce, cn, 1) < expected - Math.floor(expected) ? 1 : 0);
+        const crownArea = Math.PI * radius * radius;
+        // Overlapping discs with total area A cover about 1-exp(-A) of a
+        // unit area. Cap at 95% to keep full-cover samples finite.
+        const expected = reviewed ? -Math.log1p(-Math.min(.95, fraction)) * cellArea / crownArea
+          : fraction * cellArea / crownArea * planting.overlapFactor;
+        const gx = Math.floor(cellEasting / field.cellMetres), gy = Math.floor(cellNorthing / field.cellMetres);
+        const threshold = reviewed ? (STAND_ORDER[(gy & 3) * 4 + (gx & 3)] + .5) / 16 : hash01(ce, cn, 1);
+        const count = Math.floor(expected) + (threshold < expected - Math.floor(expected) ? 1 : 0);
         if (!count) { cellsSkipped++; continue; }
         cellsPlanted++;
         const p95 = Math.max(field.p95Height[index], mean);

@@ -1,0 +1,211 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { digest } from '../../packages/course-workflow/io.mjs';
+import { qualificationSource } from './woodland-qualification.mjs';
+import { readWoodlandAreas, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
+import { suggestWoodland } from './woodland-panels.mjs';
+import { measureWoodland } from './woodland-proof.mjs';
+import { scoreWindows } from './benchmark.mjs';
+import {
+  OPEN_GROUND,
+  CONFLICTING_CANOPY,
+  UNRESOLVED_CANOPY,
+  VERIFIED_STAND,
+  SURVEYED_OR_SPARSE
+} from '../../packages/course-v2/vegetation/reviewed-canopy.mjs';
+import { tileStandField } from '../../packages/course-v2/vegetation/stand-fields.mjs';
+import {
+  encodeStandField,
+  decodeStandField,
+  inspectStandFieldPayload,
+  STAND_FLAG_REVIEWED
+} from '../../packages/course-v2/stand-field.mjs';
+import { planV2Vegetation } from '../../apps/golf/src/engine/v2-vegetation.mjs';
+
+const rect = (w, s, e, n) => [
+  [w, s],
+  [e, s],
+  [e, n],
+  [w, n],
+  [w, s]
+];
+const bbox = [0, 0, 8, 2],
+  ring = rect(...bbox);
+const grid = { width: 8, height: 2, sampleSpacingMetres: 1, originEasting: 0, originNorthing: 2 };
+const area = (treatment, rings = [ring]) => ({
+  id: 'example',
+  hole: 1,
+  note: 'Dated source observation',
+  bbox,
+  treatment,
+  rings,
+  geometry: { type: 'Polygon', coordinates: rings }
+});
+
+test('held segments stay unresolved except inside verified forest; cutouts, openings and surveyed crowns survive', () => {
+  const labels = Int32Array.from([0, 1, 1, 1, 2, -1, -1, 3, 0, 1, 1, 1, 2, -1, -1, 3]);
+  const rings = [rect(0, 0, 5, 2), rect(1.05, 0.05, 1.95, 1.95)];
+  const out = reviewedCanopyLabels({
+    labels,
+    grid,
+    decisions: new Map([
+      [0, 0],
+      [1, UNRESOLVED_CANOPY],
+      [2, OPEN_GROUND]
+    ]),
+    surveyed: [{ bounds: [2, 0, 3, 2], contains: (e, n) => e >= 2 && e < 3 && n > 0 }],
+    sparse: [{ easting: 6.5, northing: 0.5, radiusMetres: 0.4, claim: SURVEYED_OR_SPARSE }],
+    areas: [area('stand', rings), area('open', [rect(5, 0, 6, 2)])]
+  });
+  assert.deepEqual(
+    [...out.slice(8)],
+    [
+      0,
+      UNRESOLVED_CANOPY,
+      SURVEYED_OR_SPARSE,
+      VERIFIED_STAND,
+      OPEN_GROUND,
+      OPEN_GROUND,
+      SURVEYED_OR_SPARSE,
+      UNRESOLVED_CANOPY
+    ]
+  );
+  assert.equal(labels[3], 1);
+  const conflict = reviewedCanopyLabels({labels, grid, decisions:new Map([[1,CONFLICTING_CANOPY]]),
+    surveyed:[], sparse:[], areas:[area('stand')]});
+  assert.equal(conflict[3],CONFLICTING_CANOPY);
+  assert.throws(
+    () =>
+      reviewedCanopyLabels({
+        labels,
+        grid,
+        decisions: new Map(),
+        sparse: [],
+        surveyed: [],
+        areas: [area('stand'), area('open')]
+      }),
+    /overlapping/
+  );
+});
+
+test('both dates and heights must reproduce before a woodland treatment is applied', () => {
+  const raster = { grid: { ...grid, minEasting: 0, maxNorthing: 2 }, values: new Float32Array(16).fill(10) };
+  const pin = () => ({
+    photos: ['2021-04-30', '2025-06-08'].map((date) => ({
+      date,
+      pixelsSha256: '2'.repeat(64),
+      fieldSha256: '3'.repeat(64)
+    })),
+    laserSha256: woodlandLaserPin(raster, bbox)
+  });
+  const review = { schemaVersion: 1, groundId: 'example', patches: [{ bbox, ...pin(), features: [area('stand')] }] };
+  assert.equal(readWoodlandAreas(review, 'example', pin).length, 1);
+  raster.values[0] = 6;
+  assert.throws(() => readWoodlandAreas(review, 'example', pin), /changed/);
+});
+
+test('a representative cannot satisfy an individual; only verified core interiors exempt representative extras', () => {
+  const bbox = [0, 0, 12, 12],
+    rings = [rect(...bbox), rect(7, 7, 10, 10)];
+  const ref = {
+    windows: { windows: [{ id: 'p', bbox }] },
+    crowns: [{ id: 'leader', window: 'p', scored: true, easting: 4, northing: 4, heightMetres: 8, radius: 2 }],
+    ambiguity: [],
+    standCores: [{ window: 'p', rings }]
+  };
+  const draw = (kind, x, y) => ({ id: kind + x, kind, easting: x, northing: y, radius: 2, height: 8 });
+  const rows = new Map([['p', [draw('stand', 4, 4), draw('stand', 8, 8), draw('individual', 11, 11)]]]);
+  const result = scoreWindows(ref, rows, ['p'], { individualsOnly: true });
+  assert.deepEqual([result.tp, result.missed, result.extra], [0, 1, 2]);
+  assert.equal(scoreWindows(ref, rows, ['p']).tp, 1);
+  assert.equal(measureWoodland(area('open', [rect(7, 7, 10, 10)]), rows.get('p')).obstructingIds.length, 1);
+});
+
+test('only closed historical interiors are suggested; unmeasured neighbours disqualify an interior', () => {
+  const grid = { width: 6, height: 6, sampleSpacingMetres: 1, minEasting: 0, maxNorthing: 6 },
+    values = new Float32Array(36).fill(8),
+    labels = new Int32Array(36);
+  assert.equal(suggestWoodland({ grid, values }, labels, 2).length, 1);
+  values[0] = NaN;
+  assert.equal(suggestWoodland({ grid, values }, labels, 2).length, 0);
+});
+
+test('a reviewed stand retains its cover across adjacent tiles and low detail; v1 fields retain their original encoding', () => {
+  const size = 32,
+    raster = {
+      width: size,
+      height: size,
+      originEasting: 0,
+      originNorthing: size,
+      sampleSpacingMetres: 1,
+      values: new Float32Array(size * size).fill(14)
+    };
+  const labels = new Int32Array(size * size).fill(VERIFIED_STAND),
+    voids = new Uint8Array(labels.length);
+  const tile = (w, e) => {
+    const f = tileStandField({ raster, voids, extentLabels: labels, bbox: [w, 0, e, size], cellMetres: 4 });
+    const { payload, standField } = encodeStandField(f);
+    assert.equal(standField.standRegistryVersion, 2);
+    inspectStandFieldPayload(payload, { standField });
+    assert.throws(
+      () => inspectStandFieldPayload(payload, { standField: { ...standField, standRegistryVersion: 1 } }),
+      /reserved/
+    );
+    return {
+      id: String(w),
+      bounds: { minEasting: w, maxNorthing: size },
+      stands: decodeStandField(payload, standField)
+    };
+  };
+  const run = (tiles, lowQuality) =>
+    planV2Vegetation({ tiles }, { mapper: { toWorld: (e, n) => [e, n] }, groundHeightAt: () => 0, lowQuality })
+      .instances.map((i) => [i.x, i.z, i.radius])
+      .sort(([a], [b]) => a - b);
+  const single = run([tile(0, 32)], false);
+  assert.ok(single.length > 0);
+  assert.deepEqual(run([tile(0, 16), tile(16, 32)], true), single);
+  labels.fill(-1);
+  const legacy = encodeStandField(tileStandField({ raster, voids, extentLabels: labels, bbox: [0, 0, 32, 32] }));
+  assert.equal(legacy.standField.standRegistryVersion, 1);
+  assert.ok(decodeStandField(legacy.payload, legacy.standField).flags.every((f) => !(f & STAND_FLAG_REVIEWED)));
+});
+
+test('an independently traced glade contributes to both canopy error and edge distance', () => {
+  const a = {
+    ...area('stand', [rect(0, 0, 20, 20), rect(6, 6, 14, 14)]),
+    bbox: [0, 0, 20, 20],
+    completeCanopyOutline: true
+  };
+  const m = measureWoodland(a, [{ id: 's', kind: 'stand', easting: 10, northing: 10, radius: 20, height: 12 }]);
+  assert.equal(m.outline.excessM2, 64);
+  assert.equal(m.outline.signedCoverBiasPoints, 16);
+  assert.equal(m.outline.meanAbsoluteCoverErrorPoints, 16);
+  assert.equal(m.outline.sourceToPlayerP95Metres, null);
+});
+
+test('qualification pins two independent readings, the reconciled survey, its limits and its unseen geography', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'woodland-reference-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const save = (name, data) => {
+    const bytes = JSON.stringify(data);
+    fs.writeFileSync(path.join(root, name), bytes);
+    return {path: name, sha256: digest(bytes)};
+  };
+  const scene = {schemaVersion: 1, groundId: 'example', patches: [{bbox, laserSha256: '1'.repeat(64),
+    photos: ['2021-04-30','2025-06-08'].map(date => ({date, pixelsSha256: '2'.repeat(64), fieldSha256: '3'.repeat(64)})),
+    features: [{...area('stand', [rect(0,0,4,2)]), completeCanopyOutline: true}, {...area('open', [rect(5,0,8,2)]), id: 'gap'}]}]};
+  const observation = reader => ({...scene, purpose: 'source-reading', reader});
+  const readings = ['A','B'].map(reader => save(reader + '.json', observation(reader)));
+  const record = {...scene, purpose: 'qualification', readings, reconciliation: 'Readers agree on the gap.',
+    limits: {coverErrorPoints: 8, edgeMetres: 3, heightMetres: 2, heightFraction: 0.1, rationale: 'Registered source agreement'}};
+  const verify = (data, windows = [{bbox}]) => qualificationSource(root, 'example', save('qualified.json', data), windows);
+  assert.equal(verify(record), path.join(root, 'qualified.json'));
+  assert.throws(() => verify({...record, readings: [readings[0], readings[0]]}), /distinct/);
+  assert.throws(() => verify(record, [{bbox: [10,10,20,20]}]), /outside/);
+  assert.throws(() => verify({...record, limits: {}}), /limit/);
+  fs.appendFileSync(path.join(root, 'B.json'), ' ');
+  assert.throws(() => verify(record), /changed/);
+});

@@ -267,6 +267,13 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
   fs.appendFileSync(safePath(root, groupPath), ' ');
   assert.match(releaseCheck(root, w).errors.join('\n'), /crown group evidence changed/);
+  const pilotPath = `${dir}/woodland-placement.json`;
+  for (const purpose of ['development', 'unrecognised', 'placement']) {
+    const sha256 = save('woodland-placement.json', { purpose, patches: [{ bbox: config.publication.scope }] });
+    writeJson(root, receiptPath, { ...receipt, inputs: [{ path: pilotPath, sha256 }],
+      result: { ...receipt.result, woodlandReview: pilotPath } });
+    assert.match(releaseCheck(root, w).errors.join('\n'), purpose === 'placement' ? /typed player draws/ : /independent qualification/);
+  }
   writeJson(root, receiptPath, receipt);
   const benchmarkName = 'benchmark-r3.json';
   const passing = readJson(root, `${dir}/${benchmarkName}`);
