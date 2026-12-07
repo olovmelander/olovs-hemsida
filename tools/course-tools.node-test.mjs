@@ -170,6 +170,12 @@ test('reference rehearsal and generated documentation reject partial, stale, fai
     { groundId: 'tjusta', ready: false, errors: ['review refers to the previous candidate'] },
   ] });
   assert.match(failedRehearsalReason('check-new', failure, 'tjusta'), /tjusta: review refers to the previous candidate.*2 rejected grounds/);
+  const fixture = 'Error: unpublished gallery course: missing-course\n✔ gallery rejects a missing course';
+  const finalReport = '✖ failing tests:\n\ntest at tools/course-walkthrough.node-test.mjs:27:1\n'
+    + '✖ every walkthrough is current\n  AssertionError [ERR_ASSERTION]: tjusta-walkthrough.md is stale';
+  assert.match(failedRehearsalReason('suite', fixture + '\n' + finalReport, 'tjusta'), /tjusta-walkthrough.md is stale/);
+  const retry = '\n--- the step failed; run once more ---\n';
+  assert.match(failedRehearsalReason('suite', finalReport + retry + fixture + '\n\x1b[31m FAIL \x1b[0m Bro Hof bank widths', 'bro-hof'), /Bro Hof bank widths/);
   assert.match(inspect({ ...data, commit: 'd'.repeat(40) }).text, /no clean rehearsal/);
   assert.match(inspect(data, 'working edits').text, /working candidate/);
   assert.match(inspect({ ...data, checkout: undefined }).text, /observed checkout/);
