@@ -11,7 +11,7 @@
       32.67289497942828,
       -686.7838078390788
     ],
-    "method": "Project each named native pixel through the current Detailed camera, step 0.5 m to the first ground intersection, refine by bisection and sample the native 1 m DTM bilinearly. Compare each crest to the four native 2021 conifer canopy-height rasters, published 4 m stand cell and source land-use relation. Missing laser returns remain unknown.",
+    "method": "Project each named native pixel through the current Detailed camera, step 0.5 m to the first ground intersection, refine by bisection and sample the native 1 m DTM bilinearly. Compare each crest to the four native 2021 canopy-height rasters, published 4 m stand cell and source land-use relation. Missing laser returns remain unknown.",
     "dtmSource": "tjustabuild/mapping/trace-config.json",
     "dtmSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
     "fullSource": "tjustabuild/mapping/context.geojson",
@@ -19,7 +19,7 @@
     "sourceRelation": "r401226",
     "sourceInteriorRings": 4,
     "woodlandAreaM2": 47522,
-    "worstNativeHeightDifferenceMetresRounded": 0.03999999999999915,
+    "worstNativeHeightDifferenceMetresRounded": 0.04,
     "rayStations": [
       {
         "screenX": 30,

@@ -423,6 +423,35 @@
       ],
       "use": "migration-only",
       "notes": "Deterministic frame translation audit, not independent survey controls."
+    },
+    {
+      "id": "hole-11-approach-mowing",
+      "kind": "acquisition",
+      "path": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
+      "sha256": "aef13ebe805bfa726499851fc0f1c8c96b004ebcad80feef9af472b483ba1680",
+      "derivedFrom": [
+        "imagery-lm-ortho-2025",
+        "imagery-lm-ortho-2023",
+        "imagery-lm-ortho-2019"
+      ],
+      "use": "discovery-evidence",
+      "notes": "Mowing boundaries and the crossing wheel track on the eleventh approach. The June reference has three independent edge checks."
+    },
+    {
+      "id": "farm-silo-and-yard-height",
+      "kind": "acquisition",
+      "path": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json",
+      "sha256": "3f6dc3ceecac28a1977c509653c1791cef680d8398adcd6d75c8913bc84dd3f1",
+      "derivedFrom": [
+        "terrain-lm-1m",
+        "laser-lm-skog",
+        "imagery-lm-ortho-2025",
+        "imagery-lm-ortho-2023",
+        "imagery-lm-ortho-2019",
+        "imagery-lm-ortho-2021-leafoff"
+      ],
+      "use": "discovery-evidence",
+      "notes": "Surveyed silo and mast dimensions. The linked on-course film identifies the structures and their colours. Its frames stay in the local reference cache."
     }
   ],
   "blockers": [
