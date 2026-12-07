@@ -464,6 +464,7 @@ written into it. An unseen sample can be used once.
 | Dated water overlays for blind review | The mapping stage projects the compiled pack's shores, islands and paired banks. Blue shows water. Tan shows a mapped drain with unconfirmed open water. |
 | Pine canopy in the approach and original camera | The existing normal, repeat and removed-crown images must show needles across the width and height of each identified crown's visible area. A small isolated tuft fails. |
 | Files no published generation names | `promote.mjs --ground <ground> --prune` lists them; `--apply` removes them. The generation before stays whole, as the rollback. |
+| A measured tree disappears during a rebuild | The vegetation stage checks measured trees and clear ground against its finished tree registry. For automatic trees it reports the nearest contributing candidate and its classification. The tree inventory and its source observation are stage inputs. |
 | Map pictures, the map's club buildings, roof colours | `tools/bake-map-land.mjs`, `tools/bake-map-buildings.mjs`, `roof-colours.py` (both modes read the roof colours) |
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |
 | Posters, then the catalogue row and scorecard | `tools/make-posters.mjs --candidates` then `--write`; `packages/course-pack/emit-manifest.mjs --only=<slug>` |

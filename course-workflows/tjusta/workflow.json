@@ -137,6 +137,8 @@
       ],
       "inputs": [
         "course-workflows/tjusta/production.json",
+        "geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json",
+        "geo_data/course-v2/tjusta/vegetation/landmarks.json",
         "output/course-workflow/tjusta/stages/mapping",
         "output/course-workflow/tjusta/stages/sources",
         "output/course-workflow/tjusta/stages/terrain",
