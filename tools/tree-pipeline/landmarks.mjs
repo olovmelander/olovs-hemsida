@@ -21,7 +21,7 @@ export function measureLandmarks(controls, records, radius) {
   });
 }
 
-export function treeLandmarks(root, groundId, publicRoot = 'apps/golf/public') {
+export function readLandmarkSurvey(root, groundId) {
   const file = landmarkFile(groundId);
   if (!fs.existsSync(safePath(root, file))) return null;
   const survey = readJson(root, file);
@@ -33,6 +33,35 @@ export function treeLandmarks(root, groundId, publicRoot = 'apps/golf/public') {
     typeof row.id !== 'string' || !row.id || !['tree', 'no-tree'].includes(row.expect) ||
     ![row.easting, row.northing].every(Number.isFinite)))
     throw Error(`${file}: each landmark needs a unique ID, measured coordinates and a tree or no-tree decision`);
+  return { file, source, radiusMetres, controls };
+}
+
+/** Apply the same measured controls to the completed in-memory registry before the vegetation stage can pass. */
+export function assertCompiledLandmarks(root, groundId, records, candidates = []) {
+  const survey = readLandmarkSurvey(root, groundId);
+  if (!survey) return;
+  const { controls, radiusMetres } = survey;
+  const failed = measureLandmarks(controls, records, radiusMetres).filter(control => !control.ok);
+  if (!failed.length) return;
+  const problems = failed.map(control => {
+    if (control.expect === 'no-tree') return `${control.id}: excluded location contains ${control.treeId}`;
+    const distance = c => Math.hypot(c.centroid.easting - control.easting, c.centroid.northing - control.northing);
+    const nearby = candidates.filter(c => c.centroid && distance(c) <= radiusMetres).sort((a, b) => distance(a) - distance(b));
+    let reason = 'no matching individual tree within ' + radiusMetres + ' m';
+    if (nearby.length) {
+      const crown = nearby[0], reasons = [crown.exclusionReason, ...(crown.standReasons ?? [])].filter(Boolean);
+      reason += `; candidate ${crown.key} at ${distance(crown).toFixed(2)} m was classified as ${crown.representation}`;
+      if (reasons.length) reason += ' (' + reasons.join(', ') + ')';
+    }
+    return control.id + ': ' + reason;
+  });
+  throw Error('Vegetation landmark check: ' + problems.join('; '));
+}
+
+export function treeLandmarks(root, groundId, publicRoot = 'apps/golf/public') {
+  const survey = readLandmarkSurvey(root, groundId);
+  if (!survey) return null;
+  const { file, source, radiusMetres, controls } = survey;
   const { ground } = loadGround(root, groundId, publicRoot);
   const records = [];
   for (const tile of ground.tiles) {
