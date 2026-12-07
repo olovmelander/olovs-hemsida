@@ -20,9 +20,11 @@ export function heldPhotoConflicts(candidates, photoKey) {
     if (tree.decision !== 'hold' || direction === 'agree') continue;
     rows.push({ id: tree.id, play: tree.play, easting: tree.easting, northing: tree.northing,
       heightMetres: tree.objectHeightMetres, direction, wideShare, crownShare: locked.vegetatedShare,
+      canopyShare: tree.evidence.closedness ?? null,
       discs: tree.evidence.photoConflict ?? null, reasons: tree.reasons ?? [] });
   }
-  rows.sort((a, b) => Number(b.play === 'near') - Number(a.play === 'near') || a.id.localeCompare(b.id));
+  rows.sort((a, b) => Number(b.play === 'near') - Number(a.play === 'near') ||
+    (a.canopyShare ?? Infinity) - (b.canopyShare ?? Infinity) || a.id.localeCompare(b.id));
   return { detectors, compared, rows };
 }
 
@@ -32,12 +34,13 @@ export function preparePhotoConflictReview(ctx, candidates, id) {
   fs.mkdirSync(dir, { recursive: true });
   if (!id) {
     const file = path.join(dir, 'queue.json');
-    const crownOnly = rows.filter(row => row.direction === 'crown-only').length;
+    const near = rows.filter(row => row.play === 'near');
+    const crownOnly = near.filter(row => row.direction === 'crown-only').length;
     fs.writeFileSync(file, JSON.stringify({ groundId: ctx.groundId, round: ctx.round.id, date: ctx.presence.date,
-      detectors, compared, crownOnly, wideOnly: rows.length - crownOnly, rows }) + '\n');
+      detectors, compared, zone: 'near', crownOnly, wideOnly: near.length - crownOnly, rows: near }) + '\n');
     if (!compared) return { status: 'stop', message: 'No detector crowns have both photo measurements for ' + ctx.presence.date + '. Coverage recorded in ' + ctx.rel(file) };
     return { status: 'done', message: compared + '/' + detectors + ' detector crowns have both measurements. ' +
-      rows.length + ' held crowns with disagreeing photo checks in ' + ctx.rel(file) };
+      near.length + ' held crowns beside play, starting with the most open surroundings, in ' + ctx.rel(file) };
   }
   const row = rows.find(tree => tree.id === id);
   if (!row) throw Error('Tree is outside the held photo-conflict queue: ' + id);

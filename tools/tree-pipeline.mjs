@@ -26,7 +26,7 @@
      benchmark  --tune | --types | --subtypes | --score | --gate   (none: whatever is missing, then the gate)
      candidates [--group-review file] [--woodland-review file] (dated crown and woodland decisions)
      review     --only spots|types|screens|holds|mix
-                  --only photo-conflicts [--tree ID] (held detector crowns where the two photo checks disagree)
+                  --only photo-conflicts [--tree ID] (review individual trees beside play, sparse canopy first)
                   --only groups|woodland [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
                 [--pending-owner] (stage a round whose remaining blockers are the owner's own decisions, covered by a

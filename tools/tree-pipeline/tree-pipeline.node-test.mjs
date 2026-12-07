@@ -627,6 +627,10 @@ test('the bank rule: valid settings only, never buildings; the hold review match
   assert.equal(heldVerdict(review, { easting: 100.04, northing: 200.01 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 100.4, northing: 200.2 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 101, northing: 200 }), null, 'a neighbour 1 m away is another crown');
+  const pinned = { decisions: { '100.0_200.0': {verdict: 'present', photos: [], easting: 100.04, northing: 200.01} } };
+  assert.equal(heldVerdict(pinned, { easting: 100.04, northing: 200.01 }).verdict, 'present');
+  assert.equal(heldVerdict(pinned, { easting: 100.03, northing: 200.01 }), null);
+  assert.equal(heldVerdict(pinned, { easting: 100.4, northing: 200.2 }), null);
 });
 
 test('round 6: the width split never takes a top on a mapped building, and is published under the owner exception pinned to benchmark-r6', async () => {
