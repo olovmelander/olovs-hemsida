@@ -40,7 +40,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const record = treePlacementRecord(course.drawProof.trees);
     return { file: path.join(publicRoot, 'models/map-tree-placement', course.slug + '.json'),
       contents: JSON.stringify(record) + '\n', slug: course.slug, count: Object.values(record.exclude).flat().length,
-      seated: course.drawProof.trees.seats?.length ?? 0 };
+      seated: course.drawProof.trees.seats ?? [] };
   });
   if (!files.length) throw new Error(`${groundId}: no routing with tree placement data`);
   for (const { file, contents, slug, count, seated } of files) {
@@ -54,6 +54,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.renameSync(tmp, file);
       } finally { fs.rmSync(tmp, { force: true }); }
     }
-    console.log(`${slug}: ${count} measured near-play map trees excluded by the detailed planter, ${seated} stood beside the played ground they lean over`);
+    const inPlace = seated.filter(s => Math.fround(s.seat[0]) === s.at[0] && Math.fround(s.seat[1]) === s.at[1]).length;
+    console.log(`${slug}: ${count} measured near-play map trees excluded by the detailed planter, ${seated.length - inPlace} stood beside the played ground they lean over, ${inPlace} where measured on ground the course keeps`);
   }
 }

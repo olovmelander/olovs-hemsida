@@ -15,12 +15,15 @@ import {
   isConiferSpecies,
   keepWoodlandRecord,
   loadV2Vegetation,
+  measuredTrunkSpot,
   nearestTrunkSeat,
   planV2Vegetation,
   speciesForType,
   TRUNK_SEAT,
+  trunkGround,
   trunkSeatReach,
 } from './v2-vegetation.mjs';
+import { SURFACE } from './surface.js';
 
 const BASE = 'https://banvy.test/app/';
 
@@ -160,6 +163,35 @@ describe('planning', () => {
     expect(seat[1]).toBeCloseTo(0, 9);
     expect(nearestTrunkSeat(0, 0, 0.2, () => true)).toBe(null);
     expect(nearestTrunkSeat(0, 0, 3, () => false)).toBe(null);
+  });
+
+  it('stands a measured tree where measured on open ground, and on kept ground when no open ground is in reach', () => {
+    /* west of x = 0 is a green; 0 to 2 its fringe band; 2 to 20 a fairway; past 20 rough */
+    const groundAt = x => x < 0 ? 'never' : x < 20 ? 'kept' : 'open';
+    expect(measuredTrunkSpot(25, 0, 1.5, groundAt)).toEqual([25, 0]);
+    /* a crown leaning over the fairway's edge: its trunk on the rough beside it */
+    const leaning = measuredTrunkSpot(19.2, 0, 1.5, groundAt);
+    expect(groundAt(leaning[0])).toBe('open');
+    expect(leaning[0] - 19.2).toBeCloseTo(1, 9);
+    /* a tree standing out on the fairway (Tjusta 1) stays where it was measured */
+    expect(measuredTrunkSpot(10, 0, 1.5, groundAt)).toEqual([10, 0]);
+    /* over a green no trunk stands: the nearest kept ground, else none */
+    const overGreen = measuredTrunkSpot(-0.4, 0, 1.5, groundAt);
+    expect(groundAt(overGreen[0])).toBe('kept');
+    expect(overGreen[0]).toBeCloseTo(0.1, 9);
+    expect(measuredTrunkSpot(-5, 0, 1.5, groundAt)).toBe(null);
+    /* outside what the caller reads, nothing */
+    expect(measuredTrunkSpot(0, 0, 1.5, () => null)).toBe(null);
+  });
+
+  it('keeps no trunk on a traced green, tee or bunker, and lets one stand on kept ground', () => {
+    for (const s of [SURFACE.GREEN, SURFACE.TEE, SURFACE.SAND]) expect(trunkGround(s)).toBe('never');
+    for (const s of [SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.FRINGE, SURFACE.PATH, SURFACE.ASPHALT, SURFACE.GRAVEL, SURFACE.DIRT, SURFACE.WASTE]) {
+      expect(trunkGround(s)).toBe('kept');
+    }
+    for (const s of [SURFACE.ROUGH, SURFACE.FOREST, SURFACE.HEATH, SURFACE.WETLAND]) expect(trunkGround(s)).toBe('open');
+    expect(trunkGround(SURFACE.ROUGH, true)).toBe('kept');
+    expect(trunkGround(SURFACE.GREEN, true)).toBe('never');
   });
 
   it('draws one instance per tree record on the visible ground and reports the base mismatch', async () => {

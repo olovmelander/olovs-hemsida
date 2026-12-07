@@ -18,7 +18,7 @@ import { teePadSurfaceOwners } from '../apps/golf/src/engine/tee-surface-ownersh
 import { fitLine } from '../apps/golf/src/engine/exact-class-sdf.mjs';
 import { buildGroundSurfaceFeatures } from '../apps/golf/src/engine/surface-features.mjs';
 import { createTreeRules, plantTile, TREE_FLOATS } from '../apps/golf/src/map/map-trees.mjs';
-import { planV2Vegetation, nearestTrunkSeat, trunkSeatReach } from '../apps/golf/src/engine/v2-vegetation.mjs';
+import { planV2Vegetation, measuredTrunkSpot, trunkGround, trunkSeatReach } from '../apps/golf/src/engine/v2-vegetation.mjs';
 import { landcoverSampler, unpackNibbles } from '../apps/golf/src/engine/landcover.mjs';
 import { lineDistance } from '../packages/course-geo/mapping/crossing-review.mjs';
 
@@ -69,6 +69,13 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
   const features = buildGroundSurfaceFeatures({ holes: vectors.holes, model: { ...vectors, infra }, smoothEdges: true });
   const raster = rasterizeGroundAtlas({ CORE, features: detailedAtlasFeatures(features), classesOnly: true });
   const mownAt = map.mown ? landcoverSampler(map.mown) : null;
+  const footAt = (x, z) => feet.find(f => withinRing(x, z, f.footprintLocal, 0.2));
+  // The ground a measured tree's trunk meets, read as main.js trunkGroundAt reads it.
+  const groundOf = (wx, wz) => {
+    const [x, z] = map.frame.toPack(wx, wz), i = Math.floor(x - CORE.x0), j = Math.floor(z - CORE.z0);
+    if (i < 0 || j < 0 || i >= raster.bounds.w || j >= raster.bounds.h) return null;
+    return trunkGround(raster.classes[j * raster.bounds.w + i], mownAt?.(x, z) === 1);
+  };
   const exclude = (wx, wz, record) => {
     const [x, z] = map.frame.toPack(wx, wz), i = Math.floor(x - CORE.x0), j = Math.floor(z - CORE.z0);
     if (i < 0 || j < 0 || i >= raster.bounds.w || j >= raster.bounds.h) return 'outside detailed atlas';
@@ -76,7 +83,7 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const fairwayTree = surface === SURFACE.FAIRWAY && isSurveyedFairwayTree(record);
     if (!fairwayTree && played.has(surface)) return `detailed atlas ${className.get(surface)}`;
     if (!fairwayTree && mownAt?.(x, z) === 1) return 'photographic mowing mask';
-    const foot = feet.find(f => withinRing(x, z, f.footprintLocal, 0.2));
+    const foot = footAt(x, z);
     if (foot) return `campus exclusion ${foot.id}`;
     // The apron keeps trees a rule placed off greens' and tees' surrounds; a
     // measured tree is judged by the exact surfaces above (main.js onPlayedSurface).
@@ -130,14 +137,19 @@ export function treeDrawProof({ map, vectors, publicRoot, facility, heightAtWorl
     const objectAt = new Map(objects.filter(o => o.class === 'tree').map(o => [key(o.easting - easting, northing - o.northing), o.id]));
     const byId = new Map(objects.map(o => [o.id, o]));
     const input = { tiles: [{ id: t.id, bounds: t.bounds, objects, stands: stand && decodeStandField(stand.payload, stand.section) }] };
-    // The detailed planter's seats: a measured crown over played ground, its trunk beside it.
+    // The detailed planter's seats: a measured crown off open ground, its trunk beside
+    // the ground it leans over, or on kept ground where measured (measuredTrunkSpot).
+    // A seat where measured is recorded too: the map's own rule keeps trees off its
+    // fairway rings and mown ground, and the record makes it draw that tree as well.
     const tileSeats = new Map();
     const seatAt = (x, z, record) => {
       // Past the atlas this replay cannot read the ground the player reads (main.js
       // falls back to its analytic classifier there), so it seats nothing there.
       if (!isMeasuredTree(record) || exclude(x, z, record) === 'outside detailed atlas') return null;
-      const seat = nearestTrunkSeat(x, z, trunkSeatReach(record), (sx, sz) => exclude(sx, sz, record) === null);
-      if (seat) tileSeats.set(key(x, z), { id: record.id, tile: t.id, at: [Math.fround(x), Math.fround(z)], seat });
+      const seat = measuredTrunkSpot(x, z, trunkSeatReach(record), groundOf);
+      // main.js cuts a tree that stands in a facility's footprint after planting it
+      if (!seat || footAt(...map.frame.toPack(...seat))) return null;
+      tileSeats.set(key(x, z), { id: record.id, tile: t.id, at: [Math.fround(x), Math.fround(z)], seat });
       return seat;
     };
     const placement = { mapper: { toWorld: (e, n) => [e - easting, northing - n] }, groundHeightAt: heightAtWorld, excludeAt: exclude, seatAt,

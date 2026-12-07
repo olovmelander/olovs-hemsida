@@ -28,6 +28,7 @@ import { createHttpByteFetcher, resolveV2AssetUrl } from '../../../../packages/c
 import { verifyChunkAssetWeb } from '../../../../packages/course-v2/runtime/decode-web.mjs';
 import { V2_SUPPORTED_FEATURES } from '../../../../packages/course-v2/schema.mjs';
 import { STAND_FLAG_EXCLUDED, STAND_FLAG_MEASURED, STAND_FLAG_REVIEWED, decodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
+import { SURFACE } from './surface.js';
 
 export const V2_VEGETATION_VERSION = 1;
 
@@ -73,6 +74,38 @@ export function nearestTrunkSeat(x, z, reach, clear) {
     }
   }
   return null;
+}
+
+/* WHERE A MEASURED TREE STANDS (owner, 7 December: "if we have a clear tree
+   standing there, we need to have that tree!"). The course's ground is of three
+   kinds for a trunk, as `groundAt(x, z)` reads it:
+   - 'open': rough, woods, fields. The tree stands where it was measured.
+   - 'kept': ground the course keeps but a tree can stand on: a fairway, the
+     semi-rough, the fringe, a path, a gravel or asphalt yard, a waste area,
+     grass the photo shows mown. Real trees stand there (the pair on Tjusta 1's
+     fairway, the trees in Bro Hof's gravel car park). The fringe and the
+     semi-rough are bands the game draws round the traced surfaces (3.2 m round
+     a green, 2.2 m round a tee, 4.5 m round a fairway), not traced cuts, and
+     trees stand in them beside tees cut into the woods (six by Bro Hof Castle
+     14's tee, 0.5-1.9 m off its edge). When open ground lies within the tree's
+     reach its crown leans over from there, and its trunk stands there; when
+     none does, the tree stands where it was measured.
+   - 'never': a traced green, tee or bunker. No trunk stands there: the nearest
+     open ground within reach, else the nearest kept ground, else none (the
+     draw proof lists it, and the evidence or the outline is looked at).
+   Returns [x, z] (the same point when the tree stands where measured) or null. */
+const NEVER_TRUNK = new Set([SURFACE.GREEN, SURFACE.TEE, SURFACE.SAND]);
+const KEPT_TRUNK = new Set([SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.FRINGE, SURFACE.PATH, SURFACE.ASPHALT, SURFACE.GRAVEL, SURFACE.DIRT, SURFACE.WASTE]);
+/* the kind of ground under an exact atlas class, and whether the photo shows it mown */
+export function trunkGround(surface, mown = false) {
+  return NEVER_TRUNK.has(surface) ? 'never' : KEPT_TRUNK.has(surface) || mown ? 'kept' : 'open';
+}
+
+export function measuredTrunkSpot(x, z, reach, groundAt) {
+  const here = groundAt(x, z);
+  if (here === 'open') return [x, z];
+  return nearestTrunkSeat(x, z, reach, (sx, sz) => groundAt(sx, sz) === 'open')
+    ?? (here === 'kept' ? [x, z] : nearestTrunkSeat(x, z, reach, (sx, sz) => groundAt(sx, sz) === 'kept'));
 }
 
 // Ordered dithering spreads fractional representatives over adjacent cells.
@@ -331,9 +364,11 @@ export function planV2Vegetation(loaded, {
      this runtime never reads a course file.
      Counted, never silent: stats.excludedByGround says how many it refused. */
   excludeAt = null,
-  /* Where a refused registry record's trunk stands instead (see TRUNK_SEAT):
-     `seatAt(x, z, record)` returns [x, z] or null. The caller decides which
-     records may be seated and on what ground; stats.seated counts them. */
+  /* Where a refused registry record's trunk stands instead (see TRUNK_SEAT and
+     measuredTrunkSpot): `seatAt(x, z, record)` returns [x, z] -- the same point
+     for a tree that stands on kept ground where it was measured -- or null. The
+     caller decides which records may be seated and on what ground; stats.seated
+     counts them. */
   seatAt = null,
 } = {}) {
   if (typeof groundHeightAt !== 'function') throw new TypeError('groundHeightAt is required');
