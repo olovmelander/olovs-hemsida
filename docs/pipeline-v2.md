@@ -703,3 +703,5 @@ A bounded manifest refresh compares the registered water, tint, vista and scatte
 The roof-colour parity rehearsal reports each ground separately and exercises the native map loader for every measured building inventory.
 
 When a machine vegetation update changes canopy inputs or its course model, the pin step retains the preceding published ground for tree identities. The vegetation stage and Course Doctor compare IDs at unchanged coordinates. For a recovery from an already promoted bad candidate, pin the independently identified preceding ground with `pin-production.mjs --ground <id> --tree-baseline <ground-sha256>`.
+
+Run `pnpm deploy:cloudflare` to publish remote main manually. The root and Worker package commands both dispatch the ordinary Cloudflare workflow through the authenticated GitHub CLI and wait for its exact result. That workflow checks course evidence, tests the release, binds the deployed Git revision and checks the public site.
