@@ -49,6 +49,8 @@ import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 import { shoreLevel } from '../apps/golf/src/engine/water-level.mjs';
 import { waterDryGround, waterReach } from '../apps/golf/src/engine/water-reach.mjs';
+import { discoveryInputs, discoveryProblems } from './water-survey.mjs';
+import { writeExecution } from './course-reference-execution.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from '../apps/golf/src/engine/water-plate-level.mjs';
 import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
 import { decodeTileHeights, sampleTile } from '../apps/golf/src/map/map-height.mjs';
@@ -407,6 +409,8 @@ function tilesSeen(look, bodies, out, oldBodies) {
 }
 
 const recordFile = groundId => path.join(ROOT, tracedWaterPath(groundId));
+const surveyFile = groundId => path.join(path.dirname(recordFile(groundId)), 'near-play-water.json');
+export const readWaterSurvey = groundId => fs.existsSync(surveyFile(groundId)) ? json(surveyFile(groundId)) : null;
 export const readRecord = groundId => (fs.existsSync(recordFile(groundId)) ? json(recordFile(groundId)) : null);
 const decisionsOf = groundId => {
   const file = path.join(ROOT, 'geo_data/course-v2', groundId, 'water/water-decisions.json');
@@ -435,12 +439,23 @@ export function waterToLookAt(record) {
 }
 
 /** Why a ground's water record does not hold: a look owed, a doubt open, or a pack that does not draw it. */
-export function waterRecordProblems(groundId, { packs = true, proposal = null, out = null } = {}) {
+export function waterRecordProblems(groundId, { packs = true, proposal = null, out = null, checkSurvey = true } = {}) {
   const record = readRecord(groundId);
   if (!record) return proposal ? [`${groundId}: the water is traced and not yet looked at; look at its sheets and record it (--record)`] : [];
   const errors = [], ids = new Set(record.bodies.map(b => b.id));
+  const acceptedSurvey = readWaterSurvey(groundId);
+  if (checkSurvey && acceptedSurvey) errors.push(...nearPlayWaterProblems(groundId, record, acceptedSurvey));
   /* a trace again, against the record: what it moved is looked at again before it is drawn */
   if (proposal) {
+    const measured = out && path.join(out, 'near-play-water.json');
+    const proposedSurvey = measured && fs.existsSync(measured) ? json(measured) : null;
+    if (!proposedSurvey) errors.push(groundId + ': full proposal lacks its near-play water search; run --discover on the full trace');
+    else if (proposedSurvey.inputsSha256 !== acceptedSurvey?.inputsSha256) {
+      const inputs = discoveryInputs(ROOT, groundId, proposal, groundBodies(groundId, record));
+      const pending = discoveryProblems(groundId, proposal, proposedSurvey, inputs.inputsSha256);
+      if (pending.length) errors.push(...pending);
+      else errors.push(groundId + ': near-play water search is ready to attach to the reviewed ground');
+    }
     const moved = proposal.bodies.flatMap(b => sheetsOwed(record.look, b, out ? tilesDrawn(out, b.id) : null, record.bodies.find(old => old.id === b.id)));
     const gone = record.bodies.filter(b => !proposal.bodies.some(p => p.id === b.id)).map(b => b.id);
     if (moved.length || gone.length) errors.push(`${groundId}: the trace again moved ${[...moved, ...gone].join(', ')} from the record; look at their sheets and record it (--record)`);
@@ -649,6 +664,7 @@ async function trace({ groundId, photosRoot, out, only }) {
     if (body.runtime.level != null && Math.abs(body.runtime.level - body.level) > 0.1) body.flags.push('level-moved');
   }
   const proposed = proposedRecord({ groundId, slugs, frames, bodies: only ? bodies.filter(b => only.has(b.id)) : bodies, photos, result, decisions });
+  if (!only) surveyNearPlay(groundId, out, proposed, [python, pre]);
   fs.writeFileSync(path.join(out, 'traced-water.json'), recordText(proposed));
   /* a merged piece is drawn by no pack: its sheet stays for the first look, which checks the merge, and leaves the blind */
   for (const piece of proposed.untraced.filter(b => b.status === 'merged')) {
@@ -661,11 +677,80 @@ async function trace({ groundId, photosRoot, out, only }) {
     toLookAt: moved, sheets: path.relative(ROOT, path.join(out, 'sheets')), blind: path.relative(ROOT, path.join(out, 'blind')) }, null, 1));
 }
 
+/** A full trace already paid for the flight calibrations. Survey the playable corridors once, after all shore windows. */
+function surveyNearPlay(groundId, out, proposal, [python, pre]) {
+  const current = groundBodies(groundId, readRecord(groundId));
+  const jobFile = path.join(out, 'job.json'), job = json(jobFile), fitted = json(path.join(out, 'result.json'));
+  requireWholeWaterTrace(groundId, job, proposal, current.bodies);
+  const byId = new Map(current.bodies.map(body => [body.id, body]));
+  if (job.bodies.some(b => JSON.stringify([b.seed, b.islands]) !== JSON.stringify([byId.get(b.id).seed, byId.get(b.id).islands])))
+    throw new Error(groundId + ': changed shore seeds; rerun the full water trace');
+  if (fitted.groundId !== groundId || JSON.stringify(proposal.calibration) !== JSON.stringify(fitted.calibration))
+    throw new Error(groundId + ': stored flight calibration differs; rerun the full water trace');
+  const inputs = discoveryInputs(ROOT, groundId, proposal, current);
+  const identity = p => [p.id, p.sha256, p.capturedAt].join('|');
+  const photos = new Set(job.photos.map(identity)), declared = new Set(inputs.sourcePhotos.map(p => p.join('|')));
+  if (photos.size !== declared.size || [...photos].some(key => !declared.has(key)) ||
+      proposal.photos.length !== job.photos.length || proposal.photos.some(p => !photos.has(identity(p))))
+    throw new Error(groundId + ': traced and declared dated photos differ; restore the registered rasters and rerun the full water trace');
+  const knownHashes = fs.existsSync(path.join(out, 'photo-hashes.json')) ? json(path.join(out, 'photo-hashes.json')) : {};
+  for (const photo of job.photos) {
+    const stat = fs.statSync(photo.file);
+    if (stat.size !== photo.bytes || (knownHashes[photo.file + '|' + stat.mtimeMs] !== photo.sha256 && sha256(photo.file) !== photo.sha256))
+      throw new Error(groundId + ': dated input changed: ' + photo.id);
+  }
+  const file = path.join(out, 'near-play-inputs.json');
+  fs.writeFileSync(file, JSON.stringify(inputs));
+  const run = spawnSync(python, [...pre, path.join(ROOT, 'packages/course-geo/mapping/water_discovery.py'), '--job', jobFile, '--discover', file], { stdio: 'inherit' });
+  if (run.error || run.status !== 0) throw new Error(groundId + ': near-play water search failed: ' + (run.error?.message ?? run.status));
+  const result = json(path.join(out, 'near-play-water.json'));
+  if (result.inputsSha256 !== inputs.inputsSha256) throw new Error(groundId + ': near-play survey returned stale evidence');
+  result.calibrationModelsSha256 = createHash('sha256').update(JSON.stringify(fitted.models)).digest('hex');
+  for (const item of result.components) {
+    const samples = item.heightSampleEN.map(p => current.heightEN(...p)).filter(Number.isFinite).sort((a, b) => a - b);
+    const q = f => samples[Math.round(f * (samples.length - 1))];
+    item.groundHeightSamples = samples.length;
+    item.groundP90MinusP10M = samples.length ? r2(q(.9) - q(.1)) : null;
+    delete item.heightSampleEN;
+  }
+  fs.writeFileSync(path.join(out, 'near-play-water.json'), recordText(result));
+  return result;
+}
+
+export function nearPlayWaterProblems(groundId, record = readRecord(groundId), survey = readWaterSurvey(groundId)) {
+  const expected = survey ? discoveryInputs(ROOT, groundId, record, groundBodies(groundId, record)).inputsSha256 : null;
+  return discoveryProblems(groundId, record, survey, expected);
+}
+
+/** Recording replaces the entire ground file, including the first and second looks. A targeted trace is diagnostic. */
+export function requireWholeWaterTrace(groundId, job, proposed, currentBodies) {
+  const recovery = `run node tools/water-trace.mjs --ground ${groundId} without --body, then review and record the full trace`;
+  if (!job || job.groundId !== groundId || proposed.groundId !== groundId)
+    throw new Error(`${groundId}: missing or mismatched water trace job; ${recovery}`);
+  if (job.trace != null)
+    throw new Error(`${groundId}: --record would replace the whole water record with a targeted trace (${job.trace.join(', ')}); ${recovery}`);
+  const expected = new Set(currentBodies.map(body => body.id));
+  for (const [label, rows] of [['job', job.bodies], ['proposal', [...proposed.bodies, ...proposed.untraced]]]) {
+    const actual = new Set(rows.map(body => body.id));
+    const missing = [...expected].filter(id => !actual.has(id));
+    const unexpected = [...actual].filter(id => !expected.has(id));
+    if (missing.length || unexpected.length || actual.size !== rows.length)
+      throw new Error(`${groundId}: water ${label} does not cover the current bodies (${rows.length} records, ${expected.size} expected; missing ${missing.join(', ') || 'none'}; unexpected ${unexpected.join(', ') || 'none'}); ${recovery}`);
+  }
+}
+
 /** The first look, recorded: the proposed trace becomes the ground's record. A body whose look still held keeps what
  * that look saw, as the ring review keeps it, and the second look's answers stay with the bodies that did not move. */
 function recordLook(groundId, out, reviewer) {
   if (!(reviewer?.length >= 12)) throw new Error('--reviewer "<who, on what>" is needed');
   const proposed = json(path.join(out, 'traced-water.json')), previous = readRecord(groundId);
+  const jobFile = path.join(out, 'job.json');
+  const current = groundBodies(groundId, previous);
+  requireWholeWaterTrace(groundId, fs.existsSync(jobFile) ? json(jobFile) : null, proposed, current.bodies);
+  const measured = path.join(out, 'near-play-water.json');
+  const survey = fs.existsSync(measured) ? json(measured) : null;
+  if (!survey || survey.inputsSha256 !== discoveryInputs(ROOT, groundId, proposed, current).inputsSha256)
+    throw new Error(groundId + ': missing or stale full near-play water search; run --discover on the full trace before recording');
   const ids = new Set(proposed.bodies.map(b => b.id));
   const oldBodies = new Map((previous?.bodies ?? []).map(b => [b.id, b]));
   const owed = new Map(proposed.bodies.map(b => [b.id, previous ? sheetsOwed(previous.look, b, tilesDrawn(out, b.id), oldBodies.get(b.id)) : [b.id]]));
@@ -691,6 +776,7 @@ function recordLook(groundId, out, reviewer) {
   if (blindSheetsOwed.length) look.blindSheetsOwed = blindSheetsOwed;
   const record = { ...proposed, look, ...(second ? { second } : {}) };
   fs.mkdirSync(path.dirname(recordFile(groundId)), { recursive: true });
+  writeExecution(surveyFile(groundId), survey);
   fs.writeFileSync(recordFile(groundId), recordText(record));
   return record;
 }
@@ -719,6 +805,21 @@ async function main() {
       const [x, y] = p.split(',').map(Number), px = x % (width + 8);
       return [r2(e0 + (px / scale) * res), r2(n1 - ((y - 22) / scale) * res)];
     })));
+    return;
+  } else if (argv.includes('--discover')) {
+    const proposal = json(path.join(out, 'traced-water.json'));
+    const survey = surveyNearPlay(groundId, out, proposal, mappingPython(path.resolve(arg('photos-root', mainCheckout() ?? ROOT))));
+    let reviewed = proposal;
+    if (argv.includes('--attach')) {
+      const active = readRecord(groundId);
+      if (!active || discoveryInputs(ROOT, groundId, active, groundBodies(groundId, active)).inputsSha256 !== survey.inputsSha256)
+        throw new Error(groundId + ': accepted shores or photos differ from the full proposal; review the trace and use --record');
+      writeExecution(surveyFile(groundId), survey);
+      reviewed = active;
+    }
+    const problems = discoveryProblems(groundId, reviewed, survey, survey.inputsSha256);
+    console.log(JSON.stringify({ groundId, measuredM2: survey.measuredM2, corridorM2: survey.corridorM2, components: survey.components, problems }, null, 1));
+    process.exitCode = problems.length ? 1 : 0;
     return;
   } else if (argv.includes('--record')) {
     const record = recordLook(groundId, out, arg('reviewer'));
