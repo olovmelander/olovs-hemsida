@@ -17,6 +17,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { publishedTreeBaseline, treeBaseline } from './tree-identity-baseline.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SHA = /^[a-f0-9]{64}$/;
@@ -29,7 +30,7 @@ export function pinnedFiles(value, at = '') {
 }
 
 /** The profile with each pin set to its file's checksum, and what moved or is missing. */
-export function pinProduction(profile, { root = ROOT } = {}) {
+export function pinProduction(profile, { root = ROOT, treeBaselineSha = null } = {}) {
   const next = structuredClone(profile), moved = [], missing = [];
   for (const { at, ref } of pinnedFiles(next)) {
     assert.match(ref.sha256, SHA, `${at}: not a checksum`);
@@ -38,6 +39,16 @@ export function pinProduction(profile, { root = ROOT } = {}) {
     const sha256 = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
     if (sha256 !== ref.sha256) { moved.push({ at, path: ref.path, from: ref.sha256, to: sha256 }); ref.sha256 = sha256; }
   }
+  if (next.vegetation?.reviewMode === 'machine-v1') {
+    // A repeat of the same inputs keeps its anchor, including when a candidate was just promoted.
+    const treeInputsMoved = moved.some(({ at }) => /^(?:courses\.\d+\.model|vegetation\.(?:campaigns|evidence)|terrain\.evidence)$/.test(at));
+    const baseline = treeBaselineSha ? treeBaseline(root, next.groundId, treeBaselineSha)
+      : treeInputsMoved ? publishedTreeBaseline(root, next.groundId) : null;
+    if (baseline && baseline.sha256 !== next.vegetation.identityBaseline?.sha256) {
+      moved.push({ at: 'vegetation.identityBaseline', path: baseline.path, from: next.vegetation.identityBaseline?.sha256 ?? null, to: baseline.sha256 });
+      next.vegetation.identityBaseline = baseline;
+    }
+  }
   return { profile: next, moved, missing };
 }
 
@@ -45,7 +56,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const argv = process.argv.slice(2), i = argv.indexOf('--ground');
   assert(i >= 0 && argv[i + 1], 'usage: pin-production.mjs --ground <id> [--check]');
   const file = path.join(ROOT, `course-workflows/${argv[i + 1]}/production.json`), check = argv.includes('--check');
-  const { profile, moved, missing } = pinProduction(JSON.parse(fs.readFileSync(file, 'utf8')));
+  const baselineAt = argv.indexOf('--tree-baseline');
+  if (baselineAt >= 0) assert(SHA.test(argv[baselineAt + 1] ?? ''), '--tree-baseline requires the immutable ground SHA-256');
+  const { profile, moved, missing } = pinProduction(JSON.parse(fs.readFileSync(file, 'utf8')), { treeBaselineSha: baselineAt < 0 ? null : argv[baselineAt + 1] });
   if (!check) {
     assert.equal(missing.length, 0, `the profile names files that are gone: ${missing.map(m => m.path).join(', ')}`);
     if (moved.length) fs.writeFileSync(file, `${JSON.stringify(profile, null, 2)}\n`);
