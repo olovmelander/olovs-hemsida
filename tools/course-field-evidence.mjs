@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const LIVE_COURSE_URL = 'https://banvy.olovmelander.workers.dev/';
@@ -56,6 +57,7 @@ export async function beginCourseCheck({ dir, kind, url, slugs, control = null }
   process.once('uncaughtExceptionMonitor', interrupted);
   return { async finish(failures) {
     const problems = [...failures];
+    if (sha(fs.readFileSync(path.join(ROOT, 'tools', toolFor[kind]))) !== record.tool) problems.push('the diagnostic changed during the check');
     try {
       if (!isDeepStrictEqual(record.candidate, await courseCheckIdentity(read, target))) problems.push('served candidate changed during the check');
     } catch (error) { problems.push(error.message); }
@@ -94,4 +96,35 @@ export async function publicCheckFinding({ root = ROOT, dir = FIELD_EVIDENCE_DIR
     return { ...common, level: 'ok', evidence, text: `passed on ${receipt.base} for ${slugs.join(', ')}` };
   }
   return { ...common, level: 'todo', text: `no candidate-bound ${kind} result on ${url}` };
+}
+
+/** Exercise changed published grounds and a separate control. Shared phone changes replay both observed failures. */
+export function fieldCheckRoutings(before, after, sharedMapChanged = false) {
+  const selected = new Set(), compare = (a, b) => !isDeepStrictEqual(a, b);
+  for (const route of after.layouts) {
+    const slug = route.slug, ground = route.groundId;
+    if (compare(before.layouts.find(c => c.slug === slug)?.manifest, route.manifest)
+      || compare(before.packs.find(c => c.slug === slug)?.sha256, after.packs.find(c => c.slug === slug)?.sha256)
+      || compare(before.land[ground], after.land[ground]) || compare(before.clubs[ground], after.clubs[ground]))
+      selected.add(ground);
+  }
+  const affected = after.layouts.filter(c => selected.has(c.groundId) || sharedMapChanged && ['tjusta', 'bro-hof-stadium'].includes(c.slug));
+  if (!affected.length) return { routings: [], grounds: [], control: null };
+  const grounds = [...new Set(affected.map(c => c.groundId))];
+  const control = ['veckefjarden', 'bro-hof-stadium', 'tjusta', ...after.layouts.map(c => c.slug)].find(slug => after.layouts.some(c => c.slug === slug && !grounds.includes(c.groundId)));
+  return { routings: [...new Set([...affected.map(c => c.slug), ...(control ? [control] : [])])], grounds, control: control ?? null };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const base = process.argv[process.argv.indexOf('--changed-from') + 1];
+  if (!process.argv.includes('--changed-from') || !/^[0-9a-f]{7,64}$/.test(base)) throw Error('usage: course-field-evidence.mjs --changed-from <commit>');
+  const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+  const snapshot = read => ({ layouts: read('courses/v2-index.json').courses, packs: read('courses/index.json').courses,
+    land: read('models/map-land.json').grounds, clubs: read('models/map-buildings.json').grounds });
+  const pub = 'apps/golf/public/';
+  const before = snapshot(file => JSON.parse(git('show', base + ':' + pub + file)));
+  const after = snapshot(file => JSON.parse(fs.readFileSync(path.join(ROOT, pub, file))));
+  const paths = git('diff', '--name-only', base, 'HEAD').split(/\r?\n/);
+  const shared = paths.some(p => p === 'tools/check-map-field.mjs' || p.startsWith('apps/golf/src/map/') && !/\.test\./.test(p));
+  console.log(JSON.stringify(fieldCheckRoutings(before, after, shared)));
 }

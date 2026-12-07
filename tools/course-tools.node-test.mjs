@@ -31,7 +31,7 @@ import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
-import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
+import { courseCheckIdentity, fieldCheckRoutings, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
@@ -732,10 +732,11 @@ test('named tree readiness reads the active benchmark and its actual authority',
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
   assert.equal(tjusta.ready, false);
   assert.match(tjusta.next.text, /automatic trees/);
-  assert.equal(bro.ready, false);
-  assert.match(bro.next.text, /0\.784.*0\.807.*166.*Publish if better/);
-  assert.equal(bro.next.stage, 7);
-  assert.ok(bro.next.evidence && bro.next.history.record && bro.candidate);
+  assert.equal(bro.ready, true);
+  assert.match(bro.findings[0].text, /0\.784.*0\.807.*166.*gate missed/);
+  assert.equal(bro.findings[0].status, 'historical-acceptance');
+  assert.equal(bro.findings[0].stage, 7);
+  assert.ok(bro.findings[0].evidence && bro.findings[0].history.acceptance && bro.candidate);
   assert.equal(joh.ready, true);
   assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
   assert.equal(norr.ready, true);
@@ -759,6 +760,30 @@ test('an unreadable tree record fails the fleet CLI and leaves the next ground i
   assert.equal(reports.length, grounds().length);
   assert.match(reports.find(r => r.groundId === 'bro-hof').next.text, /cannot inspect bro-hof/);
   assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
+});
+
+test('a changed ground tours every routing and selects a control on independent ground', () => {
+  const layouts = [['bro-hof-stadium', 'bro-hof'], ['bro-hof-castle', 'bro-hof'], ['tjusta', 'tjusta'], ['veckefjarden', 'veckefjarden']]
+    .map(([slug, groundId]) => ({ slug, groundId, manifest: { sha256: slug } }));
+  const original = { layouts, packs: layouts.map(({ slug }) => ({ slug, sha256: slug })), land: {}, clubs: {} };
+  assert.deepEqual(fieldCheckRoutings(original, original), { routings: [], grounds: [], control: null });
+  const expected = { routings: ['bro-hof-stadium', 'bro-hof-castle', 'veckefjarden'], grounds: ['bro-hof'], control: 'veckefjarden' };
+  for (const change of [
+    next => { next.layouts[1].manifest.sha256 = 'different'; },
+    next => { next.packs[0].sha256 = 'different'; },
+    next => { next.land['bro-hof'] = { paths: 'different' }; },
+    next => { next.clubs['bro-hof'] = { sha256: 'different' }; },
+  ]) {
+    const next = structuredClone(original);
+    change(next);
+    assert.deepEqual(fieldCheckRoutings(original, next), expected);
+  }
+  assert.deepEqual(fieldCheckRoutings(original, original, true), {
+    routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], grounds: ['bro-hof', 'tjusta'], control: 'veckefjarden',
+  });
+  const next = structuredClone(original);
+  next.packs[3].sha256 = 'changed control';
+  assert.equal(fieldCheckRoutings(original, next).control, 'bro-hof-stadium');
 });
 
 test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {
