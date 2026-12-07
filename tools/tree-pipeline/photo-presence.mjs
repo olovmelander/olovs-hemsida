@@ -2,7 +2,16 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadMosaic } from './panels.mjs';
 import { photoDisc } from './crown-evidence.mjs';
-import { fieldAt } from './relief.mjs';
+import { fieldBlockAt } from './relief.mjs';
+
+export const wideMinimumShare = 0.15;
+
+export function comparePhotoPresence(wideShare, crownShare, crownPass) {
+  if (!Number.isFinite(wideShare) || !Number.isFinite(crownShare) || typeof crownPass !== 'boolean') return null;
+  const widePass = wideShare >= wideMinimumShare;
+  if (widePass === crownPass) return 'agree';
+  return crownPass ? 'crown-only' : 'wide-only';
+}
 
 export function loadPresenceEvidence(ctx, expected = null, mosaic = loadMosaic(ctx, ctx.presence.key)) {
   const relief = fs.readFileSync(ctx.reviewFile('relief-displacement.json'));
@@ -19,13 +28,19 @@ export function loadPresenceEvidence(ctx, expected = null, mosaic = loadMosaic(c
 
 // Crown relief moves photo foliage away from the mapped laser centre. A
 // canopy-to-photo offset is a displacement per metre of crown height.
-export function crownPresence(evidence, crown, rule) {
+export function crownPhotoDisc(field, crown, rule) {
   const { easting, northing, height, radius } = crown;
-  const displacement = fieldAt(evidence.field, easting, northing);
+  const block = fieldBlockAt(field, easting, northing);
+  const displacement = block && block.kx !== null ? block : null;
   const dx = (displacement?.kx ?? 0) * height * rule.displacementFraction;
   const dy = (displacement?.ky ?? 0) * height * rule.displacementFraction;
   const radiusMetres = Math.max(1, Math.min(4.5, 0.75 * radius));
-  const disc = photoDisc(evidence.mosaic, easting + dx, northing + dy, radiusMetres, { vegetated: rule.ndvi });
+  return { easting: easting + dx, northing: northing + dy, radiusMetres,
+    registration: displacement ? displacement.state ?? 'unrecorded' : 'none' };
+}
+
+export function crownPresence(evidence, crown, rule, footprint = crownPhotoDisc(evidence.field, crown, rule)) {
+  const disc = photoDisc(evidence.mosaic, footprint.easting, footprint.northing, footprint.radiusMetres, { vegetated: rule.ndvi });
   return disc?.vegetatedShare ?? null;
 }
 

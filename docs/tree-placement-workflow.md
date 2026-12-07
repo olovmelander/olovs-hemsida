@@ -574,3 +574,11 @@ For qualification, freeze a separate `woodlandQualification` file reference (`pa
 ## Trees inside fairways
 
 Run the same inventory search with `--fairway` to find isolated high canopy that the semantic fairway filter excluded. The search starts with machine candidates across the near-play zone. Inspect every result against dated photographs and a hole guide or located ground photograph. A group needs an independently supported count, distinct laser summits and a measured dip between them. The compiler attributes the shared lower canopy once. Each player checks the surveyed record and its actual fairway. Keep neighbouring mown ground, greens, bunkers and structures as controls. [Tjusta source and player measurements](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/fairway-crown-player-check.json)
+
+### Reviewing individual trees after canopy change
+
+Run `node tools/tree-pipeline.mjs --ground GROUND --stage review --only photo-conflicts` after building candidates. The queue names held detector trees and gives priority to those near play. It reports how many detector crowns have both measurements. Older candidate archives can list disagreements if they retain both values. A round with no paired measurements reports the missing coverage.
+
+Add `--tree ID` to see the laser surface, two dated RGB and infrared views, and both sampling circles on the later image. Gold marks the wide disc centred on the laser summit. Cyan marks the smaller disc used by the locked photo rule. The accompanying JSON records each circle's position, radius, vegetation threshold and measured share, and whether the displacement was measured locally or filled from a neighbour. Drawing the circles requires a build that records their footprints. Changed photo or registration inputs require a new candidate build.
+
+Check for a distinguishable surviving crown, adjacent foliage and exposed ground. Existing building, pole and felling holds still apply. Use the dated woodland review for a visible clearing. Course Doctor measures open-ground obstruction at 0.25 m spacing and reports trunks separately from overhanging crowns. Check native player views wherever rendered branches extend beyond the circular crown approximation. [Tjusta field example](courses/tjusta-walkthrough.md#timber-stacks-and-surviving-trees)

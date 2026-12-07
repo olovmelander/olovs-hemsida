@@ -69,7 +69,8 @@ const ndvi = (r, nir) => (nir + r > 0 ? (nir - r) / (nir + r) : 0);
  * dark conifer) pixels, and NIR texture (mean absolute difference to the
  * right and lower neighbour), each over the pixels of the disc.
  */
-export function photoDisc(mosaic, easting, northing, radius, { vegetated = 0.12, dark = 45 } = {}) {
+export const defaultVegetationContrast = 0.12;
+export function photoDisc(mosaic, easting, northing, radius, { vegetated = defaultVegetationContrast, dark = 45 } = {}) {
   const p = mosaic.pixelMetres;
   const c0 = Math.max(0, Math.floor((easting - radius - mosaic.minEasting) / p));
   const c1 = Math.min(mosaic.width - 2, Math.ceil((easting + radius - mosaic.minEasting) / p));

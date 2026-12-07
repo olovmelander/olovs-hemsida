@@ -48,13 +48,13 @@ import { REFINE_DEFAULTS, detectTreesRefined, overSegmentedTops, suppressedTops 
 import { smoothChm } from '../../packages/course-v2/vegetation/pit-free-chm.mjs';
 import { detectTreesFused, loadPhotoCrowns, photoCentres } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
-import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
+import { crownPhotoDisc, crownPresence, loadPresenceEvidence, meetsPresence, comparePhotoPresence, wideMinimumShare } from './photo-presence.mjs';
 import crypto from 'node:crypto';
 import { refereeFor, refereeInputs, subtypeRulePath } from './benchmark.mjs';
 import { crownSubtypeFeatures, packPixel, subtypeCall } from './subtype.mjs';
 import { openCampaignPacks } from './panels.mjs';
 import { loadMosaic, loadRaster } from './panels.mjs';
-import { closedness, displacementAllowance, loadPointsFor, openGroundBrightness, photoDisc, photoEvidenceKey, photoLabel, shadowEvidenceKey, shadowProbe } from './crown-evidence.mjs';
+import { closedness, defaultVegetationContrast, displacementAllowance, loadPointsFor, openGroundBrightness, photoDisc, photoEvidenceKey, photoLabel, shadowEvidenceKey, shadowProbe } from './crown-evidence.mjs';
 import { buildingMask, buildingRings, nearPlay, playGeometry } from './geometry.mjs';
 import { readCampaigns } from './acquire.mjs';
 import { partBoxes, partIndexAt } from './laser-parts.mjs';
@@ -202,7 +202,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
      check, 2026-11-08). */
   const typeExamplesAll = typeRule.examplesTable;
   const logistic = fitLogistic(typeExamplesAll.filter(x => x.role === 'calibration' && Number.isFinite(x.features.aprilVegetatedShare)).map(x => [x.features.aprilVegetatedShare, x.type === 'conifer' ? 1 : 0]));
-  /* typeRule.broadleafMinimumPresenceShare (optional; Norrfällsviken, 2026-11-09): a broadleaf call also needs
+  /* typeRule.broadleafMinimumPresenceShare (optional; NorrfÃ¤llsviken, 2026-11-09): a broadleaf call also needs
      a crown in leaf in the presence photo. A conifer in deep shadow is dark in both photos; a broadleaf is bare
      in the leaf-off one and green in the leaf-on one. Without it, the shaded pines a hold review passed as
      present were called broadleaf. */
@@ -265,6 +265,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const fellingScreen = closed < 0.6 && shadow21 >= 0.25 && shadow25 < 0.02 && presence !== null && presence < presenceFloor;
     return {
       crownId: crown.id,
+      wideRadiusMetres: radius,
       easting: round(at.easting, 2), northing: round(at.northing, 2),
       apex: { easting: crown.apex.easting, northing: crown.apex.northing },
       heightMetres: round(crown.heightMetres, 2),
@@ -433,9 +434,20 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   if (lock.selected.presence) {
     const presence = loadPresenceEvidence(ctx, lock.inputs, m25);
     for (const tree of trees) {
-      const share = crownPresence(presence, { easting: tree.easting, northing: tree.northing,
-        height: tree.heightMetres, radius: tree.radiusMetres }, lock.selected.presence);
+      const crown = { easting: tree.easting, northing: tree.northing, height: tree.heightMetres, radius: tree.radiusMetres };
+      const rule = lock.selected.presence;
+      const footprint = crownPhotoDisc(presence.field, crown, rule);
+      const share = crownPresence(presence, crown, rule, footprint);
       tree.evidence.lockedPhotoPresence = { vegetatedShare: share, meetsRule: meetsPresence(share, lock.selected.presence) };
+      const wideShare = tree.evidence[presenceKey]?.vegetatedShare;
+      const direction = comparePhotoPresence(wideShare, share, tree.evidence.lockedPhotoPresence.meetsRule);
+      if (tree.source === 'detector' && direction && direction !== 'agree') {
+        tree.evidence.photoConflict = {
+          direction, date: ctx.presence.date, inputs: presence.identity,
+          wide: { ...tree.apex, radiusMetres: tree.wideRadiusMetres, vegetatedShare: wideShare, minimumShare: wideMinimumShare, contrastThreshold: defaultVegetationContrast },
+          crown: { ...footprint, vegetatedShare: share, minimumShare: rule.minimumShare, contrastThreshold: rule.ndvi }
+        };
+      }
     }
   }
   const banked = [];
@@ -532,15 +544,19 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
        but one has a vegetated share above 0.7; roofs, vehicles, heaps and
        felled trees do not. Held until reviewed. */
     const sparsePhoto = tree.evidence.lockedPhotoPresence?.meetsRule === false ||
-      (tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < 0.15);
+      (tree.source === 'detector' && (tree.evidence[presenceKey]?.vegetatedShare ?? 1) < wideMinimumShare);
     if (!felled && !notTreeHeld && surface !== 'building' && !tree.evidence.fellingScreen && sparsePhoto) {
       holds.push({ key: keyOf(tree.easting, tree.northing), kind: 'no-vegetation', easting: tree.easting, northing: tree.northing, heightMetres: tree.heightMetres, radiusMetres: tree.radiusMetres, verdict: held?.verdict ?? 'unreviewed' });
       if (held?.verdict === 'not-tree') notTreeHeld = `not a tree (hold review): ${held.note || ''}`;
       else if (held?.verdict === 'absent') notTreeHeld = `felled after ${laserYear} (hold review): ${held.note || ''}`;
-      else if (held?.verdict !== 'present') holdReasons.push(held ? `no vegetation in the ${presenceLabel} crown disc, reviewed ${held.verdict}: ${held.note || ''}` : `no vegetation in the ${presenceLabel} crown disc (roof, vehicle, heap or felled?): unreviewed`);
+      else if (held?.verdict !== 'present') {
+        const conflict = tree.evidence.photoConflict;
+        const reason = conflict ? `${presenceLabel} photo checks disagree (${conflict.direction})` : `low vegetation in the ${presenceLabel} crown disc`;
+        holdReasons.push(reason + (held ? `, reviewed ${held.verdict}: ${held.note || ''}` : ' (roof, vehicle, heap or felled?): unreviewed'));
+      }
     }
     /* a placed crown the review's spot checks found not to be a tree (hold-review.json, kind 'spot': a roof
-       the map lacks, among green surroundings no hold catches; Norrfällsviken, 2026-11-09) */
+       the map lacks, among green surroundings no hold catches; NorrfÃ¤llsviken, 2026-11-09) */
     if (!felled && !notTreeHeld && held?.kind === 'spot' && (held.verdict === 'not-tree' || held.verdict === 'absent')) notTreeHeld = `${held.verdict === 'absent' ? `felled after ${laserYear}` : 'not a tree'} (spot check): ${held.note || ''}`;
     if (!felled && notTreeHeld) felled = 'held';
     const notTree = felled ? (felled === 'pole' ? notTreePole : felled === 'held' ? notTreeHeld : felled === 'structure' ? `not a tree: ${reviewedVerdict(fellingReview, tree.easting, tree.northing).note}` : `felled after ${laserYear}: ${reviewedVerdict(fellingReview, tree.easting, tree.northing).note}`) : null;
@@ -641,10 +657,11 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     publishedGroundManifest: population.groundManifestUrl,
     today: { individualRecords: population.records.length, standTreesHighQuality: population.standTrees.length, total: population.records.length + population.standTrees.length },
     notPlacedOrRemovedByReview: count(out.filter(t => t.decision === 'not-placed' || (t.decision === 'remove' && /felled|not a tree/.test((t.reasons || [''])[0]))), t => `${t.decision}:${/felled/.test(t.reasons[0]) ? `felled after ${laserYear}` : 'not a tree'}`),
-    candidates: { total: out.length, byDecision: count(out, t => t.decision), placedTrees: placed.length, placedByType: count(placed, t => t.type), placedBySource: count(placed, t => t.source), holdByReason: count(out.filter(t => t.decision === 'hold'), t => { const r = (t.reasons || ['?'])[0]; return /pole-like/.test(r) ? 'pole-like crown' : /crown disc \(roof, vehicle/.test(r) ? `no ${presenceLabel} vegetation (unreviewed)` : /crown disc, reviewed/.test(r) ? `no ${presenceLabel} vegetation (reviewed unclear)` : /building, reviewed/.test(r) ? 'on a mapped building (reviewed unclear)' : /played surface/.test(r) ? 'crown over a played surface' : /building/.test(r) ? 'on a mapped building' : /structure/.test(r) ? 'structure suspect' : /felling/.test(r) ? 'felling screen' : /mapped (water|road|path|railway)/.test(r) ? 'on water, road or path' : /no placed crown/.test(r) ? 'record without crown' : 'other'; }) },
+    candidates: { total: out.length, byDecision: count(out, t => t.decision), placedTrees: placed.length, placedByType: count(placed, t => t.type), placedBySource: count(placed, t => t.source), holdByReason: count(out.filter(t => t.decision === 'hold'), t => { const r = (t.reasons || ['?'])[0]; return /photo checks disagree/.test(r) ? 'photo checks disagree' : /pole-like/.test(r) ? 'pole-like crown' : /crown disc \(roof, vehicle/.test(r) ? `low ${presenceLabel} vegetation (unreviewed)` : /crown disc, reviewed/.test(r) ? `low ${presenceLabel} vegetation (reviewed unclear)` : /building, reviewed/.test(r) ? 'on a mapped building (reviewed unclear)' : /played surface/.test(r) ? 'crown over a played surface' : /building/.test(r) ? 'on a mapped building' : /structure/.test(r) ? 'structure suspect' : /felling/.test(r) ? 'felling screen' : /mapped (water|road|path|railway)/.test(r) ? 'on water, road or path' : /no placed crown/.test(r) ? 'record without crown' : 'other'; }) },
     fellingScreen: { screened: screened.length, byVerdict: count(screened, t => t.verdict) },
     ...(poleRule ? { poleScreen: { rule: poleRule, screened: poles.length, byVerdict: count(poles, t => t.verdict) } } : {}),
     ...(bankRule ? { bank: { rule: bankRule, banked: banked.length, bySurface: count(banked, t => t.surface), byWho: count(banked, t => (t.by === 'holds.bank' ? 'rule' : 'hold review')), placed: out.filter(t => t.evidence?.bank && ['retain', 'adjust', 'add'].includes(t.decision)).length } } : {}),
+    heldPhotoConflicts: count(out.filter(t => t.decision === 'hold' && t.evidence?.photoConflict), t => t.evidence.photoConflict.direction),
     holdScreen: { screened: holds.length, byKind: count(holds, t => t.kind), byVerdict: count(holds, t => `${t.kind}:${t.verdict}`) },
     playTypeDecision: (() => {
       const table = {};
@@ -840,6 +857,7 @@ export async function run(ctx, options = {}) {
   const unreviewedPoles = built.poles.filter(s => s.verdict === 'unreviewed').length;
   const felled = built.out.filter(t => (t.decision === 'remove' || t.decision === 'not-placed') && /felled/.test((t.reasons || [''])[0])).length;
   const lines = [`${built.summary.candidates.placedTrees} placed (${Object.entries(built.summary.candidates.placedByType).map(([k, v]) => `${k} ${v}`).join(', ')}); decisions ${JSON.stringify(built.summary.candidates.byDecision)}`];
+  if (Object.keys(built.summary.heldPhotoConflicts).length) lines.push('Inspect held crowns where the dated photo checks disagree with --stage review --only photo-conflicts.');
   if (unreviewedFelling || unreviewedPoles) {
     lines.push(`HUMAN REVIEW: ${unreviewedFelling} felling-screened and ${unreviewedPoles} pole-like crowns are unreviewed (held). Draw their chips with --stage review --only screens, record each verdict in felling-review.json (absent | structure | present | unclear) and pole-review.json (tree | not-tree | unclear), keyed "<easting.1>_<northing.1>" with easting, northing and note, then rerun this stage.`);
     return { status: 'stop', message: lines.join('\n') };
