@@ -95,7 +95,8 @@ export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) 
       [b.min[0], b.min[2]],
       [b.max[0], b.max[2]]
     ];
-    subjects.push({ name: f.id, ...bounds([footprint]), targetHeight: b.max[1] - f.groundAnchorRh2000M });
+    subjects.push({ name: f.id, facilityId: f.id, ...bounds([footprint]), modelHeight: b.max[1] - b.min[1],
+      targetHeight: b.max[1] - f.groundAnchorRh2000M });
   }
   if (scenery.range?.length) subjects.push({ name: 'range', ...bounds(scenery.range) });
   for (const feature of scenery.mappedFeatures ?? [])
@@ -224,6 +225,7 @@ export function reviewCandidate(root, ground, publicRoot = 'apps/golf/public') {
     'packages/course-workflow/production-mapping.mjs',
     'packages/course-workflow/render-source-overlays.py',
     'tools/course-review-pictures.mjs',
+    'packages/course-workflow/site-camera.mjs',
     'tools/course-render-repro.mjs',
     'tools/course-render-coverage.mjs'
   ];
