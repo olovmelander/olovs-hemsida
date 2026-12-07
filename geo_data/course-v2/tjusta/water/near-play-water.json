@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "inputsSha256": "11de14db3467c3ea109697ab660e5dce248157085706e50901d90f1cb58b59fe",
+  "rules": {
+    "corridorMetres": 80,
+    "metresPerPixel": 1,
+    "probability": 0.8,
+    "shareOfObservedYears": 0.6666666666666666,
+    "minimumAreaM2": 28,
+    "minimumInteriorRadiusM": 2,
+    "shoreAllowanceM": 5,
+    "roofOverlap": 0.9
+  },
+  "years": [
+    2019,
+    2021,
+    2023,
+    2025
+  ],
+  "corridorM2": 899546,
+  "measuredM2": 899546,
+  "components": [
+    {
+      "easting": 669110.5,
+      "northing": 6611278.5,
+      "route": "tjusta-h09",
+      "distanceToPlayM": 72.7,
+      "areaM2": 248,
+      "interiorDiameterM": 8.9,
+      "roofFraction": 1,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2019,
+          "sourceIds": [
+            "course-2019"
+          ],
+          "centreProbability": 0.917
+        },
+        {
+          "year": 2021,
+          "sourceIds": [
+            "overview-2021"
+          ],
+          "centreProbability": 0.951
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "course-2023"
+          ],
+          "centreProbability": 0.797
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "overview-2025",
+            "north-w-2025"
+          ],
+          "centreProbability": 0.876
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.44
+    },
+    {
+      "easting": 669124.5,
+      "northing": 6611286.5,
+      "route": "tjusta-h09",
+      "distanceToPlayM": 74.6,
+      "areaM2": 165,
+      "interiorDiameterM": 8,
+      "roofFraction": 1,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2019,
+          "sourceIds": [
+            "course-2019"
+          ],
+          "centreProbability": 0.926
+        },
+        {
+          "year": 2021,
+          "sourceIds": [
+            "overview-2021"
+          ],
+          "centreProbability": 0.758
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "course-2023"
+          ],
+          "centreProbability": 0.898
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "overview-2025",
+            "north-w-2025"
+          ],
+          "centreProbability": 0.986
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 0.18
+    },
+    {
+      "easting": 669127.5,
+      "northing": 6611365.5,
+      "route": "tjusta-h18",
+      "distanceToPlayM": 55.6,
+      "areaM2": 81,
+      "interiorDiameterM": 4,
+      "roofFraction": 1,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2019,
+          "sourceIds": [
+            "course-2019"
+          ],
+          "centreProbability": 0.946
+        },
+        {
+          "year": 2021,
+          "sourceIds": [
+            "overview-2021"
+          ],
+          "centreProbability": 0.954
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "course-2023"
+          ],
+          "centreProbability": 0.824
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "overview-2025",
+            "north-w-2025"
+          ],
+          "centreProbability": 0.992
+        }
+      ],
+      "groundHeightSamples": 64,
+      "groundP90MinusP10M": 1.01
+    },
+    {
+      "easting": 669133.5,
+      "northing": 6611359.5,
+      "route": "tjusta-h18",
+      "distanceToPlayM": 60.3,
+      "areaM2": 28,
+      "interiorDiameterM": 4,
+      "roofFraction": 1,
+      "status": "mapped-roof",
+      "flights": [
+        {
+          "year": 2019,
+          "sourceIds": [
+            "course-2019"
+          ],
+          "centreProbability": 0.916
+        },
+        {
+          "year": 2021,
+          "sourceIds": [
+            "overview-2021"
+          ],
+          "centreProbability": 0.974
+        },
+        {
+          "year": 2023,
+          "sourceIds": [
+            "course-2023"
+          ],
+          "centreProbability": 0.908
+        },
+        {
+          "year": 2025,
+          "sourceIds": [
+            "overview-2025",
+            "north-w-2025"
+          ],
+          "centreProbability": 0.975
+        }
+      ],
+      "groundHeightSamples": 28,
+      "groundP90MinusP10M": 0.17
+    }
+  ],
+  "calibrationModelsSha256": "4ea2c57615083a2b2b6ae2a091c3b84f109ddaafbe2141dbb2baa68aa5be0744"
+}
