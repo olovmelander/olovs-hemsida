@@ -9758,6 +9758,11 @@
    "evidence": {
     "path": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
     "sha256": "51bbe493918a0b60999677bc74ede9415d9161cefb44479bab8d03669f2d6757"
+   },
+   "disposition": {
+    "kind": "needs-data",
+    "source": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "next": "Locate the range-side practice cups using a dated, freely available geolocated photograph or a published club pin plan."
    }
   },
   "tjusta-winter-campus": {
