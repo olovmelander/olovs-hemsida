@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSyntheticAssetGraph } from '../../../../packages/course-v2/synthetic-fixture.mjs';
 import { assetReferenceForChunk, writeChunk } from '../../../../packages/course-v2/chunk-node.mjs';
-import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
+import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, STAND_FLAG_MEASURED, STAND_FLAG_REVIEWED, encodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { legacyGridBridge } from './geodetic-frame.mjs';
 import {
   DEFAULT_SPECIES_MIX,
@@ -318,6 +318,40 @@ describe('planning', () => {
     expect(hash01(1, 2)).toBe(hash01(1, 2));
     expect(hash01(1, 2)).not.toBe(hash01(2, 1));
     for (let i = 0; i < 100; i++) { const v = hash01(i, i * 7, 3); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(1); }
+  });
+});
+
+describe('stand trees, drawn at their tops in a reviewed wood', () => {
+  /* one 16 m cell, 80% canopy, surface mean 12 m, p95 16 m: the laser's treetops stand near the p95 */
+  const cells = flags => ({ tiles: [{ id: 't', objects: [], bounds: { minEasting: 0, maxNorthing: 0 }, stands: {
+    width: 1, height: 1, cellMetres: 16, fraction: [0.8], meanHeight: [12], p95Height: [16], flags: [flags] } }] });
+  const stand = flags => planV2Vegetation(cells(flags), { mapper: { toWorld: (e, n) => [e, -n] }, groundHeightAt: () => 1 })
+    .instances.filter(tree => tree.kind === 'stand');
+
+  it('draws a reviewed wood at its p95, with the crowns and the count its surface mean gives', () => {
+    const reviewed = stand(STAND_FLAG_MEASURED | STAND_FLAG_REVIEWED), machine = stand(STAND_FLAG_MEASURED);
+    expect(reviewed.length).toBeGreaterThan(0);
+    for (const tree of reviewed) {
+      expect(tree.height).toBeGreaterThanOrEqual(16 * 0.9);
+      expect(tree.height).toBeLessThanOrEqual(16 * 1.05);
+      expect(tree.radius).toBeGreaterThanOrEqual(crownRadiusForHeight(12 * 0.8) * 0.85);
+      expect(tree.radius).toBeLessThanOrEqual(crownRadiusForHeight(12 * 1.2) * 1.15);
+    }
+    /* as many crowns of the mean's size as cover 80% of the cell, by the overlap of random discs */
+    const crown = Math.PI * crownRadiusForHeight(12) ** 2;
+    expect(Math.abs(reviewed.length - -Math.log1p(-0.8) * 256 / crown)).toBeLessThan(1);
+    /* the same crowns where an unreviewed stand stands them (it stands fewer), only taller */
+    expect(machine.length).toBeGreaterThan(0);
+    expect(reviewed.slice(0, machine.length).map(tree => [tree.x, tree.z, tree.radius])).toEqual(machine.map(tree => [tree.x, tree.z, tree.radius]));
+  });
+
+  it('keeps an unreviewed stand at its surface mean', () => {
+    const machine = stand(STAND_FLAG_MEASURED);
+    expect(machine.length).toBeGreaterThan(0);
+    for (const tree of machine) {
+      expect(tree.height).toBeGreaterThanOrEqual(12 * 0.8);
+      expect(tree.height).toBeLessThanOrEqual(12 * 1.2);
+    }
   });
 });
 

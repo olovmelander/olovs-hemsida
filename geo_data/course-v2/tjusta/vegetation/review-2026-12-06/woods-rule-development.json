@@ -1508,5 +1508,63 @@
   "The uncertain ground is what the photo test calls not standing. Regrowth that is green and shadowed would read as standing.",
   "The staged build is a development candidate. Nothing here is released.",
   "The 14 plots are in-sample for the detector and every screen. Only the eight other plots say how the candidate does on ground nothing was chosen on, and they are spent too."
- ]
+ ],
+ "standHeight": {
+  "recordedOn": "2026-12-07",
+  "question": "After the owner chose to draw groups and edges as canopy, the filled groups and edges read 0.8 m low (median), and 91 of their 119 outlines were within height, against 102 before the fill.",
+  "found": [
+   "Inside the rule-drawn outlines 98% of the drawn trees are stand fill. The player stood each at its cell's mean canopy height times 0.8-1.2.",
+   "A cell's mean is the canopy surface's, crown flanks and all. On the 192 rule-drawn outlines with three or more laser treetops (0.5 m samples highest within 1.5 m, at least 3 m tall), the median 4 m cell's mean was 0.77 of the outline's median treetop (4.2 m under it), its 95th percentile 0.96 (0.8 m under), its highest sample 0.1 m under.",
+   "So the median fill tree stood 4.3 m under the median treetop of the same outline. The outline's 95th percentile came out only 0.8 m low because the spread and the cap lifted the upper tail.",
+   "The allometry the fill trees are sized by was fitted on Puttom. For Tjusta's 12,343 placed detector trees of 5 m and over the measured crown radius is 0.70-0.81 of it at their own height (median by height band)."
+  ],
+  "changed": [
+   "A reviewed wood's fill trees stand at 0.9-1.05 of their cell's 95th percentile (apps/golf/src/engine/v2-vegetation.mjs). Their crowns keep the size and the number the mean gives them, so the cover is as before: sized at the top, the allometry drew a quarter to a half wider than the measured crowns, and fewer, coarser crowns took 5 groups out of their cover limit.",
+   "Unreviewed stands, every other ground's today, keep the mean until their woods are reviewed. Only Tjusta has reviewed stand cells.",
+   "The doctor reads a wood's drawn height as the 95th percentile of the trees whose crowns cover its outline, each once (tools/tree-pipeline/woodland-proof.mjs). Off the trunks standing inside, ten outlines smaller than one crown had no height. Read metre by metre, a crown's top counted over its whole disc and the big woods read 2-4 m tall: 106 of 121 within height, median +1.4 m."
+  ],
+  "measured": {
+   "build": "the groups-and-edges development build (canopy-edges, staged), 121 rule-drawn outlines both players draw, 33.4 ha",
+   "before": {
+    "heightMedianMetres": -0.78,
+    "withinHeight": {
+     "map": 93,
+     "detailed": 93,
+     "detailedLow": 92
+    },
+    "coverWithin10Points": {
+     "map": 102,
+     "detailed": 102,
+     "detailedLow": 95
+    },
+    "standTrees": 12555
+   },
+   "after": {
+    "heightMedianMetres": 0.98,
+    "withinHeight": {
+     "map": 110,
+     "detailed": 108,
+     "detailedLow": 108
+    },
+    "coverWithin10Points": {
+     "map": 103,
+     "detailed": 103,
+     "detailedLow": 96
+    },
+    "standTrees": 12555
+   },
+   "stillOutside": "13 in the detailed player: ten slivers of 26-112 m2 a crown or two decides (three with nothing drawn over them), and three woods 1.0-3.5 m tall at 15% of a 19-21 m wood.",
+   "landmarks": "all nine in both players"
+  },
+  "note": "A development measurement on spent ground, never a release score."
+ },
+ "asCanopy": {
+  "decidedOn": "2026-12-07",
+  "rule": "matchingRule.woods \"as-canopy\" (tools/tree-pipeline/woodland.mjs). The readers trace the canopy in the round's woodland qualification: every stand outline with its whole edge (completeCanopyOutline) and the laser's height inside it (independentHeight). The freeze takes those outlines as the round's canopy; a mark inside it is not scored (zone canopy) and no drawn tree inside it is an extra. Only the trees outside it are counted one by one, against the unchanged 90% thresholds. At release both players' cover, edge and height are measured on every outline and any one outside its limits blocks the release.",
+  "limits": "CANOPY_LIMITS in tools/tree-pipeline/woodland-proof.mjs: 10 cover points, 4 m of edge both ways, 2 m or 15% of height. A qualification may state tighter limits, never wider. Fixed before any fresh plot is marked for it.",
+  "tests": [
+   "tools/tree-pipeline/woods.node-test.mjs",
+   "tools/tree-pipeline/woodland.node-test.mjs"
+  ]
+ }
 }

@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { digest } from '../../packages/course-workflow/io.mjs';
-import { qualificationSource } from './woodland-qualification.mjs';
+import { qualificationCanopy, qualificationSource } from './woodland-qualification.mjs';
 import { readWoodlandAreas, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { suggestWoodland } from './woodland-panels.mjs';
-import { measureWoodland } from './woodland-proof.mjs';
+import { CANOPY_LIMITS, measureWoodland } from './woodland-proof.mjs';
 import { scoreWindows } from './benchmark.mjs';
 import {
   OPEN_GROUND,
@@ -198,6 +198,42 @@ test('an independently traced glade contributes to both canopy error and edge di
   assert.equal(m.outline.signedCoverBiasPoints, 16);
   assert.equal(m.outline.meanAbsoluteCoverErrorPoints, 16);
   assert.equal(m.outline.sourceToPlayerP95Metres, null);
+});
+
+test('canopy is as tall as the trees whose crowns cover it, each counted once, not only the trunks inside', () => {
+  const group = { ...area('stand', [rect(0, 0, 4, 2)]), independentHeight: { p95Metres: 11, date: '2021-04-16', source: 'laser canopy model inside the outline' } };
+  /* a group smaller than one crown: its tree stands beside it, and still makes its height */
+  const beside = measureWoodland(group, [{ id: 'oak', kind: 'stand', easting: 6, northing: 1, radius: 6, height: 11.5 }]);
+  assert.equal(beside.individuals + beside.representatives, 0);
+  assert.equal(beside.height.observed, 11.5);
+  /* the p95 of the trees over it, whatever share each covers; a metre no crown covers counts for cover, not height */
+  const two = measureWoodland(group, [{ id: 'tall', kind: 'stand', easting: 0.5, northing: 1, radius: 1.2, height: 14 },
+    { id: 'low', kind: 'stand', easting: 2, northing: 1, radius: 1.2, height: 8 }]);
+  assert.equal(two.projectedCoverPercent, 75);
+  assert.equal(two.height.observed, 14);
+  /* a crown beside the outline that covers none of it adds nothing */
+  assert.equal(measureWoodland(group, [{ id: 'low', kind: 'stand', easting: 2, northing: 1, radius: 1.2, height: 8 },
+    { id: 'away', kind: 'stand', easting: 7, northing: 1, radius: 1.5, height: 25 }]).height.observed, 8);
+  assert.equal(measureWoodland(group, []).height.observed, null);
+});
+
+test('a round that judges canopy as canopy takes every stand outline of its qualification, each with its edge, its height and limits no wider than the fixed ones', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'woodland-canopy-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const height = { p95Metres: 14, date: '2021-04-16', source: 'laser canopy model inside the outline' };
+  const stand = extra => ({ ...area('stand', [rect(0, 0, 4, 2)]), completeCanopyOutline: true, independentHeight: height, ...extra });
+  const file = (feature, limits = { ...CANOPY_LIMITS, rationale: 'Fixed before the fresh plots were marked' }) => {
+    const name = path.join(root, 'qualification.json');
+    fs.writeFileSync(name, JSON.stringify({ schemaVersion: 1, groundId: 'example', purpose: 'qualification', limits, patches: [{ bbox, laserSha256: '1'.repeat(64),
+      photos: ['2021-04-30', '2025-06-08'].map(date => ({ date, pixelsSha256: '2'.repeat(64), fieldSha256: '3'.repeat(64) })),
+      features: [feature, { ...area('open', [rect(5, 0, 8, 2)]), id: 'gap' }] }] }));
+    return name;
+  };
+  assert.deepEqual(qualificationCanopy(file(stand()), 'example').map(a => a.id), ['example']);
+  assert.equal(qualificationCanopy(file(stand(), { ...CANOPY_LIMITS, edgeMetres: 3, rationale: 'Tighter' }), 'example').length, 1);
+  assert.throws(() => qualificationCanopy(file(stand(), { ...CANOPY_LIMITS, coverErrorPoints: 15, rationale: 'Looser' }), 'example'), /coverErrorPoints 10/);
+  assert.throws(() => qualificationCanopy(file(stand({ completeCanopyOutline: false })), 'example'), /whole edge/);
+  assert.throws(() => qualificationCanopy(file(stand({ independentHeight: undefined })), 'example'), /laser's height/);
 });
 
 test('qualification pins two independent readings, the reconciled survey, its limits and its unseen geography', t => {

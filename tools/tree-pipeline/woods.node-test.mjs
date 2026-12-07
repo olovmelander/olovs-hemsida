@@ -210,6 +210,25 @@ test('a round that judges dense forest as forest does not count a wood tree by t
   assert.ok(!declared('as-forest').some(p => /matchingRule.woods/.test(p)));
 });
 
+test('a round that judges groups and edges as canopy counts only the trees outside the canopy its readers traced', () => {
+  const bbox = [0, 0, 40, 40], canopy = [[0, 0], [20, 0], [20, 40], [0, 40], [0, 0]];
+  /* the freeze leaves a mark inside the canopy unscored under "as-canopy" (zone canopy) */
+  const reference = (woods, leaderScored = true) => ({ windows: { matchingRule: { radiusMetres: 4, pairing: 'most-pairs', woods }, windows: [{ id: 'p', bbox, role: 'unseen' }] }, ambiguity: [],
+    standCores: [{ window: 'p', rings: [canopy] }],
+    crowns: [{ id: 'leader', window: 'p', scored: leaderScored, easting: 10, northing: 10, heightMetres: 20, radius: 3 }, { id: 'single', window: 'p', scored: true, easting: 30, northing: 20, heightMetres: 9, radius: 2 }] });
+  const draw = (id, kind, easting, northing) => ({ id, kind, easting, northing, radius: 2, height: 12 });
+  const drawn = new Map([['p', [draw('w1', 'stand', 5, 30), draw('w2', 'stand', 12, 25), draw('w3', 'stand', 10, 11),
+    draw('edge-tree', 'individual', 15, 3), draw('beyond', 'stand', 26, 34), draw('s', 'individual', 30, 21)]]]);
+  const counts = (ref, options) => { const s = scoreWindows(ref, drawn, ['p'], options); return [s.tp, s.extra, s.missed]; };
+  /* judged as forest, a single tree inside the core still counts, and so does the leader the readers marked */
+  assert.deepEqual(counts(reference('as-forest')), [2, 2, 0]);
+  /* judged as canopy, nothing inside it is counted one by one; the stand tree beyond the readers' edge still is */
+  assert.deepEqual(counts(reference('as-canopy', false)), [1, 1, 0]);
+  assert.deepEqual(counts(reference('as-canopy', false), { individualsOnly: true }), [1, 1, 0]);
+  const declared = woods => windowProblems({ matchingRule: { radiusMetres: 4, declaredBeforeScoring: true, woods }, minimumScoredHeightMetres: 3, windows: [{ id: 'p', role: 'unseen', bbox }] }, { roles: ['unseen'] });
+  assert.ok(!declared('as-canopy').some(p => /matchingRule.woods/.test(p)));
+});
+
 test('a wood the declared rule drew is not spent ground; a patch a person read is, and so is a file that only claims the rule', () => {
   const hand = { bbox: [0, 0, 40, 40], features: [{ id: 'opening' }] }, byRule = { bbox: [200, 0, 400, 200], drawnBy: 'rule', features: [{ id: 'wood-1' }] };
   const drawnWith = { ...RULE, shadowBelowBrightness: 59.7 };

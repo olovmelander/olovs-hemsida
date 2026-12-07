@@ -443,6 +443,7 @@ export function planV2Vegetation(loaded, {
         // These representatives are already a reduced population. A second
         // thinning pass cuts visible holes through the verified interior.
         if (lowQuality && !reviewed && hash01(ce, cn, 7) > planting.lowQualityKeep) { cellsSkipped++; continue; }
+        const p95 = Math.max(field.p95Height[index], mean);
         const radius = crownRadiusForHeight(mean, planting.allometry);
         const crownArea = Math.PI * radius * radius;
         // Overlapping discs with total area A cover about 1-exp(-A) of a
@@ -454,7 +455,6 @@ export function planV2Vegetation(loaded, {
         const count = Math.floor(expected) + (threshold < expected - Math.floor(expected) ? 1 : 0);
         if (!count) { cellsSkipped++; continue; }
         cellsPlanted++;
-        const p95 = Math.max(field.p95Height[index], mean);
         for (let k = 0; k < count; k++) {
           const easting = cellEasting + hash01(ce, cn, 11 + k * 5) * field.cellMetres;
           const northing = cellNorthing - hash01(ce, cn, 12 + k * 5) * field.cellMetres;
@@ -462,11 +462,21 @@ export function planV2Vegetation(loaded, {
           const y = groundHeightAt(x, z);
           if (!Number.isFinite(y)) continue;
           if (excludeAt && excludeAt(x, z)) { excludedByGround++; continue; }
-          const height = Math.min(p95 * 1.05, Math.max(planting.minimumHeightMetres, mean * (0.8 + 0.4 * hash01(ce, cn, 13 + k * 5))));
+          // A drawn tree's height is its top. A cell's mean is the canopy surface's,
+          // crown flanks and all, about a quarter under its trees' tops; its p95 lies
+          // within a twentieth of them (Tjusta's 192 rule-drawn woods, 7 December 2026:
+          // the laser's treetops 1.30 x the cells' mean, 1.04 x their p95). A reviewed
+          // wood stands at its tops. Its crowns keep the size and number the mean
+          // gives them, so its cover is as before: Puttom's allometry at the mean is
+          // about a sixth wider than Tjusta's measured crowns of that top, and at the
+          // top a quarter to a half wider. Unreviewed stands keep the mean until their
+          // ground's woods are reviewed.
+          const spread = hash01(ce, cn, 13 + k * 5);
+          const surfaceHeight = Math.min(p95 * 1.05, Math.max(planting.minimumHeightMetres, mean * (0.8 + 0.4 * spread)));
           instances.push({
             x, y, z,
-            height,
-            radius: crownRadiusForHeight(height, planting.allometry) * (0.85 + 0.3 * hash01(ce, cn, 14 + k * 5)),
+            height: reviewed ? Math.max(planting.minimumHeightMetres, p95 * (0.9 + 0.15 * spread)) : surfaceHeight,
+            radius: crownRadiusForHeight(surfaceHeight, planting.allometry) * (0.85 + 0.3 * hash01(ce, cn, 14 + k * 5)),
             rotation: hash01(ce, cn, 15 + k * 5) * Math.PI * 2,
             species: pickSpecies(hash01(ce, cn, 16 + k * 5), x, y, z),
             kind: 'stand',

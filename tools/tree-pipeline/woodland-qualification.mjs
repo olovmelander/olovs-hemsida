@@ -2,7 +2,25 @@ import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { digest, safePath } from '../../packages/course-workflow/io.mjs';
 import { readWoodlandAreas } from './woodland.mjs';
-import { woodlandLimits } from './woodland-proof.mjs';
+import { CANOPY_LIMITS, woodlandLimits } from './woodland-proof.mjs';
+
+/**
+ * The canopy a round that declares matchingRule.woods "as-canopy" judges as canopy: every stand outline of its
+ * verified qualification file (`qualificationSource`). Each is judged by all three measures, so each needs its whole
+ * edge traced and the laser's height inside it, and the file's limits may be tighter than CANOPY_LIMITS, never wider.
+ */
+export function qualificationCanopy(file, groundId) {
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const limits = woodlandLimits(data);
+  for (const [key, most] of Object.entries(CANOPY_LIMITS))
+    if (limits[key] > most) throw Error(`canopy judged as canopy is held within ${key} ${most}; the qualification states ${limits[key]}`);
+  const stands = readWoodlandAreas(data, groundId).filter(area => area.treatment === 'stand');
+  for (const area of stands) {
+    if (area.completeCanopyOutline !== true) throw Error(`${area.id}: canopy judged as canopy needs its whole edge traced (completeCanopyOutline)`);
+    if (!(area.independentHeight?.p95Metres > 0)) throw Error(`${area.id}: canopy judged as canopy needs the laser's height inside it (independentHeight)`);
+  }
+  return stands;
+}
 
 // The annotations lock pins the reconciliation, which in turn pins the two source readings.
 // Candidate generation reads only the separate placement file.

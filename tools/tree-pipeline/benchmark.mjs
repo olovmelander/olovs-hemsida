@@ -46,8 +46,10 @@ import { buildingMask, buildingRings, playGeometry } from './geometry.mjs';
 import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_PRECISION, SPLIT_DEFAULTS, SPLIT_SEARCH, SPLIT_TUNE_GRID, centresNear, combinations, confirmedFromPrepared, loadPhotoCrowns, photoCentres, splitFromPrepared, typicalCrownRadius } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
 import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
-import { insidePolygon } from './woodland.mjs';
+import { insidePolygon, WOODS_AS_CANOPY, WOODS_AS_FOREST } from './woodland.mjs';
 import { PAIRINGS, pairMostTrees } from './pairing.mjs';
+
+export { WOODS_AS_CANOPY, WOODS_AS_FOREST };
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 3) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -59,9 +61,6 @@ const lockPathOf = (ctx, roundId) => ctx.reviewFile(ctx.sampleFile('detector-loc
 const benchmarkPathOf = (ctx, roundId) => ctx.reviewFile(ctx.sampleFile('benchmark', 'json', roundId));
 export const typeRulePath = ctx => ctx.reviewFile(ctx.sampleFile('type-rule', 'json', ctx.config.typeRule.round));
 const readJsonIf = file => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
-
-/** matchingRule.woods of a round that judges dense forest by its cover, height and edge, not tree by tree. */
-export const WOODS_AS_FOREST = 'as-forest';
 
 /** The frozen reference of a round; refuses a reference changed after its freeze. */
 export function loadReference(ctx, roundId = ctx.round.id) {
@@ -91,11 +90,15 @@ function inAmbiguity(easting, northing, areas) {
  * forest: a wood's drawn tree left over inside a stand core the readers traced is no extra, whichever way the
  * population is counted. A stand tree outside every core is an extra, and an identifiable tree a reader marked
  * inside a core still wants a single tree of its own when individuals are counted.
+ * A round that declares "as-canopy" (the owner's decision of that evening) judges the canopy its readers traced,
+ * groups and edges with the woods, as canopy: no drawn tree inside it is an extra, of either kind, and its marks are
+ * not scored (the freeze leaves them unscored). Its cover, height and edge are judged in both players instead.
  */
 export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null } = {}) {
   if (!PAIRINGS.includes(pairing)) throw Error(`unknown pairing rule ${pairing}`);
   const on = point => !counted || counted(point.easting, point.northing);
-  const coresExempt = individualsOnly || reference.windows.matchingRule?.woods === WOODS_AS_FOREST;
+  const asCanopy = reference.windows.matchingRule?.woods === WOODS_AS_CANOPY;
+  const coresExempt = individualsOnly || asCanopy || reference.windows.matchingRule?.woods === WOODS_AS_FOREST;
   const rows = [];
   const pairs = [];
   let tp = 0, missed = 0, extra = 0;
@@ -114,7 +117,7 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     const countsAsExtra = p => {
       if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) return false;
       const inCore = coresExempt && inAmbiguity(p.easting, p.northing, cores);
-      return !(inCore ? p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes));
+      return !(inCore ? asCanopy || p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes));
     };
     const { matches, unmatchedReference, unmatchedPredicted } = pairing === 'most-pairs'
       ? pairMostTrees(refs, predicted, radius, { countedReference: r => Boolean(r.scored), countedPredicted: countsAsExtra })

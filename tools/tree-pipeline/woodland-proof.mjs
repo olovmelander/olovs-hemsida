@@ -56,22 +56,14 @@ export function measureWoodland(area, draws) {
   const differences = inside.filter((p) => p.detailedExclusion);
   if (differences.length)
     result.detailedExclusions = differences.map((p) => ({ id: p.id, reason: p.detailedExclusion }));
-  if (area.independentHeight) {
-    const h = area.independentHeight;
-    if (!(Number.isFinite(h.p95Metres) && h.p95Metres > 0 && h.date && h.source))
-      throw Error(area.id + ': invalid independent height reference');
-    const actual = p95(inside.map((p) => p.height));
-    result.height = {
-      source: h.source,
-      date: h.date,
-      expected: h.p95Metres,
-      observed: actual === null ? null : round(actual)
-    };
-  }
+  const h = area.independentHeight;
+  if (h && !(Number.isFinite(h.p95Metres) && h.p95Metres > 0 && h.date && h.source))
+    throw Error(area.id + ': invalid independent height reference');
   if (area.treatment === 'open') return { ...result, ...openingCover(area, draws), obstructingIds: inside.map(p => p.id) };
   const reference = new Uint8Array(width * height),
     canopy = new Uint8Array(width * height),
-    blocks = new Map();
+    blocks = new Map(),
+    over = new Set();
   let cells = 0,
     covered = 0,
     extra = 0,
@@ -83,11 +75,11 @@ export function measureWoodland(area, draws) {
       if (e >= east || n < south) continue;
       const i = y * width + x;
       reference[i] = Number(insidePolygon(e, n, shape));
-      canopy[i] = Number(draws.some((p) => (p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2));
       if (reference[i]) {
+        for (const p of draws) if ((p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2) { canopy[i] = 1; over.add(p); }
         cells++;
         covered += canopy[i];
-      }
+      } else canopy[i] = Number(draws.some((p) => (p.easting - e) ** 2 + (p.northing - n) ** 2 <= p.radius ** 2));
       if (canopy[i] && !reference[i]) extra++;
       if (reference[i] && !canopy[i]) missed++;
       const key = Math.floor(x / 20) + ',' + Math.floor(y / 20);
@@ -98,6 +90,13 @@ export function measureWoodland(area, draws) {
     }
   result.sampledAreaM2 = cells;
   result.projectedCoverPercent = cells ? round((100 * covered) / cells) : null;
+  // The drawn height is the p95 of the trees whose crowns cover the outline, each once. Read off the trunks standing
+  // inside, a group smaller than one crown had no height; read metre by metre, a crown's top counted over its whole
+  // disc and the big woods read 2-4 m tall (Tjusta, 7 December 2026).
+  if (h) {
+    const observed = p95([...over].map((p) => p.height));
+    result.height = { source: h.source, date: h.date, expected: h.p95Metres, observed: observed === null ? null : round(observed) };
+  }
   if (area.treatment === 'stand' && area.completeCanopyOutline === true) {
     // Only a fully surveyed window establishes where forest is absent outside
     // the polygon. Neither the edge of the survey window nor a partial core
@@ -139,9 +138,7 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
   const bytes = fs.readFileSync(reviewFile),
     review = JSON.parse(bytes),
     areas = readWoodlandAreas(review, groundId);
-  const limits = review.purpose === 'qualification' ? woodlandLimits(review) : {
-    coverErrorPoints: 10, edgeMetres: 4, heightMetres: 2, heightFraction: 0.15
-  };
+  const limits = review.purpose === 'qualification' ? woodlandLimits(review) : CANOPY_LIMITS;
   const treePlots = areas.map(({ id, bbox }) => ({ id, bbox, includeCrowns: true }));
   const { summary } = checkGroundQuality({ groundId, repoRoot: root, publicRoot, treePlots });
   const index = JSON.parse(fs.readFileSync(path.join(publicRoot, 'courses/v2-index.json')));
@@ -207,6 +204,13 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
     findings
   };
 }
+
+/* The limits canopy is judged within, fixed with the owner's decision of 7 December 2026 before any fresh plot was
+   marked for it, and the development checks' own: cover within 10 percentage points of the readers' outline, both
+   edges within the 4 m a single tree is matched within, and the height within 2 m or 15%, as wide as the spread a
+   reviewed wood's drawn trees take round its tops (0.9-1.05 of the cell's p95, v2-vegetation.mjs). A round that
+   judges groups and edges as canopy may tighten them, never widen them (qualificationCanopy). */
+export const CANOPY_LIMITS = Object.freeze({ coverErrorPoints: 10, edgeMetres: 4, heightMetres: 2, heightFraction: 0.15 });
 
 export function woodlandLimits(review) {
   const limits = review.limits;
