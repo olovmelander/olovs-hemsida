@@ -157,7 +157,8 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   if (!home) say('known', 'outlines', 'built with its own older builder: no decision files, no ring sheets, no deck or sand measurement');
   else {
     // An older ground's outlines exported for the looks (export-model-surfaces.mjs) are its own builder's, not decisions.
-    if (isExported(home)) {
+    const exported = isExported(home);
+    if (exported) {
       const stale = exportErrors(home);
       say(stale.length ? 'broken' : 'known', 'outlines', stale.length ? stale.join('; ')
         : 'built with its own older builder; its published outlines are exported for the looks (ring sheets, decks, sand)',
@@ -169,7 +170,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     for (const x of facts.routings) {
       const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
       out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
-      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build))));
+      out.push(...fairwayFindings(x, fairwayEdgeAssessment(path.join(ROOT, x.build), { requireMeasured: !exported })));
       const ring = ringReviewErrors(x.build);
       if (ring.length) out.push({ level: 'broken', about: 'ring review', text: ring.join('\n'), routing: x.slug,
         evidence: `${x.build}/mapping/ring-review.json`, run: `node packages/course-geo/mapping/ring-review.mjs --build ${x.build}` });
@@ -292,10 +293,11 @@ export function greenEdgeFindings(routing, report, { packed = true } = {}) {
     feature: l.featureId, text: `${l.featureId} ${l.arc}: ${l.reason}`, next: l.next, run: l.next }))];
 }
 
-export function fairwayFindings(routing, report) {
+export function fairwayFindings(routing, report, { reference = false } = {}) {
   const common = { about: 'fairway edges', routing: routing.slug, evidence: `${routing.build}/mapping/fairway-edges.json`,
-    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --json` };
+    run: `node packages/course-geo/mapping/fairway-edge.mjs --build ${routing.build} --check --require-measured --json` };
   if (report.status === 'unmeasured') return [{ ...common, level: 'todo', text: `${routing.slug}: no independent fairway boundary measurements` }];
+  if (report.status === 'no-fairways') return [{ ...common, level: 'ok', text: `${routing.slug}: the traced playing surfaces contain no fairways` }];
   const failed = report.arcs.filter(arc => arc.status === 'failed').map(arc => {
     const feature = report.features.find(f => f.id === arc.featureId);
     const residuals = arc.samples.map(s => s.normalErrorMetres).filter(Number.isFinite);
@@ -304,15 +306,29 @@ export function fairwayFindings(routing, report) {
       expected: `within ${arc.limitMetres} m of the independent reference`, observed: arc.samples,
       text: `${routing.slug} hole ${feature?.hole ?? '?'} ${arc.side} edge of ${arc.featureId}: ${worst} against the photographed cut (limit ${arc.limitMetres} m)` };
   });
-  const structural = report.errors.filter(message => !report.arcs.some(arc => arc.status === 'failed' && message.includes(arc.id)));
+  const wrongTurf = (report.turfControls ?? []).filter(c => c.status === 'failed');
+  for (const control of wrongTurf) {
+    const hole = report.features.find(f => f.id === control.featureId)?.hole;
+    const offsets = [];
+    if (control.inside && control.insideClearanceMetres <= 0) offsets.push(`the observed approach is ${-control.insideClearanceMetres} m outside`);
+    if (control.outside && control.outsideClearanceMetres <= 0) offsets.push(`the observed non-fairway turf is ${-control.outsideClearanceMetres} m inside`);
+    failed.push({ ...common, level: 'broken', hole, feature: control.featureId, observed: control,
+      expected: 'Keep the photographed approach and exclude the surveyed non-fairway turf.',
+      text: `${routing.slug} hole ${hole}: ${offsets.join(' and ')} the fairway. ${control.observation}` });
+  }
+  const diagnosed = [...report.arcs.filter(a => a.status === 'failed'), ...wrongTurf];
+  const structural = report.errors.filter(message => message !== report.coverageProblem && !diagnosed.some(check => message.includes(check.id)));
   if (structural.length) failed.push({ ...common, level: 'broken', text: structural.join('; ') });
-  const unsampled = report.features.filter(f => f.status === 'unmeasured');
-  if (unsampled.length) failed.push({ ...common, level: 'todo', text: `${unsampled.length} fairway pieces lack independent reference arcs`, features: unsampled.map(f => f.id) });
+  const sampled = new Set(report.arcs.map(arc => arc.featureId));
+  const missing = report.features.filter(f => !sampled.has(f.id) && f.coverage !== 'source-limited');
+  if (missing.length) failed.push({ ...common, level: 'todo', text: `${missing.length} fairway pieces still need an independent edge measurement or a dated explanation of what obscures the cut`, features: missing.map(f => f.id) });
   for (const piece of report.features.filter(f => f.uncertain?.length)) {
     failed.push({ ...common, level: 'known', status: 'needs-data', feature: piece.id, hole: piece.hole,
+      ...(piece.coverage === 'source-limited' ? { blocking: reference, sources: [...new Set(piece.uncertain.flatMap(note => note.sources ?? []))] } : {}),
       text: `${piece.id}: ${piece.uncertain.map(note => note.reason).join('; ')}`, next: piece.uncertain.map(note => note.next).join('; ') });
   }
-  if (!failed.length) failed.push({ ...common, level: 'ok', text: `${report.arcs.length} measured fairway arcs passed` });
+  if (report.arcs.length && !diagnosed.length && !structural.length) failed.push({ ...common, level: 'ok',
+    text: `${report.arcs.length} measured fairway arcs passed at ${report.arcs.reduce((n, arc) => n + arc.samples.length, 0)} stations across ${sampled.size} of ${report.features.length} fairway pieces` });
   return failed;
 }
 

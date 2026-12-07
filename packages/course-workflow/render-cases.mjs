@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { identity, sha } from './visual-candidate.mjs';
-import { readCoverage } from '../../tools/course-render-coverage.mjs';
+import { readCoverage, shotPineSupport } from '../../tools/course-render-coverage.mjs';
 
 export const renderCasesFor = (ground) =>
   ground === 'tjusta' ? ['pine-ditch', 'shot-plan'] : ground === 'bro-hof' ? ['stadium-island'] : [];
@@ -48,6 +48,8 @@ export function caseProblems(ground, proof, candidate, dir) {
         errors.push(
           name + '/' + view + ': identified Scots pine has insufficient visible crown or failed dropout control'
         );
+      if (name === 'shot-plan' && !shotPineSupport(view, row))
+        errors.push(name + '/' + view + ': the measured pine must retain distributed needles across its visible crown');
     }
     const wet = (rows) =>
       rows?.length === 3 &&
