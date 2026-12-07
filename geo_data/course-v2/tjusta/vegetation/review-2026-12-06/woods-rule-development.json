@@ -2205,6 +2205,37 @@
    "where": "Eight of 74 source-edge cells exceed 4 m to the submitted edge, five at the northern end and three at the southern end. In the 2021 laser the nearest direct return at least 3 m tall is 3.26 to 4.60 m away from the centres of those eight cells. All three candidate records within 8 m of them are already placed. The map and detailed golfer views show this row across the grass from the hole 12 green, about 58 m away.",
    "decision": "Retain the six measured trees and keep this complete outline as a development check of the visible row. The 2025 canopy extends past the historical laser support at the tips. The frozen r2 replay still gives eight of 14 canopy passes, 16 free-standing matches, four extras and zero misses in both primary players. The supplementary trace does not replace a historical plot."
   },
-  "next": "Use the complete hole 12 outline and the view from its green to test a local representation of the newer crown spread at both ends of the row. Keep the measured tree positions and heights. Check openings, the full r2 replay and the four free-standing extras before considering release."
+  "plantingCrownSpread": {
+   "date": "2026-12-08",
+   "source": "planting-canopy-source-reading.json",
+   "sourceSha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "parentGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "developmentGroundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "method": "Assign the centres of 0.125 m cells inside the registered June group outline to the closest of its six placed laser centres, breaking ties by tree ID. At each end of the row, test a circular crown equal in area to its share. These widths describe the group in this trial. The outline used for fitting is also the local comparison.",
+   "southernCrown": {
+    "id": "tree-tjusta-034595", "centreEN": [668570.51, 6610684.92], "heightMetres": 4.95,
+    "laserRadiusMetres": 3.48, "allocatedOutlineM2": 74.734375, "drawRadiusMetres": 4.88,
+    "newGroundInsideOutsideM2": {"at3m": [22.52, 8.03], "at4m": [22.48, 8.06], "at7m": [21.66, 8.89]}
+   },
+   "northernTrial": {
+    "groundWithBothEndsSha256": "6e2731944cec881839d1375b760a48f0553f0c33bef2b2288887810d86c5b42b",
+    "id": "tree-tjusta-035359", "laserRadiusMetres": 0.8, "trialRadiusMetres": 2.73,
+    "newGroundInsideOutsideM2": {"at3m": [11.97, 8.47], "at4m": [8.89, 11.55], "at7m": [3.42, 17.02]},
+    "decision": "Keep the measured northern radius. Widening both ends reaches the 4 m edge target on the nominal registration, but the northern addition extends farther onto open ground than into the row on two of the three registrations."
+   },
+   "allThreeViews": {
+    "photographedAreaM2": 294, "coverPercentBeforeAfter": [54.08, 61.56],
+    "missedM2BeforeAfter": [135, 113], "excessM2BeforeAfter": [40, 47],
+    "meanAbsoluteCoverErrorPointsBeforeAfter": [4.31, 3.5],
+    "sourceToPlayerEdgeP95MetresBeforeAfter": [4.47, 4.24], "playerToSourceEdgeP95Metres": 3.61,
+    "expectedP95HeightMetres": 4.98, "drawnP95HeightMetres": 5.68, "failures": ["edge"]
+   },
+   "controls": "Across 13900 registry rows, only the southern draw radius changes. Stand fields and the woodland crown fit agree with the parent. All 684 Course Doctor findings and the additional hole 11 timber checks match the parent. All nine landmarks pass in map and detailed. Matched native views from the hole 12 green, 58.47 m from the row, show a small change among overlapping crowns.",
+   "practice": "All 22 frozen r2 windows replayed. Only the planting window's canopy measurements moved and that window still passes. Map and detailed each have 16 free-standing matches, four extras and zero misses. Low detail has 16 matches, three extras and zero misses. Eight of 14 canopy windows pass jointly. The supplementary June outline still exceeds the edge limit. The fresh sample remains sealed.",
+   "replay": "From this review directory run python replay-planting-spread.py <stage>/review/candidates.csv <stage>/review/planting-draw.csv with a new output file. Give planting-draw.csv to the vegetation compiler through --reviewed and use the usual publish and bake steps in the staged public directory. The measured candidate table remains the source.",
+   "parentCandidateCsvSha256": "f3378f1920d47df5d6c840879d76a14620c4aa3c8b3a1ee801e92d03a754ae0d",
+   "developmentDrawCsvSha256": "ccc3d2316ee1eb127216f1bd88845ae9d050cca39c0132533e7384dcd6527bb2"
+  },
+  "next": "Use the southern-only build for development. Read the observed part of the felled practice plot against the dated sources and from its nearest hole. It fails cover, edge and height. Establish which surviving boundary and height can be measured there before changing placement. Preserve the frozen r2 plots and the fresh qualification sample."
  }
 }
