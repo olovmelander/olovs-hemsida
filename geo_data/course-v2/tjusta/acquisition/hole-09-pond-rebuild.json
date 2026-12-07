@@ -1,0 +1,60 @@
+{
+  "ground": "tjusta",
+  "verifiedOn": "2026-12-07",
+  "previous": {
+    "groundSha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+    "servedCandidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3"
+  },
+  "replacement": {
+    "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "courseSha256": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a"
+  },
+  "pack": {
+    "addedPondId": "ortho-pond-tjusta-09-west",
+    "sourceWaterBodies": 30,
+    "oldPackedBodies": 26,
+    "newPackedBodies": 27,
+    "ringVertices": 97,
+    "tracedAreaSquareMetres": 235.5,
+    "sourceLevelRH2000": 37.62,
+    "priorContainsId": false,
+    "all18PlayingRecordsIdentical": true,
+    "terrainStreams": [
+      {
+        "id": "HF0",
+        "sha256": "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac",
+        "identical": true
+      },
+      {
+        "id": "HF1",
+        "sha256": "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff",
+        "identical": true
+      }
+    ]
+  },
+  "groundTileCount": 469,
+  "sameAddressedLayerChecks": {
+    "objects": {
+      "identical": 469,
+      "changedTiles": []
+    },
+    "stands": {
+      "identical": 468,
+      "changedTiles": [
+        "l0/7/8"
+      ]
+    },
+    "surface": {
+      "identical": 469,
+      "changedTiles": []
+    },
+    "terrain": {
+      "identical": 469,
+      "changedTiles": []
+    }
+  },
+  "mapTreeExclusionListIdentical": true,
+  "objectControl": "Every previously registered object chunk has the identical encoded bytes, preserving the R3 individual-tree registry. The 9,146 unchanged public tree locations previously checked retain the same IDs. The independent placement benchmark remains separate."
+}

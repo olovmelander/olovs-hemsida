@@ -256,9 +256,9 @@
     "bytes": 11348
    },
    "forest": {
-    "file": "models/map-land/tjusta-forest-b3ebca9ef9cdb4b5.png",
-    "sha256": "b3ebca9ef9cdb4b560c2979baef75b74f00586345e8510c0edf7d14802f50177",
-    "bytes": 165366
+    "file": "models/map-land/tjusta-forest-b187eeb4f27c4286.png",
+    "sha256": "b187eeb4f27c4286a20b1d46b50e5ed838baef15461184cdee02846b8b946402",
+    "bytes": 165365
    },
    "width": 2049,
    "height": 2049,
@@ -274,22 +274,22 @@
    },
    "shores": {
     "picture": {
-     "file": "models/map-land/tjusta-shores-71e05bff117a5c45.png",
-     "sha256": "71e05bff117a5c45fd295703c98993f700d5559a8601375da6212e1fbf7356dc",
-     "bytes": 4532
+     "file": "models/map-land/tjusta-shores-6cb89ea3e901c556.png",
+     "sha256": "6cb89ea3e901c556de2f3a32da732374ca1a026c91611a684b2c4a60811b25d2",
+     "bytes": 4629
     },
     "lakes": {
-     "file": "models/map-land/tjusta-shores-d078f02bdd4e6857.json",
-     "sha256": "d078f02bdd4e6857615c8141690e16a11e135edbf8126338b971ff1321708ee9",
-     "bytes": 5314
+     "file": "models/map-land/tjusta-shores-60a5f4667e87e39e.json",
+     "sha256": "60a5f4667e87e39ea95b8077fa9da053361d28b744b737718d231b0114ed314b",
+     "bytes": 5523
     },
     "rules": "0624fdb940e6427612e3c7995c1f5b1b08a3cca82aca2e1675cf65e8f6600a64",
     "packs": {
-     "tjusta": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092"
+     "tjusta": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f"
     }
    },
    "ground": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad",
-   "terrain": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0"
+   "terrain": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
   },
   "tortuna": {
    "water": {
