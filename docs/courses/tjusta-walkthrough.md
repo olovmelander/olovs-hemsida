@@ -545,6 +545,10 @@ The weak side is finding trees, and the trees not found are mostly broadleaf tre
 
 The 24 extra trees were each looked at on the laser and both photo years. Eighteen are one more top on canopy the readers counted as fewer trees: in the fringe of dense forest, in groups and on edges. Four are one-cell crowns under 4 m on ground logged before 2021 that has since regrown. Two were recovered from sparse laser returns beside a crown.
 
+Two trials looked for the missed trees in the laser. It shows an unused top within 4 m of 24 of the 25 trees missed on the eight plots, but taking every such top draws 30 more extras there. The pipeline's own test for a hidden top, with the settings Johannesberg chose, finds three more marked trees on the 22 plots and draws eight more extras. The study of 6 December found the same over every mark.
+
+The same ground was then read as canopy. Beside play, 9.3 ha of closed standing canopy lies outside the rule's woods: the forest's outer 15 m, strips between holes and groups. The woods cover 1.7 ha there. Both players draw that canopy at 80.1% cover against the laser's 90.7%, and 39 of its 65 pieces are within 10 points. They drew the woods about as thin before the rule.
+
 The fresh release test stays closed. It would fail on recall today.
 
 A round that uses the rule declares the uncertain ground and "woods judged as forest" in its plots before anything is marked. Woods the rule drew are not treated as ground a person has already read, so a fresh plot may contain one. The readers still trace the forest's outline and an opening there, and both players' cover and height are measured against them. [Settings, evidence and every count](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) · [How the step works](../tree-placement-workflow.md#dense-woodland-and-recent-clearing)

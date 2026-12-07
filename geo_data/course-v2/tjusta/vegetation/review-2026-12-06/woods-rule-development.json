@@ -1400,7 +1400,101 @@
    "recoveredFromSparseLaserReturns": 2,
    "readFrom": "Each extra looked at on the April 2021 laser canopy, the June 2025 photo in colour and infrared and the April 2021 photo, with every mark and drawn tree of its plot. The pictures hold photo pixels and stay outside the repository."
   },
-  "reading": "The 14 plots flatter the candidate's recall: 92.8% outside the woods there against 70.9% on the eight. Free-standing trees are found on both sets, 17 of 17. The trees not found are mostly broadleaf trees in groups and along edges, which the April 2021 laser saw as bare branches; 19 of the 35 have no candidate of any decision within 4 m. Round r2 recorded the same on these plots: 72.5% recall, broadleaf 18 of 34."
+  "reading": "The 14 plots flatter the candidate's recall: 92.8% outside the woods there against 70.9% on the eight. Free-standing trees are found on both sets, 17 of 17. The trees not found are mostly broadleaf trees in groups and along edges, which the April 2021 laser saw as bare branches; 19 of the 35 have no candidate of any decision within 4 m. Round r2 recorded the same on these plots: 72.5% recall, broadleaf 18 of 34.",
+  "trials": {
+   "what": "Three readings made after the eight plots were scored, to see where the missed trees are. None is a lock or a candidate; all 22 plots are spent.",
+   "everyUnusedLaserTop": {
+    "method": "Every local top of the canopy model (0.3 m smoothing, 1 m window, 3 m and over) at least 2.5 m from a drawn tree and from another such top, added to the drawn trees.",
+    "theEight": {
+     "matched": 85,
+     "extra": 37,
+     "missed": 1,
+     "precision": 0.697,
+     "recall": 0.988
+    },
+    "the14": {
+     "matched": 137,
+     "extra": 92,
+     "missed": 2,
+     "precision": 0.598,
+     "recall": 0.986
+    },
+    "reading": "The laser shows an unused top within 4 m of 24 of the 25 missed marks on the eight plots. Taking every such top draws 30 more extras there and 75 more on the 14."
+   },
+   "suppressedTopsTakenBack": {
+    "method": "The pipeline's own referee for suppressed tops (tree-refine.mjs) with settings chosen on other grounds, its accepted tops added where no drawn tree stands within 1.5 m. Outside the woods, all 22 plots.",
+    "asDrawn": {
+     "matched": 190,
+     "extra": 24,
+     "missed": 35,
+     "precision": 0.888,
+     "recall": 0.844
+    },
+    "johannesbergRound3Settings": {
+     "topsAdded": 52,
+     "matched": 193,
+     "extra": 32,
+     "missed": 32,
+     "precision": 0.858,
+     "recall": 0.858
+    },
+    "pipelineStartSettings": {
+     "topsAdded": 66,
+     "matched": 193,
+     "extra": 33,
+     "missed": 32,
+     "precision": 0.854,
+     "recall": 0.858
+    },
+    "laserMeasuresOnly": {
+     "topsAdded": 150,
+     "matched": 197,
+     "extra": 35,
+     "missed": 28,
+     "precision": 0.849,
+     "recall": 0.876
+    },
+    "norrfallsvikenRound2SettingsWithBroadleaf": {
+     "topsAdded": 340,
+     "matched": 196,
+     "extra": 59,
+     "missed": 29,
+     "precision": 0.769,
+     "recall": 0.871
+    },
+    "reading": "Each finds three to seven more marked trees and draws eight to 35 more extras. The calibration study of 6 December (low-tree-feasibility.json) found the same over every mark."
+   },
+   "groupsAndEdgesAsCanopy": {
+    "method": "Closed, standing canopy by the woods rule's own tests, beside play, outside the rule-drawn woods, in pieces of 400 m2 and over: outlined as the stage outlines woods and read by Course Doctor in both players (cover tolerance 10 points; height 2 m or 15%).",
+    "closedStandingCanopyOutsideWoodsHa": 53.8,
+    "besidePlayHa": 9.3,
+    "outlined": {
+     "outlines": 65,
+     "areaHa": 8.66
+    },
+    "laserCoverPercent": 90.7,
+    "map": {
+     "drawnCoverPercent": 80.1,
+     "medianDifferencePoints": -9.4,
+     "outlinesWithin10Points": 39,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "detailed": {
+     "drawnCoverPercent": 80.1,
+     "medianDifferencePoints": -9.4,
+     "outlinesWithin10Points": 39,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "detailedLowQuality": {
+     "drawnCoverPercent": 79.7,
+     "medianDifferencePoints": -9.68,
+     "outlinesWithin10Points": 33,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "landmarks": "All nine pass in both players.",
+    "reading": "Beside play the woods rule covers 1.7 ha and this canopy 9.3 ha. Both players draw it about ten points thinner than the laser measured, as they drew the woods before the rule."
+   }
+  }
  },
  "release": {
   "allowed": false,
