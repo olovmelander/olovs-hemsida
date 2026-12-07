@@ -154,25 +154,6 @@ function readOutline(points, raster, mask, frame) {
   return { points: points.length, first: points[0], landHectares: Math.round(land * spacing ** 2 / 10000) };
 }
 
-/* Marks the cells a ring encloses, by even-odd crossings along each row. */
-function markRing(target, ring, { x0, z0, spacing, width, height }) {
-  let top = Infinity, bottom = -Infinity;
-  for (const [, z] of ring) { top = Math.min(top, z); bottom = Math.max(bottom, z); }
-  const first = Math.max(0, Math.floor((top - z0) / spacing)), last = Math.min(height - 1, Math.ceil((bottom - z0) / spacing));
-  for (let row = first; row <= last; row++) {
-    const z = z0 + (row + 0.5) * spacing, crossings = [];
-    for (let k = 0; k < ring.length; k++) {
-      const [ax, az] = ring[k], [bx, bz] = ring[(k + 1) % ring.length];
-      if ((az <= z) !== (bz <= z)) crossings.push(ax + (z - az) / (bz - az) * (bx - ax));
-    }
-    crossings.sort((a, b) => a - b);
-    for (let k = 0; k + 1 < crossings.length; k += 2) {
-      const from = Math.max(0, Math.ceil((crossings[k] - x0) / spacing - 0.5)), to = Math.min(width - 1, Math.floor((crossings[k + 1] - x0) / spacing - 0.5));
-      for (let column = from; column <= to; column++) target[row * width + column] = 1;
-    }
-  }
-}
-
 /* The laser's canopy over the core, as alpha on the picture's own cells. */
 function coreCanopy(ground, raster) {
   const { easting, northing } = ground.frame.origin;
@@ -262,13 +243,13 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     const meta = layouts.find(course => course.slug === slug);
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     return mappedFields([...(packVectors(meta).vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])]);
-  }).map(ring => ring.map(point => frame.toWorld(point[0], point[1])));
+  }).map(area => projectLandArea(area, frame));
   const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId), fields });
   const { width, height, spacing, x0, z0 } = flat;
   const { closed, filled } = closeSeams({ mask: flat.mask, width, height, heights: raster.heights });
   const dry = new Map();
   const open = new Uint8Array(width * height);
-  const known = { raster: { x0, z0, spacing, width, height } };
+  const landGrid = { x0, z0, spacing, width, height };
   let cover = null;
   const shoreLayouts = [];
   for (const { slug } of entries) {
@@ -284,9 +265,9 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     }
     /* What is mapped as open keeps no guessed forest: main.js's openLand. */
     const single = value => (typeof value?.[0]?.[0] === 'number' ? [value] : value ?? []);
-    const openRings = [...[...(vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])].filter(item => item.kind !== 'industrial' && item.kind !== 'commercial').map(item => item.ring),
+    const openAreas = [...[...(vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])].filter(item => item.kind !== 'industrial' && item.kind !== 'commercial' && item.ring?.length >= 3),
       ...single(vectors.surround?.clearfells), ...single(vectors.surround?.yard), ...single(vectors.surround?.hayfields)];
-    for (const ring of openRings) if (ring?.length >= 3) markRing(open, ring.map(point => frame.toWorld(point[0], point[1])), known.raster);
+    for (const area of openAreas) markLandArea(open, projectLandArea(area, frame), landGrid);
     if (!cover && meta.landcover?.url) cover = await decodeLandcover(json(meta.landcover.url), async text => new Uint8Array(zlib.inflateRawSync(Buffer.from(text, 'base64'))));
   }
 
