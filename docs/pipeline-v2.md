@@ -672,13 +672,13 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | Ground | Holes | Outlines | Ring review | Trees | Quality gate | Walkthrough | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `angso` | 18 | own builder | recorded | automatic | 0 errors, 1 warnings | [yes](courses/angso-walkthrough.md) | advisory, 3 open |
-| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 4 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
+| `bro-hof` | 18 + 18 | decisions as data | recorded | one by one (review-2026-11-24) | 14 errors, 1 warnings | [yes](courses/bro-hof-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again) |
 | `johannesberg` | 18 + 9 | own builder | no record | one by one (review-2026-11-08) | 0 errors, 0 warnings | none | advisory, 4 open |
 | `lidingo` | 18 | own builder | no record | automatic | 4 errors, 1 warnings | [yes](courses/lidingo-walkthrough.md) | advisory, 4 open |
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (capture belongs to another served candidate, renderer or view specification). Actionable views: tjusta-h13, tjusta-site-machine-hall-map, tjusta-site-clubhouse-map, tjusta-winter-campus, tjusta-h02 |
+| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 1 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (capture belongs to another served candidate, renderer or view specification). Actionable views: tjusta-site-clubhouse-terrace-map, tjusta-site-clubhouse-map, tjusta-h02-approach, tjusta-h02 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

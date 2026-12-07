@@ -1,0 +1,177 @@
+{
+  "previousPack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+  "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "previousBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+  "build": "62dad79ec3d02da3f9a20b23eb429a2628bfc13b99ff79c41713276891ecc247",
+  "ground": "88d1611747c139d92bc6554e0b03b62841fd76c22a684a716e641ad41a51b6e0",
+  "capture": "Matched 1024 × 720 game cameras, 36 m above the surveyed target. Both panels are the 744 × 400 crop of the play view. Two immediate game captures check drawing noise.",
+  "source": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
+  "views": [
+    {
+      "hole": 11,
+      "mode": "detailed",
+      "target": [
+        668666,
+        6610709
+      ],
+      "projection": {
+        "pos": [
+          -464.5,
+          49.8,
+          542.4
+        ],
+        "look": [
+          -464.5,
+          13.8,
+          541.5
+        ],
+        "mode": "tee"
+      },
+      "beforeSha256": "f22202fb8d95ef50971cc86e34c194dfba7127a893cb39107ed14615203526da",
+      "afterSha256": "d32cc14af961c047bdcc73a7fef1abdcfa725252a2f3abb5e8b33bffd5071ea7",
+      "beforeRepeatSha256": "f22202fb8d95ef50971cc86e34c194dfba7127a893cb39107ed14615203526da",
+      "afterRepeatSha256": "d32cc14af961c047bdcc73a7fef1abdcfa725252a2f3abb5e8b33bffd5071ea7",
+      "meanAbsoluteRGBChange": 31.991,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0
+    },
+    {
+      "hole": 1,
+      "mode": "detailed",
+      "target": [
+        669298,
+        6611616
+      ],
+      "projection": {
+        "pos": [
+          167.5,
+          55.5,
+          -364.6
+        ],
+        "look": [
+          167.5,
+          19.5,
+          -365.5
+        ],
+        "mode": "tee"
+      },
+      "beforeSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "afterSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "beforeRepeatSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "afterRepeatSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "meanAbsoluteRGBChange": 0.0,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0
+    },
+    {
+      "hole": 11,
+      "mode": "map",
+      "target": [
+        668666,
+        6610709
+      ],
+      "projection": {
+        "x": -464.5,
+        "y": -16.147890528663993,
+        "z": 541.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "beforeSha256": "cee37f6b696cb5f7c2d27010c33499a883a7ba501ba920ed2e735c531de85068",
+      "afterSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+      "beforeRepeatSha256": "cee37f6b696cb5f7c2d27010c33499a883a7ba501ba920ed2e735c531de85068",
+      "afterRepeatSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+      "meanAbsoluteRGBChange": 22.83,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0
+    },
+    {
+      "hole": 1,
+      "mode": "map",
+      "target": [
+        669298,
+        6611616
+      ],
+      "projection": {
+        "x": 167.5,
+        "y": -4.415000081062317,
+        "z": -365.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "beforeSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "afterSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "beforeRepeatSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "afterRepeatSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "meanAbsoluteRGBChange": 0.0,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0
+    }
+  ],
+  "overview": {
+    "previousBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+    "build": "62dad79ec3d02da3f9a20b23eb429a2628bfc13b99ff79c41713276891ecc247",
+    "target": [
+      668666,
+      6610712
+    ],
+    "heightMetres": 105,
+    "viewport": [
+      1024,
+      720
+    ],
+    "crop": [
+      96,
+      104,
+      832,
+      514
+    ],
+    "views": [
+      {
+        "mode": "detailed",
+        "projection": {
+          "pos": [
+            -464.5,
+            118.8,
+            541.1
+          ],
+          "look": [
+            -464.5,
+            13.8,
+            538.5
+          ],
+          "mode": "tee"
+        },
+        "before": {
+          "sha256": "cf7c7dccfe6d3d6f9fc15a8305f198333f49843aa45ef103a823b7c39e361546",
+          "repeat": "0b4f0caba7f2731210111237807f2e143dd75d89869ee95145f9cc7727b1d22d"
+        },
+        "after": {
+          "sha256": "0f21648fcc55f21e4c3afbd630b9bfb58f9eedf0204aed6bb22ac694693dc9e1",
+          "repeat": "0d2b80e7988439ca89b8bd5b08db31e07d0bf621035a4669a596d9cd5c2f8b53"
+        }
+      },
+      {
+        "mode": "map",
+        "projection": {
+          "x": -464.5,
+          "y": -16.103359321132302,
+          "z": 538.5,
+          "distance": 105,
+          "bearing": 0,
+          "tilt": 0.025
+        },
+        "before": {
+          "sha256": "d5f919756ee9d1c556127b9d7d073380ac82970ef00c0d01a49befb96ce988cc",
+          "repeat": "06d722c8e3c31a02e85773e157d37d4e25234bef0a99e74ca332c841b9735fa8"
+        },
+        "after": {
+          "sha256": "e2dd4fea0afd02416ff3c4612c625807fadf8424bd76a4612d6fd0fdac99d5ca",
+          "repeat": "e2dd4fea0afd02416ff3c4612c625807fadf8424bd76a4612d6fd0fdac99d5ca"
+        }
+      }
+    ]
+  }
+}

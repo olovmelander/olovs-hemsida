@@ -1,0 +1,360 @@
+{
+  "priorPack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+  "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "course": "f995ee326b1db14b6e07ee9c2697d970928e5c6c87dfa40019e162f4b116d710",
+  "ground": "88d1611747c139d92bc6554e0b03b62841fd76c22a684a716e641ad41a51b6e0",
+  "method": "Compare every complete decoded per-hole GPK1 playing record, both encoded terrain streams, and the published 4 m stand cell at each of seven previously excluded survey rays.",
+  "perHole": [
+    {
+      "hole": 1,
+      "prior": "3c568db6cabeb52304c3f3f0baa18f636123bfa45b0c1393d202c25a9e5526c9",
+      "current": "3c568db6cabeb52304c3f3f0baa18f636123bfa45b0c1393d202c25a9e5526c9"
+    },
+    {
+      "hole": 2,
+      "prior": "490e117e017591ba6c174838082a9e4ed1202b331266f15104ccc696782c4e75",
+      "current": "490e117e017591ba6c174838082a9e4ed1202b331266f15104ccc696782c4e75"
+    },
+    {
+      "hole": 3,
+      "prior": "ef4d2b5dcc736bee74a58dfadc32056d2357a85c23334a766f59de49541a0f28",
+      "current": "ef4d2b5dcc736bee74a58dfadc32056d2357a85c23334a766f59de49541a0f28"
+    },
+    {
+      "hole": 4,
+      "prior": "c7a65bdf725a25075266077776b71fd18e866922f8d99c074208ddb9ef12cd10",
+      "current": "c7a65bdf725a25075266077776b71fd18e866922f8d99c074208ddb9ef12cd10"
+    },
+    {
+      "hole": 5,
+      "prior": "4e407a1ea521db3be14592052b524d3b552afe3507479838cee0ade4f5991cb8",
+      "current": "4e407a1ea521db3be14592052b524d3b552afe3507479838cee0ade4f5991cb8"
+    },
+    {
+      "hole": 6,
+      "prior": "e52daf3c5750b22c46143f3951ca4845b580e318a94fca9c83a47e7e49c84bcf",
+      "current": "e52daf3c5750b22c46143f3951ca4845b580e318a94fca9c83a47e7e49c84bcf"
+    },
+    {
+      "hole": 7,
+      "prior": "250735efcf6cfe5efce3c16721eda664b5657aff67761edefc8ece2d4ace0277",
+      "current": "250735efcf6cfe5efce3c16721eda664b5657aff67761edefc8ece2d4ace0277"
+    },
+    {
+      "hole": 8,
+      "prior": "d5befa9758253cdb90fd9fafe38ed1c35d73257c749f4d3cc8dbe8461bb4abf1",
+      "current": "d5befa9758253cdb90fd9fafe38ed1c35d73257c749f4d3cc8dbe8461bb4abf1"
+    },
+    {
+      "hole": 9,
+      "prior": "f9278208c870779b8bdce77518df9d537d1896b9a0d01004064bc8b5bd29004c",
+      "current": "f9278208c870779b8bdce77518df9d537d1896b9a0d01004064bc8b5bd29004c"
+    },
+    {
+      "hole": 10,
+      "prior": "d40ee4a161e519038328cfb6701dacbb0fdfd2d9f044b10c64dc0d7734074bf2",
+      "current": "d40ee4a161e519038328cfb6701dacbb0fdfd2d9f044b10c64dc0d7734074bf2"
+    },
+    {
+      "hole": 11,
+      "prior": "127ad86138fb951ed0806bce91e0e0f57f9f669c9cd83fda1aaf8ff6368f4287",
+      "current": "a9eaed573bb5ae8ebaa6c6f747aff079945b23dd03887844723dbdcce0818266"
+    },
+    {
+      "hole": 12,
+      "prior": "83767cd25169e48f739bf0db867c78c54a914cfc01b008499e4e43615d00c41d",
+      "current": "83767cd25169e48f739bf0db867c78c54a914cfc01b008499e4e43615d00c41d"
+    },
+    {
+      "hole": 13,
+      "prior": "f26a5df0545c92a2572ccd1ef57a7856fa3abc1cc419e532d4c8ad7de9e76bc2",
+      "current": "f26a5df0545c92a2572ccd1ef57a7856fa3abc1cc419e532d4c8ad7de9e76bc2"
+    },
+    {
+      "hole": 14,
+      "prior": "342f6fd75af09c50d9ef142a48a499dc663e746cc16f9311c83bf9fcc0453dd6",
+      "current": "342f6fd75af09c50d9ef142a48a499dc663e746cc16f9311c83bf9fcc0453dd6"
+    },
+    {
+      "hole": 15,
+      "prior": "b96c2a9f9c030ab803fed3bf111b9e6caf6e680673a434dc72f869a0adf247d6",
+      "current": "b96c2a9f9c030ab803fed3bf111b9e6caf6e680673a434dc72f869a0adf247d6"
+    },
+    {
+      "hole": 16,
+      "prior": "05db7b4ea4f3fd426b79e85fe9c12f5ce991597d14f85278cf1f6688dbc0ec9b",
+      "current": "05db7b4ea4f3fd426b79e85fe9c12f5ce991597d14f85278cf1f6688dbc0ec9b"
+    },
+    {
+      "hole": 17,
+      "prior": "ecd2c9cf0f32cdada0133fbbfd1e47d4ace5cb9a7ce131701580516d954eab6d",
+      "current": "ecd2c9cf0f32cdada0133fbbfd1e47d4ace5cb9a7ce131701580516d954eab6d"
+    },
+    {
+      "hole": 18,
+      "prior": "9107fc380577491b348740aee7d29e7e17653bab17eff785c8368242972d723f",
+      "current": "9107fc380577491b348740aee7d29e7e17653bab17eff785c8368242972d723f"
+    }
+  ],
+  "changedHoles": [
+    11
+  ],
+  "terrainStreams": {
+    "s0": {
+      "prior": "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac",
+      "current": "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac"
+    },
+    "s1": {
+      "prior": "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff",
+      "current": "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff"
+    }
+  },
+  "sourceFairwayRings": 19,
+  "sourceFairwayVertices": 3032,
+  "measuredArcs": 30,
+  "featuresWithMeasurements": 18,
+  "stations": 108,
+  "hole2Ridge": [
+    {
+      "screenX": 30,
+      "easting": 669502.1434269361,
+      "northing": 6612234.68759408,
+      "sourceMaximumMetres": 23.04,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 94,
+      "easting": 669527.5761602315,
+      "northing": 6612178.289346702,
+      "sourceMaximumMetres": 22.52,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0.898,
+        "p95": 20.5,
+        "mean": 17.75,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 135,
+      "easting": 669534.6872028082,
+      "northing": 6612190.479566153,
+      "sourceMaximumMetres": 24.19,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0.502,
+        "p95": 21.5,
+        "mean": 20.25,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 252,
+      "easting": 669563.051259889,
+      "northing": 6612162.435250867,
+      "sourceMaximumMetres": 23.46,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0.2,
+        "p95": 3.75,
+        "mean": 3.75,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 386,
+      "easting": 669592.313624543,
+      "northing": 6612135.730170238,
+      "sourceMaximumMetres": 17.69,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0.6,
+        "p95": 15.75,
+        "mean": 13,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 568,
+      "easting": 669634.135180521,
+      "northing": 6612126.012475599,
+      "sourceMaximumMetres": 22.37,
+      "oldStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/9/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    },
+    {
+      "screenX": 737,
+      "easting": 669677.4718579754,
+      "northing": 6612118.162664108,
+      "sourceMaximumMetres": 18.87,
+      "oldStand": {
+        "tile": "l0/10/4",
+        "cellMetres": 4,
+        "canopyFraction": 0,
+        "p95": 0,
+        "mean": 0,
+        "flags": 7,
+        "measured": true,
+        "excluded": true
+      },
+      "currentStand": {
+        "tile": "l0/10/4",
+        "cellMetres": 4,
+        "canopyFraction": 0.847,
+        "p95": 16.5,
+        "mean": 15,
+        "flags": 3,
+        "measured": true,
+        "excluded": false
+      }
+    }
+  ],
+  "ridgeArea": {
+    "relation": "r401226",
+    "woodland": "w49482211",
+    "sourceSha256": "2e95b4595bf7cbfd29b933848aee5eed0cb0e51946ddd211b4e0d0ec46613237",
+    "areaSquareMetres": 47521.7,
+    "method": "Census of 4 m LOD0 stand cells whose centres fall inside the surveyed wood island. The field control covers the same bounding rectangle extended by 20 m, restricted to the farmland polygon and excluding all four interior rings. The field margin is within 12 m of a mapped boundary and the interior control is farther than 12 m.",
+    "islandCells": {
+      "previous": {
+        "cells": 2966,
+        "measured": 2954,
+        "excluded": 2954,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "current": {
+        "cells": 2966,
+        "measured": 2954,
+        "excluded": 9,
+        "positiveCanopy": 2486,
+        "meanCanopyFraction": 0.6032
+      },
+      "changedCells": 2948
+    },
+    "fieldMargin": {
+      "previous": {
+        "cells": 1215,
+        "measured": 1212,
+        "excluded": 1212,
+        "positiveCanopy": 2,
+        "meanCanopyFraction": 0.0002
+      },
+      "current": {
+        "cells": 1215,
+        "measured": 1212,
+        "excluded": 1212,
+        "positiveCanopy": 68,
+        "meanCanopyFraction": 0.0111
+      },
+      "changedCells": 66
+    },
+    "fieldInterior": {
+      "previous": {
+        "cells": 4907,
+        "measured": 4895,
+        "excluded": 4895,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "current": {
+        "cells": 4907,
+        "measured": 4895,
+        "excluded": 4895,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "changedCells": 0
+    },
+    "farthestChangedFieldCellMetres": 1.77
+  }
+}

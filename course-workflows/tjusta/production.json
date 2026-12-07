@@ -48,7 +48,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "4230c11d343b0b6b90f8c2e56fe4e82d4338186166f4481d980e09e7d2cce9b6"
+        "sha256": "2aa288693031aa3018f7eeec1c481549eb29d643bab076f1c5e2a511e2fab5f9"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -93,7 +93,7 @@
   "mappingEvidence": [
     {
       "path": "tjustabuild/mapping/decisions.json",
-      "sha256": "d92d76e2072c02c9bb7645832a7d6fc2725904105173d46594f22da39e0d7594"
+      "sha256": "f952dbf8685cc51b34b57b9361b53af72e2fd4798e414f9c74df0579c4ee1db3"
     },
     {
       "path": "tjustabuild/mapping/sand-decisions.json",
@@ -105,7 +105,7 @@
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
-      "sha256": "818fc136e5fa541587dfa9aa498e397fec48367942e10d0d9c7d53fba5440049"
+      "sha256": "cb1e10120b7865cc844dd575ea9975c92ace87dd52248acf7cac0591f156889d"
     },
     {
       "path": "tjustabuild/mapping/guide-plates.json",
@@ -117,7 +117,7 @@
     },
     {
       "path": "tjustabuild/mapping/fairway-edges.json",
-      "sha256": "46f8164f086da6ee0fe33a348d3b8b5a60294e76967e0588a9b39e757cc4b769"
+      "sha256": "f7a7d9895d356cc4098fe6f134ea21372e79ad2ee108022b373973e1df86e2c0"
     },
     {
       "path": "tjustabuild/mapping/fairway-identities.json",
@@ -125,15 +125,15 @@
     },
     {
       "path": "tjustabuild/mapping/ring-review.json",
-      "sha256": "9c9c0e75566ddb5e78ef0145880d6ec4be7806c1bc42cdceba196e6e817811b0"
+      "sha256": "4967329f3d7f5b772ea37c662a47fd63e808f311aa2f497b343bfeb0b2831fe7"
     },
     {
       "path": "tjustabuild/mapping/sand-audit.json",
-      "sha256": "0f0ddc7cd5e5613db688ba7a8863108cd20872a5ed0b9f843b361946b31374ff"
+      "sha256": "8065ec845c8d923b56f8b04f644d8ee75a7e8fa3f4773e9bb65365b5ba039146"
     },
     {
       "path": "tjustabuild/mapping/deck-ground.json",
-      "sha256": "70aee85f7029dfe296d081b3b7f1e761665c2155ea9e9319557cba9a7f951df2"
+      "sha256": "152c8b8cb40aa27bce27fc385e791ed3195ae6437088e332c61757979ae4a32a"
     },
     {
       "path": "tjustabuild/mapping/crossing-review.json",
@@ -145,11 +145,11 @@
     },
     {
       "path": "tjustabuild/facilities/inventory.json",
-      "sha256": "24e41fb9b445c9f895033fb4b027b260286c4143f6cc8ef86b8236c8dfea5769"
+      "sha256": "3f3489753bdba345c86d33f1e06804d50d00385f13f840878f105f38b1db9f87"
     },
     {
       "path": "tjustabuild/facilities/photo-review.json",
-      "sha256": "484c80129f7b147e239deca94bebbe0c83e1caa8b2610ffc7a49980bc7c30061"
+      "sha256": "0907feb39478e3a467f28097d7afe44d5f6fa221fb4c53d1a7b0e4044d0dd4e5"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
