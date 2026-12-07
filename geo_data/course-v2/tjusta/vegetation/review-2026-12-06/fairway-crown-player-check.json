@@ -443,5 +443,23 @@
     },
     "releaseDecision": "Development evidence only. Both variants fell below the course release gate."
   },
-  "remaining": "Both actual players require 90% precision and recall on fresh independent geography. The previous eight plots remain diagnostic. Wider release checks include prepared detailed water and independent review."
+  "remaining": "Both actual players require 90% precision and recall on fresh independent geography. The previous eight plots remain diagnostic. Wider release checks include prepared detailed water and independent review.",
+  "largestPreviouslyScoredOmission": {
+    "plot": "closed-eighth",
+    "hole": 8,
+    "reference": 33,
+    "stagedPlayers": {
+      "matched": 8,
+      "extra": 4
+    },
+    "lockedExperimentalDetector": {
+      "matched": 29,
+      "extra": 2
+    },
+    "allUnfilteredLaserSummits": {
+      "matched": 33,
+      "extra": 75
+    },
+    "interpretation": "The dense plot contributes 25 of the 58 actual-player misses. The unfiltered laser supplies possible locations for all 33. Geographic selection and duplicate rejection remain necessary before publishing any replacements."
+  }
 }
