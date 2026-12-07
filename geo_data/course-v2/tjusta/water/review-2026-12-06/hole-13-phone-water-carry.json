@@ -177,11 +177,76 @@
   },
   "standaloneMainComparison": {
     "baseSha": "0a7566855ba1e11db753ae1058ec0240883a6ead",
-    "comparison": "Decode each of the 16 indexed GPK files, build the published map course, run hazardsAhead on every selected tee and its played route without a five-row cutoff. Compare water distance, carry, side and uncertainty in order.",
+    "comparison": "Decode the 16 indexed GPK files and build the published map course. Replay each tee and played route with code exported from the immutable Git object for the original map module and its imports, then the proposed module. Compare all water records, plus the normal five displayed hazards including bunkers. The intervening water-survey tooling merge did not change any pack or the map module.",
     "holes": 252,
     "teeRoutes": 1098,
     "teeRoutesWithWater": 470,
-    "changes": 0,
-    "limits": "Tee origins only. The R4 reference pack contains more detailed bank data than public Tjusta on this main revision. The normal native release check still applies."
+    "changes": 2,
+    "limits": "Tee origins only. The R4 reference pack contains more detailed bank data than public Tjusta on this main revision. The normal native release check still applies.",
+    "runtimeBaseSha": "b1499b351d3edd5bea679c1a9fb42df458c6f213",
+    "oldMapMeasureGitBlob": "a1f678a5ce8a2b804117f8e70fcf380e5983cb1f",
+    "newMapMeasureGitBlob": "943fce9a92198458253080e0ef753af1964d7861",
+    "unchangedTeeRoutes": 1096,
+    "normalFiveRowListsChanged": 2,
+    "waterControls": [
+      {
+        "course": "angso",
+        "hole": 17,
+        "teeIndex": 1,
+        "previousCrossingsMetres": [
+          [
+            11.612,
+            47.578
+          ],
+          [
+            25.282,
+            31.435
+          ]
+        ],
+        "proposedCrossingsMetres": [
+          [
+            11.612,
+            47.578
+          ]
+        ]
+      },
+      {
+        "course": "veckefjarden",
+        "hole": 9,
+        "teeIndex": 1,
+        "previousCrossingsMetres": [
+          [
+            99.742,
+            99.954
+          ],
+          [
+            100.219,
+            102.057
+          ],
+          [
+            100.704,
+            102.709
+          ],
+          [
+            109.779,
+            111.939
+          ]
+        ],
+        "proposedCrossingsMetres": [
+          [
+            99.742,
+            99.954
+          ],
+          [
+            100.219,
+            102.709
+          ],
+          [
+            109.779,
+            111.939
+          ]
+        ]
+      }
+    ]
   }
 }

@@ -815,6 +815,7 @@ describe('hazards ahead', () => {
   const path = [[0, 0], [0, -400]];
   const bunkers = rings => groupBunkers(rings);
   const ahead = input => hazardsAhead({ origin: [0, 0], path, bunkers: [], waters: [], ...input });
+  const bank = (entry, exit) => waterShape([[-2, -entry], [2, -entry], [2, -exit], [-2, -exit]]);
 
   it('gives a bunker its reach and its carry, nearest first', () => {
     const found = ahead({ bunkers: bunkers([square(20, -300), square(-20, -200)]) });
@@ -867,8 +868,14 @@ describe('hazards ahead', () => {
   });
 
   it('preserves even a centimetre of genuine dry ground between separate water records', () => {
-    const bank = (entry, exit) => waterShape([[-2, -entry], [2, -entry], [2, -exit], [-2, -exit]]);
     expect(ahead({ waters: [bank(106.434, 111.335), bank(111.345, 112.140)] })).toHaveLength(2);
+  });
+
+  it('uses the outside banks when a short mapped crossing lies entirely inside another, as on Ängsö 17', () => {
+    const found = ahead({ waters: [bank(25.282, 31.435), bank(11.612, 47.578)] });
+    expect(found).toHaveLength(1);
+    expect(found[0].front).toBeCloseTo(11.612, 6);
+    expect(found[0].carry).toBeCloseTo(47.578, 6);
   });
 
   it('keeps separated water on different dogleg segments at the same distance from the tee', () => {
