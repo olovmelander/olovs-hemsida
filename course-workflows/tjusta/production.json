@@ -40,7 +40,11 @@
     },
     "reviewMode": "machine-v1",
     "observedOn": "2026-11-26",
-    "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees."
+    "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees.",
+    "identityBaseline": {
+      "path": "apps/golf/public/grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json",
+      "sha256": "bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e"
+    }
   },
   "courses": [
     {
