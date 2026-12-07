@@ -47,10 +47,12 @@ describe('fetchWeather', () => {
     await fetchWeather(63.2992, 18.9413, opts);
     expect(calls.length).toBe(2);
   });
-  it('offline, hands back the last reading marked stale, or null with none', async () => {
+  it.each([
+    ['offline', async () => { throw new Error('offline'); }],
+    ['HTTP 429', async () => new Response(null, { status: 429 })],
+  ])('on %s, hands back the last reading marked stale, or null with none', async (_, failing) => {
     const storage = memStore();
     let t = 5_000_000;
-    const failing = async () => { throw new Error('offline'); };
     expect(await fetchWeather(63.3, 18.9, { storage, fetchImpl: failing, now: () => t })).toBeNull();
     await fetchWeather(63.3, 18.9, { storage, fetchImpl: okFetch([]), now: () => t });
     t += 2 * WEATHER_TTL_MS;

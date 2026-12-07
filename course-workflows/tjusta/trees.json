@@ -1,0 +1,201 @@
+{
+  "$comment": "Tjusta tree placement review. Independent crown annotations and held-out evaluation are required before promotion.",
+  "schemaVersion": 1,
+  "kind": "banvy-tree-pipeline-ground",
+  "groundId": "tjusta",
+  "courseSlugs": [
+    "tjusta"
+  ],
+  "provider": "lantmateriet",
+  "reviewId": "review-2026-12-06",
+  "reviewDir": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06",
+  "cacheDir": "tjustabuild/cache/trees-2026-12-06",
+  "window": {
+    "inner": {
+      "minEasting": 668106.5,
+      "minNorthing": 6610226.5,
+      "maxEasting": 670154.5,
+      "maxNorthing": 6612274.5
+    },
+    "note": "Eight 256 m finest terrain tiles on each side in the played 2048 m window centred at E669130.5 N6611250.5. A 60 m processing halo is separate from the published extent.",
+    "haloMetres": 60,
+    "chmCellMetres": 0.5
+  },
+  "laser": {
+    "campaigns": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
+    "items": [
+      "21c038-66100_6675_25",
+      "21c038-66100_6700_25"
+    ],
+    "label": "21C038 17–18 April 2021, leaf-off",
+    "campaign": "21C038",
+    "capturedOn": "2021-04-17",
+    "leafState": "leaf-off",
+    "note": "Only the two northern pinned tiles cross the halo window. Capture interval ends 18 April 2021."
+  },
+  "orthophotos": {
+    "stacSearchBboxWgs84": [
+      17.9772,
+      59.5949,
+      18.0174,
+      59.6153
+    ],
+    "items": [
+      "66100_6675_25",
+      "66100_6700_25"
+    ],
+    "campaigns": [
+      {
+        "key": "2021",
+        "collection": "orto-o2-2021",
+        "suffix": "mr21",
+        "date": "2021-04-18",
+        "season": "leaf-off",
+        "sun": {
+          "azimuthDegrees": 149.27,
+          "elevationDegrees": 37.64
+        }
+      },
+      {
+        "key": "2025",
+        "collection": "orto-o2-2025",
+        "suffix": "mr25",
+        "date": "2025-06-14",
+        "season": "leaf-on",
+        "sun": {
+          "azimuthDegrees": 111.7,
+          "elevationDegrees": 38.77
+        }
+      }
+    ],
+    "leafOff": "2021",
+    "presence": "2025"
+  },
+  "registration": {
+    "pairs": [
+      "2021:nir@laser",
+      "2025:nir@laser",
+      "2025:bright@2021:bright",
+      "2025:red@2021:red"
+    ],
+    "highPassMetres": 3
+  },
+  "published": {
+    "publicDir": "apps/golf/public",
+    "baselineGroundManifest": "grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json",
+    "lineage": null
+  },
+  "playZone": {
+    "nearMetres": 90,
+    "note": "the app zone A (LEGACY_ZONE_A_METRES) from every hole line and practice area of every routing"
+  },
+  "rounds": [
+    {
+      "id": "r1",
+      "sampleSuffix": "",
+      "detector": "typed",
+      "startFrom": null,
+      "methodName": "r1-detector",
+      "roles": [
+        "calibration",
+        "evaluation"
+      ],
+      "evaluationRole": "evaluation",
+      "comparedAs": "r1-typed"
+    },
+    {
+      "id": "r2",
+      "sampleSuffix": "-r2",
+      "detector": "photo-presence",
+      "methodName": "r2-detector",
+      "roles": [
+        "calibration",
+        "unseen"
+      ],
+      "evaluationRole": "unseen",
+      "note": "Historic round-one plots are training only. Evaluate a locked latest-photo foliage-presence filter on spatially separate unseen holes.",
+      "startFrom": "r1"
+    }
+  ],
+  "activeRound": "r2",
+  "typeRule": {
+    "round": "r1",
+    "broadleafMaximumAprilShare": 0.2,
+    "unknownBelowConfidence": 0.6
+  },
+  "holds": {
+    "poleLike": {
+      "maximumRadiusMetres": 1,
+      "minimumHeightMetres": 5
+    },
+    "bank": {
+      "surfaces": [
+        "water",
+        "path",
+        "road",
+        "railway",
+        "green",
+        "tee",
+        "bunker",
+        "fairway",
+        "practice"
+      ],
+      "insetMetres": 0.5,
+      "reachMetres": 1.5,
+      "minimumPresenceVegetatedShare": 0.15,
+      "groundReturnsForLand": 2
+    }
+  },
+  "review": {
+    "spots": [],
+    "typePanels": [
+      {
+        "course": "tjusta",
+        "holes": [
+          7,
+          11,
+          13,
+          16
+        ]
+      }
+    ],
+    "typePanelSample": 12,
+    "nearBroadleafShareFlag": 0.3
+  },
+  "publication": {
+    "scope": [
+      668106.5,
+      6610226.5,
+      670154.5,
+      6612274.5
+    ],
+    "observedOn": "2026-12-06",
+    "stagingRoot": "output/course-workflow/tjusta/staging-public",
+    "compileOut": "output/course-workflow/tjusta/reviewed-compile",
+    "reviewStatement": "Tjusta calibration and spatially independent held-out evidence are required before a placed population can be promoted."
+  },
+  "ownerExceptions": [],
+  "pendingOwnerApprovals": [],
+  "ownerDecisions": [
+    {
+      "decidedOn": "2026-12-06",
+      "status": "retain-placement-gate",
+      "decision": "The owner delegated the threshold decision. Retain at least 90% precision and 90% recall on independent unseen crowns. Keep the published automatic planting method and grant no exception for these two failed placement trials.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md",
+      "benchmarks": [
+        {
+          "round": "r1",
+          "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark.json",
+          "sha256": "834e421c72f84a5e8c804d1efb23f527d0ba1af0d0efd59935d3716f2f0c3586"
+        },
+        {
+          "round": "r2",
+          "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark-r2.json",
+          "sha256": "e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71"
+        }
+      ],
+      "next": "Obtain a current canopy-height survey that resolves lower crowns, or develop a different detector using the spent calibration plots. The latest unseen sample found only 6 of 15 crowns at 3–8 m. Freeze the next method before scoring new, geographically disjoint unseen plots."
+    }
+  ],
+  "geometryDir": "geo_data/course-v2/tjusta"
+}

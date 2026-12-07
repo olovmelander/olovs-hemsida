@@ -90,6 +90,7 @@ used up their unseen sample. Plan a ground as four sittings instead:
 | 1. Sources and outlines | 0 to 3 | CPU | every ring has been looked at and the look is recorded |
 | 2. A first course | 4 to 6 | CPU, then a short GPU look | the first pictures are clean, with automatic trees |
 | 3. Trees | 7 | CPU, half a day or more | the benchmark is scored, and the owner has decided if it missed |
+| Release of a ground with a retained placement gate | 7, 9 | CPU, during admission | The active benchmark and publication authority must agree. The served individual tree positions must match the reviewed table and meet the decision's precision and recall against the frozen evaluation windows. Local staging can still produce pictures. Before migrations and Worker deployment, `node tools/check-worker-tree-admission.mjs` compares the built assets with the live course, its serving indexes and previously deployed placement decisions. |
 | 4. Release | 8 and 9 | one GPU sitting | four green pipelines and a look at the live site |
 
 Sitting 3 can come after a first release: a ground is complete with automatic trees, and placed trees are an
@@ -447,6 +448,10 @@ window loses its trees.
 on the same sample and put both scores in front of the owner; the gate is never loosened and no exception is
 written into it. An unseen sample can be used once.
 
+If the latest aerial and the laser disagree in a logging or construction area, carry that area as a negative example. A photo-presence round can calibrate the current leaf-on foliage test against a previous typed detector, then compare both locks on new holes. Tjusta preserved two failed trials, including the fresh-sample comparison, in its [tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md).
+
+For an apparent bump on a fairway outline, use the independent edge stations to cut cross-sections through the native height grid and published triangles. `tools/measure-fairway-sections.mjs` records heights, source hashes and spacing from the played ground. The [Tjusta sections](../geo_data/course-v2/tjusta/acquisition/fairway-height-sections.json) cover six stations at 0.5 m intervals.
+
 ### 8. Release build
 
 | Do | Tool |
@@ -558,6 +563,7 @@ Each row is a fault that happened, and what stands in its way now.
 | Verify hardware boot coverage | On the current build, run `BANVY_GPU=1 node tools/gpu-pass.mjs --only <routing>[,<routing>] --steps boot-hi,boot-lo`. The reference Doctor matches the served player and prepared routing to the real WebGPU and WebGL2 results for both quality settings. Each result includes the actual adapter, routing, quality lock and rendered frames. | 8 |
 | Verify the final checkout and documentation | Run `node tools/course-rehearsal.mjs --ground <id> --ref HEAD --base origin/main` on the release commit. Simultaneous runs reserve separate short checkout paths. The actual checkout root, commit and tree are checked at the start and end. The reference Doctor checks the complete step list and individual log hashes, reports the first failed step, and compares the ground walkthrough and catalogue with their current generated content. The normal tools write their evidence under ignored output. | 6–9 |
 | Confirm a public build passed on the course | Pass the same `--evidence-dir <directory>` to `check-map-field.mjs`, `check-live-course.mjs` and the release doctor. The result names the served app, course, prepared revision and map data. Run the full field tour on each routing, then both live modes on the ground and a control. | 9 |
+| Decide which round tours to run on a release | `course-field-evidence.mjs --changed-from <commit>` reads pack, manifest, map-land and map-building changes, selects every routing on an affected ground and adds a different ground as a control. Shared map changes replay Tjusta and Bro Hof Stadium. Round and offline scenarios start in separate browser processes. | 9 |
 | A table that does not name a new ground, or names it differently | `ground-card.mjs --check` and its test | 0, 5 |
 | A tee or green in water, a tee on ground at a water's own level | the build's tests; `check-course-quality.mjs` | 4, 5 |
 | Ground in a pack that the phone map does not paint | `MAP_KNOWS` and its test on every pack | 5 |
@@ -630,7 +636,7 @@ Written by `node tools/course-walkthrough.mjs --catalogue`; a test fails when it
 | `norrfallsviken` | 18 | own builder | no record | one by one (review-2026-11-09) | 0 errors, 0 warnings | none | advisory, 3 open |
 | `puttom` | 18 | own builder | no record | automatic | 1 errors, 0 warnings | [yes](courses/puttom-walkthrough.md) | advisory, 3 open |
 | `ribbingsfors` | 9 | own builder | no record | automatic | 1 errors, 1 warnings | [yes](courses/ribbingsfors-walkthrough.md) | advisory, 3 open |
-| `tjusta` | 18 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
+| `tjusta` | 18 | decisions as data | recorded | automatic, candidate review (review-2026-12-06) | 0 errors, 0 warnings | [yes](courses/tjusta-walkthrough.md) | blind review blocked (historical visual review lacks candidate-bound native panels: capture and look again). Actionable views: tjusta-h13 |
 | `tortuna` | 18 | own builder | no record | automatic | 0 errors, 0 warnings | none | advisory, 3 open |
 | `upsala` | 18 + 9 | decisions as data | recorded | automatic | 0 errors, 0 warnings | [yes](courses/upsala-walkthrough.md) | advisory, 3 open |
 | `veckefjarden` | 18 + 9 | own builder | no record | automatic | 3 errors, 1 warnings | [yes](courses/veckefjarden-walkthrough.md) | advisory, 3 open |

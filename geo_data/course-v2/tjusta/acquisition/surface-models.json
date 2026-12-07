@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "kind": "surface-model-pins",
+ "groundId": "tjusta",
+ "discovery": "https://api.lantmateriet.se/stac-hojd/v1/",
+ "collection": "dsm-cog",
+ "product": "Ythöjdmodell (surface model matched from aerial photos), Lantmäteriet",
+ "terms": "https://www.lantmateriet.se/sv/geodata/vara-produkter/Villkor-och-avgifter/",
+ "allowedBy": "the owner, 25 November 2026",
+ "searchBboxWgs84": [
+  17.9772,
+  59.5949,
+  18.0174,
+  59.6153
+ ],
+ "observedOn": "2026-12-06",
+ "years": [
+  2025,
+  2023,
+  2021,
+  2019
+ ],
+ "items": [
+  {
+   "id": "2025_o2-661_66_0075",
+   "year": 2025,
+   "datetime": "2025-06-14T00:00:00Z",
+   "campaign": "2025_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2025_o2/y2025_o2-661_66_0075_dsm.tif",
+   "bytes": 308406991,
+   "sha256": "d32cd011ca2068369e9e02e5e796b09d9e7a4c2fd46c9a3b6ae0b6a13af525c3"
+  },
+  {
+   "id": "2025_o2-661_67_0000",
+   "year": 2025,
+   "datetime": "2025-06-14T00:00:00Z",
+   "campaign": "2025_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2025_o2/y2025_o2-661_67_0000_dsm.tif",
+   "bytes": 302664682,
+   "sha256": "d5b2b9057a385045459f6083a674ebdf5499ed9089011d6f83b2411859ac8fa0"
+  },
+  {
+   "id": "2023_o2-661_66_0075",
+   "year": 2023,
+   "datetime": "2023-05-10T00:00:00Z",
+   "campaign": "2023_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2023_o2/y2023_o2-661_66_0075_dsm.tif",
+   "bytes": 303412952,
+   "sha256": "b285f4f0640c3a9e059282d7cfe5f730d01da8ae135eec9f706f54413f8e1b78"
+  },
+  {
+   "id": "2023_o2-661_67_0000",
+   "year": 2023,
+   "datetime": "2023-05-10T00:00:00Z",
+   "campaign": "2023_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2023_o2/y2023_o2-661_67_0000_dsm.tif",
+   "bytes": 296638638,
+   "sha256": "cb10b4e5899fa89a5384fcbd7218bd397d386e6e00f8713f93ea77edf39c1a46"
+  },
+  {
+   "id": "2021_o2-661_66_0075",
+   "year": 2021,
+   "datetime": "2021-04-18T00:00:00Z",
+   "campaign": "2021_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2021_o2/y2021_o2-661_66_0075_dsm.tif",
+   "bytes": 305334370,
+   "sha256": "d6f5849b9e0783db82e9d1ddc294bc774b104c5ed90df7dae949062e20158e72"
+  },
+  {
+   "id": "2021_o2-661_67_0000",
+   "year": 2021,
+   "datetime": "2021-04-18T00:00:00Z",
+   "campaign": "2021_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2021_o2/y2021_o2-661_67_0000_dsm.tif",
+   "bytes": 298396640,
+   "sha256": "2f4fa39ba659cecd0472f65ce940b7ceef7039e6e0ddaeb421bd24fe4b1c651d"
+  },
+  {
+   "id": "2019_o2-661_66_0075",
+   "year": 2019,
+   "datetime": "2019-07-20T00:00:00Z",
+   "campaign": "2019_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2019_o2/y2019_o2-661_66_0075_dsm.tif",
+   "bytes": 304302551,
+   "sha256": "41dd28409dab3780ebc4440b0da2266db879eeba655a77fbd507050fc62925bc"
+  },
+  {
+   "id": "2019_o2-661_67_0000",
+   "year": 2019,
+   "datetime": "2019-07-20T00:00:00Z",
+   "campaign": "2019_O2",
+   "resolutionMetres": 0.25,
+   "href": "https://dl1.lantmateriet.se/hojd/data/grid/yhm/2019_o2/y2019_o2-661_67_0000_dsm.tif",
+   "bytes": 298366179,
+   "sha256": "8c26b71529ef5fc5fa74d454cae2dcafc741eefb23364ae29ecc066bc4f1c66f"
+  }
+ ]
+}

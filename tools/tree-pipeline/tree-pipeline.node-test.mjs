@@ -8,15 +8,48 @@ import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextSt
 import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
 import { poleLike } from './candidates.mjs';
+import { crownPresence, meetsPresence } from './photo-presence.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
 import { mergeChecklist, openItems } from './review.mjs';
 import { publicationBlockers } from './publish.mjs';
 import { parseArgs } from '../tree-pipeline.mjs';
-import { sha256File } from './receipts.mjs';
+import { readReceipt, sha256File } from './receipts.mjs';
+import { sameVegetation, treePromotion } from './promotion.mjs';
+import { loadGround } from '../../packages/course-workflow/audit.mjs';
+import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
+
+test('promotion reports the actual benchmark and treats Bro Hof’s archived decision as generation-specific', () => {
+  const pub = 'apps/golf/public', where = { publicRoot: pub, candidateRoot: pub };
+  const production = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'production.json'))).vegetation;
+  assert.equal(treePromotion(ROOT, 'tjusta', { ...where, vegetation: production('tjusta') }).status, 'automatic');
+  assert.deepEqual(treePromotion(ROOT, 'bro-hof', { ...where, vegetation: production('bro-hof') }), {
+    status: 'historical-acceptance', gate: 'FAIL', evidence: 'course-workflows/bro-hof/owner-acceptance.json' });
+  for (const [id, status, gate] of [['norrfallsviken', 'passed', 'PASS'], ['johannesberg', 'owner-exception', 'FAIL']]) {
+    const ctx = loadGroundConfig(ROOT, id), candidates = readReceipt(ctx, 'candidates').outputs.find(row => row.path.endsWith('/candidates.csv'));
+    const opts = { ...where, vegetation: { reviewed: { candidates } } };
+    const verdict = treePromotion(ROOT, id, opts);
+    assert.equal(verdict.status, status);
+    assert.equal(verdict.gate, gate);
+    assert.throws(() => treePromotion(ROOT, id, { ...where, vegetation: { reviewed: { candidates: { ...candidates, sha256: '0'.repeat(64) } } } }), /reviewed candidates/);
+  }
+  const review = JSON.parse(fs.readFileSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json')));
+  const flag = Object.values(review.decisions).find(d => d.verdict === 'not-tree' && d.note?.includes('flagpole'));
+  assert.ok(flag.record);
+  for (const id of ['tjusta', 'bro-hof']) {
+    const previous = loadGround(ROOT, id).ground, candidate = structuredClone(previous);
+    const layer = candidate.tiles.find(t => t.layers.objects).layers.objects;
+    const read = ref => readChunk(fs.readFileSync(path.join(ROOT, pub, ref.url))).content.records;
+    const original = read(layer);
+    layer.sha256 = '0'.repeat(64);
+    // A changed non-tree object leaves the measured crowns intact.
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'building' }]), true);
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'tree', id: flag.record }]), false);
+  }
+});
 const without = (problems, pattern) => problems.filter(p => !pattern.test(p));
 
 /* ---------------- config ---------------- */
@@ -740,4 +773,52 @@ test('two laser campaigns: no ground, height or canopy is averaged across the se
   const one = campaignSurfaces({ grid, ground1, points, parts: [parts[0]], readItems: [{ id: 'a', count: points.count }] });
   assert.equal(one.owner1, undefined);
   assert.deepEqual([...composeByOwner(Uint8Array.of(0, 1, 255), [Float32Array.of(1, 2, 3), Float32Array.of(4, 5, 6)], -9)], [1, 5, -9]);
+});
+
+test('the aerial surface height is compared with the registered ground terrain', async () => {
+  const { traceConfigForGround } = await import('./surface-models.mjs');
+  assert.equal(traceConfigForGround('tjusta'), 'tjustabuild/mapping/trace-config.json');
+  assert.equal(traceConfigForGround('bro-hof'), 'brohofbuild/mapping/trace-config.json');
+});
+
+test('leaf-on crown confirmation follows measured height displacement and preserves uncovered crowns', () => {
+  const size = 20;
+  const data = new Uint8Array(size * size * 4).fill(60);
+  for (let row = 0; row < size; row++) for (let column = 10; column < size; column++) {
+    data[(row * size + column) * 4 + 3] = 150;
+  }
+  const mosaic = { width: size, height: size, data, minEasting: 0, maxNorthing: size, pixelMetres: 1 };
+  const field = { bbox: [0, 0, size, size], blockMetres: size, columns: 1, rows: 1, blocks: [{kx: 0.4, ky: 0}] };
+  const evidence = { mosaic, field };
+  const crown = { easting: 7, northing: 10, height: 12, radius: 2 };
+  const rule = { displacementFraction: 1, ndvi: 0.08, minimumShare: 0.1 };
+  assert.equal(meetsPresence(crownPresence(evidence, crown, rule), rule), true);
+  assert.equal(meetsPresence(crownPresence(evidence, crown, { ...rule, displacementFraction: 0 }), rule), false);
+  assert.equal(meetsPresence(crownPresence(evidence, { ...crown, easting: 30 }, rule), rule), true);
+});
+
+test('both Tjusta tree samples retain failed gates and the second held-out holes are new', async () => {
+  const { gateReport } = await import('./benchmark.mjs');
+  const ctx = loadGroundConfig(ROOT, 'tjusta');
+  const data = file => JSON.parse(fs.readFileSync(ctx.reviewFile(file)));
+  const oldHoles = new Set(data('reference-windows.json').windows.flatMap(window => window.holes));
+  for (const window of data('reference-windows-r2.json').windows.filter(w => w.role === 'unseen')) {
+    assert.ok(window.holes.every(hole => !oldHoles.has(hole)));
+  }
+  assert.equal(evaluateGate(data('benchmark.json'), ctx.roundOf('r1')).status, 'FAIL');
+  assert.equal(evaluateGate(data('benchmark-r2.json'), ctx.roundOf('r2')).status, 'FAIL');
+  for (const roundId of ['r1', 'r2']) {
+    const current = loadGroundConfig(ROOT, 'tjusta', { round: roundId });
+    const report = gateReport(current);
+    assert.equal(report.verdict.allowed, false);
+    assert.equal(report.pending, null);
+    assert.equal(report.verdict.retainedGate.decidedOn, '2026-12-06');
+    assert.match(report.verdict.note, /keeps both 90% thresholds/);
+    const changed = structuredClone(current.config);
+    const decision = changed.ownerDecisions.find(d => d.status === 'retain-placement-gate');
+    decision.benchmarks.find(b => b.round === roundId).sha256 = '0'.repeat(64);
+    const superseded = gateReport({ ...current, config: changed });
+    assert.equal(superseded.verdict.allowed, false);
+    assert.equal(superseded.verdict.retainedGate, undefined);
+  }
 });

@@ -10,18 +10,37 @@
  * tools/goldens/map/field/ (ignored). */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
 import { chromium } from 'playwright-core';
 import { pointAlongLine } from '../apps/golf/src/engine/caddie.js';
 import { polyLen, ringSD } from '../apps/golf/src/engine/geom.js';
-import { browserArgs, browserExecutable } from './browser-args.mjs';
+import { GPU, browserArgs, browserExecutable } from './browser-args.mjs';
 import { beginCourseCheck } from './course-field-evidence.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
 const BASE = flag('url', 'http://localhost:8620/'), SLUG = flag('slug', 'veckefjarden');
 const evidenceDir = flag('evidence-dir', null);
-if (evidenceDir && args.includes('--guidance-only')) throw new Error('recording field readiness requires the full round tour');
-const receipt = await beginCourseCheck({ dir: evidenceDir, kind: 'field', url: BASE, slugs: [SLUG] });
+const scenario = flag('scenario', null);
+if (scenario && !['round', 'offline'].includes(scenario)) throw new Error('unknown field scenario ' + scenario);
+if (evidenceDir && (scenario || args.includes('--guidance-only'))) throw new Error('recording field readiness requires the complete round and offline tours');
+if (!scenario && !args.includes('--guidance-only')) {
+  const receipt = await beginCourseCheck({ dir: evidenceDir, kind: 'field', url: BASE, slugs: [SLUG] });
+  const problems = [];
+  for (const name of ['round', 'offline']) {
+    const child = spawn(process.execPath, [process.argv[1], '--scenario', name, '--slug', SLUG, '--url', BASE, ...(args.includes('--trace') ? ['--trace'] : [])],
+      { stdio: ['ignore', 'pipe', 'inherit'] });
+    const result = new Promise((resolve, reject) => { child.once('error', reject); child.once('close', resolve); });
+    for await (const line of createInterface({ input: child.stdout })) {
+      console.log(line);
+      if (line.startsWith('FAIL ')) problems.push(`${name}: ${line.slice(5)}`);
+    }
+    if (await result !== 0 && !problems.some(p => p.startsWith(name + ':'))) problems.push(name + ': browser scenario stopped before completion');
+  }
+  await receipt?.finish(problems);
+  process.exit(problems.length ? 1 : 0);
+}
 const OUT = path.resolve('tools/goldens/map/field');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -51,9 +70,12 @@ const note = async (page, label) => {
 };
 const shot = async (page, name) => { await page.waitForTimeout(900); await page.screenshot({ path: path.join(OUT, `${name}.png`) }); };
 
-const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
+const launchBrowser = () => chromium.launch({ ...browserExecutable(), args: browserArgs() });
+let browser = await launchBrowser();
+// CI rasterises the phone in software. Keep its CSS viewport and touch/route behaviour at one physical pixel per CSS pixel.
+const phoneScreen = { viewport: { width: 412, height: 915 }, deviceScaleFactor: GPU ? 2 : 1, hasTouch: true, isMobile: true };
 const context = await browser.newContext({
-  viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+  ...phoneScreen,
   serviceWorkers: 'allow',
 });
 /* The words in the pills the map paints on its last frame: the recommended shot's
@@ -81,13 +103,24 @@ const problems = [];
 /* This harness also runs against the static dist server, where the cloud
    account module probes for an optional Worker once on startup. */
 const localHealth = new URL('/api/health', BASE);
+let offline = false;
 function consoleFailure(message) {
+  const url = message.location().url;
+  if (message.type() !== 'error') return null;
+  if (url.startsWith('https://api.open-meteo.com/v1/forecast?')
+    && /^Failed to load resource: the server responded with a status of 429\b/.test(message.text())) {
+    console.log('Open-Meteo limited live weather (HTTP 429); the map uses its saved reading when available.');
+    return null;
+  }
+  if (offline && /ERR_INTERNET_DISCONNECTED/.test(message.text()) &&
+    [localHealth.href, new URL('/registerSW.js', BASE).href, 'https://api.open-meteo.com'].some(resource => url === resource || url.startsWith(resource + '/'))) return false;
   const staticProbe = ['127.0.0.1', 'localhost'].includes(localHealth.hostname)
     && message.location().url === localHealth.href && /404|ERR_INTERNET_DISCONNECTED/.test(message.text());
-  return message.type() === 'error' && !staticProbe;
+  return staticProbe ? null : `${message.text()} (${url.split('?')[0]})`;
 }
 page.on('console', message => {
-  if (consoleFailure(message)) problems.push(message.text());
+  const failure = consoleFailure(message);
+  if (failure) problems.push(failure);
   if (args.includes('--trace') && ['error', 'warning'].includes(message.type())) console.log(message.text(), message.location().url);
 });
 page.on('pageerror', error => {
@@ -95,7 +128,7 @@ page.on('pageerror', error => {
   if (args.includes('--trace')) console.log(error);
 });
 const refused = [];
-page.on('requestfailed', request => refused.push(request.url()));
+page.on('requestfailed', request => refused.push(`${request.failure()?.errorText} ${request.url()}`));
 
 await page.goto(`${BASE}?bana=${SLUG}&karta=1&hal=3`, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => globalThis.V3DMap);
@@ -135,10 +168,10 @@ const fixCoordinates = async point => page.evaluate(([x, z]) => {
   }
   return [lat, lon];
 }, point);
-const toLatLon = (share, side = 0) => fixCoordinates([
-  walk.tee[0] + (walk.green[0] - walk.tee[0]) * share + side,
-  walk.tee[1] + (walk.green[1] - walk.tee[1]) * share,
-]);
+const playedLine = [walk.playedTee, ...walk.line.slice(1)];
+const routeLength = polyLen(playedLine);
+const routePoint = share => pointAlongLine(playedLine, share * routeLength);
+const toLatLon = share => fixCoordinates(routePoint(share));
 async function onPoint(point) {
   const coords = await fixCoordinates(point);
   await page.evaluate(([lat, lon]) => V3DMap.fix(lat, lon, 5), coords);
@@ -160,10 +193,10 @@ function outsideGreen(margin) {
 }
 const approach = outsideGreen(2);
 
-const expected = async share => page.evaluate(([from, to, t]) => {
-  const x = from[0] + (to[0] - from[0]) * t, z = from[1] + (to[1] - from[1]) * t;
-  return Math.hypot(to[0] - x, to[1] - z);
-}, [walk.tee, walk.green, share]);
+const expected = share => {
+  const [x, z] = routePoint(share);
+  return Math.hypot(walk.green[0] - x, walk.green[1] - z);
+};
 
 const fixAt = async share => {
   const [lat, lon] = await toLatLon(share);
@@ -186,16 +219,19 @@ const guidance = () => page.evaluate(() => {
     shots: V3DMap.shots().length,
   };
 });
-async function checkGuidance(mode, message) {
-  await page.waitForFunction(wanted => {
+async function checkGuidance(mode, message, expectedOrigin = null) {
+  await page.waitForFunction(({ wanted, expected }) => {
     const g = V3DMap.state.guidance;
     const list = document.querySelector('[data-wheel-list]');
     const centred = list.children[Math.round(list.scrollTop / list.firstElementChild.offsetHeight)];
-    return g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
+    // Close GPS fixes can retain the previous completed plan while the next is calculated.
+    const atFix = !expected || (g?.origin && Math.hypot(g.origin[0] - expected[0], g.origin[1] - expected[1]) < 0.05);
+    return atFix && g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
       && list.querySelector('[aria-selected="true"]')?.dataset.club === g.recommendedClub.id;
-  }, mode, { timeout: 60000 }).catch(async error => {
+  }, { wanted: mode, expected: expectedOrigin }, { timeout: 60000 }).catch(async error => {
     const g = await guidance();
-    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}`, { cause: error });
+    const position = expectedOrigin ? ` GPS ${g.player}, plan ${g.origin}, expected ${expectedOrigin}.` : '';
+    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}${position}`, { cause: error });
   });
   const g = await guidance(), first = g.legs[0], club = g.recommendedClub;
   expect(samePoint(g.origin, g.player) && samePoint(first?.from, g.origin) && samePoint(first?.point, g.target),
@@ -210,6 +246,10 @@ async function checkGuidance(mode, message) {
 
 await note(page, 'before fix');
 const shotsBeforeGuidance = await page.evaluate(() => V3DMap.shots().length);
+if (scenario === 'offline') {
+  await checkSavedCourse();
+  await finishRun();
+}
 await fixAt(0.25);
 await note(page, 'fix 1');
 const strip = () => page.evaluate(() => {
@@ -235,7 +275,7 @@ const late = await midNumber(), wantLate = await expected(0.75);
    walk used for measuring the two green numbers can cross rough on a dogleg. */
 if (SLUG === 'upsala') {
   // This point is 7.9 m inside mapped water on Upsala's third hole.
-  await fixAt(0.92);
+  await standAt(walk.tee.map((v, i) => v + (walk.green[i] - v) * 0.92));
   const wet = await guidance();
   expect(wet.status === 'blocked' && wet.target === null && wet.legs.length === 0 && wet.dot == null,
     'a GPS fix in the mapped water has no invented target, route or club recommendation');
@@ -459,10 +499,17 @@ const green = await page.evaluate(() => ({ view: V3DMap.state.greenView, distanc
 expect(green.view && green.distance < 250 && green.marked === 'true', `the numbers open the green (from ${Math.round(green.distance)} m)`);
 expect(green.lines > 100 && green.pulses > 20, `and lay the greengrid over it, ${Math.round(green.pulses)} pulses`);
 expect(/^Snitt \d/.test(await page.textContent('[data-hole-facts]')) && await page.isVisible('[data-legend]'), `with its slopes in words: ${await page.textContent('[data-hole-facts]')}`);
-const gridFrames = (await page.evaluate(() => V3DMap.stats().frames));
-await page.waitForTimeout(1000);
-const gridRate = (await page.evaluate(() => V3DMap.stats().frames)) - gridFrames;
-expect(gridRate > 8, `its pulses run on their own (${gridRate} frames in a second)`);
+const gridStart = await page.evaluate(() => ({ frames: V3DMap.stats().pulseFrames, time: performance.now() }));
+if (GPU) {
+  await page.waitForTimeout(1000);
+} else {
+  // Count successful pulse-only draws. A static green or unrelated tile repaint cannot satisfy this check.
+  await page.waitForFunction(first => V3DMap.stats().pulseFrames >= first + 3, gridStart.frames,
+    { timeout: 10000, polling: 100 }).catch(error => { if (error.name !== 'TimeoutError') throw error; });
+}
+const gridSample = await page.evaluate(start => ({ frames: V3DMap.stats().pulseFrames - start.frames,
+  seconds: (performance.now() - start.time) / 1000 }), gridStart);
+expect(gridSample.frames >= (GPU ? 9 : 3), `its green pulses redraw on their own (${gridSample.frames} pulse frames in ${gridSample.seconds.toFixed(2)} s)`);
 await shot(page, 'green');
 await page.click('[data-green]');
 await settled(page);
@@ -542,6 +589,10 @@ async function logShot() {
   await page.waitForTimeout(250);
 }
 expect(await page.isVisible('[data-wheel]'), 'the club wheel is always on screen');
+// Start far enough back for two measured strokes and a walk from the second lock to the green.
+const startOfShot = routePoint(0.5);
+const endOfShot = routePoint(0.75);
+await standAt(startOfShot);
 await page.evaluate(() => V3DMap.invalidate());
 await page.waitForTimeout(900);
 const rested = await wheelState();
@@ -553,20 +604,68 @@ expect(first.count === logged + 1 && first.open.club === rested.chosen, 'Logga s
 expect(await page.isVisible('[data-locked]'), 'and says so');
 await page.click('[data-locked-undo]');
 expect((await wheelState()).count === logged, 'Ångra takes it back');
+await page.click('[data-club-grid-btn]');
+const grid = page.locator('[data-club-grid]');
+const gridClubs = grid.locator('.map-club-grid-item');
+const wheelBag = await wheelList.evaluate(list => new Set([...list.children].map(row => row.dataset.club)).size);
+expect(await gridClubs.count() === wheelBag && await grid.locator('.is-putter').count() === 1
+  && await grid.locator('[aria-pressed="true"]').count() === 1,
+  'Alla klubbor opens the full bag with one current club and a separate putter');
+const choice = grid.locator('.map-club-grid-item:not(.is-putter)[aria-pressed="false"]').first();
+const choiceName = await choice.locator('b').textContent();
+const choiceBox = await choice.boundingBox();
+await choice.click();
+const selected = await wheelState();
+expect(!await grid.isVisible() && selected.chosen !== rested.chosen && selected.count === logged
+  && choiceBox.width >= 44 && choiceBox.height >= 44, 'a thumb-sized grid choice changes the wheel without logging a shot');
+await page.click('[data-club-grid-btn]');
+expect(await grid.locator('[aria-pressed="true"] b').textContent() === choiceName, 'the grid remembers the club the player picked');
+await page.keyboard.press('Escape');
+expect(!await grid.isVisible() && await page.locator('[data-club-grid-btn]').evaluate(b => b === document.activeElement),
+  'Escape closes the club grid and returns keyboard focus');
 await logShot();
+expect((await wheelState()).open.club === selected.chosen, 'Logga slag records the club chosen from the grid');
 await logShot();
 expect(await page.isVisible('[data-same]') && (await wheelState()).count === logged + 1, 'a second Logga on the same spot asks what happened');
 await page.click('[data-same-out]');
 const retaken = await page.evaluate(() => V3DMap.shots().slice(-2).map(shot => shot.outcome));
 expect(retaken[0] === 'out' && retaken[1] === 'open', 'out of bounds goes again from the same spot, a stroke on');
-await fixAt(0.9);
+const expectedShot = Math.hypot(endOfShot[0] - startOfShot[0], endOfShot[1] - startOfShot[1]);
+await standAt(endOfShot);
 await page.waitForTimeout(400);
 expect(/\d+ m/.test(await page.textContent('[data-wheel-hint]')), `the shot's length counts up on the walk: ${await page.textContent('[data-wheel-hint]')}`);
 await logShot();
 const landed = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { outcome: shot.outcome, metres: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
-expect(landed.outcome === 'played' && landed.metres > 20, `the next lock ends the shot, at ${Math.round(landed.metres)} m`);
+expect(landed.outcome === 'played' && expectedShot > 20 && Math.abs(landed.metres - expectedShot) < 1,
+  `the next lock ends the shot, at ${landed.metres.toFixed(1)} m between fixes ${expectedShot.toFixed(1)} m apart`);
 expect(/\d+ m/.test(await page.textContent('[data-locked-text]')), `and the player sees what it did: ${await page.textContent('[data-locked-text]')}`);
 /* The wrong club, found out later. */
+const penaltyShots = () => page.evaluate(() => JSON.parse(localStorage.getItem('banvy-map-shots-v1')).shots
+  .filter(shot => shot.round === V3DMap.round().id && shot.hole === V3DMap.state.playing)
+  .map(({ at, club, from, to, outcome, penalty = 0 }) => ({ at, club, from, to, outcome, penalty })));
+const beforeDrop = await penaltyShots();
+const previous = beforeDrop.at(-2);
+const expectedPenalties = (shots, target, amount) => shots.map(shot => shot.at === target.at
+  ? { ...shot, penalty: shot.penalty + amount } : shot);
+await page.click('[data-drop-toggle]');
+const drop = page.locator('[data-drop-panel]');
+expect(await drop.isVisible() && /Gäller slag/.test(await drop.locator('[data-drop-summary]').textContent())
+  && await drop.locator('[data-drop-one]').evaluate(b => b === document.activeElement),
+  'the one-tap Slag & dropp card opens on the playing hole with Dropp / Vatten focused');
+await drop.locator('[data-drop-one]').click();
+expect(!await drop.isVisible() && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 1)),
+  'a water drop at the new ball adds one to the preceding played stroke and preserves the open stroke and GPS geometry');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'Ta bort plikt removes just that penalty');
+await drop.locator('[data-drop-two]').click();
+expect(JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforeDrop, previous, 2)),
+  'the fairway drop records two penalty strokes on the same saved shot');
+await page.click('[data-drop-toggle]');
+await drop.locator('[data-drop-clear]').click();
+await page.keyboard.press('Escape');
+expect(!await drop.isVisible() && await page.locator('[data-drop-toggle]').evaluate(b => b === document.activeElement)
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(beforeDrop), 'closing the card returns focus and preserves the restored shot record');
 const logRow = await page.evaluate(() => { const shot = V3DMap.shots().at(-2); return { club: shot.club, length: Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) }; });
 await page.click('[data-hole-text]');
 await page.waitForSelector('[data-shots] button.map-shot');
@@ -597,7 +696,13 @@ const greenCentre = await page.evaluate(() => V3DMap.course.holes[V3DMap.state.h
 await onPoint(greenCentre);
 await page.waitForTimeout(900);
 const onGreen = await wheelState();
-expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter', 'on the green the wheel turns to the putter by itself');
+const greenFix = await page.evaluate(() => {
+  const { course, state } = V3DMap, { origin, source, status, mode, target, recommendedClub } = state.guidance;
+  return { viewed: state.hole, played: state.playing, approximate: course.greensApproximate, player: state.player?.point,
+    origin, source, status, mode, target, recommended: recommendedClub?.id, shots: V3DMap.shots().slice(-1) };
+});
+expect(onGreen.suggested === 'putter' && onGreen.chosen === 'putter',
+  `on the green the wheel turns to the putter by itself (${JSON.stringify({ greenCentre, ...greenFix })})`);
 await logShot();
 expect(await page.isVisible('[data-prompt]'), 'the putter asks for the putts');
 await page.reload({ waitUntil: 'domcontentloaded' });
@@ -606,6 +711,12 @@ await settled(page);
 expect(await page.isVisible('[data-putts-key="2"]')
   && await page.getAttribute('[data-prompt]', 'data-asked') === String(played), 'reload restores the pending putt count for the played hole');
 await onPoint(greenCentre);
+const beforePuttPenalty = await penaltyShots();
+const lastApproach = beforePuttPenalty.findLast(shot => shot.club !== 'putter' && shot.outcome !== 'out');
+await page.click('[data-prompt-penalty]');
+expect(await page.isVisible('[data-putts-key="2"]') && /plikt/.test(await page.textContent('[data-prompt-title]'))
+  && JSON.stringify(await penaltyShots()) === JSON.stringify(expectedPenalties(beforePuttPenalty, lastApproach, 1)),
+  'the restored putting prompt adds one to the last approach, keeps the putter untouched and stays open for the putt count');
 await page.click('[data-putts-key="2"]');
 const written = await page.evaluate(() => ({ score: V3DMap.round().scores[V3DMap.state.hole], tally: V3DMap.shots().filter(shot => shot.hole === V3DMap.state.hole && shot.round === V3DMap.round().id).length }));
 expect(written.score.putts === 2 && written.score.strokes === card.par + 1, `and the score entered by hand stays: ${written.score.strokes}, with the log at ${written.tally}`);
@@ -681,9 +792,18 @@ await page.click('[data-clubs-back]');
 expect(await page.isVisible('[data-menu-sheet]'), 'the picker goes back to Meny');
 await page.click('[data-menu-sheet] [data-close]');
 expect(!(await page.isVisible('[data-menu-sheet]')), 'and Meny closes');
+// The previous fix may expire ten seconds into the tour. Its one status repaint is real.
+// Deliver the same stationary position so this interval measures the cost of the light alone.
+await page.evaluate(() => V3DMap.refix());
+await settled(page);
+await page.waitForFunction(() => {
+  const { busy, framePending } = V3DMap.stats();
+  return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening;
+}, null, { timeout: 5000, polling: 'raf' });
 const stillDrawing = await page.evaluate(() => V3DMap.stats().frames);
 await page.waitForTimeout(1500);
-expect((await page.evaluate(() => V3DMap.stats().frames)) === stillDrawing, 'a light costs nothing while nothing moves');
+const lightFrames = (await page.evaluate(() => V3DMap.stats().frames)) - stillDrawing;
+expect(lightFrames === 0, `a light costs nothing while nothing moves (${lightFrames} frames in 1.5 s)`);
 
 /* ---- on its side, the widest view of a hole: the map has to come to rest ---- */
 await page.setViewportSize({ width: 800, height: 360 });
@@ -717,11 +837,6 @@ expect(restored.patches > 0 && restored.patches < 120, `the map redraws after a 
 const view = restored.camera;
 expect(['x', 'y', 'z', 'distance', 'bearing', 'tilt'].every(key => Number.isFinite(view[key])), `the camera survives it ${JSON.stringify(view)}`);
 
-/* ---- no signal ---- */
-await pickView('course');
-await settled(page);
-await checkSavedCourse();
-
 /* ---- a tab lost in the pocket ---- */
 await context.grantPermissions(['geolocation']);
 const playedBeforeReload = await page.evaluate(() => V3DMap.state.playing);
@@ -735,6 +850,28 @@ expect(await page.getAttribute('[data-gps]', 'aria-pressed') === 'true', 'and wi
 
 /* ---- what a course link opens ---- */
 const isMap = target => target.evaluate(() => document.body.classList.contains('course-map'));
+async function detailedBoot(tab, entry) {
+  const started = Date.now();
+  // The detailed boot gate allows seven minutes for a cold software renderer. Prove real terrain
+  // progress within the original two minutes, then wait for the renderer's first completed frame.
+  const budget = GPU ? 120000 : 420000;
+  try {
+    await tab.waitForFunction(() => parseFloat(document.querySelector('#bar i')?.style.width) >= 16 ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null, { timeout: 120000 });
+    await tab.waitForFunction(() => globalThis.V3D && document.querySelector('#boot.done') ||
+      globalThis.V3DMap || document.querySelector('#bootRecovery:not([hidden])'), null,
+    { timeout: Math.max(1, budget - (Date.now() - started)) });
+  } catch (cause) {
+    const state = await tab.evaluate(() => ({
+      mode: document.querySelector('#bootMode')?.textContent,
+      phase: document.querySelector('#bmsg')?.textContent,
+      progress: document.querySelector('#bar i')?.style.width,
+    }));
+    throw new Error(`${entry} on ${SLUG} did not finish its detailed first frame: ${JSON.stringify(state)}`, { cause });
+  }
+  const ready = await tab.evaluate(() => Boolean(globalThis.V3D && document.querySelector('#boot.done') && !globalThis.V3DMap));
+  expect(ready, `${entry} renders the detailed course's first frame (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+}
 const phone = await context.newPage();
 await phone.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
 await phone.waitForFunction(() => document.body.classList.contains('course-map') || Boolean(globalThis.V3D), null, { timeout: 60000 });
@@ -743,28 +880,39 @@ await phone.waitForSelector('[data-full][href]', { state: 'attached', timeout: 6
 const detailed = new URL(await phone.getAttribute('[data-full]', 'href'), BASE).href;
 expect(detailed.includes(`bana=${SLUG}`) && detailed.includes('karta=0'), `the 3D button says so: ${detailed}`);
 await phone.goto(detailed, { waitUntil: 'domcontentloaded' });
-await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(phone)) && await phone.evaluate(() => Boolean(globalThis.V3D)), 'the 3D button opens the detailed course on a phone, and stays there');
-await phone.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'domcontentloaded' });
-await phone.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(phone)), 'a link that asks for the player still gets it on a phone');
+await detailedBoot(phone, 'the 3D button on a phone');
+await phone.close();
+// Open the historical bookmark independently of the first engine's WebGL context and ongoing terrain requests.
+const bookmark = await context.newPage();
+await bookmark.goto(`${BASE}?bana=${SLUG}&det=1&gl=1`, { waitUntil: 'commit' });
+await bookmark.locator('#bootMode:not([hidden])').waitFor({ state: 'attached', timeout: 60000 });
+if (GPU) await detailedBoot(bookmark, 'the direct detailed link on a phone');
+const legacyCourse = new URLSearchParams(new URL(await bookmark.locator('#bootReturn').getAttribute('href'), BASE).hash.split('?')[1]);
+expect(!(await isMap(bookmark)) && await bookmark.locator('#bootMode').textContent() === 'Detaljerad 3D'
+  && legacyCourse.get('bana') === SLUG && legacyCourse.get('lage') === '3d',
+  'a direct detailed link selects the same detailed course on a phone');
+await bookmark.close();
 /* Since 27 November the start menu is one lobby of clubs, and a club opens its own page in
    the golfer's last mode, else the device's (Lätt 3D on a phone, checked on a fresh phone
    below). This phone has just used the detailed course. */
-await phone.goto(BASE, { waitUntil: 'domcontentloaded' });
-await phone.locator('#home .home-club').first().click({ timeout: 60000 });
-await phone.locator('#courseSheet[open]').waitFor();
-expect(await phone.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
-  && await phone.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
-await phone.close();
+const lobby = await context.newPage();
+await lobby.goto(BASE, { waitUntil: 'domcontentloaded' });
+await lobby.locator('#home .home-club').first().click({ timeout: 60000 });
+await lobby.locator('#courseSheet[open]').waitFor();
+expect(await lobby.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed'
+  && await lobby.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'the phone start menu offers the detailed course as a mode of its own, and keeps the one last used');
+await context.close();
 /* ---- a round, from the first tap to the last ---- */
 const roundContext = await browser.newContext({
-  viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+  ...phoneScreen,
   permissions: ['geolocation'], geolocation: { latitude: 59.5675, longitude: 16.8684 },
 });
 const golfer = await roundContext.newPage();
 const golferProblems = [];
-golfer.on('console', message => { if (consoleFailure(message)) golferProblems.push(message.text()); });
+golfer.on('console', message => {
+  const failure = consoleFailure(message);
+  if (failure) golferProblems.push(failure);
+});
 golfer.on('pageerror', error => golferProblems.push(error.message));
 /* Since 7-8 November the bare route is the start menu: standing at a course, with the
    position allowed, it offers that course's round, and the map's list leads with it. */
@@ -933,9 +1081,18 @@ const panel = () => golfer.evaluate(() => { const { backgroundColor, color } = g
 await golfer.click('[data-menu-tab="visning"]');
 /* Since 27 November Skärmläge is Dag, Auto or Natt, at the head of Meny. */
 await golfer.locator('[data-sun-mode="dag"]').click();
-await golfer.waitForTimeout(350);
+// The panel transitions its ink and background on painted frames; a busy software renderer can paint after the tap has returned.
+const daylight = await golfer.waitForFunction(() => {
+  const choice = document.querySelector('[data-sun-mode="dag"]');
+  const style = getComputedStyle(document.querySelector('.map-green'));
+  return choice.getAttribute('aria-pressed') === 'true'
+    && style.backgroundColor === 'rgb(255, 255, 255)' && style.color === 'rgb(0, 0, 0)';
+}, null, { timeout: 10000, polling: 100 }).then(() => true, error => {
+  if (error.name !== 'TimeoutError') throw error;
+  return false;
+});
 const sunny = await panel();
-expect(sunny.backgroundColor === 'rgb(255, 255, 255)' && sunny.color === 'rgb(0, 0, 0)', 'Solläge is black on white');
+expect(daylight, `Solläge is black on white (${sunny.color} on ${sunny.backgroundColor}, ${sunny.classes})`);
 await golfer.locator('[data-left]').click();
 await golfer.waitForTimeout(100);
 expect((await panel()).left < 60, 'the wheel goes to the other hand');
@@ -981,20 +1138,51 @@ expect(/"round-started"/.test(log) && /"phone"/.test(log) && !/latitude|longitud
 expect(golferProblems.length === 0, `the whole round without a console error${golferProblems[0] ? `: ${golferProblems[0]}` : ''}`);
 await roundContext.close();
 
-const desktopContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-const desktop = await desktopContext.newPage();
+const desktopViewport = { width: 1280, height: 720 };
+let desktopContext = await browser.newContext({ viewport: desktopViewport });
+let desktop = await desktopContext.newPage();
 await desktop.goto(`${BASE}?bana=${SLUG}`, { waitUntil: 'domcontentloaded' });
-await desktop.waitForFunction(() => document.body.classList.contains('course-map') || globalThis.V3D, null, { timeout: 120000 });
-expect(!(await isMap(desktop)), 'a computer still opens the detailed course');
+await detailedBoot(desktop, 'a plain course link on a computer');
+// Software Stadium took 241 s for its first desktop frame, then blocked even
+// document commit for 90 s. Reopen this visitor's actual saved browser state
+// after releasing the software renderer. Hardware takes the same-tab journey.
+if (!GPU) {
+  await desktop.evaluate(() => window.V3D.harness().renderer.setAnimationLoop(null));
+  const storageState = await desktopContext.storageState();
+  const savedOrigin = storageState.origins.find(item => item.origin === new URL(BASE).origin);
+  expect(savedOrigin?.localStorage.some(item => item.name === 'banvy-last-mode' && item.value === 'detailed'),
+    'the real desktop visit saved its Detailed preference before closing');
+  await browser.close();
+  browser = await launchBrowser();
+  desktopContext = await browser.newContext({ viewport: desktopViewport, storageState });
+  desktop = await desktopContext.newPage();
+}
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
-await desktop.goto(BASE, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
-expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1, 'every club\'s page on a computer offers Lätt 3D');
+async function openDesktopClub(url) {
+  const started = Date.now();
+  const first = desktop.locator('#home:visible .home-club:visible').first();
+  try {
+    // On the hosted software renderer a real Stadium frame took 157 s. Wait for
+    // the replacement document, then prove the action the golfer actually needs.
+    await desktop.goto(url, { waitUntil: 'commit', timeout: 90000 });
+    await first.click({ timeout: 60000 });
+    await desktop.locator('#courseSheet[open]').waitFor();
+    console.log(`Desktop club chooser opened ${url} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+  } catch (cause) {
+    const state = await desktop.evaluate(() => ({
+      url: location.href, ready: document.readyState, visibility: document.visibilityState,
+      hub: document.body.classList.contains('hub'), clubs: document.querySelectorAll('#home .home-club').length,
+      sheet: !!document.querySelector('#courseSheet[open]'),
+    })).catch(() => ({ url: desktop.url() }));
+    throw new Error(`Desktop could not choose a club after opening ${url}: ${JSON.stringify(state)}`, { cause });
+  }
+}
+await openDesktopClub(BASE);
+expect(await desktop.locator('#courseSheet [name="cs-mode"][value="map"]').count() === 1 &&
+  await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'detailed',
+  'every club\'s page on a computer offers Lätt 3D and remembers the detailed visit');
 /* Since 27 November #karta leads to the one lobby, and a club chosen there opens in Lätt 3D. */
-await desktop.goto(`${BASE}#karta`, { waitUntil: 'domcontentloaded' });
-await desktop.locator('#home .home-club').first().click({ timeout: 60000 });
-await desktop.locator('#courseSheet[open]').waitFor();
+await openDesktopClub(`${BASE}#karta`);
 expect(await desktop.locator('#courseSheet [name="cs-mode"]:checked').inputValue() === 'map' && /lage=karta/.test(desktop.url()),
   'the catalogue keeps the selected mode visible while choosing a club');
 await desktopContext.close();
@@ -1003,14 +1191,8 @@ await finishRun();
 
 async function finishRun() {
   console.log(refused.length ? `requests refused: ${[...new Set(refused)].slice(0, 8).join(' ')}` : 'no requests refused');
-  /* The service worker is already active offline. The shell can reopen without
-     its registration loader, a network forecast or the optional cloud probe. */
-  const harmless = refused.length > 0 && refused.every(url =>
-    url.endsWith('/registerSW.js') || url.includes('api.open-meteo.com') || url === localHealth.href);
-  if (harmless) problems.splice(0, problems.length, ...problems.filter(text => !text.includes('ERR_INTERNET_DISCONNECTED')));
   expect(!problems.length, `no console errors${problems.length ? `: ${problems.slice(0, 4).join(' | ')}` : ''}`);
   await browser.close();
-  await receipt?.finish(failures);
   process.exit(failures.length ? 1 : 0);
 }
 
@@ -1022,18 +1204,17 @@ async function checkSavedCourse() {
   await saved;
   const held = await page.evaluate(async () => (await (await caches.open('banvy-map-offline-v1')).keys()).length);
   expect(held > 20, `the course is saved (${held} files)`);
-  const worker = await page.evaluate(async () => {
-    const registration = await navigator.serviceWorker?.ready;
-    return Boolean(registration?.active);
-  });
+  const worker = await page.waitForFunction(async () => Boolean((await navigator.serviceWorker?.getRegistration())?.active),
+    null, { timeout: 15000 }).then(() => true, () => false);
   if (worker) {
     await page.waitForTimeout(1500);
+    offline = true;
     await context.setOffline(true);
     await page.goto(`${BASE}?bana=${SLUG}&karta=1&hal=9`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => globalThis.V3DMap, null, { timeout: 30000 });
     await settled(page);
-    const offline = await page.evaluate(() => V3DMap.stats());
-    expect(offline.failures === 0 && offline.metreTiles > 0, `a saved course opens with no signal, on 1 m tiles (${offline.metreTiles} tiles, ${offline.failures} failures)`);
+    const stats = await page.evaluate(() => V3DMap.stats());
+    expect(stats.failures === 0 && stats.metreTiles > 0, `a saved course opens with no signal, on 1 m tiles (${stats.metreTiles} tiles, ${stats.failures} failures)`);
     await page.evaluate(() => V3DMap.goHole(3, { fly: false }));
     if (await page.evaluate(() => V3DMap.state.playing !== 3)) {
       await page.click('[data-hole-text]');
@@ -1041,13 +1222,15 @@ async function checkSavedCourse() {
       if (await page.isVisible('[data-prompt]')) await page.click('[data-prompt-close]');
     }
     await standAt(approach);
-    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal');
-    await standAt(outsideGreen(1));
-    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline');
+    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal', approach);
+    const nextFix = outsideGreen(1);
+    await standAt(nextFix);
+    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline', nextFix);
     expect(!samePoint(offlineApproach.origin, offlineWalk.origin) && offlineApproach.shots === offlineWalk.shots,
       'walking offline recalculates guidance and preserves the shot log');
     await shot(page, 'offline');
     await context.setOffline(false);
-  } else if (receipt) expect(false, 'the complete field check requires the offline service worker');
+    offline = false;
+  } else if (scenario === 'offline') expect(false, 'the complete field check requires the offline service worker');
   else console.log('skip offline check: no service worker on this server');
 }

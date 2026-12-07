@@ -220,9 +220,34 @@ one change with one bake:
   diagnosis took 5.6 seconds for twelve grounds on 6 December. The release
   readiness check additionally verifies the selected routing's map and prepared bytes.
 
+- Use the authored line of play when walking a simulated round. At Bro Hof Stadium,
+  walking straight across a dogleg gave the wrong reference distance. At Tjusta,
+  the last fix on hole 3 was only 13 m from the previous shot and the player's
+  15 m club lock correctly kept the selected club. Space the shots along the
+  routed hole and check the displayed club, selected wheel row and score after reload.
+  Run an independent offline visit even when the round fails.
+- A stationary GPS fix can expire during a nominal idle test. A recorded animation
+  frame on the published map came from guidance expiry. Renew the same position,
+  let pending map work settle, then count frames over the full 1.5 s idle period.
+  Keep the zero-frame requirement and test expiry separately.
+- Bind a reviewed crown generation to its actual candidate and benchmark. Bro Hof's
+  historical publication decision still covers its original trees. A changed
+  generation, including a reintroduced flagpole, needs its own matching evidence.
+
 - **Read the photographs behind the labels.** A Tjusta image captioned as the clubhouse terrace shows an inside stair. A differently labelled official photo shows the deck and another shows the open range shelter. The old practice page's unrelated-looking image filename leads to the outdoor mats. Side-specific comparison caught glazing that disappeared into the shelter wall. Count individual mat stations using the orthophoto and keep the count distinct from an estimate of their spacing. Tjusta's fifteen measured locations are shared by both modes. Keep the fourth short-game target pending until a source locates it. [Facility stage](../tools/facility-pipeline/README.md)
 
 - **Isolate the object behind a visual observation.** The Tjusta 13 blind sheet appeared to show two pines without needles from the approach. Removing each identified crown individually showed visible needles on both at the original 87.08 m and current 80 m distances. The apparent sparseness remains a visual question. The same procedure detected a deliberately missing crown on the Bro Hof control. On Tjusta 12 the undraped water renderer reproduced two long gaps and left a real dry land interval intact. Use the fixed cameras and measured controls when reviewing new player output. [Measurements and reproduction](course-visual-review.md#measured-render-comparisons)
+
+- **Date the evidence at the disputed feature.** Tjusta's DTM tile contains a 2025 update, but the per-area source polygons put every square metre of six new bunkers in the April 2021 survey. The independent June 2025 stereo model is catalogued; reading its raster requires a separate product entitlement. Six cross-sections through the first fairway show gradual native and published heights under the lateral mapping fault. [Source lineage](../geo_data/course-v2/tjusta/acquisition/bunker-survey.json)
+- **Score current crowns in a harvested stand.** Two logged Tjusta plots supplied 41 of the first tree detector's 52 extra crowns. A latest-photo filter removed 27 extras on the spent training windows without losing a match. On seven different holes it removed one extra and one true crown, reaching 90.8% precision and 72.5% recall. Both failed rounds stay available with dated images, disjoint reference windows, hashes and the exact gate. [Tree and height review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/README.md)
+
+### 6 December 2026. A visual verdict and a retained placement decision
+
+Tjusta's automatic staging path could produce correct review pictures while its final release skipped the measured placement decision. Advisory and mandatory admission now read the active held-out result for grounds with a formally retained gate. A changed or missing scored file blocks publication. A new qualifying round can clear the hold when the frozen detector, disjoint source windows, reviewed placements and released tree records agree. Bro Hof retains its generation-specific historical decision. Local preview remains available while a builder obtains current canopy evidence or evaluates a new method on fresh plots.
+
+The final placements also undergo the original one-to-one crown match on that frozen sample. Reviewing out too many genuine trees can undo a detector's measured recall even when the candidate CSV and the served tiles agree byte for byte. The regression ships a 39-match, one-extra and one-miss trial, then removes 39 placements from both the table and the tiles. The original 97.5% precision and recall remain in its benchmark. The reduced course fails release with one match and 2.5% recall. This checks downstream changes against existing marks and does not create another independent trial.
+
+The Worker deploy runs independently of the course-production workflow. Checking only the current push would miss an inadmissible course followed by an unrelated commit. The deploy now checks every retained ground against the course currently served before it applies migrations or uploads assets. An identical served population and physical course can stay online through a UI change. New deployments and changed courses need their own evidence. The deployed `course-placement-release.json` carries the retained decision dates and benchmark pins through later pushes and manual deployments.
 
 - **Report the evidence needed for reference qualification.** Tjusta and Bro Hof had recorded release decisions while their current source manifests still required
 independent survey controls. The map bake verified the number of campus parts without establishing who
@@ -234,6 +259,17 @@ or an owner decision. An unpublished ground keeps an explicit missing candidate 
 The Tjusta 15 release sheet drew blue through the first 24 m of a recorded agricultural ditch. Independent flights showed turf up to the headwall. Both field modes respected the crossing. The mapping review had coloured every stream alike and used the retained pond shapes before tracing. Preparing a source overlay now reads the finished pack's water, islands and measured banks. The photograph labels contextual drains separately, and a pixel test covers the wet and dry sections of a crossing.
 
 Two course rehearsals started 26 ms apart on 6 December and both selected `rh-1206T214432`. One reported an index lock. The surviving path resolved to a third commit. Rehearsals now reserve short paths atomically and record the actual Git commit and tree in the reserved checkout before and after the steps. Reference qualification rejects a successful receipt without those two observations. [Clean rehearsal](../tools/course-rehearsal.mjs)
+
+### Timing the hosted field tour, 6 December 2026
+
+In [the Stadium field tour](https://github.com/olovmelander/olovs-hemsida/actions/runs/47699683743),
+the hosted software renderer completed the phone and desktop Detailed frames in 119 and 241 seconds.
+Chromium then took over 90 seconds to begin the next desktop document. For the software catalogue check,
+the tour closes Chromium and reopens the actual visitor’s saved profile state before clicking both club modes.
+A local D1 replay started in map mode, drew the desktop Detailed frame in 67 seconds, and reopened the
+two club choices in 0.8 and 0.9 seconds. Hardware still exercises the same-tab return.
+
+The full hosted release job on the verified field change took 48 min 10 s. Stadium?s round and offline circuit used 11 min 04 s, Tjusta?s 7 min 31 s and Veckefj?rden?s 9 min 02 s. Within those circuits, the real phone and desktop Detailed first frames took 79/134 s, 59/84 s and 83/105 s respectively. These are elapsed runner times. The subsequent application revision changed the map and club controls and needs its own circuit. [Timed release run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47705462410)
 
 ### First pictures of the unprepared candidate, 6 December 2026
 

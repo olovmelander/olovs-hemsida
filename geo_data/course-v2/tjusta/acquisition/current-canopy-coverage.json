@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "result": "No newer wall-to-wall surface or measured individual-crown inventory was found. Three independent 2025–26 spaceborne passes gave canopy measurements along narrow tracks. Their support is too broad for crown-centre or individual-height validation.",
+  "bounds": {
+    "epsg3006": [
+      668046.5,
+      6608863.571,
+      670407.512,
+      6612334.5
+    ],
+    "wgs84Query": [
+      17.975,
+      59.58,
+      18.022,
+      59.619
+    ],
+    "basis": "Union of the registered airborne intake and canopy pilot bounds, with a conservative geographic envelope for services accepting longitude/latitude."
+  },
+  "forestry": {
+    "provider": "Skogsstyrelsen and Lantmäteriet",
+    "product": "Trädhöjd Laserdata skog, 1 m raster of height above ground in decimetres",
+    "source": "https://www.skogsstyrelsen.se/e-tjanster-och-kartor/karttjanster/skogliga-grunddata/",
+    "specification": "https://skogsstyrelsen.se/globalassets/sjalvservice/karttjanster/geodatatjanster/teknisk-beskrivning/raster-tradhojd-laserdata-skog---teknisk-beskrivning.pdf",
+    "rights": "Skogsstyrelsen lists CC0 as the default for its own geodata. The Lantmäteriet source point cloud has its own attribution terms.",
+    "metadataPublished": "2026-06-10",
+    "intersection": {
+      "url": "https://geodpags.skogsstyrelsen.se/arcgis/rest/services/Geodataportal/GeodataportalVisaSkogligaGrunddataMetadata/MapServer/0/query?geometryType=esriGeometryEnvelope&inSR=3006&geometry=668046.5%2C6608863.571%2C670407.512%2C6612334.5&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&outFields=Las_Namn%2CIndexruta%2CDatum%2COmdrev%2CSkannermodell",
+      "http": "200",
+      "sha256": "01e296a2c90608d9cbcd70933eb935fe0b550ddfc40dddd35c5fb7ee18b3b426",
+      "result": [
+        {
+          "Las_Namn": "21C038_66100_6700_25",
+          "Indexruta": "66100_6700_25",
+          "Datum": "2021-04-17",
+          "Omdrev": "Omdrev 2",
+          "Skannermodell": "ALS80-HP"
+        },
+        {
+          "Las_Namn": "21C038_66075_6675_25",
+          "Indexruta": "66075_6675_25",
+          "Datum": "2021-04-17",
+          "Omdrev": "Omdrev 2",
+          "Skannermodell": "ALS80-HP"
+        },
+        {
+          "Las_Namn": "21C038_66100_6675_25",
+          "Indexruta": "66100_6675_25",
+          "Datum": "2021-04-17",
+          "Omdrev": "Omdrev 2",
+          "Skannermodell": "ALS80-HP"
+        },
+        {
+          "Las_Namn": "10C038_66100_6700_25",
+          "Indexruta": "66100_6700_25",
+          "Datum": "2011-04-17",
+          "Omdrev": "Omdrev 1",
+          "Skannermodell": "Leica"
+        },
+        {
+          "Las_Namn": "10C038_66075_6700_25",
+          "Indexruta": "66075_6700_25",
+          "Datum": "2011-04-17",
+          "Omdrev": "Omdrev 1",
+          "Skannermodell": "Leica"
+        },
+        {
+          "Las_Namn": "10C038_66075_6675_25",
+          "Indexruta": "66075_6675_25",
+          "Datum": "2011-04-17",
+          "Omdrev": "Omdrev 1",
+          "Skannermodell": "Leica"
+        },
+        {
+          "Las_Namn": "21C038_66075_6700_25",
+          "Indexruta": "66075_6700_25",
+          "Datum": "2021-04-17",
+          "Omdrev": "Omdrev 2",
+          "Skannermodell": "ALS80-HP"
+        },
+        {
+          "Las_Namn": "10C038_66100_6675_25",
+          "Indexruta": "66100_6675_25",
+          "Datum": "2011-04-17",
+          "Omdrev": "Omdrev 1",
+          "Skannermodell": "Leica"
+        }
+      ]
+    },
+    "conclusion": "The four intersecting 2.5 km cells each have the same two dates. Their most recent returns are the 17 April 2021 national ALS80-HP survey already in the benchmark. The national omdrev 3 catalogue starts in 2025. The listed Stockholm ZIP returned HTTP 404 on the check date. The REST raster required access and returned HTTP 403 on the final anonymous check.",
+    "zipUrl": "https://geodpags.skogsstyrelsen.se/geodataport/data/sks_Tradhojd_omdrev3_01.zip",
+    "rasterUrl": "https://geodata.skogsstyrelsen.se/arcgis/rest/services/Publikt/Tradhojd_3_2/ImageServer?f=json"
+  },
+  "veteranTrees": {
+    "provider": "SLU Artportalen and legacy Trädportalen, served by Länsstyrelserna",
+    "result": "Zero recorded features from both layers in the combined envelope. The selective veteran-tree registers do not describe an exhaustive tree census. No third-party point records were redistributed.",
+    "metadata": "https://ext-geodatakatalog.lansstyrelsen.se/GeodataKatalogen/GetMetaDataById?id=9c1bd351-6f56-4f3c-921b-373b3eed3a0a",
+    "course": [
+      {
+        "url": "https://ext-geodata-nationella-visning.lansstyrelsen.se/arcgis/rest/services/SLU/SLU_Skyddsvarda_trad_EXT/MapServer/0/query?geometryType=esriGeometryEnvelope&inSR=3006&geometry=668046.5%2C6608863.571%2C670407.512%2C6612334.5&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+        "http": "200",
+        "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+        "result": 0
+      },
+      {
+        "url": "https://ext-geodata-nationella-visning.lansstyrelsen.se/arcgis/rest/services/SLU/SLU_Skyddsvarda_trad_EXT/MapServer/1/query?geometryType=esriGeometryEnvelope&inSR=3006&geometry=668046.5%2C6608863.571%2C670407.512%2C6612334.5&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+        "http": "200",
+        "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+        "result": 0
+      }
+    ],
+    "venngarnSpatialControl": [
+      {
+        "url": "https://ext-geodata-nationella-visning.lansstyrelsen.se/arcgis/rest/services/SLU/SLU_Skyddsvarda_trad_EXT/MapServer/0/query?geometryType=esriGeometryEnvelope&inSR=4326&geometry=17.69%2C59.64%2C17.74%2C59.67&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+        "http": "200",
+        "sha256": "a42b847bda8ae41c3ed2f2608407ff87728d43d7e7707b217d018c2c57ee2f09",
+        "result": 390
+      },
+      {
+        "url": "https://ext-geodata-nationella-visning.lansstyrelsen.se/arcgis/rest/services/SLU/SLU_Skyddsvarda_trad_EXT/MapServer/1/query?geometryType=esriGeometryEnvelope&inSR=4326&geometry=17.69%2C59.64%2C17.74%2C59.67&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+        "http": "200",
+        "sha256": "023d57ec75d1a76a2df37d8bec20636dc86dc86eb65828171aae8176eb1e4751",
+        "result": 347
+      }
+    ]
+  },
+  "stereo": {
+    "provider": "Polar Geospatial Center ArcticDEM",
+    "source": "https://www.pgc.umn.edu/data/arcticdem/",
+    "product": "2 m time-stamped stereo strips from 2007–2024 source imagery",
+    "course": {
+      "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/ArcGIS/rest/services/PGC_ArcticDEM_Strip_Index/FeatureServer/0/query?geometryType=esriGeometryEnvelope&inSR=3006&geometry=668046.5%2C6608863.571%2C670407.512%2C6612334.5&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+      "http": "200",
+      "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+      "result": 0
+    },
+    "northernSwedenSpatialControl": {
+      "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/ArcGIS/rest/services/PGC_ArcticDEM_Strip_Index/FeatureServer/0/query?geometryType=esriGeometryEnvelope&inSR=4326&geometry=19.0%2C67.0%2C19.1%2C67.1&spatialRel=esriSpatialRelIntersects&returnGeometry=false&where=1%3D1&f=json&returnCountOnly=true",
+      "http": "200",
+      "sha256": "e103489b933f7a7fd968ae204df00ab9cd3a641124de917d44fb058ca1d3462c",
+      "result": 58
+    },
+    "result": "Zero strips intersected Tjusta. The northern Swedish query returned 58. No external raster incorporated."
+  },
+  "publicAerial": {
+    "source": "OpenAerialMap",
+    "course": {
+      "url": "https://api.openaerialmap.org/meta?bbox=17.975,59.580,18.022,59.619",
+      "http": "200",
+      "sha256": "282198e8d98233320cac35bd898b15e46eaebccfe7203672019312564b6bd898",
+      "result": {
+        "provided_by": "OpenAerialMap",
+        "license": "CC-BY 4.0",
+        "website": "http://beta.openaerialmap.org",
+        "page": 1,
+        "limit": 100,
+        "found": 0
+      }
+    },
+    "result": "Zero catalogued images in the geographic envelope. The API identifies the portal license as CC-BY 4.0."
+  },
+  "satellite": {
+    "product": "ICESat-2 ATLAS ATL08 along-track land and vegetation height",
+    "provider": "NASA NSIDC DAAC and OpenAltimetry",
+    "citation": "Neuenschwander et al. (2025), ATLAS/ICESat-2 L3A Land and Vegetation Height v7. NASA NSIDC DAAC. https://doi.org/10.5067/ATLAS/ATL08.007. Accessed 2026-12-06. OpenAltimetry does not return a collection version in these responses.",
+    "source": "https://nsidc.org/data/atl08/versions/7",
+    "endpoint": "https://openaltimetry.earthdatacloud.nasa.gov/data/api/icesat2/atl08",
+    "urlTemplate": "https://openaltimetry.earthdatacloud.nasa.gov/data/api/icesat2/atl08?minx=17.975&miny=59.58&maxx=18.022&maxy=59.619&outputFormat=json&date={date}&trackId=320&beamName=gt1l&client=web",
+    "query": "GET anonymously over the geographic envelope. The response includes all six beams. Count lat_lon_elev_canopy rows and discard canopy fill values (3.4028235e38). The two July 2026 queries delivered identical bytes, counted once by acquisition UTC and digest.",
+    "trackLookup": {
+      "url": "https://openaltimetry.earthdatacloud.nasa.gov/data/api/icesat2/getTracks?minx=17.975&miny=59.58&maxx=18.022&maxy=59.619&outputFormat=json",
+      "http": "200",
+      "sha256": "97d0cc6c786f26b6f0bbfb98287cbea7dbb442842d5bbac2fcb6912c296e3eaf",
+      "result": "{'input': {'date': None, 'extent': {'minlon': 17.975, 'maxlon': 18.022, 'minlat': 59.58, 'maxlat': 59.619}}, 'output': {'total': 1, 'track': [320]}}"
+    },
+    "cmrJuly2025Granule": {
+      "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=ATL08&version=007&bounding_box=17.975%2C59.580%2C18.022%2C59.619&temporal=2025-07-01T00%3A00%3A00Z%2C2025-07-15T00%3A00%3A00Z&page_size=50",
+      "http": "200",
+      "sha256": "13c1b14c60899eb9b9bf1ceb8120a36bd0c47fc7045b7381a23d713f530e9216",
+      "result": [
+        [
+          "ATL08_20250706164637_03202803_007_01.h5",
+          "2025-07-06T16:46:35.487Z"
+        ]
+      ]
+    },
+    "trackDates": "https://openaltimetry.earthdatacloud.nasa.gov/data/api/v2/icesat2/collections/ATL08/tracks/320/dates",
+    "dateReceipts": [
+      {
+        "queryDate": "2025-01-06",
+        "http": 200,
+        "sha256": "5d6d4d2226ad9de067fa1f84616912f9e679d4baa15dcdc405fc567cfb24e391",
+        "firstUtc": null,
+        "lastUtc": null,
+        "reported": 0,
+        "finite": 0,
+        "canopyRangeMetres": null
+      },
+      {
+        "queryDate": "2025-04-06",
+        "http": 200,
+        "sha256": "5d6d4d2226ad9de067fa1f84616912f9e679d4baa15dcdc405fc567cfb24e391",
+        "firstUtc": null,
+        "lastUtc": null,
+        "reported": 0,
+        "finite": 0,
+        "canopyRangeMetres": null
+      },
+      {
+        "queryDate": "2025-07-06",
+        "http": 200,
+        "sha256": "4ee86033648b2f655a6402681911732db833acbd4b60561a99be7f212cd3f86a",
+        "firstUtc": "2025-07-06T16:46:35.917Z",
+        "lastUtc": "2025-07-06T16:46:36.288Z",
+        "reported": 3,
+        "finite": 2,
+        "canopyRangeMetres": [
+          7.712,
+          14.82
+        ]
+      },
+      {
+        "queryDate": "2025-10-05",
+        "http": 200,
+        "sha256": "59efe618de26ec189ca8d4a14bc9678b4c84c552204a58694830eae3efa5eccd",
+        "firstUtc": "2025-10-05T12:25:45.246Z",
+        "lastUtc": "2025-10-05T12:25:45.883Z",
+        "reported": 38,
+        "finite": 37,
+        "canopyRangeMetres": [
+          4.859,
+          28.762
+        ]
+      },
+      {
+        "queryDate": "2026-01-04",
+        "http": 200,
+        "sha256": "5d6d4d2226ad9de067fa1f84616912f9e679d4baa15dcdc405fc567cfb24e391",
+        "firstUtc": null,
+        "lastUtc": null,
+        "reported": 0,
+        "finite": 0,
+        "canopyRangeMetres": null
+      },
+      {
+        "queryDate": "2026-04-05",
+        "http": 200,
+        "sha256": "5d6d4d2226ad9de067fa1f84616912f9e679d4baa15dcdc405fc567cfb24e391",
+        "firstUtc": null,
+        "lastUtc": null,
+        "reported": 0,
+        "finite": 0,
+        "canopyRangeMetres": null
+      },
+      {
+        "queryDate": "2026-07-04",
+        "http": 200,
+        "sha256": "3e9c4981a2bbac387ba299615a09bb47cb9d1d7ccb7f8c5296a1a2af2eaffa78",
+        "firstUtc": "2026-07-04T23:25:44.967Z",
+        "lastUtc": "2026-07-04T23:25:45.901Z",
+        "reported": 80,
+        "finite": 53,
+        "canopyRangeMetres": [
+          4.115,
+          27.455
+        ]
+      },
+      {
+        "queryDate": "2026-07-05",
+        "http": 200,
+        "sha256": "3e9c4981a2bbac387ba299615a09bb47cb9d1d7ccb7f8c5296a1a2af2eaffa78",
+        "firstUtc": "2026-07-04T23:25:44.967Z",
+        "lastUtc": "2026-07-04T23:25:45.901Z",
+        "reported": 80,
+        "finite": 53,
+        "canopyRangeMetres": [
+          4.115,
+          27.455
+        ]
+      }
+    ],
+    "finiteAcrossThreePasses": 92,
+    "centreInsideSpentWindow": 0,
+    "finiteCentreClosestToSpentPlotMetres": 16.47,
+    "derivedCrossingsOfSpentWindows": [
+      {
+        "date": "2025-10-05",
+        "beam": "gt3r",
+        "window": "open-grass",
+        "segmentHeight": 9.071,
+        "centreEN": [
+          668528.16,
+          6610412.4
+        ],
+        "centreToPlot": 38.1,
+        "lineInsideMetres": 11.48
+      },
+      {
+        "date": "2025-10-05",
+        "beam": "gt3r",
+        "window": "open-grass",
+        "segmentHeight": 8.373,
+        "centreEN": [
+          668513.23,
+          6610511.7
+        ],
+        "centreToPlot": 29.2,
+        "lineInsideMetres": 20.48
+      },
+      {
+        "date": "2026-07-04",
+        "beam": "gt2r",
+        "window": "north-edge",
+        "segmentHeight": 19.649,
+        "centreEN": [
+          669631.66,
+          6612054.03
+        ],
+        "centreToPlot": 16.47,
+        "lineInsideMetres": 4.85
+      }
+    ],
+    "method": "For each track and pass, project measured centres to EPSG:3006. Approximate each 100 m segment as a 50 m half-line either side along its local track direction, estimated from neighbouring centres. Intersections use the published 22 spent plot bounds. Off-centre values reflect up to 100 m of terrain/vegetation. No individual crown identity, count, shape or height was assigned."
+  },
+  "earlierSources": [
+    "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
+    "geo_data/course-v2/tjusta/acquisition/municipal-elevation-coverage.json",
+    "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/source-inventory.json"
+  ],
+  "additionalLocalCoverage": {
+    "checkedOn": "2026-12-06",
+    "settlementCanopy": {
+      "provider": "Boverket",
+      "product": "Continuous vegetation height, 1 m raster, values 5 to 450 decimetres, National Land Survey stereo images clipped to official settlement outlines plus 1 km.",
+      "documentation": "https://www.boverket.se/sv/samhallsplanering/sa-planeras-sverige/planeringsfragor/ekosystemtjanster/tradtackning",
+      "coverageQuery": "https://gis2.boverket.se/arcgis/rest/services/Tr%C3%A4dt%C3%A4ckning_t%C3%A4torter_och_DeSo/MapServer/0/query",
+      "coverageParameters": {
+        "f": "json",
+        "where": "1=1",
+        "geometryType": "esriGeometryEnvelope",
+        "inSR": 3006,
+        "spatialRel": "esriSpatialRelIntersects",
+        "returnGeometry": "false",
+        "outFields": "*"
+      },
+      "courseExtent": [
+        668046.5,
+        6608863.571,
+        670407.512,
+        6612334.5
+      ],
+      "intersectingCoveredSettlements": 0,
+      "coverageControls": [
+        {
+          "bounds": [
+            662000,
+            6613000,
+            666000,
+            6618000
+          ],
+          "intersections": 1,
+          "name": "Märsta"
+        },
+        {
+          "bounds": [
+            650000,
+            6600000,
+            670500,
+            6625000
+          ],
+          "intersections": 7
+        }
+      ],
+      "displayIdentify": "https://gis2.boverket.se/arcgis/rest/services/Tr%C3%A4dt%C3%A4ckningssdata/MapServer/identify",
+      "displayParameters": {
+        "layers": "all:9",
+        "sr": 3006,
+        "tolerance": 0,
+        "imageDisplay": "200,200,96",
+        "mapExtent": "200 m square centred on each point"
+      },
+      "courseProbeCoordinates": [
+        [
+          669404,
+          6610696
+        ],
+        [
+          668709,
+          6611227
+        ],
+        [
+          669248,
+          6610977
+        ]
+      ],
+      "displayResult": "HTTP 200. NoData on all three course probes. A displayed pixel value of 21 at E660908 N6612676 in Märsta confirms the layer answers for a covered point. Display values were not used as crown heights.",
+      "surveyDateAtCourse": null,
+      "result": "No course coverage and consequently no site-specific observation date or individual crowns from this product."
+    },
+    "nearbyPublishedTreeList": {
+      "provider": "LFV",
+      "section": "Sweden AIP AD 2 ESSA 2.10, Area 2",
+      "effectiveIssue": "2026-11-26",
+      "source": "https://aro.lfv.se/content/eaip/AIRAC%20AIP%20AMDT%207-2026_2026_11_26/eAIP/ES-AD%202%20ESSA%20STOCKHOLM-ARLANDA%201-sv-SE.html",
+      "http": 200,
+      "sha256": "c4f359132bfb051bbd0fa75d14d1138ea8a0dc1138b11989bfe3fe0c5d061a4b",
+      "tableRows": 60,
+      "labelledTree": 32,
+      "labelledVegetation": 12,
+      "geographicQuery": [
+        17.975,
+        59.58,
+        18.022,
+        59.619
+      ],
+      "treeOrVegetationInsideExpandedCourseEnvelope": 0,
+      "method": "Converted the table coordinates from degrees, minutes and seconds to decimal degrees for the course-envelope intersection. The October and November issues have the same counts.",
+      "limit": "An effective publication date does not date a surveyed crown. No listed object supplies a position, height or age for a tree on the course; this is a selective obstacle list."
+    }
+  }
+}

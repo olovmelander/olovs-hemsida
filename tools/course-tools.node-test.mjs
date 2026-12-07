@@ -31,7 +31,7 @@ import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { buildingFindings, examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
-import { courseCheckIdentity, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
+import { courseCheckIdentity, fieldCheckRoutings, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
@@ -574,6 +574,10 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
+  const trees = broHof.find(f => f.about === 'trees');
+  assert.equal(trees.status, 'historical-acceptance');
+  assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
+  assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
     [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
@@ -731,16 +735,26 @@ test('every published ground\'s phone map is current: its frame, its pictures an
 test('named tree readiness reads the active benchmark and its actual authority', async () => {
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
   assert.equal(tjusta.ready, false);
-  assert.match(tjusta.next.text, /automatic trees/);
-  assert.equal(bro.ready, false);
-  assert.match(bro.next.text, /0\.784.*0\.807.*166.*Publish if better/);
-  assert.equal(bro.next.stage, 7);
-  assert.ok(bro.next.evidence && bro.next.history.record && bro.candidate);
+  assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
+  assert.equal(tjusta.next.level, 'broken');
+  assert.equal(tjusta.next.status, 'failed');
+  const child = spawnSync(process.execPath, ['tools/course-doctor.mjs', '--ground', 'tjusta', '--ready', 'trees'], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(child.status, 1, child.stderr);
+  assert.ok(child.stdout.split('\n').some(line => line.startsWith('Next: trees') && line.endsWith(tjusta.next.next)), child.stdout);
+  assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
+  assert.match(treeFinding('example', null).text, /automatic trees/);
+  assert.equal(bro.ready, true);
+  assert.match(bro.findings[0].text, /0\.784.*0\.807.*166.*gate missed/);
+  assert.equal(bro.findings[0].status, 'historical-acceptance');
+  assert.equal(bro.findings[0].stage, 7);
+  assert.ok(bro.findings[0].evidence && bro.findings[0].history.acceptance && bro.candidate);
   assert.equal(joh.ready, true);
   assert.match(joh.findings[0].text, /0\.934.*0\.810.*owner exception/);
   assert.equal(norr.ready, true);
   assert.match(norr.findings[0].text, /0\.938.*0\.938.*112.*gate met/);
-  assert.match(treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' }).text, /missing held-out score/);
+  const missing = treeFinding('tjusta', { round: 'r1', benchmark: 'missing.json' });
+  assert.equal(missing.level, 'todo');
+  assert.match(missing.text, /missing held-out score/);
   const age = sandAgeFindings({ slug: 'tjusta', build: 'tjustabuild', deckGround: { bunkers: { flat: [] } } }, null, 'tjustabuild');
   assert.equal(age[0].level, 'todo');
   assert.match(age[0].text, /not run/);
@@ -759,6 +773,30 @@ test('an unreadable tree record fails the fleet CLI and leaves the next ground i
   assert.equal(reports.length, grounds().length);
   assert.match(reports.find(r => r.groundId === 'bro-hof').next.text, /cannot inspect bro-hof/);
   assert.equal(reports.find(r => r.groundId === 'norrfallsviken').ready, true);
+});
+
+test('a changed ground tours every routing and selects a control on independent ground', () => {
+  const layouts = [['bro-hof-stadium', 'bro-hof'], ['bro-hof-castle', 'bro-hof'], ['tjusta', 'tjusta'], ['veckefjarden', 'veckefjarden']]
+    .map(([slug, groundId]) => ({ slug, groundId, manifest: { sha256: slug } }));
+  const original = { layouts, packs: layouts.map(({ slug }) => ({ slug, sha256: slug })), land: {}, clubs: {} };
+  assert.deepEqual(fieldCheckRoutings(original, original), { routings: [], grounds: [], control: null });
+  const expected = { routings: ['bro-hof-stadium', 'bro-hof-castle', 'veckefjarden'], grounds: ['bro-hof'], control: 'veckefjarden' };
+  for (const change of [
+    next => { next.layouts[1].manifest.sha256 = 'different'; },
+    next => { next.packs[0].sha256 = 'different'; },
+    next => { next.land['bro-hof'] = { paths: 'different' }; },
+    next => { next.clubs['bro-hof'] = { sha256: 'different' }; },
+  ]) {
+    const next = structuredClone(original);
+    change(next);
+    assert.deepEqual(fieldCheckRoutings(original, next), expected);
+  }
+  assert.deepEqual(fieldCheckRoutings(original, original, true), {
+    routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], grounds: ['bro-hof', 'tjusta'], control: 'veckefjarden',
+  });
+  const next = structuredClone(original);
+  next.packs[3].sha256 = 'changed control';
+  assert.equal(fieldCheckRoutings(original, next).control, 'bro-hof-stadium');
 });
 
 test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {

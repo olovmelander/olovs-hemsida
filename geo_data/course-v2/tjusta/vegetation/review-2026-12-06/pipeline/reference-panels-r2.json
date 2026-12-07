@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-pipeline-receipt",
+ "stage": "reference-panels",
+ "groundId": "tjusta",
+ "reviewId": "review-2026-12-06",
+ "round": "r2",
+ "ranAt": "2026-12-06T13:58:21.233Z",
+ "node": "v24.20.0",
+ "config": {
+  "path": "course-workflows/tjusta/trees.json",
+  "bytes": 4670,
+  "sha256": "aafe80900f9b5b8b297325891f06dca084deb47032219d7fb2adbf55de3250d4"
+ },
+ "options": {},
+ "code": {
+  "tools/tree-pipeline.mjs": "902b5b9274dc934bafaa26fcd20a3149d70552ea0a94dc79891b8abe721b69b5",
+  "tools/tree-pipeline/config.mjs": "58ca37ab5a3864fa19103c22123e6c4d66915185961c4bbe7c5a4f6404a7ae38",
+  "tools/tree-pipeline/stages.mjs": "0a98b71ced8dafa54be0dc368354a0ed9519321c2ee34a4e94c07d3fed8cf106",
+  "tools/tree-pipeline/gate.mjs": "165baac530a6afd3027d2b992ebb760e3386ae83e6c2614cae119b42fed8cdb9",
+  "tools/tree-pipeline/source-policy.mjs": "9250cc8657000a1c3d4d432ed2e329b50ac528c8dacaa364511399946e0c35d2",
+  "tools/tree-pipeline/receipts.mjs": "673f73c26f80b10a2324be2389422adc4399e826cf6271db489519054fb63c08",
+  "tools/tree-pipeline/ortho-store.mjs": "cc7549657c67ad161a9b7fb331dd086be8c2b6bdcda04ea8c7f7288029746dec",
+  "tools/tree-pipeline/panels.mjs": "62ca86da7231a277aaf0a2014dd2392bb9ee802330e5d4281db3250484770a55",
+  "tools/tree-pipeline/crown-evidence.mjs": "b01687228bb0c91910a51f4201f39a52577ef6c9f7d2b8bd02e4859edb80afec",
+  "tools/tree-pipeline/photo-presence.mjs": "33d3f4ce12e69f855e8e6928d47167ca245cb1de9c0dd8bc2fd936fb67a7e6ce",
+  "tools/tree-pipeline/published-population.mjs": "c8687b7ce8511b776acdb517a7db9ac7292c970bebf4af2028fb968397f76ff2",
+  "tools/tree-pipeline/geometry.mjs": "08471353d981e22d7a473c5797c0c1196bb14c97f1747bd1a2875992593a07a2",
+  "tools/tree-pipeline/acquire.mjs": "c37a324e6c87860bf9e27f3fc08314a8fef4a458de821d29966bdf9f0e82c140",
+  "tools/tree-pipeline/canopy.mjs": "48bde1ad12e02fc3660753f35e058c29f939a23267367c4e2d7d9ff7c550eee2",
+  "tools/tree-pipeline/laser-parts.mjs": "b94cf5756aecd1c7cba6b37939db6221cea80315280b91d7dff8b0da7d8724bd",
+  "tools/tree-pipeline/detect.mjs": "84b123699d1f327ccadbdc6b07a83772abd7145f4ba7a4e53665adbc5935fa78",
+  "tools/tree-pipeline/verify.mjs": "b0e98daa5567ffd01407e5a0ad61e082133296885b54f9586776f7f5e5483a22",
+  "tools/tree-pipeline/reference.mjs": "5d097c318c4d6766d10aad7f7c247d9b270ad848e11d1afbde3b8d7e13afb72a",
+  "tools/tree-pipeline/benchmark.mjs": "537ea4ed8df15c697cf7338ea88d6f71cdd44e55b033ce16fde485c0d8172d9f",
+  "tools/tree-pipeline/candidates.mjs": "2664506e47efe9b9b83141382c9b4060165d00ef5d8aa24bda5759687d034a00",
+  "tools/tree-pipeline/review.mjs": "9ec7d0288c7e77198e5b77dd7d1f08e7ad1dce817a2a6df4c7b191a8b46e014d",
+  "tools/tree-pipeline/publish.mjs": "055505fa2332fd627465fd27e32b71883c90f590b9e018622c2e3fbf3f9b7835",
+  "tools/tree-pipeline/relief.mjs": "9cc2b4ea3db9a4afb1c0f4ca09839d8b0eab4e7f102411d303a843cdcfb2b28e",
+  "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+  "tools/tree-pipeline/subtype.mjs": "806afc8eeed48dc0d29adfd8ba0d9b70f09434a4560a7b295c5ad06e1469c845",
+  "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+  "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+  "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+  "packages/course-v2/vegetation/canopy-fields.mjs": "0cdfb031f0584b81d177695b6efca5105606ff25c2cc3df50952dce142f2dc6c",
+  "packages/course-geo/copc-reader/canopy-build.mjs": "3a28170b067f1d9a798ca6d28a5f2a8606e0ea36e06786d8ca427dfc612570cf"
+ },
+ "inputs": [
+  {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/reference-windows-r2.json",
+   "bytes": 6288,
+   "sha256": "04cd8c1af011a4a123314807bbd6a1be9d3f43aa2b09a6c194adbb0ed1455cc4"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/chm-pitfree-050.bin",
+   "bytes": 75203584,
+   "sha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05"
+  },
+  {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/registration.json",
+   "bytes": 163244,
+   "sha256": "2eb4e7a348975b4385a607921c7c57c4123f35fed0392de17651e0635da4da93"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/farm.native.png",
+   "bytes": 1670663,
+   "sha256": "3718a13e0b1757872a62ddd36fabb1bc4d359694d106d3e0f6ca75423319a44d"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/farm.candidates.json",
+   "bytes": 5696,
+   "sha256": "410051efc82c81cad1a85093f94344930c01c5205f0891970c0af2595857bfe1"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/south-group.native.png",
+   "bytes": 2435283,
+   "sha256": "8e3b421249181339790e7d4360317c73b9cce616534525ddc40fe33e43336e55"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/south-group.candidates.json",
+   "bytes": 2864,
+   "sha256": "dcc8d3a0f59dd4850eda00b09814d02b1cc1fbe4f233daad15aaebceeb834d59"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/rough-hedge.native.png",
+   "bytes": 2021254,
+   "sha256": "1873dcac4e8a4516ffb055b4c35e8a0eea488143601de369fa5dfa877886d768"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/rough-hedge.candidates.json",
+   "bytes": 2242,
+   "sha256": "f69eaa13ff7520ce5f4e6cf05c5897a0c814d86f89f9c4e044993c99d3e081fe"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/planting.native.png",
+   "bytes": 2270001,
+   "sha256": "f3476d0b8490a9f7e0a19765c554a4ba45f44b47bfb4d6d63201cf985e9c3939"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/planting.candidates.json",
+   "bytes": 2240,
+   "sha256": "13b6639f4efe8b814da3683156fce7df1bb064058665bebd3eaeffaeb3212aa5"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/road.native.png",
+   "bytes": 1944951,
+   "sha256": "13ebdb1a5dc43ca6a5dc80072bcbe6ab0e6e3d01827d67f859a9cce83a33a7ae"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/road.candidates.json",
+   "bytes": 1840,
+   "sha256": "34fccaeaf7bfd64992f64b41a5bd4050a099e519fc0e33233c8fa7f1785cb213"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/mixed.native.png",
+   "bytes": 1949570,
+   "sha256": "4c970c590ae7325309cefbea399082de77fc1feb92527fa62ee6277cd27b05da"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/mixed.candidates.json",
+   "bytes": 9433,
+   "sha256": "2707b7cdab8098645d88216de1b5ac74a77ea0c471340c0c778d1acc09f17e82"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/north-edge.native.png",
+   "bytes": 2162443,
+   "sha256": "5c2bd1efb508ca4a533334fefa4259ce8eedf1501c5b713f51814ef21cc8dcd8"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/north-edge.candidates.json",
+   "bytes": 8111,
+   "sha256": "ba590a2396bce3280265c852d82f564d1b2deacaa32c42c58378466a5f6ed4bd"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/east-edge.native.png",
+   "bytes": 1875200,
+   "sha256": "a63a01b77a410fb2511af5bdefa848b61c985ea74aae8f416b06768e87a0ab63"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/east-edge.candidates.json",
+   "bytes": 12665,
+   "sha256": "641c9949f1230a9baf6c4ea74fc3a2dc27a1da14e520ae40a5ec6f9b43f327a6"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/closed-west.native.png",
+   "bytes": 1829222,
+   "sha256": "ad06da2f34ca34888e81ec0ad5ea1f3d389e4b76e0efc2abc60398eb3fd3dc2a"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/closed-west.candidates.json",
+   "bytes": 16200,
+   "sha256": "4784c6ecf2aab7624f3fb1f0f849917cc763099b38d9fbbbf70c79c6787a0335"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/thinned.native.png",
+   "bytes": 2092868,
+   "sha256": "09d004d320203f064161bc2c8ea230281aaba7fec898fe0a681d8014b7a40d05"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/thinned.candidates.json",
+   "bytes": 12154,
+   "sha256": "3aae17ccdbdaa8ae6bdb63212bb766479b6cefa8fadbf269aae0cdf01506da9a"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/felled.native.png",
+   "bytes": 1998356,
+   "sha256": "f6374fe4273a42cd1b6c9a019956b51bddfd6cc5ff64e7e99ac0efbde4140848"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/felled.candidates.json",
+   "bytes": 12036,
+   "sha256": "80c4ed65710080e6cf0d81d73bc0ce8fd63bf728a744d754592828b2b134ff33"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/first-tee.native.png",
+   "bytes": 2124526,
+   "sha256": "afaf07e6b76f28d02a414fc2418b8a528a7bbe64b8c4482af7979036703368b5"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/first-tee.candidates.json",
+   "bytes": 1324,
+   "sha256": "f9c1e09531d3f40286a99c71e74c5152d4fa753a382db4c1442fa364c3a1d4ed"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/open-grass.native.png",
+   "bytes": 1533998,
+   "sha256": "f018ef3c0b171125a99099d4053b0ecbea5a3934d633807a6748e830a9915453"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/open-grass.candidates.json",
+   "bytes": 415,
+   "sha256": "77907cb3057bfacae6dd75e9c3407fe15cbfde29fea1408b47878817229c69c1"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/standing-east.native.png",
+   "bytes": 1470212,
+   "sha256": "4f28348feb29749eb2f984524642890be2fc2d41d35dd682120406a9263c4571"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/standing-east.candidates.json",
+   "bytes": 12786,
+   "sha256": "ee70b61d2b2ac08d98b285853a6e80463635c6d934268d2597aced6ffaba4cb3"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/north-stand.native.png",
+   "bytes": 1713098,
+   "sha256": "484bfb72497fae861dc3d7d43ac20b699be81c483c0c4eca4a184a68890c195b"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/north-stand.candidates.json",
+   "bytes": 5442,
+   "sha256": "44e470fb5b927962b79d1aad586c672bef1fe351fd2aa66e4198881a53f7d010"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/range-side.native.png",
+   "bytes": 1700236,
+   "sha256": "9e76668bbd42eb42cb0657e2579363ec0ae90be5bf36aed2e955e3edd82ab95e"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/range-side.candidates.json",
+   "bytes": 7867,
+   "sha256": "a0aca79954d7542396ed53fb471f8e101c710b5cd5cee825327d1df1c08e060a"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/gully.native.png",
+   "bytes": 2035469,
+   "sha256": "2a896a367d7031a39f12423c0989ed021f56ea9a7816040cfa6f44c3f6a73cdf"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/gully.candidates.json",
+   "bytes": 292,
+   "sha256": "3c01220c29e830e30dfd4f6264bcbdbea63770badc349773af4e437d43af8164"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/east-canopy.native.png",
+   "bytes": 1942364,
+   "sha256": "a9343fca55b045a4a70d47b15c00876f59958a4b0d8c209beb5c99c942b94fdd"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/east-canopy.candidates.json",
+   "bytes": 7788,
+   "sha256": "d6456d48a953161d986d3f132a136d5303cd46b9af7d0cd930c3963582e9dea2"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/practice-yard.native.png",
+   "bytes": 1750524,
+   "sha256": "026b6b636e0edfa7c656f7dba40b8ae0d7764f5979991abc64cf597864e4056b"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/practice-yard.candidates.json",
+   "bytes": 309,
+   "sha256": "5b1c08e90d3668eeef267e710a23b7937b4a426c6bcceec8989c5c6b949137b6"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/open-tee.native.png",
+   "bytes": 1361263,
+   "sha256": "e3e697876e659a0dedf10c41ec173455e9dab8f58817d4954122c3c18c2e32a2"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/open-tee.candidates.json",
+   "bytes": 205,
+   "sha256": "12777810e9fa1be5e15de8158e5e09b5cc46441742348ed974581dd640fca505"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/closed-eighth.native.png",
+   "bytes": 1625322,
+   "sha256": "8436eba8f80abad49d21f36be6158e5d75035af804befcef013b1ab62910bd79"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/closed-eighth.candidates.json",
+   "bytes": 8640,
+   "sha256": "2fc4a73884c5be9cd161ce041f910336472397205a157629f6d93b8763a56e82"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/meadow-copse.native.png",
+   "bytes": 1530378,
+   "sha256": "bdb302198ff9b5ab76075c9224add9477eaa5e535d651be9424d47a06512aa53"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/reference-panels/meadow-copse.candidates.json",
+   "bytes": 3988,
+   "sha256": "4c112e2cac9ffd848fa18b911808e316238e6177e3d372ca2969324cb7fdc679"
+  }
+ ],
+ "result": {
+  "windows": 22
+ }
+}

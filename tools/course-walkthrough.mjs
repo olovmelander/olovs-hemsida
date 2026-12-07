@@ -16,6 +16,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readObjectRecords } from './course-tree-draw-proof.mjs';
+import { publishedPopulation } from './tree-pipeline/published-population.mjs';
 import { inspectGround, loadGround } from '../packages/course-workflow/audit.mjs';
 import { checkGroundQuality } from './check-course-quality.mjs';
 import { secondLookSummary } from '../packages/course-geo/mapping/ring-review.mjs';
@@ -23,6 +25,7 @@ import { DECK_OFF_PLANE_LINE } from '../packages/course-geo/mapping/deck-ground.
 import { sandAuditSummary } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { admitReviewed, visualReviewPath } from '../packages/course-workflow/visual-review.mjs';
 import { gateReport } from './tree-pipeline/benchmark.mjs';
+import { previouslyAccepted } from './tree-pipeline/promotion.mjs';
 import { loadGroundConfig } from './tree-pipeline/config.mjs';
 import { HELD_OUT_GATE } from './tree-pipeline/gate.mjs';
 
@@ -163,6 +166,27 @@ function routingFacts(row, quality) {
   };
 }
 
+// The reviewed importer marks each placed tree as near play or in woodland.
+const isReviewedTree = record => record.class === 'tree' && (record.play === 'near' || record.play === 'woodland');
+
+export function treePopulationText(p) {
+  const count = value => value.toLocaleString('en-US');
+  const reviewed = p.reviewed ? `${count(p.reviewed)} placed one by one` : '0 reviewed individual placements';
+  const baseline = p.scoredBaseline && p.scoredBaseline !== p.manifest
+    ? ` The benchmark baseline was ground ${p.scoredBaseline.match(/([a-f0-9]{64})\.json$/)?.[1]?.slice(0, 12) ?? p.scoredBaseline}.` : '';
+  return `Ground ${p.sha256.slice(0, 12)} has ${count(p.individualRecords)} tree records (${reviewed}) and ${count(p.potentialStandTrees)} potential stand trees before played-surface rejection and display thinning.${baseline}`;
+}
+
+function publishedReviewCount(root, ground) {
+  const publicRoot = path.join(root, 'apps/golf/public');
+  let count = 0;
+  for (const tile of ground.tiles) {
+    if (tile.lod !== 0 || !tile.layers.objects) continue;
+    count += readObjectRecords(publicRoot, tile).filter(isReviewedTree).length;
+  }
+  return count;
+}
+
 export function treeFacts(groundId, root = ROOT) {
   if (!fs.existsSync(path.join(root, 'course-workflows', groundId, 'trees.json'))) return null;
   const ctx = loadGroundConfig(root, groundId);
@@ -176,12 +200,19 @@ export function treeFacts(groundId, root = ROOT) {
   const productionFile = `course-workflows/${groundId}/production.json`;
   const production = fs.existsSync(path.join(root, productionFile)) ? JSON.parse(fs.readFileSync(path.join(root, productionFile), 'utf8')) : null;
   const history = production?.vegetation?.reviewNote;
+  const indexed = publishedPopulation(ctx);
+  const population = { manifest: indexed.groundManifestUrl, sha256: indexed.groundSha256,
+    individualRecords: indexed.records.length, reviewed: indexed.records.filter(isReviewedTree).length,
+    potentialStandTrees: indexed.standTrees.length, scoredBaseline: report?.scoredBaseline ?? null };
   return {
-    reviewId: config.reviewId, reviewDir: config.reviewDir, placed: summary?.candidates?.placedTrees ?? null,
+    reviewId: config.reviewId, reviewDir: config.reviewDir, placed: population.reviewed, population,
     held: summary?.candidates?.byDecision?.hold ?? null, before: summary?.today?.total ?? null,
     round: ctx.round.id, score, gate: score ? report.gate.status === 'PASS' : null,
     benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null,
+    retainedGate: report?.verdict.retainedGate ? { ...report.verdict.retainedGate, benchmark: report.benchmark } : null,
     history: history ? { record: productionFile, note: history } : null,
+    acceptedTrees: config.historicalTreeAcceptance && previouslyAccepted(root, groundId, 'apps/golf/public', 'apps/golf/public', config.historicalTreeAcceptance)
+      ? config.historicalTreeAcceptance.path : null,
     pending: report?.pending ?? null, reasons: report?.gate.reasons ?? [],
   };
 }
@@ -236,7 +267,7 @@ export function groundFacts(groundId) {
     roofs: roofs ? { measured: roofs.buildings.filter(b => b.roof).length } : null,
     facilities: facilities ? { parts: facilities.facilities.map(f => f.id), bytes: facilities.asset.bytes,
       triangles: sum(facilities.facilities.map(f => f.triangles ?? 0)) || facilities.triangles || report.summary?.facilities?.triangles || null } : null,
-    sand, age, trees: treeFacts(groundId), quality: { errors: report.errors.length, errorMessages: report.errors, warnings: report.warnings.length,
+    sand, age, trees: treeFacts(groundId, ROOT), quality: { errors: report.errors.length, errorMessages: report.errors, warnings: report.warnings.length,
       unplaced: quality.filter(line => !/ h\d+:/.test(line)), summary: report.summary },
     release: { policy: workflow?.releasePolicy ?? null, acceptance, visual: currentVisualAdmission(ROOT, workflow),
       blockers: audit.blockers.filter(b => b.severity === 'release-blocking'), frame: audit.frameStatus },
@@ -271,8 +302,8 @@ function summaryBlock(f) {
   const lines = [
     `- **Ground:** ${f.tiles} terrain tiles (terrain ${f.captured.terrainFlights ? `a mosaic of flights from ${f.captured.terrainFlights[0]} to ${f.captured.terrainFlights[1]}` : f.captured.terrain ?? 'undated'}, photo ${f.captured.imagery ?? 'undated'}, laser ${f.captured.canopy ?? 'undated'}), `
       + `${f.lakes} lakes and ponds, ${f.streams} creeks and ditches, ${f.bridges} ${f.bridges === 1 ? 'bridge' : 'bridges'}${walls ? `, water edges: ${walls}` : ''}. Generation \`${f.generation.slice(0, 12)}\`.`,
-    t ? `- **Trees:** ${t.placed != null ? `${number(t.placed)} placed one by one` : 'placed one by one'} (${t.reviewId})`
-      + (t.score ? `; ${t.round}, ${t.score.scored} unseen crowns, precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}. The ${HELD_OUT_GATE.precision * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : `; benchmark unavailable for ${t.round}`)
+    t ? `- **Trees:** ${t.placed ? 'individual placement review' : 'published trees are automatic. Candidate review'} (${t.reviewId}). ${treePopulationText(t.population)}`
+      + (t.score ? ` ${t.round}, ${t.score.scored} unseen crowns, precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}. The ${HELD_OUT_GATE.precision * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : `; benchmark unavailable for ${t.round}`)
       + (t.exception ? `. Owner exception dated ${t.exception.decidedOn}` : '')
       + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '') + `. [Review](../../${t.reviewDir}/README.md).`
       : `- **Trees:** automatic (${number(f.layers.objects)} object tiles, ${number(f.layers.stands)} stand tiles); not placed one by one.`,
@@ -483,7 +514,7 @@ export function catalogueTable() {
     return [`\`${groundId}\``, builds.map(b => `${b.holes}`).join(' + '),
       builds.every(b => exists(`${b.build}/mapping/trace-report.json`)) ? 'decisions as data' : 'own builder',
       builds.every(b => exists(`${b.build}/mapping/ring-review.json`)) ? 'recorded' : 'no record',
-      trees ? `one by one (${trees.reviewId})` : 'automatic',
+      trees ? `${publishedReviewCount(ROOT, loadGround(ROOT, groundId).ground) ? 'one by one' : 'automatic, candidate review'} (${trees.reviewId})` : 'automatic',
       `${report.errors.length} errors, ${report.warnings.length} warnings`,
       exists(`docs/courses/${groundId}-walkthrough.md`) ? `[yes](courses/${groundId}-walkthrough.md)` : 'none',
       visual ? visualAdmissionText(visual) : (acceptance => (acceptance ? `owner acceptance, ${Object.keys(acceptance.open).length} open` : `${workflow?.releasePolicy ?? 'none'}, ${open} open`))(maybe(`course-workflows/${groundId}/owner-acceptance.json`))];
