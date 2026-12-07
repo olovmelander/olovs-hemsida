@@ -294,7 +294,15 @@ using the same pack and ground evidence as the phased quality gate. Point to fir
 the applicable GPU pass and strict post-bake verification. Preserve independent geometry failures.
 [Phased quality and Doctor regression](../tools/course-tools.node-test.mjs)
 
-**6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
+**Compare a deployment with the course player already live.** On 6 December the visual change
+in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
+the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
+queued the same player. That deployment was stopped before publication. Comparing the identical
+candidate with the last successful normal deployment revision `949a9d64` recovered all twelve missing verdicts.
+Cloudflare now runs the ordinary course admission from the live revision before the browser
+journeys, checks for a changed live revision before applying migrations, and verifies the new
+revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
+December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
 
 GitHub built the hub journey in PR 249 against `0046e81c` while the review command read `f4e4323d`
 from the event. In PR 243, the actual merge parent was `48e70499`, while the event still named
@@ -307,15 +315,9 @@ retain their full before-to-after range and a merge group retains its group base
 [PR 243 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710518829)
 and [PR 259 run](https://github.com/olovmelander/olovs-hemsida/actions/runs/47710831081).
 
-**Compare a deployment with the course player already live.** On 6 December the visual change
-in `1af5db18` failed admission on all twelve grounds. The next main push, `48e70499`, changed
-the rehearsal tool. Its parent comparison selected zero grounds and the independent deployment
-queued the same player. That deployment was stopped before publication. Comparing the identical
-candidate with the verified live Worker `949a9d64` recovered all twelve missing verdicts.
-Cloudflare now runs the ordinary course admission from the live revision before the browser
-journeys, checks for a changed live revision before applying migrations, and verifies the new
-revision along with the actual public assets. A pre-marker Worker uses the documented, admitted
-December deployment as a conservative starting point. [Deployment workflow](../.github/workflows/cloudflare.yml)
+On 7 December the public server returned an explicitly null release revision. Both public course journeys completed, and all 27 checked resources remained identical across the session. The public HTML and all 183 asset modules matched an independent clean build of `81c54907`. The last successful normal deployment had published a different JavaScript entry. Record the observed asset identities and the missing Worker revision separately. An unknown live revision keeps the deployment gate closed. [Last successful normal deployment](https://github.com/olovmelander/olovs-hemsida/actions/runs/47709015261/job/146270714924).
+
+**6 December 2026, the putting green inside its collar.** Two November ring reviews missed the oversized green. The size check and subsequent fairway/collar stations did not directly test the putting boundary. On three western transects of Tjusta 3, the archived 427.416 m² polygon extends 0.63–0.67 m beyond points visibly on the collar. The corrected green passes the same dated pairs. Four independent stations on Bro Hof Stadium 3 also pass. The outline review and pack quality checks now measure the green itself. Tjusta 3's eastern crown shadow and the partially obscured arcs on 8, 10 and 13 remain in Doctor.
 
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 

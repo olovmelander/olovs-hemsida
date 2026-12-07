@@ -219,16 +219,19 @@ const guidance = () => page.evaluate(() => {
     shots: V3DMap.shots().length,
   };
 });
-async function checkGuidance(mode, message) {
-  await page.waitForFunction(wanted => {
+async function checkGuidance(mode, message, expectedOrigin = null) {
+  await page.waitForFunction(({ wanted, expected }) => {
     const g = V3DMap.state.guidance;
     const list = document.querySelector('[data-wheel-list]');
     const centred = list.children[Math.round(list.scrollTop / list.firstElementChild.offsetHeight)];
-    return g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
+    // Close GPS fixes can retain the previous completed plan while the next is calculated.
+    const atFix = !expected || (g?.origin && Math.hypot(g.origin[0] - expected[0], g.origin[1] - expected[1]) < 0.05);
+    return atFix && g?.mode === wanted && g.target && centred?.dataset.club === g.recommendedClub?.id
       && list.querySelector('[aria-selected="true"]')?.dataset.club === g.recommendedClub.id;
-  }, mode, { timeout: 60000 }).catch(async error => {
+  }, { wanted: mode, expected: expectedOrigin }, { timeout: 60000 }).catch(async error => {
     const g = await guidance();
-    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}`, { cause: error });
+    const position = expectedOrigin ? ` GPS ${g.player}, plan ${g.origin}, expected ${expectedOrigin}.` : '';
+    throw new Error(`${message}: ${g.mode} (${g.status}, ${g.source}), expected ${mode}; wheel ${g.centred}, suggestion ${g.dot}. ${g.card}${position}`, { cause: error });
   });
   const g = await guidance(), first = g.legs[0], club = g.recommendedClub;
   expect(samePoint(g.origin, g.player) && samePoint(first?.from, g.origin) && samePoint(first?.point, g.target),
@@ -1043,12 +1046,33 @@ await golfer.locator('.map-round-row').last().click();
 await golfer.waitForSelector('[data-round-sheet]:not([hidden])');
 expect(await golfer.isVisible('[data-round-back]'), 'an old round opens, with a way back');
 expect(await golfer.isVisible('[data-round-drop]') && !(await golfer.isVisible('[data-round-new]')), 'an old round offers to go, and no new round');
-await golfer.click('[data-round-drop]');
-expect(await golfer.textContent('[data-round-drop]') === 'Säker? Tryck igen', 'taking one out asks first');
-const roundsHeld = await golfer.evaluate(() => V3DMap.rounds().length);
-await golfer.click('[data-round-drop]');
-await golfer.waitForSelector('[data-rounds-sheet]:not([hidden])');
-expect(await golfer.evaluate(() => V3DMap.rounds().length) === roundsHeld - 1 && await golfer.locator('.map-round-row').count() === roundsHeld - 1, 'and then it is gone from the list');
+const roundDrop = golfer.locator('[data-round-drop]');
+const savedIds = () => golfer.evaluate(() => V3DMap.rounds().map(r => r.id));
+const roundsHeld = await savedIds();
+const shownId = await golfer.locator('.map-round-row').last().getAttribute('data-review-round');
+await roundDrop.tap();
+expect(await roundDrop.textContent() === 'Säker? Håll inne' && await roundDrop.getAttribute('aria-pressed') === 'true',
+  'taking one out asks the player to hold');
+const dropBox = await roundDrop.boundingBox();
+const dropTouch = await roundContext.newCDPSession(golfer);
+const pressDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touchStart',
+  touchPoints: [{ x: dropBox.x + dropBox.width / 2, y: dropBox.y + dropBox.height / 2 }] });
+const releaseDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+try {
+  await pressDrop();
+  await golfer.waitForSelector('[data-round-drop].is-holding');
+  await releaseDrop();
+  expect(await roundDrop.textContent() === 'Säker? Håll inne' && JSON.stringify(await savedIds()) === JSON.stringify(roundsHeld),
+    'releasing early keeps every saved round');
+  await pressDrop();
+  await golfer.waitForSelector('[data-rounds-sheet]:not([hidden])');
+} finally {
+  await releaseDrop();
+  await dropTouch.detach();
+}
+const remaining = roundsHeld.filter(id => String(id) !== shownId);
+expect(remaining.length === roundsHeld.length - 1 && JSON.stringify(await savedIds()) === JSON.stringify(remaining)
+  && await golfer.locator('.map-round-row').count() === remaining.length, 'holding removes only the chosen round');
 await golfer.click('[data-rounds-back]');
 
 /* The display, for the sun, the hand and the eyes. */
@@ -1198,9 +1222,10 @@ async function checkSavedCourse() {
       if (await page.isVisible('[data-prompt]')) await page.click('[data-prompt-close]');
     }
     await standAt(approach);
-    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal');
-    await standAt(outsideGreen(1));
-    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline');
+    const offlineApproach = await checkGuidance('auto', 'a GPS approach on a saved course with no signal', approach);
+    const nextFix = outsideGreen(1);
+    await standAt(nextFix);
+    const offlineWalk = await checkGuidance('auto', 'the next GPS fix while offline', nextFix);
     expect(!samePoint(offlineApproach.origin, offlineWalk.origin) && offlineApproach.shots === offlineWalk.shots,
       'walking offline recalculates guidance and preserves the shot log');
     await shot(page, 'offline');
