@@ -337,6 +337,7 @@ Use `fairwayEdgeEvidence` to register a different path. The registered path take
 
 | Stage | Fairway evidence |
 | --- | --- |
+| Course Doctor before registration | As soon as a routing has traced polygons, `course-doctor.mjs --ground <id> --ready outlines` evaluates its photographed fairway edges. The same finding follows the routing through registration. |
 | Trace and review | Run `node packages/course-geo/mapping/fairway-edge.mjs --build <build> --check --require-measured --json`. Each playing piece needs a dated boundary arc or a recorded source limitation with its feature ID, reason, next observation and dated flight IDs. A genuine short layout with greens and no fairways has a separate result. |
 | Export and both modes | `fairway-edge-export.mjs` verifies the compiled vertices and tests the actual Detailed and Lätt boundaries against the same survey. Use `turfControls` to retain an observed approach or exclude a photographed rear collar. A one-sided observation can supply a single point. |
 
