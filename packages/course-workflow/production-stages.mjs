@@ -11,6 +11,7 @@ import { compileReviewedVegetation, compileVegetation, writeCompilation, readRaw
 import { createRaster } from '../course-v2/vegetation/canopy-fields.mjs';
 import { createGroundHeightLookup } from '../course-v2/vegetation/ground-sampler.mjs';
 import { compileObjectChunks } from '../course-v2/vegetation/object-compiler.mjs';
+import { assertCompiledLandmarks } from '../../tools/tree-pipeline/landmarks.mjs';
 import { publishStartupPacks } from '../../tools/build-startup-packs.mjs';
 import { readPack, inflateStream } from '../course-pack/lib.mjs';
 import { loadGround, terrainErrors } from './audit.mjs';
@@ -148,6 +149,7 @@ async function reviewedVegetation(ctx, out) {
     scope: r.scope, residual: { raster, labels: labels.values }, geometry, ground: target,
     readAsset: async url => ground.resources.get(url) ?? asset(ctx, 'apps/golf/public', url), review: r.review });
   assert.equal(result.evidence.records.baseHeightMisses.length, 0, 'candidate tree bases missing terrain');
+  assertCompiledLandmarks(ctx.root, ctx.groundId, result.records);
   writeCompilation(safePath(ctx.root, out), result);
   writeJson(ctx.root, `${out}/review-status.json`, { geographicApproval: false, mode: c.reviewMode, notes: c.reviewNote,
     review: r.review, independentCanopyEvaluation: 'reviewed-candidates-v1 (see review directory)', humanZoneAReview: 'pending' });
@@ -194,6 +196,7 @@ async function vegetation(ctx, out) {
   }
   const records = [...result.records, ...other].sort((a, b) => a.id.localeCompare(b.id));
   const compiled = records.length ? compileObjectChunks({ groundId: ctx.groundId, tiles: ground.tiles, records }) : result.compiled;
+  assertCompiledLandmarks(ctx.root, ctx.groundId, records, result.candidates);
   writeCompilation(safePath(ctx.root, out), { ...result, records, compiled });
   writeJson(ctx.root, `${out}/review-status.json`, { geographicApproval: false, mode: c.reviewMode,
     notes: c.reviewNote, retainedNonTreeRecords: other.length, independentCanopyEvaluation: 'pending', humanZoneAReview: 'pending' });

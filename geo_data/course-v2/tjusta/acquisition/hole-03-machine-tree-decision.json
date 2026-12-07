@@ -1,0 +1,133 @@
+{
+  "groundId": "tjusta",
+  "reviewedOn": "2026-12-07",
+  "registeredGroundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "sourceObservation": "geo_data/course-v2/tjusta/acquisition/hole-03-green-tree.json",
+  "fullVegetationStage": {
+    "receipt": "course-workflows/tjusta/build-records/vegetation.json",
+    "receiptSha256": "d014fb3aba0ae4ca8a023c7ea850890bef73140e3f4ac1dba3cc17c8810cfff4",
+    "candidateSha256": "9fe467833e83a0f5e50cf8f9424bb1089845e2584f3ec6bae28910c57000d561",
+    "numberOfCandidates": 66263,
+    "receiptRevision": "16f3929a2df0e007d900fd891caf823dc0ae05a3"
+  },
+  "replay": {
+    "normalCompiler": "packages/course-v2/vegetation/compile-vegetation.mjs",
+    "campaign": "21c038-66100_6675_25",
+    "source": {
+      "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6675-25.f32",
+      "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6675-25.json",
+      "sha256": "186a00f2a1553d46cb386dae3d4c9bc121d40fcd24b827ace097104942c805cf"
+    },
+    "geometrySha256": "93964d39a440f3ce77748d8a2041ccc59de5d89aecafd93ea91a2e05ecd2f13a",
+    "windowSizesMetres": [
+      96,
+      128
+    ],
+    "sampleSpacingMetres": 1,
+    "method": "Read the original machine-v1 candidate table. Repeat the normal vegetation compiler with its recorded campaign, public terrain, registered mapping geometry, semantic exclusions and standard approvals on two nested, grid-aligned windows. The point-by-point radius, prominence, representation, rejection reasons and location agree with the full table."
+  },
+  "points": [
+    {
+      "checkedPosition": [
+        669670.75,
+        6611924.75
+      ],
+      "nearestCandidate": {
+        "key": "21c038-66100_6675_25/669671/6611924",
+        "coordinates": {
+          "easting": 669671,
+          "northing": 6611924
+        },
+        "centroidDistance": 0.790569,
+        "zone": "A",
+        "height": 5.705,
+        "radius": 0.564,
+        "confidence": 0.613,
+        "compactness": 1,
+        "prominence": 0,
+        "exclusion": null,
+        "classification": "stand",
+        "classificationReasons": [
+          "too-small",
+          "not-prominent"
+        ],
+        "decision": {
+          "approved": false,
+          "reasons": [
+            "not-individual",
+            "radius",
+            "zone-a-prominence"
+          ]
+        }
+      }
+    },
+    {
+      "checkedPosition": [
+        669650.25,
+        6611915.75
+      ],
+      "nearestCandidate": {
+        "key": "21c038-66100_6675_25/669650.4/6611916",
+        "coordinates": {
+          "easting": 669650.381,
+          "northing": 6611916
+        },
+        "centroidDistance": 0.282243,
+        "zone": "A",
+        "height": 3.889,
+        "radius": 1.128,
+        "confidence": 0.537,
+        "compactness": 1,
+        "prominence": 0,
+        "exclusion": null,
+        "classification": "stand",
+        "classificationReasons": [
+          "not-prominent"
+        ],
+        "decision": {
+          "approved": false,
+          "reasons": [
+            "not-individual",
+            "confidence",
+            "zone-a-prominence"
+          ]
+        }
+      }
+    },
+    {
+      "checkedPosition": [
+        669658,
+        6611928
+      ],
+      "nearestCandidate": {
+        "key": "21c038-66100_6675_25/669671/6611924",
+        "coordinates": {
+          "easting": 669671,
+          "northing": 6611924
+        },
+        "centroidDistance": 13.601471,
+        "zone": "A",
+        "height": 5.705,
+        "radius": 0.564,
+        "confidence": 0.613,
+        "compactness": 1,
+        "prominence": 0,
+        "exclusion": null,
+        "classification": "stand",
+        "classificationReasons": [
+          "too-small",
+          "not-prominent"
+        ],
+        "decision": {
+          "approved": false,
+          "reasons": [
+            "not-individual",
+            "radius",
+            "zone-a-prominence"
+          ]
+        }
+      }
+    }
+  ],
+  "interpretation": "The original detector found the photographed third-green crown in an unexcluded Zone A cell. Its measured core covers a single 1 m cell. The inner boundary includes that cell, giving zero measured prominence and a radius of 0.564 m. Classification routes it to the stand layer. The registered scene has no individual or potential stand tree within 10.34 m of the photographed crown. The independent small-crown detector has other population errors and remains below the required held-out recall."
+}

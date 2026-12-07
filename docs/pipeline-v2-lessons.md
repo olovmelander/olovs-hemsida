@@ -321,6 +321,8 @@ The full 29-body Tjusta trace had no seed near the pond beside hole 9. Four flig
 
 Four orthophotos, eight half-metre canopy-height cells above two metres, and the filmed putting sequence identify a 5.83 m evergreen just east of Tjusta’s third green. The automatic reference candidate missed it. The locked replacement detector locates it within 0.62 m. Bro Hof supplies an independent control: its checked object tiles contain the planted car-park tree and leave both photographed lamp posts clear. These landmarks preserve known identities across updates. Their results leave the held-out detector score unchanged.
 
+The original Tjusta vegetation stage found the photographed third-green crown within 0.79 m, then classified the single-cell core as a stand. Its radius was 0.564 m and its boundary prominence was zero. The same decision appears in the complete 66,263-candidate stage output and two independent crops of the source raster. Check measured landmarks against the completed vegetation registry before passing the stage. A recorded crown and a planted tree are different observations. The same controls retain the planted Bro Hof tree and keep both measured lamp-post positions clear.
+
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 
 The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
