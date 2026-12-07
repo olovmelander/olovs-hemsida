@@ -114,6 +114,81 @@
         "recall": 0.853
       },
       "highestRecallAt90Precision": null
+    },
+    "crossCourseTraining": {
+      "method": "Use the same four laser peak scales, canopy shape, and height-displaced spring and summer RGBI features on both courses. Weight positive candidate labels per marked crown. Compare a model trained locally, one trained only on Bro Hof, and one trained on both, holding out each Tjusta hole and neighbouring windows in turn. Only Bro Hof’s previously spent calibration plots supplied labels.",
+      "broReferenceLock": "7b0b86e5aed2109d2138a5d6b6005a575c6ea8457d56ef06dbcc796c41c771f1",
+      "broCalibrationWindows": 12,
+      "broScoredCalibrationTrees": 151,
+      "tjustaSpentWindows": 22,
+      "results": {
+        "local": {
+          "settings": 32,
+          "qualifying": 0,
+          "best": {
+            "cut": 0.45,
+            "sep": 4,
+            "tp": 271,
+            "extra": 72,
+            "missed": 68,
+            "precision": 0.79,
+            "recall": 0.799
+          },
+          "highestRecallAt90Precision": {
+            "cut": 0.65,
+            "sep": 4.8,
+            "tp": 203,
+            "extra": 16,
+            "missed": 136,
+            "precision": 0.927,
+            "recall": 0.599
+          }
+        },
+        "broOnly": {
+          "settings": 32,
+          "qualifying": 0,
+          "best": {
+            "cut": 0.25,
+            "sep": 4.8,
+            "tp": 270,
+            "extra": 71,
+            "missed": 69,
+            "precision": 0.792,
+            "recall": 0.796
+          },
+          "highestRecallAt90Precision": {
+            "cut": 0.85,
+            "sep": 4.8,
+            "tp": 144,
+            "extra": 16,
+            "missed": 195,
+            "precision": 0.9,
+            "recall": 0.425
+          }
+        },
+        "pooled": {
+          "settings": 32,
+          "qualifying": 0,
+          "best": {
+            "cut": 0.45,
+            "sep": 4,
+            "tp": 276,
+            "extra": 69,
+            "missed": 63,
+            "precision": 0.8,
+            "recall": 0.814
+          },
+          "highestRecallAt90Precision": {
+            "cut": 0.55,
+            "sep": 4.8,
+            "tp": 233,
+            "extra": 22,
+            "missed": 106,
+            "precision": 0.914,
+            "recall": 0.687
+          }
+        }
+      }
     }
   },
   "satellite": {
@@ -336,7 +411,7 @@
   "replayFiles": {
     "publicCommands": "tjustabuild/reference/low-tree-study/README.md",
     "privateDirectory": "tjustabuild/cache/trees-2026-12-06/crown-centre-review-2026-12-07",
-    "exploratoryScriptsZipSha256": "1b255427d27ef487a5d518d3323affd6c1819ca910daf8423cb6f6d185db1bcb",
+    "exploratoryScriptsZipSha256": "c60fcddcb3fb671218ab3e78c3338d29cf4873ffe5d5466d38fae51d3d4458e8",
     "geometryAndLabelInputs": {
       "geometry.json": "2735a2048af8c49c8175868a0b6525574ac2d53be6f740d0f69e812eb028dbcc",
       "labels.json": "d7ba039fae0a9fe77c99cef98f3c72f4ce874fb56495ca7fcef3cc95fb108277",
@@ -355,7 +430,8 @@
       "crown-native-review-1.jpg": "deba1d884f8696c9d91edebc1d28556b37d0bc088eba0f89b6290c36cf610eee",
       "crown-native-review-2.jpg": "7139b94d346fb9004c100dc47f856866f437bd159c288579234f590af1001cc5",
       "crown-native-review-3.jpg": "e45984d4f38640b179334e69d74cbdd869aa46f91d2820fbcc7f8d25f4a5c9ab",
-      "crown-native-review-4.jpg": "f1269443e9fe92a6ccb06569417fdd845ded401a5b860cc2ca54f48184529404"
+      "crown-native-review-4.jpg": "f1269443e9fe92a6ccb06569417fdd845ded401a5b860cc2ca54f48184529404",
+      "crown-transfer-report.json": "cbd31ca3ea4b2b114ae92410c95dc3e7b00cd0ca82a9ce72580418aa1f705f2c"
     }
   }
 }
