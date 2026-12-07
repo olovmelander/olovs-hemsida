@@ -315,6 +315,10 @@ At 00:00:07 UTC Cloudflare routed all production traffic to Worker version `5aec
 
 The blind room contained the composite overview and full Detailed approach, while the 824 × 1830 phone panels remained in the photographer's directory. The northern ditch on Tjusta 2 and the apparent canopy barrier on 8 both required a native map view to investigate. The existing verified game and dated photo panels now accompany each overview under neutral names. The isolated folder retains only pictures, and each required verdict still belongs to the same photographed sheet.
 
+A targeted trace of the newly photographed hole 9 pond at Tjusta held one proposed water body. The job still listed all 30, and the previous record held the other 29. An intercepted run of the original recording command would have replaced those 29 bodies and their reviews. Recording now requires a full trace covering each current body. The 24 traced and 20 untraced bodies at Bro Hof exercise the same check.
+
+The full 29-body Tjusta trace had no seed near the pond beside hole 9. Four flights showed water about 357 m from the nearest registered shore. Across 899,546 m² of play corridors the calibrated search recovered a 42 m² persistent core and three agricultural roof components. The 30-body trace includes the 235.5 m² pond and has only roof components left. Both Bro Hof routings had complete two-flight coverage across 1,922,315 m². Withholding known Castle 9 and Stadium 5 pond footprints made both appear, and restoring them cleared each signal. A lower-confidence review of 38 Tjusta components also found existing channel and bank water among the tree and building shadows. The strict survey measures persistent open-water evidence; small or seasonally covered pools still depend on source review.
+
 ### Cost of the Tjusta bridge rerun, 6 December 2026
 
 The bridge repair spent 137 s baking map land for all grounds and 364 s on the two GPU galleries (271 s
