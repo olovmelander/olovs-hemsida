@@ -180,5 +180,117 @@
       "b095d53b3a171ba8c301fd8dc091cf11fcbc5a20e340766f7a729dab57b783b6",
       "979938e564708f31e839248cb88d3b06278f0d219d50a87224037335618dce30"
     ]
+  },
+  "nativeReview": {
+    "previousGround": "88d1611747c139d92bc6554e0b03b62841fd76c22a684a716e641ad41a51b6e0",
+    "previousCandidate": "c418a5437b6444a565a6c291d3d3eae4ccf123ab4801d28e01f597944e19e475",
+    "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+    "rendererBuild": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+    "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+    "panels": [
+      {
+        "subject": "farm-silo",
+        "mode": "detailed",
+        "candidate": "c418a5437b6444a565a6c291d3d3eae4ccf123ab4801d28e01f597944e19e475",
+        "file": "tjusta-site-farm-silo-detailed.jpg",
+        "sha256": "b6574e82cf500e91173ddde8a6e682022a880207463576b239312ed53f662abb",
+        "nativeSize": [
+          1280,
+          720
+        ],
+        "shownCrop": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      {
+        "subject": "farm-silo",
+        "mode": "detailed",
+        "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+        "file": "tjusta-site-farm-silo-detailed.jpg",
+        "sha256": "724525dc8362ca3b6506f8bc8f3b082aee24c3025d1b7216725aaed2e1177d30",
+        "nativeSize": [
+          1280,
+          720
+        ],
+        "shownCrop": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      {
+        "subject": "farm-silo",
+        "mode": "map",
+        "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+        "file": "tjusta-site-farm-silo-map.jpg",
+        "sha256": "760a2f62ba9ac4018f903880d4fd39ad9d7c4c6c2977db50cfdd2c2b5e8a6000",
+        "nativeSize": [
+          824,
+          1830
+        ],
+        "shownCrop": [
+          0,
+          0,
+          824,
+          1830
+        ]
+      },
+      {
+        "subject": "farm-silo-mast",
+        "mode": "detailed",
+        "candidate": "c418a5437b6444a565a6c291d3d3eae4ccf123ab4801d28e01f597944e19e475",
+        "file": "tjusta-site-farm-silo-mast-detailed.jpg",
+        "sha256": "d6e25a9442e9b864fbfd84ea0208dbafd04cfb8477f6ec9542ca036b219839fb",
+        "nativeSize": [
+          1280,
+          720
+        ],
+        "shownCrop": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      {
+        "subject": "farm-silo-mast",
+        "mode": "detailed",
+        "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+        "file": "tjusta-site-farm-silo-mast-detailed.jpg",
+        "sha256": "a552ae07b608602b664720f92ba9d0638eedbac2bb83597b3f8ada9ecba90f4b",
+        "nativeSize": [
+          1280,
+          720
+        ],
+        "shownCrop": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      {
+        "subject": "farm-silo-mast",
+        "mode": "map",
+        "candidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+        "file": "tjusta-site-farm-silo-mast-map.jpg",
+        "sha256": "673105c3ebfda96a2bef42f6df042f402f6e2a81fdf75607a357a380788dc083",
+        "nativeSize": [
+          824,
+          1830
+        ],
+        "shownCrop": [
+          0,
+          0,
+          824,
+          1830
+        ]
+      }
+    ]
   }
 }
