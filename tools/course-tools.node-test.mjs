@@ -583,7 +583,9 @@ test('the doctor distinguishes an unreadable photographed boundary from a missin
   assert.ok(finding.next && finding.sources.includes('orto-o2-2025'));
   assert.ok(report.retirements.some(decision => decision.featureId === retired));
   assert.ok(!rows.some(row => row.feature === retired && row.status === 'needs-data'));
-  assert.ok(rows.some(row => row.text.includes('106 stations across 18 of 19')));
+  const controls = JSON.parse(fs.readFileSync(path.join(ROOT, route.build, 'mapping/fairway-edges.json'), 'utf8'));
+  const stations = controls.arcs.reduce((count, arc) => count + arc.stations.length, 0);
+  assert.ok(rows.some(row => row.text.includes(stations + ' stations across 18 of 19')));
   const routingFile = file => JSON.parse(fs.readFileSync(path.join(ROOT, route.build, 'mapping', file), 'utf8'));
   const damaged = routingFile('fairway-edges.json');
   damaged.arcs = damaged.arcs.filter(arc => arc.featureId !== landing);
@@ -616,12 +618,16 @@ test('the doctor reads a ground\'s records once and sorts what it finds, worst f
     .map(build => `ring review: ${build}: historical record without sheet evidence; both first and blind looks are owed`);
   const expectedEdges = [['brohofbuild', 'bro-hof-stadium'], ['brohofcastlebuild', 'bro-hof-castle']].flatMap(([build, slug]) =>
     fairwayFindings({ build, slug }, fairwayEdgeAssessment(path.join(ROOT, build))).filter(f => ['broken', 'todo'].includes(f.level)).map(f => `fairway edges: ${f.text}`));
+  // The packed players independently report the same source islands found in the two compiled models.
+  const expectedIslands = quality.errors.filter(message => /^bro-hof-(stadium|castle): [wr]\d+: compiled /.test(message));
+  for (const issue of broHof.filter(f => f.about === 'land-use islands' && f.level === 'broken'))
+    assert.ok(issue.text.startsWith(issue.routing + ': '), 'name the routing that needs recompiling');
   const trees = broHof.find(f => f.about === 'trees');
   assert.equal(trees.status, 'historical-acceptance');
   assert.equal(trees.history.acceptance, 'course-workflows/bro-hof/owner-acceptance.json');
   assert.match(trees.text, /0\.784.*0\.807.*166.*gate missed/);
   assert.deepEqual(broHof.filter(f => ['broken', 'todo'].includes(f.level) && f.about !== 'quality gate').map(f => `${f.about}: ${f.text}`).sort(),
-    [...missingReceipts, ...expectedEdges, ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
+    [...missingReceipts, ...expectedEdges, ...expectedIslands.map(item => 'land-use islands: ' + item), ...release].sort(), 'the doctor returns the named reviews, source snapshot and boundary evidence for both routings');
   assert.deepEqual(broHof.map(finding => levels.indexOf(finding.level)), broHof.map(finding => levels.indexOf(finding.level)).sort((a, b) => a - b));
   for (const about of ['card', 'decisions', 'ring review', 'tee decks', 'sand', 'quality gate', 'walkthrough', 'production', 'release']) assert.ok(broHof.some(finding => finding.about === about), about);
   assert.ok(broHof.some(finding => finding.level === 'known' && finding.about === 'second look' && /castle-tee-11-1/.test(finding.text)), 'a fault kept on purpose is shown, not hidden');
