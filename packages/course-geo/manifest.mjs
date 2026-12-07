@@ -152,6 +152,27 @@ export function catalogProductMap(catalog) {
   return new Map(catalog.products.map(product => [product.id, product]));
 }
 
+// A file may be registered as both an acquisition source and a build artifact.
+export function registeredFilePins(manifest) {
+  return [
+    ...manifest.artifacts.map(record => ({ record, file: record.path, key: 'sha256' })),
+    ...manifest.sources.filter(source => source.lifecycle !== 'planned' && source.localPath && SHA256.test(source.checksum))
+      .map(record => ({ record, file: record.localPath, key: 'checksum' })),
+  ];
+}
+
+export function registeredManifestErrors(manifest, { groundId, repoRoot, catalog }) {
+  const label = 'geo_data/course-v2/' + groundId + '/source-manifest.json';
+  const errors = validateSourceManifest(manifest, { label, repoRoot, catalog });
+  if (manifest.groundId !== groundId) errors.push(label + '.groundId: expected ' + groundId);
+  const schema = 'packages/course-geo/source-manifest.schema.json';
+  const resolved = path.resolve(repoRoot, path.dirname(label), manifest.$schema || '');
+  if (resolved !== path.join(repoRoot, schema) || !fs.existsSync(resolved)) {
+    errors.push(label + '.$schema: must resolve to ' + schema);
+  }
+  return errors;
+}
+
 export function validateSourceManifest(manifest, options = {}) {
   const errors = [];
   const fail = (at, message) => errors.push(at + ': ' + message);
@@ -264,7 +285,7 @@ export function validateSourceManifest(manifest, options = {}) {
       fail(at + '.use', 'blocked products are migration/reference only');
     }
     if (options.repoRoot && source.localPath !== null && SHA256.test(source.checksum || '')) {
-      localChecksum(source.localPath, source.checksum, at, options.repoRoot, fail);
+      localChecksum(source.localPath, source.checksum, at, options.repoRoot, fail, 'checksum');
     }
   });
   (manifest.sources || []).forEach((source, index) => {
@@ -425,7 +446,7 @@ function validateCanonicalFrame(canonical, label, fail) {
   }
 }
 
-function localChecksum(relativePath, expected, at, repoRoot, fail) {
+function localChecksum(relativePath, expected, at, repoRoot, fail, key = 'sha256') {
   if (path.isAbsolute(relativePath) || relativePath.split(/[\\/]/).includes('..')) {
     fail(at + '.path', 'must stay inside the repository');
     return;
@@ -437,7 +458,7 @@ function localChecksum(relativePath, expected, at, repoRoot, fail) {
   }
   const actual = sha256File(file);
   if (actual !== expected) {
-    fail(at + '.sha256', 'checksum mismatch for ' + relativePath + ' (actual ' + actual + ')');
+    fail(at + '.' + key, 'checksum mismatch for ' + relativePath + ' (actual ' + actual + ')');
   }
 }
 

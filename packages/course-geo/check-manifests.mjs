@@ -5,7 +5,7 @@ import {
   readJson,
   validateGroundCoverage,
   validateSourceCatalog,
-  validateSourceManifest,
+  registeredManifestErrors,
 } from './manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -29,23 +29,18 @@ const files = fs.readdirSync(DATA, { withFileTypes: true })
   .map(entry => path.join(DATA, entry.name, 'source-manifest.json'))
   .filter(file => fs.existsSync(file))
   .sort();
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== '--ground' || !args[1])) throw new Error('usage: check-manifests.mjs [--ground <id>]');
+const groundId = args[1];
+const selected = groundId ? files.filter(file => path.basename(path.dirname(file)) === groundId) : files;
+if (!selected.length) throw new Error('no source manifest for ' + (groundId || 'any ground'));
 const manifests = [];
 let failed = 0;
 
-for (const file of files) {
-  const relative = path.relative(ROOT, file);
+for (const file of selected) {
   const manifest = readJson(file);
   manifests.push(manifest);
-  const errors = validateSourceManifest(manifest, {
-    catalog,
-    label: relative,
-    repoRoot: ROOT,
-  });
-  const expectedSchema = path.join(ROOT, 'packages/course-geo/source-manifest.schema.json');
-  const actualSchema = path.resolve(path.dirname(file), manifest.$schema || '');
-  if (actualSchema !== expectedSchema || !fs.existsSync(actualSchema)) {
-    errors.push(relative + '.$schema: must resolve to ' + path.relative(ROOT, expectedSchema));
-  }
+  const errors = registeredManifestErrors(manifest, { groundId: path.basename(path.dirname(file)), catalog, repoRoot: ROOT });
   if (errors.length) {
     failed++;
     console.log('  FAIL ' + manifest.groundId + ' (' + errors.length + ' errors)');
@@ -60,12 +55,12 @@ for (const file of files) {
   }
 }
 
-const coverageErrors = validateGroundCoverage(manifests);
+const coverageErrors = groundId ? [] : validateGroundCoverage(manifests);
 if (coverageErrors.length) {
   failed++;
   console.log('  FAIL ground coverage');
   coverageErrors.forEach(error => console.log('       ' + error));
-} else {
+} else if (!groundId) {
   const slugs = manifests.reduce((sum, manifest) => sum + manifest.courseSlugs.length, 0);
   console.log('  ok   all ' + manifests.length + ' physical grounds and ' + slugs + ' course slugs inventoried');
 }

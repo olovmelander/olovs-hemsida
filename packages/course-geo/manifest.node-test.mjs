@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import {
   EXPECTED_GROUNDS,
   readJson,
+  registeredFilePins,
+  registeredManifestErrors,
+  sha256File,
   validateGroundCoverage,
   validateSourceCatalog,
   validateSourceManifest,
@@ -121,4 +124,21 @@ test('duplicate sources and repository path traversal are rejected', () => {
   const errors = validate(value).join('\n');
   assert.match(errors, /duplicate source id/);
   assert.match(errors, /must stay inside the repository/);
+});
+
+test('verified Tjusta photo paths and both Bro Hof registrations recover the exact committed checksums', () => {
+  for (const [groundId, name, keys] of [
+    ['tjusta', 'orthophoto-review.json', ['checksum']],
+    ['bro-hof', 'ground-rings.json', ['checksum', 'sha256']],
+  ]) {
+    const value = manifest(groundId);
+    const file = 'geo_data/course-v2/' + groundId + '/acquisition/' + name;
+    const pins = registeredFilePins(value).filter(pin => pin.file === file);
+    assert.deepEqual(pins.map(pin => pin.key).sort(), keys);
+    for (const { record, key } of pins) record[key] = '0'.repeat(64);
+    const check = () => registeredManifestErrors(value, { groundId, repoRoot: ROOT, catalog });
+    assert.equal(check().filter(error => error.includes('checksum mismatch for ' + file)).length, keys.length);
+    for (const { record, key } of pins) record[key] = sha256File(path.join(ROOT, file));
+    assert.deepEqual(check(), []);
+  }
 });
