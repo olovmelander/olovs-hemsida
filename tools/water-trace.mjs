@@ -49,7 +49,7 @@ import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
 import { PIXI } from '../packages/course-geo/toolchain/mapping-environment.mjs';
 import { shoreLevel } from '../apps/golf/src/engine/water-level.mjs';
 import { waterDryGround, waterReach } from '../apps/golf/src/engine/water-reach.mjs';
-import { discoveryInputs, discoveryProblems } from './water-survey.mjs';
+import { discoveryInputs, discoveryProblems, retainSurveyAnswers, updateSurveyAnswers } from './water-survey.mjs';
 import { writeExecution } from './course-reference-execution.mjs';
 import { laserPlateLevel, LASER_PLATE_COURSES } from '../apps/golf/src/engine/water-plate-level.mjs';
 import { createMapFrame } from '../apps/golf/src/map/map-frames.mjs';
@@ -703,7 +703,7 @@ function surveyNearPlay(groundId, out, proposal, [python, pre]) {
   fs.writeFileSync(file, JSON.stringify(inputs));
   const run = spawnSync(python, [...pre, path.join(ROOT, 'packages/course-geo/mapping/water_discovery.py'), '--job', jobFile, '--discover', file], { stdio: 'inherit' });
   if (run.error || run.status !== 0) throw new Error(groundId + ': near-play water search failed: ' + (run.error?.message ?? run.status));
-  const result = json(path.join(out, 'near-play-water.json'));
+  const result = retainSurveyAnswers(json(path.join(out, 'near-play-water.json')), readWaterSurvey(groundId));
   if (result.inputsSha256 !== inputs.inputsSha256) throw new Error(groundId + ': near-play survey returned stale evidence');
   result.calibrationModelsSha256 = createHash('sha256').update(JSON.stringify(fitted.models)).digest('hex');
   for (const item of result.components) {
@@ -776,7 +776,7 @@ function recordLook(groundId, out, reviewer) {
   if (blindSheetsOwed.length) look.blindSheetsOwed = blindSheetsOwed;
   const record = { ...proposed, look, ...(second ? { second } : {}) };
   fs.mkdirSync(path.dirname(recordFile(groundId)), { recursive: true });
-  writeExecution(surveyFile(groundId), survey);
+  writeExecution(surveyFile(groundId), retainSurveyAnswers(survey, readWaterSurvey(groundId)));
   fs.writeFileSync(recordFile(groundId), recordText(record));
   return record;
 }
@@ -786,7 +786,7 @@ async function main() {
   const arg = (name, fallback = null) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : fallback; };
   const pairs = name => Object.fromEntries(argv.flatMap((a, i) => { if (a !== `--${name}`) return []; const [id, ...said] = argv[i + 1].split('='); return [[id, said.join('=')]]; }));
   const groundId = arg('ground');
-  if (!groundId) throw new Error('usage: node tools/water-trace.mjs --ground <id> [--photos-root <dir>] [--out <dir>] [--body id,id] | --record --reviewer "<who, on what>" | --second <verdicts.json> | --resolve id="why" | --fault id="what" | --check [--looked]');
+  if (!groundId) throw new Error('usage: node tools/water-trace.mjs --ground <id> [--photos-root <dir>] [--out <dir>] [--body id,id] | --discover [--attach] | --survey-answers <json> | --record --reviewer "<who, on what>" | --second <verdicts.json> | --resolve id="why" | --fault id="what" | --check [--looked]');
   const out = path.resolve(arg('out', path.join(ROOT, 'output/water-trace', groundId)));
   if (arg('at')) {
     /* a sheet's pixel (any panel, as the sheet is stored) in EPSG:3006: trace-water.py sheet() draws each panel at one
@@ -805,6 +805,17 @@ async function main() {
       const [x, y] = p.split(',').map(Number), px = x % (width + 8);
       return [r2(e0 + (px / scale) * res), r2(n1 - ((y - 22) / scale) * res)];
     })));
+    return;
+  } else if (arg('survey-answers')) {
+    if (argv.includes('--discover')) throw new Error('Attach the survey first, then resolve its measured components with --survey-answers');
+    const active = readRecord(groundId), survey = readWaterSurvey(groundId);
+    if (!active || !survey || survey.inputsSha256 !== discoveryInputs(ROOT, groundId, active, groundBodies(groundId, active)).inputsSha256)
+      throw new Error('Attach the current full survey before resolving near-play water');
+    const next = updateSurveyAnswers(active, survey, json(path.resolve(arg('survey-answers'))));
+    writeExecution(surveyFile(groundId), next);
+    const problems = discoveryProblems(groundId, active, next, next.inputsSha256);
+    console.log(JSON.stringify({ groundId, problems }, null, 1));
+    process.exitCode = problems.length ? 1 : 0;
     return;
   } else if (argv.includes('--discover')) {
     const proposal = json(path.join(out, 'traced-water.json'));

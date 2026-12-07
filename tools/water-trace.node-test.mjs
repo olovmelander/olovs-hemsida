@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { applyTracedWater, ringKey, TRACED_WATER_DIR, tracedWaterFor, tracedWaterPath } from '../packages/course-pack/traced-water.mjs';
 import { checkBlindWaterSheets, groundBodies, piecesOfOneWater, readRecord, requireWholeWaterTrace, sheetsOwed, tileSignature, waterRecordProblems } from './water-trace.mjs';
 import { ringSignature } from '../packages/course-geo/mapping/ring-review.mjs';
-import { discoveryProblems } from './water-survey.mjs';
+import { discoveryProblems, retainSurveyAnswers, updateSurveyAnswers } from './water-survey.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -57,13 +57,22 @@ test('water discovery keeps missing evidence, changing geometry and unresolved s
   assert.match(discoveryProblems('tjusta', record, { ...survey, measuredM2: 50 }, id)[0], /insufficient/);
   assert.match(discoveryProblems('tjusta', record, survey, id)[0], /E669049.5 N6611013.5/);
   const answer = { ...candidate, inputsSha256: id, interpretation: 'shadow', reason: 'Two photos identify the shadow and its tree.' };
-  const dated = [...new Map(record.photos.map(p => [p.capturedAt?.slice(0, 10), p.sha256])).values()];
-  const answered = photos => ({ ...record, decisions: { nearPlayWater: [{ ...answer, photos }] } });
-  assert.match(discoveryProblems('tjusta', answered([dated[0], dated[0]]), survey, id)[0], /inspect the dated photos/);
-  assert.deepEqual(discoveryProblems('tjusta', answered(dated.slice(0, 2)), survey, id), []);
-  const limit = answered(dated.slice(0, 2));
-  limit.decisions.nearPlayWater[0].interpretation = 'seasonal-limit';
-  assert.match(discoveryProblems('tjusta', limit, survey, id)[0], /remains unresolved/);
+  const dated = [...new Map(record.photos.map(p => [p.capturedAt?.slice(0, 10), p])).values()].slice(0, 2);
+  candidate.flights = dated.map(p => ({ year: p.year, sourceIds: [p.id] }));
+  const withPhotos = { ...answer, photos: dated.map(p => p.sha256) };
+  assert.throws(() => updateSurveyAnswers(record, survey, [{ ...answer, photos: [dated[0].sha256, dated[0].sha256] }]), /distinct dates/);
+  assert.throws(() => updateSurveyAnswers(record, survey, [{ ...withPhotos, easting: -1 }]), /unresolved component/);
+  assert.throws(() => updateSurveyAnswers(record, survey, [{ ...withPhotos, inputsSha256: 'old' }]), /current measurement/);
+  assert.throws(() => updateSurveyAnswers(record, survey, [withPhotos, withPhotos]), /Duplicate/);
+  assert.throws(() => updateSurveyAnswers(record, survey, [{ ...withPhotos, photos: [dated[0].sha256, 'outside-window'] }]), /covering this component/);
+  const approved = updateSurveyAnswers(record, survey, [withPhotos]);
+  assert.deepEqual(discoveryProblems('tjusta', record, approved, id), []);
+  assert.deepEqual(retainSurveyAnswers(survey, approved), approved, 'a repeated measurement retains its independent source interpretation');
+  const newer = retainSurveyAnswers({ ...survey, inputsSha256: 'new' }, approved);
+  assert.equal(newer.answers[0].inputsSha256, id, 'a changed boundary preserves the historical answer under its own input identity');
+  assert.match(discoveryProblems('tjusta', record, newer, 'new')[0], /inspect the dated photos/);
+  const limit = updateSurveyAnswers(record, approved, [{ ...withPhotos, interpretation: 'seasonal-limit' }]);
+  assert.match(discoveryProblems('tjusta', record, limit, id)[0], /remains unresolved/);
   assert.deepEqual(discoveryProblems('bro-hof', readRecord('bro-hof'), { ...survey, components: [] }, id), []);
 });
 
