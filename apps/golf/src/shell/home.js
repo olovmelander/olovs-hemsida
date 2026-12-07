@@ -522,7 +522,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         <span class="hc-go" aria-hidden="true">${ARROW}</span>
         ${singleFoot}
       </button>
-      <button type="button" class="hc-fav${isFav ? ' is-on' : ''}" id="homeFav-${esc(club.id)}" data-fav-club="${esc(club.id)}" aria-pressed="${isFav}" aria-label="${esc(isFav ? `Ta bort ${club.name} från favoriter` : `Spara ${club.name} som favorit`)}" title="${esc(isFav ? 'Ta bort favorit' : 'Spara som favorit')}">${ICONS.star(15, isFav)}</button>
+      <button type="button" class="bv-icon-btn hc-fav${isFav ? ' is-on' : ''}" id="homeFav-${esc(club.id)}" data-fav-club="${esc(club.id)}" aria-pressed="${isFav}" aria-label="${esc(isFav ? `Ta bort ${club.name} från favoriter` : `Spara ${club.name} som favorit`)}" title="${esc(isFav ? 'Ta bort favorit' : 'Spara som favorit')}">${ICONS.star(15, isFav)}</button>
       ${pills}
     </li>`;
   }
