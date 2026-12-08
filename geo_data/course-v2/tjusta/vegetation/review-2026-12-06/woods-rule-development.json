@@ -1498,7 +1498,7 @@
  },
  "release": {
   "allowed": false,
-  "why": "The rebuilt map and detailed players find all 16 free-standing references with two extras on the 22 spent r2 plots (88.9% precision, 100% recall). Eight of 14 historical canopy plots pass jointly. Thirteen would be needed. Two interior crops contain no observed source edge. Two supplementary complete outlines on studied holes give one joint pass. See golferViewDevelopment.boundedSourceReview.",
+  "why": "The map and detailed players find 16 of 16 free-standing references with two extras on the 22 spent r2 plots (88.9% precision, 100% recall). Eight of 14 historical canopy plots pass jointly. Two interior crops contain no observed source edge. One of three frozen complete development outlines passes. The separate photo reader found no fully traceable mature group or free-standing crown in the hole 16 core. See golferViewDevelopment.independentCanopyReplay.",
   "freshPlotsMarked": 0,
   "freshQualificationUsed": false
  },
@@ -2212,6 +2212,15 @@
    "parentGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
    "developmentGroundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
    "method": "Assign the centres of 0.125 m cells inside the registered June group outline to the closest of its six placed laser centres, breaking ties by tree ID. At each end of the row, test a circular crown equal in area to its share. These widths describe the group in this trial. The outline used for fitting is also the local comparison.",
+   "interiorCrown": {
+    "id": "tree-tjusta-034661",
+    "centreEN": [668570.68, 6610689.93],
+    "heightMetres": 4.97,
+    "laserRadiusMetres": 2.52,
+    "allocatedOutlineM2": 43.65625,
+    "drawRadiusMetres": 3.73,
+    "newGroundInsideOutsideM2": {"at3m":[8.28,1.13],"at4m":[7.94,1.47],"at7m":[7.63,1.78]}
+   },
    "southernCrown": {
     "id": "tree-tjusta-034595", "centreEN": [668570.51, 6610684.92], "heightMetres": 4.95,
     "laserRadiusMetres": 3.48, "allocatedOutlineM2": 74.734375, "drawRadiusMetres": 4.88,
@@ -2309,6 +2318,28 @@
    },
    "geography": "Reserve every site viewedBbox in bounded-tree-source-review.json and every developmentSearchBboxes extent in bounded-canopy-source-reading.json plus the matching margin when selecting independent fresh plots."
   },
-  "next": "On hole 16, have a second source reader trace the full connected crown group around 033818 and 040775 before seeing the game or the two candidate locations. If a distinct outer edge is visible, check group cover, edge and height in both players. Use this as a separate development check. Keep the historical single-tree and canopy counts on record and the fresh sample sealed. For a meaningful development canopy percentage, declare a set of complete source outlines across the studied holes before measuring them."
+  "independentCanopyReplay": {
+   "date": "2026-12-08",
+   "parentGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
+   "fellingOnlyGroundSha256": "ce4e3544f35be10b90df715b7b01edded7bc369280bc38d8c7e199fce4c95f34",
+   "stagedGroundSha256": "1df0c284b163663142ec1d284772c85daa2148b9cc6a7705455215f709747cdf",
+   "practiceSet": {"path":"canopy-development-set.json","sha256":"63084f9a781733f1a82d27867291664b3ce65d47c346e5e13528c1aa84eba44c","complete":3,"jointPass":1},
+   "reading": "A separate automated reader received only the source imagery and study cores. It traced three in-core road-facing arcs on hole 16 and could identify neither a complete group nor an isolated tree there. Keep 033818 and 040775 and retain both historical extras. The exposed arcs measure 1.00, 2.50 and 1.12 m from the nearest edge of the submitted crown union in each player at the 95th percentile. All three are within 2.50 m across the 9 and 18 m registration planes. These are one-way measurements of visible portions of the road margin. No complete-cover or height result follows from them.",
+   "coverage": "The other two source surveys include the mature woodland at the felling and a field-facing forest tongue. Both extend beyond the imagery. The small satellite crowns have uncertain identity, age or group boundary. The original complete field-margin group, roadside group and planting row form the fixed scored subset. Its size and coverage are insufficient for a course-wide pass rate. Keep every independently traced interface and uncertainty in independent-canopy-reading.json.",
+   "felling": {
+    "source": "north-felling-strip.json",
+    "sourceSha256": "f42f2b6fa673d4f0edbbe1ed8db50d35ac0a3ea73add583a4de7ec40ecee4ec0",
+    "areaM2": 1152, "areaWithin90mOfPlayM2": 0, "woodsMaskRemovedM2": 1538,
+    "method": "The June timber stacks and cut ground are visible on the west side of boundary B1. Hold the source-reviewed strip using the existing unresolved woodland treatment. Its 6 m setback and the two retained satellite features limit the correction. The woods stage includes it in its dated uncertain-ground output before a future round. In the 1 m mask, 1062 cells enter uncertainty and one neighbouring cell clears during normal outline topology repair.",
+    "nativeDraw": "In the map and detailed players, 15 stand representatives and one individual stood in the strip. None are centred there after rebuilding. Crown overhang covers 107 of 1152 square metres compared with 412 previously (9.29% vs 35.76%). Low detail changes from 412 to 102 square metres. On the adjacent clearance margin nine formerly grouped proposals are submitted as individuals. Both southern satellite features keep the same neighbouring native crown IDs and positions.",
+    "edge": "Sample the visible photo line every 0.5 m and measure to the nearest union edge of the native crown discs on a 0.5 m grid, excluding the original uncertain ground. Across all players the northern section's 95th-percentile distance falls from 11.42 to 7.81 m. The full B1 line falls from 10.00 to 7.50 m. The northern readings change from 10.74 to 7.52 m at a 10 m locally registered plane and from 11.66 to 7.63 m at 19 m. The source interface remains beyond the 4 m limit.",
+    "fromPlay": "The strip centre is 141 m from the nearest hole 10 routing point and 191 m from the hole 11 tee. The closest part of the strip is about 92 m from a line of play. Matched native cameras at 1.7 m show foreground trees across both sightlines. The missing forest is clearest overhead."
+   },
+   "planting": "One interior tree visible from hole 12's green uses the reviewed June spread of 3.73 m instead of its April laser radius of 2.52 m. Its centre and 4.97 m height are retained. The change puts 7.94 additional square metres of crown inside the nominal photo outline and 1.47 outside. Across the 3, 4 and 7 m registration planes the added foliage is predominantly inside. A two-crown trial also altered the woodland radius fit because the other tree is in its calibration population. Retain the single-crown version. The woodland fit and stand fields agree exactly with the felling-only build. Run replay-planting-spread.py with --include-interior for the combined development build.",
+   "plantingChecks": "In the map, detailed and low-detail views, the 294 m2 planting's photographed cover rises from 61.56% to 63.95%. The mean cover error falls from 3.50 to 3.25 points. Height is 5.68 m against 4.98 m from the source. Its 4.24 m source-to-player edge and reverse distance of 3.61 m persist. Temporarily hiding the individual in the detailed view from the green changed 1136 of 9996 pixels in its projected box. Repeat and restoration controls changed none above eight RGB levels. The effect of widening this crown alone is small.",
+   "controls": "Sixteen matches, two extras and no misses in each mode. Eight of fourteen historical canopy plots pass with either the frozen parent or the new uncertainty and woods masks. One of three complete outlines passes in all modes. Among 684 fixed woodland findings, 51 measurements change and every failure list stays the same. Six additional hole 11 findings agree exactly and the three hole 12 planting checks keep their edge failure. All nine landmarks pass in both views.",
+   "replay": "From the worktree root, run node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY OUTPUT_JSON 24 FROZEN_SOURCE_DIRECTORY. For this comparison use the parent d2fcde91 source directory for both builds. Omitting the last argument reads each stage's own sources. The output includes both the historical counts and the same three complete source outlines. Reserve the recorded source survey extents and matching margin before choosing fresh plots."
+  },
+  "next": "Keep the completed hole 16 reading and reserve its geography. Remaining uncertainty in that group needs a distinct field or dated source observation before an individual placement changes. For canopy, the independent C2 field-facing arc beside hole 2 still measures 5.02 m. Inspect its crowns and near-play view against the dated images. Keep the same development set for the next comparison. The fresh sample remains sealed."
  }
 }

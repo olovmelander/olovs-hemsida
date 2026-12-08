@@ -47,6 +47,10 @@ test('a ground states every setting of its woods rule, and Tjusta states one', (
   assert.ok(woodsProblems({ ...woods, rule: { ...RULE, standing: { ...RULE.standing, share: 1.2 } } }, ['r1']).some(p => /standing\.share/.test(p)));
   assert.ok(woodsProblems({ ...woods, rule: { ...RULE, tileMetres: 300 } }, ['r1']).some(p => /tileMetres/.test(p)));
   assert.ok(woodsProblems({ ...woods, handRead: '../elsewhere.json' }, ['r1']).some(p => /handRead/.test(p)));
+  assert.deepEqual(woodsProblems({ ...woods, handRead: ['old.json', 'north/clearing.json'] }, ['r1']), []);
+  for (const handRead of [[], ['old.json', '../elsewhere.json'], ['old.json', 'old.json']]) {
+    assert.ok(woodsProblems({ ...woods, handRead }, ['r1']).some(p => /handRead/.test(p)));
+  }
   const tjusta = loadGroundConfig(ROOT, 'tjusta');
   assert.deepEqual(tjusta.config.woods.rule, RULE);
   const bad = structuredClone(tjusta.config);

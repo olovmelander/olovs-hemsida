@@ -53,10 +53,10 @@ export function woodsFields(ctx, rule = ctx.config.woods.rule) {
 
 const count = mask => { let n = 0; for (let i = 0; i < mask.length; i++) n += mask[i]; return n; };
 
-/** Union only the source-reviewed regrowth into the scoring mask, respecting clearings and the publication scope. */
+/** Union dated, unresolved areas into the scoring mask, respecting holes and the publication scope. */
 export function addRegrowth(uncertain, { W, H, E0, N0 }, inScope, areas) {
   for (const area of areas) {
-    if (area.treatment !== 'unresolved') throw Error(area.id + ': regrowth must be unresolved');
+    if (area.treatment !== 'unresolved') throw Error(area.id + ': ground added to the scoring mask must be unresolved');
     const [west, south, east, north] = area.bbox;
     for (let y = Math.max(0, Math.floor(N0 - north)); y < Math.min(H, Math.ceil(N0 - south)); y++) {
       for (let x = Math.max(0, Math.floor(west - E0)); x < Math.min(W, Math.ceil(east - E0)); x++) {
@@ -100,22 +100,28 @@ export function buildWoods(ctx, { pins = true } = {}) {
     for (const d of Object.values(JSON.parse(fs.readFileSync(holdPath, 'utf8')).decisions ?? {}))
       if (d.verdict === 'present' && Number.isFinite(d.easting) && Number.isFinite(d.northing)) kept.confirmedSingles += clearDisc(wood, cells, d.easting, d.northing, 4 + rule.keepClearMetres) ? 1 : 0;
   }
-  let handPatches = [];
-  if (woods.handRead) {
-    const handPath = path.resolve(ctx.root, woods.handRead);
+  const handPatches = [], loggedAreas = [], loggingReviews = [];
+  for (const file of [woods.handRead ?? []].flat()) {
+    const handPath = path.resolve(ctx.root, file);
     inputs.push(handPath);
     const hand = JSON.parse(fs.readFileSync(handPath, 'utf8'));
-    readWoodlandAreas(hand, ctx.groundId);
+    if (hand.purpose === 'logged-since-laser') {
+      loggedAreas.push(...readWoodlandAreas(hand, ctx.groundId, bbox => ({
+        photos: groupPhotos(ctx, bbox).map(p => p.pin), laserSha256: woodlandLaserPin(chm, bbox),
+      })));
+      loggingReviews.push({ path: file, sha256: sha256File(handPath) });
+    } else readWoodlandAreas(hand, ctx.groundId);
     /* the rule draws the woods; what only a person can read (an opening, a strip nobody could resolve) stays */
-    handPatches = hand.patches.map(p => ({ ...p, features: p.features.filter(f => f.treatment !== 'stand') })).filter(p => p.features.length);
-    for (const p of handPatches) for (const f of p.features) kept.handReadAreas += clearPolygon(wood, cells, f.geometry.coordinates, rule.keepClearMetres, insidePolygon) ? 1 : 0;
+    handPatches.push(...hand.patches.map(p => ({ ...p, features: p.features.filter(f => f.treatment !== 'stand') })).filter(p => p.features.length));
   }
+  for (const p of handPatches) for (const f of p.features) kept.handReadAreas += clearPolygon(wood, cells, f.geometry.coordinates, rule.keepClearMetres, insidePolygon) ? 1 : 0;
   dropSmall(wood, W, H, rule.minimumAreaM2);
   lap('kept clear');
 
   const uncertain = new Uint8Array(W * H);
   for (let i = 0; i < uncertain.length; i++) uncertain[i] = closed[i] && !standing[i] && inScope[i];
   dropSmall(uncertain, W, H, rule.minimumAreaM2);
+  addRegrowth(uncertain, cells, inScope, loggedAreas);
   let regrowth;
   if (woods.regrowthReview) {
     const file = path.resolve(ctx.root, woods.regrowthReview);
@@ -186,7 +192,9 @@ export function buildWoods(ctx, { pins = true } = {}) {
   const uncertainRecord = {
     schemaVersion: 1, kind: UNCERTAIN_KIND, groundId: ctx.groundId, round: ctx.round.id,
     reason: `Closed canopy on the ${laserDate} laser that is not standing on the ${photoDate} photo: logged or thinned since the scan. No free source says which of its trees survive. They are drawn as before and not counted one by one until a newer laser scan.` +
-      (regrowth ? ' Also includes the dated review of young forest that grew after the laser survey.' : ''),
+      (regrowth ? ' Also includes the dated review of young forest that grew after the laser survey.' : '') +
+      (loggingReviews.length ? ' Individually unresolved trees on reviewed felling strips are held and their ground is marked uncertain.' : ''),
+    ...(loggingReviews.length ? { loggingReviews } : {}),
     rule: ruleRecord, sources, ...(regrowth ? { regrowth } : {}), areaM2: count(uncertain), patches: uncertainPatches,
   };
   const besidePlay = mask => {

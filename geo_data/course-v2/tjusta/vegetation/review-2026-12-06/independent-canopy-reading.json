@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-08",
+ "method": "Separate automated reader supplied with four north-up images and a rectangular study core per survey. The reader had no prior conversation, player view, tree coordinates, benchmark or candidate list. Its dated source-only reading was returned before comparing these boundaries with the ground. All three mature groups were judged partial. Four satellite outlines are preserved with the reader’s own uncertainty and date checks.",
+ "photoDates": [
+  "2021-04-18",
+  "2025-06-14"
+ ],
+ "laserDate": "2021-04-17",
+ "crs": "EPSG:3006",
+ "coordinates": "Image (x,y) in each packet maps to easting = west + x * metresPerPixel and northing = north - y * metresPerPixel at its registration plane. The panels already include the stated photo displacement. Reserve every viewedBbox plus the normal matching distance for future independent sampling.",
+ "readerResponseSha256": "bbfe8380a54427ee5d0276259c10c7d5785c92646aa9122a655dd8a52a3fd775",
+ "packets": {
+  "A": {
+   "imageBbox": [669187, 6611030, 669315, 6611158],
+   "core": [669229, 6611068, 669273, 6611112],
+   "viewedBbox": [669185, 6611027, 669316, 6611159],
+   "metresPerPixel": 0.16,
+   "registrationPlaneMetres": 13,
+   "offsets": {
+    "2021": {
+     "dE": -0.65,
+     "dN": -0.78,
+     "kx": -0.05,
+     "ky": -0.06,
+     "state": "filled"
+    },
+    "2025": {
+     "dE": -0.65,
+     "dN": -1.17,
+     "kx": -0.05,
+     "ky": -0.09,
+     "state": "filled"
+    }
+   },
+   "imagesSha256": {
+    "A-2025-rgb.png": "6f0e3a90c88cac4e28a4797483aa250d419f3860a725cf33fd1bbfc706ff0ac3",
+    "A-2025-cir.png": "1f5f35e2710bfc43cf81e97b42a7197eebbfe892b7f9077946ae77af379586b0",
+    "A-2021-rgb.png": "268e715006645ea67a3e9c18596f77ee129d26320d3c508048302ed813fff900",
+    "A-2021-hill.png": "47dc7521a6a60468033f44b056a582a775d6a7a21545604b6d93b09e43075211"
+   }
+  },
+  "B": {
+   "imageBbox": [668726, 6610882, 669039, 6611189],
+   "core": [668850, 6610980, 668916, 6611050],
+   "viewedBbox": [668722, 6610879, 669040, 6611190],
+   "metresPerPixel": 0.35,
+   "registrationPlaneMetres": 15,
+   "offsets": {
+    "2021": {
+     "dE": -1.9500000000000002,
+     "dN": -0.6,
+     "kx": -0.13,
+     "ky": -0.04,
+     "state": "measured"
+    },
+    "2025": {
+     "dE": -2.25,
+     "dN": -1.05,
+     "kx": -0.15,
+     "ky": -0.07,
+     "state": "measured"
+    }
+   },
+   "imagesSha256": {
+    "B-2025-rgb.png": "0f885fdca11299efc99725d85d17584bb5ac7144aa834faa1e590a9ef2c03d26",
+    "B-2025-cir.png": "97b319304df1d17891d2c69cf72ac4bf2bd3bccd089a2290b2df8e610087aa30",
+    "B-2021-rgb.png": "9503d0ef25564f568379c019fb07a6f903ca02d31118e6d31634404c00d55f58",
+    "B-2021-hill.png": "66c5d552687a7ab5fa0f6b7e19db8e3c79fa1b9a87f021d8aa9bbf5e8856ff07"
+   }
+  },
+  "C": {
+   "imageBbox": [669315, 6611715, 669495, 6611895],
+   "core": [669380, 6611764, 669443, 6611822],
+   "viewedBbox": [669314, 6611711, 669497, 6611896],
+   "metresPerPixel": 0.22,
+   "registrationPlaneMetres": 14,
+   "offsets": {
+    "2021": {
+     "dE": 0.7000000000000001,
+     "dN": -1.54,
+     "kx": 0.05,
+     "ky": -0.11,
+     "state": "measured"
+    },
+    "2025": {
+     "dE": 0.56,
+     "dN": -2.24,
+     "kx": 0.04,
+     "ky": -0.16,
+     "state": "measured"
+    }
+   },
+   "imagesSha256": {
+    "C-2025-rgb.png": "718be427491c1be84a8521beef1becb39113cad8c19cc11d978515fe110bea39",
+    "C-2025-cir.png": "e56722152885b53df04d1fac5b74e032ad4b055c3a8150f985174caeaf7e4e74",
+    "C-2021-rgb.png": "410e36cfc630e01f19a5a7efcb3a23d11d7b53668ac697611e8afdb31af1b7f5",
+    "C-2021-hill.png": "431e1c8c479728439930f67900498129cfe8dff787cc9353833518e8b1c7046d"
+   }
+  }
+ },
+ "reading": {
+  "coordinate_system": "Source-image x,y in pixels from upper left; x increases east, y south. Vertex order describes an observed arc. No image or core margins were used to close a woodland. For closed satellite envelopes the last vertex repeats the first. Accuracy ranges are visual estimates, not statistical error bounds.",
+  "basis": "Independent visual comparison of the June 2025 RGB and CIR and April 2021 RGB and relief for each letter. Later imagery governs the reported footprint. Visible crown foliage was distinguished from shadows cast generally westward. Coordinates interpolate a visually generalized outline. The number of vertices is not a claim of exact crown-tip positioning.",
+  "A": {
+   "core": [263, 288, 538, 563],
+   "metres_per_pixel": 0.16,
+   "interpretation": "Wooded corridor on both sides of a curving narrow surfaced road. Tree tops are recognizable throughout the core, but they overlap, abut poorly resolved dark foliage, or are separated by dark interstices. Road, ground and projected crown boundaries are different features. No complete connected mature-group footprint and no confidently free-standing individual can be traced in this core.",
+   "complete_group_outlines": [],
+   "confident_free_standing_crowns": [],
+   "zones": [
+    {
+     "extent": "x263–415 throughout y288–563",
+     "observation": "Varied conifer-like and rounder crowns with many interstices. The fairly clearly lit tips can be located. Dark troughs, ground vegetation and neighbouring foliage prevent reliable outer perimeters or counts. Crowns continue past the north, west and south limits of the core."
+    },
+    {
+     "extent": "x410–495, y288–563",
+     "observation": "Curving road intermittently visible between adjoining crown lobes. Discrete arcs face exposed road around y307–322, y353–371 and y440–490. Around y382–429 the corridor is largely shaded. The very straight green wedge near (450,311) has no reliable crown boundary. Around y510–542 some lane surface appears but the linear magenta margins are ambiguous."
+    },
+    {
+     "extent": "x485–538, y288–563",
+     "observation": "Distinct crown lobes near (506,283), (513,346), (501,414), (507,464) and (511,528). The east and north/south joins in the leaf-on image are too dark or overlapping to enclose a group. A coarse 2021 elevation lobe near the round 2025 crown at (507,464) supports a tree, but current isolation is doubtful."
+    }
+   ],
+   "interfaces": [
+    {
+     "id": "A1",
+     "label": "Lower road-facing fringe of northern crown on east side",
+     "type": "open_polyline",
+     "canopy_side": "East to northeast",
+     "uncertainty_px": [5, 9],
+     "points": [
+      [482, 307], [485, 307], [486, 310], [489, 312], [490, 316], [492, 320], [495, 322], [499, 320]
+     ],
+     "limits": "Short arc beside a patch of visible lane; dark foliage merges northward and the neighbouring crown enters from the east."
+    },
+    {
+     "id": "A2",
+     "label": "Southwestern fringe of the next eastern crown",
+     "type": "open_polyline",
+     "canopy_side": "East to northeast",
+     "uncertainty_px": [6, 11],
+     "points": [
+      [489, 354], [486, 357], [487, 361], [490, 364], [493, 366], [496, 369], [500, 370], [503, 372], [508, 371], [511, 369]
+     ],
+     "limits": "A small section of lane is visible southwest of this lobe. The shaded west margin is less certain than the turning southern fringe; no closure across the shadow."
+    },
+    {
+     "id": "A3",
+     "label": "Overhanging conifer-like foliage west of exposed lane, near (456,461)",
+     "type": "open_polyline",
+     "canopy_side": "West",
+     "uncertainty_px": [3, 7],
+     "points": [
+      [465, 433], [468, 436], [469, 439], [475, 441], [477, 443], [474, 445], [471, 447], [470, 450], [466, 451], [465, 453], [462, 455], [461, 459], [459, 462], [459, 466], [459, 470], [463, 472], [466, 474], [467, 478], [468, 482], [468, 485], [470, 489]
+     ],
+     "limits": "The exposed pale/cyan lane patch supports the middle and southern segment. The lane is shadowed around the projecting northern branch tips. The foliage joins other crowns on the west."
+    },
+    {
+     "id": "A4",
+     "label": "Outside-core comparison, southwest lawn-facing fringe",
+     "type": "open_polyline",
+     "canopy_side": "East",
+     "uncertainty_px": [5, 10],
+     "points": [
+      [68, 629], [70, 633], [72, 636], [76, 638], [76, 643], [74, 647], [73, 651], [72, 654], [70, 658], [73, 661], [72, 665], [76, 668], [77, 672], [78, 675]
+     ],
+     "limits": "Locally visible foliage/lawn interface near (78,650). The longer dark fingers extending across the lawn are shadows. Association with a particular core crown group cannot be established."
+    }
+   ],
+   "date_check": "April 2021 true-colour has leafless crowns, long shadows and much more visible ground. The coarse 2021 relief confirms separately structured crowns and interstices within the wooded corridor. Some apparent crown positions and breadth differ between relief/photo and June 2025; no old edge was used to close a 2025 group."
+  },
+  "B": {
+   "core": [354, 397, 543, 597],
+   "metres_per_pixel": 0.35,
+   "interpretation": "A dense conifer-textured stand occupies the eastern and much of the southern frame. Its western side faces a relatively recent felling. Exposed ground, slash and long westward shadows lie on the felled side. A small bedrock opening interrupts canopy in the southeastern part of the core. The stand has no closed outer boundary within the frame.",
+   "complete_group_outlines": [],
+   "interfaces": [
+    {
+     "id": "B1",
+     "label": "Standing woodland, west edge facing felling",
+     "type": "open_polyline",
+     "canopy_side": "East; southeast along the lower bend",
+     "uncertainty_px": [3, 8],
+     "points": [
+      [505, 0], [506, 7], [501, 10], [503, 15], [508, 15], [513, 21], [522, 22], [521, 29], [525, 34], [527, 40], [523, 46], [517, 49], [515, 56], [510, 60], [511, 67], [516, 70], [514, 77], [509, 80], [510, 86], [515, 92], [514, 99], [508, 102], [504, 109], [501, 110], [499, 116], [502, 120], [500, 126], [492, 128], [491, 133], [486, 136], [480, 140], [483, 146], [488, 151], [491, 158], [486, 164], [487, 169], [482, 170], [480, 177], [483, 184], [479, 190], [478, 195], [473, 198], [472, 203], [466, 204], [466, 209], [460, 210], [457, 216], [461, 220], [466, 220], [470, 226], [479, 230], [483, 233], [488, 235], [489, 240], [481, 242], [479, 248], [476, 249], [474, 254], [476, 259], [471, 260], [467, 255], [464, 257], [469, 263], [462, 267], [461, 274], [454, 273], [451, 277], [447, 278], [447, 283], [449, 286], [443, 287], [441, 293], [435, 293], [432, 297], [431, 303], [426, 303], [427, 307], [422, 310], [421, 316], [427, 317], [430, 312], [435, 314], [433, 319], [429, 322], [432, 328], [428, 331], [421, 331], [418, 338], [414, 336], [411, 342], [410, 347], [414, 351], [409, 354], [403, 353], [400, 358], [402, 360], [395, 362], [397, 366], [393, 371], [397, 374], [392, 379], [392, 384], [395, 387], [391, 391], [390, 396], [387, 401], [390, 405], [392, 406], [389, 411], [389, 416], [395, 417], [398, 419], [397, 425], [399, 428], [394, 429], [389, 432], [389, 437], [394, 439], [398, 439], [395, 444], [398, 448], [395, 451], [401, 452], [399, 459], [397, 464], [402, 465], [405, 468], [401, 471], [396, 470], [393, 473], [391, 477], [387, 475], [384, 477], [386, 481], [391, 478], [392, 483], [387, 486], [383, 482], [381, 484], [383, 489], [388, 491], [386, 495], [380, 495], [376, 498], [377, 502], [381, 504], [378, 509], [373, 509], [371, 512], [368, 511], [365, 514], [365, 519], [360, 519], [357, 515], [353, 513], [350, 516], [350, 520], [354, 523], [351, 527], [346, 525], [345, 529], [341, 530], [339, 535], [342, 538], [337, 538], [333, 542], [334, 546], [330, 548], [332, 552], [328, 555], [325, 559], [328, 563], [323, 567], [322, 573], [316, 572], [315, 576], [310, 578], [306, 578], [302, 580], [302, 585], [297, 584], [292, 589], [289, 588], [285, 592], [283, 598], [287, 600], [292, 597], [295, 602], [299, 601], [297, 607], [300, 611], [306, 609], [307, 614], [312, 615]
+     ],
+     "limits": "Reaches the upper image border. End near (312,615) where a narrow shaded opening branches toward the other retained stand. This is the woodland envelope, with approximate scallops along the cut. In the first ~260 rows and dark lower bend local uncertainty can reach 10–14 pixels. Individual sawtooth-like tips are much less certain than the line of standing forest."
+    },
+    {
+     "id": "B2",
+     "label": "Bedrock opening, northern tree-to-rock margin",
+     "type": "open_polyline",
+     "canopy_side": "North",
+     "uncertainty_px": [3, 8],
+     "points": [
+      [483, 565], [487, 563], [491, 564], [494, 560], [497, 559], [497, 555], [501, 556], [505, 558], [509, 558], [511, 555], [509, 552], [513, 551], [518, 552], [519, 548], [522, 548], [524, 553], [527, 551], [529, 547], [530, 543], [533, 543], [535, 548], [538, 547], [542, 548], [543, 553], [547, 553], [549, 554]
+     ],
+     "limits": "Other sides include narrow sparsely vegetated rock tongues and deep shadows. The visible cyan rock patches alone do not define a closed canopy hole."
+    }
+   ],
+   "isolated_canopy": [
+    {
+     "id": "B3",
+     "type": "closed_outline",
+     "classification": "Confidently separated woody crown or small clump, uncertain tree count",
+     "center": [368, 466],
+     "uncertainty_px": [2, 5],
+     "points": [
+      [367, 451], [369, 454], [372, 454], [373, 456], [376, 455], [379, 458], [379, 462], [378, 464], [378, 469], [375, 470], [375, 467], [373, 465], [372, 469], [370, 471], [370, 475], [368, 478], [368, 481], [366, 482], [365, 486], [362, 484], [361, 482], [358, 482], [358, 480], [362, 479], [364, 476], [363, 474], [361, 473], [359, 470], [358, 467], [360, 463], [360, 460], [363, 458], [364, 455], [366, 456], [367, 451]
+     ],
+     "limits": "Clearly apart from the standing conifer edge in both June images. The southern tip and division of the visible lobes are uncertain; bright CIR and crown texture favour live foliage. A mixture of adjacent stems cannot be excluded. Individual persistence from 2021 is unproven."
+    },
+    {
+     "id": "B4",
+     "type": "closed_outline",
+     "classification": "Small apparently separate woody crown; maturity uncertain",
+     "center": [379, 412],
+     "uncertainty_px": [2, 4],
+     "points": [
+      [377, 404], [380, 405], [380, 408], [383, 409], [385, 410], [385, 413], [383, 415], [381, 414], [380, 417], [377, 417], [375, 415], [373, 414], [374, 412], [375, 409], [377, 408], [377, 404]
+     ],
+     "limits": "Distinct red-CIR lobe west of the intact conifers. Separation at the eastern tip is narrow and less secure than for B3. Neither height nor number of stems can be inferred reliably."
+    }
+   ],
+   "date_check": "The April 2021 RGB and relief show heavy continuous tree cover across much of the June 2025 felling, including the western side of the current core. The current cut boundary and apparent isolation are newer. The rocky opening toward (516,574) appears in both periods."
+  },
+  "C": {
+   "core": [295, 332, 582, 595],
+   "metres_per_pixel": 0.22,
+   "interpretation": "A mixed, mostly conifer-textured woodland tongue occupies the middle and lower core. Its upper edge meets the field margin, its eastern end projects into grass, and the woodland continues out of the west side of the image. Dark shading on the field side of individual crowns is often extensive. The north fringe includes smaller disconnected-looking crowns; continuity between all of these lobes cannot be determined.",
+   "complete_group_outlines": [],
+   "interfaces": [
+    {
+     "id": "C1",
+     "label": "Field-facing outer lobes along the northern woodland margin",
+     "type": "open_polyline",
+     "canopy_side": "South",
+     "uncertainty_px": [5, 9],
+     "points": [
+      [251, 331], [255, 327], [258, 325], [260, 322], [263, 324], [267, 326], [269, 329], [274, 331], [274, 334], [278, 334], [281, 330], [286, 329], [287, 332], [292, 331], [295, 333], [299, 332], [303, 335], [305, 341], [307, 344]
+     ],
+     "limits": "Stops in a shaded notch before a smaller fringe crown. Farther west the forest extends toward the frame edge but separate upper crowns and their lengthy shadows prevent a continuous field-side trace."
+    },
+    {
+     "id": "C2",
+     "label": "Next field-facing crown lobes near the core's northwest corner",
+     "type": "open_polyline",
+     "canopy_side": "South to southwest",
+     "uncertainty_px": [4, 8],
+     "points": [
+      [337, 348], [339, 346], [342, 345], [343, 340], [347, 337], [350, 340], [353, 340], [356, 342], [359, 342], [362, 346], [367, 347], [369, 351], [373, 354], [375, 359], [376, 362], [374, 366], [377, 372], [375, 376], [370, 378]
+     ],
+     "limits": "The exposed field margin lies northeast. Relationships to adjacent dark and low vegetation to the west and southeast are uncertain."
+    },
+    {
+     "id": "C3",
+     "label": "East-facing woodland tongue adjoining grass",
+     "type": "open_polyline",
+     "canopy_side": "Southwest then west",
+     "uncertainty_px": [5, 10],
+     "points": [
+      [515, 412], [519, 412], [521, 415], [520, 419], [524, 418], [528, 419], [528, 422], [531, 424], [534, 426], [534, 429], [539, 429], [541, 433], [540, 436], [545, 436], [546, 439], [549, 440], [551, 444], [550, 447], [555, 447], [559, 450], [565, 451], [573, 451], [579, 452], [582, 453], [587, 453], [590, 455], [592, 458], [595, 458], [596, 464], [595, 468], [597, 473], [596, 478], [595, 481], [597, 484], [595, 489], [596, 494], [593, 497], [593, 501], [588, 502], [583, 505], [578, 504], [574, 506]
+     ],
+     "limits": "Starts where the larger trees meet a fringe of low growth. The broad tip is supported by 2021 relief; grass, small woody growth and the shaded side of the southern lobe make the last ~15 pixels less certain."
+    },
+    {
+     "id": "C4",
+     "label": "East margin of main stand, inside the two eastern satellite features",
+     "type": "open_polyline",
+     "canopy_side": "West",
+     "uncertainty_px": [4, 9],
+     "points": [
+      [548, 528], [551, 532], [552, 535], [551, 539], [555, 542], [554, 547], [557, 550], [556, 554], [553, 557], [556, 560], [558, 563], [557, 567], [557, 570], [559, 572], [557, 576], [558, 579], [556, 583], [551, 584], [549, 587], [547, 591], [545, 594], [546, 598], [550, 600], [552, 604], [551, 607], [554, 610], [555, 614], [558, 617], [557, 620], [561, 623], [559, 626], [560, 629], [557, 632], [558, 636], [555, 638], [555, 642], [549, 644], [545, 645]
+     ],
+     "limits": "Rock and grass break up the margin and some small structures blend into the woodland. The two eastern shadow-plus-crown features are treated separately."
+    },
+    {
+     "id": "C5",
+     "label": "South-facing outer margins of the main central/eastern stand",
+     "type": "open_polyline",
+     "canopy_side": "North",
+     "uncertainty_px": [4, 10],
+     "points": [
+      [542, 645], [538, 648], [533, 648], [529, 650], [525, 647], [521, 649], [517, 648], [513, 652], [507, 651], [503, 650], [500, 654], [496, 654], [493, 649], [492, 644], [488, 644], [485, 640], [481, 638], [480, 631], [475, 630], [471, 633], [467, 634], [464, 638], [459, 641], [454, 641], [454, 645], [449, 648], [447, 653], [442, 654], [438, 657], [433, 658], [429, 656], [427, 651], [423, 651], [420, 646], [418, 644], [412, 642], [409, 639], [403, 639], [397, 637], [394, 633], [390, 632], [385, 632], [381, 628], [377, 628], [374, 625], [369, 624], [366, 621], [362, 622], [356, 622], [353, 620], [349, 619], [345, 616], [343, 611], [339, 614], [334, 614], [331, 613], [327, 615], [322, 614], [319, 611], [316, 611], [314, 609], [310, 610], [307, 614], [304, 615], [301, 619], [299, 623], [299, 628], [295, 630]
+     ],
+     "limits": "The intervening swales contain deep westward shadows; this is a general canopy envelope. Edges around (425,648) and (486,641) may shift by ~12 pixels. At the west endpoint, a southern tree/copse approaches or joins the main edge; continuity toward the southwest and west frame is uncertain."
+    }
+   ],
+   "isolated_canopy": [
+    {
+     "id": "C6",
+     "type": "closed_outline",
+     "classification": "Likely separate small crown on eastern grass; moderate confidence in the leaf-on envelope",
+     "center": [583, 531],
+     "uncertainty_px": [4, 8],
+     "points": [
+      [577, 516], [583, 515], [588, 518], [591, 520], [594, 525], [596, 530], [596, 535], [593, 539], [589, 542], [583, 544], [579, 542], [576, 541], [574, 537], [571, 534], [571, 530], [572, 525], [574, 521], [577, 516]
+     ],
+     "limits": "The western dark projection is cast shadow. The 2021 relief shows a separate compact object around (582,532); in June its eastern side blends into similarly coloured grass. The western part of the footprint enters the core."
+    },
+    {
+     "id": "C7",
+     "type": "closed_outline",
+     "classification": "Eastern woody clump; possible touching pair. Distinct from main woodland probable, individual separation doubtful",
+     "center": [584, 584],
+     "uncertainty_px": [5, 9],
+     "points": [
+      [574, 564], [579, 562], [584, 564], [588, 568], [588, 574], [590, 577], [594, 581], [598, 584], [600, 589], [600, 594], [597, 598], [592, 601], [587, 601], [583, 598], [581, 595], [580, 590], [577, 587], [574, 584], [570, 582], [568, 578], [568, 573], [570, 568], [574, 564]
+     ],
+     "limits": "The June image has a red lower/eastern crown and a grayer upper/western lobe, both with dark projections toward the west. The April relief contains two touching lobes. Current individual envelopes, especially the upper lobe, are poorly resolved. This is a candidate group envelope only."
+    }
+   ],
+   "other_uncertain": "Small round crowns around (446,390), (477,391), and (509,391) are visible on the northern fringe. Their isolation relative to darker neighbouring growth is unresolved, so no standalone outlines were assigned.",
+   "date_check": "The broad central woodland and the open land east and south are recognizable in both years. April true-colour has long shadows and bare deciduous branches, with the northern row appearing especially different in June. The 2021 relief supports the gross eastern tongue and two eastern satellite features but locally puts maxima or edges several pixels from June foliage."
+  }
+ }
+}

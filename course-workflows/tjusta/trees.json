@@ -244,7 +244,10 @@
       "simplifyMetres": 1,
       "keepClearMetres": 2
     },
-    "handRead": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+    "handRead": [
+      "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+      "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/north-felling-strip.json"
+    ],
     "chosenBy": "Ground a person named standing or logged: never a tree score. Counting shadow as canopy is the only photo test that separates the six standing sites from the two logged plots (least standing 5th percentile 0.69, most logged 95th percentile 0.63), and the share is the middle of that gap. No fringe since the owner's decision of 7 December evening: groups and edges are canopy too. The closed test itself lies inside the crowns' edge (a cell is closed only when three quarters of the 17 m square round it is canopy), so the outer row of trees stays single trees on the laser's own tops. The 15 m fringe of the first rule was fitted to the wood drawn by hand on hole 9. See woods-rule-development.json.",
     "note": "Fixed on 7 December 2026, before any fresh plot is marked. A round that uses the rule is named in rounds, and its reference windows pin the uncertain ground."
   },

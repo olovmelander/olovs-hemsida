@@ -33,8 +33,11 @@ export function woodsProblems(woods, roundIds = []) {
     'woods.regrowthReview must name a repository-relative dated source review');
   check(Array.isArray(woods.rounds) && woods.rounds.every(id => roundIds.includes(id)), 'woods.rounds must list declared rounds (empty until a round uses the rule)');
   check(typeof woods.chosenBy === 'string' && woods.chosenBy.length > 40, 'woods.chosenBy must say what evidence fixed the settings (never a tree score)');
-  if (woods.handRead !== undefined) check(typeof woods.handRead === 'string' && woods.handRead.length > 0 && !woods.handRead.split(/[\\/]/).includes('..') && !/^([a-zA-Z]:|[\\/])/.test(woods.handRead),
-    'woods.handRead must be a repository-relative woodland review whose openings and unresolved strips stay beside the rule');
+  if (woods.handRead !== undefined) {
+    const files = [woods.handRead].flat();
+    check(files.length > 0 && new Set(files).size === files.length && files.every(file => typeof file === 'string' && file.length > 0 && !file.split(/[\\/]/).includes('..') && !/^([a-zA-Z]:|[\\/])/.test(file)),
+      'woods.handRead must name distinct repository-relative woodland reviews');
+  }
   const rule = woods.rule;
   if (!isObject(rule)) return [...problems, 'woods.rule must state the rule'];
   for (const key of Object.keys(rule)) check(RULE_KEYS.includes(key), `woods.rule.${key} is not a known setting`);
