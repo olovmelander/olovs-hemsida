@@ -1,4 +1,4 @@
-import { isSurveyedIsolatedCrown, isSurveyedFairwayTree } from '../../../packages/course-v2/object-registry.mjs';
+import { isMeasuredTree, isSurveyedFairwayTree } from '../../../packages/course-v2/object-registry.mjs';
 import { createBagEditor } from './ui/bag-editor.mjs';
 import { polygonSignedDistance, pointInPolygon } from './engine/polygon-geometry.mjs';
 import { bunkerRings, bunkerSignedDistance, pointInBunker } from './engine/bunker-geometry.mjs';
@@ -5503,14 +5503,24 @@ const defaultTreeSpecies = r => (r < 0.58 ? 1 : r < 0.94 ? 0 : 2);
    inside hole 4's own fairway ring). The course's own survey is the record
    that has to win there, and it is the same test, at the same thresholds, as
    the lattice's -- shared so the two cannot drift. */
-const onPlayedSurface = (x, z, record) => {
-  // The conservative apron protects unverified vegetation. An independently
-  // located crown on measured rough may stand there; the mapped playing
-  // surfaces, photographic mowing mask and facility footprints still apply.
-  const measuredRough = isSurveyedIsolatedCrown(record) && groundAtlas?.contains(x, z) &&
-    groundAtlas.sampleAt(x, z).surface === SURFACE.ROUGH;
-  const c = measuredRough ? groundAtlas.classifyAt(x, z) : classify(x, z);
+const onPlayedSurface = (x, z) => {
+  const c = classify(x, z);
   return c.fair > 0.05 || c.green > 0.02 || c.tee > 0.02 || c.sand > 0.05 || c.path > 0.15;
+};
+/* The conservative apron protects trees a rule placed. A tree whose own
+   position was measured (isMeasuredTree) is judged by the course's exact
+   surfaces (owner, 7 December: "if we have a clear tree standing there, we need
+   to have that tree!"): on open ground it stands where measured, and elsewhere
+   v2-vegetation's measuredTrunkSpot says where its trunk stands. The ground is
+   read off the atlas as course-tree-draw-proof.mjs reads it for the map. Facility
+   footprints still apply to it. */
+const trunkGroundAt = (x, z, trunkGround) => groundAtlas.contains(x, z)
+  ? trunkGround(groundAtlas.sampleAt(x, z).surface, isMownGround?.(x, z) ?? false) : null;
+const refusedTreeSpot = (x, z, record, trunkGround) => {
+  // A surveyed fairway tree can occupy the fairway identified by the course atlas.
+  if (isSurveyedFairwayTree(record) && groundAtlas?.contains(x, z) && groundAtlas.sampleAt(x, z).surface === SURFACE.FAIRWAY) return false;
+  if (isMeasuredTree(record) && groundAtlas?.contains(x, z)) return trunkGroundAt(x, z, trunkGround) !== 'open';
+  return onPlayedSurface(x, z) || isMownGround?.(x, z);
 };
 const mappedTreeSpecies = ({ r, x, z, h }) => {
   const prior = woodlandSpeciesPrior({ r, context: woodlandAt(x, z) });
@@ -5523,7 +5533,7 @@ const mappedTreeSpecies = ({ r, x, z, h }) => {
 let V2_VEG_PLAN = null, V2_VEG_COVER = null;
 if (V2_VEGETATION) {
   if (TERRAIN_PREVIEW.ready && TERRAIN_PREVIEW.bridge) {
-    const { createFrameMapper, createCoverage, planV2Vegetation } = V2_VEGETATION.mod;
+    const { createFrameMapper, createCoverage, planV2Vegetation, measuredTrunkSpot, trunkGround, trunkSeatReach } = V2_VEGETATION.mod;
     const mapper = createFrameMapper({ bridge: TERRAIN_PREVIEW.bridge, frameOrigin: V2_VEGETATION.loaded.frameOrigin });
     woodlandAt = createWoodlandContextSampler(M.scenery?.woodlandContext, { toEpsg: mapper.toEpsg });
     if (M.scenery?.woodlandContext) stats.woodlandContext = { sourceVersion: M.scenery.woodlandContext.sourceVersion, nativeResolutionMetres: 10, role: 'leaf-type rendering prior; individual species unknown' };
@@ -5543,11 +5553,12 @@ if (V2_VEGETATION) {
          course with no rule of its own cannot change forest at the edge of
          the measured coverage */
       defaultSpecies: defaultTreeSpecies,
-      // A surveyed fairway tree can occupy the fairway identified by the course atlas.
-      excludeAt: (x, z, record) => {
-        if (isSurveyedFairwayTree(record) && groundAtlas?.contains(x, z) && groundAtlas.sampleAt(x, z).surface === SURFACE.FAIRWAY) return false;
-        return onPlayedSurface(x, z, record) || isMownGround?.(x, z);
-      },
+      excludeAt: (x, z, record) => refusedTreeSpot(x, z, record, trunkGround),
+      /* a measured crown off open ground: its trunk beside the ground it leans
+         over, or, on kept ground with no open ground in reach, where measured */
+      seatAt: (x, z, record) => isMeasuredTree(record) && groundAtlas?.contains(x, z)
+        ? measuredTrunkSpot(x, z, trunkSeatReach(record), (sx, sz) => trunkGroundAt(sx, sz, trunkGround))
+        : null,
     });
   } else {
     /* the registry is placed through the v2 terrain's own bridge; without

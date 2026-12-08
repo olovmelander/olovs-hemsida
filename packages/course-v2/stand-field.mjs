@@ -16,6 +16,7 @@
 
 export const STAND_FIELD_FORMAT = 'stand-field-u8-v1';
 export const STAND_FIELD_FEATURE = 'stand-field-u8-v1';
+export const STAND_ALLOMETRY_FEATURE = 'stand-crown-allometry-v1';
 export const STAND_FIELD_BYTES_PER_SAMPLE = 4;
 export const STAND_FIELD_HEIGHT_SCALE_METRES = 0.25;
 export const STAND_FIELD_CHANNELS = Object.freeze(['canopyFraction', 'meanHeight', 'p95Height', 'flags']);
@@ -37,8 +38,22 @@ function byteView(value) {
   throw new TypeError('payload must be an ArrayBuffer or Uint8Array');
 }
 
-export function standFieldHeaderSection({ width, height, cellMetres, reviewed = false }) {
+export function validStandAllometry(model) {
+  return model != null && typeof model === 'object' && Object.keys(model).length === 4 &&
+    Number.isFinite(model.interceptMetres) && Number.isFinite(model.slope) && model.slope >= 0 &&
+    Number.isFinite(model.minimumRadius) && model.minimumRadius >= 0.5 &&
+    Number.isFinite(model.maximumRadius) && model.maximumRadius >= model.minimumRadius && model.maximumRadius <= 100;
+}
+
+export function validReviewedPlanting(planting) {
+  return planting != null && typeof planting === 'object' && Object.keys(planting).length === 2 &&
+    Number.isSafeInteger(planting.samplesPerCell) && planting.samplesPerCell >= 1 && planting.samplesPerCell <= 65536 &&
+    validStandAllometry(planting.allometry);
+}
+
+export function standFieldHeaderSection({ width, height, cellMetres, reviewed = false, reviewedPlanting }) {
   dimensions(width, height);
+  if (reviewedPlanting !== undefined && (!reviewed || !validReviewedPlanting(reviewedPlanting))) throw Error('invalid reviewed stand allometry');
   if (!Number.isFinite(cellMetres) || cellMetres <= 0) throw new RangeError('cellMetres must be positive');
   return Object.freeze({
     width,
@@ -51,6 +66,7 @@ export function standFieldHeaderSection({ width, height, cellMetres, reviewed = 
     rowOrder: 'north-to-south',
     columnOrder: 'west-to-east',
     standRegistryVersion: reviewed ? 2 : 1,
+    ...(reviewedPlanting === undefined ? {} : { reviewedPlanting }),
   });
 }
 
@@ -59,7 +75,7 @@ export function standFieldHeaderSection({ width, height, cellMetres, reviewed = 
  * (0..1, NaN where unmeasured), meanHeight and p95Height in metres (NaN where
  * no canopy), measured (0/1), north (0/1), excluded (0/1).
  */
-export function encodeStandField({ width, height, cellMetres, fraction, meanHeight, p95Height, measured, north, excluded, reviewed }) {
+export function encodeStandField({ width, height, cellMetres, fraction, meanHeight, p95Height, measured, north, excluded, reviewed, reviewedPlanting }) {
   const count = dimensions(width, height);
   for (const [name, array] of Object.entries({ fraction, meanHeight, p95Height, measured, north, excluded })) {
     if (!array || array.length !== count) throw new RangeError(`${name} must hold ${count} samples`);
@@ -75,11 +91,13 @@ export function encodeStandField({ width, height, cellMetres, fraction, meanHeig
     payload[o + 2] = isMeasured ? quantize(p95Height[i]) : 0;
     payload[o + 3] = (isMeasured ? STAND_FLAG_MEASURED : 0) | (north[i] ? STAND_FLAG_NORTH_CAMPAIGN : 0) | (excluded[i] ? STAND_FLAG_EXCLUDED : 0) | (reviewed?.[i] ? STAND_FLAG_REVIEWED : 0);
   }
-  return { payload, standField: standFieldHeaderSection({ width, height, cellMetres, reviewed: reviewed?.some(Boolean) }) };
+  const hasReviewed = reviewed?.some(Boolean);
+  return { payload, standField: standFieldHeaderSection({ width, height, cellMetres, reviewed: hasReviewed, reviewedPlanting: hasReviewed ? reviewedPlanting : undefined }) };
 }
 
 export function decodeStandField(payload, standField) {
   const bytes = byteView(payload);
+  if (standField.reviewedPlanting !== undefined && (standField.standRegistryVersion !== 2 || !validReviewedPlanting(standField.reviewedPlanting))) throw Error('invalid reviewed stand allometry');
   if (standField.standRegistryVersion !== undefined && ![1, 2].includes(standField.standRegistryVersion)) {
     throw Error('unsupported stand registry version');
   }
@@ -102,7 +120,8 @@ export function decodeStandField(payload, standField) {
     p95Height[i] = bytes[o + 2] * scale;
     flags[i] = bytes[o + 3];
   }
-  return { width: standField.width, height: standField.height, cellMetres: standField.cellMetres, fraction, meanHeight, p95Height, flags };
+  return { width: standField.width, height: standField.height, cellMetres: standField.cellMetres, fraction, meanHeight, p95Height, flags,
+    ...(standField.reviewedPlanting === undefined ? {} : { reviewedPlanting: standField.reviewedPlanting }) };
 }
 
 /** Validation and the counts a loader reports; throws on a malformed payload. */

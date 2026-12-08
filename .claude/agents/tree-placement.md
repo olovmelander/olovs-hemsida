@@ -29,6 +29,10 @@ config, `course-workflows/johannesberg/trees.json`, is the worked example.
   sample; and Naturvårdsverket's tree-species map (NMD2023, CC0,
   `tools/tree-pipeline/forest-species-map.py`), for the odds of a species in woodland.
   **Never** Skogsstyrelsen data. `source-policy.mjs` holds this; do not work around it.
+  Use free sources only. Sentinel-2 L2A may only flag possible woodland change since the newest dated
+  Lantmäteriet photo. Read the rebuild's woodland-change report, inspect the course evidence
+  and both views from the hole, then record any supported decision in the ground's existing review.
+  Tree positions, types, sizes, woodland boundaries and scoring use the existing course evidence.
 - **Credentials** load only through `node --env-file=C:/Users/olovm/repos/olovs-hemsida/.env`
   (in a worktree, that path in the main checkout). Never print, log, echo, copy or
   commit them, never read the .env file yourself, and never put them in a command
@@ -99,6 +103,13 @@ owner exception": both mean stop and report.
    the numbered panels; interpret every window on all four panels and write
    `reference-annotations<suffix>.json`; drop a window that cannot be interpreted crown
    by crown *before* scoring and say why; then `--freeze`.
+   Where the ground states a woods rule (`woods` in trees.json), run `--stage woods`
+   first and declare its uncertain ground, `matchingRule.woods: "as-canopy"` and
+   `matchingRule.pairing: "most-pairs"` in the windows before anything is marked.
+   Groups, forest edges and woods are then judged as canopy: the readers trace the
+   canopy's whole edge in the round's woodland qualification, with the laser's height
+   inside each outline, and mark one by one only the trees outside it. Never fix the
+   rule's settings on a tree score (the workflow's "Woods drawn by rule").
 6. **benchmark** (gate): `--tune` (calibration only), `--types` (the type round),
    `--score`, `--gate`, then `--subtypes` (pine/spruce, published only if the
    held-out conifers meet SUBTYPE_PUBLICATION). Report the stratified recall, not
@@ -115,6 +126,12 @@ owner exception": both mean stop and report.
    presence vegetation; `--only holds` draws just those chips: bank, present, absent,
    not-tree or unclear), rerun candidates, then review again. Mark person items with
    who and when; only the owner marks owner items.
+   With a staged build and development outlines, run Course Doctor's
+   `--woodland-review` on this ground and its routings. For edges beyond the
+   tolerance, check whether those cells fall inside or outside the measured
+   canopy. Compare the indicated gap or overhang with the dated sources and the
+   view from the affected tee or fairway. Keep the fresh release sample sealed
+   during this work.
 9. **publish** (gate): checks the gate (or the owner exception), the checklist and the
    receipts, prints the staging plan and stops. `--execute` only after the owner
    says so: it compiles into `publication.stagingRoot`, never the live root, and

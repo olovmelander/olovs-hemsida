@@ -1,3 +1,5 @@
+import { STAND_ALLOMETRY_FEATURE, validReviewedPlanting } from './stand-field.mjs';
+
 export const V2_SCHEMA_VERSION = 2;
 export const V2_CHUNK_MAGIC = 'BVCH';
 export const V2_CHUNK_MEDIA_TYPE = 'application/vnd.banvy.chunk-v2';
@@ -12,6 +14,7 @@ export const V2_SUPPORTED_FEATURES = Object.freeze([
   'object-registry-json-v1',
   'object-registry-tree-attributes-v1',
   'object-registry-tree-species-v1',
+  STAND_ALLOMETRY_FEATURE,
   'stand-field-u8-v1',
   'surface-grid-u8-i16-v1',
   'surface-sdf-u8-v1',
@@ -472,8 +475,14 @@ export function validateChunkHeader(value) {
       const field = value.standField;
       exactKeys(field, new Set([
         'width', 'height', 'cellMetres', 'bytesPerSample', 'channels', 'fractionEncoding',
-        'heightScaleMetres', 'rowOrder', 'columnOrder', 'standRegistryVersion',
+        'heightScaleMetres', 'rowOrder', 'columnOrder', 'standRegistryVersion', 'reviewedPlanting',
       ]), `${at}.standField`, fail);
+      if (field.reviewedPlanting !== undefined && (field.standRegistryVersion !== 2 || !validReviewedPlanting(field.reviewedPlanting))) {
+        fail(`${at}.standField.reviewedPlanting`, 'requires a valid crown-radius model on a reviewed stand field');
+      }
+      if ((field.reviewedPlanting !== undefined) !== (Array.isArray(value.requiredFeatures) && value.requiredFeatures.includes(STAND_ALLOMETRY_FEATURE))) {
+        fail(`${at}.requiredFeatures`, 'must declare stand-crown-allometry-v1 exactly when a local model is present');
+      }
       integer(field.width, `${at}.standField.width`, fail, 1, 4096);
       integer(field.height, `${at}.standField.height`, fail, 1, 4096);
       finite(field.cellMetres, `${at}.standField.cellMetres`, fail, 0.5, 256);

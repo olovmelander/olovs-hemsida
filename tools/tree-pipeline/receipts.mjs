@@ -33,6 +33,8 @@ export const PIPELINE_CODE = Object.freeze([
   'tools/tree-pipeline/crown-groups.mjs',
   'tools/tree-pipeline/woodland.mjs',
   'tools/tree-pipeline/woodland-panels.mjs',
+  'tools/tree-pipeline/woods-rule.mjs',
+  'tools/tree-pipeline/woods.mjs',
   'packages/course-v2/vegetation/reviewed-canopy.mjs',
   'tools/tree-pipeline/retained-survey.mjs',
   'tools/tree-pipeline/crown-group-panels.mjs',

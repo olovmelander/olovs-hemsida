@@ -531,21 +531,24 @@ describe('planting trees', () => {
   const plant = (input = {}) => plantTile({ node, heights, stand: null, objects: [], ground, rules, ...input });
   const record = { id: 'tree-1', class: 'tree', easting: 150, northing: 800, heightRH2000: 3, headingDegrees: 90, objectHeightMetres: 14, radiusMetres: 5 };
 
-  it('plants exactly the trees the simulator plants', () => {
-    const planted = plant({ stand: stand(230, 1), objects: [record] });
+  it.each([false, true])('plants the simulator crowns at their drawn size (local stand model %s)', local => {
+    const field = stand(230, local ? 9 : 1);
+    if (local) field.section = { ...standSection, standRegistryVersion: 2,
+      reviewedPlanting: { samplesPerCell: 64, allometry: { interceptMetres: 1, slope: 0.1, minimumRadius: 1, maximumRadius: 3 } } };
+    const planted = plant({ stand: field, objects: [record] });
     const { instances } = planV2Vegetation({
-      tiles: [{ id: node.id, objects: [record], stands: decodeStandField(stand(230, 1).payload, standSection), bounds: { minEasting: 100, maxNorthing: 900 } }],
+      tiles: [{ id: node.id, objects: [record], stands: decodeStandField(field.payload, field.section), bounds: { minEasting: 100, maxNorthing: 900 } }],
     }, {
       mapper: { toWorld: (e, n) => [e - 100, 900 - n] },
       groundHeightAt: () => 3,
       defaultSpecies: () => 1,
     });
-    const key = (x, z) => `${x.toFixed(2)},${z.toFixed(2)}`;
-    const ours = new Set();
-    for (let k = 0; k < planted.length; k += TREE_FLOATS) ours.add(key(planted[k], planted[k + 2]));
+    const key = (x, z) => `${Math.fround(x)},${Math.fround(z)}`;
+    const ours = new Map();
+    for (let k = 0; k < planted.length; k += TREE_FLOATS) ours.set(key(planted[k], planted[k + 2]), planted[k + 4]);
     expect(instances.length).toBeGreaterThan(100);
     expect(planted.length / TREE_FLOATS).toBe(instances.length);
-    for (const tree of instances) expect(ours.has(key(tree.x, tree.z))).toBe(true);
+    for (const tree of instances) expect(ours.get(key(tree.x, tree.z))).toBeCloseTo(tree.radius / rules.catalogue.species[tree.species].templateRadius, 5);
   });
 
   it('stands a forest on its ground, inside its tile, the same way twice', () => {
@@ -618,6 +621,27 @@ describe('planting trees', () => {
     expect(exclude(0, 0, tree)).toBe(true);
     expect(exclude(6, 6, tree)).toBe(true);
     expect(exclude(12, 12, tree)).toBe(true);
+  });
+
+  it('stands a measured crown where the detailed planter seated it, and only while the record is current', () => {
+    const course = {
+      ground: { groundId: 'tjusta', frame: { origin: { easting: 0, northing: 0, heightRH2000: 0 } } },
+      frame: { verticalDatumOffsetMetres: 0, toPack: (x, z) => [x, z] },
+      holes: [{ fairways: [], green: { ring: [[90, 90], [91, 90], [91, 91]] }, bunkers: [], teePads: [] }],
+      features: { otherFairways: [], otherGreens: [], otherTees: [], otherBunkers: [] },
+      treePlacementInputs: { ground: 'test' },
+    };
+    const tile = { id: 't', x0: -20, z0: -20, size: 40 };
+    const placement = { version: 1, inputs: { ground: 'test' }, exclude: {}, seats: { t: [[Math.fround(5.3), Math.fround(6.1), 6.55, 6.1]] } };
+    const tree = { class: 'tree', placementMethod: 'derived-lidar' };
+    const fresh = createTreeRules(course, placement);
+    expect(fresh.excludeFor(tile)(5.3, 6.1, tree)).toBe(true);
+    expect(fresh.excludeFor(tile)(5.3, 6.1)).toBe(false);
+    expect(fresh.seatFor(tile)(5.3, 6.1, tree)).toEqual([6.55, 6.1]);
+    expect(fresh.seatFor({ ...tile, id: 'u' })).toBe(null);
+    const stale = createTreeRules(course, { ...placement, inputs: { ground: 'before' } });
+    expect(stale.excludeFor(tile)(5.3, 6.1, tree)).toBe(false);
+    expect(stale.seatFor(tile)).toBe(null);
   });
 
   it('keeps each course\'s species rule exactly as the simulator has it', () => {

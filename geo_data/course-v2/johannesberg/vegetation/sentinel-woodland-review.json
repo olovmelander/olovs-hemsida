@@ -1,0 +1,87 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "johannesberg",
+    "photo": {
+      "date": "2025-06-14",
+      "file": "geo_data/course-v2/johannesberg/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "johannesberg",
+        "de7abb241dd51ad10c5eb10f924191b117184dd4fe550d8ea7cfc70135523e08",
+        "76382da99fa4508d5fa77a0228c6315bf0898a0c1960c5f51a5fd140f8568470"
+      ],
+      [
+        "johannesberg-9",
+        "dcc02175954ea8a442720410ee1250afb75b1be6cbc1fff3016cc04abec300d2",
+        "76382da99fa4508d5fa77a0228c6315bf0898a0c1960c5f51a5fd140f8568470"
+      ]
+    ],
+    "grid": {
+      "west": 678340,
+      "north": 6626530,
+      "width": 218,
+      "height": 243
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2C_33VXG_20250614_0_L2A",
+      "date": "2025-06-14",
+      "epsg": 32633,
+      "clearFraction": 0.9992
+    },
+    "onOrAfterPhoto": {
+      "id": "S2C_33VXG_20250614_0_L2A",
+      "date": "2025-06-14",
+      "epsg": 32633,
+      "clearFraction": 0.9992
+    },
+    "after": [
+      {
+        "id": "S2A_33VXG_20260817_1_L2A",
+        "date": "2026-08-17",
+        "epsg": 32633,
+        "clearFraction": 1
+      },
+      {
+        "id": "S2A_33VXG_20260820_1_L2A",
+        "date": "2026-08-20",
+        "epsg": 32633,
+        "clearFraction": 0.9995
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 2663,
+    "comparedCells": 2663
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"repeated","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":7,"individuals":0,"spans":[[16,145,145],[17,145,145],[18,144,145]]},
+    {"status":"repeated","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":7,"individuals":1,"spans":[[18,147,147],[19,147,147],[20,147,147]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[2,29,29]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[17,142,142]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[17,147,147]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[19,145,145]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[239,17,17]]}
+  ]
+}

@@ -294,7 +294,16 @@ land cover's WATER class is a colour verdict: never paint from it. See
   [the tree placement workflow](docs/tree-placement-workflow.md). Species is measured
   there too (its "Species" section): Naturvårdsverket's NMD2023 species map, kept in git
   for every ground, and Lantmäteriet's photo-matched surface model, both allowed by the
-  owner on 25 November 2026; Skogsstyrelsen data is still never used.
+  owner on 25 November 2026; Skogsstyrelsen data is still never used. Dense forest is drawn
+  by rule and judged as forest, by its cover, height and edge, never tree by tree, and ground
+  logged since the laser scan is marked uncertain and not counted (owner, 7 December 2026;
+  `--stage woods`, the rule in the ground's `trees.json`). Fix that rule on ground whose state
+  a person named, never on a tree score. Single trees outside dense forest are still traced
+  and counted one by one, at the unchanged 90%.
+  Tree work uses free sources only. Each ground rebuild checks free Sentinel-2 L2A for possible woodland change since its newest
+  dated Lantmäteriet photo. Use repeated signals to prioritise a look near play. The laser and
+  dated course evidence determine any edits to trees, woodland outlines or scoring masks.
+  Record the decision separately after inspecting both game views from the hole.
 
 ## Rendering and performance verification
 

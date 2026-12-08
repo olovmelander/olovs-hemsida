@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "purpose": "regrowth",
+  "patches": [
+    {
+      "bbox": [
+        668558.5,
+        6610456.5,
+        668603.5,
+        6610501.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "20567c3d9b51c3bf9b15a9fe239e1eb002f15d4d78ab265a75a933b4950fff80",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "79cb938821f6cd82d678d4e08659db47fda62f2f6fda3d688e38a0a5008b0b6f",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "laserSha256": "290f4e2f643ba708883c517e4db928183b825c18ce902450e62ce816dd4cfb44",
+      "features": [
+        {
+          "id": "h13-regrowth-east-of-track",
+          "hole": 13,
+          "treatment": "unresolved",
+          "note": "The April 2021 laser and colour image show sparse returns and cut ground east and south of the curved forestry track. The June 2025 image shows young crowns across that ground. The trace stops at the source window and leaves out the track, the central clearing and the open southeast corner.",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [668577.5, 6610501.5],
+                [668603.5, 6610501.5],
+                [668603.5, 6610466.5],
+                [668597.5, 6610466.5],
+                [668594.5, 6610461.5],
+                [668594.5, 6610456.5],
+                [668558.5, 6610456.5],
+                [668558.5, 6610478.5],
+                [668564.5, 6610479.5],
+                [668570.5, 6610484.5],
+                [668574.5, 6610493.5],
+                [668577.5, 6610501.5]
+              ],
+              [
+                [668583.5, 6610483.5],
+                [668589.5, 6610484.5],
+                [668593.5, 6610481.5],
+                [668591.5, 6610476.5],
+                [668585.5, 6610476.5],
+                [668582.5, 6610479.5],
+                [668583.5, 6610483.5]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

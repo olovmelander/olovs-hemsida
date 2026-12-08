@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createSyntheticAssetGraph } from '../../../../packages/course-v2/synthetic-fixture.mjs';
 import { assetReferenceForChunk, writeChunk } from '../../../../packages/course-v2/chunk-node.mjs';
-import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
+import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, STAND_FLAG_MEASURED, STAND_FLAG_REVIEWED, encodeStandField } from '../../../../packages/course-v2/stand-field.mjs';
 import { legacyGridBridge } from './geodetic-frame.mjs';
 import {
   DEFAULT_SPECIES_MIX,
@@ -15,9 +15,15 @@ import {
   isConiferSpecies,
   keepWoodlandRecord,
   loadV2Vegetation,
+  measuredTrunkSpot,
+  nearestTrunkSeat,
   planV2Vegetation,
   speciesForType,
+  TRUNK_SEAT,
+  trunkGround,
+  trunkSeatReach,
 } from './v2-vegetation.mjs';
+import { SURFACE } from './surface.js';
 
 const BASE = 'https://banvy.test/app/';
 
@@ -120,6 +126,72 @@ describe('planning', () => {
     expect(seen.has(undefined)).toBe(true);
     expect(planned.instances.some(t => t.kind === 'individual')).toBe(false);
     expect(planned.instances.some(t => t.kind === 'stand')).toBe(true);
+  });
+
+  it('stands a refused measured crown on the seat its caller finds, and refuses it without one', async () => {
+    const { graph, fetchImpl } = fakeGraph();
+    const loaded = await loadV2Vegetation({ graph, baseUrl: BASE, fetchImpl });
+    const mapper = createFrameMapper({ bridge: identityBridge, frameOrigin: loaded.frameOrigin });
+    const record = loaded.tiles.flatMap(tile => tile.objects || []).find(r => r.id === 'tree-001');
+    const [ox, oz] = mapper.toWorld(record.easting, record.northing);
+    /* a path two metres wide runs north-south through the crown's centre */
+    const onPath = x => Math.abs(x - ox) < 1;
+    const excludeAt = (x, _z, r) => Boolean(r) && onPath(x);
+    const clear = (x, z) => !onPath(x);
+    const seated = planV2Vegetation(loaded, { mapper, groundHeightAt: () => 21.4, excludeAt,
+      seatAt: (x, z, r) => nearestTrunkSeat(x, z, trunkSeatReach(r), clear) });
+    const tree = seated.instances.find(t => t.id === 'tree-001');
+    expect(tree).toBeTruthy();
+    expect(Math.abs(tree.x - ox)).toBeGreaterThanOrEqual(1);
+    expect(Math.hypot(tree.x - ox, tree.z - oz)).toBeLessThanOrEqual(1.25 + 1e-9);
+    expect([tree.height, tree.radius]).toEqual([12, 3.5]);
+    expect(seated.stats.seated).toBe(1);
+    expect(seated.stats.excludedByGround).toBe(0);
+    const refused = planV2Vegetation(loaded, { mapper, groundHeightAt: () => 21.4, excludeAt, seatAt: () => null });
+    expect(refused.instances.some(t => t.id === 'tree-001')).toBe(false);
+    expect([refused.stats.seated, refused.stats.excludedByGround]).toEqual([0, 1]);
+  });
+
+  it('reaches the record accuracy or half the crown, never past three metres, ring by ring', () => {
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 2 })).toBe(1.5);
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 5.68 })).toBeCloseTo(2.84, 6);
+    expect(trunkSeatReach({ horizontalAccuracyMetres: 1.5, radiusMetres: 9 })).toBe(TRUNK_SEAT.maxMetres);
+    expect(trunkSeatReach({})).toBe(0);
+    /* the nearest ring wins; within a ring a fixed order of directions */
+    const seat = nearestTrunkSeat(0, 0, 3, x => x >= 0.7);
+    expect(seat[0]).toBeCloseTo(0.75, 9);
+    expect(seat[1]).toBeCloseTo(0, 9);
+    expect(nearestTrunkSeat(0, 0, 0.2, () => true)).toBe(null);
+    expect(nearestTrunkSeat(0, 0, 3, () => false)).toBe(null);
+  });
+
+  it('stands a measured tree where measured on open ground, and on kept ground when no open ground is in reach', () => {
+    /* west of x = 0 is a green; 0 to 2 its fringe band; 2 to 20 a fairway; past 20 rough */
+    const groundAt = x => x < 0 ? 'never' : x < 20 ? 'kept' : 'open';
+    expect(measuredTrunkSpot(25, 0, 1.5, groundAt)).toEqual([25, 0]);
+    /* a crown leaning over the fairway's edge: its trunk on the rough beside it */
+    const leaning = measuredTrunkSpot(19.2, 0, 1.5, groundAt);
+    expect(groundAt(leaning[0])).toBe('open');
+    expect(leaning[0] - 19.2).toBeCloseTo(1, 9);
+    /* a tree standing out on the fairway (Tjusta 1) stays where it was measured */
+    expect(measuredTrunkSpot(10, 0, 1.5, groundAt)).toEqual([10, 0]);
+    /* over a green no trunk stands: the nearest kept ground, else none */
+    const overGreen = measuredTrunkSpot(-0.4, 0, 1.5, groundAt);
+    expect(groundAt(overGreen[0])).toBe('kept');
+    expect(overGreen[0]).toBeCloseTo(0.1, 9);
+    expect(measuredTrunkSpot(-5, 0, 1.5, groundAt)).toBe(null);
+    /* outside what the caller reads, nothing */
+    expect(measuredTrunkSpot(0, 0, 1.5, () => null)).toBe(null);
+  });
+
+  it('keeps no trunk on a traced green, tee or bunker, and lets one stand on kept ground', () => {
+    for (const s of [SURFACE.GREEN, SURFACE.TEE, SURFACE.SAND]) expect(trunkGround(s)).toBe('never');
+    for (const s of [SURFACE.FAIRWAY, SURFACE.SEMI, SURFACE.FRINGE, SURFACE.PATH, SURFACE.ASPHALT, SURFACE.GRAVEL, SURFACE.DIRT, SURFACE.WASTE]) {
+      expect(trunkGround(s)).toBe('kept');
+    }
+    for (const s of [SURFACE.ROUGH, SURFACE.FOREST, SURFACE.HEATH, SURFACE.WETLAND]) expect(trunkGround(s)).toBe('open');
+    expect(trunkGround(SURFACE.ROUGH, true)).toBe('kept');
+    expect(trunkGround(SURFACE.GREEN, true)).toBe('never');
   });
 
   it('draws one instance per tree record on the visible ground and reports the base mismatch', async () => {
@@ -246,6 +318,58 @@ describe('planning', () => {
     expect(hash01(1, 2)).toBe(hash01(1, 2));
     expect(hash01(1, 2)).not.toBe(hash01(2, 1));
     for (let i = 0; i < 100; i++) { const v = hash01(i, i * 7, 3); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(1); }
+  });
+});
+
+describe('stand trees, drawn at their tops in a reviewed wood', () => {
+  /* one 16 m cell, 80% canopy, surface mean 12 m, p95 16 m: the laser's treetops stand near the p95 */
+  const cells = flags => ({ tiles: [{ id: 't', objects: [], bounds: { minEasting: 0, maxNorthing: 0 }, stands: {
+    width: 1, height: 1, cellMetres: 16, fraction: [0.8], meanHeight: [12], p95Height: [16], flags: [flags] } }] });
+  const stand = flags => planV2Vegetation(cells(flags), { mapper: { toWorld: (e, n) => [e, -n] }, groundHeightAt: () => 1 })
+    .instances.filter(tree => tree.kind === 'stand');
+
+  it('draws a reviewed wood at its p95, with the crowns and the count its surface mean gives', () => {
+    const reviewed = stand(STAND_FLAG_MEASURED | STAND_FLAG_REVIEWED), machine = stand(STAND_FLAG_MEASURED);
+    expect(reviewed.length).toBeGreaterThan(0);
+    for (const tree of reviewed) {
+      expect(tree.height).toBeGreaterThanOrEqual(16 * 0.9);
+      expect(tree.height).toBeLessThanOrEqual(16 * 1.05);
+      expect(tree.radius).toBeGreaterThanOrEqual(crownRadiusForHeight(12 * 0.8) * 0.85);
+      expect(tree.radius).toBeLessThanOrEqual(crownRadiusForHeight(12 * 1.2) * 1.15);
+    }
+    /* as many crowns of the mean's size as cover 80% of the cell, by the overlap of random discs */
+    const crown = Math.PI * crownRadiusForHeight(12) ** 2;
+    expect(Math.abs(reviewed.length - -Math.log1p(-0.8) * 256 / crown)).toBeLessThan(1);
+    /* the same crowns where an unreviewed stand stands them (it stands fewer), only taller */
+    expect(machine.length).toBeGreaterThan(0);
+    expect(reviewed.slice(0, machine.length).map(tree => [tree.x, tree.z, tree.radius])).toEqual(machine.map(tree => [tree.x, tree.z, tree.radius]));
+  });
+
+  it('keeps an unreviewed stand at its surface mean', () => {
+    const machine = stand(STAND_FLAG_MEASURED);
+    expect(machine.length).toBeGreaterThan(0);
+    for (const tree of machine) {
+      expect(tree.height).toBeGreaterThanOrEqual(12 * 0.8);
+      expect(tree.height).toBeLessThanOrEqual(12 * 1.2);
+    }
+  });
+
+  it('uses the ground fit for count and radius only on reviewed cells', () => {
+    const model = { interceptMetres: 1, slope: 0.1, minimumRadius: 1, maximumRadius: 3 };
+    const local = flags => {
+      const loaded = cells(flags);
+      loaded.tiles[0].stands.reviewedPlanting = { allometry: model, samplesPerCell: 64 };
+      return planV2Vegetation(loaded, { mapper: { toWorld: (e, n) => [e, -n] }, groundHeightAt: () => 1 }).instances;
+    };
+    const drawn = local(STAND_FLAG_MEASURED | STAND_FLAG_REVIEWED);
+    const radius = crownRadiusForHeight(16, model);
+    expect(Math.abs(drawn.length - -Math.log1p(-0.8) * 256 / (Math.PI * radius ** 2))).toBeLessThan(1);
+    for (const tree of drawn) {
+      expect(tree.height).toBe(16);
+      expect(tree.radius).toBeGreaterThanOrEqual(0.85 * radius);
+      expect(tree.radius).toBeLessThanOrEqual(1.15 * radius);
+    }
+    expect(local(STAND_FLAG_MEASURED)).toEqual(stand(STAND_FLAG_MEASURED));
   });
 });
 

@@ -90,6 +90,411 @@
         },
         "floatWindowSha256": "d449599b2d33fb419ffd108a53c4f834400c8d3c662dd377b2566733e1a344ce"
       }
+    },
+    "668857.2_6611171.3": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668857.21,
+      "northing": 6611171.35,
+      "sourceTreeId": "tree-tjusta-010665",
+      "bbox": [
+        668850.5,
+        6611162.5,
+        668864.5,
+        6611178.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "402e513c96415b446388aee092483cf3aaf28e292c926472703fde0545a06cab",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "7de6307724bfb5a5999fc4419fea3dd1c0d706b12fa84bf24eaa2b889a7f4ecc",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The 2021 upper crown projects onto exposed logging ground and a linear shadow in the June image. The neighbouring living crowns are south of this footprint. No upper return is on June vegetation at the measured shift or the four one-metre offsets.",
+      "patchSha256": "47d066c9a9cad56a8597857a25efebc21ae573bed05f3e2f6e18110ceb118fcf"
+    },
+    "668871.9_6611164.0": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668871.93,
+      "northing": 6611163.96,
+      "sourceTreeId": "tree-tjusta-011933",
+      "bbox": [
+        668864,
+        6611155.5,
+        668880,
+        6611171.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "0d348db68652ffdb5c483a04f55a456804456786ad6afceabfb37abdc2040ad9",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "6416b3852145f1a9d4bd6d349a8d61b3486e7a94f8cad051f7b25c24f15d66ca",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The distinct 2021 crown was over the timber landing. In June its upper returns project onto exposed ground beside a stack of sawn timber. The adjacent green crown has a separate centre. Five percent of the upper cells show vegetation and the historical shadow is gone.",
+      "patchSha256": "49438d9c0cabe9a6bccefa00566153e65d6a86ca83d2f391a59ecc56cd3a92e4"
+    },
+    "668742.0_6610775.9": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668742.03,
+      "northing": 6610775.86,
+      "sourceTreeId": "tree-tjusta-010319",
+      "bbox": [
+        668736,
+        6610770,
+        668748.5,
+        6610782
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "775d709ec0ac1f1f734729bc8cc00ecdbeeb9ca6fea93ebec3ed3a2f07bc1948",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "b5e6502363313f6311e71f8086bcb6265cb16a9f80173e115885908f80860ebb",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The April crown stood where the June image shows exposed logging ground between two surviving crowns. The old upper footprint is clear of their foliage. The June photograph shows the open track and cut material, and the original shadow has receded.",
+      "patchSha256": "24c4573f3548b21e5addc0421a067507b6e5abb2f89b73f43537c54a684e4f27"
+    },
+    "668854.8_6611158.9": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668854.76,
+      "northing": 6611158.88,
+      "sourceTreeId": "tree-tjusta-013256",
+      "bbox": [
+        668849.5,
+        6611153.5,
+        668862,
+        6611164
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "4b8380a873cd3506f317dad169e3f7775d4a03be37529e846acead19d9f00e5e",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "fac2045e9a9810b8afa5ca58c18f523905fa0adb22c8097cd2273c4dedcce220",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "note": "The June image resolves a stack of cut timber across the former canopy. The old upper returns fall on timber or bare ground, with only one percent vegetated across the full laser segment. The surviving trees beside the stack have separate crowns.",
+      "patchSha256": "3eb284588d5603879d9958778cb40b732aa93bb0c6070f96f08af716c5d52b52"
+    },
+    "668743.9_6610760.5": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668743.89,
+      "northing": 6610760.53,
+      "sourceTreeId": "tree-tjusta-009726",
+      "bbox": [
+        668737,
+        6610753,
+        668750.5,
+        6610766.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "38fba82baa4770c959f50b7e0150992e1bae63cbf9d07034911814c18023e9dc",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "2110c7f16cdb1911bb811d0b567a65bef4928242e7e3728d72e352b5219a76ab",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "813896e77a97dfc131b734fbdcef8bf72f90b63d49e5401c7044082f25cb7a88",
+      "note": "April crowns covered the June logging debris. The fourteen upper laser cells all lose their infrared vegetation signal. Six of seven nearby canopy alignment checks still place every cell on non-vegetation. The seventh places one cell on vegetation. The separately placed live crown east of the debris remains."
+    },
+    "668670.7_6610986.7": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668670.65,
+      "northing": 6610986.68,
+      "sourceTreeId": "tree-tjusta-009977",
+      "bbox": [
+        668664.5,
+        6610977,
+        668676.5,
+        6610994
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "973fd39381bab81ad4ec2091873a9c173baac787e0e465d75c2a5d34dc893cd0",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5a3328c0419f9ed7aa30e93c2ba27a2b9de56f4c67e5212fc873eca2d6f74e58",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "23a7277140a62db35b983eb201985a45524f548fb05e65287ffef2c8fdfcfe61",
+      "note": "Both flights bracket the logging work. In June the placement lies at the head of parallel cut logs. The April crown to its southwest is gone there, with one of 26 upper laser cells still vegetated. The surviving tree east of the stack is separate."
+    },
+    "668695.3_6611076.2": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668695.29,
+      "northing": 6611076.18,
+      "sourceTreeId": "tree-tjusta-003336",
+      "bbox": [
+        668689.5,
+        6611071,
+        668701.5,
+        6611081.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "35f3befbb5d9f1130cc3423807c7f2313afd06d6e85cb637269b466353d014f8",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "e381518a219437f934a5965bd90a4d8a54bbb2c9e99f669243af4348797592b2",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "294bdb26f60756b35231ea6664ba0ff689e78a024ff85ab9086a2489bc4f2286",
+      "note": "The June image shows an exposed extraction track and a felled stem across the former placement, with the log deck to its southwest. None of the 23 old upper cells shows foliage. The crown north of the track has its own placement."
+    },
+    "668751.1_6610778.2": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668751.09,
+      "northing": 6610778.22,
+      "sourceTreeId": "tree-tjusta-012246",
+      "bbox": [
+        668746,
+        6610773,
+        668756.5,
+        6610783.5
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "caf6df23b0d8065bbc8bc62ee32a67883014420f8faa7ed867eaf3ef184bc07f",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "3be1b7f31c854bb14c10d5c60de156807562ea552202183e6bee62e1f87ec9c4",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "3d1b7dbfdbe5deb833e4e9322fc8f344c6dc6938238a5b26868c979babcd2925",
+      "note": "The April crown stood on what the June image shows as a cleared extraction lane with cut stems along it. None of the 20 upper laser cells is on June vegetation at the registered position or at twelve offsets of one and two metres, and four percent of the whole crown is. The April shadow is gone in June. The surviving crowns around the lane have their own placements."
+    },
+    "668843.5_6611169.3": {
+      "kind": "spot",
+      "verdict": "absent",
+      "easting": 668843.52,
+      "northing": 6611169.35,
+      "sourceTreeId": "tree-tjusta-015718",
+      "bbox": [
+        668833,
+        6611161,
+        668853,
+        6611179
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "6ea3ec03e5154bba625cf13dd698ae25c677d14012e9245bb2e59927ee9cc730",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "44ef4e24f5fce5fed2cf2ca61762a0779f6e62946e751dccbd43489e013bce57",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "dbc8b88917cc93839d6be7b0eea6d5b8fbee252312b4a1e08aed6a4c2ca866c1",
+      "note": "The 21.45 m April 2021 crown stood at the western timber stack on hole 10. The June 2025 photo shows timber and cleared ground at the former top, with foliage on the southern edge and no distinct crown or associated shadow. All 16 measured cells at least 19 m high land on vegetation in April. Two do in June, or two to three using each adjoining measured displacement block. The neighbouring southern tree 012760 has a separate laser top and a vegetated June crown. The mapped position is the centroid of the former crown."
+    },
+    "668285.8_6612249.3": {
+      "kind": "spot",
+      "verdict": "unclear",
+      "easting": 668285.75,
+      "northing": 6612249.25,
+      "sourceTreeId": "tree-tjusta-035848",
+      "bbox": [
+        668273.75,
+        6612237.25,
+        668297.75,
+        6612261.25
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "87b1717aae5f83f5b29220d7842f1ea43df9fab637f3826e5f311883910994da",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "9f3edf6102544ce06593e9c278c00b489f5baae20c3a9e1ee1779441f46b21b8",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "c0a6083fafc68c1c975f857e8e3653d53eeaabbd48c842a86ddb675136e116ec",
+      "note": "April shows exposed cut ground. Low June crowns cover the patch. One elevated return cannot locate an individual in the later stand."
+    },
+    "668339.8_6612208.8": {
+      "kind": "spot",
+      "verdict": "unclear",
+      "easting": 668339.75,
+      "northing": 6612208.75,
+      "sourceTreeId": "tree-tjusta-035896",
+      "bbox": [
+        668327.75,
+        6612196.75,
+        668351.75,
+        6612220.75
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "3d58e7f2beedd2a3b00b9f83bf0cfd52a01eb229346d768bf76ee4ccac8568a0",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "14dbe291f7d66756a57a6304fec5cdfa07c4258b72f931b326a16cdf9616da5b",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "97ec927475ca4bf908788222eb40c6288e785adb350bb4b0adb8886a70df75f4",
+      "note": "April shows disturbed open ground and scattered returns. June shows a continuous young stand. The one elevated echo does not identify a surviving individual."
+    },
+    "668562.3_6610480.8": {
+      "kind": "spot",
+      "verdict": "unclear",
+      "easting": 668562.25,
+      "northing": 6610480.75,
+      "sourceTreeId": "tree-tjusta-035911",
+      "bbox": [
+        668550.25,
+        6610468.75,
+        668574.25,
+        6610492.75
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "cf5067ff9844a5b86614478898118478bd16d85f49db9b8286235d5b40471595",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "8fa6c8b3018d090be06295c3434137cda091588d4cbe5029549fc00b4d966c0f",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "67ce81698d4a5ce0737e1bc2c8defc57cb01fd254399bdb32bc2330d8ca9ef74",
+      "note": "A single elevated echo from beside the forestry track in April has no measurable crown. Young continuous foliage covers that location in June."
+    },
+    "668967.6_6611457.3": {
+      "kind": "spot",
+      "verdict": "not-tree",
+      "easting": 668967.62,
+      "northing": 6611457.31,
+      "sourceTreeId": "tree-tjusta-040716",
+      "bbox": [
+        668955.62,
+        6611445.31,
+        668979.62,
+        6611469.31
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "77492b1f239d1a60ed71f0e3f1a32e368566953309234eaeec80261e7c816ab7",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "082f72b99daba9a06857d69d8b91a4d6f60fe282cf615c766119fc09dcab5bc2",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "4242ff0f56f6100fe1f2290050010dad5116da0199a9388bec587f8e41f52e2e",
+      "note": "The two April laser returns are 0.31 m apart on a rectangular roof visible in the April RGB and infrared images. June shows its outline in low vegetation beside a living crown. The sparse return cluster belongs to the former structure."
+    },
+    "668325.3_6612245.3": {
+      "kind": "spot",
+      "verdict": "unclear",
+      "easting": 668325.25,
+      "northing": 6612245.25,
+      "sourceTreeId": "tree-tjusta-035892",
+      "bbox": [
+        668313.25,
+        6612233.25,
+        668337.25,
+        6612257.25
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "5578df64740ebd170aa8e6ce22ab8e37ff6701a760c25e77d191a61416fbb811",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "9802e49cdb6f65b44fd098d358f93869abe6e0afb3137c7cf9b461b0fae7497a",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "42410e85dcb1d85c0fca358fdee7618ee0cffb74b0d05c9cbbf1b0ee3fd7453f",
+      "note": "The April image shows exposed forestry ground with sparse echoes. Young June foliage does not give the one laser hit a contemporary individual crown."
+    },
+    "668568.8_6610489.8": {
+      "kind": "spot",
+      "verdict": "unclear",
+      "easting": 668568.75,
+      "northing": 6610489.75,
+      "sourceTreeId": "tree-tjusta-035881",
+      "bbox": [
+        668556.75,
+        6610477.75,
+        668580.75,
+        6610501.75
+      ],
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "08b0f43e2789348ac55e73433f078a98b7165b056440666afc050066a72e6cab",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "705b91423647230b2b2acc4f328bd7e10cce3aa4d5aaedb1dbdaa6716fb1f0e1",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "patchSha256": "274d3d56dae003431c841d92d45d41afab728bfbe01da9e6e72f9f6dcdb24e4e",
+      "note": "One elevated April echo stands on disturbed ground beside the forestry track. June foliage is part of the continuous young stand. The images cannot identify the old echo as a separate tree."
     }
   }
 }

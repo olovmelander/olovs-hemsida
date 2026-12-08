@@ -93,6 +93,18 @@ The 7 December candidate `26c51e2cf8f8` completed all 780 steps in four local Wo
   0.83, 0.67 and 0.04 m and have 4 m horizontal uncertainty. Three surveyed directions to two identifiable
   road junctions locate the road centres within 1.3–3.3 m on the photos. Approval of sub-metre alignment
   still needs survey points distributed across the playing ground. [Station records and residuals](../../geo_data/course-v2/tjusta/acquisition/geodetic-controls.json)
+- **One tree in three is not found in groups and along forest edges.** On the eight spent plots that no
+  setting was chosen on, the tree candidate finds 61 of 86 marked single trees outside the woods (70.9%): 22 of
+  32 in groups, 28 of 42 on edges, and 19 of 34 broadleaf trees. The 14 plots the settings were chosen on read
+  92.8%, which flatters it. Free-standing trees are found on both sets, 17 of 17. The laser was flown in April 2021, before the leaves, and shows a broadleaf
+  crown as bare branches. The fresh release test would fail on recall, so it stays closed.
+  [Counts by plot and kind of tree](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json)
+- **Nobody can say which trees still stand on 10.6 ha of logged ground.** That ground was closed forest on the
+  April 2021 laser and is not standing forest on the June 2025 photo: mostly the thinned wood west of holes 10
+  to 12, and a patch east of hole 5. 3.7 ha of it lies beside play. The tree candidate draws 1,395 trees there,
+  477 of them beside play, and holds another 1,394 back. No free source says which survive, so the ground is
+  marked uncertain and its trees are not counted one by one until a newer laser scan exists (owner,
+  7 December). [Map of the woods and the uncertain ground](images/tjusta-woods-rule-map.jpg)
 
 The H4 round shows a red cup on a lower terrace and a yellow cup at the upper striking mat. The camera lacks fixed surveyed corners for the proposed 04-2. At H11 the golfer plays beside a yellow marker with a mat just ahead, pine bank on the left and field on the right. At H12 both coloured cups stand together on one mat in the season-ending video. Another view shows a taped-off turf area ahead. These observations locate historical playing setups. The concealed permanent tee edges still need independent measurements. [H4 at 06:52](https://www.youtube.com/watch?v=urEq4xGfWoE&t=412s) [H11 at 03:59](https://www.youtube.com/watch?v=2H3m1FarwVI&t=239s) [H12 at 06:40](https://www.youtube.com/watch?v=2H3m1FarwVI&t=400s) [H12 forward turf at 01:45](https://www.youtube.com/watch?v=U1EApJQVjgQ&t=105s)
 
@@ -147,6 +159,8 @@ is a check that did not exist; the last column says whether it exists now.
 
 | Fault | Found by | Stage | Held now by |
 | --- | --- | --- | --- |
+| Three old crowns on hole 11 still drew trees over logged ground. At the hole 3 woodland edge the detector split one crown in two. | Two dated flights and the laser resolved the crown shapes. Course Doctor found the timber stack and logging track outside the marked test areas. | Vegetation and player verification | Source-pinned removals and a crown join feed the compiler. Matched cameras verify all four locations in both players. [Four before-and-after comparisons](images/tjusta-near-tree-review.jpg) |
+| A felled tree still stood on an extraction lane on hole 11. One crown beside the road on hole 5 held two stems and drew one tree. | One map of all 14 extra and seven missed trees beside play, read against the laser and both flights. | Vegetation and player verification | A source-pinned removal and a reviewed split feed the compiler. Matched cameras count the trees at both locations in both players. [All 21 locations](images/tjusta-near-tree-errors-map.jpg) |
 | The tree beside the hole 11 green was present in the registry and absent from both player views. | Checking the individual at its measured position showed that the green surround hid it. | Vegetation and player verification | Carry the photographed tree and its laser footprint through the reviewed compiler so the existing rough-tree rule can recognize it. [Matched views](images/tjusta-h11-near-single.jpg) |
 | The two restored trees had different crown sizes in the review table and the staged course. | Comparing the practice tree's radius exposed 1.57 m in the table and 1.934 m in the registry. | Vegetation, before release scoring | Write the measured height and radius into the review table when the tree is confirmed. Compilation independently reproduces them from the laser window. |
 | An old laser crown put a trunk on exposed timber by hole 10. | The June 2025 ground-plane photo resolves the individual stack. Both native players submitted the 2021 tree there. | Vegetation and player verification | Trace exposed timber as open ground and replay the compiled registry. Compare each crown projection with a matched native view. [Before and after](images/tjusta-h10-timber-stack.jpg) |
@@ -262,6 +276,14 @@ ponds and retained the two seasonal farmland flats. The four water-island rings 
 
 - **6 December 2026:** the owner reported a bridge over the water on the 7th; it is drawn where the three photo
   years put it, as a concrete deck, from its neutral grey (no planks resolve at 16 cm).
+- **7 December 2026:** asked whether trees should be counted with the most-pairs rule, with the 90 m play zone
+  applied after pairing, the owner adopted it for rounds marked from now on. The owner declined Lantmäteriet's
+  fee-based surface model from aerial photos, and asked for a test of automatic woodland outlines before
+  deciding whether closed woodland is judged as woodland. Shown the trial the same day, the owner said yes
+  to both points ("i say yes that this is the way to go!"): dense forest is drawn by rule and judged as
+  forest, by its cover, height and edge; and ground that was closed forest in 2021 and is not standing in
+  2025 is marked uncertain, its trees not counted one by one until a newer laser scan. Single trees outside
+  dense forest stay traced and counted one by one, and the 90% thresholds are unchanged.
 
 For this rebuild the owner delegated the tree decision. The pipeline retains the 90% precision and recall requirement on independently marked trees. The owner-delegated choice keeps the automatic planting method and grants no exception to either failed candidate. Changes to the played surfaces affect the resulting counts. [Decision and benchmark identities](../../course-workflows/tjusta/trees.json) The red tee marks on 4 and 18 and the front of the 10th green still need ground measurements. The five posters were chosen by the agent from eight candidates.
 
@@ -428,3 +450,105 @@ Both players matched 204 of 230 marked trees on the 14 development plots, with 4
 Two dated photographs and the laser resolve a 6.16 m tree beside the hole 11 green and a 3.98 m tree by the practice area. The first is 15.7 m from the line of play, the second 10.7 m from the practice boundary. Both players now draw one tree at each position. The original nine tree and open-ground controls also pass, including the two pairs on hole 1. [Hole 11 from the course](images/tjusta-h11-near-single.jpg) and [individual source decisions](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/hold-review.json)
 
 One 0.62-hectare stand describes the woodland above the access road on hole 9. Individual trees along the exposed fringe keep their positions. Projected cover in the two full-detail players rose from 84.1% to 97.34%, compared with 95.05% canopy cover in the laser. At low detail it rose from 57.93% to 97.14%. The 95th-percentile drawn tree height is 22.02 m, compared with 21.15 m in the laser canopy. The 14 development plots still score 81.3% precision and 88.7% recall. [Hole 9 from the course](images/tjusta-h09-woodland-from-play.jpg) and [staged measurements](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/near-singles-development.json)
+
+### Trees on the logged ground
+
+The April 2021 and June 2025 flights resolve four historical crowns on logged ground on holes 10 and 11. Both players now show the opening behind the surviving tree at the southern timber pile on hole 10. Its projected crown cover fell from 100% to 86.99% across 9.125 m². Two other stacks still have complete projected cover. All nine landmark checks pass in both players, including the two pairs on hole 1. [Before and after in both players](images/tjusta-h10-logged-trees.jpg)
+
+| How the fault was found | What changed | What the check measures |
+|---|---|---|
+| An individual still appeared on logged ground where the broad photo sample included its neighbour. | Compare the historic crown's upper laser cells with their locations in each flight. Save the confirmed removal against the exact laser and photo inputs. | At the southern pile both players went from two trees to one in the same camera window. The adjacent tree remains visible. |
+
+Across 14 development plots, each player matched 203 of 230 trees, with 44 extra and 27 missed. The four removals cleared three extras and removed one previously matched placement. Within the 90 m play zone, precision rose from 84.1% to 84.9%, with recall at 92.8%. An additional stand on the western shoulder of hole 9 reduced the full-plot scores to 79.2% precision and 87.8% recall. The staged course keeps its existing stand above the access road. The release requirement remains 90% precision and recall in each player on fresh independent plots. [Source decisions, camera identities and scores](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/logged-tree-development.json)
+
+The May 2023 flight shows standing canopy in the hole 11 plot before the clearance visible in June 2025. A playing video published in November 2025 shows the surviving trunks from the rough at 5:20 and the numbered flag at 5:50. Daylight is visible beneath the crowns beside the green. In the staged detailed view, several crowns reach low across that sightline. The location and bearing of the real camera are approximate, so the video supports a review of the course-facing edge. It cannot settle individual trees farther back. The companion Lätt view uses the player's Green button. [Playing footage at the flag](https://www.youtube.com/watch?v=2H3m1FarwVI&t=350s) · [Both staged players](images/tjusta-h11-woodland-edge.jpg)
+
+### Near-play trees on holes 3 and 11
+
+Three former trees on hole 11 now give way to the logging ground visible in the June 2025 flight. The ten-location Course Doctor review found the timber stack and the extraction track outside the marked test plots. Beside hole 3, the two flights show a single crown where the laser had found two peaks 3.2 m apart. The staged course keeps the taller tree. In the mixed and eastern plots, shade and overlapping foliage left the individual counts uncertain. [Matched cameras in Lätt and Detaljerad 3D](images/tjusta-near-tree-review.jpg)
+
+Both players matched 90 trees beside play, with 14 extra and seven missed. Precision rose from 84.9% to 86.5% and recall stayed at 92.8%. Across all 14 development plots, each player matched 203 trees, with 42 extra and 27 missed. The nine known landmarks still pass in both modes, including both pairs on hole 1. This candidate remains below release requirements. [Measured placements, timings and source fingerprints](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/near-tree-development.json)
+
+### Every extra and missed tree beside play
+
+All 14 extra and seven missed trees beside play are on one map, read against the April 2021 laser and both flights, starting with hole 11. [The 21 locations by plot](images/tjusta-near-tree-errors-map.jpg)
+
+Two had evidence strong enough to act on. On hole 11 a 23 m crown from April 2021 stood on a lane that the June 2025 flight shows cleared, with cut stems along it. None of its 20 upper laser cells is on June vegetation, at the registered position or at twelve offsets of one and two metres, and its April shadow is gone. That tree is removed. Beside the road on hole 5 the laser has two tops 3.5 m apart with a 2.05 m saddle between them, and the leafless April photo shows a trunk shadow from each foot. The crown is now two trees, which recovers one missed mark. Each player loaded the new ground and drew no tree within 2 m of the lane and two trees in the hole 5 crown. Seen from above in Detaljerad 3D, the neighbouring crowns still close over the lane. [Matched cameras in Lätt and Detaljerad 3D](images/tjusta-near-tree-review-2.jpg)
+
+Three of the 21 are plausibly a tree drawn a little away from its mark. In the eastern plot on hole 5 an extra stands 4.03 m from a missed mark, just past the 4 m tolerance, and a second missed mark lies 4.41 m from a drawn tree at the centre of the same laser crown. In both cases the laser top is at the drawn position, so nothing was moved. Two extras are counting effects: a surviving tree on hole 11 whose mark is 2.09 m away across the 90 m line, and a tree on hole 16 whose mark was paired first with a tree outside the plot. Two more are real trees the marks do not cover. The other 12 stay unresolved: two possible fellings on hole 11 that the photos do not settle, closed canopy, a hedge lobe, a low broadleaf patch, and missed trees with no laser saddle to place a second top. In the thinned plot the June photo is registered by interpolation, and three trees that match their marks read 0% to 5% summer foliage there, so a low share alone removed nothing.
+
+Both players now match 91 trees beside play, with 13 extra and six missed. Precision rose from 86.5% to 87.5% and recall from 92.8% to 93.8%. Across all 14 development plots each player matches 204 trees, with 41 extra and 26 missed: 83.3% precision and 88.7% recall, from 82.9% and 88.3%. The nine known landmarks pass in both modes, and the 15 woodland cover readings on holes 9 to 11 are unchanged. Reading the 21 locations and recording the decisions took 18.7 minutes of the agreed 30, the staged rebuild and scoring 75 seconds, and the whole round 23.8 minutes. This candidate remains below release requirements, and no fresh qualification plot was opened.
+
+Counting the same staged trees with the 90 m zone judged after pairing, and with the most pairs, gives 90.1% precision and 93.8% recall beside play and 85.2% and 90.4% across the plots. That count is a diagnostic. The pairing rule is declared before scoring, so a change to it belongs before the next fresh round is marked. [Each location's reading, the timings and source fingerprints](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/near-tree-errors-development.json)
+
+### The pairing rule from 7 December
+
+On 7 December the owner adopted the most-pairs rule for rounds marked from then on. A plot's trees and marks are paired so that as many as possible have a partner within 4 m. A tree outside the plot's edge, or a mark below the scored height, is used only where no counted one can take its place. The 90 m zone beside play is applied after the whole plot is paired. Rounds r1 and r2 keep their recorded results.
+
+Counted this way, each player has 91 matched, 10 extra and six missed beside play on the development plots: 90.1% precision and 93.8% recall. Across all 14 plots each has 208, 36 and 22: 85.2% and 90.4%. The five closed-woodland plots hold 28 of the 36 extras, at 82.9% precision and 87.7% recall, against 90.0% and 96.0% on the other nine. No tree moved. These are development counts on plots the method was tuned on. [Rule, decision and both players' counts](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pairing-rule-development.json)
+
+### Woods drawn by rule, tried on 7 December
+
+The owner asked for a trial before deciding whether closed woodland is judged as woodland. A rule drew the woods of the whole ground from the April 2021 laser and the June 2025 photo. A cell is closed where three quarters of the laser canopy within 8 m stands 3 m and over, and standing where half of the June photo within 8 m is green. A wood is the closed, standing ground more than 10 m inside that edge. The fringe toward the course, the nine landmarks, the confirmed single trees and the reviewed openings stay outside it. The rule gave 88 outlines over 22.6 ha, 3.1 ha of it beside play, in 28 seconds: 5 seconds of computing and 23 seconds reading the photo fingerprints each review patch carries.
+
+The wood drawn by hand above the hole 9 access road lies 99.2% inside the rule's wood, and along its course-facing edge the two lines are a median 3.0 m apart. The rule leaves the thinned and felled plots out: the June photo is 19% and 29% green there, against 72% to 92% on standing wood. [Laser, photo test and both outlines](images/tjusta-woodland-outline-map.jpg)
+
+Rebuilt with these woods, 6,418 trees become part of a wood, 811 of them beside play, and 25,070 stay individually placed. The rebuild and scoring took 96 seconds, against 74 without the woods. Both players draw 46 of the woods. There the drawn crowns cover 94.7% in Lätt 3D and 94.6% in Detaljerad 3D, against 93.8% on the laser. With every tree placed they covered 84.0% and 83.7%. At low quality Detaljerad 3D rises from 60.2% to 93.4%. 43 of the 46 woods are within 10 points of the laser in Lätt 3D and 42 in Detaljerad 3D, from 18 and 17. Drawn height is a median 0.16 m over the laser's, from 1.66 m, with 42 of 45 woods inside the tolerance, from 43. The other 42 woods lie outside the detailed player's surface atlas. In Lätt 3D they cover 95.6% against 95.5%, from 84.2%. The nine landmarks pass in both players and the reviewed openings read as before. Every tree placed inside these woods was a conifer or untyped, so no measured broadleaf is replaced. [Matched views in both players](images/tjusta-woodland-outline-views.jpg)
+
+The woods do not hold the errors. Under the adopted pairing rule the development plots have 36 extra and 22 missed trees, and five of the extras and one of the misses stand inside the woods. Outside them each player has 178 matched, 31 extra and 21 missed: 85.2% precision and 89.4% recall. Twelve extras and 12 misses stand on ground that was closed canopy in 2021 and is not green in June 2025, mostly the logged ground on holes 10 and 11, at 79.7% on both measures. That ground is 16.1 ha and carries 2,383 placed trees, 602 of them beside play. Outside the woods and that ground the count is 131, 19 and nine: 87.3% and 93.6%. Beside play it is 85, eight and five: 91.4% and 94.4%.
+
+The green test is strict on dark conifers and leaves holes in standing wood, as in the western closed plot. Counting shadowed pixels as canopy fills them and still leaves the thinned and felled plots out. Scored that way without a rebuild, the ground outside the woods and the logged ground reads 90.3% and 93.6% at a 0.6 share, and 89.1% and 95.3% at 0.7. Those two variants were tried after the scores were seen, on plots the method was tuned on. The outlines were not blind-reviewed, no fresh qualification plot was opened, and the release requirement is unchanged. [Rule, timings, both players' readings and the counts](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-outline-development.json)
+
+### The woods rule in the pipeline, 7 December
+
+After the trial the owner decided that dense forest is judged as forest and that logged ground is marked uncertain. The rule is now a step of the tree pipeline, `--stage woods`, with every setting stated in [the ground's tree settings](../../course-workflows/tjusta/trees.json). For the whole ground it takes 23 seconds.
+
+The settings were fixed on ground whose state a person had named, and on the wood drawn by hand on hole 9. No tree count was used. On the four standing plots and the two hand-drawn woods, 95% of the closed ground has at least 69% of the June photo within 8 m as crowns or the shadow between them. On the thinned and felled plots 95% of it has at most 63%. The rule's share is the middle of that gap, 66%. Green alone does not separate them: a tenth of the western closed plot reads below the logged plots' top. The fringe is 15 m. At that width the rule's edge runs a median 1.0 m inside the hand-drawn course-facing edge, and the two woods overlap by 0.80.
+
+| | Area | Beside play |
+|---|---|---|
+| Woods drawn by rule (63) | 16.0 ha | 1.7 ha |
+| Uncertain ground (50 areas) | 10.6 ha | 3.7 ha |
+
+[The woods and the uncertain ground over the laser canopy](images/tjusta-woods-rule-map.jpg)
+
+In the rebuilt candidate 4,531 trees are drawn as part of a wood, 426 of them beside play, and 26,957 stay single trees. Both players draw 39 of the woods. The drawn crowns cover 94.6% there in Lätt 3D and 94.5% in Detaljerad 3D, against 93.9% on the laser. With every tree placed singly they covered 83.3% and 83.1%. At low quality Detaljerad 3D rises from 57.6% to 93.4%. Drawn height is a median 0.02 m over the laser's, from 1.48 m. Twenty-nine of the 39 woods are within 10 cover points, from 15. Most of the rest are pieces of 27 to 60 m² cut by a tile border. The other 24 woods lie outside the detailed player's surface atlas, and in Lätt 3D they cover 96.2% against 95.6%. The nine landmarks pass in both players.
+
+On the development plots the uncertain ground is the thinned plot, the felled plot and 14 m² of one more. Their 51 marks are no longer counted. Both players then have 166 matched, 30 extra and 13 missed trees: 84.7% precision and 92.7% recall.
+
+| Development plots, both players | Matched | Extra | Missed | Precision | Recall |
+|---|---|---|---|---|---|
+| Beside play | 85 | 8 | 5 | 91.4% | 94.4% |
+| Outside the woods | 129 | 17 | 10 | 88.4% | 92.8% |
+| Inside the woods | 37 | 13 | 3 | 74.0% | 92.5% |
+
+Inside the woods the rule draws a quarter more trees than were marked. A round marked from now on does not count those one by one. It judges them against a forest outline two independent readers trace, and these plots have none.
+
+These 14 plots flatter the candidate. The detector was searched on them, round r2 fitted its photo test on them, and every screen since was judged on them. Round r2 also had eight held-out plots, all beside play, spent when it was scored on 6 December. Nothing was chosen on those. Counted the same way, the candidate finds far fewer of their trees.
+
+| Single trees outside the woods | Matched | Extra | Missed | Precision | Recall |
+|---|---|---|---|---|---|
+| The 14 plots the settings were chosen on | 129 | 17 | 10 | 88.4% | 92.8% |
+| The eight other spent plots | 61 | 7 | 25 | 89.7% | 70.9% |
+| All 22 | 190 | 24 | 35 | 88.8% | 84.4% |
+
+| Found outside the woods, by the readers' own grouping | The 14 | The eight | All 22 |
+|---|---|---|---|
+| Free-standing trees | 15 of 15 | 2 of 2 | 17 of 17 |
+| Trees in a group | 22 of 25 | 22 of 32 | 77.2% |
+| Trees on a forest edge | 38 of 42 | 28 of 42 | 78.6% |
+| Trees in closed canopy outside a wood | 54 of 57 | 9 of 10 | 94.0% |
+| Broadleaf | 53 of 58 | 19 of 34 | 78.3% |
+| Conifer | 68 of 73 | 40 of 48 | 89.3% |
+
+The weak side is finding trees, and the trees not found are mostly broadleaf trees in groups and along edges. The laser was flown in April 2021, before the leaves, and shows those crowns as bare branches. Of the 35 missed trees, 19 have no candidate of any kind within 4 m, and 15 stand beside drawn trees that were all paired with other marks. Round r2 recorded the same on its held-out plots: 72.5% recall, with 18 of 34 broadleaf trees found.
+
+The 24 extra trees were each looked at on the laser and both photo years. Eighteen are one more top on canopy the readers counted as fewer trees: in the fringe of dense forest, in groups and on edges. Four are one-cell crowns under 4 m on ground logged before 2021 that has since regrown. Two were recovered from sparse laser returns beside a crown.
+
+Two trials looked for the missed trees in the laser. It shows an unused top within 4 m of 24 of the 25 trees missed on the eight plots, but taking every such top draws 30 more extras there. The pipeline's own test for a hidden top, with the settings Johannesberg chose, finds three more marked trees on the 22 plots and draws eight more extras. The study of 6 December found the same over every mark.
+
+The same ground was then read as canopy. Beside play, 9.3 ha of closed standing canopy lies outside the rule's woods: the forest's outer 15 m, strips between holes and groups. The woods cover 1.7 ha there. Both players draw that canopy at 80.1% cover against the laser's 90.7%, and 39 of its 65 pieces are within 10 points. They drew the woods about as thin before the rule.
+
+The fresh release test stays closed. It would fail on recall today.
+
+A round that uses the rule declares the uncertain ground and "woods judged as forest" in its plots before anything is marked. Woods the rule drew are not treated as ground a person has already read, so a fresh plot may contain one. The readers still trace the forest's outline and an opening there, and both players' cover and height are measured against them. [Settings, evidence and every count](../../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) · [How the step works](../tree-placement-workflow.md#dense-woodland-and-recent-clearing)

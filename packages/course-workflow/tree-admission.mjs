@@ -8,8 +8,10 @@ import { previouslyAccepted, treePromotion } from '../../tools/tree-pipeline/pro
 import { digest, readJson, safePath } from './io.mjs';
 import { publishedGround, publishedPopulation } from '../../tools/tree-pipeline/published-population.mjs';
 import { parseCandidateCsv, REVIEWED_PLACED_DECISIONS } from '../course-v2/vegetation/compile-vegetation.mjs';
-import { qualificationSource } from '../../tools/tree-pipeline/woodland-qualification.mjs';
+import { qualificationCanopy, qualificationSource, verifyWoodlandFindings } from '../../tools/tree-pipeline/woodland-qualification.mjs';
 import { woodlandProof } from '../../tools/tree-pipeline/woodland-proof.mjs';
+import { readUncertainGround, spentWoodlandPatches } from '../../tools/tree-pipeline/woods.mjs';
+import { WOODS_AS_CANOPY } from '../../tools/tree-pipeline/woodland.mjs';
 
 export function retainedPlacements(config) {
   return (config?.ownerDecisions ?? []).filter(item => item.status === 'retain-placement-gate')
@@ -119,6 +121,20 @@ function verifyReleaseSample(ctx, report, retained) {
     spent.push(...JSON.parse(windows).windows);
   }
   const receipt = readReceipt(ctx, 'candidates');
+  const rule = reference.windows.matchingRule;
+  if (rule?.woods === WOODS_AS_CANOPY && ctx.config.woods?.regrowthReview) {
+    const pin = reference.windows.uncertainGround;
+    const { record } = readUncertainGround(ctx.root, ctx.groundId, pin);
+    const sourcePath = ctx.config.woods.regrowthReview;
+    const source = fs.readFileSync(safePath(ctx.root, sourcePath));
+    const woods = readReceipt(ctx, 'woods', { perRound: true });
+    if (record.regrowth?.path !== sourcePath || record.regrowth.sha256 !== digest(source) || record.round !== ctx.round.id ||
+        !woods?.outputs.some(output => output.path === pin.path && output.sha256 === pin.sha256)) {
+      throw Error('the round must pin the woods stage output for its dated regrowth review');
+    }
+    const radius = rule.radiusMetres;
+    for (const {bbox: [w,s,e,n]} of JSON.parse(source).patches) spent.push({ bbox: [w-radius,s-radius,e+radius,n+radius] });
+  }
   const groupPath = receipt?.result?.groupReview;
   if (groupPath && receipt.result.round === ctx.round.id) {
     const groupFile = safePath(ctx.root, groupPath);
@@ -140,7 +156,16 @@ function verifyReleaseSample(ctx, report, retained) {
     const annotations = JSON.parse(fs.readFileSync(ctx.reviewFile(ctx.sampleFile('reference-annotations'))));
     reference.woodlandFile = qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification, unseen);
     const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
-    for (const {bbox: [w,s,e,n]} of placement.patches) spent.push({bbox: [w-radius,s-radius,e+radius,n+radius]});
+    // Ground a person read is spent. A wood the declared rule drew was read by nobody (woods.mjs).
+    const pin = reference.windows.uncertainGround;
+    const read = spentWoodlandPatches({ placement, file, sha256: digest(bytes), round: ctx.round.id, statedRule: ctx.config.woods?.rule,
+      receipt: readReceipt(ctx, 'woods', { perRound: true }), uncertainRecord: pin ? readUncertainGround(ctx.root, ctx.groundId, pin).record : null });
+    for (const {bbox: [w,s,e,n]} of read) spent.push({bbox: [w-radius,s-radius,e+radius,n+radius]});
+  }
+  /* A round that judges groups and edges as canopy is judged there by cover, height and edge, however its trees were drawn. */
+  if (reference.windows.matchingRule?.woods === WOODS_AS_CANOPY && !reference.woodlandFile) {
+    const annotations = JSON.parse(fs.readFileSync(ctx.reviewFile(ctx.sampleFile('reference-annotations'))));
+    reference.woodlandFile = qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification, unseen);
   }
   const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   if (!unseen.length || unseen.some(window => spent.some(previous => overlaps(window.bbox, previous.bbox)))) {
@@ -186,8 +211,9 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
       for (const [slug, modes] of Object.entries(proof.landmarks))
         for (const [mode, controls] of Object.entries(modes))
           if (controls.failed.length) throw Error(slug + ' ' + mode + ': missing landmark or obstructed control ' + controls.failed.join(', '));
-      const fault = proof.findings.find(row => row.failures.length);
-      if (fault) throw Error(fault.course + ' hole ' + fault.hole + ' ' + fault.mode + ' ' + fault.feature + ': ' + fault.failures.join(', '));
+      const rule = reference.windows.matchingRule;
+      const canopy = rule?.woods === WOODS_AS_CANOPY ? qualificationCanopy(reference.woodlandFile, groundId) : null;
+      verifyWoodlandFindings(proof, canopy, rule?.canopyPassFraction);
     }
     const benchmark = readJson(ctx.root, report.benchmark.path);
     if (publishedGround(candidate).groundManifestUrl !== benchmark.publishedGroundManifest) {

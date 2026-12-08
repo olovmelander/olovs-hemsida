@@ -1,0 +1,2345 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-woods-rule-development",
+ "groundId": "tjusta",
+ "recordedOn": "2026-12-07",
+ "purpose": "How the woods rule was fixed and what it measures on the spent plots of round r2. Nothing here is a release score.",
+ "ownerDecision": {
+  "decidedOn": "2026-12-07",
+  "words": "i say yes that this is the way to go!",
+  "means": [
+   "Dense forest is drawn by rule and judged as forest, by its cover, height and edge, and no longer tree by tree.",
+   "Ground that was closed forest on the April 2021 laser and is not standing on the June 2025 photo is marked uncertain. Its trees are not counted one by one until a newer laser scan exists.",
+   "Single trees outside dense forest stay traced and counted one by one. The 90% thresholds are unchanged."
+  ]
+ },
+ "rule": {
+  "canopyMetres": 3,
+  "windowHalfMetres": 8,
+  "cover": 0.75,
+  "measured": 0.9,
+  "standing": {
+   "ndviAbove": 0.12,
+   "shadowBelowOpenGround": 0.7,
+   "share": 0.66
+  },
+  "fringeMetres": 15,
+  "minimumAreaM2": 400,
+  "sliverM2": 25,
+  "tileMetres": 200,
+  "simplifyMetres": 1,
+  "keepClearMetres": 2,
+  "shadowBelowBrightness": 59.68,
+  "statedIn": "course-workflows/tjusta/trees.json (woods.rule)",
+  "code": [
+   "tools/tree-pipeline/woods-rule.mjs",
+   "tools/tree-pipeline/woods.mjs"
+  ]
+ },
+ "settings": {
+  "chosenFrom": "Ground a person named standing or logged, and the wood drawn by hand on hole 9. No tree score was read to choose a setting. The trial of the same day tried two shadow-aware variants after its scores were seen; they are not the source of these values.",
+  "photoTest": {
+   "measured": "Over the laser's closed canopy on each site: the share of photo cells within 8 m that are canopy, for each test (5th, 25th, 50th, 75th, 95th percentile).",
+   "openGroundBrightness": 85.3,
+   "sites": [
+    {
+     "status": "standing",
+     "label": "h09 wood, drawn by hand",
+     "closedCells": 6153,
+     "share": {
+      "green": {
+       "p05": 0.7,
+       "p25": 0.9,
+       "median": 0.95,
+       "p75": 0.97,
+       "p95": 0.99
+      },
+      "green or shadow 0.6": {
+       "p05": 0.8,
+       "p25": 0.92,
+       "median": 0.97,
+       "p75": 0.98,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.84,
+       "p25": 0.94,
+       "median": 0.97,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.88,
+       "p25": 0.95,
+       "median": 0.98,
+       "p75": 0.99,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "h09 interior, drawn by hand",
+     "closedCells": 235,
+     "share": {
+      "green": {
+       "p05": 0.95,
+       "p25": 0.97,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.6": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.97,
+       "p25": 0.98,
+       "median": 0.99,
+       "p75": 1,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot closed-west",
+     "closedCells": 1600,
+     "share": {
+      "green": {
+       "p05": 0.42,
+       "p25": 0.61,
+       "median": 0.76,
+       "p75": 0.85,
+       "p95": 0.97
+      },
+      "green or shadow 0.6": {
+       "p05": 0.57,
+       "p25": 0.72,
+       "median": 0.82,
+       "p75": 0.89,
+       "p95": 0.99
+      },
+      "green or shadow 0.7": {
+       "p05": 0.69,
+       "p25": 0.79,
+       "median": 0.86,
+       "p75": 0.91,
+       "p95": 0.99
+      },
+      "green or shadow 0.8": {
+       "p05": 0.76,
+       "p25": 0.85,
+       "median": 0.9,
+       "p75": 0.94,
+       "p95": 0.99
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot standing-east",
+     "closedCells": 1189,
+     "share": {
+      "green": {
+       "p05": 0.52,
+       "p25": 0.64,
+       "median": 0.77,
+       "p75": 0.87,
+       "p95": 0.92
+      },
+      "green or shadow 0.6": {
+       "p05": 0.63,
+       "p25": 0.74,
+       "median": 0.84,
+       "p75": 0.89,
+       "p95": 0.93
+      },
+      "green or shadow 0.7": {
+       "p05": 0.72,
+       "p25": 0.82,
+       "median": 0.88,
+       "p75": 0.91,
+       "p95": 0.95
+      },
+      "green or shadow 0.8": {
+       "p05": 0.79,
+       "p25": 0.88,
+       "median": 0.91,
+       "p75": 0.94,
+       "p95": 0.97
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot east-canopy",
+     "closedCells": 192,
+     "share": {
+      "green": {
+       "p05": 0.79,
+       "p25": 0.84,
+       "median": 0.9,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.6": {
+       "p05": 0.79,
+       "p25": 0.87,
+       "median": 0.92,
+       "p75": 0.99,
+       "p95": 1
+      },
+      "green or shadow 0.7": {
+       "p05": 0.85,
+       "p25": 0.92,
+       "median": 0.94,
+       "p75": 1,
+       "p95": 1
+      },
+      "green or shadow 0.8": {
+       "p05": 0.88,
+       "p25": 0.94,
+       "median": 0.97,
+       "p75": 1,
+       "p95": 1
+      }
+     }
+    },
+    {
+     "status": "standing",
+     "label": "plot closed-eighth",
+     "closedCells": 1281,
+     "share": {
+      "green": {
+       "p05": 0.66,
+       "p25": 0.75,
+       "median": 0.81,
+       "p75": 0.86,
+       "p95": 0.93
+      },
+      "green or shadow 0.6": {
+       "p05": 0.75,
+       "p25": 0.81,
+       "median": 0.86,
+       "p75": 0.91,
+       "p95": 0.95
+      },
+      "green or shadow 0.7": {
+       "p05": 0.79,
+       "p25": 0.85,
+       "median": 0.9,
+       "p75": 0.93,
+       "p95": 0.96
+      },
+      "green or shadow 0.8": {
+       "p05": 0.85,
+       "p25": 0.9,
+       "median": 0.94,
+       "p75": 0.96,
+       "p95": 0.98
+      }
+     }
+    },
+    {
+     "status": "logged",
+     "label": "plot thinned",
+     "closedCells": 1806,
+     "share": {
+      "green": {
+       "p05": 0.09,
+       "p25": 0.15,
+       "median": 0.2,
+       "p75": 0.24,
+       "p95": 0.29
+      },
+      "green or shadow 0.6": {
+       "p05": 0.15,
+       "p25": 0.23,
+       "median": 0.3,
+       "p75": 0.35,
+       "p95": 0.4
+      },
+      "green or shadow 0.7": {
+       "p05": 0.29,
+       "p25": 0.36,
+       "median": 0.45,
+       "p75": 0.51,
+       "p95": 0.59
+      },
+      "green or shadow 0.8": {
+       "p05": 0.43,
+       "p25": 0.5,
+       "median": 0.58,
+       "p75": 0.64,
+       "p95": 0.72
+      }
+     }
+    },
+    {
+     "status": "logged",
+     "label": "plot felled",
+     "closedCells": 1476,
+     "share": {
+      "green": {
+       "p05": 0.08,
+       "p25": 0.2,
+       "median": 0.27,
+       "p75": 0.36,
+       "p95": 0.43
+      },
+      "green or shadow 0.6": {
+       "p05": 0.09,
+       "p25": 0.22,
+       "median": 0.31,
+       "p75": 0.41,
+       "p95": 0.53
+      },
+      "green or shadow 0.7": {
+       "p05": 0.14,
+       "p25": 0.3,
+       "median": 0.38,
+       "p75": 0.48,
+       "p95": 0.63
+      },
+      "green or shadow 0.8": {
+       "p05": 0.21,
+       "p25": 0.37,
+       "median": 0.45,
+       "p75": 0.55,
+       "p95": 0.72
+      }
+     }
+    }
+   ],
+   "gapBetweenLeastStandingAndMostLogged": {
+    "green": {
+     "leastStandingP05": 0.42,
+     "mostLoggedP95": 0.43,
+     "gap": -0.01,
+     "middle": 0.42
+    },
+    "green or shadow 0.6": {
+     "leastStandingP05": 0.57,
+     "mostLoggedP95": 0.53,
+     "gap": 0.04,
+     "middle": 0.55
+    },
+    "green or shadow 0.7": {
+     "leastStandingP05": 0.69,
+     "mostLoggedP95": 0.63,
+     "gap": 0.06,
+     "middle": 0.66
+    },
+    "green or shadow 0.8": {
+     "leastStandingP05": 0.76,
+     "mostLoggedP95": 0.72,
+     "gap": 0.04,
+     "middle": 0.74
+    }
+   },
+   "chosen": {
+    "test": "green, or darker than 0.7 of open ground",
+    "share": 0.66,
+    "why": "The only tests with a gap count shadow as canopy. At 0.7 the gap is widest (0.63 to 0.69) and the share is its middle. Green alone has no gap: a tenth of the closed-west plot reads below every logged plot's top."
+   },
+   "groundWide": "The share has no valley over all 81.8 ha of closed canopy: it is one long tail, so the sites, not the histogram, set the share."
+  },
+  "fringe": {
+   "measured": "Each fringe against the hand-drawn wood h09-woodland-above-access-road: the rule's edge beyond the hand-drawn course-facing edge (positive: toward the course).",
+   "byFringeMetres": {
+    "8": {
+     "handInsideRuleShare": 1,
+     "overlapOverUnion": 0.741,
+     "ruleBeyondHandMetres": {
+      "p05": -1,
+      "median": 7.2,
+      "p95": 32.3
+     },
+     "absoluteMetres": {
+      "median": 7.2,
+      "p95": 32.3
+     },
+     "samples": 142
+    },
+    "10": {
+     "handInsideRuleShare": 0.994,
+     "overlapOverUnion": 0.767,
+     "ruleBeyondHandMetres": {
+      "p05": -2.8,
+      "median": 5.1,
+      "p95": 30.1
+     },
+     "absoluteMetres": {
+      "median": 5.1,
+      "p95": 30.1
+     },
+     "samples": 142
+    },
+    "12": {
+     "handInsideRuleShare": 0.984,
+     "overlapOverUnion": 0.786,
+     "ruleBeyondHandMetres": {
+      "p05": -4.5,
+      "median": 3.2,
+      "p95": 28.2
+     },
+     "absoluteMetres": {
+      "median": 4,
+      "p95": 28.2
+     },
+     "samples": 142
+    },
+    "13": {
+     "handInsideRuleShare": 0.974,
+     "overlapOverUnion": 0.794,
+     "ruleBeyondHandMetres": {
+      "p05": -5.4,
+      "median": 2,
+      "p95": 26.9
+     },
+     "absoluteMetres": {
+      "median": 4.1,
+      "p95": 26.9
+     },
+     "samples": 142
+    },
+    "14": {
+     "handInsideRuleShare": 0.963,
+     "overlapOverUnion": 0.8,
+     "ruleBeyondHandMetres": {
+      "p05": -6.3,
+      "median": 1,
+      "p95": 26
+     },
+     "absoluteMetres": {
+      "median": 4.2,
+      "p95": 26
+     },
+     "samples": 142
+    },
+    "15": {
+     "handInsideRuleShare": 0.95,
+     "overlapOverUnion": 0.803,
+     "ruleBeyondHandMetres": {
+      "p05": -7.3,
+      "median": -1,
+      "p95": 25.1
+     },
+     "absoluteMetres": {
+      "median": 4.1,
+      "p95": 25.1
+     },
+     "samples": 142
+    },
+    "16": {
+     "handInsideRuleShare": 0.936,
+     "overlapOverUnion": 0.804,
+     "ruleBeyondHandMetres": {
+      "p05": -8.2,
+      "median": -1.4,
+      "p95": 24.2
+     },
+     "absoluteMetres": {
+      "median": 5,
+      "p95": 24.2
+     },
+     "samples": 142
+    },
+    "17": {
+     "handInsideRuleShare": 0.918,
+     "overlapOverUnion": 0.801,
+     "ruleBeyondHandMetres": {
+      "p05": -9.2,
+      "median": -2.2,
+      "p95": 23.1
+     },
+     "absoluteMetres": {
+      "median": 5.8,
+      "p95": 23.1
+     },
+     "samples": 142
+    },
+    "18": {
+     "handInsideRuleShare": 0.9,
+     "overlapOverUnion": 0.795,
+     "ruleBeyondHandMetres": {
+      "p05": -10.2,
+      "median": -3.2,
+      "p95": 22.1
+     },
+     "absoluteMetres": {
+      "median": 6.3,
+      "p95": 22.1
+     },
+     "samples": 142
+    },
+    "20": {
+     "handInsideRuleShare": 0.853,
+     "overlapOverUnion": 0.768,
+     "ruleBeyondHandMetres": {
+      "p05": -12.2,
+      "median": -5.4,
+      "p95": 20.1
+     },
+     "absoluteMetres": {
+      "median": 8,
+      "p95": 20.1
+     },
+     "samples": 142
+    },
+    "22": {
+     "handInsideRuleShare": 0.805,
+     "overlapOverUnion": 0.736,
+     "ruleBeyondHandMetres": {
+      "p05": -14.1,
+      "median": -7.3,
+      "p95": 18
+     },
+     "absoluteMetres": {
+      "median": 9.8,
+      "p95": 18
+     },
+     "samples": 142
+    }
+   },
+   "chosen": {
+    "fringeMetres": 15,
+    "why": "The signed median crosses zero between 14 m (+1.0) and 15 m (-1.0). Of the two, 15 m overlaps the hand-drawn wood more (0.803) and leaves the rule's edge inside the hand's, so the edge trees stay single trees."
+   }
+  },
+  "closedCanopy": "Unchanged from the trial: at least 75% of the measured cells within 8 m at 3 m and over, 90% measured."
+ },
+ "stage": {
+  "command": "node tools/tree-pipeline.mjs --ground tjusta --stage woods",
+  "secondsWholeGround": 22.6,
+  "secondsByStep": {
+   "fields": 0.52,
+   "inside the fringe": 0.14,
+   "kept clear": 0.15,
+   "outlines": 1.51,
+   "source pins": 18.16,
+   "summary": 1.66
+  },
+  "thenCandidatesSeconds": 78.8,
+  "thenCompilePublishScoreSeconds": 17.2,
+  "outputs": {
+   "woodland-review-r2.json": {
+    "sha256": "9c51bf017796b9ca79e4ad6ff2e0f4b23cacbd5f8409fa9e099bb07f56a281b9",
+    "bytes": 185985
+   },
+   "uncertain-ground-r2.json": {
+    "sha256": "f36124cba0010f45e442ed10beca7109f4a2884c944982b53453501c2f31d7f2",
+    "bytes": 208519
+   }
+  },
+  "keptOutOfTheRepository": "Both records and their receipt are in the ignored output folder with the staged build. A round that uses the rule commits its own.",
+  "areasHa": {
+   "canopy": 132.5,
+   "closed": 91.9,
+   "closedAndStanding": 69.8,
+   "wood": 16,
+   "woodBesidePlay": 1.7,
+   "uncertain": 10.6,
+   "uncertainBesidePlay": 3.7
+  },
+  "woods": {
+   "patches": 40,
+   "polygons": 63,
+   "vertices": 1673,
+   "cellsClearedForValidOutlines": 36
+  },
+  "uncertain": {
+   "patches": 25,
+   "polygons": 50,
+   "vertices": 3205,
+   "cellsClearedForValidOutlines": 16
+  },
+  "handReadPatchesKept": 4,
+  "keptClear": {
+   "landmarks": 0,
+   "surveyed": 0,
+   "confirmedSingles": 0,
+   "handReadAreas": 1
+  }
+ },
+ "stagedBuild": {
+  "ground": "grounds/tjusta/ground-v2-2b9963ae61e36241085f5ba55903fd72bb0cd126bb453f8bdc8f403ad8f6d93c.json",
+  "decisionsBefore": {
+   "add": 28858,
+   "hold": 2748,
+   "adjust": 2165,
+   "not-placed": 9,
+   "stand": 193,
+   "remove": 1,
+   "retain": 272,
+   "merge": 335
+  },
+  "decisionsAfter": {
+   "add": 24595,
+   "stand": 4531,
+   "hold": 2756,
+   "adjust": 2093,
+   "not-placed": 9,
+   "remove": 1,
+   "retain": 269,
+   "merge": 327
+  },
+  "drawnAsPartOfAWoodBesidePlay": 426,
+  "placedBefore": 31488,
+  "placedAfter": 31488,
+  "placedInsideWoods": {
+   "placed": 4683,
+   "byDecision": {
+    "stand": 4498,
+    "add": 184,
+    "hold": 40,
+    "retain": 1,
+    "merge": 2
+   },
+   "byType": {
+    "conifer": 4625,
+    "unknown": 58
+   }
+  },
+  "onUncertainGround": {
+   "all": 2805,
+   "placed": 1395,
+   "placedBesidePlay": 477,
+   "held": 1394,
+   "byDecision": {
+    "add": 1369,
+    "hold": 1394,
+    "not-placed": 9,
+    "adjust": 25,
+    "remove": 1,
+    "retain": 1,
+    "merge": 6
+   }
+  }
+ },
+ "woodsAsForest": {
+  "method": "Course Doctor reads each wood in both players: projected crown cover against the laser's, and drawn height against the laser's 95th percentile. Tolerances: 10 cover points; height 2 m or 15%.",
+  "woods": {
+   "total": 63,
+   "inBothPlayers": 39,
+   "mapOnly": 24
+  },
+  "landmarks": {
+   "before": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   },
+   "after": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   }
+  },
+  "otherFindings": {
+   "before": [
+    "detailed h10-stack-northwest: flagged",
+    "map h10-stack-northwest: flagged",
+    "detailedLow h10-stack-northwest: flagged",
+    "detailed h10-stack-west-diagonal: flagged",
+    "map h10-stack-west-diagonal: flagged"
+   ],
+   "after": [
+    "detailed h10-stack-northwest: flagged",
+    "map h10-stack-northwest: flagged",
+    "detailedLow h10-stack-northwest: flagged",
+    "detailed h10-stack-west-diagonal: flagged",
+    "map h10-stack-west-diagonal: flagged"
+   ]
+  },
+  "players": {
+   "map": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 2317,
+     "representatives": 238,
+     "drawnCoverPercent": 83.3,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -25.67,
+      "median": -10.91,
+      "p95": -0.05
+     },
+     "woodsWithin10Points": 15,
+     "heightDifferenceMetres": {
+      "p05": 0.3,
+      "median": 1.48,
+      "p95": 2.81
+     },
+     "woodsWithHeight": 37,
+     "woodsHeightWithinTolerance": 37
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 75,
+     "representatives": 3192,
+     "drawnCoverPercent": 94.6,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -34.11,
+      "median": -1.19,
+      "p95": 5.24
+     },
+     "woodsWithin10Points": 29,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": 0.02,
+      "p95": 2.1
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 33
+    }
+   },
+   "map (outside the detailed atlas)": {
+    "before": {
+     "woods": 24,
+     "areaHa": 7.35,
+     "individuals": 2165,
+     "representatives": 0,
+     "drawnCoverPercent": 84.2,
+     "laserCoverPercent": 95.6,
+     "coverDifferencePoints": {
+      "p05": -13.6,
+      "median": -11.55,
+      "p95": -8.8
+     },
+     "woodsWithin10Points": 6,
+     "heightDifferenceMetres": {
+      "p05": 0.75,
+      "median": 1.68,
+      "p95": 3.49
+     },
+     "woodsWithHeight": 24,
+     "woodsHeightWithinTolerance": 22
+    },
+    "after": {
+     "woods": 24,
+     "areaHa": 7.35,
+     "individuals": 61,
+     "representatives": 3127,
+     "drawnCoverPercent": 96.2,
+     "laserCoverPercent": 95.6,
+     "coverDifferencePoints": {
+      "p05": -8.41,
+      "median": 0.3,
+      "p95": 3.4
+     },
+     "woodsWithin10Points": 22,
+     "heightDifferenceMetres": {
+      "p05": -1.79,
+      "median": 0.03,
+      "p95": 1.37
+     },
+     "woodsWithHeight": 24,
+     "woodsHeightWithinTolerance": 24
+    }
+   },
+   "detailed": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 2315,
+     "representatives": 238,
+     "drawnCoverPercent": 83.1,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -30.56,
+      "median": -10.91,
+      "p95": -0.05
+     },
+     "woodsWithin10Points": 15,
+     "heightDifferenceMetres": {
+      "p05": 0.3,
+      "median": 1.48,
+      "p95": 2.81
+     },
+     "woodsWithHeight": 37,
+     "woodsHeightWithinTolerance": 37
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 75,
+     "representatives": 3192,
+     "drawnCoverPercent": 94.5,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -34.3,
+      "median": -1.63,
+      "p95": 4.2
+     },
+     "woodsWithin10Points": 29,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": 0.02,
+      "p95": 2.1
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 33
+    }
+   },
+   "detailedLow": {
+    "before": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 1451,
+     "representatives": 238,
+     "drawnCoverPercent": 57.6,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -66.88,
+      "median": -38,
+      "p95": -11.08
+     },
+     "woodsWithin10Points": 1,
+     "heightDifferenceMetres": {
+      "p05": 0.36,
+      "median": 1.45,
+      "p95": 2.64
+     },
+     "woodsWithHeight": 36,
+     "woodsHeightWithinTolerance": 36
+    },
+    "after": {
+     "woods": 39,
+     "areaHa": 8.6,
+     "individuals": 47,
+     "representatives": 3192,
+     "drawnCoverPercent": 93.4,
+     "laserCoverPercent": 93.9,
+     "coverDifferencePoints": {
+      "p05": -41.19,
+      "median": -4.75,
+      "p95": 3.84
+     },
+     "woodsWithin10Points": 26,
+     "heightDifferenceMetres": {
+      "p05": -3.75,
+      "median": -0.2,
+      "p95": 1.21
+     },
+     "woodsWithHeight": 35,
+     "woodsHeightWithinTolerance": 32
+    }
+   }
+  },
+  "note": "The woods out of tolerance after are small pieces cut by a tile border (27 to 60 m2) and three larger woods (381 to 991 m2) 10 to 21 cover points low."
+ },
+ "developmentPlots": {
+  "what": "The 14 spent calibration plots of round r2, both players, most-pairs pairing. The two players count the same.",
+  "marks": {
+   "scored": 230,
+   "scoredWithUncertainGroundDeclared": 179,
+   "onUncertainGround": 51
+  },
+  "uncertainGroundInPlotsM2": {
+   "thinned": 1806,
+   "felled": 1433,
+   "standing-east": 14
+  },
+  "everyMarkCounted": {
+   "all": {
+    "matched": 206,
+    "extra": 40,
+    "missed": 24,
+    "precision": 0.837,
+    "recall": 0.896
+   },
+   "besidePlay": {
+    "matched": 91,
+    "extra": 10,
+    "missed": 6,
+    "precision": 0.901,
+    "recall": 0.938
+   },
+   "inWood": {
+    "matched": 37,
+    "extra": 13,
+    "missed": 3,
+    "precision": 0.74,
+    "recall": 0.925
+   },
+   "outsideWood": {
+    "matched": 169,
+    "extra": 27,
+    "missed": 21,
+    "precision": 0.862,
+    "recall": 0.889
+   },
+   "besidePlayOutsideWood": {
+    "matched": 91,
+    "extra": 10,
+    "missed": 6,
+    "precision": 0.901,
+    "recall": 0.938
+   }
+  },
+  "uncertainGroundDeclared": {
+   "all": {
+    "matched": 166,
+    "extra": 30,
+    "missed": 13,
+    "precision": 0.847,
+    "recall": 0.927
+   },
+   "besidePlay": {
+    "matched": 85,
+    "extra": 8,
+    "missed": 5,
+    "precision": 0.914,
+    "recall": 0.944
+   },
+   "inWood": {
+    "matched": 37,
+    "extra": 13,
+    "missed": 3,
+    "precision": 0.74,
+    "recall": 0.925
+   },
+   "outsideWood": {
+    "matched": 129,
+    "extra": 17,
+    "missed": 10,
+    "precision": 0.884,
+    "recall": 0.928
+   },
+   "besidePlayOutsideWood": {
+    "matched": 85,
+    "extra": 8,
+    "missed": 5,
+    "precision": 0.914,
+    "recall": 0.944
+   }
+  },
+  "byPlotUncertainGroundDeclared": [
+   [
+    "farm",
+    0,
+    0,
+    0
+   ],
+   [
+    "south-group",
+    6,
+    4,
+    0
+   ],
+   [
+    "rough-hedge",
+    7,
+    0,
+    0
+   ],
+   [
+    "planting",
+    6,
+    0,
+    2
+   ],
+   [
+    "road",
+    8,
+    0,
+    1
+   ],
+   [
+    "mixed",
+    23,
+    2,
+    0
+   ],
+   [
+    "north-edge",
+    12,
+    2,
+    0
+   ],
+   [
+    "east-edge",
+    23,
+    3,
+    2
+   ],
+   [
+    "closed-west",
+    37,
+    11,
+    4
+   ],
+   [
+    "thinned",
+    0,
+    0,
+    0
+   ],
+   [
+    "felled",
+    3,
+    0,
+    2
+   ],
+   [
+    "first-tee",
+    8,
+    0,
+    0
+   ],
+   [
+    "open-grass",
+    2,
+    0,
+    0
+   ],
+   [
+    "standing-east",
+    31,
+    8,
+    2
+   ]
+  ],
+  "recordedNearestFirstRule": {
+   "matched": 202,
+   "extra": 44,
+   "missed": 28,
+   "precision": 0.821,
+   "recall": 0.878
+  },
+  "throughTheFrozenReference": {
+   "check": "A scratch copy of the r2 reference frozen with the uncertain ground pinned, then scored through loadReference.",
+   "withoutThePinIdenticalToTheCommittedReference": true,
+   "counts": {
+    "scored": 179,
+    "window": 186,
+    "margin": 17,
+    "ambiguous": 1,
+    "uncertain": 51,
+    "smallUnder3m": 7
+   },
+   "players": {
+    "player-map:tjusta": {
+     "matched": 166,
+     "extra": 30,
+     "missed": 13,
+     "precision": 0.847,
+     "recall": 0.927
+    },
+    "player-detailed:tjusta": {
+     "matched": 166,
+     "extra": 30,
+     "missed": 13,
+     "precision": 0.847,
+     "recall": 0.927
+    }
+   }
+  },
+  "reading": "With the uncertain ground declared and every other mark counted: 84.7% precision and 92.7% recall. Beside play 91.4% and 94.4%. Outside the rule's woods 88.4% and 92.8%: 17 extra trees where 14 would reach 90%. Inside the woods the plots have 37 matched, 13 extra and 3 missed; a round marked from now on judges that ground by cover, height and edge, and these plots have no independently traced forest outline to judge it by.",
+  "chosenOn": "The detector was searched on these 14 plots in round r1, round r2 fitted its photo test on them, and every screen since was judged on them. Their scores are in-sample."
+ },
+ "otherSpentPlots": {
+  "what": "The eight other plots of round r2: its held-out plots, spent when r2 was scored on 6 December. Counted as the 14 are: both players, most-pairs pairing, uncertain ground declared (none of it lies on these plots). No setting was chosen on them.",
+  "asRecordedByR2": {
+   "method": "r2-detector, nearest-first pairing, every mark",
+   "matched": 79,
+   "extra": 8,
+   "missed": 30,
+   "precision": 0.908,
+   "recall": 0.725
+  },
+  "thisCandidate": {
+   "all": {
+    "matched": 82,
+    "extra": 24,
+    "missed": 27,
+    "precision": 0.774,
+    "recall": 0.752
+   },
+   "insideWoods": {
+    "matched": 21,
+    "extra": 17,
+    "missed": 2,
+    "precision": 0.553,
+    "recall": 0.913
+   },
+   "outsideWoods": {
+    "matched": 61,
+    "extra": 7,
+    "missed": 25,
+    "precision": 0.897,
+    "recall": 0.709
+   },
+   "byPlot": [
+    [
+     "north-stand",
+     12,
+     1,
+     4
+    ],
+    [
+     "range-side",
+     15,
+     5,
+     8
+    ],
+    [
+     "gully",
+     1,
+     0,
+     0
+    ],
+    [
+     "east-canopy",
+     17,
+     0,
+     10
+    ],
+    [
+     "practice-yard",
+     0,
+     0,
+     0
+    ],
+    [
+     "open-tee",
+     0,
+     0,
+     0
+    ],
+    [
+     "closed-eighth",
+     30,
+     17,
+     3
+    ],
+    [
+     "meadow-copse",
+     7,
+     1,
+     2
+    ]
+   ],
+   "byPlotOutsideWoods": [
+    [
+     "north-stand",
+     12,
+     1,
+     4
+    ],
+    [
+     "range-side",
+     15,
+     5,
+     8
+    ],
+    [
+     "gully",
+     1,
+     0,
+     0
+    ],
+    [
+     "east-canopy",
+     17,
+     0,
+     10
+    ],
+    [
+     "practice-yard",
+     0,
+     0,
+     0
+    ],
+    [
+     "open-tee",
+     0,
+     0,
+     0
+    ],
+    [
+     "closed-eighth",
+     9,
+     0,
+     1
+    ],
+    [
+     "meadow-copse",
+     7,
+     1,
+     2
+    ]
+   ],
+   "besidePlay": "Every one of the eight plots lies beside play."
+  },
+  "all22Plots": {
+   "all": {
+    "matched": 248,
+    "extra": 54,
+    "missed": 40,
+    "precision": 0.821,
+    "recall": 0.861
+   },
+   "outsideWoods": {
+    "matched": 190,
+    "extra": 24,
+    "missed": 35,
+    "precision": 0.888,
+    "recall": 0.844
+   },
+   "besidePlayOutsideWoods": {
+    "matched": 146,
+    "extra": 15,
+    "missed": 30,
+    "precision": 0.907,
+    "recall": 0.83
+   }
+  },
+  "recallOutsideWoods": {
+   "the14": {
+    "free-standing": {
+     "found": 15,
+     "marks": 15,
+     "recall": 1
+    },
+    "group": {
+     "found": 22,
+     "marks": 25,
+     "recall": 0.88
+    },
+    "edge": {
+     "found": 38,
+     "marks": 42,
+     "recall": 0.905
+    },
+    "closed": {
+     "found": 54,
+     "marks": 57,
+     "recall": 0.947
+    },
+    "broadleaf": {
+     "found": 53,
+     "marks": 58,
+     "recall": 0.914
+    },
+    "conifer": {
+     "found": 68,
+     "marks": 73,
+     "recall": 0.932
+    },
+    "type unknown": {
+     "found": 8,
+     "marks": 8,
+     "recall": 1
+    },
+    "3 to 8 m": {
+     "found": 29,
+     "marks": 32,
+     "recall": 0.906
+    },
+    "8 to 15 m": {
+     "found": 25,
+     "marks": 30,
+     "recall": 0.833
+    },
+    "15 m and over": {
+     "found": 75,
+     "marks": 77,
+     "recall": 0.974
+    }
+   },
+   "theEight": {
+    "free-standing": {
+     "found": 2,
+     "marks": 2,
+     "recall": 1
+    },
+    "group": {
+     "found": 22,
+     "marks": 32,
+     "recall": 0.688
+    },
+    "edge": {
+     "found": 28,
+     "marks": 42,
+     "recall": 0.667
+    },
+    "closed": {
+     "found": 9,
+     "marks": 10,
+     "recall": 0.9
+    },
+    "broadleaf": {
+     "found": 19,
+     "marks": 34,
+     "recall": 0.559
+    },
+    "conifer": {
+     "found": 40,
+     "marks": 48,
+     "recall": 0.833
+    },
+    "type unknown": {
+     "found": 2,
+     "marks": 4,
+     "recall": 0.5
+    },
+    "3 to 8 m": {
+     "found": 7,
+     "marks": 15,
+     "recall": 0.467
+    },
+    "8 to 15 m": {
+     "found": 23,
+     "marks": 32,
+     "recall": 0.719
+    },
+    "15 m and over": {
+     "found": 31,
+     "marks": 39,
+     "recall": 0.795
+    }
+   },
+   "all22": {
+    "free-standing": {
+     "found": 17,
+     "marks": 17,
+     "recall": 1
+    },
+    "group": {
+     "found": 44,
+     "marks": 57,
+     "recall": 0.772
+    },
+    "edge": {
+     "found": 66,
+     "marks": 84,
+     "recall": 0.786
+    },
+    "closed": {
+     "found": 63,
+     "marks": 67,
+     "recall": 0.94
+    },
+    "broadleaf": {
+     "found": 72,
+     "marks": 92,
+     "recall": 0.783
+    },
+    "conifer": {
+     "found": 108,
+     "marks": 121,
+     "recall": 0.893
+    },
+    "type unknown": {
+     "found": 10,
+     "marks": 12,
+     "recall": 0.833
+    },
+    "3 to 8 m": {
+     "found": 36,
+     "marks": 47,
+     "recall": 0.766
+    },
+    "8 to 15 m": {
+     "found": 48,
+     "marks": 62,
+     "recall": 0.774
+    },
+    "15 m and over": {
+     "found": 106,
+     "marks": 116,
+     "recall": 0.914
+    }
+   },
+   "strata": "The readers' own stratum for each mark."
+  },
+  "missesOutsideWoods": {
+   "all22": 35,
+   "noCandidateOfAnyDecisionWithin4m": 19,
+   "placedTreesWithin4mAllPairedWithOtherMarks": 15,
+   "heldByAPhotoCheck": 1,
+   "onTheEight": {
+    "all": 25,
+    "broadleaf": 15,
+    "conifer": 8,
+    "typeUnknown": 2,
+    "noCandidateWithin4m": 14
+   }
+  },
+  "extrasOutsideWoods": {
+   "all22": 24,
+   "anotherTopOnCanopyTheReadersCountedAsFewerTrees": 18,
+   "oneCellCrownsUnder4mOnGroundLoggedBefore2021": 4,
+   "recoveredFromSparseLaserReturns": 2,
+   "readFrom": "Each extra looked at on the April 2021 laser canopy, the June 2025 photo in colour and infrared and the April 2021 photo, with every mark and drawn tree of its plot. The pictures hold photo pixels and stay outside the repository."
+  },
+  "reading": "The 14 plots flatter the candidate's recall: 92.8% outside the woods there against 70.9% on the eight. Free-standing trees are found on both sets, 17 of 17. The trees not found are mostly broadleaf trees in groups and along edges, which the April 2021 laser saw as bare branches; 19 of the 35 have no candidate of any decision within 4 m. Round r2 recorded the same on these plots: 72.5% recall, broadleaf 18 of 34.",
+  "trials": {
+   "what": "Three readings made after the eight plots were scored, to see where the missed trees are. None is a lock or a candidate; all 22 plots are spent.",
+   "everyUnusedLaserTop": {
+    "method": "Every local top of the canopy model (0.3 m smoothing, 1 m window, 3 m and over) at least 2.5 m from a drawn tree and from another such top, added to the drawn trees.",
+    "theEight": {
+     "matched": 85,
+     "extra": 37,
+     "missed": 1,
+     "precision": 0.697,
+     "recall": 0.988
+    },
+    "the14": {
+     "matched": 137,
+     "extra": 92,
+     "missed": 2,
+     "precision": 0.598,
+     "recall": 0.986
+    },
+    "reading": "The laser shows an unused top within 4 m of 24 of the 25 missed marks on the eight plots. Taking every such top draws 30 more extras there and 75 more on the 14."
+   },
+   "suppressedTopsTakenBack": {
+    "method": "The pipeline's own referee for suppressed tops (tree-refine.mjs) with settings chosen on other grounds, its accepted tops added where no drawn tree stands within 1.5 m. Outside the woods, all 22 plots.",
+    "asDrawn": {
+     "matched": 190,
+     "extra": 24,
+     "missed": 35,
+     "precision": 0.888,
+     "recall": 0.844
+    },
+    "johannesbergRound3Settings": {
+     "topsAdded": 52,
+     "matched": 193,
+     "extra": 32,
+     "missed": 32,
+     "precision": 0.858,
+     "recall": 0.858
+    },
+    "pipelineStartSettings": {
+     "topsAdded": 66,
+     "matched": 193,
+     "extra": 33,
+     "missed": 32,
+     "precision": 0.854,
+     "recall": 0.858
+    },
+    "laserMeasuresOnly": {
+     "topsAdded": 150,
+     "matched": 197,
+     "extra": 35,
+     "missed": 28,
+     "precision": 0.849,
+     "recall": 0.876
+    },
+    "norrfallsvikenRound2SettingsWithBroadleaf": {
+     "topsAdded": 340,
+     "matched": 196,
+     "extra": 59,
+     "missed": 29,
+     "precision": 0.769,
+     "recall": 0.871
+    },
+    "reading": "Each finds three to seven more marked trees and draws eight to 35 more extras. The calibration study of 6 December (low-tree-feasibility.json) found the same over every mark."
+   },
+   "groupsAndEdgesAsCanopy": {
+    "method": "Closed, standing canopy by the woods rule's own tests, beside play, outside the rule-drawn woods, in pieces of 400 m2 and over: outlined as the stage outlines woods and read by Course Doctor in both players (cover tolerance 10 points; height 2 m or 15%).",
+    "closedStandingCanopyOutsideWoodsHa": 53.8,
+    "besidePlayHa": 9.3,
+    "outlined": {
+     "outlines": 65,
+     "areaHa": 8.66
+    },
+    "laserCoverPercent": 90.7,
+    "map": {
+     "drawnCoverPercent": 80.1,
+     "medianDifferencePoints": -9.4,
+     "outlinesWithin10Points": 39,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "detailed": {
+     "drawnCoverPercent": 80.1,
+     "medianDifferencePoints": -9.4,
+     "outlinesWithin10Points": 39,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "detailedLowQuality": {
+     "drawnCoverPercent": 79.7,
+     "medianDifferencePoints": -9.68,
+     "outlinesWithin10Points": 33,
+     "outlinesWithoutHeightFinding": 61
+    },
+    "landmarks": "All nine pass in both players.",
+    "reading": "Beside play the woods rule covers 1.7 ha and this canopy 9.3 ha. Both players draw it about ten points thinner than the laser measured, as they drew the woods before the rule."
+   }
+  }
+ },
+ "release": {
+  "allowed": false,
+  "why": "The map and detailed players find 16 of 16 free-standing references with two extras on the 22 spent r2 plots (88.9% precision, 100% recall). Eight of 14 historical canopy plots pass jointly. Two interior crops contain no observed source edge. One of three frozen complete development outlines passes. The separate photo reader found no fully traceable mature group or free-standing crown in the hole 16 core. See golferViewDevelopment.independentCanopyReplay.",
+  "freshPlotsMarked": 0,
+  "freshQualificationUsed": false
+ },
+ "limits": [
+  "Two logged plots and six standing sites fixed the photo test. The gap they leave is 0.06 wide.",
+  "One hand-drawn wood fixed the fringe.",
+  "The uncertain ground is what the photo test calls not standing. Regrowth that is green and shadowed would read as standing.",
+  "The staged build is a development candidate. Nothing here is released.",
+  "The 14 plots are in-sample for the detector and every screen. Only the eight other plots say how the candidate does on ground nothing was chosen on, and they are spent too."
+ ],
+ "standHeight": {
+  "recordedOn": "2026-12-07",
+  "question": "After the owner chose to draw groups and edges as canopy, the filled groups and edges read 0.8 m low (median), and 91 of their 119 outlines were within height, against 102 before the fill.",
+  "found": [
+   "Inside the rule-drawn outlines 98% of the drawn trees are stand fill. The player stood each at its cell's mean canopy height times 0.8-1.2.",
+   "A cell's mean is the canopy surface's, crown flanks and all. On the 192 rule-drawn outlines with three or more laser treetops (0.5 m samples highest within 1.5 m, at least 3 m tall), the median 4 m cell's mean was 0.77 of the outline's median treetop (4.2 m under it), its 95th percentile 0.96 (0.8 m under), its highest sample 0.1 m under.",
+   "So the median fill tree stood 4.3 m under the median treetop of the same outline. The outline's 95th percentile came out only 0.8 m low because the spread and the cap lifted the upper tail.",
+   "The allometry the fill trees are sized by was fitted on Puttom. For Tjusta's 12,343 placed detector trees of 5 m and over the measured crown radius is 0.70-0.81 of it at their own height (median by height band)."
+  ],
+  "changed": [
+   "A reviewed wood's fill trees stand at 0.9-1.05 of their cell's 95th percentile (apps/golf/src/engine/v2-vegetation.mjs). Their crowns keep the size and the number the mean gives them, so the cover is as before: sized at the top, the allometry drew a quarter to a half wider than the measured crowns, and fewer, coarser crowns took 5 groups out of their cover limit.",
+   "Unreviewed stands, every other ground's today, keep the mean until their woods are reviewed. Only Tjusta has reviewed stand cells.",
+   "The doctor reads a wood's drawn height as the 95th percentile of the trees whose crowns cover its outline, each once (tools/tree-pipeline/woodland-proof.mjs). Off the trunks standing inside, ten outlines smaller than one crown had no height. Read metre by metre, a crown's top counted over its whole disc and the big woods read 2-4 m tall: 106 of 121 within height, median +1.4 m."
+  ],
+  "measured": {
+   "build": "the groups-and-edges development build (canopy-edges, staged), 121 rule-drawn outlines both players draw, 33.4 ha",
+   "before": {
+    "heightMedianMetres": -0.78,
+    "withinHeight": {
+     "map": 93,
+     "detailed": 93,
+     "detailedLow": 92
+    },
+    "coverWithin10Points": {
+     "map": 102,
+     "detailed": 102,
+     "detailedLow": 95
+    },
+    "standTrees": 12555
+   },
+   "after": {
+    "heightMedianMetres": 0.98,
+    "withinHeight": {
+     "map": 110,
+     "detailed": 108,
+     "detailedLow": 108
+    },
+    "coverWithin10Points": {
+     "map": 103,
+     "detailed": 103,
+     "detailedLow": 96
+    },
+    "standTrees": 12555
+   },
+   "stillOutside": "13 in the detailed player: ten slivers of 26-112 m2 a crown or two decides (three with nothing drawn over them), and three woods 1.0-3.5 m tall at 15% of a 19-21 m wood.",
+   "landmarks": "all nine in both players"
+  },
+  "note": "A development measurement on spent ground, never a release score."
+ },
+ "asCanopy": {
+  "decidedOn": "2026-12-07",
+  "rule": "matchingRule.woods \"as-canopy\" (tools/tree-pipeline/woodland.mjs). The readers trace the canopy in the round's woodland qualification: every stand outline with its whole edge (completeCanopyOutline) and the laser's height inside it (independentHeight). The freeze takes those outlines as the round's canopy; a mark inside it is not scored (zone canopy) and no drawn tree inside it is an extra. Only the trees outside it are counted one by one, against the unchanged 90% thresholds. At release both players' cover, edge and height are measured on every outline and any one outside its limits blocks the release.",
+  "limits": "CANOPY_LIMITS in tools/tree-pipeline/woodland-proof.mjs: 10 cover points, 4 m of edge both ways, 2 m or 15% of height. A qualification may state tighter limits, never wider. Fixed before any fresh plot is marked for it.",
+  "tests": [
+   "tools/tree-pipeline/woods.node-test.mjs",
+   "tools/tree-pipeline/woodland.node-test.mjs"
+  ],
+  "measure": "Corrected before any round used it (measureWoodland in tools/tree-pipeline/woodland-proof.mjs): an outline's drawing is the crowns that reach it, so a free-standing tree in the reading's tile is counted one by one and no longer as the canopy's edge; and its edge is its outline, so a gap between crowns inside it is judged by the cover and never as edge. Read with every gap as edge, the crowns of a wood of any size stood metres from its traced line (closed-eighth 26 m, standing-east 25 m on the estimate below). A gap that opens past the outline and a glade it leaves out stay edges. Test: woodland.node-test.mjs, \"a canopy's edge is its outline\".",
+  "developmentEstimate": {
+   "plots": "the 22 spent plots of round r2 (14 tuning, 8 held out), uncertain ground declared, most pairs; both players read the same",
+   "playerPopulationSha256": "b9811e42de8a66478ed75f1730f80b0a76cf575a94ab0b26a592784f14eba595",
+   "ruleWoodsAsCanopy": {
+    "canopy": "the woods rule's own woods of the staged build (fringe 0)",
+    "all22": {
+     "matched": 130,
+     "extra": 12,
+     "missed": 20,
+     "precision": 0.915,
+     "recall": 0.867
+    },
+    "tuning14": {
+     "matched": 96,
+     "extra": 11,
+     "missed": 6,
+     "precision": 0.897,
+     "recall": 0.941
+    },
+    "heldOut8": {
+     "matched": 34,
+     "extra": 1,
+     "missed": 14,
+     "precision": 0.971,
+     "recall": 0.708
+    },
+    "mainCause": "east-canopy (held out): its north half is a 15 m band of touching broadleaf crowns that the closed-canopy test (75% cover in a 17 m square) does not take, and the detector draws 17 trees where the readers marked 27. The readers class all ten it misses as edge trees."
+   },
+   "readersCanopy": {
+    "canopy": "stood in for by the laser's canopy (1 m cells half at 3 m or more) joined to any r2 mark the readers put in a group, an edge or closed canopy, with the rule's woods, gaps under 50 m2 traced over and uncertain ground left out; the free-standing trees are the readers' isolated marks outside it",
+    "freeStanding": {
+     "matched": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "canopyPlots": {
+     "judged": 15,
+     "passed": 7,
+     "failing": {
+      "north-edge": "height",
+      "east-edge": "edge",
+      "closed-west": "edge",
+      "felled": "edge, height",
+      "standing-east": "edge",
+      "north-stand": "edge",
+      "range-side": "cover, edge",
+      "closed-eighth": "edge"
+     }
+    }
+   },
+   "blockers": [
+    "Free-standing precision: 9 of the 13 extras are tops under 5 m whose crown the laser cannot measure (radius at the 0.28 m floor). On the 22 plots 12 such trees are drawn; 3 pair with a reader's tree and 9 with none. Six stand on south-group, ground clear-felled before the 2021 laser that is a dense young wood on the 2025 photo: ground grown since the laser, which no free source measures yet.",
+    "Canopy edge: on 7 of 15 plots the drawn crowns reach 5-17 m (p95) past the laser's canopy edge, most of them the woods' fill, sized by Puttom's allometry, which draws 1.23-1.43 times Tjusta's own measured crowns of the same height. A ground's own allometry would need carrying in its stand field.",
+    "The release reads every outline alone: one outline outside its limits blocks it. The rule's own woods hold cover on 103 of 121 outlines and height on 110 of 121, so a round of ten outlines would seldom pass whole. Whether outlines must each pass, or pass at 90% as the trees do, is the owner's to say."
+   ],
+   "tools": "scratch scripts of the evening (rescore-canopy.mjs, canopy-dev.mjs); development only"
+  }
+ },
+ "localCrownDevelopment": {
+  "date": "2026-12-07",
+  "purpose": "Development only, on the 22 already spent plots of r2. The canopy estimate uses laser masks joined to existing reader group and edge marks as a proxy for fresh traced outlines.",
+  "groundSha256": "f9e13d57e75dc8b3e2b90c759fa8a44537bcc36a41075682899b8ce3a2701d1f",
+  "woodlandReviewSha256": "fa00fa01ca25c56786bbafe62f5c81900e3a5edf76b529ec867808d2b5c99577",
+  "playerPopulationSha256": "2dcb2d195b6dd4ce4dc7f65a9352c7f564dbe39863ae7697e7955db1f3767b2e",
+  "candidatesCsvSha256": "5321a3f7378a2663214f667da2bfcadffa92f28f4747b997f90d74e4a6e24ab2",
+  "crownFit": {
+   "individuals": 12343,
+   "minHeight": 5,
+   "maxHeight": 29.94,
+   "plateauHeight": 17,
+   "model": {
+    "interceptMetres": 1.349611,
+    "slope": 0.153015,
+    "minimumRadius": 2.114685,
+    "maximumRadius": 3.950862
+   }
+  },
+  "method": "Least squares on the placed detector crowns at least 5 m tall and wider than one laser pixel. Fit radius against height with an upper plateau at each whole-metre candidate height, retaining the smallest summed squared radius error. The source measurements alone select the coefficients. Reviewed cells use their p95 height, the local radius for the number of crowns, and the 4 m cell to 0.5 m source sample ratio to bound full cover at 64/65. Smaller crowns share the cell in equal strips. The older chunks keep their original planting.",
+  "developmentTrials": "A straight-line local fit with the former planting spread took map cover down to 101 and height to 109 on the fixed 121 outlines. The capped fit with the old 95% saturation limit held map cover at 103 but lost one low-detail cover pass. Alternative within-cell placements, including a laser centroid offset, also lost cover. The conservative full-cover count based on the source resolution met the original cover and height counts in every mode.",
+  "regrowth": {
+   "source": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/regrowth-review.json",
+   "sourceSha256": "9c934c1c1b7c84e7da133bd849634c8657299d366dd4b3fef23ef29d9e16eb15",
+   "uncertainGroundSha256": "ae60d70390e72976da8ed52dbded7ddecb317810b9fb6d762e41091f9fbf1f93",
+   "uncertainMaskAddedM2": 1560,
+   "reading": "The spent hole 13 source patch shows cut ground in April 2021 and a young stand in June 2025. The trace leaves out the track and visible clearings. Four previously unmatched drawings fall inside. The woods mask and placement geometry are identical. The south-group fragment left for canopy judgement falls below the practice estimator minimum of 25 square metres."
+  },
+  "onOriginalZones": {
+   "before": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "judged": 15,
+    "passed": 7
+   },
+   "localCrowns": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 13,
+     "missed": 0,
+     "precision": 0.552,
+     "recall": 1
+    },
+    "judged": 15,
+    "passed": 9
+   }
+  },
+  "withRegrowth": {
+   "before": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 9,
+     "missed": 0,
+     "precision": 0.64,
+     "recall": 1
+    },
+    "judged": 14,
+    "passed": 6
+   },
+   "localCrowns": {
+    "freeStanding": {
+     "tp": 16,
+     "extra": 9,
+     "missed": 0,
+     "precision": 0.64,
+     "recall": 1
+    },
+    "judged": 14,
+    "passed": 8
+   },
+   "ruleWoods": {
+    "tuning14": {
+     "matched": 91,
+     "extra": 9,
+     "missed": 6,
+     "precision": 0.91,
+     "recall": 0.938
+    },
+    "heldOut8": {
+     "matched": 34,
+     "extra": 1,
+     "missed": 14,
+     "precision": 0.971,
+     "recall": 0.708
+    },
+    "all22": {
+     "matched": 125,
+     "extra": 10,
+     "missed": 20,
+     "precision": 0.926,
+     "recall": 0.862
+    }
+   },
+   "failedCanopyPlots": {
+    "north-edge": [
+     "height"
+    ],
+    "east-edge": [
+     "edge"
+    ],
+    "felled": [
+     "edge",
+     "height"
+    ],
+    "north-stand": [
+     "edge"
+    ],
+    "range-side": [
+     "cover",
+     "edge"
+    ],
+    "closed-eighth": [
+     "edge"
+    ]
+   },
+   "freeStandingExtras": "All nine are individual registry trees. Five have a one-pixel crown (radius 0.28 m) and height below 5 m. The other four have measured radii of 0.8 to 2.29 m. A blanket height or radius filter would also suppress real matches.",
+   "freeStandingCalibration": {
+    "tp": 15,
+    "extra": 5,
+    "missed": 0,
+    "precision": 0.75,
+    "recall": 1
+   },
+   "freeStandingPreviouslyHeldOut": {
+    "tp": 1,
+    "extra": 4,
+    "missed": 0,
+    "precision": 0.2,
+    "recall": 1
+   }
+  },
+  "courseDoctor": {
+   "cohort": "The same 121 rule-generated outlines used for the baseline, identified before changing the planter. The set stays fixed when a new crown crosses the detailed atlas boundary. Cover is within 10 points of the measured laser cover. Height is within 2 m or 15%.",
+   "before": {
+    "map": {
+     "outlines": 121,
+     "coverPass": 103,
+     "heightPass": 110,
+     "representativesInside": 12555
+    },
+    "detailed": {
+     "outlines": 121,
+     "coverPass": 103,
+     "heightPass": 108,
+     "representativesInside": 12555
+    },
+    "detailedLow": {
+     "outlines": 121,
+     "coverPass": 96,
+     "heightPass": 108,
+     "representativesInside": 12549
+    }
+   },
+   "after": {
+    "map": {
+     "outlines": 121,
+     "coverPass": 105,
+     "heightPass": 110,
+     "representativesInside": 20940
+    },
+    "detailed": {
+     "outlines": 121,
+     "coverPass": 105,
+     "heightPass": 108,
+     "representativesInside": 20939
+    },
+    "detailedLow": {
+     "outlines": 121,
+     "coverPass": 97,
+     "heightPass": 108,
+     "representativesInside": 20933
+    }
+   },
+   "landmarks": {
+    "detailed": {
+     "checked": 9,
+     "failed": []
+    },
+    "map": {
+     "checked": 9,
+     "failed": []
+    }
+   }
+  },
+  "releaseDecision": "The owner delegated the choice. Declare canopyPassFraction 0.9 before marking the next as-canopy round. Each outline counts once and passes only if all three limits hold in map, detailed and low detail. Every opening and landmark remains mandatory. The individual-tree gate is 90% precision and 90% recall in each view.",
+  "next": "On spent ground, inspect the nine unmatched detector records and the failing outlines. Range-side misses cover and edge, north-stand has the largest measured edge distance, and closed-eighth has no measurable edge pair in the cropped practice window. Retain the source-backed uncertainty boundary. The fresh round and the pre-promotion GPU run are pending."
+ },
+ "golferViewDevelopment": {
+  "date": "2026-12-07",
+  "scope": "Development on the same 22 spent r2 plots. Both golfer-height camera checks ran in the staged detailed player. No fresh qualification or production data was changed.",
+  "baselineGroundSha256": "f9e13d57e75dc8b3e2b90c759fa8a44537bcc36a41075682899b8ce3a2701d1f",
+  "sources": {
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+   "laserSha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+   "woodsSha256": "052fb882ed56e788d955fd3eff99ae90712e71b8664f36f447c7060b1c648231",
+   "uncertainGroundSha256": "ae60d70390e72976da8ed52dbded7ddecb317810b9fb6d762e41091f9fbf1f93",
+   "candidateCsvSha256": "9a637eafa30763594624284beecab74c203f31b6cfb05ce70ee3c7ea564361c6",
+   "woodlandReviewSha256": "fa00fa01ca25c56786bbafe62f5c81900e3a5edf76b529ec867808d2b5c99577"
+  },
+  "methodCorrections": [
+   "The previous practice script omitted the frozen readers' ambiguity polygons and could pair a stand tree to an individual reference. Four of its nine reported extras were already ambiguous, two on hole 15 and one each on holes 2 and 12. Replay now calls the same typed most-pairs scorer as qualification.",
+   "A flood fill can cross an already marked woodland cell. Read connected crowns, including margin marks, before clipping the plot. Edges in the original window vote against their nearest counterpart in the surrounding geometry. Interior gaps still count toward cover. All 14 original canopy plots remain in the denominator.",
+   "The practice estimate treats reader-marked groups connected through the laser and mapped woods as a proxy for independent canopy outlines. The free-standing comparison uses marks originally labelled isolated. Eight additional historical group marks lie outside the proxy. The allOutside comparison includes those marks as the release scorer would."
+  ],
+  "hole2": {
+   "plot": "north-stand",
+   "observation": "All 13 drawn edge cells more than 4 m from the source edge in the original crop were inside the reference canopy. A gap meeting the crop boundary produced the 13.04 m statistic. The maximum true outward distance in this plot was 2 m. The revised edge distances hold at 12, 24 and 48 m of context.",
+   "sourceToPlayerP95Metres": 2.24,
+   "playerToSourceP95Metres": 4,
+   "coverErrorPoints": 4.857,
+   "teeEN": [
+    669469.1,
+    6611724.5
+   ]
+  },
+  "hole15": {
+   "plot": "meadow-copse",
+   "observation": "The two tiny detector peaks in the northwest are in the readers' existing ambiguity box. The remaining sparse proposal has two returns 0.425 m apart at 3.07 and 3.08 m. The 1.5 m radius was assigned by the recovery model. The two dated photos show the neighbouring crown but provide no distinct crown at the proposed centre.",
+   "candidateId": "tree-tjusta-040805",
+   "fairwayCameraEN": [
+    669283.38,
+    6610856.68
+   ]
+  },
+  "sparseRule": {
+   "rule": "For a new sparse recovery outside a reviewed area, two elevated returns in a single native pixel need independent leaf-on crown texture or shade at the existing calibration medians. Previously matched or positively reviewed trees keep their treatment. A hold is recorded under the same ID.",
+   "baselinePlacedSparse": 348,
+   "twoReturnsInOnePixel": 36,
+   "changedIds": [
+    "tree-tjusta-040641",
+    "tree-tjusta-040805",
+    "tree-tjusta-040981"
+   ],
+   "photoCalibration": {
+    "nirTexture": 6.0992123598909425,
+    "darkShare": 0.1015249634426572
+   },
+   "observations": {
+    "tree-tjusta-040641": {
+     "height": 3.55,
+     "dist": 0.348,
+     "canopyTexture": 5.21933962264151,
+     "darkShare": 0
+    },
+    "tree-tjusta-040805": {
+     "height": 3.08,
+     "dist": 0.425,
+     "canopyTexture": 5.112903225806452,
+     "darkShare": 0
+    },
+    "tree-tjusta-040981": {
+     "height": 3.88,
+     "dist": 0.525,
+     "canopyTexture": 4.823144104803493,
+     "darkShare": 0.07423580786026202
+    }
+   },
+   "otherNewHolds": "The other two sites meet the same automatic evidence rule. Neither was independently field-verified."
+  },
+  "practiceBefore": {
+   "scores": {
+    "map": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 5,
+      "missed": 0,
+      "precision": 0.762,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 5,
+      "missed": 5,
+      "precision": 0.792,
+      "recall": 0.792
+     }
+    },
+    "detailed": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 5,
+      "missed": 0,
+      "precision": 0.762,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 5,
+      "missed": 5,
+      "precision": 0.792,
+      "recall": 0.792
+     }
+    },
+    "detailedLow": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 4,
+      "missed": 0,
+      "precision": 0.8,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 4,
+      "missed": 5,
+      "precision": 0.826,
+      "recall": 0.792
+     }
+    }
+   },
+   "canopyPlots": 14,
+   "jointPass": 9
+  },
+  "practiceAfter": {
+   "scores": {
+    "map": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 4,
+      "missed": 0,
+      "precision": 0.8,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 4,
+      "missed": 5,
+      "precision": 0.826,
+      "recall": 0.792
+     }
+    },
+    "detailed": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 4,
+      "missed": 0,
+      "precision": 0.8,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 4,
+      "missed": 5,
+      "precision": 0.826,
+      "recall": 0.792
+     }
+    },
+    "detailedLow": {
+     "freeStanding": {
+      "tp": 16,
+      "extra": 3,
+      "missed": 0,
+      "precision": 0.842,
+      "recall": 1
+     },
+     "allOutside": {
+      "tp": 19,
+      "extra": 3,
+      "missed": 5,
+      "precision": 0.864,
+      "recall": 0.792
+     }
+    }
+   },
+   "canopyPlots": 14,
+   "jointPass": 9,
+   "requiredJointPass": 13,
+   "ruleWoods": {
+    "matched": 125,
+    "extra": 9,
+    "missed": 20,
+    "precision": 0.933,
+    "recall": 0.862
+   },
+   "remainingExtraPlots": {
+    "south-group": 2,
+    "mixed": 2
+   },
+   "failedCanopyPlots": {
+    "north-edge": [
+     "height"
+    ],
+    "closed-west": [
+     "edge"
+    ],
+    "felled": [
+     "cover",
+     "edge",
+     "height"
+    ],
+    "range-side": [
+     "cover",
+     "edge"
+    ],
+    "east-canopy": [
+     "edge"
+    ]
+   }
+  },
+  "controls": "All 684 Course Doctor findings match the preceding candidate when exclusions are compared by tree ID. All nine landmarks pass in both views. The 121-outline cohort retains the cover and height counts recorded in localCrownDevelopment. The context sensitivity runs at 12, 24 and 48 m agree on which plots pass and on the tree totals. The normal candidate stage also reports the pre-existing open felling and pole reviews.",
+  "replay": "node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY OUTPUT_JSON",
+  "rangeSideFollowUp": {
+   "hole": 6,
+   "window": "range-side",
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "source": "Spent r2 practice window and the surrounding 24 m of laser and player geometry. The reference combines rule-drawn woods and laser canopy connected to reader-marked groups and edges. The dated woodland panels use the 18 April 2021 and 14 June 2025 photos.",
+   "playerView": {
+    "teeEastingNorthing": [669453.54, 6611141.41],
+    "cameraHeightMetres": 1.7,
+    "lookAtEastingNorthing": [669364.5, 6611174.5],
+    "observation": "The staged detailed view shows the patch as a cluster of trees to the left of the path and green."
+   },
+   "sameInMapDetailedAndLow": {
+    "sourceAreaM2": 1163,
+    "missedM2": 153,
+    "missedInRuleWoodM2": 36,
+    "missedInGroupExtensionM2": 117,
+    "excessM2": 25,
+    "sourceToPlayerP95Metres": 5,
+    "playerToSourceP95Metres": 9.43,
+    "drawnEdgeCellsBeyond4mInside": 30,
+    "drawnEdgeCellsBeyond4mOutside": 0,
+    "maximumOutwardMetres": 3
+   },
+   "interpretation": "The missing cover is concentrated in group and edge canopy beyond the automatic wood. A development trial can target these areas while retaining the current crown sizes and checking photographed openings."
+  },
+  "edgeContinuityTrial": {
+   "status": "Development trial only. Retain the preceding placement.",
+   "parentGroundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "trialGroundSha256": "a38bb8a3d96a7cb8493764c1af5bc06abccd38c9a4b3e7c28484aa282255a4ca",
+   "parentResidualLabelsSha256": "968ec0bc2eca0db504af9c6a7f3859c026bda2680b7dcc25e2ca667f979d344a",
+   "trialResidualLabelsSha256": "9236f1f9b6af3197bdf3f23f790830fe66d67d0f193d57f75c8d5fe502cfe421",
+   "method": "Extend a verified woodland crown through four-connected, unresolved half-metre cells of its own detector segment, with at least 3 m of laser height. Limit travel to one local maximum crown diameter rounded up to the next half metre (8 m). Each added cell needs leaf-on foliage or canopy shadow at its height-corrected photo location and the existing standing-photo share in its neighbourhood. Use cells outside the original closed and uncertain masks, preserving the surveyed openings, hand-read exclusions, landmark buffers and existing individual footprints. This reclassified 108602 native cells (27150.5 square metres) across the ground. The compiled individual registry and object layers matched the parent byte for byte.",
+   "comparison": "The staged game used the same reference lock, laser, original wood mask, uncertainty mask and practice windows. The photo and tee view were inspected on the previously used hole 6 plot. Release plots remained sealed.",
+   "hole6": {
+    "coverErrorPointsBeforeAfter": [10.115, 6.38],
+    "missedM2BeforeAfter": [153, 94],
+    "excessM2BeforeAfter": [25, 27],
+    "sourceToPlayerP95MetresBeforeAfter": [5, 5],
+    "playerToSourceP95MetresBeforeAfter": [9.43, 9.43],
+    "beyondLimitInsideBeforeAfter": [30, 24],
+    "beyondLimitOutsideBeforeAfter": [0, 0],
+    "maximumOutwardMetresBeforeAfter": [3, 3]
+   },
+   "results": "The same nine of 14 canopy plots passed in all three modes. Map and detailed retained 16 clearly free-standing matches, four extras and zero misses. Of the fixed 121 woods, cover passes fell from 105 to 103 in map and detailed, and rose from 97 to 99 in low detail. Height pass counts held at 110, 108 and 108 respectively. One hole 6 woodland previously within height tolerance now failed it.",
+   "openingsAndLandmarks": "All 14 photographed openings had identical measured results in each mode. Two existing hole 10 openings still flagged complete projected crown cover in at least one mode. All nine landmarks passed in map and detailed."
+  },
+  "rangeSideSourceReading": {
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "bounds": [669353, 6611156, 669390, 6611191],
+   "laserSeedEastingNorthing": [669362.5, 6611174.5],
+   "trace": "Four-connected finite native 0.5 m cells below 3 m in the April 2021 pit-free CHM at the seed, bounded by the spent range-side window. The patch closes fully within this window. At the same seed, cutoffs of 2.5 and 3.5 m give 62.5 and 75.75 square metres. On the 3 m footprint the raw highest-return raster has 153 measured cells, all below 3 m.",
+   "lowCanopyAreaM2": 72.25,
+   "boundsOfLowCanopy": [669355.5, 6611166.0, 669369.5, 6611182.5],
+   "insideOriginalPracticeCanopyM2": 72.25,
+   "projectedPlayerCrownAreaInTraceM2": {"baseline": 52.25, "edgeFillTrial": 52.5},
+   "sourceDates": ["2021-04-18", "2025-06-14"],
+   "reading": "The April photo and laser locate a low pocket between crowns. The June photo shows intervening shade and foliage on both the ground and displaced crown planes. The visible parts of the woods and the tee view do not establish the present open area or a whole course-facing outline within this crop.",
+   "sensitivityOnly": "In the original practice mask remove a 1 m cell when at least two of its four native samples belong to the traced pocket. The player's 95th-percentile edge distance on the baseline then falls from 9.43 to 5.66 m, and the reverse direction from 5 to 4.47 m in all three modes. The 4 m edge limit is still exceeded. Treat the two readings as diagnostic alternatives. The original 22-plot scores, frozen reference and uncertainty polygons remain the record."
+  },
+  "remainingSinglesSourceReading": {
+   "south-group": "The 4.05 m and 3.74 m proposals 035881 and 035911 each have a native one-pixel footprint and one non-ground laser return. The 2021 clearing and the young foliage in 2025 do not identify two surviving isolated trees.",
+   "mixed": "The 7.16 m sparse proposal 040775 and 8.76 m detector crown 033818 are 2.75 m apart. The detector segment has 16 returns and the sparse proposal has four elevated returns. The dated photos show grouped foliage. An independent count of two free-standing trees is unresolved.",
+   "practiceFilter": "Counterfactual player replay only. Among new placed detector trees below 5 m with at most a one-native-pixel equivalent radius, keep records with absent return statistics as drawn and omit proposals with at most one non-ground return. This selects 167 proposals across the ground. It removes both south-group extras and loses one of the eight correctly matched first-tee trees. The map and detailed each score 15 matches, two extras and one miss. Canopy stays at nine of 14. Retain the current placement."
+  },
+  "timberStackViews": {
+   "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "method": "Registered the existing opening polygons to the June 2025 ground-plane photo and projected those same vertices onto the terrain using the native map and high-detail cameras. Captured each from directly above on the staged ground. Checked the nearby crown tops on the height-corrected photo plane. A rendered leaf can come from an adjacent tree even when its circular footprint is clear of the opening.",
+   "westernDiagonal": "The timber is exposed in June, while the outlined ground lies under foliage in the overhead map and high-detail captures. One individual crown disc (015718, 4.13 m radius) accounts for complete cover in the map and high-detail footprint check. Low detail reports zero projected cover. No trunk stands in the opening.",
+   "northwest": "The photographed stack has two overlapping nominal discs, 012006 and 014960. The map shows gaps between crowns around the outline while the high-detail scene has dense foliage. No trunk stands in this opening either."
+  },
+  "westernStackCrownIsolation": {
+   "parentGroundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
+   "stagedGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "treeId": "tree-tjusta-015718",
+   "decision": "Record this historical conifer as absent in the existing spot review. Retain the measured dimensions of neighbouring crowns. This staged decision uses the dated sources and the tree's own upper returns.",
+   "holdReviewSha256": "cae52baccccb6759a798368fa63403b9ec7a574cbde81d7890cd764b4f2902c6",
+   "laser": {
+    "segment": 8852, "returns": 143, "firstReturns": 98, "centroidEN": [668843.52, 6611169.35],
+    "highestMeasuredCellEN": [668843.25, 6611171.25], "heightMetres": 21.45, "equivalentRadiusMetres": 4.13
+   },
+   "photographs": {
+    "method": "Read both native 0.16 m RGB and infrared photos. Project each measured laser cell at its own height. Count vegetation where (NIR - red) / (NIR + red) exceeds the existing 0.12 threshold. The June block borrows its displacement estimate from a neighbouring measured block.",
+    "measuredCellsAtLeast19m": 16, "greenInApril2021": 16, "greenInJune2025": 2,
+    "juneGreenAcrossThreeAdjacentMeasuredDisplacements": [2, 3],
+    "juneGreenAcrossSixteenOffsetsAt1mAnd2m": [0, 7],
+    "reading": "The April top and its shadow disappear into a June clearing with exposed timber. Vegetation remains toward the southern edge. The wider June photo sample passed the automatic presence rule. The individually registered top, absence of a distinct crown or shadow, and the separately placed southern neighbour support removal."
+   },
+   "nativeCameraTest": {
+    "method": "On the parent ground, hide and restore only the identified tree's submitted map instance or detailed crown and trunk. Keep the camera fixed within each sequence. Count a pixel when its smallest RGB difference from the hidden frame across three shown frames exceeds their largest repeat difference by more than eight levels in the maximum channel. Map shadows baked into the ground remain in place during the toggle.",
+    "openingOverhead": {
+     "map": {"changed": 806, "sampled": 916},
+     "detailed": {"changed": 247, "sampled": 337},
+     "shownRepeatOrRestoredDifferencesAbove8": 0
+    },
+    "hole10Tee": {
+     "eyeEN": [668976.6, 6611248.92], "eyeHeightMetres": 1.7, "distanceToTreeMetres": 155.05,
+     "changedPixelsInProjectedTreeBox": 0, "sampledPixels": 7938,
+     "reading": "Intervening trees hide this crown when looking from the routing tee towards the stack."
+    }
+   },
+   "rebuild": {
+    "candidateChanges": "Only 015718 changed among 34581 candidate records, from add to not-placed. Its 205 previously claimed half-metre cells became open or excluded ground. The compiler refit the local woodland crown model.",
+    "westStack": "The projected crown-disc coverage fell from 100% to 0% in map and detailed, with zero trunks in all three modes. Low detail stayed at 0%. Fresh overhead images of the rebuilt ground show the break in the map and remaining foliage in the detailed view.",
+    "otherControls": "All 13 other photographed openings retained their measurements, including the still-flagged northwest stack. All nine landmarks passed in both players. Across 684 Course Doctor findings the only other numerical changes were two decreases of 0.03 percentage points in projected cover on wood-e9647-n1535-01. No new check failed.",
+    "practice": "All per-plot measurements match the parent replay on the same 22 r2 plots. Map and detailed find 16 free-standing references with four extras and no misses. Nine of 14 canopy plots pass together. The fresh release round remains sealed."
+   }
+  },
+  "hole14ChangeReview": {
+   "measurements": "sentinel-woodland-change-development.json",
+   "largerAlert": "Keep the conservative correction as a private trial. Its clearing is visible from above in both players. From the tested hole 14 fairway position the unchanged foreground screens it, and the clearing lies behind the direction of play. Retain the hole 10 development build as the baseline.",
+   "smallerAlert": "Flag for review. The later satellite passes confirm a persistent change, but its cause and the remaining tree cover are unresolved.",
+   "useOnOtherGrounds": "Use a repeated satellite signal to prioritise woodland reviews. This fairway trial gives little reason to apply it automatically to course geometry."
+  },
+  "hole3NorthEdgeHeightReview": {
+   "date": "2026-12-08",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "bbox": [669628.5, 6612070.5, 669670.5, 6612112.5],
+   "tree": "tree-tjusta-013173",
+   "laserSegment": 5233,
+   "rawPeakEastingNorthingHeight": [669670.75, 6612085.25, 22.387],
+   "source": "The 2021 segment contains 491 laser returns. Its highest measured cell is 0.25 m east of the crop. The segment overlaps 27.75 square metres of the scored canopy. Six measured cells there reach 20 m and the highest reaches 21.585 m. On the height-corrected 14 June 2025 infrared photo all 33 measured upper cells within 2 m of the peak show foliage.",
+   "measurement": "All three player modes draw this measured broadleaf at 22.39 m. With 19 contributing trees the nearest-rank 95th percentile selects the tallest. The 95th percentile of the laser cells inside the crop is 19.309 m. Cover and both edge directions pass. The difference in height still exceeds the limit by 0.185 m.",
+   "teeView": "The yellow tee eye is at E669625.86 N6612057.16, 1.7 m above ground. The crown centre lies 54.89 m away, 105.42 degrees off the direction to the green. The staged map and detailed captures show the woodland when looking to the side. The tree lies outside the 57-degree forward camera view. The side view contains overlapping foliage.",
+   "decision": "Keep the measured broadleaf and its height. Retain the height failure in the historical plot replay."
+  },
+  "uncertainGroundPracticeReview": {
+   "date": "2026-12-08",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+   "uncertainGroundSha256": "ae60d70390e72976da8ed52dbded7ddecb317810b9fb6d762e41091f9fbf1f93",
+   "method": "Omit the pinned uncertain cells from cover totals and their block denominators. A measured boundary needs known forest beside known open ground. A gap touching unknown cells has no proven enclosure. The geometry, individual score, practice windows and limits are the same.",
+   "felled": "Within the original crop 1433 square metres are uncertain. In map and detailed, 147 of the former 154 square metres of excess lie there. On the observed part 7 remain in excess and 42 are missing. Cover error rises from 12.583 to 34.617 points on the smaller observed area. Edge distances are 4.24 and 3.61 m. Low detail had 123 of 130 excess square metres on uncertain ground and still misses 62. Height remains outside tolerance in all modes.",
+   "standing-east": "The crop contains 14 square metres of uncertain ground. All eight square metres previously marked excess are there. The former passing source edge followed the uncertain boundary. The closest observed source edge in the 24 m context lies 7.5 m outside the crop. Cover and height pass, the edge remains unmeasured.",
+   "closed-west": "The crop and its surrounding 24 m contain zero source-edge cells. The dated photos show the crop within continuous woodland. No player placement can supply an observed source edge to either this crop or standing-east.",
+   "practice": "Eight of 14 pass together at context widths of 12, 24 and 48 m, with the same six failures. The map and detailed players each find 16 free-standing marks with four extras and zero misses. Low detail finds 16 with three extras and zero misses. All 684 Course Doctor findings match the preceding replay and all nine landmarks pass in both players."
+  },
+  "northwestStackCrownReview": {
+   "hole": 10,
+   "opening": "h10-stack-northwest",
+   "measurements": "On the 3.375 square metre photographed timber stack, the submitted crown discs of 012006 and 014960 cover 81.48% and 42.59% separately, and 100% together in all three modes. Neither trunk stands inside.",
+   "datedUpperCrowns": "Within 2 m of the 2021 raw laser peaks, 012006 has five measured cells and 014960 has twelve. All show foliage in April 2021. In June 2025 four of five and two of twelve do. The June photo displacement comes from a neighbouring block. The adjacent measured displacements give two to five and one to five green cells respectively.",
+   "decision": "Keep both trees under review. The June photograph shows timber, clearance and adjoining foliage across the old crowns. It establishes an opening, but does not identify which neighbouring trees survive with confidence. The opening remains flagged."
+  },
+  "standingEastBoundaryReading": {
+   "date": "2026-12-08",
+   "sourceFile": "standing-east-source-reading.json",
+   "sourceSha256": "f918f6ffee5dc4205e04b429b5d97cbdcf876abe094c49bd8f03d21f80489fe9",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "scope": "Hole 11, within the 24 m context of the historical standing-east window. The dated reading pins two partial canopy margins and two exposed timber polygons before comparison with the game. The clearing continues north beyond this survey.",
+   "margins": "Measure the distance from each source sample to the nearest drawn crown union edge adjoining open space connected to the context boundary. In map, detailed and low detail the west rim spans 5.92 m and all 16 samples are within 1.99 m. The south rim spans 5.27 m and all 13 are within 2.23 m. All are on eligible ground. The largest 95th-percentile distance across the tested height and photo-displacement alternatives is 3.28 m. Both margins remain partial observations.",
+   "timber": "The samples cover 3.375 square metres on the northern stack and 4.5 on the southern. The three views draw zero trunks inside either stack. One projected crown covers all the northern samples and none cover the southern samples. Both timber footprints lie entirely on the pinned uncertain ground.",
+   "tree": "Tree 009814 is a 26.16 m laser conifer with 112 returns from 2021. All four measured cells within 2 m of its peak still land on green foliage with the June displacement estimate. The local displacement was filled. Neighbouring measured estimates give two to four green cells and shifts of 1 or 2 m give zero to four. The photograph establishes exposed timber and foliage nearby, but its height and individual identity in 2025 are unresolved.",
+   "fromPlay": "The nearest point on any routing centreline is on hole 11 at E668669.82 N6611039.13, 141.02 m from this crown centre. In the high-detail player at a 1.7 m eye height looking toward it, hiding and restoring the submitted crown and trunk changed zero of 7872 pixels in the projected tree box above the repeat noise threshold. The two overhead views were also captured against the exact stage.",
+   "decision": "Keep the northern stack flagged and the existing tree placement. The surviving rim segments agree with the game. A complete woodland outline cannot be established inside this crop."
+  },
+  "plantingBoundaryReading": {
+   "date": "2026-12-08",
+   "sourceFile": "planting-canopy-source-reading.json",
+   "sourceSha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "scope": "One complete outline of the planting beside the hole 12 ditch on previously studied ground. Open surroundings on all sides separate these crowns from their shadow and a nearby individual. A single source reading was frozen before player comparison. The survey has zero uncertain one-metre cells.",
+   "measuredInAllThreeViews": {
+    "sourceAreaM2": 294, "projectedCoverPercent": 54.08, "meanAbsoluteCoverErrorPoints": 4.31,
+    "sourceToPlayerP95Metres": 4.47, "playerToSourceP95Metres": 3.61,
+    "laserP95HeightMetres": 4.98, "playerP95HeightMetres": 5.68,
+    "excessM2": 40, "missedM2": 135, "failures": ["edge"]
+   },
+   "sensitivity": "The traced photo line uses the measured local displacement at a 4 m crown height. At 3 and 7 m its source-to-player edge distance is 4.12 and 5.66 m respectively. The 4 m limit is exceeded in each case.",
+   "where": "Eight of 74 source-edge cells exceed 4 m to the submitted edge, five at the northern end and three at the southern end. In the 2021 laser the nearest direct return at least 3 m tall is 3.26 to 4.60 m away from the centres of those eight cells. All three candidate records within 8 m of them are already placed. The map and detailed golfer views show this row across the grass from the hole 12 green, about 58 m away.",
+   "decision": "Retain the six measured trees and keep this complete outline as a development check of the visible row. The 2025 canopy extends past the historical laser support at the tips. The frozen r2 replay still gives eight of 14 canopy passes, 16 free-standing matches, four extras and zero misses in both primary players. The supplementary trace does not replace a historical plot."
+  },
+  "plantingCrownSpread": {
+   "date": "2026-12-08",
+   "source": "planting-canopy-source-reading.json",
+   "sourceSha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "parentGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+   "developmentGroundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "method": "Assign the centres of 0.125 m cells inside the registered June group outline to the closest of its six placed laser centres, breaking ties by tree ID. At each end of the row, test a circular crown equal in area to its share. These widths describe the group in this trial. The outline used for fitting is also the local comparison.",
+   "interiorCrown": {
+    "id": "tree-tjusta-034661",
+    "centreEN": [668570.68, 6610689.93],
+    "heightMetres": 4.97,
+    "laserRadiusMetres": 2.52,
+    "allocatedOutlineM2": 43.65625,
+    "drawRadiusMetres": 3.73,
+    "newGroundInsideOutsideM2": {"at3m":[8.28,1.13],"at4m":[7.94,1.47],"at7m":[7.63,1.78]}
+   },
+   "southernCrown": {
+    "id": "tree-tjusta-034595", "centreEN": [668570.51, 6610684.92], "heightMetres": 4.95,
+    "laserRadiusMetres": 3.48, "allocatedOutlineM2": 74.734375, "drawRadiusMetres": 4.88,
+    "newGroundInsideOutsideM2": {"at3m": [22.52, 8.03], "at4m": [22.48, 8.06], "at7m": [21.66, 8.89]}
+   },
+   "northernTrial": {
+    "groundWithBothEndsSha256": "6e2731944cec881839d1375b760a48f0553f0c33bef2b2288887810d86c5b42b",
+    "id": "tree-tjusta-035359", "laserRadiusMetres": 0.8, "trialRadiusMetres": 2.73,
+    "newGroundInsideOutsideM2": {"at3m": [11.97, 8.47], "at4m": [8.89, 11.55], "at7m": [3.42, 17.02]},
+    "decision": "Keep the measured northern radius. Widening both ends reaches the 4 m edge target on the nominal registration, but the northern addition extends farther onto open ground than into the row on two of the three registrations."
+   },
+   "allThreeViews": {
+    "photographedAreaM2": 294, "coverPercentBeforeAfter": [54.08, 61.56],
+    "missedM2BeforeAfter": [135, 113], "excessM2BeforeAfter": [40, 47],
+    "meanAbsoluteCoverErrorPointsBeforeAfter": [4.31, 3.5],
+    "sourceToPlayerEdgeP95MetresBeforeAfter": [4.47, 4.24], "playerToSourceEdgeP95Metres": 3.61,
+    "expectedP95HeightMetres": 4.98, "drawnP95HeightMetres": 5.68, "failures": ["edge"]
+   },
+   "controls": "Across 13900 registry rows, only the southern draw radius changes. Stand fields and the woodland crown fit agree with the parent. All 684 Course Doctor findings and the additional hole 11 timber checks match the parent. All nine landmarks pass in map and detailed. Matched native views from the hole 12 green, 58.47 m from the row, show a small change among overlapping crowns.",
+   "practice": "All 22 frozen r2 windows replayed. Only the planting window's canopy measurements moved and that window still passes. Map and detailed each have 16 free-standing matches, four extras and zero misses. Low detail has 16 matches, three extras and zero misses. Eight of 14 canopy windows pass jointly. The supplementary June outline still exceeds the edge limit. The fresh sample remains sealed.",
+   "replay": "From this review directory run python replay-planting-spread.py <stage>/review/candidates.csv <stage>/review/planting-draw.csv with a new output file. Give planting-draw.csv to the vegetation compiler through --reviewed and use the usual publish and bake steps in the staged public directory. The measured candidate table remains the source.",
+   "parentCandidateCsvSha256": "f3378f1920d47df5d6c840879d76a14620c4aa3c8b3a1ee801e92d03a754ae0d",
+   "developmentDrawCsvSha256": "ccc3d2316ee1eb127216f1bd88845ae9d050cca39c0132533e7384dcd6527bb2"
+  },
+  "felledPracticeReading": {
+   "date": "2026-12-08",
+   "groundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "practiceBbox": [668839.5, 6611155.5, 668880.5, 6611195.5],
+   "sourceBbox": [668829.5, 6611145.5, 668890.5, 6611205.5],
+   "sourcePins": {
+    "pitFreeLaser": "e9c4c88a35bdd1102347bd9226aa961b3dd1a0a3b7d386b5c0a8b98826557efc",
+    "highestLaser": "9eac7239fdb3778d816ea80431642b6e46b65641521b58bbb3a674f80ff80473",
+    "rgbir20210418": "8abe4465fce2aff6ffbcf9d87f47c00e00b16db47d559a5d88c5dd1c63cd862e",
+    "rgbir20250614": "1cfd91276413895206ad27d7fda9fd28c1836a1e43dbfacdb7557a0783eb3c01"
+   },
+   "extent": "Of 1640 square metres, 1433 are inside the frozen uncertainty mask. Four-neighbour connectivity leaves a western component of 167 cells and an eastern component of 40. The old canopy proxy covers 59 western and 39 eastern cells.",
+   "west": "The June ground-plane image shows timber on the recorded h10-west-timber opening. Fifteen observed one-metre cell centres lie in that trace. All 15 are clear of submitted crown discs in every mode. Five historical crowns contribute to the map and detailed height in the western component. All of their upper laser cells show foliage on the registered April 2021 photo. At June offsets of 1 or 2 m, each crown ranges from zero to all upper cells showing foliage. The June block borrows its displacement estimate. The two dates establish the opening and provide insufficient support for a current height or whole canopy edge here.",
+   "east": "The remaining 40-cell fragment reaches the edge of the practice window. Two measured crowns intersect its old canopy proxy. At their own projected heights, all 13 upper cells of 015556 and all five of 020395 read as foliage on both dates and for every neighbouring measured June displacement. The laser peaks are 20.90 and 18.85 m. These are historical heights. At additional June offsets of 1 and 2 m the green counts range from 6 to 13 and 2 to 5. The fragment does not enclose a complete surviving crown group.",
+   "camera": "Nearest point on the hole 10 routing to the observed-cell centroid is E668893.78 N6611282.95, 110.80 m away. At a 1.7 m eye height the camera faces 90 degrees to play. Both native views show foreground foliage across the sightline. The surveyed timber outline cannot be distinguished from here.",
+   "decision": "Keep the mapped timber opening, the eastern crowns and the current development ground. Preserve the cover, edge and height failures on the spent plot. This is a canopy check with zero free-standing extras."
+  },
+  "precisionPracticeTrial": {
+   "date": "2026-12-08",
+   "kind": "Counterfactual omission from the submitted individual-tree lists in each player on the 22 spent r2 windows. Both the free-standing scorer and canopy measurement use the same filtered list. Placement, stand generation, thresholds and reference records are held fixed.",
+   "groundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "candidateEvidenceSha256": "59a28c9de82feb3fc0cbc6bfc3d961b48e2bf03016d960b513bdfff059f8303f",
+   "registrySha256": "892a47a32aec6f3c9b437011667fb57d3537438af3ec7b3bbe9946d768db310c",
+   "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+   "method": "Join the parent candidates to the retained stage's registry by ID. Exclude confirmed singles from both selections. Compute non-ground returns as round(returns * (1 - groundShare)). Selection uses source candidate dimensions. Each ID-set digest hashes the lexically sorted IDs joined by LF with a trailing LF.",
+   "woodlandTops": "Of the newly added detector candidates shorter than 5 m, select a radius at most 0.29 m, known return statistics with at most one non-ground return, and the existing woodland play zone beyond the near-play corridor. This selects 136 of the 167 one-return candidates previously tested across both zones. Four selected tree centres are in r2 windows. The two counted extras are 035881 and 035911 by hole 13. The existing dated regrowth polygon leaves these two centres outside its boundary.",
+   "sparseOverlap": "Select sparse laser recoveries when the estimated disc overlaps a taller placed detector crown with at least two non-ground returns. This selects 96 trees, including 13 beside play. Only 040775 is centred in a spent r2 window. Its estimated radius is 2.29 m, the neighbouring detector 033818 has a 1.38 m laser radius, and the centres are 2.75 m apart. Twenty-nine of the 96 have less than half a metre of radial overlap with even their most overlapping qualifying neighbour. Overlap alone cannot establish duplicate stems.",
+   "nearPlayOverlapReviewIds": [
+    "tree-tjusta-040716", "tree-tjusta-040748", "tree-tjusta-040759", "tree-tjusta-040768", "tree-tjusta-040771",
+    "tree-tjusta-040775", "tree-tjusta-040779", "tree-tjusta-040780", "tree-tjusta-040782", "tree-tjusta-040798",
+    "tree-tjusta-040809", "tree-tjusta-040811", "tree-tjusta-040824"
+   ],
+   "omittedIdSetsSha256": {
+    "woodlandTops": "98e27cdeb89774f7ab4d78077e8e68c4a298fe2effec9a255d4f414d385afd17",
+    "sparseOverlap": "dacc21d4dad3a635c8de2ba06738faa8f59b9173cb30aa34933aa7db1e9928eb",
+    "combined": "a93fd42b7a0314b615218c3f50279883351d93227b64a7d98b564d6cd7b1ceff"
+   },
+   "mapAndDetailed": {
+    "baseline": {"matched":16,"extra":4,"missed":0},
+    "woodlandTops": {"matched":16,"extra":2,"missed":0},
+    "sparseOverlap": {"matched":16,"extra":3,"missed":0},
+    "combined": {"matched":16,"extra":1,"missed":0}
+   },
+   "lowDetail": "The baseline has three extras. Woodland tops alone or sparse overlap alone leaves two. Combined leaves one. All four comparisons retain 16 matches and zero misses.",
+   "checks": "The combined replay changes only the south-group and mixed windows. Eight of 14 canopy windows still pass in all four comparisons. Of 684 fixed woodland findings, four change in projected cover by 0.45 to 0.81 percentage points and none change pass status. The additional six hole 11 findings and three hole 12 findings agree exactly. Neither previously confirmed single is selected.",
+   "viewOfSparseCrown": "From E669176.05 N6611097.31 on hole 16, looking sideways toward 040775 at 74.40 m and a 1.7 m eye height, hide and restore its crown and trunk in the detailed native player. One of 5472 pixels in the projected tree box changed above repeat noise plus eight RGB levels. Neither repeat nor restore changed any pixel there by more than eight. This view gives little evidence about how many trees stand inside the group.",
+   "decision": "Use these conditions to select locations for source review. The combined replay reaches 16/17 precision and 16/16 recall. Only five of the 232 proposed omissions are centred in the 22 windows. Retain the current placement at 16/20 precision, 16/16 recall and eight of fourteen canopy passes."
+  },
+  "boundedSourceReview": {
+   "date": "2026-12-08",
+   "parentGroundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "stagedGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
+   "sources": {
+    "bounded-tree-source-review.json": "87adf3bf4792c70faf5ee974f6040944aa2419bc8d751975e8c4d7137c53a183",
+    "bounded-canopy-source-reading.json": "e0614829bb38bf0a52999bd6e0b6005e1a2f9c6a179d842472dd6df9b7c66c23",
+    "hold-review.json": "1ee18adebf9c9882c569a8046f9f75dd379e1a31e5055032db8551f22f771b1c"
+   },
+   "placement": "Of 13 overlapping near-play proposals, the old roof at 040716 is the only supported removal. Its two echoes are 0.31 m apart, both at about 5.2 m, on the structure in the April photograph. There is low vegetation in the same footprint in June. Neighbour 034958 remains. Twelve overlaps were retained, including a distinct crown at 040768. Five of eight reviewed one-return woodland tips stand on cut ground now covered in regrowth. Hold their individual identities open at their exact source coordinates. Keep the three other woodland trees and both positive controls.",
+   "rebuild": "Run the candidate stage on the original input, replay the retained hole 12 planting spread, then compile, publish into an isolated public directory and bake. Six of 34,581 candidate decisions changed. The staged registry falls from 13,900 to 13,894. Every remaining registry row agrees with the parent. All six disappear from the map, three from detailed and two from low detail. The other proposals were already culled in those modes. Both positive controls and woodland tree 035834 remain in all three modes.",
+   "practice": {
+    "windows": 22, "matches": 16, "extras": 2, "misses": 0, "precision": 0.889, "recall": 1,
+    "historicalCanopyJointPass": 8, "historicalCanopyWindows": 14,
+    "note": "The map, detailed and low-detail players agree. Only the hole 13 south-group window changed. Both remaining extras fall in the mixed plot on hole 16. The dated photos show connected foliage at 033818 and 040775. They do not establish which individual should be removed. The reference lock, woodland and uncertain-ground masks are identical to the parent."
+   },
+   "controls": "Across 684 fixed woodland findings the map measurements at 17 features changed and every pass/fail reason stayed the same. The six additional hole 11 findings and three hole 12 findings agree exactly with the parent. All nine landmarks pass in both views.",
+   "additionalCanopy": {
+    "method": "A single reader traced two complete local groups on previously studied holes from registered June imagery before player comparison. Compare each to the April laser height and the submitted crowns in the map, detailed and low-detail players. The three modes agree. The historical practice denominator stays at fourteen.",
+    "hole2": "The 272 m2 field-margin group passes. Mean block cover error is 6.38 points. The 95th-percentile edge distances are 2.24 m from source to player and 3.61 m in reverse. Source height is 14.68 m and drawn height is 15.57 m. Moving the registration plane from 5 m to 3 or 9 m keeps both edge distances within 4 m. The northern transition into shrubs is uncertain.",
+    "hole4": "The 102 m2 roadside group passes cover (1.22 points) and height (17.81 m source, 18.88 m drawn). The source-to-player edge is 5.00 m at the chosen 12 m registration plane, beyond the 4 m limit. The reverse edge is 3.16 m. Testing the preselected 8 and 17 m planes gives 4.00 and 5.39 m for the first distance. Local displacement was filled from nearby blocks, so a change in crown spread needs additional evidence.",
+    "hole12": "The traced 87 m2 of vegetation over the pond contains zero April canopy cells at least 3 m high. Its height is unresolved and it is excluded from supplementary pass counts."
+   },
+   "geography": "Reserve every site viewedBbox in bounded-tree-source-review.json and every developmentSearchBboxes extent in bounded-canopy-source-reading.json plus the matching margin when selecting independent fresh plots."
+  },
+  "independentCanopyReplay": {
+   "date": "2026-12-08",
+   "parentGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
+   "fellingOnlyGroundSha256": "ce4e3544f35be10b90df715b7b01edded7bc369280bc38d8c7e199fce4c95f34",
+   "stagedGroundSha256": "1df0c284b163663142ec1d284772c85daa2148b9cc6a7705455215f709747cdf",
+   "practiceSet": {"path":"canopy-development-set.json","sha256":"63084f9a781733f1a82d27867291664b3ce65d47c346e5e13528c1aa84eba44c","complete":3,"jointPass":1},
+   "reading": "A separate automated reader received only the source imagery and study cores. It traced three in-core road-facing arcs on hole 16 and could identify neither a complete group nor an isolated tree there. Keep 033818 and 040775 and retain both historical extras. The exposed arcs measure 1.00, 2.50 and 1.12 m from the nearest edge of the submitted crown union in each player at the 95th percentile. All three are within 2.50 m across the 9 and 18 m registration planes. These are one-way measurements of visible portions of the road margin. No complete-cover or height result follows from them.",
+   "coverage": "The other two source surveys include the mature woodland at the felling and a field-facing forest tongue. Both extend beyond the imagery. The small satellite crowns have uncertain identity, age or group boundary. The original complete field-margin group, roadside group and planting row form the fixed scored subset. Its size and coverage are insufficient for a course-wide pass rate. Keep every independently traced interface and uncertainty in independent-canopy-reading.json.",
+   "felling": {
+    "source": "north-felling-strip.json",
+    "sourceSha256": "f42f2b6fa673d4f0edbbe1ed8db50d35ac0a3ea73add583a4de7ec40ecee4ec0",
+    "areaM2": 1152, "areaWithin90mOfPlayM2": 0, "woodsMaskRemovedM2": 1538,
+    "method": "The June timber stacks and cut ground are visible on the west side of boundary B1. Hold the source-reviewed strip using the existing unresolved woodland treatment. Its 6 m setback and the two retained satellite features limit the correction. The woods stage includes it in its dated uncertain-ground output before a future round. In the 1 m mask, 1062 cells enter uncertainty and one neighbouring cell clears during normal outline topology repair.",
+    "nativeDraw": "In the map and detailed players, 15 stand representatives and one individual stood in the strip. None are centred there after rebuilding. Crown overhang covers 107 of 1152 square metres compared with 412 previously (9.29% vs 35.76%). Low detail changes from 412 to 102 square metres. On the adjacent clearance margin nine formerly grouped proposals are submitted as individuals. Both southern satellite features keep the same neighbouring native crown IDs and positions.",
+    "edge": "Sample the visible photo line every 0.5 m and measure to the nearest union edge of the native crown discs on a 0.5 m grid, excluding the original uncertain ground. Across all players the northern section's 95th-percentile distance falls from 11.42 to 7.81 m. The full B1 line falls from 10.00 to 7.50 m. The northern readings change from 10.74 to 7.52 m at a 10 m locally registered plane and from 11.66 to 7.63 m at 19 m. The source interface remains beyond the 4 m limit.",
+    "fromPlay": "The strip centre is 141 m from the nearest hole 10 routing point and 191 m from the hole 11 tee. The closest part of the strip is about 92 m from a line of play. Matched native cameras at 1.7 m show foreground trees across both sightlines. The missing forest is clearest overhead."
+   },
+   "planting": "One interior tree visible from hole 12's green uses the reviewed June spread of 3.73 m instead of its April laser radius of 2.52 m. Its centre and 4.97 m height are retained. The change puts 7.94 additional square metres of crown inside the nominal photo outline and 1.47 outside. Across the 3, 4 and 7 m registration planes the added foliage is predominantly inside. A two-crown trial also altered the woodland radius fit because the other tree is in its calibration population. Retain the single-crown version. The woodland fit and stand fields agree exactly with the felling-only build. Run replay-planting-spread.py with --include-interior for the combined development build.",
+   "plantingChecks": "In the map, detailed and low-detail views, the 294 m2 planting's photographed cover rises from 61.56% to 63.95%. The mean cover error falls from 3.50 to 3.25 points. Height is 5.68 m against 4.98 m from the source. Its 4.24 m source-to-player edge and reverse distance of 3.61 m persist. Temporarily hiding the individual in the detailed view from the green changed 1136 of 9996 pixels in its projected box. Repeat and restoration controls changed none above eight RGB levels. The effect of widening this crown alone is small.",
+   "controls": "Sixteen matches, two extras and no misses in each mode. Eight of fourteen historical canopy plots pass with either the frozen parent or the new uncertainty and woods masks. One of three complete outlines passes in all modes. Among 684 fixed woodland findings, 51 measurements change and every failure list stays the same. Six additional hole 11 findings agree exactly and the three hole 12 planting checks keep their edge failure. All nine landmarks pass in both views.",
+   "replay": "From the worktree root, run node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY OUTPUT_JSON 24 FROZEN_SOURCE_DIRECTORY. For this comparison use the parent d2fcde91 source directory for both builds. Omitting the last argument reads each stage's own sources. The output includes both the historical counts and the same three complete source outlines. Reserve the recorded source survey extents and matching margin before choosing fresh plots."
+  },
+  "next": "Keep the completed hole 16 reading and reserve its geography. Remaining uncertainty in that group needs a distinct field or dated source observation before an individual placement changes. For canopy, the independent C2 field-facing arc beside hole 2 still measures 5.02 m. Inspect its crowns and near-play view against the dated images. Keep the same development set for the next comparison. The fresh sample remains sealed."
+ }
+}

@@ -65,7 +65,7 @@ import { CONFLICTING_CANOPY, OPEN_GROUND, UNRESOLVED_CANOPY, SURVEYED_OR_SPARSE,
 import { readWoodlandAreas, woodlandAt, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { REVIEWED_PLACED_DECISIONS } from '../../packages/course-v2/vegetation/compile-vegetation.mjs';
 import { retainedSurvey } from './retained-survey.mjs';
-import { applyGroupReviews, sha256 } from './crown-groups.mjs';
+import { applyGroupReviews, groupPatch, sha256 } from './crown-groups.mjs';
 import { groupPhotos } from './crown-group-panels.mjs';
 import { writeReceipt } from './receipts.mjs';
 
@@ -74,6 +74,13 @@ const round = (v, d = 2) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 *
 /** The pole-like hold (holds.poleLike): a tall crown narrower than a tree of its height. */
 export function poleLike(tree, rule) {
   return Boolean(rule) && tree.radiusMetres < rule.maximumRadiusMetres && tree.heightMetres >= rule.minimumHeightMetres;
+}
+
+// The ground's photo calibration is fixed before scoring. Either sign of a
+// crown keeps the proposal, even when the two laser returns are coincident.
+export function lacksSparseCrownSupport(pair) {
+  return Number.isFinite(pair?.nirTexture) && Number.isFinite(pair.darkShare) &&
+    pair.nirTexture < pair.referenceNirTexture && pair.darkShare < pair.referenceDarkShare;
 }
 
 function ruleFrom(typeRule) {
@@ -275,7 +282,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       areaSquareMetres: crown.areaSquareMetres,
       type: conifer === null ? 'unknown' : conifer ? 'conifer' : 'broadleaf',
       evidence: {
-        laser: { campaign: parts.length > 1 ? laserLabelAt(crown.apex.easting, crown.apex.northing) : ctx.config.laser.label, returns: returns?.returns ?? 0, firstReturns: returns?.firstReturns ?? 0, firstCanopyShare: returns?.firstCanopyShare ?? null, groundShare: returns?.groundShare ?? null },
+        laser: { campaign: parts.length > 1 ? laserLabelAt(crown.apex.easting, crown.apex.northing) : ctx.config.laser.label, segmentId: crown.id, returns: returns?.returns ?? 0, firstReturns: returns?.firstReturns ?? 0, firstCanopyShare: returns?.firstCanopyShare ?? null, groundShare: returns?.groundShare ?? null },
         [leafOffKey]: april ? { contrastP90: round(april.contrastP90, 3), vegetatedShare: round(april.vegetatedShare, 3) } : null,
         [presenceKey]: june ? { vegetatedShare: round(june.vegetatedShare, 3), nirTexture: round(june.nirTexture, 1), darkShare: round(june.darkShare, 3), presence } : null,
         surface: surfaceAt(at.easting, at.northing),
@@ -294,6 +301,9 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const tall = new Uint16Array(g1.width * g1.height);
   const topH = new Float32Array(g1.width * g1.height);
   const topE = new Float64Array(g1.width * g1.height), topN = new Float64Array(g1.width * g1.height);
+  // For sparse recoveries the 1 m grouping lattice can hide two echoes in
+  // one native laser pixel. Store that pixel, or -1 once the cell spans two.
+  const sourcePixels = ctx.config.holds.singlePixelSparsePair ? new Map() : null;
   const labels = detected.labels;
   const nearCrown = (column, row) => {
     for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
@@ -308,6 +318,11 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     if (nearCrown(points.column[i], points.row[i])) continue;
     const c = Math.floor(points.easting[i] - g1.minEasting), r = Math.floor(g1.maxNorthing - points.northing[i]);
     const k = r * g1.width + c;
+    if (sourcePixels) {
+      const pixel = points.row[i] * grid.width + points.column[i];
+      if (!tall[k]) sourcePixels.set(k, pixel);
+      else if (sourcePixels.get(k) !== pixel) sourcePixels.set(k, -1);
+    }
     tall[k]++;
     if (points.hag[i] > topH[k]) { topH[k] = points.hag[i]; topE[k] = points.easting[i]; topN[k] = points.northing[i]; }
   }
@@ -336,6 +351,16 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const april = photoDisc(m21, e, n, disc);
     const presence = presenceScore(june, scale);
     const entry = { easting: round(e, 2), northing: round(n, 2), heightMetres: round(h, 2), tallReturns: count, cells, [presenceKey]: june ? { vegetatedShare: round(june.vegetatedShare, 3), nirTexture: round(june.nirTexture, 1), presence } : null, [leafOffKey]: april ? { contrastP90: round(april.contrastP90, 3), vegetatedShare: round(april.vegetatedShare, 3) } : null, surface: surfaceAt(e, n) };
+    if (june && sourcePixels && count === 2) {
+      const pixel = sourcePixels.get(best);
+      if (pixel >= 0 && queue.every(cell => sourcePixels.get(cell) === pixel)) {
+        entry.singlePixelPair = {
+          sampleSpacingMetres: grid.sampleSpacingMetres,
+          nirTexture: june.nirTexture, darkShare: june.darkShare,
+          referenceNirTexture: scale.nirTexture, referenceDarkShare: scale.darkShare,
+        };
+      }
+    }
     if (presence !== null && presence >= presenceFloor && june.vegetatedShare >= 0.5) recovered.push(entry);
     else sparseUnresolved.push({ ...entry, reason: `laser returns >= 3 m without a crown in the ${presenceLabel} photo` });
   }
@@ -344,7 +369,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       crownId: null, easting: r.easting, northing: r.northing, apex: { easting: r.easting, northing: r.northing },
       heightMetres: r.heightMetres, radiusMetres: round(Math.max(1.5, Math.min(4, 0.25 * r.heightMetres + 0.5)), 2), areaSquareMetres: null,
       type: (r[leafOffKey]?.contrastP90 ?? 0) >= 0.2 ? 'conifer' : 'broadleaf',
-      evidence: { laser: { campaign: parts.length > 1 ? laserLabelAt(r.easting, r.northing) : ctx.config.laser.label, tallReturns: r.tallReturns, note: 'sparse leaf-off returns: no crown on the CHM' }, [leafOffKey]: r[leafOffKey], [presenceKey]: r[presenceKey], surface: r.surface, structureSuspect: false },
+      evidence: { laser: { campaign: parts.length > 1 ? laserLabelAt(r.easting, r.northing) : ctx.config.laser.label, tallReturns: r.tallReturns, ...(r.singlePixelPair ? { singlePixelPair: r.singlePixelPair } : {}), note: 'sparse leaf-off returns: no crown on the CHM' }, [leafOffKey]: r[leafOffKey], [presenceKey]: r[presenceKey], surface: r.surface, structureSuspect: false },
       source: 'sparse-laser-recovery',
     });
   }
@@ -392,6 +417,11 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const holdReviewPath = ctx.reviewFile('hold-review.json');
   const holdReview = fs.existsSync(holdReviewPath) ? JSON.parse(fs.readFileSync(holdReviewPath, 'utf8')) : { decisions: {} };
   for (const decision of Object.values(holdReview.decisions)) {
+    if (decision.patchSha256) {
+      if (!Array.isArray(decision.photos)) throw Error('Reviewed laser segment requires its dated photographs');
+      if (groupPatch(chm, detected.labels, decision.bbox).digest !== decision.patchSha256)
+        throw Error('Reviewed laser segment changed at ' + decision.easting + ', ' + decision.northing);
+    }
     if (decision.photos && !isDeepStrictEqual(decision.photos, groupPhotos(ctx, decision.bbox).map(p => p.pin)))
       throw Error('Tree review photos or registration changed at ' + decision.easting + ', ' + decision.northing);
   }
@@ -519,6 +549,13 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const observed = heldVerdict(holdReview, tree.evidence.bank?.from ?? tree);
     const proposedId = match?.record.id ?? treeId(ctx.groundId, sequence + 1);
     const held = observed?.sourceTreeId && observed.sourceTreeId !== proposedId ? null : observed;
+    const area = woodlandAt(areas, tree.easting, tree.northing);
+    if (!match && !area && held?.kind === 'spot' && held.verdict === 'unclear' && held.sourceTreeId === proposedId) {
+      holdReasons.push(`individual crown unresolved in the dated spot review: ${held.note}`);
+    }
+    if (!match && !area && held?.verdict !== 'present' && lacksSparseCrownSupport(tree.evidence.laser.singlePixelPair)) {
+      holdReasons.push('two returns in one laser pixel, with neither crown texture nor shade at the calibration median in the leaf-on photo');
+    }
     let notTreeHeld = null;
     if (surface === 'building') {
       holds.push({ key: keyOf(tree.easting, tree.northing), kind: 'building', easting: tree.easting, northing: tree.northing, heightMetres: tree.heightMetres, radiusMetres: tree.radiusMetres, verdict: held?.verdict ?? 'unreviewed' });
@@ -582,7 +619,6 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       decision = felled ? 'not-placed' : holdReasons.length ? 'hold' : 'add';
       if (felled) { holdReasons.length = 0; holdReasons.push(notTree); }
     }
-    const area = woodlandAt(areas, tree.easting, tree.northing);
     const sourceHold = decision === 'hold';
     if (!felled && area) {
       // A boundary tree whose measured top is outside the core remains an

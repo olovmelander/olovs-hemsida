@@ -19,6 +19,13 @@ export const isSurveyedFairwayTree = record => record?.class === 'tree' && recor
 export const isSurveyedIsolatedCrown = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
   record.sourceId?.startsWith(ISOLATED_CROWN_SOURCE);
 
+// A tree whose own position was measured -- on the laser, traced by hand off a
+// photo, or surveyed -- as against one a rule placed. Its spot is judged by the
+// course's exact surfaces, never by the margin kept round greens and tees for
+// trees placed by rule, and its trunk may stand beside ground its crown leans over.
+export const MEASURED_TREE_METHODS = Object.freeze(['derived-lidar', 'digitized', 'survey']);
+export const isMeasuredTree = record => record?.class === 'tree' && MEASURED_TREE_METHODS.includes(record.placementMethod);
+
 export const OBJECT_PLACEMENT_METHODS = Object.freeze([
   'derived-lidar',
   'digitized',

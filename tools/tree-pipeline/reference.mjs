@@ -22,6 +22,9 @@
       crowns { from: [candidate numbers] | at: [dE, dN], type, subtype
       (optional: pine | spruce for a conifer the photos decide), stratum, note },
       rejected candidates and ambiguity boxes.
+      The windows may pin the round's uncertain ground (woods.mjs):
+      "uncertainGround": { "path", "sha256" }. It is drawn on the panels, and
+      a crown on it is matchable and never scored, as in an ambiguity box.
    4. --freeze writes every reference crown with its window, role, whether it
       is scored (inside the window, outside any ambiguity box, tall enough) or
       only matchable (the margin), type, stratum, laser height and a
@@ -30,8 +33,9 @@
       this stage refuses to re-freeze once the round has been scored.     */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { checkWoodlandPolygon } from './woodland.mjs';
-import { qualificationSource } from './woodland-qualification.mjs';
+import { checkWoodlandPolygon, insidePolygon, WOODS_AS_CANOPY, WOODS_RULES } from './woodland.mjs';
+import { readUncertainGround } from './woods.mjs';
+import { qualificationCanopy, qualificationSource } from './woodland-qualification.mjs';
 import path from 'node:path';
 import { createRaster } from '../../packages/course-v2/vegetation/canopy-fields.mjs';
 import { crownStatistics, detectLocalMaxima } from '../../packages/course-v2/vegetation/crown-detect.mjs';
@@ -42,6 +46,7 @@ import { HELD_OUT_GATE } from './gate.mjs';
 import { laserParts } from './laser-parts.mjs';
 import { estimateDisplacement, medianCanopyHeight } from './relief.mjs';
 import { writeReceipt } from './receipts.mjs';
+import { PAIRINGS } from './pairing.mjs';
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
@@ -52,7 +57,14 @@ export function windowProblems(windows, roundConfig) {
   if (!windows || !Array.isArray(windows.windows) || !windows.windows.length) return ['no windows declared'];
   const rule = windows.matchingRule || {};
   if (!(rule.radiusMetres > 0) || rule.declaredBeforeScoring !== true) problems.push('matchingRule must give radiusMetres and declaredBeforeScoring: true');
+  if (rule.pairing !== undefined && !PAIRINGS.includes(rule.pairing)) problems.push(`matchingRule.pairing must be one of ${PAIRINGS.join(', ')}`);
+  if (rule.woods !== undefined && !WOODS_RULES.includes(rule.woods))
+    problems.push('matchingRule.woods must be "as-forest" (dense forest judged as forest), "as-canopy" (groups, edges and woods judged as canopy), or absent');
+  if (rule.canopyPassFraction !== undefined && (rule.woods !== WOODS_AS_CANOPY || ![0.9, 1].includes(rule.canopyPassFraction)))
+    problems.push('matchingRule.canopyPassFraction must be 0.9 or 1 on an as-canopy round');
   if (!(windows.minimumScoredHeightMetres > 0)) problems.push('minimumScoredHeightMetres must be declared');
+  if (windows.uncertainGround !== undefined && !(typeof windows.uncertainGround?.path === 'string' && /^[a-f0-9]{64}$/.test(windows.uncertainGround.sha256 || '')))
+    problems.push('uncertainGround must pin the round\'s uncertain ground record: { path, sha256 }');
   const ids = new Set();
   for (const w of windows.windows) {
     if (ids.has(w.id)) problems.push(`window ${w.id} is declared twice`);
@@ -111,6 +123,7 @@ export function preparePanels(ctx, { windowsPath, only = [], mpp = 0.12, native 
   const m21All = native ? null : loadMosaic(ctx, leafOff);
   const registration = JSON.parse(fs.readFileSync(ctx.reviewFile('registration.json'), 'utf8'));
   const shiftOf = key => registration.applied?.[key] || null;
+  const uncertain = declared.uncertainGround ? readUncertainGround(ctx.root, ctx.groundId, declared.uncertainGround).areas : [];
   const written = [];
   for (const window of declared.windows.filter(w => !only.length || only.includes(w.id))) {
     const margin = 6;
@@ -174,6 +187,12 @@ export function preparePanels(ctx, { windowsPath, only = [], mpp = 0.12, native 
       const [bx, by] = toPixel(bbox, mpp, window.bbox[2], window.bbox[1]);
       for (const [x0, y0, x1, y1] of [[ax, ay, bx, ay], [bx, ay, bx, by], [bx, by, ax, by], [ax, by, ax, ay]]) canvas.line(x0, y0, x1, y1, [255, 60, 255]);
       drawGridRelative(canvas, bbox, window.bbox, mpp, 5);
+      /* the uncertain ground: its crowns may be marked and are not counted */
+      for (const area of uncertain) for (const ring of area.rings) for (let i = 1; i < ring.length; i++) {
+        if (Math.max(ring[i - 1][0], ring[i][0]) < bbox[0] || Math.min(ring[i - 1][0], ring[i][0]) > bbox[2] || Math.max(ring[i - 1][1], ring[i][1]) < bbox[1] || Math.min(ring[i - 1][1], ring[i][1]) > bbox[3]) continue;
+        const [x0, y0] = toPixel(bbox, mpp, ...ring[i - 1]), [x1, y1] = toPixel(bbox, mpp, ...ring[i]);
+        canvas.line(x0, y0, x1, y1, [255, 150, 0]);
+      }
       for (const c of candidates) {
         const [x, y] = toPixel(bbox, mpp, c.easting, c.northing);
         canvas.cross(x, y, 3, [0, 255, 255]);
@@ -244,19 +263,39 @@ export function referenceSegments(chm, crowns, margin = 14) {
 }
 
 
+/** The uncertain ground that reaches a window: its areas, a test for a point, and how much of the window it takes (1 m cells). */
+export function uncertainInWindow(areas, [we, wn, ee, en]) {
+  const here = areas.filter(({ rings: [outer] }) => outer.some(p => p[0] >= we) && outer.some(p => p[0] <= ee) && outer.some(p => p[1] >= wn) && outer.some(p => p[1] <= en));
+  const onUncertain = (e, n) => here.some(area => insidePolygon(e, n, area.rings));
+  let squareMetres = 0;
+  for (let n = wn + 0.5; n < en; n++) for (let e = we + 0.5; e < ee; e++) if (onUncertain(e, n)) squareMetres++;
+  return { here, onUncertain, squareMetres };
+}
+
 export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
   const windowsPath = ctx.reviewFile(ctx.sampleFile('reference-windows'));
   const annotationsPath = ctx.reviewFile(ctx.sampleFile('reference-annotations'));
   const windows = JSON.parse(fs.readFileSync(windowsPath, 'utf8'));
   const annotations = JSON.parse(fs.readFileSync(annotationsPath, 'utf8'));
+  /* "as-canopy": the canopy the readers traced in the round's woodland qualification is judged as canopy, and only
+     the trees outside it are counted one by one */
+  const asCanopy = windows.matchingRule?.woods === WOODS_AS_CANOPY;
+  if (asCanopy && !annotations.woodlandQualification)
+    throw Error('a round that judges groups and edges as canopy needs the canopy its readers traced: pin it as woodlandQualification in the annotations');
+  let canopy = [];
   if (annotations.woodlandQualification) {
-    qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification,
+    const file = qualificationSource(ctx.root, ctx.groundId, annotations.woodlandQualification,
       windows.windows.filter(w => w.role === ctx.round.evaluationRole));
+    if (asCanopy) canopy = qualificationCanopy(file, ctx.groundId);
   }
+  const canopyM2 = {};
   const chm = loadRaster(ctx, 'chm-pitfree-050');
   const features = [];
   const candidateHashes = {};
   const counts = {};
+  /* the round's uncertain ground, pinned by the windows before anything was marked */
+  const uncertain = windows.uncertainGround ? readUncertainGround(ctx.root, ctx.groundId, windows.uncertainGround).areas : null;
+  const uncertainM2 = {};
   for (const window of windows.windows) {
     const entry = annotations.windows.find(w => w.window === window.id);
     if (!entry) throw new Error(`no annotations for ${window.id}`);
@@ -265,6 +304,7 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
     candidateHashes[window.id] = sha(candidatesPath);
     // Source-only polygons committed and frozen with the crowns. The build's
     // treatment masks must never be substituted for an evaluation reference.
+    if (asCanopy && entry.standCores?.length) throw Error(window.id + ': a round that judges canopy as canopy takes its canopy from the woodland qualification, not from stand cores');
     for (const core of entry.standCores ?? []) {
       if (!core.note?.trim() || core.geometry?.type !== 'Polygon') throw Error(window.id + ': explain the independent stand-core observation');
       checkWoodlandPolygon(core.geometry.coordinates, window.bbox);
@@ -272,6 +312,22 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
     }
     const byNumber = new Map(candidates.map(c => [c.number, c]));
     const [we, wn, ee, en] = window.bbox;
+    /* the qualification's patches lie inside the fresh windows (qualificationSource): each outline belongs to the window holding it */
+    const canopyHere = canopy.filter(area => area.rings[0].every(([e, n]) => e >= we && e <= ee && n >= wn && n <= en));
+    for (const area of canopyHere)
+      features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: area.rings }, properties: { window: window.id, standCore: area.note, canopy: area.id } });
+    const onCanopy = (e, n) => canopyHere.some(area => insidePolygon(e, n, area.rings));
+    if (asCanopy) {
+      let squareMetres = 0;
+      for (let n = wn + 0.5; n < en; n++) for (let e = we + 0.5; e < ee; e++) if (onCanopy(e, n)) squareMetres++;
+      canopyM2[window.id] = squareMetres;
+    }
+    const { here, onUncertain, squareMetres } = uncertainInWindow(uncertain ?? [], window.bbox);
+    if (uncertain) {
+      uncertainM2[window.id] = squareMetres;
+      for (const area of here) features.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: area.rings },
+        properties: { window: window.id, ambiguity: 'uncertain ground: forest changed between the laser and the newest photo', uncertainGround: area.id } });
+    }
     const crowns = entry.crowns.map((crown, i) => {
       let easting, northing, height;
       /* an explicit crown centre wins over the tallest candidate's position;
@@ -294,7 +350,8 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
       } else throw new Error(`${window.id}: crown ${i} has neither from nor at`);
       const inside = easting >= we && easting < ee && northing >= wn && northing < en;
       const ambiguous = (entry.ambiguous || []).some(a => easting >= we + a.box[0] && easting < we + a.box[2] && northing >= wn + a.box[1] && northing < wn + a.box[3]);
-      return { id: `${window.id}-${String(i + 1).padStart(2, '0')}`, window: window.id, role: window.role, easting: round(easting), northing: round(northing), heightMetres: round(height), type: crown.type, ...(crown.subtype ? { subtype: crown.subtype } : {}), stratum: crown.stratum, source: crown.from ? { candidates: crown.from } : { placedRelative: crown.at }, scored: inside && !ambiguous && height >= windows.minimumScoredHeightMetres, zone: inside ? (ambiguous ? 'ambiguous' : 'window') : 'margin', note: crown.note || null };
+      const unsure = onUncertain(easting, northing), inCanopy = onCanopy(easting, northing);
+      return { id: `${window.id}-${String(i + 1).padStart(2, '0')}`, window: window.id, role: window.role, easting: round(easting), northing: round(northing), heightMetres: round(height), type: crown.type, ...(crown.subtype ? { subtype: crown.subtype } : {}), stratum: crown.stratum, source: crown.from ? { candidates: crown.from } : { placedRelative: crown.at }, scored: inside && !ambiguous && !unsure && !inCanopy && height >= windows.minimumScoredHeightMetres, zone: inside ? (unsure ? 'uncertain' : inCanopy ? 'canopy' : ambiguous ? 'ambiguous' : 'window') : 'margin', note: crown.note || null };
     });
     const segments = crowns.length ? referenceSegments(chm, crowns) : [];
     crowns.forEach((crown, i) => {
@@ -302,7 +359,7 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
       crown.segment = seg ? { areaSquareMetres: seg.areaSquareMetres, equivalentRadiusMetres: seg.equivalentRadiusMetres, centroid: seg.centroid } : null;
       features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [crown.easting, crown.northing] }, properties: crown });
       const key = `${window.role}`;
-      counts[key] = counts[key] || { scored: 0, window: 0, margin: 0, ambiguous: 0, smallUnder3m: 0 };
+      counts[key] = counts[key] || { scored: 0, window: 0, margin: 0, ambiguous: 0, ...(uncertain ? { uncertain: 0 } : {}), ...(asCanopy ? { canopy: 0 } : {}), smallUnder3m: 0 };
       counts[key][crown.zone]++;
       if (crown.scored) counts[key].scored++;
       if (crown.zone === 'window' && crown.heightMetres < windows.minimumScoredHeightMetres) counts[key].smallUnder3m++;
@@ -326,6 +383,8 @@ export function freezeReference(ctx, { note = null, interpreter = null } = {}) {
     evidence: `pit-free CHM ${ctx.config.window.chmCellMetres} m (${laserParts(ctx.config.laser).map(part => part.capturedOn).join(' and ')} laser), ${ctx.presence.date} RGBI (CIR and natural colour), ${ctx.leafOff.date} RGBI (leaf-off natural colour); numbered over-segmentation candidates only save typing positions`,
     matchingRule: windows.matchingRule,
     minimumScoredHeightMetres: windows.minimumScoredHeightMetres,
+    ...(uncertain ? { uncertainGround: { ...windows.uncertainGround, squareMetresByWindow: uncertainM2 } } : {}),
+    ...(asCanopy ? { canopy: { qualification: annotations.woodlandQualification, outlines: canopy.length, squareMetresByWindow: canopyM2 } } : {}),
     counts,
     hashes: { windows: sha(windowsPath), annotations: sha(annotationsPath), reference: sha(referencePath), chm: chm.sidecar.sha256, candidates: candidateHashes },
   };

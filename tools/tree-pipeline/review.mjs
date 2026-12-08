@@ -321,6 +321,10 @@ export async function run(ctx, options) {
   }
   const fullPath = path.join(ctx.paths.candidates, 'candidates-full.json');
   const candidates = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  if (options.only === 'spots' && options.tree) {
+    const { reviewTreeSegment } = await import('./tree-segment-review.mjs');
+    return reviewTreeSegment(ctx, candidates.find(tree => tree.id === options.tree));
+  }
   if (options.only === 'photo-conflicts') {
     const { preparePhotoConflictReview } = await import('./photo-conflict-review.mjs');
     return preparePhotoConflictReview(ctx, candidates, options.tree);

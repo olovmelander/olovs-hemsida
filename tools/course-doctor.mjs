@@ -8,6 +8,7 @@
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
    node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
    node tools/course-doctor.mjs --ground <id> --woodland-review <source polygons> [--public-root <candidate>] [--json]
+   node tools/course-doctor.mjs --ground <id> --near-tree-review [--public-root <candidate>] [--base <served build>] [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -529,7 +530,7 @@ export function treeFinding(groundId, tree) {
     text: `${result}. Placement gate missed. ${tree.retainedGate.decision} Decision of ${tree.retainedGate.decidedOn}.${inventory}`,
     population: tree.population,
     decision: tree.retainedGate, observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample',
-    history: tree.history, evidence: tree.benchmark, run,
+    history: tree.history, evidence: tree.benchmark, run, after: [`node tools/course-doctor.mjs --ground ${groundId} --near-tree-review`],
     next: tree.retainedGate.next ?? 'Develop a new method on calibration data and score it on a fresh unseen sample.' };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
@@ -813,12 +814,32 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground');
-  if (argv.includes('--woodland-review')) {
+  if (argv.includes('--near-tree-review')) {
+    if (!groundId) throw Error('Near-tree review needs --ground');
+    const ctx = loadGroundConfig(ROOT, groundId, { cache: flag('cache'), raw: flag('raw'), reviewDir: flag('review-dir'), round: flag('round') });
+    const { prepareNearTreeReview } = await import('./tree-pipeline/near-tree-review.mjs');
+    const report = await prepareNearTreeReview(ctx, path.resolve(flag('public-root') ?? ctx.paths.publicDir), { base: flag('base') });
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else {
+      console.log(`${report.inPlayers} near-play placements matched this game build. ${report.unavailable.length} lacked complete source evidence.`);
+      console.log(`${report.selected.length} of ${report.totalSites} locations prepared. Open ${path.join(report.directory, 'index.html')}`);
+      console.log(`Reused ${report.reused.length} earlier reviews, including ${report.reused.filter(r => r.verdict === 'unresolved').length} unresolved.`);
+      for (const site of report.selected) console.log(`  ${site.course} hole ${site.hole}: ${site.flags.map(f => f.reason).filter((v,i,a) => a.indexOf(v) === i).join(', ')}`);
+    }
+  } else if (argv.includes('--woodland-review')) {
     if (!groundId || !flag('woodland-review')) throw Error('woodland diagnostics need --ground and --woodland-review');
     const { woodlandProof } = await import('./tree-pipeline/woodland-proof.mjs');
     const report = woodlandProof(ROOT, groundId, path.resolve(flag('woodland-review')), path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
     if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
-    else for (const f of report.findings) console.log('Hole '+f.hole+' '+f.feature+' '+f.course+' '+f.mode+' ('+f.date+') · '+f.measured.individuals+' individuals, '+f.measured.representatives+' representatives, '+f.measured.projectedCoverPercent+'% crown cover. '+f.failures.join('. '));
+    else for (const f of report.findings) {
+      const { individuals, representatives, projectedCoverPercent, outline } = f.measured;
+      const edge = outline?.playerEdgeBeyondLimit;
+      const line = [`Hole ${f.hole} ${f.feature} ${f.course} ${f.mode} (${f.date}) · ${individuals} individuals, ${representatives} representatives, ${projectedCoverPercent}% crown cover.`];
+      if (edge && (edge.insideCells || edge.outsideCells)) {
+        line.push(`Of the drawn edge cells beyond ${edge.limitMetres} m, ${edge.insideCells} are inside the reference canopy and ${edge.outsideCells} are outside. Crowns extend up to ${outline.maximumOutwardMetres} m outside in this plot.`);
+      }
+      console.log([...line, ...f.failures].join(' '));
+    }
     if (argv.includes('--check') && (report.findings.some(f=>f.failures.length) ||
         Object.values(report.landmarks).some(modes=>Object.values(modes).some(m=>m.failed.length)))) process.exitCode = 1;
   } else if (argv.includes('--ready')) {

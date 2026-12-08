@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-08",
+ "window": "standing-east",
+ "hole": 11,
+ "practiceBbox": [
+  668772.5,
+  6610957.5,
+  668801.5,
+  6610998.5
+ ],
+ "spentContextMetres": 24,
+ "crs": "EPSG:3006",
+ "reading": "The June 2025 photo shows two exposed timber stacks in a clearing and visible crown lobes on its western and southern sides. The opening continues beyond the northern survey limit. Deep shade and intervening foliage interrupt the rim between the two lines. The lines end at the last identifiable foliage. Keep the two segments separate.",
+ "patches": [
+  {
+   "bbox": [
+    668799,
+    6610981,
+    668824,
+    6611017
+   ],
+   "laserSha256": "4feac4e42d0bf642f0c502eac4a752a75d9df655eff64006f379ddb99b56a94d",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ac5c940d18bd23836d0cd52f6784b1de935afd84bd3c4d299a7d5c7314fc8b56",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8c5c91ccbebc4b111a4d1ea83327e940dc0820e4021bbb7e6e1babe83104cfc0",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "features": [
+    {
+     "id": "h11-standing-east-north-timber",
+     "hole": 11,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Exposed parallel cut timber on the 14 June 2025 ground-plane image. The polygon follows the visible wood within the clearing.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [668807.24, 6611013.89],
+        [668807.66, 6611013.98],
+        [668809.09, 6611013.51],
+        [668810.52, 6611013.07],
+        [668811.49, 6611012.59],
+        [668811.42, 6611012.17],
+        [668810.87, 6611011.95],
+        [668809.95, 6611012.35],
+        [668809.31, 6611012.68],
+        [668808.48, 6611012.72],
+        [668807.93, 6611013.16],
+        [668807.42, 6611013.45],
+        [668807.24, 6611013.89]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "h11-standing-east-south-timber",
+     "hole": 11,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Exposed parallel cut timber on the 14 June 2025 ground-plane image. The polygon follows the visible wood within the clearing.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [668809.31, 6611008.06],
+        [668810.15, 6611008.59],
+        [668810.61, 6611008.32],
+        [668811.09, 6611007.33],
+        [668811.51, 6611006.17],
+        [668812.13, 6611004.96],
+        [668811.93, 6611004.65],
+        [668811.4, 6611004.58],
+        [668810.7, 6611005.73],
+        [668810.06, 6611006.69],
+        [668809.6, 6611007.31],
+        [668809.31, 6611008.06]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "partialCanopyMargins": {
+  "source": "Native 0.16 m June 2025 RGB and infrared, read on the image plane. For each visible timber polygon use ground coordinates directly. For the elevated margins subtract the measured displacement at 18 m. The April 2021 RGB and laser establish historical height and woodland across the clearing.",
+  "laserCheck": {
+   "highestReturnPatchSha256": "bfa65b4189b043882fa193fdeabd57d6d2e4a99e486fa9dc8efa0ed70efa8612",
+   "sample": "Highest-return half-metre cells sampled at integer coordinates E668803 to E668825 and N6610984 to N6610991 inclusive, retaining finite heights of at least 3 m.",
+   "count": 70,
+   "medianMetres": 17.24,
+   "p95Metres": 21.64
+  },
+  "crownPlaneMetres": 18,
+  "sensitivityHeightsMetres": [12, 22],
+  "sensitivityDisplacements": [
+   [-0.22, -0.1],
+   [-0.18, -0.1],
+   [-0.16, -0.1],
+   [-0.16, -0.07]
+  ],
+  "method": "Two-way edge, height and whole-canopy cover require a complete outline. For these partial lines, sample midpoints at intervals of at most 0.5 m and measure distance to the nearest exterior of the union of submitted crown discs on a 0.25 m grid. Exclude positions on the frozen uncertain mask when reporting eligible observations. Report the two timber polygons independently using the Course Doctor opening measure.",
+  "segments": [
+   {
+    "id": "west-rim",
+    "photo": [
+     [668805.8, 6610992.1],
+     [668805.4, 6610991.4],
+     [668805.4, 6610990.7],
+     [668806.4, 6610990.25],
+     [668806.1, 6610989.7],
+     [668806.8, 6610989.4],
+     [668807.1, 6610988.75],
+     [668806.7, 6610988.45],
+     [668807.15, 6610987.9]
+    ],
+    "blockAnchor": [668809, 6610988],
+    "block": [11, 21],
+    "photoMetresPerMetreOfHeight": [-0.18, -0.1],
+    "ground": [
+     [668809.04, 6610993.9],
+     [668808.64, 6610993.2],
+     [668808.64, 6610992.5],
+     [668809.64, 6610992.05],
+     [668809.34, 6610991.5],
+     [668810.04, 6610991.2],
+     [668810.34, 6610990.55],
+     [668809.94, 6610990.25],
+     [668810.39, 6610989.7]
+    ]
+   },
+   {
+    "id": "south-rim",
+    "photo": [
+     [668811.75, 6610987.15],
+     [668812.65, 6610986.9],
+     [668813.4, 6610986.7],
+     [668814, 6610986.75],
+     [668814.8, 6610986.3],
+     [668815.1, 6610985.95],
+     [668815.9, 6610985.8],
+     [668816.65, 6610985.65]
+    ],
+    "blockAnchor": [668818, 6610987],
+    "block": [12, 21],
+    "photoMetresPerMetreOfHeight": [-0.16, -0.1],
+    "ground": [
+     [668814.63, 6610988.95],
+     [668815.53, 6610988.7],
+     [668816.28, 6610988.5],
+     [668816.88, 6610988.55],
+     [668817.68, 6610988.1],
+     [668817.98, 6610987.75],
+     [668818.78, 6610987.6],
+     [668819.53, 6610987.45]
+    ]
+   }
+  ]
+ }
+}

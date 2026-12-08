@@ -35,6 +35,12 @@ export const STAGES = Object.freeze([
     produces: ctx => [ctx.reviewFile('registration.json'), ctx.reviewFile('source-inventory.json')],
   }),
   Object.freeze({
+    name: 'woods', kind: 'automatic',
+    summary: 'optional (woods in trees.json, for the rounds it names): closed woods drawn by rule from the laser canopy and the newest leaf-on photo, and the ground logged since the scan marked uncertain',
+    needs: ctx => (ctx.config.woods?.rounds?.includes(ctx.round.id) ? [path.join(ctx.paths.rasters, 'chm-pitfree-050.bin'), path.join(ctx.paths.ortho, 'ledger.json'), ctx.reviewFile('registration.json')] : []),
+    produces: ctx => (ctx.config.woods?.rounds?.includes(ctx.round.id) ? [ctx.reviewFile(ctx.sampleFile('woodland-review')), ctx.reviewFile(ctx.sampleFile('uncertain-ground'))] : []),
+  }),
+  Object.freeze({
     name: 'reference', kind: 'human-review',
     summary: 'interpretation panels for the declared windows, then (after a person annotates them) the frozen reference sample and its lock',
     needs: ctx => [ctx.reviewFile('registration.json')],

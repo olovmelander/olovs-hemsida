@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import Ajv2020 from 'ajv/dist/2020.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createSyntheticAssetGraph } from '../synthetic-fixture.mjs';
 import { readChunk } from '../chunk-node.mjs';
+import { STAND_ALLOMETRY_FEATURE, decodeStandField } from '../stand-field.mjs';
+import { VERIFIED_STAND } from './reviewed-canopy.mjs';
 import { validateObjectRegistry } from '../object-registry.mjs';
 import { createRaster } from './canopy-fields.mjs';
 import { createGroundSampler } from './ground-sampler.mjs';
@@ -327,6 +330,34 @@ test('a dated individual rough tree retains its measured placement through revie
   await assert.rejects(run({window, photos: [photos[0]]}), /photographs/);
   await assert.rejects(run({window: {...window, floatWindowSha256: '0'.repeat(64)}, photos}), /digest/);
   await assert.rejects(run({window, photos}, [{...row, id: 'tree-synthetic-ground-000102'}]), /multiple individual records/);
+});
+
+test('reviewed fields carry a ground-wide radius fit from placed detector crowns', async () => {
+  const { compileReviewedVegetation } = await import('./compile-vegetation.mjs');
+  const raster = canopy(), labels = new Int32Array(raster.values.length).fill(VERIFIED_STAND);
+  const rows = Array.from({ length: 30 }, (_, k) => {
+    const height = 5 + k;
+    return { id: 'tree-synthetic-ground-' + String(101 + k).padStart(6, '0'), decision: 'add', source: 'detector',
+      type: 'unknown', play: 'woodland', easting: 650160.5 + k, northing: 6640060.5,
+      objectHeightMetres: height, radiusMetres: 1 + 0.1 * Math.min(height, 18) };
+  });
+  rows.push({ ...rows[0], id: 'tree-synthetic-ground-000201', decision: 'hold', radiusMetres: 50 },
+    { ...rows[1], id: 'tree-synthetic-ground-000202', source: 'sparse-laser-recovery', radiusMetres: 20 });
+  const result = await compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows,
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY, ground, readAsset, review: 'dated laser' });
+  assert.equal(result.evidence.stands.crownFit.individuals, 30);
+  const chunk = readChunk(result.stands.chunks.find(c => c.tileId === 'l0/1/0').bytes);
+  assert.ok(chunk.header.requiredFeatures.includes(STAND_ALLOMETRY_FEATURE));
+  const ajv = new Ajv2020({ strict: true });
+  for (const name of ['common-v2', 'chunk-header-v2']) {
+    ajv.addSchema(JSON.parse(fs.readFileSync(new URL('../schemas/' + name + '.schema.json', import.meta.url), 'utf8')));
+  }
+  const validate = ajv.getSchema('chunk-header-v2.schema.json');
+  assert.equal(validate(chunk.header), true, ajv.errorsText(validate.errors));
+  assert.equal(validate({ ...chunk.header, requiredFeatures: chunk.header.requiredFeatures.filter(f => f !== STAND_ALLOMETRY_FEATURE) }), false);
+  assert.equal(validate({ ...chunk.header, standField: { ...chunk.header.standField, standRegistryVersion: 1 } }), false);
+  const field = decodeStandField(chunk.payload, chunk.header.standField);
+  assert.deepEqual(field.reviewedPlanting, { samplesPerCell: 16, allometry: { interceptMetres: 1, slope: 0.1, minimumRadius: 1.5, maximumRadius: 2.8 } });
 });
 
 test('the reviewed import publishes decided trees with their type and play zone, tops up only residual canopy and keeps tiles outside its scope', async () => {

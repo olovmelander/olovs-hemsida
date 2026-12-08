@@ -16,6 +16,8 @@
      from geodata.naturvardsverket.se: the owner approved new sources that give
      better data on 25 November 2026.
    - Never Skogsstyrelsen data (the owner's decision of 8 November 2026 stands).
+   - Free Sentinel-2 L2A only for reviewing woodland change since the latest
+     dated Lantmäteriet photo. Its coarse pixels locate a look at the ground.
    Credentials are read from the environment only (node --env-file=<.env>),
    by the shared credentials module, and never printed or written.          */
 
@@ -24,6 +26,24 @@ export const LANTMATERIET_IMAGE_STAC = 'https://api.lantmateriet.se/stac-bild/v1
 export const LANTMATERIET_DOWNLOAD_HOST = 'dl1.lantmateriet.se';
 export const SURFACE_COLLECTION = 'dsm-cog';
 export const NMD_HOST = 'geodata.naturvardsverket.se';
+export const SENTINEL_COLLECTION = 'sentinel-2-l2a';
+export const SENTINEL_CATALOG = 'https://earth-search.aws.element84.com/v1';
+export const SENTINEL_REVIEW = 'post-photo-woodland-change-review';
+
+/** Anonymous pixels for the woodland review. Placement stages use their own source checks. */
+export function sentinelBandUrl(item, band, purpose) {
+  const files = { red: 'B04', nir: 'B08', swir16: 'B11', scl: 'SCL' };
+  if (purpose !== SENTINEL_REVIEW || item.collection !== SENTINEL_COLLECTION || !Object.hasOwn(files, band))
+    throw new Error('Sentinel-2 is restricted to woodland change review with red, nir, swir16 and scl');
+  const match = /^S2[ABC]_(\d{2})([A-Z])([A-Z]{2})_(\d{4})(\d{2})\d{2}_\d+_L2A$/.exec(item.id);
+  if (!match) throw new Error('Invalid Sentinel-2 L2A item ID');
+  const [, zone, latitudeBand, square, year, month] = match;
+  const url = new URL(item.assets[band].href);
+  const assetPath = `/sentinel-s2-l2a-cogs/${Number(zone)}/${latitudeBand}/${square}/${year}/${Number(month)}/${item.id}/${files[band]}.tif`;
+  if (url.origin !== 'https://sentinel-cogs.s3.us-west-2.amazonaws.com' || url.pathname !== assetPath ||
+      url.search || url.hash || url.username || url.password) throw new Error('Unexpected Earth Search Sentinel-2 band URL');
+  return url;
+}
 
 /* any Skogsstyrelsen origin */
 const FORBIDDEN = [/skogsstyrelsen/i, /\bsks\b/i];

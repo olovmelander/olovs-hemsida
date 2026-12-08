@@ -15,6 +15,17 @@ import {
 export const insidePolygon = (e, n, rings) =>
   inRing(e, n, rings[0]) && !rings.slice(1).some((ring) => inRing(e, n, ring));
 
+/* How a round judges what its readers traced as forest rather than tree by tree (`matchingRule.woods`):
+   - 'as-forest' (the owner's decision of 7 December 2026): a wood's drawn stand tree left over inside a stand core
+     the readers traced is no extra. A tree a reader marked inside a core still wants a drawn tree of its own.
+   - 'as-canopy' (the owner's decision of 7 December 2026, evening): groups and forest edges as well as woods. The
+     canopy the readers traced in the round's woodland qualification is judged as canopy, by its cover, height and
+     edge in both players (woodland-proof.mjs). Only the trees outside it are counted one by one: a mark inside it is
+     not scored, and no drawn tree inside it is an extra. */
+export const WOODS_AS_FOREST = 'as-forest';
+export const WOODS_AS_CANOPY = 'as-canopy';
+export const WOODS_RULES = Object.freeze([WOODS_AS_FOREST, WOODS_AS_CANOPY]);
+
 export function checkWoodlandPolygon(rings, bbox) {
   assert(Array.isArray(rings) && rings.length, 'woodland needs polygon geometry');
   for (const ring of rings) {
