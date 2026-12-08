@@ -1498,7 +1498,7 @@
  },
  "release": {
   "allowed": false,
-  "why": "The staged map and detailed players find 16 of 16 free-standing references with four extras on the 22 spent r2 plots. Eight of 14 canopy plots pass jointly after excluding uncertain ground from cover and edge measurements. Thirteen must pass. Two practice crops have no observed source edge, so placement alone cannot reach the target with these proxy outlines. See golferViewDevelopment.uncertainGroundPracticeReview.",
+  "why": "The rebuilt map and detailed players find all 16 free-standing references with two extras on the 22 spent r2 plots (88.9% precision, 100% recall). Eight of 14 historical canopy plots pass jointly. Thirteen would be needed. Two interior crops contain no observed source edge. Two supplementary complete outlines on studied holes give one joint pass. See golferViewDevelopment.boundedSourceReview.",
   "freshPlotsMarked": 0,
   "freshQualificationUsed": false
  },
@@ -2284,6 +2284,31 @@
    "viewOfSparseCrown": "From E669176.05 N6611097.31 on hole 16, looking sideways toward 040775 at 74.40 m and a 1.7 m eye height, hide and restore its crown and trunk in the detailed native player. One of 5472 pixels in the projected tree box changed above repeat noise plus eight RGB levels. Neither repeat nor restore changed any pixel there by more than eight. This view gives little evidence about how many trees stand inside the group.",
    "decision": "Use these conditions to select locations for source review. The combined replay reaches 16/17 precision and 16/16 recall. Only five of the 232 proposed omissions are centred in the 22 windows. Retain the current placement at 16/20 precision, 16/16 recall and eight of fourteen canopy passes."
   },
-  "next": "Check a preselected spread of the near-play overlaps and woodland one-return cases against dated source imagery, including clearly distinct crowns. Prioritise the 13 near-play cases. Keep that development inspection geographically separate from fresh qualification. Apply a placement change only where a separate crown or a dated group boundary can be judged, then rebuild and replay both players."
+  "boundedSourceReview": {
+   "date": "2026-12-08",
+   "parentGroundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
+   "stagedGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
+   "sources": {
+    "bounded-tree-source-review.json": "87adf3bf4792c70faf5ee974f6040944aa2419bc8d751975e8c4d7137c53a183",
+    "bounded-canopy-source-reading.json": "e0614829bb38bf0a52999bd6e0b6005e1a2f9c6a179d842472dd6df9b7c66c23",
+    "hold-review.json": "1ee18adebf9c9882c569a8046f9f75dd379e1a31e5055032db8551f22f771b1c"
+   },
+   "placement": "Of 13 overlapping near-play proposals, the old roof at 040716 is the only supported removal. Its two echoes are 0.31 m apart, both at about 5.2 m, on the structure in the April photograph. There is low vegetation in the same footprint in June. Neighbour 034958 remains. Twelve overlaps were retained, including a distinct crown at 040768. Five of eight reviewed one-return woodland tips stand on cut ground now covered in regrowth. Hold their individual identities open at their exact source coordinates. Keep the three other woodland trees and both positive controls.",
+   "rebuild": "Run the candidate stage on the original input, replay the retained hole 12 planting spread, then compile, publish into an isolated public directory and bake. Six of 34,581 candidate decisions changed. The staged registry falls from 13,900 to 13,894. Every remaining registry row agrees with the parent. All six disappear from the map, three from detailed and two from low detail. The other proposals were already culled in those modes. Both positive controls and woodland tree 035834 remain in all three modes.",
+   "practice": {
+    "windows": 22, "matches": 16, "extras": 2, "misses": 0, "precision": 0.889, "recall": 1,
+    "historicalCanopyJointPass": 8, "historicalCanopyWindows": 14,
+    "note": "The map, detailed and low-detail players agree. Only the hole 13 south-group window changed. Both remaining extras fall in the mixed plot on hole 16. The dated photos show connected foliage at 033818 and 040775. They do not establish which individual should be removed. The reference lock, woodland and uncertain-ground masks are identical to the parent."
+   },
+   "controls": "Across 684 fixed woodland findings the map measurements at 17 features changed and every pass/fail reason stayed the same. The six additional hole 11 findings and three hole 12 findings agree exactly with the parent. All nine landmarks pass in both views.",
+   "additionalCanopy": {
+    "method": "A single reader traced two complete local groups on previously studied holes from registered June imagery before player comparison. Compare each to the April laser height and the submitted crowns in the map, detailed and low-detail players. The three modes agree. The historical practice denominator stays at fourteen.",
+    "hole2": "The 272 m2 field-margin group passes. Mean block cover error is 6.38 points. The 95th-percentile edge distances are 2.24 m from source to player and 3.61 m in reverse. Source height is 14.68 m and drawn height is 15.57 m. Moving the registration plane from 5 m to 3 or 9 m keeps both edge distances within 4 m. The northern transition into shrubs is uncertain.",
+    "hole4": "The 102 m2 roadside group passes cover (1.22 points) and height (17.81 m source, 18.88 m drawn). The source-to-player edge is 5.00 m at the chosen 12 m registration plane, beyond the 4 m limit. The reverse edge is 3.16 m. Testing the preselected 8 and 17 m planes gives 4.00 and 5.39 m for the first distance. Local displacement was filled from nearby blocks, so a change in crown spread needs additional evidence.",
+    "hole12": "The traced 87 m2 of vegetation over the pond contains zero April canopy cells at least 3 m high. Its height is unresolved and it is excluded from supplementary pass counts."
+   },
+   "geography": "Reserve every site viewedBbox in bounded-tree-source-review.json and every developmentSearchBboxes extent in bounded-canopy-source-reading.json plus the matching margin when selecting independent fresh plots."
+  },
+  "next": "On hole 16, have a second source reader trace the full connected crown group around 033818 and 040775 before seeing the game or the two candidate locations. If a distinct outer edge is visible, check group cover, edge and height in both players. Use this as a separate development check. Keep the historical single-tree and canopy counts on record and the fresh sample sealed. For a meaningful development canopy percentage, declare a set of complete source outlines across the studied holes before measuring them."
  }
 }

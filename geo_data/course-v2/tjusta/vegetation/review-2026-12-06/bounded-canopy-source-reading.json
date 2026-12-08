@@ -1,0 +1,328 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-08",
+ "method": "Single source reading of complete local groups on previously studied holes. Trace June infrared and check RGB, registered at the rounded median direct April height in each probe. The pond has no direct return at least 3 m in its probe and is traced at ground level. The historical interior plots remain intact. These supplementary source readings do not enter the 14-plot denominator.",
+ "patches": [
+  {
+   "bbox": [669533, 6611616, 669557, 6611643],
+   "laserSha256": "ffc53e78b8399310d51ab0b8218715af956ae849714c074ea74080f8b919ef8a",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "dde59f9a8975859dd30bb64fb97fc2448a4d2b2dffd699782d66da291af256b3",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "9d950758ab2084ae148139acdfb68614b75db21ba1f2213328835f0b61fac594",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "imageBbox": [669532, 6611617, 669583, 6611651],
+    "probe": [669540, 6611625, 669570, 6611640],
+    "medianHighestReturnMetres": 12.309069633483887,
+    "planeMetres": 12,
+    "sensitivityMetres": [8, 17],
+    "blockAnchor": [669555, 6611632.5],
+    "displacementPerMetre": [0.11, 0.16],
+    "registrationState": "filled",
+    "cellsInOutline": 99,
+    "cellsAtLeast3m": 71,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h04-west-roadside-group",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "note": "The compact western group south of the road has a lobed outer crown and a shadow extending farther west. The trace follows the leaf-on foliage from the road-facing rim back around the southern tips. The neighbouring eastern crowns and the shadow across the road fall outside the trace.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669540.19, 6611629.49],
+        [669540.91, 6611630.39],
+        [669541.45, 6611631.29],
+        [669542.44, 6611631.83],
+        [669542.71, 6611633],
+        [669543.61, 6611633.81],
+        [669544.51, 6611634.62],
+        [669545.23, 6611635.79],
+        [669546.49, 6611636.24],
+        [669547.66, 6611635.88],
+        [669548.65, 6611636.15],
+        [669549.37, 6611635.34],
+        [669549.73, 6611634.35],
+        [669550.63, 6611633.54],
+        [669550.9, 6611632.82],
+        [669550.27, 6611631.74],
+        [669549.82, 6611630.84],
+        [669550.27, 6611629.76],
+        [669549.46, 6611628.68],
+        [669548.47, 6611628.14],
+        [669548.74, 6611626.88],
+        [669547.84, 6611625.89],
+        [669547.21, 6611624.72],
+        [669546.4, 6611624.18],
+        [669546.22, 6611623.1],
+        [669545.05, 6611622.38],
+        [669543.97, 6611622.56],
+        [669543.34, 6611622.02],
+        [669542.17, 6611622.65],
+        [669541.27, 6611623.46],
+        [669540.91, 6611624.54],
+        [669540.28, 6611624.9],
+        [669540.46, 6611625.89],
+        [669539.56, 6611626.52],
+        [669539.38, 6611627.6],
+        [669540.01, 6611628.5],
+        [669540.19, 6611629.49]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 17.81,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 71
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [669443, 6611819, 669479, 6611852],
+   "laserSha256": "4a92460e77362bd356aeaf063d877004782882d5d2b90ad45d2c2f5d3506a252",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "1f2637be33989b2c7febf476c249f89134ce6ac4e26f6780573625648e25deab",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "44e82a9fa72d13ca337c8040c73b9fdfcae21eb528cf49caf193c944878d4f23",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "imageBbox": [669435, 6611817, 669495, 6611869],
+    "probe": [669446, 6611828, 669483, 6611861],
+    "medianHighestReturnMetres": 5.243623733520508,
+    "planeMetres": 5,
+    "sensitivityMetres": [3, 9],
+    "blockAnchor": [669464.5, 6611844.5],
+    "displacementPerMetre": [0.05, -0.13],
+    "registrationState": "filled",
+    "cellsInOutline": 269,
+    "cellsAtLeast3m": 207,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h02-field-margin-group",
+     "hole": 2,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "note": "The southern cluster of touching taller crowns along the field boundary forms a lobed block between the crop and rough. The short scrub on the boundary, the separate tree to the south, and the taller trees to the northeast are outside. The western shadow crosses onto the cultivated strip. The transition into lower shrubs at the northern tip is the least certain part of the reading.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669449.91, 6611830.15],
+        [669450.54, 6611831.73],
+        [669451.8, 6611833.2],
+        [669452.01, 6611834.77],
+        [669452.75, 6611836.77],
+        [669453.69, 6611838.24],
+        [669454.95, 6611839.5],
+        [669456.11, 6611840.44],
+        [669456.84, 6611842.23],
+        [669457.79, 6611843.49],
+        [669459.05, 6611844.33],
+        [669459.68, 6611845.48],
+        [669461.04, 6611845.38],
+        [669461.78, 6611844.64],
+        [669461.88, 6611843.28],
+        [669461.15, 6611842.23],
+        [669461.04, 6611840.76],
+        [669461.67, 6611839.5],
+        [669463.25, 6611839.71],
+        [669464.93, 6611838.87],
+        [669466.71, 6611838.55],
+        [669468.18, 6611837.61],
+        [669470.28, 6611837.5],
+        [669471.33, 6611836.45],
+        [669471.65, 6611834.67],
+        [669472.59, 6611833.09],
+        [669472.17, 6611831.2],
+        [669472.17, 6611829.52],
+        [669471.23, 6611828.05],
+        [669469.86, 6611827.53],
+        [669468.29, 6611827.21],
+        [669466.61, 6611827.42],
+        [669464.93, 6611826.9],
+        [669463.45, 6611827.42],
+        [669462.51, 6611827.32],
+        [669461.67, 6611826.37],
+        [669460.31, 6611825.74],
+        [669458.73, 6611825.11],
+        [669457.37, 6611825.43],
+        [669456.21, 6611825.85],
+        [669455.06, 6611825.95],
+        [669454.01, 6611827.21],
+        [669453.27, 6611828.05],
+        [669452.01, 6611828.26],
+        [669450.96, 6611827.74],
+        [669449.81, 6611828.47],
+        [669449.91, 6611830.15]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 14.68,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 207
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [668601, 6610675, 668632, 6610701],
+   "laserSha256": "d0d31c6443161b7972e68d13085772901fed74530606c2c2986e0e9e5e62cc91",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "c766d51b969229648bb13a47b5cee3d09551753f5f08c22ef5939c6903948886",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "21e5a2b0609fb1a5c4763286ce757c1951594b086d329c1cd151fb2eda9413dc",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "imageBbox": [668599, 6610676, 668634, 6610705],
+    "probe": [668607, 6610678, 668625, 6610698],
+    "medianHighestReturnMetres": null,
+    "planeMetres": 0,
+    "sensitivityMetres": [0, 5],
+    "blockAnchor": [668616, 6610688],
+    "displacementPerMetre": [-0.51, 0.44],
+    "registrationState": "measured",
+    "cellsInOutline": 87,
+    "cellsAtLeast3m": 0,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h12-pond-vegetation",
+     "hole": 12,
+     "treatment": "unresolved",
+     "note": "The connected fringe of foliage extends over the pond. Water and shoreline surround it. The infrared outline is projected on the ground plane. The historical laser provides insufficient treetop support to assign a current canopy height. This is a change and scope observation only.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [668607.32, 6610691.16],
+        [668607.88, 6610691.88],
+        [668608.68, 6610692.28],
+        [668609.16, 6610693.08],
+        [668610.2, 6610692.92],
+        [668610.92, 6610693.16],
+        [668611.64, 6610693.08],
+        [668612.44, 6610693.32],
+        [668613.16, 6610693],
+        [668613.8, 6610693.4],
+        [668614.92, 6610693.64],
+        [668615.8, 6610694.04],
+        [668616.44, 6610693.56],
+        [668616.68, 6610692.6],
+        [668616.04, 6610691.88],
+        [668615.56, 6610691.32],
+        [668614.92, 6610690.76],
+        [668614.28, 6610689.56],
+        [668614.52, 6610688.76],
+        [668614.84, 6610688.12],
+        [668615.88, 6610687.88],
+        [668616.6, 6610688.12],
+        [668617.32, 6610687.72],
+        [668617.64, 6610686.92],
+        [668618.68, 6610686.52],
+        [668619, 6610685.88],
+        [668619.96, 6610685.8],
+        [668620.36, 6610685.32],
+        [668621.32, 6610685.08],
+        [668622.04, 6610685.32],
+        [668623, 6610685],
+        [668624.04, 6610684.92],
+        [668624.76, 6610684.2],
+        [668625.24, 6610683.32],
+        [668625.32, 6610682.2],
+        [668624.92, 6610681.4],
+        [668624.12, 6610681],
+        [668623, 6610681.16],
+        [668622.12, 6610681.64],
+        [668621.08, 6610682.04],
+        [668620.44, 6610682.52],
+        [668619.4, 6610682.84],
+        [668618.52, 6610682.68],
+        [668617.72, 6610683.08],
+        [668616.84, 6610683.32],
+        [668615.72, 6610683.56],
+        [668615, 6610683.8],
+        [668614.04, 6610683.4],
+        [668613.32, 6610683.08],
+        [668613.32, 6610684.04],
+        [668612.6, 6610684.76],
+        [668612.36, 6610685.72],
+        [668611.32, 6610685.64],
+        [668610.76, 6610686.2],
+        [668610.68, 6610687.24],
+        [668610.68, 6610688.04],
+        [668610.44, 6610688.84],
+        [668609.56, 6610689.08],
+        [668608.68, 6610688.92],
+        [668608.28, 6610689.56],
+        [668608.12, 6610690.28],
+        [668607.48, 6610690.36],
+        [668607.32, 6610691.16]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "geography": {
+  "crs": "EPSG:3006",
+  "use": "These windows contain the June survey images, the April laser and photos, and their displayed displacements. Count all of them and the individual viewedBbox windows in bounded-tree-source-review.json as spent when selecting future independent qualification plots. Expand by the matching radius when checking separation.",
+  "developmentSearchBboxes": {
+   "forests": [668724, 6610879, 669042, 6611191],
+   "hedge": [669304, 6610519, 669403, 6610607],
+   "junction": [668524, 6610629, 668689, 6610751],
+   "pond": [668599, 6610675, 668635, 6610706],
+   "ditchNorth": [668538, 6610711, 668581, 6610763],
+   "meadow": [669184, 6610754, 669296, 6610893],
+   "closed": [668856, 6610954, 668959, 6611026],
+   "road": [669503, 6611596, 669609, 6611691],
+   "farm": [669105, 6611215, 669221, 6611331],
+   "first-tee": [669069, 6611523, 669172, 6611625],
+   "open-tee": [669365, 6611359, 669468, 6611462],
+   "practice-yard": [669124, 6611316, 669227, 6611419],
+   "gully": [669140, 6610603, 669243, 6610706],
+   "east-edge": [669521, 6611444, 669624, 6611547],
+   "north-stand": [669385, 6611737, 669488, 6611840],
+   "glade": [668862, 6610958, 668946, 6611017],
+   "teeIsland": [669394, 6611432, 669445, 6611470],
+   "northWood": [669311, 6611709, 669499, 6611899],
+   "northMargin": [669434, 6611815, 669497, 6611870],
+   "pondCrown": [668598, 6610675, 668635, 6610706]
+  }
+ }
+}

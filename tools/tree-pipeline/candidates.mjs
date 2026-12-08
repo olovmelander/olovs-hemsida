@@ -550,6 +550,9 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     const proposedId = match?.record.id ?? treeId(ctx.groundId, sequence + 1);
     const held = observed?.sourceTreeId && observed.sourceTreeId !== proposedId ? null : observed;
     const area = woodlandAt(areas, tree.easting, tree.northing);
+    if (!match && !area && held?.kind === 'spot' && held.verdict === 'unclear' && held.sourceTreeId === proposedId) {
+      holdReasons.push(`individual crown unresolved in the dated spot review: ${held.note}`);
+    }
     if (!match && !area && held?.verdict !== 'present' && lacksSparseCrownSupport(tree.evidence.laser.singlePixelPair)) {
       holdReasons.push('two returns in one laser pixel, with neither crown texture nor shade at the calibration median in the leaf-on photo');
     }
