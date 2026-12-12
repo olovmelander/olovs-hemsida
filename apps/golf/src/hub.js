@@ -17,6 +17,7 @@ import { parentHubRoute, previousCourseEntry, roundStatsRoute } from './shell/ro
 import { LAST_COURSE_KEY, LAST_MODE_KEY, MODES, courseSessions, launchUrl, modeOfRoute, readSettings, readText, rememberLaunch, savedTee, writeText } from './shell/settings-store.mjs';
 import { getCloudState, initCloud } from './shell/cloud.mjs';
 import { recoverPlayWrites } from './play/play-persistence.mjs';
+import './shell/lobby.css';
 
 const boot = document.getElementById('boot');
 document.body.classList.add('hub');
