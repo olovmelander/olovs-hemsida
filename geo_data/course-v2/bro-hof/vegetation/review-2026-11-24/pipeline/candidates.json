@@ -5,7 +5,7 @@
  "groundId": "bro-hof",
  "reviewId": "review-2026-11-24",
  "round": null,
- "ranAt": "2026-11-27T08:59:55.639Z",
+ "ranAt": "2026-12-07T20:12:40.524Z",
  "node": "v24.20.0",
  "config": {
   "path": "course-workflows/bro-hof/trees.json",
@@ -67,8 +67,8 @@
   },
   {
    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json",
-   "bytes": 121757,
-   "sha256": "89c90ba23bca96af1c11de7ad2ec44d45b1bb991cf8ebee30707f82f8b7f5eb5"
+   "bytes": 128296,
+   "sha256": "684ec720910ea8b1585249c8e9e851a7bb9740cf61de5af9399d433a4619cafe"
   },
   {
    "path": "brohofbuild/cache/trees-2026-11-24/rasters/chm-pitfree-050.bin",
@@ -84,13 +84,13 @@
  "outputs": [
   {
    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/candidates.csv",
-   "bytes": 2015445,
-   "sha256": "1eda10da9afced66b1d05b55ed680be47778dd4b0827260d943b7bac4ea5edde"
+   "bytes": 2019849,
+   "sha256": "2ae59cadf3cdf4f279eedd99b3bfc71e6c2208f2c73a962c6032cbb016e91a77"
   },
   {
    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/candidates-summary.json",
    "bytes": 6914,
-   "sha256": "c2aea78261199609475af03885b84ea12871618fb031c388baaedbf936024278"
+   "sha256": "b51c3faf6971a89861f6a081f5a8620edf8fd3241be68310e32e44f8a6ca6a3f"
   },
   {
    "path": "geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/unresolved.json",
@@ -99,13 +99,13 @@
   },
   {
    "path": "brohofbuild/cache/trees-2026-11-24/candidates/candidates-full.json",
-   "bytes": 18924562,
-   "sha256": "1516abfd5e51326d09b4970c11b23430869cf94a325f1ac609ee8a3972fe54ec"
+   "bytes": 18929122,
+   "sha256": "3eda028bdebf40cf7f838ad9775f7bb16b42d41707fc1839dc4431e34e29a173"
   },
   {
    "path": "brohofbuild/cache/trees-2026-11-24/candidates/candidates-outlines.geojson",
-   "bytes": 9133379,
-   "sha256": "1fcb4ccbdf993dd24c8542828e9bd79a0b6bd95459979e5e57c3477f346f9c21"
+   "bytes": 9137735,
+   "sha256": "148e113c762c8b02a4a052aa3b9c727dc24799b8f32a515ec870af1cab0f05a6"
   },
   {
    "path": "brohofbuild/cache/trees-2026-11-24/candidates/felling-screen.json",
@@ -131,18 +131,18 @@
  "result": {
   "round": "r1",
   "byDecision": {
-   "add": 14530,
-   "not-placed": 379,
-   "hold": 2076,
-   "adjust": 520,
-   "retain": 149,
-   "remove": 23,
+   "add": 14520,
+   "not-placed": 391,
+   "hold": 2074,
+   "adjust": 519,
+   "retain": 148,
+   "remove": 25,
    "merge": 90
   },
   "placedByType": {
-   "unknown": 3039,
-   "broadleaf": 6282,
-   "conifer": 5878
+   "unknown": 3034,
+   "broadleaf": 6276,
+   "conifer": 5877
   },
   "fellingScreen": {
    "screened": 178,

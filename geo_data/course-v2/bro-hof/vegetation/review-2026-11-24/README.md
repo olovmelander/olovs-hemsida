@@ -125,11 +125,45 @@ Reproduce: `node geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/scripts
 `node tools/tree-pipeline.mjs --ground bro-hof --stage candidates`. Then re-pin and run the course workflow's stages
 (`tools/course-rebuild.mjs --ground bro-hof` from `pin`).
 
+## Round r1c (2026-12-07): trees felled for the putting course
+
+The player was changed on 7 December to stand a measured tree where it was measured, on any ground but a green, tee or
+bunker. Two laser crowns at the putting course's south tip were then still refused, because they stood inside its
+traced outline, and two more beside them stood on its lawn. The outline was not at fault. The putting course
+(`putting-course` in `brohofbuild/mapping/facilities.geojson`, 7,368 m², traced on the 2025-06-14 photo) was built
+after the laser was flown. In April 2021 the ground there is a wooded slope with leafless trees round it. In June 2025
+it is a mown putting course, with a clipped hedge along its south-east side and a path that runs a new way.
+
+- **Why round r1 kept them.** The gone screen of round r1 looks for crowns the June 2025 photo does not show. Here the
+  new hedge and the wood's shadow put a dark share of 0.1 or more in each crown's disc, so the screen took them for
+  standing trees. A sharper screen tried on these crowns caught one of four, so it was not used.
+- **What was looked at.** Every placed tree within 15 m of the course's outline (33) was looked at on 24 m chips of the
+  laser and both photos ([`scripts/record-putting-course-review.mjs`](scripts/record-putting-course-review.mjs)).
+  - Twelve stood in 2020-21 and are mown lawn, the hedge or the path in June 2025, with no crown and no shadow of
+    their own. They are recorded as spot checks (`hold-review.json`, `absent`) and are no longer placed.
+  - Nine still stand.
+  - Twelve stand in the strip between the course and the wood to its south. In 2021 that strip was a closed conifer
+    stand; in June 2025 it reads as cleared ground with stones. But the photo's displacement there changes from tree
+    to tree, and no crown can be told from its neighbour's. They are left placed, as the western building site is
+    (round r1b), until a newer laser or a free height model decides them.
+- **Two held crowns are recorded too.** South of the course's tip, two crowns stood in the wood in 2021 and are lawn
+  below the new hedge in June 2025. The felling screen holds them, just below its threshold, so they are not placed
+  today. A presence floor fitted only to the type-training crowns (the tree pipeline's next revision, in the Tjusta
+  work) would let them through. They are recorded `absent` as well, so the look decides them and not the threshold.
+- **Result:** 15,187 trees placed (r1b: 15,199), 2,074 held (2,076). `candidates.csv` changed in exactly the 14
+  rows above (10 add and 2 held to not placed, one adjust and one retain to removed). The residual canopy rasters are
+  unchanged, and so are the detector, the sample, the benchmark and the scores.
+
+Reproduce: `node geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/scripts/record-putting-course-review.mjs`,
+then `node tools/tree-pipeline.mjs --ground bro-hof --stage candidates` (it stops with exit 3 on the unreviewed
+screens, as before, after writing the candidates). Then re-pin and run the course workflow's stages
+(`tools/course-rebuild.mjs --ground bro-hof` from `pin`).
+
 ## For production.json
 
 Use `vegetation.reviewMode: "reviewed-candidates-v1"` with:
 
-- `reviewed.candidates`: `geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/candidates.csv`, sha256 `1eda10da9afced66b1d05b55ed680be47778dd4b0827260d943b7bac4ea5edde (round r1b; r1 was `105da8bc…`)`
+- `reviewed.candidates`: `geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/candidates.csv`, sha256 `2ae59cadf3cdf4f279eedd99b3bfc71e6c2208f2c73a962c6032cbb016e91a77` (round r1c; r1b was `1eda10da…`, r1 `105da8bc…`)
 - `reviewed.residualChm`: `brohofbuild/cache/trees-2026-11-24/rasters/residual-chm-050.bin`, sha256 `06cb244dbb387ece432377d8d23061e2a388929472670047272cbe369b965e5d`
 - `reviewed.residualLabels`: `brohofbuild/cache/trees-2026-11-24/rasters/residual-labels-050.bin`, sha256 `1ee0db39830c22af0f53aa3bc5da435f584d23245396f93e32466155bc2f9f75` (both cache files are ignored by git; their `.json` sidecars sit beside them)
 - `reviewed.scope`: `[648070.5, 6597544.5, 650118.5, 6599592.5]`
