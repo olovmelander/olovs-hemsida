@@ -1,0 +1,68 @@
+/* Loaded by the lobby entry only. The in-round course picker imports the
+   shared stylesheets, but must keep its own control sizes and layout. */
+#home .lobby-filter-pop { inset: auto; margin: 0; }
+#home .lobby-filter-pop::backdrop { background: rgb(0 0 0 / 18%); }
+
+.lobby-location:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--bv-space-2);
+  margin: 0 0 var(--bv-space-3);
+  padding-inline: var(--bv-space-3);
+  border: 1px solid var(--bv-hairline);
+  border-radius: var(--bv-radius-control-touch);
+  background: var(--bv-surface-opaque);
+  color: var(--bv-warn);
+  font: 550 var(--bv-type-body)/1.4 var(--bv-font);
+}
+.lobby-location [role="status"] { flex: 1 1 130px; padding-block: 8px; }
+.lobby-location button { min-height: var(--bv-hit-comfort); }
+
+.hub-top-nav .hub-nav-link { min-height: var(--bv-hit); }
+.hub-menu-trigger { margin-left: auto; flex: none; }
+.hub-menu-trigger[hidden] { display: none; }
+.hub-menu {
+  background: var(--bv-surface-opaque);
+  --menu-top: calc(60px + env(safe-area-inset-top, 0px));
+  inset: var(--menu-top) max(12px, env(safe-area-inset-right)) auto auto;
+  margin: 0;
+  max-height: calc(100dvh - var(--menu-top) - max(12px, env(safe-area-inset-bottom)));
+  overflow: auto;
+}
+#stats .hub-menu { inset-inline: max(12px, env(safe-area-inset-left)) auto; }
+.hub-menu .hub-top-nav { display: grid; min-width: 180px; }
+
+#settings .stepper input[aria-invalid="true"] { border-color: var(--bv-warn); }
+.set-field-error {
+  max-width: 25ch;
+  margin: var(--bv-space-2) 0 0;
+  color: var(--bv-warn);
+  font: 550 var(--bv-type-body)/1.35 var(--bv-font);
+}
+
+.set-offline-search { margin-bottom: var(--bv-space-3); }
+.set-offline-search[hidden], .set-offline-search span:empty, .set-offline-list [hidden] { display: none; }
+.set-offline-search input { font-size: 16px; min-height: var(--bv-hit-comfort); }
+.set-offline-search:not([hidden]) + .set-offline-list .set-panel {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 80px;
+}
+
+.cs-lobby [data-round-setup]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bv-space-2) var(--bv-space-3);
+}
+.cs-lobby .cs-start-field { flex: 1 1 144px; }
+.cs-lobby .cs-start-field:has(.seg-opt:nth-child(3)) { flex-basis: 210px; }
+.cs-lobby .cs-start-field .seg-opt span { min-width: 48px; min-height: var(--bv-hit-comfort); padding-inline: 5px; }
+.cs-lobby .cs-hcp-field { flex: none; }
+.cs-lobby .cs-stepper-compact { padding-block: 5px; }
+.cs-lobby .cs-stepper-compact button { width: var(--bv-hit-comfort); height: var(--bv-hit-comfort); }
+.cs-lobby .cs-stepper-compact input { width: 68px; height: var(--bv-hit-comfort); }
+.cs-lobby .cs-hcp-note { flex-basis: 100%; margin: 0; font-size: var(--bv-type-footnote); }
+.cs-lobby .cs-hcp-note[hidden] { display: none; }
+.cs-lobby [data-round-setup] > [data-only="play"] { flex-basis: 100%; }
+.cs-lobby .cs-format span { min-height: var(--bv-hit); }

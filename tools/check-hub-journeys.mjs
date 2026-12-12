@@ -74,6 +74,194 @@ async function checkLobbyHeader(browser) {
 
 // The published Castle scorecard has four measured tees. Keep this independent
 // of the setup payload so an accidental Stadium payload cannot satisfy the test.
+async function checkLobbyNavigation(browser, phone) {
+  const size = phone ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+  const page = await browser.newPage({ viewport: size, isMobile: phone, hasTouch: phone,
+    reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const select = selector => phone ? page.locator(selector).tap() : page.locator(selector).click();
+  const focused = selector => page.waitForFunction(s => document.activeElement?.matches(s), selector);
+  const filter = phone ? '#lobbyFilterBtn' : '[data-filter-trigger]';
+  const panel = page.locator('#lobbyFilterPop[open]');
+  const sheet = page.locator('#courseSheet[open]');
+  const choose = id => select('#courseSheet label:has(#' + id + ')');
+  try {
+    await page.goto(base);
+    await page.locator('#homeClub-bro-hof').waitFor();
+    await select(filter);
+    await panel.waitFor();
+    if (phone) {
+      await select('[data-filter=slott]');
+      await page.goBack();
+      await panel.waitFor({ state: 'hidden' });
+      await focused(filter);
+      assert.equal(await page.locator('[data-cat-chip=slott]').getAttribute('aria-pressed'), 'true');
+      await page.goForward();
+      await panel.waitFor();
+      assert.equal(await panel.locator('[data-filter=slott]').getAttribute('aria-pressed'), 'true');
+      await select('[data-filter-reset]');
+      await select('[data-filter-done]');
+    } else {
+      await page.locator('[data-filter-done]').press('Tab');
+      await panel.waitFor({ state: 'hidden' });
+      assert.ok(await page.evaluate(() => document.activeElement !== document.body), 'Tab advances beyond Klar');
+      await select(filter);
+      await page.keyboard.press('Escape');
+    }
+    await focused(filter);
+    await page.locator('#homeClubQuery').fill('castle');
+    const pill = '[data-club-layout="bro-hof-castle"]';
+    await select(pill);
+    await sheet.waitFor();
+    assert.ok(await sheet.locator('#csLayout-bro-hof-castle').isChecked());
+    if (!phone) await choose('csMode-map');
+    await choose('csLayout-bro-hof-stadium');
+    await choose('csTee-0');
+    await choose('csStart-10');
+    const ten = await sheet.locator('label:has(#csStart-10)').boundingBox();
+    const minus = await sheet.locator('[data-hcp-step="-1"]').boundingBox();
+    assert.ok(ten.height >= 48 && ten.width >= 48 && minus.width >= 48 && minus.height >= 48);
+    assert.ok(ten.x + ten.width <= minus.x || ten.y + ten.height <= minus.y);
+    await choose('csLayout-bro-hof-castle');
+    assert.ok(await sheet.locator('#csStart-1').isChecked());
+    await choose('csTee-3');
+    await choose('csLayout-bro-hof-stadium');
+    assert.ok(await sheet.locator('#csTee-0').isChecked() && await sheet.locator('#csStart-10').isChecked());
+    await choose('csLayout-bro-hof-castle');
+    assert.ok(await sheet.locator('#csTee-3').isChecked());
+    await page.reload();
+    await sheet.waitFor();
+    await choose('csLayout-bro-hof-stadium');
+    assert.ok(await sheet.locator('#csTee-0').isChecked() && await sheet.locator('#csStart-10').isChecked());
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({ state: 'hidden' });
+    await focused(pill);
+    assert.equal(await page.locator('#homeClubQuery').inputValue(), 'castle');
+    await page.locator('#homeClubQuery').fill('upsala');
+    await select('[data-club-layout="upsala"]');
+    await choose('csStart-10');
+    await choose('csLayout-upsala-mellanbanan');
+    assert.equal(await sheet.locator('#csStart-10').count(), 0);
+    assert.equal(await page.evaluate(() => history.state.setup.hole), 1);
+    await choose('csLayout-upsala');
+    assert.ok(await sheet.locator('#csStart-10').isChecked());
+    await page.goBack();
+    await sheet.waitFor({ state: 'hidden' });
+
+    await select(phone ? '#hubTabBar [data-tab=settings]' : '#home [data-nav=settings]');
+    await page.locator('#settings:visible').waitFor();
+    const before = await page.evaluate(() => [location.hash, history.length]);
+    await select('#settingsNav-spelare');
+    assert.deepEqual(await page.evaluate(() => [location.hash, history.length]), before);
+    for (const section of ['visning', 'offline', 'konto']) {
+      await select('#settingsNav-' + section);
+      await page.waitForURL('**/#installningar/' + section);
+    }
+    for (const section of ['offline', 'visning', 'spelare']) {
+      await page.goBack();
+      await page.locator('#settingsNav-' + section + '[aria-current=page]').waitFor();
+    }
+    await checkHandicap(page, phone);
+    if (phone) await checkLandscape(page);
+    assert.deepEqual(errors, []);
+    console.log('PASS · ' + size.width + 'px filters, layout drafts, focus return, settings history and handicap edits');
+  } finally { await page.close(); }
+}
+
+async function checkHandicap(page, phone) {
+  const exact = page.locator('#settings [data-exact-hcp]');
+  const plus = page.locator('#settings [data-exact-step="0.1"]');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('banvy-map-hcp-profile-v1'))?.exact);
+  const enter = async value => { await exact.fill(value); await exact.press('Tab'); };
+  await enter('18.7');
+  assert.equal(await exact.inputValue(), '18,7');
+  await enter('18,,7');
+  assert.equal(await saved(), 18.7);
+  assert.ok(await page.locator('#exactHcpError').isVisible());
+  assert.equal(await page.locator('#settings [data-saved].is-on').count(), 0);
+  await exact.press('Escape');
+  assert.equal(await exact.inputValue(), '18,7');
+  await plus.press('Enter');
+  assert.equal(await saved(), 18.8);
+  await plus.press('Space');
+  assert.equal(await saved(), 18.9);
+  await enter('18,7');
+  await plus.scrollIntoViewIfNeeded();
+  const box = await plus.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  if (phone) {
+    // A real touch scroll passes pointercancel, even when it starts on the stepper.
+    const client = await page.context().newCDPSession(page);
+    const touch = (type, offset = 0) => client.send('Input.dispatchTouchEvent', {
+      type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - offset, id: 1 }],
+    });
+    await touch('touchStart');
+    for (let i = 1; i <= 8; i++) await touch('touchMove', i * 14);
+    await touch('touchEnd');
+    await page.waitForFunction(() => document.getElementById('settings').scrollTop > 0);
+    await client.detach();
+    assert.equal(await saved(), 18.7);
+    await page.reload();
+    assert.equal(await exact.inputValue(), '18,7');
+    await plus.tap();
+    assert.equal(await saved(), 18.8);
+  } else {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.waitForFunction(() => document.querySelector('#settings [data-exact-hcp]').value !== '18,7');
+    assert.equal(await saved(), 18.7, 'a hold previews without saving');
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    assert.equal(await exact.inputValue(), '18,7');
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.waitForFunction(() => document.querySelector('#settings [data-exact-hcp]').value !== '18,7');
+    await page.mouse.up();
+    assert.ok(await saved() > 18.7, 'release commits the preview');
+  }
+  await enter('');
+  assert.equal(await saved(), null);
+  const reserve = page.locator('#settings [data-hcp]');
+  await reserve.fill('15');
+  await reserve.press('Tab');
+  await page.locator('#settings [data-hcp-step="1"]').click();
+  assert.equal(await reserve.inputValue(), '16');
+  await reserve.fill('100');
+  await reserve.press('Tab');
+  assert.ok(await page.locator('#hcpError').isVisible());
+  await page.reload();
+  assert.equal(await reserve.inputValue(), '16');
+}
+
+async function checkLandscape(page) {
+  await page.setViewportSize({ width: 844, height: 390 });
+  const links = page.locator('.hub-top-nav:visible .hub-nav-link');
+  const verifyLinks = async () => {
+    await links.first().waitFor();
+    assert.deepEqual(await links.allTextContents(), ['Klubbar', 'Statistik', 'Vänner', 'Inställningar']);
+    assert.ok(await links.evaluateAll(items => items.every(item => {
+      const r = item.getBoundingClientRect();
+      return r.height >= 44 && r.width >= 44 && r.right <= innerWidth && r.bottom <= innerHeight;
+    })));
+  };
+  await verifyLinks();
+  for (const [width, height, destination] of [[740, 360, '#stats'], [667, 375, '#friends'], [568, 320, '#home']]) {
+    await page.setViewportSize({ width, height });
+    const button = page.locator('.hub-menu-trigger:visible');
+    await button.tap();
+    await verifyLinks();
+    await page.keyboard.press('Escape');
+    await page.locator('.hub-menu[open]').waitFor({ state: 'hidden' });
+    await button.tap();
+    await links.nth(['#home', '#stats', '#friends'].indexOf(destination)).tap();
+    await page.locator(destination + ':visible').waitFor();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#hubTabBar:visible').waitFor();
+  assert.equal(await page.locator('#homeClubQuery').inputValue(), 'upsala');
+}
+
 async function checkLayoutSetup(browser) {
   const context = await browser.newContext({
     viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true,
@@ -473,6 +661,7 @@ async function checkHubHistory(browser) {
 const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 try {
   await checkLobbyHeader(browser);
+  for (const phone of [true, false]) await checkLobbyNavigation(browser, phone);
   await checkLayoutSetup(browser);
   await checkCachedLayout(browser);
   await checkLobby(browser);
