@@ -115,9 +115,23 @@
       "evaluationRole": "unseen",
       "note": "Historic round-one plots are training only. Evaluate a locked latest-photo foliage-presence filter on spatially separate unseen holes.",
       "startFrom": "r1"
+    },
+    {
+      "id": "r3",
+      "sampleSuffix": "-r3",
+      "detector": "photo-presence",
+      "methodName": "r3-detector",
+      "roles": [
+        "calibration",
+        "unseen"
+      ],
+      "evaluationRole": "unseen",
+      "note": "The fresh release sample, opened once on the owner's word of 12 December 2026. All 22 plots of round two are training only. The staged trees come from the round-two detector lock with the reviewed holds, screens, groups and woods by rule; both players' drawn trees are frozen and scored on fresh plots. Groups, edges and woods are judged as canopy (matchingRule.woods as-canopy, 90% of outlines) and free-standing trees one by one, most pairs.",
+      "startFrom": "r1",
+      "publishes": "r2"
     }
   ],
-  "activeRound": "r2",
+  "activeRound": "r3",
   "typeRule": {
     "round": "r1",
     "broadleafMaximumAprilShare": 0.2,
@@ -175,7 +189,33 @@
     "compileOut": "output/course-workflow/tjusta/reviewed-compile",
     "reviewStatement": "Tjusta calibration and spatially independent held-out evidence are required before a placed population can be promoted."
   },
-  "ownerExceptions": [],
+  "ownerExceptions": [
+    {
+      "gate": "held-out-precision-recall",
+      "round": "r3",
+      "decidedOn": "2026-12-12",
+      "decidedBy": "owner",
+      "benchmark": {
+        "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/benchmark-r3.json",
+        "sha256": "4a575714ebccfa6c6b787a4b90503d404404d64f9537dd23f943fbf5920ab3f1"
+      },
+      "measured": {
+        "precision": 0.4,
+        "recall": 1,
+        "canopyOutlines": {
+          "passed": 10,
+          "of": 14
+        }
+      },
+      "releasedGround": {
+        "groundManifest": "grounds/tjusta/ground-v2-ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12.json",
+        "changedSince": "After round r3 was scored on 12 December 2026, two blind readers read the trees beside play one by one and the held crowns on logged ground whose own crown disc reads vegetation. Their agreed verdicts were entered in hold-review.json, and the driving range outline was retraced from both photos. On the round's own fifteen squares both players draw what the round scored: two matched, none missed and six extra single trees.",
+        "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+      },
+      "decision": "Asked on 12 December 2026 \"What do you recommend to do next?\", the owner was given this recommendation: release Tjusta's trees on the blind tree-by-tree check (95.4% of the drawn trees beside play stand, 98.2% of the standing ones are drawn) and do not run another fresh test, although round r3 did not pass: its fifteen fresh squares held two single trees to score where the gate needs 30 (precision 0.4, recall 1), and 10 of 14 canopy outlines passed where 13 are needed. The owner answered: \"Now do what you recommend!!!\" Asked the same night to confirm three things before publication (the 196 trees judged cut since the laser scan and the 106 objects judged not to be trees stay out; the mix of conifers and leafy trees in the tee pictures looks like Tjusta; the speed is acceptable as measured), the owner answered: \"I confirm!\" The gate result stands as measured and is not relabelled. Entered by the agent (Claude) from the owner's words in that session.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    }
+  ],
   "pendingOwnerApprovals": [],
   "ownerDecisions": [
     {
@@ -222,11 +262,34 @@
       "status": "regrowth-and-canopy-qualification",
       "decision": "The owner delegated these two choices. Mark verified regrowth since the laser as uncertain and keep the individual tree evidence elsewhere. Freeze matchingRule.canopyPassFraction at 0.9 for the next as-canopy round. An outline passes when its cover, edge and height pass in all player modes. Every opening and landmark must pass. Precision and recall each require 90% on the free-standing trees.",
       "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    },
+    {
+      "decidedOn": "2026-12-12",
+      "status": "release-on-the-tree-by-tree-check",
+      "decision": "Asked \"What do you recommend to do next?\", the owner was given this recommendation: release Tjusta's trees on the blind tree-by-tree check of 12 December (95.4% of the drawn trees beside play stand, 98.2% of the standing ones are drawn) and do not run another fresh test, although round r3 did not pass (10 of 14 canopy outlines where 13 are needed; two free-standing trees to score where 30 are needed). The order put to the owner: fix the driving range outline, the owner confirms the trees judged cut since the laser, then the full re-bake, the checks and the pull request. The owner answered in the words below. The gate results stand as measured and are not relabelled. The exception that publication needs is pinned to the benchmark scored on the exact staged ground once that ground is final; if its numbers differ from those put to the owner, the owner is asked again. Confirming the felled crowns, merging and deploying remain the owner's.",
+      "ownerWords": "Now do what you recommend!!!",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    },
+    {
+      "decidedOn": "2026-12-12",
+      "status": "owner-items-confirmed",
+      "decision": "The owner was asked to confirm three things for the staged ground ace4e1e1 (14,019 individually drawn trees): (1) the 196 trees judged cut since the laser scan and the 106 objects judged not to be trees stay out, as shown on the overview picture sent the same day; (2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta; (3) the speed is acceptable as measured. The steps put with the question: publish the reviewed trees to staging, re-bake every course in a full checkout, the blind course review and the rehearsal, and make pull request 289 ready. The owner answered in the words below. Entered by the agent (Claude) from the owner's words in that session.",
+      "ownerWords": "I confirm!",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    },
+    {
+      "decidedOn": "2026-12-12",
+      "status": "merge-and-deploy-instructed",
+      "decision": "Asked how much work is left until this can be released and merged to main and Cloudflare, the owner was told what remains (the official staging, the full re-bake, the blind course review, the rehearsal and the pull request), that every Cloudflare deploy from main has stopped at the course evidence gate since 6 December, and that about 2,200 held laser crowns nobody has read stay undrawn with that checklist item left open. The owner answered in the words below. Merging the pull request is done on that instruction. The evidence gate is not loosened or bypassed on it: no verdict is written for another ground and no gate rule is changed. Entered by the agent (Claude) from the owner's words in that session.",
+      "ownerWords": "So do all this until you have merged and gotten this to cloudflare. After that is done, set shutdown timer to shutdown the computer in 3 minutes.",
+      "record": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
     }
   ],
   "woods": {
     "regrowthReview": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/regrowth-review.json",
-    "rounds": [],
+    "rounds": [
+      "r3"
+    ],
     "rule": {
       "canopyMetres": 3,
       "windowHalfMetres": 8,

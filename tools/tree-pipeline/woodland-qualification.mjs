@@ -6,11 +6,18 @@ import { CANOPY_LIMITS, woodlandLimits } from './woodland-proof.mjs';
 
 // Each outline casts one vote per routing. It needs all its measurements in every
 // player mode. Openings and other controls must pass individually.
-export function verifyWoodlandFindings(proof, canopy, passFraction = 1) {
+// An owner exception that restates how many outlines passed (accepted: { passed, of })
+// releases a ground with that many passing and no fewer. Nothing else lowers the count,
+// and it lowers nothing for openings, landmarks or incomplete measurements.
+export function verifyWoodlandFindings(proof, canopy, passFraction = 1, accepted = null) {
   const strict = proof.findings.find(row => row.failures.length && (!canopy || row.treatment !== 'stand'));
   if (strict) throw Error(strict.course + ' hole ' + strict.hole + ' ' + strict.mode + ' ' + strict.feature + ': ' + strict.failures.join(', '));
   if (!canopy) return;
   if (![0.9, 1].includes(passFraction) || !canopy.length) throw Error('missing canopy or invalid canopy pass fraction');
+  if (accepted && !(Number.isInteger(accepted.passed) && accepted.passed >= 0 && accepted.passed <= accepted.of && accepted.of === canopy.length)) {
+    throw Error('the owner exception restates ' + accepted.passed + '/' + accepted.of + ' canopy outlines; this round judges ' + canopy.length);
+  }
+  const needed = Math.ceil(canopy.length * passFraction), least = accepted ? Math.min(needed, accepted.passed) : needed;
   const courses = Object.keys(proof.landmarks);
   if (!courses.length) throw Error('missing woodland player measurements');
   for (const slug of courses) {
@@ -24,7 +31,7 @@ export function verifyWoodlandFindings(proof, canopy, passFraction = 1) {
       if (rows.some(row => row.failures.length)) failed.push(id);
     }
     const passed = canopy.length - failed.length;
-    if (passed < Math.ceil(canopy.length * passFraction)) throw Error(`${slug}: ${passed}/${canopy.length} canopy outlines pass together in both views; need ${passFraction * 100}%. Failed: ${failed.join(', ')}`);
+    if (passed < least) throw Error(`${slug}: ${passed}/${canopy.length} canopy outlines pass together in both views; need ${least < needed ? 'the ' + least + ' the owner exception accepted' : passFraction * 100 + '%'}. Failed: ${failed.join(', ')}`);
   }
 }
 

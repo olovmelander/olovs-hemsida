@@ -175,7 +175,10 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   const root = repo(t), { w } = buildCandidateFixture(root, { objects: trees, groundId, playerFrame });
   assert.equal(releaseCheck(root, w).ready, true);
   const from = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  const source = readJson(from, 'course-workflows/tjusta/trees.json');
+  // The fixture is Tjusta as its retained decision of 6 December left it: on the last round that decision scored, before any exception.
+  const live = readJson(from, 'course-workflows/tjusta/trees.json');
+  assert.equal(live.ownerDecisions[0].status, 'retain-placement-gate');
+  const source = { ...live, activeRound: live.ownerDecisions[0].benchmarks.at(-1).round, ownerExceptions: [] };
   const config = JSON.parse(JSON.stringify(source).replaceAll('tjusta', w.groundId));
   const file = `course-workflows/${w.groundId}/trees.json`;
   writeJson(root, file, config);
@@ -204,7 +207,7 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
       fs.copyFileSync(safePath(from, `${source.reviewDir}/${name}`), safePath(root, `${dir}/${name}`));
     }
   }
-  const round = { ...config.rounds.at(-1), id: 'r3', methodName: 'r3-detector', sampleSuffix: '-r3' };
+  const round = { ...config.rounds.find(declared => declared.id === 'r2'), id: 'r9', methodName: 'r9-detector', sampleSuffix: '-r9' };
   config.courseSlugs = w.courses.map(course => course.slug);
   config.rounds.push(round);
   config.activeRound = round.id;
@@ -217,26 +220,26 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   };
   const mark = box => {
     const hashes = {
-      windows: save('reference-windows-r3.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
-      annotations: save('reference-annotations-r3.json', { fixture: 'synthetic independent markings' }),
-      reference: save('reference-r3.geojson', { features: marks.map(([easting, northing], i) => ({
+      windows: save('reference-windows-r9.json', { windows: [{ id: 'new', role: 'unseen', bbox: box }] }),
+      annotations: save('reference-annotations-r9.json', { fixture: 'synthetic independent markings' }),
+      reference: save('reference-r9.geojson', { features: marks.map(([easting, northing], i) => ({
         properties: { id: `reference-${i}`, easting, northing, heightMetres: 5, window: 'new', scored: true },
         geometry: { type: 'Point', coordinates: [easting, northing] },
       })) }),
     };
-    const referenceLock = save('reference-lock-r3.json', { hashes, counts: { unseen: { scored: 40 } } });
+    const referenceLock = save('reference-lock-r9.json', { hashes, counts: { unseen: { scored: 40 } } });
     const configured = loadGroundConfig(root, w.groundId);
     const ctx = { ...configured, paths: { ...configured.paths, publicDir: safePath(root, w.publicRoot) } };
     const reference = loadReference(ctx);
     const sampled = samplePlayerPopulation(ctx, reference);
     const playerPopulation = { methods: sampled.names, sha256: sampled.sha256 };
     const publishedGroundManifest = publishedGround(ctx).groundManifestUrl;
-    const detectorLockSha256 = save('detector-lock-r3.json', {
+    const detectorLockSha256 = save('detector-lock-r9.json', {
       referenceLockSha256: referenceLock, playerPopulation, populationGroundManifest: publishedGroundManifest,
     });
-    const results = { 'r3-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } };
+    const results = { 'r9-detector': { unseen: { tp: 39, missed: 1, extra: 1, precision: 0.975, recall: 0.975 } } };
     for (const name of sampled.names) results[name] = { unseen: scoreWindows(reference, sampled.methods[name], ['new']) };
-    save('benchmark-r3.json', { round: 'r3', referenceLock: hashes, detectorLockSha256, publishedGroundManifest, playerPopulation, results });
+    save('benchmark-r9.json', { round: 'r9', referenceLock: hashes, detectorLockSha256, publishedGroundManifest, playerPopulation, results });
   };
   mark(readJson(root, `${dir}/reference-windows-r2.json`).windows[0].bbox);
   assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
@@ -250,7 +253,7 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
     const rows = objects.map(r => [r.id, 'retain', r.play, r.easting, r.northing, r.objectHeightMetres, r.radiusMetres, r.subtype].join(','));
     fs.writeFileSync(safePath(targetRoot, candidates.path), [header, ...rows, ''].join('\n'));
     candidates.sha256 = fileDigest(targetRoot, candidates.path);
-    writeJson(targetRoot, `${dir}/pipeline/candidates.json`, { result: { round: 'r3' }, outputs: [candidates] });
+    writeJson(targetRoot, `${dir}/pipeline/candidates.json`, { result: { round: 'r9' }, outputs: [candidates] });
     writeJson(targetRoot, production, { vegetation: { reviewed: { candidates, scope: config.publication.scope } } });
     return candidates;
   };
@@ -260,8 +263,8 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   assert.equal(qualified.ready, true);
   const receiptPath = `${dir}/pipeline/candidates.json`;
   const receipt = readJson(root, receiptPath);
-  const groupPath = `${dir}/crown-group-review-r3.json`;
-  const groupSha = save('crown-group-review-r3.json', { groups: [{ bbox: config.publication.scope }] });
+  const groupPath = `${dir}/crown-group-review-r9.json`;
+  const groupSha = save('crown-group-review-r9.json', { groups: [{ bbox: config.publication.scope }] });
   writeJson(root, receiptPath, { ...receipt, inputs: [{ path: groupPath, sha256: groupSha }],
     result: { ...receipt.result, groupReview: groupPath } });
   assert.match(releaseCheck(root, w).errors.join('\n'), /geographically disjoint/);
@@ -275,13 +278,13 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
     assert.match(releaseCheck(root, w).errors.join('\n'), purpose === 'placement' ? /typed player draws/ : /independent qualification/);
   }
   writeJson(root, receiptPath, receipt);
-  const benchmarkName = 'benchmark-r3.json';
+  const benchmarkName = 'benchmark-r9.json';
   const passing = readJson(root, `${dir}/${benchmarkName}`);
   const excepted = structuredClone(passing);
-  excepted.results['r3-detector'].unseen = { tp: 39, missed: 1, extra: 5, precision: 0.886, recall: 0.975 };
+  excepted.results['r9-detector'].unseen = { tp: 39, missed: 1, extra: 5, precision: 0.886, recall: 0.975 };
   const exceptedSha = save(benchmarkName, excepted);
   assert.match(releaseCheck(root, w).errors.join('\n'), /precision 0.886, recall 0.975/);
-  writeJson(root, file, { ...config, ownerExceptions: [{ gate: 'held-out-precision-recall', round: 'r3', decidedBy: 'owner',
+  writeJson(root, file, { ...config, ownerExceptions: [{ gate: 'held-out-precision-recall', round: 'r9', decidedBy: 'owner',
     decidedOn: '2026-12-06', record: 'synthetic exception for this fixture', decision: 'Accept the synthetic measured false positives in the fixture.',
     benchmark: { path: `${dir}/${benchmarkName}`, sha256: exceptedSha }, measured: { precision: 0.886, recall: 0.975 } }] });
   assert.deepEqual(releaseCheck(root, w).errors, []);
@@ -293,6 +296,19 @@ test('a retained tree gate blocks final admission even with a fully qualified ma
   writeJson(sparseRoot, file, config);
   publishRows(sparseRoot, trees.slice(0, 1));
   assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements score precision 1, recall 0.025.*1 matched, 0 extra, 39 missed/);
+  // An exception may name a ground reviewed after its round was scored; that ground is held to the scores the round recorded.
+  writeJson(sparseRoot, `${dir}/${benchmarkName}`, excepted);
+  const laterGround = publishedGround({ groundId: sparse.w.groundId, paths: { publicDir: safePath(sparseRoot, sparse.w.publicRoot) } }).groundManifestUrl;
+  const exception = { gate: 'held-out-precision-recall', round: 'r9', decidedBy: 'owner', decidedOn: '2026-12-06', record: 'synthetic exception for this fixture',
+    decision: 'Accept the synthetic measured false positives in the fixture.', measured: { precision: 0.886, recall: 0.975 },
+    benchmark: { path: `${dir}/${benchmarkName}`, sha256: fileDigest(sparseRoot, `${dir}/${benchmarkName}`) } };
+  writeJson(sparseRoot, file, { ...config, ownerExceptions: [exception] });
+  assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements score precision 1, recall 0.025/, 'an exception that names no ground releases only the scored one');
+  const releasedGround = { groundManifest: laterGround, changedSince: 'Synthetic: every tree but one was removed after the round was scored.', record: `${dir}/${benchmarkName}` };
+  writeJson(sparseRoot, file, { ...config, ownerExceptions: [{ ...exception, releasedGround }] });
+  assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements draw worse on the scored plots.*1 matched, 0 extra, 39 missed/);
+  writeJson(sparseRoot, file, { ...config, ownerExceptions: [{ ...exception, releasedGround: { ...releasedGround, groundManifest: laterGround.replace(/[0-9a-f]{64}/, 'c'.repeat(64)) } }] });
+  assert.match(releaseCheck(sparseRoot, sparse.w).errors.join('\n'), /released reviewed placements score precision 1, recall 0.025/, 'another ground than the one named');
   const candidates = publishRows(root, [{ ...trees[0], easting: trees[0].easting + 10 }, ...trees.slice(1)]);
   assert.match(releaseCheck(root, w).errors.join('\n'), /released tree.*differs from its reviewed coordinates/);
   fs.appendFileSync(safePath(root, candidates.path), 'another-tree,placed\n');

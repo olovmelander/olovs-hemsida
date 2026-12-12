@@ -74,3 +74,43 @@ The six first-fairway cut stations cover 16 m in each transect, sampled every ha
 ```sh
 node tools/measure-fairway-sections.mjs --config tjustabuild/mapping/trace-config.json --controls tjustabuild/mapping/fairway-edges.json --feature tjusta-fairway-01-1 --raw-root . --out output/h1-sections.json
 ```
+
+### Release on the tree-by-tree check, 12 December 2026
+
+What a golfer sees: the trees beside every hole are placed one by one from the laser scan
+and the dated photographs, 14,019 of them inside the reviewed square where the ground
+published before held 9,248. Woods further from play stand as before.
+
+How it was decided. The fresh round r3 was opened once, on the owner's word, and did not
+pass: 10 of 14 agreed canopy outlines hold where 13 are needed, and its 15 squares hold two
+free-standing trees to score where the gate needs 30 (precision 0.4, recall 1). A second
+fresh round could only have been drawn from ground with no doubts left on it, so it would
+not have been a fair sample. Instead two blind readers read the trees beside play one by
+one on the dated source sheets: 95.4% of the drawn trees beside play stand, and 98.2% of
+the standing ones are drawn. The gate result stands as measured and is not relabelled.
+
+The owner's decisions, all of 12 December 2026 and quoted in `course-workflows/tjusta/trees.json`:
+
+- "Now do what you recommend!!!": release on the tree-by-tree check, with no new fresh round.
+- "I confirm!": the 196 crowns judged cut since the laser and the 106 judged not to be trees
+  stay out; the mix of conifers and leafy trees at the tees looks like Tjusta; the speed is
+  acceptable as measured.
+- "So do all this until you have merged and gotten this to cloudflare.": merge once the
+  re-bake, the blind course review and the rehearsal are done.
+
+The exception (`ownerExceptions`) names the round as scored and the one ground it releases,
+`ace4e1e1`. That ground must draw no worse on the round's own squares than the round
+recorded, and every accepted outline, opening and landmark must hold
+(`tree-admission.mjs`, `verifyLaterGroundPlacements`).
+
+Left open, and not hidden:
+
+- 2,211 held laser crowns were read by nobody and stay undrawn (`review-checklist.json`,
+  `holds-reviewed`). Where the audit read crowns held for the same reasons, about two in
+  three of the "crown only" ones stood (66 of 102), and almost none of the wide, low or
+  building ones (5 of 100). About 53 crown-only holds lie beside play and 508 in woodland.
+- Two or three knoll trees typed conifer look broadleaf, and three tiny records typed
+  broadleaf may be no tree.
+- No phone was measured for speed.
+
+The figures and their sources are in `woods-rule-development.json` (`release`, `freshSample`).

@@ -229,7 +229,7 @@ function renderCompactChips(ctx, list, name, outDir) {
         chip.text(2, 2, `${monthTag(campaign)} ${kind.toUpperCase()}`, [255, 255, 255], 1);
         sheet.blit(chip, x0 + j * (px + 3), y0);
       });
-      sheet.text(x0 + 2, y0 + px + 3, `${start + i + 1} H${t.heightMetres} R${t.radiusMetres} ${String(t.verdict).toUpperCase().slice(0, 10)}`, [230, 230, 230], 1);
+      sheet.text(x0 + 2, y0 + px + 3, `${start + i + 1} ${playLabel(t)}H${t.heightMetres} R${t.radiusMetres} ${String(t.verdict).toUpperCase().slice(0, 10)}`, [230, 230, 230], 1);
     });
     const out = path.join(outDir, `compact-${name}-${String(start / perSheet + 1).padStart(2, '0')}.png`);
     fs.writeFileSync(out, sheet.png());
@@ -239,8 +239,23 @@ function renderCompactChips(ctx, list, name, outDir) {
   return written;
 }
 
+/** Review possible overlaps with play first. Distance never changes a verdict. */
+export function orderScreens(screened, holes) {
+  return screened.map(t => {
+    let nearHole, edgeMetres = Infinity;
+    for (const { number, line } of holes) {
+      const edge = lineDistance(t.easting, t.northing, line) - (t.radiusMetres ?? 0);
+      if (edge < edgeMetres) { nearHole = number; edgeMetres = edge; }
+    }
+    return { ...t, nearHole, edgeMetres };
+  }).sort((a, b) => Number(b.verdict === 'unreviewed') - Number(a.verdict === 'unreviewed') ||
+    a.edgeMetres - b.edgeMetres || a.key.localeCompare(b.key));
+}
+
+const playLabel = t => t.nearHole == null ? '' : `HOLE ${t.nearHole} ${t.edgeMetres.toFixed(1)}M `;
+
 /** Chips of every felling-screened and pole-like crown (cache only). */
-function renderScreens(ctx, names = ['felling', 'poles', 'holds']) {
+function renderScreens(ctx, holes, names = ['felling', 'poles', 'holds']) {
   const mosaics = { leafOff: loadMosaic(ctx, ctx.leafOff.key), presence: loadMosaic(ctx, ctx.presence.key) };
   const outDir = ctx.paths.reviewPanels;
   fs.mkdirSync(outDir, { recursive: true });
@@ -248,10 +263,10 @@ function renderScreens(ctx, names = ['felling', 'poles', 'holds']) {
   for (const [name, file, colour] of [['felling', 'felling-screen.json', [255, 80, 80]], ['poles', 'pole-screen.json', [80, 200, 255]], ['holds', 'hold-screen.json', [255, 160, 0]]].filter(([n]) => names.includes(n))) {
     const source = path.join(ctx.paths.candidates, file);
     if (!fs.existsSync(source)) continue;
-    const screened = JSON.parse(fs.readFileSync(source, 'utf8')).sort((a, b) => (a.verdict === 'unreviewed' ? 0 : 1) - (b.verdict === 'unreviewed' ? 0 : 1) || a.key.localeCompare(b.key));
+    const screened = orderScreens(JSON.parse(fs.readFileSync(source, 'utf8')), holes);
     for (let start = 0; start < screened.length; start += 12) {
       const page = screened.slice(start, start + 12);
-      const rows = page.map((t, k) => chipRow(ctx, mosaics, { ...t, radiusMetres: t.radiusMetres || 2 }, start + k, `${start + k + 1} ${t.key} H${t.heightMetres} R${t.radiusMetres} VERDICT ${String(t.verdict).toUpperCase()}`, colour));
+      const rows = page.map((t, k) => chipRow(ctx, mosaics, { ...t, radiusMetres: t.radiusMetres || 2 }, start + k, `${start + k + 1} ${t.key} ${playLabel(t)}H${t.heightMetres} R${t.radiusMetres} ${String(t.verdict).toUpperCase()}`, colour));
       written.push(...writeSheets(rows, path.join(outDir, `screens-${name}-${String(start / 12 + 1).padStart(2, '0')}.png`)));
     }
     /* the same crowns, numbered alike, as compact native chips with the displaced top */
@@ -329,14 +344,18 @@ export async function run(ctx, options) {
     const { preparePhotoConflictReview } = await import('./photo-conflict-review.mjs');
     return preparePhotoConflictReview(ctx, candidates, options.tree);
   }
+  if (options.only === 'top-loss') {
+    const { prepareTopLossReview } = await import('./top-loss-review.mjs');
+    return prepareTopLossReview(ctx, candidates, options);
+  }
   const only = options.only ? options.only.split(',') : ['spots', 'types', 'screens', 'mix'];
   const written = [];
   if (only.includes('spots')) written.push(...renderSpots(ctx, candidates));
   if (only.includes('types')) written.push(...renderTypePanels(ctx, candidates));
-  if (only.includes('screens')) written.push(...renderScreens(ctx));
-  else if (only.includes('holds')) written.push(...renderScreens(ctx, ['holds']));
   const { groundCourses } = playGeometry(ctx);
   const holes = groundCourses.flatMap(c => (c.geometry.holes || []).filter(h => Array.isArray(h.line) && h.line.length >= 2).map(h => ({ slug: c.slug, number: h.n ?? h.number ?? h.hole, line: h.line })));
+  if (only.includes('screens')) written.push(...renderScreens(ctx, holes));
+  else if (only.includes('holds')) written.push(...renderScreens(ctx, holes, ['holds']));
   const mix = speciesMix(ctx, candidates, holes);
   const mixPath = ctx.reviewFile('species-mix.json');
   if (only.includes('mix')) { fs.writeFileSync(mixPath, JSON.stringify(mix, null, 1) + '\n'); written.push(mixPath); }

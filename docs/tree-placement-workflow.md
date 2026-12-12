@@ -53,6 +53,8 @@ Generate all review windows from the same unedited detector run. Record a group 
 
 Use `candidates --population-root <staged-public> --group-review <decision-file>` to apply the decisions against the same registry the compiler will replace. Use the existing cache and review-directory options to keep development runs separate. Course Doctor replays the locked population on the fresh evaluation plots in both players at final admission. Tjusta’s first trial removed two extras on 230 development crowns. [Tjusta decisions](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/development-crown-group-merges.json)
 
+For a measured width correction or a missed laser top, use the optional `fits` in the same file. Pin the laser patch and both dated photos. Record individual losses in the existing hold or felling review. Rebuild from `candidates.csv` without editing it. For private map checks, pass `--public-root <trial-public>` to `tools/bake-map-tree-placement.mjs` for both the bake and `--check`.
+
 **Rules the pipeline enforces.**
 
 - Lantmäteriet's laser and photos, and since 25 November 2026 (the owner's decision) also
@@ -66,7 +68,21 @@ Use `candidates --population-root <staged-public> --group-review <decision-file>
 - The held-out gate is fixed at 90% precision and recall on at least 30 unseen
   crowns. A failed gate stays failed; publication needs an owner exception in
   `trees.json` that pins the benchmark's SHA-256. A scored held-out sample is never
-  tuned on again: a changed detector needs a new round and a new sample.
+  tuned on again: a changed detector needs a new round and a new sample. On a round
+  that judges woods as canopy, an exception accepts failed outlines only when it
+  restates them (`measured.canopyOutlines: { passed, of }`, since 12 December): the
+  release then needs that many outlines passing in every view and no fewer, and every
+  opening and landmark still has to pass. An exception that restates none accepts none.
+  An exception releases the ground its round scored. Where the trees were reviewed
+  further after the round (held crowns read one by one, a surface corrected), the
+  exception names the ground it releases and the record of what changed
+  (`releasedGround: { groundManifest, changedSince, record }`, since 12 December). That
+  ground's trees are no longer the frozen ones, so the replay cannot be byte for byte:
+  instead the released trees and both players must draw no worse on the round's own
+  plots than the pinned benchmark recorded for the players (as many matched, no more
+  missed, no more extra). A ground no exception names is refused as before. Prefer
+  scoring the round last; this is for a round whose ground beside play has since been
+  read, where a new round could only be drawn from the easy ground that is left.
 - Every stage writes a receipt with the hashes of what it read and wrote
   (`<reviewDir>/pipeline/`); publication refuses outputs changed since.
 - Publication goes to a staging root. Adoption into `apps/golf/public`, the
@@ -261,6 +277,7 @@ The [Johannesberg review of 2026-11-08](../geo_data/course-v2/johannesberg/veget
    - The residual stand field covers only the canopy no detected or recovered crown claims.
    - Tiles outside the reviewed scope keep their chunks byte for byte.
    - The production workflow's equivalent is `reviewMode: "reviewed-candidates-v1"`.
+   - A surveyed tree the table retains (`surveyed-baseline`) must restate its record. The record is the baseline generation's, or, when the tree was surveyed after that generation was published, the one in the candidates stage's `surveyed-records.json`: pin it as `vegetation.reviewed.surveyed` (`--surveyed` on the command line). Tjusta's five surveyed trees on holes 1 to 3 came that way (12 December 2026); its baseline is the published generation, whose trees outside the reviewed square are kept.
 8. **Runtime** (`v2-vegetation.mjs`). A typed record draws a species of its type. An unknown record and the stand field keep the course's rule (or the engine's conifer-led background), never a broadleaf fallback. `woodland` records are thinned by ID at low quality, at the stand field's keep share of 0.55.
 
 **Reference protocol.**
@@ -469,6 +486,8 @@ Preserve the existing runtime object and stand chunk formats. Store detailed dec
 
 Use the current species/type asset families first. Match height, crown width, spacing and group structure before commissioning new meshes. Where species is uncertain, label the asset choice as a visual/type default. Use identifiable dated photographs or stronger inventory evidence for signature-tree appearance; RGBI alone is not a botanical inventory. Changing assets is a separate visual comparison with its own LOD, shadow, wind and low-quality checks.
 
+When a course supplies a tree selection rule in its scenery module, keep `SPECIES_RULES` and `speciesCount` in `map-trees.mjs` in sync. Include the course in the existing comparison in `map.test.mjs`. The placement check uses the map rule for both draws, so it can miss a difference in tree shape. Check one clearly visible group from the same camera in both players.
+
 ## 7. Compile an isolated comparison and verify the result
 
 Compile into a new staging public root with the frozen terrain/surface/routing dependencies, root/catalogue and matching source evidence. Existing commands that default to `apps/golf/public` are publication commands, not preview commands. Do not run them against production during a local pilot. Shared-ground changes must re-emit every affected routing against the same ground generation.
@@ -577,6 +596,10 @@ For a new independent round, use `--population-root PUBLIC_DIR` with both `--sta
 
 ## Quick review of individual trees beside play
 
+The existing `--stage review --only screens` sheets show pending decisions first, ordered by distance from the crown edge to the nearest playing line. A negative distance means the crown overlaps the line in plan. Use this to choose a view to check. Keep decisions keyed by coordinates, since the sheet order changes as reviews close.
+
+When the screens hold hundreds of crowns, clear them in one sitting with two blind readers instead of one crown at a time. Draw each screened crown on one coded sheet (its own laser crown in the leaf-off and newest photos), shuffle both screens together with a few controls (trees a reading already found gone, and drawn slim trees with no hold), and give each batch to two readers who see only the sheets: not the game, not the key, not which screen a sheet came from, not each other. Write the rule down first: a verdict stands when both readers give it and at least one with medium or high confidence, and everything else, dead wood included, is entered as `unclear` and stays held. Enter the verdicts in `felling-review.json` (`absent`, `structure`, `present`, `unclear`) and `pole-review.json` (`tree`, `not-tree`, `unclear`) with each sheet's box, photo pins and laser patch pin; a verdict lifts only its own screen. At Tjusta on 12 December 2026 sixteen readers read 375 sheets and agreed on 338. Of 355 screened crowns 72 are trees, 34 are gone, 93 never were trees and 156 stay held; all eight known-gone controls were read gone and none of twelve drawn controls was read gone or as no tree. The candidate stage then ran to its end for the first time, with 66 more trees drawn. A verdict on one screened crown spends no ground: a later fresh sample may hold such a crown, as long as its windows are drawn by a rule that never reads the sheets or their verdicts.
+
 After compiling a candidate, run Course Doctor against its public directory and matching tree cache. It uses the ground’s registered historical and recent photos and the segmented laser canopy already prepared by the pipeline.
 
 ```sh
@@ -605,7 +628,7 @@ Dense forest is drawn by rule and judged as forest, by its cover, height and edg
 | Uncertain ground | Closed on the laser and not standing on the photo: logged or thinned since the scan. |
 
 - **`woodland-review<suffix>.json`** is the woodland review `candidates` reads, with `purpose: "placement"`. Each wood is a `stand` polygon in a patch marked `drawnBy: "rule"`. Landmarks, surveyed trees, single trees a person confirmed and hand-read areas are cut out. The openings and unresolved strips of an earlier hand-read review (`woods.handRead`) are kept beside the rule's woods; its hand-drawn stands are not.
-- **`uncertain-ground<suffix>.json`** holds the uncertain ground as polygons. Nothing reads it to draw: the trees there are drawn as before. No free source says which of them survive.
+- **`uncertain-ground<suffix>.json`** holds the uncertain ground as polygons. Nothing reads it to draw: the trees there are drawn as before, less those the candidate stage's own photo checks hold. No free source says which of the rest survive tree by tree. On Tjusta two blind readers looked at 50 randomly chosen trees drawn on this ground (12 December 2026): of the ones they could settle, about four in five stand. A rule that held every tree whose own crown top had left the newest photo was tested on the same sample before it was adopted and would have dropped two living trees for each felled one (pale sunlit pine tops fall under the photo's vegetation contrast), so there is no such rule. Beside play, let two readers decide instead: [the top-loss review](#trees-beside-play-that-left-the-newest-photo).
 
 Every setting of the rule is stated in the ground's `trees.json` (`woods.rule`), with `woods.chosenBy` saying what evidence fixed it. Fix the settings on ground whose status a person named and on a hand-drawn edge, never on a tree score. [Tjusta's record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) shows the method: counting shadow as canopy was the only photo test that separated its standing sites from its logged plots, and the fringe is the one whose edge lies nearest the wood drawn by hand.
 
@@ -633,6 +656,79 @@ Replay the 22 spent Tjusta plots with `node tools/tree-pipeline/tjusta-canopy-de
 
 The scorer uses the frozen ambiguity boxes and typed player draws. It traces connected groups and measures canopy edges with surrounding laser and player geometry. Cover uses the observed cells in each 20 m block of the original window. The dated uncertain-ground mask excludes cells from cover and edge measurements. A boundary against uncertain ground supplies no observed woodland edge. A plot with no measurable edge stays unresolved. The output also counts all previously scored marks outside the estimated canopy, including historical group marks that the laser proxy leaves outside.
 
+### Compare complete canopy groups on any course
+
+Use the same set of previously studied groups for both builds. Give the reader only dated, approved photo and laser panels. Freeze the outlines, height evidence and ambiguous areas before looking at the game. Keep partial edges, uncertain groups and groups without measured height in the review notes. Retain every complete measurable group in the comparison, including failures.
+
+Run the following command twice, once against each private build. Use a separate output file for each run.
+
+```sh
+node tools/course-doctor.mjs --ground GROUND --canopy-development SET.json --public-root STAGE/public --laser-rasters STAGE/rasters --json
+```
+
+Use the [Tjusta development set](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/canopy-development-extended.json) as an example. Set `schemaVersion` to 1, `purpose` to `development` and `groundId` to the physical ground. Each entry in `outlines` gives the relative `source` file, its `sha256`, and the selected `features` by ID. Use the dated woodland patch format below with `completeCanopyOutline` and `independentHeight`. An optional `independentReading` pins a separate source reading. Use a new set file when expanding the comparison so the earlier set remains reproducible.
+
+Read each routing separately. A group passes when map, detailed and low detail all meet the existing cover, two-way edge and height limits. The percentage of the outline covered by crowns is descriptive. The cover test uses mean absolute error across 20 m blocks. Compare the same set and ground hashes against the intended build. Omit `--json` for a short report. Use `--check` to flag **any** failed development group in a script. Release sampling and thresholds remain separate.
+
+- Inspect the worst gaps and overhangs in both directions. Each location is a one-metre cell centre in EPSG:3006. Crown IDs refer to the nearest drawn rim, including ties. An individual outlier can exceed the limit even when the 95th percentile passes.
+- With `--laser-rasters`, the report verifies the cached point bytes against `points.json` and scans them once. For gaps along the source edge, it looks within the edge tolerance, inside the photographed group and outside all submitted crown discs. It records the highest positive return and lists all returns of at least 3 m as easting, northing and height above ground. Check dates, source pins, neighbouring segments and the photo before interpreting them. A high return may be a branch. Omit this option when the raw cache is unavailable.
+- For alignment checks, supply `planeMetres`, `displacementPerMetre` as east and north offsets, and `sensitivityMetres` as alternative heights in the patch's `reading`. The report shifts the photo trace by the nominal height minus the alternative height times the offsets. It keeps the laser and player geometry fixed and flags a clipped trace. Only the original reading counts.
+- Confirm visibility at golfer height from the playing line. Match both cameras across builds. Hide just the candidate within one session, repeat and restore it to distinguish its effect from unrelated rendering changes. Keep source pixels and captures private. A local recovery stays local until other sites support a shared placement rule.
+
+Read `alignmentSummary` alongside the nominal result. A stable group passes on every supplied plane in all modes. A sensitive group passes at the nominal height but fails at least one alternative. An incomplete comparison lacks an alternative or reaches the survey boundary. Nominal failures stay separate. Never replace the frozen alignment with the best one after viewing the results. Always report the sampled area and covered fraction for small plantings. A few occupied cells can satisfy the block tolerance while leaving much of the polygon uncovered.
+
+### Compare trees near every playing line
+
+Run this read-only check on a staged course. It reads the published routing, verifies the course, ground and routing hashes and compares both players with low detail. No photos or fresh sampling are needed.
+
+```sh
+node tools/course-doctor.mjs --ground GROUND --tree-corridors --public-root STAGE/public --json
+```
+
+Each routing has its own holes and camera positions. The report follows every bend, includes crown discs reaching within 30 m of the line and lists overlaps and differences in either direction. A negative clearance means the projected crown crosses the line. Distances are horizontal. They cannot establish a blocked shot or a tree's visibility. A routing can also cut across woods at a dogleg. Use the real aiming guide, inspect the overhead view and check from the tee or the closest playing position. Low detail can thin woodland representatives. Investigate missing individuals separately.
+
+Start with what a golfer will notice. Serve the reviewed build at BASE and run the detailed player's normal guide from every tee, including forward tees off the routing line. Use the course slug for each layout.
+
+```sh
+node tools/check-spellinje.mjs BASE STAGE/guide-hi --course SLUG
+node tools/check-spellinje.mjs BASE STAGE/guide-lo --course SLUG --quality lo
+```
+
+In `audit.json`, check missing routes first, then starts shifted within the teeing area. A playable route needs a target, clear shots and allowed landings with the default bag. Check the same tees in the map and look back from the mark if foliage hides the view. A tree can be behind the player and in front of the camera. Compare rendered widths with the source-supported crown radii before changing placement. For courses with reviewed widths, the scenery export `useMeasuredCrownWidths` lets the detailed player use the map's width scale and move an obstructed camera to the mark. Compare the views and rerun both tiers before enabling it.
+
+Keep the placement benchmark separate. Check isolated trees, landmarks and open gaps along the shots against dated sources. Judge connected woods by cover, edge and height. Neither view agreement nor a clear route establishes individual-tree precision.
+
+For matched captures, keep the same routing hash, eye, aim, terrain-relative heights, lens and lighting. The suggested tee camera starts 1.7 m above the first routing vertex and looks toward the first bend, up to 110 m away. It represents the route start, which can differ from a tee marker. The overhead camera frames the tee-to-pin chord. Check framing on curved holes. Save the served ground hash with each capture. `--check` propagates course quality errors. Line overlaps are advisory.
+
+When a trial changes precision, call `scoreWindows` with `explain: true` to see the assignment made by the scorer, including matches to unscored marks, missed references and counted extra draws. The Tjusta practice replay also accepts `--explain`. Compare against unchanged references before reviewing a local change. Do not edit a mark, omit a confirmed tree or change a threshold to improve a historical score.
+
+### Check a disputed group against older flights
+
+For a previously studied window, use the Lantmäteriet imagery STAC to select the dated `orto-*` features covering it. The optional archive reader accepts separate three-channel RGB and colour-infrared products. Keep them out of the four-band analysis cache. Never compute a vegetation index by combining separately processed products.
+
+Make a private plan containing `groundId`, `sites` (an object mapping short labels to [west, south, east, north] in EPSG:3006), `metresPerPixel` for display, and `items` (the complete selected STAC features). Each item must cover all the selected windows. Split plans by tile when needed. Use one product per type and date. The first run writes a fresh private directory. Omit the fetch flag to verify the plan, tile bytes and rendered panels offline.
+
+```sh
+node --env-file=.env tools/tree-pipeline/archive-panels.mjs PLAN.json PRIVATE_DIR --fetch
+node tools/tree-pipeline/archive-panels.mjs PLAN.json PRIVATE_DIR
+```
+
+Give the reader the source panels, dates and scales without game markers. Keep observations separate from interpretation. The images use the ground plane without a crown correction. A finer display pitch magnifies native pixels. Compare stable features outside the disputed area before matching tops between flights. A pale limb, changing shade or disappearing foliage cannot by itself establish an absent trunk.
+
+### Collect a field reading without showing the predicted count
+
+Use the JSON output of `--tree-corridors` from the exact candidate plus the existing verified orthophoto cache. Make a private request with `groundId`, `courseName`, `campaignKey` from the ground config and a `sites` array. Each site has a unique short `id`, a `course` slug, `hole` number, `centreEN` in EPSG:3006, a `title` and a neutral `note` identifying a landmark. Use an approximate group centre. Omit predicted stem counts and individual coordinates.
+
+```sh
+node tools/tree-pipeline/field-review.mjs locate REQUEST.json ROUTES.json RAW_CACHE NEW_DIR
+node tools/tree-pipeline/field-review.mjs check NEW_DIR/sites.json RETURNED.json
+node tools/tree-pipeline/field-review.mjs check NEW_DIR/sites.json RETURNED.json ORIGINAL_PHOTOS
+```
+
+The `locate` command verifies the selected campaign and generates two north-up locators per site, a pinned plan and a self-contained `field.html`. The HTML can be copied alone to an offline device or printed. To regenerate it from unchanged locators, use `field-review.mjs prepare NEW_DIR/sites.json NEW_FILE.html`. All images, notes and plans stay private.
+
+Record each group from two directions. A clear count of zero differs from hidden bases. Save the notes before closing the page. Reopen the downloaded JSON to continue. Linked photos stay on the device. Only their filenames, sizes and checksums are saved. The optional photo directory lets the checker verify those files. The check ties the notes to the plan, build and hole. A `review` result means the observations are ready for a person's inspection. No result edits a candidate, changes the historical reference, or authorises release.
+
 ### Hand-read woodland
 
 Use individual records for distinguishable crowns, including leaders inside forest. A reviewed stand describes continuous canopy whose internal crowns cannot be separated. Draw its outline in EPSG:3006 and cut out distinct trees, skyline landmarks and glades. Mark a photographed clearing as `open` and mark conflicting evidence as `unresolved`. An earlier laser scan on its own cannot establish that woodland survived a later harvest.
@@ -645,6 +741,49 @@ Use individual records for distinguishable crowns, including leaders inside fore
 Tjusta’s pilot covers holes 9, 10 and 11 and separately replays the hole 1 landmarks. [Source polygons](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-pilot-r2.json) · [Measured results in both players](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-development.json)
 
 For qualification, freeze a separate `woodlandQualification` file reference (`path`, `sha256`) in the round's reference annotations. The file uses the dated patch format with `purpose: "qualification"`. Include a complete canopy outline and named opening in fresh evaluation windows. Its `readings` array pins two independent files with the same source bounds and dates, each recording its own `reader`, observations and `purpose: "source-reading"`. Record how the readers resolved differences in `reconciliation`. Set `limits.coverErrorPoints`, `edgeMetres`, `heightMetres` and `heightFraction` with a `rationale` based on registration and reader agreement. The candidate builder uses a separate review with `purpose: "placement"` for production. Admission rechecks the frozen inputs, actual player measurements, protected controls and original placement gate.
+
+### A fresh round read by two blind readers
+
+A release round does not need days of tracing. On Tjusta round r3 (12 December 2026) took about 25 minutes of reading and under a minute of scoring. Its scripts are private to that ground for now; the steps are the method.
+
+1. **Write the rules first.** One for how the windows are drawn, one for how two readings become one reference. Fix every threshold before any window is drawn.
+2. **Draw the windows by seed.** A 40 m lattice near play, clear of every earlier plot and of every box a person or reader examined, stratified by what the laser shows (free-standing, edge, closed). Data extents (photo and laser fetch bounds, raster windows) are not examined ground: list what counts as examined explicitly, or every square is excluded.
+3. **Declare the round** (`reference-windows<suffix>.json` with `woods: "as-canopy"`, the earlier round's plots as training only) and run `--stage reference --prepare --native` for the numbered laser tops.
+4. **Give two readers a window, each alone, the dated sources only**: the laser as hillshade and height, both photos in colour and infrared, one picture a panel at 0.05 m a pixel, with a 5 m grid and the numbered tops. Each gives single trees (by top number), a loose line round every place where crowns touch, tops gone or never trees, one open rectangle, and boxes for what cannot be settled.
+5. **Join mechanically.** The readers say which ground is canopy and the laser draws its edge: a reader's line off a grid is good to 2 m, half the edge limit. A connected piece of the laser's canopy is an outline when each reader's line holds 80% of it, and disputed (an ambiguity box) when they differ. A single both gave is a reference crown; one only one gave is unscored. An opening is the overlap of both open rectangles.
+6. **Rehearse the whole chain on spent plots** with made-up readings in a scratch review folder (declare, prepare, join, freeze, tune, score, gate, canopy proof). On Tjusta three rehearsals found three faults in the joining rule before any fresh panel existed.
+7. **Run once**, report each reader's reading scored alone beside the result, and treat the squares as examined ground afterwards.
+
+What Tjusta's round showed, to carry into the next one on any ground:
+
+- **Measure the reference height the way the drawing is measured.** The canopy proof reads the drawn height from the tree tops whose crowns reach the outline. A reference taken as the 95th percentile of every 1 m cell sits 0.2 to 3.8 m below the same wood's tree tops, and failed three outlines whose trees stand at the laser's own heights. Take the laser's tree tops inside the outline.
+- **Low and new canopy has no laser outline.** Where both readers draw canopy and the old laser has nothing at 3 m (scrub grown since the scan, groups of 3 to 4 m), make the ground unscored. Left to be counted tree by tree, every drawn tree there is an extra, although the readers saw trees and were told not to list them.
+- **A wood that fills its window has no edge to judge.** The proof fails an outline that shows no edge. Record such a piece as unresolved and report its cover.
+- **Squares do not measure single trees where trees stand in groups.** Ten squares the laser called free-standing held two scored single trees; the readers read the rest as small groups of touching crowns. The gate needs 30. To score single trees, sample trees: draw laser crowns at random beside play, drawn and held alike, and let two blind readers say what stands at each ([the top-loss sheets](#trees-beside-play-that-left-the-newest-photo) are the same instrument).
+- **Closed woods read thinner than the laser's canopy.** The two closed squares drew 84 and 88% cover, with holes between drawn crowns more than 4 m inside the canopy. That is the woods rule's thinning, not a reading fault.
+
+[The round's record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) (`freshSample`).
+
+### Check the trees beside play one by one
+
+Where trees stand in groups, squares hold too few single trees to score. Sample trees instead. It says two things a golfer cares about: do the trees the game draws stand, and are the standing trees drawn. On Tjusta (12 December 2026) it took an afternoon, nearly all of it readers' time. Its scripts are private to that ground for now.
+
+1. **Write the rule first**: the population, the sample sizes, the seed, how two readings become one verdict, and what a verdict may change. Add later steps to the same file before their sheets are drawn.
+2. **Count the population.** Every laser crown of 3 m and taller within 90 m of a hole line or practice area, less the ground a person already read. Count the held crowns by hold reason before drawing a sheet.
+3. **Sample the drawn trees and read every held one.** Tjusta drew 80 of 2,118 drawn trees by seed and all 178 held crowns. Mix in controls two readers already settled, half known gone and half known standing.
+4. **Two blind readers a sheet**, as for [the top-loss sheets](#trees-beside-play-that-left-the-newest-photo): one laser crown on both dated photos, coded, with no word on whether the game draws it. A verdict stands when both give it and one with medium or high confidence. Everything else is unclear and changes nothing.
+5. **Report both shares with the unsettled sheets counted against you as well**, and the controls. Tjusta: 95.4% of the drawn trees stand (62 of 65 settled; 77.5% if every unsettled sheet counts against the drawing) and 98.2% of the standing trees are drawn. No control came back the wrong way.
+6. **Enter the agreed verdicts in `hold-review.json`** with each sheet's box, photo pins and laser patch pin. A photo reading lifts only a photo hold. A crown held because it stands on a mapped building or played surface stays with that rule.
+
+What Tjusta's check showed, to carry to any ground:
+
+- **Read holds by reason.** A crown whose own disc disagrees with the wide disc ("crown-only") was a standing tree two times in three, and a crown held over a played surface ten times in eleven. A wide-disc conflict, low vegetation, a mapped building and a structure suspect together were standing trees 5 times in 106. Read the first two and leave the rest held.
+- **On logged ground, read the crown-only holds beside play.** Of 115 on Tjusta, 45 stand, 43 of them trees of 15 m and more, nearly all left as a screen along one hole. The same hole had lost 13 drawn trees to the top-loss review: both readings are needed where a wood was thinned.
+- **A tall laser crown may now be a small tree.** Where a 20 m tree was cut, a 3 m tree can stand in its ring and two readers will rightly call it standing. Look once more at every released crown of 15 m and more whose notes speak of a small tree, a sapling or a stump, and keep it held when the newest crown and shadow are plainly smaller. Tjusta withheld three.
+- **Several standing trees held on one played surface mean the surface is wrong.** Ten of Tjusta's stand 4 to 24 m inside the driving range's outline, which runs straight across a rocky knoll and a wood edge. Redraw the outline; do not add a way round the rule. Redrawn the same night from both photos ([its record](../geo_data/course-v2/tjusta/acquisition/range-field-east-edge.json)): all ten are drawn. A blind look at 0.125 m a pixel passed a rim that a second look on a close-up at 0.04 m a pixel put 1 to 2 m out, so give the reviewer a close-up of every stretch the trees depend on.
+- **Say what the check cannot see**: trees the laser never separated or that grew since the scan, duplicates, positions and heights, and every tree the readers could not settle (179 beside play on Tjusta).
+
+The check measures the drawing. It does not pass a gate that a fresh round failed, and it is not an acceptance. [Its record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) (`golferViewDevelopment.auditReview`).
 
 ## Trees inside fairways
 
@@ -688,3 +827,31 @@ For an obvious single, record its position and two dated photo readings in the e
 On recently logged ground, run `node tools/tree-pipeline.mjs --ground GROUND --stage review --only spots --tree ID` against the candidate cache. The RGB panels show the ground without marks. Yellow dots in the infrared panels locate the upper two metres of the tree's historical laser crown in each photograph. Cyan marks the placement. Read the crown shape, shadow, neighbouring trees and the registration quality together. On Bro Hof even a lamp post had one green sample. When the evidence resolves a removal, copy the panel's bounding box, photo fingerprints and laser patch fingerprint into its existing spot decision. A rebuild checks all three inputs. Keep the photos in the private cache.
 
 When Course Doctor flags a crown over a photographed opening, hold the overhead camera still in each player and compare the tree shown, hidden and restored. A second view from the tee or fairway shows whether that crown affects the golfer's sightline. If the local photo alignment was estimated from nearby survey blocks, recheck the upper laser returns with those measured alignments. After a source-supported correction, replay the openings and landmarks and inspect the rebuilt view for foliage from neighbouring trees. [Tjusta hole 10 review](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json)
+
+### Trees beside play that left the newest photo
+
+Where a wood beside play was thinned after the laser scan, a felled tree can pass the photo rule on its neighbours' foliage, because the rule reads a wide disc. After building candidates, run:
+
+```sh
+node tools/tree-pipeline.mjs --ground GROUND --stage review --only top-loss
+```
+
+It measures every detector tree, drawn or held, whose crown edge is within 30 m of a hole line (`--reach METRES`), and chooses a drawn tree on any of three signs:
+
+- under a quarter of the top two metres of its own laser crown is still on vegetation in the newest photo;
+- it cast a shadow of its own in the leaf-off photo and casts none now;
+- its wide disc has neither foliage nor shadow (a tree too small for the first two).
+
+The queue (`top-loss/ROUND/queue.json` in the cache) lists the measured trees nearest play first, with the ones it could not measure. It takes a minute. If it chooses no drawn tree, stop there.
+
+The measurements never decide a tree. At Tjusta 13 of the 58 trees whose top read as lost were standing and three more stood dead. Add `--sheets NEW_DIR` to write one coded sheet a tree: both dated photos, a ring where the crown top projects, infrared with the upper laser cells, the laser height and a wide view. Controls the screen did not choose are mixed in, and the key stays in the cache. Give each batch folder to two readers who see nothing else: not the game, not the queue and not each other. Each writes one file:
+
+```json
+{ "batch": "A", "reader": "reader1", "readings": { "T001": { "verdict": "present | absent | standing-dead | unclear", "confidence": "high | medium | low", "note": "what is at the mark" } } }
+```
+
+`--only top-loss --readings a.json,b.json,...` joins them. A drawn tree leaves the drawing only when both readers call it absent and a held tree returns only when both call it present, at least one of them with medium or high confidence. A split, a doubt and a tree standing dead change nothing. `--apply` enters the supported decisions in `hold-review.json` with the sheet's box, photo pins and laser patch pin, which the candidate stage checks on every rebuild. Report the controls with the result. The sheet views are examined ground afterwards, so keep a fresh release sample clear of them.
+
+At Tjusta on 12 December 2026 the queue chose 91 of 721 drawn trees. Two readers a batch read 164 sheets and agreed on 135. 24 drawn trees left the drawing: 13 along hole 11's thinned edge and one on the 10th tee, where a tee was built after the scan. One held tree returned, nine holds closed, six trees were found standing dead and stay as they were, and none of 41 live controls was called absent. [The reading and its rule](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json)
+
+A whole tree can be missing for the opposite reason. The sparse recovery places laser returns of 3 m and more that no detector crown claims only where the newest photo shows a crown, and a tree in its neighbours' shade reads as no vegetation. `unresolved.json` lists these objects with their returns and cells. One with dozens of returns beside play is worth a sheet of its own, read by two people as above. When both find it standing, enter it as a reviewed recovery in the crown-group review's `fits` (the candidates stage's `--group-review` file): a site with its `bbox`, laser patch pin, photo pins and note, and one tree with the next free `id`, its `peakENH` (the object's highest return), a `boxEN` round its laser crown, its `type` and the crown's `areaM2` from the laser cells. The candidate stage checks the pins and the peak on every rebuild and numbers it after every other tree, so no existing id moves. Tjusta's 12 m pine in front of the 10th tee (73 returns, 35.5 m2) is the first whole tree entered this way. Canopy the newest photo shows with no laser return stays unplaced, since a photo gives no height.

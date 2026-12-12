@@ -36,6 +36,7 @@ import { bearingOf, contourInterval, elevationProfile, greenNumbers, groupBunker
 import { canopyAlpha, catalogueFor, createTreeRules, plantTile, SPECIES_RULES, speciesCount, TREE_FLOATS } from './map-trees.mjs';
 import { createFarBlocker, createFarSample, FAR_FOREST, farForestCells, farSpacing, pictureSampler, plantFarCell, readForestPicture } from './map-far-forest.mjs';
 import { species as angsoSpecies } from '../engine/scenery/angso.js';
+import { species as tjustaSpecies } from '../engine/scenery/tjusta.js';
 import { species as veckefjardenSpecies } from '../engine/scenery/veckefjarden.js';
 import { species as visbySpecies } from '../engine/scenery/visby.js';
 
@@ -647,11 +648,13 @@ describe('planting trees', () => {
   it('keeps each course\'s species rule exactly as the simulator has it', () => {
     const ring = [[-10, -10], [10, -10], [10, 10], [-10, 10]];
     const RES = [{ ring, bb: { x0: -10, z0: -10, x1: 10, z1: 10 } }];
-    const originals = { angso: angsoSpecies, veckefjarden: veckefjardenSpecies, visby: visbySpecies };
+    const originals = { angso: angsoSpecies, tjusta: tjustaSpecies, veckefjarden: veckefjardenSpecies, visby: visbySpecies };
     for (const [ground, original] of Object.entries(originals)) {
       for (let k = 0; k < 400; k++) {
-        const input = { r: (k * 0.6180339) % 1, h: k % 60, x: k % 2 ? 0 : 50, z: 0, ringSD, RES, extended: k % 3 > 0 };
-        expect(SPECIES_RULES[ground](input), ground).toBe(original(input));
+        const input = { r: (k * 0.6180339) % 1, h: k % 60, x: k % 2 ? 0 : 500, z: 0, ringSD, RES, extended: k % 3 > 0 };
+        const expected = original(input);
+        expect(SPECIES_RULES[ground](input), ground).toBe(expected);
+        expect(expected, ground).toBeLessThan(speciesCount(ground));
       }
     }
     expect(speciesCount('veckefjarden-korthalsbanan')).toBe(5);

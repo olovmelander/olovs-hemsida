@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-12",
+ "selection": "Keep the original three groups intact. Include every additional complete, measurable group from the blind reading in A through H. Partial and height-limited observations remain documented separately. These sites are for development only.",
+ "outlines": [
+  {
+   "source": "bounded-canopy-source-reading.json",
+   "sha256": "e0614829bb38bf0a52999bd6e0b6005e1a2f9c6a179d842472dd6df9b7c66c23",
+   "features": [
+    "h02-field-margin-group",
+    "h04-west-roadside-group"
+   ]
+  },
+  {
+   "source": "planting-canopy-source-reading.json",
+   "sha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "features": [
+    "h12-planting-ditch-row"
+   ]
+  },
+  {
+   "source": "additional-canopy-reading.json",
+   "sha256": "4a493aa5cf000d4a6ffc47673732c46ac104330b5c539a7f8c2a83cfb944922a",
+   "features": [
+    "h17-tee-island",
+    "h04-central-roadside",
+    "h14-bank-southeast",
+    "h02-rock-pair"
+   ]
+  }
+ ],
+ "independentReading": {
+  "source": "independent-canopy-reading.json",
+  "sha256": "46abbffbd96d90de7f3ec43787b72cdfc8ca192b60f6ad65e0f405918e154105"
+ }
+}

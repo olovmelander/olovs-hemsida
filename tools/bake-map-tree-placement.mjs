@@ -32,8 +32,10 @@ export function treePlacementRecord({ inputs, differences, seats = [] }) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), groundId = args[args.indexOf('--ground') + 1];
-  if (!args.includes('--ground') || !groundId) throw new Error('Usage: bake-map-tree-placement.mjs --ground <id> [--check]');
-  const publicRoot = path.join(ROOT, 'apps/golf/public');
+  const root = args.includes('--public-root') ? args[args.indexOf('--public-root') + 1] : path.join(ROOT, 'apps/golf/public');
+  if (!args.includes('--ground') || !groundId || groundId.startsWith('--') || !root || root.startsWith('--'))
+    throw new Error('Usage: bake-map-tree-placement.mjs --ground <id> [--public-root <dir>] [--check]');
+  const publicRoot = path.resolve(root);
   const { summary } = checkGroundQuality({ groundId, publicRoot, deriveTreePlacement: true });
   const files = summary.courses.map(course => {
     if (!course.drawProof?.trees) throw new Error(`${course.slug}: missing detailed/map tree comparison`);

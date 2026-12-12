@@ -18,8 +18,10 @@
     "verticalCrs": "EPSG:5613",
     "fingerprint": "36822f4a128f4f97370201288083f6dc01735cb51f54b074b68b0e294eb373ad"
   },
-  "baselineGround": null,
-  "firstGenerationPolicy": "initial-source-compilation",
+  "baselineGround": {
+    "path": "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
+    "sha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
+  },
   "terrain": {
     "directory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-ground-rings",
     "evidence": {
@@ -38,16 +40,33 @@
       "path": "geo_data/course-v2/tjusta/vegetation/canopy-evidence.json",
       "sha256": "7d5e72b3e41cf4a5381d973eaa6ffdc5d4a2e344a1a08072f9b691944ef79bd8"
     },
-    "reviewMode": "machine-v1",
-    "observedOn": "2026-11-26",
-    "reviewNote": "First generation: machine-v1 crowns and stands from Laserdata Skog campaign 21C038 (2021-04-17, leaf-off), before the tree pipeline (course-workflows/tjusta/trees.json) has placed and scored individual trees.",
-    "identityBaseline": {
-      "path": "apps/golf/public/grounds/tjusta/ground-v2-e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699.json",
-      "sha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699"
-    },
-    "isolatedCrowns": {
-      "path": "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
-      "sha256": "937e4a4263330f156ea39d76cfab6d0cd0427813999d9350da216f1da84be109"
+    "reviewMode": "reviewed-candidates-v1",
+    "observedOn": "2026-12-12",
+    "reviewNote": "Round r3 of review-2026-12-06, released on the owner's decisions of 12 December 2026 (\"Now do what you recommend!!!\", to the recommendation to release Tjusta's trees on the blind tree-by-tree check although the strict fresh test failed, and \"I confirm!\" to the list of cut trees, the tree mix and the measured speed). Round r3's fifteen fresh squares held two single trees to score where the gate needs 30 (precision 0.4, recall 1) and 10 of 14 canopy outlines passed; the blind tree-by-tree check beside play read 95.4% of the drawn trees standing (62 of 65 settled sheets) and 98.2% of the standing trees drawn. Single trees outside woods come from the round-r2 detector with every reviewed hold, woods are drawn by rule as canopy, and ground logged since the April 2021 laser is marked uncertain. Tiles outside the reviewed 2,048 m square keep the first generation's machine-v1 trees and stands. The five surveyed trees of holes 1 to 3, measured after that generation was published, are restated from the review's retained records (surveyed-records.json). See geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json.",
+    "reviewed": {
+      "candidates": {
+        "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates.csv",
+        "sha256": "6f5630d671852ea03d294390bd574830af01b8a1c08065a8acb3095a6f963499"
+      },
+      "residualChm": {
+        "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-chm-050.bin",
+        "sha256": "d4feb24c20ffe98af21d8f6ccf6b44a300f51eae39bf5e15cd64d457f504b02f"
+      },
+      "residualLabels": {
+        "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-labels-050.bin",
+        "sha256": "0849cacfd6a310eee8d01107851cf00b5aae3461bde6cbce328873c31b5f6515"
+      },
+      "scope": [
+        668106.5,
+        6610226.5,
+        670154.5,
+        6612274.5
+      ],
+      "surveyed": {
+        "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/surveyed-records.json",
+        "sha256": "49c2575c2b22c0d35d9ea42413f7d64394ab1b657ec0d5e85a42ee03051ba3bf"
+      },
+      "review": "Two blind readers on dated source sheets, 12 December 2026: the tree-by-tree audit beside play and the held crowns on logged ground whose own crown disc reads vegetation; the driving range outline retraced from both photos with two blind looks"
     }
   },
   "courses": [
@@ -56,7 +75,7 @@
       "holes": 18,
       "model": {
         "path": "tjustabuild/course-model.json",
-        "sha256": "7932f75a24430ac31c4576a97b19ac846288a14ad9636c05ee78952c7c15a327"
+        "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
       },
       "heightfields": {
         "path": "tjustabuild/heightfields.json",
@@ -109,7 +128,7 @@
     },
     {
       "path": "tjustabuild/mapping/layer-decisions.json",
-      "sha256": "4023fe36f3c5e20f774af1d198f8d5c38d0a4046e520010f8fde5b4fb6d42108"
+      "sha256": "f87a696e94a71cb0cd94cd71cdd3a8982c4a30669b7927b014e941470b2e6c66"
     },
     {
       "path": "tjustabuild/mapping/trace-report.json",
@@ -214,6 +233,10 @@
     {
       "path": "geo_data/course-v2/tjusta/acquisition/range-field-west-edge.json",
       "sha256": "cc0a7b8679f871fde1f0b7897459eeb9d37a4d072f3912603ad03f5f50ac61c9"
+    },
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/range-field-east-edge.json",
+      "sha256": "fa57961ba4ea063d28a692c07e20dac87198879531916400c6bcff3932819cb1"
     },
     {
       "path": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",

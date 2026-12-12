@@ -94,13 +94,16 @@ function inAmbiguity(easting, northing, areas) {
  * groups and edges with the woods, as canopy: no drawn tree inside it is an extra, of either kind, and its marks are
  * not scored (the freeze leaves them unscored). Its cover, height and edge are judged in both players instead.
  */
-export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null } = {}) {
+export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null, explain = false } = {}) {
   if (!PAIRINGS.includes(pairing)) throw Error(`unknown pairing rule ${pairing}`);
   const on = point => !counted || counted(point.easting, point.northing);
   const asCanopy = reference.windows.matchingRule?.woods === WOODS_AS_CANOPY;
   const coresExempt = individualsOnly || asCanopy || reference.windows.matchingRule?.woods === WOODS_AS_FOREST;
   const rows = [];
   const pairs = [];
+  // Keep the scorer's actual assignment, including unscored reference marks
+  // that absorb a prediction. A second nearest-neighbour pass can disagree.
+  const assignments = [];
   let tp = 0, missed = 0, extra = 0;
   const strata = {};
   const add = (key, hit) => { strata[key] = strata[key] || { tp: 0, missed: 0 }; strata[key][hit ? 'tp' : 'missed']++; };
@@ -131,11 +134,26 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
       const p = predicted[m.pi];
       pairs.push({ ref: ref.id, offset: m.d, iou: circleIoU({ easting: p.easting, northing: p.northing, radius: Math.max(0.5, p.radius) }, { easting: ref.easting, northing: ref.northing, radius: ref.radius }), heightError: Number.isFinite(p.height) ? p.height - ref.heightMetres : null });
     }
-    for (const ri of unmatchedReference) if (refs[ri].scored && on(refs[ri])) wmissed++;
+    const detail = explain ? {
+      window: id,
+      matched: matches.map(({ ri, pi, d }) => ({
+        reference: refs[ri].id, draw: predicted[pi].id, distanceMetres: d,
+        counted: Boolean(refs[ri].scored && on(refs[ri]))
+      })),
+      missed: [], extra: []
+    } : null;
+    for (const ri of unmatchedReference) if (refs[ri].scored && on(refs[ri])) {
+      wmissed++;
+      detail?.missed.push(refs[ri].id);
+    }
     for (const ref of refs.filter(r => r.scored && on(r))) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
     const extras = unmatchedPredicted.map(i => predicted[i]);
     if (individualsOnly) extras.push(...draws.filter(p => p.kind === 'stand'));
-    for (const p of extras) if (countsAsExtra(p) && on(p)) wextra++;
+    for (const p of extras) if (countsAsExtra(p) && on(p)) {
+      wextra++;
+      detail?.extra.push({ id: p.id, kind: p.kind, easting: p.easting, northing: p.northing, height: p.height });
+    }
+    if (detail) assignments.push(detail);
     tp += wtp; missed += wmissed; extra += wextra;
     rows.push({ window: id, role: window.role, ...detectionScores(wtp, wextra, wmissed) });
   }
@@ -150,6 +168,7 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     heightErrorMedianMetres: round(quantile(heightErrors, 0.5), 2),
     recallBy: Object.fromEntries(Object.entries(strata).sort().map(([k, v]) => [k, { ...v, recall: round(v.tp / Math.max(1, v.tp + v.missed)) }])),
     windows: rows,
+    ...(explain ? { assignments } : {}),
     pairs,
   };
 }

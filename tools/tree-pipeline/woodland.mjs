@@ -170,6 +170,7 @@ export function reviewedCanopyLabels({ labels, grid, decisions, sparse, surveyed
       for (let c = Math.max(0, cc - limit); c <= Math.min(width - 1, cc + limit); c++) {
         if (((r - rr) ** 2 + (c - cc) ** 2) * s * s > tree.radiusMetres ** 2) continue;
         const i = r * width + c;
+        if (tree.unclaimedOnly && out[i] !== -1) continue;
         if (out[i] === OPEN_GROUND || (out[i] >= 0 && out[i] <= SURVEYED_OR_SPARSE)) continue;
         if (tree.claim === SURVEYED_OR_SPARSE || out[i] === -1 || tree.claim === OPEN_GROUND ||
             (tree.claim === CONFLICTING_CANOPY && out[i] === UNRESOLVED_CANOPY)) out[i] = tree.claim;

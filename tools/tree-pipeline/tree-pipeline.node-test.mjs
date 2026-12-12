@@ -16,11 +16,12 @@ import { lacksSparseCrownSupport, poleLike } from './candidates.mjs';
 import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
 import { heldPhotoConflicts } from './photo-conflict-review.mjs';
 import { readUpperCrown } from './tree-segment-review.mjs';
+import { reconcileTopLoss, selectTopLossSheets, topLossDecisions, topLossStratum } from './top-loss-review.mjs';
 import { lostCrown, reviewSites } from './near-tree-review.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
-import { mergeChecklist, openItems } from './review.mjs';
+import { mergeChecklist, openItems, orderScreens } from './review.mjs';
 import { publicationBlockers } from './publish.mjs';
 import { parseArgs } from '../tree-pipeline.mjs';
 import { readReceipt, sha256File } from './receipts.mjs';
@@ -242,6 +243,26 @@ test('owner exceptions must be the owner\'s, pin a benchmark and state the decis
   const terse = johannesberg();
   terse.ownerExceptions[0].decision = 'ok';
   assert.ok(validateGroundConfig(terse).some(p => /decision must state/.test(p)));
+  const outlines = johannesberg();
+  outlines.ownerExceptions[0].measured.canopyOutlines = { passed: 10, of: 14 };
+  assert.equal(validateGroundConfig(outlines).some(p => /canopyOutlines/.test(p)), false);
+  outlines.ownerExceptions[0].measured.canopyOutlines = { passed: 15, of: 14 };
+  assert.ok(validateGroundConfig(outlines).some(p => /canopyOutlines.*must restate/.test(p)));
+  outlines.ownerExceptions[0].measured.canopyOutlines = '10/14';
+  assert.ok(validateGroundConfig(outlines).some(p => /canopyOutlines.*must restate/.test(p)));
+  /* an exception may name the ground it releases, with what was reviewed after the round was scored */
+  const later = johannesberg();
+  const released = { groundManifest: `grounds/johannesberg/ground-v2-${'b'.repeat(64)}.json`, changedSince: 'Held crowns beside play were read one by one after the round was scored.', record: 'geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/README.md' };
+  later.ownerExceptions[0].releasedGround = released;
+  assert.equal(validateGroundConfig(later).some(p => /releasedGround/.test(p)), false);
+  later.ownerExceptions[0].releasedGround = { ...released, groundManifest: 'grounds/johannesberg/ground-v2-latest.json' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.groundManifest/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, changedSince: 'reviewed' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.changedSince/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, record: '../elsewhere.json' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.record/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, acceptedBy: 'agent' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.acceptedBy is not a known setting/.test(p)));
 });
 
 test('rounds: unique suffixes, a typed round starts from an earlier v2 round', () => {
@@ -335,6 +356,12 @@ test('an owner exception covers only the benchmark it pinned', () => {
   const allowed = publicationVerdict(gate, ownerExceptionFor(config, gate, 'a'.repeat(64)));
   assert.equal(allowed.allowed, true);
   assert.equal(allowed.gate, 'FAIL');
+  assert.deepEqual(allowed.ownerException, { decidedOn: '2026-11-08', record: 'README.md' }, 'an exception that restates no outlines accepts none');
+  const withOutlines = { ...config.ownerExceptions[0], measured: { ...config.ownerExceptions[0].measured, canopyOutlines: { passed: 10, of: 14 } } };
+  assert.deepEqual(publicationVerdict(gate, withOutlines).ownerException.canopyOutlines, { passed: 10, of: 14 });
+  const namedGround = { ...config.ownerExceptions[0], releasedGround: { groundManifest: `grounds/test/ground-v2-${'b'.repeat(64)}.json`, changedSince: 'held crowns read after the round was scored', record: 'README.md' } };
+  assert.deepEqual(publicationVerdict(gate, namedGround).ownerException.releasedGround, { groundManifest: namedGround.releasedGround.groundManifest, record: 'README.md' });
+  assert.equal(allowed.ownerException.releasedGround, undefined, 'an exception that names no ground releases only the scored one');
   const blocked = publicationVerdict(gate, null);
   assert.equal(blocked.allowed, false);
   assert.match(blocked.note, /Stop and ask the owner/);
@@ -441,6 +468,21 @@ test('a terrain disagreement stops the canopy stage', () => {
   assert.equal(terrainVerdict({ samples: 100, medianMetres: 0.3, absoluteP95Metres: 0.4 }).stop, true);
   assert.equal(terrainVerdict({ samples: 100, medianMetres: 0.02, absoluteP95Metres: 0.6 }).stop, true);
   assert.equal(terrainVerdict({ samples: 0, medianMetres: null, absoluteP95Metres: null }).stop, true);
+});
+
+test('review sheets put pending crown edges nearest play first and keep verdicts and keys intact', () => {
+  const holes = [{ number: 2, line: [[0, 0], [10, 0], [10, 20]] }, { number: 3, line: [[20, 0], [20, 20]] }];
+  const row = { northing: 14, easting: 19, radiusMetres: 1, verdict: 'unreviewed' };
+  const rows = [{ ...row, key: 'b' }, { ...row, key: 'a' }, { ...row, key: 'c', easting: 7, radiusMetres: 5 },
+    { ...row, key: 'd', verdict: 'tree', radiusMetres: 6 }];
+  const sorted = orderScreens(rows, holes);
+  assert.deepEqual(sorted.map(t => t.key), ['c', 'a', 'b', 'd']);
+  assert.deepEqual(sorted.map(t => t.nearHole), [2, 3, 3, 3]);
+  assert.deepEqual(sorted.map(t => t.edgeMetres), [-2, 0, 0, -5]);
+  assert.equal(sorted[3].verdict, 'tree');
+  assert.deepEqual(orderScreens(rows, []).map(t => t.key), ['a', 'b', 'c', 'd']);
+  assert.equal(rows[0].key, 'b');
+  assert.ok(!('nearHole' in rows[0]));
 });
 
 test('the checklist keeps person and owner marks, and publication needs them all closed', () => {
@@ -728,7 +770,7 @@ test('Johannesberg: round 5 is scored once on Y1-Y8 and did not replace round 4 
 });
 
 test('the bank rule: valid settings only, never buildings; the hold review matches within 0.5 m', async () => {
-  const { heldVerdict } = await import('./candidates.mjs');
+  const { heldVerdict, reviewedVerdict } = await import('./candidates.mjs');
   const config = johannesberg();
   assert.deepEqual(validateGroundConfig(config, { groundId: 'johannesberg' }), []);
   assert.ok(config.holds.bank.surfaces.includes('water'));
@@ -747,6 +789,10 @@ test('the bank rule: valid settings only, never buildings; the hold review match
   assert.equal(heldVerdict(pinned, { easting: 100.04, northing: 200.01 }).verdict, 'present');
   assert.equal(heldVerdict(pinned, { easting: 100.03, northing: 200.01 }), null);
   assert.equal(heldVerdict(pinned, { easting: 100.4, northing: 200.2 }), null);
+  assert.equal(reviewedVerdict(review, 101, 200)?.verdict, 'bank');
+  assert.equal(reviewedVerdict(pinned, 100.04, 200.01)?.verdict, 'present');
+  assert.equal(reviewedVerdict(pinned, 100.03, 200.01), null);
+  assert.equal(reviewedVerdict(pinned, 101, 200), null);
 });
 
 test('round 6: the width split never takes a top on a mapped building, and is published under the owner exception pinned to benchmark-r6', async () => {
@@ -1065,4 +1111,57 @@ test('two sparse echoes in one measured pixel need crown texture or shade at the
   assert.equal(lacksSparseCrownSupport({ ...pair, darkShare: 0.1 }), false);
   assert.equal(lacksSparseCrownSupport(undefined), false);
   assert.equal(lacksSparseCrownSupport({ ...pair, nirTexture: null }), false);
+});
+
+test('top loss: the screen only chooses sheets, two readers decide, and a split, a doubt or dead wood changes nothing', () => {
+  const photo = (date, vegetated, cells) => ({ date, pixelsSha256: 'px' + date, fieldSha256: 'f' + date, cells, vegetated, registration: ['measured'] });
+  const tree = (id, decision, vegetated, cells = 20, extra = {}) => ({ id: 'tree-x-' + id, decision, hole: 11, easting: 668700.04, northing: 6611000.06 + Number(id),
+    bbox: [0, 0, 1, 1], patchSha256: 'patch', presence: photo('2025-06-14', vegetated, cells), photos: [photo('2021-04-18', cells, cells), photo('2025-06-14', vegetated, cells)], ...extra });
+  assert.equal(topLossStratum(tree('1', 'add', 2)), 'drawn-top-lost');
+  assert.equal(topLossStratum(tree('2', 'add', 10)), 'drawn-top-partial');
+  assert.equal(topLossStratum(tree('3', 'retain', 19)), 'drawn-top-live');
+  assert.equal(topLossStratum(tree('4', 'add', 10, 20, { shadowLeafOff: 0.8, shadowPresence: 0.05 })), 'drawn-shadow-lost');
+  assert.equal(topLossStratum(tree('5', 'add', 0, 3)), null, 'three cells carry no share');
+  assert.equal(topLossStratum(tree('6', 'add', 0, 3, { shadowLeafOff: 0.8, shadowPresence: 0 })), 'drawn-shadow-lost');
+  assert.equal(topLossStratum(tree('6', 'add', 0, 1, { wideShare: 0.18, shadowLeafOff: 0.2, shadowPresence: 0 })), 'drawn-wide-lost', 'a tree too small for a top share');
+  assert.equal(topLossStratum(tree('6', 'add', 10, 20, { wideShare: 0.18, shadowPresence: 0.4 })), 'drawn-top-partial', 'its own shadow still falls');
+  assert.equal(topLossStratum(tree('7', 'hold', 16)), 'held-top-live');
+  assert.equal(topLossStratum(tree('8', 'hold', 1)), 'held-top-lost');
+  assert.equal(topLossStratum(tree('9', 'hold', 10)), null);
+
+  const rows = [];
+  for (let i = 0; i < 12; i++) rows.push(tree(String(100 + i), 'add', 1));
+  for (let i = 0; i < 40; i++) rows.push(tree(String(200 + i), 'add', 20));
+  for (let i = 0; i < 20; i++) rows.push(tree(String(300 + i), 'add', 10));
+  rows.push(tree('400', 'hold', 18), tree('401', 'hold', 0));
+  const sheets = selectTopLossSheets(rows, { seed: 7 });
+  assert.deepEqual(selectTopLossSheets([...rows].reverse(), { seed: 7 }).map(s => [s.code, s.id]), sheets.map(s => [s.code, s.id]), 'the same seed gives the same sheets whatever the order');
+  assert.notDeepEqual(selectTopLossSheets(rows, { seed: 8 }).map(s => s.id), sheets.map(s => s.id));
+  const count = stratum => sheets.filter(s => s.stratum === stratum).length;
+  assert.deepEqual([count('drawn-top-lost'), count('held-top-live'), count('drawn-top-live'), count('drawn-top-partial'), count('held-top-lost')], [12, 1, 10, 5, 1], 'every chosen tree, with controls the screen did not choose');
+  assert.equal(new Set(sheets.map(s => s.code)).size, sheets.length);
+  assert.ok(sheets.every(s => !s.code.includes(s.id.slice(-3))), 'a code says nothing about its tree');
+
+  const pick = (stratum, n) => sheets.filter(s => s.stratum === stratum).slice(0, n);
+  const [felled, dead, split, weak, doubt] = pick('drawn-top-lost', 5), [stays] = pick('drawn-top-live', 1), [back] = pick('held-top-live', 1), [gone] = pick('held-top-lost', 1);
+  const said = (verdict, confidence = 'medium', note = 'note.') => ({ verdict, confidence, note });
+  const reader = (name, calls) => 'AB'.split('').filter(batch => sheets.some(s => s.batch === batch)).map(batch => ({ batch, reader: name,
+    readings: Object.fromEntries(sheets.filter(s => s.batch === batch).map(s => [s.code, calls[s.code] ?? said('unclear', 'low')])) }));
+  const first = { [felled.code]: said('absent', 'high', 'Bare soil at the mark.'), [dead.code]: said('standing-dead'), [split.code]: said('absent', 'high'), [weak.code]: said('absent', 'low'),
+    [doubt.code]: said('unclear', 'low'), [stays.code]: said('present', 'high'), [back.code]: said('present'), [gone.code]: said('absent') };
+  const second = { ...first, [felled.code]: said('absent', 'low', 'Logs.'), [split.code]: said('present', 'high') };
+  const { rows: joined, table } = reconcileTopLoss(sheets, [...reader('one', first), ...reader('two', second)]);
+  const outcome = sheet => joined.find(r => r.code === sheet.code).outcome;
+  assert.deepEqual([felled, dead, split, weak, doubt, stays, back, gone].map(outcome), ['absent', 'standing-dead', 'unresolved', 'unresolved', 'unresolved', 'present', 'present', 'absent']);
+  assert.deepEqual([table['drawn-top-lost'].absent, table['drawn-top-lost']['standing-dead'], table['drawn-top-live'].present], [1, 1, 1]);
+  assert.throws(() => reconcileTopLoss(sheets, [...reader('one', first), ...reader('one', second)]), /two different readers/);
+  assert.throws(() => reconcileTopLoss(sheets, reader('one', first)), /two different readers/);
+
+  const decisions = topLossDecisions(joined);
+  assert.equal(Object.keys(decisions).length, 2, 'only a drawn tree both call absent and a held tree both call present');
+  const removal = decisions[`${felled.easting.toFixed(1)}_${felled.northing.toFixed(1)}`], release = decisions[`${back.easting.toFixed(1)}_${back.northing.toFixed(1)}`];
+  assert.deepEqual([removal.kind, removal.verdict, removal.sourceTreeId, removal.patchSha256], ['spot', 'absent', felled.id, 'patch']);
+  assert.match(removal.note, /Bare soil at the mark\. Second reader: Logs\. Upper laser cells on vegetation 20\/20 on 2021-04-18 and 1\/20 on 2025-06-14/);
+  assert.deepEqual(removal.photos, [{ date: '2021-04-18', pixelsSha256: 'px2021-04-18', fieldSha256: 'f2021-04-18' }, { date: '2025-06-14', pixelsSha256: 'px2025-06-14', fieldSha256: 'f2025-06-14' }]);
+  assert.deepEqual([release.kind, release.verdict, release.sourceDates], ['no-vegetation', 'present', ['2021-04-18', '2025-06-14']]);
 });

@@ -23,6 +23,14 @@ const SHORE_REACH = [12, 26];
    hands kept the numbers: map.test.mjs compares each with its original. */
 const defaultTreeSpecies = r => (r < 0.58 ? SPECIES_INDEX.pine : r < 0.94 ? SPECIES_INDEX.spruce : SPECIES_INDEX.birch);
 export const SPECIES_RULES = Object.freeze({
+  tjusta: ({ r, x, z, extended = false }) => {
+    const oak = extended ? 4 : 2, alder = extended ? 3 : 2;
+    const farm = Math.hypot(x + 15, z + 95) < 260;
+    const conifers = farm ? 0.3 : 0.72;
+    if (r < conifers) return r < conifers * 0.58 ? 0 : 1;
+    const b = (r - conifers) / (1 - conifers);
+    return b < (farm ? 0.3 : 0.1) ? oak : b < (farm ? 0.42 : 0.28) ? alder : 2;
+  },
   angso: ({ r, h, extended = false }) => {
     if (h < 3) return r < 0.72 ? (extended && r < 0.4 ? 3 : 2) : 0;
     return r < 0.36 ? 0 : r < 0.68 ? 1 : (extended && r > 0.86 ? 4 : 2);
@@ -40,8 +48,8 @@ export const SPECIES_RULES = Object.freeze({
   },
 });
 
-/* Only these two courses plant the extended species, so only they load them. */
-export const speciesCount = slug => (/^(?:angso|veckefjarden)/.test(slug) ? 5 : 3);
+/* Courses that use alder and oak need their pictures both online and offline. */
+export const speciesCount = slug => (/^(?:angso|tjusta|veckefjarden)/.test(slug) ? 5 : 3);
 
 export const catalogueFor = groundId => {
   const named = Object.values(catalogues.catalogues).find(entry => entry.grounds?.includes(groundId));

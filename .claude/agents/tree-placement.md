@@ -55,7 +55,10 @@ config, `course-workflows/johannesberg/trees.json`, is the worked example.
 - **The gate is a gate.** At least 90% precision and 90% recall on at least 30
   unseen held-out crowns (`gate.mjs`; not configurable). A FAIL stays FAIL. Only the
   owner can accept it, as an `ownerExceptions` entry in the ground's `trees.json` that
-  pins the scored benchmark's SHA-256, restates P and R, and points to the record
+  pins the scored benchmark's SHA-256, restates P and R (and, where canopy outlines
+  failed too, how many passed: `measured.canopyOutlines`; where the trees were reviewed
+  after the round was scored, the ground released and what changed: `releasedGround`,
+  held to the round's own scores on its plots), and points to the record
   (the review README and `vegetation/RUN`). Never write that entry yourself unless
   the owner has said so in this conversation, in words you quote in it.
 - **Never tune on a held-out sample** that has been scored. A changed detector needs

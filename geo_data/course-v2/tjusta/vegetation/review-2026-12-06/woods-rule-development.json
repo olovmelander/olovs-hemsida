@@ -1498,9 +1498,150 @@
  },
  "release": {
   "allowed": false,
-  "why": "The map and detailed players find 16 of 16 free-standing references with two extras on the 22 spent r2 plots (88.9% precision, 100% recall). Eight of 14 historical canopy plots pass jointly. Two interior crops contain no observed source edge. One of three frozen complete development outlines passes. The separate photo reader found no fully traceable mature group or free-standing crown in the hole 16 core. See golferViewDevelopment.independentCanopyReplay.",
-  "freshPlotsMarked": 0,
-  "freshQualificationUsed": false
+  "why": "The fresh round r3 was opened once on 12 December 2026 on the owner's word and did not pass. Ten of 14 agreed canopy outlines pass in the map, detailed and low detail where 13 are needed, and the 15 fresh squares hold two scored free-standing trees where the gate needs 30. See freshSample. On the 22 practice plots each view still reads 16 free-standing matches, three extras and no misses (84.2% precision, 100% recall), with seven of seven complete outlines.",
+  "freshPlotsMarked": 15,
+  "freshQualificationUsed": true,
+  "ownerDecision": {
+   "decidedOn": "2026-12-12",
+   "asked": "What do you recommend to do next? The recommendation given: release Tjusta's trees on the blind tree-by-tree check (95.4% of the drawn trees beside play stand, 98.2% of the standing ones are drawn) and do not run another fresh test, although round r3 did not pass.",
+   "ownerWords": "Now do what you recommend!!!",
+   "note": "allowed stays false until the release check passes on the promoted ground under the owner's exception. See ownerDecisions and ownerExceptions in course-workflows/tjusta/trees.json."
+  },
+  "finalGround": {
+   "date": "2026-12-12",
+   "stage": "Staged by the production stages on 12 December 2026 from the reviewed candidates (course-workflows/tjusta/production.json, reviewed-candidates-v1): ground ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12, 14,019 individually drawn trees in the reviewed square, byte for byte the private trial the owner was shown (range-2026-12-12/trial). The official candidates stage for round r3 wrote candidates.csv 6f5630d671852ea03d294390bd574830af01b8a1c08065a8acb3095a6f963499 three times running.",
+   "onTheRoundsOwnPlots": "Measured again on the 15 squares of round r3. Both players draw two matched, no missed and six extra free-standing trees, exactly as the round scored, and the registry two, none and four. Ten of 14 canopy outlines pass in every view (the same four fail), and 11 openings and nine landmarks pass. One tree in square f11 (004727, read standing on its own sheet after the round was spent) is drawn now, and the wood's drawn radii differ by under 4 mm. The trees as published today pass three of the 14 outlines there and find one of the two trees.",
+   "whyNoNewRound": "Every held crown beside play has been read since round r3, so a new round could only be drawn from the ground with no doubts left on it. That would not be a representative sample.",
+   "releaseRule": "An owner exception may name the ground it releases (ownerExceptions[].releasedGround; tree-admission.mjs verifyLaterGroundPlacements). The released trees and both players must then draw no worse on the round's own plots than the pinned benchmark recorded for the players, and the accepted outlines, every opening and every landmark must hold. The exception was written on 12 December 2026 from the owner's words (ownerExceptions in course-workflows/tjusta/trees.json): it names ground ace4e1e1, the benchmark of round r3 as scored (precision 0.4, recall 1 on two free-standing trees; 10 of 14 outlines) and this record.",
+   "private": "output/course-workflow/tjusta/canopy-2026-12-07/range-2026-12-12 (ignored: the stage, the like-for-like before stage, r3-squares.json, r3-proof.json, release-dryrun.json, views, frames)",
+   "surveyedTrees": "The five surveyed landmark trees of holes 1 to 3 (tree-tjusta-009278 to 009282) are restated from surveyed-records.json, pinned in production.json (vegetation.reviewed.surveyed): the ground published before this release does not hold them, so the reviewed compile could not take them from its baseline.",
+   "ownerItems": {
+    "confirmedOn": "2026-12-12",
+    "asked": "Do you confirm that (1) the 196 trees I judged cut since the laser scan and the 106 objects I judged not to be trees stay out (the overview picture from earlier); (2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta; (3) the speed is acceptable as measured?",
+    "ownerWords": "I confirm!",
+    "felledListConfirmed": "196 crowns judged cut since the laser and 106 judged no tree stay out.",
+    "speciesMixScreenshots": "Nine tees before and after in both modes (range-2026-12-12/views/tees-detailed-before-after.png and tees-map-before-after.png). Hole 17's flag (nine of 28 records beside play typed broadleaf) is accepted with the same words.",
+    "runtimeCostMeasured": "Measured on 12 December on the owner's RTX 5080 laptop at 1920 by 1080, frame cap lifted, runs interleaved before, after, after, before. High quality: six still views 3.6 to 5.6 ms before and 4.4 to 7.9 ms after (median frame); the fast flight along hole 1 4.9 to 6.9 ms median and 8.4 to 26.9 ms at the 95th percentile; 94,608 to 132,175 drawn trees. Low quality: still views 1.2 to 2.8 ms before and 1.2 to 3.7 ms after; the flight 2.4 to 4.7 ms median and 4.4 to 8.6 ms at the 95th percentile; 53,863 to 95,595 drawn trees, and up to five times the mesh trees near the eye (hole 14 tee 437 to 2,291). No phone was measured.",
+    "note": "Entered by the agent (Claude) from the owner's words in that session."
+   },
+   "leftOpen": {
+    "heldCrowns": "2,211 held laser crowns were read by nobody and stay undrawn (review-checklist.json holds-reviewed is open): 2,059 where the photos show no vegetation at the crown and 152 on buildings. Beside play: 198 wide crowns, 162 low vegetation, about 53 crown-only (49 of them 16 to 26 m tall; two blind readers disagreed on these in the audit, so none was entered), 12 on buildings. In woodland: 657 low vegetation, 508 crown-only, 424 wide crowns, 99 on buildings. Where the audit read the same reasons: crown-only 66 of 102 standing, wide-only 4 of 58, low vegetation 1 of 30, building 0 of 12. So about two in three of the crown-only holds are probably standing trees that are not drawn.",
+    "speciesSpotCheck": "A blind reader named 41 sampled trees typed broadleaf: 30 broadleaf, 8 unclear, 3 not a tree (all three 0.28 m crowns, low confidence), no conifer. No table was changed on it.",
+    "phone": "No phone was measured."
+   }
+  }
+ },
+ "freshSample": {
+  "date": "2026-12-12",
+  "round": "r3",
+  "ownerWord": "Asked on 12 December whether to open the sealed sample once, after the range trees and the two screens, without the look on site at holes 14 and 16, the owner answered: continue with what you recommend. Nothing here is an acceptance or an exception; a result under the gate is the owner's to accept.",
+  "stagedGroundSha256": "203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629",
+  "records": {
+   "reference-windows-r3.json": "d5936eccbc135cd2dc41bdd9d1ddab62227be0b72f26085363a68f331bc1d2a5",
+   "reference-annotations-r3.json": "842e463bd0c74404a709500346130bd98ed3d8a6ae0f1860d0f0d789467e9bc1",
+   "woodland-qualification-r3.json": "31ebc2c8b7120fe9b6832583a6f5f9372c29bbfcd28aa0d75638dc706cf4ecc1",
+   "reference-lock-r3.json": "a55e4b7a2395151e1fd1a9c26c9266e7e887c18239992878ae7498de047399fa",
+   "detector-lock-r3.json": "d425d142a0df65a4843ae477dd6b719ed45df4e67735d9d4239b39b4035b7a8c",
+   "benchmark-r3.json": "4a575714ebccfa6c6b787a4b90503d404404d64f9537dd23f943fbf5920ab3f1"
+  },
+  "design": {
+   "windows": "Fifteen 40 m squares within 70 m of a hole line, drawn once by a seeded rule written down first: a 40 m lattice, 30 m clear of every earlier plot, 4 m clear of every box a person or reader examined, under half uncertain ground, at least three laser tops; ten squares the laser calls free-standing, three edge and two closed canopy, at most two a hole. All 22 plots of round two are training only.",
+   "reading": "Two blind readers a square (ten separate agents) with the dated sources only: the April 2021 laser as hillshade and height, the April 2021 and June 2025 photos in colour and infrared, a 5 m grid and the numbered laser tops. Each gave single trees, loose lines round touching crowns, tops gone or never trees, one open rectangle and what could not be settled.",
+   "joining": "Mechanical, by a rule written before any fresh panel was drawn. The readers say which ground is canopy and the laser draws its edge: a connected piece of the laser's canopy of 3 m and more (gaps under 50 m2 traced over) is an outline when each reader's line holds 80% of it. A single tree both readers gave is a reference crown. An opening is the overlap of both open rectangles.",
+   "rehearsal": "The whole chain (declare, prepare, join, freeze, tune, score, gate, canopy proof) was run three times on round two's spent plots with made-up readings first. Three faults of the joining rule were found and corrected there, before any fresh panel existed.",
+   "wallClock": "About 25 minutes of reading and under a minute of scoring."
+  },
+  "readers": {
+   "canopyLinesM2": [
+    7787,
+    7987
+   ],
+   "agreedCanopyM2": 4245,
+   "agreedOutlines": 14,
+   "disputedCanopyM2": 498,
+   "woodsFillingTheirWindow": 4,
+   "singlesGiven": [
+    12,
+    14
+   ],
+   "singlesBothGave": 8,
+   "openingsBothGave": 11,
+   "note": "Inside the squares the readers agreed on two free-standing trees of 3 m and more. What the laser calls free-standing they read as small groups of touching crowns, which are judged as canopy."
+  },
+  "result": {
+   "canopy": {
+    "outlines": 14,
+    "passingInAllThreeViews": 10,
+    "needed": 13,
+    "failed": {
+     "f12-canopy-01": "height only: drawn 17.01 m against 14.71 m, 2.30 over where 2.21 is allowed. Cover error 1.9 points, edges 3.6 and 2.8 m.",
+     "f12-canopy-03": "height only: 22.35 m against 18.95 m, 3.40 over where 2.84 is allowed. Cover error 2.8, edges 4.0 and 1.4 m.",
+     "f14-canopy-01": "edge and height on a closed wood of 1,437 m2: edges 6.4 and 8.5 m, 58 drawn edge cells more than 4 m inside the laser canopy (holes between drawn crowns), cover error 8.5; 21.5 m against 17.7 m.",
+     "f15-canopy-01": "edge only on a closed wood of 1,200 m2: 4.12 m where 4 is allowed (seven cells), cover error 7.9."
+    },
+    "smallGroupsAndEdges": "Of the twelve outlines under 450 m2 (groups, rows and wood edges beside play) ten pass, with cover within 3 points and edges within 4 m; the two that fail do so on height alone."
+   },
+   "openings": {
+    "verified": 11,
+    "failing": 0
+   },
+   "landmarks": "9 of 9 in both players",
+   "freeStanding": {
+    "scoredCrowns": 2,
+    "gateMinimum": 30,
+    "players": {
+     "tp": 2,
+     "missed": 0,
+     "extra": 6,
+     "precision": 0.25,
+     "recall": 1
+    },
+    "detector": {
+     "method": "r2-detector",
+     "tp": 2,
+     "missed": 0,
+     "extra": 3,
+     "precision": 0.4,
+     "recall": 1
+    },
+    "gate": "HELD-OUT GATE FAIL: two scored crowns where 30 are needed.",
+    "whatTheExtrasAre": "Five of the six drawn trees counted as extras stand inside both readers' canopy lines and the sixth inside one: four low trees of 2.7 to 4.3 m in canopy the April 2021 laser did not yet show at 3 m (pond-bank scrub on hole 14 grown since the scan, low groups on holes 1 and 6), and two wood trees in glades of the closed wood on hole 8. The joining rule made canopy only where the laser has it, and left the rest to be counted tree by tree. That is a hole in the rule, written down before the reading, so the figure stands as scored; it measures the rule more than the drawing."
+   },
+   "oneReaderAlone": {
+    "reader1": {
+     "outlinesPassing": "11 of 15",
+     "scoredCrowns": 4,
+     "players": "four matches, seven extras, no misses"
+    },
+    "reader2": {
+     "outlinesPassing": "10 of 15",
+     "scoredCrowns": 4,
+     "players": "four matches, eight extras, no misses"
+    },
+    "note": "Reported as promised; decides nothing. The same four outlines fail in both."
+   }
+  },
+  "afterTheScore": {
+   "heights": "Tree by tree the drawn heights are the laser's: on every outline the median drawn tree stands between 1.1 m under and 0.7 m over the laser at its own place, and no drawn tree on a failed outline stands a metre above it. The reference written down for this round is the 95th percentile of every 1 m cell of the outline; the drawing is measured by its tree tops, and a neighbour whose crown reaches the outline counts. Against the laser's own tree tops inside each outline (a diagnostic, decided after the score, so it changes nothing) f14 reads 21.5 against 20.6 m and f12-canopy-03 22.35 against 20.17 m, both inside the limit, and f12-canopy-01 17.01 against 14.75 m, 5 cm outside it. The same gap was already recorded on the practice plot north-edge.",
+   "likeForLike": "With that height reference 11 of 14 outlines would pass. The two closed woods still fail on edge."
+  },
+  "whatItMeans": [
+   "Groups, rows and wood edges beside play are drawn where they stand: ten of twelve pass every limit in all three views, and no trunk stands in any of eleven open areas.",
+   "Closed woods are thinner inside than the laser's canopy: the two closed squares draw 84 and 88% cover with holes between crowns. A golfer does not see the inside of a closed wood from the hole.",
+   "Free-standing trees cannot be measured with squares on this ground: beside play they are rare, and most trees stand in small touching groups."
+  ],
+  "carriesOver": [
+   "A fresh blind round costs under an hour, not days: rule first, squares drawn by seed, two blind readers a square, mechanical joining, one scoring run.",
+   "Readers say which ground is canopy; the laser draws the edge. A reader's line is good to 2 m, half the edge limit.",
+   "Rehearse a one-shot round on spent ground with made-up readings.",
+   "Measure the reference height the way the drawing is measured (tree tops), or the height limit fails woods that are drawn at the laser's own heights.",
+   "Ground inside both readers' canopy lines where the laser has no canopy (low or newly grown) must be unscored, not counted tree by tree.",
+   "A wood that fills its square has no edge to judge; record it as unresolved with its cover.",
+   "Data extents (photo and laser fetch bounds) are not examined ground.",
+   "To score free-standing trees, sample trees, not squares."
+  ],
+  "spent": "The 15 squares f01 to f15 are examined ground from now on.",
+  "private": "output/course-workflow/tjusta/canopy-2026-12-07/fresh-2026-12-12 (ignored: both rules, the draw, reader instructions, panels, readings and their checksums, the join, logs, the canopy proof, the two one-reader runs and the diagnostics)"
  },
  "limits": [
   "Two logged plots and six standing sites fixed the photo test. The gap they leave is 0.06 wide.",
@@ -2040,9 +2181,15 @@
    "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
    "source": "Spent r2 practice window and the surrounding 24 m of laser and player geometry. The reference combines rule-drawn woods and laser canopy connected to reader-marked groups and edges. The dated woodland panels use the 18 April 2021 and 14 June 2025 photos.",
    "playerView": {
-    "teeEastingNorthing": [669453.54, 6611141.41],
+    "teeEastingNorthing": [
+     669453.54,
+     6611141.41
+    ],
     "cameraHeightMetres": 1.7,
-    "lookAtEastingNorthing": [669364.5, 6611174.5],
+    "lookAtEastingNorthing": [
+     669364.5,
+     6611174.5
+    ],
     "observation": "The staged detailed view shows the patch as a cluster of trees to the left of the path and green."
    },
    "sameInMapDetailedAndLow": {
@@ -2068,28 +2215,71 @@
    "method": "Extend a verified woodland crown through four-connected, unresolved half-metre cells of its own detector segment, with at least 3 m of laser height. Limit travel to one local maximum crown diameter rounded up to the next half metre (8 m). Each added cell needs leaf-on foliage or canopy shadow at its height-corrected photo location and the existing standing-photo share in its neighbourhood. Use cells outside the original closed and uncertain masks, preserving the surveyed openings, hand-read exclusions, landmark buffers and existing individual footprints. This reclassified 108602 native cells (27150.5 square metres) across the ground. The compiled individual registry and object layers matched the parent byte for byte.",
    "comparison": "The staged game used the same reference lock, laser, original wood mask, uncertainty mask and practice windows. The photo and tee view were inspected on the previously used hole 6 plot. Release plots remained sealed.",
    "hole6": {
-    "coverErrorPointsBeforeAfter": [10.115, 6.38],
-    "missedM2BeforeAfter": [153, 94],
-    "excessM2BeforeAfter": [25, 27],
-    "sourceToPlayerP95MetresBeforeAfter": [5, 5],
-    "playerToSourceP95MetresBeforeAfter": [9.43, 9.43],
-    "beyondLimitInsideBeforeAfter": [30, 24],
-    "beyondLimitOutsideBeforeAfter": [0, 0],
-    "maximumOutwardMetresBeforeAfter": [3, 3]
+    "coverErrorPointsBeforeAfter": [
+     10.115,
+     6.38
+    ],
+    "missedM2BeforeAfter": [
+     153,
+     94
+    ],
+    "excessM2BeforeAfter": [
+     25,
+     27
+    ],
+    "sourceToPlayerP95MetresBeforeAfter": [
+     5,
+     5
+    ],
+    "playerToSourceP95MetresBeforeAfter": [
+     9.43,
+     9.43
+    ],
+    "beyondLimitInsideBeforeAfter": [
+     30,
+     24
+    ],
+    "beyondLimitOutsideBeforeAfter": [
+     0,
+     0
+    ],
+    "maximumOutwardMetresBeforeAfter": [
+     3,
+     3
+    ]
    },
    "results": "The same nine of 14 canopy plots passed in all three modes. Map and detailed retained 16 clearly free-standing matches, four extras and zero misses. Of the fixed 121 woods, cover passes fell from 105 to 103 in map and detailed, and rose from 97 to 99 in low detail. Height pass counts held at 110, 108 and 108 respectively. One hole 6 woodland previously within height tolerance now failed it.",
    "openingsAndLandmarks": "All 14 photographed openings had identical measured results in each mode. Two existing hole 10 openings still flagged complete projected crown cover in at least one mode. All nine landmarks passed in map and detailed."
   },
   "rangeSideSourceReading": {
    "groundSha256": "9d47787ed1677afca7a1d2c77e19f3a4f02ee4c8ac20fffdc82b5bc2ce039056",
-   "bounds": [669353, 6611156, 669390, 6611191],
-   "laserSeedEastingNorthing": [669362.5, 6611174.5],
+   "bounds": [
+    669353,
+    6611156,
+    669390,
+    6611191
+   ],
+   "laserSeedEastingNorthing": [
+    669362.5,
+    6611174.5
+   ],
    "trace": "Four-connected finite native 0.5 m cells below 3 m in the April 2021 pit-free CHM at the seed, bounded by the spent range-side window. The patch closes fully within this window. At the same seed, cutoffs of 2.5 and 3.5 m give 62.5 and 75.75 square metres. On the 3 m footprint the raw highest-return raster has 153 measured cells, all below 3 m.",
    "lowCanopyAreaM2": 72.25,
-   "boundsOfLowCanopy": [669355.5, 6611166.0, 669369.5, 6611182.5],
+   "boundsOfLowCanopy": [
+    669355.5,
+    6611166,
+    669369.5,
+    6611182.5
+   ],
    "insideOriginalPracticeCanopyM2": 72.25,
-   "projectedPlayerCrownAreaInTraceM2": {"baseline": 52.25, "edgeFillTrial": 52.5},
-   "sourceDates": ["2021-04-18", "2025-06-14"],
+   "projectedPlayerCrownAreaInTraceM2": {
+    "baseline": 52.25,
+    "edgeFillTrial": 52.5
+   },
+   "sourceDates": [
+    "2021-04-18",
+    "2025-06-14"
+   ],
    "reading": "The April photo and laser locate a low pocket between crowns. The June photo shows intervening shade and foliage on both the ground and displaced crown planes. The visible parts of the woods and the tee view do not establish the present open area or a whole course-facing outline within this crop.",
    "sensitivityOnly": "In the original practice mask remove a 1 m cell when at least two of its four native samples belong to the traced pocket. The player's 95th-percentile edge distance on the baseline then falls from 9.43 to 5.66 m, and the reverse direction from 5 to 4.47 m in all three modes. The 4 m edge limit is still exceeded. Treat the two readings as diagnostic alternatives. The original 22-plot scores, frozen reference and uncertainty polygons remain the record."
   },
@@ -2111,26 +2301,57 @@
    "decision": "Record this historical conifer as absent in the existing spot review. Retain the measured dimensions of neighbouring crowns. This staged decision uses the dated sources and the tree's own upper returns.",
    "holdReviewSha256": "cae52baccccb6759a798368fa63403b9ec7a574cbde81d7890cd764b4f2902c6",
    "laser": {
-    "segment": 8852, "returns": 143, "firstReturns": 98, "centroidEN": [668843.52, 6611169.35],
-    "highestMeasuredCellEN": [668843.25, 6611171.25], "heightMetres": 21.45, "equivalentRadiusMetres": 4.13
+    "segment": 8852,
+    "returns": 143,
+    "firstReturns": 98,
+    "centroidEN": [
+     668843.52,
+     6611169.35
+    ],
+    "highestMeasuredCellEN": [
+     668843.25,
+     6611171.25
+    ],
+    "heightMetres": 21.45,
+    "equivalentRadiusMetres": 4.13
    },
    "photographs": {
     "method": "Read both native 0.16 m RGB and infrared photos. Project each measured laser cell at its own height. Count vegetation where (NIR - red) / (NIR + red) exceeds the existing 0.12 threshold. The June block borrows its displacement estimate from a neighbouring measured block.",
-    "measuredCellsAtLeast19m": 16, "greenInApril2021": 16, "greenInJune2025": 2,
-    "juneGreenAcrossThreeAdjacentMeasuredDisplacements": [2, 3],
-    "juneGreenAcrossSixteenOffsetsAt1mAnd2m": [0, 7],
+    "measuredCellsAtLeast19m": 16,
+    "greenInApril2021": 16,
+    "greenInJune2025": 2,
+    "juneGreenAcrossThreeAdjacentMeasuredDisplacements": [
+     2,
+     3
+    ],
+    "juneGreenAcrossSixteenOffsetsAt1mAnd2m": [
+     0,
+     7
+    ],
     "reading": "The April top and its shadow disappear into a June clearing with exposed timber. Vegetation remains toward the southern edge. The wider June photo sample passed the automatic presence rule. The individually registered top, absence of a distinct crown or shadow, and the separately placed southern neighbour support removal."
    },
    "nativeCameraTest": {
     "method": "On the parent ground, hide and restore only the identified tree's submitted map instance or detailed crown and trunk. Keep the camera fixed within each sequence. Count a pixel when its smallest RGB difference from the hidden frame across three shown frames exceeds their largest repeat difference by more than eight levels in the maximum channel. Map shadows baked into the ground remain in place during the toggle.",
     "openingOverhead": {
-     "map": {"changed": 806, "sampled": 916},
-     "detailed": {"changed": 247, "sampled": 337},
+     "map": {
+      "changed": 806,
+      "sampled": 916
+     },
+     "detailed": {
+      "changed": 247,
+      "sampled": 337
+     },
      "shownRepeatOrRestoredDifferencesAbove8": 0
     },
     "hole10Tee": {
-     "eyeEN": [668976.6, 6611248.92], "eyeHeightMetres": 1.7, "distanceToTreeMetres": 155.05,
-     "changedPixelsInProjectedTreeBox": 0, "sampledPixels": 7938,
+     "eyeEN": [
+      668976.6,
+      6611248.92
+     ],
+     "eyeHeightMetres": 1.7,
+     "distanceToTreeMetres": 155.05,
+     "changedPixelsInProjectedTreeBox": 0,
+     "sampledPixels": 7938,
      "reading": "Intervening trees hide this crown when looking from the routing tee towards the stack."
     }
    },
@@ -2150,10 +2371,19 @@
   "hole3NorthEdgeHeightReview": {
    "date": "2026-12-08",
    "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
-   "bbox": [669628.5, 6612070.5, 669670.5, 6612112.5],
+   "bbox": [
+    669628.5,
+    6612070.5,
+    669670.5,
+    6612112.5
+   ],
    "tree": "tree-tjusta-013173",
    "laserSegment": 5233,
-   "rawPeakEastingNorthingHeight": [669670.75, 6612085.25, 22.387],
+   "rawPeakEastingNorthingHeight": [
+    669670.75,
+    6612085.25,
+    22.387
+   ],
    "source": "The 2021 segment contains 491 laser returns. Its highest measured cell is 0.25 m east of the crop. The segment overlaps 27.75 square metres of the scored canopy. Six measured cells there reach 20 m and the highest reaches 21.585 m. On the height-corrected 14 June 2025 infrared photo all 33 measured upper cells within 2 m of the peak show foliage.",
    "measurement": "All three player modes draw this measured broadleaf at 22.39 m. With 19 contributing trees the nearest-rank 95th percentile selects the tallest. The 95th percentile of the laser cells inside the crop is 19.309 m. Cover and both edge directions pass. The difference in height still exceeds the limit by 0.185 m.",
    "teeView": "The yellow tee eye is at E669625.86 N6612057.16, 1.7 m above ground. The crown centre lies 54.89 m away, 105.42 degrees off the direction to the green. The staged map and detailed captures show the woodland when looking to the side. The tree lies outside the 57-degree forward camera view. The side view contains overlapping foliage.",
@@ -2196,10 +2426,18 @@
    "groundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
    "scope": "One complete outline of the planting beside the hole 12 ditch on previously studied ground. Open surroundings on all sides separate these crowns from their shadow and a nearby individual. A single source reading was frozen before player comparison. The survey has zero uncertain one-metre cells.",
    "measuredInAllThreeViews": {
-    "sourceAreaM2": 294, "projectedCoverPercent": 54.08, "meanAbsoluteCoverErrorPoints": 4.31,
-    "sourceToPlayerP95Metres": 4.47, "playerToSourceP95Metres": 3.61,
-    "laserP95HeightMetres": 4.98, "playerP95HeightMetres": 5.68,
-    "excessM2": 40, "missedM2": 135, "failures": ["edge"]
+    "sourceAreaM2": 294,
+    "projectedCoverPercent": 54.08,
+    "meanAbsoluteCoverErrorPoints": 4.31,
+    "sourceToPlayerP95Metres": 4.47,
+    "playerToSourceP95Metres": 3.61,
+    "laserP95HeightMetres": 4.98,
+    "playerP95HeightMetres": 5.68,
+    "excessM2": 40,
+    "missedM2": 135,
+    "failures": [
+     "edge"
+    ]
    },
    "sensitivity": "The traced photo line uses the measured local displacement at a 4 m crown height. At 3 and 7 m its source-to-player edge distance is 4.12 and 5.66 m respectively. The 4 m limit is exceeded in each case.",
    "where": "Eight of 74 source-edge cells exceed 4 m to the submitted edge, five at the northern end and three at the southern end. In the 2021 laser the nearest direct return at least 3 m tall is 3.26 to 4.60 m away from the centres of those eight cells. All three candidate records within 8 m of them are already placed. The map and detailed golfer views show this row across the grass from the hole 12 green, about 58 m away.",
@@ -2214,30 +2452,103 @@
    "method": "Assign the centres of 0.125 m cells inside the registered June group outline to the closest of its six placed laser centres, breaking ties by tree ID. At each end of the row, test a circular crown equal in area to its share. These widths describe the group in this trial. The outline used for fitting is also the local comparison.",
    "interiorCrown": {
     "id": "tree-tjusta-034661",
-    "centreEN": [668570.68, 6610689.93],
+    "centreEN": [
+     668570.68,
+     6610689.93
+    ],
     "heightMetres": 4.97,
     "laserRadiusMetres": 2.52,
     "allocatedOutlineM2": 43.65625,
     "drawRadiusMetres": 3.73,
-    "newGroundInsideOutsideM2": {"at3m":[8.28,1.13],"at4m":[7.94,1.47],"at7m":[7.63,1.78]}
+    "newGroundInsideOutsideM2": {
+     "at3m": [
+      8.28,
+      1.13
+     ],
+     "at4m": [
+      7.94,
+      1.47
+     ],
+     "at7m": [
+      7.63,
+      1.78
+     ]
+    }
    },
    "southernCrown": {
-    "id": "tree-tjusta-034595", "centreEN": [668570.51, 6610684.92], "heightMetres": 4.95,
-    "laserRadiusMetres": 3.48, "allocatedOutlineM2": 74.734375, "drawRadiusMetres": 4.88,
-    "newGroundInsideOutsideM2": {"at3m": [22.52, 8.03], "at4m": [22.48, 8.06], "at7m": [21.66, 8.89]}
+    "id": "tree-tjusta-034595",
+    "centreEN": [
+     668570.51,
+     6610684.92
+    ],
+    "heightMetres": 4.95,
+    "laserRadiusMetres": 3.48,
+    "allocatedOutlineM2": 74.734375,
+    "drawRadiusMetres": 4.88,
+    "newGroundInsideOutsideM2": {
+     "at3m": [
+      22.52,
+      8.03
+     ],
+     "at4m": [
+      22.48,
+      8.06
+     ],
+     "at7m": [
+      21.66,
+      8.89
+     ]
+    }
    },
    "northernTrial": {
     "groundWithBothEndsSha256": "6e2731944cec881839d1375b760a48f0553f0c33bef2b2288887810d86c5b42b",
-    "id": "tree-tjusta-035359", "laserRadiusMetres": 0.8, "trialRadiusMetres": 2.73,
-    "newGroundInsideOutsideM2": {"at3m": [11.97, 8.47], "at4m": [8.89, 11.55], "at7m": [3.42, 17.02]},
+    "id": "tree-tjusta-035359",
+    "laserRadiusMetres": 0.8,
+    "trialRadiusMetres": 2.73,
+    "newGroundInsideOutsideM2": {
+     "at3m": [
+      11.97,
+      8.47
+     ],
+     "at4m": [
+      8.89,
+      11.55
+     ],
+     "at7m": [
+      3.42,
+      17.02
+     ]
+    },
     "decision": "Keep the measured northern radius. Widening both ends reaches the 4 m edge target on the nominal registration, but the northern addition extends farther onto open ground than into the row on two of the three registrations."
    },
    "allThreeViews": {
-    "photographedAreaM2": 294, "coverPercentBeforeAfter": [54.08, 61.56],
-    "missedM2BeforeAfter": [135, 113], "excessM2BeforeAfter": [40, 47],
-    "meanAbsoluteCoverErrorPointsBeforeAfter": [4.31, 3.5],
-    "sourceToPlayerEdgeP95MetresBeforeAfter": [4.47, 4.24], "playerToSourceEdgeP95Metres": 3.61,
-    "expectedP95HeightMetres": 4.98, "drawnP95HeightMetres": 5.68, "failures": ["edge"]
+    "photographedAreaM2": 294,
+    "coverPercentBeforeAfter": [
+     54.08,
+     61.56
+    ],
+    "missedM2BeforeAfter": [
+     135,
+     113
+    ],
+    "excessM2BeforeAfter": [
+     40,
+     47
+    ],
+    "meanAbsoluteCoverErrorPointsBeforeAfter": [
+     4.31,
+     3.5
+    ],
+    "sourceToPlayerEdgeP95MetresBeforeAfter": [
+     4.47,
+     4.24
+    ],
+    "playerToSourceEdgeP95Metres": 3.61,
+    "expectedP95HeightMetres": 4.98,
+    "drawnP95HeightMetres": 5.68,
+    "failures": [
+     "edge"
+    ]
    },
    "controls": "Across 13900 registry rows, only the southern draw radius changes. Stand fields and the woodland crown fit agree with the parent. All 684 Course Doctor findings and the additional hole 11 timber checks match the parent. All nine landmarks pass in map and detailed. Matched native views from the hole 12 green, 58.47 m from the row, show a small change among overlapping crowns.",
    "practice": "All 22 frozen r2 windows replayed. Only the planting window's canopy measurements moved and that window still passes. Map and detailed each have 16 free-standing matches, four extras and zero misses. Low detail has 16 matches, three extras and zero misses. Eight of 14 canopy windows pass jointly. The supplementary June outline still exceeds the edge limit. The fresh sample remains sealed.",
@@ -2248,8 +2559,18 @@
   "felledPracticeReading": {
    "date": "2026-12-08",
    "groundSha256": "f6cb2250799891264aae775cb62c0fb68bfb58a411fc6b10f9601d22fb03facd",
-   "practiceBbox": [668839.5, 6611155.5, 668880.5, 6611195.5],
-   "sourceBbox": [668829.5, 6611145.5, 668890.5, 6611205.5],
+   "practiceBbox": [
+    668839.5,
+    6611155.5,
+    668880.5,
+    6611195.5
+   ],
+   "sourceBbox": [
+    668829.5,
+    6611145.5,
+    668890.5,
+    6611205.5
+   ],
    "sourcePins": {
     "pitFreeLaser": "e9c4c88a35bdd1102347bd9226aa961b3dd1a0a3b7d386b5c0a8b98826557efc",
     "highestLaser": "9eac7239fdb3778d816ea80431642b6e46b65641521b58bbb3a674f80ff80473",
@@ -2273,9 +2594,19 @@
    "woodlandTops": "Of the newly added detector candidates shorter than 5 m, select a radius at most 0.29 m, known return statistics with at most one non-ground return, and the existing woodland play zone beyond the near-play corridor. This selects 136 of the 167 one-return candidates previously tested across both zones. Four selected tree centres are in r2 windows. The two counted extras are 035881 and 035911 by hole 13. The existing dated regrowth polygon leaves these two centres outside its boundary.",
    "sparseOverlap": "Select sparse laser recoveries when the estimated disc overlaps a taller placed detector crown with at least two non-ground returns. This selects 96 trees, including 13 beside play. Only 040775 is centred in a spent r2 window. Its estimated radius is 2.29 m, the neighbouring detector 033818 has a 1.38 m laser radius, and the centres are 2.75 m apart. Twenty-nine of the 96 have less than half a metre of radial overlap with even their most overlapping qualifying neighbour. Overlap alone cannot establish duplicate stems.",
    "nearPlayOverlapReviewIds": [
-    "tree-tjusta-040716", "tree-tjusta-040748", "tree-tjusta-040759", "tree-tjusta-040768", "tree-tjusta-040771",
-    "tree-tjusta-040775", "tree-tjusta-040779", "tree-tjusta-040780", "tree-tjusta-040782", "tree-tjusta-040798",
-    "tree-tjusta-040809", "tree-tjusta-040811", "tree-tjusta-040824"
+    "tree-tjusta-040716",
+    "tree-tjusta-040748",
+    "tree-tjusta-040759",
+    "tree-tjusta-040768",
+    "tree-tjusta-040771",
+    "tree-tjusta-040775",
+    "tree-tjusta-040779",
+    "tree-tjusta-040780",
+    "tree-tjusta-040782",
+    "tree-tjusta-040798",
+    "tree-tjusta-040809",
+    "tree-tjusta-040811",
+    "tree-tjusta-040824"
    ],
    "omittedIdSetsSha256": {
     "woodlandTops": "98e27cdeb89774f7ab4d78077e8e68c4a298fe2effec9a255d4f414d385afd17",
@@ -2283,10 +2614,26 @@
     "combined": "a93fd42b7a0314b615218c3f50279883351d93227b64a7d98b564d6cd7b1ceff"
    },
    "mapAndDetailed": {
-    "baseline": {"matched":16,"extra":4,"missed":0},
-    "woodlandTops": {"matched":16,"extra":2,"missed":0},
-    "sparseOverlap": {"matched":16,"extra":3,"missed":0},
-    "combined": {"matched":16,"extra":1,"missed":0}
+    "baseline": {
+     "matched": 16,
+     "extra": 4,
+     "missed": 0
+    },
+    "woodlandTops": {
+     "matched": 16,
+     "extra": 2,
+     "missed": 0
+    },
+    "sparseOverlap": {
+     "matched": 16,
+     "extra": 3,
+     "missed": 0
+    },
+    "combined": {
+     "matched": 16,
+     "extra": 1,
+     "missed": 0
+    }
    },
    "lowDetail": "The baseline has three extras. Woodland tops alone or sparse overlap alone leaves two. Combined leaves one. All four comparisons retain 16 matches and zero misses.",
    "checks": "The combined replay changes only the south-group and mixed windows. Eight of 14 canopy windows still pass in all four comparisons. Of 684 fixed woodland findings, four change in projected cover by 0.45 to 0.81 percentage points and none change pass status. The additional six hole 11 findings and three hole 12 findings agree exactly. Neither previously confirmed single is selected.",
@@ -2305,8 +2652,14 @@
    "placement": "Of 13 overlapping near-play proposals, the old roof at 040716 is the only supported removal. Its two echoes are 0.31 m apart, both at about 5.2 m, on the structure in the April photograph. There is low vegetation in the same footprint in June. Neighbour 034958 remains. Twelve overlaps were retained, including a distinct crown at 040768. Five of eight reviewed one-return woodland tips stand on cut ground now covered in regrowth. Hold their individual identities open at their exact source coordinates. Keep the three other woodland trees and both positive controls.",
    "rebuild": "Run the candidate stage on the original input, replay the retained hole 12 planting spread, then compile, publish into an isolated public directory and bake. Six of 34,581 candidate decisions changed. The staged registry falls from 13,900 to 13,894. Every remaining registry row agrees with the parent. All six disappear from the map, three from detailed and two from low detail. The other proposals were already culled in those modes. Both positive controls and woodland tree 035834 remain in all three modes.",
    "practice": {
-    "windows": 22, "matches": 16, "extras": 2, "misses": 0, "precision": 0.889, "recall": 1,
-    "historicalCanopyJointPass": 8, "historicalCanopyWindows": 14,
+    "windows": 22,
+    "matches": 16,
+    "extras": 2,
+    "misses": 0,
+    "precision": 0.889,
+    "recall": 1,
+    "historicalCanopyJointPass": 8,
+    "historicalCanopyWindows": 14,
     "note": "The map, detailed and low-detail players agree. Only the hole 13 south-group window changed. Both remaining extras fall in the mixed plot on hole 16. The dated photos show connected foliage at 033818 and 040775. They do not establish which individual should be removed. The reference lock, woodland and uncertain-ground masks are identical to the parent."
    },
    "controls": "Across 684 fixed woodland findings the map measurements at 17 features changed and every pass/fail reason stayed the same. The six additional hole 11 findings and three hole 12 findings agree exactly with the parent. All nine landmarks pass in both views.",
@@ -2323,13 +2676,20 @@
    "parentGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
    "fellingOnlyGroundSha256": "ce4e3544f35be10b90df715b7b01edded7bc369280bc38d8c7e199fce4c95f34",
    "stagedGroundSha256": "1df0c284b163663142ec1d284772c85daa2148b9cc6a7705455215f709747cdf",
-   "practiceSet": {"path":"canopy-development-set.json","sha256":"63084f9a781733f1a82d27867291664b3ce65d47c346e5e13528c1aa84eba44c","complete":3,"jointPass":1},
+   "practiceSet": {
+    "path": "canopy-development-set.json",
+    "sha256": "63084f9a781733f1a82d27867291664b3ce65d47c346e5e13528c1aa84eba44c",
+    "complete": 3,
+    "jointPass": 1
+   },
    "reading": "A separate automated reader received only the source imagery and study cores. It traced three in-core road-facing arcs on hole 16 and could identify neither a complete group nor an isolated tree there. Keep 033818 and 040775 and retain both historical extras. The exposed arcs measure 1.00, 2.50 and 1.12 m from the nearest edge of the submitted crown union in each player at the 95th percentile. All three are within 2.50 m across the 9 and 18 m registration planes. These are one-way measurements of visible portions of the road margin. No complete-cover or height result follows from them.",
    "coverage": "The other two source surveys include the mature woodland at the felling and a field-facing forest tongue. Both extend beyond the imagery. The small satellite crowns have uncertain identity, age or group boundary. The original complete field-margin group, roadside group and planting row form the fixed scored subset. Its size and coverage are insufficient for a course-wide pass rate. Keep every independently traced interface and uncertainty in independent-canopy-reading.json.",
    "felling": {
     "source": "north-felling-strip.json",
     "sourceSha256": "f42f2b6fa673d4f0edbbe1ed8db50d35ac0a3ea73add583a4de7ec40ecee4ec0",
-    "areaM2": 1152, "areaWithin90mOfPlayM2": 0, "woodsMaskRemovedM2": 1538,
+    "areaM2": 1152,
+    "areaWithin90mOfPlayM2": 0,
+    "woodsMaskRemovedM2": 1538,
     "method": "The June timber stacks and cut ground are visible on the west side of boundary B1. Hold the source-reviewed strip using the existing unresolved woodland treatment. Its 6 m setback and the two retained satellite features limit the correction. The woods stage includes it in its dated uncertain-ground output before a future round. In the 1 m mask, 1062 cells enter uncertainty and one neighbouring cell clears during normal outline topology repair.",
     "nativeDraw": "In the map and detailed players, 15 stand representatives and one individual stood in the strip. None are centred there after rebuilding. Crown overhang covers 107 of 1152 square metres compared with 412 previously (9.29% vs 35.76%). Low detail changes from 412 to 102 square metres. On the adjacent clearance margin nine formerly grouped proposals are submitted as individuals. Both southern satellite features keep the same neighbouring native crown IDs and positions.",
     "edge": "Sample the visible photo line every 0.5 m and measure to the nearest union edge of the native crown discs on a 0.5 m grid, excluding the original uncertain ground. Across all players the northern section's 95th-percentile distance falls from 11.42 to 7.81 m. The full B1 line falls from 10.00 to 7.50 m. The northern readings change from 10.74 to 7.52 m at a 10 m locally registered plane and from 11.66 to 7.63 m at 19 m. The source interface remains beyond the 4 m limit.",
@@ -2340,6 +2700,998 @@
    "controls": "Sixteen matches, two extras and no misses in each mode. Eight of fourteen historical canopy plots pass with either the frozen parent or the new uncertainty and woods masks. One of three complete outlines passes in all modes. Among 684 fixed woodland findings, 51 measurements change and every failure list stays the same. Six additional hole 11 findings agree exactly and the three hole 12 planting checks keep their edge failure. All nine landmarks pass in both views.",
    "replay": "From the worktree root, run node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY OUTPUT_JSON 24 FROZEN_SOURCE_DIRECTORY. For this comparison use the parent d2fcde91 source directory for both builds. Omitting the last argument reads each stage's own sources. The output includes both the historical counts and the same three complete source outlines. Reserve the recorded source survey extents and matching margin before choosing fresh plots."
   },
-  "next": "Keep the completed hole 16 reading and reserve its geography. Remaining uncertainty in that group needs a distinct field or dated source observation before an individual placement changes. For canopy, the independent C2 field-facing arc beside hole 2 still measures 5.02 m. Inspect its crowns and near-play view against the dated images. Keep the same development set for the next comparison. The fresh sample remains sealed."
+  "fieldAndRoadside": {
+   "date": "2026-12-12",
+   "parentGroundSha256": "1df0c284b163663142ec1d284772c85daa2148b9cc6a7705455215f709747cdf",
+   "stagedGroundSha256": "6eda65bf63c229ed1a62d1191c92816fcd6c1641335accafefccaa1f00c0bdb2",
+   "practiceSet": "canopy-development-set.json",
+   "practiceSetSha256": "63084f9a781733f1a82d27867291664b3ce65d47c346e5e13528c1aa84eba44c",
+   "field": {
+    "reading": "Independent open arc C2 in independent-canopy-reading.json, study C. The separate complete hole 2 group passes in both builds.",
+    "readingSha256": "46abbffbd96d90de7f3ec43787b72cdfc8ca192b60f6ad65e0f405918e154105",
+    "direction": "The game stops short of the field. At 0.5 m intervals along the 17.4 m arc, 34 of 35 samples are outside the crown union. All 13 errors beyond 4 m are gaps. The closest boundary belongs to tree-tjusta-030790 at every sample in map, detailed and low detail. Its centre is 669391.95 E, 6611810.83 N, height 12.41 m and radius 4.93 m. Tree 022294 is farther west.",
+    "alignment": "The 95th percentile from the June 2025 edge to the drawn crowns stays at 5.02 m on the 14 m plane and 4.50 and 5.59 m at 11 and 19 m. The reader allowed 4 to 8 pixels at 0.22 m per pixel. For sensitivity only, bringing the trace south by 0.88 or 1.76 m gives 4.03 or 3.04 m. The measured arc remains unchanged.",
+    "source": "June foliage reaches the field. In the box [669392,6611815,669395,6611818], four April 2021 laser returns reach 3 m. The peak is 3.49 m in segment 29559. Registering the photo at that low height gives 3.50 m. The shaded April photo cannot establish another tree or the spread of the tall crown.",
+    "fromPlay": "The nearest point on hole 2 is 91.1 m away at 669476.17 E, 6611766.32 N. The foreground woodland hides the margin in map view. The detailed player shows only slivers between trunks below the canopy. A temporary 12.41 m high strip along the arc confirmed this across the three alignments. Temporarily hiding 030790 affected zero map pixels and two detailed pixels outside the strip at a threshold of eight RGB levels.",
+    "decision": "Keep C2 unchanged. The sources support low foliage, but neither a wider tall crown nor a particular new stem. There is no discernible break in the skyline from play. This open arc cannot earn a complete outline pass."
+   },
+   "roadside": "For h04-west-roadside-group the 18 April 2021 visible and infrared images show green foliage on the southern margin while the tall neighbours are bare. The 17 April laser includes this growth in segment 16692 of tree 021599. The 14 June 2025 photo includes it within the group. Represent the low growth with one conifer at the laser peak, using the existing sparse recovery radius. Species and exact stem count remain uncertain. Preserve 021599 and 040637. The evidence is local and gives no basis for a course-wide rule.",
+   "recovery": {
+    "id": "tree-tjusta-040990",
+    "boxEN": [
+     669542,
+     6611625,
+     669546,
+     6611627
+    ],
+    "returnsAtLeast3m": 9,
+    "peakEN": [
+     669544.74,
+     6611626.02
+    ],
+    "heightMetres": 4.48,
+    "radiusMetres": 1.62,
+    "baseRH2000": 16.905,
+    "type": "conifer",
+    "observation": "Reviewed April evergreen below the roadside group. June foliage confirms the southern margin."
+   },
+   "measurement": "Map, detailed and low detail agree. Cover of the 102 m2 outline rises from 59.80% to 66.67%. Missed cover drops from 41 to 34 m2 and excess stays at 27 m2. Mean absolute cover error drops from 1.22 to 0.79 points. The edge from the source to the game falls from 5.00 to 2.83 m, the reverse stays at 3.16 m and the height stays at 18.88 m against 17.81 m from the laser.",
+   "sensitivity": "At the 8 m photo alignment the forward edge improves from 4.00 to 2.24 m and the reverse from 3.16 to 2.83 m. At 17 m the forward edge improves from 5.39 to 3.61 m and the reverse stays at the 4.00 m limit. Sampling at 0.025 m gives 6.66 m2 of added crown inside and none outside at 8, 12, 17 and 4.48 m.",
+   "fromPlay": "Matched daylight cameras at 1.7 m, 57 degrees and 1080 by 720 pixels show the small conifer beneath the birches from the hole 4 green and more clearly across the road from the hole 5 tee. Hiding only 040990 affected 701 map and 946 detailed pixels from the green, 1813 and 3258 from the tee. Repeats and restores changed zero above eight RGB levels. These counts isolate the crown within one render session. Separate launches also vary in distant detail.",
+   "scope": "Retain for development only. The new crown uses 10 previously unassigned half-metre cells and preserves ownership of the other 27 cells. All 13,902 existing registry rows, stand layers and woodland fit stayed identical. Comparing the complete submitted crown lists gives the same 59,195 map, 31,923 detailed and 29,597 low-detail records plus exactly one addition per mode. Rebuilt and baked privately with each build's own map assets and startup packs. Both stages passed the after-bake course check without warnings. All 133 targeted tests passed.",
+   "checks": "Both frozen and current inputs give unchanged results on each of 22 practice plots. All modes match 16 free-standing references, with two extras on hole 16 and zero misses under most pairs. Historical canopy stays at 8 of 14 including two interiors without a measurable edge. Of the three complete groups, hole 2 still passes, hole 4 now passes and hole 12 still fails at 4.24 m. All nine landmarks pass in both players. All 684 fixed woodland measurements agree exactly. The later 687 checks including the felling strip and the additional six hole 11 and three hole 12 checks also agree. No reference or uncertainty mask changed.",
+   "candidates": "Stay within the meadow and teeIsland searches in bounded-canopy-source-reading.json. The hole 15 meadow copse is the strongest candidate. Use the wider meadow survey (11 m photo plane) to distinguish the shaded west side from the adjacent woods and check the low southern tail. The touching western crowns on the hole 17 rocky island are another possible group if a reader can exclude bare rock and detached eastern tufts. Neither has a scored outline. Keep the existing three frozen and all reviewed ground reserved.",
+   "inputs": {
+    "outlines": "e0614829bb38bf0a52999bd6e0b6005e1a2f9c6a179d842472dd6df9b7c66c23",
+    "review/planting-interior.csv": "3638cd3d9d2748d8048fa2b30b94ad4ebc5f91c4ba198dddd380993c934a028e",
+    "rasters/points.json": "cb734d45db37c9057fdfb6d48ab56e9525c3331f30f9aa713cbc9d48bdc8c2c1",
+    "rasters/points.bin": "56494811bba1f64c0f93485762265452734e079992ffa10f6fd5d72de7d59fdc",
+    "rasters/residual-labels-050.json": "3d3b0ced279c873d2a89ab91355cf56dae3570f480e6eea5d37e243b79dd7bfa",
+    "rasters/residual-labels-050.bin": "3a9118b9c701bd57aa1ba29a36f9eb6615fe003be13629111a0d4749e1e3a1ac"
+   },
+   "outputs": {
+    "csv": "ea1fcac3c618b5628ab3156a966af4d51fada20dd0c15a714cbfcc50d95fd078",
+    "labels": "24b071d6109f0844b965d24a00ed0a60835a8e08f4bc1177bb06b79c4b059595"
+   },
+   "replay": "Historical roadside experiment, archived in the private rebuild-2026-12-12 directory. For the retained build use the single candidate run described in teeClearing."
+  },
+  "ditchRowAndWiderReading": {
+   "date": "2026-12-12",
+   "parentGroundSha256": "6eda65bf63c229ed1a62d1191c92816fcd6c1641335accafefccaa1f00c0bdb2",
+   "stagedGroundSha256": "6d71cf43f8ead7e383eb58f1be49335381e75bd9259c37ce6f03ed252a624534",
+   "outlineSha256": "d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9",
+   "practiceSet": "canopy-development-extended.json",
+   "practiceSetSha256": "dab7ea3b62d1783151fb121a8f10ac676388df158176524ba140b2f82d25b231",
+   "reading": "A separate reader saw only dated Lantmäteriet imagery and laser panels on previously reviewed ground. The additional-canopy-reading.json file preserves closed groups, partial traces and uncertain readings. The original three outlines and all four additional measurable groups are included. Keep every study area reserved for development.",
+   "decision": "Retain one low patch at the northern end of the hole 12 ditch row for development. The game fell short on the east side of 034615. Two 17 April 2021 returns in detector segment 35475 reach 3.29 and 3.19 m in different half-metre cells outside the old crowns and inside the 14 June 2025 outline. Use the higher return and the existing sparse radius. The record represents group cover. It establishes neither a separate stem nor a species. The detailed renderer uses a spruce sprite for the unknown type at this distance. Keep all existing stems, heights and spreads.",
+   "recovery": {
+    "id": "tree-tjusta-040991",
+    "boxEN": [
+     668561.5,
+     6610703.75,
+     668563,
+     6610705
+    ],
+    "returnsAtLeast3m": 2,
+    "peakEN": [
+     668561.9,
+     6610704.34
+    ],
+    "heightMetres": 3.29,
+    "radiusMetres": 1.5,
+    "baseRH2000": 11.868,
+    "type": "unknown",
+    "observation": "Low group foliage on two exposed April returns. June canopy at the ditch row. Stem count unresolved."
+   },
+   "measurement": "All three views agree on the 294 m2 row. Cover rises from 63.95% to 65.65%. Missed cover drops from 106 to 101 m2 and excess stays at 49 m2. Mean absolute cover error drops from 3.25 to 3.11 points. The source to player edge falls from 4.24 to 3.61 m and the reverse stays at 3.61 m. Height remains 5.68 m against 4.98 m from the laser.",
+   "sensitivity": "At the 3 m plane the forward edge falls from 4.12 to 3.16 m. At 7 m the two directions still fail at 5.00 and 4.12 m. On a 0.05 m grid the addition covers 4.29 m2 inside and none outside at 3, 4 and 7 m. Widening 034615 instead to radius 3.95 m would also add 5.95 m2 outside at 4 m and more outside than inside at 7 m.",
+   "fromPlay": "From 1.7 m above the green at hole 12 the low addition shows only slightly in the map and more clearly in the detailed view. The side view from hole 11 shows more of it. With 57 degree cameras at 1080 by 720 pixels, hiding just 040991 changed 10 map and 173 detailed pixels from the green and 191 and 345 from the side above eight RGB levels. Repeats and restores changed zero. Compare within each launch because distant detail varies.",
+   "checks": "Private rebuilt and baked ground passed the after-bake course check with zero warnings. All 13,903 prior registry rows and all stand layers are identical. Five empty half-metre cells were claimed and 24 kept their owner. All 59,196 map, 31,924 detailed and 29,598 low-detail draws remain, plus one per view. Nine landmarks pass in both players. The 684 fixed woodland measurements, the later 687 and six hole 11 checks are unchanged.",
+   "tradeoff": "On frozen and current sources the historical planting proxy of 199 m2 has two fewer missed cells (22 to 20) and two more excess cells (52 to 54). Its cover error worsens from 1.222 to 1.333 points in all views and still passes. The other 21 plots are unchanged. Historical canopy stays at 8 of 14. Most pairs still matches 16 free-standing references with two extras and no misses on the original 22 plots. The three overlapping supplementary windows give 9 matches, one extra and no misses. Never pool them with the original plots.",
+   "wider": "The original three groups now pass. Replaying all seven measurable groups on each private build gives 4 of 7 on the 9 December ground, 5 of 7 with the hole 4 repair, and 6 of 7 with the ditch row. Hole 17, central hole 4 and the hole 2 rock pair pass at the recorded alignment. Central hole 4 has a 5 m reverse error at the alternate 17 m plane. Only part of the meadow boundary at hole 15 was readable. A western pair at hole 14 lacks a qualifying height. Neither earns an outline score.",
+   "laserReview": "Use --laser-rasters STAGE/rasters in the canopy development command. On the 9 December build the shared check finds nine exposed returns of at least 3 m near the hole 4 gap. Of four near the hole 12 gap, two are in segment 34912 to the south and two in 35475 support the northern repair. At hole 14 the highest of 18 positive returns inside the photographed group, outside submitted crowns and within 4 m of the failed source cell is 1.88 m. No placement is made automatically.",
+   "bank": "Retain the failure on h14-bank-southeast. Only 15% of the 20 m2 outline is covered. A 4.12 m forward gap at E669341.5 N6610569.5 persists on the 3, 4 and 6 m planes. The reverse is 1 m. The single qualifying 1 m laser cell is on the west, at the existing 3.08 m tree 035329. Hiding that tree from the nearest playing line affects 358 map and 750 detailed pixels. The eastern growth is lower. The dated sources cannot support another tree or a wider western crown there. Leave this as a visible low-vegetation discrepancy.",
+   "outputs": {
+    "csv": "9ef4e8b3db6926ab6646e84a6eaa802f730fac78f2897f085e6c0e95843e811f",
+    "labels": "fa61a619bcb503fbe856352abcbdbd6588153ddf265f78583ea59ee86985340d"
+   },
+   "replay": "Historical ditch row experiment, archived in the private rebuild-2026-12-12 directory. For the retained build use the single candidate run described in teeClearing."
+  },
+  "bankAndStack": {
+   "date": "2026-12-12",
+   "parentGroundSha256": "6d71cf43f8ead7e383eb58f1be49335381e75bd9259c37ce6f03ed252a624534",
+   "stagedGroundSha256": "a01d59310331245729fffbed1508e5ba1ca9d851bd54c5f09028bc5c61200f81",
+   "inputs": {
+    "rasters/points.bin": "56494811bba1f64c0f93485762265452734e079992ffa10f6fd5d72de7d59fdc",
+    "rasters/points.json": "cb734d45db37c9057fdfb6d48ab56e9525c3331f30f9aa713cbc9d48bdc8c2c1",
+    "rasters/residual-labels-050.json": "3d3b0ced279c873d2a89ab91355cf56dae3570f480e6eea5d37e243b79dd7bfa",
+    "rasters/residual-labels-050.bin": "fa61a619bcb503fbe856352abcbdbd6588153ddf265f78583ea59ee86985340d",
+    "review/ditch-row.csv": "9ef4e8b3db6926ab6646e84a6eaa802f730fac78f2897f085e6c0e95843e811f",
+    "review/hold-review.json": "1ee18adebf9c9882c569a8046f9f75dd379e1a31e5055032db8551f22f771b1c",
+    "review/candidates-summary.json": "93d80b262a20eb1bbed1ca60deae43ebca138d6e3d54c6c9fe8115200bf466d3"
+   },
+   "sources": {
+    "laser": "Lantmäteriet 21C038, April 2021",
+    "flights": [
+     "2019-07-20",
+     "2021-04-18",
+     "2023-05-10",
+     "2025-06-14"
+    ],
+    "extraCampaignsSha256": "dd61d12e8ae338e9d9d3ad056be1413e23c77bfdbe5497d23b6b7462dd9461a6",
+    "sourcePanelsAndRegistrationSha256": "6d74581c4fb2dea95d73345fa8527bc9a9765ec5bab89c17c0137ceba0bcdd7a",
+    "independentReadingSha256": "26a3674f56858f24cc37b55a11e15034e67174b4ec7517c200a828ba4e3fc186",
+    "review": "Independent reader saw dated source panels only. Four locations on development ground. K covers the hole 14 bank, L the northwest timber stack, J the hole 16 roadside and M the hole 15 woodland. Use the dated acquisitions and registration for each site. No release locations were opened."
+   },
+   "bank": {
+    "stagedGroundSha256": "3b8149d277e2121b7eff18baf84a15dab4083964b0d26f14298d03d773852b83",
+    "observation": "Low bank conifer on four dated images and a measured laser lobe. Below automatic detection height.",
+    "trees": [
+     {
+      "id": "tree-tjusta-040992",
+      "name": "mid",
+      "boxEN": [
+       669338.5,
+       6610568,
+       669340.1,
+       6610570
+      ],
+      "returnsAtLeast1m": 19,
+      "peakENH": [
+       669339.17,
+       6610569.37,
+       2.09
+      ],
+      "baseRH2000": 14.149,
+      "aprilPixels": 82,
+      "radiusMetres": 0.82
+     },
+     {
+      "id": "tree-tjusta-040993",
+      "name": "tip",
+      "boxEN": [
+       669340.1,
+       6610569.7,
+       669341.5,
+       6610571.3
+      ],
+      "returnsAtLeast1m": 2,
+      "peakENH": [
+       669340.57,
+       6610570.41,
+       1.65
+      ],
+      "baseRH2000": 14.222,
+      "aprilPixels": 49,
+      "radiusMetres": 0.63
+     },
+     {
+      "id": "tree-tjusta-040994",
+      "name": "west",
+      "boxEN": [
+       669330,
+       6610570,
+       669333.5,
+       6610575
+      ],
+      "returnsAtLeast1m": 53,
+      "peakENH": [
+       669332.19,
+       6610572.64,
+       2.36
+      ],
+      "baseRH2000": 14.207,
+      "aprilPixels": 158,
+      "radiusMetres": 1.13
+     },
+     {
+      "id": "tree-tjusta-040995",
+      "name": "westSmall",
+      "boxEN": [
+       669333.5,
+       6610572,
+       669335.7,
+       6610575
+      ],
+      "returnsAtLeast1m": 22,
+      "peakENH": [
+       669334.54,
+       6610573.74,
+       2.39
+      ],
+      "baseRH2000": 14.227,
+      "aprilPixels": 39,
+      "radiusMetres": 0.56
+     }
+    ],
+    "pixelMetres": 0.16,
+    "sizing": "Centimetre-rounded peak in each reviewed laser box. Radius from equal area of the connected April 2021 NDVI > 0.12 patch at native resolution, split by nearest peak at contacts. Limits 0.09 and 0.15 keep the nominal pass. The independent reading identifies an eastern triplet with separate April shadows, plus a pair to the northwest. Keep 035329 unchanged. The two returns above 1 m at the tip are weak on their own. Conifer is an appearance class. No species or surveyed stems inferred.",
+    "edge": "Only the southeast outline has an eligible height reference. The western pair remains unscored as an outline. At the nominal 4 m photo plane the southeast edge improves from 4.12 to 3.00 m and the reverse stays 1 m. Covered cells rise from 3 to 4 of 20, block cover error falls from 4.21 to 3.95 points and the height stays 3.08 m. The 2.09 m peak is just outside the June trace. At a 3 m plane the edge is 2.24 m, at 6 m it is 4.12 m and fails. Small area and registration limit confidence.",
+    "play": "At the near hole 14 position, hiding just the four additions changes 1015 map and 1726 detailed pixels above 8 of 255 in any RGB channel. Each is visible separately. From the hole 8 position the changes are 143 and 288 pixels. Restoring the trees leaves zero pixels above that limit.",
+    "regression": "Frozen most-pairs matches 040993 to the small unscored rough-hedge-03 mark. 040992 is an extra. Both crowns have separate laser lobes and April shadows. Retain the visible trees and the penalty. Do not change the matching rule, marks or automatic height floor.",
+    "claimedCells": 40,
+    "outputs": {
+     "csv": "31be0263f43258a73a17af51811442fedb51acea44ee67eea63fea54bcd80ef8",
+     "labels": "795e185f888b98bb3b3fa4b0eaec8848275e1fc17c03210e670ba28754fdb6b1"
+    }
+   },
+   "stack": {
+    "spot": {
+     "kind": "spot",
+     "verdict": "absent",
+     "easting": 668850.74,
+     "northing": 6611204.28,
+     "sourceTreeId": "tree-tjusta-012006",
+     "bbox": [
+      668835,
+      6611186,
+      668867,
+      6611218
+     ],
+     "photos": [
+      {
+       "date": "2021-04-18",
+       "pixelsSha256": "d19744af819805d70d515919132b47479a2b93e4965752bd1b795906983f35a5",
+       "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+      },
+      {
+       "date": "2025-06-14",
+       "pixelsSha256": "9200a1b1e5b3591175d43df6d7b3a951ce0e99a7ef787437b5ab57383abf7af8",
+       "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+      }
+     ],
+     "patchSha256": "bdfa28342175912c5faf679dd163e6d7f34ab84356f291a6265b9ce53ae5297f",
+     "note": "A distinctive radiating crown on the hole 10 timber stack persisted from July 2019 through April 2021 to May 2023. It disappeared by June 2025, when the long eastern branches gave way to an opening and cut wood. The blind top intersects April laser segment 3620 in all three earlier flights even at plus or minus three metres of height. The next closest recorded crown is over 5.7 metres away. June vegetation on the western margin remains ambiguous. Retain the southeast neighbour."
+    },
+    "segmentId": 3620,
+    "openedCells": 126,
+    "earlier": [
+     {
+      "year": 2019,
+      "topPixel": [
+       317,
+       275
+      ],
+      "nearestMetres": 1.08,
+      "nextMetres": 5.74,
+      "labelsAtHeightMinus3NominalPlus3": [
+       3620,
+       3620,
+       3620
+      ]
+     },
+     {
+      "year": 2021,
+      "topPixel": [
+       305,
+       282
+      ],
+      "nearestMetres": 0.65,
+      "nextMetres": 5.84,
+      "labelsAtHeightMinus3NominalPlus3": [
+       3620,
+       3620,
+       3620
+      ]
+     },
+     {
+      "year": 2023,
+      "topPixel": [
+       312,
+       275
+      ],
+      "nearestMetres": 0.83,
+      "nextMetres": 5.87,
+      "labelsAtHeightMinus3NominalPlus3": [
+       3620,
+       3620,
+       3620
+      ]
+     }
+    ],
+    "interpretation": "The long northeast branches and their loss are decisive here. Four of five samples at the old peak were green in the earlier two-date analysis. In June the western margin remains green, the displacement is interpolated and the wood pile alone cannot identify a stem. Retain 014960 and the less certain neighbours. The northern lobe already maps to a held record.",
+    "impact": "Northwest stack cover falls from 100% to 42.59% in every view. Zero centres inside both times. Hiding the tree changes 4851 map and 11204 detailed pixels overhead and zero above the RGB threshold of 8 from both the nearest route point (89 m) and the start of hole 10. Only 012006 leaves the draws. Fitting the woodland again alters radii by less than 0.12 mm. No other centres or heights change.",
+    "outputs": {
+     "csv": "260fcdfdd4aaa4e5e1dd2c8595a84be556596dfc92d16e20e5b6e628fe37beeb",
+     "labels": "abcbf24b1bc3292fc0c776e1bd7930333869ea45c68ff61926b0bea7cc40b646"
+    }
+   },
+   "otherSites": "At hole 16, earlier spring and summer views still cannot separate the two records. A pale branch diminishes without evidence of a felled living crown. Keep 040775 and 033818 unchanged. Hole 15 still has three partial arcs only.",
+   "checks": "Frozen and current 22-plot reports have 16 matches, 3 extras, 0 misses in all views. The historical proxy stays 8/14. All 3 original and all 7 extended outlines pass at nominal alignment. In both sets of 684 and 687 woodland findings, 3 northwest opening failures clear and 5 other cover measurements change by at most 0.12 points with the same verdicts. All 42 fixed opening checks, 9 landmarks in each player and separate hole 11 and 12 controls hold. The overlapping individual reading remains 9 matches and 1 extra. Do not pool it.",
+   "replay": "Historical bank and timber stack experiment, archived in the private rebuild-2026-12-12 directory. For the retained build use the single candidate run described in teeClearing."
+  },
+  "archiveAndField": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "a01d59310331245729fffbed1508e5ba1ca9d851bd54c5f09028bc5c61200f81",
+   "evidence": "Separate source-only reading of the road bend (J) and bank (K) on the same development ground. Four earlier RGB and colour-infrared image pairs at the unshifted ground plane, compared with the four 2019–2025 flights. No unexamined plots or release sample.",
+   "earlier": [
+    {
+     "date": "2011-06-04",
+     "nativeMetres": 0.5,
+     "items": [
+      "o66100_6650_50_fi11",
+      "o66100_6650_50_ii11"
+     ]
+    },
+    {
+     "date": "2013-05-08",
+     "nativeMetres": 0.25,
+     "items": [
+      "o66100_6675_25_fm13",
+      "o66100_6675_25_im13"
+     ]
+    },
+    {
+     "date": "2015-07-02",
+     "nativeMetres": 0.25,
+     "items": [
+      "o66100_6675_25_fm15",
+      "o66100_6675_25_im15"
+     ]
+    },
+    {
+     "date": "2017-05-28",
+     "nativeMetres": 0.25,
+     "items": [
+      "o66100_6675_25_fm17",
+      "o66100_6675_25_im17"
+     ]
+    }
+   ],
+   "sourceWindowsEN": {
+    "J": [
+     669234,
+     6611075,
+     669266,
+     6611107
+    ],
+    "K": [
+     669322,
+     6610554,
+     669354,
+     6610586
+    ]
+   },
+   "archiveSha256": "b90277856b0e0b6c2d55e80ce327290b63c6da1a8bcf62ddf2fce29bea490c6a",
+   "blindReadingSha256": "6ea2c830d68f2b50fbfec89cdcd3b15d9c8341463bbeb6c47a95633b0281150b",
+   "hole16": {
+    "probes": [
+     {
+      "date": 2019,
+      "observation": "bare fan",
+      "centrePixel": [
+       350,
+       304
+      ],
+      "readingUncertaintyMetres": [
+       0.35,
+       0.75
+      ],
+      "distinctAlignments": 3,
+      "rangeMetresTo040775": [
+       1.63,
+       1.98
+      ],
+      "rangeMetresTo033818": [
+       2.42,
+       3.2
+      ],
+      "nearestTallReturnAtNominalMetres": 1.63
+     },
+     {
+      "date": 2025,
+      "observation": "stub",
+      "centrePixel": [
+       327,
+       296
+      ],
+      "readingUncertaintyMetres": [
+       0.35,
+       0.85
+      ],
+      "distinctAlignments": 5,
+      "rangeMetresTo040775": [
+       0.91,
+       1.61
+      ],
+      "rangeMetresTo033818": [
+       2.75,
+       4.52
+      ],
+      "nearestTallReturnAtNominalMetres": 0.93
+     }
+    ],
+    "decision": "A leafy lobe in May 2017 is close to bare branches in July 2019 after allowing for the local shift. The pale fan and a possible June 2025 stub project within the disc of 040775 across distinct local shifts at its measured height. An overlapping disc does not identify a trunk. The photo shifts are filled, the four tall laser returns sit to the west, and the gap to the nearest return is 1.63 m at the 2019 nominal shift. No fixed landmark supports exact registration. There is no identified cut or proof that either tree is absent. Keep 040775 and 033818 unchanged."
+   },
+   "hole14": "Small dark marks appear in 2013 and 2015. The main southwest crown and northwest pair show separate shadows in 2017. Five crowns are distinct by July 2019 and April 2021. No clear subsequent loss. Keep all five and retain the extra count for 040992. The southern feature is separate and remains uncertain.",
+   "fieldPlanSha256": "4b5036dff05a726025d4b046d51f30a6298dff71242b15808f6fa893e13ee967",
+   "outcome": "No new site observations. All records, scores and masks remain unchanged. Preserve the 22 historical plots, 7 complete groups and sealed release sample. The portable field form gives group centres without predicted counts and accepts explicit partial or hidden bases."
+  },
+  "mapAppearance": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "a01d59310331245729fffbed1508e5ba1ca9d851bd54c5f09028bc5c61200f81",
+   "decision": "Use the detailed player's existing mix of tree models on the map, including the alder and oak pictures. Measured tree types still take precedence. No placement or size changed.",
+   "verification": "Within 90 m of play, replaying the initial map rules against the independent Tjusta scenery function gave 6682 model differences among 8919 draws before the fix and zero after. These included 1840 individual trees and 4842 woodland representatives. On hole 14 the four added bank conifers now use the same spruce shape in the map and both detailed settings. This is a visual default. The photos support conifers without identifying species.",
+   "outcome": "The frozen and current plot scores and all 684 fixed woodland verdicts are unchanged. Precision remains 84.2% and recall 100%."
+  },
+  "teeClearing": {
+   "date": "2026-12-12",
+   "purpose": "Private development only. Regenerate the reviewed table from the original population with --group-review development-crown-group-merges.json, hold-review.json and felling-review.json. No intermediate CSV edits.",
+   "originalPopulationGroundSha256": "dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f",
+   "baseline": "Before the tee review, the ordinary candidate stage reproduced all 34,587 rows, detector and residual data, compiled objects, stand layers, registry and map of the previous bankAndStack build. Its 13,907 placements include six recovered crowns, two width changes and the hole 10 loss.",
+   "decision": "Remove four tall conifers west of the 14th tee. They are conspicuous when looking back. The forward shot line is intact. The game still has grass where the track appears in the photograph.",
+   "source": "April 2021 laser and Lantmäteriet imagery of 2019-07-20, 2021-04-18, 2023-05-10 and 2025-06-14. An independent reader saw only dated source panels. A high fringe persisted through May 2023. A track and open verge replaced it. In June only 9 of 98 upper laser cells still register vegetation, compared with 98 in April. Shadow scores fell from 0.826–0.943 to 0–0.055. Low growth can remain along the verge.",
+   "removedFromDraw": [
+    "009629",
+    "010255",
+    "011135",
+    "011384"
+   ],
+   "previouslyHeld": [
+    "010100",
+    "010699",
+    "016368"
+   ],
+   "retained": "Keep 039932 at the eastern bend. The drawn centre intersects the track but the projected top touches live foliage. A centre is not a surveyed trunk. Retain the uncertain northern fringe, the eastern pond group and the hole 16 roadside individuals.",
+   "openingCheck": {
+    "description": "Conservative partial patch on spent ground. East and south positive from upper left in the June 2025 canopy-aligned image. Project each drawn crown by (height minus plane) times the east and north displacement. Sample the union at pixel centres. This patch is outside the complete-outline denominator.",
+    "bbox": [
+     668982.04,
+     6610549.77,
+     669034.04,
+     6610601.77
+    ],
+    "pixelMetres": 0.08,
+    "displacementEN": [
+     -0.08,
+     0.15
+    ],
+    "planeMetres": [
+     21,
+     24,
+     27
+    ],
+    "pixelRing": [
+     [
+      22,
+      415
+     ],
+     [
+      36,
+      403
+     ],
+     [
+      65,
+      404
+     ],
+     [
+      87,
+      393
+     ],
+     [
+      106,
+      390
+     ],
+     [
+      115,
+      412
+     ],
+     [
+      140,
+      433
+     ],
+     [
+      154,
+      426
+     ],
+     [
+      177,
+      428
+     ],
+     [
+      185,
+      441
+     ],
+     [
+      208,
+      442
+     ],
+     [
+      228,
+      426
+     ],
+     [
+      258,
+      419
+     ],
+     [
+      271,
+      431
+     ],
+     [
+      291,
+      433
+     ],
+     [
+      303,
+      411
+     ],
+     [
+      324,
+      403
+     ],
+     [
+      343,
+      411
+     ],
+     [
+      340,
+      428
+     ],
+     [
+      317,
+      440
+     ],
+     [
+      287,
+      449
+     ],
+     [
+      262,
+      460
+     ],
+     [
+      264,
+      453
+     ],
+     [
+      221,
+      451
+     ],
+     [
+      193,
+      466
+     ],
+     [
+      158,
+      474
+     ],
+     [
+      106,
+      501
+     ],
+     [
+      88,
+      484
+     ],
+     [
+      73,
+      463
+     ],
+     [
+      50,
+      474
+     ],
+     [
+      29,
+      471
+     ],
+     [
+      22,
+      453
+     ],
+     [
+      22,
+      415
+     ]
+    ],
+    "squareMetres": 95.14,
+    "allViewsBeforePercent": [
+     50.8,
+     45.16,
+     39.5
+    ],
+    "allViewsAfterPercent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "impact": "The four individual removals and three resolved holds are the only changed candidate rows. The compiler refits woodland radius from 12,345 instead of 12,349 crowns. Surviving radii change by less than 0.12 mm. One generated stand representative 203 m from the nearest playing line drops out at E668908.32 N6610869.26. Its unchanged cell rounds from one to zero. No other centres change.",
+   "checks": "13,903 placements. Both practice reports change only the ground hash. All three views keep 16 matches, three extras and no misses. The seven full groups pass at nominal alignment and four at every tested height. No changes to failure reasons on 684 fixed and 687 current woodland checks or to the 14 openings and nine landmarks.",
+   "candidateSha256": "8db904bddc62d0aff41b27c51a9b44bbd388548ad3b2b295301b6a772fb22f55",
+   "stagedGroundSha256": "9fbca4f251ac159335af83982a0f622b7a1429295b9298433fed44153748a761"
+  },
+  "teeViews": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "9fbca4f251ac159335af83982a0f622b7a1429295b9298433fed44153748a761",
+   "decision": "Use the reviewed crown radii to scale Tjusta's measured trees and woodland representatives in both detail tiers. The old height-based width limit inflated nearby trees. Keep positions, heights, tee marks, planner clearances and all placement decisions.",
+   "detailed": "The default bag had 30 playable tee starts out of 36. Both tees on 4, yellow on 7 and 11 and red on 14 and 16 now also return guides. Both tiers have 36 routes and 68 clear shots with allowed landings. Red on 16 starts 2.5 m beside the reference within the game's teeing area. Map guidance stays at 36 of 36.",
+   "camera": "At red on 16 the centre of 015258 is 3.41 m behind the tee and 2.63 m off the viewing axis. Its 3.62 m crown radius reaches across the view from six metres back. Frame from the tee itself with the same aim. The other 35 cameras retain their setback. This tree is separate from the two disputed road trees.",
+   "controls": "The two historical reports are byte-identical to the tee clearing stage. All 684 fixed woodland verdicts, nine landmarks and 14 openings are unchanged. Route availability measures playability and gives no new photo matches.",
+   "replay": "Serve the reviewed stage and run node tools/check-spellinje.mjs BASE OUTPUT --course tjusta for a detailed audit. Repeat with --quality lo in a separate directory."
+  },
+  "nearPlayReview": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "fad0929e314bb00f110dcf1d9479a843803797976ec6917cdf2b07e11fb6fa13",
+   "beforeGroundSha256": "9fbca4f251ac159335af83982a0f622b7a1429295b9298433fed44153748a761",
+   "candidatesCsvSha256": "e19ab20bfefe02544814043c1052dac1438c3b3cefad5173fa53515b8b9b7554",
+   "tool": "node tools/tree-pipeline.mjs --ground tjusta --stage review --only top-loss [--sheets NEW_DIR | --readings a.json,b.json [--apply]] (tools/tree-pipeline/top-loss-review.mjs)",
+   "question": "For every detector tree whose crown reaches within 30 m of a playing line: is the top of its own April 2021 laser crown still vegetation in the June 2025 photo, does the shadow it cast in 2021 still fall, and is there vegetation in a wide disc round it?",
+   "screen": {
+    "measured": 833,
+    "drawnMeasured": 721,
+    "unmeasurable": 27,
+    "unmeasurableWhy": "no local photo registration: 22 drawn trees on hole 7, the rest on holes 5, 6 and 17",
+    "chosenDrawn": 91,
+    "heldWithLiveTop": 4
+   },
+   "reading": {
+    "rule": "Written down before any reading: a verdict stands when both readers give it and at least one is medium or high confidence. A split, a doubt or a standing dead tree changes nothing.",
+    "readers": "Eight separate agents, two a batch, who saw only coded sheets of the April 2021 and June 2025 photos and the laser height. None saw the game, the key or the other reader.",
+    "sheets": 164,
+    "readersAgree": 135,
+    "chosenDrawn": {
+     "sheets": 87,
+     "gone": 23,
+     "present": 23,
+     "standingDead": 3,
+     "unresolved": 38,
+     "note": "The 87 sheets the private screen showed. The shared tool chooses 91: the same 87 and four that had been read as controls, one of them gone (010387). By the shared strata: 24 gone, 24 present, three standing dead, 40 unresolved."
+    },
+    "liveControls": {
+     "sheets": 41,
+     "gone": 0,
+     "present": 34,
+     "unresolved": 7
+    },
+    "partialControls": {
+     "sheets": 20,
+     "gone": 1,
+     "present": 10,
+     "standingDead": 1,
+     "unresolved": 8
+    },
+    "heldWithLiveTop": {
+     "sheets": 4,
+     "present": 2,
+     "standingDead": 1,
+     "unresolved": 1
+    },
+    "heldWithLostTop": {
+     "sheets": 12,
+     "gone": 9,
+     "standingDead": 1,
+     "unresolved": 2
+    }
+   },
+   "decisions": {
+    "file": "hold-review.json",
+    "added": 34,
+    "removedDrawn": {
+     "count": 24,
+     "byHole": {
+      "4": 2,
+      "9": 3,
+      "10": 1,
+      "11": 13,
+      "14": 2,
+      "15": 1,
+      "16": 2
+     },
+     "notATree": "034888 on hole 16: a timber stack at both dates",
+     "teeBuilt": "032154 on hole 10: a 9.7 m tree where a tee with mats was built after the scan",
+     "weakest": [
+      "016739",
+      "019567"
+     ]
+    },
+    "restored": {
+     "count": 1,
+     "tree": "009854",
+     "hole": 11,
+     "metresFromPlay": 13.7
+    },
+    "holdsClosedAsFelled": 9,
+    "leftToPoleReview": "035377 on hole 8: both readers found a living crown, and it is a pole-like hold"
+   },
+   "placed": {
+    "file": "development-crown-group-merges.json",
+    "tree": "tree-tjusta-040996",
+    "what": "A 12.22 m conifer 6.2 m from the 10th hole's line with 73 laser returns of 3 m and more that no detector crown claimed; its June 2025 disc read 0.35 vegetated in its neighbours' shade. Two blind readers of 17 further sheets (the seven unplaced laser objects of 20 returns and more beside play, two canopies the laser never saw, and controls) found it standing with high confidence. Entered as a reviewed recovery in fits, numbered after every other tree.",
+    "others": "Of the other six unplaced laser objects four are absent and two unclear in deep shade; the two photo-only canopies by the 16th and 7th tees stay unresolved. None is placed."
+   },
+   "result": {
+    "drawnTrees": {
+     "before": 13903,
+     "after": 13881
+    },
+    "historicalPlots": "Unchanged in every view: 16 matches, three extras, no misses (84.2% precision, 100% recall).",
+    "fixedWoodlandFindings": "684, no verdict changed",
+    "openings": "14, none failing",
+    "landmarks": "9 of 9 in both players",
+    "completeOutlines": "unchanged",
+    "teeGuides": "36 of 36 in the map, high and low detail; 68 checked shots in each detailed tier and 71 in the map",
+    "tests": "185 tree-pipeline and vegetation tests pass",
+    "reproduced": "A candidate build from the tracked hold review and crown-group review gives the same candidates.csv, byte for byte."
+   },
+   "loggedGround": {
+    "asked": "The owner asked on 12 December for a way to handle logged ground that is good enough and needs no hand work.",
+    "ruleTested": "On the woods stage's uncertain ground, hold a laser tree when under 25% of the top 2 m of its own crown is vegetation in the June 2025 photo. The 25% is the screen's own limit and was not tuned.",
+    "sample": "50 drawn trees on the 10.9 ha of logged ground, ten from each of five crown-top bands, seed 20261214, none read before. Rule, sample and bar written down before the reading; two blind readers, the joining rule above.",
+    "readersAgree": "42 of 50",
+    "whereTheRuleDrops": {
+     "sheets": 20,
+     "gone": 4,
+     "present": 8,
+     "standingDead": 1,
+     "unresolved": 7
+    },
+    "whereItKeeps": {
+     "sheets": 30,
+     "gone": 2,
+     "present": 21,
+     "unresolved": 7
+    },
+    "bar": "three in four decided sheets on each side",
+    "verdict": "Not adopted: 4 of 12 on the dropping side. Taken out of the candidate stage again. It would have held 564 trees.",
+    "whatStands": "Weighted by band, of the 1,351 measured trees drawn on logged ground the readers found about 60% standing, 13% gone, 3% standing dead and could not settle 24%; of those they settled, 82% stand.",
+    "why": "Pale sunlit pine tops read lilac, not red, in infrared and fall under the photo's vegetation contrast: the weakness that put their ground in the logged record is the rule's too."
+   },
+   "proxyPlots": {
+    "what": "Each of the 14 historical proxy plots drawn as the replay measures it (private pictures). Eight pass, as before. The six that fail:",
+    "closed-west": "Edge only. There is no canopy edge in the plot on either side, and the replay counts a missing distance as a miss. Cover error 0.9 points, height within 1 m.",
+    "standing-east": "Edge only. One 27 m2 notch at the border of the logged ground holds all 30 drawn edge cells beyond 4 m. Cover error 2.4.",
+    "east-canopy": "Edge only. One 12 m run of drawn edge over a path opening, 15 of 225 cells: 5.1 m at the 95th percentile against 4. Cover error 3.4.",
+    "north-edge": "Height only. Drawn 22.4 m against 19.3 m, 3.1 m over where 2.9 is allowed. In all 14 plots the drawn figure is above the laser figure (0.4 to 3.8 m): one is tree tops, the other every 1 m cell.",
+    "felled": "Cover, edge and height on 96 m2: two pockets left in a plot that is 1,433 m2 logged ground.",
+    "range-side": "Cover 10.1 against 10, and edge. A real miss: about 150 m2 of garden canopy by the range that the wood drawn by rule does not cover.",
+    "reading": "Five of the six are near a limit, on a remnant or an artefact of the proxy. None changes a tee shot, a landing or an approach. The seven complete outlines remain the measure of the woods."
+   },
+   "remaining": [
+    "40 screened trees near play the readers could not settle, most in deep shade",
+    "six trees standing dead and drawn as living: 022128 and 004168 (hole 9), 014219 and 013996 (hole 16), and the held 035196 (hole 5) and 009187 (hole 9)",
+    "27 trees near play without local photo registration, 22 of them on hole 7",
+    "two canopies the laser never saw, by the 16th tee (669180.3, 6610863.6) and the 7th tee (669308.3, 6611205.1)",
+    "the three disputed trees 040992, 033818 and 040775, which need a look on site",
+    "118 felling and 247 pole screens"
+   ],
+   "examinedGround": "Every sheet view of batches A to F is examined ground and stays reserved for development.",
+   "private": "output/course-workflow/tjusta/canopy-2026-12-07/near-play-2026-12-12 (ignored: sheets, readings, joins, the trial stage and the before and after pictures)"
+  },
+  "screensReview": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629",
+   "beforeGroundSha256": "fad0929e314bb00f110dcf1d9479a843803797976ec6917cdf2b07e11fb6fa13",
+   "candidatesCsvSha256": "dbb5d8aac35b309e0982e11eff8e6ceec77fc1ebb9599551d0d6305f25768a91",
+   "what": "The two screens that stopped every candidate build: 118 crowns the felling screen held (their photo disc reads cleared since the laser) and 247 pole-like crowns (tall and thin: a tree or a mast), ten of them on both. Each is one April 2021 laser crown shown in the April 2021 and June 2025 photos.",
+   "reading": {
+    "rule": "Written down before any sheet was made (private screens-2026-12-12/RULE.md): two blind readers a sheet; a verdict stands when both give it and at least one with medium or high confidence; everything else, dead wood included, is entered as unclear and the crown stays held. A verdict lifts only its own screen.",
+    "readers": "Sixteen separate agents, two a batch of 48 sheets, who saw only coded sheets. None saw the game, the key, the screen a sheet came from or the other reader.",
+    "sheets": 375,
+    "readersAgree": 338,
+    "screened": {
+     "crowns": 355,
+     "tree": 72,
+     "absent": 34,
+     "notTree": 93,
+     "unclear": 156
+    },
+    "fellingScreen": {
+     "crowns": 118,
+     "absent": 33,
+     "structure": 42,
+     "present": 13,
+     "unclear": 30
+    },
+    "poleScreen": {
+     "crowns": 247,
+     "tree": 59,
+     "notTree": 62,
+     "unclear": 126,
+     "note": "One of the 62 is a tree of 2021 that is gone; the file has no word for it and nothing is drawn either way."
+    },
+    "besidePlay": {
+     "crowns": 76,
+     "tree": 5,
+     "absent": 13,
+     "notTree": 38,
+     "unclear": 20
+    },
+    "controls": {
+     "readGoneEarlier": {
+      "sheets": 8,
+      "absent": 8
+     },
+     "drawnSlimTrees": {
+      "sheets": 12,
+      "tree": 9,
+      "unclear": 3,
+      "goneOrNotTree": 0
+     }
+    }
+   },
+   "decisions": {
+    "felling-review.json": {
+     "decisions": 119,
+     "sha256": "42c7c2711054683e55804922f250b0be342b7cd26bd878805232d38bbfc9dec6"
+    },
+    "pole-review.json": {
+     "decisions": 247,
+     "sha256": "7474f56b920c59d410a7d90d113bebf59df64b5c99773fe286fa9d88565998fc"
+    }
+   },
+   "result": {
+    "candidateStage": "Runs to its end with no stop for the first time since the screens were added (before: stopped on 118 and 247 unreviewed crowns).",
+    "drawnTrees": {
+     "before": 13881,
+     "after": 13947
+    },
+    "byOutcome": {
+     "tree": "63 added, two adjusted, five into a wood, one retained, one still held on another reason",
+     "absent": "five removed, 29 not placed",
+     "notTree": "93 not placed",
+     "unclear": "156 still held"
+    },
+    "historicalPlots": "Unchanged in every view: 16 matches, three extras, no misses (84.2% precision, 100% recall); eight joint passes, three complete outlines.",
+    "fixedWoodlandFindings": "684, no verdict changed",
+    "landmarks": "9 of 9 in both players",
+    "teeGuides": "36 of 36 in the map, high and low detail",
+    "tests": "185 tree-pipeline and vegetation tests pass",
+    "golferSees": "Mostly woodland: 67 of the 72 trees released stand over 90 m from play. Beside play five small trees return, among them the 5 m birch beside the pine on hole 8 (035377) and conifers of 3 to 4 m on holes 5 and 1."
+   },
+   "ownerItem": "The candidate stage lists 82 crowns decided felled since the laser for the owner to confirm before publication (its review checklist). Not confirmed by anyone here.",
+   "carriesOver": "Any ground: two blind readers with a rule written first, eight known-gone and twelve known-standing controls shuffled in, clear a screen of some hundred crowns in one sitting. A verdict on one crown spends no ground for a later sample.",
+   "private": "output/course-workflow/tjusta/canopy-2026-12-07/screens-2026-12-12 (ignored: rule, sheets, key, readings, join, the trial stage and the before and after pictures)"
+  },
+  "auditReview": {
+   "date": "2026-12-12",
+   "stagedGroundSha256": "9728357209dd8cd2912c8afb0ecf2f526adbaecb72642d08d2368a48f5c4785f",
+   "beforeGroundSha256": "203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629",
+   "candidatesCsvSha256": "164953eed01cd6c8f2e6c77b48ec2130107e4a916cb6feee00440b83ca6dfea4",
+   "what": "A tree-by-tree check of the individual trees beside play (laser crowns of 3 m and taller within 90 m of a hole line or practice area), asked both ways: do the trees the game draws stand, and are the standing trees drawn. Then one more reading of the held crowns on the ground logged since the laser. It measures free-standing trees where the fresh round r3 could not (two scored crowns in 15 squares). It is examined ground, releases nothing and is no acceptance.",
+   "reading": {
+    "rule": "Written down before any sheet was made, and each later step before its sheets were drawn (private audit-2026-12-12/RULE.md): two blind readers a sheet; a verdict stands when both give it and at least one with medium or high confidence; everything else, dead wood included, is entered as unclear. Each sheet is one April 2021 laser crown on the April 2021 and June 2025 photos.",
+    "readers": "Eighteen separate agents, two a batch, who saw only coded sheets. None saw the game, the key, whether a crown is drawn, or the other reader.",
+    "sheets": 404,
+    "readersAgree": 356,
+    "readingsPinned": "audit-2026-12-12/readings.sha256 (18 files)"
+   },
+   "audit": {
+    "population": {
+     "laserCrownsBesidePlay": 3419,
+     "onLoggedGroundLeftOut": 943,
+     "alreadyReadLeftOut": 180,
+     "inScope": 2296,
+     "drawn": 2118,
+     "held": 178
+    },
+    "sheets": 274,
+    "readersAgree": 250,
+    "drawn": {
+     "sampled": 80,
+     "tree": 62,
+     "absent": 3,
+     "unclear": 15,
+     "drawnTreesThatStand": "62 of 65 settled: 95.4% (95% interval 87.3 to 98.4%); 77.5% if every unsettled sheet counts against the drawing",
+     "notStanding": [
+      "tree-tjusta-005458 (16.2 m, hole 4)",
+      "tree-tjusta-034868 (5.7 m, hole 15)",
+      "tree-tjusta-012937 (22.6 m, hole 11)"
+     ]
+    },
+    "held": {
+     "census": 178,
+     "tree": 36,
+     "absent": 86,
+     "notTree": 27,
+     "unclear": 29,
+     "standingTreesThatAreDrawn": "98.2% of the standing trees in scope (96.9% if every unsettled held crown stands)"
+    },
+    "controls": {
+     "readGoneEarlier": {
+      "sheets": 8,
+      "absent": 6,
+      "notTree": 1,
+      "unclear": 1,
+      "tree": 0
+     },
+     "readStandingEarlier": {
+      "sheets": 8,
+      "tree": 7,
+      "unclear": 1,
+      "gone": 0
+     }
+    },
+    "standByHoldReason": {
+     "photo checks disagree, crown disc only": "21 of 32 settled",
+     "on a mapped practice surface": "10 of 11",
+     "photo checks disagree, wide disc only": "4 of 58",
+     "low vegetation in the crown disc": "1 of 30",
+     "on a mapped building": "0 of 12",
+     "structure suspect": "0 of 6"
+    }
+   },
+   "loggedGround": {
+    "what": "The held crowns beside play on logged ground whose only hold is a crown-disc photo conflict, the one reason the audit found mostly standing: 115 crowns and 15 controls. The 171 wide-only and 155 low-vegetation holds there were not read.",
+    "sheets": 130,
+    "readersAgree": 106,
+    "held": {
+     "crowns": 115,
+     "tree": 45,
+     "absent": 25,
+     "unclear": 45,
+     "tallStanding": "43 of the 45 are 15 m and taller"
+    },
+    "controls": {
+     "readGoneEarlier": {
+      "sheets": 8,
+      "absent": 8
+     },
+     "readStandingEarlier": {
+      "sheets": 7,
+      "tree": 7
+     }
+    }
+   },
+   "thirdLook": {
+    "rule": "Recorded when a reader reported a small tree standing where a tall crown was felled, before any logged sheet was joined: a held crown of 15 m or more that both readers call standing, but whose notes speak of a small tree, sapling, bush or stump, is looked at once more and stays held when the 2025 crown and shadow are plainly a much smaller tree. It only withholds.",
+    "opened": 16,
+    "withheld": [
+     "tree-tjusta-021284 (18.2 m in 2021; a broadleaf about 3 m across beside a new road)",
+     "tree-tjusta-012373 (23.3 m; a conifer about 3 m across at the fairway edge)",
+     "tree-tjusta-011017 (24.6 m; low leafy growth among log stacks)"
+    ]
+   },
+   "decisions": {
+    "hold-review.json": {
+     "decisions": 248,
+     "before": 58,
+     "sha256": "2e32a63f6532de7dda49a18ada7cfa0afae8e14d6a64a972c9152166e6cc741c",
+     "added": "68 held crowns read standing are released, 111 held crowns read gone and eight read as no tree are closed, three drawn trees read gone are removed",
+     "leftToTheirOwnRule": "29 held on a reason no photo reading may lift: ten standing trees on the mapped driving range, and 19 read as no tree on mapped buildings, structures and the range"
+    }
+   },
+   "result": {
+    "candidateStage": "Runs to its end with no stop.",
+    "drawnTrees": {
+     "before": 13947,
+     "after": 14008
+    },
+    "byOutcome": {
+     "released": "60 added, four adjusted and four into a wood the rule draws",
+     "closed": "113 held crowns not placed, six removed",
+     "drawnReadGone": "two added trees no longer placed and one adjusted tree removed"
+    },
+    "historicalPlots": "Unchanged in every view: 16 matches, three extras, no misses (84.2% precision, 100% recall); eight joint passes, three complete outlines.",
+    "fixedWoodlandFindings": "684, no verdict changed",
+    "openings": "14, none failing",
+    "landmarks": "9 of 9 in both players",
+    "teeGuides": "36 of 36 in the map, high and low detail",
+    "tests": "187 tree-pipeline and vegetation tests pass",
+    "golferSees": "Hole 11: of the 68 trees released, 54 stand beside it, nearly all conifers of 16 to 27 m left standing when its left side was logged; the hole had read as a clear-cut where a thin screen of tall trees still stands. One to three trees each on holes 1, 6, 8, 9, 10, 12, 13 and 14. Three cut trees no longer stand on holes 4, 11 and 15."
+   },
+   "rangeOutline": {
+    "finding": "Ten trees the readers found standing are held because they stand 4 to 24 m inside the mapped driving range (scenery.range, 22 vertices, 246 by 190 m). The outline runs straight across a rocky knoll with seven trees on its east side (about 669048 to 669072 east, 6611600 to 6611617 north) and across the wood edge on its north (three trees, about 668980 to 668994 east, 6611666 to 6611689 north). The bank rule finds no clear cell in a crown that far inside a played surface.",
+    "remedy": "Redraw the range outline round the knoll and the wood edge: a course-surface change with its own look, not a tree decision.",
+    "done": {
+     "date": "2026-12-12",
+     "record": "geo_data/course-v2/tjusta/acquisition/range-field-east-edge.json",
+     "outline": "The east side was read off the April 2021 and June 2025 photos: round the knoll, along the short-game turf's own cut and under the wood at the north-east corner. 59 corners and 28,174 m² where it was 22 and 30,562. The south side, its two corners and the measured west edge are kept exactly.",
+     "blindLooks": "Two, by the ring reviewer. The first (0.125 m a pixel) passed most of the edge at about 1 m and named a tongue of turf the line cut off; the second (a close-up at 0.04 m a pixel) confirmed that correction and put the knoll's south rim 1 to 2 m too far out. Both are corrected. Where the edge is under crowns or in shadow on both photos the record says so.",
+     "rebuilt": "The course through its six production stages (staged, not promoted), then the trees on it: ground SHA-256 ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12, 14,019 individually drawn trees (14,008 before).",
+     "trees": "All ten trees are drawn. An eleventh, a 4.5 m conifer at the wood edge (034669), is drawn by its own rule. Three trees at the wood edge stand at their own laser positions where the bank rule had moved them 1.3 to 3.6 m (018302, 023372, 025319). One crown stays held on its own unread photo check (034560), and the pole on the west side stays held (033252). No other row of the candidate table changed.",
+     "controls": "The 22 practice plots score as before in every view, the 684 fixed woodland findings keep their verdicts, 14 openings and nine landmarks pass, 36 of 36 tee guides are playable in the map, high and low detail, quality, both replays and the doctor exit 0, and 187 tree-pipeline and vegetation tests pass.",
+     "identities": "The candidate stage was run against the earlier staged root's tree identities (the backup of 12 December before the range change). The rebuilt ground's machine trees take new ids on the knoll, which would have renumbered the detector's new crowns and detached every review keyed by id; the stage stopped on it (reviewed recovery identity changed).",
+     "private": "output/course-workflow/tjusta/canopy-2026-12-07/range-2026-12-12"
+    },
+    "picture": "audit-2026-12-12/range-trees.png (private)"
+   },
+   "cannotSee": "Trees the laser never separated or that have grown since 2021, duplicates, a wrong position or height, the 351 sparse recoveries (77 beside play), trees beyond 90 m, and on logged ground every hold but the crown-disc one. After both readings 179 trees beside play stay unsettled: 79 drawn that may be gone, 100 held that may stand. Eight dead trees still standing are drawn as living.",
+   "ownerItem": "The candidate stage now lists 196 crowns decided felled since the laser for the owner to confirm before publication (its review checklist). Not confirmed by anyone here. The gate result of round r3 stands as measured; this check is not a substitute the owner has accepted.",
+   "carriesOver": "Any ground: (1) sample the drawn trees beside play and read every held one, with known-gone and known-standing controls, to say how right the individual trees are where a fresh round has too few of them. (2) Read holds by reason: a crown-disc photo conflict and a crown over a played surface are mostly standing trees (two in three, ten of eleven), while a wide-disc conflict, low vegetation, a mapped building and a structure suspect are almost never (5 of 106), so count the strata by reason before drawing sheets and read the first two first. (3) On logged ground a tall laser crown may now be a small tree: look once more before drawing it at the old height. (4) A cluster of standing trees held on one played surface means the surface outline is wrong, not the trees.",
+   "private": "output/course-workflow/tjusta/canopy-2026-12-07/audit-2026-12-12 (ignored: rule, sheets, keys, readings, joins, the trial stage, the overview and range pictures and the before and after views)"
+  },
+  "next": "Round r3 is spent and did not pass; the tree-by-tree check of 12 December reads the individual trees beside play at 95.4% standing and 98.2% drawn, and the stage 97283572 holds its corrections. The owner decides whether that is good enough to release, or whether a new round with a fixed height reference and low-canopy rule is measured first. Redraw the driving-range outline round the knoll and the north wood edge, which frees ten standing trees. The three disputed trees at the pond bank on hole 14 and the road bend on hole 16, and the two canopies by the 16th and 7th tees, need a look on site. The 196 crowns decided felled since the laser wait for the owner's confirmation before publication."
  }
 }

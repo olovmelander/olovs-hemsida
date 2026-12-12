@@ -62,9 +62,11 @@ test('the woods stage is asked for only by a round its ground names', () => {
   const woods = STAGES.find(s => s.name === 'woods');
   const tjusta = loadGroundConfig(ROOT, 'tjusta');
   assert.deepEqual(woods.produces(loadGroundConfig(ROOT, 'johannesberg')), []);
-  assert.deepEqual(woods.produces(tjusta), []);
-  const named = { ...tjusta, config: { ...tjusta.config, woods: { ...tjusta.config.woods, rounds: [tjusta.round.id] } } };
-  assert.deepEqual(woods.produces(named).map(f => path.basename(f)), ['woodland-review-r2.json', 'uncertain-ground-r2.json']);
+  // Whichever round the ground is on today: the rule's files are asked for when that round is named, and not otherwise.
+  const rounds = list => ({ ...tjusta, config: { ...tjusta.config, woods: { ...tjusta.config.woods, rounds: list } } });
+  const id = tjusta.round.id;
+  assert.deepEqual(woods.produces(rounds(tjusta.config.woods.rounds.filter(round => round !== id))), []);
+  assert.deepEqual(woods.produces(rounds([id])).map(f => path.basename(f)), [`woodland-review-${id}.json`, `uncertain-ground-${id}.json`]);
   assert.ok(STAGES.findIndex(s => s.name === 'woods') < STAGES.findIndex(s => s.name === 'reference'), 'the uncertain ground exists before the windows that pin it');
 });
 

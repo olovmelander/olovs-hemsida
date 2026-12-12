@@ -268,13 +268,23 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
   p.check(Array.isArray(exceptions), 'ownerExceptions must be a list (empty when none)');
   (Array.isArray(exceptions) ? exceptions : []).forEach((x, i) => {
     const label = `ownerExceptions[${i}]`;
-    if (!keys(p, x, ['gate', 'round', 'decidedOn', 'decidedBy', 'benchmark', 'measured', 'decision', 'record'], label)) return;
+    if (!keys(p, x, ['gate', 'round', 'decidedOn', 'decidedBy', 'benchmark', 'measured', 'releasedGround', 'decision', 'record'], label)) return;
     p.check(x.gate === 'held-out-precision-recall', `${label}.gate must be held-out-precision-recall`);
     p.check(roundIds.includes(x.round), `${label}.round must name a declared round`);
     p.check(DATE.test(x.decidedOn || ''), `${label}.decidedOn must be YYYY-MM-DD`);
     p.check(x.decidedBy === 'owner', `${label}.decidedBy must be "owner": only the owner can accept a failed gate`);
     p.check(isObject(x.benchmark) && typeof x.benchmark.path === 'string' && /^[a-f0-9]{64}$/.test(x.benchmark.sha256 || ''), `${label}.benchmark must pin the scored benchmark file and its SHA-256`);
     p.check(isObject(x.measured) && finite(x.measured.precision) && finite(x.measured.recall), `${label}.measured must restate the failed precision and recall`);
+    const outlines = x.measured?.canopyOutlines;
+    p.check(outlines === undefined || (isObject(outlines) && Number.isInteger(outlines.passed) && Number.isInteger(outlines.of) && outlines.passed >= 0 && outlines.passed <= outlines.of && outlines.of > 0),
+      `${label}.measured.canopyOutlines, when the owner also accepted canopy outlines that failed, must restate { passed, of }`);
+    /* the ground the owner released, when it was reviewed further after the round was scored */
+    if (x.releasedGround !== undefined && keys(p, x.releasedGround, ['groundManifest', 'changedSince', 'record'], `${label}.releasedGround`)) {
+      const released = x.releasedGround;
+      p.check(/^grounds\/[a-z0-9-]+\/ground-v2-[0-9a-f]{64}\.json$/.test(released.groundManifest || ''), `${label}.releasedGround.groundManifest must name the released ground manifest by its SHA-256`);
+      p.check(typeof released.changedSince === 'string' && released.changedSince.length > 40, `${label}.releasedGround.changedSince must say what was reviewed after the round was scored`);
+      repoPath(p, released.record, `${label}.releasedGround.record`);
+    }
     p.check(typeof x.decision === 'string' && x.decision.length > 40, `${label}.decision must state the owner's decision and its reason`);
     repoPath(p, x.record, `${label}.record`);
   });

@@ -1,0 +1,3711 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "source-reading",
+ "reader": "blind reader 1 (Claude agent, separate session)",
+ "date": "2026-12-12",
+ "method": "Two readers a window, each alone with the dated sources only (April 2021 laser hillshade and height, April 2021 and June 2025 photos in colour and infrared with a 5 m grid and the numbered laser tops). No game picture, candidate table or other reader. Not a field check.",
+ "crs": "EPSG:3006",
+ "patches": [
+  {
+   "bbox": [
+    669346.5,
+    6611026.5,
+    669386.5,
+    6611066.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "610c0be4aac06c3f5866a822023ea7d79b02e01fc21355cd9e691bd7aac0e47d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "93ebc60fcbc8ce91f9dd8d06812b1a758cbc347533214f068b44146314a648b3",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "2a6e9b4027092288be39ae73f9e5c4736e39b4290a0d8b5386e69cf730e4cbbe",
+   "features": [
+    {
+     "id": "f01-r1-line-1",
+     "hole": 7,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. the wide evergreen crown of tops 6, 7 and 8 (about 12 m across, its deep shadow lies west of it), the bush of top 5 grown onto its north side, the bushes of top 4 along the west verge of the track, and from there the garden trees of the north margin (tops 1, 2, 3 and the bright broadleaf crowns west of them); no clear gap can be drawn between them in June 2025. The ground at about 21-26 E, 37-40 N inside the line is the shadow of top 5 and may be open.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669366.5,
+         6611066.5
+        ],
+        [
+         669380.5,
+         6611066.5
+        ],
+        [
+         669380.5,
+         6611064.5
+        ],
+        [
+         669379.5,
+         6611064.5
+        ],
+        [
+         669379.5,
+         6611060.5
+        ],
+        [
+         669378.5,
+         6611060.5
+        ],
+        [
+         669378.5,
+         6611056.5
+        ],
+        [
+         669377.5,
+         6611056.5
+        ],
+        [
+         669377.5,
+         6611050.5
+        ],
+        [
+         669376.5,
+         6611050.5
+        ],
+        [
+         669376.5,
+         6611047.5
+        ],
+        [
+         669363.5,
+         6611047.5
+        ],
+        [
+         669363.5,
+         6611048.5
+        ],
+        [
+         669361.5,
+         6611048.5
+        ],
+        [
+         669361.5,
+         6611059.5
+        ],
+        [
+         669363.5,
+         6611059.5
+        ],
+        [
+         669363.5,
+         6611060.5
+        ],
+        [
+         669365.5,
+         6611060.5
+        ],
+        [
+         669365.5,
+         6611061.5
+        ],
+        [
+         669366.5,
+         6611061.5
+        ],
+        [
+         669366.5,
+         6611062.5
+        ],
+        [
+         669367.5,
+         6611062.5
+        ],
+        [
+         669367.5,
+         6611064.5
+        ],
+        [
+         669366.5,
+         6611064.5
+        ],
+        [
+         669366.5,
+         6611066.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f01-r1-open",
+     "hole": 7,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669346.5,
+         6611026.5
+        ],
+        [
+         669376.5,
+         6611026.5
+        ],
+        [
+         669376.5,
+         6611045.5
+        ],
+        [
+         669346.5,
+         6611045.5
+        ],
+        [
+         669346.5,
+         6611026.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      12,
+      34.5,
+      20,
+      40
+     ],
+     "reason": "pale grey-green lumpy patch with white specks in June 2025 (grey-pink in infrared), dry grass in April 2021 and nothing in the laser: a low thicket in flower, a brush heap or stones; cannot tell whether it is a bush of 2 m, nor whether it touches the crowns beside it"
+    }
+   ],
+   "confidence": "medium",
+   "note": "All five tops inside the square (4, 5, 6, 7, 8) are inside the canopy line. The big crown is evergreen (green in April 2021, red in the April infrared); in June 2025 bare grey limbs show at its top by tops 7 and 8 (the gap between its two lobes, or a dead top), but the full shadow and the foliage all round say the tree stands, so nothing is marked gone. East of the track (about 31-46 E, 15-40 N) the dry fallow of 2021 is dense lush green in 2025 with no laser tops and no shadows thrown on the track: read as tall herbs, not trees or bushes, and left out; the open rectangle is kept clear of it all the same. A dark round patch at about -4 E, 2 N in the west margin (2025 only) may be a young planted tree or only darker grass; not listed."
+  },
+  {
+   "bbox": [
+    669226.5,
+    6611626.5,
+    669266.5,
+    6611666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "50d12ff1098d7108e4fb73433279f5a6bc1361a00e359382409e3c2bbece35e2",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "69abb95f5ba1ec305168a16b8e3b5ceeb3e60b7c2c9dff365c998c10a9d8ef79",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "3137e3ab85d1e05ca7111e8d259ef27f8c26b94a219b0e8f634fe7abd80f22b7",
+   "features": [
+    {
+     "id": "f02-r1-line-1",
+     "hole": 1,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. one clump south of the road: leafy broadleaf bushes/small trees in the west (tops 2, 3, 5, 6, 9; bare grey twigs in April 2021) joined at the south to a group of conifers in the east (tops 4, 7, 8; green in April 2021), with a small bright broadleaf on the conifers' east flank at about [26.5, 8]; crowns run a couple of metres past the window's south side; the ground between the two halves at about [15-19, 7-12] is the conifers' shadow, not crown",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669255.5,
+         6611626.5
+        ],
+        [
+         669232.5,
+         6611626.5
+        ],
+        [
+         669232.5,
+         6611632.5
+        ],
+        [
+         669233.5,
+         6611632.5
+        ],
+        [
+         669233.5,
+         6611636.5
+        ],
+        [
+         669234.5,
+         6611636.5
+        ],
+        [
+         669234.5,
+         6611643.5
+        ],
+        [
+         669241.5,
+         6611643.5
+        ],
+        [
+         669241.5,
+         6611638.5
+        ],
+        [
+         669244.5,
+         6611638.5
+        ],
+        [
+         669244.5,
+         6611640.5
+        ],
+        [
+         669253.5,
+         6611640.5
+        ],
+        [
+         669253.5,
+         6611639.5
+        ],
+        [
+         669254.5,
+         6611639.5
+        ],
+        [
+         669254.5,
+         6611638.5
+        ],
+        [
+         669255.5,
+         6611638.5
+        ],
+        [
+         669255.5,
+         6611626.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f02-r1-open",
+     "hole": 1,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669241.5,
+         6611645
+        ],
+        [
+         669266.5,
+         6611645
+        ],
+        [
+         669266.5,
+         6611666.5
+        ],
+        [
+         669241.5,
+         6611666.5
+        ],
+        [
+         669241.5,
+         6611645
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "note": "small dense conifer (juniper or young spruce, about 6 m) north of the road; green in April 2021; in June 2025 its grey-green crown sits at about [9.5, 30.5] with a solid shadow 7 m long to the west-north-west; grass and road all round"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      16,
+      0,
+      19.5,
+      5
+     ],
+     "reason": "deep shadow in June 2025 where the broadleaf half meets the conifer half; the laser shows a bridge of crown here but the photo cannot show whether the crowns still touch or a narrow gap of ground separates two clumps"
+    }
+   ],
+   "confidence": "high",
+   "note": "All nine tops are accounted for: 1 is a single conifer, 2-9 lie inside the one canopy line. Nothing felled, nothing that is not a tree. Tops 2 (3.2 m) and 3 (2.4 m) were low bushes in 2021 and are a leafy crown in 2025 that touches the rest of the clump. The single laser pixel at about [31, 29] is a boulder (no numbered top). North of the road the brown and grey patch at about [10-28, 27-42] is bare rock and soil, no trees. The road crosses at dN 20-31; the south-east corner is a mown field. Low rough vegetation west of the clump (around [-5 to 7, 3-12]) had no laser top and casts no clear shadow of its own; left out as under 2 m."
+  },
+  {
+   "bbox": [
+    669426.5,
+    6611546.5,
+    669466.5,
+    6611586.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "08fc1157e5443eff2adb6a5a45fe1fa0c6fae3d39ffc6c14120c7d2fa031047a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1fac936977a2484de11ba5971a974d7a61e643b5c9752e9003dc3804cb9bd38c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "e204271bca96e690b9a22bd3690d2a67255adc065405dd9d84bfbef98b200125",
+   "features": [
+    {
+     "id": "f03-r1-line-1",
+     "hole": 18,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group on the rock knoll, tops 2-5: a wide southern dome (tops 4, 5) and a narrower northern crown (tops 2, 3) that touch; evergreen in April 2021 (conifers, pine-like); in June 2025 the southern crown looks grey and thin (possibly in poor health) but stands and the group throws a broad shadow to the west-north-west north edge of the tall broadleaf of top 7 in the south margin (bare in April 2021, in leaf in 2025) with the low bush or low limb of top 6 joined to it at the window's south side; carries on south out of the picture",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669426.5,
+         6611574.5
+        ],
+        [
+         669430.5,
+         6611574.5
+        ],
+        [
+         669430.5,
+         6611573.5
+        ],
+        [
+         669431.5,
+         6611573.5
+        ],
+        [
+         669431.5,
+         6611572.5
+        ],
+        [
+         669432.5,
+         6611572.5
+        ],
+        [
+         669432.5,
+         6611570.5
+        ],
+        [
+         669433.5,
+         6611570.5
+        ],
+        [
+         669433.5,
+         6611569.5
+        ],
+        [
+         669435.5,
+         6611569.5
+        ],
+        [
+         669435.5,
+         6611568.5
+        ],
+        [
+         669436.5,
+         6611568.5
+        ],
+        [
+         669436.5,
+         6611567.5
+        ],
+        [
+         669438.5,
+         6611567.5
+        ],
+        [
+         669438.5,
+         6611566.5
+        ],
+        [
+         669439.5,
+         6611566.5
+        ],
+        [
+         669439.5,
+         6611565.5
+        ],
+        [
+         669440.5,
+         6611565.5
+        ],
+        [
+         669440.5,
+         6611557.5
+        ],
+        [
+         669439.5,
+         6611557.5
+        ],
+        [
+         669439.5,
+         6611556.5
+        ],
+        [
+         669438.5,
+         6611556.5
+        ],
+        [
+         669438.5,
+         6611555.5
+        ],
+        [
+         669437.5,
+         6611555.5
+        ],
+        [
+         669437.5,
+         6611554.5
+        ],
+        [
+         669426.5,
+         6611554.5
+        ],
+        [
+         669426.5,
+         6611574.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f03-r1-line-2",
+     "hole": 18,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group on the rock knoll, tops 2-5: a wide southern dome (tops 4, 5) and a narrower northern crown (tops 2, 3) that touch; evergreen in April 2021 (conifers, pine-like); in June 2025 the southern crown looks grey and thin (possibly in poor health) but stands and the group throws a broad shadow to the west-north-west north edge of the tall broadleaf of top 7 in the south margin (bare in April 2021, in leaf in 2025) with the low bush or low limb of top 6 joined to it at the window's south side; carries on south out of the picture",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669444.5,
+         6611546.5
+        ],
+        [
+         669439.5,
+         6611546.5
+        ],
+        [
+         669439.5,
+         6611549.5
+        ],
+        [
+         669444.5,
+         6611549.5
+        ],
+        [
+         669444.5,
+         6611546.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f03-r1-open",
+     "hole": 18,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669441.5,
+         6611551.5
+        ],
+        [
+         669460,
+         6611551.5
+        ],
+        [
+         669460,
+         6611586.5
+        ],
+        [
+         669441.5,
+         6611586.5
+        ],
+        [
+         669441.5,
+         6611551.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "note": "in the west margin: small dark compact bush about 3 m wide beside the rock, probably a juniper; dark in both June 2025 pictures with its shadow to the west, hidden in the big trees' shadow in April 2021"
+    },
+    {
+     "at": [
+      8.5,
+      27
+     ],
+     "type": "broadleaf",
+     "note": "bush about 2.5 m wide just north-east of the tree group, bright red in the 2025 infrared with a short shadow on its west side; only two low unnumbered laser specks here in 2021, so its height (about 2 m?) is uncertain; rock shows between it and the group"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      35.5,
+      20.5,
+      39.5,
+      25
+     ],
+     "reason": "round bright-red clump about 3 m wide in the 2025 infrared where April 2021 shows a dark low thicket with no laser height; cannot tell whether it is a bush of 2 m or only tall herbs, no clear shadow"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Unmown rough: dry matted grass in April 2021, lush tall herbs in June 2025 (white flowering patches about [22-31, 20-26], brown seed heads in the north-east), none of it given as trees since the 2021 laser shows bare ground and no shadows are seen in 2025; mown grass north of about dN 36. Pale areas in the west are bare rock. All five tops inside the square are used: 2, 3, 4, 5 in the group canopy, 6 in the canopy at the south side (it may be a separate 3 m bush touching the crown of top 7). Not settled: whether the grey southern crown of the group is alive; whether the bush at [8.5, 27] and the clump in the ambiguous box reach 2 m. Small pale dot at [11.5, 29.3] in 2025 left out as a flowering clump or low bush."
+  },
+  {
+   "bbox": [
+    669346.5,
+    6611626.5,
+    669386.5,
+    6611666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6a125f9b5c8edce3e6eac4f28e4879e8afe96f376059080fd1f0e3c3c74c9a6a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "cd5c7416e442dbeb468c377afe24340da9b9d30c2747a2891c88699f6e3da3bf",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "7db2a73d5c9c05e5602906b99cf3ffa8ed902344072c9e90385faae1aed6b4d2",
+   "features": [
+    {
+     "id": "f04-r1-line-1",
+     "hole": 1,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group of tall broadleaves (tops 5, 8, 9) in the north-west corner, carrying on west out of the margin and ending at the road in the north; the east shoulder at top 9 looks thinner in 2025 than in the laser clump of dense bushes round top 7, joined to the bushes in the east margin (tops 2, 3, 4); only its lit east part shows a grey-green crown in 2025, the west part is dark (shade or dark foliage) and is drawn from the laser bushes at tops 19-21 in the west margin, only just reaching the window's west side",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669346.5,
+         6611666.5
+        ],
+        [
+         669356.5,
+         6611666.5
+        ],
+        [
+         669356.5,
+         6611659.5
+        ],
+        [
+         669355.5,
+         6611659.5
+        ],
+        [
+         669355.5,
+         6611658.5
+        ],
+        [
+         669353.5,
+         6611658.5
+        ],
+        [
+         669353.5,
+         6611657.5
+        ],
+        [
+         669351.5,
+         6611657.5
+        ],
+        [
+         669351.5,
+         6611656.5
+        ],
+        [
+         669348.5,
+         6611656.5
+        ],
+        [
+         669348.5,
+         6611655.5
+        ],
+        [
+         669346.5,
+         6611655.5
+        ],
+        [
+         669346.5,
+         6611666.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f04-r1-line-2",
+     "hole": 1,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group of tall broadleaves (tops 5, 8, 9) in the north-west corner, carrying on west out of the margin and ending at the road in the north; the east shoulder at top 9 looks thinner in 2025 than in the laser clump of dense bushes round top 7, joined to the bushes in the east margin (tops 2, 3, 4); only its lit east part shows a grey-green crown in 2025, the west part is dark (shade or dark foliage) and is drawn from the laser bushes at tops 19-21 in the west margin, only just reaching the window's west side",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669382.5,
+         6611666.5
+        ],
+        [
+         669386.5,
+         6611666.5
+        ],
+        [
+         669386.5,
+         6611660.5
+        ],
+        [
+         669378.5,
+         6611660.5
+        ],
+        [
+         669378.5,
+         6611664.5
+        ],
+        [
+         669382.5,
+         6611664.5
+        ],
+        [
+         669382.5,
+         6611666.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f04-r1-line-3",
+     "hole": 1,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group of tall broadleaves (tops 5, 8, 9) in the north-west corner, carrying on west out of the margin and ending at the road in the north; the east shoulder at top 9 looks thinner in 2025 than in the laser clump of dense bushes round top 7, joined to the bushes in the east margin (tops 2, 3, 4); only its lit east part shows a grey-green crown in 2025, the west part is dark (shade or dark foliage) and is drawn from the laser bushes at tops 19-21 in the west margin, only just reaching the window's west side",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669346.5,
+         6611645.5
+        ],
+        [
+         669347.5,
+         6611645.5
+        ],
+        [
+         669347.5,
+         6611639.5
+        ],
+        [
+         669346.5,
+         6611639.5
+        ],
+        [
+         669346.5,
+         6611645.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f04-r1-open",
+     "hole": 1,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669355.5,
+         6611626.5
+        ],
+        [
+         669368.5,
+         6611626.5
+        ],
+        [
+         669368.5,
+         6611636.5
+        ],
+        [
+         669355.5,
+         6611636.5
+        ],
+        [
+         669355.5,
+         6611626.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      18
+     ],
+     "type": "broadleaf",
+     "note": "one large round crown about 10 m wide, bare twigs in April 2021, grey-green leaves in June 2025; shadow on every side (its own to the west-north-west, other trees' shadows north, east and south)"
+    },
+    {
+     "from": [
+      6,
+      10
+     ],
+     "type": "unknown",
+     "note": "clump of bushes about 4.5 by 6 m, some 4-5 m tall by its shadow to the west in 2025; bright (broadleaf-looking) in the 2025 infrared but dark and greenish in April 2021, where the end of top 18's shadow confuses it; the lush growth east of it looks low"
+    },
+    {
+     "from": [
+      15,
+      16
+     ],
+     "type": "unknown",
+     "note": "bush clump about 4.5 by 6 m with a small bright broadleaf-looking crown at top 15 in 2025; looked green (evergreen) in April 2021; dry bare ground to the north, its own shadow to the west"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      25.5,
+      25.5,
+      40,
+      33.8
+     ],
+     "reason": "deep shade of the tall trees to the east in June 2025: the clump of dense bushes the 2021 laser has at tops 11 and 14 (3-4 m) cannot be seen, standing or not; a brown patch with a white spot at about (37.5, 32.4) is not identified; the lit strip west of the shade (26-31 east) has pale rounded forms that may be young bushes or tall herbs"
+    },
+    {
+     "box": [
+      33.3,
+      38.2,
+      36,
+      40
+     ],
+     "reason": "top 1: a pale grey lit spot about 1.5 m across in 2025 where the laser had a 3.8 m top; dead bush, stone or small structure, cannot tell"
+    },
+    {
+     "box": [
+      28.5,
+      0,
+      40,
+      12.5
+     ],
+     "reason": "deep shadow of the tall trees in the south-east margin: a dark crown about 4 m wide shows at about (32, 6.5), where the 2021 laser had a low strip without a numbered top (evergreen in the April photo), and more dark shapes east and south of it that cannot be separated or typed"
+    },
+    {
+     "box": [
+      0,
+      7,
+      4.5,
+      13
+     ],
+     "reason": "dense dark-green growth, vivid red in infrared, where April 2021 had only dry grass and the laser nothing; tall herbs or young scrub, height not readable"
+    },
+    {
+     "box": [
+      15,
+      11.5,
+      17.5,
+      14.5
+     ],
+     "reason": "small round dark-green bush about 1.5 m across beside a patch of white flowers; mown grass there in April 2021; under or about 2 m, cannot tell"
+    }
+   ],
+   "confidence": "medium",
+   "note": "West and centre read well: rough grass and tall herbs that were dry or mown grass in 2021, read as open (no shadows in them), with a mown field in the south-west. The east third lies largely in the June 2025 shadows of tall trees in and beyond the east and south-east margins, so only crown 18 is certain there. No top inside the square was left out: 5, 8, 9 are in the north-west canopy (9 at its thin east edge), 7 in the north-east canopy, 6+10 and 15+16 are single clumps, 18 a single tree, and 1, 11, 14 lie in ambiguous boxes. Nothing could be shown to be gone. Type of the low clumps is uncertain because the April 2021 photo (green, evergreen-looking) and the June 2025 infrared (bright, broadleaf-looking) disagree. The April 2021 pictures show ground features about 1.3 m east and 3.2 m south of their true place, which was allowed for."
+  },
+  {
+   "bbox": [
+    668746.5,
+    6610426.5,
+    668786.5,
+    6610466.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "1f5f1d901133889c33af2799ac8a6ad876bb4a0ee6daac7a16341ee0d7506b10",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e6b48088dd83ce81be0af238c5cb6fcdf84e51464056f1b9d646facbbd6f26e2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "b508773acb6e55882fc1bf59b15264238652e7dda9b12b149eeece5b489f0c55",
+   "features": [
+    {
+     "id": "f05-r1-open",
+     "hole": 13,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668746.5,
+         6610426.5
+        ],
+        [
+         668755.5,
+         6610426.5
+        ],
+        [
+         668755.5,
+         6610445.5
+        ],
+        [
+         668746.5,
+         6610445.5
+        ],
+        [
+         668746.5,
+         6610426.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      5
+     ],
+     "type": "conifer",
+     "note": "margin, at the picture's south edge: bright red in the April 2021 infrared with a shadow to the NNW; in June 2025 a black patch lies WNW of it where its shadow would fall, so it seems to stand still. Crown itself mostly beyond the picture; not certain"
+    }
+   ],
+   "gone": [
+    2,
+    3,
+    4
+   ],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      7,
+      20,
+      12,
+      25.5
+     ],
+     "reason": "round dense green clump about 4 m wide grown since April 2021 (bare ground then, no laser top), brightest red in the 2025 infrared; no clear shadow, so a bush of about 2 m or a stand of tall herbs: cannot tell height"
+    },
+    {
+     "box": [
+      13.5,
+      9.5,
+      18,
+      14.5
+     ],
+     "reason": "round green clump about 4 m wide grown since 2021, no laser top and no clear shadow: bush or tall herbs"
+    },
+    {
+     "box": [
+      14,
+      1,
+      22,
+      9.5
+     ],
+     "reason": "dense dark-green mass grown since 2021, darker on its west side (possibly a short shadow): young scrub or tall herbs, height unknown"
+    },
+    {
+     "box": [
+      25,
+      15.5,
+      33,
+      23
+     ],
+     "reason": "darkest patches of the window in June 2025 (dark maroon in infrared): shadow of scrub about 2 m, a dense dark clump or a wet hollow; nothing there in 2021"
+    },
+    {
+     "box": [
+      14,
+      34.5,
+      21,
+      40
+     ],
+     "reason": "bright red, dense patch in the 2025 infrared at the north side, grown since 2021: scrub or tall herbs, height unknown"
+    }
+   ],
+   "confidence": "medium",
+   "note": "In April 2021 the whole window was bare, disturbed ground with dry grass; the laser found only tops 2-4, one dark elongated clump (about 5 by 3 m, 4.0-4.4 m, level top, red-brown in the 2021 infrared, clear shadow to the NNW), read as a clump or short row of conifer bushes (juniper-like). In June 2025 its place is pale bare ground with no red in the infrared and no shadow, so 2, 3 and 4 are given as gone; if it was a parked machine instead of a bush it would be notTree, which the sources do not exclude. By June 2025 most of the window east of a straight line from about [5,38] to [13,3] is covered by patchy rank green growth (red in infrared) that came up after the laser; it has no distinct crowns and no shadows like those the 4 m clump cast in 2021, so I read it as tall herbs and low regrowth under about 2 m, and give no singles or canopy for it. The five most crown-like clumps are boxed as ambiguous; the rest of the green cover is the same kind of growth, less distinct. The open rectangle is kept to the pale, nearly bare south-west part. Margin: top 1 (2.9 m bush in 2021) cannot be settled in 2025: a grey heap (rubble or timber, not vegetation) lies just north of it at about [-6..0, 26..35] and the ground at the top is green without a clear crown. No top inside the square was left out."
+  },
+  {
+   "bbox": [
+    669186.5,
+    6610546.5,
+    669226.5,
+    6610586.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "39e4640ce88d4e389e4c30385bcc1ea826cb907a5ffdd0248c366d6dfc160389",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c1796ceea634d859a8ecc58ae16fa9b3388d2d52ddece1bc2813ab7e9bc91479",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "2ef0a672cf59b86b3c19e82e2268e555dae868d9bac70ba1aee5b6d4774de417",
+   "features": [
+    {
+     "id": "f06-r1-line-1",
+     "hole": 14,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. scrub belt on the pond bank, western and northern part: the strip between the mown grass and the white bare bank from the west margin to the east margin, the link down past top 1 at dE 14-18, and the row of bushes on the water's edge west of dE 18 (tops 1 and 3 inside). The white bare strip at dN 11.5-16 west of dE 13.5 is left outside. Includes one distinct round, light-green willow-like tree at the belt's north edge, crown centre about [4.8, 20.2], 5.5 m wide, about 5 m tall by its shadow (under 2 m in the 2021 laser, no top): its crown is whole in outline but meets the scrub on its south and south-west side, so it is not given as a single scrub belt, south-eastern part: bushes on the water's edge east of dE 18 with the large willow group of tops 2, 4, 5 and 6 (duller pink in infrared than the rest), and the crowns north of it up to the white strip at dN 16.5; shares its west side with the first ring. The white bare patches at about [17.5-24.5, 10.5-15] and [21-34, 15.5-18.5] lie between the two rings and are not canopy; two small bare spots (about 2 m) remain inside this ring",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669226.5,
+         6610572.5
+        ],
+        [
+         669226.5,
+         6610565.5
+        ],
+        [
+         669208.5,
+         6610565.5
+        ],
+        [
+         669208.5,
+         6610564.5
+        ],
+        [
+         669207.5,
+         6610564.5
+        ],
+        [
+         669207.5,
+         6610562.5
+        ],
+        [
+         669204.5,
+         6610562.5
+        ],
+        [
+         669204.5,
+         6610557.5
+        ],
+        [
+         669210.5,
+         6610557.5
+        ],
+        [
+         669210.5,
+         6610562.5
+        ],
+        [
+         669218.5,
+         6610562.5
+        ],
+        [
+         669218.5,
+         6610559.5
+        ],
+        [
+         669220.5,
+         6610559.5
+        ],
+        [
+         669220.5,
+         6610556.5
+        ],
+        [
+         669223.5,
+         6610556.5
+        ],
+        [
+         669223.5,
+         6610555.5
+        ],
+        [
+         669226.5,
+         6610555.5
+        ],
+        [
+         669226.5,
+         6610550.5
+        ],
+        [
+         669212.5,
+         6610550.5
+        ],
+        [
+         669212.5,
+         6610551.5
+        ],
+        [
+         669211.5,
+         6610551.5
+        ],
+        [
+         669211.5,
+         6610552.5
+        ],
+        [
+         669197.5,
+         6610552.5
+        ],
+        [
+         669197.5,
+         6610551.5
+        ],
+        [
+         669196.5,
+         6610551.5
+        ],
+        [
+         669196.5,
+         6610550.5
+        ],
+        [
+         669186.5,
+         6610550.5
+        ],
+        [
+         669186.5,
+         6610557.5
+        ],
+        [
+         669196.5,
+         6610557.5
+        ],
+        [
+         669196.5,
+         6610558.5
+        ],
+        [
+         669199.5,
+         6610558.5
+        ],
+        [
+         669199.5,
+         6610563.5
+        ],
+        [
+         669193.5,
+         6610563.5
+        ],
+        [
+         669193.5,
+         6610559.5
+        ],
+        [
+         669190.5,
+         6610559.5
+        ],
+        [
+         669190.5,
+         6610562.5
+        ],
+        [
+         669186.5,
+         6610562.5
+        ],
+        [
+         669186.5,
+         6610567.5
+        ],
+        [
+         669187.5,
+         6610567.5
+        ],
+        [
+         669187.5,
+         6610571.5
+        ],
+        [
+         669195.5,
+         6610571.5
+        ],
+        [
+         669195.5,
+         6610569.5
+        ],
+        [
+         669206.5,
+         6610569.5
+        ],
+        [
+         669206.5,
+         6610570.5
+        ],
+        [
+         669216.5,
+         6610570.5
+        ],
+        [
+         669216.5,
+         6610567.5
+        ],
+        [
+         669220.5,
+         6610567.5
+        ],
+        [
+         669220.5,
+         6610572.5
+        ],
+        [
+         669226.5,
+         6610572.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f06-r1-open",
+     "hole": 14,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669186.5,
+         6610573.5
+        ],
+        [
+         669226.5,
+         6610573.5
+        ],
+        [
+         669226.5,
+         6610586.5
+        ],
+        [
+         669186.5,
+         6610586.5
+        ],
+        [
+         669186.5,
+         6610573.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      34,
+      10,
+      40,
+      19.5
+     ],
+     "reason": "mosaic of small dark crowns, grey sparse growth (grey-mauve in the 2025 infrared) and white bare patches of 2-3 m; nothing here in the 2021 laser, and I cannot draw the gaps or tell which clumps reach 2 m"
+    }
+   ],
+   "confidence": "medium",
+   "note": "North of about dN 22-25 the window is mown grass in both years: no tree. South of about dN 6-8 it is the pond; the pale spot at [20, 4.7] in the water is a stone or a tuft, not a tree. In April 2021 the bank between them was a white bare ridge with a dry-grass strip north of it, and the laser found only the leafless bushes of tops 1-6 at the water's edge. By June 2025 the whole bank has grown over with lush broadleaf scrub (saturated red in infrared) round remaining white bare patches. I read the scrub as canopy because it shows lit and shaded crowns and casts shadows of 3-5 m inside the belt, and because the one bush that can be checked (the round tree at [4.8, 20.2]) went from under 2 m in the laser to about 5 m; but nearly all of it came up after the laser, so its height is judged from the photo alone, and the northern rim along the mown grass (dE 10-22, dN 20-22) casts little shadow and may be under 2 m. All six tops inside the square are bushes that still stand, larger, inside the canopy rings (1 and 3 in the first, 2, 4, 5 and 6 in the second); none left out. Growth in the south-west margin below dN 5 stands where the 2021 sources show water and is taken as reeds or water plants, not canopy."
+  },
+  {
+   "bbox": [
+    668666.5,
+    6610466.5,
+    668706.5,
+    6610506.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ef9be3e99fbb247df6b4f540fb7d29a869542d99326aaa8ccde05e386f8fdac4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "950eede6e3d8fa2b0c0a237ece1a9d7200c322f17922e8908d5cf4eb416e100a",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "c5c95ffe44308fefc419edbbedf3be1f2c52502cea36d37cf8ac76ab2829fd00",
+   "features": [
+    {
+     "id": "f07-r1-line-1",
+     "hole": 13,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. the old wood along the west side with the tall trees left standing in front of it: the leafy broadleaf group in the north-west (tops 10, 11, 12, 15, 17, 20), the birches and the small conifer of tops 29, 30, 31, 37, 38, and the row of tops 45, 48, 46 to 43; their crowns are in leaf and touch in June 2025, and white birch stems show under several of them. Carries on into the west and north margins. the spruces of the south-west corner (tops 59, 60) and the south margin, and the standing broadleaves north of them (tops 52, 53, 56, 61, 55, 58, 64, 65, with the thin trees 50 and 51 in the foliage between); joins the first canopy at about 7-23 E, 11-12.5 N. The small glade between the two lines (about 0-10 E, 2-12 N, in shadow in both photos, brown ground showing) is left out. the tall leafy trees on the far bank of the stream (tops 9, 13, 18 in the margin); their crowns reach just into the north-east corner of the square",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668666.5,
+         6610506.5
+        ],
+        [
+         668680.5,
+         6610506.5
+        ],
+        [
+         668680.5,
+         6610505.5
+        ],
+        [
+         668679.5,
+         6610505.5
+        ],
+        [
+         668679.5,
+         6610504.5
+        ],
+        [
+         668678.5,
+         6610504.5
+        ],
+        [
+         668678.5,
+         6610503.5
+        ],
+        [
+         668675.5,
+         6610503.5
+        ],
+        [
+         668675.5,
+         6610502.5
+        ],
+        [
+         668674.5,
+         6610502.5
+        ],
+        [
+         668674.5,
+         6610501.5
+        ],
+        [
+         668673.5,
+         6610501.5
+        ],
+        [
+         668673.5,
+         6610500.5
+        ],
+        [
+         668670.5,
+         6610500.5
+        ],
+        [
+         668670.5,
+         6610495.5
+        ],
+        [
+         668674.5,
+         6610495.5
+        ],
+        [
+         668674.5,
+         6610491.5
+        ],
+        [
+         668682.5,
+         6610491.5
+        ],
+        [
+         668682.5,
+         6610485.5
+        ],
+        [
+         668685.5,
+         6610485.5
+        ],
+        [
+         668685.5,
+         6610484.5
+        ],
+        [
+         668689.5,
+         6610484.5
+        ],
+        [
+         668689.5,
+         6610479.5
+        ],
+        [
+         668688.5,
+         6610479.5
+        ],
+        [
+         668688.5,
+         6610478.5
+        ],
+        [
+         668689.5,
+         6610478.5
+        ],
+        [
+         668689.5,
+         6610467.5
+        ],
+        [
+         668694.5,
+         6610467.5
+        ],
+        [
+         668694.5,
+         6610466.5
+        ],
+        [
+         668676.5,
+         6610466.5
+        ],
+        [
+         668676.5,
+         6610474.5
+        ],
+        [
+         668673.5,
+         6610474.5
+        ],
+        [
+         668673.5,
+         6610477.5
+        ],
+        [
+         668672.5,
+         6610477.5
+        ],
+        [
+         668672.5,
+         6610478.5
+        ],
+        [
+         668666.5,
+         6610478.5
+        ],
+        [
+         668666.5,
+         6610506.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f07-r1-line-2",
+     "hole": 13,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. the old wood along the west side with the tall trees left standing in front of it: the leafy broadleaf group in the north-west (tops 10, 11, 12, 15, 17, 20), the birches and the small conifer of tops 29, 30, 31, 37, 38, and the row of tops 45, 48, 46 to 43; their crowns are in leaf and touch in June 2025, and white birch stems show under several of them. Carries on into the west and north margins. the spruces of the south-west corner (tops 59, 60) and the south margin, and the standing broadleaves north of them (tops 52, 53, 56, 61, 55, 58, 64, 65, with the thin trees 50 and 51 in the foliage between); joins the first canopy at about 7-23 E, 11-12.5 N. The small glade between the two lines (about 0-10 E, 2-12 N, in shadow in both photos, brown ground showing) is left out. the tall leafy trees on the far bank of the stream (tops 9, 13, 18 in the margin); their crowns reach just into the north-east corner of the square",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668702.5,
+         6610506.5
+        ],
+        [
+         668706.5,
+         6610506.5
+        ],
+        [
+         668706.5,
+         6610498.5
+        ],
+        [
+         668705.5,
+         6610498.5
+        ],
+        [
+         668705.5,
+         6610499.5
+        ],
+        [
+         668704.5,
+         6610499.5
+        ],
+        [
+         668704.5,
+         6610500.5
+        ],
+        [
+         668703.5,
+         6610500.5
+        ],
+        [
+         668703.5,
+         6610502.5
+        ],
+        [
+         668702.5,
+         6610502.5
+        ],
+        [
+         668702.5,
+         6610506.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f07-r1-line-3",
+     "hole": 13,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. the old wood along the west side with the tall trees left standing in front of it: the leafy broadleaf group in the north-west (tops 10, 11, 12, 15, 17, 20), the birches and the small conifer of tops 29, 30, 31, 37, 38, and the row of tops 45, 48, 46 to 43; their crowns are in leaf and touch in June 2025, and white birch stems show under several of them. Carries on into the west and north margins. the spruces of the south-west corner (tops 59, 60) and the south margin, and the standing broadleaves north of them (tops 52, 53, 56, 61, 55, 58, 64, 65, with the thin trees 50 and 51 in the foliage between); joins the first canopy at about 7-23 E, 11-12.5 N. The small glade between the two lines (about 0-10 E, 2-12 N, in shadow in both photos, brown ground showing) is left out. the tall leafy trees on the far bank of the stream (tops 9, 13, 18 in the margin); their crowns reach just into the north-east corner of the square",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668666.5,
+         6610475.5
+        ],
+        [
+         668670.5,
+         6610475.5
+        ],
+        [
+         668670.5,
+         6610474.5
+        ],
+        [
+         668671.5,
+         6610474.5
+        ],
+        [
+         668671.5,
+         6610473.5
+        ],
+        [
+         668672.5,
+         6610473.5
+        ],
+        [
+         668672.5,
+         6610471.5
+        ],
+        [
+         668673.5,
+         6610471.5
+        ],
+        [
+         668673.5,
+         6610467.5
+        ],
+        [
+         668675.5,
+         6610467.5
+        ],
+        [
+         668675.5,
+         6610466.5
+        ],
+        [
+         668666.5,
+         6610466.5
+        ],
+        [
+         668666.5,
+         6610475.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      8.5,
+      25.5,
+      16,
+      31.5
+     ],
+     "reason": "tops 25 and 27 (bare broadleaves of 14 and 12 m in 2021): in June 2025 their places lie in a dark band beside a patch of grey dead twigs and one short white stem; cannot tell whether both still stand or one has come down"
+    },
+    {
+     "box": [
+      14.5,
+      31.5,
+      33,
+      40
+     ],
+     "reason": "ground clear-felled shortly before April 2021 (bare, with slash and fresh stumps, nothing in the laser but the bank bush of top 19); in June 2025 it is dense young leafy growth between bare pale patches. The shadows it throws on the bare patches suggest about 1 to 2.5 m: cannot tell which of it is bush of 2 m or more, nor whether top 19 still stands"
+    },
+    {
+     "box": [
+      16.5,
+      19,
+      30.5,
+      31.5
+     ],
+     "reason": "the same young growth on the felled ground, height not readable; holds top 35 (a single 17 m laser point, a thin bare stem with a long thin shadow in 2021) for which no crown can be found in 2025, and a low evergreen bush by the stream bank"
+    },
+    {
+     "box": [
+      24,
+      1.5,
+      37,
+      19
+     ],
+     "reason": "the same young growth on the felled ground with a bare strip and a bare patch in it; height not readable (about 1 to 2.5 m by its shadows)"
+    },
+    {
+     "box": [
+      33,
+      19,
+      38.5,
+      24
+     ],
+     "reason": "bank bushes of tops 36 and 39 (2.5 and 3.4 m in 2021): June 2025 shows pale stones and patchy green at the water's edge; cannot tell whether the bushes stand"
+    },
+    {
+     "box": [
+      37.5,
+      24.5,
+      40,
+      31.5
+     ],
+     "reason": "tops 23 and 28, bushes of 6 to 7 m on the far bank in 2021: in June 2025 that bank is part green, part bare and pale at the picture's scale; cannot tell whether both stand or whether they touch the trees of the east margin"
+    }
+   ],
+   "confidence": "low",
+   "note": "The square is a wood edge (west and south) beside ground that was clear-felled shortly before the April 2021 laser, with a stream across the north-east corner. Positions are given in the laser's frame: ground-level things in the photos lie about 3 m east of it (the stream and the white stones show it), tall crowns lie on their tops. All 35 tops inside the square are placed: 10, 11, 12, 15, 17, 20, 29, 30, 31, 37, 38, 43, 45, 46, 48 in the first canopy line; 50, 51, 52, 53, 55, 56, 58, 59, 60, 61, 64, 65 in the second; 25, 27, 19, 35, 36, 39, 23, 28 in ambiguous boxes; none left out. No tree stands clearly by itself, so there are no singles. Nothing is marked gone: the retained trees I could check still carry foliage or show a lit stem, and the doubtful ones are boxed. No open rectangle of 6 by 6 m with 2 m to spare: the glade is too small and in deep shade, the bare patches and the stony stream bank (about 28-34 E, 21-33 N) are narrower than that. Not marked either way: the bare patches at about 4-7 E, 30-34 N and 9-12 E, 32-37 N, the stony bank and the water."
+  },
+  {
+   "bbox": [
+    669386.5,
+    6610626.5,
+    669426.5,
+    6610666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cc7c8378affc0d98d42b9dd0203d96c21c29d1d82eb197c24b434860bd24c3dd",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a1192cdfb348a9ff2bc37360cbab41dccbd8ff05b8f94c0c959fdd03c2186b2d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "60720b3b9095cda538c97d987a368600bfd07346895af82953c8e92feeb0f47a",
+   "features": [
+    {
+     "id": "f08-r1-line-1",
+     "hole": 8,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. willow clump on the small island in the pond's south-west (tops 2, 3, 4, 5); twiggy and already greening in April 2021, in June 2025 a leafy mass about 9 by 15 m with a larger bright north lobe and a smaller greyer south lobe that touch; it may be one many-stemmed willow, but I read it as several crowns that touch; the grey object at the island's south-west tip (about [4, 6]) is a raft or duck house, not a tree two willows on the south shore whose crowns meet at about [22, 1.5]: the round crown of top 6 (a 3 m bare bush in 2021, now a crown about 6 by 7 m) and a second willow in the south margin centred about [18.5, -1.5] (a low laser blob without a numbered top in 2021, now a crown about 7 m wide that reaches about 1.5 m into the window)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669390.5,
+         6610648.5
+        ],
+        [
+         669398.5,
+         6610648.5
+        ],
+        [
+         669398.5,
+         6610647.5
+        ],
+        [
+         669399.5,
+         6610647.5
+        ],
+        [
+         669399.5,
+         6610646.5
+        ],
+        [
+         669400.5,
+         6610646.5
+        ],
+        [
+         669400.5,
+         6610645.5
+        ],
+        [
+         669401.5,
+         6610645.5
+        ],
+        [
+         669401.5,
+         6610637.5
+        ],
+        [
+         669400.5,
+         6610637.5
+        ],
+        [
+         669400.5,
+         6610634.5
+        ],
+        [
+         669399.5,
+         6610634.5
+        ],
+        [
+         669399.5,
+         6610632.5
+        ],
+        [
+         669398.5,
+         6610632.5
+        ],
+        [
+         669398.5,
+         6610630.5
+        ],
+        [
+         669389.5,
+         6610630.5
+        ],
+        [
+         669389.5,
+         6610631.5
+        ],
+        [
+         669387.5,
+         6610631.5
+        ],
+        [
+         669387.5,
+         6610645.5
+        ],
+        [
+         669388.5,
+         6610645.5
+        ],
+        [
+         669388.5,
+         6610646.5
+        ],
+        [
+         669389.5,
+         6610646.5
+        ],
+        [
+         669389.5,
+         6610647.5
+        ],
+        [
+         669390.5,
+         6610647.5
+        ],
+        [
+         669390.5,
+         6610648.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f08-r1-line-2",
+     "hole": 8,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. willow clump on the small island in the pond's south-west (tops 2, 3, 4, 5); twiggy and already greening in April 2021, in June 2025 a leafy mass about 9 by 15 m with a larger bright north lobe and a smaller greyer south lobe that touch; it may be one many-stemmed willow, but I read it as several crowns that touch; the grey object at the island's south-west tip (about [4, 6]) is a raft or duck house, not a tree two willows on the south shore whose crowns meet at about [22, 1.5]: the round crown of top 6 (a 3 m bare bush in 2021, now a crown about 6 by 7 m) and a second willow in the south margin centred about [18.5, -1.5] (a low laser blob without a numbered top in 2021, now a crown about 7 m wide that reaches about 1.5 m into the window)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669413.5,
+         6610626.5
+        ],
+        [
+         669399.5,
+         6610626.5
+        ],
+        [
+         669399.5,
+         6610628.5
+        ],
+        [
+         669401.5,
+         6610628.5
+        ],
+        [
+         669401.5,
+         6610629.5
+        ],
+        [
+         669403.5,
+         6610629.5
+        ],
+        [
+         669403.5,
+         6610630.5
+        ],
+        [
+         669405.5,
+         6610630.5
+        ],
+        [
+         669405.5,
+         6610634.5
+        ],
+        [
+         669406.5,
+         6610634.5
+        ],
+        [
+         669406.5,
+         6610635.5
+        ],
+        [
+         669407.5,
+         6610635.5
+        ],
+        [
+         669407.5,
+         6610636.5
+        ],
+        [
+         669413.5,
+         6610636.5
+        ],
+        [
+         669413.5,
+         6610635.5
+        ],
+        [
+         669414.5,
+         6610635.5
+        ],
+        [
+         669414.5,
+         6610627.5
+        ],
+        [
+         669413.5,
+         6610627.5
+        ],
+        [
+         669413.5,
+         6610626.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f08-r1-open",
+     "hole": 8,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669394,
+         6610649.5
+        ],
+        [
+         669420.5,
+         6610649.5
+        ],
+        [
+         669420.5,
+         6610666.5
+        ],
+        [
+         669394,
+         6610666.5
+        ],
+        [
+         669394,
+         6610649.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      1
+     ],
+     "type": "broadleaf",
+     "note": "leafy bush or small tree in the north margin at the pond's north-west shore; its crown is cut by the picture's edge, so I cannot see all round it"
+    },
+    {
+     "at": [
+      41.5,
+      36
+     ],
+     "type": "broadleaf",
+     "note": "bush just outside the east side, crown about 3 by 4.5 m reaching the window's edge at dE 40; a low laser blob (under 2 m) in 2021, in 2025 a lit crown with a shadow about 3.5 m long, so now about 2.5 m; in the margin"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      24,
+      16,
+      28.5,
+      20.5
+     ],
+     "reason": "green plant patch about 3.5 m across standing in the water in June 2025, nothing there in 2021 (laser or photo); no shadow can be seen on the dark water, so I cannot tell whether it is low water plants, a planted raft or a bush of 2 m"
+    },
+    {
+     "box": [
+      1,
+      29,
+      6,
+      34.5
+     ],
+     "reason": "round green bush about 3.5 m across on the west shore in June 2025, reeds only in 2021 and no laser top; it has a shaded side but only a short shadow, so I cannot settle whether it reaches 2 m"
+    },
+    {
+     "box": [
+      20.5,
+      0,
+      23,
+      2.5
+     ],
+     "reason": "the point where the crown of top 6 meets the willow in the south margin; in colour and infrared they look joined, but the contact is one or two pixels wide and a narrow gap cannot be ruled out (top 6 would then be a single)"
+    },
+    {
+     "box": [
+      34,
+      23,
+      40,
+      33.5
+     ],
+     "reason": "deep shadow in June 2025 thrown by tall trees east of the picture; the 2021 laser and photo show only grass and reeds here, but new bushes under the shadow could not be seen"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The window is mostly a pond (dark blue in the laser pictures). Tops inside the square: 2, 3, 4, 5 are inside the island canopy line; 6 is inside the south-shore canopy line. None gone, none that is not a tree. The open rectangle lies over the pond's northern water and its reed fringe; I kept it west of dE 34 because of the shadow on the east bank, and the east bank south of dN 22 (lush herbs, white flowers, no laser tops, no shadows of their own) also looks free of trees. The dark patch on the water at about [24-31, 29-36] is a shadow and water weed, not a crown. The white dot at about [28.5, 15.7] is a buoy; the grey object with a white dot on the east shore at about [32, 18.5] is a raft or duck house (in 2021 it floated at about [5.5, 1.5]). In the south margin a small dark bush at about [36, -2.5] (low laser blob, no numbered top) shows as a dark streak in 2025; I could not settle its height and did not list it. The grey-brown bands round the pond are reeds."
+  },
+  {
+   "bbox": [
+    669306.5,
+    6610906.5,
+    669346.5,
+    6610946.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "02600fa84a191a446a31b8f9e624726c5645d4b226b0dc315edae8d5a10a5017",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c97fca12f9de31bdd1015bc196de38ec37fb762a15b1efe510d3cb1d813c08df",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "dae0e2013ab4da727dfc37081890e31513d0045873da81030f08b606fbf75129",
+   "features": [
+    {
+     "id": "f09-r1-line-1",
+     "hole": 7,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. one clump at the edge of the rough, tops 1-4 (4-5 m): dark evergreen bushes (juniper-like) whose crowns touch, with leafy broadleaf bushes joined on the east and south-east side in June 2025 (light green round bush about [8.2, 16.4]); the black area west of it in 2025 is its shadow, not crown",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669306.5,
+         6610923.5
+        ],
+        [
+         669306.5,
+         6610924.5
+        ],
+        [
+         669307.5,
+         6610924.5
+        ],
+        [
+         669307.5,
+         6610929.5
+        ],
+        [
+         669308.5,
+         6610929.5
+        ],
+        [
+         669308.5,
+         6610931.5
+        ],
+        [
+         669309.5,
+         6610931.5
+        ],
+        [
+         669309.5,
+         6610932.5
+        ],
+        [
+         669310.5,
+         6610932.5
+        ],
+        [
+         669310.5,
+         6610933.5
+        ],
+        [
+         669311.5,
+         6610933.5
+        ],
+        [
+         669311.5,
+         6610934.5
+        ],
+        [
+         669316.5,
+         6610934.5
+        ],
+        [
+         669316.5,
+         6610933.5
+        ],
+        [
+         669317.5,
+         6610933.5
+        ],
+        [
+         669317.5,
+         6610932.5
+        ],
+        [
+         669318.5,
+         6610932.5
+        ],
+        [
+         669318.5,
+         6610922.5
+        ],
+        [
+         669317.5,
+         6610922.5
+        ],
+        [
+         669317.5,
+         6610920.5
+        ],
+        [
+         669316.5,
+         6610920.5
+        ],
+        [
+         669316.5,
+         6610919.5
+        ],
+        [
+         669315.5,
+         6610919.5
+        ],
+        [
+         669315.5,
+         6610918.5
+        ],
+        [
+         669308.5,
+         6610918.5
+        ],
+        [
+         669308.5,
+         6610919.5
+        ],
+        [
+         669307.5,
+         6610919.5
+        ],
+        [
+         669307.5,
+         6610923.5
+        ],
+        [
+         669306.5,
+         6610923.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f09-r1-open",
+     "hole": 7,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669321.5,
+         6610906.5
+        ],
+        [
+         669346.5,
+         6610906.5
+        ],
+        [
+         669346.5,
+         6610946.5
+        ],
+        [
+         669321.5,
+         6610946.5
+        ],
+        [
+         669321.5,
+         6610906.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "at": [
+      -2,
+      14.8
+     ],
+     "type": "conifer",
+     "note": "in the west margin: small dark bush (juniper-like) about 2 m, black blob with its shadow in both photos (shadow north-north-west in 2021, west in 2025); only a low unnumbered laser speck, so about 2 m at most"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [],
+   "confidence": "high",
+   "note": "East of about dE 13 is mown grass with mower arcs, drain lines and lush grass spots (for instance about [31, 18.5] and the streak about [33.5, 25]); none has laser height or a shadow, so no trees there. A bunker lies in the east margin. West of the mown edge is unmown rough on rock outcrops: dry grass in April 2021, lush herbs in June 2025, pale boulders; no laser height apart from the clump. All four tops inside the square (1, 2, 3, 4) are inside the canopy line. Left out: a tiny dark bush under 2 m about [-1.3, 12] in the margin, and the lush red patches in the rough (about [6.5, 13.5] just south of the clump, and [9-12, 29-36]) read as tall herbs or low scrub without shadows. Not settled: whether the clump is all juniper or holds a small spruce; exact height of the leafy bushes on its east side."
+  },
+  {
+   "bbox": [
+    669386.5,
+    6611226.5,
+    669426.5,
+    6611266.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6f8262f0a2a5eaec3dd14490be5ac27f6bea23436663d8f83176af6b1bedfd39",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "6d17f06fdb9e104905e750e9e4b35c244f4c20148d7759925602a22ebe94c8ce",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "a08a8654f16394a49c66489940bd9f18c5b702df941e42af1e347cdfcaad0d30",
+   "features": [
+    {
+     "id": "f10-r1-line-1",
+     "hole": 6,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. small group in the rough patch: a dense dark-green tree at top 1 (leafless and red-brown in April 2021, bright in the 2025 infrared), a pale grey-green spiky crown at tops 3, 4, 5 (bare pale twigs in 2021, thin foliage in 2025, casts a thin shadow so it stands) touching it, and the low dense bush at top 2, which lies in their shadow in 2025 and is known by its own round shadow to the west",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669414.5,
+         6611263.5
+        ],
+        [
+         669419.5,
+         6611263.5
+        ],
+        [
+         669419.5,
+         6611262.5
+        ],
+        [
+         669422.5,
+         6611262.5
+        ],
+        [
+         669422.5,
+         6611261.5
+        ],
+        [
+         669423.5,
+         6611261.5
+        ],
+        [
+         669423.5,
+         6611258.5
+        ],
+        [
+         669424.5,
+         6611258.5
+        ],
+        [
+         669424.5,
+         6611251.5
+        ],
+        [
+         669423.5,
+         6611251.5
+        ],
+        [
+         669423.5,
+         6611250.5
+        ],
+        [
+         669420.5,
+         6611250.5
+        ],
+        [
+         669420.5,
+         6611249.5
+        ],
+        [
+         669414.5,
+         6611249.5
+        ],
+        [
+         669414.5,
+         6611252.5
+        ],
+        [
+         669413.5,
+         6611252.5
+        ],
+        [
+         669413.5,
+         6611254.5
+        ],
+        [
+         669408.5,
+         6611254.5
+        ],
+        [
+         669408.5,
+         6611260.5
+        ],
+        [
+         669413.5,
+         6611260.5
+        ],
+        [
+         669413.5,
+         6611262.5
+        ],
+        [
+         669414.5,
+         6611262.5
+        ],
+        [
+         669414.5,
+         6611263.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f10-r1-open",
+     "hole": 6,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669386.5,
+         6611226.5
+        ],
+        [
+         669426.5,
+         6611226.5
+        ],
+        [
+         669426.5,
+         6611249
+        ],
+        [
+         669386.5,
+         6611249
+        ],
+        [
+         669386.5,
+         6611226.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "at": [
+      10.3,
+      41.5
+     ],
+     "type": "unknown",
+     "note": "small tree or bush in the north margin, about 2.5 m across with a 3-4 m shadow in June 2025; the laser shows it low, without a numbered top, and April 2021 a narrow solid shadow; outside the window"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [],
+   "confidence": "high",
+   "note": "All five tops inside the square (1-5) lie in the one canopy line; none was left out. Tops 1 and 3-5 are two different trees whose crowns meet; top 2 is a separate low bush whose crown cannot be seen apart from them in the 2025 shade, so it is taken into the group (in April 2021 there was about a metre of lit ground between it and tree 1). The pale crown at tops 3-5 has weak infrared: thin or partly dead, but standing. The rest of the window is golf turf (green edge, mown rough, a bunker at the south side) and an unmown patch of tall herbs that was dry grass in 2021; no shadow in that patch shows any tree or bush of 2 m besides the group, so the open rectangle runs across it up to 2 m short of the group. The pale spots at (9.5, 36.5), (38.8, 4.6) and (37.2, 2) are stones or bare patches seen in both years, not trees."
+  },
+  {
+   "bbox": [
+    669426.5,
+    6611066.5,
+    669466.5,
+    6611106.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f3a8249ec699cd7199152e18cff05fad238f6fbe03cf84127386048582f63eba",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f60d777bd3b6d45a803baa87ec3cde44f512a861c775543f4d84549a22c4e9e5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "065a825360c4193504c202c8bf0351ef9c6eb8db1b3425abd20cf1d51c2db2c3",
+   "features": [
+    {
+     "id": "f11-r1-line-1",
+     "hole": 6,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. the wood east of the road, carrying on into the south and east margins: the tall wide broadleaf crown of tops 16, 19, 20 (bare in April 2021, in leaf in 2025, its 23 m shadow lies across the road), the smaller crowns south of it (27, 29, 31, 33, 34), the trees of 24, 25, 28, the bright young broadleaf of top 11 and the band of bushes and young trees north-east of it (12, 13, 8, 9, 6, 5). In leaf their crowns meet; the laser already had them joined leaf-off. The west side of the line runs on the road.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669463.5,
+         6611106.5
+        ],
+        [
+         669466.5,
+         6611106.5
+        ],
+        [
+         669466.5,
+         6611066.5
+        ],
+        [
+         669442.5,
+         6611066.5
+        ],
+        [
+         669442.5,
+         6611070.5
+        ],
+        [
+         669443.5,
+         6611070.5
+        ],
+        [
+         669443.5,
+         6611071.5
+        ],
+        [
+         669444.5,
+         6611071.5
+        ],
+        [
+         669444.5,
+         6611072.5
+        ],
+        [
+         669445.5,
+         6611072.5
+        ],
+        [
+         669445.5,
+         6611086.5
+        ],
+        [
+         669446.5,
+         6611086.5
+        ],
+        [
+         669446.5,
+         6611087.5
+        ],
+        [
+         669447.5,
+         6611087.5
+        ],
+        [
+         669447.5,
+         6611088.5
+        ],
+        [
+         669452.5,
+         6611088.5
+        ],
+        [
+         669452.5,
+         6611092.5
+        ],
+        [
+         669453.5,
+         6611092.5
+        ],
+        [
+         669453.5,
+         6611093.5
+        ],
+        [
+         669454.5,
+         6611093.5
+        ],
+        [
+         669454.5,
+         6611095.5
+        ],
+        [
+         669455.5,
+         6611095.5
+        ],
+        [
+         669455.5,
+         6611096.5
+        ],
+        [
+         669456.5,
+         6611096.5
+        ],
+        [
+         669456.5,
+         6611098.5
+        ],
+        [
+         669457.5,
+         6611098.5
+        ],
+        [
+         669457.5,
+         6611101.5
+        ],
+        [
+         669458.5,
+         6611101.5
+        ],
+        [
+         669458.5,
+         6611104.5
+        ],
+        [
+         669461.5,
+         6611104.5
+        ],
+        [
+         669461.5,
+         6611105.5
+        ],
+        [
+         669463.5,
+         6611105.5
+        ],
+        [
+         669463.5,
+         6611106.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f11-r1-open",
+     "hole": 6,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669426.5,
+         6611074.5
+        ],
+        [
+         669444.5,
+         6611074.5
+        ],
+        [
+         669444.5,
+         6611106.5
+        ],
+        [
+         669426.5,
+         6611106.5
+        ],
+        [
+         669426.5,
+         6611074.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      30.5,
+      13,
+      40,
+      30.5
+     ],
+     "reason": "deep shade in June 2025 (shadow of the taller wood to the east-south-east) and in shadow in April 2021 too: cannot see whether the low bushes of tops 8, 9, 12 and 13 (3 to 6 m in 2021) still stand, nor whether the gaps the laser had here (about 31-36 E, 14-20 N) have closed. A pale sunlit patch at about 35.5-40 E, 27.5-31.5 N looks like bare ground or rock, not crown."
+    }
+   ],
+   "confidence": "medium",
+   "note": "Both photos are not moved: the tall crowns lie about 2 m south-east of their laser tops, low ones less. All 18 tops inside the square (5, 6, 8, 9, 11, 12, 13, 16, 19, 20, 24, 25, 27, 28, 29, 31, 33, 34) are inside the canopy line; 8, 9, 12, 13 are also in the ambiguous box; none left out. Top 11 shows as a bright round crown about 6 m wide with dark all round it: I took it as canopy because the laser's bushes link it to the band and to the big crown, but a reader going by the 2025 photo alone could call it a single. Top 16 (16.6 m, at the north-west edge of the big crown) threw a long thin shadow with a small head in April 2021: a tall thin stem beside the big tree; I cannot find it separately in 2025 and left it in the canopy. West of the road is grass, herbs and bare gravel with no tree: the white round things at 0-3.5 E, 36-40 N are bales or bags, the white and grey things at 22.5-27.5 E, 37.5-43 N are boulders (both years), the yellow-green dots throw no shadow (herbs). A bush under 2 m stood at about 6 E, 5.5 N in 2021 (laser, no number); that spot is in deep shadow in 2025, so the open rectangle starts north of it."
+  },
+  {
+   "bbox": [
+    669706.5,
+    6611826.5,
+    669746.5,
+    6611866.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8d064e75b10bd96c0a1e1026ab55e27494ac7593af12ddea2a7b24ccce6c694d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "91ebc388c9b4cc0acee23744b24a8883ec0f4fd0941ed7b720f8ae281989f6d4",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "46fbc944affc31442b354180fefb0b04012747f2219dddf227df0922b02820f8",
+   "features": [
+    {
+     "id": "f12-r1-line-1",
+     "hole": 4,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. north-west and west group, carrying on out of the west and north margins: dark conifers at tops 16 and 20 with a bright broadleaf in the west margin (15, 19, 21, 22), the grey-green broadleaf at top 5, the crown of top 4 from the north margin, and the bright round broadleaf at top 11 with a small dark conifer against its north side; the bay left open between them is the ambiguous ground of tops 6, 9, 10 the belt of wood across the south of the window, from the tall broadleaves in the south-west (29, 34, 36, 37, 43, 44, 49, 50) through the broadleaves at 31-47 and 39-41 and the conifers at 23-24, 26, 27-28 and 30 along its north side, on through low scrub to the tree at top 25 in the east margin; it ends at the mown hay field in the south-east; gaps inside it lie in shadow and are not drawn north-east group, carrying on out of the north and east margins: conifer at top 8, a grey-green broadleaf between it and the crowns at 7, 12, 13, and the conifers at 14 and 17, which show only their dark shaded sides in June 2025 and are taken as standing because nothing else could shade that ground",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669706.5,
+         6611866.5
+        ],
+        [
+         669722.5,
+         6611866.5
+        ],
+        [
+         669722.5,
+         6611865.5
+        ],
+        [
+         669723.5,
+         6611865.5
+        ],
+        [
+         669723.5,
+         6611862.5
+        ],
+        [
+         669724.5,
+         6611862.5
+        ],
+        [
+         669724.5,
+         6611855.5
+        ],
+        [
+         669723.5,
+         6611855.5
+        ],
+        [
+         669723.5,
+         6611854.5
+        ],
+        [
+         669718.5,
+         6611854.5
+        ],
+        [
+         669718.5,
+         6611855.5
+        ],
+        [
+         669716.5,
+         6611855.5
+        ],
+        [
+         669716.5,
+         6611863.5
+        ],
+        [
+         669712.5,
+         6611863.5
+        ],
+        [
+         669712.5,
+         6611858.5
+        ],
+        [
+         669711.5,
+         6611858.5
+        ],
+        [
+         669711.5,
+         6611857.5
+        ],
+        [
+         669713.5,
+         6611857.5
+        ],
+        [
+         669713.5,
+         6611851.5
+        ],
+        [
+         669711.5,
+         6611851.5
+        ],
+        [
+         669711.5,
+         6611847.5
+        ],
+        [
+         669710.5,
+         6611847.5
+        ],
+        [
+         669710.5,
+         6611846.5
+        ],
+        [
+         669706.5,
+         6611846.5
+        ],
+        [
+         669706.5,
+         6611866.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f12-r1-line-2",
+     "hole": 4,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. north-west and west group, carrying on out of the west and north margins: dark conifers at tops 16 and 20 with a bright broadleaf in the west margin (15, 19, 21, 22), the grey-green broadleaf at top 5, the crown of top 4 from the north margin, and the bright round broadleaf at top 11 with a small dark conifer against its north side; the bay left open between them is the ambiguous ground of tops 6, 9, 10 the belt of wood across the south of the window, from the tall broadleaves in the south-west (29, 34, 36, 37, 43, 44, 49, 50) through the broadleaves at 31-47 and 39-41 and the conifers at 23-24, 26, 27-28 and 30 along its north side, on through low scrub to the tree at top 25 in the east margin; it ends at the mown hay field in the south-east; gaps inside it lie in shadow and are not drawn north-east group, carrying on out of the north and east margins: conifer at top 8, a grey-green broadleaf between it and the crowns at 7, 12, 13, and the conifers at 14 and 17, which show only their dark shaded sides in June 2025 and are taken as standing because nothing else could shade that ground",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669734.5,
+         6611866.5
+        ],
+        [
+         669746.5,
+         6611866.5
+        ],
+        [
+         669746.5,
+         6611850.5
+        ],
+        [
+         669738.5,
+         6611850.5
+        ],
+        [
+         669738.5,
+         6611853.5
+        ],
+        [
+         669737.5,
+         6611853.5
+        ],
+        [
+         669737.5,
+         6611854.5
+        ],
+        [
+         669736.5,
+         6611854.5
+        ],
+        [
+         669736.5,
+         6611855.5
+        ],
+        [
+         669734.5,
+         6611855.5
+        ],
+        [
+         669734.5,
+         6611856.5
+        ],
+        [
+         669733.5,
+         6611856.5
+        ],
+        [
+         669733.5,
+         6611857.5
+        ],
+        [
+         669732.5,
+         6611857.5
+        ],
+        [
+         669732.5,
+         6611861.5
+        ],
+        [
+         669734.5,
+         6611861.5
+        ],
+        [
+         669734.5,
+         6611866.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f12-r1-line-3",
+     "hole": 4,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. north-west and west group, carrying on out of the west and north margins: dark conifers at tops 16 and 20 with a bright broadleaf in the west margin (15, 19, 21, 22), the grey-green broadleaf at top 5, the crown of top 4 from the north margin, and the bright round broadleaf at top 11 with a small dark conifer against its north side; the bay left open between them is the ambiguous ground of tops 6, 9, 10 the belt of wood across the south of the window, from the tall broadleaves in the south-west (29, 34, 36, 37, 43, 44, 49, 50) through the broadleaves at 31-47 and 39-41 and the conifers at 23-24, 26, 27-28 and 30 along its north side, on through low scrub to the tree at top 25 in the east margin; it ends at the mown hay field in the south-east; gaps inside it lie in shadow and are not drawn north-east group, carrying on out of the north and east margins: conifer at top 8, a grey-green broadleaf between it and the crowns at 7, 12, 13, and the conifers at 14 and 17, which show only their dark shaded sides in June 2025 and are taken as standing because nothing else could shade that ground",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669746.5,
+         6611849.5
+        ],
+        [
+         669746.5,
+         6611837.5
+        ],
+        [
+         669744.5,
+         6611837.5
+        ],
+        [
+         669744.5,
+         6611836.5
+        ],
+        [
+         669743.5,
+         6611836.5
+        ],
+        [
+         669743.5,
+         6611835.5
+        ],
+        [
+         669742.5,
+         6611835.5
+        ],
+        [
+         669742.5,
+         6611834.5
+        ],
+        [
+         669741.5,
+         6611834.5
+        ],
+        [
+         669741.5,
+         6611833.5
+        ],
+        [
+         669738.5,
+         6611833.5
+        ],
+        [
+         669738.5,
+         6611832.5
+        ],
+        [
+         669737.5,
+         6611832.5
+        ],
+        [
+         669737.5,
+         6611831.5
+        ],
+        [
+         669733.5,
+         6611831.5
+        ],
+        [
+         669733.5,
+         6611828.5
+        ],
+        [
+         669722.5,
+         6611828.5
+        ],
+        [
+         669722.5,
+         6611827.5
+        ],
+        [
+         669721.5,
+         6611827.5
+        ],
+        [
+         669721.5,
+         6611826.5
+        ],
+        [
+         669713.5,
+         6611826.5
+        ],
+        [
+         669713.5,
+         6611827.5
+        ],
+        [
+         669709.5,
+         6611827.5
+        ],
+        [
+         669709.5,
+         6611826.5
+        ],
+        [
+         669706.5,
+         6611826.5
+        ],
+        [
+         669706.5,
+         6611845.5
+        ],
+        [
+         669712.5,
+         6611845.5
+        ],
+        [
+         669712.5,
+         6611849.5
+        ],
+        [
+         669713.5,
+         6611849.5
+        ],
+        [
+         669713.5,
+         6611850.5
+        ],
+        [
+         669719.5,
+         6611850.5
+        ],
+        [
+         669719.5,
+         6611849.5
+        ],
+        [
+         669720.5,
+         6611849.5
+        ],
+        [
+         669720.5,
+         6611848.5
+        ],
+        [
+         669727.5,
+         6611848.5
+        ],
+        [
+         669727.5,
+         6611849.5
+        ],
+        [
+         669732.5,
+         6611849.5
+        ],
+        [
+         669732.5,
+         6611848.5
+        ],
+        [
+         669733.5,
+         6611848.5
+        ],
+        [
+         669733.5,
+         6611846.5
+        ],
+        [
+         669734.5,
+         6611846.5
+        ],
+        [
+         669734.5,
+         6611845.5
+        ],
+        [
+         669740.5,
+         6611845.5
+        ],
+        [
+         669740.5,
+         6611844.5
+        ],
+        [
+         669741.5,
+         6611844.5
+        ],
+        [
+         669741.5,
+         6611843.5
+        ],
+        [
+         669743.5,
+         6611843.5
+        ],
+        [
+         669743.5,
+         6611849.5
+        ],
+        [
+         669746.5,
+         6611849.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f12-r1-open",
+     "hole": 4,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669739.5,
+         6611826.5
+        ],
+        [
+         669746.5,
+         6611826.5
+        ],
+        [
+         669746.5,
+         6611832.5
+        ],
+        [
+         669739.5,
+         6611832.5
+        ],
+        [
+         669739.5,
+         6611826.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      6.5,
+      31.5,
+      10,
+      37.5
+     ],
+     "reason": "tops 6, 9, 10: a tall leafless broadleaf (13-14 m, with a clear trunk shadow) stood here in April 2021; in June 2025 there is no sunlit leafy crown where it should show, only the shadow of the tree at top 11; felled, fallen or dead and still standing, cannot tell"
+    },
+    {
+     "box": [
+      23.5,
+      35.5,
+      28.5,
+      40
+     ],
+     "reason": "brown and grey patch (dead wood or bare ground, grey-green in infrared) partly lit inside the shadow west of the conifer at top 8, where the 2021 laser has the west lobe of that crown; a dead or fallen tree or open ground, cannot tell"
+    },
+    {
+     "box": [
+      29.5,
+      19.5,
+      37.5,
+      24.5
+     ],
+     "reason": "low scrub of 2021 (leafless bushes, 2-5 m by the laser, no numbered top) lies in the deep shadow of the tree at top 25 in June 2025; cannot see whether or how far it stands"
+    },
+    {
+     "box": [
+      20,
+      24.5,
+      25.5,
+      27.5
+     ],
+     "reason": "a small dense shadow about 3 m long in the glade with something about 1.5 m wide at its east end near (24.2, 25.6), nothing there in 2021: a young tree or bush of about 2 m, or a small structure such as a hunting stand or feeder"
+    }
+   ],
+   "confidence": "medium",
+   "note": "A glade of tall grass and herbs (dry grass in 2021) lies in the middle, ringed by three pieces of canopy; the south-east corner is a mown hay field and holds the open rectangle (the glade is larger but has the unexplained shadow in it and no 6 m of width clear of crowns elsewhere). Every top inside the square lies inside a canopy line except 6, 9 and 10, which are in the first ambiguous box; no top was left out, none is given as gone or as not a tree. In the June 2025 photo crowns lean about a tenth of their height to the south-east and the camera sees their shaded north-west sides, so conifers read very dark; this was allowed for. Not settled besides the boxes: whether the west group and the southern belt touch at about (0-5, 18-21) (drawn apart, as in the laser; in shadow in 2025), whether the conifer at top 26 is alive (pale grey in 2025, but it stands and casts a shadow), a small grey patch at the north edge near (34.5, 40) inside the north-east group (dead crown or stone), and the low speck the laser has at (18.5, 36), which shows nothing of tree size in 2025."
+  },
+  {
+   "bbox": [
+    669066.5,
+    6610506.5,
+    669106.5,
+    6610546.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cf3ff5b0716df9ddb1210ccd3b85f0bc076b0678cfab56fc1496124df1d81b2a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "165d3769bbb816446e7ba036c5a9aa4cdb83b24aed734ae48733d8b2c01cbbdd",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "8f20bcf64b130f5fe568374eb791009c5fdd268a2d6df8e2d653ff516d2a0e9e",
+   "features": [
+    {
+     "id": "f13-r1-line-1",
+     "hole": 14,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. group of tall broadleaves (bare, willow-like twigs in April 2021, 11-14 m) on the window's north edge, carrying on north into the margin: tops 3, 6, 4, 8, 5, 9 and the crown of tops 2 and 7, which joins the others north of dN 38.5. Drawn about 2 m outside the laser crowns; all still stand in June 2025, in leaf, lit on their east and south sides and casting a long shadow to the WNW",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669074.5,
+         6610546.5
+        ],
+        [
+         669103.5,
+         6610546.5
+        ],
+        [
+         669103.5,
+         6610541.5
+        ],
+        [
+         669102.5,
+         6610541.5
+        ],
+        [
+         669102.5,
+         6610540.5
+        ],
+        [
+         669101.5,
+         6610540.5
+        ],
+        [
+         669101.5,
+         6610539.5
+        ],
+        [
+         669093.5,
+         6610539.5
+        ],
+        [
+         669093.5,
+         6610538.5
+        ],
+        [
+         669080.5,
+         6610538.5
+        ],
+        [
+         669080.5,
+         6610539.5
+        ],
+        [
+         669078.5,
+         6610539.5
+        ],
+        [
+         669078.5,
+         6610540.5
+        ],
+        [
+         669076.5,
+         6610540.5
+        ],
+        [
+         669076.5,
+         6610542.5
+        ],
+        [
+         669075.5,
+         6610542.5
+        ],
+        [
+         669075.5,
+         6610543.5
+        ],
+        [
+         669074.5,
+         6610543.5
+        ],
+        [
+         669074.5,
+         6610546.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f13-r1-open",
+     "hole": 14,
+     "treatment": "open",
+     "note": "The reader's rectangle of open ground with no tree or bush in June 2025.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669066.5,
+         6610506.5
+        ],
+        [
+         669106.5,
+         6610506.5
+        ],
+        [
+         669106.5,
+         6610535.5
+        ],
+        [
+         669066.5,
+         6610535.5
+        ],
+        [
+         669066.5,
+         6610506.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "note": "margin, north-west: evergreen in April 2021 (dark green, bright red in infrared), 5 m, crown about 5.5 m wide, 5 m clear of the group in the laser. In June 2025 a round grey-green crown of the same size stands west of the group with the group's shadow between them; the photo shows it about 4 m SSE of the top, at [1.5-7, 36-40.5], as it shows everything else displaced"
+    }
+   ],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      1,
+      35.5,
+      7.5,
+      40
+     ],
+     "reason": "the June 2025 photo shows a round crown here where the 2021 laser and photo have bare ground; I read it as the crown of top 1 (true place about [0-5.5, 40.5-45], in the margin) shown about 4 m SSE, because the group and the ditch line are displaced the same way in this photo. If the photo were in place it would be a new single tree at about [4.2, 38.3]"
+    }
+   ],
+   "confidence": "medium",
+   "note": "The June 2025 picture is labelled ON CANOPY -1.8 3.1, but in it every crown lies about 1.5 m east and 3-4 m south of its laser crown (top 1's crown, the group's lit crowns reaching south to dN 31.5 against the laser's 34, the crown of tops 2 and 7), and the ditch line that the April 2021 photo shows at dN 37-40 lies about 2.5 m further south as well: it reads as if the photo had been moved the opposite way, or not at all. I paired crowns with tops by shape, size and neighbours and drew the canopy round the laser crowns, which the 2021 photo fits. Under that reading nothing was felled and nothing new stands: tops 6, 7, 8 and 9 (inside the square) are all in the canopy ring. The rest of the window is an open field: grass in April 2021 (no laser top anywhere), lush herb and grass cover in June 2025 with a paler, thinner patch at about [30-40, 17-28]; the few small dark spots in it (about [17, 16], [17, 13], [25, 12]) are hollows or darker herbs with no lit crown or shadow, not bushes. The dark areas west and north-west of the group in the 2025 photo are its shadow, not canopy or water. No top inside the square was left out."
+  },
+  {
+   "bbox": [
+    669026.5,
+    6610746.5,
+    669066.5,
+    6610786.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "16f8082735ffaade4c49c74ee1284fdcc2b6eb34b4d18d7e3d387f46b119aada",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "683662a2616068f20cd7712daff4a6957ae5f8b5b712904846d30ddb43cfdf98",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "ef225bfe55cfe9a2df1ca721e676c9548448123e5834a30eb5f19665b7a37006",
+   "features": [
+    {
+     "id": "f14-r1-line-1",
+     "hole": 8,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. closed mixed wood (pines with star-shaped crowns, spruce, and leafy broadleaves that were bare white stars in April 2021) filling the whole picture and running out past every margin; two openings are cut out of the line: the mouth of the gap at the middle of the south side (ground about [17-27.5, 0-4.5], sunlit bare ground and path in its west half, shadow in its east half) and the slanting gap in the north-east (from about [31-34, 34-38] down to [33-40, 23-28] and out through the east margin at dN 26-31)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669026.5,
+         6610786.5
+        ],
+        [
+         669066.5,
+         6610786.5
+        ],
+        [
+         669066.5,
+         6610774.5
+        ],
+        [
+         669064.5,
+         6610774.5
+        ],
+        [
+         669064.5,
+         6610775.5
+        ],
+        [
+         669063.5,
+         6610775.5
+        ],
+        [
+         669063.5,
+         6610777.5
+        ],
+        [
+         669062.5,
+         6610777.5
+        ],
+        [
+         669062.5,
+         6610779.5
+        ],
+        [
+         669061.5,
+         6610779.5
+        ],
+        [
+         669061.5,
+         6610780.5
+        ],
+        [
+         669060.5,
+         6610780.5
+        ],
+        [
+         669060.5,
+         6610782.5
+        ],
+        [
+         669059.5,
+         6610782.5
+        ],
+        [
+         669059.5,
+         6610784.5
+        ],
+        [
+         669058.5,
+         6610784.5
+        ],
+        [
+         669058.5,
+         6610781.5
+        ],
+        [
+         669059.5,
+         6610781.5
+        ],
+        [
+         669059.5,
+         6610779.5
+        ],
+        [
+         669060.5,
+         6610779.5
+        ],
+        [
+         669060.5,
+         6610777.5
+        ],
+        [
+         669061.5,
+         6610777.5
+        ],
+        [
+         669061.5,
+         6610770.5
+        ],
+        [
+         669066.5,
+         6610770.5
+        ],
+        [
+         669066.5,
+         6610746.5
+        ],
+        [
+         669051.5,
+         6610746.5
+        ],
+        [
+         669051.5,
+         6610748.5
+        ],
+        [
+         669046.5,
+         6610748.5
+        ],
+        [
+         669046.5,
+         6610747.5
+        ],
+        [
+         669045.5,
+         6610747.5
+        ],
+        [
+         669045.5,
+         6610746.5
+        ],
+        [
+         669026.5,
+         6610746.5
+        ],
+        [
+         669026.5,
+         6610786.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      19.5,
+      35,
+      24,
+      40
+     ],
+     "reason": "top 20 (13 m) lies in deep shadow in both photos; the laser shows a real crown and I see no lit ground, but the tree itself cannot be seen in June 2025"
+    },
+    {
+     "box": [
+      20.5,
+      3.5,
+      24,
+      6.5
+     ],
+     "reason": "top 89 (8 m) at the head of the south gap lies in deep shadow in June 2025; cannot see whether this small tree still stands or whether it touches the crowns north of it"
+    },
+    {
+     "box": [
+      28,
+      9,
+      31.5,
+      12.5
+     ],
+     "reason": "top 79 (11 m, a bare broadleaf in April 2021) is in the shadow of the taller tree at top 76 in June 2025, with small gaps beside it; cannot see its crown"
+    },
+    {
+     "box": [
+      35,
+      23.5,
+      39,
+      27
+     ],
+     "reason": "a small lit green spot in the shaded north-east gap in June 2025 where the 2021 laser has only low growth under 2 m; it may be a young tree that has grown past 2 m or a sun fleck on low vegetation"
+    }
+   ],
+   "confidence": "medium",
+   "note": "Every top inside the square lies inside the one canopy line: 17, 18, 20, 21, 22, 24, 25, 27, 30, 33-38, 41-44, 46-49, 51-55, 58-62, 64-66, 68, 69, 72-76, 79-81, 85-90, 92-94, 96, 97, 99. I found no tree that is clearly gone: nowhere does the June 2025 photo show sunlit ground or a fallen crown where the laser has a crown, and the lit bare patches (about [15-23, -4 to 1], [19-22, 20.5-22.5], [32.5-36, 36.5-40], [36.5-38, 15-16.5] as the photo shows them) all fall on gaps the laser already had. Much of the window is in shadow in 2025, so the lower tops (20, 79, 89, also 42, 52, 60 and the low canopy at about [35.5-40, 0-6.5]) rest on the laser more than on the photo; crowns in the 2025 photo sit up to 3-4 m east and north of their laser tops here. Narrow gaps are left inside the line because a line two metres outside the crowns closes them: a corridor (a path in the 2021 photo) 2-5 m wide winding north from the south gap along about dE 17-22 up to dN 24, with a pocket at about [16-21, 15-19] and an arm at [20-25, 19-21]; a strip 2-3.5 m wide along dN 33.5-36.5 from dE 1 to 19.5; and small holes at about [7-11, 22.5-25.5], [19-21.5, 28-31], [6-11, 0-7], [24.5-31.5, 9-13] and [31.5-36.5, 13.5-15.5]. No open rectangle of 6 by 6 m with two metres to spare exists: the south gap is about 10 by 4.5 m inside the window. No single trees: every crown touches a neighbour. In the east margin a white leafless star at about [41-44, 30-32] (near top 39) looks like a dead standing tree; young broadleaf growth stands in the south margin around top 110."
+  },
+  {
+   "bbox": [
+    669706.5,
+    6611906.5,
+    669746.5,
+    6611946.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "663f0c1d4145a0dbab44c92b2a8807f93ac418c3186aa0bd066d0fb10188fd6a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "48415c82b7643cf2a047f7cedc9c8c816c42644815e190914ac3c486244585cc",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "d8097b9e1a4464b659f45c984879bf226d4a891c7e8016b1b191128242874a57",
+   "features": [
+    {
+     "id": "f15-r1-line-1",
+     "hole": 4,
+     "treatment": "stand",
+     "note": "The reader's line round continuous canopy in June 2025, on 1 m cells. north-west group: the conifer crown of tops 21, 24, 25 with a pale leafy crown on its north side, and the round broadleaf crown of tops 22, 26 touching it; joins the crown of top 10 in the north margin and, on its east side, the main wood main wood: broadleaf crowns along the north (tops 16, 17, 19, 20, 13, 15), spruces and other tall crowns in the centre and east (tops 23, 28, 30-35, 37, 38, 43, 44, 47, 48, 50), with lower trees in shade between them (tops 14, 27, 45) taken from the laser; carries on into the north and east margins south-west and south: big broadleaf crowns of tops 40, 41 and 51, 53, 54, the crowns of tops 58, 59, 62, 64, the large pale crown of top 63 running into the south margin, and the low shaded bridge with top 56 that joins it to the main wood south-east: the large pale crown of top 60 with the small crown of top 57 on its north-west side, joined to the main wood at top 57 and running into the south margin",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669707.5,
+         6611946.5
+        ],
+        [
+         669715.5,
+         6611946.5
+        ],
+        [
+         669715.5,
+         6611943.5
+        ],
+        [
+         669722.5,
+         6611943.5
+        ],
+        [
+         669722.5,
+         6611944.5
+        ],
+        [
+         669721.5,
+         6611944.5
+        ],
+        [
+         669721.5,
+         6611946.5
+        ],
+        [
+         669746.5,
+         6611946.5
+        ],
+        [
+         669746.5,
+         6611916.5
+        ],
+        [
+         669739.5,
+         6611916.5
+        ],
+        [
+         669739.5,
+         6611914.5
+        ],
+        [
+         669746.5,
+         6611914.5
+        ],
+        [
+         669746.5,
+         6611906.5
+        ],
+        [
+         669737.5,
+         6611906.5
+        ],
+        [
+         669737.5,
+         6611911.5
+        ],
+        [
+         669736.5,
+         6611911.5
+        ],
+        [
+         669736.5,
+         6611912.5
+        ],
+        [
+         669735.5,
+         6611912.5
+        ],
+        [
+         669735.5,
+         6611913.5
+        ],
+        [
+         669731.5,
+         6611913.5
+        ],
+        [
+         669731.5,
+         6611909.5
+        ],
+        [
+         669733.5,
+         6611909.5
+        ],
+        [
+         669733.5,
+         6611906.5
+        ],
+        [
+         669706.5,
+         6611906.5
+        ],
+        [
+         669706.5,
+         6611931.5
+        ],
+        [
+         669711.5,
+         6611931.5
+        ],
+        [
+         669711.5,
+         6611930.5
+        ],
+        [
+         669717.5,
+         6611930.5
+        ],
+        [
+         669717.5,
+         6611929.5
+        ],
+        [
+         669718.5,
+         6611929.5
+        ],
+        [
+         669718.5,
+         6611923.5
+        ],
+        [
+         669719.5,
+         6611923.5
+        ],
+        [
+         669719.5,
+         6611922.5
+        ],
+        [
+         669720.5,
+         6611922.5
+        ],
+        [
+         669720.5,
+         6611913.5
+        ],
+        [
+         669719.5,
+         6611913.5
+        ],
+        [
+         669719.5,
+         6611910.5
+        ],
+        [
+         669722.5,
+         6611910.5
+        ],
+        [
+         669722.5,
+         6611913.5
+        ],
+        [
+         669726.5,
+         6611913.5
+        ],
+        [
+         669726.5,
+         6611918.5
+        ],
+        [
+         669721.5,
+         6611918.5
+        ],
+        [
+         669721.5,
+         6611923.5
+        ],
+        [
+         669720.5,
+         6611923.5
+        ],
+        [
+         669720.5,
+         6611928.5
+        ],
+        [
+         669721.5,
+         6611928.5
+        ],
+        [
+         669721.5,
+         6611930.5
+        ],
+        [
+         669724.5,
+         6611930.5
+        ],
+        [
+         669724.5,
+         6611934.5
+        ],
+        [
+         669720.5,
+         6611934.5
+        ],
+        [
+         669720.5,
+         6611933.5
+        ],
+        [
+         669706.5,
+         6611933.5
+        ],
+        [
+         669706.5,
+         6611944.5
+        ],
+        [
+         669707.5,
+         6611944.5
+        ],
+        [
+         669707.5,
+         6611946.5
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "singles": [],
+   "gone": [],
+   "notTree": {},
+   "ambiguous": [
+    {
+     "box": [
+      19,
+      11,
+      23.5,
+      16
+     ],
+     "reason": "top 45: brownish patch in the 2025 colour photo that is grey-blue in the infrared, with a pale streak running west from it; brownish in April 2021 as well; a dead tree still standing or one that has fallen, cannot tell"
+    },
+    {
+     "box": [
+      7,
+      24.5,
+      17.5,
+      27.5
+     ],
+     "reason": "the clearing lies in deep shadow in June 2025; in April 2021 its sunlit ground shows many small dark bushes or saplings with no laser height; cannot tell whether any has reached 2 m"
+    }
+   ],
+   "confidence": "medium",
+   "note": "A mixed wood; nearly everything is canopy. In June 2025 only the tall crowns are lit and all the gaps lie in deep shadow, so the canopy edges round the gaps are drawn from the 2021 laser, checked against the lit crowns of 2025 (which sit on their laser tops) and the 2021 photo (crowns there lie 2-3 m south-east of their tops). Ground left outside the lines: the clearing about [0-18, 20-29] open to the west margin, the gap about [7-15, 37-40] running out to the north margin, the hole about [14-20.5, 6-12.5], the gap about [25-30, 0-7] running out to the south margin, and a narrow strip about [33-40, 8-10]. Narrow slots and small holes under about 3 m wide (for instance [36-38, 10-16], [24-27, 31-34], [29.5-32.5, 33.5-36], the channel at dE 13-15 between dN 12 and 20) are left inside the lines. No tree stands clearly by itself, so no singles; no top is given as gone, since every lit crown of 2021 has its crown in 2025. No rectangle of 6 by 6 m is free of crowns with 2 m to spare. All 42 tops inside the square lie inside a canopy line (45 also in an ambiguous box). Not settled: top 45 (dead standing or fallen); tops 14, 27 and 56 are lower trees in shadow in 2025 and are kept on the laser's word; new growth in the shaded clearing."
+  }
+ ]
+}

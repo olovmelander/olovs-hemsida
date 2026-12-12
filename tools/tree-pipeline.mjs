@@ -29,6 +29,8 @@
      review     --only spots|types|screens|holds|mix
                   --only spots --tree ID (inspect one laser crown in both dated photographs)
                   --only photo-conflicts [--tree ID] (review individual trees beside play, sparse canopy first)
+                  --only top-loss [--reach metres] [--sheets NEW_DIR] (drawn trees beside play whose own top left the newest photo;
+                    --sheets writes coded sheets for two blind readers) | --only top-loss --readings a.json,b.json [--apply]
                   --only woodland-change [--fetch] (anonymous Sentinel-2 review of the published ground; --fetch refreshes its dated report)
                   --only groups|woodland [--bbox west,south,east,north] (whole-course queue, or dated panels for one area)
      publish    --execute (compile into the staging root; never the live public root)
@@ -50,7 +52,7 @@ import { ROOT, configPath, configTemplate, loadGroundConfig } from './tree-pipel
 import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextStage } from './tree-pipeline/stages.mjs';
 
 const EXIT = Object.freeze({ done: 0, error: 1, usage: 2, stop: 3, 'gate-fail': 4 });
-const BOOLEAN = new Set(['list', 'help', 'init', 'status', 'fetch', 'decide-only', 'prepare', 'freeze', 'tune', 'types', 'subtypes', 'score', 'gate', 'execute', 'force', 'native', 'relief', 'pending-owner', 'redo-all', 'reexport']);
+const BOOLEAN = new Set(['list', 'help', 'init', 'status', 'fetch', 'decide-only', 'prepare', 'freeze', 'tune', 'types', 'subtypes', 'score', 'gate', 'execute', 'force', 'native', 'relief', 'pending-owner', 'redo-all', 'reexport', 'apply']);
 
 export function parseArgs(argv) {
   const options = {};
@@ -132,7 +134,7 @@ async function main(argv) {
     console.log(`Review woodland changes since the latest photo: node tools/tree-pipeline.mjs --ground ${ctx.groundId} --stage review --only woodland-change`);
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   console.log(`\n[${options.stage}] ${result.status.toUpperCase()} in ${seconds} s\n${result.message}`);
-  const inspection = options.stage === 'review' && (['groups', 'woodland', 'photo-conflicts'].includes(options.only)
+  const inspection = options.stage === 'review' && (['groups', 'woodland', 'photo-conflicts', 'top-loss'].includes(options.only)
     || (options.only === 'spots' && options.tree));
   if (result.status === 'done' && !inspection) {
     const next = nextStage(options.stage);

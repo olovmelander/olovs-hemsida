@@ -227,6 +227,59 @@ export function partitionGroup(patch, owners, keep) {
   return { cells, mask, targets, crowns };
 }
 
+// Fit a measured crown to a photographed area, or restore a low laser peak
+// missed by the detector. Leave automatic thresholds and existing IDs alone.
+export function applyCrownFits(fits, rows, { points, verifySite, nextId, baseAt, playOf }) {
+  const prior = new Map(rows.map(row => [row.id, row])), seen = new Set(), added = [];
+  for (const site of fits) {
+    const { trees, note, photos, bbox } = site;
+    assert(note?.trim() && trees?.length && new Set(photos.map(p => p.date)).size >= 2, 'missing dated crown evidence');
+    const tops = trees.map(({ peakENH: [easting, northing, height] }) => ({ easting, northing, height }));
+    verifySite(site, tops);
+    for (const [index, fit] of trees.entries()) {
+      const { id, areaM2, boxEN, type } = fit;
+      const { easting, northing, height } = tops[index];
+      assert(!seen.has(id) && easting >= bbox[0] && northing >= bbox[1] && easting < bbox[2] && northing < bbox[3] &&
+        Number.isFinite(height) && height > 0, 'duplicate or invalid reviewed crown ' + id);
+      seen.add(id);
+      const radiusMetres = areaM2 == null && boxEN ? Math.max(1.5, Math.min(4, 0.25 * height + 0.5))
+        : +Math.sqrt(areaM2 / Math.PI).toFixed(2);
+      assert(Number.isFinite(radiusMetres) && radiusMetres > 0, 'invalid crown area ' + id);
+      const evidence = { note, photos, ...fit };
+      if (!boxEN) {
+        const row = prior.get(id);
+        assert(row?.decision === 'add' && row.source === 'detector' && !row.evidence.confirmedSingle, 'missing reviewed detector crown ' + id);
+        assert.deepEqual([row.easting, row.northing, row.objectHeightMetres, row.radiusMetres],
+          [...fit.peakENH, fit.laserRadiusMetres], 'reviewed detector crown changed ' + id);
+        row.radiusMetres = radiusMetres;
+        row.evidence.crownFit = evidence;
+        continue;
+      }
+      assert.equal(id, nextId(), 'reviewed recovery identity changed');
+      assert(!prior.has(id) && ['conifer', 'broadleaf', 'unknown'].includes(type), 'invalid recovery ' + id);
+      const [west, south, east, north] = boxEN;
+      assert(west >= bbox[0] && south >= bbox[1] && east <= bbox[2] && north <= bbox[3], 'laser box outside review');
+      let peak = -1;
+      for (let i = 0; i < points.count; i++) {
+        if (points.easting[i] < west || points.easting[i] >= east || points.northing[i] < south || points.northing[i] >= north) continue;
+        if (points.hag[i] > (peak < 0 ? 0 : points.hag[peak])) peak = i;
+      }
+      assert(peak >= 0, 'no laser return for ' + id);
+      assert.deepEqual([points.easting[peak], points.northing[peak], points.hag[peak]].map(x => +x.toFixed(2)),
+        fit.peakENH, 'laser peak changed ' + id);
+      assert(!rows.some(row => row.easting === easting && row.northing === northing), 'laser peak already recorded ' + id);
+      const base = baseAt(easting, northing);
+      assert(Number.isFinite(base), 'invalid ground for ' + id);
+      const row = { id, decision: 'add', source: 'sparse-laser-recovery', play: playOf(easting, northing),
+        easting, northing, heightRH2000: +base.toFixed(3), objectHeightMetres: height, radiusMetres: +radiusMetres.toFixed(2),
+        type, typeConfidence: null, reasons: [note], evidence: { crownFit: evidence }, outline: null };
+      rows.push(row);
+      added.push(row);
+    }
+  }
+  return added;
+}
+
 export function applyGroupReviews(detection, raster, review, source) {
   assert(
     review.groundId === source.groundId &&

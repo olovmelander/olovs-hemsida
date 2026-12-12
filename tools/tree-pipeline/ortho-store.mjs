@@ -50,6 +50,16 @@ export function parseFirstIfd(head) {
 
 /** Layout, georeferencing and band identity of an RGBI orthophoto item. */
 export function orthoLayout(head) {
+  return tiledLayout(head, 4);
+}
+
+// Separate RGB and colour-infrared photographs are for visual review only.
+// In particular, never infer a fourth band from a second TIFF.
+export function archiveLayout(head) {
+  return tiledLayout(head, 3);
+}
+
+function tiledLayout(head, samples) {
   const tags = parseFirstIfd(head);
   const get = tag => tags.get(tag);
   const one = tag => (Array.isArray(get(tag)) ? get(tag)[0] : get(tag));
@@ -76,11 +86,12 @@ export function orthoLayout(head) {
     gdalNoData: get(42113) ?? null,
   };
   const problems = [];
-  if (layout.samplesPerPixel !== 4) problems.push(`expected 4 samples, found ${layout.samplesPerPixel}`);
-  if (layout.bitsPerSample.some(bits => bits !== 8)) problems.push('expected 8-bit samples');
+  if (layout.samplesPerPixel !== samples) problems.push(`expected ${samples} samples, found ${layout.samplesPerPixel}`);
+  if (layout.bitsPerSample?.length !== samples || layout.bitsPerSample.some(bits => bits !== 8)) problems.push('expected 8-bit samples');
   if (layout.planarConfiguration !== 1) problems.push('expected pixel-interleaved samples');
   if (layout.photometric !== 2) problems.push('expected photometric RGB');
-  if (layout.extraSamples.length !== 1 || layout.extraSamples[0] !== 0) problems.push('expected one unspecified (non-alpha) extra sample');
+  if (samples === 4 && (layout.extraSamples.length !== 1 || layout.extraSamples[0] !== 0)) problems.push('expected one unspecified (non-alpha) extra sample');
+  if (samples === 3 && layout.extraSamples.length) problems.push('unexpected extra sample in visual archive');
   if (![1, 8, 32946].includes(layout.compression)) problems.push(`unsupported compression ${layout.compression}`);
   if (![1, 2].includes(layout.predictor)) problems.push(`unsupported predictor ${layout.predictor}`);
   if (!layout.pixelScale || !layout.tiepoint) problems.push('no GeoTIFF pixel scale / tiepoint');
@@ -93,8 +104,7 @@ export function orthoLayout(head) {
     originEasting,
     originNorthing,
     pixelMetres: layout.pixelScale[0],
-    /* photometric RGB + one unspecified extra sample */
-    bands: Object.freeze(['red', 'green', 'blue', 'near-infrared']),
+    bands: samples === 4 ? Object.freeze(['red', 'green', 'blue', 'near-infrared']) : null,
   });
 }
 

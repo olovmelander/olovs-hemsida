@@ -9,12 +9,14 @@ import { loadReference, scoreWindows } from './benchmark.mjs';
 import { loadGroundConfig } from './config.mjs';
 import { loadRaster } from './panels.mjs';
 import { insidePolygon, WOODS_AS_CANOPY } from './woodland.mjs';
-import { CANOPY_LIMITS, canopyEdgeDistances, woodlandProof } from './woodland-proof.mjs';
+import { CANOPY_LIMITS, canopyEdgeDistances } from './woodland-proof.mjs';
+import { canopyDevelopment } from './canopy-development.mjs';
 import { canopyCells } from './woods-rule.mjs';
 
 // Six 4 m matching distances supply the default context. Check stability with
 // other margins from the command line without moving the scored windows.
-const [stage, output, context = '24', sourceStage = stage] = process.argv.slice(2);
+const explain = process.argv.includes('--explain');
+const [stage, output, context = '24', sourceStage = stage] = process.argv.slice(2).filter(a => a !== '--explain');
 if (!stage) throw Error('Usage: node tools/tree-pipeline/tjusta-canopy-development.mjs STAGED_DIRECTORY [OUTPUT_JSON] [CONTEXT_METRES] [FROZEN_SOURCE_DIRECTORY]');
 const inset = Number(context);
 if (!Number.isInteger(inset) || inset < 4 || inset > 96) throw Error('Context must be 4 to 96 whole metres');
@@ -170,8 +172,8 @@ const plots = windows.map((window, i) => {
     const trees = course.drawProof.trees.plots[window.id][mode];
     const predictions = new Map([[window.id, trees]]);
     const score = ref => {
-      const { tp, extra, missed } = scoreWindows(ref, predictions, [window.id], { individualsOnly: true });
-      return { tp, extra, missed };
+      const { tp, extra, missed, assignments } = scoreWindows(ref, predictions, [window.id], { individualsOnly: true, explain });
+      return { tp, extra, missed, ...(explain ? { assignment: assignments[0] } : {}) };
     };
     return [mode, { freeStanding: score(isolated), allOutside: score(r), canopy: measure(source, trees) }];
   }));
@@ -192,26 +194,11 @@ const sources = { groundSha256: ground.sha256, referenceLockSha256: reference.lo
 if (sources.laserSha256 !== laser.sidecar.sha256) throw Error('Laser raster differs from its sidecar');
 // The dated, complete outlines form their own development set. Score every
 // selected group in each player, including the ones that failed a prior build.
-const setBytes = fs.readFileSync(config.reviewFile('canopy-development-set.json'));
-const set = JSON.parse(setBytes);
-if (sha(fs.readFileSync(config.reviewFile(set.independentReading.source))) !== set.independentReading.sha256) {
-  throw Error('Independent canopy source reading changed');
-}
-const completeGroups = [];
-for (const entry of set.outlines) {
-  const proof = woodlandProof(repoRoot, groundId, config.reviewFile(entry.source), publicRoot);
-  if (proof.ground !== ground.sha256 || proof.reviewSha256 !== entry.sha256) throw Error('Canopy source or staged ground changed: ' + entry.source);
-  for (const id of entry.features) {
-    if (completeGroups.some(group => group.id === id)) throw Error('Duplicate development outline: ' + id);
-    const views = Object.fromEntries(proof.findings.filter(f => f.feature === id).map(f => [f.mode, f]));
-    for (const mode of modes) {
-      if (!views[mode]?.measured.outline || !views[mode].measured.height) throw Error('Missing complete outline or height: ' + id + ' ' + mode);
-    }
-    completeGroups.push({ id, views, pass: modes.every(mode => !views[mode].failures.length) });
-  }
-}
-const completeCanopy = { setSha256: sha(setBytes), checked: completeGroups.length,
-  jointPass: completeGroups.filter(group => group.pass).length, groups: completeGroups };
+const replay = canopyDevelopment(repoRoot, groundId, config.reviewFile('canopy-development-set.json'), publicRoot,
+  { inspect: false, requireIndependentReading: true });
+if (replay.groundSha256 !== ground.sha256) throw Error('Staged ground changed during development replay');
+const completeCanopy = replay.routings[groundId];
+if (!completeCanopy) throw Error('Missing Tjusta routing in development replay');
 const result = { groundId, round: 'r2', contextMetres: inset, sources, scores, canopyPlots: canopy.length, jointPass, plots, completeCanopy };
 if (output) fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify({ scores, jointPass, canopyPlots: canopy.length,

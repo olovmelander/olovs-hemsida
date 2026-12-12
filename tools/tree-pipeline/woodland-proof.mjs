@@ -66,7 +66,7 @@ function enclosedGaps(mask, width, height, excluded) {
 // Keep the surrounding crown topology when sampling a smaller practice window.
 // A hole cut by that window may close a few metres beyond it. Only edges in
 // the sampling window vote, and their nearest counterpart may lie outside it.
-export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0, edgeMetres = CANOPY_LIMITS.edgeMetres, excluded } = {}) {
+export function canopyEdgeDistances(reference, canopy, width, height, { inset = 0, minimumGladeM2 = 0, edgeMetres = CANOPY_LIMITS.edgeMetres, excluded, inspectEdges } = {}) {
   if (excluded && excluded.length !== width * height) throw Error('Canopy exclusion mask dimensions differ from the survey');
   const source = Uint8Array.from(reference);
   if (minimumGladeM2) {
@@ -105,6 +105,9 @@ export function canopyEdgeDistances(reference, canopy, width, height, { inset = 
       else outsideCells++;
     }
   }
+  // A development inspection must see the same filled gaps and excluded cells
+  // that contributed to the distances. Keep it out of the frozen score.
+  inspectEdges?.({ source, drawn, expectedEdge, drawnEdge, toSource, toPlayer, width, height, inset, edgeMetres });
   return {
     sourceToPlayerP95Metres: sourceDistances.length ? round(p95(sourceDistances)) : null,
     playerToSourceP95Metres: playerDistances.length ? round(p95(playerDistances)) : null,
@@ -115,7 +118,7 @@ export function canopyEdgeDistances(reference, canopy, width, height, { inset = 
 
 // Rasterize the union of the crowns actually submitted by this player in
 // one-metre cells. This measures plan-view crown discs, not pixel opacity.
-export function measureWoodland(area, draws, limits = CANOPY_LIMITS) {
+export function measureWoodland(area, draws, limits = CANOPY_LIMITS, inspectEdges) {
   const shape = area.rings;
   const [west, south, east, north] = area.bbox;
   const width = Math.ceil(east - west),
@@ -186,13 +189,39 @@ export function measureWoodland(area, draws, limits = CANOPY_LIMITS) {
       meanAbsoluteCoverErrorPoints: round(
         [...blocks.values()].reduce((s, b) => s + Math.abs((100 * b.difference) / b.n), 0) / blocks.size
       ),
-      ...canopyEdgeDistances(reference, canopy, width, height, { edgeMetres: limits.edgeMetres })
+      ...canopyEdgeDistances(reference, canopy, width, height, {
+        edgeMetres: limits.edgeMetres,
+        inspectEdges: inspectEdges && (grid => inspectEdges(grid, own, at))
+      })
     };
   }
   return result;
 }
 
-export function woodlandProof(root, groundId, reviewFile, publicRoot) {
+// Reuse the exact same limits when checking an alternative photo alignment.
+export function woodlandFailures(area, m, limits = CANOPY_LIMITS) {
+  const failures = [];
+  if (m.obstructingIds?.length) failures.push(m.obstructingIds.length + ' trunks in a verified opening');
+  if (m.fullOverhangIds?.length)
+    failures.push(
+      'Crown discs cover the entire photographed opening. Check the neighbouring crowns in a matched overhead view.'
+    );
+  if (m.outline) {
+    if (m.outline.meanAbsoluteCoverErrorPoints > limits.coverErrorPoints) failures.push('cover error exceeds ' + limits.coverErrorPoints + ' percentage points');
+    if ([m.outline.sourceToPlayerP95Metres, m.outline.playerToSourceP95Metres].some((n) => n === null || n > limits.edgeMetres))
+      failures.push('edge missing or over ' + limits.edgeMetres + ' m from source');
+  }
+  if (
+    m.height &&
+    (m.height.observed === null ||
+      Math.abs(m.height.expected - m.height.observed) > Math.max(limits.heightMetres, limits.heightFraction * m.height.expected))
+  )
+    failures.push('height outside the recorded tolerance');
+  if (area.treatment !== 'unresolved' && !m.sampledAreaM2) failures.push('no reference cells at ' + (m.sampleSpacingMetres ?? 1) + ' m resolution');
+  return failures;
+}
+
+export function woodlandProof(root, groundId, reviewFile, publicRoot, inspectOutline) {
   const bytes = fs.readFileSync(reviewFile),
     review = JSON.parse(bytes),
     areas = readWoodlandAreas(review, groundId);
@@ -207,6 +236,7 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
   for (const course of summary.courses) {
     const ref = index.courses.find((c) => c.slug === course.slug).manifest;
     const manifest = JSON.parse(fs.readFileSync(path.join(publicRoot, ref.url)));
+    if (ground && ground !== manifest.groundManifest.sha256) throw Error('Routings reference different ground manifests');
     ground = manifest.groundManifest.sha256;
     const proof = course.drawProof.trees;
     landmarks[course.slug] = Object.fromEntries(
@@ -217,25 +247,11 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
     );
     for (const area of areas)
       for (const [mode, draws] of Object.entries(proof.plots[area.id])) {
-        const m = measureWoodland(area, draws, limits),
-          failures = [];
-        if (m.obstructingIds?.length) failures.push(m.obstructingIds.length + ' trunks in a verified opening');
-        if (m.fullOverhangIds?.length)
-          failures.push(
-            'Crown discs cover the entire photographed opening. Check the neighbouring crowns in a matched overhead view.'
-          );
-        if (m.outline) {
-          if (m.outline.meanAbsoluteCoverErrorPoints > limits.coverErrorPoints) failures.push('cover error exceeds ' + limits.coverErrorPoints + ' percentage points');
-          if ([m.outline.sourceToPlayerP95Metres, m.outline.playerToSourceP95Metres].some((n) => n === null || n > limits.edgeMetres))
-            failures.push('edge missing or over ' + limits.edgeMetres + ' m from source');
-        }
-        if (
-          m.height &&
-          (m.height.observed === null ||
-            Math.abs(m.height.expected - m.height.observed) > Math.max(limits.heightMetres, limits.heightFraction * m.height.expected))
-        )
-          failures.push('height outside the recorded tolerance');
-        if (area.treatment !== 'unresolved' && !m.sampledAreaM2) failures.push('no reference cells at ' + (m.sampleSpacingMetres ?? 1) + ' m resolution');
+        let inspection;
+        const m = measureWoodland(area, draws, limits, inspectOutline && ((grid, crowns, at) => {
+          inspection = inspectOutline({ area, draws, grid, crowns, at });
+        })),
+          failures = woodlandFailures(area, m, limits);
         findings.push({
           hole: area.hole,
           feature: area.id,
@@ -245,6 +261,7 @@ export function woodlandProof(root, groundId, reviewFile, publicRoot) {
           mode,
           measured: m,
           failures,
+          ...(inspection && { inspection }),
           ...(failures.length
             ? {
                 next: 'Inspect the reviewed footprint, then the compiled stand cell and player placement at this hole.'

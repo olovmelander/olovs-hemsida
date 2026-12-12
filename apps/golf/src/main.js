@@ -6059,15 +6059,14 @@ const TREE_LOD = {
       const k = ks[j];
       pos.set(T[k * 6], T[k * 6 + 1], T[k * 6 + 2]);
       const sy = T[k * 6 + 3];
-      /* An authored template is a whole tree with its own proportions; a
-         measured crown radius over its template radius squeezed the study's
-         wide pine into a bottle brush. Keep the laser height, and let the
-         width follow the measured radius only within 0.75-1.3 of the height
-         scale, so the species keeps its shape. Placement is untouched. */
-      const sxz = Math.min(sy * 1.3, Math.max(sy * 0.75, T[k * 6 + 5]));
-      /* the lattice keeps its hashed height variation; a measured tree is
-         drawn at its measured height and crown, with nothing added */
-      const varied = W[k] >= WHY_V2_INDIVIDUAL ? 1 : (0.86 + (k % 7) * 0.045);
+      const measured = W[k] >= WHY_V2_INDIVIDUAL;
+      const width = T[k * 6 + 5];
+      /* Preserve authored proportions by default. Where crown measurements
+         are reviewed, a height-based minimum can close a real gap off a tee.
+         Use the map's scale for the mesh, impostor and shot obstacles together. */
+      const sxz = measured && SCENERY?.useMeasuredCrownWidths
+        ? width : Math.min(sy * 1.3, Math.max(sy * 0.75, width));
+      const varied = measured ? 1 : (0.86 + (k % 7) * 0.045);
       treeH[j] = SPECIES[s].templateHeight * sy * varied;
       treeCY[j] = pos.y + treeH[j] * 0.5;
       zone[j] = courseZone(pos.x, pos.z);
@@ -9838,12 +9837,17 @@ function setCam(mode, instant) {
   const b = alongLine(h.line, 0.02).b;
   const F = [Math.sin(b), Math.cos(b)];
   if (mode === 'tee') {
-    // Frame the selected tee from six metres behind it along the viewing axis.
-    // Keep the reference as the shot origin, and clear both the tee and nearby ground.
+    // Frame the markers from behind. If the view crosses a measured crown
+    // between the lens and the player, look from the tee itself instead.
     const { position: [x, z], aim } = teeView(h, mk);
     const setback = 6, dx = aim.x - x, dz = aim.z - z, aimDistance = Math.hypot(dx, dz);
-    const cameraX = x - (aimDistance > 0 ? dx / aimDistance : F[0]) * setback;
-    const cameraZ = z - (aimDistance > 0 ? dz / aimDistance : F[1]) * setback;
+    const fx = aimDistance > 0 ? dx / aimDistance : F[0], fz = aimDistance > 0 ? dz / aimDistance : F[1];
+    const obstructed = SCENERY?.useMeasuredCrownWidths && V2_VEG_PLAN?.instances.some(tree => {
+      const rx = x - tree.x, rz = z - tree.z, behind = rx * fx + rz * fz;
+      return behind > 0 && behind < setback && Math.abs(rx * fz - rz * fx) < tree.radius;
+    });
+    const cameraX = obstructed ? x : x - fx * setback;
+    const cameraZ = obstructed ? z : z - fz * setback;
     const eyeY = Math.max(terrainH(cameraX, cameraZ), terrainH(x, z)) + GROUND_CLAMP.eye;
     flyTo(V3(cameraX, eyeY, cameraZ), V3(aim.x, terrainH(aim.x, aim.z) + 3, aim.z), DUR);
   } else if (mode === 'green') {

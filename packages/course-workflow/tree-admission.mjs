@@ -23,7 +23,7 @@ export function preservesPlacements(previous, current) {
     old.benchmarks.every(pin => now.benchmarks.some(p => p.round === pin.round && p.path === pin.path && p.sha256 === pin.sha256))));
 }
 
-function verifyReleasedTrees(ctx, candidateRoot, reviewed, reference, report) {
+function verifyReleasedTrees(ctx, candidateRoot, reviewed, reference, report, scored = null) {
   if (!isDeepStrictEqual(reviewed.scope, ctx.config.publication.scope)) throw Error('the released placement area differs from the scored publication scope');
   const rows = parseCandidateCsv(fs.readFileSync(safePath(ctx.root, reviewed.candidates.path), 'utf8'))
     .filter(row => REVIEWED_PLACED_DECISIONS.includes(row.decision));
@@ -49,6 +49,11 @@ function verifyReleasedTrees(ctx, candidateRoot, reviewed, reference, report) {
   }
   const placements = population.records.map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }));
   const score = scoreWindows(reference, new Map(windows.map(w => [w.id, placements])), windows.map(w => w.id));
+  if (scored) {
+    const worst = { tp: Math.min(...scored.map(s => s.tp)), missed: Math.max(...scored.map(s => s.missed)), extra: Math.max(...scored.map(s => s.extra)) };
+    if (noWorse(score, worst)) return;
+    throw Error(`the released reviewed placements draw worse on the scored plots than the pinned benchmark (${score.tp} matched, ${score.extra} extra, ${score.missed} missed; scored ${worst.tp}, ${worst.extra}, ${worst.missed})`);
+  }
   const minimum = report.verdict.ownerException ? report.gate.measured : HELD_OUT_GATE;
   if (!(score.precision >= minimum.precision && score.recall >= minimum.recall)) {
     throw Error(`the released reviewed placements score precision ${score.precision}, recall ${score.recall} on the frozen sample (${score.tp} matched, ${score.extra} extra, ${score.missed} missed); publication requires ${minimum.precision} precision and ${minimum.recall} recall`);
@@ -81,6 +86,44 @@ export function verifyPlayerPlacements(ctx, reference, sampled, benchmark, minim
     if (!score.tp || score.tp / (score.tp + score.extra) < minimum.precision ||
         score.tp / (score.tp + score.missed) < minimum.recall) {
       throw Error(name + ': drawn trees miss the release threshold (' + score.tp + ' matched, ' + score.extra + ' extra, ' + score.missed + ' missed)');
+    }
+  }
+}
+
+const noWorse = (score, scored) => score.tp >= scored.tp && score.missed <= scored.missed && score.extra <= scored.extra;
+const counts = row => row && [row.tp, row.missed, row.extra].every(n => Number.isInteger(n) && n >= 0) ? row : null;
+
+/** What the pinned benchmark recorded for each player on the round's plots: the floor for a ground reviewed after it was scored. */
+export function scoredPlayerCounts(ctx, benchmark) {
+  const role = ctx.round.evaluationRole;
+  const names = ctx.config.courseSlugs.flatMap(slug => ['player-detailed:' + slug, 'player-map:' + slug]).sort();
+  if (!names.length || !isDeepStrictEqual(benchmark.playerPopulation?.methods, names)) throw Error('the pinned benchmark did not score both players');
+  const typed = Boolean(benchmark.playerPopulation.typedSha256);
+  return names.map(name => {
+    const drawn = counts(benchmark.results?.[name]?.[role]), whole = typed ? counts(benchmark.legacyPlayerResults?.[name]?.[role]) : null;
+    if (!drawn || (typed && !whole)) throw Error(name + ': the pinned benchmark holds no player score for the round');
+    return { name, typed, tp: drawn.tp, missed: drawn.missed, extra: drawn.extra, whole };
+  });
+}
+
+/**
+ * An owner exception may name the ground it releases (ownerExceptions[].releasedGround) when that ground was
+ * reviewed further after the round was scored. Its drawn trees are then not the frozen ones, so the replay cannot
+ * be byte for byte: instead both players must draw no worse on the round's own plots than the pinned benchmark
+ * recorded for them -- at least as many matched, no more missed, no more extra.
+ */
+export function verifyLaterGroundPlacements(ctx, reference, sampled, benchmark) {
+  const role = ctx.round.evaluationRole;
+  const ids = reference.windows.windows.filter(w => w.role === role).map(w => w.id);
+  const scored = scoredPlayerCounts(ctx, benchmark);
+  if (!isDeepStrictEqual(sampled.names, scored.map(row => row.name))) throw Error('sample both staged player populations before releasing the trees');
+  for (const row of scored) {
+    const score = scoreWindows(reference, sampled.methods[row.name], ids, { individualsOnly: row.typed });
+    if (!noWorse(score, row)) {
+      throw Error(`${row.name}: the released ground draws worse on the scored plots than the pinned benchmark (${score.tp} matched, ${score.extra} extra, ${score.missed} missed; scored ${row.tp}, ${row.extra}, ${row.missed})`);
+    }
+    if (row.whole && !noWorse(scoreWindows(reference, sampled.methods[row.name], ids), row.whole)) {
+      throw Error(row.name + ': the released ground draws worse on the scored plots than the pinned whole-population replay');
     }
   }
 }
@@ -204,8 +247,14 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
     if (promoted.status === 'automatic') {
       return [`${groundId} tree release blocked: ${ctx.round.id} evaluates a detector, but this candidate still uses automatic planting. Stage the reviewed candidates covered by that benchmark.`];
     }
-    if (vegetation.reviewed) verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report);
     const candidate = { ...ctx, paths: { ...ctx.paths, publicDir: safePath(ctx.root, candidateRoot) } };
+    const benchmark = readJson(ctx.root, report.benchmark.path);
+    const staged = publishedGround(candidate).groundManifestUrl;
+    /* A ground other than the scored one is released only where the owner's exception names it and its record. */
+    const released = report.verdict.ownerException?.releasedGround;
+    const later = staged !== benchmark.publishedGroundManifest;
+    const named = later && released?.groundManifest === staged && fs.existsSync(safePath(ctx.root, released.record));
+    if (vegetation.reviewed) verifyReleasedTrees(ctx, candidateRoot, vegetation.reviewed, reference, report, named ? scoredPlayerCounts(ctx, benchmark) : null);
     if (reference.woodlandFile) {
       const proof = woodlandProof(ctx.root, groundId, reference.woodlandFile, candidate.paths.publicDir);
       for (const [slug, modes] of Object.entries(proof.landmarks))
@@ -213,14 +262,12 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
           if (controls.failed.length) throw Error(slug + ' ' + mode + ': missing landmark or obstructed control ' + controls.failed.join(', '));
       const rule = reference.windows.matchingRule;
       const canopy = rule?.woods === WOODS_AS_CANOPY ? qualificationCanopy(reference.woodlandFile, groundId) : null;
-      verifyWoodlandFindings(proof, canopy, rule?.canopyPassFraction);
+      verifyWoodlandFindings(proof, canopy, rule?.canopyPassFraction, report.verdict.ownerException?.canopyOutlines ?? null);
     }
-    const benchmark = readJson(ctx.root, report.benchmark.path);
-    if (publishedGround(candidate).groundManifestUrl !== benchmark.publishedGroundManifest) {
-      throw Error('the staged ground differs from the one scored in both players');
-    }
+    if (later && !named) throw Error('the staged ground differs from the one scored in both players');
     const sampled = samplePlayerPopulation(candidate, reference);
-    verifyPlayerPlacements(ctx, reference, sampled, benchmark, report.verdict.ownerException ? {
+    if (later) verifyLaterGroundPlacements(ctx, reference, sampled, benchmark);
+    else verifyPlayerPlacements(ctx, reference, sampled, benchmark, report.verdict.ownerException ? {
       precision: report.gate.measured.tp / (report.gate.measured.tp + report.gate.measured.extra),
       recall: report.gate.measured.tp / (report.gate.measured.tp + report.gate.measured.missed),
     } : HELD_OUT_GATE);

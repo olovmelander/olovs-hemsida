@@ -8,6 +8,8 @@
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
    node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
    node tools/course-doctor.mjs --ground <id> --woodland-review <source polygons> [--public-root <candidate>] [--json]
+   node tools/course-doctor.mjs --ground <id> --canopy-development <set> [--public-root <candidate>] [--laser-rasters <directory>] [--json]
+   node tools/course-doctor.mjs --ground <id> --tree-corridors [--public-root <candidate>] [--json]
    node tools/course-doctor.mjs --ground <id> --near-tree-review [--public-root <candidate>] [--base <served build>] [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
@@ -826,6 +828,48 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`Reused ${report.reused.length} earlier reviews, including ${report.reused.filter(r => r.verdict === 'unresolved').length} unresolved.`);
       for (const site of report.selected) console.log(`  ${site.course} hole ${site.hole}: ${site.flags.map(f => f.reason).filter((v,i,a) => a.indexOf(v) === i).join(', ')}`);
     }
+  } else if (argv.includes('--tree-corridors')) {
+    if (!groundId) throw Error('Tree corridor diagnostics need --ground');
+    const { treeCorridors } = await import('./tree-pipeline/playing-lines.mjs');
+    const report = treeCorridors(ROOT, groundId, path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else {
+      console.log(`Review crowns within ${report.bandMetres} m of the route. An overlap alone cannot establish a blocked shot.`);
+      for (const [slug, route] of Object.entries(report.routings)) for (const hole of route.holes) {
+        const { number, nearest, crossings, differences } = hole;
+        const closest = nearest ? `nearest edge ${nearest.clearanceMetres} m (${nearest.id})` : 'no nearby crowns';
+        console.log(`  ${slug} hole ${number} · ${closest} · ${crossings.length} overlaps · ${differences.length} view differences`);
+      }
+      for (const issue of [...report.errors, ...report.warnings]) console.warn(issue);
+    }
+    if (argv.includes('--check') && report.errors.length) process.exitCode = 1;
+  } else if (argv.includes('--canopy-development')) {
+    if (!groundId || !flag('canopy-development')) throw Error('Canopy diagnostics need --ground and --canopy-development');
+    const { canopyDevelopment } = await import('./tree-pipeline/canopy-development.mjs');
+    const laserRasters = flag('laser-rasters');
+    if (argv.includes('--laser-rasters') && !laserRasters) throw Error('Supply the staged raster directory after --laser-rasters');
+    const report = canopyDevelopment(ROOT, groundId, path.resolve(flag('canopy-development')),
+      path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')), { laserRasters });
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else for (const [slug, result] of Object.entries(report.routings)) {
+      console.log(`${slug} development · ${result.jointPass}/${result.checked} complete outlines pass in all views`);
+      const { stable, sensitive, incomplete } = result.alignmentSummary;
+      console.log(`  ${stable.length} also pass at every tested alignment · ${sensitive.length} sensitive · ${incomplete.length} without a complete comparison`);
+      for (const group of result.groups) for (const row of Object.values(group.views)) {
+        const { outline, projectedCoverPercent } = row.measured;
+        const { sourceToPlayer, playerToSource } = row.inspection;
+        const worst = [sourceToPlayer[0], playerToSource[0]].filter(Boolean).sort((a, b) => b.metres - a.metres)[0];
+        console.log(`  ${row.feature} ${row.mode} · ${projectedCoverPercent}% covered · edge p95 ${outline.sourceToPlayerP95Metres ?? 'missing'} / ${outline.playerToSourceP95Metres ?? 'missing'} m · ${row.failures.join(', ') || 'pass'}`);
+        if (worst) console.log(`    Largest ${worst.kind} ${worst.metres} m at ${worst.en.join(', ')} · ${worst.crownIds.join(', ') || 'no crown on edge cell'}`);
+        for (const alt of row.inspection.alignments) {
+          if (alt.unavailable || alt.failures.length)
+            console.log(`    Alternative ${alt.heightMetres} m plane · ${alt.unavailable ?? alt.failures.join(', ')}`);
+        }
+        const laser = row.inspection.uncoveredLaser;
+        if (laser) console.log(`    Uncovered laser returns near gaps · ${laser.returnsAtLeast3mENH.length} at least 3 m · ${laser.highest ? 'highest ' + laser.highest.heightMetres + ' m at ' + laser.highest.en.join(', ') : 'no positive returns'}`);
+      }
+    }
+    if (argv.includes('--check') && Object.values(report.routings).some(r => r.jointPass !== r.checked)) process.exitCode = 1;
   } else if (argv.includes('--woodland-review')) {
     if (!groundId || !flag('woodland-review')) throw Error('woodland diagnostics need --ground and --woodland-review');
     const { woodlandProof } = await import('./tree-pipeline/woodland-proof.mjs');

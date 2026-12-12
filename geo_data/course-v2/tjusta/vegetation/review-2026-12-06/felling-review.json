@@ -1,0 +1,3103 @@
+{
+ "schemaVersion": 1,
+ "kind": "felling-and-structure-review",
+ "groundId": "tjusta",
+ "reviewedOn": "2026-12-12",
+ "reviewer": "Codex, individual review of laser segments and dated Lantmäteriet imagery (669006.0_6610569.1); every other decision: Two independent readers of one coded sheet a crown (April 2021 laser, April 2021 and June 2025 photos in colour and infrared), blind to the game, to which screen a sheet came from and to each other. A verdict stands when both give it and at least one with medium or high confidence; everything else is entered as unclear and the crown stays held. Twenty controls were shuffled in: all eight trees read gone earlier were read absent again, and of twelve drawn slim trees nine were read as trees, three unclear and none as gone or not a tree. Not a field check.",
+ "decisions": {
+  "669006.0_6610569.1": {
+   "verdict": "absent",
+   "easting": 669005.98,
+   "northing": 6610569.11,
+   "sourceTreeId": "tree-tjusta-016368",
+   "bbox": [
+    669000,
+    6610561.5,
+    669012.5,
+    6610575
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "4ed52ad72d7e7dee7054921e9f3fd1e8a271264d0fee4fec4375928749b9d8a4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3ad6d6e613da2810c5a5c1e10dfdd815b885e162199ca61dcc43998330964d04",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "62e1bf6e93e8d0195ec8914c53add2458e9b85726b6050cf702e511f9ef2e5fb",
+   "note": "Hole 14 west of the tee. The displaced upper crown falls on the new track and its bare margin at the eastern end of the lost group. Preserve the foliage to its north. Vegetated upper cells 30/30 in April 2021 and 0/30 in June 2025. Shadow score 0.81 to 0.018."
+  },
+  "669734.7_6611496.5": {
+   "verdict": "absent",
+   "easting": 669734.69,
+   "northing": 6611496.48,
+   "sourceTreeId": "tree-tjusta-005601",
+   "bbox": [
+    669730,
+    6611491.5,
+    669739.5,
+    6611501.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "264a4d224994f9394749ab7a7d48bfa7571f067b34d4b55c8951f8addf216828",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "d3041f2696b2889cc48ad34722ff66e4fdd9b80e867b9abdbcbd255a941095e7",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "9b267445dd73299272bc5c691857fa91433b7817efc29732662c608fa7ff0859",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S001. Reader 1: absent, high confidence: April 2021: a green conifer crown (red in infrared) at the mark beside a gravel yard; June 2025: a dark-roofed building covers the mark, no tree. Reader 2: absent, high confidence: April 2021 shows a green conifer crown (red in infrared) in the ring; in June 2025 a dark-roofed building stands on the spot and the ring lies on its roof."
+  },
+  "669183.3_6611328.8": {
+   "verdict": "structure",
+   "easting": 669183.25,
+   "northing": 6611328.75,
+   "sourceTreeId": "tree-tjusta-031840",
+   "bbox": [
+    669181,
+    6611326.5,
+    669185.5,
+    6611331
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8424a6d204989d9643c257fcfd42a230ddc817b12b8ee4893f00dcfe24f1d294",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "b76c81eab61728ef914012315bcca7af36ce3423ab90acd635cf80cfe78476da",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "64d04a1d8f3600806affa4c79dc29e8b4789b88668ec84d2e41a4a51f7bd3dd7",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S003. Reader 1: not-tree, high confidence: A single laser point on the roof of a large building at both dates; no vegetation. Reader 2: not-tree, high confidence: The ring lies on a large building roof at both dates and the laser shows a single isolated pixel on the roof, no vegetation."
+  },
+  "668409.4_6610515.1": {
+   "verdict": "absent",
+   "easting": 668409.4,
+   "northing": 6610515.13,
+   "sourceTreeId": "tree-tjusta-035471",
+   "bbox": [
+    668406.5,
+    6610512,
+    668412.5,
+    6610518
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "c939eb4fd66cc09edf578f266cf1bf1fd0c262d745c553355ecfd8ea0129ee54",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "db00678c1de60ee80e1ac85c855b697b854f3f38bf0c6ee2e88edc624a3494c7",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "6fb7ba96100aa3b169102d76c1bac58201c9a79d598434560d016ff6606bbb41",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S006. Reader 1: absent, medium confidence: April 2021: a dark leafless bush on a ditch line; June 2025: the ground has been reworked into a gravel pit and the ring is on bare ground at the edge of low regrowth, no bush at the mark. Reader 2: absent, medium confidence: April 2021 shows a small dark bush with shadow on a field-edge ditch; in June 2025 the ground is reworked bare sand and the ring lies on bare ground (grey in infrared), with living bushes only some metres to the west."
+  },
+  "668952.3_6611272.3": {
+   "verdict": "unclear",
+   "easting": 668952.25,
+   "northing": 6611272.25,
+   "sourceTreeId": "tree-tjusta-035899",
+   "bbox": [
+    668950,
+    6611270,
+    668954.5,
+    6611274.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3690715b1f1326b9bd4b3341055d27a5843765079599cb6215e869e3044cd7a4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3075aeca8d1b8350b98aab6ded969bbf6e64f1acc2666969edad718f3cd688a6",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "034f7891e6662a64f7000b6a79e4290db466e684ef7193a7efcbc5c4abc3102a",
+   "note": "The readers did not agree; the crown stays held. Sheet S007. Reader 1: absent, low confidence: April 2021: a tiny dark speck (small shrub, 2.5 m, though it could be a post) on a dry grass bank by a path; June 2025: only grass at the mark. Reader 2: unclear, low confidence: April 2021 shows nothing distinct in the ring beyond the end of a row of small dark objects on the path bank, and June 2025 shows only dry grass with no crown or shadow, so no tree stands there in 2025 but I cannot tell whether the 2.5 m object was a sapling or a post."
+  },
+  "670075.7_6611885.8": {
+   "verdict": "absent",
+   "easting": 670075.68,
+   "northing": 6611885.81,
+   "sourceTreeId": "tree-tjusta-035315",
+   "bbox": [
+    670072.5,
+    6611883,
+    670079,
+    6611888.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3fa18587fef150e759d0b51bc3d9ec0299c22620629c30c4fe9830e37c874f02",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e58b7b91614fdac4b7e66df10445cef0ec4ce60bd31e19fd3811307fe52b20e2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "b8320d91025a9d2704a8ab74228e1b85a06d7ba8df5f624b605185761ef1301d",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S014. Reader 1: absent, medium confidence: April 2021: a small leafless garden tree or bush at the mark; June 2025: the garden is rebuilt with a greenhouse and a covered bed and the ring is on bare soil between them, not red in infrared. Reader 2: absent, medium confidence: April 2021 shows a small leafless garden tree or bush with its shadow to the north-north-west; in June 2025 a greenhouse and a tarp-covered structure stand beside the spot and the ring lies on bare, partly shaded ground with no red in infrared."
+  },
+  "668190.8_6611100.2": {
+   "verdict": "structure",
+   "easting": 668190.78,
+   "northing": 6611100.24,
+   "sourceTreeId": "tree-tjusta-035277",
+   "bbox": [
+    668185.5,
+    6611093.5,
+    668196,
+    6611107.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "fc8c0ed21d011fa2d112da6ef39e3e0bf8ddf83707b3074a3fdb2937b5dd122a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0ab53b1353d776db660935a5f340d9b33042081f200562117bb19253299fac3d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "aa363b85a612190338e88d116b9758ee9fbff2ebfe7504c0d9a8d288ed8ff081",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S015. Reader 1: not-tree, high confidence: A row of parked caravans and vehicles at both dates; the ring is on a white vehicle roof in 2021 and on another vehicle or trailer in 2025. Reader 2: not-tree, high confidence: The ring lies on a row of parked caravans or motorhomes in April 2021 and on parked vehicles in June 2025, with no vegetation at either date."
+  },
+  "668493.0_6610443.6": {
+   "verdict": "present",
+   "easting": 668493,
+   "northing": 6610443.57,
+   "sourceTreeId": "tree-tjusta-033194",
+   "bbox": [
+    668488.5,
+    6610438,
+    668498,
+    6610448.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "92df3f7ef21da439d1430c5d06ae64da5aeaedd04a1e426f0c897f13f86c02d0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0091a95dc2bceab4bc4ef786f3bcfb51eb481ffa830a5d2279ca57681f2f68a5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "ab864e9bc91ea2b353e1524e7dff302208ab42445c1325adbc7e7e2286557335",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S018. Reader 1: tree, high confidence: A conifer in a row along a track: a dark green crown, red in infrared, at the ring at both dates. Reader 2: tree, high confidence: April 2021 shows a dark green conifer in a row beside a gravel road (red in infrared); in June 2025 the row still stands and dark green canopy, bright red in infrared, fills the ring."
+  },
+  "670132.4_6611171.6": {
+   "verdict": "absent",
+   "easting": 670132.43,
+   "northing": 6611171.59,
+   "sourceTreeId": "tree-tjusta-006967",
+   "bbox": [
+    670126.5,
+    6611165.5,
+    670138.5,
+    6611177.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "52259e2caa20990e4027da5318e35bf8956cff8e8d3e933ff09a7efa5292dbe0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3fc80a9f2568be7febbb6e1cf8d018d3bd02dd4313432196bd4d7556a4c63a0c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "fc177249521aa66a92cf019ce6135ed3e728c926f4895b99ad2a67f488f8b472",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S019. Reader 1: absent, high confidence: April 2021: a lone tall conifer left at a clearcut edge beside power-line poles; June 2025: young regrowth in rows at the mark and no crown (the long shadow nearby belongs to another tree further east). Reader 2: absent, high confidence: April 2021 shows a tall green conifer left at the edge of a fresh clearcut; in June 2025 the ring lies on low regrowth among planting rows with no crown and no long shadow to the west-north-west."
+  },
+  "669476.7_6611216.7": {
+   "verdict": "present",
+   "easting": 669476.74,
+   "northing": 6611216.72,
+   "sourceTreeId": "tree-tjusta-034960",
+   "bbox": [
+    669473,
+    6611213.5,
+    669480,
+    6611220
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "abc71ff03cbabf3917578751fdd8976e03e54b4c6e0f1d7435f1182a930539f8",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0c5d07e7a1e1796c953f708eecc87c76437b4cf08d82adb141fe43c6a8753b41",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "5a19d0faf7261a16d13cbf865cf2cbc8dfffcbc51f15ec9b39641ac607961e7f",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S022. Reader 1: tree, medium confidence: April 2021: a small dark bush or conifer with its shadow at the laser position on rough grass (ring not aligned); June 2025: a green bush, red in infrared, overlapping the north-east side of the ring. Reader 2: tree, medium confidence: April 2021 (ring at laser position, not aligned) shows a small dark bush with its shadow on mown grass; in June 2025 a round green bush, red in infrared and mown around, overlaps the ring but is centred about 2 m to the north-east."
+  },
+  "669237.7_6611277.6": {
+   "verdict": "structure",
+   "easting": 669237.71,
+   "northing": 6611277.63,
+   "sourceTreeId": "tree-tjusta-035020",
+   "bbox": [
+    669230,
+    6611270,
+    669246,
+    6611283.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cdf3c56aa25e95aea989935a085434c46425135003c28079851c4715919bc1e7",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8a1d8b51b88c11d13d7496853d53d7d792df69e7d8b0a92e1c67b760d9eb8cf2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "68944bf7f21dc3a1839cf6b77eac94b457774ab24add75202b79923011704695",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S024. Reader 1: not-tree, high confidence: A stack of logs beside a forest road at both dates. Reader 2: not-tree, high confidence: The ring lies on a long timber stack beside a road at both dates (grey-cyan in infrared)."
+  },
+  "669230.6_6611270.5": {
+   "verdict": "structure",
+   "easting": 669230.59,
+   "northing": 6611270.47,
+   "sourceTreeId": "tree-tjusta-035427",
+   "bbox": [
+    669222.5,
+    6611263.5,
+    669239.5,
+    6611276.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a3891b20bf3679f156451fd07d149b4d309d993d35e03293b4a20b634f844855",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f42b22a24439a96b2457710f9b5414de3f5f519500fabefd98bfc57957966a0c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "93bb0b1819dd580363efc3a88fcdec4096dfaa7ef28c51d828a84093be2d469f",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S028. Reader 1: not-tree, high confidence: A stack of logs beside a forest road at both dates. Reader 2: not-tree, high confidence: The ring lies on a long timber stack beside a road at both dates (grey-cyan in infrared)."
+  },
+  "668202.1_6612104.1": {
+   "verdict": "unclear",
+   "easting": 668202.1,
+   "northing": 6612104.13,
+   "sourceTreeId": "tree-tjusta-036302",
+   "bbox": [
+    668199.5,
+    6612101,
+    668205,
+    6612107.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ae629d8573a4d48934f6bfc25046c7c346891d6c5493984f5ef4d3716fed3e84",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1dce2d34c3323f3c019a10282eaa34dda52993b07f62373e608b4074809815a8",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "d6c1ce72b243c11e53885c14559531bcb40d628ac74d685c4dc1f7ec9e3d2d91",
+   "note": "The readers did not agree; the crown stays held. Sheet S029. Reader 1: unclear, medium confidence: April 2021: the mark (4.5 m) is in shade at the east edge of a young spruce crown at a plantation edge; June 2025: the ring is half on that spruce's crown edge and half on low vegetation, so it cannot be told from the neighbour. Reader 2: tree, low confidence: April 2021 has the ring on dark green foliage at the edge of a dense conifer stand beside a gravel clearing; in June 2025 sunlit green foliage (pink in infrared) fills the ring next to a star-shaped spruce crown that was the western neighbour at both dates."
+  },
+  "669778.4_6611673.3": {
+   "verdict": "unclear",
+   "easting": 669778.37,
+   "northing": 6611673.34,
+   "sourceTreeId": "tree-tjusta-034972",
+   "bbox": [
+    669773.5,
+    6611670,
+    669782.5,
+    6611676.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "73e499dde3a0fa487544d1e638d56fb6d07ca6213ae7943ef293f6355d44ae85",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8d22ff70ee7ad81a0caa6ee18b6e15c04e4bceadb151b45d8b46abbfac711c02",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c62426343a49eebcb62e0fc944ec151c3ac6314b3d777c80cb50bd38dd7f1dda",
+   "note": "The readers did not agree; the crown stays held. Sheet S031. Reader 1: absent, low confidence: April 2021: a small weakly red crown (young pine) alone on an open rock outcrop; June 2025: the ring holds a pale grey patch, grey-cyan in infrared, with no living crown (it may be a dead grey crown rather than bare rock). Reader 2: unclear, low confidence: April 2021 shows a small grey-green shrub or pine (dull red-brown in infrared) alone on a rocky clearing; in June 2025 the ring holds only a pale grey smudge on bare rock (grey-cyan in infrared) with a dull red-brown low patch about 2 m to the south-west, so it may be dead, gone or offset."
+  },
+  "668732.1_6610442.7": {
+   "verdict": "absent",
+   "easting": 668732.12,
+   "northing": 6610442.72,
+   "sourceTreeId": "tree-tjusta-034567",
+   "bbox": [
+    668727.5,
+    6610438,
+    668736,
+    6610447
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "687930dd585747c0c84a24feb28c6dd0425f5155db8afa7668a5f100ebb61da0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3127175704c31b5cf786200e2f4f4db9c6e6f8c529bbfc87a096784cbc3e0d62",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "2325b7f77ec736ff9917dee7c5df41ac88cffded68c392877b8c2fa072766955",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S032. Reader 1: absent, medium confidence: April 2021: leafless bushes on a ditch bank casting shadow on the field; June 2025: the bushes are cleared and the ring is on a white bare patch, cyan in infrared. Reader 2: absent, high confidence: April 2021 shows a leafless bush on a stream bank casting shadow on the field; in June 2025 the bank is cleared, the ring lies on one of a row of pale bare patches (cyan in infrared) and a brush pile lies nearby."
+  },
+  "669140.3_6610998.3": {
+   "verdict": "unclear",
+   "easting": 669140.25,
+   "northing": 6610998.25,
+   "sourceTreeId": "tree-tjusta-035831",
+   "bbox": [
+    669138,
+    6610996,
+    669142.5,
+    6611000.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "622ec61a9ea4a85afc83069e89145c17c1df62cb7f6ecae17385c347462d1881",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "be94a7e5a1849041cfc44728c848a2e30fbc7e2dba0f0e99e671d43bb58a58e2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "ad87dd7c8a2b7b4f0c5a2700b5ef996eeafb7e8ae43d43beba5e2cb4a70501ef",
+   "note": "The readers did not agree; the crown stays held. Sheet S034. Reader 1: absent, low confidence: April 2021: a small pale blob (leafless bush, 2.5 m, though it could be a stone or post) at a forest edge; June 2025: the edge is cleared and the ring is on bare brown soil, grey in infrared. Reader 2: not-tree, low confidence: April 2021 shows a small pale blob, not vegetation in infrared, at the end of a thin straight dark line beside a rocky patch; in June 2025 the ring lies on disturbed brown bare ground with no crown, so no tree at either date as far as I can see."
+  },
+  "669160.4_6611310.8": {
+   "verdict": "structure",
+   "easting": 669160.36,
+   "northing": 6611310.75,
+   "sourceTreeId": "tree-tjusta-035473",
+   "bbox": [
+    669158,
+    6611308,
+    669163,
+    6611313.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "730310b997f619bbcf3e411f2392691d1fbdb8c628830ec0bae447900a12c67e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "77794b214c3e2fcaa6344a41b181f790cc2c02a339c716b65a3b7c7d0b66d074",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0aad52f7538e2340c00b5a376672efdf262da2a4e01e0af718ddfc3521cf7b59",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S038. Reader 1: not-tree, high confidence: A narrow 16 m object beside a farm silo and its elevator in a farmyard at both dates; no crown, silo equipment. Reader 2: not-tree, high confidence: The ring lies on farm plant beside a round silo (elevator or conveyor structure) in a gravel yard at both dates, with no vegetation."
+  },
+  "670133.8_6611082.8": {
+   "verdict": "unclear",
+   "easting": 670133.75,
+   "northing": 6611082.75,
+   "sourceTreeId": "tree-tjusta-035660",
+   "bbox": [
+    670131.5,
+    6611080.5,
+    670136,
+    6611085
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d611847beb5eec961b0aa90a5a1322d2d2a57a335b2b5c57b65ee9f5fc10411e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "13902f7d2d94c8b70fe3ec913c4a002de77d289175d73bdef45e83cc79f322b5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "4d289515b15fab08d09f279fe5c4a26153702919b145db9edc9410115a1c9dee",
+   "note": "The readers did not agree; the crown stays held. Sheet S044. Reader 1: absent, low confidence: April 2021: a pale spot among slash on a fresh clearcut (3 m, R 0.3: a high stump, snag or left sapling); June 2025: low green regrowth and slash at the ring, nothing standing that I can see. Reader 2: unclear, low confidence: April 2021 shows a small pale object among slash on a fresh clearcut (possibly a high stump); in June 2025 the ring holds only low regrowth and grey slash between planting rows, so no tree crown stands there but I cannot tell what the 3 m object was."
+  },
+  "668770.6_6611508.2": {
+   "verdict": "absent",
+   "easting": 668770.62,
+   "northing": 6611508.23,
+   "sourceTreeId": "tree-tjusta-035464",
+   "bbox": [
+    668767.5,
+    6611505,
+    668773.5,
+    6611511
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "53c4962cbf8abe105648dbe23b72569184ebeaea55078a2551082bbdc21b1171",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "b1f28dcb76776dba83d52be4ac27b5046b71ae7824284d8bbbeb727491f8b4b7",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "eceb780131d9c777fac9f429cd4f2a14eed6f586134b798bad5287bf29565b39",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S045. Reader 1: absent, medium confidence: April 2021: a grey leafless bush between a ditch and a track; June 2025: the ditch is re-dug with bare banks and the ring is on the water's edge and bare ground, no bush. Reader 2: absent, medium confidence: April 2021 shows a small leafless bush on a ditch bank beside a track; in June 2025 the ditch is recut with bare spoil banks and the ring lies on dark water and bare bank with no crown."
+  },
+  "668277.7_6610497.4": {
+   "verdict": "unclear",
+   "easting": 668277.67,
+   "northing": 6610497.42,
+   "sourceTreeId": "tree-tjusta-002545",
+   "bbox": [
+    668269.5,
+    6610489.5,
+    668284.5,
+    6610503.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "eec43ca8e1cbc6c250757c31a38b3c1e8e663cca6b7a1e143882716a59058e2a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "378d2b322b3e7b944ff26517512c3b52bf76f6b3d98e901de0e386f49cc3c7e1",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f2ecc7571a923d9472c0b3f3ba757649fcead47ff950434e98d6b529a6b06d93",
+   "note": "Both readers saw a dead or leafless stem and no living crown; dead wood is entered as unclear and the crown stays held. Sheet S055. Reader 1: standing-dead, medium confidence: April: a leafless broadleaf beside the road with white branches and a broad twig shadow; June: the same fan of bare white branches is still visible at the mark with no leafy crown while the neighbours are green. Reader 2: standing-dead, medium confidence: April 2021 a leafless white-stemmed birch with a long shadow to the NNW stands by the road; June 2025 the same white bare trunk and limbs show with no leaf crown among green neighbours and dull rather than bright red in infrared (a trunk lying in place cannot be fully ruled out)."
+  },
+  "669207.6_6611344.9": {
+   "verdict": "structure",
+   "easting": 669207.64,
+   "northing": 6611344.91,
+   "sourceTreeId": "tree-tjusta-035313",
+   "bbox": [
+    669203.5,
+    6611341.5,
+    669213,
+    6611348
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "306944fd247a4f19e0e771dccc7064f98e8c773f031eb99a6bd95e18f5facb2e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "871c30276a412676feed2c7bcc210e0478b4b57a0b65745efbf22b317053de1c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "59cc658d58d7eba4fcb91d2690d26deb1c871a5354b8774236bbb8b45570b88c",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S057. Reader 1: not-tree, high confidence: April: a lorry with a green cab and trailer parked in a paved yard at the mark; June: empty paving. Reader 2: not-tree, high confidence: April 2021 the mark is a parked truck (green cab and tipper body) on a gravel yard; June 2025 the yard is empty there."
+  },
+  "669079.8_6610610.0": {
+   "verdict": "unclear",
+   "easting": 669079.75,
+   "northing": 6610609.96,
+   "sourceTreeId": "tree-tjusta-035564",
+   "bbox": [
+    669077.5,
+    6610607,
+    669082,
+    6610613
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "5c25a66304ae0c3b1a5741ce253c9c23a87e3b61f5da4a5a63328615e24c3f0e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f8ad1ce56a2b4d68193154abbd25ce8f320606915f95b5acb0b538c12898766f",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "93164ef7ec74c8fdaef37aac4027705a09728882d94eee3d82b984ef609f789e",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S060. Reader 1: unclear, low confidence: April: a small dark-green bush, red in infrared, at a path junction; June: the ring shows dull olive ground beside the gravel patch with no distinct crown or shadow, while the bush to the north is plainly leafy, so the marked bush may be gone but I cannot be sure. Reader 2: unclear, low confidence: April 2021 a small dark bush (dark red in infrared) stands at the mark just west of a path junction, at the south end of a row of dark bushes; June 2025 the mark is at the south tip of that dark bush row and its shadow with rough grass in most of the ring, so I cannot tell whether this bush itself remains."
+  },
+  "668666.8_6612095.8": {
+   "verdict": "structure",
+   "easting": 668666.75,
+   "northing": 6612095.75,
+   "sourceTreeId": "tree-tjusta-035717",
+   "bbox": [
+    668664.5,
+    6612093.5,
+    668669,
+    6612098
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "0c35f1bec38c460746a7fffdeec61cb2f717614c40c82ba61e40054ce42fac85",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a64921754f446f1e9a1b9da078480d1b93d0bd35b1adf978151be5610949b0cb",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "9c4376fc87f05101095cd44298bdae32ec5d8e4c4d1dcb1d84ccae5e95823a3d",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S061. Reader 1: not-tree, high confidence: A white lamp head on a narrow post at the lake shore at both dates, one of a row of the same white dots along the shore path; no crown at either date. Reader 2: not-tree, high confidence: A bright white dot on the lakeshore path at both dates, one of a row of such dots, with no crown or tree shadow: a lamp post."
+  },
+  "668376.7_6611909.0": {
+   "verdict": "absent",
+   "easting": 668376.68,
+   "northing": 6611909,
+   "sourceTreeId": "tree-tjusta-031417",
+   "bbox": [
+    668371.5,
+    6611904,
+    668383,
+    6611913.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "833fadd86cdd481bf805a2212ad1db78f6c4e09348a0189de8ac53ee8cc9ca3f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "d511256605fac6379e7b8f904e3a380882c19c7827c7214c146e61e16bf7a273",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "9589010fd6bae6a08da66d4720f852cad9d948df40e76cfe4906c613d64963c5",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S064. Reader 1: absent, high confidence: April: a leafless broadleaf with a grey twig crown and its own shadow across the road, a separate round laser crown; June: sunlit road and verge at the mark, no crown or shadow there, beside a re-roofed shed. Reader 2: absent, high confidence: April 2021 a leafless broadleaf crown stands on the road verge beside a shed with its shadow across the road; June 2025 the mark is bare road and verge with no crown or shadow, while the neighbouring trees to the north-east and south are in leaf."
+  },
+  "669908.8_6611669.5": {
+   "verdict": "present",
+   "easting": 669908.84,
+   "northing": 6611669.54,
+   "sourceTreeId": "tree-tjusta-006254",
+   "bbox": [
+    669903.5,
+    6611664.5,
+    669914,
+    6611675
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6d25f0896d79883c9c717e67d61ef3e8c8acec2a6ff2d6ebb7e2739d76361c8d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "b267e4b1a618cd7d6a33193096c68e3f5dbce1041077fbc5e937a21b13bf7339",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f1fe352b14ad1de84cc4da06ab6e025993b61ed487873db8947d9aab47f75a22",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S065. Reader 1: tree, high confidence: A green conifer crown fills the ring at both dates, pink-red in infrared in April and in June. Reader 2: tree, high confidence: A dark-green conifer crown fills the ring at both dates, red in infrared in 2021 and red-pink in 2025, although the stand around it has been thinned."
+  },
+  "668383.6_6611301.0": {
+   "verdict": "present",
+   "easting": 668383.55,
+   "northing": 6611300.99,
+   "sourceTreeId": "tree-tjusta-032959",
+   "bbox": [
+    668379.5,
+    6611296.5,
+    668387.5,
+    6611305.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "87f797cfc601bb8aaeb123c875226fe701e1cef68c8bb30f81fdddf756d4cb59",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c7593d7e8c8b7a9ac612af0cb21e93bcd4d07e83bf2c647016439fdc31e08105",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "503eeb4cb61187acbed26ef9ef100ace74b9c814fa9a69fc32c572d62c4937fc",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S066. Reader 1: tree, low confidence: April: the mark is on the north-west lobe of one isolated leafless tree whose stem and branchy shadow start about 3 m to the south-east; June: that tree is in full leaf and bright red in infrared, but its crown centre is 4-5 m south-east and the ring itself shows its shadow on the path and the crown's rim. Reader 2: tree, medium confidence: April 2021 a single leafless roadside tree with a branching shadow to the NNW, the mark on the north-west part of its laser crown; June 2025 the same tree is in full leaf (bright red in infrared) and the ring falls on its shaded north-west edge and shadow."
+  },
+  "669401.7_6611096.1": {
+   "verdict": "structure",
+   "easting": 669401.65,
+   "northing": 6611096.14,
+   "sourceTreeId": "tree-tjusta-035344",
+   "bbox": [
+    669397.5,
+    6611092.5,
+    669406,
+    6611100
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "fb6290e748c2874b81f3932124d7301d03fda3d8a24d78fc4fa1fc3138d9d713",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8e4ec2d85d083d5089933ac6b14938fca404e6d2823995bce55bb70cf03b7a9f",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "cde342afe2ad1af7e6c4ea99487eaf1a0476edb89d0c3ea6f0370c3bc392aac5",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S067. Reader 1: not-tree, medium confidence: April: a brown heap of brush or soil with a solid shadow in a gravel yard, not red in infrared; June: grey debris and bare ground at the edge of the yard, no crown. Reader 2: not-tree, medium confidence: April 2021 a round brown heap with a hard shadow on a gravel yard, olive-brown rather than red in infrared (a brush or soil pile); June 2025 grey dead brush and debris piles lie there, grey-cyan in infrared, with no living crown."
+  },
+  "669181.9_6611259.0": {
+   "verdict": "structure",
+   "easting": 669181.94,
+   "northing": 6611259.03,
+   "sourceTreeId": "tree-tjusta-035331",
+   "bbox": [
+    669178,
+    6611253.5,
+    669186,
+    6611264.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a7a5b921367e97a4c0d416ef358b7c1e52074e011263287359eb00b6dc1cb09a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "ace89cbc9587a616854eec724f6f29cab2bf0fd97a7857a002bb89647179541d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c52030228782056de5c2b9144adbee89dec5f1980784289f6b56fa33699e82b4",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S068. Reader 1: not-tree, high confidence: A stack of white wrapped bales in a farm yard at both dates. Reader 2: not-tree, high confidence: A stack of white wrapped silage bales in a farmyard at both dates."
+  },
+  "668363.2_6610513.5": {
+   "verdict": "unclear",
+   "easting": 668363.24,
+   "northing": 6610513.51,
+   "sourceTreeId": "tree-tjusta-035526",
+   "bbox": [
+    668360.5,
+    6610511,
+    668366,
+    6610516
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a1038c9d9a659dfc5d8869b6c650b66d7de16116db701080667212d9e07423e3",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e4ad68c05e01d74f930b7e6a654d896f7899b08849a51e14a5a31afd803cb573",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "3397edcf3130549ddb0f80e5db8fec2329cb6254cf6f0ebab7b704fc1eb1d31a",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S074. Reader 1: unclear, low confidence: April: a small leafless bush on open dry ground with its shadow to the north-north-west; June: the site is reworked with gravel heaps, and the ring holds the heap's edge and green growth that is red in infrared, which may be the bush or only weeds. Reader 2: unclear, low confidence: April 2021 a low bush-like patch (pinkish in infrared) on bare ground beside dark smudges; June 2025 the mark is a strip of living vegetation between a newly dumped pale pile and a track, with no distinct crown or shadow to tell a bush from weeds."
+  },
+  "668508.5_6610501.2": {
+   "verdict": "absent",
+   "easting": 668508.5,
+   "northing": 6610501.16,
+   "sourceTreeId": "tree-tjusta-035257",
+   "bbox": [
+    668505.5,
+    6610498,
+    668511.5,
+    6610504
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b03e90c3cba15c0c7cadf711b9b9d32fe7480352fea80e6e1872c2392a32c36f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "7c93c01478b76a9e435593e2b7ae121119353c90c996a0a7817c2d7a33099966",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "bed449cb5ae0592fd0f96987bec8adc78ba93360a2f856973eb52dda652e2d0d",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S084. Reader 1: absent, medium confidence: April: a small dark bush, dark red in infrared, beside a field ditch with its shadow to the north-north-west; June: a dull bare strip at the mark with no crown or shadow, while a bush about 11 m west still shows. Reader 2: absent, medium confidence: April 2021 a small dense dark object with a solid pointed shadow about 4-5 m long stands just north of a ditch (a small conifer or bush); June 2025 the mark is a dull non-red patch on the old ditch line with no crown or shadow amid lush vegetation."
+  },
+  "669627.8_6611941.3": {
+   "verdict": "absent",
+   "easting": 669627.75,
+   "northing": 6611941.25,
+   "sourceTreeId": "tree-tjusta-035718",
+   "bbox": [
+    669625.5,
+    6611939,
+    669630,
+    6611943.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "4501641cd27230c15f700fe8fa7fa55da9b48f489ee5ec9130f4872f1edac44c",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0699ae8b62034f5afddfe991f3bbe1b83e0fd6a0f668b57e5175f5f49c7239e2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "16b79ac12a5279ce6a7178ffb1f768900f623a18721642adca44ced891659416",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S090. Reader 1: absent, medium confidence: April: a small narrow tree on golf turf with a short teardrop shadow of the right length; June: plain dry grass at the mark, no crown and no shadow, the nearby white markers unchanged. Reader 2: absent, low confidence: April 2021 a narrow object about 3.5 m tall with a solid club-shaped shadow stands on grass (a small dense conifer, possibly a flag or sign instead); June 2025 the mark is plain dry grass with nothing standing."
+  },
+  "669720.4_6610435.9": {
+   "verdict": "structure",
+   "easting": 669720.39,
+   "northing": 6610435.89,
+   "sourceTreeId": "tree-tjusta-035248",
+   "bbox": [
+    669717,
+    6610432.5,
+    669724,
+    6610439
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6cc0ad49e7043f6c8487e4f323734030ee0b807f4ca126dfc8631be3e0bbbe2a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "383502af0e0f68948623dff1b5df61122ad924cadd1b7770746337c40208ca36",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e268c7311591e85576af03ea3c726e010e1f06683a06f209196325f4083f3d0a",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S091. Reader 1: not-tree, high confidence: The mark is on the south-east corner of a building roof at both dates. Reader 2: not-tree, high confidence: The mark is on the south-east corner of a dark building roof at both dates."
+  },
+  "669102.3_6611377.0": {
+   "verdict": "structure",
+   "easting": 669102.26,
+   "northing": 6611376.95,
+   "sourceTreeId": "tree-tjusta-035283",
+   "bbox": [
+    669093.5,
+    6611369.5,
+    669111.5,
+    6611382.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f137b72fdea6b7eb9c6a3679f76321770e19d03642bd60a664d096775a24e8bb",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f6c1dc799aaeef898a11675b2160b69334299d0312cba1f3b64751c638b20b0e",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "1fdf68d1460f581d4a16da1e25c4d3c6fd2540952ee33fe4c27ff35724ec0886",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S095. Reader 1: not-tree, high confidence: The mark is on a building, a terrace or lower roof with furniture beside dark roofs, at both dates. Reader 2: not-tree, high confidence: The mark is on a house: roof edge and a pale roof terrace with furniture at both dates."
+  },
+  "668717.5_6611333.6": {
+   "verdict": "absent",
+   "easting": 668717.47,
+   "northing": 6611333.61,
+   "sourceTreeId": "tree-tjusta-035417",
+   "bbox": [
+    668714.5,
+    6611330.5,
+    668720.5,
+    6611337
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "392fa84b534fe9c0f8bde01325b71da92e74fa6a92f7dc4dbb7db5040f51511d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "92205eae737d2e10c1d835e921a98af6f135f3575b01f3c51665688a9d9944ff",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0d42e07cce712234889f30bec2a8a085f508ed4d8b3ae3a46202bdd6a96219b0",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S101. Reader 1: absent, medium confidence: April 2021 shows a grey leafless bush on the edge of a ditch; June 2025 shows the ditch widened and cleaned with open water and dark bank at the mark and no crown, dark rather than red in infrared. Reader 2: absent, medium confidence: April 2021: a leafless grey bush on the bank of a ditch; June 2025: the ditch has been cleaned, the mark lies on water and bare bank with no crown (grey dead brush a few metres north)."
+  },
+  "668692.3_6612248.8": {
+   "verdict": "unclear",
+   "easting": 668692.25,
+   "northing": 6612248.75,
+   "sourceTreeId": "tree-tjusta-035761",
+   "bbox": [
+    668690,
+    6612246.5,
+    668694.5,
+    6612251
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "1893ff776f05d15c8293be50b6b0c668e1105ff1df4e4e92d913549f9a508ef9",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "136aa1a77c2758dbfd1ee8c75412c6f057f3b838771bd457b40af34e9337a59b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "6973c8d596a7f6372ca180eecbaddf1aebf9e8a3bea87d2ddc113e574cef0d24",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S102. Reader 1: tree, low confidence: April 2021 shows a small slim bush (pinkish in infrared, short shadow) on pasture among junipers and boulders; June 2025 shows a small object still at the mark casting a roughly 3 m shadow to the west, probably the same small juniper, but its foliage is not clearly red in infrared. Reader 2: tree, low confidence: April 2021: a very small slim object with a short thin shadow in a juniper pasture, faintly pink in infrared; June 2025: a small dark bush-like spot with a short shadow still stands at the mark, dull rather than red, so it may be a small juniper or something dead."
+  },
+  "668915.5_6611738.1": {
+   "verdict": "absent",
+   "easting": 668915.54,
+   "northing": 6611738.14,
+   "sourceTreeId": "tree-tjusta-035558",
+   "bbox": [
+    668913,
+    6611735.5,
+    668918,
+    6611741
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ff22cdc5a69d367e4226de0498f98cf223d1d2e78873780b5bf0b12d5fdd6cfd",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c457abd7b141a3fe593cf644e6b82c66ada40309b046168db50f90c79eec5d23",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "37d3db751ce0b93775c9e32cee2cff1d6ec757dc882d0164691da9873213bff8",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S104. Reader 1: absent, medium confidence: April 2021 shows a small evergreen bush (red in infrared) on a ditch bank; June 2025 shows the ditch regraded with bare light soil at the mark and only a small dark remnant, no crown and no red in infrared. Reader 2: absent, medium confidence: April 2021: a small evergreen shrub (red in infrared) on a ditch bank beside a larger conifer; June 2025: the ditch is re-dug, only a small grey remnant on bare bank at the mark, no living crown."
+  },
+  "669896.9_6611948.0": {
+   "verdict": "absent",
+   "easting": 669896.94,
+   "northing": 6611948.01,
+   "sourceTreeId": "tree-tjusta-036470",
+   "bbox": [
+    669892,
+    6611943,
+    669901.5,
+    6611953
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "c0a89e64a0d431c66865d9e2f02b460ff789a4f86f28a2fae72d1036a4f485fb",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "5cca59637e4dd2cf60572c09d2b62109195f15ac7b145fa6382b64d2e3fb475b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e8b39985cf771e1fcfa5180473c294f0bf236c362459eca641e99569b978b193",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S106. Reader 1: absent, high confidence: April 2021 shows a dark green tree crown (red in infrared, H 9.6 m) at the north-west corner of a garden pool; June 2025 shows pool paving, shadow and cleared soil at the mark with no crown. Reader 2: absent, high confidence: April 2021: a round dark-green tree crown (red in infrared) north-west of a covered pool; June 2025: the pool surround has been rebuilt and the mark lies on the corner of the new decking and its shadow, no crown."
+  },
+  "669673.3_6610469.3": {
+   "verdict": "unclear",
+   "easting": 669673.25,
+   "northing": 6610469.25,
+   "sourceTreeId": "tree-tjusta-035774",
+   "bbox": [
+    669671,
+    6610467,
+    669675.5,
+    6610471.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "291b8d434831ae4a42952211cd259337e127c68b026bfc0f67d679df72edfe0a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8ba6a64a48dfc10b177b3616f86e0c4d7048820b9242f3ab57b205b8fc1f1f17",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "bbc238d1ccf1335e4500caaa6b374d1897d1980e3dc827be07696b1f4dbdcbe0",
+   "note": "The readers did not agree; the crown stays held. Sheet S108. Reader 1: unclear, low confidence: April 2021 shows only a faint greyish spot on a rocky cleared outcrop for a 2.6 m slim object; June 2025 shows a similar grey smudge on bare rock that is not red in infrared, and I cannot tell whether it is a dead sapling, a stone or nothing. Reader 2: absent, low confidence: April 2021: a tiny object on a pale rock outcrop among leafless brush, not identifiable (small sapling or rock edge); June 2025: bare rock and gravel at the mark, nothing standing."
+  },
+  "669068.8_6610975.8": {
+   "verdict": "unclear",
+   "easting": 669068.75,
+   "northing": 6610975.75,
+   "sourceTreeId": "tree-tjusta-035706",
+   "bbox": [
+    669066.5,
+    6610973.5,
+    669071,
+    6610978
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3ec441e8b3ee5ac59daed495541988f4f961781a2ebcccd67f2dd7259e0c986e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e6b098636d0aba30340eca191ba8c66d673e32f05f6a542aa0db4e610987d5ad",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0cefd9805661b15c14605cf86673e3b8054bde8d881f4de16972658cc612a6e8",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S115. Reader 1: absent, low confidence: April 2021 shows no distinct crown for the slim 3.2 m object at a wood edge beside a fairway; June 2025 shows the edge cleared to bare soil and rock, cyan in infrared, with nothing standing at the mark (a small bush stands about 3 m to the north-west). Reader 2: absent, low confidence: April 2021: nothing distinct at the mark on the rocky edge between a wood and mown grass (a leafless sapling at most); June 2025: the edge has been cleared and the mark lies on bare soil and rock."
+  },
+  "669109.1_6611472.1": {
+   "verdict": "present",
+   "easting": 669109.08,
+   "northing": 6611472.09,
+   "sourceTreeId": "tree-tjusta-035568",
+   "bbox": [
+    669106.5,
+    6611469.5,
+    669111.5,
+    6611474.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "c413f0a4216b46b26fdb57a0ab21be349affad6b4e1a5e4f86153903e5fdbbc9",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "b85a5b11790f2f4c32a45b12dd7275bc5c2a0ff0338db2b592e92d0cac831fea",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "39d48c191994d1a78a15665d6cd14b1264d1b8d5115c9da88acfb33a75ac5bb9",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S118. Reader 1: tree, medium confidence: April 2021 shows a small leafless planted tree with an irregular shadow at the corner of a gravel pad; June 2025 shows a small green crown with a shadow to the west-north-west at the same corner, reddish in infrared. Reader 2: tree, medium confidence: April 2021: a small leafless planted tree with a twiggy shadow at the corner of a gravel pad beside a road; June 2025: a small dark-green crown with a shadow to the west-north-west stands at the mark."
+  },
+  "668386.5_6610641.5": {
+   "verdict": "absent",
+   "easting": 668386.5,
+   "northing": 6610641.5,
+   "sourceTreeId": "tree-tjusta-034492",
+   "bbox": [
+    668380.5,
+    6610637.5,
+    668391.5,
+    6610645.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "dc77e48eca261e2a5bd88a5760795bab24c41bd9d89832ce2cdf967acd60bb1b",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "4d13fbd741daeec786e73f20a02469b30c4092df970bba190011d44127d06f4d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "2e1dadc3cd59b6a66d23920c92e8ba728e59f7ff3c0663d92415ed54542d4dbc",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S119. Reader 1: absent, medium confidence: April 2021 shows the end bush of a row of dark leafless shrubs with dense shadows beside a ditch; June 2025 shows the ditch reworked and only grey-brown mottled brush at the mark, neither a leafy crown nor red in infrared. Reader 2: absent, medium confidence: April 2021: the easternmost of a row of leafless bushes with shadows beside a ditch; June 2025: the bank is cleared, a grey-brown patch (cut or dead brush) with no crown and no shadow at the mark."
+  },
+  "669851.8_6610613.9": {
+   "verdict": "unclear",
+   "easting": 669851.81,
+   "northing": 6610613.87,
+   "sourceTreeId": "tree-tjusta-032054",
+   "bbox": [
+    669848,
+    6610610,
+    669855.5,
+    6610618
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f5cee0b4cac8d9e95b6441aec0e7810ff0f94b6e9d0320bc564dfbc06b23d564",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "17098a4177a33691074f5f711e5b8d36b47b04c884b5a04fb01e77d93b5f3860",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e5a1a5347fd1c9535ef1932ae0078faa516b73c1d463d7f905f31f6cd23bc032",
+   "note": "Both readers saw a dead or leafless stem and no living crown; dead wood is entered as unclear and the crown stays held. Sheet S120. Reader 1: standing-dead, medium confidence: April 2021 shows a leafless tree with a grey twiggy crown and long shadow on pasture; June 2025 shows no crown at the mark but a thin straight shadow about 11 m long running west-north-west from its foot, as a bare stem would cast, while the neighbouring trees carry leafy crowns. Reader 2: standing-dead, medium confidence: April 2021: a leafless broadleaf tree with a long shadow in open grass; June 2025: no leafy crown at the mark, while the neighbours are in leaf, but a thin straight shadow about 13 m long runs west-north-west from it, as from a bare stem."
+  },
+  "668558.1_6610568.2": {
+   "verdict": "absent",
+   "easting": 668558.13,
+   "northing": 6610568.17,
+   "sourceTreeId": "tree-tjusta-034847",
+   "bbox": [
+    668554,
+    6610562,
+    668562.5,
+    6610573.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "fe2a98dc5ae0981a3772a4ff2cb184ae244a319127590a8b709a7f99699a96d6",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "36a9bc9310c9ab7de4c58265f2f03bebb64954aeb7e5f9cd0ba95b8a1c5655c2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "5f7b7364743fbd8efbc4eb78ce9d29c6a07202a9cf0ee33c71ffb6423a76f22a",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S126. Reader 1: absent, medium confidence: April 2021 shows a single dense evergreen bush (bright red in infrared, dark shadow) near a stream; June 2025 shows a pale dry patch with grey-brown mottling at the mark, mostly cyan in infrared and without a living crown, possibly dead remains. Reader 2: absent, medium confidence: April 2021: an isolated dark-green conifer bush (red in infrared) with a strong shadow in open reedy ground; June 2025: a grey-brown patch, grey in infrared, with no crown and no shadow (possibly dead remains)."
+  },
+  "668878.8_6611677.3": {
+   "verdict": "absent",
+   "easting": 668878.75,
+   "northing": 6611677.25,
+   "sourceTreeId": "tree-tjusta-035695",
+   "bbox": [
+    668876.5,
+    6611675,
+    668881,
+    6611679.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8c0c51185f2a62f085db9ae93b05a7e5a0dcfbc0178ffac634764a98f78b9cea",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a7ebb4d45eeaf7ef8f0693dc1b145b3a95ef96ed93ab5db712a970e87c0a98c3",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "3e2b04e3afc6f8f12f2aa3508e4a52c561cdd396e44268e77ab4b9784d6d2bd1",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S128. Reader 1: absent, high confidence: April 2021 shows a small evergreen bush with a clear shadow (red in infrared) on a ditch bank; June 2025 shows the ditch regraded and pale bare soil at the mark, while only the neighbouring bush about 6 m to the south-east remains. Reader 2: absent, high confidence: April 2021: a small dark-green conifer bush (red in infrared) with a clear shadow at a field edge beside a ditch; June 2025: pale bare soil at the mark beside the re-dug ditch."
+  },
+  "668409.5_6611256.0": {
+   "verdict": "unclear",
+   "easting": 668409.54,
+   "northing": 6611255.99,
+   "sourceTreeId": "tree-tjusta-034990",
+   "bbox": [
+    668405.5,
+    6611252,
+    668413,
+    6611260
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "4b319970e331166d60620443259c8d9f4c4c7dc843d499c8ab47f35cc85e7e96",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "66f4716fcd4caf0e2b2347a3d4314325f5137acea5e5f54ebd7dd33246e0a59e",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "cb71374f1176f4da7a3047a84dd4318fc2fbf59c12cbc00710607f3873b63606",
+   "note": "The readers did not agree; the crown stays held. Sheet S129. Reader 1: unclear, low confidence: At both dates a grey round object about 4 m across stands at the mark in a garden with a shadow on its west side; in June 2025 it is grey, not red, in infrared amid red lawn, so it is not a leafy crown but I cannot tell a dead bush from a glaucous evergreen or a garden object. Reader 2: standing-dead, low confidence: April 2021: a leafless grey twiggy garden bush with a shadow beside a house; June 2025: the same grey mound with a small shadow, grey rather than red in infrared, so it appears to stand without leaves (a sparsely leaved living shrub cannot be excluded)."
+  },
+  "669957.3_6611913.8": {
+   "verdict": "structure",
+   "easting": 669957.34,
+   "northing": 6611913.79,
+   "sourceTreeId": "tree-tjusta-035246",
+   "bbox": [
+    669954.5,
+    6611910.5,
+    669960,
+    6611917
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "55b165d1e4e1fd5a295c5aa466beb1c14989c4c7b6d54a7d3bb5fc7f2821df9a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "2972e774e1760f3928c978032945f978fec42141d52e8e5c5250539cccd196c6",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "4ab79fe1c0ead5bda20b7afd7e9830a3245e6e189d48c5c53e85d44fb079488c",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S132. Reader 1: not-tree, high confidence: At both dates the mark lies on the grey-blue roof of a small shed with a small white vent or fitting; no vegetation. Reader 2: not-tree, high confidence: The mark lies on the blue-grey roof of a small building at both dates, at a small pale vent or chimney."
+  },
+  "669685.8_6610462.3": {
+   "verdict": "unclear",
+   "easting": 669685.75,
+   "northing": 6610462.25,
+   "sourceTreeId": "tree-tjusta-035818",
+   "bbox": [
+    669683.5,
+    6610460,
+    669688,
+    6610464.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f99f5118d24ca9d27e0ccc6473029fc972426a1919280a5ed0d1c68288922090",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "cd8243e8e4059dbf859fed1ea428ac77bf9b5261f2e414d3b22c76ebae3bd2b5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "7b882fa1b49950697c0e80685401cd3436eae7495e73b5ad6fc31271e09e6a41",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S138. Reader 1: unclear, low confidence: April 2021 shows no distinct crown for the slim 2.6 m object beside a rocky outcrop near a path; June 2025 shows brownish low growth at the mark and a round green bush about 3 m to the north that was not in the 2021 laser picture, so I cannot tell whether it is the same plant. Reader 2: unclear, low confidence: April 2021: a tiny object in shade and brush beside a rock outcrop near a road; June 2025: the mark is on brownish ground between two small green bushes a few metres north and south, with no crown exactly on it."
+  },
+  "669408.9_6610817.3": {
+   "verdict": "unclear",
+   "easting": 669408.93,
+   "northing": 6610817.26,
+   "sourceTreeId": "tree-tjusta-035124",
+   "bbox": [
+    669405.5,
+    6610814,
+    669412.5,
+    6610820.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f166d276acdffaf546df74d26e7f804b5913fc130c12c2459a0b0dc0e8d44e46",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "bde2887159a8c9b53de2db70d4a4996890f488e2e655b56f8bf3b9494ed8cc73",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "a35d4b4c4aaa01a6c9a61375b03722f33bc0131eb6a5f60708a52e2811a64cc2",
+   "note": "The readers did not agree; the crown stays held. Sheet S139. Reader 1: unclear, low confidence: April 2021 shows a dense evergreen bush (bright red in infrared) at the end of a ditch; June 2025 shows a dull grey-brown mass at the mark on the edge of a large tree shadow, not red in infrared, which could be a dead bush, the ditch end or a shaded crown, while a bright green bush stands 4-5 m to the west. Reader 2: absent, medium confidence: April 2021: a dark-green evergreen bush (red in infrared) with a strong shadow at the end of a ditch; June 2025: olive grass at the mark beside a large tree shadow, no dark crown; the bright green leafy bush stands about 4 m to the west."
+  },
+  "668914.4_6611743.1": {
+   "verdict": "absent",
+   "easting": 668914.39,
+   "northing": 6611743.09,
+   "sourceTreeId": "tree-tjusta-035138",
+   "bbox": [
+    668911,
+    6611739.5,
+    668918,
+    6611747
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "864e833f0dc93ef5b62aa8253bf7b47b7e8217bb9fa39460899e276a55d8d2f9",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "dc3f15c85bcbb36a8b140faff19ec3480a94a03501b1d7b358689d948e280ea6",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c2038cd59837d04fb246d1acdb0f5880907860e40164711f2a7f39fec4a10d96",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S141. Reader 1: absent, high confidence: April 2021 shows a dense evergreen bush with a dark shadow (red in infrared) on a ditch bank; June 2025 shows the ditch regraded and pale bare soil at the mark, cyan in infrared. Reader 2: absent, high confidence: April 2021: an evergreen bush (red in infrared) with a dark shadow on a ditch bank; June 2025: the ditch is re-dug and the mark lies on the bare tan bank."
+  },
+  "668412.1_6611281.1": {
+   "verdict": "absent",
+   "easting": 668412.05,
+   "northing": 6611281.14,
+   "sourceTreeId": "tree-tjusta-034837",
+   "bbox": [
+    668407.5,
+    6611277.5,
+    668417,
+    6611285
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "058694e69b0472053395651697ace64d8b8e9266cf683a61bb538eb15d721cbd",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f43b833a6586dca57364b53a07ef5baf8bfb331a3573084651e240f7dc7b2974",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "5293f9a2ac7918d726d3401d15469a088be2cc25dbbcba1e20519d2c3af746f3",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S144. Reader 1: absent, medium confidence: April 2021 shows a grey leafless bush or small tree about 4 m across in a garden; June 2025 shows bare brownish paddock ground at the mark, grey-cyan in infrared, with only a small dark spot like a stump. Reader 2: absent, medium confidence: April 2021: a small leafless tree with grey twigs and a branching shadow in a yard; June 2025: worn dry ground with only a small dark spot (stump-like) at the mark, no crown and no shadow."
+  },
+  "670135.9_6611182.3": {
+   "verdict": "absent",
+   "easting": 670135.9,
+   "northing": 6611182.27,
+   "sourceTreeId": "tree-tjusta-012556",
+   "bbox": [
+    670130,
+    6611176,
+    670141.5,
+    6611189
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a3c7e8513894c0b4b9930e55c1bce699825c12843223bc40b553863b0ae3dba6",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8bffda5b9902e520efa9613c0a8bb06d977fc8a5dec8b3bc3f9e12b5a13e901f",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c68b810cb98cfa4da87863a0c425920b122d11dc999e53ab94f7d150d8318618",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S146. Reader 1: absent, high confidence: April 2021: tall conifer canopy at the forest edge fills the ring; June 2025: a clear-cut replanted in rows, only slash and seedling rows at the mark. Reader 2: absent, high confidence: April 2021 shows a tall conifer crown at the forest edge beside pole frames; June 2025 shows a clear-cut with planting rows and bare ground at the mark."
+  },
+  "669806.2_6612119.8": {
+   "verdict": "present",
+   "easting": 669806.2,
+   "northing": 6612119.75,
+   "sourceTreeId": "tree-tjusta-005863",
+   "bbox": [
+    669800.5,
+    6612113,
+    669812,
+    6612127
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d8642d98c1953b22ab31325ea572a1784f597e04c8ad304096727a570e34fc5e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3b176c91f7f8eb4750e2fcab88d013deac699e4b5cb9cdc93a9acc47a19c3d24",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "1088481ab94b3ad68bd282abf687defdb2ccce1ddbcf25fb952e547b30e0057e",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S150. Reader 1: tree, medium confidence: April 2021: a round pine crown fills the ring at the northern edge of the stand; June 2025: a conifer crown still shows in the ring, lit on its south-east side and shaded on the north-west, pale pink in infrared, though less crisp than in 2021. Reader 2: tree, medium confidence: April 2021 shows a pine crown at the ring on the forest edge; June 2025 still shows a green crown in the ring, pink in infrared under the top dots, with its far side in shade and a bare brown patch to the west."
+  },
+  "668681.8_6612091.5": {
+   "verdict": "structure",
+   "easting": 668681.75,
+   "northing": 6612091.54,
+   "sourceTreeId": "tree-tjusta-035499",
+   "bbox": [
+    668679.5,
+    6612089,
+    668684,
+    6612094
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d4f0e4b8a7098bfc705d87de4e6712977095ba2d6ce37b1393cd467509195144",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "cf9bea88ec5a0ccf20d25bb06cc44655e6c16ef1347caf8b08ce2365aa5647ba",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "a9d761349016f5ad5b8d945df32540d68e2bd418e68beb17fd8d949442263d63",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S153. Reader 1: not-tree, high confidence: A white lamp head on the pond shore at the ring at both dates, one of a row of such dots along the shore; no crown at either date (the small tree stands a few metres to the west, outside the ring). Reader 2: not-tree, high confidence: A white dot on the pond's edge line (a lamp or flagpole in a row of similar white dots) stands at the mark at both dates, with no crown and no red in the June infrared."
+  },
+  "669130.9_6611354.2": {
+   "verdict": "structure",
+   "easting": 669130.94,
+   "northing": 6611354.21,
+   "sourceTreeId": "tree-tjusta-034286",
+   "bbox": [
+    669126.5,
+    6611348,
+    669137,
+    6611358.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7193b1e3abec3843ff87a0d9b979c91c60b9a5666e350c8acd96cd8440e42a02",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3981dda136fcabf0596492879b2396fdedc64c8f34f5754717ea10c6d17c9ce3",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0d6b0fef07859c8a25456f50215f469a591d01b9a63b117668dead9773aa5009",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S154. Reader 1: not-tree, high confidence: The mark and its top dots trace the eave and roof junction of a farm building at both dates; no tree there. Reader 2: not-tree, high confidence: At both dates the ring sits on the edge and corner of a barn roof, and the top dots trace the roof edge in an L shape."
+  },
+  "668135.1_6611910.0": {
+   "verdict": "present",
+   "easting": 668135.12,
+   "northing": 6611910.03,
+   "sourceTreeId": "tree-tjusta-034971",
+   "bbox": [
+    668129.5,
+    6611903,
+    668139.5,
+    6611918
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a894ba05f31e7b79ce5c09911e0b6be491f442261d31e46cb2a33a6253f9a3ed",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "9601e78060a45cbf3e3fa1cc025940dd1040d314f8880b101438af76ac5b16b9",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "fabe283408df389be11b3b5dc6f208bf730b79cba3dd78035ce1256f3bb7bfc4",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S157. Reader 1: tree, high confidence: April 2021: leafless shrub thicket (grey-purple twigs) at the south end of a ditch hedge; June 2025: a leafy grey-green bush crown fills the ring, vegetation in infrared. Reader 2: tree, high confidence: April 2021 shows the leafless grey end of a bush row along a ditch at the ring; June 2025 shows a leafy grey-green bush crown filling the ring, living in infrared."
+  },
+  "668514.0_6610357.3": {
+   "verdict": "unclear",
+   "easting": 668514,
+   "northing": 6610357.29,
+   "sourceTreeId": "tree-tjusta-034628",
+   "bbox": [
+    668510.5,
+    6610353.5,
+    668517.5,
+    6610361.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "011672d6e35907f52a0e36565aabc796ff91dcae35e3b988f84bf641f8997518",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "5039ec3bb58d4841c5181ff7ece4f8b65fd7dea9364235ca517846a551d51a53",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "aca711524f588eb786754d8fadef2f27bcc46baf7e823f5a9f6026c86f4a8933",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S158. Reader 1: unclear, low confidence: April 2021: the ring falls in the shadow just north of a small roadside conifer in a row, the marked object itself not seen; June 2025: mottled pinkish vegetation at the mark in the strip between the old road and a new one, but no distinct crown of its own. Reader 2: unclear, low confidence: April 2021 has the ring on a dark shape in a roadside row of small spruces that may be a spruce or its neighbour's shadow; June 2025 shows a dull olive, weakly pink patch at the mark between greener crowns in the strip left between two roads."
+  },
+  "669193.3_6611332.8": {
+   "verdict": "structure",
+   "easting": 669193.25,
+   "northing": 6611332.75,
+   "sourceTreeId": "tree-tjusta-033498",
+   "bbox": [
+    669191,
+    6611330.5,
+    669195.5,
+    6611335
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8e942bdccb6147eba7598f3e8b120e80823124c36b7792cc715ebedd0895439d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "71b8a4e12b801edf7c06d1483a236c2debb175b994abebb83d9083023e2e3d4b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "8c6855c3d4040eb613ec17e89fa305f6e418c37f2e7ff4e851d4902c9e95db75",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S160. Reader 1: not-tree, high confidence: The mark lies on a building roof (hip and valley junction) at both dates. Reader 2: not-tree, high confidence: At both dates the ring sits on a hip of a building roof, with no vegetation."
+  },
+  "668505.8_6611971.3": {
+   "verdict": "structure",
+   "easting": 668505.75,
+   "northing": 6611971.25,
+   "sourceTreeId": "tree-tjusta-035665",
+   "bbox": [
+    668503.5,
+    6611969,
+    668508,
+    6611973.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7b622f95e311547cdaa97e021640b42c75811776b3af3f2696b86a913c3118e4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "83b8a5d3fc9ca6efac90a9b5e0df8c952e299c6713d1ffc201d6d9bc5222e997",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "72c121c28987b24fe194178d54472d4ffa82a0601ba8b116800a8a6aa03d5fa7",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S162. Reader 1: not-tree, high confidence: A roadside pole: a bright dot at the ring with a thin straight shadow to the north-north-west across the road in April 2021 and to the west-north-west ending in a dot in June 2025; no crown at either date. Reader 2: not-tree, high confidence: A roadside pole with a white dot at its foot casts a thin straight shadow across the road in April 2021 and a thin shadow ending in a lamp head in June 2025, with no crown at either date."
+  },
+  "669715.3_6612256.8": {
+   "verdict": "unclear",
+   "easting": 669715.25,
+   "northing": 6612256.75,
+   "sourceTreeId": "tree-tjusta-035747",
+   "bbox": [
+    669713,
+    6612254.5,
+    669717.5,
+    6612259
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "405c89d7ba6b50daaa0876b64cb5be945dc14d9fcf9ee75193718571dd21aa52",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8a1fcd73272615e4819ef60eec0f85b22642f87b814a1d4f0f0e64923e9454e8",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "6119e8287e0a2e52eb8bb379d3f4e242c4e743b378f8d6f4a424e10da03f2dce",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S163. Reader 1: unclear, low confidence: April 2021: the east edge of a small pond island at the waterline, no crown or shadow seen; June 2025: a pale whitish hazy patch at the mark (fountain spray, pale reeds or a silvery bush), grey-white rather than red in infrared, so no living crown can be confirmed and the object cannot be named. Reader 2: unclear, low confidence: April 2021 shows nothing distinct at the ring on the shore of a small island in a pond; June 2025 shows a pale diffuse whitish smudge there that is not red in infrared and could be a fountain spray or a pale bush."
+  },
+  "668872.3_6611685.8": {
+   "verdict": "structure",
+   "easting": 668872.25,
+   "northing": 6611685.75,
+   "sourceTreeId": "tree-tjusta-035709",
+   "bbox": [
+    668870,
+    6611683.5,
+    668874.5,
+    6611688
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "08de828340ae43c93f93ba4a760b8b71222d5d373e29936fb7b8ef5604a0d019",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "67830c34df0f3250fc6b92e33bca800465ad81c968a89b05338ee9d0b6879fd5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "36a6c8e298d9952938bad46c332330871c56afc4f456bd1a949a1639e4df7f0a",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S166. Reader 1: not-tree, high confidence: April 2021: the end of a red and white farm implement parked in a field; June 2025: mown field with nothing at the mark. Reader 2: not-tree, high confidence: April 2021 shows red and white farm implements parked in a field with the ring on the end of one; June 2025 shows only mown field at the mark."
+  },
+  "668349.5_6611015.1": {
+   "verdict": "structure",
+   "easting": 668349.52,
+   "northing": 6611015.06,
+   "sourceTreeId": "tree-tjusta-035507",
+   "bbox": [
+    668346,
+    6611011,
+    668353,
+    6611019
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7ab85703c855c46829512d9dbb72da8f681f47d81833aefa15527b49d8ca9786",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8145dea9d82e3c01b3d9493174d4b9c4ab0d7f4752ec7e064f96f17e3d8404c0",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "05675d8c0aff4843eda8d60cdf311a362d7c36901878ccfe8a73aa7a1bfe35e6",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S167. Reader 1: not-tree, high confidence: April 2021: a white boat or vehicle parked on a concrete slab beside a house; June 2025: the bare slab, nothing at the mark. Reader 2: not-tree, high confidence: April 2021 shows a white boat-shaped object on a paved yard beside a house at the ring, white in infrared; June 2025 shows bare paving there."
+  },
+  "668216.5_6611158.8": {
+   "verdict": "unclear",
+   "easting": 668216.5,
+   "northing": 6611158.75,
+   "sourceTreeId": "tree-tjusta-035412",
+   "bbox": [
+    668214,
+    6611156,
+    668219,
+    6611161.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d375be778773a64884bd11b65665101f06fdc1732088ebe768fc45da9484c217",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0674ed3399c5e175e9b351cc605f6757aea95b67b331fc7b8d1b914f5b9ec5c0",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "7584b34032b30ffb94dc32832f07f762b1ca4f7392f8a818830d5bff4de4787b",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S174. Reader 1: unclear, low confidence: April 2021: a small bluish-grey smudge on a rock outcrop south of a building, like a leafless bush or a boulder; June 2025: the same grey smudge with no green in the photo and no red in infrared at the mark, so no living crown is seen there but the object cannot be named (dead bush or non-tree object). Reader 2: unclear, low confidence: April 2021 shows a greyish spot on a rock outcrop beside a large leafless tree and a building; June 2025 shows a grey-blue blob on the rock at the ring that is not red in infrared, which could be a dead or sparse bush or bare rock."
+  },
+  "669075.6_6610646.9": {
+   "verdict": "absent",
+   "easting": 669075.63,
+   "northing": 6610646.86,
+   "sourceTreeId": "tree-tjusta-004104",
+   "bbox": [
+    669068.5,
+    6610640.5,
+    669082,
+    6610655.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "9ba6f0060db59c99c9834df8d95de0d54dd96396e7eefb352e47d6603d15db04",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0043034983cabd3bbc475d94e3e03f6589abab6b8946f6f76f21f173ee1c6728",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "b9c4ed2966c45af27a449ed4fe11b9b1d9a6c956e7864d338ab60b0aceac6a28",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S176. Reader 1: absent, high confidence: April 2021: a large conifer crown (18.6 m) fills the ring at the stand edge; June 2025: a new gravel road and bare brown verge at the mark, grey-cyan in infrared. Reader 2: absent, high confidence: April 2021 shows a large spruce crown at the ring; June 2025 shows cleared brown ground beside a gravel road there, grey-green in infrared under the top dots."
+  },
+  "668831.3_6612186.8": {
+   "verdict": "structure",
+   "easting": 668831.25,
+   "northing": 6612186.75,
+   "sourceTreeId": "tree-tjusta-035792",
+   "bbox": [
+    668829,
+    6612184.5,
+    668833.5,
+    6612189
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "18ea43487c824cf4f21eb9f05e72927ce474386f75eb2eb45aeeac96c4dd05eb",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "6bd13da8b937295aae5397b07162015da067e6ba62a1ee23c62b3ea564d3d060",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "bfc207abf02db01f8b71d1a9329ad2434cfe6c27642370fbb00973b779c62087",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S177. Reader 1: not-tree, high confidence: April 2021: a red vehicle (small tractor or car) parked in a yard under the shadows of leafless trees; June 2025: open lawn, nothing at the mark. Reader 2: not-tree, high confidence: April 2021 shows a small red vehicle in the ring on a yard under the shadow of a leafless tree; June 2025 shows open lawn at the mark."
+  },
+  "668520.3_6611912.3": {
+   "verdict": "structure",
+   "easting": 668520.25,
+   "northing": 6611912.25,
+   "sourceTreeId": "tree-tjusta-034864",
+   "bbox": [
+    668518,
+    6611910,
+    668522.5,
+    6611914.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8654c42ce071f9de5df2a6f5a7af53303e9cd05735e0334a294126cbcffa60a8",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e0cc318abef2574727adc0bff544713b74acbb9dbf64cc2e5709dee2f2b49eb4",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c8c55ff23df53108f946ca3d4ad41d373f535a2ddbb5f87e61cfa18025e70d17",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S178. Reader 1: not-tree, high confidence: The mark lies on a dark building roof at both dates. Reader 2: not-tree, high confidence: At both dates the ring sits on the dark roof of a shed."
+  },
+  "669717.8_6610442.3": {
+   "verdict": "structure",
+   "easting": 669717.75,
+   "northing": 6610442.25,
+   "sourceTreeId": "tree-tjusta-035654",
+   "bbox": [
+    669715.5,
+    6610440,
+    669720,
+    6610444.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "9cb6fb7fecc31e64a6a8e44c308d3f5898550c10a341fc64bc2e7ac198a8e86f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "41c432781e4bad627bbec24ef9e0fb721a37c9a51fb0e481542ec41f037a609d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "073188750eb8b5b198e4be3ca0b71c84c594f1941312cdd1ee53182606a71c36",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S181. Reader 1: not-tree, high confidence: The mark lies on the roof of a small building at both dates. Reader 2: not-tree, high confidence: At both dates the ring sits on the roof edge of a long shed beside a mown field."
+  },
+  "669224.9_6611287.7": {
+   "verdict": "structure",
+   "easting": 669224.87,
+   "northing": 6611287.65,
+   "sourceTreeId": "tree-tjusta-034543",
+   "bbox": [
+    669217.5,
+    6611281.5,
+    669232,
+    6611294
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7d4d76ba9ce32e0a61c38e7b5187dc42388c6f704f7105cb041caa7dc3a88cc9",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "d20545aa7e5902b148641428f423c246340300ebed53f1e2166efc2ea8ca86ea",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "12fda538516239c2e266acc70d3bf6db6c31842c68fb2d602a4a122a14415dd1",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S188. Reader 1: not-tree, high confidence: A stack of timber logs beside a road fills the ring at both dates. Reader 2: not-tree, high confidence: At both dates the ring sits on a stack of timber logs beside a road."
+  },
+  "668464.4_6610603.4": {
+   "verdict": "absent",
+   "easting": 668464.45,
+   "northing": 6610603.44,
+   "sourceTreeId": "tree-tjusta-035341",
+   "bbox": [
+    668461.5,
+    6610600.5,
+    668467.5,
+    6610606.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b408c2617c33e16a6488bd2011e36f7e5f3b54003a67a564422099594c238623",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "51ed3d48e3143bf0e709c6f7a0effaf26e9be73c82d3f27cda41634f0b4a689e",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "6517ff33b6fefbfb2ca22fe102979b3711c8c013c99d8d2a15aec2b37685d7d4",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S196. Reader 1: absent, medium confidence: 2021: a dark compact object with a tapering 5 m shadow beside a ditch, read as a small conifer or dense bush; 2025: a pale bare soil patch (cyan in infrared) exactly at the mark and nothing standing, though a non-tree object in 2021 cannot be ruled out. Reader 2: absent, medium confidence: 2021: a small dark bush or conifer with a tapering shadow on the ditch bank; 2025: a bare pale soil patch (cyan in infrared) at the mark beside the re-dug ditch, nothing standing."
+  },
+  "668625.3_6610545.3": {
+   "verdict": "unclear",
+   "easting": 668625.25,
+   "northing": 6610545.25,
+   "sourceTreeId": "tree-tjusta-034240",
+   "bbox": [
+    668621,
+    6610541,
+    668629.5,
+    6610549.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3eb9737d38ac9d38b531172c27b533390c0d8783abe101187eeaed06901c2c33",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "5f22934558c40a4615c6809fe7062302443123ee673eeb60aae115de03bf1b15",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f500ae860b972c7d54f186b5df0aa85ed4823949a7c051d0ea269250f516b41f",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S204. Reader 1: absent, low confidence: 2021: a leafless multi-stem bush (orange-brown twigs in infrared, R 2.3 m); 2025: bare white dead stems splayed out about 5 m either way from the mark and apparently lying down, with no living crown of its own (the living neighbour to the west is a red blob), though the stems may still partly stand. Reader 2: absent, low confidence: 2021: a leafless multi-stem bush crown (orange-brown in infrared); 2025: bleached white stems splayed on brown ground radiate from the mark with no green crown, only weak red ground cover."
+  },
+  "669852.6_6612165.5": {
+   "verdict": "structure",
+   "easting": 669852.59,
+   "northing": 6612165.48,
+   "sourceTreeId": "tree-tjusta-035228",
+   "bbox": [
+    669846.5,
+    6612161.5,
+    669858.5,
+    6612169.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "dc91b79928c3b8da59156427ae76e452485e9dad614f549d21f62d9bddf3354b",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "d8e0dc815d479163f023e812fa0d2adef6c6534b459c71a7364e3ce1e164342d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "d8a14ff1f88540c901c946c5cc0b46e633df8de01c5f1778be5685f56a5e64cd",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S205. Reader 1: not-tree, high confidence: 2021: a white rectangular trailer, container or cabin about 8 by 3 m beside a barn; 2025: it is gone and the mark is dry grass and stones. Reader 2: not-tree, high confidence: 2021: a white rectangular trailer or container beside a building fills the mark; 2025: it is gone and the spot is dry grass and gravel."
+  },
+  "668558.8_6612124.8": {
+   "verdict": "structure",
+   "easting": 668558.75,
+   "northing": 6612124.75,
+   "sourceTreeId": "tree-tjusta-035684",
+   "bbox": [
+    668556.5,
+    6612122.5,
+    668561,
+    6612127
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cf37ad88be3f1c44ecb166f777d3aa42cd20cd1eec91d6e2b35a039d322b671a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1ceaae2dc93b6bfc7f02299cb442370048a0089eae5e5d8552ae22809a99f9d2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "ecf02f88e0a0fcd76f9694299632289cded763886ef3b2f28b85618d0678425c",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S210. Reader 1: not-tree, high confidence: 2021: a dark vehicle, trailer or tank just inside a white fence in a gravel yard; 2025: bare gravel at the mark. Reader 2: not-tree, high confidence: 2021: a dark vehicle or container stands at the mark inside a fenced gravel yard; 2025: empty gravel at the mark."
+  },
+  "670020.3_6610321.3": {
+   "verdict": "unclear",
+   "easting": 670020.25,
+   "northing": 6610321.25,
+   "sourceTreeId": "tree-tjusta-035724",
+   "bbox": [
+    670018,
+    6610319,
+    670022.5,
+    6610323.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "84ce53b6187cc50f587c692b3748339fa92f3931a3e2105e005aff40e9ba1fa1",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "87ceb9719ed5d9c1e1db7fccf3c5b4e2b9c9b7bea513d81afb5bf0d511e62831",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "9f482249414bfaf2ebef368fbef91cb355d001a3d1798d517cf5c1f86508d3fc",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S220. Reader 1: tree, low confidence: 2021: a small dark conifer or juniper (2.6 m) with a short shadow in open grass; 2025: a dark patch of the right direction and length for its shadow starts at the west edge of the ring, but the crown itself is not distinct inside the ring. Reader 2: tree, low confidence: 2021: a very small dark bush with a shadow in open grass; 2025: a small dark patch with red-dark infrared lies at the west side of the mark as from a low bush and its shadow, but no clear crown."
+  },
+  "669191.3_6611328.3": {
+   "verdict": "structure",
+   "easting": 669191.25,
+   "northing": 6611328.25,
+   "sourceTreeId": "tree-tjusta-032392",
+   "bbox": [
+    669189,
+    6611326,
+    669193.5,
+    6611330.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "fabefe8b66eb2a4f783fee0da8a799583ff56756f352c2ec6eee9a0859888bdc",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "33b4482e115ab94fcc32b7dc5215a9e6f4334846fe233a8d96fc516120ec3d2b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e355635186de28ce2b423c76653c434971d7af0fd52fbab261df155f9423d6b0",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S221. Reader 1: not-tree, high confidence: The mark lies on a building roof at both dates; the laser shows a single stray point there. Reader 2: not-tree, high confidence: The mark lies on a hipped building roof at both dates; a single laser return, no vegetation."
+  },
+  "669089.2_6611053.6": {
+   "verdict": "unclear",
+   "easting": 669089.16,
+   "northing": 6611053.59,
+   "sourceTreeId": "tree-tjusta-009187",
+   "bbox": [
+    669083,
+    6611047,
+    669096,
+    6611060.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7c249f5e1fc320e372ad8aa121b0403a08044c0189780da71a8ae9a619b8c748",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "11c8e3dc39ba12eeb8d316e6bb688f45234fe5e506c81e858ddad397c681a1ce",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0d03b7317c383170c5c290cf8019e3ab8a24663a0214d84739418a8a8df5319f",
+   "note": "Both readers saw a dead or leafless stem and no living crown; dead wood is entered as unclear and the crown stays held. Sheet S222. Reader 1: standing-dead, high confidence: 2021: a green pine crown (reddish in infrared) at the fairway edge with a long trunk shadow; 2025: a grey leafless crown (grey in infrared) with a long thin shadow to the WNW. Reader 2: standing-dead, high confidence: 2021: a green isolated pine at the fairway edge; 2025: a grey leafless crown, grey in infrared, with a long thin stem shadow across the fairway stands at the mark."
+  },
+  "670145.4_6611440.3": {
+   "verdict": "absent",
+   "easting": 670145.43,
+   "northing": 6611440.29,
+   "sourceTreeId": "tree-tjusta-019809",
+   "bbox": [
+    670136.5,
+    6611434,
+    670152.5,
+    6611447
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "421fc49626c6e85dedcfed2628047ca585098c96c28e767297dac43fd803011c",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "0f754d954c6d607e01cd65dfce00bf2ccbd5a9a701824351985d8b8718ccf8aa",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "4b08031790ccd00c95724b690d23200fb071ac81a95bb16d69ca0411b0ccd374",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S224. Reader 1: absent, high confidence: 2021: a large conifer crown (red in infrared) in closed wood; 2025: the stand is clear-felled and the mark is on slash and grass. Reader 2: absent, high confidence: 2021: a tall green conifer crown in forest; 2025: a clear-cut with slash, tracks and low regrowth covers the mark south of the road."
+  },
+  "670132.7_6611434.9": {
+   "verdict": "absent",
+   "easting": 670132.71,
+   "northing": 6611434.9,
+   "sourceTreeId": "tree-tjusta-006968",
+   "bbox": [
+    670128.5,
+    6611430,
+    670137,
+    6611440
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f438d5a8e415fc732fb3abcbb1bb6b5c1274be82544e887b1239dd1b93d347fb",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "4af5d19a2c5acdd73ca330a5865e30118d738cfc5e671dea88da371b692658c7",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "0ad2661e197d047847201ba825d9749517f9ce04a5479b808a305055e5a3186c",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S234. Reader 1: absent, high confidence: 2021: a distinct isolated crown (15 m) between conifers; 2025: the stand is clear-felled and the mark is on logging residue beside a road. Reader 2: absent, high confidence: 2021: a thin leafless crown in a gap of the conifer forest; 2025: clear-cut slash covers the mark south of the road, nothing standing."
+  },
+  "669514.6_6610236.5": {
+   "verdict": "absent",
+   "easting": 669514.62,
+   "northing": 6610236.53,
+   "sourceTreeId": "tree-tjusta-034472",
+   "bbox": [
+    669510,
+    6610232.5,
+    669518.5,
+    6610241
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "942a1bf1fc2b5468ad22c563affbbc35f82c447b5405bb8c9114b342942cda42",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "87cd5167ceced0118edb5c4e07275f3b28c1810eb9f461a6c91f0849b60508ca",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "89e9877ea774f79d007f9f09aca9ea3157c26a6be4af93a0efaa831d4a327e2f",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S235. Reader 1: absent, high confidence: 2021: a distinct dark round bush or small tree (R 2.1 m) with its shadow on open ground by the wood edge; 2025: dry grass and a pale bare patch at the mark, with no dark crown or shadow. Reader 2: absent, medium confidence: 2021: a dense dark bush with a solid shadow at the rough edge of a conifer stand; 2025: dry grass and a bare pale patch at the mark with no crown or shadow."
+  },
+  "669128.6_6611349.6": {
+   "verdict": "structure",
+   "easting": 669128.56,
+   "northing": 6611349.64,
+   "sourceTreeId": "tree-tjusta-034242",
+   "bbox": [
+    669126,
+    6611347,
+    669131,
+    6611352
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ee34595201daa48918b45bfe5ae2975aba0a2c9fdcdbd6c4800c91174ac7944b",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "2f5f7a1db573cfe8108695b901b5c99971bf6ff5bd11b6a5445a9a099bcf997c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "96d503448847f47e66b07531fb1fdb49cc4483641d68807225a14a99fd331f6f",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S239. Reader 1: not-tree, high confidence: A bright white fixture (lamp or vent) on the eave of a large building at both dates, with no crown. Reader 2: not-tree, high confidence: A white dot at the eave of a large building roof at both dates: a lamp or fitting on the roof edge."
+  },
+  "668322.1_6611015.3": {
+   "verdict": "present",
+   "easting": 668322.08,
+   "northing": 6611015.28,
+   "sourceTreeId": "tree-tjusta-035432",
+   "bbox": [
+    668314.5,
+    6611010,
+    668329.5,
+    6611020.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f812da778a3146ea6c26796238f64976fb432ca5793e06a3ef6895c1a676042a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "6420242204f801ebe5b3b5f0803fd477513a954cc6ff4492bfb5cceb04539545",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "ac9b55a87f19b11e94342887a666705085f58701158776eecf2eab91a2ac90b7",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S242. Reader 1: tree, medium confidence: A clipped evergreen hedge (a row of tall bushes about 2.7 m, not a single tree) along the edge of a gravel yard beside a building, red in infrared in April 2021 and still a living green line at the mark in June 2025. Reader 2: tree, medium confidence: April 2021: a clipped hedge (linear laser strip, red in infrared, shadow on the gravel) between a lawn and a yard beside a building; June 2025: the same hedge band is still green and red in infrared at the mark, so a living tall bush rather than a tree."
+  },
+  "669902.5_6611685.4": {
+   "verdict": "unclear",
+   "easting": 669902.46,
+   "northing": 6611685.38,
+   "sourceTreeId": "tree-tjusta-032908",
+   "bbox": [
+    669895.5,
+    6611679,
+    669909.5,
+    6611693
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "162ac7d6cb2a8a9d040f74ab73e130fbd2967a115c5856f2b489fb395d89702f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a52490c7b63a01b75d77933ebc9db970a91439827217aa43fa1f93a047306137",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "2ed2348846756b7a6ecbdca62a9f3800b27467351055f64d6d5f848309d3df4a",
+   "note": "Both readers saw a dead or leafless stem and no living crown; dead wood is entered as unclear and the crown stays held. Sheet S248. Reader 1: standing-dead, low confidence: April 2021: a grey, non-red crown over bare rock among pines (leafless or already dead); June 2025: a pale grey branching shape with no green or red stands at the ring centre, which reads as a dead crown, though a fallen one cannot be ruled out. Reader 2: standing-dead, medium confidence: April 2021: a sparse crown over bare rock among pines (dots on pale pinkish-grey); June 2025: a pale grey leafless branching crown shows inside the ring with no red in infrared, among living pines."
+  },
+  "669145.5_6610331.1": {
+   "verdict": "structure",
+   "easting": 669145.48,
+   "northing": 6610331.06,
+   "sourceTreeId": "tree-tjusta-035450",
+   "bbox": [
+    669142.5,
+    6610328,
+    669148.5,
+    6610334
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "38ded0d5ebfff1ef4d39c4f6e696341a418f849dcd61da5ebe157a7bd4cedff2",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "af05f8cea921734ff40cb3691d23de596299e263e7102ad757fd9062bd25724a",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "a001689730b21e46f621b139393c0335d92f04d5b3dc5ba932b1a892f4934763",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S249. Reader 1: not-tree, high confidence: April 2021: a small pink-roofed box (shed, trailer or vehicle) with a sharp square shadow on a gravel yard; June 2025: bare gravel, the object is gone. Reader 2: not-tree, high confidence: April 2021: a small pink-roofed structure (shed or tent, yellow in infrared, hard-edged shadow) in a yard; June 2025: it is gone and the mark is bare gravel."
+  },
+  "668604.9_6612189.4": {
+   "verdict": "structure",
+   "easting": 668604.92,
+   "northing": 6612189.4,
+   "sourceTreeId": "tree-tjusta-034815",
+   "bbox": [
+    668594.5,
+    6612183,
+    668612.5,
+    6612195
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a942580c4e4859d4a0df05e9efa00f3ff75de21bbe4de9c02b7ec42a0874cd93",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "ffc61d68dcc0c3842f760a2cc5c5abbca60be921bacbbaa725e21cfb685f6827",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "8a8aa32d2d1799dcbb748778f4a47e84829160d505fd59fd32e3ea64137658b2",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S256. Reader 1: not-tree, high confidence: A vehicle yard: a white box truck stands at the mark in April 2021 and other vans and cars in June 2025; no vegetation. Reader 2: not-tree, high confidence: April 2021: a white box lorry with a red cab in a crowded vehicle yard; June 2025: other white vans parked at the same spot; no vegetation at the mark."
+  },
+  "670138.5_6611437.0": {
+   "verdict": "absent",
+   "easting": 670138.5,
+   "northing": 6611437.04,
+   "sourceTreeId": "tree-tjusta-023175",
+   "bbox": [
+    670134,
+    6611432.5,
+    670143,
+    6611442
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "81b5c0ec14e354f0a977678e4f52019bbb519f85b4ae983b18c245122cb1bd9e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "97ca70287c7a0c98d123fab3ca2d75bb8cfbed51c438b91fdc2406220732e529",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "36a518cf98a84baebecbfe88ccc75a6f209430931633da31445b7b93ceea4670",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S259. Reader 1: absent, high confidence: April 2021: a leafless broadleaf crown among conifers; June 2025: the stand is clear-felled and the mark is bare ground with slash beside a road. Reader 2: absent, high confidence: April 2021: a tall leafless broadleaf crown (grey twigs, 17 m) among conifers; June 2025: the stand is clear-felled and the mark is slash and bare ground beside the road."
+  },
+  "670060.7_6611334.8": {
+   "verdict": "unclear",
+   "easting": 670060.67,
+   "northing": 6611334.8,
+   "sourceTreeId": "tree-tjusta-018398",
+   "bbox": [
+    670054.5,
+    6611328.5,
+    670068.5,
+    6611340
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d6f2ac5b603a92c4841c7eb73f0b3d227593e97c7d6337bb0081d68c849bd545",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "28d6aa77f901745c72832c5eee4ee1118effb5efd99871b757bb07a622afeeff",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "adececdba1d119822d62fa7c3fd4621e3f37be0d8edfb1e987ccdcc72369a803",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S263. Reader 1: unclear, low confidence: April 2021: a clear green pine crown (red in infrared) at the forest edge by a field; June 2025: the ring is dark with no lit crown and lit bare ground just east of it, which suggests the pine is gone, but the shade hides the mark. Reader 2: unclear, low confidence: April 2021: a 20 m green pine crown (red in infrared) at the forest edge beside leafless white crowns; June 2025: the mark is dark with no lit crown where the pine stood and pale ground patches nearby, so it may have been felled, but deep shade on the west-facing edge prevents a call."
+  },
+  "669181.3_6610510.9": {
+   "verdict": "present",
+   "easting": 669181.28,
+   "northing": 6610510.89,
+   "sourceTreeId": "tree-tjusta-035083",
+   "bbox": [
+    669177,
+    6610506.5,
+    669185.5,
+    6610515
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "32aaf47bc051081a99b40a3f3ba1226e1c8d3e6d09f4971ccbc2ec12e4cbfec4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "244cbdd47ce588dd00841f02435a947b5f8f049251966fd50a1d83aea01ab722",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "952fce3bd54a9a99d64c3ae71e67887e3c8b135a9ef9e78dcb953577c331c265",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S275. Reader 1: tree, medium confidence: A rounded bush about 3.6 m on a pond bank: grey and leafless in April 2021, a pale grey-green crown that is pinkish in infrared in June 2025 (looks like a willow), with brown bare branches just east of it. Reader 2: tree, low confidence: April 2021: a round leafless bush (3.6 m) on a pond shore beside a pale band; June 2025: a rounded pale grey-green bush fills the ring, only pale pink in infrared with brown bare twigs beside it, so alive but thin or partly dead."
+  },
+  "668378.3_6610643.5": {
+   "verdict": "absent",
+   "easting": 668378.28,
+   "northing": 6610643.52,
+   "sourceTreeId": "tree-tjusta-034973",
+   "bbox": [
+    668373.5,
+    6610639.5,
+    668383.5,
+    6610647
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "059425edf032c413cb6a49959fa3cece31ba6cb85e48aa9bb2f0fc49d04d08c5",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e6ff96b19beb8d6609e10017a27d21b28ac9616b58f0c8c8e94bceecd0652928",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "50fa814e8a9719f84b48567f7fb9d99fac6ca968c683f412ec4a9a948f211278",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S281. Reader 1: absent, medium confidence: April 2021: one of a row of leafless brown bushes along a ditch in a field, casting dark shadows; June 2025: the ditch bank is dug out and the mark is bare grey-brown soil or brush, cyan-grey in infrared, with nothing living standing. Reader 2: absent, medium confidence: April 2021: one of a row of leafless bushes with dark shadows on a ditch bank in open grassland; June 2025: the bank is reworked and the mark is bare greyish ground (cyan in infrared) with no bush or shadow."
+  },
+  "668471.8_6610464.4": {
+   "verdict": "present",
+   "easting": 668471.81,
+   "northing": 6610464.41,
+   "sourceTreeId": "tree-tjusta-003037",
+   "bbox": [
+    668467,
+    6610459.5,
+    668477,
+    6610469.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b26bca9f8701eeaccc91b94ff58fc37c7da1bcab1d1c1d9ab075e831ca7f96ee",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3c56e9afc6be59d387bfba3440d46a60c0f1987ac66f88c8018247567a943a88",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "edb34b8d21401bc73a0c680321638dbbe3eb33afca338527f2ac9bce142034ec",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S285. Reader 1: tree, medium confidence: An isolated conifer beside a curving gravel road: its sunlit crown half lies 2-4 m east-south-east of the ring and its long shadow starts at the ring at both dates, vivid red in infrared in June 2025. Reader 2: tree, medium confidence: April 2021: an isolated green conifer (red in infrared) stands at the east edge of the ring with its shadow across the mark, beside a curved gravel road; June 2025: the same conifer, larger and bright red in infrared, stands in the same place about 3 m east of the ring centre, the mark itself on its shadow."
+  },
+  "668352.0_6610494.3": {
+   "verdict": "unclear",
+   "easting": 668351.97,
+   "northing": 6610494.3,
+   "sourceTreeId": "tree-tjusta-035037",
+   "bbox": [
+    668348,
+    6610490.5,
+    668356,
+    6610498
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d32ac6b03848a5adcf0d92b58fb271cde445257e9369cae856fd99202cb96856",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "632ddd15f8fe7de3f501295b0d2e1de6eb2e2e3d8784a5197a75650001aa87d2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "62c81cff735f3b3f0294041db8e9eb29f5140b3482fb4f954c20d9ed5d491c7b",
+   "note": "The readers did not agree; the crown stays held. Sheet S293. Reader 1: unclear, low confidence: April 2021: a leafless bush about 4 m wide on dry grass; June 2025: the site is disturbed (gravel heap, pale lines converging at the mark) and the ring is dull dark ground at the edge of shade with no clear leafy crown, so I cannot tell whether the bush lives. Reader 2: absent, medium confidence: April 2021: a leafless bush about 4 m across with its shadow on dry grass above a road; June 2025: the site is reworked (a pale gravel heap just north) and the ring holds dark ground with pale bare stems or rills fanning north from the mark, no living crown."
+  },
+  "668504.3_6610589.8": {
+   "verdict": "absent",
+   "easting": 668504.25,
+   "northing": 6610589.75,
+   "sourceTreeId": "tree-tjusta-035777",
+   "bbox": [
+    668502,
+    6610587.5,
+    668506.5,
+    6610592
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "0dfdbf01d8185c57aa7c1094d4303fddee27043c0a842adf015be332a7c581a5",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a7c0fe38166554b819ca4dc519b3ba0557f449a5814bc1a8f9a76716eeb3f4af",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "35d62ddd1fcdbf2a7e15263dd6c1af392b7f00b4777d78bf4d47b3c0fecfeb7e",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S295. Reader 1: absent, low confidence: April 2021: a small dark bush-like object with a short shadow, one of a row along a ditch, brownish-red in infrared; June 2025: only pale grass and a bare patch at the mark beside the re-dug ditch, no crown or shadow. Reader 2: absent, medium confidence: April 2021: a compact dark bush with a short NNW shadow, one of three in a row beside stones along a ditch (dull brown-red in infrared, likely juniper or small spruce); June 2025: the field edge has only herb cover and pale stones or bare patches at the mark, no crown and no shadow."
+  },
+  "670054.5_6611364.7": {
+   "verdict": "unclear",
+   "easting": 670054.48,
+   "northing": 6611364.73,
+   "sourceTreeId": "tree-tjusta-006772",
+   "bbox": [
+    670047,
+    6611357,
+    670063,
+    6611372
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d935f037bc724b362a12ef41a46f8b0c81983ba7793583dd9ff7963dac2c1d92",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1adaeb6bb6bbd12bc64439d84464674ca3ad3d78e96acb8df8dfffcdf62016ff",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "45dfbdffefa63ac94a01b33d559075bb52c83aba13fc69a63679f0a307b3a136",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S297. Reader 1: unclear, low confidence: April 2021: a large white-twigged leafless broadleaf crown at the forest edge; June 2025: the ring falls on a deep-shaded strip between lit crowns with no lit crown of its own and faint pale lines, so the tree may be gone or dead but shade and possible misalignment prevent a call. Reader 2: unclear, low confidence: April 2021: a large pale leafless broadleaf crown fills the ring; June 2025: the ring falls on a dark shaded band with no lit crown, between a lit row of broadleaf crowns touching its west edge and conifers to the east, so I cannot tell whether the tree is gone, dead or simply displaced or shaded."
+  },
+  "669124.1_6611336.4": {
+   "verdict": "structure",
+   "easting": 669124.05,
+   "northing": 6611336.38,
+   "sourceTreeId": "tree-tjusta-034376",
+   "bbox": [
+    669121.5,
+    6611334,
+    669126.5,
+    6611339
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "737d76a64b9d2ee8bce52660ca7f05cb269ab9bbeb18023e25cc15fd2532a48c",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "50ade907b15635130ee77d6697d49fc22e5a8211233f8931bf0a38df378d99fe",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f28b359e07417717a5b780975f3468a9b643e2edf63b4ae960c7da4777f7a23e",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S299. Reader 1: not-tree, high confidence: The mark is on the eave of a large dark-roofed building beside an annex at both dates; no vegetation. Reader 2: not-tree, high confidence: The mark is on the eastern edge of a large dark metal roof at both dates; a roof edge, no vegetation."
+  },
+  "669097.4_6610877.7": {
+   "verdict": "absent",
+   "easting": 669097.38,
+   "northing": 6610877.7,
+   "sourceTreeId": "tree-tjusta-033545",
+   "bbox": [
+    669093,
+    6610873.5,
+    669101.5,
+    6610882.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "1e9b9c4c5adc18675a39f0df7883a3852748b271661954a21c798c7bc77ab5c2",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "4a48769e057dc6c873d0b02cd74202d13e04e745853020bb33f60e1596d4b4d5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "4edd2909407f41a7244f38b7872217121c80169835a90dc5c47c70346a7326cb",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S301. Reader 1: absent, high confidence: April 2021: a leafless tree crown in brush between conifers and a gravel path; June 2025: bare disturbed soil, cyan in infrared, beside a newly built gravel road, with no crown. Reader 2: absent, high confidence: April 2021: a leafless shrubby tree in scrub between conifers and a gravel track; June 2025: a new road runs past and the ring holds bare pale ground, cyan in infrared."
+  },
+  "669911.3_6611663.3": {
+   "verdict": "unclear",
+   "easting": 669911.31,
+   "northing": 6611663.29,
+   "sourceTreeId": "tree-tjusta-035234",
+   "bbox": [
+    669908.5,
+    6611660.5,
+    669914.5,
+    6611666
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d9e25106bae0b0afb8e737fd4cc475ee6c27b645561128292e3f3785dd24d399",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "9fe1ad62dde7255d36d1016cee457be3d62b9693d97373e1900eabaf4dfc966e",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f27e268018a8cfd4f6556ce6b206c8c1120d81420b316f842089125c25d1f52a",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S303. Reader 1: absent, low confidence: April 2021: a small dark crown in partial shade at the edge of a rock outcrop in pine forest; June 2025: the spot reads as pale grey rock or lichen with no red in infrared, so the small tree seems gone, or possibly a dead stem. Reader 2: absent, low confidence: April 2021: the mark lies in shade at the edge of a pale rock outcrop among pines, with at most a small dark crown; June 2025: the ring shows lit pale rock and a grey patch with no red in infrared and no shadow thrown on the rock, so nothing living seems to stand there (dead remains cannot be excluded)."
+  },
+  "669679.0_6610474.9": {
+   "verdict": "present",
+   "easting": 669678.99,
+   "northing": 6610474.94,
+   "sourceTreeId": "tree-tjusta-035166",
+   "bbox": [
+    669676,
+    6610471.5,
+    669682,
+    6610478
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "76340029e8d65de38f6f45383c3d23aa0c5cad35bcb3608562b2deb05bae7e05",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "fa1dbe4cec2676a134aa3e6519a9843841225c0bbcc4e1c2c44d1e00dfe18087",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "95b973296af77fda232802f5a3301081d86f02fb388868eb4fda7adc08c3b5f2",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S305. Reader 1: tree, medium confidence: April 2021: a small bush, brownish-red in infrared, beside a path with its shadow to the north-north-west; June 2025: a dark-green bush, dark red in infrared, still stands at the mark south-east of a larger bright broadleaf crown. Reader 2: tree, low confidence: April 2021: a small brownish bush, dull red in infrared, in rough ground beside a path near a row of range bays; June 2025: a dark olive patch, dark red in infrared, still sits at the mark and reads as a low bush, though it is not clearly separate from the scrub around it."
+  },
+  "669122.7_6611331.2": {
+   "verdict": "structure",
+   "easting": 669122.65,
+   "northing": 6611331.17,
+   "sourceTreeId": "tree-tjusta-034726",
+   "bbox": [
+    669120,
+    6611327,
+    669125.5,
+    6611335
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "4f7f9de1717ca9b05ba34587b9572f2653a27dde56c0b99458a152730fb1d195",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "45368ef32024333e940bb655cb53de0ccb52f13a99fff2e247cf63288a0bf1cf",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "15b3fcee0b766df5662367db1a7f8d7b2980ffd4d496f3c1a321451ada90bb91",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S308. Reader 1: not-tree, high confidence: The mark is the eave edge of a large dark-roofed building at both dates, with a white container beside it in 2025; no vegetation. Reader 2: not-tree, high confidence: The mark is on the eastern edge of a large dark roof at both dates (a white tank stands beside it in 2025); a roof edge, no vegetation."
+  },
+  "669893.8_6611944.2": {
+   "verdict": "absent",
+   "easting": 669893.77,
+   "northing": 6611944.18,
+   "sourceTreeId": "tree-tjusta-034251",
+   "bbox": [
+    669884,
+    6611938.5,
+    669899.5,
+    6611952
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a93166cb037487e7f9a35966ee9a79ab5f2c68d2d2c03b0b93a5ae26a4783570",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "cdd9fcf9aefd53d2ba4defc4d9daee30f4b27944a2ba352b024ee39b3ad97ddb",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "592ea9642ff6b5061737804f64c3bacafe36c8064ba6a477e0ad1f42a72837a8",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S311. Reader 1: absent, medium confidence: April 2021: a leafless bush or small tree west of a blue pool cover in a garden; June 2025: an enlarged pool building with a pale surround covers the spot and only low garden vegetation remains at the ring's west side. Reader 2: absent, medium confidence: April 2021: a leafless bushy tree about 6 m across just west of a garden pool; June 2025: the pool's surround has been extended and the ring holds deck, pool cover and open ground, with the nearest green crown several metres to the north-west."
+  },
+  "669268.7_6611194.3": {
+   "verdict": "absent",
+   "easting": 669268.7,
+   "northing": 6611194.32,
+   "sourceTreeId": "tree-tjusta-028717",
+   "bbox": [
+    669262.5,
+    6611188,
+    669275,
+    6611200.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "db6215429b9e66dbe0101fb1c2f439aed36a33911d285cac47f918775e8c5dc0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "9f0f07a06be6f6ff742dd9be2113214b1a0cdb438cb17049e02f58970a814698",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "664d52b078e99f1475287b03451c6d382ab0fe7af56a536da94245a3ba74283a",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S315. Reader 1: absent, medium confidence: April 2021: a leafless broadleaf crown at the north-east tip of a tree group beside a field; June 2025 (ring at laser position): bare brown ground and the edge of a stack of white bales at the mark, with remaining trees only some metres to the south. Reader 2: absent, medium confidence: April 2021: a leafless broadleaf crown about 7 m across at a field edge; June 2025 (ring at laser position, not aligned): bare brown ground, a pale gravel bank and a stack of white bales, with no tree within several metres of the ring."
+  },
+  "669130.0_6611345.5": {
+   "verdict": "structure",
+   "easting": 669129.97,
+   "northing": 6611345.54,
+   "sourceTreeId": "tree-tjusta-033522",
+   "bbox": [
+    669124.5,
+    6611340.5,
+    669137,
+    6611350.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b83d89d80a210e0192b59f95677607853ee0b315cc086490c8d8be792c33586d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e0c08d868238951df99664512f62c4ea9d33edc460205d419c92a6afbca19e43",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "4c80a9646999b3fd50d83876f1a41e4a0d1a074071f384117065022e8fb7cff0",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S316. Reader 1: not-tree, high confidence: The mark is the pyramid-shaped roof junction between a large building and its annex at both dates; no vegetation. Reader 2: not-tree, high confidence: The mark is on a hipped roof junction of a large building at both dates; a building, no vegetation."
+  },
+  "668702.8_6610487.0": {
+   "verdict": "unclear",
+   "easting": 668702.75,
+   "northing": 6610486.95,
+   "sourceTreeId": "tree-tjusta-035484",
+   "bbox": [
+    668699.5,
+    6610484,
+    668706,
+    6610490
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "457c58c42fd1d9455270aa75a79e333a542205e154833932f3924c4df9e7367f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "db09b3ad2feed4adf39e76859ab843851636ff600835cbd0eb3a1ec4d748c449",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "7b58af91bfd2a165bec2ba636e6ece5e2a089fcdd323f5f3c6e7b27742f11093",
+   "note": "Neither reader could settle it on the dated photos; the crown stays held. Sheet S318. Reader 1: absent, low confidence: April 2021: a small bush on the west bank of a dark ditch; June 2025: a pale cleared strip runs along the bank through the mark, with lush regrowth only to the west and no crown of its own at the mark. Reader 2: absent, low confidence: April 2021: a leafless bush on the west bank of a ditch; June 2025: the mark falls on a pale bare strip along the bank, pale pink-white in infrared, with no distinct bush crown, although green growth stands a few metres west."
+  },
+  "669115.3_6611500.3": {
+   "verdict": "structure",
+   "easting": 669115.25,
+   "northing": 6611500.25,
+   "sourceTreeId": "tree-tjusta-035659",
+   "bbox": [
+    669113,
+    6611498,
+    669117.5,
+    6611502.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6f6df710353b0e9a18b177c65a96977d0c8e3652be1699a1a23615bb3676015f",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "df008ebbcef8a33b2a69a57dc5936572d9facd096f348ef3e002b1386c38c492",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "bac8f6500f95e05415b44fbb5f8371f696e002e13ac54222297870643583a42f",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S320. Reader 1: not-tree, medium confidence: A thin post-like object on a grass verge by a path: a short thin straight shadow of about the same length at both dates, with no crown and no red blob in the June 2025 infrared. Reader 2: not-tree, medium confidence: A thin post or sign in the grass beside a road, one of several along it: only a short straight shadow at both dates and no crown or red blob in June 2025."
+  },
+  "668188.6_6611110.9": {
+   "verdict": "structure",
+   "easting": 668188.58,
+   "northing": 6611110.88,
+   "sourceTreeId": "tree-tjusta-035513",
+   "bbox": [
+    668185.5,
+    6611108,
+    668191.5,
+    6611113.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a415978f508fe7ad9f7e576af349865451937c96963a31c415a4e2048f33f324",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "24c6959300b74b249b1c7f2fad5233ad40d7d6286520baa2c6e1d89d0ed782f3",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "5824cfda6b5c7ea7f1a1787e2fef841111c6537dac92fc4f0340bd638a2f17be",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S323. Reader 1: not-tree, high confidence: April 2021: the red cab of a parked vehicle in a row of vehicles and trailers; June 2025: bare gravel at the mark. Reader 2: not-tree, high confidence: April 2021: a red vehicle at the end of a row of trailers in a yard; June 2025: bare gravel where it stood."
+  },
+  "669142.6_6611334.2": {
+   "verdict": "structure",
+   "easting": 669142.59,
+   "northing": 6611334.21,
+   "sourceTreeId": "tree-tjusta-035478",
+   "bbox": [
+    669139.5,
+    6611330,
+    669145.5,
+    6611338.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "5eb6316cbe7b35bb5a50d12b89d49567e9475d8e01f0ae299871186b75942240",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f17c9bc2002cd2b79871ef8f4b42c59d26dfe5490d65fad9b9e5970d2913a633",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "7a372d89a92e8e72ef22453593fe29216e3c34cab85487ba19be3d9bce786b42",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S324. Reader 1: not-tree, high confidence: April 2021: the white cab of a truck parked in an industrial yard; June 2025: bare gravel at the mark. Reader 2: not-tree, high confidence: April 2021: a parked truck with a white cab in an industrial yard; June 2025: bare gravel where it stood."
+  },
+  "668746.0_6612265.9": {
+   "verdict": "structure",
+   "easting": 668745.97,
+   "northing": 6612265.92,
+   "sourceTreeId": "tree-tjusta-035027",
+   "bbox": [
+    668738,
+    6612260.5,
+    668754.5,
+    6612272
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7c3b240e55ebd90d227e18a90ef10ca3651902644cfb9b5f0bf3821c8fb03acc",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "11fed9553f61db25a54909ee4ea8c046567b2489086a170ac4ed0f3791550a3c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e802adb0bee360dc639690b2830c80f434afcb23be74ac10740a793f479eff0f",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S325. Reader 1: not-tree, high confidence: The mark is the dark roof of a building at both dates. Reader 2: not-tree, high confidence: The mark is on the dark rectangular roof of a barn at both dates; a building."
+  },
+  "669791.8_6612207.8": {
+   "verdict": "structure",
+   "easting": 669791.75,
+   "northing": 6612207.75,
+   "sourceTreeId": "tree-tjusta-035680",
+   "bbox": [
+    669789.5,
+    6612205.5,
+    669794,
+    6612210
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "075ff5f7387c718d88f609f08e48594b9ff1cf2d054366ac3907e92f04e145b5",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "60a1ce7d217fd2298ad255735dc174c767b6ebfc0c7c4b7305e203de0d0fd9b2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "fcd9f06da66c90eca125999493554f0fcc2ab02c85b5e94d72f3c718e121f9b8",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S326. Reader 1: not-tree, high confidence: A pole at the white fence of a riding arena at both dates: a thin straight shadow ending in a blob, no crown. Reader 2: not-tree, high confidence: A light or fence pole on the rail of a riding arena at both dates: a thin straight shadow ending in a dot in April and a thin straight shadow in June, no crown."
+  },
+  "668848.7_6611606.9": {
+   "verdict": "unclear",
+   "easting": 668848.7,
+   "northing": 6611606.88,
+   "sourceTreeId": "tree-tjusta-035245",
+   "bbox": [
+    668845,
+    6611603.5,
+    668852,
+    6611610.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "4d5560dbe28fc4dc4975ea09a6876a0ca80911dcb943fef4ff47c32c498d46d1",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "3d583361be737894e0a789d2b8f2b49e7088bd5d3ecede8ba8869a3f0fa2c26b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "ee0a87fd27901928ce6c111d65bb30977bfc02b0fa23b9ff4962fc1404c570d8",
+   "note": "The readers did not agree; the crown stays held. Sheet S327. Reader 1: absent, medium confidence: April 2021: a leafless bush with a shadow standing in a ditch between fields; June 2025: the ditch is re-dug with a pale spoil bank and runs evenly through the mark with no bush crown. Reader 2: tree, low confidence: April 2021: a leafless bush about 3 m across standing in a ditch between fields, with its shadow on the pale bank; June 2025: the dark ditch line bulges west into the pale bank exactly at the mark, which reads as the bush and its shadow still standing, but in shade and not clearly red in infrared."
+  },
+  "669698.3_6610444.3": {
+   "verdict": "unclear",
+   "easting": 669698.28,
+   "northing": 6610444.27,
+   "sourceTreeId": "tree-tjusta-040175",
+   "bbox": [
+    669693,
+    6610440.5,
+    669704,
+    6610449.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f586c37d670a83249ae597b0a65d5aff0b937b69f3696aefd6b3dcd9a71a23ea",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "63353eba5697a408e116a6981bc9ce8bf4f8bf3f85074d55714a04b65b2181fc",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "314deb422c29a54b48102826d2b4305d17d7916b40920a16bd985a9c83201319",
+   "note": "The readers did not agree; the crown stays held. Sheet S328. Reader 1: tree, medium confidence: April 2021: a dull crown at the north-east tip of a wood by a path; June 2025: a round grey-green crown, dull pink in infrared, still stands at the mark although the wood beside it has been thinned. Reader 2: unclear, low confidence: April 2021: the mark is dark and brownish at the north-east tip of a conifer stand beside a path (probably a leafless broadleaf over shadow); June 2025: the stand has been heavily thinned and the ring holds a dull grey-green patch with weak infrared that could be a pine crown or ground growth, with no lit broadleaf crown and no clear long shadow."
+  },
+  "669476.8_6610497.0": {
+   "verdict": "structure",
+   "easting": 669476.75,
+   "northing": 6610497,
+   "sourceTreeId": "tree-tjusta-035639",
+   "bbox": [
+    669474.5,
+    6610494.5,
+    669479,
+    6610499.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "9c1c6d6c5d05c066f45a38ed29291dc20adce5b6f3c846c51d1c959ebe763a18",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8396647eef1f0bb3047e54f81868e22e318907397db77584e53dc32bc8e6fe45",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "fb39d6b685dd21d78a4735d314d704ba1b0a2e7d275932e5306ca433b5386e89",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S331. Reader 1: not-tree, high confidence: April 2021: a yellow machine standing in a material storage bay; June 2025: the bay holds only sand at the mark. Reader 2: not-tree, high confidence: April 2021: a yellow machine parked in a material storage bay; June 2025: sand or gravel in the bay, the machine now in another bay."
+  },
+  "668670.0_6612230.3": {
+   "verdict": "present",
+   "easting": 668670,
+   "northing": 6612230.25,
+   "sourceTreeId": "tree-tjusta-035618",
+   "bbox": [
+    668667.5,
+    6612228,
+    668672.5,
+    6612232.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "129aea70a708f65343c2bf84044fa98651dbb76e8595061db986606c63508e35",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "8710537ac80f26138330ba52c6bb26f70aa5d17ea53a0d2cce1692f276f54c86",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "2ee78bc2f816ffde5c965cd9e11a8337e76e413d4aa870d68eba74fd9aecfe96",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S333. Reader 1: tree, medium confidence: April 2021: a small evergreen bush, reddish in infrared, with a short shadow on a pasture by a fence line; June 2025: the small dark bush still stands at the mark with a short shadow to the west-north-west. Reader 2: tree, medium confidence: April 2021: a small evergreen at the end of a fence line in pasture, pink in infrared with a short shadow to the NNW; June 2025: a small dark-green crown, dull red in infrared, at the mark with its own short shadow to the WNW."
+  },
+  "669340.3_6611717.0": {
+   "verdict": "absent",
+   "easting": 669340.25,
+   "northing": 6611717.01,
+   "sourceTreeId": "tree-tjusta-035557",
+   "bbox": [
+    669338,
+    6611714.5,
+    669342.5,
+    6611719.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "a7d72289c125ff5121ff7c0a4f6f99cabb3a2af75c1d1a740eb5e5a5a467b594",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "55e5c9cd1a4638416917efaf584a12fd49e92341216b5a941677acec593f800b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e1a51fc29474179a618c18628881114a0ae15be3c520cf5739a77ffde00f3f5e",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S334. Reader 1: absent, medium confidence: April 2021: a small leafless bush with a dark shadow at the edge of a rock outcrop in a pasture; June 2025: pale bare rock and a boulder at the mark, cyan-white in infrared, with no crown or shadow. Reader 2: absent, low confidence: April 2021: a pale boulder on a rock outcrop with speckled shadows of leafless shrubs falling NNW from about the mark; June 2025: only the pale boulder and rock at the mark, no green crown and no red in infrared, perhaps a faint shadow of dead twigs."
+  },
+  "668587.8_6612020.1": {
+   "verdict": "absent",
+   "easting": 668587.76,
+   "northing": 6612020.08,
+   "sourceTreeId": "tree-tjusta-003141",
+   "bbox": [
+    668581.5,
+    6612015,
+    668593,
+    6612025
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "7a4e74bf5e974a6abf0ea337b0f3981f554cd08c2d7d8ab40e7078a626497cf0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "74adca0e6cbd86e9e8310cb3697602efe0a4e3f6bb7260eea0afbdcab8e1f61d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "b886368480daca61eec07261d7e504cd99357bab91d0943d531d6132a78c6419",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S347. Reader 1: absent, high confidence: April 2021 a leafless garden tree with a twiggy crown and a clear shadow on the lawn beside the house; June 2025 only plain lawn at the mark, no crown and no shadow. Reader 2: absent, high confidence: 2021: a leafless broadleaf garden tree with a twiggy crown and a clear shadow beside a red-roofed house; 2025: only mown lawn with a small dark spot at the mark, the tree is gone."
+  },
+  "669211.2_6610907.9": {
+   "verdict": "present",
+   "easting": 669211.17,
+   "northing": 6610907.94,
+   "sourceTreeId": "tree-tjusta-034091",
+   "bbox": [
+    669207.5,
+    6610904,
+    669215,
+    6610912
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b06901312db965d1e39a7727fce03e45d48fccdcb2ee6c5750bf2146383ff731",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "032549d9c5a4e04f7f5c906fb5f6ac7dcb0c04eee41d7aaa9f638eb9fb87862d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "a283dd8019bcbe842ad1574ac081ce8d3e5d8dbfcf20b4e905671435a3ca9577",
+   "note": "Both readers found a living tree or tall bush at the mark in June 2025. Sheet S349. Reader 1: tree, low confidence: April 2021 the laser shows a separate round crown beside the track, in the photo only a dim dark-green shape in deep conifer shadow; June 2025 some lit green foliage stands at the mark by the track edge, the rest of it in shade. Reader 2: tree, medium confidence: 2021: a small round crown (isolated in the laser picture) stands in deep shade beside a track, dark green with faint red in infrared; 2025: a small green crown, dull pink in infrared and partly shaded, still stands at the mark on the track's edge."
+  },
+  "669169.5_6611261.4": {
+   "verdict": "structure",
+   "easting": 669169.54,
+   "northing": 6611261.42,
+   "sourceTreeId": "tree-tjusta-035369",
+   "bbox": [
+    669166,
+    6611257,
+    669173,
+    6611266
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "191b034303d8b3500a6f5bb287266f39ed7c7be510a5eb90a0024a10862e28fa",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "d870ed8db4f800b8866ca533fdbe5cc349349fd44c9fe55fdf577c6cb85a49c6",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "3dff2d4f25db7ff91653c46e98ddc549d3cd1a71ff65d73e57d9b5e9c0fdb50a",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S351. Reader 1: not-tree, high confidence: A rectangular container or trailer body in a farmyard row of containers beside silage bales at both dates; the laser top points outline a rectangle. Reader 2: not-tree, high confidence: The mark sits on a red-brown container or trailer in a row of containers and machinery beside silage bales at both dates; no vegetation."
+  },
+  "669241.6_6611263.1": {
+   "verdict": "structure",
+   "easting": 669241.59,
+   "northing": 6611263.08,
+   "sourceTreeId": "tree-tjusta-035338",
+   "bbox": [
+    669237,
+    6611258,
+    669246.5,
+    6611268.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3e3b301996374335abda9d1b27227d16e797940a566647223dd6e56184420584",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "542952f52637a23be9fd88a528816feabe92aa889e7d9dc4985efd03e352ff65",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "f19e92e081e475e578e16b7f0055e6e212c98d47956df0007ceda6bd9476d4f2",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S354. Reader 1: not-tree, high confidence: A roadside timber stack at both dates (long rows of logs along the road), the mark on the pile. Reader 2: not-tree, high confidence: The mark sits on a long timber stack beside a forest road at both dates; no crown and grey-cyan in infrared."
+  },
+  "669256.3_6610859.3": {
+   "verdict": "absent",
+   "easting": 669256.25,
+   "northing": 6610859.25,
+   "sourceTreeId": "tree-tjusta-035631",
+   "bbox": [
+    669254,
+    6610857,
+    669258.5,
+    6610861.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "5196c40bd799d73784aa100eb10a8f2a0bdc74836fcfaed986039a6dc39da7b5",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "dc61b44222dcdb1f89b7a840bd01e848873cf1f622c3ff9f70837dc09d7820d9",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "e25b9c12ae4fa709ea71ae708e8cad7ddba752909a0d0856f31e33f19320585b",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S361. Reader 1: absent, medium confidence: April 2021 a small evergreen bush (dark red in infrared) with its own short shadow stands at the mark beside two larger junipers; June 2025 the mark is bare pale rock with no crown and no shadow, while the two neighbours still cast theirs. Reader 2: absent, medium confidence: 2021: a small dark bush (dark red in infrared, own short shadow) at the north-west tip of a rock outcrop in open pasture; 2025: only pale rock and grass at the mark, grey-cyan in infrared, with no crown or shadow of its own."
+  },
+  "669177.3_6611330.3": {
+   "verdict": "structure",
+   "easting": 669177.25,
+   "northing": 6611330.25,
+   "sourceTreeId": "tree-tjusta-031834",
+   "bbox": [
+    669175,
+    6611328,
+    669179.5,
+    6611332.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "eeb867a443f4dcbf9388d9d09e167dc3aa418741a34a5ff556f072dad887f2e0",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e57ffd1e680d393f2187f64dd300a465ef2a0847ad40f25af90e25e24af667c9",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "a4697f501708454768f1f9c9d9581a9aaff9bbab0090981c08e6274e9c872b04",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S363. Reader 1: not-tree, high confidence: The mark lies on the roof of a large building at both dates (a single laser point inside the building footprint). Reader 2: not-tree, high confidence: The mark sits on a large dark building roof at both dates (one isolated laser return inside the building); no vegetation."
+  },
+  "668872.8_6611694.0": {
+   "verdict": "structure",
+   "easting": 668872.75,
+   "northing": 6611694,
+   "sourceTreeId": "tree-tjusta-035243",
+   "bbox": [
+    668869.5,
+    6611690.5,
+    668876,
+    6611697.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "af0d884a1a104545d91b8baf63cebc279609d55c3e021a3128754a072ca61423",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "7148cb306be93e7d5819a83c3cf689794bba72f99426572a6e8983d4cd108a0b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "fb6beae7f5ee8fcc601c4eb025c506ec7fc4e1dcfa72d77030b3bfd4131f4f13",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S364. Reader 1: not-tree, high confidence: April 2021 one of three red farm machines parked at a field edge, each with a hard shadow; June 2025 only the mown, striped field at the mark. Reader 2: not-tree, high confidence: 2021: one of three red framed machines or racks parked in a row on an open field, each with a hard-edged shadow; 2025: nothing but mown hay swaths at the mark, the equipment has been moved."
+  },
+  "668403.4_6610634.6": {
+   "verdict": "absent",
+   "easting": 668403.43,
+   "northing": 6610634.58,
+   "sourceTreeId": "tree-tjusta-035481",
+   "bbox": [
+    668400.5,
+    6610631.5,
+    668406.5,
+    6610637.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "c68d7ad192794a4763bb22446bcd10d0af9017d98a13ad43989835b07c85c7ab",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "de6ff1cd5632b67fef747d73af6250ae40a2a041ba8834269aeecac109916dad",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "d62e93133d442a30f6beb2dc856059bc37e2a172684960942bf8ebd012729a45",
+   "note": "Both readers found a tree at the mark in April 2021 and nothing standing there in June 2025. Sheet S365. Reader 1: absent, medium confidence: April 2021 a compact dark evergreen bush (red in infrared) with a hard black shadow stands alone beside the ditch; June 2025 the ditch line is a pale fresh track and the mark shows only mottled low vegetation, with no dark crown and no shadow. Reader 2: absent, low confidence: 2021: a single small dark green bush (red in infrared) with a clear shadow beside a ditch; 2025: the ditch line is now a pale track with disturbed mottled ground and I see no distinct crown or shadow at the mark, only low patchy vegetation."
+  },
+  "669178.8_6611744.8": {
+   "verdict": "unclear",
+   "easting": 669178.75,
+   "northing": 6611744.75,
+   "sourceTreeId": "tree-tjusta-035688",
+   "bbox": [
+    669176.5,
+    6611742.5,
+    669181,
+    6611747
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "63070782db39967c2af70ebaae453334cbee4e77ae427e322aec9caeb065fb90",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "63d41547a98f96c3c6b4ebd064ba8ccfbcb20e1c86e2518bd58a919d7a963f3c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "3d456e3c1f681ed331d9ca7cdbfb7e0b4efc820d6858e8af23b586661932bd5f",
+   "note": "Both readers saw a dead or leafless stem and no living crown; dead wood is entered as unclear and the crown stays held. Sheet S366. Reader 1: standing-dead, low confidence: April 2021 a small dark green bush (dark red in infrared) with a short shadow beside a rock outcrop; June 2025 a grey rounded object with a short shadow to the west-north-west still stands at the mark but is grey to dark teal in infrared, not living. Reader 2: standing-dead, low confidence: 2021: a small dark green bush (dark red in infrared) beside boulders in rocky pasture; 2025: a mid-grey rounded object with no red in infrared stands at the mark on trampled bare ground, read as a dead bush though a stump or bare patch is possible; no living crown either way."
+  },
+  "669223.2_6611342.3": {
+   "verdict": "structure",
+   "easting": 669223.21,
+   "northing": 6611342.27,
+   "sourceTreeId": "tree-tjusta-035298",
+   "bbox": [
+    669217,
+    6611338.5,
+    669229.5,
+    6611346
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "3819d4a8fbfe2ab5d59bac040aad200533ce88f749d0f0d1589face3b2bf644e",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "70f7635bca6e98d15744af5aa65d7f519cf2a546f60a0f856359d1cc0c4c3694",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "patchSha256": "c902625bf0731b78ad8d7a05472160d45d828227c9013a7846b4564adac0ca2c",
+   "note": "Both readers found that the laser object is no tree at either date. Sheet S374. Reader 1: not-tree, high confidence: April 2021 a lorry or trailer with a white container body parked in a farmyard; June 2025 a pile of wood chips lies at the mark. Reader 2: not-tree, high confidence: 2021: a lorry or trailer with a blue cab parked on a yard among containers; 2025: a pile of wood chips lies at the mark; no tree at either date."
+  }
+ }
+}

@@ -1,0 +1,866 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "date": "2026-12-12",
+ "crs": "EPSG:3006",
+ "reader": "Separate automated reader given only dated photo and laser panels with no game, placements or scores. Single independent development reading.",
+ "method": "The 14 June 2025 RGB and infrared layers were registered at the original local plane before reading. Check against the 18 April 2021 photograph and 17 April laser. Coordinates are in metres from the panel origin at the upper left. Complete multi-crown groups need a full June boundary, laser height and no uncertain ground. Keep every eligible group. Arcs stay outside the denominator. The extended limits of the sensitivity check include at least two metres each side of the nominal plane, bounded below at three metres.",
+ "geography": "All eight panels lie in the previously reserved developmentSearchBboxes of bounded-canopy-source-reading.json. Keep the whole reserved extent and matching margin out of later independent qualification.",
+ "readingSha256": [
+  "20507d339406df9e5543a40a384859ecdbd5f689d617cf645be4e17ba09be180",
+  "82ec6b96a1adea62e11b3cc1ea09880be545b41abb7fffd80f99e02ad08209e1"
+ ],
+ "packets": [
+  {
+   "id": "A",
+   "hole": 15,
+   "reserved": "meadow",
+   "bbox": [669186, 6610757, 669294, 6610890],
+   "metresPerPixel": 0.2,
+   "planeMetres": 11,
+   "displacementPerMetre": [-0.03, -0.14],
+   "registrationState": "measured",
+   "images": {
+    "meadow-2025-rgb.png": "0c0dd6a8d92f16b950aab05eafaa9af2491fd5da31202b83976d0f53aba7315b",
+    "meadow-2025-cir.png": "a4cac7d06e74668a9e1019a593f4b358d06e84f65ce7f5e8dd155dbb425b2419",
+    "meadow-2021-hill.png": "11058cf022d62577bfe6919a93c253789d9e44212e7d49fe1cce1824e2a2d63e",
+    "meadow-2021-rgb.png": "792ae76bf42cd2c3f7a89f623207ee8e4cc53cc33da0b5cdfc95734daedaefcd",
+    "meadow-2021-cir.png": "78460013fa8e78471056e643bdef9b5119db72017aff2b35413fc6a7e398d12f"
+   }
+  },
+  {
+   "id": "B",
+   "hole": 17,
+   "reserved": "teeIsland",
+   "bbox": [669395, 6611433, 669443, 6611468],
+   "metresPerPixel": 0.09,
+   "planeMetres": 5,
+   "displacementPerMetre": [0.01, 0.14],
+   "registrationState": "filled",
+   "images": {
+    "teeIsland-2021-rgb.png": "23b9481ec7043feabe190e2f5963b396fe4db4616baf99f7e132b9b58c9ac8ef",
+    "teeIsland-2021-hill.png": "1a6543e33ff4e150b4bffcb6f29e2cdd8469c4f0363b5c72054a323148c76d95",
+    "teeIsland-2025-cir.png": "3f0b7d4ef2347578576f96469c6959a61bc6c7ae0da4c0fe787a3a82d635224b",
+    "teeIsland-2025-rgb.png": "a9199166ab9612d32a9d5faa015e2b2105ba879bcf138f3adcc64bc010ee55ee"
+   }
+  },
+  {
+   "id": "C",
+   "hole": 4,
+   "reserved": "road",
+   "bbox": [669543, 6611602, 669602, 6611649],
+   "metresPerPixel": 0.14,
+   "planeMetres": 12,
+   "displacementPerMetre": [0.11, 0.16],
+   "registrationState": "filled",
+   "images": {
+    "C-2025-rgb.png": "ce8aedcd7d31cbd7cb8ea82c6a1c7e6824d046e4041938b2c3e08dc6812e53ca",
+    "C-2025-cir.png": "6952b8733c4dabede1e39e19dce1e0137a6c4082b2724b39e49f1711eed9d17d",
+    "C-2021-hill.png": "9257687e2ff1b5e244fb5994a35ed80cae6da7102d61ee3a3974cb192b13af8e",
+    "C-2021-rgb.png": "f2fa4cb74b9770babe46c3bd6384fd5fcd77b2bb21848983421494e936fff1b4"
+   }
+  },
+  {
+   "id": "D",
+   "hole": 14,
+   "reserved": "hedge",
+   "bbox": [669316, 6610528, 669391, 6610598],
+   "metresPerPixel": 0.14,
+   "planeMetres": 4,
+   "displacementPerMetre": [-0.05, 0.25],
+   "registrationState": "measured",
+   "images": {
+    "D-2025-rgb.png": "0054c81c8f2d34fd0ecddb479be1dbe83568969c75f2e73a239da8fd7796e1d1",
+    "D-2025-cir.png": "9d9794313abb321ae7fc4159daba1f01317e91f2106ae2d2eedc9c3b52f25cf7",
+    "D-2021-hill.png": "1bae34dfda13913440669bc31517038e6033c35bd9a3eee2e034ee7694b4901f",
+    "D-2021-rgb.png": "ab6e0787256f316273be1abaf1a91f06acba7e41a161cedc2f06c6b9205efe13"
+   }
+  },
+  {
+   "id": "E",
+   "hole": 1,
+   "reserved": "first-tee",
+   "bbox": [669088, 6611547, 669151, 6611618],
+   "metresPerPixel": 0.14,
+   "planeMetres": 5,
+   "displacementPerMetre": [-0.11, 0.17],
+   "registrationState": "filled",
+   "images": {
+    "E-2025-rgb.png": "857317f487039fdf65e63f3facbdf5e4776c4dd83e35dee6c91f2d1bcf91a0ae",
+    "E-2025-cir.png": "a41d8ae1480fc83a0d886460a69bc0f05a4f6da2ed1abc257bc6d2596a5e94d2",
+    "E-2021-hill.png": "c7c078aaab20bb7e368c79a88d128ab40cb3a61412c273c8644e74f2fb44bad2",
+    "E-2021-rgb.png": "f5cdf10a56b5a79f7f6badac4c2e6ef6b752e83e01e7059f52e778d8dd0998d2"
+   }
+  },
+  {
+   "id": "F",
+   "hole": 8,
+   "reserved": "gully",
+   "bbox": [669158, 6610613, 669229, 6610681],
+   "metresPerPixel": 0.14,
+   "planeMetres": 4,
+   "displacementPerMetre": [-0.03, -0.17],
+   "registrationState": "filled",
+   "images": {
+    "F-2025-rgb.png": "dc1f5d1463fe281806033bf94a004348c93a64acfece9859751683f29d2b21db",
+    "F-2025-cir.png": "620a2aec7a0f0e9f08d626003947c33fffb3cac7bea7f79c3e32cb7afa540279",
+    "F-2021-hill.png": "06cd30094132f37887d332b7a5de7d93b80a8eca1db52e7321085fa3a450b0a3",
+    "F-2021-rgb.png": "ad3300b42a0d4deee3427218d3d0cae3d2b6e5a5b2d600d2a200b1cef3ecb55a"
+   }
+  },
+  {
+   "id": "G",
+   "hole": 12,
+   "reserved": "ditchNorth",
+   "bbox": [668544, 6610717, 668578, 6610758],
+   "metresPerPixel": 0.14,
+   "planeMetres": 3,
+   "displacementPerMetre": [-0.51, 0.44],
+   "registrationState": "measured",
+   "images": {
+    "G-2025-rgb.png": "806295d08417d99c327e6cc7dca0fb88584ddeafa8eeaeda723065ba7ffb8b7c",
+    "G-2025-cir.png": "cb0dcab548ef5017b3f95890bb72c6c8742ffc350e516b4202e97e333593d148",
+    "G-2021-hill.png": "a9580edb57812a7421b962791e976ed4ffef31936261bebf2584068db66a16ea",
+    "G-2021-rgb.png": "1fbb7aa05c7bc17fdba32b8e17ca705bc2438ed17de4f64a7074b9ab1a35cf8e"
+   }
+  },
+  {
+   "id": "H",
+   "hole": 2,
+   "reserved": "north-stand",
+   "bbox": [669390, 6611746, 669477, 6611799],
+   "metresPerPixel": 0.14,
+   "planeMetres": 12,
+   "displacementPerMetre": [0.04, -0.16],
+   "registrationState": "measured",
+   "images": {
+    "H-2025-rgb.png": "98a5490cb2a1eb1d872aee8953ab3509a895fb6e12113ead73110d67ae97deea",
+    "H-2025-cir.png": "84d8611bdb19109d8b4b6b2fd5e01a007c6c0467331d1f7493c67ddcee992137",
+    "H-2021-hill.png": "5d0b498c602f5ddc1b8be48436d89a88abed3a2571e1146f540777da2acae49c",
+    "H-2021-rgb.png": "223509c54cf0a1f44a303d7a6ae9fab09d41550e4541640b9d99a4897be67d31"
+   }
+  }
+ ],
+ "partial": [
+  {
+   "packet": "A",
+   "uncertaintyPixels": [4, 10],
+   "note": "Northern arc of the meadow group. The pale June crown near (364,271) and smaller adjacent lobes have 2021 branch and laser support. Allow 4–5 px on the clear top and 7–10 px in shade and near the smaller crowns. The bright red June growth farther northwest near (298,256) lacks a comparable elevated 2021 crown. Its contact and height are unresolved. The dark gap before the northeast crown cannot be bridged reliably.",
+   "pointsEN": [
+    [669258.2, 6610828.8],
+    [669256.8, 6610828.8],
+    [669256, 6610829.8],
+    [669255.2, 6610829.6],
+    [669254.6, 6610830.4],
+    [669254, 6610830.2],
+    [669254, 6610831.2],
+    [669253.4, 6610831.8],
+    [669253.8, 6610832.8],
+    [669253, 6610836.2],
+    [669253.6, 6610836.8],
+    [669253.8, 6610838.2],
+    [669254.8, 6610838.4],
+    [669254.8, 6610839.4],
+    [669254.8, 6610838.4],
+    [669254.8, 6610839.4],
+    [669256, 6610840],
+    [669257.2, 6610840.2],
+    [669257.8, 6610841.6],
+    [669259, 6610842.2],
+    [669260, 6610841.4],
+    [669261, 6610841.8],
+    [669262.8, 6610840.8],
+    [669264, 6610840.4],
+    [669264.8, 6610841.2],
+    [669265.8, 6610841.4],
+    [669266.4, 6610840.6],
+    [669266.6, 6610839.8],
+    [669267.8, 6610839.8],
+    [669268.2, 6610839.2],
+    [669268.2, 6610837.8],
+    [669267.4, 6610837.2],
+    [669268.4, 6610836.8],
+    [669269, 6610835.4],
+    [669270, 6610835.8],
+    [669270.8, 6610835],
+    [669271.6, 6610835.4],
+    [669272.4, 6610835]
+   ]
+  },
+  {
+   "packet": "A",
+   "uncertaintyPixels": [4, 11],
+   "note": "Track-facing arc of the same group, from the northeastern crown through the eastern scallops to the pale southern crown. June RGB and CIR give the leaf edge, with the older laser and April branches backing the larger lobes. Allow 4–6 px along the clear track margin, 8–11 px where the margin fades into grass or smaller growth. South of about y=430 there is more red foliage, but the older short, scattered returns and June shadows do not distinguish connected trees from low scrub well enough to close this side.",
+   "pointsEN": [
+    [669277.4, 6610841.6],
+    [669279, 6610841.8],
+    [669280.2, 6610841],
+    [669281.2, 6610840.8],
+    [669281.6, 6610839.8],
+    [669282.8, 6610839],
+    [669283.2, 6610837.6],
+    [669282.8, 6610836.2],
+    [669283.4, 6610835.2],
+    [669282.4, 6610833.6],
+    [669281.6, 6610832.2],
+    [669280.4, 6610831.6],
+    [669279.8, 6610830.4],
+    [669278.2, 6610830.2],
+    [669277.6, 6610829.4],
+    [669276.2, 6610830.2],
+    [669275.4, 6610829],
+    [669274.4, 6610828.6],
+    [669275.4, 6610827.6],
+    [669276.2, 6610828],
+    [669277.2, 6610826.6],
+    [669277.8, 6610825.2],
+    [669277.6, 6610823.4],
+    [669277, 6610822],
+    [669275.6, 6610821.2],
+    [669275, 6610819.6],
+    [669274.2, 6610818.6],
+    [669273, 6610818],
+    [669272.2, 6610817.8],
+    [669272.6, 6610816.6],
+    [669271.6, 6610816],
+    [669272, 6610815.2],
+    [669271, 6610813.8],
+    [669270.8, 6610812.6],
+    [669269.2, 6610811.6],
+    [669268.6, 6610810.4],
+    [669266.8, 6610810],
+    [669265.8, 6610810.4],
+    [669264.6, 6610809.8],
+    [669264, 6610808.4],
+    [669263.2, 6610807.2],
+    [669262.4, 6610806.6],
+    [669261.4, 6610805.2],
+    [669260.2, 6610804.4],
+    [669258.8, 6610803.8],
+    [669257, 6610803.8],
+    [669255.4, 6610804.4],
+    [669254, 6610804.4],
+    [669253.2, 6610805],
+    [669251.8, 6610804.6]
+   ]
+  },
+  {
+   "packet": "A",
+   "uncertaintyPixels": [5, 12],
+   "note": "Western return of the same group. The two lobes near (295,337) and (337,346) follow June foliage and the paired older laser highs. Allow 5–6 px at the sunlit edge and up to 12 px at the shaded northwest edge and indentations. The visible branch ends give way to a dark strip and patchy growth on the southwest. Contact there and across the small northern cleft is uncertain. The three open arcs do not establish the entire perimeter.",
+   "pointsEN": [
+    [669256.8, 6610815.8],
+    [669255.6, 6610816],
+    [669254, 6610815.2],
+    [669252.6, 6610815.4],
+    [669251.2, 6610814.6],
+    [669250.2, 6610814.8],
+    [669250, 6610816.4],
+    [669249.4, 6610817],
+    [669249.4, 6610818.2],
+    [669248.8, 6610819],
+    [669248.8, 6610820.2],
+    [669247.4, 6610819.4],
+    [669246.6, 6610819.2],
+    [669245.4, 6610818.4],
+    [669243.8, 6610818.2],
+    [669243.2, 6610818.4],
+    [669243.8, 6610819.4],
+    [669242.8, 6610820],
+    [669241.2, 6610820.8],
+    [669241.4, 6610822.4],
+    [669240.8, 6610823.6],
+    [669241.6, 6610825],
+    [669242.8, 6610826.2],
+    [669244.2, 6610826.6],
+    [669246, 6610826.6],
+    [669247, 6610825.8],
+    [669247, 6610825.8],
+    [669248.4, 6610826],
+    [669249.2, 6610825.2],
+    [669250.4, 6610826.4],
+    [669252, 6610826.2],
+    [669253.4, 6610825.2],
+    [669254.8, 6610824.6],
+    [669256.2, 6610824.2],
+    [669257, 6610823.6],
+    [669258, 6610824.4],
+    [669259.2, 6610825.8],
+    [669260, 6610826.6],
+    [669260.4, 6610828.2],
+    [669261.2, 6610829.4]
+   ]
+  },
+  {
+   "packet": "D",
+   "excluded": "h14-bank-west-pair",
+   "reason": "no measurable reference height",
+   "uncertaintyPixels": [3, 6],
+   "note": "Upper western pair. Two April trees and two laser lobes correspond to the small adjoining June crowns. The broad dark area to the west is cast shadow. Allow 3–4 px there and 5–6 px at the northern and eastern edges against the grass.",
+   "pointsEN": [
+    [669330.7, 6610571.4],
+    [669331.12, 6610572.24],
+    [669331.4, 6610572.94],
+    [669332.1, 6610573.36],
+    [669332.94, 6610573.22],
+    [669333.64, 6610572.8],
+    [669334.06, 6610573.5],
+    [669334.76, 6610574.06],
+    [669335.6, 6610574.06],
+    [669336.3, 6610573.36],
+    [669336.44, 6610572.24],
+    [669335.88, 6610571.54],
+    [669335.18, 6610571.4],
+    [669334.76, 6610570.84],
+    [669333.92, 6610570.14],
+    [669333.22, 6610569.72],
+    [669332.24, 6610569.72],
+    [669331.54, 6610570],
+    [669331.54, 6610570.56],
+    [669330.7, 6610570.56],
+    [669330.7, 6610571.4]
+   ]
+  },
+  {
+   "packet": "D",
+   "uncertaintyPixels": [4, 8],
+   "note": "Clump along the southeast diagonal. June foliage and the April and laser pattern support multiple crowns. Allow 4–5 px on the shaded western edge and 6–8 px on the grassy side. A small exposed bright patch near (350,265) makes contact with the last lobe uncertain. This arc and the short one below cannot be reliably joined. The dense row farther east exits the frame.",
+   "pointsEN": [
+    [669365.42, 6610560.2],
+    [669365, 6610560.76],
+    [669364.44, 6610560.76],
+    [669363.88, 6610560.06],
+    [669363.32, 6610559.92],
+    [669363.46, 6610561.04],
+    [669362.76, 6610561.6],
+    [669362.9, 6610562.58],
+    [669362.34, 6610563.42],
+    [669361.64, 6610563.98],
+    [669361.22, 6610564.82],
+    [669360.52, 6610565.24],
+    [669359.96, 6610565.94],
+    [669359.12, 6610565.8],
+    [669358.42, 6610566.22],
+    [669358.7, 6610566.78],
+    [669358, 6610567.34],
+    [669357.86, 6610568.6],
+    [669358.28, 6610569.44],
+    [669358.84, 6610569.58],
+    [669359.26, 6610569.02],
+    [669359.68, 6610569.58],
+    [669360.38, 6610569.02],
+    [669361.22, 6610569.44],
+    [669361.64, 6610568.74],
+    [669361.5, 6610568.04],
+    [669362.34, 6610567.62],
+    [669362.62, 6610566.64],
+    [669363.18, 6610566.08],
+    [669363.32, 6610565.1],
+    [669364.16, 6610564.68],
+    [669364.3, 6610563.98],
+    [669365, 6610563.7],
+    [669365.14, 6610562.72],
+    [669365.7, 6610562.16],
+    [669365.42, 6610561.46]
+   ]
+  },
+  {
+   "packet": "D",
+   "uncertaintyPixels": [5, 8],
+   "note": "Terminal lobe of the possible diagonal group. The April crown and laser patch support an elevated tree and June shows its outer tip. Allow 5 px on the east edge against dark shade and 8 px at the rough bank. Its connection to the northwest is unresolved.",
+   "pointsEN": [
+    [669366.68, 6610560.34],
+    [669367.38, 6610560.2],
+    [669368.08, 6610559.36],
+    [669367.94, 6610558.52],
+    [669367.1, 6610558.1],
+    [669366.26, 6610558.1]
+   ]
+  }
+ ],
+ "patches": [
+  {
+   "bbox": [669408, 6611440, 669430, 6611461],
+   "laserSha256": "071ce947cc53b63570b3da83ac493deccdb1ab7e2c6846ead42ecca0c854ece8",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "d15b7da2b4a2453884af7d6621907537c28021520e686a72fcbca3a50c8d00d7",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "39b9ac11d4c646686c9e227ef64e7aa4dec2649e1557e544dfb7af4218995f3e",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "packet": "B",
+    "planeMetres": 5,
+    "sensitivityMetres": [3, 7],
+    "blockAnchor": [669418, 6611451],
+    "displacementPerMetre": [0.01, 0.14],
+    "registrationState": "filled",
+    "cellsInOutline": 44,
+    "cellsAtLeast3m": 35,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h17-tee-island",
+     "hole": 17,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "uncertaintyPixels": [3, 8],
+     "note": "Closed June envelope of the main central island clump only. Allow 3–5 px against bare rock on the east and south, 6–8 px on the shaded west and northwest. The textured green and pink lobes end against a smoother blue-black cast shadow. April imagery and laser support multiple adjoining crowns here, but the number still present in June cannot be resolved. The 2021 extension to the west near (190,220) has no comparable June foliage signature. A dark separation on the northeast and bare ground to the east exclude the detached crowns and the vegetated rock margin.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669417.5, 6611453.33],
+        [669417.86, 6611454.23],
+        [669418.49, 6611454.86],
+        [669418.94, 6611454.95],
+        [669419.39, 6611454.5],
+        [669419.84, 6611454.59],
+        [669420.38, 6611454.23],
+        [669420.92, 6611453.78],
+        [669421.19, 6611453.33],
+        [669422, 6611453.06],
+        [669422.45, 6611452.61],
+        [669422.99, 6611452.34],
+        [669423.35, 6611451.8],
+        [669423.17, 6611451.17],
+        [669422.72, 6611450.63],
+        [669422.63, 6611450.18],
+        [669422.27, 6611449.55],
+        [669422.09, 6611449.01],
+        [669421.64, 6611448.83],
+        [669421.19, 6611448.38],
+        [669420.56, 6611448.2],
+        [669419.93, 6611447.75],
+        [669418.94, 6611447.12],
+        [669418.4, 6611446.76],
+        [669417.86, 6611446.85],
+        [669417.41, 6611446.76],
+        [669416.51, 6611447.12],
+        [669416.15, 6611447.48],
+        [669415.61, 6611447.66],
+        [669415.52, 6611448.2],
+        [669415.16, 6611448.74],
+        [669415.25, 6611449.55],
+        [669414.98, 6611450.09],
+        [669415.16, 6611450.63],
+        [669415.52, 6611451.08],
+        [669415.79, 6611451.71],
+        [669416.24, 6611452.07],
+        [669416.6, 6611452.79],
+        [669417.05, 6611452.7],
+        [669417.5, 6611453.33]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 6.77,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 35
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [669553, 6611620, 669586, 6611650],
+   "laserSha256": "8061b624da53a4745885def73382a9491161f15f0fab09cace32589db853ffd9",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "b820b17959421d978c2d32fa09176d622b30c50d6b69e37319e76069c4a538d1",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "5bfe2901585dc0c69934d3b3bdb78da9ca2cddb0d70e7da471c73f1c2c31aaa2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "packet": "C",
+    "planeMetres": 12,
+    "sensitivityMetres": [3, 17],
+    "blockAnchor": [669564.5, 6611624],
+    "displacementPerMetre": [0.11, 0.16],
+    "registrationState": "filled",
+    "cellsInOutline": 166,
+    "cellsAtLeast3m": 143,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h04-central-roadside",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "uncertaintyPixels": [4, 10],
+     "note": "Central roadside group. Several June crowns meet around the upper and lower lobes. The April branches and distinct laser highs support their extent. A narrow break near x=116 separates the western row that runs out of frame. I read the northeast lobe as touching at about (220,84), the least certain contact. Allow 4–6 px against the road and dark gaps, 7–10 px where southern foliage meets lower vegetation and at the narrow contacts. The June registration field is filled here.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669559.24, 6611634.44],
+        [669559.8, 6611635.28],
+        [669560.36, 6611635.84],
+        [669560.08, 6611636.54],
+        [669560.92, 6611636.96],
+        [669561.2, 6611637.8],
+        [669562.18, 6611637.66],
+        [669562.88, 6611638.36],
+        [669563.58, 6611638.08],
+        [669564.28, 6611638.64],
+        [669564.56, 6611639.48],
+        [669564.28, 6611640.04],
+        [669564.98, 6611640.74],
+        [669565.26, 6611641.58],
+        [669565.82, 6611641.86],
+        [669565.54, 6611642.56],
+        [669566.38, 6611643.12],
+        [669566.94, 6611642.84],
+        [669567.64, 6611642],
+        [669568.48, 6611641.86],
+        [669568.9, 6611641.16],
+        [669569.88, 6611640.46],
+        [669569.88, 6611639.76],
+        [669569.46, 6611639.34],
+        [669570.02, 6611638.64],
+        [669570.72, 6611638.36],
+        [669571.7, 6611638.64],
+        [669572.26, 6611638.78],
+        [669573.1, 6611638.22],
+        [669573.52, 6611637.66],
+        [669573.8, 6611638.22],
+        [669574.08, 6611639.06],
+        [669573.94, 6611639.9],
+        [669574.78, 6611640.32],
+        [669575.06, 6611641.16],
+        [669575.76, 6611641.3],
+        [669576.46, 6611642],
+        [669577.3, 6611642.14],
+        [669577.86, 6611641.58],
+        [669578.7, 6611641.86],
+        [669579.26, 6611641.02],
+        [669579.12, 6611640.32],
+        [669579.82, 6611639.76],
+        [669579.68, 6611638.78],
+        [669579.26, 6611638.36],
+        [669578.84, 6611637.52],
+        [669578.28, 6611637.38],
+        [669578.14, 6611636.68],
+        [669577.44, 6611636.12],
+        [669576.74, 6611636.26],
+        [669576.18, 6611636.68],
+        [669575.62, 6611636.54],
+        [669575.2, 6611636.96],
+        [669574.22, 6611636.82],
+        [669573.8, 6611636.4],
+        [669573.94, 6611635.7],
+        [669574.64, 6611635.28],
+        [669574.92, 6611634.58],
+        [669575.34, 6611634.02],
+        [669575.2, 6611633.32],
+        [669574.5, 6611632.9],
+        [669574.08, 6611632.2],
+        [669573.38, 6611632.06],
+        [669572.4, 6611631.22],
+        [669572.82, 6611630.38],
+        [669572.4, 6611629.68],
+        [669572.54, 6611628.84],
+        [669571.7, 6611628.42],
+        [669571.84, 6611627.58],
+        [669571.14, 6611626.88],
+        [669570.3, 6611626.32],
+        [669569.6, 6611626.88],
+        [669568.48, 6611626.74],
+        [669568.06, 6611627.44],
+        [669568.06, 6611628.14],
+        [669567.22, 6611628.42],
+        [669566.52, 6611628.56],
+        [669565.82, 6611628.28],
+        [669565.12, 6611628.7],
+        [669564.42, 6611628.84],
+        [669564.56, 6611629.54],
+        [669565.26, 6611630.24],
+        [669565.68, 6611630.94],
+        [669565.12, 6611631.64],
+        [669564.42, 6611631.22],
+        [669564.14, 6611630.66],
+        [669563.44, 6611630.94],
+        [669562.6, 6611631.22],
+        [669562.04, 6611630.8],
+        [669561.9, 6611631.64],
+        [669560.92, 6611631.5],
+        [669560.36, 6611632.2],
+        [669559.8, 6611632.48],
+        [669560.08, 6611633.04],
+        [669559.52, 6611633.32],
+        [669559.24, 6611634.44]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 16.46,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 143
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [669328, 6610558, 669348, 6610577],
+   "laserSha256": "c2fd7e8fc618a0f3d28dfaf56c414433216e6a2c4e5f5e506934649d5912c62a",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "0c7663a2d86d19cd9d72232cfbf7e0e8a5db3184d86e11e5aae13f72a3212e53",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "6882b453db36884dcaf875dd7cc31c63c80efe85770884191b7accef96f818fe",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "packet": "D",
+    "planeMetres": 4,
+    "sensitivityMetres": [3, 6],
+    "blockAnchor": [669357, 6610560],
+    "displacementPerMetre": [-0.05, 0.25],
+    "registrationState": "measured",
+    "cellsInOutline": 19,
+    "cellsAtLeast3m": 1,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h14-bank-southeast",
+     "hole": 14,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "uncertaintyPixels": [4, 7],
+     "note": "Three adjacent small crowns just southeast of the pair. Three distinct April shadows and tree tops and an elongated laser return back the June lobes. A dark gap separates the pair. Allow 4 px on the west against shade and 6–7 px along the lower edge where small shoots on the bank obscure the boundary.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669334.9, 6610566.78],
+        [669335.18, 6610567.34],
+        [669335.88, 6610567.34],
+        [669336.3, 6610568.32],
+        [669337.14, 6610568.74],
+        [669337.98, 6610568.46],
+        [669338.4, 6610567.76],
+        [669338.96, 6610568.04],
+        [669339.24, 6610569.02],
+        [669339.66, 6610569.44],
+        [669340.08, 6610570.56],
+        [669340.78, 6610570.98],
+        [669341.34, 6610570.56],
+        [669341.76, 6610569.44],
+        [669341.62, 6610568.46],
+        [669340.92, 6610567.9],
+        [669340.92, 6610567.06],
+        [669340.36, 6610566.36],
+        [669339.1, 6610566.36],
+        [669338.68, 6610565.66],
+        [669337.84, 6610565.1],
+        [669337, 6610564.82],
+        [669336.16, 6610565.38],
+        [669335.32, 6610565.38],
+        [669334.9, 6610566.08],
+        [669334.9, 6610566.78]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 3.08,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 1
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [669433, 6611756, 669454, 6611777],
+   "laserSha256": "93478fb7721b419344b246a4c695285d72d2d7b7838cd0f9c8562f890f3c18bd",
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "06eac849a1b4e283a33b54cb8d4ab4087e1a2442b913a4bf6361e7a117f28436",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1b9898d7ed4766220ae7e6451815d2fe5496e8fdf298c1ebad6292a8ecdf132b",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "reading": {
+    "packet": "H",
+    "planeMetres": 12,
+    "sensitivityMetres": [3, 14],
+    "blockAnchor": [669431, 6611766.5],
+    "displacementPerMetre": [0.04, -0.16],
+    "registrationState": "measured",
+    "cellsInOutline": 42,
+    "cellsAtLeast3m": 30,
+    "uncertainCells": 0
+   },
+   "features": [
+    {
+     "id": "h02-rock-pair",
+     "hole": 2,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "uncertaintyPixels": [4, 9],
+     "note": "Small pair on the rock beyond the east edge of the forest. Two June lobes correspond to adjoining 2021 laser highs and distinct April crown textures. The dark area on their west is predominantly cast shadow. The forest and the detached crown farther north are excluded. Allow 4–5 px against bare rock and 7–9 px where the west lobe fades into shade and the east edge meets grass.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [669439.7, 6611767.36],
+        [669439.98, 6611768.2],
+        [669440.54, 6611768.76],
+        [669440.68, 6611769.6],
+        [669441.38, 6611770.3],
+        [669441.94, 6611770.3],
+        [669442.64, 6611770.86],
+        [669443.34, 6611770.44],
+        [669444.04, 6611770.44],
+        [669444.6, 6611769.6],
+        [669444.88, 6611768.9],
+        [669445.58, 6611768.48],
+        [669446.14, 6611767.92],
+        [669446.84, 6611767.64],
+        [669446.98, 6611766.8],
+        [669447.4, 6611766.38],
+        [669447.12, 6611765.4],
+        [669446.84, 6611764.56],
+        [669446.14, 6611764],
+        [669446, 6611763.44],
+        [669445.44, 6611763.02],
+        [669444.6, 6611762.46],
+        [669443.76, 6611762.6],
+        [669443.34, 6611763.16],
+        [669443.06, 6611763.58],
+        [669442.5, 6611764],
+        [669441.66, 6611764],
+        [669441.1, 6611764.42],
+        [669440.4, 6611764.84],
+        [669440.12, 6611765.54],
+        [669439.56, 6611766.1],
+        [669439.7, 6611767.36]
+       ]
+      ]
+     },
+     "independentHeight": {
+      "p95Metres": 5.84,
+      "date": "2021-04-17",
+      "source": "95th percentile of the 1 m April laser maxima of at least 3 m in the June outline.",
+      "sampleCells": 30
+     }
+    }
+   ]
+  }
+ ],
+ "singleCheck": "E, F and G have a 36 pixel inset. Standalone source check only. They overlap historical plots. Do not pool with historical counts. Use all unambiguous single crowns supported by direct returns of 3 m or more within 2 m. Reserve a 4 m matching margin around ambiguous observations and any without height support.",
+ "singles": [
+  {
+   "id": "E",
+   "hole": 1,
+   "bbox": [669093.04, 6611552.04, 669145.96, 6611612.96],
+   "certain": [
+    {
+     "en": [669124.82, 6611609.74],
+     "nearbyPeak": 4.28,
+     "note": "Small isolated crown west of the road, clear in June with a separate westward shadow and an April tree and laser return. Centre within about 4 px."
+    },
+    {
+     "en": [669122.58, 6611596.44],
+     "nearbyPeak": 5.72,
+     "note": "Round pink June crown and long shadow on the grass. April branches and laser lobe confirm a tree clear of its neighbours. Centre within about 3 px."
+    },
+    {
+     "en": [669133.64, 6611594.76],
+     "nearbyPeak": 5.49,
+     "note": "Isolated June crown east of the road, casting across it. Separate April trunk shadow and laser return. Allow 4 px for shade on the western edge."
+    },
+    {
+     "en": [669119.36, 6611582.86],
+     "nearbyPeak": 6.3,
+     "note": "Broad isolated western crown, conspicuous June shadow, April branches and corresponding laser high. Centre within about 3 px."
+    },
+    {
+     "en": [669131.26, 6611581.32],
+     "nearbyPeak": 6.84,
+     "note": "Large red June crown east of the road with a broad road-crossing shadow. Strong distinct April tree and laser footprint. Centre within about 4 px."
+    },
+    {
+     "en": [669117.26, 6611569],
+     "nearbyPeak": 3.28,
+     "note": "Small separate red June crown, with shadow extending about 35 px from its centre and matching small April shadow and laser return. Height above 3 m is plausible from the shadow, less secure than for the larger crowns. Centre within about 4 px."
+    },
+    {
+     "en": [669126.08, 6611553.6],
+     "nearbyPeak": 5.37,
+     "note": "Fainter isolated crown near the lower inset, with a long branching shadow across the road and a separate April tree and laser footprint. Centre within about 5 px."
+    }
+   ],
+   "uncertain": [
+    {
+     "en": [669128.18, 6611567.46],
+     "nearbyPeak": 3.32,
+     "note": "Narrow branching shadow, older April evidence and a slim laser return suggest a tree, but very little red foliage is visible in June. A bare or damaged tree is possible. Allow 5–7 px."
+    },
+    {
+     "en": [669136.72, 6611608.2],
+     "nearbyPeak": 7.81,
+     "note": "A clear red June lobe and an April tree occur here. The June foliage and older laser footprint appear to touch the larger crown to the northeast, so this is doubtful as a free-standing tree. Allow 5 px."
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "hole": 8,
+   "bbox": [669163.04, 6610618.04, 669223.96, 6610675.96],
+   "certain": [
+    {
+     "en": [669204.76, 6610641.66],
+     "nearbyPeak": 5.38,
+     "note": "Large isolated red June crown with long cast shadow across the channel, one dominant older laser high and matching April tree. Centre within about 3 px."
+    },
+    {
+     "en": [669186.56, 6610627.38],
+     "nearbyPeak": 3.86,
+     "note": "Smaller, darker crown at the southwest end, distinct from the channel shadow. A separate tree and cast shadow appear in April with a clear laser return. The June edge is diffuse on the southeast. Allow 4–6 px."
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "id": "G",
+   "hole": 12,
+   "bbox": [668549.04, 6610722.04, 668572.96, 6610752.96],
+   "certain": [],
+   "uncertain": [
+    {
+     "en": [668562.76, 6610734.34],
+     "nearbyPeak": 3.4,
+     "note": "One clearly isolated June canopy, centred to about 5 px, with a substantial westward shadow. Height above 3 m is plausible given the 3.47 m source median and shadow. Two touching June lobes near (122,180) and (144,161) correspond to two April shadow tips and two laser highs. It could be a forked tree or a close pair, so the single-tree interpretation is uncertain."
+    }
+   ]
+  }
+ ]
+}

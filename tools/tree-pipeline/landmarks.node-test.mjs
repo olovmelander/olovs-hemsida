@@ -3,8 +3,8 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { applyGroupReviews, groupPatch, groupTops } from './crown-groups.mjs';
-import { verifyPlayerPlacements } from '../../packages/course-workflow/tree-admission.mjs';
+import { applyCrownFits, applyGroupReviews, groupPatch, groupTops } from './crown-groups.mjs';
+import { scoredPlayerCounts, verifyLaterGroundPlacements, verifyPlayerPlacements } from '../../packages/course-workflow/tree-admission.mjs';
 import { findIsolatedCrowns } from './find-isolated-crowns.mjs';
 import { loadGround } from '../../packages/course-workflow/audit.mjs';
 import { digest, fileDigest, inventory, writeJson } from '../../packages/course-workflow/io.mjs';
@@ -13,6 +13,35 @@ import { loadGroundConfig } from './config.mjs';
 import { promote } from '../../packages/course-workflow/promote.mjs';
 import { assetReferenceForChunk, readChunk, writeCanonicalJsonChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { assertCompiledLandmarks, measureLandmarks, treeLandmarks } from './landmarks.mjs';
+
+test('reviewed groups can use a photographed spread and a small dated laser peak without changing the detector', () => {
+  const prior = { id: 'existing', decision: 'add', source: 'detector', easting: 3, northing: 4, objectHeightMetres: 5, radiusMetres: 2, evidence: {} };
+  const spread = { id: prior.id, peakENH: [3, 4, 5], laserRadiusMetres: 2, areaM2: Math.PI * 9 };
+  const low = { id: 'next', peakENH: [6, 7, 1.65], boxEN: [5, 6, 7, 8], type: 'conifer', areaM2: 1.2544 };
+  const site = { bbox: [0, 0, 10, 10], note: 'Two distinct silhouettes.', photos: [{date: '2021-04-18'}, {date: '2025-06-14'}], trees: [spread, low] };
+  const source = {
+    points: { count: 3, easting: [5.5, 6, 7], northing: [7, 7, 7], hag: [1.01, 1.649, 12] },
+    verifySite: (entry, tops) => { assert.equal(entry, site); assert.equal(tops.length, 2); },
+    nextId: () => 'next', baseAt: () => 14.222, playOf: () => 'near'
+  };
+  const rows = [structuredClone(prior)];
+  const added = applyCrownFits([site], rows, source);
+  assert.equal(rows[0].radiusMetres, 3);
+  assert.equal(rows[0].objectHeightMetres, 5);
+  assert.deepEqual(added, [rows[1]]);
+  assert.equal(rows[1].heightRH2000, 14.222);
+  assert.equal(rows[1].radiusMetres, 0.63);
+  assert.equal(rows[1].type, 'conifer');
+  const rerun = (params = {}, trees = site.trees) => applyCrownFits([{ ...site, trees }], [structuredClone(prior)],
+    { ...source, verifySite() {}, ...params });
+  assert.throws(() => rerun({ nextId: () => 'later' }), /identity changed/);
+  assert.throws(() => rerun({ baseAt: () => null }), /invalid ground/);
+  assert.throws(() => rerun({}, [{ ...spread, laserRadiusMetres: 4 }]), /detector crown changed/);
+  assert.throws(() => rerun({}, [spread, spread]), /duplicate/);
+  assert.throws(() => rerun({}, [{ ...low, peakENH: [6, 7, 2] }]), /laser peak changed/);
+  assert.throws(() => rerun({ verifySite() { throw Error('changed photos'); } }), /changed photos/);
+  assert.equal(rerun({}, [{ ...low, areaM2: undefined }])[0].radiusMetres, 1.5);
+});
 
 test('a tree can satisfy only one independently confirmed crown and poles stay clear', () => {
   const at = (id, expect, easting) => ({ id, expect, easting, northing: 0 });
@@ -269,4 +298,45 @@ test('release replays the locked placements of both players and checks the unrou
   assert.throws(verify, /counts differ/);
   benchmark.results[ids[0]].unseen = { tp: 27, extra: 0, missed: 4 };
   assert.throws(verify, /miss the release threshold/);
+});
+
+test('a ground the owner released after its round was scored draws no worse on the scored plots', () => {
+  const id = 'plot',
+    ids = ['player-detailed:test', 'player-map:test'];
+  const ctx = { round: { evaluationRole: 'unseen' }, config: { courseSlugs: ['test'] } };
+  const at = (i) => ({ easting: i * 10 + 5, northing: 5, height: 10, radius: 2 });
+  const reference = {
+    windows: { windows: [{ id, role: 'unseen', bbox: [0, 0, 120, 10] }] },
+    ambiguity: [],
+    crowns: [0, 1, 2, 3].map((i) => ({ ...at(i), id: String(i), window: id, scored: true, heightMetres: 10 }))
+  };
+  /* as scored: three of four found, one missed, two drawn where no tree was marked */
+  const scored = { tp: 3, missed: 1, extra: 2 };
+  const benchmark = {
+    playerPopulation: { methods: ids, sha256: 'frozen' },
+    results: Object.fromEntries(ids.map((n) => [n, { unseen: { ...scored, precision: 0.6, recall: 0.75 } }]))
+  };
+  assert.deepEqual(
+    scoredPlayerCounts(ctx, benchmark).map(({ name, tp, missed, extra }) => ({ name, tp, missed, extra })),
+    ids.map((name) => ({ name, ...scored }))
+  );
+  const draw = (trees) => ({ methods: Object.fromEntries(ids.map((n) => [n, new Map([[id, trees.map(at)]])])), names: ids, sha256: 'reviewed since' });
+  const verify = (trees) => () => verifyLaterGroundPlacements(ctx, reference, draw(trees), benchmark);
+  assert.doesNotThrow(verify([0, 1, 2, 8, 9]), 'the same score on another population');
+  assert.doesNotThrow(verify([0, 1, 2, 3, 9]), 'one more found and one fewer extra');
+  assert.throws(verify([0, 1, 8, 9]), /draws worse on the scored plots/, 'a tree fewer found');
+  assert.throws(verify([0, 1, 2, 7, 8, 9]), /draws worse on the scored plots/, 'one more extra');
+  assert.throws(() => verifyLaterGroundPlacements(ctx, reference, { ...draw([0, 1, 2, 8, 9]), names: [ids[0]] }, benchmark), /sample both staged player populations/);
+  const unscored = { ...benchmark, results: { [ids[0]]: benchmark.results[ids[0]] } };
+  assert.throws(() => verifyLaterGroundPlacements(ctx, reference, draw([0, 1, 2, 8, 9]), unscored), /holds no player score/);
+  /* a typed benchmark also pins the whole-population replay */
+  const typed = { ...benchmark, playerPopulation: { ...benchmark.playerPopulation, typedSha256: 'typed' } };
+  assert.throws(() => scoredPlayerCounts(ctx, typed), /holds no player score/);
+  typed.legacyPlayerResults = Object.fromEntries(ids.map((n) => [n, { unseen: scored }]));
+  const named = (trees, stands = []) => {
+    const rows = [...trees.map((i) => ({ ...at(i), kind: 'individual', id: 'tree-' + i })), ...stands.map((i) => ({ ...at(i), kind: 'stand', id: 'stand-' + i }))];
+    return { methods: Object.fromEntries(ids.map((n) => [n, new Map([[id, rows]])])), names: ids, sha256: 'reviewed since' };
+  };
+  assert.doesNotThrow(() => verifyLaterGroundPlacements(ctx, reference, named([0, 1, 2, 8, 9]), typed));
+  assert.throws(() => verifyLaterGroundPlacements(ctx, reference, named([0, 1, 2, 8, 9], [10]), typed), /draws worse on the scored plots/, 'a wood tree drawn in the open where none was scored');
 });

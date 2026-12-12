@@ -660,11 +660,14 @@ function sourceIdFor(campaigns, easting, northing) {
  * `rows` from parseCandidateCsv; `scope` [minE, minN, maxE, maxN] on finest
  * tile edges; `residual` { raster (createRaster, the canopy model the review
  * used), labels (Int32Array, >= 0 where a detected or recovered crown claims
- * the cell) }.
+ * the cell) }. `surveyedRecords`: the review's own retained surveyed trees
+ * (the candidates stage's surveyed-records.json), for a tree surveyed after
+ * the baseline generation was published; a surveyed row restates the baseline's
+ * record where it has one, and otherwise one of these.
  */
 export async function compileReviewedVegetation({
   groundId, observedOn, campaigns, rows, scope, residual, geometry, ground, readAsset,
-  review, zones = PROVISIONAL_ZONES, standCellMetres = STAND_CELL_METRES, canopyThresholdMetres = 3,
+  review, surveyedRecords = [], zones = PROVISIONAL_ZONES, standCellMetres = STAND_CELL_METRES, canopyThresholdMetres = 3,
 }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn || '')) throw new Error('observedOn must be YYYY-MM-DD');
   if (!review || /^HARNESS/.test(review)) throw new Error('a reviewed import needs its review statement');
@@ -686,6 +689,11 @@ export async function compileReviewedVegetation({
   }
   const surveyedById = new Map(replacedRecords.filter(record => isSurveyedFairwayTree(record) || isSurveyedIsolatedCrown(record))
     .map(record => [record.id, record]));
+  for (const record of surveyedRecords) {
+    if (!(isSurveyedFairwayTree(record) || isSurveyedIsolatedCrown(record)) || record.groundId !== groundId || !parseTreeId(record.id))
+      throw new Error(`${record?.id}: a retained surveyed record must be a surveyed tree of ${groundId}`);
+    if (!surveyedById.has(record.id)) surveyedById.set(record.id, record);
+  }
   const retainedIds = new Set(retainedRecords.map(record => record.id));
   const seen = new Set();
   const records = [];
@@ -929,7 +937,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (groundId && outDir && flag('reviewed')) {
     /* the reviewed import: --reviewed <candidates.csv> --scope minE,minN,maxE,maxN
        --residual-chm <float32.bin> --residual-labels <int32.bin> (each with a .json
-       sidecar beside it) --review "<statement>" [--campaigns <inventory>] */
+       sidecar beside it) --review "<statement>" [--campaigns <inventory>]
+       [--surveyed <surveyed-records.json>] */
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
     const dataDir = path.join(root, 'geo_data/course-v2', groundId);
     const campaigns = JSON.parse(fs.readFileSync(path.resolve(root, flag('campaigns', path.join(dataDir, 'acquisition/laser-campaigns.json'))), 'utf8'));
@@ -954,6 +963,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       residual: { raster, labels: labels.values },
       geometry: loadGroundGeometry(dataDir, groundId), ground, readAsset,
       review: flag('review'),
+      surveyedRecords: flag('surveyed') ? JSON.parse(fs.readFileSync(path.resolve(root, flag('surveyed')), 'utf8')).records : [],
     });
     writeCompilation(outDir, result);
     console.log(JSON.stringify(result.evidence, null, 2));

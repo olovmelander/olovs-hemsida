@@ -65,7 +65,7 @@ import { CONFLICTING_CANOPY, OPEN_GROUND, UNRESOLVED_CANOPY, SURVEYED_OR_SPARSE,
 import { readWoodlandAreas, woodlandAt, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { REVIEWED_PLACED_DECISIONS } from '../../packages/course-v2/vegetation/compile-vegetation.mjs';
 import { retainedSurvey } from './retained-survey.mjs';
-import { applyGroupReviews, groupPatch, sha256 } from './crown-groups.mjs';
+import { applyCrownFits, applyGroupReviews, groupPatch, sha256 } from './crown-groups.mjs';
 import { groupPhotos } from './crown-group-panels.mjs';
 import { writeReceipt } from './receipts.mjs';
 
@@ -148,8 +148,8 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const groupFile = groupReviewFile ?? ctx.reviewFile(ctx.sampleFile('crown-group-review'));
   if (groupReviewFile && !fs.existsSync(groupFile)) throw Error('Crown group review missing: ' + groupFile);
   const groupInputs = [];
-  if (fs.existsSync(groupFile)) {
-    const review = JSON.parse(fs.readFileSync(groupFile));
+  const review = fs.existsSync(groupFile) ? JSON.parse(fs.readFileSync(groupFile)) : undefined;
+  if (review !== undefined) {
     groupInputs.push(groupFile, ctx.reviewFile('relief-displacement.json'));
     applyGroupReviews(detected, chm, review, { groundId: ctx.groundId, detectorSha256: sha256(fs.readFileSync(lockPath)),
       photos: (bbox, tops) => groupPhotos(ctx, bbox, tops).map(photo => photo.pin) });
@@ -416,7 +416,7 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
   const bankRule = ctx.config.holds.bank || null;
   const holdReviewPath = ctx.reviewFile('hold-review.json');
   const holdReview = fs.existsSync(holdReviewPath) ? JSON.parse(fs.readFileSync(holdReviewPath, 'utf8')) : { decisions: {} };
-  for (const decision of Object.values(holdReview.decisions)) {
+  for (const decision of [...Object.values(holdReview.decisions), ...Object.values(fellingReview.decisions)]) {
     if (decision.patchSha256) {
       if (!Array.isArray(decision.photos)) throw Error('Reviewed laser segment requires its dated photographs');
       if (groupPatch(chm, detected.labels, decision.bbox).digest !== decision.patchSha256)
@@ -691,6 +691,22 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
       play: record.play ?? playOf(record.easting, record.northing), type: record.subtype ?? 'unknown',
       typeConfidence: record.typeConfidence ?? null, evidence: { observation: crown.id, baselineManifest } });
   }
+  if (review?.fits) {
+    const additions = applyCrownFits(review.fits, out, {
+      points, playOf, nextId: () => treeId(ctx.groundId, ++sequence),
+      verifySite(site, tops) {
+        if (groupPatch(chm, detected.labels, site.bbox).digest !== site.patchSha256 ||
+            !isDeepStrictEqual(site.photos, groupPhotos(ctx, site.bbox, tops).map(p => p.pin)))
+          throw Error('Crown review laser, photos or registration changed at ' + site.bbox);
+      },
+      baseAt(e, n) {
+        if (!inInner(e, n) || HOLDING.has(surfaceAt(e, n)) || woodlandAt(areas, e, n))
+          throw Error('Reviewed recovery conflicts with mapped ground at ' + [e, n]);
+        return lookup.heightAt(e, n);
+      }
+    });
+    for (const tree of additions) sparseClaims.push({ ...tree, claim: SURVEYED_OR_SPARSE, unclaimedOnly: true });
+  }
   /* counts */
   const count = (list, key) => list.reduce((a, t) => { const k = key(t); a[k] = (a[k] || 0) + 1; return a; }, {});
   const placed = out.filter(t => ['retain', 'adjust', 'add'].includes(t.decision));
@@ -724,8 +740,15 @@ export function buildCandidates(ctx, { groupReviewFile = null, woodlandReviewFil
     unresolved: { sparseLaserWithoutPhotoCrown: sparseUnresolved.length, photoOnlyCanopy: photoOnly.length },
     elapsedSeconds: round((performance.now() - started) / 1000, 1),
   };
-  const files = { summary: ctx.reviewFile('candidates-summary.json'), csv: ctx.reviewFile('candidates.csv'), unresolved: ctx.reviewFile('unresolved.json'), outlines: path.join(ctx.paths.candidates, 'candidates-outlines.geojson'), full: path.join(ctx.paths.candidates, 'candidates-full.json'), felling: path.join(ctx.paths.candidates, 'felling-screen.json'), poles: path.join(ctx.paths.candidates, 'pole-screen.json'), holds: path.join(ctx.paths.candidates, 'hold-screen.json'), residualChm: path.join(ctx.paths.rasters, 'residual-chm-050.bin'), residualLabels: path.join(ctx.paths.rasters, 'residual-labels-050.bin') };
+  const files = { summary: ctx.reviewFile('candidates-summary.json'), csv: ctx.reviewFile('candidates.csv'), unresolved: ctx.reviewFile('unresolved.json'), outlines: path.join(ctx.paths.candidates, 'candidates-outlines.geojson'), full: path.join(ctx.paths.candidates, 'candidates-full.json'), felling: path.join(ctx.paths.candidates, 'felling-screen.json'), poles: path.join(ctx.paths.candidates, 'pole-screen.json'), holds: path.join(ctx.paths.candidates, 'hold-screen.json'), residualChm: path.join(ctx.paths.rasters, 'residual-chm-050.bin'), residualLabels: path.join(ctx.paths.rasters, 'residual-labels-050.bin'), surveyed: ctx.reviewFile('surveyed-records.json') };
   fs.writeFileSync(files.summary, JSON.stringify(summary, null, 2) + '\n');
+  /* committed: the surveyed trees the table retains, as the population's chunks record them (without the tile
+     the population reader notes beside each). A ground whose published
+     baseline predates their survey pins this file in production.json (vegetation.reviewed.surveyed), so the
+     reviewed import can restate them. */
+  if (retained.entries.length) fs.writeFileSync(files.surveyed, JSON.stringify({ schemaVersion: 1, kind: 'retained-surveyed-tree-records', groundId: ctx.groundId,
+    populationGroundManifest: baselineManifest, records: retained.entries.map(({ record: { tile, ...record } }) => record).sort((a, b) => a.id.localeCompare(b.id)) }, null, 1) + '\n');
+  else fs.rmSync(files.surveyed, { force: true });
   /* committed: a compact CSV (a QGIS delimited-text layer in EPSG:3006);
      ignored cache: the full records with evidence and crown outlines, and
      the same layer as GeoJSON with outlines */
@@ -824,25 +847,18 @@ export function fitLogistic(rows) {
   return { w0, w1, n: rows.length };
 }
 
-/** The interpreter's verdict for a screened crown: exact key first, else the nearest reviewed position within 2 m. */
-/** A hold-review verdict for a crown: its exact key, else a reviewed position within 0.5 m (crowns stand closer than the 2 m the screens allow). */
+/** Held crowns can be closer together than the 2 m used by the other screens. */
 export function heldVerdict(review, { easting, northing }) {
-  const exact = review.decisions[`${easting.toFixed(1)}_${northing.toFixed(1)}`];
-  if (exact && (!exact.photos || (exact.easting === easting && exact.northing === northing))) return exact;
-  let best = null, distance = 0.5;
-  for (const verdict of Object.values(review.decisions)) {
-    if (verdict.photos) continue;
-    const d = Math.hypot(verdict.easting - easting, verdict.northing - northing);
-    if (d <= distance) { distance = d; best = verdict; }
-  }
-  return best;
+  return reviewedVerdict(review, easting, northing, 0.5);
 }
 
-export function reviewedVerdict(review, easting, northing) {
+/** A photo-pinned review belongs only to its exact position, even inside a rounded key. */
+export function reviewedVerdict(review, easting, northing, distance = 2) {
   const exact = review.decisions[`${easting.toFixed(1)}_${northing.toFixed(1)}`];
-  if (exact) return exact;
-  let best = null, distance = 2;
+  if (exact && (!exact.photos || (exact.easting === easting && exact.northing === northing))) return exact;
+  let best = null;
   for (const verdict of Object.values(review.decisions)) {
+    if (verdict.photos) continue;
     const d = Math.hypot(verdict.easting - easting, verdict.northing - northing);
     if (d <= distance) { distance = d; best = verdict; }
   }
@@ -899,7 +915,7 @@ export async function run(ctx, options = {}) {
   const f = built.files;
   writeReceipt(ctx, 'candidates', {
     inputs: built.inputs.filter(file => fs.existsSync(file)),
-    outputs: [f.csv, f.summary, f.unresolved, f.full, f.outlines, f.felling, ...(ctx.config.holds.poleLike ? [f.poles] : []),
+    outputs: [f.csv, f.summary, f.unresolved, ...(fs.existsSync(f.surveyed) ? [f.surveyed] : []), f.full, f.outlines, f.felling, ...(ctx.config.holds.poleLike ? [f.poles] : []),
       ...[f.residualChm, f.residualLabels, f.detectorLabels].flatMap(file => [file, file.replace(/\.bin$/, '.json')])],
     perRound: false,
     result: { round: ctx.round.id, ...(built.groupReviewFile ? { groupReview: ctx.rel(built.groupReviewFile) } : {}), ...(built.woodlandReviewFile ? { woodlandReview: ctx.rel(built.woodlandReviewFile) } : {}), byDecision: built.summary.candidates.byDecision, placedByType: built.summary.candidates.placedByType, fellingScreen: built.summary.fellingScreen, poleScreen: built.summary.poleScreen ?? null },

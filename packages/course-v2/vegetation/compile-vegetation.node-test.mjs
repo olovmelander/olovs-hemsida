@@ -424,6 +424,24 @@ test('the reviewed import publishes decided trees with their type and play zone,
   assert.deepEqual((await retain(retainedRow)).records, [surveyed]);
   await assert.rejects(() => retain({ ...retainedRow, easting: retainedRow.easting + 1 }), /differs from the baseline/);
   await assert.rejects(() => retain({ ...retainedRow, id: rows[1].id }), /differs from the baseline/);
+  // A tree surveyed after the baseline was published comes from the review's own retained records.
+  const later = (row, surveyedRecords) => compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [row],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground, readAsset, review: 'reviewed candidates (test)', surveyedRecords,
+  });
+  await assert.rejects(() => later(retainedRow, []), /differs from the baseline/);
+  assert.deepEqual((await later(retainedRow, [surveyed])).records, [surveyed]);
+  await assert.rejects(() => later({ ...retainedRow, radiusMetres: retainedRow.radiusMetres + 1 }, [surveyed]), /differs from the baseline/);
+  await assert.rejects(() => later(retainedRow, [conifer]), /must be a surveyed tree/);
+  await assert.rejects(() => later(retainedRow, [{ ...surveyed, groundId: 'another-ground' }]), /must be a surveyed tree/);
+  // The baseline's own surveyed record wins over a pinned one with the same identity.
+  assert.deepEqual((await compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [retainedRow],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground: surveyGround, readAsset: url => url === surveyChunk.reference.url ? surveyChunk.bytes : readAsset(url),
+    review: 'reviewed candidates (test)', surveyedRecords: [{ ...surveyed, radiusMetres: surveyed.radiusMetres + 2 }],
+  })).records, [surveyed]);
   /* an optional species column: a measured pine or spruce refines a conifer, and the chunk says so */
   const { TREE_SPECIES_FEATURE } = await import('../object-registry.mjs');
   const withSpecies = csv.split('\n').map((line, i) => (i === 0 ? `${line},species` : line ? `${line},${i === 1 ? 'pine' : ''}` : line)).join('\n');

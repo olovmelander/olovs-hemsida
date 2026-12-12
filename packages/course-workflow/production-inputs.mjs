@@ -31,7 +31,8 @@ export function loadProduction(root, groundId) {
   const reviewed = config.vegetation?.reviewMode === 'reviewed-candidates-v1';
   keys(config.vegetation, ['directory', 'campaigns', 'evidence', 'reviewMode', 'observedOn', 'reviewNote', ...(reviewed ? ['reviewed'] : []), ...(!reviewed && config.vegetation.identityBaseline ? ['identityBaseline'] : []), ...(!reviewed && config.vegetation.isolatedCrowns ? ['isolatedCrowns'] : [])], 'vegetation');
   if (reviewed) {
-    keys(config.vegetation.reviewed, ['candidates', 'residualChm', 'residualLabels', 'scope', 'review'], 'vegetation.reviewed');
+    /* surveyed: the review's retained surveyed trees, when they were surveyed after the baseline generation */
+    keys(config.vegetation.reviewed, ['candidates', 'residualChm', 'residualLabels', 'scope', 'review', ...(config.vegetation.reviewed?.surveyed ? ['surveyed'] : [])], 'vegetation.reviewed');
     const scope = config.vegetation.reviewed.scope;
     assert(Array.isArray(scope) && scope.length === 4 && scope.every(Number.isFinite) && scope[0] < scope[2] && scope[1] < scope[3], 'vegetation.reviewed.scope must be [minE, minN, maxE, maxN]');
     assert(typeof config.vegetation.reviewed.review === 'string' && config.vegetation.reviewed.review.length > 20, 'vegetation.reviewed.review must state the review');
@@ -84,7 +85,7 @@ export function readPinned(root, reference) { return JSON.parse(fs.readFileSync(
 export function inputReferences(ctx) {
   const c = ctx.config;
   const reviewed = c.vegetation.reviewMode === 'reviewed-candidates-v1'
-    ? [c.vegetation.reviewed.candidates, c.vegetation.reviewed.residualChm, c.vegetation.reviewed.residualLabels] : [];
+    ? [c.vegetation.reviewed.candidates, c.vegetation.reviewed.residualChm, c.vegetation.reviewed.residualLabels, c.vegetation.reviewed.surveyed] : [];
   return [c.baselineGround, c.vegetation.identityBaseline, c.vegetation.isolatedCrowns, c.terrain.evidence, c.vegetation.campaigns, c.vegetation.evidence, ...reviewed,
     ...c.courses.flatMap(x => [x.model, x.card, x.heightfields, x.cover, ...Object.values(x.sidecars)].filter(Boolean)),
     ...c.mappingEvidence, c.review.acquisition].filter(Boolean);

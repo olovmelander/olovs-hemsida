@@ -1,0 +1,190 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-species-mix",
+ "groundId": "tjusta",
+ "reviewId": "review-2026-12-06",
+ "note": "placed records by type; unknown records and the stand field take the runtime's own mix (the course rule or the engine's conifer-led background), so counts are not what the player draws: the owner checks screenshots. Holes with at least 10 near-play records and a broadleaf share above 0.3 are flagged.",
+ "byZone": {
+  "near": {
+   "conifer": 1758,
+   "broadleaf": 209,
+   "unknown": 922,
+   "total": 2889,
+   "broadleafShare": 0.072
+  },
+  "woodland": {
+   "conifer": 7214,
+   "broadleaf": 836,
+   "unknown": 3080,
+   "total": 11130,
+   "broadleafShare": 0.075
+  }
+ },
+ "byHole": [
+  {
+   "course": "tjusta",
+   "hole": 1,
+   "conifer": 44,
+   "broadleaf": 6,
+   "unknown": 67,
+   "total": 117,
+   "broadleafShare": 0.051
+  },
+  {
+   "course": "tjusta",
+   "hole": 2,
+   "conifer": 96,
+   "broadleaf": 5,
+   "unknown": 93,
+   "total": 194,
+   "broadleafShare": 0.026
+  },
+  {
+   "course": "tjusta",
+   "hole": 3,
+   "conifer": 78,
+   "broadleaf": 12,
+   "unknown": 98,
+   "total": 188,
+   "broadleafShare": 0.064
+  },
+  {
+   "course": "tjusta",
+   "hole": 4,
+   "conifer": 146,
+   "broadleaf": 13,
+   "unknown": 99,
+   "total": 258,
+   "broadleafShare": 0.05
+  },
+  {
+   "course": "tjusta",
+   "hole": 5,
+   "conifer": 25,
+   "broadleaf": 19,
+   "unknown": 83,
+   "total": 127,
+   "broadleafShare": 0.15
+  },
+  {
+   "course": "tjusta",
+   "hole": 6,
+   "conifer": 40,
+   "broadleaf": 7,
+   "unknown": 58,
+   "total": 105,
+   "broadleafShare": 0.067
+  },
+  {
+   "course": "tjusta",
+   "hole": 7,
+   "conifer": 94,
+   "broadleaf": 45,
+   "unknown": 199,
+   "total": 338,
+   "broadleafShare": 0.133
+  },
+  {
+   "course": "tjusta",
+   "hole": 8,
+   "conifer": 117,
+   "broadleaf": 9,
+   "unknown": 39,
+   "total": 165,
+   "broadleafShare": 0.055
+  },
+  {
+   "course": "tjusta",
+   "hole": 9,
+   "conifer": 253,
+   "broadleaf": 6,
+   "unknown": 70,
+   "total": 329,
+   "broadleafShare": 0.018
+  },
+  {
+   "course": "tjusta",
+   "hole": 10,
+   "conifer": 138,
+   "broadleaf": 19,
+   "unknown": 62,
+   "total": 219,
+   "broadleafShare": 0.087
+  },
+  {
+   "course": "tjusta",
+   "hole": 11,
+   "conifer": 502,
+   "broadleaf": 8,
+   "unknown": 32,
+   "total": 542,
+   "broadleafShare": 0.015
+  },
+  {
+   "course": "tjusta",
+   "hole": 12,
+   "conifer": 124,
+   "broadleaf": 7,
+   "unknown": 26,
+   "total": 157,
+   "broadleafShare": 0.045
+  },
+  {
+   "course": "tjusta",
+   "hole": 13,
+   "conifer": 129,
+   "broadleaf": 34,
+   "unknown": 57,
+   "total": 220,
+   "broadleafShare": 0.155
+  },
+  {
+   "course": "tjusta",
+   "hole": 14,
+   "conifer": 134,
+   "broadleaf": 12,
+   "unknown": 30,
+   "total": 176,
+   "broadleafShare": 0.068
+  },
+  {
+   "course": "tjusta",
+   "hole": 15,
+   "conifer": 79,
+   "broadleaf": 17,
+   "unknown": 141,
+   "total": 237,
+   "broadleafShare": 0.072
+  },
+  {
+   "course": "tjusta",
+   "hole": 16,
+   "conifer": 245,
+   "broadleaf": 18,
+   "unknown": 192,
+   "total": 455,
+   "broadleafShare": 0.04
+  },
+  {
+   "course": "tjusta",
+   "hole": 17,
+   "conifer": 2,
+   "broadleaf": 9,
+   "unknown": 17,
+   "total": 28,
+   "broadleafShare": 0.321
+  },
+  {
+   "course": "tjusta",
+   "hole": 18,
+   "conifer": 11,
+   "broadleaf": 11,
+   "unknown": 29,
+   "total": 51,
+   "broadleafShare": 0.216
+  }
+ ],
+ "flagged": [
+  "tjusta hole 17: 9 of 28 near-play records typed broadleaf (32%)"
+ ]
+}

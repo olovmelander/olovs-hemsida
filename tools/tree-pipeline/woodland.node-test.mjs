@@ -8,7 +8,12 @@ import { qualificationCanopy, qualificationSource, verifyWoodlandFindings } from
 import { readWoodlandAreas, reviewedCanopyLabels, woodlandLaserPin } from './woodland.mjs';
 import { suggestWoodland } from './woodland-panels.mjs';
 import { CANOPY_LIMITS, canopyEdgeDistances, measureWoodland } from './woodland-proof.mjs';
+import { alignmentChecks, alignmentSummary, canopyDevelopment, explainEdges, groupOutlines, inspectGapReturns } from './canopy-development.mjs';
 import { scoreWindows } from './benchmark.mjs';
+import { reviewPlayingLines } from './playing-lines.mjs';
+import { checkFieldNotes, fieldCard, fieldPlan } from './field-review.mjs';
+import { archiveCrop, checkArchiveItem } from './archive-panels.mjs';
+import { Canvas } from './panels.mjs';
 import {
   OPEN_GROUND,
   CONFLICTING_CANOPY,
@@ -28,6 +33,102 @@ import { compileStandChunks } from '../../packages/course-v2/vegetation/compile-
 import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
 import { publishedPopulation } from './published-population.mjs';
 
+// Field reviews are separate from numerical benchmark and release inputs.
+function fieldFixture() {
+  const view = (spanMetres, file) => ({ spanMetres, file, sha256: digest('image') });
+  const site = { id: 'a', course: 'test', hole: 7, centreEN: [669300, 6610500], title: 'North bank',
+    note: 'Include the road in a wide view.', captureDate: '2025-06-14', views: [view(160, 'wide.png'), view(40, 'near.png')] };
+  const input = { groundId: 'test', groundSha256: digest('build'), courseName: 'Test', sites: [site] };
+  const observation = { id: 'a', course: 'test', hole: 7, date: '2026-03-11', observer: 'Tester',
+    visibility: 'clear', visibleBases: 0, directionA: 'Path', directionB: 'Bridge', comment: '', photos: [] };
+  const notes = { kind: 'tree-field-notes', schemaVersion: 1, groundId: 'test', groundSha256: input.groundSha256,
+    planSha256: fieldPlan(input).planSha256, sites: [observation] };
+  return { input, site, notes, observation };
+}
+
+test('field notes distinguish a zero count from hidden bases and never qualify a site', () => {
+  const { input, notes, observation: row } = fieldFixture();
+  const check = () => checkFieldNotes(input, notes);
+  assert.equal(check().advisory, true);
+  assert.equal(check().sites[0].visibleBases, 0);
+  assert.equal(check().sites[0].status, 'review');
+  row.directionB = ' PATH ';
+  assert.equal(check().sites[0].status, 'incomplete');
+  row.visibility = 'partial';
+  assert.equal(check().sites[0].status, 'obscured');
+  row.visibility = 'hidden';
+  assert.throws(check, /hidden base count/);
+  row.visibleBases = null;
+  assert.equal(check().sites[0].status, 'obscured');
+  row.visibility = '';
+  assert.equal(check().sites[0].status, 'pending');
+  row.date = '2026-02-29';
+  assert.throws(check, /Invalid observation/);
+});
+
+test('field returns cannot silently move across sites, plans or ground versions', () => {
+  const { input, notes, site, observation } = fieldFixture();
+  assert.throws(() => fieldPlan({ ...input, sites: [site, site] }), /duplicate/);
+  assert.throws(() => checkFieldNotes(input, { ...notes, groundSha256: digest('rebuilt') }), /another plan/);
+  assert.throws(() => checkFieldNotes(input, { ...notes, sites: [] }), /Missing/);
+  assert.throws(() => checkFieldNotes(input, { ...notes, sites: [{ ...observation, hole: 8 }] }), /mismatched/);
+  site.centreEN[0]++;
+  assert.throws(() => checkFieldNotes(input, notes), /another plan/);
+});
+
+test('field card embeds the pinned locators safely and checks original photos separately', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'field-review-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const { input, site, notes, observation } = fieldFixture();
+  const image = new Canvas(16, 10).png();
+  for (const view of site.views) {
+    fs.writeFileSync(path.join(root, view.file), image);
+    view.sha256 = digest(image);
+  }
+  site.note = '</script><img src="network">';
+  const html = fieldCard(input, root);
+  assert.ok(html.includes('data:image/png;base64,'));
+  assert.ok(!html.includes(site.note));
+  notes.planSha256 = fieldPlan(input).planSha256;
+  observation.photos = [{ name: 'wide.png', bytes: image.length, sha256: digest(image) }];
+  assert.equal(checkFieldNotes(input, notes).photosChecked, 0);
+  assert.equal(checkFieldNotes(input, notes, root).photosChecked, 1);
+  observation.photos.push(observation.photos[0]);
+  assert.throws(() => checkFieldNotes(input, notes), /repeated photo/);
+  observation.photos.pop();
+  fs.writeFileSync(path.join(root, 'wide.png'), 'changed');
+  assert.throws(() => fieldCard(input, root), /locator/);
+  assert.throws(() => checkFieldNotes(input, notes, root), /Photo changed/);
+  observation.photos[0].name = '../wide.png';
+  assert.throws(() => checkFieldNotes(input, notes, root), /Invalid or repeated/);
+});
+
+test('visual archive crops retain the native values across tile boundaries and reject clipped or wrong-band panels', () => {
+  const layout = { width: 4, height: 2, originEasting: 10, originNorthing: 20, pixelMetres: 0.5,
+    tileWidth: 2, tileLength: 2, tilesAcross: 2, tilesDown: 1, samplesPerPixel: 3 };
+  const tiles = new Map([[0, Buffer.from([1,2,3, 4,5,6, 7,8,9, 10,11,12])],
+    [1, Buffer.from([13,14,15, 16,17,18, 19,20,21, 22,23,24])]]);
+  const box = [10.5, 19, 11.5, 20];
+  const { rgb } = archiveCrop(layout, tiles, box, 0.25);
+  assert.deepEqual([...rgb.subarray(0, 12)], [4,5,6, 4,5,6, 13,14,15, 13,14,15]);
+  assert.deepEqual([...rgb.subarray(-12)], [10,11,12, 10,11,12, 19,20,21, 19,20,21]);
+  assert.throws(() => archiveCrop(layout, tiles, [9, 19, 11, 20], 0.25), /outside/);
+  assert.throws(() => archiveCrop({ ...layout, samplesPerPixel: 4 }, tiles, box, 0.25));
+});
+
+test('archive metadata binds acquisition, resolution, extent and the visual product to the tile', () => {
+  const layout = { width: 4, height: 2, originEasting: 10, originNorthing: 20, pixelMetres: 0.5,
+    tileWidth: 2, tileLength: 2, tilesAcross: 2, tilesDown: 1, pixelScale: [0.5, 0.5, 0],
+    tiepoint: [0, 0, 0, 10, 20, 0], tileOffsets: [0, 12], tileByteCounts: [12, 12] };
+  const item = { properties: { spektraltyp: 'cir', datetime: '2017-05-28T07:25:25Z', upplosning: 0.5,
+    'proj:code': 'EPSG:3006', 'proj:bbox': [10, 19, 12, 20] }, assets: { data: { 'proj:shape': [2, 4] } } };
+  checkArchiveItem(item, layout);
+  assert.throws(() => checkArchiveItem(item, { ...layout, originEasting: 11 }));
+  assert.throws(() => checkArchiveItem(item, { ...layout, pixelMetres: 0.25 }), /resolution/);
+  item.properties.spektraltyp = 'rgbi';
+  assert.throws(() => checkArchiveItem(item, layout), /product/);
+});
+
 const rect = (w, s, e, n) => [
   [w, s],
   [e, s],
@@ -46,6 +147,152 @@ const area = (treatment, rings = [ring]) => ({
   treatment,
   rings,
   geometry: { type: 'Polygon', coordinates: rings }
+});
+
+test('edge diagnosis locates tied crowns on the measured rim and leaves the score intact', () => {
+  const plot = { ...area('stand', [rect(2, 1, 15, 4)]), bbox: [0, 0, 17, 5], completeCanopyOutline: true };
+  const draws = [3.5, 1.5].map((northing, i) => ({ id: 'ab'[i], easting: 3.5, northing, radius: 0.6, height: 7 }));
+  let detail;
+  const measured = measureWoodland(plot, draws, CANOPY_LIMITS, (grid, crowns, at) => {
+    detail = explainEdges({ grid, crowns, at });
+  });
+  assert.deepEqual(measured, measureWoodland(plot, draws));
+  assert.deepEqual(detail.sourceToPlayer[0], { en: [14.5, 2.5], kind: 'gap', metres: 11.05, crownIds: ['a', 'b'] });
+  assert.deepEqual(detail.playerToSource, []);
+  assert.ok(detail.sourceToPlayer.every(p => p.metres > CANOPY_LIMITS.edgeMetres));
+});
+
+test('outward overhangs are attributed to the contributing crown, ignoring detached trees', () => {
+  const plot = { ...area('stand', [rect(8, 8, 11, 11)]), bbox: [0, 0, 20, 20], completeCanopyOutline: true };
+  const draws = [
+    { id: 'outer', easting: 9.5, northing: 9.5, radius: 7, height: 12 },
+    { id: 'detached', easting: 16.5, northing: 9.5, radius: 1, height: 5 }
+  ];
+  let detail;
+  const m = measureWoodland(plot, draws, CANOPY_LIMITS, (grid, crowns, at) => {
+    detail = explainEdges({ grid, crowns, at });
+  });
+  assert.equal(detail.playerToSource.length, m.outline.playerEdgeBeyondLimit.outsideCells);
+  for (const direction of [detail.sourceToPlayer, detail.playerToSource]) {
+    assert.ok(direction.length);
+    assert.ok(direction.every(p => p.kind === 'overhang' && p.crownIds.join() === 'outer'));
+  }
+});
+
+test('absent edges cannot generate fictitious nearest crowns and the inset still applies', () => {
+  const line = [0, 1, 1, 1, 1, 1, 1, 1, 0];
+  const empty = line.map(() => 0);
+  let detail;
+  const inspectEdges = grid => { detail = explainEdges({ grid, crowns: [], at: i => [i % 9, Math.floor(i / 9)] }); };
+  canopyEdgeDistances(line, empty, 9, 1, { inspectEdges });
+  assert.equal(detail.missingPlayerEdge, true);
+  assert.equal(detail.missingSourceEdge, false);
+  assert.deepEqual(detail.sourceToPlayer, []);
+  canopyEdgeDistances(empty, line, 9, 1, { inspectEdges });
+  assert.equal(detail.missingSourceEdge, true);
+  const target = Array(81).fill(0), drawn = target.slice();
+  target[36] = 1;
+  target[37] = 1;
+  drawn[43] = 1;
+  canopyEdgeDistances(target, drawn, 9, 9, { inset: 1, inspectEdges });
+  assert.deepEqual(detail.sourceToPlayer.map(p => p.en), [[1, 4]]);
+});
+
+test('laser review counts exposed returns once per view and rejects changed cache bytes', () => {
+  const points = [
+    [6, 1, 3.25], [6.25, 1, 1.5], [5, 1, 7], [5.5, 1, 8], [6, 3, 10], [1, 1, 5], [6, 1, NaN]
+  ];
+  const bytes = Buffer.alloc(points.length * 18);
+  points.forEach((p, i) => p.forEach((v, j) => bytes.writeFloatLE(v, 18 * i + j * 4)));
+  const meta = { count: points.length, recordBytes: 18, originEasting: 0, originNorthing: 2, sha256: digest(bytes) };
+  const plot = area('stand', [ring, rect(5.4, 0.9, 5.6, 1.1)]);
+  const draws = [{ easting: 5, northing: 1, radius: 0.4 }];
+  const gap = { kind: 'gap', en: [6.5, 1.5] };
+  const inspection = { limitMetres: 4, sourceToPlayer: [gap, gap, { kind: 'overhang', en: [1, 1] }] };
+  const other = structuredClone(inspection);
+  const inputs = [{ area: plot, draws, inspection }, { area: plot, draws: [], inspection: other }];
+  inspectGapReturns({ meta, bytes }, inputs);
+  assert.deepEqual(inspection.uncoveredLaser, {
+    withinMetres: 4, positiveReturns: 2, returnsAtLeast3mENH: [[6, 1, 3.25]], highest: { en: [6, 1], heightMetres: 3.25 }
+  });
+  assert.equal(other.uncoveredLaser.highest.heightMetres, 7);
+  assert.equal(other.uncoveredLaser.returnsAtLeast3mENH.length, 2);
+  bytes[0]++;
+  assert.throws(() => inspectGapReturns({ meta, bytes }, inputs), /changed laser/);
+});
+
+test('photo sensitivity moves only the outline and records a clipped alternative as unavailable', () => {
+  const plot = { ...area('stand', [rect(2, 1, 3, 2)]), bbox: [0, 0, 6, 4], completeCanopyOutline: true };
+  const draws = [{ easting: 3.5, northing: 1.5, radius: 0.6, height: 5 }];
+  const reading = { planeMetres: 5, displacementPerMetre: [1, 0], sensitivityMetres: [4, 7] };
+  const original = structuredClone([plot, draws]);
+  const [moved, clipped] = alignmentChecks(plot, draws, reading);
+  assert.equal(moved.projectedCoverPercent, 100);
+  assert.deepEqual(moved.failures, []);
+  const [uncovered] = alignmentChecks(plot, [], reading);
+  assert.ok(uncovered.failures.some(f => f.includes('edge missing')));
+  assert.equal(measureWoodland(plot, draws).projectedCoverPercent, 0);
+  assert.match(clipped.unavailable, /boundary/);
+  assert.deepEqual(alignmentChecks(plot, draws), []);
+  assert.throws(() => alignmentChecks(plot, draws, { sensitivityMetres: [5] }), /alignment/);
+  assert.deepEqual([plot, draws], original);
+});
+
+test('only nominal passes with complete checks in all views can count as stable', () => {
+  const ok = { heightMetres: 4, failures: [] };
+  const view = alignments => ({ inspection: { alignments } });
+  const group = (id, low, pass = true) => ({ id, pass,
+    views: { map: view([ok]), detailed: view([ok]), detailedLow: view(low) } });
+  assert.deepEqual(alignmentSummary([
+    group('a', [ok]), group('b', [{ ...ok, failures: ['edge'] }]),
+    group('c', [{ heightMetres: 4, unavailable: 'clipped' }]), group('d', []),
+    group('e', [{ ...ok, heightMetres: 6 }]), group('f', [ok], false)
+  ]), { stable: ['a'], sensitive: ['b'], incomplete: ['c', 'd', 'e'], failedNominal: ['f'] });
+});
+
+test('a joint development result requires all player modes for each routing separately', () => {
+  const findings = ['long', 'short'].flatMap(course => ['map', 'detailed', 'detailedLow'].map(mode => ({
+    course, feature: 'group', mode, measured: { outline: {}, height: {}, sampledAreaM2: 10 },
+    failures: course === 'short' && mode === 'detailedLow' ? ['edge'] : []
+  })));
+  const read = course => groupOutlines({ findings }, course, ['group'])[0].pass;
+  assert.equal(read('long'), true);
+  assert.equal(read('short'), false);
+  findings.push(findings[0]);
+  assert.throws(() => read('long'), /duplicate/);
+  findings.pop();
+  findings.pop();
+  assert.throws(() => read('short'), /Missing/);
+  delete findings[0].measured.height;
+  assert.throws(() => read('long'), /height/);
+});
+
+test('a development set rejects changed pins, repeated groups and qualification files before loading a course', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'development-set-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, 'set.json');
+  const data = JSON.stringify({ purpose: 'development' });
+  fs.writeFileSync(path.join(root, 'reading.json'), data);
+  const entry = { source: 'reading.json', sha256: digest(data), features: ['one', 'one'] };
+  const set = { schemaVersion: 1, groundId: 'site', purpose: 'development', outlines: [entry] };
+  function run(override = {}, options) {
+    fs.writeFileSync(file, JSON.stringify({ ...set, ...override }));
+    return canopyDevelopment(root, 'site', file, root, options);
+  }
+  assert.throws(() => run({ purpose: 'qualification' }), /development set/);
+  assert.throws(() => run({}, { requireIndependentReading: true }), /independent canopy/);
+  assert.throws(() => run({ independentReading: { ...entry, sha256: 'changed' } }), /source changed/);
+  assert.throws(() => run(), /Duplicate development outline/);
+  fs.appendFileSync(path.join(root, 'reading.json'), ' ');
+  assert.throws(() => run(), /source changed/);
+});
+
+test('a reviewed low crown claims only unassigned canopy beside its taller neighbour', () => {
+  const grid = { width: 5, height: 1, originEasting: 0, originNorthing: 1, sampleSpacingMetres: 1 };
+  const sparse = [{ easting: 2, northing: 0.5, radiusMetres: 3, claim: SURVEYED_OR_SPARSE, unclaimedOnly: true }];
+  const decisions = new Map([[0, 0], [1, OPEN_GROUND], [2, CONFLICTING_CANOPY]]);
+  const result = reviewedCanopyLabels({ grid, labels: [0, 1, 2, 3, -1], decisions, sparse, surveyed: [], areas: [] });
+  assert.deepEqual([...result], [0, OPEN_GROUND, CONFLICTING_CANOPY, UNRESOLVED_CANOPY, SURVEYED_OR_SPARSE]);
 });
 
 test('held segments stay unresolved except inside verified forest; cutouts, openings and surveyed crowns survive', () => {
@@ -123,8 +370,60 @@ test('a representative cannot satisfy an individual; only verified core interior
   const rows = new Map([['p', [draw('stand', 4, 4), draw('stand', 8, 8), draw('individual', 11, 11)]]]);
   const result = scoreWindows(ref, rows, ['p'], { individualsOnly: true });
   assert.deepEqual([result.tp, result.missed, result.extra], [0, 1, 2]);
+  const { assignments, ...plain } = scoreWindows(ref, rows, ['p'], { individualsOnly: true, explain: true });
+  assert.deepEqual(plain, result);
+  assert.deepEqual(assignments[0].missed, ['leader']);
+  assert.deepEqual(assignments[0].extra.map(p => p.id).sort(), ['individual11', 'stand8']);
   assert.equal(scoreWindows(ref, rows, ['p']).tp, 1);
   assert.equal(measureWoodland(area('open', [rect(7, 7, 10, 10)]), rows.get('p')).obstructingIds.length, 1);
+});
+
+test('explanations keep the actual most-pairs assignment including small unscored neighbours', () => {
+  const ref = {
+    windows: { windows: [{ id: 'bank', bbox: [0, 0, 20, 20] }], matchingRule: { pairing: 'most-pairs' } },
+    crowns: [true, false].map((scored, i) => ({ id: 'r' + i, window: 'bank', scored,
+      easting: 3 + i * 7, northing: 6, radius: 1, heightMetres: 5 })),
+    ambiguity: []
+  };
+  const draws = [3, 10, 11].map(easting => ({ id: 't' + easting, easting, northing: 6,
+    radius: 1, height: 5, kind: 'individual' }));
+  const score = scoreWindows(ref, new Map([['bank', draws]]), ['bank'], { individualsOnly: true, explain: true });
+  const [detail] = score.assignments;
+  assert.deepEqual([score.tp, score.extra, score.missed], [1, 1, 0]);
+  assert.deepEqual(detail.matched.map(p => [p.reference, p.draw, p.counted]).sort(),
+    [['r0', 't3', true], ['r1', 't10', false]]);
+  assert.deepEqual(detail.extra.map(p => p.id), ['t11']);
+});
+
+test('line review follows bends, handles repeated vertices and includes crowns reaching across the band', () => {
+  const holes = [{ number: 7, line: [[0, 0, 4], [0, 0, 4], [120, 0], [120, 100]] },
+    { number: 12, line: [[800, 900], [810, 920]] }];
+  const edge = { id: 'edge', kind: 'individual', easting: 122, northing: 85, radius: 2, height: 6 };
+  const outer = { ...edge, id: 'outer', kind: 'stand', easting: 152 };
+  const [a, b] = reviewPlayingLines(holes, { map: [edge, outer], detailed: [edge, outer],
+    detailedLow: [{ ...edge, height: 6.0001 }] });
+  assert.deepEqual(a.cameras.tee.aim, [110, 0]);
+  assert.equal(a.cameras.tee.eyeHeight, 1.7);
+  assert.deepEqual(a.crossings.map(p => p.id), ['edge']);
+  assert.equal(a.nearest.clearanceMetres, 0);
+  assert.deepEqual(a.differences.map(p => p.id), ['outer']);
+  assert.equal(a.differences[0].views.map.clearanceMetres, 30);
+  assert.equal(b.number, 12);
+  assert.equal(b.nearest, null);
+});
+
+test('line review checks both directions, including changes to the same crown, and rejects incomplete inputs', () => {
+  const route = [{ number: 5, line: [[0, 0], [10, 0]] }];
+  const p = { id: 'one', kind: 'individual', easting: 5, northing: 3, radius: 1, height: 6 };
+  const draws = { map: [p], detailed: [{ ...p, radius: 4 }], detailedLow: [p, { ...p, id: 'two' }] };
+  const [h] = reviewPlayingLines(route, draws);
+  assert.deepEqual(h.differences.map(d => d.id), ['one', 'two']);
+  assert.equal(h.nearest.mode, 'detailed');
+  assert.equal(h.crossings[0].views.detailed.clearanceMetres, -1);
+  assert.throws(() => reviewPlayingLines(route, { ...draws, map: [p, p] }), /duplicate/);
+  assert.throws(() => reviewPlayingLines(route, { ...draws, detailedLow: undefined }), /Missing draw/);
+  assert.throws(() => reviewPlayingLines([...route, ...route], draws), /repeated/);
+  assert.throws(() => reviewPlayingLines([{ number: 1, line: [[1, 1], [1, 1]] }], draws), /Degenerate/);
 });
 
 test('only closed historical interiors are suggested; unmeasured neighbours disqualify an interior', () => {
@@ -298,6 +597,17 @@ test('a joint canopy pass counts distinct outlines, checks every view and preser
   assert.throws(() => verifyWoodlandFindings(proof, canopy), /9\/10/);
   proof.findings[5].failures.push('cover');
   assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9), /8\/10/);
+  // an owner exception that restates 8 of 10 releases a ground with 8 passing, never fewer, and only for this set of outlines
+  verifyWoodlandFindings(proof, canopy, 0.9, { passed: 8, of: 10 });
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9, { passed: 9, of: 10 }), /8\/10/);
+  proof.findings[9].failures.push('cover');
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9, { passed: 8, of: 10 }), /7\/10 canopy outlines.*the 8 the owner exception accepted/);
+  proof.findings[9].failures = [];
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9, { passed: 8, of: 12 }), /restates 8\/12 canopy outlines; this round judges 10/);
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9, { passed: 11, of: 10 }), /restates/);
+  proof.findings.push({ course: 'example', mode: 'map', feature: 'gap', treatment: 'open', failures: ['obstructed'] });
+  assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9, { passed: 8, of: 10 }), /obstructed/);
+  proof.findings.pop();
   proof.findings[5].failures = [];
   proof.findings.push({ course: 'example', mode: 'map', feature: 'gap', treatment: 'open', failures: ['obstructed'] });
   assert.throws(() => verifyWoodlandFindings(proof, canopy, 0.9), /obstructed/);

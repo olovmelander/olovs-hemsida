@@ -98,7 +98,9 @@ export function staleExceptions(config, gateResult, benchmarkSha256) {
 export function publicationVerdict(gateResult, exception, retain = null) {
   if (gateResult.status === 'PASS') return Object.freeze({ allowed: true, gate: 'PASS', note: 'held-out gate passed' });
   if (exception) {
-    return Object.freeze({ allowed: true, gate: 'FAIL', ownerException: { decidedOn: exception.decidedOn, record: exception.record },
+    const outlines = exception.measured?.canopyOutlines, released = exception.releasedGround;
+    return Object.freeze({ allowed: true, gate: 'FAIL', ownerException: { decidedOn: exception.decidedOn, record: exception.record, ...(outlines ? { canopyOutlines: { passed: outlines.passed, of: outlines.of } } : {}),
+      ...(released ? { releasedGround: { groundManifest: released.groundManifest, record: released.record } } : {}) },
       note: `held-out gate FAILED (${gateResult.reasons.join('; ')}); published only under the owner's exception of ${exception.decidedOn} (${exception.record})` });
   }
   if (retain) return Object.freeze({ allowed: false, gate: 'FAIL', retainedGate: { decidedOn: retain.decidedOn, decision: retain.decision, record: retain.record, next: retain.next },
