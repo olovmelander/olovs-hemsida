@@ -128,9 +128,10 @@ The owner asked what happens with more than a hundred clubs. Listing every club
 would push the ways to play, Statistik and Inställningar about ten phone screens down.
 Each row would also fetch an 800 px poster for a 56 px picture (73 kB on average),
 and the Sverigekarta's pins would pile up. So once there are more than twelve clubs
-(`lobby-model.mjs` `LOBBY_ALL_CLUBS`), the lobby lists the golfer's own clubs and
-searches the rest. At twelve clubs or fewer it lists every club as before, so today's
-eleven look the same.
+(`lobby-model.mjs` `LOBBY_ALL_CLUBS`), the lobby starts with the golfer's own clubs.
+A visitor without history or location sees the first five clubs on a phone or
+eight on a computer, in Swedish alphabetical order. At twelve clubs or fewer
+the lobby lists every club.
 
 - **Search.** A field under *Klubbar* uses the list's own search, moved into
   `club-search.mjs` for both:
@@ -139,7 +140,8 @@ eleven look the same.
   - the best hits come first: a name that begins with the words, then a word of the
     name, then layouts and towns, then the rest, with numbers in order (2 before 10);
   - it shows five hits on a phone and eight on a computer;
-  - *Visa alla N träffar* opens the list with the same words in its search;
+  - *Visa alla N träffar* expands the results in batches of 24. Scrolling
+    near the end loads the next batch. *Visa fler* works from the keyboard;
   - `/` reaches the field, and Escape empties it.
 - ***Dina klubbar*** lists five clubs on a phone and eight on a computer:
   - a game under way;
@@ -152,8 +154,15 @@ eleven look the same.
 
   A club already on a card above (a game under way, *Nära dig*, *Senast öppnad*) is
   left out of the short list.
-- ***Klubbar nära mig*** asks for the position only when tapped. If it is refused,
-  the lobby says so and offers *Försök igen*. *Alla N klubbar* opens the full list.
+- ***Närmast*** requests location on tap. With permission already granted,
+  Banvy can sort on arrival. If access fails, *Försök igen* appears where the
+  request began and the previous order stays in place. On phones, Back closes
+  Filter and keeps the selected options.
+- **Offlinebanor** builds its list when the golfer opens the section. Above
+  twelve clubs it offers the same club, layout and town search as the lobby.
+- **Club setup** keeps the tee and starting hole for each layout during a
+  visit, including Back, Forward and reload. The in-round picker keeps its
+  existing behaviour.
 - **Thumbnails.** A row shows `thumb.webp`, the poster's middle square at 168 px,
   4–8 kB each. `tools/make-posters.mjs` writes it with the poster. Its `--thumbs`
   mode writes it from the shipped `hero-1.webp` without a boot or a GPU. The service
@@ -293,19 +302,16 @@ adds:
   it to `#statistik/<course>` and back, Banor rows and Spela, a round under way,
   a course kept offline, and the backup round trip.
 
-`tools/check-hub-journeys.mjs` walks the lobby on a phone and a desktop (25 November):
-the clubs by name, Bro Hof's layouts with the host course first, a row opening its
-club page over the lobby in the last mode or the device's, and Back to the row.
+`tools/check-hub-journeys.mjs` covers phone and desktop navigation, filter
+dismissal, Bro Hof's layout choices, nine-hole limits, focus return, cancelled
+handicap edits, settings history and compact landscape navigation.
 
-`tools/check-lobby-scale.mjs` (25 November, in the release journeys) serves today's
-catalogue with 110 made-up clubs beside it, on a phone and a desktop:
-- a first visit: no club of its own, the five destinations on the first screen,
-  *Klubbar nära mig* refused and then given;
-- a returning golfer: five or eight clubs of their own, newest first, never the one
-  on the card above, the destinations within 1.6 screens;
-- the search: by layout, by town, no hit, 110 hits with *Visa alla* into the list
-  and back, Escape, and a hit's club page;
-- the map: no drawn mark on another, and a group opened from the keyboard.
+`tools/check-lobby-scale.mjs` serves today's catalogue and synthetic directories
+of up to 1,000 clubs on a phone and a desktop. It covers
+- first visits, alphabetical ordering, location denial and retry
+- a returning golfer's five or eight clubs and favourite controls
+- town, layout and offline searches, progressive loading and Back
+- map marker grouping and keyboard navigation.
 
 It then opens today's catalogue as it is and checks every club is listed and every
 pin drawn.

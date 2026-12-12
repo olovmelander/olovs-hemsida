@@ -113,8 +113,12 @@ const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bot
 const mobile = await page.evaluate(() => {
   const r = id => document.getElementById(id).getBoundingClientRect().toJSON();
   const q = sel => document.querySelector(sel).getBoundingClientRect().toJSON();
+  /* the green card (ui/detailed-green-card.mjs, 7 December) is the green stack where it
+     shows, and Kikaren's own row stands down under it */
+  const card = document.querySelector('.det-green-card:not([hidden])');
   return { hud: r('mobileHudBar'), gps: r('gpsStatus'), pill: q('#gpsStatus .gps-pill'), locate: r('gpsFollowBtn'),
-           green: r('kikGreen'), sheet: r('kikOut'), card: r('card'), holes: r('holesContainer'),
+           green: card ? card.getBoundingClientRect().toJSON() : r('kikGreen'), greenRow: r('kikGreen'), cardShown: Boolean(card),
+           sheet: r('kikOut'), card: r('card'), holes: r('holesContainer'),
            bodyWidth: document.body.scrollWidth, sheetOpen: window.V3D.caddie().kik.sheetOpen };
 });
 gate(mobile.hud.left >= 0 && mobile.hud.right <= 390 && mobile.bodyWidth <= 390, 'mobile caddie controls fit without horizontal overflow');
@@ -124,6 +128,7 @@ gate(mobile.locate.width >= 36 && mobile.locate.right <= 390 && !overlaps(mobile
 gate(mobile.green.width > 0 && mobile.green.width <= 120 && mobile.green.right <= 390 && mobile.green.left > 195
      && mobile.green.top >= mobile.card.bottom && mobile.green.top >= mobile.locate.bottom,
      `green distances are a narrow stack at the right edge (${Math.round(mobile.green.width)} px wide, top ${Math.round(mobile.green.top)})`);
+gate(!mobile.cardShown || mobile.greenRow.width === 0, 'the green distances stand once on the screen');
 gate(!mobile.sheetOpen && mobile.sheet.top >= 844 * 0.6 && mobile.sheet.bottom <= mobile.hud.top && mobile.sheet.left >= 0 && mobile.sheet.right <= 390,
      `the kikaren sheet rests as a row in the bottom ${Math.round(100 - mobile.sheet.top / 8.44)}% of the screen, above the quick actions`);
 gate(!overlaps(mobile.green, mobile.sheet) && !overlaps(mobile.green, mobile.gps) && !overlaps(mobile.pill, mobile.green),

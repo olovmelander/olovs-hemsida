@@ -47,14 +47,16 @@ const WIND = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke
 
 const signed = value => (Math.abs(value) < 0.05 ? '±0' : `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(1).replace('.', ',')}`);
 
-export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = null, onEdit = null, onLayout = null }) {
+export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = null, onEdit = null, onLayout = null, lobby = false }) {
   const dialog = document.createElement('dialog');
   dialog.id = 'courseSheet';
   dialog.className = 'cs';
+  dialog.classList.toggle('cs-lobby', lobby);
   dialog.setAttribute('aria-labelledby', 'csTitle');
   document.body.append(dialog);
 
   let restoreScroll = 0, restoreFocus = '';
+  let layoutDrafts = new Map(), hcpManualOverride = false;
   let expanded = [];
   let activeTab = 'card';
   let boardState = { scope: 'public', metric: 'stroke', period: 'season', holes: 'full' };
@@ -250,9 +252,9 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
       fallbackHandicap: storedFallbackHcp,
       holesToPlay: c.holes === 9 ? 9 : 18,
     });
-    let hcpManualOverride = false;
+    if (!lobby) hcpManualOverride = false;
     if (plan.handicap === undefined) plan.handicap = resolvedInitial.handicap;
-    else if (resolvedInitial.auto) plan.handicap = resolvedInitial.handicap;
+    else if (resolvedInitial.auto && !hcpManualOverride) plan.handicap = resolvedInitial.handicap;
     plan.light = plan.light ?? settings.light;
     const lightTile = (key, label, sky) => `<label class="cs-light${key === NOW_LIGHT.player ? ' is-now' : ''}">
       <input type="radio" id="csLight-${key}" name="cs-light" value="${key}"${plan.light === key ? ' checked' : ''}>
@@ -503,6 +505,13 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
 
     const hcp = dialog.querySelector('[data-hcp]');
     const hcpNote = dialog.querySelector('[data-hcp-note]');
+    if (lobby) {
+      // The note spans both fields so its intrinsic width cannot squeeze the hole selector.
+      hcpNote.dataset.only = 'map play';
+      hcpNote.id = 'csHandicapNote';
+      hcp.setAttribute('aria-describedby', hcpNote.id);
+      dialog.querySelector('[data-round-setup]').append(hcpNote);
+    }
     const clampHcp = n => Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, Math.round(n)));
     function syncAutoHandicap(force = false) {
       const freshProfile = parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
@@ -804,12 +813,28 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
   function switchLayout(slug) {
     const next = courses.find(item => item.slug === slug);
     if (!next || next === course) return;
+    const previousSlug = course.slug;
     const teeName = course.tees?.names?.[plan.tee];
     expanded = [...dialog.querySelectorAll('[data-disclosure][open]')].map(item => item.dataset.disclosure);
     course = next;
     activeRound = liveRound(storage(), [course]);
     checkpoint = readPlayCheckpoint(storage(), slug, course.holes);
-    const named = teeName ? (course.tees?.names ?? []).indexOf(teeName) : -1;
+    // Keep in-progress setup local to this club visit. Never write these drafts
+    // to the active round, the player's bag or a sibling layout's saved tee.
+    let targetTee = teeName;
+    if (lobby) {
+      const { hole, format, customHoles, handicap } = plan;
+      layoutDrafts.set(previousSlug, { teeName, hole, format, customHoles, guideHole, handicap, hcpManualOverride });
+      const draft = layoutDrafts.get(slug);
+      targetTee = draft?.teeName;
+      plan.hole = draft?.hole ?? 1;
+      plan.format = draft?.format ?? 'full';
+      plan.customHoles = draft?.customHoles ?? [plan.hole];
+      guideHole = draft?.guideHole ?? plan.hole;
+      hcpManualOverride = Boolean(draft?.hcpManualOverride);
+      plan.handicap = hcpManualOverride ? draft.handicap : undefined;
+    }
+    const named = targetTee ? (course.tees?.names ?? []).indexOf(targetTee) : -1;
     plan.tee = named >= 0 ? named : savedTee(storage(), course);
     if (!(plan.hole >= 1 && plan.hole <= course.holes)) plan.hole = 1;
     plan.customHoles = (plan.customHoles || []).filter(n => n >= 1 && n <= course.holes);
@@ -939,12 +964,15 @@ export function createCourseSheet({ courses, lines = {}, onLaunch, onDismiss = n
   dialog.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
   return {
     snapshot: () => ({ ...plan, slug: course?.slug, guideHole, tab: activeTab,
+      ...(lobby && { layoutDrafts: Object.fromEntries(layoutDrafts), hcpManualOverride }),
       expanded: [...dialog.querySelectorAll('[data-disclosure][open]')].map(item => item.dataset.disclosure),
       scroll: dialog.querySelector('.cs-scroll')?.scrollTop ?? 0,
       focusId: dialog.contains(document.activeElement) ? document.activeElement.id : null }),
     open(slug, mode = 'detailed', draft = {}) {
       course = courses.find(c => c.slug === slug);
       if (!course) return;
+      layoutDrafts = new Map(Object.entries(draft.layoutDrafts ?? {}));
+      hcpManualOverride = lobby && Boolean(draft.hcpManualOverride);
       activeRound = liveRound(storage(), [course]);
       checkpoint = readPlayCheckpoint(storage(), slug, course.holes);
       let character = 'female', palette = 'default', handed = 'right';

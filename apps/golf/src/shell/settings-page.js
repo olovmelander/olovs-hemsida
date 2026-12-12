@@ -23,6 +23,8 @@ import { rememberMove, takePendingMove } from './move-in.mjs';
 import { restoredSyncEntries } from './sync-model.mjs';
 import { prepareLiveBackup } from './live-rounds.mjs';
 import { groupCourses, layoutLabel } from './course-clubs.mjs';
+import { courseSearchKey, layoutMatches, parseQuery } from './club-search.mjs';
+import { catalogueIsLarge } from './lobby-model.mjs';
 import { savedCourseStatus } from '../map/map-offline-status.mjs';
 import { displayChoices, resolveSunActive, sleepPreference, sunModeOf, systemDisplay } from '../map/map-display.mjs';
 import { MAX_HANDICAP, MIN_HANDICAP } from '../map/map-score.mjs';
@@ -134,9 +136,9 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
               ${row('Exakt handicap', 'Med exakt HCP och slopetabell räknar Banvy automatiskt ut ditt spelhandicap för varje bana och tee.', `
                 <div class="stepper" role="group" aria-labelledby="lbl-exact-hcp">
                   <button type="button" data-exact-step="-0.1" aria-label="Sänk exakt handicap">−</button>
-                  <input type="text" inputmode="decimal" data-exact-hcp aria-labelledby="lbl-exact-hcp" placeholder="14,2">
+                  <input type="text" inputmode="decimal" data-exact-hcp aria-labelledby="lbl-exact-hcp" aria-describedby="exactHcpError" placeholder="14,2">
                   <button type="button" data-exact-step="0.1" aria-label="Höj exakt handicap">+</button>
-                </div>`, { id: 'lbl-exact-hcp' })}
+                </div><p id="exactHcpError" class="set-field-error" role="alert" hidden></p>`, { id: 'lbl-exact-hcp' })}
               ${row('Slopetabell', 'Välj Herr eller Dam för automatisk beräkning av spelhandicap och WHS-trend.', seg('ratingGender', [
                 { value: 'men', label: 'Herr' },
                 { value: 'women', label: 'Dam' },
@@ -144,9 +146,9 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
               ${row('Spelhandicap (reserv)', 'Används när exakt HCP saknas eller på banor utan slopetabell.', `
                 <div class="stepper" role="group" aria-labelledby="lbl-hcp">
                   <button type="button" data-hcp-step="-1" aria-label="Sänk spelhandicap">−</button>
-                  <input type="number" inputmode="numeric" min="${MIN_HANDICAP}" max="${MAX_HANDICAP}" step="1" data-hcp aria-labelledby="lbl-hcp" placeholder="Ingen">
+                  <input type="number" inputmode="numeric" min="${MIN_HANDICAP}" max="${MAX_HANDICAP}" step="1" data-hcp aria-labelledby="lbl-hcp" aria-describedby="hcpError" placeholder="Ingen">
                   <button type="button" data-hcp-step="1" aria-label="Höj spelhandicap">+</button>
-                </div>`, { id: 'lbl-hcp' })}
+                </div><p id="hcpError" class="set-field-error" role="alert" hidden></p>`, { id: 'lbl-hcp' })}
               <div class="set-row is-stacked set-bag">
                 <div class="set-bag-head">
                   <div class="set-label"><b>Min bag</b><small data-bag-summary></small></div>
@@ -197,6 +199,10 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
           <section class="set-section" id="set-offline" aria-labelledby="set-offline-h">
             <header class="set-head"><span class="sh-icon" aria-hidden="true">${SECTIONS[2].icon}</span>
               <div><h2 id="set-offline-h" tabindex="-1">Offlinebanor</h2><p data-offline-names role="status">Kontrollerar filer på den här enheten…</p></div></header>
+            <label class="set-field set-offline-search" hidden>
+              <input type="search" id="settingsOfflineQuery" placeholder="Sök klubb, bana eller ort" aria-label="Sök klubb, bana eller ort">
+              <span role="status" data-offline-results></span>
+            </label>
             <div class="set-offline-list" data-offline-list></div>
           </section>
 
@@ -290,12 +296,12 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   const readHcpProfile = () => parseHcpProfile(readText(storage(), MAP_KEYS.hcpProfile, ''));
   const showHcpProfile = () => {
     const prof = readHcpProfile();
-    if (exactHcpInput) exactHcpInput.value = prof.exact === null ? '' : formatExactHcp(prof.exact);
+    if (!exactHcpInput.hasAttribute('aria-invalid')) exactHcpInput.value = formatExactHcp(prof.exact);
     for (const radio of el.querySelectorAll('input[name="ratingGender"]')) {
       radio.checked = radio.value === prof.gender;
     }
   };
-  const setHcpProfile = (patch, quiet = false) => {
+  const setHcpProfile = patch => {
     const prev = readHcpProfile();
     const next = {
       exact: Object.hasOwn(patch, 'exact') ? normalizeExactHandicap(patch.exact) : prev.exact,
@@ -309,30 +315,8 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     }
     showHcpProfile();
     if (!ok) saved('Handicap kunde inte sparas', false);
-    else if (!quiet) saved();
-    return ok;
+    else saved();
   };
-  for (const btn of el.querySelectorAll('[data-exact-step]')) {
-    const step = Number(btn.dataset.exactStep);
-    let repeat = 0, delay = 0, written = false;
-    const once = () => {
-      const cur = readHcpProfile().exact;
-      const base = cur === null ? (readHcp() ?? 18) : cur;
-      written = setHcpProfile({ exact: Math.round((base + step) * 10) / 10 }, true);
-    };
-    const stop = () => { clearTimeout(delay); clearInterval(repeat); if (written && (delay || repeat)) saved(); delay = repeat = 0; };
-    btn.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      once();
-      delay = setTimeout(() => { repeat = setInterval(once, 85); }, 420);
-    });
-    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(type, stop);
-    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); once(); if (written) saved(); } });
-  }
-  exactHcpInput?.addEventListener('change', () => {
-    const raw = exactHcpInput.value.trim();
-    setHcpProfile({ exact: raw === '' ? null : raw });
-  });
   for (const radio of el.querySelectorAll('input[name="ratingGender"]')) {
     radio.addEventListener('change', () => {
       if (radio.checked) setHcpProfile({ gender: radio.value });
@@ -345,30 +329,96 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     const n = Number(text);
     return text !== '' && Number.isFinite(n) ? n : null;
   };
-  const showHcp = () => { const n = readHcp(); hcp.value = n === null ? '' : String(n); };
-  const setHcp = (n, quiet = false) => {
+  const showHcp = () => {
+    if (!hcp.hasAttribute('aria-invalid')) hcp.value = readHcp() ?? '';
+  };
+  const setHcp = n => {
     const value = Number.isFinite(n) ? Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, Math.round(n))) : null;
     const ok = savePlayerProfile('handicap', value);
     showHcp();
     if (!ok) saved('Handicap kunde inte sparas', false);
-    else if (!quiet) saved();
-    return ok;
+    else saved();
   };
-  /* press and hold keeps stepping: 18 to 36 is one hold, not eighteen taps */
-  for (const btn of el.querySelectorAll('[data-hcp-step]')) {
-    const step = Number(btn.dataset.hcpStep);
-    let repeat = 0, delay = 0, written = false;
-    const once = () => { const n = readHcp(); written = setHcp(n === null ? 18 : n + step, true); };
-    const stop = () => { clearTimeout(delay); clearInterval(repeat); if (written && (delay || repeat)) saved(); delay = repeat = 0; };
-    btn.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      once();
-      delay = setTimeout(() => { repeat = setInterval(once, 90); }, 420);
+
+  // A swipe may start over a stepper. Preview a hold locally and only write
+  // once the pointer is released over the original control.
+  function bindHandicap(input, { read, save, next, format, example }) {
+    const error = $('#' + input.getAttribute('aria-describedby'));
+    let press = null;
+    const valid = () => {
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+    };
+    const commit = value => { valid(); save(value); };
+    input.addEventListener('change', () => {
+      const raw = input.value.trim().replace('−', '-').replace(',', '.');
+      const number = Number(raw);
+      if (input.validity.badInput || (raw && (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)
+          || number < MIN_HANDICAP || number > MAX_HANDICAP || input.validity.stepMismatch))) {
+        input.setAttribute('aria-invalid', 'true');
+        error.textContent = 'Skriv t.ex. ' + example + '. Ditt sparade värde är kvar.';
+        error.hidden = false;
+        savedEl.classList.remove('is-on');
+        return;
+      }
+      commit(raw ? number : null);
     });
-    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(type, stop);
-    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); once(); if (written) saved(); } });
+    input.addEventListener('input', () => {
+      savedEl.classList.remove('is-on');
+      savedEl.textContent = '';
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      valid();
+      input.value = format(read());
+    });
+
+    const cancel = () => {
+      if (!press) return;
+      clearTimeout(press.timer);
+      input.value = press.before;
+      press = null;
+    };
+    for (const btn of input.closest('.stepper').querySelectorAll('button')) {
+      const step = Number(btn.dataset.exactStep ?? btn.dataset.hcpStep);
+      btn.addEventListener('pointerdown', e => {
+        if (e.button || !e.isPrimary || press) return;
+        btn.setPointerCapture(e.pointerId);
+        const preview = () => {
+          press.value = next(press.value ?? read(), step);
+          input.value = format(press.value);
+          press.timer = setTimeout(preview, 85);
+        };
+        press = { id: e.pointerId, before: input.value, timer: setTimeout(preview, 420) };
+      });
+      const inside = e => document.elementFromPoint(e.clientX, e.clientY) === btn;
+      btn.addEventListener('pointermove', e => {
+        if (press?.id === e.pointerId && !inside(e)) cancel();
+      });
+      btn.addEventListener('pointerup', e => {
+        if (press?.id !== e.pointerId) return;
+        const value = press.value ?? next(read(), step);
+        cancel();
+        if (inside(e)) commit(value);
+      });
+      for (const event of ['pointercancel', 'lostpointercapture']) btn.addEventListener(event, cancel);
+      // Keyboard and assistive activation dispatch a click without a pointer.
+      btn.addEventListener('click', e => { if (!e.detail) commit(next(read(), step)); });
+    }
+    window.addEventListener('blur', cancel);
+    window.addEventListener('pagehide', cancel);
   }
-  hcp.addEventListener('change', () => setHcp(hcp.value.trim() === '' ? null : Number(hcp.value)));
+  bindHandicap(exactHcpInput, {
+    read: () => readHcpProfile().exact, save: exact => setHcpProfile({ exact }),
+    next: (value, step) => normalizeExactHandicap((value ?? readHcp() ?? 18) + step),
+    format: formatExactHcp, example: '18,7',
+  });
+  bindHandicap(hcp, {
+    read: readHcp, save: setHcp,
+    next: (value, step) => value === null ? 18 : Math.max(MIN_HANDICAP, Math.min(MAX_HANDICAP, value + step)),
+    format: value => value ?? '', example: '18',
+  });
 
   /* ------------------------------------------------------------------ bag */
   const ladder = $('[data-bag-ladder]');
@@ -417,6 +467,30 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   /* ----------------------------------------------------------------- data */
   let offlineCheck = 0;
   let offlineMenu = '';
+  const offlineQuery = $('#settingsOfflineQuery');
+  const offlineRows = new Map();
+  function filterOffline() {
+    const query = parseQuery(offlineQuery.value);
+    let matches = 0;
+    for (const { row, course, key } of offlineRows.values()) {
+      row.hidden = !layoutMatches(course, key, query);
+      if (!row.hidden) matches++;
+    }
+    for (const panel of el.querySelectorAll('[data-offline-club]')) {
+      panel.hidden = !panel.querySelector('[data-offline-course]:not([hidden])');
+    }
+    $('[data-offline-results]').textContent = !query.query ? '' : !matches
+      ? 'Ingen bana matchar sökningen.' : matches === 1 ? '1 bana' : matches + ' banor';
+  }
+  offlineQuery.addEventListener('input', filterOffline);
+  offlineQuery.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && offlineQuery.value) {
+      e.stopPropagation();
+      e.preventDefault();
+      offlineQuery.value = '';
+      filterOffline();
+    }
+  });
   const transfers = new Map();
   const offlineLabels = {
     ready: ['Redo för spel offline', ''],
@@ -464,6 +538,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   });
   async function checkOfflineCourses() {
     const check = ++offlineCheck;
+    if ($('#set-offline').hidden) return;
     const available = courses.filter(course => course.status !== 'mapping');
     const clubs = groupCourses(available);
     const list = $('[data-offline-list]');
@@ -485,8 +560,16 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
     if (menu !== offlineMenu) {
       offlineMenu = menu;
       list.innerHTML = menu;
+      const bySlug = new Map(available.map(course => [course.slug, course]));
+      offlineRows.clear();
+      for (const row of list.querySelectorAll('[data-offline-course]')) {
+        const course = bySlug.get(row.dataset.offlineCourse);
+        offlineRows.set(course.slug, { row, course, key: courseSearchKey(course) });
+      }
+      offlineQuery.parentElement.hidden = !catalogueIsLarge(clubs);
+      if (offlineQuery.parentElement.hidden) offlineQuery.value = '';
+      if (offlineQuery.value) filterOffline();
     }
-    if ($('#set-offline').hidden) return;
     const statuses = await Promise.all(available.map(course => savedCourseStatus(course.slug, { catalogue: course })));
     if (check !== offlineCheck) return;
     const ready = statuses.filter(value => value === 'ready').length;
@@ -494,7 +577,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
       ? `${ready} av ${available.length} ${available.length === 1 ? 'bana' : 'banor'} redo för spel utan täckning.`
       : 'Ingen banlista tillgänglig.';
     available.forEach((course, i) => {
-      const row = list.querySelector(`[data-offline-course="${CSS.escape(course.slug)}"]`);
+      const { row } = offlineRows.get(course.slug);
       const transfer = transfers.get(course.slug);
       if (transfer && (transfer.state === 'saving' || statuses[i] !== 'ready')) {
         renderOfflineRow(row, transfer.state, transfer.message, transfer.action);
@@ -1009,7 +1092,7 @@ export function buildSettings({ courses, onBack, onBag, onBagClosed, onBagDraft,
   };
   for (const btn of navBtns) btn.addEventListener('click', () => {
     const section = SECTIONS.find(item => item.id === btn.dataset.jump);
-    if (onSection) onSection(section.route);
+    if (onSection && !btn.hasAttribute('aria-current')) onSection(section.route);
     else el.focusSection(section.id);
   });
   el.selectSection('spelare');

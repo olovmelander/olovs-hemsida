@@ -28,7 +28,8 @@
    - the course's camera views (the green, a free look round) and its clean view. */
 import * as THREE from 'three/webgpu';
 import { loadGolfer, GOLF_SWINGS, GOLFER_CHARACTERS } from '../engine/golfer.mjs';
-import { playsLike, greenDistances, lineHazards } from '../engine/rangefinder.js';
+import { playsLike, greenDistances } from '../engine/rangefinder.js';
+import { nearestPointOnLine } from '../engine/caddie.js';
 import { GROUND_WETNESS } from '../engine/painted-world-lighting.mjs';
 import { LIGHTS, NOW_LIGHT, MAP_KEYS, PLAY_PALETTES, readText } from '../shell/settings-store.mjs';
 import { clubIdFor, clubLayouts, layoutLabel } from '../shell/course-clubs.mjs';
@@ -41,7 +42,11 @@ import {
 import {
   createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, nextHole, scoreName, dropPoint, PLAY_KEYS,
   receivedOn, pointsOn, roundStats, getPlayStorage, readPlayCheckpoint, parseHolesParam, formatLabel, readNtpBest, saveNtpBest,
+  playShotBreakdown, playRoundToCardRecord,
 } from './play-rules.mjs';
+import { buildProfileViewModel } from '../ui/elevation-profile.mjs';
+import { bunkerGroupsFrom, corridorHazards, formatHazardRow, waterShapesFrom } from '../ui/course-hazards.mjs';
+import { playedPath } from '../map/map-measure.mjs';
 import { createPanelHistory } from '../ui/panel-history.mjs';
 import { afterPlayerPanels, PLAY_MENU_KEY, syncPlayerEntry } from '../ui/player-navigation.mjs';
 import { createPlayPersistence, recoverPlayWrites } from './play-persistence.mjs';
@@ -114,9 +119,11 @@ const PAD_HELP = 'Vänster spak siktar · höger spak svingar · LB RB klubba ·
 /* The lights, as the course's drawer shows them: Nu first, each as its own sky. */
 const NOW_SKY = 'conic-gradient(from 200deg, #294885, #8295ba, #d3b89a, #568bc6, #294885)';
 const LIGHT_LABEL = Object.freeze({ nu: NOW_LIGHT.label, ...Object.fromEntries(LIGHTS.map(l => [l.preset, l.label])) });
-const VIEWS_FULL = Object.freeze([['bakom', 'Bakom'], ['mal', 'Målvy'], ['oversikt', 'Översikt'], ['green', 'Greenen'], ['fri', 'Fri']]);
+const VIEWS_FULL = Object.freeze([['bakom', 'Bakom'], ['mal', 'Målvy'], ['oversikt', 'Översikt'], ['ovan', 'Ovanifrån'], ['green', 'Greenen'], ['fri', 'Fri']]);
 const VIEWS_PUTT = Object.freeze([['bakom', 'Bakom'], ['lagputt', 'Låg putt'], ['bakomhal', 'Bakom hål'], ['green', 'Greenen'], ['fri', 'Fri']]);
-const VIEW_LABELS = Object.freeze({ bakom: 'Bakom', mal: 'Målvy', oversikt: 'Översikt', green: 'Greenen', lagputt: 'Låg putt', bakomhal: 'Bakom hål', fri: 'Fri' });
+const VIEW_LABELS = Object.freeze({ bakom: 'Bakom', mal: 'Målvy', oversikt: 'Översikt', ovan: 'Ovanifrån', green: 'Greenen', lagputt: 'Låg putt', bakomhal: 'Bakom hål', fri: 'Fri' });
+/* the views a compact height profile rides under the distances in */
+const PROFILE_VIEWS = new Set(['mal', 'oversikt', 'ovan']);
 const TYPE_LABELS = Object.freeze(Object.fromEntries(Object.entries(SHOT_TYPES).map(([k, v]) => [k, v.label])));
 const SETUP_LABELS = Object.freeze({ type: TYPE_LABELS, shape: SHAPES, height: HEIGHTS, spin: SPINS });
 
@@ -124,6 +131,7 @@ const SETUP_LABELS = Object.freeze({ type: TYPE_LABELS, shape: SHAPES, height: H
 const topOf = clip => Math.max(.35, clip.impact - .34);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const metres = d => (d < 10 ? d.toFixed(1).replace('.', ',') : String(Math.round(d)));
+const escapeHtml = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const signed = d => `${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}`;
 /** The time and position along a recorded path (binary search). */
 function sample(path, t) {
@@ -211,6 +219,9 @@ async function startPlay(h, query) {
     onPinToggle: () => togglePin(),
     onDropToggle: () => toggleDropMode(),
     onSpinNudge: dir => nudgeFlightSpin(dir),
+    onHazard: index => aimAtHazard(index),
+    onClubGrid: () => openClubGrid(),
+    onClubPick: index => pickClub(index),
   });
   hud.root.classList.add('is-loading');
   const golfer = await loadPlayGolfer(hud, characterId);
@@ -540,6 +551,7 @@ async function startPlay(h, query) {
     else if (view === 'lagputt') cam.puttLow(ball, pin);
     else if (view === 'bakomhal') cam.puttReverse(ball, pin);
     else if (view === 'oversikt') cam.overview(ball, aimPoint(), yaw);
+    else if (view === 'ovan') cam.topDown(lineAhead());
     else if (view === 'green') cam.greenView(ball, pin);
     else if (view !== 'fri') cam.address(ball, yaw, { putt: putting(), distance: Math.min(toCup(), club().carry || toCup()), handed: settings.handed });
   }
@@ -561,6 +573,7 @@ async function startPlay(h, query) {
     frameView();
     showGreenRead();
     syncQuickBar();
+    syncProfiles();
   }
   const cycleView = () => {
     const list = activeViews();
@@ -574,6 +587,14 @@ async function startPlay(h, query) {
   }
   function toggleGreenGrid() {
     if (state !== 'address') return;
+    if (!gridInReach()) {
+      /* far from the green: show it, with the grid drawn */
+      if (!settings.greenGrid) { settings.greenGrid = true; saveSettings(settings); }
+      setView('green');
+      showGreenRead();
+      syncQuickBar();
+      return;
+    }
     settings.greenGrid = !settings.greenGrid;
     saveSettings(settings);
     audio.ui('tick');
@@ -586,6 +607,7 @@ async function startPlay(h, query) {
     if (view !== 'bakom') { setView('bakom'); cam.snap(); }
     practiceSwing = true;
     state = 'swinging';
+    hud.closeClubGrid();
     pad.setEnabled(false);
     hud.toggleSetup(false);
     const clip = swingClip();
@@ -650,15 +672,17 @@ async function startPlay(h, query) {
     audio.ui('tick');
     hud.banner('Mulligan', 'Slaget ogiltigförklarat · slå om', '', 2000);
   }
-  function gridAvailableNow() {
-    if (state !== 'address' || clean) return false;
+  /** Where the green grid is drawn: near the green, or with the green in view. */
+  function gridInReach() {
     if (toCup() <= 32) return true;
-    if (view === 'mal' || view === 'green') {
+    if (view === 'mal' || view === 'green' || view === 'ovan') {
       const pt = view === 'mal' ? aimPoint() : new THREE.Vector3(cup[0], cup[2], cup[1]);
       return Math.hypot(pt.x - cup[0], pt.z - cup[1]) <= 34 || world.surfaceAt(pt.x, pt.z) === 'green';
     }
     return false;
   }
+  /* The Grid button is there at every address: far from the green it takes the player to it. */
+  const gridAvailableNow = () => state === 'address' && !clean;
   function syncQuickBar() {
     const canMulligan = Boolean(round.mulligans && !practice && !ntp && state === 'address' && last && holeCard(round, round.current).shots.length > 0);
     hud.quick({
@@ -666,6 +690,7 @@ async function startPlay(h, query) {
       zoomActive: putting() ? view === 'lagputt' : view === 'mal',
       gridAvailable: gridAvailableNow(),
       gridOn: settings.greenGrid,
+      gridAway: !gridInReach(),
       pinIn,
       dropAvailable: Boolean(practice && !ntp && state === 'address'),
       dropActive: dropMode,
@@ -777,7 +802,7 @@ async function startPlay(h, query) {
       playsTitle = 'Höjdskillnaden till hålet, och puttens längd som den spelar på en plan green';
     } else if (toCup() > 15) {
       plays = `Spelas som <b>${Math.round(pl.total)}</b> m`;
-      playsTitle = `Höjd ${signed(pl.slope)} m · vind ${signed(pl.wind)} m`;
+      playsTitle = `Höjd ${signed(pl.slope)} m · vind ${signed(pl.wind)} m${Number.isFinite(conditions.tempC) ? ` · ${Math.round(conditions.tempC)} °C ${signed(pl.temp || 0)} m` : ''}`;
     }
     const words = putt ? '' : slopeWords(slope || {});
     // The rangefinder's green (front, middle, back), from off it.
@@ -785,13 +810,8 @@ async function startPlay(h, query) {
     // A set target, and the water and sand on the line to where the shot is going.
     const aimAt = targetPoint();
     const target = aimAt ? (() => { const t = playsTo(aimAt); return { dist: t.dist, plays: putt ? null : t.total }; })() : null;
-    let hazards = [];
-    if (!putt && state === 'address') {
-      const reach = Math.min(toCup() + 10, targetDist ?? reachOf() * 1.1);
-      const end = [ball.x + Math.sin(yaw) * reach, ball.z + Math.cos(yaw) * reach];
-      hazards = lineHazards([ball.x, ball.z], end, (x, z) => { const k = world.surfaceAt(x, z); return k === 'water' ? 'vatten' : k === 'sand' ? 'bunker' : null; }, 2, 4)
-        .filter(z => z.to > 8);
-    }
+    // The water and sand ahead on the way the hole is played (Lätt 3D's list); a tap aims there.
+    const hazards = !putt && state === 'address' ? hazardsAhead().map(formatHazardRow) : [];
     const gust = conditions.gustMs ?? ms * conditions.gust;
     const windWord = ms > .2 ? `${along[0].toUpperCase()}${along.slice(1)}${gust > ms + 1.5 ? ` · byar ${Math.round(gust)}` : ''}` : 'Stilla';
     // Quick cross-slope read on the green for the caddie line
@@ -814,6 +834,75 @@ async function startPlay(h, query) {
       full: shotType === 'full', type: shotType === 'full' ? null : SHOT_TYPES[shotType]?.label });
     hud.setup({ types: shotTypesFor(club(), lie), labels: SETUP_LABELS, current: setup, shapeable: shapeable(setup.type), putt });
     syncQuickBar();
+    syncProfiles();
+  }
+
+  /* -- Lätt 3D's caddie: the hazards ahead, the hole's height profile, the whole bag -- */
+  const teePoint = () => {
+    const marks = hole().tees?.marks || [];
+    const mark = marks[Math.min(round.tee, marks.length - 1)] || marks[0];
+    return mark?.c ? [mark.c[0], mark.c[1]] : [hole().line[0][0], hole().line[0][1]];
+  };
+  let courseHazards = null, hazardCache = { key: '', list: [] };
+  function hazardsAhead() {
+    const key = `${round.current}|${ball.x.toFixed(1)}|${ball.z.toFixed(1)}`;
+    if (hazardCache.key === key) return hazardCache.list;
+    courseHazards ||= {
+      bunkers: bunkerGroupsFrom(h.holes, globalThis.V3D?.M?.scenery?.bunkers || []),
+      waters: waterShapesFrom({ water: h.water?.() || [], streams: globalThis.V3D?.M?.streams || [] }),
+    };
+    const H = hole();
+    const list = H?.line?.length && H.green?.c
+      ? corridorHazards({ hole: H, teePoint: teePoint(), origin: [ball.x, ball.z], ...courseHazards, limit: 5 }) : [];
+    hazardCache = { key, list };
+    return list;
+  }
+  function aimAtHazard(index) {
+    const hazard = hazardsAhead()[index];
+    if (!hazard || state !== 'address' || putting()) return;
+    audio.ui('tick');
+    setTarget(hazard.at[0], hazard.at[1]);
+  }
+  /** The rest of the hole from the ball: its line ahead, then the green. */
+  function lineAhead() {
+    const H = hole(), at = [ball.x, ball.z];
+    const { segment = 0 } = nearestPointOnLine(at, H.line);
+    const line = [at, ...H.line.slice(segment + 1).map(p => [p[0], p[1]])];
+    const green = H.green?.c ? [H.green.c[0], H.green.c[1]] : [cup[0], cup[1]];
+    if (Math.hypot(line.at(-1)[0] - green[0], line.at(-1)[1] - green[1]) > 1) line.push(green);
+    return line.length >= 2 ? line : [at, [cup[0], cup[1]]];
+  }
+  let profileKey = '', slopeLegendKey = '';
+  function syncProfiles() {
+    const H = hole();
+    if (!H?.line?.length || !H.green?.c || state !== 'address') { hud.distProfile(null); profileKey = ''; return; }
+    const aim = putting() ? null : targetPoint() || [aimPoint().x, aimPoint().z];
+    const compact = PROFILE_VIEWS.has(view) && !putting();
+    /* The words measure to the cup and say the card's own "Spelas som" (the game's
+       wind and air), so the two never disagree. */
+    const plays = putting() ? null : playsNow(false).total;
+    const key = [round.current, ball.x.toFixed(1), ball.z.toFixed(1), aim ? `${aim[0].toFixed(1)},${aim[1].toFixed(1)}` : '-', compact,
+      Number.isFinite(plays) ? Math.round(plays) : '-'].join('|');
+    if (key === profileKey) return;
+    profileKey = key;
+    const path = playedPath(H, teePoint()), pin = [cup[0], cup[1]];
+    hud.guideProfile(buildProfileViewModel({ path, heightAt, from: [ball.x, ball.z], target: aim, green: pin, plays }));
+    hud.distProfile(compact ? buildProfileViewModel({ path, heightAt, from: [ball.x, ball.z], target: aim, green: pin, plays, height: 32 }) : null);
+  }
+  function openClubGrid() {
+    if (state !== 'address') return;
+    const aimAt = targetPoint();
+    const asPlays = lie === 'green' ? toCup() : aimAt ? playsTo(aimAt).total : playsNow(false).total;
+    const suggested = suggestShot(bag, asPlays / Math.max(.6, quality?.speed ?? 1), lie).club;
+    audio.ui('tick');
+    hud.clubGrid({ clubs: bag.map((c, index) => ({
+      index, name: c.name, selected: index === clubIndex, suggested: c === suggested,
+      reach: c.cat === 'putter' ? null : clubReach(c, lie, fitSetup(c, STOCK_SETUP, lie), quality),
+    })) });
+  }
+  function pickClub(index) {
+    if (state !== 'address' || !Number.isInteger(index) || !bag[index]) return;
+    changeClub(index - clubIndex);
   }
   function showGreenRead() {
     if (state !== 'address' || clean || !settings.greenGrid) { greenRead.hide(); return; }
@@ -825,8 +914,8 @@ async function startPlay(h, query) {
       greenRead.show({ from: [ball.x, ball.z], to: pin, isGreen, ring, pin, cacheKey });
       return;
     }
-    // In Target Zoom (Målvy) or Green view, show the exact Detailed 3D green grid around the green/pin!
-    if (view === 'mal' || view === 'green') {
+    // In Target Zoom (Målvy), Green view or Ovanifrån, show the exact Detailed 3D green grid around the green/pin!
+    if (view === 'mal' || view === 'green' || view === 'ovan') {
       const pt = view === 'mal' ? aimPoint() : new THREE.Vector3(cup[0], cup[2], cup[1]);
       if (Math.hypot(pt.x - cup[0], pt.z - cup[1]) <= 34 || isGreen(pt.x, pt.z)) {
         greenRead.show({ from: [pt.x, pt.z], to: pin, isGreen, ring, pin, cacheKey, margin: 7 });
@@ -925,6 +1014,7 @@ async function startPlay(h, query) {
   /** Another club, with the set-up it starts with (setupForClub). */
   function changeClub(d, from = club()) {
     if (state !== 'address') return;
+    hud.closeClubGrid();
     const prev = clubIndex;
     clubIndex = Math.max(0, Math.min(bag.length - 1, clubIndex + d));
     if (clubIndex !== prev) {
@@ -1027,7 +1117,7 @@ async function startPlay(h, query) {
     markerCross.visible = true;
     // On Normal difficulty (where landing ring ignores wind), show a subtle wind-drift vector arrow!
     const wVec = wind();
-    if (level.preview === 'line' && Math.hypot(wVec[0], wVec[1]) > 0.6) {
+    if (level.preview === 'carry' && Math.hypot(wVec[0], wVec[1]) > 0.6) {
       const withWind = simulateLaunch(launchFor(base), wVec);
       const lw = withWind.landing || withWind.rest;
       updateWindArrow(windArrow, land[0], land[2], lw[0], lw[2]);
@@ -1100,6 +1190,7 @@ async function startPlay(h, query) {
     else checkpoint();
     pending = input;
     state = 'swinging';
+    hud.closeClubGrid();
     pad.setEnabled(false); hud.power(''); hideAids(); hud.stats(null); hud.replay(false);
     const clip = swingClip(), f = clamp(input.power, .12, 1), tempo = input.tempo;
     if (tempo && tempo.grade !== 'none') {
@@ -1548,11 +1639,13 @@ async function startPlay(h, query) {
           ${stats.bestApproach ? tile('Bästa inspel', stats.bestApproach.holed ? 'I hål!' : `${metres(stats.bestApproach.toPin)} m`, `Hål ${stats.bestApproach.hole}`) : ''}</div>
         ${scorecardHtml(round, h.holes, n => pointsOn(round, h.holes, n))}
         ${hud.scorecardResult()}
+        ${shotLogHtml()}
       </section>
       <div class="pl-actions">${next ? `<button class="pl-btn pl-primary" data-next type="button">Nästa hål · ${next}</button>` : ''}
       ${last && card.holed ? `<button class="pl-btn pl-ghost" data-replay-last type="button">Se sista slaget igen</button>` : ''}
       ${bestShotReplay && !next && bestShotReplay.hole === round.current ? `<button class="pl-btn pl-ghost" data-replay-best type="button">Se rundans bästa slag</button>` : ''}
       ${next ? '<button class="pl-btn pl-ghost" data-leave type="button">Spara och lämna</button>' : ''}
+      ${shareButtonHtml()}
       <button class="pl-btn ${next ? 'pl-ghost' : 'pl-primary'}" data-end type="button">Avsluta rundan</button>
       <p class="pl-save-error" role="alert" data-save-error></p></div>`);
     box.querySelector('[data-next]')?.addEventListener('click', () => { hud.closeSheet(); startHole(next); });
@@ -1634,7 +1727,44 @@ async function startPlay(h, query) {
       box.querySelector('[data-save-error] button, [data-confirm-end], [data-leave]')?.focus();
     }
   }
+  /** Every stroke so far, hole by hole, folded away under the card. */
+  function shotLogHtml() {
+    if (practice || ntp) return '';
+    const holes = playShotBreakdown(round, bag);
+    if (!holes.length) return '';
+    const shotRow = sh => {
+      const after = sh.finish ? ` → ${escapeHtml(sh.finish.toLowerCase())}` : '';
+      const left = sh.toPin != null && !sh.putt && sh.finish && !['Vatten', 'Out of bounds'].includes(sh.finish) ? ` · ${metres(sh.toPin)} m kvar` : '';
+      const penalty = sh.penalty ? ` <em>+${sh.penalty} plikt</em>` : '';
+      return `<li><span>${sh.stroke}</span><span><b>${escapeHtml(sh.club)}</b> från ${escapeHtml(sh.from.toLowerCase())}${after}${left}${penalty}</span><span>${sh.distance != null ? `${metres(sh.distance)} m` : ''}</span></li>`;
+    };
+    return `<details class="pl-shotlog"><summary>Slag för slag</summary>${holes.map(hl => `<h4>Hål ${hl.n}${hl.par != null ? ` · par ${hl.par}` : ''} · ${hl.picked ? 'struket' : `${hl.strokes} slag`}</h4><ol>${hl.shots.map(shotRow).join('')}</ol>`).join('')}</details>`;
+  }
+  /** The round as a picture to send (shell/round-card.mjs), once a hole is finished. Never
+      written to the map's records: the record is made for the picture alone. */
+  const shareButtonHtml = () => (Object.values(round.holes).some(card => card.holed || card.picked)
+    ? '<button class="pl-btn pl-ghost" data-share-round type="button">Dela rundan</button>' : '');
+  function wireShare(box) {
+    const button = box.querySelector('[data-share-round]');
+    if (!button) return;
+    button.addEventListener('click', async () => {
+      const label = button.textContent;
+      button.disabled = true;
+      const record = playRoundToCardRecord(round, h.holes, h.courseName);
+      const totals = roundTotals(round);
+      const toPar = totals.toPar === 0 ? '±0' : totals.toPar > 0 ? `+${totals.toPar}` : `−${-totals.toPar}`;
+      const text = `${h.courseName}: ${totals.strokes} slag (${toPar}) i Banvys simulator`;
+      let done = 'failed';
+      try {
+        const { shareRoundCard } = await import('../shell/round-card.mjs');
+        done = await shareRoundCard(record, { poster: `${import.meta.env.BASE_URL}courses/${round.slug}/hero-1.webp`, text, courseName: h.courseName });
+      } catch { /* said below */ }
+      button.disabled = false;
+      button.textContent = { shared: 'Delad ✓', saved: 'Bilden sparad ✓', failed: 'Kunde inte delas' }[done] || label;
+    });
+  }
   function wireRoundActions(box) {
+    wireShare(box);
     const standalone = (practice && directPractice && !saved) || (ntp && ntp.fromStandalone);
     box.querySelector('[data-leave]')?.addEventListener('click', () => saveAndExit(box, false));
     box.querySelector('[data-leave-lobby]')?.addEventListener('click', () => {
@@ -1954,6 +2084,8 @@ async function startPlay(h, query) {
       </section>
       <section class="pl-menu" id="pl-panel-card" role="tabpanel" aria-labelledby="pl-tab-card" data-panel="card" ${tab === 'card' ? '' : 'hidden'}>
         ${scorecardHtml(round, h.holes, n => pointsOn(round, h.holes, n))}
+        ${shotLogHtml()}
+        ${practice || ntp ? '' : shareButtonHtml()}
       </section>
       <div class="pl-actions"><button class="pl-btn pl-primary" data-resume type="button">${practice ? 'Fortsätt träna' : ntp ? 'Fortsätt utmaningen' : 'Fortsätt spela'}</button>
       ${practice || ntp
@@ -2087,6 +2219,7 @@ async function startPlay(h, query) {
       return;
     }
     if ((key === ' ' || key === 'Enter') && e.target.closest?.('button,a')) return;
+    if (key === 'Escape' && hud.clubGridOpen) { hud.closeClubGrid({ focus: true }); e.preventDefault(); return; }
     if (key === 'Escape' && hud.helpOpen) { hud.toggleHelp(false); e.preventDefault(); return; }
     if (key === 'Escape' && hud.setupOpen) { hud.toggleSetup(false); e.preventDefault(); return; }
     if (key === 'Escape' && hud.guideOpen) { hud.toggleGuide(false); e.preventDefault(); return; }
@@ -2264,7 +2397,11 @@ async function startPlay(h, query) {
       fitFeet(golfer.root, heightAt);
       applyMoodLayer(golfer, mood, dt, { wind: wind(), allowFace: !still, allowGlance: !still });
       pad.step(dt);
-      greenRead.update(clock, still);
+      greenRead.update(clock, still, h.camera);
+      /* the slope legend follows the grid: drawn, hidden with the aids, cleared in a clean view */
+      const legendKey = greenRead.visible && !clean
+        ? `${greenRead.summary.count}|${greenRead.summary.meanSlope}|${greenRead.summary.maxSlope}` : '';
+      if (legendKey !== slopeLegendKey) { slopeLegendKey = legendKey; hud.slopeLegend(legendKey ? greenRead.summary : null); }
       fx.update(dt);
       if (!holeMap.ready) holeMap.step(state === 'flyover' ? 6 : 2.5);
       // In the free view the orbit controls hold the camera; the trace still turns to it.

@@ -24,9 +24,13 @@ describe('the lobby\'s clubs', () => {
     expect(names(rows).at(-1)).toMatch(/^Örnsköldsvik/);
   });
 
-  it('lists the golfer\'s own past that, and nothing for a first visit', () => {
+  it('fills an empty personal list in Swedish order without repeating a resume card', () => {
     expect(catalogueIsLarge(large)).toBe(true);
-    expect(lobbyClubs(large)).toEqual({ whole: false, rows: [] });
+    const { whole, rows } = lobbyClubs(large);
+    expect(whole).toBe(false);
+    expect(names(rows)).toEqual(large.map(c => c.name).sort(new Intl.Collator('sv').compare).slice(0, LOBBY_SHORT_LIST));
+    const five = lobbyClubs(large, { limit: 5, exclude: [rows[0].club.id] });
+    expect(five.rows).toEqual(rows.slice(1, 6));
   });
 
   it('puts a game under way first, then the clubs opened and played lately, each club once, at most eight', () => {

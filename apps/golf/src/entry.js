@@ -91,9 +91,16 @@ if (legacy) {
   await Promise.all([
     /* The mouse and the keyboard move through the course by ui/camera-navigation.mjs,
        bound once the course is up. It is outside the hashed folders, like the HUD. */
-    import('./main.js').then(() => import('./ui/camera-navigation.mjs')
-      .then(({ installCameraNavigation }) => installCameraNavigation())
-      .catch(error => console.error('Navigation:', error))),
+    import('./main.js').then(() => Promise.all([
+      import('./ui/camera-navigation.mjs')
+        .then(({ installCameraNavigation }) => installCameraNavigation())
+        .catch(error => console.error('Navigation:', error)),
+      /* Lätt 3D's caddie in the detailed course: the slope legend, the height
+         profile, the hazards ahead, the distance rings and the green card (also unhashed). */
+      import('./ui/detailed-caddie-tools.mjs')
+        .then(({ installDetailedCaddieTools }) => installDetailedCaddieTools())
+        .catch(error => console.error('Caddie tools:', error)),
+    ])),
     import('./ui/detailed-hud.mjs').then(({ installDetailedHud }) => installDetailedHud()),
   ]);
 }

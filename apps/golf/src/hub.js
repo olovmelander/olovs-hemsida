@@ -17,6 +17,7 @@ import { parentHubRoute, previousCourseEntry, roundStatsRoute } from './shell/ro
 import { LAST_COURSE_KEY, LAST_MODE_KEY, MODES, courseSessions, launchUrl, modeOfRoute, readSettings, readText, rememberLaunch, savedTee, writeText } from './shell/settings-store.mjs';
 import { getCloudState, initCloud } from './shell/cloud.mjs';
 import { recoverPlayWrites } from './play/play-persistence.mjs';
+import './shell/lobby.css';
 
 const boot = document.getElementById('boot');
 document.body.classList.add('hub');
@@ -89,7 +90,7 @@ try {
   }
 
   const sheet = createCourseSheet({
-    courses,
+    courses, lobby: true,
     lines: COURSE_LINES,
     onLaunch: launch,
     onDismiss: () => back(),
@@ -171,15 +172,63 @@ try {
     if (!current) return;
     const active = document.activeElement;
     const focusId = active?.id;
-    const state = { scroll: current.scrollTop, focusId: focusId || null };
+    const state = { scroll: current.scrollTop, focusId: focusId || null,
+      focusClubId: active?.dataset.clubLayout ? active.dataset.clubId : null };
     if (current === home) state.lobby = home.snapshot();
     if (current === stats) state.stats = stats.snapshot();
     if (sheet.isOpen()) state.setup = sheet.snapshot();
     patchHistory(state);
   }
+  // On short phones there is no tab bar. Reuse the header links, including
+  // their IDs, destinations and current-page state, inside a compact menu.
+  function compactNavigation(screen) {
+    const links = screen.querySelector('.hub-top-nav');
+    if (!links) return;
+    // Statistics shares its short-screen header with the section tabs and Filter.
+    const width = screen.id === 'stats' ? 960 : 768;
+    const compact = matchMedia(`(max-height: 500px) and (max-width: ${width}px)`);
+    const button = document.createElement('button');
+    const menu = document.createElement('dialog');
+    menu.id = screen.id + 'Menu';
+    menu.className = 'bv-popover hub-menu';
+    menu.setAttribute('aria-label', 'Huvudnavigering');
+    button.type = 'button';
+    button.className = 'hub-icon-btn hub-menu-trigger';
+    button.textContent = 'Meny';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', menu.id);
+    button.setAttribute('aria-expanded', 'false');
+    links.before(button);
+    screen.append(menu);
+    function sync() {
+      button.hidden = !compact.matches;
+      if (compact.matches) menu.append(links);
+      else if (links.parentElement === menu) {
+        menu.close();
+        button.after(links);
+      }
+    }
+    compact.addEventListener('change', sync);
+    sync();
+    button.addEventListener('click', () => {
+      menu.showModal();
+      button.setAttribute('aria-expanded', 'true');
+    });
+    menu.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+    menu.addEventListener('click', e => {
+      if (e.target.closest('a')) menu.close();
+      else if (e.target === menu) {
+        const bounds = menu.getBoundingClientRect();
+        if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) menu.close();
+      }
+    });
+  }
   function keepPlace(screen) {
+    compactNavigation(screen);
     const remember = () => {
-      if (current === screen && displayedHash === location.hash && !document.querySelector('dialog[open]')) rememberScreen();
+      if (current !== screen || displayedHash !== location.hash) return;
+      if (current === home && displayedHash === '#?filter=1') patchHistory({ lobby: home.snapshot() });
+      else if (!document.querySelector('dialog[open]')) rememberScreen();
     };
     for (const type of ['focusin', 'input', 'click']) screen.addEventListener(type, remember);
     let scrollTimer;
@@ -251,6 +300,8 @@ try {
     if (home) return home;
     home = buildHome({
       courses,
+      onFiltersOpen: () => go('?filter=1', { lobby: home.snapshot(), scroll: home.scrollTop }),
+      onFiltersClose: back,
       onMode: mode => {
         writeText(storage(), LAST_MODE_KEY, mode);
         home.querySelector('[data-club-query]')?.focus();
@@ -279,7 +330,7 @@ try {
     if (settings) return settings;
     settings = buildSettings({
       courses, onBack: back,
-      onSection: section => { if (location.hash === '#installningar/' + section) settings.focusSection(section); else go('installningar/' + section); },
+      onSection: section => go('installningar/' + section),
       onBag: () => go('installningar/bag', { bagDraft: history.state?.bagDraft, bagOwner: history.state?.bagOwner }),
       onBagDraft: draft => { if (location.hash === '#installningar/bag') patchHistory({ bagDraft: draft, bagOwner: getCloudState().user?.id ?? null }); },
       onBagClosed: () => {
@@ -411,6 +462,7 @@ try {
 
   async function show() {
     const version = ++sequence;
+    document.querySelector('.hub-menu[open]')?.close();
     if ((!location.hash || location.hash === '#') && history.state?.hubHomeSteps == null && typeof history.state?.hubFrom !== 'string') {
       patchHistory({ hubHomeSteps: 0 });
     }
@@ -455,6 +507,12 @@ try {
 
     const isClubRoute = route === 'klubb' && Boolean(detail);
     const key = PAGES[route] || 'home';
+    const lobbyFilters = !route && query.get('filter') === '1' && isPhone();
+    const closingLobbyFilters = current === home && home && !hash && displayedHash === '#?filter=1';
+    // Filters apply immediately. Back dismisses the menu, keeping those choices.
+    const lobbyView = closingLobbyFilters ? home.snapshot() : entry.lobby;
+    if (closingLobbyFilters) patchHistory({ lobby: lobbyView });
+    if (!lobbyFilters) home?.setFiltersOpen(false);
     const toBag = key === 'settings' && detail === 'bag';
     const filterOpen = key === 'stats' && query.get('filter') === '1';
     const closingFilters = current === stats && stats && !filterOpen && displayedHash != null
@@ -509,7 +567,7 @@ try {
     } else if (key === 'shared') {
       screen.open(detail ? decodeURIComponent(detail) : '');
     } else if (key === 'home') {
-      if (entry.lobby) screen.restoreLobby(entry.lobby);
+      if (lobbyView) screen.restoreLobby(lobbyView);
       screen.refresh();
     }
     if (key === 'settings') screen.selectSection(toBag ? 'spelare' : detail);
@@ -568,6 +626,11 @@ try {
         const shown = courses.find(c => c.slug === slug);
         if (shown) document.title = `${layoutLabel(shown)} · ${TITLES[mode]}`;
       }
+    } else if (lobbyFilters) {
+      screen.setFiltersOpen(true);
+      dialogOpen = true;
+    } else if (closingLobbyFilters) {
+      screen.focusFilter();
     } else if (toBag) {
       dialogOpen = true;
       screen.focusSection?.('set-player');
@@ -576,7 +639,9 @@ try {
     } else if (closingFilters) {
       document.getElementById('statsFilters')?.focus({ preventScroll: true });
     } else if (entry.focusId) {
-      screen.querySelector('#' + CSS.escape(entry.focusId))?.focus({ preventScroll: true });
+      const target = screen.querySelector('#' + CSS.escape(entry.focusId));
+      if (target) target.focus({ preventScroll: true });
+      else if (screen === home && entry.focusClubId) home.focusClub(entry.focusClubId);
     } else if (fromBag && key === 'settings') {
       screen.querySelector('[data-bag-edit]')?.focus({ preventScroll: true });
     }

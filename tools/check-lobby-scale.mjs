@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable } from './browser-args.mjs';
 import { groupCourses } from '../apps/golf/src/shell/course-clubs.mjs';
-import { LOBBY_SHORT_LIST, LOBBY_SHORT_LIST_PHONE } from '../apps/golf/src/shell/lobby-model.mjs';
+import { LOBBY_ALL_CLUBS, LOBBY_SHORT_LIST, LOBBY_SHORT_LIST_PHONE } from '../apps/golf/src/shell/lobby-model.mjs';
 import { PIN_GROUP_PX } from '../apps/golf/src/shell/pin-groups.mjs';
 import { storeRounds } from '../apps/golf/src/map/map-rounds.mjs';
 
@@ -29,10 +29,11 @@ await probe.close();
 const template = today.courses.find(course => course.slug === 'tortuna');
 /* a copy of Tortuna's record with every word that describes Tortuna replaced, so a
    search finds a made-up club only by its own name */
-const big = { ...today, courses: [...today.courses, ...Array.from({ length: MADE_UP }, (_, i) => ({
+const catalogueWith = extra => ({ ...today, courses: [...today.courses, ...Array.from({ length: extra }, (_, i) => ({
   ...template, slug: `testklubb-${i + 1}`, name: `Testklubb ${i + 1}`, club: `Testklubb ${i + 1} GK`,
   title: `Testklubb ${i + 1} — Banan i 3D`, tag: 'Testbana', boot: 'Testbana', photos: 0,
-}))] };
+}))] });
+const big = catalogueWith(MADE_UP);
 const clubsIn = catalogue => groupCourses(catalogue.courses.filter(course => course.status !== 'mapping')).length;
 const CLUBS = clubsIn(big), TODAY = clubsIn(today);
 
@@ -81,8 +82,8 @@ const lobby = page => page.evaluate(() => {
     count: home.querySelector('[data-clubs-count]')?.textContent ?? '',
     note: shown('[data-clubs-note]')?.textContent ?? '',
     search: Boolean(shown('#homeClubQuery')),
-    near: Boolean(shown('[data-clubs-near]')),
-    nearLabel: home.querySelector('[data-near-label]')?.textContent ?? '',
+    near: Boolean(shown('[data-near-quick]')),
+    location: shown('[data-location-message]')?.textContent ?? '',
     showAll: shown('[data-show-all]') ? home.querySelector('[data-show-all-label]').textContent : '',
     resume: [...home.querySelectorAll('.home-resume-slot [data-club-id]')].map(card => card.dataset.clubId),
     navVisible: Boolean(shown('.lobby-nav-link') || document.querySelector('#hubTabBar')?.getClientRects().length),
@@ -144,26 +145,65 @@ async function checkFavoriteTarget(page, touch) {
 }
 
 for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
-  /* ---- a first visit: nothing of the golfer's own, the search and the near clubs on offer */
+  // Browse on both sides of the short-list threshold and at national scale.
+  for (const size of new Set([TODAY, Math.max(TODAY, LOBBY_ALL_CLUBS + 1), 1000])) {
+    const catalogue = size === TODAY ? today : catalogueWith(size - TODAY);
+    const { context, page, errors } = await open(options, { catalogue });
+    const m = await lobby(page);
+    const expected = groupCourses(catalogue.courses.filter(c => c.status !== 'mapping'))
+      .sort((a, b) => a.name.localeCompare(b.name, 'sv')).slice(0, size > LOBBY_ALL_CLUBS ? limit : size);
+    assert.deepEqual(m.rows.map(row => row.id), expected.map(c => c.id), `${label}: A–Ö with ${size} clubs`);
+    await page.locator('#homeClubQuery').fill('angso');
+    assert.deepEqual((await lobby(page)).rows.map(row => row.id), ['angso']);
+    await page.locator('#homeClubQuery').fill('');
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation(VASTERAS);
+    await page.locator('[data-near-quick]').click();
+    await page.locator('[data-near-quick][aria-pressed=true]').waitFor();
+    assert.deepEqual((await lobby(page)).rows.slice(0, 2).map(row => row.id).sort(), ['angso', 'tortuna']);
+    await page.locator('[data-near-quick]').click();
+    assert.deepEqual((await lobby(page)).rows.map(row => row.id), expected.map(c => c.id));
+    await page.locator(options.hasTouch ? '#hubTabBar [data-tab=settings]' : '#home [data-nav=settings]').click();
+    await page.locator('#settings:visible').waitFor();
+    assert.equal(await page.locator('[data-offline-course]').count(), 0, 'unopened offline list stays lazy');
+    await page.locator('#settingsNav-offline').click();
+    const search = page.locator('#settingsOfflineQuery');
+    assert.equal(await search.isVisible(), size > LOBBY_ALL_CLUBS);
+    if (size > LOBBY_ALL_CLUBS) {
+      for (const [query, slug] of [['castle', 'bro-hof-castle'], ['angso', 'angso'], ['upsala 9 hål', 'upsala-mellanbanan']]) {
+        await search.fill(query);
+        assert.deepEqual(await page.locator('[data-offline-course]:visible').evaluateAll(rows => rows.map(row => row.dataset.offlineCourse)), [slug]);
+      }
+      await search.fill('ingenstans alls');
+      assert.match(await page.locator('[data-offline-results]').innerText(), /Ingen bana/);
+      await search.press('Escape');
+      assert.equal(await page.locator('[data-offline-club]:visible').count(), size);
+    }
+    assert.deepEqual(errors, [], `${label}: no page errors with ${size} clubs`);
+    await context.close();
+  }
   {
     const { context, page, errors } = await open(options);
     const m = await lobby(page);
-    assert.equal(m.rows.length, 0, `${label}: a first visit lists no club of its own`);
-    assert.ok(m.search && m.near, `${label}: it offers the search and Klubbar nära mig`);
-    assert.match(m.note, new RegExp(`Sök bland ${CLUBS} klubbar`), `${label}: and says how many clubs the search covers`);
+    assert.equal(m.rows.length, limit);
+    assert.ok(m.search && m.near && !m.note, `${label}: search and nearest are available on a first visit`);
     assert.equal(m.showAll, `Visa alla ${CLUBS} klubbar`);
     assert.ok(m.navVisible, `${label}: primary navigation (Statistik / Inställningar) is immediately reachable`);
     assert.ok(!m.sideways && m.small.length === 0, `${label}: nothing sideways, every target 44 px ${m.small.join(', ')}`);
     /* asking for the position belongs to this tap; refused, it says so and offers a retry */
-    await page.locator('[data-clubs-near]').click();
-    await page.locator('[data-near-label]', { hasText: 'Försök igen' }).waitFor();
-    assert.match((await lobby(page)).note, /Banvy fick ingen position/, `${label}: a refused position is said, not silent`);
+    await page.locator('[data-near-quick]').click();
+    const retry = page.locator('[data-location-retry]');
+    await retry.waitFor();
+    assert.ok((await retry.boundingBox()).height >= 48);
+    const denied = await lobby(page);
+    assert.match(denied.location, /Tillåt platsåtkomst|Banvy fick ingen position/);
+    assert.deepEqual(denied.rows, m.rows, `${label}: permission denial preserves order`);
     await context.grantPermissions(['geolocation']);
     await context.setGeolocation(VASTERAS);
-    await page.locator('[data-clubs-near]').click();
-    await page.waitForFunction(() => document.querySelector('#home .home-club'));
+    await retry.click();
+    await page.locator('[data-near-quick][aria-pressed=true]').waitFor();
     const near = await lobby(page);
-    assert.ok(!near.near && near.heading === 'Närmast dig', `${label}: with the position given, the nearest clubs stand in its place`);
+    assert.ok(!near.location && near.heading === 'Närmast dig', `${label}: with the position given, the nearest clubs stand in its place`);
     assert.deepEqual(near.rows.slice(0, 2).map(row => row.id).sort(), ['angso', 'tortuna'], `${label}: Västerås's own clubs first`);
     assert.ok(near.rows.length <= limit && near.rows.every(row => / km bort$/.test(row.note)), `${label}: each with its distance`);
     assert.deepEqual(errors, [], `${label}: no page errors`);
@@ -216,7 +256,14 @@ for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
     assert.deepEqual(s.rows.slice(0, 3).map(row => row.id), ['testklubb-1', 'testklubb-2', 'testklubb-3'], `${label}: numbers in their order`);
     await page.locator('[data-show-all]').click();
     await settle(page);
-    assert.equal((await lobby(page)).rows.length, MADE_UP, `${label}: expanding shows all ${MADE_UP} hits in place`);
+    let displayed = (await lobby(page)).rows.length;
+    assert.ok(displayed > limit && displayed < MADE_UP, `${label}: first batch only`);
+    while (displayed < MADE_UP) {
+      await page.locator('#home').evaluate(home => { home.scrollTop = home.scrollHeight; });
+      await page.waitForFunction(count => document.querySelectorAll('#home .home-club').length > count, displayed, { timeout: 5000 });
+      displayed = (await lobby(page)).rows.length;
+    }
+    assert.equal(new Set((await lobby(page)).rows.map(row => row.id)).size, MADE_UP, `${label}: scroll reaches each hit once`);
     await query.focus();
     await query.press('Escape');
     await settle(page);
@@ -310,14 +357,14 @@ for (const { label, options, limit, lastMode, route, mapBtn } of DEVICES) {
     assert.deepEqual(errors, [], `${label}: no page errors`);
     await context.close();
   }
-  console.log(`PASS · ${label}: ${CLUBS} clubs -- a first visit, a returning golfer's ${limit}, the search, the nearest and the map's groups`);
+  console.log(`PASS · ${label}: up to 1,000 clubs, offline search, progressive loading, a returning golfer's ${limit}, nearby clubs and map groups`);
 }
 
 /* ---- today's catalogue: every club listed by name, every pin its own */
 for (const { label, options, mapBtn } of DEVICES) {
   const { context, page, errors } = await open(options, { catalogue: today });
   const m = await lobby(page);
-  assert.ok(m.rows.length === TODAY && m.search && !m.near && !m.showAll,
+  assert.ok(m.rows.length === TODAY && m.search && m.near && !m.showAll,
     `${label}: today's ${TODAY} clubs are all listed in the unified lobby with inline search`);
   await page.locator(mapBtn).click();
   await page.locator('.golf-map-pin').first().waitFor();

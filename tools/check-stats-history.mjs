@@ -450,9 +450,12 @@ try {
   await sparsePage.reload({ waitUntil: 'domcontentloaded' });
   await sparsePage.waitForFunction(() => document.activeElement?.id === 'set-account-h');
   releaseCatalogue();
-  await sparsePage.locator('[data-offline-course]').first().waitFor({ state: 'attached' });
+  // The catalogue can finish on Konto without building the hidden offline list.
+  await sparsePage.waitForFunction(() => JSON.parse(localStorage.getItem('banvy-hub-catalogue-v1'))?.length);
+  assert.equal(await sparsePage.locator('[data-offline-course]').count(), 0);
+  assert.equal(await sparsePage.evaluate(() => document.activeElement?.id), 'set-account-h');
   const accountY = await sparsePage.locator('#set-account-h').evaluate(el => el.getBoundingClientRect().top);
-  assert.ok(accountY >= 0 && accountY < 844, 'Konto remains visible when newly verified course rows arrive above it');
+  assert.ok(accountY >= 0 && accountY < 844, 'Konto remains visible when the catalogue arrives');
   await sparsePage.setViewportSize({ width: 1366, height: 768 });
   await sparsePage.locator('#settings a[data-hub-home]').click();
   await sparsePage.locator('#home:visible').waitFor();

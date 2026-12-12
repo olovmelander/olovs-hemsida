@@ -8,8 +8,10 @@
    - Reversed-depth-safe polygonOffset matching Detailed 3D (zero z-fighting)
 
    Reads the exact same `heightAt` the ball rolls on, so grid break and ball
-   physics always agree 100%. Cached per hole so toggling on/off is instant. */
+   physics always agree 100%. Cached per hole so toggling on/off is instant.
+   The beads are ui/green-beads.mjs, Detaljerad 3D's own (?greengrid=before: the old bead). */
 import * as THREE from 'three/webgpu';
+import { createGreenBeads, greenBead, greenBeadsLook } from '../ui/green-beads.mjs';
 
 const SPACING = .9;
 const MAX = 1400;
@@ -87,13 +89,14 @@ export function greenArrows({ heightAt, isGreen, from, to, margin = 5, spacing =
   return out;
 }
 
-export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
+/* Spela's bead before 7 December was smaller than Detaljerad 3D's. */
+const BEFORE_RADIUS = 0.046, BEFORE_OPACITY = 0.9;
+
+export function createGreenRead({ scene, heightAt, depthSign = -1, look = greenBeadsLook(globalThis.location?.search ?? '', BEFORE_RADIUS, BEFORE_OPACITY) }) {
   let group = null;
-  let beadsMesh = null;
-  let beadsData = [];
+  let beads = null;
   let cachedKey = null;
   let summary = { count: 0, meanSlope: 0, maxSlope: 0 };
-  const dummy = new THREE.Object3D();
 
   function slopeAt(x, z) {
     const e = 0.45;
@@ -115,8 +118,7 @@ export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
       }
     });
     group = null;
-    beadsMesh = null;
-    beadsData = [];
+    beads = null;
     cachedKey = null;
   }
 
@@ -216,21 +218,7 @@ export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
         if (s > maxSlope) maxSlope = s;
 
         if (s >= 0.003) {
-          const curY = heightAt(cx, cz);
-          const elevCycle = (curY * 1.35) % 1.0;
-          const fallLineCoord = ((cx * dirX + cz * dirZ) * 0.22) % 1.0;
-          const wavePhase = ((elevCycle + fallLineCoord) % 1.0 + 1.0) % 1.0;
-          beadsList.push({
-            cx, cz, cy: curY,
-            vx: dirX, vz: dirZ,
-            angle: Math.atan2(dirX, dirZ),
-            slope: s,
-            speed: clamp(s * 14.0 + 0.35, 0.38, 1.6),
-            phase: wavePhase,
-            travelDist: Math.min(dx, dz) * 1.15,
-            baseScale: clamp(0.85 + s * 5.0, 0.80, 1.30),
-            color: tourSlopeColour(s),
-          });
+          beadsList.push(greenBead({ cx, cz, cy: heightAt(cx, cz), slope: s, dirX, dirZ, cell: Math.min(dx, dz), color: tourSlopeColour(s) }));
         }
       }
     }
@@ -249,23 +237,8 @@ export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
     }
 
     if (beadsList.length > 0) {
-      beadsData = beadsList;
-      const bGeo = new THREE.SphereGeometry(0.046, 12, 8);
-      const bMat = new THREE.MeshBasicNodeMaterial({
-        transparent: true, opacity: 0.9, depthWrite: false,
-      });
-      bMat.polygonOffset = true;
-      bMat.polygonOffsetFactor = depthSign * 7;
-      bMat.polygonOffsetUnits = depthSign * 14;
-      beadsMesh = new THREE.InstancedMesh(bGeo, bMat, beadsList.length);
-      beadsMesh.frustumCulled = false;
-      const cObj = new THREE.Color();
-      for (let k = 0; k < beadsList.length; k++) {
-        cObj.setRGB(...beadsList[k].color);
-        beadsMesh.setColorAt(k, cObj);
-      }
-      if (beadsMesh.instanceColor) beadsMesh.instanceColor.needsUpdate = true;
-      group.add(beadsMesh);
+      beads = createGreenBeads(beadsList, { depthSign, look });
+      group.add(beads.mesh);
     }
 
     // 3. Broadcast Concentric Pin Proximity Rings (1 m, 2 m, 3 m + 1 m compass crosshairs)
@@ -336,26 +309,11 @@ export function createGreenRead({ scene, heightAt, depthSign = -1 }) {
     },
     get visible() { return Boolean(group?.visible); },
     get summary() { return summary; },
-    /** Animate contour-synchronized luminous slope pulses gliding downhill (static under reduced motion). */
-    update(timeSec, still = false) {
-      if (!group?.visible || !beadsMesh || !beadsData.length) return;
-      for (let i = 0; i < beadsData.length; i++) {
-        const b = beadsData[i];
-        const u = still ? 0.5 : (((timeSec * b.speed + b.phase) % 1.0) + 1.0) % 1.0;
-        const envelope = still ? 0.85 : Math.pow(Math.sin(u * Math.PI), 1.6);
-        const travel = (u - 0.5) * b.travelDist;
-        const curX = b.cx + b.vx * travel;
-        const curZ = b.cz + b.vz * travel;
-        // Exact downhill elevation change without per-frame terrain queries
-        const curY = b.cy - b.slope * travel + 0.036;
-        const s = envelope * b.baseScale;
-        dummy.position.set(curX, curY, curZ);
-        dummy.rotation.y = b.angle;
-        dummy.scale.set(s * 0.72, s * 0.38, s * (1.8 + b.slope * 14.0));
-        dummy.updateMatrix();
-        beadsMesh.setMatrixAt(i, dummy.matrix);
-      }
-      beadsMesh.instanceMatrix.needsUpdate = true;
+    /** Animate the beads gliding downhill (static under reduced motion); the camera
+        keeps each bead a readable share of the view. */
+    update(timeSec, still = false, camera = null) {
+      if (!group?.visible || !beads) return;
+      beads.update(timeSec, still, camera);
     },
     dispose() { clearGroup(); },
   };

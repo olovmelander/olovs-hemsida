@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { boundaryCrossings, linesOfPlay, outTest, dropPoint, createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, roundStats, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS, buildHoleOrder, parseHolesParam, formatLabel, readNtpBest, saveNtpBest } from './play-rules.mjs';
+import { boundaryCrossings, linesOfPlay, outTest, dropPoint, createRound, addStroke, addPenalty, undoLastStroke, selectRoundHole, resetHoleCard, holeCard, roundTotals, roundStats, nextHole, scoreName, holeReaction, playHoleReaction, readPlayedRounds, savePlayedRound, readPlayCheckpoint, savePlayCheckpoint, clearPlayCheckpoint, finishPlayRound, writePlayCheckpoint, getPlayStorage, PLAY_KEYS, buildHoleOrder, parseHolesParam, formatLabel, readNtpBest, saveNtpBest, playShotBreakdown, playRoundToCardRecord } from './play-rules.mjs';
 import { playBag, clubCategory, suggestClub, launchFor, puttRangeFor, setupForClub } from './shot-model.mjs';
 import { DEFAULT_BAG } from '../engine/caddie.js';
 
@@ -353,5 +353,39 @@ describe('flexible round formats, hole jumping, mulligan and NTP', () => {
     saveNtpBest(store, 'visby', { bestDist: 2.4, avgDist: 4.5, hole: 2, attempts: 3 });
     saveNtpBest(store, 'visby', { bestDist: 1.1, avgDist: 3.1, hole: 6, attempts: 3 });
     expect(readNtpBest(store, 'visby')).toMatchObject({ bestDist: 1.1, bestHole: 6, sessions: 2, attempts: 6 });
+  });
+});
+
+describe('the round, shot by shot, and as a picture', () => {
+  const holes = [{ n: 1, par: 4 }, { n: 2, par: 3 }, { n: 3, par: 5 }];
+  const bag = [{ id: 'd', name: 'Driver' }, { id: 'i7', name: 'Järn 7' }, { id: 'putter', name: 'Putter' }];
+  function played() {
+    const round = createRound({ slug: 'testbanan', courseName: 'Testbanan', holes, now: Date.UTC(2026, 11, 7, 10) });
+    addStroke(round, { club: 'd', from: [0, 0], to: [0, 230], lie: 'tee', result: 'rest', distance: 231.4, carry: 214, toPin: 140 });
+    addStroke(round, { club: 'i7', from: [0, 230], to: [0, 360], lie: 'fairway', result: 'rest', distance: 136, toPin: 6.2 });
+    addStroke(round, { club: 'putter', putt: true, from: [0, 360], to: [0, 366], lie: 'green', result: 'holed', distance: 6.2 });
+    holeCard(round, 1).holed = true;
+    selectRoundHole(round, 2, holes.length);
+    addStroke(round, { club: 'i7', from: [0, 0], to: [0, 130], lie: 'tee', result: 'water', distance: 128 });
+    addPenalty(round, 1);
+    return round;
+  }
+
+  it('lists each stroke with the club, the lie and where it finished', () => {
+    const [first, second] = playShotBreakdown(played(), bag);
+    expect(first).toMatchObject({ n: 1, par: 4, strokes: 3, putts: 1, holed: true });
+    expect(first.shots.map(s => [s.club, s.from, s.finish])).toEqual([
+      ['Driver', 'Tee', 'Fairway'], ['Järn 7', 'Fairway', 'Green'], ['Putter', 'Green', 'I hål'],
+    ]);
+    expect(first.shots[0]).toMatchObject({ distance: 231.4, carry: 214, toPin: 140 });
+    expect(first.shots[2].toPin).toBeNull();
+    expect(second.shots[0]).toMatchObject({ finish: 'Vatten', penalty: 1 });
+  });
+
+  it('makes the share card\'s record from finished holes only', () => {
+    const record = playRoundToCardRecord(played(), holes, 'Testklubben · Testbanan');
+    expect(record).toMatchObject({ course: 'testbanan', courseName: 'Testklubben · Testbanan', date: '2026-12-07', holeCount: 3 });
+    expect(record.pars).toEqual([4, 3, 5]);
+    expect(record.holes).toEqual([{ n: 1, par: 4, strokes: 3, putts: 1, picked: false, fairway: 'hit' }]);
   });
 });
