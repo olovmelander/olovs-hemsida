@@ -269,6 +269,8 @@
 
 /* Sort & Filter popover */
 .lobby-filter-pop {
+  inset: auto;
+  margin: 0;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--bv-space-3);
@@ -282,6 +284,7 @@
 }
 .lfp-options { display: grid; gap: var(--bv-space-3); overflow-y: auto; overscroll-behavior: contain; }
 .lobby-filter-pop[hidden] { display: none; }
+.lobby-filter-pop::backdrop { background: rgb(0 0 0 / 18%); }
 .lfp-group { display: grid; gap: var(--bv-space-2); }
 .lfp-title { font: 700 var(--bv-type-caption)/1 var(--bv-font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bv-ink-3); }
 .lfp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -740,22 +743,23 @@
 .hcs-clear[hidden] { display: none; }
 .home-clubs-note { margin: 0 0 var(--bv-space-2); color: var(--bv-ink-2); font: 600 var(--bv-type-footnote)/1.35 var(--bv-font); }
 .home-clubs-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bv-space-2) var(--bv-space-4); margin-top: var(--bv-space-4); }
-.home-clubs-more[hidden], .home-clubs-near[hidden], .lobby-show-all[hidden] { display: none; }
-.home-clubs-near {
-  display: inline-flex;
+.home-clubs-more[hidden], .lobby-show-all[hidden] { display: none; }
+.lobby-location:not([hidden]) {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--bv-space-2);
-  min-height: var(--bv-hit-comfort);
-  padding: 0 var(--bv-space-5) 0 var(--bv-space-4);
-  border: 1px solid var(--bv-hairline-strong);
-  border-radius: var(--bv-radius-pill);
-  background: var(--bv-surface-solid);
-  color: var(--bv-ink-1);
-  font: 600 var(--bv-type-body)/1 var(--bv-font);
-  cursor: pointer;
+  margin: 0 0 var(--bv-space-3);
+  padding-inline: var(--bv-space-3);
+  border: 1px solid var(--bv-hairline);
+  border-radius: var(--bv-radius-control-touch);
+  background: var(--bv-surface-opaque);
+  color: var(--bv-warn);
+  font: 550 var(--bv-type-body)/1.4 var(--bv-font);
 }
-.home-clubs-near svg { color: var(--bv-turf); }
-.home-clubs-near[disabled] { cursor: progress; opacity: 0.75; }
+.lobby-location [role="status"] { flex: 1 1 130px; padding-block: 8px; }
+.lobby-location button { min-height: var(--bv-hit-comfort); }
 
 /* Persistent Mobile 4-Tab Bottom Bar */
 .hub-tabbar {
@@ -801,8 +805,7 @@
   .hc-layout-pill:hover,
   .lobby-cat-chip:hover,
   .lobby-near-quick:hover:not([disabled]),
-  .lobby-filter-desktop:hover,
-  .home-clubs-near:hover:not([disabled]) { background: var(--bv-surface-3); border-color: var(--bv-selected-border); color: var(--bv-ink-1); }
+  .lobby-filter-desktop:hover { background: var(--bv-surface-3); border-color: var(--bv-selected-border); color: var(--bv-ink-1); }
 }
 
 @media (max-width: 1239px) {
@@ -971,7 +974,7 @@
 .hub-nav-link {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--bv-hit);
   padding: 0 var(--bv-space-3);
   border-radius: var(--bv-radius-control);
   border: 1px solid transparent;
@@ -993,6 +996,18 @@
 @media (max-width: 768px) {
   .hub-top-nav { display: none; }
 }
+.hub-menu-trigger { margin-left: auto; flex: none; }
+.hub-menu-trigger[hidden] { display: none; }
+.hub-menu {
+  background: var(--bv-surface-opaque);
+  --menu-top: calc(60px + env(safe-area-inset-top, 0px));
+  inset: var(--menu-top) max(12px, env(safe-area-inset-right)) auto auto;
+  margin: 0;
+  max-height: calc(100dvh - var(--menu-top) - max(12px, env(safe-area-inset-bottom)));
+  overflow: auto;
+}
+#stats .hub-menu { inset-inline: max(12px, env(safe-area-inset-left)) auto; }
+.hub-menu .hub-top-nav { display: grid; min-width: 180px; }
 .set-saved {
   display: inline-flex;
   align-items: center;
@@ -1240,6 +1255,13 @@
 }
 .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper input:focus-visible, .stepper button:focus-visible { outline: 2px solid var(--turf); outline-offset: 2px; }
+#settings .stepper input[aria-invalid="true"] { border-color: var(--bv-warn); }
+.set-field-error {
+  max-width: 25ch;
+  margin: var(--bv-space-2) 0 0;
+  color: var(--bv-warn);
+  font: 550 var(--bv-type-body)/1.35 var(--bv-font);
+}
 
 /* The bag as a carry ladder: the distances a caddie reads. */
 .bag-ladder { list-style: none; display: grid; gap: 4px; margin: 0; padding: 0; }
@@ -1389,6 +1411,13 @@ button.set-link { cursor: pointer; }
 .set-preference[open] { padding-bottom: 16px; }
 .set-choice { float: right; margin-inline-start: 8px; color: var(--dim); font-weight: 500; }
 .set-offline-list { display: grid; gap: 10px; }
+.set-offline-search { margin-bottom: var(--bv-space-3); }
+.set-offline-search[hidden], .set-offline-search span:empty, .set-offline-list [hidden] { display: none; }
+.set-offline-search input { font-size: 16px; min-height: var(--bv-hit-comfort); }
+.set-offline-search:not([hidden]) + .set-offline-list .set-panel {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 80px;
+}
 .set-club-name { padding: 16px 22px 8px; font-size: 18px; line-height: 1.25; }
 .set-offline-list [data-state="ready"] small { color: var(--turf); }
 .set-offline-list [data-state="repair"] small { color: #ffd49a; }

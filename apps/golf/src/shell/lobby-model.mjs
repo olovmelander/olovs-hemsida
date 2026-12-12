@@ -2,16 +2,16 @@
    every club by name. Past that a list of every club would push the ways to play,
    Statistik and Inställningar ten screens down a phone, so the lobby lists the
    golfer's own instead -- a game under way, then the clubs launched or played
-   lately, then the nearest -- and leaves the rest to its search and to the full
-   list (docs/start-menu.md, "A hundred clubs"). Pure, so a catalogue of a hundred
-   made-up clubs can be reasoned about without a browser. */
+   lately, then the nearest. Without a match, show the first clubs in Swedish
+   alphabetical order. Search and the expanded list always cover the catalogue
+   (docs/start-menu.md, "A hundred clubs"). */
 import { clubIdFor, clubLayouts, layoutLabel } from './course-clubs.mjs';
 import { COURSE_LOCATIONS } from './course-places.mjs';
 import { CATEGORIES, courseSearchKey, layoutMatches, parseQuery, searchText } from './club-search.mjs';
 import { sortClubs } from './club-sort.mjs';
 
 /* Every club stands in the lobby up to here: about a screen and a half of rows on
-   a phone. Today's eleven clubs are under it, so the lobby lists them all. */
+   a phone. Larger catalogues start with a short list. */
 export const LOBBY_ALL_CLUBS = 12;
 /* The rows the lobby shows past it, of the golfer's own or of a search's hits: three
    lines of a computer's grid, and on a phone five, so the ways to play stay near. */
@@ -59,6 +59,13 @@ export function lobbyClubs(clubs, { sessions = [], recent = [], coords = null, e
     for (const { club, metres } of sortClubs(clubs, 'distance', { coords })) {
       if (metres === null || metres > NEAR_CLUBS_METRES) break;
       add(club, { why: 'near', metres });
+    }
+  }
+  // A new visitor can browse without granting location or opening a course first.
+  if (!rows.length) {
+    for (const { club } of sortClubs(clubs, 'name')) {
+      add(club, { why: 'all' });
+      if (rows.length >= limit) break;
     }
   }
   return { whole: false, rows };

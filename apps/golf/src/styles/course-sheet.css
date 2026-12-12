@@ -681,3 +681,22 @@
   line-height: 1.35;
 }
 .cs-hcp-note:empty { display: none; }
+
+/* The lobby shares its form with the in-round picker. Only the lobby gets
+   the wrapping setup groups, sized by the space left beside the poster. */
+.cs-lobby [data-round-setup]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bv-space-2) var(--bv-space-3);
+}
+.cs-lobby .cs-start-field { flex: 1 1 144px; }
+.cs-lobby .cs-start-field:has(.seg-opt:nth-child(3)) { flex-basis: 210px; }
+.cs-lobby .cs-start-field .seg-opt span { min-width: 48px; min-height: var(--bv-hit-comfort); padding-inline: 5px; }
+.cs-lobby .cs-hcp-field { flex: none; }
+.cs-lobby .cs-stepper-compact { padding-block: 5px; }
+.cs-lobby .cs-stepper-compact button { width: var(--bv-hit-comfort); height: var(--bv-hit-comfort); }
+.cs-lobby .cs-stepper-compact input { width: 68px; height: var(--bv-hit-comfort); }
+.cs-lobby .cs-hcp-note { flex-basis: 100%; margin: 0; font-size: var(--bv-type-footnote); }
+.cs-lobby .cs-hcp-note[hidden] { display: none; }
+.cs-lobby [data-round-setup] > [data-only="play"] { flex-basis: 100%; }
+.cs-lobby .cs-format span { min-height: var(--bv-hit); }

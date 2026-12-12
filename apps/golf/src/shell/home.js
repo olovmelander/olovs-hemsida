@@ -16,6 +16,7 @@ import { discardLocalRound, dismissLive, localRoundId } from './live-rounds.mjs'
 import { MORE_ICON, bindRoundActions, openRoundSheet, removalPending, removeWithUndo, roundsChanged } from './round-actions.mjs';
 
 const NEAR_METRES = 5000;
+const DIRECTORY_BATCH = 24;
 const SORT_KEY = 'banvy-club-sort-v1';
 const BASE = import.meta.env.BASE_URL;
 const poster = (slug, n = 1) => `${BASE}courses/${slug}/hero-${n}.webp`;
@@ -41,7 +42,7 @@ function pillLabel(course) {
   return full.replace(/^The\s+/i, '').replace(/\s+Course$/i, '').trim() || full;
 }
 
-export function buildHome({ courses, onMode, onSettings, onAccount = null, onStats, onFriends = null, onResume, onPlan = null, onNearby = null, onClub = null, onLayout = null }) {
+export function buildHome({ courses, onMode, onSettings, onAccount = null, onStats, onFriends = null, onResume, onPlan = null, onNearby = null, onClub = null, onLayout = null, onFiltersOpen, onFiltersClose }) {
   const phone = isPhone();
   let playable = [];
 
@@ -92,7 +93,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
         </div>
       </header>
 
-      <div class="bv-popover lobby-filter-pop" id="lobbyFilterPop" role="dialog" aria-label="Sortera och filtrera klubbar" hidden>
+      <dialog class="bv-popover lobby-filter-pop" id="lobbyFilterPop" role="dialog" aria-label="Sortera och filtrera klubbar" hidden>
         <div class="lfp-options">
           <div class="lfp-group">
             <p class="lfp-title">Sortera</p>
@@ -119,7 +120,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
           <button type="button" class="bv-btn-ghost lfp-reset" data-filter-reset hidden>Återställ</button>
           <button type="button" class="bv-btn-secondary lfp-done" data-filter-done>Klar</button>
         </div>
-      </div>
+      </dialog>
 
       <div class="lobby-masthead" data-masthead>
         <div class="lm-copy">
@@ -164,6 +165,10 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
           </div>
         </div>
 
+        <div class="lobby-location" data-location hidden>
+          <span data-location-message role="status"></span>
+          <button type="button" class="bv-btn-ghost" data-location-retry>Försök igen</button>
+        </div>
         <p class="home-clubs-note" id="homeClubsNote" data-clubs-note role="status" hidden></p>
 
         <div id="lobbyListWrap" class="lobby-list-wrap">
@@ -173,7 +178,6 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
             <button type="button" class="bv-btn-primary" data-empty-reset>Visa alla klubbar</button>
           </div>
           <div class="home-clubs-more" data-clubs-more hidden>
-            <button class="home-clubs-near" type="button" data-clubs-near hidden>${PIN}<span data-near-label>Klubbar nära mig</span></button>
             <button class="bv-btn-secondary lobby-show-all" type="button" data-show-all hidden><span data-show-all-label></span></button>
           </div>
         </div>
@@ -203,8 +207,9 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   const queryClear = el.querySelector('[data-club-query-clear]');
   const clubsNote = el.querySelector('[data-clubs-note]');
   const clubsMore = el.querySelector('[data-clubs-more]');
-  const nearButton = el.querySelector('[data-clubs-near]');
-  const nearLabel = el.querySelector('[data-near-label]');
+  const locationRow = el.querySelector('[data-location]');
+  const locationMessage = el.querySelector('[data-location-message]');
+  const locationRetry = el.querySelector('[data-location-retry]');
   const nearQuickBtn = el.querySelector('[data-near-quick]');
   const nearQuickLabel = el.querySelector('[data-near-quick-label]');
   const catRail = el.querySelector('[data-cat-rail]');
@@ -231,14 +236,14 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
 
   let lobby = { clubs: [], sessions: [], recent: [], lastSlug: null };
   let place = null;
-  let placeFailed = false;
   let gpsRequestId = 0;
   let shownClubs = '';
   let activeFilter = 'all';
   const savedSort = readText(storage(), SORT_KEY, null);
   let explicitSort = ['name', 'recent', 'distance'].includes(savedSort) ? savedSort : null;
   let sortOrder = explicitSort === 'recent' ? 'recent' : 'name';
-  let expandedAll = false;
+  let expandedLimit = 0;
+  let directoryRows = [];
   let viewMode = 'list';
   let swedenMapInstance = null, mapVersion = 0, mapKey = '';
   let currentFilteredClubs = [];
@@ -283,6 +288,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     filterReset.hidden = !hasCustom;
     for (const btn of filterPop.querySelectorAll('[data-sort]')) {
       btn.setAttribute('aria-checked', String(btn.dataset.sort === sortOrder));
+      btn.tabIndex = btn.dataset.sort === sortOrder ? 0 : -1;
     }
     for (const btn of filterPop.querySelectorAll('[data-filter]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.filter === activeFilter));
@@ -298,7 +304,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
 
   function positionFilterPopover() {
     if (filterPop.hidden) return;
-    const rect = (filterDesktopBtn.offsetParent ? filterDesktopBtn : filterBtn).getBoundingClientRect();
+    const rect = filterTrigger().getBoundingClientRect();
     const { width, height } = filterPop.getBoundingClientRect();
     const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
     const top = Math.max(12, Math.min(rect.bottom + 8, window.innerHeight - height - 12));
@@ -308,152 +314,139 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   new ResizeObserver(positionFilterPopover).observe(filterPop);
   window.addEventListener('resize', positionFilterPopover);
 
-  function openFilterPopover() {
-    const open = filterPop.hidden;
-    filterPop.hidden = !open;
+  const filterTrigger = () => filterDesktopBtn.offsetParent ? filterDesktopBtn : filterBtn;
+  el.setFiltersOpen = open => {
+    if (filterPop.open === open) return;
     filterBtn.setAttribute('aria-expanded', String(open));
     filterDesktopBtn.setAttribute('aria-expanded', String(open));
-    if (!open) return;
+    if (!open) {
+      filterPop.close();
+      filterPop.hidden = true;
+      return;
+    }
+    filterPop.hidden = false;
+    if (phone) filterPop.showModal();
+    else filterPop.show();
     positionFilterPopover();
-    filterPop.querySelector('[aria-checked="true"], button')?.focus({ preventScroll: true });
-  }
+    filterPop.querySelector('[aria-checked="true"]:enabled')?.focus({ preventScroll: true });
+  };
+  el.focusFilter = () => filterTrigger().focus({ preventScroll: true });
   function closeFilterPopover(returnFocus = false) {
-    if (filterPop.hidden) return;
-    filterPop.hidden = true;
-    filterBtn.setAttribute('aria-expanded', 'false');
-    filterDesktopBtn.setAttribute('aria-expanded', 'false');
-    if (returnFocus) (filterDesktopBtn.offsetParent ? filterDesktopBtn : filterBtn).focus();
+    if (!filterPop.open) return;
+    if (phone) return onFiltersClose();
+    el.setFiltersOpen(false);
+    if (returnFocus) el.focusFilter();
   }
-  filterBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(); });
-  filterDesktopBtn.addEventListener('click', e => { e.stopPropagation(); openFilterPopover(); });
+  for (const trigger of [filterBtn, filterDesktopBtn]) trigger.addEventListener('click', () => {
+    if (filterPop.open) closeFilterPopover(true);
+    else if (phone) onFiltersOpen();
+    else el.setFiltersOpen(true);
+  });
+  filterPop.addEventListener('cancel', e => { e.preventDefault(); closeFilterPopover(true); });
   filterPop.querySelector('[data-filter-done]').addEventListener('click', () => closeFilterPopover(true));
   filterReset.addEventListener('click', () => {
-    gpsRequestId++;
-    sortOrder = 'name';
-    explicitSort = 'name';
     activeFilter = 'all';
-    writeText(storage(), SORT_KEY, 'name');
-    sortStatus.hidden = true;
-    sortRetry.hidden = true;
-    updateFilterIndicators();
-    renderClubList();
+    filterPop.querySelector('[data-sort="name"]').focus();
+    selectSort('name');
   });
-  sortRetry.addEventListener('click', () => requestPosition('distance'));
+  sortRetry.addEventListener('click', () => {
+    filterPop.querySelector('[data-sort="distance"]').focus();
+    requestPosition('filter');
+  });
+  locationRetry.addEventListener('click', () => requestPosition('quick'));
+  const outsideFilter = target => !filterPop.contains(target) && !filterTrigger().contains(target);
   document.addEventListener('click', e => {
-    if (!filterPop.hidden && !filterPop.contains(e.target) && !e.target.closest('#lobbyFilterBtn, [data-filter-trigger]')) {
-      closeFilterPopover(false);
-    }
+    if (filterPop.open && outsideFilter(e.target)) closeFilterPopover();
+  });
+  filterPop.addEventListener('focusout', e => {
+    if (!phone && e.relatedTarget && outsideFilter(e.relatedTarget)) closeFilterPopover();
   });
   filterPop.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.stopPropagation(); closeFilterPopover(true); }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeFilterPopover(true);
+      return;
+    }
+    const radio = e.target.closest('[data-sort]');
+    if (!radio || !['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const options = [...filterPop.querySelectorAll('[data-sort]:enabled')];
+    const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1;
+    const next = options[(options.indexOf(radio) + step + options.length) % options.length];
+    next.focus();
+    next.click();
   });
   filterPop.addEventListener('click', e => {
+    if (e.target === filterPop) {
+      const box = filterPop.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closeFilterPopover(true);
+      return;
+    }
     const sortBtn = e.target.closest('[data-sort]');
     if (sortBtn) {
-      const next = sortBtn.dataset.sort;
-      if (next === 'distance' && !place) {
-        requestPosition('distance');
-        return;
-      }
-      gpsRequestId++;
-      sortOrder = next;
-      explicitSort = next;
-      writeText(storage(), SORT_KEY, next);
-      sortStatus.hidden = true;
-      sortRetry.hidden = true;
-      updateFilterIndicators();
-      renderClubList();
+      selectSort(sortBtn.dataset.sort, 'filter');
       return;
     }
     const catBtn = e.target.closest('[data-filter]');
     if (catBtn) {
       activeFilter = catBtn.dataset.filter;
+      expandedLimit = 0;
       updateFilterIndicators();
       renderClubList();
     }
   });
 
-  function requestPosition(forSort = null) {
+  function locationFeedback(source, message = '', busy = false) {
+    nearQuickBtn.disabled = busy;
+    nearQuickBtn.setAttribute('aria-busy', String(busy));
+    nearQuickLabel.textContent = busy ? 'Söker…' : 'Närmast';
+    const inFilter = source === 'filter';
+    sortStatus.hidden = !inFilter || !message;
+    sortStatus.textContent = inFilter ? message : '';
+    sortRetry.hidden = sortStatus.hidden || busy;
+    locationRow.hidden = inFilter || !message;
+    locationMessage.textContent = inFilter ? '' : message;
+  }
+
+  function selectSort(next, source) {
+    if (next === 'distance' && !place) {
+      requestPosition(source);
+      return;
+    }
+    gpsRequestId++;
+    locationFeedback();
+    expandedLimit = 0;
+    sortOrder = explicitSort = next;
+    writeText(storage(), SORT_KEY, next);
+    updateFilterIndicators();
+    renderClubList();
+  }
+
+  function requestPosition(source) {
     const reqId = ++gpsRequestId;
     if (!navigator.geolocation) {
-      sortStatus.textContent = 'Platsåtkomst saknas i webbläsaren.';
-      sortStatus.hidden = false;
-      sortRetry.hidden = !forSort;
+      locationFeedback(source, 'Platsåtkomst saknas i webbläsaren.');
       return;
     }
-    nearButton.disabled = true;
-    nearButton.setAttribute('aria-busy', 'true');
-    nearLabel.textContent = 'Söker din position…';
-    if (nearQuickBtn) {
-      nearQuickBtn.disabled = true;
-      nearQuickBtn.setAttribute('aria-busy', 'true');
-      if (nearQuickLabel) nearQuickLabel.textContent = 'Söker…';
-    }
-    if (forSort) {
-      sortStatus.textContent = 'Hämtar din position…';
-      sortStatus.hidden = false;
-      sortRetry.hidden = true;
-    }
-    const done = label => {
-      nearButton.disabled = false;
-      nearButton.removeAttribute('aria-busy');
-      nearLabel.textContent = label;
-      if (nearQuickBtn) {
-        nearQuickBtn.disabled = false;
-        nearQuickBtn.removeAttribute('aria-busy');
-        if (nearQuickLabel) nearQuickLabel.textContent = 'Närmast';
-      }
-    };
+    locationFeedback(source, source === 'filter' ? 'Hämtar din position…' : '', true);
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       if (reqId !== gpsRequestId) return;
-      done('Klubbar nära mig');
-      if (forSort === 'distance') {
-        sortOrder = 'distance';
-        explicitSort = 'distance';
-        writeText(storage(), SORT_KEY, 'distance');
-        sortStatus.hidden = true;
-        sortRetry.hidden = true;
-        updateFilterIndicators();
-      }
-      placed(coords);
-    }, () => {
+      place = coords;
+      offerNear(coords);
+      selectSort('distance');
+    }, error => {
       if (reqId !== gpsRequestId) return;
-      done('Försök igen');
-      placeFailed = true;
-      if (forSort) {
-        sortStatus.textContent = 'Tillåt platsåtkomst för att sortera efter avstånd.';
-        sortStatus.hidden = false;
-        sortRetry.hidden = false;
-      }
-      renderClubList();
+      locationFeedback(source, error.code === 1
+        ? 'Tillåt platsåtkomst för avstånd.'
+        : 'Banvy fick ingen position.');
     }, { timeout: 15000, maximumAge: 120000 });
   }
-  nearButton.addEventListener('click', () => requestPosition());
-  nearQuickBtn?.addEventListener('click', () => {
-    if (sortOrder === 'distance') {
-      gpsRequestId++;
-      sortOrder = 'name';
-      explicitSort = 'name';
-      writeText(storage(), SORT_KEY, 'name');
-      updateFilterIndicators();
-      renderClubList();
-      return;
-    }
-    if (place) {
-      gpsRequestId++;
-      sortOrder = 'distance';
-      explicitSort = 'distance';
-      writeText(storage(), SORT_KEY, 'distance');
-      updateFilterIndicators();
-      renderClubList();
-      return;
-    }
-    requestPosition('distance');
-  });
+  nearQuickBtn.addEventListener('click', () => selectSort(sortOrder === 'distance' ? 'name' : 'distance', 'quick'));
   catRail?.addEventListener('click', e => {
     const chip = e.target.closest('[data-cat-chip]');
     if (!chip) return;
     activeFilter = chip.dataset.catChip;
+    expandedLimit = 0;
     updateFilterIndicators();
     renderClubList();
   });
@@ -495,7 +488,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     const pills = multi ? `<div class="hc-layouts" role="group" aria-label="Banor på ${esc(club.name)}">${orderedLayouts.map(layout => {
       const matched = matchedLayouts ? matchedLayouts.some(m => m.slug === layout.slug) : false;
       const layoutLive = sessions.find(entry => entry.course.slug === layout.slug);
-      return `<button type="button" class="hc-layout-pill${matched ? ' is-hit' : ''}${layoutLive ? ' is-live' : ''}" data-club-layout="${esc(layout.slug)}" data-club-id="${esc(club.id)}">
+      return `<button type="button" id="homeLayout-${esc(layout.slug)}" class="hc-layout-pill${matched ? ' is-hit' : ''}${layoutLive ? ' is-live' : ''}" data-club-layout="${esc(layout.slug)}" data-club-id="${esc(club.id)}">
         <span class="hcl-lead">${layoutLive ? '<span class="bv-live-dot" aria-hidden="true"></span>' : ''}<span class="hcl-name">${esc(pillLabel(layout))}</span></span><small>${layout.holes}</small>
       </button>`;
     }).join('')}</div>` : '';
@@ -540,7 +533,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     const query = queryInput.value.trim();
     el.classList.toggle('is-searching', Boolean(query));
     queryClear.hidden = !query;
-    const limit = expandedAll ? clubs.length : (phone ? LOBBY_SHORT_LIST_PHONE : LOBBY_SHORT_LIST);
+    const limit = expandedLimit || (phone ? LOBBY_SHORT_LIST_PHONE : LOBBY_SHORT_LIST);
+    currentFilteredClubs = filteredClubs;
 
     let rows = [];
     let totalFound = filteredClubs.length;
@@ -553,38 +547,32 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
       const found = searchClubs(searchPool, query, { limit: clubs.length, filter: searchFilter });
       const allHits = found?.rows ?? [];
       totalFound = found?.total ?? 0;
+      currentFilteredClubs = allHits.map(hit => hit.club);
       if (sortOrder !== 'name' && allHits.length > 1) {
         const byId = new Map(allHits.map(row => [row.club.id, row]));
         const ordered = sortClubs(allHits.map(row => row.club), sortOrder, { recentSlug: lastSlug, coords: place });
-        rows = ordered.slice(0, expandedAll ? ordered.length : limit)
+        rows = ordered
           .map(({ club, metres }) => ({ ...byId.get(club.id), metres }));
       } else {
-        rows = allHits.slice(0, expandedAll ? allHits.length : limit);
+        rows = allHits;
       }
       heading = 'Sökresultat';
       note = totalFound ? '' : `Ingen klubb matchar ”${query}”`;
-    } else if (large && !expandedAll && sortOrder === 'name' && activeFilter === 'all') {
+    } else if (large && !expandedLimit && explicitSort !== 'name' && sortOrder === 'name' && activeFilter === 'all') {
       const shown = [...resumeSlot.querySelectorAll('[data-club-id]')].map(card => card.dataset.clubId);
       const personal = lobbyClubs(clubs, { sessions, recent, coords: place, exclude: shown, limit });
       rows = personal.rows;
-      heading = rows.length ? (rows.some(row => row.why !== 'near') ? 'Dina klubbar' : 'Närmast dig') : 'Klubbar';
-      totalFound = clubs.length;
-      if (!rows.length) {
-        note = placeFailed ? 'Banvy fick ingen position. Sök på klubbens namn eller ort i stället.'
-          : navigator.geolocation ? `Sök bland ${clubs.length} klubbar, eller visa de närmaste.` : `Sök bland ${clubs.length} klubbar.`;
-      }
+      if (rows[0]?.why !== 'all') heading = rows.every(row => row.why === 'near') ? 'Närmast dig' : 'Dina klubbar';
     } else {
       const sorted = sortClubs(filteredClubs, sortOrder, { recentSlug: lastSlug, coords: place });
-      const capped = large && !expandedAll ? sorted.slice(0, limit) : sorted;
-      rows = capped.map(({ club, metres }) => ({ club, why: sortOrder === 'distance' ? 'near' : 'all', metres }));
+      rows = sorted.map(({ club, metres }) => ({ club, why: sortOrder === 'distance' ? 'near' : 'all', metres }));
       heading = activeFilter === 'all' ? 'Alla klubbar' : FILTER_LABELS[activeFilter];
+      if (large && activeFilter === 'all' && sortOrder === 'distance') heading = 'Närmast dig';
       totalFound = sorted.length;
     }
 
-    currentFilteredClubs = query
-      ? (searchClubs(activeFilter === 'favorites' ? filteredClubs : clubs, query, { limit: clubs.length, filter: activeFilter === 'favorites' ? 'all' : activeFilter })?.rows ?? []).map(r => r.club)
-      : filteredClubs;
-
+    directoryRows = rows;
+    if (large || query) rows = rows.slice(0, limit);
     clubsHeading.textContent = heading;
     clubsCount.textContent = `${totalFound} ${totalFound === 1 ? 'klubb' : 'klubbar'}`;
     clubsNote.textContent = note;
@@ -599,22 +587,18 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     emptyBox.hidden = !showEmpty;
     clubList.hidden = showEmpty;
 
-    nearButton.hidden = !(large && !query && !place && navigator.geolocation && rows.length === 0);
-    if (nearQuickBtn) nearQuickBtn.hidden = !navigator.geolocation || !nearButton.hidden;
-    if (catRail) catRail.hidden = large && !expandedAll && !query && activeFilter === 'all' && rows.length === 0;
-    const hasMore = (query ? totalFound > rows.length : large && !expandedAll && totalFound > rows.length);
-    showAllBtn.hidden = !hasMore;
-    if (hasMore) {
-      showAllLabel.textContent = query ? `Visa alla ${totalFound} träffar` : `Visa alla ${totalFound} klubbar`;
-    }
-    clubsMore.hidden = nearButton.hidden && showAllBtn.hidden;
+    nearQuickBtn.hidden = !navigator.geolocation;
+    clubsMore.hidden = showAllBtn.hidden = totalFound <= rows.length;
+    showAllLabel.textContent = expandedLimit ? 'Visa fler'
+      : query ? `Visa alla ${totalFound} träffar` : `Visa alla ${totalFound} klubbar`;
     clubsSection.hidden = false;
 
     const html = rows.map(row => clubRow(row, sessions)).join('');
     if (html !== shownClubs) {
       const focusId = clubList.contains(document.activeElement) ? document.activeElement.id : null;
+      if (shownClubs && html.startsWith(shownClubs)) clubList.insertAdjacentHTML('beforeend', html.slice(shownClubs.length));
+      else clubList.innerHTML = html;
       shownClubs = html;
-      clubList.innerHTML = html;
       if (focusId) clubList.querySelector('#' + CSS.escape(focusId))?.focus({ preventScroll: true });
     }
     if (viewMode === 'map') renderMap();
@@ -698,6 +682,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     }
     const pill = e.target.closest('[data-club-layout]');
     if (pill) {
+      pill.focus({ preventScroll: true });
       const slug = pill.dataset.clubLayout;
       if (onLayout) onLayout(slug, preferredMode());
       else onPlan?.(slug, preferredMode());
@@ -712,8 +697,8 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     onClub?.(row.dataset.club, preferredMode());
   });
 
-  const clearQuery = () => { queryInput.value = ''; expandedAll = false; renderClubList(); };
-  queryInput.addEventListener('input', () => { expandedAll = false; renderClubList(); });
+  const clearQuery = () => { queryInput.value = ''; expandedLimit = 0; renderClubList(); };
+  queryInput.addEventListener('input', () => { expandedLimit = 0; renderClubList(); });
   queryInput.addEventListener('keydown', e => {
     if (e.key === 'Escape' && queryInput.value) { e.stopPropagation(); clearQuery(); }
     if (e.key === 'Enter') queryInput.blur();
@@ -722,11 +707,31 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   el.querySelector('[data-empty-reset]').addEventListener('click', () => {
     queryInput.value = '';
     activeFilter = 'all';
-    expandedAll = false;
+    expandedLimit = 0;
     updateFilterIndicators();
     renderClubList();
   });
-  showAllBtn.addEventListener('click', () => { expandedAll = true; renderClubList(); });
+  function showNextBatch(event) {
+    const from = expandedLimit;
+    expandedLimit += DIRECTORY_BATCH;
+    if (!from) {
+      // The short list may be personal. The expanded list uses the full sort order.
+      renderClubList();
+    } else {
+      const batch = directoryRows.slice(from, expandedLimit).map(row => clubRow(row, lobby.sessions)).join('');
+      clubList.insertAdjacentHTML('beforeend', batch);
+      shownClubs += batch;
+      clubsMore.hidden = showAllBtn.hidden = expandedLimit >= directoryRows.length;
+    }
+    if (event?.detail === 0) clubList.children[from]?.querySelector('.home-club')?.focus();
+  }
+  showAllBtn.addEventListener('click', showNextBatch);
+  // A fast scroll can keep the end button in view between two batches.
+  // Check remaining distance directly, leaving a focused keyboard button in place.
+  el.addEventListener('scroll', () => {
+    if (!expandedLimit || viewMode !== 'list' || showAllBtn.hidden || showAllBtn.matches(':focus-visible')) return;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight < 360) showNextBatch();
+  }, { passive: true });
 
   for (const navLink of el.querySelectorAll('[data-nav]')) {
     navLink.addEventListener('click', e => {
@@ -756,6 +761,7 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
     };
     const recentBtn = filterPop.querySelector('[data-sort="recent"]');
     if (recentBtn) recentBtn.disabled = !lobby.lastSlug;
+    if (explicitSort === 'recent') sortOrder = lobby.lastSlug ? 'recent' : 'name';
     favoriteIds = new Set(readFavoriteClubs(storage()));
     syncFavoriteChips();
     updateFilterIndicators();
@@ -863,7 +869,6 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   }
   function placed(coords) {
     place = coords;
-    placeFailed = false;
     offerNear(coords);
     renderClubList();
   }
@@ -945,11 +950,11 @@ export function buildHome({ courses, onMode, onSettings, onAccount = null, onSta
   });
 
   refresh();
-  el.snapshot = () => ({ query: queryInput.value, filter: activeFilter, expanded: expandedAll, view: viewMode });
+  el.snapshot = () => ({ query: queryInput.value, filter: activeFilter, expandedLimit, view: viewMode });
   el.restoreLobby = saved => {
     queryInput.value = saved.query ?? '';
     activeFilter = Object.hasOwn(FILTER_LABELS, saved.filter) ? saved.filter : 'all';
-    expandedAll = Boolean(saved.expanded);
+    expandedLimit = saved.expandedLimit ?? (saved.expanded ? DIRECTORY_BATCH : 0);
     if (saved.view !== viewMode) setViewMode(saved.view);
   };
   el.refresh = refresh;
