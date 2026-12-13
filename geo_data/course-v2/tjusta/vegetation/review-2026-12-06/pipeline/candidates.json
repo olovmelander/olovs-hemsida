@@ -5,19 +5,19 @@
  "groundId": "tjusta",
  "reviewId": "review-2026-12-06",
  "round": null,
- "ranAt": "2026-12-12T22:53:39.462Z",
+ "ranAt": "2026-12-13T15:28:32.986Z",
  "node": "v24.20.0",
  "config": {
   "path": "course-workflows/tjusta/trees.json",
-  "bytes": 12341,
-  "sha256": "95dbd96adc0663f91da668fb8f77781833f3598506429128621bfda95cd9efdb"
+  "bytes": 16672,
+  "sha256": "e1c3941cf45c0c22731729089a048b57c799da0751157e02590eb8f473c68e22"
  },
  "options": {},
  "code": {
-  "tools/tree-pipeline.mjs": "3c9a66a46e8f342107e9fd693e0d0b9e341ee5356cbddf7fd7ef4ad160644bef",
+  "tools/tree-pipeline.mjs": "f92dbda31982bc26aab0daa9fa08c48c5584ab3a1668ad15efb62f5f192e345f",
   "tools/tree-pipeline/config.mjs": "a5c594d21a57a8375fa4cb5c612519a7bd356a363fc268a9fb2d472ac37c78b3",
   "tools/tree-pipeline/stages.mjs": "81ca37cee1e88337a925c439016fcd954d1904dea851f88bc0363a358ea1e101",
-  "tools/tree-pipeline/gate.mjs": "daa902868ef2fc18ac6dce99a6bf3ef76ac25225d17724d0a98b927ef9c4653a",
+  "tools/tree-pipeline/gate.mjs": "c1233b1eff12fd48dfb5b10491272a8cee95bc4f4b6f0a5b5b88c493e230cc6a",
   "tools/tree-pipeline/source-policy.mjs": "739512f8d45fa1e3ad1ab34748b4b28128d713e63b3179f729d05c91eaf6ecd9",
   "tools/tree-pipeline/receipts.mjs": "1749369ca086d3ccb1dbd5cafd9a4fc020165035c937b3275bc8ed433f356d65",
   "tools/tree-pipeline/ortho-store.mjs": "bf3656bef16fecf450288818bb6ddd73689279b7497088e04117588cd47a2afd",
@@ -32,7 +32,7 @@
   "tools/tree-pipeline/detect.mjs": "84b123699d1f327ccadbdc6b07a83772abd7145f4ba7a4e53665adbc5935fa78",
   "tools/tree-pipeline/verify.mjs": "b0e98daa5567ffd01407e5a0ad61e082133296885b54f9586776f7f5e5483a22",
   "tools/tree-pipeline/reference.mjs": "196beacf8b0d280840009a2d452a46c2ff4b208f4d4433dd029c8841cbc6eeab",
-  "tools/tree-pipeline/benchmark.mjs": "15506a309c35e279722d97a2d27fa059f22905fcc7d3a310dc01b0428b96ddf3",
+  "tools/tree-pipeline/benchmark.mjs": "758245de0541b6e3b45764a8dd0405e96b8069f9872c0e98b40eb3a2eea14240",
   "tools/tree-pipeline/candidates.mjs": "15f8f8b614c1148b00c2ee4704db39d8f591a1b5e636bc35b39c120ad2e600ef",
   "tools/tree-pipeline/crown-groups.mjs": "dd5c7174f4aa2045b78b6d9ddd0121e64bb82d8e316944fdecd102f99495629a",
   "tools/tree-pipeline/woodland.mjs": "348a3b280c0ad37a85b49f61235ec9f96d61488b0405dd75e8511408ab43798e",
@@ -42,8 +42,8 @@
   "packages/course-v2/vegetation/reviewed-canopy.mjs": "d35ea3507dd65dbc47ad015298d3904a91270eea00db47208975564782dcab5e",
   "tools/tree-pipeline/retained-survey.mjs": "46d777ebe3c90d6d059a1dc4197e1704d2c4ec1dbce1bd37ece3aa1228040697",
   "tools/tree-pipeline/crown-group-panels.mjs": "4aeb62620aaf3d427e051238f5bf2b9e16b21c80cd0555206d5380033963df79",
-  "tools/tree-pipeline/review.mjs": "50eface326699314ef903ab2002e161d07f6ecca74c75b99bf03f5ce5398d88a",
-  "tools/tree-pipeline/publish.mjs": "055505fa2332fd627465fd27e32b71883c90f590b9e018622c2e3fbf3f9b7835",
+  "tools/tree-pipeline/review.mjs": "f38fc1a45c8a419bc3c77a66b48e83cd1735402e21dde0699f1d0aae1e11e36f",
+  "tools/tree-pipeline/publish.mjs": "9776e3cd03a4129ea8c315423d962c4bc30a3bbab2d3190d2a41ef3773a5fbc7",
   "tools/tree-pipeline/relief.mjs": "63634b1a6323e5ca568fdeabddcd0e78f6bdbb61fa8c42e74445e5654cbdf25d",
   "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
   "tools/tree-pipeline/subtype.mjs": "806afc8eeed48dc0d29adfd8ba0d9b70f09434a4560a7b295c5ad06e1469c845",
@@ -116,8 +116,8 @@
   },
   {
    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/hold-review.json",
-   "bytes": 325841,
-   "sha256": "2e32a63f6532de7dda49a18ada7cfa0afae8e14d6a64a972c9152166e6cc741c"
+   "bytes": 719503,
+   "sha256": "da2b1d60d52a0acc461016a28dbb5fca0c75c531ac0fdf5df56fd0ad196a09c4"
   },
   {
    "path": "tjustabuild/cache/trees-2026-12-06/rasters/chm-pitfree-050.bin",
@@ -133,13 +133,13 @@
  "outputs": [
   {
    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates.csv",
-   "bytes": 9199568,
-   "sha256": "6f5630d671852ea03d294390bd574830af01b8a1c08065a8acb3095a6f963499"
+   "bytes": 9316138,
+   "sha256": "8dec3f2c4c4bce1f572cfc1eaa026c47178c3b5d12f6257100899589cda1a532"
   },
   {
    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates-summary.json",
-   "bytes": 37667,
-   "sha256": "7f65c7037f5baf008c1a1c6343235bbb54fb1ace297130acf6b87bb156366795"
+   "bytes": 37661,
+   "sha256": "5c6ce435ad844a0f88b7b97c82d3c73bdf309d90de2d5ed6ef33298d103f0d8d"
   },
   {
    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/unresolved.json",
@@ -153,13 +153,13 @@
   },
   {
    "path": "tjustabuild/cache/trees-2026-12-06/candidates/candidates-full.json",
-   "bytes": 46243161,
-   "sha256": "7973b38c0bc8db9ef8a14f46c535fce9b65fadf0ffd42d45c63125bc48eadab7"
+   "bytes": 46358985,
+   "sha256": "bc0e00262f3c5f1f5a1acc124ef24ee4a9797070f77567b46e4a3a2ae6e34af9"
   },
   {
    "path": "tjustabuild/cache/trees-2026-12-06/candidates/candidates-outlines.geojson",
-   "bytes": 22800378,
-   "sha256": "0f541a002c0b6e75a2e098e63ef2c13c74982648183a9f0007be95cfcf6d5abb"
+   "bytes": 22916988,
+   "sha256": "90f835223bbec394e6991e60b060aa2fb87e0d50f94e2bf0cb79a204d19ea08f"
   },
   {
    "path": "tjustabuild/cache/trees-2026-12-06/candidates/felling-screen.json",
@@ -184,7 +184,7 @@
   {
    "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-labels-050.bin",
    "bytes": 67108864,
-   "sha256": "0849cacfd6a310eee8d01107851cf00b5aae3461bde6cbce328873c31b5f6515"
+   "sha256": "cdaf53b92d42375cf65f784d6fe0584974c452201ed013d5c38bce21a66e2545"
   },
   {
    "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-labels-050.json",
@@ -208,18 +208,18 @@
   "woodlandReview": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-review-r3.json",
   "byDecision": {
    "stand": 17578,
-   "add": 12127,
-   "hold": 2431,
+   "add": 12143,
+   "hold": 2139,
    "adjust": 1636,
-   "not-placed": 289,
-   "remove": 13,
+   "not-placed": 562,
+   "remove": 16,
    "retain": 256,
    "merge": 258
   },
   "placedByType": {
-   "conifer": 8972,
+   "conifer": 8989,
    "unknown": 4002,
-   "broadleaf": 1045
+   "broadleaf": 1044
   },
   "fellingScreen": {
    "screened": 119,

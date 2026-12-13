@@ -1457,42 +1457,41 @@
     "total": 21591
   },
   "notPlacedOrRemovedByReview": {
-    "not-placed:felled after 2021": 183,
-    "remove:felled after 2021": 13,
-    "not-placed:not a tree": 106
+    "not-placed:felled after 2021": 437,
+    "remove:felled after 2021": 16,
+    "not-placed:not a tree": 125
   },
   "candidates": {
     "total": 34588,
     "byDecision": {
       "stand": 17578,
-      "add": 12127,
-      "hold": 2431,
+      "add": 12143,
+      "hold": 2139,
       "adjust": 1636,
-      "not-placed": 289,
-      "remove": 13,
+      "not-placed": 562,
+      "remove": 16,
       "retain": 256,
       "merge": 258
     },
-    "placedTrees": 14019,
+    "placedTrees": 14035,
     "placedByType": {
-      "conifer": 8972,
+      "conifer": 8989,
       "unknown": 4002,
-      "broadleaf": 1045
+      "broadleaf": 1044
     },
     "placedBySource": {
-      "detector": 13663,
+      "detector": 13679,
       "sparse-laser-recovery": 351,
       "surveyed-baseline": 5
     },
     "holdByReason": {
-      "photo checks disagree": 1182,
-      "low June 2025 vegetation (unreviewed)": 819,
+      "photo checks disagree": 1034,
+      "low June 2025 vegetation (unreviewed)": 694,
       "other": 9,
-      "structure suspect": 33,
+      "structure suspect": 27,
       "felling screen": 57,
-      "on a mapped building": 112,
+      "on a mapped building": 100,
       "pole-like crown": 125,
-      "crown over a played surface": 1,
       "on water, road or path": 2,
       "record without crown": 91
     }
@@ -1548,8 +1547,8 @@
     "placed": 22
   },
   "heldPhotoConflicts": {
-    "crown-only": 582,
-    "wide-only": 698
+    "crown-only": 567,
+    "wide-only": 561
   },
   "holdScreen": {
     "screened": 2412,
@@ -1558,21 +1557,22 @@
       "building": 152
     },
     "byVerdict": {
-      "no-vegetation:unreviewed": 2059,
-      "no-vegetation:absent": 122,
-      "no-vegetation:present": 71,
-      "building:unreviewed": 152,
-      "no-vegetation:not-tree": 8
+      "no-vegetation:unreviewed": 1781,
+      "no-vegetation:absent": 376,
+      "no-vegetation:present": 90,
+      "building:unreviewed": 138,
+      "building:not-tree": 14,
+      "no-vegetation:not-tree": 13
     }
   },
   "playTypeDecision": {
     "near|conifer": {
       "stand": 2359,
-      "add": 1602,
+      "add": 1619,
       "adjust": 127,
-      "hold": 407,
-      "not-placed": 141,
-      "remove": 8,
+      "hold": 134,
+      "not-placed": 394,
+      "remove": 11,
       "retain": 29
     },
     "woodland|unknown": {
@@ -1608,17 +1608,17 @@
       "add": 750,
       "retain": 36,
       "remove": 1,
-      "hold": 30,
-      "not-placed": 18,
+      "hold": 25,
+      "not-placed": 23,
       "merge": 46
     },
     "near|broadleaf": {
-      "add": 187,
+      "add": 186,
       "stand": 6,
       "adjust": 20,
-      "not-placed": 52,
-      "hold": 31,
-      "retain": 2
+      "not-placed": 67,
+      "retain": 2,
+      "hold": 17
     }
   },
   "typeModel": {
@@ -1639,7 +1639,7 @@
   "identity": {
     "matchedWithin15m": 1493,
     "matchedWithin3m": 1027,
-    "newIds": 14398,
+    "newIds": 14125,
     "nextSequence": 40997,
     "previousGenerationRecords": 0,
     "previousGenerationLineageCarried": 0
@@ -1656,7 +1656,7 @@
     "sparseLaserWithoutPhotoCrown": 116,
     "photoOnlyCanopy": 67
   },
-  "elapsedSeconds": 99.7,
+  "elapsedSeconds": 118.4,
   "typeCheck": {
     "method": "placed or held candidates matched (nearest within 4 m) to reference crowns typed conifer/broadleaf by the interpreter; calibration was used to fit the model, unseen was not",
     "calibration": {
