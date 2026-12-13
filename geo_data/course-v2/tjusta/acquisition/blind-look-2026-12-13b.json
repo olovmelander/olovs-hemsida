@@ -1,0 +1,1345 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-13",
+ "purpose": "Measurements behind the answers to the blind look of 13 December 2026, evening (capture a2f11284ff4f-uv6t9f, 67 sheets), of the build with the first tree check entered. Every new number was read in the served candidate itself, at the capture's own cameras, on the owner's GPU, or in the published records named.",
+ "candidateDigest": "a2f11284ff4f5a5db1cf532ab9ff870a185ce6e17f3be3e1d5ef8cabf3c7c77c",
+ "captureReportSha256": "85ace3113f0dd31986e8ce026502f358e4680618b3eb9705d7f41303974cfc54",
+ "frame": "Local metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); heights RH2000. Pixels are from the top left of the named picture.",
+ "method": {
+  "player": "Detaljerad 3D at 1280 x 720, high quality, det=1, the capture's URL and cameras (V3D.setView). The ground under a pixel is found by marching the pixel's ray to the drawn ground (V3D.probeH), and checked by projecting the point back (within 2.5 px). Trees are hidden with V3D.setMeshesVisible({tag: \"trees\"}); a pixel counts as changed when any channel moves by more than 12.",
+  "map": "Lätt 3D at 412 x 915 CSS pixels, device scale 2 (824 x 1830), the capture's site cameras (camera.fit on the same corners and angles). Height curves are the golfer's own switch (Höjdkurvor, state.contours).",
+  "privateProbe": "output/blind-look-2026-12-13b/look-probe.mjs and its pictures stay in ignored private output."
+ },
+ "sameGroundAsTheMorningLook": {
+  "earlierEvidence": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "groundBefore": "ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12",
+  "groundNow": "693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7",
+  "layers": [
+   "objects",
+   "stands",
+   "surface",
+   "terrain"
+  ],
+  "tileLayersChanged": {
+   "stands": 51,
+   "objects": 5
+  },
+  "reading": "Between the two builds only the ground's tree layers changed (objects in 5 tiles, stands in 51); its terrain and surface layers are byte-identical, and the course pack, which carries the holes, water and buildings, did not change. The reused sheets were drawn at identical plans and cameras.",
+  "reusedSheetsSamePlanAndCamera": {
+   "tjusta-winter-campus": true,
+   "tjusta-winter-play": true,
+   "tjusta-site-clubhouse-map": true,
+   "tjusta-site-clubhouse-terrace-map": true,
+   "tjusta-site-range-shelter-detailed": true,
+   "tjusta-site-range-shelter-map": true,
+   "tjusta-h13-approach": true,
+   "tjusta-h08-approach": true,
+   "tjusta-h02": true
+  }
+ },
+ "holeLengths": {
+  "scorecard": {
+   "path": "tjustabuild/reference/club-scorecard-git-2026.json",
+   "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339",
+   "event": "Höstklubban 2026 utflykt till Tjusta Golf",
+   "date": "2026-08-27"
+  },
+  "lines": {
+   "path": "tjustabuild/course-model.json",
+   "sha256": "aa541a17fcec438bb22366d3f98fed05f0d70cfc6f04e0d531697ec1090e3211"
+  },
+  "rangefinder": "Lätt 3D gives BAK, MITT and FRAM as straight distances from the tee to the back, centre and front of the green along the ray through its centre (greenNumbers, apps/golf/src/map/map-session.js); the header gives the scorecard length.",
+  "holes": [
+   {
+    "hole": 1,
+    "par": 4,
+    "cardGul": 400,
+    "cardPar": 4,
+    "lineOfPlayMetres": 397,
+    "turnsDeg": [
+     33
+    ],
+    "straightTeeToGreenCentre": 381,
+    "straightTeeToPin": 381
+   },
+   {
+    "hole": 2,
+    "par": 4,
+    "cardGul": 370,
+    "cardPar": 4,
+    "lineOfPlayMetres": 370,
+    "turnsDeg": [
+     2,
+     12
+    ],
+    "straightTeeToGreenCentre": 368,
+    "straightTeeToPin": 368
+   },
+   {
+    "hole": 3,
+    "par": 3,
+    "cardGul": 133,
+    "cardPar": 3,
+    "lineOfPlayMetres": 133,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 133,
+    "straightTeeToPin": 133
+   },
+   {
+    "hole": 4,
+    "par": 4,
+    "cardGul": 257,
+    "cardPar": 4,
+    "lineOfPlayMetres": 260,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 260,
+    "straightTeeToPin": 260
+   },
+   {
+    "hole": 5,
+    "par": 5,
+    "cardGul": 436,
+    "cardPar": 5,
+    "lineOfPlayMetres": 436,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 436,
+    "straightTeeToPin": 436
+   },
+   {
+    "hole": 6,
+    "par": 3,
+    "cardGul": 127,
+    "cardPar": 3,
+    "lineOfPlayMetres": 127,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 127,
+    "straightTeeToPin": 127
+   },
+   {
+    "hole": 7,
+    "par": 5,
+    "cardGul": 505,
+    "cardPar": 5,
+    "lineOfPlayMetres": 505,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 505,
+    "straightTeeToPin": 505
+   },
+   {
+    "hole": 8,
+    "par": 4,
+    "cardGul": 310,
+    "cardPar": 4,
+    "lineOfPlayMetres": 307,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 307,
+    "straightTeeToPin": 307
+   },
+   {
+    "hole": 9,
+    "par": 4,
+    "cardGul": 393,
+    "cardPar": 4,
+    "lineOfPlayMetres": 393,
+    "turnsDeg": [
+     41
+    ],
+    "straightTeeToGreenCentre": 369,
+    "straightTeeToPin": 369,
+    "mapPanelShows": {
+     "back": 379,
+     "mid": 369
+    }
+   },
+   {
+    "hole": 10,
+    "par": 4,
+    "cardGul": 346,
+    "cardPar": 4,
+    "lineOfPlayMetres": 344,
+    "turnsDeg": [
+     82
+    ],
+    "straightTeeToGreenCentre": 268,
+    "straightTeeToPin": 268,
+    "mapPanelShows": {
+     "back": 279,
+     "mid": 268,
+     "front": 259
+    }
+   },
+   {
+    "hole": 11,
+    "par": 5,
+    "cardGul": 500,
+    "cardPar": 5,
+    "lineOfPlayMetres": 506,
+    "turnsDeg": [
+     20,
+     57
+    ],
+    "straightTeeToGreenCentre": 458,
+    "straightTeeToPin": 458,
+    "mapPanelShows": {
+     "back": 464,
+     "mid": 458
+    }
+   },
+   {
+    "hole": 12,
+    "par": 3,
+    "cardGul": 130,
+    "cardPar": 3,
+    "lineOfPlayMetres": 130,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 130,
+    "straightTeeToPin": 130
+   },
+   {
+    "hole": 13,
+    "par": 4,
+    "cardGul": 323,
+    "cardPar": 4,
+    "lineOfPlayMetres": 323,
+    "turnsDeg": [
+     15,
+     32
+    ],
+    "straightTeeToGreenCentre": 313,
+    "straightTeeToPin": 313
+   },
+   {
+    "hole": 14,
+    "par": 4,
+    "cardGul": 365,
+    "cardPar": 4,
+    "lineOfPlayMetres": 365,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 365,
+    "straightTeeToPin": 365
+   },
+   {
+    "hole": 15,
+    "par": 4,
+    "cardGul": 332,
+    "cardPar": 4,
+    "lineOfPlayMetres": 332,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 332,
+    "straightTeeToPin": 332
+   },
+   {
+    "hole": 16,
+    "par": 5,
+    "cardGul": 395,
+    "cardPar": 5,
+    "lineOfPlayMetres": 387,
+    "turnsDeg": [
+     3,
+     34
+    ],
+    "straightTeeToGreenCentre": 373,
+    "straightTeeToPin": 373,
+    "mapPanelShows": {
+     "mid": 373
+    }
+   },
+   {
+    "hole": 17,
+    "par": 3,
+    "cardGul": 180,
+    "cardPar": 3,
+    "lineOfPlayMetres": 180,
+    "turnsDeg": [],
+    "straightTeeToGreenCentre": 180,
+    "straightTeeToPin": 180
+   },
+   {
+    "hole": 18,
+    "par": 4,
+    "cardGul": 376,
+    "cardPar": 4,
+    "lineOfPlayMetres": 369,
+    "turnsDeg": [
+     57
+    ],
+    "straightTeeToGreenCentre": 327,
+    "straightTeeToPin": 327,
+    "mapPanelShows": {
+     "back": 337,
+     "mid": 327
+    }
+   }
+  ],
+  "reading": "Holes 9, 10, 11 and 18 are doglegs. Along the line of play they measure within 7 m of the card; straight from the tee to the green they measure what MITT shows. Straight holes (7: 505 and 505) agree."
+ },
+ "hole16Par": {
+  "scorecard": "tjustabuild/reference/club-scorecard-git-2026.json",
+  "hole": {
+   "number": 16,
+   "par": 5,
+   "index": 16,
+   "lengths": {
+    "gul": 395,
+    "rod": 350
+   }
+  },
+  "reading": "The GIT record of the handicap-qualifying tournament at Tjusta on 27 August 2026 lists hole 16 as par 5, 395 m from Gul and 350 m from Röd, index 16."
+ },
+ "waterBesideHoles5And14": {
+  "record": {
+   "path": "geo_data/course-v2/tjusta/water/traced-water.json",
+   "sha256": "56c872ac08d48c1c412a2f92605b478ab8a329755e4e8185223ee76b03d4a1dd"
+  },
+  "shares": "photoShare: the share of the outline the calibrated newest photograph (June 2025) reads as water; plateShare: the share where the April 2021 laser lies on the body's level water plate (within 2 cm); yearsAgree: the four photo years' agreement on the outline.",
+  "hole5": {
+   "body": "tjusta-w24",
+   "squareMetres": 6175.4,
+   "photo": 2025,
+   "years": [
+    2025,
+    2023,
+    2021,
+    2019
+   ],
+   "yearsAgree": 0.911,
+   "photoShare": 0.999,
+   "plateShare": 0.814,
+   "level": 14.44,
+   "secondLook": "At its southern tip E669504.88 N6611291.51 all four flights show a channel with banks. The garden lies to its west. The pond polygon stops at the outlet neck; the separate mapped creek continues beyond it. The earlier approximately 15 m false tail was excluded, and a 3–4 m offset in the source stream remains a limit on the downstream creek alignment. Summer reed cover limits the exact bank."
+  },
+  "hole14": {
+   "south": {
+    "body": "tjusta-w19",
+    "squareMetres": 13311.9,
+    "photo": 2025,
+    "years": [
+     2025,
+     2023,
+     2021,
+     2019
+    ],
+    "yearsAgree": 0.898,
+    "photoShare": 0.994,
+    "plateShare": 0.959,
+    "level": 13.68,
+    "secondLook": "Detached original seed projections do not define a shoreline. At the southeast seed-only E669368.3 N6610484.7 July 2019, April 2021, May 2023 and June 2025 NIR is 115/88/103/117. The western seed-only projection at E669170.8 N6610523.1 is 84/47/77/74. Both are consistently vegetated margins. The admitted polygon has one connected water part. Exact summer water under the floating cover and scrub is unresolved. At the west inlet E669172.3 N6610524.5 several dark and bright strips interleave. The small inlet tip cannot be placed more accurately under the seasonal scrub."
+   },
+   "beside": {
+    "tjusta-w20": {
+     "squareMetres": 1149.5,
+     "photo": 2025,
+     "years": [
+      2025,
+      2023,
+      2021,
+      2019
+     ],
+     "yearsAgree": 0.827,
+     "photoShare": 0.993,
+     "plateShare": 0.754,
+     "level": 13.32,
+     "secondLook": "The north fringe is clumps 2-4 m from the bank with dark water between them, dark rather than grey or pink in the near infrared on June 2025, a strip within the line's tolerance; the pale patch at the west corner the trace again leaves out."
+    },
+    "tjusta-w21": {
+     "squareMetres": 1288.8,
+     "photo": 2025,
+     "years": [
+      2025,
+      2023,
+      2021,
+      2019
+     ],
+     "yearsAgree": 0.868,
+     "photoShare": 0.989,
+     "plateShare": 0.849,
+     "level": 14.7,
+     "secondLook": "West transect next to the island, E669388.5 N6610649.6: June 2025 NIR is 26 three metres inside, 55 at the ring and 128 three metres outside. At the southwest corner E669383.8 N6610631.2 the same crossings are 27/66/140. May 2023 gives 26/49/131 and 27/42/117. The April west margin is wetter. The island remains distinct. The extent under the southern/eastern canopy and the small emergent east clump cannot be determined precisely."
+    }
+   }
+  }
+ },
+ "hole02Field": {
+  "landuse": "r401226 (farmland, 64.2 ha), its nearest edge 48 m from hole 2's line",
+  "mapColour": "Lätt 3D paints mapped farmland one field colour, #94a163, on every course (map-paint.mjs farmland: MAP_COLOURS.field).",
+  "detailed": "Detaljerad 3D has no farm-field surface (engine/surface.js): ground past play is drawn as rough grass under the ground tint, on every course.",
+  "photo": "The capture's photograph is the 14 June 2025 flight, on which the field stands in a dark green crop."
+ },
+ "hole07Drain": {
+  "drain": "w293867846-from-31.2 (drain, 1 m, no dry-span or context mark)",
+  "bridge": "bridge-07-drain (concrete, 2.4 m)",
+  "record": {
+   "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/drains.json",
+   "sha256": "e423a5028e27e95a2ad7cd5774c76c450ecfe0b71831edaabc70a5a912cc4546"
+  },
+  "note": "The point samples sit on the mapped centre line; the drawn water lies in the bottom of the cut, up to a metre off that line, so they under-count it. The column counts (hole07Columns) are the reading. The cross-sections are the April 2021 laser ground under each mode at local x 250, metres from z 434 (south positive); the map adds its exaggeration when it draws.",
+  "detailed": {
+   "drain": "w293867846-from-31.2",
+   "width": 1,
+   "ditch": {
+    "points": 62,
+    "inView": 62,
+    "mostlyBlue": 18,
+    "meanLuma": 95.3
+   },
+   "deck": {
+    "points": 3,
+    "inView": 3,
+    "mostlyBlue": 0,
+    "meanLuma": 145.1
+   },
+   "bank4mNorth": {
+    "points": 65,
+    "inView": 65,
+    "mostlyBlue": 0,
+    "meanLuma": 95.9
+   },
+   "crossSectionAtX250": [
+    [
+     -6,
+     15.19
+    ],
+    [
+     -5.5,
+     15.19
+    ],
+    [
+     -5,
+     15.19
+    ],
+    [
+     -4.5,
+     15.2
+    ],
+    [
+     -4,
+     15.2
+    ],
+    [
+     -3.5,
+     15.15
+    ],
+    [
+     -3,
+     15.11
+    ],
+    [
+     -2.5,
+     14.94
+    ],
+    [
+     -2,
+     14.77
+    ],
+    [
+     -1.5,
+     14.54
+    ],
+    [
+     -1,
+     14.32
+    ],
+    [
+     -0.5,
+     14.13
+    ],
+    [
+     0,
+     13.93
+    ],
+    [
+     0.5,
+     13.87
+    ],
+    [
+     1,
+     13.81
+    ],
+    [
+     1.5,
+     13.77
+    ],
+    [
+     2,
+     13.74
+    ],
+    [
+     2.5,
+     13.78
+    ],
+    [
+     3,
+     13.82
+    ],
+    [
+     3.5,
+     13.89
+    ],
+    [
+     4,
+     13.96
+    ],
+    [
+     4.5,
+     14.07
+    ],
+    [
+     5,
+     14.18
+    ],
+    [
+     5.5,
+     14.29
+    ],
+    [
+     6,
+     14.41
+    ]
+   ],
+   "firstSamples": [
+    {
+     "local": [
+      217.76,
+      440.01
+     ],
+     "onBridge": false,
+     "screen": [
+      134.43393719005869,
+      428.1791479560548,
+      true
+     ],
+     "blue": 0,
+     "n": 25,
+     "mean": [
+      73,
+      100,
+      47
+     ]
+    },
+    {
+     "local": [
+      218.74009080814352,
+      439.81145023849786
+     ],
+     "onBridge": false,
+     "screen": [
+      145.99135231782725,
+      425.8539166806472,
+      true
+     ],
+     "blue": 0,
+     "n": 25,
+     "mean": [
+      75,
+      102,
+      48
+     ]
+    },
+    {
+     "local": [
+      219.72018161628705,
+      439.6129004769957
+     ],
+     "onBridge": false,
+     "screen": [
+      157.31857301998886,
+      423.55969782919357,
+      true
+     ],
+     "blue": 0,
+     "n": 25,
+     "mean": [
+      74,
+      99,
+      46
+     ]
+    },
+    {
+     "local": [
+      220.70027242443058,
+      439.4143507154936
+     ],
+     "onBridge": false,
+     "screen": [
+      168.50925038384332,
+      421.2832163344581,
+      true
+     ],
+     "blue": 0,
+     "n": 25,
+     "mean": [
+      75,
+      102,
+      51
+     ]
+    }
+   ]
+  },
+  "map": {
+   "drainInMap": [
+    {
+     "id": "w293867846-from-31.2",
+     "width": 1,
+     "points": 4
+    }
+   ],
+   "hole": {
+    "ditch": {
+     "points": 62,
+     "inView": 62,
+     "mostlyBlue": 8,
+     "meanLuma": 124.7
+    },
+    "deck": {
+     "points": 3,
+     "inView": 3,
+     "mostlyBlue": 0,
+     "meanLuma": 145.8
+    },
+    "bank4mNorth": {
+     "points": 65,
+     "inView": 65,
+     "mostlyBlue": 1,
+     "meanLuma": 125.9
+    },
+    "screenSpanCss": [
+     [
+      232.6,
+      254.6
+     ],
+     [
+      106.2,
+      253
+     ]
+    ]
+   },
+   "close": {
+    "ditch": {
+     "points": 62,
+     "inView": 40,
+     "mostlyBlue": 39,
+     "meanLuma": 117.6
+    },
+    "deck": {
+     "points": 3,
+     "inView": 3,
+     "mostlyBlue": 0,
+     "meanLuma": 140.6
+    },
+    "bank4mNorth": {
+     "points": 65,
+     "inView": 43,
+     "mostlyBlue": 0,
+     "meanLuma": 125.1
+    },
+    "screenSpanCss": [
+     [
+      -115.5,
+      536.8
+     ],
+     [
+      494.3,
+      407.9
+     ]
+    ]
+   },
+   "crossSectionAtX250": [
+    [
+     -6,
+     -6.56
+    ],
+    [
+     -5.5,
+     -6.56
+    ],
+    [
+     -5,
+     -6.56
+    ],
+    [
+     -4.5,
+     -6.56
+    ],
+    [
+     -4,
+     -6.55
+    ],
+    [
+     -3.5,
+     -6.6
+    ],
+    [
+     -3,
+     -6.64
+    ],
+    [
+     -2.5,
+     -6.81
+    ],
+    [
+     -2,
+     -6.98
+    ],
+    [
+     -1.5,
+     -7.2
+    ],
+    [
+     -1,
+     -7.43
+    ],
+    [
+     -0.5,
+     -7.63
+    ],
+    [
+     0,
+     -7.82
+    ],
+    [
+     0.5,
+     -7.88
+    ],
+    [
+     1,
+     -7.94
+    ],
+    [
+     1.5,
+     -7.98
+    ],
+    [
+     2,
+     -8.01
+    ],
+    [
+     2.5,
+     -7.97
+    ],
+    [
+     3,
+     -7.93
+    ],
+    [
+     3.5,
+     -7.86
+    ],
+    [
+     4,
+     -7.79
+    ],
+    [
+     4.5,
+     -7.68
+    ],
+    [
+     5,
+     -7.57
+    ],
+    [
+     5.5,
+     -7.46
+    ],
+    [
+     6,
+     -7.34
+    ]
+   ]
+  }
+ },
+ "hole07Columns": {
+  "rule": "a column counts when any pixel within the band across the crossing is blue (blue over red by 25 and over green by 5); device pixels",
+  "capturePhonePanel": {
+   "band": [
+    216,
+    462,
+    495,
+    535
+   ],
+   "columns": 247,
+   "withBlue": 104,
+   "longestGapPx": 76
+  },
+  "probeSamePhoneView": {
+   "band": [
+    216,
+    462,
+    495,
+    535
+   ],
+   "columns": 247,
+   "withBlue": 165,
+   "longestGapPx": 47
+  },
+  "detailedFromAbove70m": {
+   "band": [
+    150,
+    805,
+    280,
+    470
+   ],
+   "columns": 656,
+   "withBlue": 633,
+   "longestGapPx": 23
+  },
+  "darkBandInCapture": {
+   "columns": [
+    260,
+    420
+   ],
+   "fairwayLuma": 139.2,
+   "bandLuma": 81.8,
+   "rows": [
+    505,
+    514
+   ]
+  }
+ },
+ "winter": {
+  "tjusta-winter-campus": {
+   "camera": {
+    "pos": [
+     -48.1503196405098,
+     68.2655492560297,
+     -165.12962242016215
+    ],
+    "look": [
+     -8.74,
+     26.128700000000006,
+     -93.13000000000001
+    ],
+    "ground": 18.400024248494937
+   },
+   "recorded": {
+    "pos": [
+     -48.1503196405098,
+     68.2655492560297,
+     -165.12962242016215
+    ],
+    "look": [
+     -8.74,
+     26.128700000000006,
+     -93.13000000000001
+    ],
+    "mode": "green",
+    "viewport": [
+     1280,
+     720
+    ],
+    "corners": [
+     {
+      "world": [
+       -31.187686920166016,
+       18.832242965698242,
+       -125.44469451904297
+      ],
+      "screen": [
+       695.5330484278386,
+       684
+      ],
+      "depth": 0.01637969223764904,
+      "forwardMetres": 60.79045525849295
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       33.689998626708984,
+       -125.44469451904297
+      ],
+      "screen": [
+       702.5105734544048,
+       526.810099274019
+      ],
+      "depth": 0.01844671621728385,
+      "forwardMetres": 54.0049324340723
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       18.832242965698242,
+       -60.80552291870117
+      ],
+      "screen": [
+       895.9583283684979,
+       348.83380889410944
+      ],
+      "depth": 0.008919373961651088,
+      "forwardMetres": 111.2326583127806
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       33.689998626708984,
+       -60.80552291870117
+      ],
+      "screen": [
+       912.5869421751306,
+       245.78351692178623
+      ],
+      "depth": 0.009503471650259861,
+      "forwardMetres": 104.44713548835995
+     },
+     {
+      "world": [
+       13.703569412231445,
+       18.832242965698242,
+       -125.44469451904297
+      ],
+      "screen": [
+       284.04457074865434,
+       506.7710070010698
+      ],
+      "depth": 0.012434829269388296,
+      "forwardMetres": 79.96564906831983
+     },
+     {
+      "world": [
+       13.703569412231445,
+       33.689998626708984,
+       -125.44469451904297
+      ],
+      "screen": [
+       251.0391112935634,
+       374.335852231486
+      ],
+      "depth": 0.013594454662307243,
+      "forwardMetres": 73.18012624389921
+     },
+     {
+      "world": [
+       13.703569412231445,
+       18.832242965698242,
+       -60.80552291870117
+      ],
+      "screen": [
+       614.1644318288038,
+       289.44049277197
+      ],
+      "depth": 0.007597364005109461,
+      "forwardMetres": 130.4078521226075
+     },
+     {
+      "world": [
+       13.703569412231445,
+       33.689998626708984,
+       -60.80552291870117
+      ],
+      "screen": [
+       612.74633981822,
+       199.11439575288662
+      ],
+      "depth": 0.00801829768255876,
+      "forwardMetres": 123.62232929818686
+     }
+    ]
+   },
+   "treeMeshesHidden": 75,
+   "points": {
+    "smudge": {
+     "pixel": [
+      85,
+      245
+     ],
+     "ground": {
+      "point": [
+       111.62,
+       18.59,
+       -88.62
+      ],
+      "range": 184,
+      "slopeDeg": 27,
+      "reprojected": [
+       84.9,
+       244.6
+      ]
+     },
+     "changedWhenTreesHidden": {
+      "changed": 0,
+      "of": 3600
+     }
+    }
+   }
+  },
+  "tjusta-winter-play": {
+   "camera": {
+    "pos": [
+     -552.8672607739065,
+     13.858521000000012,
+     653.9530342382017
+    ],
+    "look": [
+     -337.278749178546,
+     15.205057106005457,
+     754.5442501642908
+    ],
+    "ground": 12.028989875570504
+   },
+   "recorded": {
+    "pos": [
+     -552.9,
+     13.9,
+     654
+    ],
+    "look": [
+     -337.3,
+     15.2,
+     754.5
+    ],
+    "mode": "tee"
+   },
+   "treeMeshesHidden": 75,
+   "points": {
+    "leftPatch": {
+     "pixel": [
+      128,
+      352
+     ],
+     "ground": {
+      "point": [
+       -401.38,
+       16.13,
+       634.46
+      ],
+      "range": 152.8,
+      "slopeDeg": 50.5,
+      "reprojected": [
+       128,
+       350.4
+      ]
+     },
+     "changedWhenTreesHidden": {
+      "changed": 1024,
+      "of": 3600
+     }
+    },
+    "edgePatch": {
+     "pixel": [
+      14,
+      327
+     ],
+     "ground": {
+      "point": [
+       -401.54,
+       19.9,
+       619.74
+      ],
+      "range": 155.3,
+      "slopeDeg": 52,
+      "reprojected": [
+       14,
+       324.7
+      ]
+     },
+     "changedWhenTreesHidden": {
+      "changed": 1974,
+      "of": 2640
+     }
+    }
+   }
+  }
+ },
+ "winterCrowns": {
+  "camera": {
+   "pos": [
+    -332.3,
+    28,
+    739.2
+   ],
+   "look": [
+    -250.2,
+    15.4,
+    753.1
+   ],
+   "mode": "green"
+  },
+  "boxes": {
+   "foregroundPines": {
+    "box": [
+     0,
+     90,
+     270,
+     390
+    ],
+    "treePixels": 68028,
+    "snowInWinter": 3795,
+    "snowShareWinter": 0.056,
+    "snowLikeInSummer": 73
+   },
+   "spruceLeft": {
+    "box": [
+     270,
+     130,
+     335,
+     380
+    ],
+    "treePixels": 13063,
+    "snowInWinter": 487,
+    "snowShareWinter": 0.037,
+    "snowLikeInSummer": 4
+   },
+   "spruceCentre": {
+    "box": [
+     505,
+     165,
+     560,
+     345
+    ],
+    "treePixels": 9371,
+    "snowInWinter": 297,
+    "snowShareWinter": 0.032,
+    "snowLikeInSummer": 1
+   },
+   "spruceRight": {
+    "box": [
+     630,
+     175,
+     695,
+     345
+    ],
+    "treePixels": 10689,
+    "snowInWinter": 243,
+    "snowShareWinter": 0.023,
+    "snowLikeInSummer": 0
+   }
+  },
+  "rule": "tree pixels: winter with and without tree meshes differ by more than 12; snow: all channels at least 170 and spread under 40",
+  "snowRule": "engine/snow.mjs SNOW.crown: full snow on crown faces whose normal rises 0.5-0.95, a dusting (0.18) on needles tilted 0.12-0.62, the same for every conifer (tall, gran, martall)."
+ },
+ "chippingTarget1Bunker": {
+  "bunker": "the practice bunker of the course record (scenery.bunkers[0], 35 points), 13 m from the target",
+  "detailed": {
+   "id": null,
+   "ringPoints": 35,
+   "inFrame": 9,
+   "xRange": [
+    1099.9,
+    2250.7
+   ],
+   "yRange": [
+    271.7,
+    1165.2
+   ]
+  },
+  "map": {
+   "ringPoints": 35,
+   "inFrame": 0,
+   "xRangeCss": [
+    507.3,
+    778
+   ],
+   "yRangeCss": [
+    411.3,
+    671.7
+   ],
+   "record": {
+    "layer": "otherBunkers",
+    "bunkersInLayer": 1,
+    "matchIndex": 0,
+    "points": 35
+   },
+   "viewportCss": [
+    412,
+    915
+   ]
+  },
+  "reading": "The phone map holds the bunker among its own bunkers; at the phone view's camera its outline projects 95 to 366 CSS pixels past the frame's right edge, while the wider detailed view catches 9 of its 35 points at its right edge."
+ },
+ "practiceGreenRangeFlag": {
+  "flags": [
+   {
+    "id": "chipping-target-1-flag",
+    "footCss": [
+     405,
+     1654.2
+    ]
+   },
+   {
+    "id": "chipping-target-2-flag",
+    "footCss": [
+     -234,
+     1049.8
+    ]
+   },
+   {
+    "id": "chipping-target-3-flag",
+    "footCss": [
+     144.2,
+     878.3
+    ]
+   }
+  ],
+  "viewportCss": [
+   412,
+   915
+  ],
+  "strokeInTheCapture": {
+   "whitePixels": 21,
+   "deviceBox": [
+    280,
+    1713,
+    286,
+    1720
+   ],
+   "cssBox": [
+    140,
+    856.5,
+    143,
+    860
+   ],
+   "note": "the white pennant and pole top; the pole runs down to its foot near CSS (144, 879), and its shadow runs left from there"
+  },
+  "reading": "The white stroke is chipping target 3's practice flag: a white pole and pennant with its shadow on the grass. Its pole stands at the flag's surveyed point, which projects to the stroke's foot; targets 1 and 2 fall outside the frame."
+ },
+ "approachTrees": {
+  "tjusta-h08-approach": {
+   "region": [
+    880,
+    1280,
+    60,
+    720
+   ],
+   "bySpecies": {
+    "gran": 6,
+    "tall": 6,
+    "björk": 3
+   },
+   "nearest": [
+    {
+     "species": "tall",
+     "x": 4.2,
+     "z": 550.3,
+     "height": 16.5,
+     "range": 26.7,
+     "screenMid": [
+      1030,
+      451
+     ]
+    },
+    {
+     "species": "tall",
+     "x": 7.4,
+     "z": 546.6,
+     "height": 18.8,
+     "range": 28,
+     "screenMid": [
+      1237,
+      377
+     ]
+    },
+    {
+     "species": "gran",
+     "x": 0.4,
+     "z": 547.4,
+     "height": 20.7,
+     "range": 30.4,
+     "screenMid": [
+      975,
+      330
+     ]
+    },
+    {
+     "species": "gran",
+     "x": -13.8,
+     "z": 535.2,
+     "height": 6.9,
+     "range": 47.4,
+     "screenMid": [
+      886,
+      393
+     ]
+    },
+    {
+     "species": "tall",
+     "x": -1,
+     "z": 526.5,
+     "height": 21,
+     "range": 48,
+     "screenMid": [
+      1230,
+      232
+     ]
+    },
+    {
+     "species": "tall",
+     "x": -3.5,
+     "z": 526.5,
+     "height": 21,
+     "range": 49,
+     "screenMid": [
+      1172,
+      238
+     ]
+    },
+    {
+     "species": "gran",
+     "x": -6.3,
+     "z": 525.1,
+     "height": 18.5,
+     "range": 51.3,
+     "screenMid": [
+      1127,
+      255
+     ]
+    },
+    {
+     "species": "björk",
+     "x": -2.6,
+     "z": 522.8,
+     "height": 22,
+     "range": 51.9,
+     "screenMid": [
+      1227,
+      219
+     ]
+    }
+   ]
+  },
+  "tjusta-h13-approach": {
+   "region": [
+    0,
+    330,
+    60,
+    720
+   ],
+   "bySpecies": {
+    "tall": 1
+   },
+   "nearest": [
+    {
+     "species": "tall",
+     "x": -297.3,
+     "z": 725.8,
+     "height": 18.1,
+     "range": 39.7,
+     "screenMid": [
+      67,
+      371
+     ]
+    }
+   ]
+  },
+  "reading": "Trees whose trunks project into the named part of the picture, by the species the player draws them as (tall is the Scots pine, gran the spruce). On hole 8 the two foreground trees with the orange strokes are pines."
+ },
+ "carriedFromTheMorningLook": {
+  "rangeShelterPole": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "yardRise": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "hole13Pines": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  },
+  "hole02Field": {
+   "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+   "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+  }
+ }
+}
