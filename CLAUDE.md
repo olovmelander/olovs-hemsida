@@ -308,6 +308,15 @@ land cover's WATER class is a colour verdict: never paint from it. See
   module and what only it imports, its `v2-<ground>-config.mjs`) that ground, a new ground
   itself, and code no player loads (the tree compilers) nothing. The build stops if the
   bundle takes a module that no course's revision holds.
+- A mapped field (farmland or farmyard) is a field in both modes (owner request, 13 December;
+  `engine/field-ground.mjs`). The land cover's colour verdict chooses only its crop, green or pale,
+  never whether the field is there: a June crop reads as trees, as 45% of Tjusta's field land did,
+  and Detaljerad 3D drew it as rough. Within 48 m of a hole's line a field is the course's rough, the
+  strip Lätt 3D strokes (`PLAYED_OVER_FIELD`). Trees in a field are the measured ones; the planters
+  already plant none by rule. `field-ground.test.mjs` runs the rule on every published course's
+  fields and land cover, so a new ground is held to it without a step. Where an outline no longer
+  holds a field, correct the outline, never the colour rule. `?fields=before` is the before. See
+  [the farm fields](docs/visual-fields-2026-12-13.md).
 - Imagery used for tracing is not automatically licensed for redistribution.
   Preserve the source register's restrictions and keep private caches private.
 - Place a ground's trees with the tree pipeline (`tools/tree-pipeline.mjs`,
