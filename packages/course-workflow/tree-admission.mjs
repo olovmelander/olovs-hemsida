@@ -237,7 +237,8 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
     }
     /* A ground whose placement gate the owner decided to retain is released on that benchmark: the tree check
        (gate.mjs TREE_CHECK_GATE) does not replace a recorded decision of theirs. */
-    if (!report.verdict.allowed || report.verdict.treeCheck) {
+    if (report.verdict.treeCheck) return [`${groundId} tree release blocked: the owner's recorded decision keeps this ground's placement gate, and the tree check (${report.verdict.treeCheck.record}) does not replace it. The owner records which measure releases this ground.`];
+    if (!report.verdict.allowed) {
       const score = report.gate.measured;
       const measured = score ? `precision ${score.precision}, recall ${score.recall} on ${score.scored} unseen crowns` : 'held-out score unavailable';
       const remedy = report.verdict.retainedGate?.next ?? 'Freeze a new method and score new geographically disjoint unseen plots.';

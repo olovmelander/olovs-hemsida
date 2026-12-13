@@ -104,7 +104,7 @@ test('tree check: a result is tied to the read table with its own corrections, a
   const read = [1, 2, 3, 4, 5].map(at);
   const corrections = { removed: ['tree-x-2'], returned: ['tree-x-9'], changedAt: [[668040, 6611000], [668180, 6611000]] };
   assert.deepEqual(unexplainedChanges(read, corrections, [1, 3, 4, 5, 9].map(at)), []);
-  assert.deepEqual(unexplainedChanges(read, corrections, [1, 2, 3, 4, 5, 9].map(at)), [], 'the removed crown still drawn is the candidate stage keeping it for a reason of its own beside the correction');
+  assert.deepEqual(unexplainedChanges(read, corrections, [1, 2, 3, 4, 5].map(at)), [{ id: 'tree-x-2', change: 'still drawn although both readers found it gone' }, { id: 'tree-x-9', change: 'still not drawn although both readers found it standing' }], 'a correction the rebuilt table did not take up');
   assert.deepEqual(unexplainedChanges(read, corrections, [...[1, 3, 4, 5, 9].map(at), { id: 'tree-x-new', easting: 668046, northing: 6611003 }]), [], 'a neighbour of a corrected crown may change with it');
   assert.deepEqual(unexplainedChanges(read, corrections, [...[1, 3, 5, 9].map(at), at(30)]), [{ id: 'tree-x-4', change: 'no longer drawn' }, { id: 'tree-x-30', change: 'newly drawn' }]);
 });

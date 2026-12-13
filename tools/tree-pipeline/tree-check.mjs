@@ -140,7 +140,8 @@ export function treeCheckDecisions(rows, { lookFromMetres = TREE_CHECK.lookFromM
 /**
  * Whether a rebuilt table is the read one with the check's own corrections: its drawn crowns beside play must
  * be the read ones, less those removed, plus those returned. A crown within a few metres of a corrected one may
- * differ (the candidate stage decides neighbours together). Returns the crowns that differ for no such reason.
+ * differ (the candidate stage decides neighbours together). Returns the crowns that differ for no such reason,
+ * and every correction the rebuilt table did not take up.
  */
 export function unexplainedChanges(readDrawn, corrections, nowDrawn, { neighbourMetres = TREE_CHECK.neighbourMetres } = {}) {
   const expected = new Map(readDrawn.map(row => [row.id, row]));
@@ -148,10 +149,12 @@ export function unexplainedChanges(readDrawn, corrections, nowDrawn, { neighbour
   const now = new Map(nowDrawn.map(row => [row.id, row]));
   const moved = [...corrections.changedAt];
   const near = row => moved.some(([e, n]) => Math.hypot(row.easting - e, row.northing - n) <= neighbourMetres);
-  const returned = new Set(corrections.returned);
-  return [...[...expected.values()].filter(row => !now.has(row.id)).map(row => ({ id: row.id, change: 'no longer drawn', row })),
-    ...[...now.values()].filter(row => !expected.has(row.id) && !returned.has(row.id)).map(row => ({ id: row.id, change: 'newly drawn', row }))]
-    .filter(x => !near(x.row)).map(({ id, change }) => ({ id, change }));
+  const returned = new Set(corrections.returned), removed = new Set(corrections.removed);
+  const ignored = [...corrections.removed.filter(id => now.has(id)).map(id => ({ id, change: 'still drawn although both readers found it gone' })),
+    ...corrections.returned.filter(id => !now.has(id)).map(id => ({ id, change: 'still not drawn although both readers found it standing' }))];
+  return [...ignored, ...[...[...expected.values()].filter(row => !now.has(row.id)).map(row => ({ id: row.id, change: 'no longer drawn', row })),
+    ...[...now.values()].filter(row => !expected.has(row.id) && !returned.has(row.id) && !removed.has(row.id)).map(row => ({ id: row.id, change: 'newly drawn', row }))]
+    .filter(x => !near(x.row)).map(({ id, change }) => ({ id, change }))];
 }
 
 const place = tree => ({ id: tree.id, easting: tree.easting, northing: tree.northing });
