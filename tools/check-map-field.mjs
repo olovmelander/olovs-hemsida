@@ -811,6 +811,17 @@ await page.setViewportSize({ width: 800, height: 360 });
 await page.evaluate(() => { V3DMap.goHole(3); });
 await settled(page);
 await page.waitForTimeout(600);
+/* As above, the fix's expiry repaints the status once. A software renderer takes most of its ten seconds to fly
+   to the hole and settle, and the repaint then fell inside this interval (Tjusta on GitHub, 13 December 2026:
+   one frame). The same stationary position is delivered again, so the interval measures the view alone. */
+await note(page, 'on its side, before the fix');
+await page.evaluate(() => V3DMap.refix());
+await settled(page);
+await page.waitForFunction(() => {
+  const { busy, framePending } = V3DMap.stats();
+  return !busy && !framePending && !V3DMap.state.flight && !V3DMap.state.opening;
+}, null, { timeout: 5000, polling: 'raf' });
+await note(page, 'on its side, after the fix');
 const sideways = (await page.evaluate(() => V3DMap.stats().frames));
 await page.waitForTimeout(1500);
 const sidewaysFrames = (await page.evaluate(() => V3DMap.stats().frames)) - sideways;
