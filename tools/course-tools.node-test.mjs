@@ -1136,6 +1136,12 @@ test('the review pictures draw the photo panels of the current outlines, and kee
   plan.command[plan.command.indexOf('--acquisition-sha256')+1]=sha('{"year":2025}');
   put(root,`${review}/source-overlay-plan.json`,JSON.stringify(plan));
   assert.notEqual(ensureOverlays('demo',root,draw).out,second.out);
+  put(root, `${review}/review.json`, '{"trace":3}');
+  const stopped = path.join(root, `demobuild/cache/ortho/2025/cache/overlays-${sha('{"trace":3}').slice(0, 12)}-${sha('{"year":2025}').slice(0, 12)}-${sha('corrected palette').slice(0, 12)}`);
+  put(stopped, 'h01.png', 'half drawn');
+  const resumed = ensureOverlays('demo', root, draw);
+  assert.equal(resumed.out, `${stopped}-2`, 'a stopped draw is drawn beside, never into');
+  assert.equal(fs.readFileSync(path.join(stopped, 'h01.png'), 'utf8'), 'half drawn');
   assert.equal(ensureOverlays('other', root).status, 'no-plan');
 });
 
