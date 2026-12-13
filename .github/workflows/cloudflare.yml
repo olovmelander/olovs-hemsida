@@ -121,7 +121,7 @@ jobs:
           site=https://banvy.olovmelander.workers.dev/
           while read -r slug; do
             node tools/check-map-field.mjs --url "$site" --slug "$slug" --evidence-dir output/course-checks
-          done < <(jq -r '.routings[]' "$RUNNER_TEMP/field-courses.json")
+          done < <(jq -r '.github[]' "$RUNNER_TEMP/field-courses.json")
           control=$(jq -r '.control // empty' "$RUNNER_TEMP/field-courses.json")
           while read -r ground; do
             node tools/check-live-course.mjs --base "$site" --ground "$ground" ${control:+--control "$control"} --evidence-dir output/course-checks

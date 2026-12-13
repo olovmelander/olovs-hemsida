@@ -33,7 +33,7 @@ import { buildingFrame, measureBuilding, roofLevels } from './facility-pipeline/
 import { reviewMeta, reviewPage } from './course-review-page.mjs';
 import { buildingFindings, examine, fairwayFindings, grounds, inspectReadiness, mapFindings, privateData, releaseFindings, sandAgeFindings, treeFinding } from './course-doctor.mjs';
 import { assessFairwayEdges, fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
-import { courseCheckIdentity, fieldCheckRoutings, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
+import { courseCheckIdentity, fieldCheckRoutings, GITHUB_ROUNDS, LIVE_COURSE_URL, publicCheckFinding } from './course-field-evidence.mjs';
 import { WATER_LINE, waterOffTheLine } from './water-line.mjs';
 import { EVIDENCE, roundsCoverage, roundsEvidence } from './rounds-evidence.mjs';
 import { applyOwnerReview, ownerReviewErrors, ownerReviewSummary, reviewDocument } from '../packages/course-workflow/owner-review.mjs';
@@ -130,6 +130,10 @@ test('an ordinary Windows status reader can hold a live execution receipt', { sk
       windowsHide: true, env: { ...process.env, BANVY_TEST_RECEIPT: file }, stdio: ['pipe', 'pipe', 'inherit'],
     });
     const closed = once(reader, 'close');
+    /* The temporary reader leaves by itself after its 400 ms. On an idle machine it is gone before the closing
+       newline is written, and the broken pipe is no fault of the receipt (13 December 2026: the test failed
+       every time once the machine went quiet). */
+    reader.stdin.on('error', () => {});
     try {
       const [signal] = await Promise.race([once(reader.stdout, 'data'), closed.then(() => {
         throw Error('PowerShell exited before reading the receipt');
@@ -896,8 +900,9 @@ test('a changed ground tours every routing and selects a control on independent 
   const layouts = [['bro-hof-stadium', 'bro-hof'], ['bro-hof-castle', 'bro-hof'], ['tjusta', 'tjusta'], ['veckefjarden', 'veckefjarden']]
     .map(([slug, groundId]) => ({ slug, groundId, manifest: { sha256: slug } }));
   const original = { layouts, packs: layouts.map(({ slug }) => ({ slug, sha256: slug })), land: {}, clubs: {} };
-  assert.deepEqual(fieldCheckRoutings(original, original), { routings: [], grounds: [], control: null });
-  const expected = { routings: ['bro-hof-stadium', 'bro-hof-castle', 'veckefjarden'], grounds: ['bro-hof'], control: 'veckefjarden' };
+  assert.deepEqual(fieldCheckRoutings(original, original), { routings: [], grounds: [], control: null, github: [] });
+  /* Every routing and a control are played on this machine. GitHub plays the changed ground's first routing. */
+  const expected = { routings: ['bro-hof-stadium', 'bro-hof-castle', 'veckefjarden'], grounds: ['bro-hof'], control: 'veckefjarden', github: ['bro-hof-stadium'] };
   for (const change of [
     next => { next.layouts[1].manifest.sha256 = 'different'; },
     next => { next.packs[0].sha256 = 'different'; },
@@ -909,7 +914,7 @@ test('a changed ground tours every routing and selects a control on independent 
     assert.deepEqual(fieldCheckRoutings(original, next), expected);
   }
   assert.deepEqual(fieldCheckRoutings(original, original, true), {
-    routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], grounds: ['bro-hof', 'tjusta'], control: 'veckefjarden',
+    routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], grounds: ['bro-hof', 'tjusta'], control: 'veckefjarden', github: ['tjusta'],
   });
   const next = structuredClone(original);
   next.packs[3].sha256 = 'changed control';
@@ -918,9 +923,29 @@ test('a changed ground tours every routing and selects a control on independent 
   const shores = rules => ({ water: { sha256: 'w' }, shores: { picture: { sha256: 'p' }, lakes: { sha256: 'l' }, rules, packs: {} } });
   const stamped = structuredClone(original), restamped = structuredClone(original);
   for (const ground of ['bro-hof', 'tjusta', 'veckefjarden']) { stamped.land[ground] = shores('before'); restamped.land[ground] = shores('after'); }
-  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: [], grounds: [], control: null });
+  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: [], grounds: [], control: null, github: [] });
   restamped.land.tjusta.shores.picture.sha256 = 'moved';
-  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: ['tjusta', 'veckefjarden'], grounds: ['tjusta'], control: 'veckefjarden' });
+  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: ['tjusta', 'veckefjarden'], grounds: ['tjusta'], control: 'veckefjarden', github: ['tjusta'] });
+  /* A change with shared map code too still gives GitHub the changed ground alone, and no more than three grounds. */
+  assert.deepEqual(fieldCheckRoutings(stamped, restamped, true).github, ['tjusta']);
+  const many = Array.from({ length: GITHUB_ROUNDS + 2 }, (_, i) => ({ slug: 'course-' + i, groundId: 'ground-' + i, manifest: { sha256: 'a' } }));
+  const wide = { layouts: many, packs: many.map(({ slug }) => ({ slug, sha256: 'before' })), land: {}, clubs: {} };
+  const moved = { ...wide, packs: many.map(({ slug }) => ({ slug, sha256: 'after' })) };
+  const all = fieldCheckRoutings(wide, moved);
+  assert.equal(all.routings.length, many.length, 'every changed routing is played on this machine');
+  assert.deepEqual(all.github, many.slice(0, GITHUB_ROUNDS).map(c => c.slug));
+});
+
+test('the rounds played on this machine are every selected routing, on a Worker of their own', async () => {
+  const { roundsToPlay, workerArguments } = await import('./check-release-rounds.mjs');
+  const selection = { routings: ['bro-hof-stadium', 'tjusta', 'veckefjarden'], github: ['tjusta'] };
+  assert.deepEqual(roundsToPlay({ selection }), selection.routings, 'not the shorter list GitHub plays');
+  assert.deepEqual(roundsToPlay({ slugs: ['angso', 'angso'], selection }), ['angso'], 'or the ones named');
+  const args = workerArguments({ port: 8123, store: 'd1', secret: 'x' });
+  assert.ok(args.includes('--local') && args.includes('ALLOW_DEV_AUTH:true') && args.includes('BETTER_AUTH_URL:http://127.0.0.1:8123') && args[args.indexOf('--persist-to') + 1] === 'd1');
+  const journeys = fs.readFileSync(path.join(ROOT, 'tools/check-release-journeys.sh'), 'utf8'), deploy = fs.readFileSync(path.join(ROOT, '.github/workflows/cloudflare.yml'), 'utf8');
+  assert.ok(journeys.includes(".github[]") && !journeys.includes(".routings[]") && deploy.includes(".github[]") && !deploy.includes(".routings[]"), 'GitHub plays its own shorter list, before and after a deploy');
+  assert.ok(rehearsalPlan().some(step => step.id === 'rounds' && step.commands[0].args[0] === 'tools/check-release-rounds.mjs'), 'and the rehearsal plays them all');
 });
 
 test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {
