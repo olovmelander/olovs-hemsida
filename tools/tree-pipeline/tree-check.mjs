@@ -163,7 +163,8 @@ function readings(dir) {
   }) : [];
 }
 
-async function populationOf(ctx, candidates) {
+async function populationOf(ctx, candidates, decidedBy) {
+  if (decidedBy) return treeCheckPopulation(candidates, { decided: decidedBy });
   const { heldVerdict, reviewedVerdict } = await import('./candidates.mjs');
   const review = name => { const file = ctx.reviewFile(name); return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { decisions: {} }; };
   const hold = review('hold-review.json'), felling = review('felling-review.json'), pole = review('pole-review.json');
@@ -178,13 +179,14 @@ const share = value => (value === null || value === undefined ? 'no figure' : (1
 const resultLine = gate => (gate.measured ? `drawn trees that stand ${share(gate.measured.drawnThatStand)} (${share(gate.measured.drawnThatStandAtWorst)} with every unsettled sheet counted against the drawing); ` +
   `standing trees that are drawn ${share(gate.measured.standingThatAreDrawn)} (${share(gate.measured.standingThatAreDrawnAtWorst)} with every unsettled held crown counted as standing)` : gate.reasons.join('; '));
 
-export async function prepareTreeCheck(ctx, candidates, options = {}) {
+/** The stage: see the head of this file. `decided` replaces the review files' verdicts (tests). */
+export async function prepareTreeCheck(ctx, candidates, options = {}, { decided } = {}) {
   const dir = path.join(ctx.paths.cacheDir, 'tree-check', ctx.round.id);
   const recordPath = ctx.reviewFile('tree-check.json');
   const csvPath = ctx.reviewFile('candidates.csv');
   const csv = () => ({ path: ctx.rel(csvPath), sha256: sha256(fs.readFileSync(csvPath)) });
   const all = readings(dir), last = all.at(-1) ?? null;
-  const population = await populationOf(ctx, candidates);
+  const population = await populationOf(ctx, candidates, decided);
   const counts = { drawn: population.drawn.length, held: population.held.length, earlier: population.earlier, unreadable: population.unreadable.length, otherDrawn: population.otherDrawn };
 
   if (options.readings) {

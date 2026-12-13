@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { TREE_CHECK_GATE, evaluateTreeCheck, publicationVerdict } from './gate.mjs';
-import { reconcileTreeCheck, selectTreeCheckSheets, treeCheckAdmission, treeCheckCounts, treeCheckDecisions, treeCheckPopulation, unexplainedChanges } from './tree-check.mjs';
+import { prepareTreeCheck, reconcileTreeCheck, selectTreeCheckSheets, treeCheckAdmission, treeCheckCounts, treeCheckDecisions, treeCheckPopulation, unexplainedChanges } from './tree-check.mjs';
 
 const WIDE = 'June 2025 photo checks disagree (wide-only) (roof, vehicle, heap or felled tree?)';
 const tree = (n, decision, extra = {}) => ({ id: 'tree-x-' + String(n).padStart(5, '0'), decision, source: 'detector', play: 'near', objectHeightMetres: 12, radiusMetres: 2.5,
@@ -134,4 +134,56 @@ test('tree check: it releases only its own ground, round and candidate table, an
   /* the held-out gate's own verdict is unchanged by any of this */
   const failed = { gate: 'held-out-precision-recall', status: 'FAIL', reasons: ['recall 0.7 is below 0.9'] };
   assert.equal(publicationVerdict(failed, null, null).allowed, false);
+});
+
+test('tree check: readings become a record, the agreed verdicts are entered, and the rebuilt table is confirmed', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tree-check-run-'));
+  try {
+    const review = path.join(dir, 'review'), cache = path.join(dir, 'cache');
+    fs.mkdirSync(review); fs.mkdirSync(cache);
+    const ctx = { groundId: 'x', round: { id: 'r1' }, paths: { cacheDir: cache }, reviewFile: name => path.join(review, name), rel: f => path.relative(dir, f).replaceAll('\\', '/') };
+    const candidates = [...Array.from({ length: 90 }, (_, i) => tree(i, 'add')), ...Array.from({ length: 10 }, (_, i) => tree(200 + i, 'hold'))];
+    const csvOf = list => 'id,decision\n' + list.map(t => t.id + ',' + t.decision).join('\n') + '\n';
+    fs.writeFileSync(path.join(review, 'candidates.csv'), csvOf(candidates));
+    const none = () => null;
+    assert.match((await prepareTreeCheck(ctx, candidates, {}, { decided: none })).message, /^90 drawn laser crowns stand beside play and 10 not-drawn ones are undecided .* No reading yet\. A reading is 90 sheets/);
+
+    /* the sheets as --sheets would have keyed them (drawing them needs the ground's rasters and photos) */
+    const population = treeCheckPopulation(candidates);
+    const sheets = selectTreeCheckSheets(population, { seed: 5 }).map(s => ({ ...s, patchSha256: 'patch', photos: [photo('2021-04-18', 20), photo('2025-06-14', 3)] }));
+    const key = folder => { fs.mkdirSync(folder, { recursive: true }); fs.writeFileSync(path.join(folder, 'key.json'), JSON.stringify({ groundId: 'x', round: 'r1', attempt: 1, seed: 5, sources: { laser: '2021-04-18', leafOff: '2021-04-18', presence: '2025-06-14' },
+      table: { path: 'review/candidates.csv', sha256: createHash('sha256').update(fs.readFileSync(path.join(review, 'candidates.csv'))).digest('hex') },
+      population: { drawn: 90, held: 10, earlier: {}, unreadable: 0, otherDrawn: 0 }, drawn: population.drawn.map(t => ({ id: t.id, easting: t.easting, northing: t.northing })), sheets })); };
+    key(path.join(cache, 'tree-check', 'r1', 'reading-1'));
+    const drawnSheets = sheets.filter(s => s.role === 'drawn'), heldSheets = sheets.filter(s => s.role === 'held');
+    const [felled] = drawnSheets, [missed] = heldSheets;
+    const calls = Object.fromEntries(sheets.map(s => [s.code, s.code === felled.code ? said('absent', 'high', 'Bare ground.') : s.role === 'drawn' ? said('tree', 'high') : s.code === missed.code ? said('tree', 'high', 'Leafy crown.') : said('absent', 'high')]));
+    const files = [1, 2].flatMap(batch => ['one', 'two'].map(reader => { const file = path.join(dir, `b${batch}-${reader}.json`);
+      fs.writeFileSync(file, JSON.stringify({ batch, reader, readings: Object.fromEntries(sheets.filter(s => s.batch === batch).map(s => [s.code, calls[s.code]])) })); return file; }));
+    const joined = await prepareTreeCheck(ctx, candidates, { readings: files.join(','), apply: true }, { decided: none });
+    assert.equal(joined.status, 'done');
+    assert.match(joined.message, /^TREE CHECK PASS \(reading 1 of 2\): drawn trees that stand 98\.8% .*standing trees that are drawn 98\.9% .*Both readers find 1 drawn trees gone and 1 held crowns standing\. .*11 decisions entered in hold-review\.json\. Rebuild the candidates, then run --only tree-check --confirm\.$/);
+    const record = () => JSON.parse(fs.readFileSync(path.join(review, 'tree-check.json'), 'utf8'));
+    assert.deepEqual([record().gate.status, record().result.drawn, record().corrections.removed, record().corrections.returned, record().table.released], ['PASS', { sheets: 80, settled: 80, stand: 79, absent: 1, notTree: 0 }, 1, 1, null]);
+    assert.equal(treeCheckAdmission(ctx).allowed, false, 'not before the rebuilt candidates are confirmed');
+    const hold = JSON.parse(fs.readFileSync(path.join(review, 'hold-review.json'), 'utf8')).decisions;
+    assert.deepEqual(Object.values(hold).map(d => d.verdict).sort().filter((v, i, a) => a.indexOf(v) === i), ['absent', 'present']);
+
+    /* the candidates rebuilt: the felled tree left, the missed one returned */
+    const rebuilt = candidates.map(t => (t.id === felled.id ? { ...t, decision: 'remove' } : t.id === missed.id ? { ...t, decision: 'add' } : t));
+    const stray = rebuilt.map(t => (t.id === drawnSheets[40].id ? { ...t, decision: 'hold' } : t));
+    fs.writeFileSync(path.join(review, 'candidates.csv'), csvOf(stray));
+    const refused = await prepareTreeCheck(ctx, stray, { confirm: true }, { decided: none });
+    assert.deepEqual([refused.status, /differ from the read table by more than the check's own corrections: 1 crowns/.test(refused.message), record().table.released], ['stop', true, null]);
+    fs.writeFileSync(path.join(review, 'candidates.csv'), csvOf(rebuilt));
+    assert.equal((await prepareTreeCheck(ctx, rebuilt, { confirm: true }, { decided: none })).status, 'done');
+    assert.equal(treeCheckAdmission(ctx).allowed, true);
+
+    /* a reading that fails twice goes to the owner: no third set of sheets */
+    for (const index of [1, 2]) { const folder = path.join(cache, 'tree-check', 'r2', 'reading-' + index); fs.mkdirSync(folder, { recursive: true });
+      fs.writeFileSync(path.join(folder, 'key.json'), JSON.stringify({ attempt: index, sheets: [] }));
+      fs.writeFileSync(path.join(folder, 'joined.json'), JSON.stringify({ gate: evaluateTreeCheck({ drawn: { sheets: 80, settled: 80, stand: 60 }, held: { sheets: 0, settled: 0, stand: 0 }, drawnPopulation: 90 }) })); }
+    const third = await prepareTreeCheck({ ...ctx, round: { id: 'r2' } }, rebuilt, { sheets: path.join(dir, 'sheets-3') }, { decided: none });
+    assert.deepEqual([third.status, /read 2 times on this round and did not pass .* take the numbers to the owner/.test(third.message), fs.existsSync(path.join(dir, 'sheets-3'))], ['stop', true, false]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
