@@ -235,7 +235,9 @@ export function treeReleaseErrors(root, groundId, candidateRoot) {
     if (pins.length && !pins.some(pin => pin.path === report.benchmark.path && pin.sha256 === report.benchmark.sha256)) {
       return [`${groundId} tree release blocked: the scored ${ctx.round.id} benchmark differs from the retained decision. Restore its original bytes or score a new round on fresh unseen plots.`];
     }
-    if (!report.verdict.allowed) {
+    /* A ground whose placement gate the owner decided to retain is released on that benchmark: the tree check
+       (gate.mjs TREE_CHECK_GATE) does not replace a recorded decision of theirs. */
+    if (!report.verdict.allowed || report.verdict.treeCheck) {
       const score = report.gate.measured;
       const measured = score ? `precision ${score.precision}, recall ${score.recall} on ${score.scored} unseen crowns` : 'held-out score unavailable';
       const remedy = report.verdict.retainedGate?.next ?? 'Freeze a new method and score new geographically disjoint unseen plots.';

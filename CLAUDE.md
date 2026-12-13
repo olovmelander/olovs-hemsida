@@ -313,7 +313,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
 - Place a ground's trees with the tree pipeline (`tools/tree-pipeline.mjs`,
   configured in `course-workflows/<ground>/trees.json`) and its agent
   (`.claude/agents/tree-placement.md`); see
-  [the tree placement workflow](docs/tree-placement-workflow.md). Species is measured
+  [the tree placement workflow](docs/tree-placement-workflow.md). A ground's trees are
+  released on the tree check (owner, 13 December 2026; `--stage review --only tree-check`):
+  80 drawn trees beside play by seed and every undecided not-drawn laser crown, on coded
+  sheets read blind by two `tree-reader` agents a batch, passing at 90% on both questions
+  (`TREE_CHECK_GATE` in `gate.mjs`), one reading and one repeat, then the owner. Species is measured
   there too (its "Species" section): Naturvårdsverket's NMD2023 species map, kept in git
   for every ground, and Lantmäteriet's photo-matched surface model, both allowed by the
   owner on 25 November 2026; Skogsstyrelsen data is still never used. Dense forest is drawn

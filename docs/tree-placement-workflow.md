@@ -764,16 +764,40 @@ What Tjusta's round showed, to carry into the next one on any ground:
 
 [The round's record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) (`freshSample`).
 
-### Check the trees beside play one by one
+### The tree check
 
-Where trees stand in groups, squares hold too few single trees to score. Sample trees instead. It says two things a golfer cares about: do the trees the game draws stand, and are the standing trees drawn. On Tjusta (12 December 2026) it took an afternoon, nearly all of it readers' time. Its scripts are private to that ground for now.
+The standard release measure for a ground's trees since 13 December 2026 (owner: "Continue with your recommendations!"). It replaces fresh rounds of squares: where trees stand in groups, squares hold too few single trees to score, and each round cost an hour and spent its ground. It answers the two things a golfer cares about: do the trees the game draws stand, and are the standing trees drawn.
 
-1. **Write the rule first**: the population, the sample sizes, the seed, how two readings become one verdict, and what a verdict may change. Add later steps to the same file before their sheets are drawn.
-2. **Count the population.** Every laser crown of 3 m and taller within 90 m of a hole line or practice area, less the ground a person already read. Count the held crowns by hold reason before drawing a sheet.
-3. **Sample the drawn trees and read every held one.** Tjusta drew 80 of 2,118 drawn trees by seed and all 178 held crowns. Mix in controls two readers already settled, half known gone and half known standing.
-4. **Two blind readers a sheet**, as for [the top-loss sheets](#trees-beside-play-that-left-the-newest-photo): one laser crown on both dated photos, coded, with no word on whether the game draws it. A verdict stands when both give it and one with medium or high confidence. Everything else is unclear and changes nothing.
-5. **Report both shares with the unsettled sheets counted against you as well**, and the controls. Tjusta: 95.4% of the drawn trees stand (62 of 65 settled; 77.5% if every unsettled sheet counts against the drawing) and 98.2% of the standing trees are drawn. No control came back the wrong way.
-6. **Enter the agreed verdicts in `hold-review.json`** with each sheet's box, photo pins and laser patch pin. A photo reading lifts only a photo hold. A crown held because it stands on a mapped building or played surface stays with that rule.
+The rule, as the owner agreed it:
+
+- A separate reader looks at **80 drawn trees beside play, picked by seed, and at every laser crown beside play that is not drawn** and that no earlier review has decided. Beside play is within 90 m of a hole line or practice area; a crown is a laser crown of 3 m and more outside the woods drawn by rule.
+- It sees each on the ground's two dated photos, **without knowing which ones are drawn**: both kinds are shuffled together on coded sheets.
+- **Two readers look at every sheet, and only answers they agree on count** (the same verdict, at least one of them with medium or high confidence). Dead wood, a split and a doubt settle nothing.
+- It **passes at 90% on both questions**. The numbers are constants (`TREE_CHECK_GATE` in `tools/tree-pipeline/gate.mjs`); no config, flag or record can lower them, and a result on fewer than 30 settled drawn trees does not pass.
+- **Trees both readers find gone are removed, and missed ones are added.**
+- **One reading, and one repeat if it fails.** After that the numbers go to the owner; the tool draws no third set of sheets.
+
+```sh
+node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check                    # who would be read
+node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check --sheets NEW_DIR   # the coded sheets, 48 a batch
+node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check --readings a.json,b.json,... --apply
+node tools/tree-pipeline.mjs --ground GROUND --stage candidates                                  # rebuild with what was entered
+node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check --confirm
+```
+
+1. **Draw the sheets** into a new private folder. The key (which code is which crown) stays in the cache under `tree-check/ROUND/reading-N/`.
+2. **Give each batch folder to two `tree-reader` agents** (`.claude/agents/tree-reader.md`) that see nothing else: no key, no candidate table, no game picture, no other reader's file. Each writes one file: `{ "batch": 1, "reader": "one", "readings": { "S001": { "verdict": "tree | absent | not-tree | standing-dead | unclear", "confidence": "high | medium | low", "note": "what is at the ring" } } }`.
+3. **Join the readings.** The result is written to `tree-check.json` in the ground's review folder: the two shares, the same shares with every unsettled sheet counted against the drawing, how often the readers agree, and what both found. `--apply` enters the agreed verdicts in `hold-review.json` with each sheet's box, photo pins and laser patch pin.
+   - A drawn crown both find gone, or no tree, leaves the drawing.
+   - A held crown both find standing returns when only a photo check held it. A crown held on a mapped building or a played surface stays with that rule and is listed.
+   - A held crown of 15 m and more where a reader speaks of a small tree is listed for a person's look and stays held: drawn, it would stand at its old height.
+4. **Rebuild the candidates and confirm.** `--confirm` checks that the rebuilt table is the read one with the check's own corrections (a crown within 10 m of a corrected one may change with it) and ties the result to that `candidates.csv`. Any other change to the trees beside play leaves the result untied: a changed ground needs its own reading.
+
+A passing result that is tied to the candidates lets the publish and promotion stages go ahead where the round's squares did not pass (`gateReport` in `benchmark.mjs`). The held-out gate's own status is never rewritten. It does not stand in for a decision the owner has recorded: a ground with an owner exception or a decision to retain its placement gate is released on that record, as before.
+
+**What it cannot see**: a tree the laser never separated from its neighbour or that grew after the scan, two drawn trees on one real crown, a wrong position or height, trees placed from other sources than the detector, and the woods drawn by rule, which are judged as canopy. Say so with the numbers.
+
+Tjusta's check of 12 December 2026, the private run this tool grew from: 80 of 2,118 drawn trees and all 178 undecided held crowns, 274 sheets with controls, the readers agreed on 250. 95.4% of the drawn trees stand (62 of 65 settled; 77.5% if every unsettled sheet counts against the drawing) and 98.2% of the standing trees are drawn (96.9% at worst).
 
 What Tjusta's check showed, to carry to any ground:
 
@@ -783,7 +807,7 @@ What Tjusta's check showed, to carry to any ground:
 - **Several standing trees held on one played surface mean the surface is wrong.** Ten of Tjusta's stand 4 to 24 m inside the driving range's outline, which runs straight across a rocky knoll and a wood edge. Redraw the outline; do not add a way round the rule. Redrawn the same night from both photos ([its record](../geo_data/course-v2/tjusta/acquisition/range-field-east-edge.json)): all ten are drawn. A blind look at 0.125 m a pixel passed a rim that a second look on a close-up at 0.04 m a pixel put 1 to 2 m out, so give the reviewer a close-up of every stretch the trees depend on.
 - **Say what the check cannot see**: trees the laser never separated or that grew since the scan, duplicates, positions and heights, and every tree the readers could not settle (179 beside play on Tjusta).
 
-The check measures the drawing. It does not pass a gate that a fresh round failed, and it is not an acceptance. [Its record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) (`golferViewDevelopment.auditReview`).
+Tjusta's own check was run before the tool existed and released its trees on the owner's exception, not on this rule. [Its record](../geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json) (`golferViewDevelopment.auditReview`).
 
 ## Trees inside fairways
 

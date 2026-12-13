@@ -64,5 +64,6 @@ export function treePromotion(root, groundId, { publicRoot, candidateRoot, veget
       !candidatesReceipt.outputs?.some(row => row.path === placed.path && row.sha256 === placed.sha256) ||
       digest(fs.readFileSync(safePath(root, placed.path))) !== placed.sha256)
     throw Error(`${groundId}: the trees in production differ from the reviewed candidates receipt`);
+  if (gate.verdict.treeCheck) return { status: 'tree-check', gate: gate.gate.status, evidence: gate.verdict.treeCheck.record };
   return { status: gate.verdict.ownerException ? 'owner-exception' : 'passed', gate: gate.gate.status, evidence: gate.benchmark.path };
 }

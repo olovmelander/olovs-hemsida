@@ -298,7 +298,7 @@ export function speciesMix(ctx, candidates, holes) {
 
 const CHECK_ITEMS = Object.freeze([
   { id: 'reference-frozen', who: 'auto', question: 'The round\'s reference sample is frozen and its lock matches (who interpreted it is recorded in the lock).' },
-  { id: 'held-out-gate', who: 'auto', question: 'The 90% held-out gate passed, or the owner recorded an exception pinning this benchmark in trees.json.' },
+  { id: 'held-out-gate', who: 'auto', question: 'The 90% held-out gate passed, the tree check passed on these candidates, or the owner recorded an exception pinning this benchmark in trees.json.' },
   { id: 'felling-screen-reviewed', who: 'auto', question: 'Every felling-screened crown has a verdict in felling-review.json.' },
   { id: 'felled-list-confirmed', who: 'owner', question: 'The owner confirmed the trees decided felled or not a tree since the laser (removals and not placed).' },
   { id: 'pole-like-reviewed', who: 'auto', question: 'Every pole-like crown (holds.poleLike) has a verdict in pole-review.json, or the hold is switched off and recorded as such.' },
@@ -344,6 +344,10 @@ export async function run(ctx, options) {
     const { preparePhotoConflictReview } = await import('./photo-conflict-review.mjs');
     return preparePhotoConflictReview(ctx, candidates, options.tree);
   }
+  if (options.only === 'tree-check') {
+    const { prepareTreeCheck } = await import('./tree-check.mjs');
+    return prepareTreeCheck(ctx, candidates, options);
+  }
   if (options.only === 'top-loss') {
     const { prepareTopLossReview } = await import('./top-loss-review.mjs');
     return prepareTopLossReview(ctx, candidates, options);
@@ -372,6 +376,7 @@ export async function run(ctx, options) {
   const auto = {
     'reference-frozen': lock ? { status: 'done', by: lock.interpreter, on: lock.frozenAt.slice(0, 10), evidence: ctx.rel(lockPath) } : { status: 'open', note: 'no reference lock' },
     'held-out-gate': gate?.gate ? (gate.gate.status === 'PASS' ? { status: 'done', on: today, evidence: gate.benchmark.path, note: `P ${gate.gate.measured.precision} R ${gate.gate.measured.recall}` }
+      : gate.verdict.treeCheck ? { status: 'done', on: gate.verdict.treeCheck.checkedOn, evidence: gate.verdict.treeCheck.record, note: gate.verdict.note }
       : gate.verdict.allowed ? { status: 'excepted', by: 'owner', on: gate.verdict.ownerException.decidedOn, evidence: gate.verdict.ownerException.record, note: gate.verdict.note }
         : { status: 'open', note: gate.verdict.note }) : { status: 'open', note: gate?.error || 'no benchmark' },
     'felling-screen-reviewed': unreviewedFelling ? { status: 'open', note: `${unreviewedFelling} screened crowns unreviewed` } : { status: 'done', on: today, evidence: ctx.rel(ctx.reviewFile('felling-review.json')), note: JSON.stringify(summary.fellingScreen?.byVerdict ?? {}) },
