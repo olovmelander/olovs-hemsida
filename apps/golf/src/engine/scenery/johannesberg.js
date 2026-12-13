@@ -25,6 +25,14 @@ import roofColours from './johannesberg-roof-colours.json' with { type: 'json' }
    1.28 m north onto its roofs) unless this module states it; the walls keep the palette. */
 export const houseKit = true;
 export { roofColours };
+
+/* The reviewed vegetation (review-2026-11-08, round 6) supplies both height and crown radius, and the map
+   already draws its crowns at that radius. Keep the same widths in the detailed view and its shot obstacles
+   (13 December). Without this a narrow measured tree was widened to 0.75 of its model's proportions: the
+   20 m pine at the back of the 4th green (tree-johannesberg-019569, a 4.4 m crown on the laser, and on the
+   June 2025 photo its crown ends at the green's edge) was drawn about 8.8 m out over the green, and the shot
+   planner could not reach the pin under it. */
+export const useMeasuredCrownWidths = true;
 /* What this ground knows of single buildings, where the kit's guess was wrong (engine/house-kit.mjs
    houseKitBuildings). OpenStreetMap tags the horse farm 1 km west of the course (SWEREF 99 TM about
    E 678560, N 6624935) as three residential buildings, two of them close enough to be drawn as blocks of
