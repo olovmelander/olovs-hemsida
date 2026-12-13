@@ -18,11 +18,17 @@ function centralSpan(histogram, total) {
   return 0;
 }
 
+// Tjusta 13's two measured Scots pines, where the published ground stands them. Since 13 December 2026
+// every tree beside play stands at its own laser position: the west pine is the 6 December baseline's own
+// record (18.05 m), 3.2 m from where it was seated then; that baseline's east target was a wood's
+// representative, and the measured pine it stood for is 3.2 m from it. The cameras and thresholds are unchanged.
+export const TJUSTA_13_PINES = { west: [-297.27, 725.79], east: [-261.04, 735.65] };
+
 // The measured hole 13 pines have separate needle pads around exposed upper wood.
 // Measure the central 80% of stable pixels in the projected visible crown window.
 // This also applies when the near pine extends beyond the left of the frame.
 export function shotPineSupport(view, row) {
-  const where = view.endsWith('-west-pine') ? [-295.016, 723.489] : [-263.4541, 737.7714];
+  const where = view.endsWith('-west-pine') ? TJUSTA_13_PINES.west : TJUSTA_13_PINES.east;
   return Math.hypot(row?.tree?.x - where[0], row?.tree?.z - where[1]) <= .3 &&
     row.fraction >= .02 && row.crownSpan?.horizontal >= .30 && row.crownSpan?.vertical >= .50;
 }

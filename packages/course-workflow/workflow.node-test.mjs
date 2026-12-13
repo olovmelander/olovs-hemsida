@@ -524,7 +524,7 @@ import { identity, reviewCandidate } from './visual-candidate.mjs';
 import { displayedPanelProof, imageReceipt, imageProblems, reviewReportProblems, siteCameraAngles, verifyBlindLook, reviewManifestDigest } from './visual-proof.mjs';
 import { caseProblems, renderCasesFor } from './render-cases.mjs';
 import { PNG } from 'playwright-core/lib/utilsBundle';
-import { crownCoverage, dryMutation, shotPineSupport, waterRuns } from '../../tools/course-render-coverage.mjs';
+import { crownCoverage, dryMutation, shotPineSupport, TJUSTA_13_PINES, waterRuns } from '../../tools/course-render-coverage.mjs';
 const hash64='a'.repeat(64);
 
 function testCases(candidate){
@@ -536,7 +536,7 @@ function testCases(candidate){
     for(const view of views) {
       coverage[view]={instances:[['trees-pine2-crown-t0',2]],tree:{key:'tall'},interior:1300,pixels:20000,fraction:.065,mutatedInterior:0};
       if (name==='shot-plan') {
-        const [x,z]=view.endsWith('-west-pine')?[-295.016,723.489]:[-263.4541,737.7714];
+        const [x,z]=view.endsWith('-west-pine')?TJUSTA_13_PINES.west:TJUSTA_13_PINES.east;
         Object.assign(coverage[view], {tree:{key:'tall',x,z},crownSpan:{horizontal:.52,vertical:.68}});
       }
       for(const suffix of ['','-repeat','-without-crown','-mask'])files[view+suffix+'.png']=hash64;
@@ -681,7 +681,7 @@ test('A surviving pine tuft fails the measured approach even when it clears the 
   const paint=(left,top) => {
     for(let y=top;y<top+22;y++)for(let x=left;x<left+20;x++)image.data.set([60,100,35,255],4*(y*width+x));
   };
-  const tree={x:-295.016,z:723.489,key:'tall'};
+  const tree={x:TJUSTA_13_PINES.west[0],z:TJUSTA_13_PINES.west[1],key:'tall'};
   const view='current-west-pine', observation={view,pixels:Array.from({length:9},(_,i)=>({x:100,y:125-45*Math.floor(i/3)}))};
   const measure=()=>({...crownCoverage(image,image,blank,observation),tree});
   paint(92,70);

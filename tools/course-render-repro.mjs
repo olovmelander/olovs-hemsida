@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 import { browserArgs, browserExecutable, GPU } from './browser-args.mjs';
+import { TJUSTA_13_PINES } from './course-render-coverage.mjs';
 
 const args = process.argv.slice(2);
 const arg = (key) => (args.includes(key) ? args[args.indexOf(key) + 1] : null);
@@ -220,8 +221,8 @@ try {
         ];
       await pose(p, 13, view);
       for (const [label, target] of [
-        ['west-pine', [-295.016, 723.489]],
-        ['east-pine', [-263.4541, 737.7714]]
+        ['west-pine', TJUSTA_13_PINES.west],
+        ['east-pine', TJUSTA_13_PINES.east]
       ]) {
         const name = suffix + '-' + label;
         const info = await hideTarget(p, target, false);
@@ -241,11 +242,11 @@ try {
     const pine = await boot('tjusta', 13);
     for (const name of ['ground', 'approach', 'overhead', 'side']) {
       await pose(pine, 13, shots[name]);
-      const report = await hideTarget(pine, [-263.4541, 737.7714], false);
+      const report = await hideTarget(pine, TJUSTA_13_PINES.east, false);
       await snap(pine, name);
       await settled(pine);
       await snap(pine, name + '-repeat');
-      const hidden = await hideTarget(pine, [-263.4541, 737.7714], true);
+      const hidden = await hideTarget(pine, TJUSTA_13_PINES.east, true);
       await settled(pine);
       await snap(pine, name + '-without-crown');
       await restore(pine);
