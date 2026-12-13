@@ -120,6 +120,20 @@
       "source": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
       "next": "Locate the range-side practice cups using a dated, freely available geolocated photograph or a published club pin plan.",
       "observation": "Practice putting green by the range shows no cups or flags; the images cannot tell whether practice holes are intended there."
+    },
+    {
+      "sheet": "tjusta-site-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+      "next": "Obtain a dated ground-level photograph across the range, or the grid owner's record of the line, to confirm that the minor power line still stands and to place its poles.",
+      "observation": "Single detailed panel: a line of utility poles and a fence cross the middle of the striped driving range. The map view shows the same line, and no photograph is supplied to confirm that the poles really stand inside the range."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "Single detailed panel: no cups or flags are visible on the large practice putting green, and at this resolution I cannot tell whether hole positions exist."
     }
   ]
 }

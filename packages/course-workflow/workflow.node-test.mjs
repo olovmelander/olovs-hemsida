@@ -694,6 +694,14 @@ test('A surviving pine tuft fails the measured approach even when it clears the 
   assert.equal(shotPineSupport(view,whole),true);
   assert.equal(shotPineSupport('recorded-east-pine',whole),false);
   assert.equal(shotPineSupport(view,{...whole,crownSpan:undefined}),false);
+  // The east pine against its dark wood is held to the share every identified crown is held to; its needles
+  // must still span the crown, and the west pine keeps its 2% (owner, 13 December 2026).
+  const east={x:TJUSTA_13_PINES.east[0],z:TJUSTA_13_PINES.east[1],key:'tall'}, thin={...whole,fraction:.0146};
+  assert.equal(shotPineSupport('recorded-east-pine',{...thin,tree:east}),true);
+  assert.equal(shotPineSupport('current-east-pine',{...thin,tree:east}),true);
+  assert.equal(shotPineSupport('recorded-east-pine',{...thin,tree:east,fraction:.004}),false);
+  assert.equal(shotPineSupport('recorded-east-pine',{...thin,tree:east,crownSpan:{horizontal:.2,vertical:.8}}),false);
+  assert.equal(shotPineSupport(view,thin),false);
 });
 
 test('Dropping the observed crown and cutting a wet ribbon fail separately while a dry neighbouring interval stays dry',()=>{

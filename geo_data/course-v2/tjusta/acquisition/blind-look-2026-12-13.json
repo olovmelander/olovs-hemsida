@@ -1,0 +1,911 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-13",
+ "purpose": "Measurements behind the answers to the blind look of 13 December 2026 (capture 9ba602709c75-G2Mf7P, 67 sheets). Every number was read in the served candidate itself, at the capture's own cameras, on the owner's GPU.",
+ "candidateDigest": "9ba602709c75fbaa3e19020c0cd24c45693ba4993ee8db77cf3037850e4b8cce",
+ "captureReportSha256": "97715b4adba212f4534b19b390126836c7483af0f4b4d4ff09f5f0f42f2b8067",
+ "frame": "Local metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); heights RH2000. Pixels are from the top left of the named picture.",
+ "method": {
+  "player": "Detaljerad 3D at 1280 x 720, high quality, det=1, the capture's URL and cameras (V3D.setView). The ground under a pixel is found by marching the pixel's ray to the drawn ground (V3D.probeH), and checked by projecting the point back (within 2.5 px). Trees are hidden with V3D.setMeshesVisible({tag: \"trees\"}); a pixel counts as changed when any channel moves by more than 12.",
+  "map": "Lätt 3D at 412 x 915 CSS pixels, device scale 2 (824 x 1830), the capture's site cameras (camera.fit on the same corners and angles). Height curves are the golfer's own switch (Höjdkurvor, state.contours).",
+  "privateProbe": "output/blind-look-2026-12-13/look-probe.mjs and its pictures stay in ignored private output."
+ },
+ "rangeShelterPole": {
+  "sheet": "tjusta-site-range-shelter-detailed",
+  "survey": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json#rangePoleSurvey (range-pole-south, E 669089 N 6611535, 5.5 m)",
+  "localXZ": [
+   -41.5,
+   -284.5
+  ],
+  "groundHeight": 17.16,
+  "uprightPoleProjectsTo": {
+   "foot": [
+    242.3,
+    412.8
+   ],
+   "top": [
+    194,
+    227.2
+   ],
+   "screenLeanDeg": -14.6
+  },
+  "pictureShows": {
+   "foot": [
+    241,
+    412
+   ],
+   "top": [
+    193,
+    228
+   ]
+  },
+  "aVerticalAtTheShelterCorner": {
+   "foot": [
+    727.4,
+    661.3
+   ],
+   "top": [
+    736.3,
+    531
+   ],
+   "screenLeanDeg": 3.9
+  },
+  "reading": "A pole standing exactly upright at the surveyed point projects to the lean the picture shows: the camera looks down from the side, so verticals left of the picture's centre lean left and those right of it lean right. Seen from 6 m the pole's foot stands in the turf. It is 0.18 m thick and no shadow is drawn for it.",
+  "map": {
+   "sheet": "tjusta-site-range-shelter-map",
+   "viewportCss": [
+    412,
+    915
+   ],
+   "footCss": [
+    -44.9,
+    470.6
+   ],
+   "topCss": [
+    -53.6,
+    356.6
+   ],
+   "polesInMap": 3,
+   "reading": "The map holds all three range poles. In this map view the pole stands 45 CSS pixels outside the left edge of the frame."
+  }
+ },
+ "yardRise": {
+  "sheets": [
+   "tjusta-site-clubhouse-map",
+   "tjusta-site-clubhouse-terrace-map"
+  ],
+  "stationsLocalXZ": [
+   [
+    14.5,
+    -56.839
+   ],
+   [
+    17.509,
+    -56.839
+   ],
+   [
+    20.5,
+    -56.839
+   ],
+   [
+    17.509,
+    -53.8
+   ],
+   [
+    17.509,
+    -59.8
+   ]
+  ],
+  "detailedHeightsRH2000": [
+   20.691,
+   22.26,
+   21.945,
+   21.59,
+   22.01
+  ],
+  "mapHeightsRelative": [
+   -1.059,
+   0.51,
+   0.195,
+   -0.16,
+   0.26
+  ],
+  "mapReliefFactor": 2,
+  "reading": "Between the west flank (14.5, -56.839) and the crest (17.509, -56.839) the ground rises 1.57 m within 3 m in both modes: the same rise the earlier record measured in the April 2021 laser ground at the farm yard (campus-source-review-829e0e15.json#yard, which notes stored material there). Lätt 3D draws relief twice over, so it stands 3.1 m tall there. What lies there today is not known."
+ },
+ "winter": {
+  "rule": "apps/golf/src/engine/snow.mjs SNOW.slope [0.6, 0.86]: snow lies fully where the ground's normal is within 31 degrees of upright and not at all past 53 degrees, with a blotch pattern between.",
+  "tjusta-winter-campus": {
+   "camera": {
+    "pos": [
+     -48.1503196405098,
+     68.2655492560297,
+     -165.12962242016215
+    ],
+    "look": [
+     -8.74,
+     26.128700000000006,
+     -93.13000000000001
+    ],
+    "mode": "green",
+    "viewport": [
+     1280,
+     720
+    ],
+    "corners": [
+     {
+      "world": [
+       -31.187686920166016,
+       18.832242965698242,
+       -125.44469451904297
+      ],
+      "screen": [
+       695.5330484278386,
+       684
+      ],
+      "depth": 0.01637969223764904,
+      "forwardMetres": 60.79045525849295
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       33.689998626708984,
+       -125.44469451904297
+      ],
+      "screen": [
+       702.5105734544048,
+       526.810099274019
+      ],
+      "depth": 0.01844671621728385,
+      "forwardMetres": 54.0049324340723
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       18.832242965698242,
+       -60.80552291870117
+      ],
+      "screen": [
+       895.9583283684979,
+       348.83380889410944
+      ],
+      "depth": 0.008919373961651088,
+      "forwardMetres": 111.2326583127806
+     },
+     {
+      "world": [
+       -31.187686920166016,
+       33.689998626708984,
+       -60.80552291870117
+      ],
+      "screen": [
+       912.5869421751306,
+       245.78351692178623
+      ],
+      "depth": 0.009503471650259861,
+      "forwardMetres": 104.44713548835995
+     },
+     {
+      "world": [
+       13.703569412231445,
+       18.832242965698242,
+       -125.44469451904297
+      ],
+      "screen": [
+       284.04457074865434,
+       506.7710070010698
+      ],
+      "depth": 0.012434829269388296,
+      "forwardMetres": 79.96564906831983
+     },
+     {
+      "world": [
+       13.703569412231445,
+       33.689998626708984,
+       -125.44469451904297
+      ],
+      "screen": [
+       251.0391112935634,
+       374.335852231486
+      ],
+      "depth": 0.013594454662307243,
+      "forwardMetres": 73.18012624389921
+     },
+     {
+      "world": [
+       13.703569412231445,
+       18.832242965698242,
+       -60.80552291870117
+      ],
+      "screen": [
+       614.1644318288038,
+       289.44049277197
+      ],
+      "depth": 0.007597364005109461,
+      "forwardMetres": 130.4078521226075
+     },
+     {
+      "world": [
+       13.703569412231445,
+       33.689998626708984,
+       -60.80552291870117
+      ],
+      "screen": [
+       612.74633981822,
+       199.11439575288662
+      ],
+      "depth": 0.00801829768255876,
+      "forwardMetres": 123.62232929818686
+     }
+    ]
+   },
+   "treeMeshesHidden": 75,
+   "blob": {
+    "pixel": [
+     85,
+     245
+    ],
+    "groundLocalXYZ": [
+     111.62,
+     18.59,
+     -88.62
+    ],
+    "rangeMetres": 184,
+    "slopeDegOver2m": 27,
+    "pixelsChangedWithTreesHidden": 0,
+    "windowPixels": 3600
+   },
+   "smallColumn": {
+    "pixel": [
+     1008,
+     418
+    ],
+    "groundLocalXYZ": [
+     -47.08,
+     22.57,
+     -79.88
+    ],
+    "rangeMetres": 96.8,
+    "slopeDegOver2m": 3.5,
+    "pixelsChangedWithTreesHidden": 258,
+    "windowPixels": 3600
+   },
+   "reading": "The dark patch is ground, not an object: hiding every tree changes none of the 3,600 pixels round it. It is a narrow steep bank in the laser's ground 184 m from the camera (27 degrees over a 2 m baseline, steeper across the face), where the snow thins and the ground shows through. No mapped ditch lies within 260 m of it. The small upright shape by the clubhouse is a tree (258 pixels change)."
+  },
+  "tjusta-winter-play": {
+   "camera": {
+    "pos": [
+     -552.9,
+     13.9,
+     654
+    ],
+    "look": [
+     -337.3,
+     15.2,
+     754.5
+    ],
+    "mode": "tee"
+   },
+   "treeMeshesHidden": 75,
+   "leftPatch": {
+    "pixel": [
+     128,
+     352
+    ],
+    "groundLocalXYZ": [
+     -401.38,
+     16.13,
+     634.46
+    ],
+    "rangeMetres": 152.8,
+    "slopeDegOver2m": 50.5,
+    "pixelsChangedWithTreesHidden": 1015,
+    "windowPixels": 3600
+   },
+   "edgePatch": {
+    "pixel": [
+     14,
+     327
+    ],
+    "groundLocalXYZ": [
+     -401.54,
+     19.9,
+     619.74
+    ],
+    "rangeMetres": 155.3,
+    "slopeDegOver2m": 52,
+    "pixelsChangedWithTreesHidden": 1980,
+    "windowPixels": 2640
+   },
+   "reading": "Both green patches stay in the picture when every tree is hidden: they are two steep ground faces (50 and 52 degrees) about 153 m from the tee, where no snow lies and the turf shows. Trees stand in front of them, which is the rest of the change."
+  }
+ },
+ "heightCurves": {
+  "rule": "apps/golf/src/map/map-gl.mjs uContour, apps/golf/src/map/map-session.js \"Höjdkurvor\" (on unless the golfer switches it off)",
+  "views": {
+   "tjusta-site-practice-green-chipping-map": {
+    "steadyPixels": 1498841,
+    "movingPixels": 9079,
+    "darkerWithCurves": 17857,
+    "lighterWithCurves": 39
+   },
+   "tjusta-site-practice-green-range-map": {
+    "steadyPixels": 1498097,
+    "movingPixels": 9823,
+    "darkerWithCurves": 11142,
+    "lighterWithCurves": 71
+   },
+   "tjusta-site-chipping-target-1-map": {
+    "steadyPixels": 1496832,
+    "movingPixels": 11088,
+    "darkerWithCurves": 8988,
+    "lighterWithCurves": 28
+   },
+   "tjusta-site-chipping-target-2-map": {
+    "steadyPixels": 1499544,
+    "movingPixels": 8376,
+    "darkerWithCurves": 8394,
+    "lighterWithCurves": 29
+   },
+   "tjusta-site-chipping-target-3-map": {
+    "steadyPixels": 1505169,
+    "movingPixels": 2751,
+    "darkerWithCurves": 8820,
+    "lighterWithCurves": 4
+   },
+   "tjusta-h17": {
+    "steadyPixels": 1507920,
+    "movingPixels": 0,
+    "darkerWithCurves": 9010,
+    "lighterWithCurves": 0
+   }
+  },
+  "reading": "The thin dark wavy lines are the map's height curves. In each of the six views between 8,394 and 17,857 steady pixels are darker with the curves on, and at most 71 lighter; with the switch off the lines are gone (looked at on the chipping green). On nearly level ground a curve wanders, which is why they look wavy.",
+  "method": "Each view is taken with the curves on, with them off, and with them on again. A pixel is steady when the two takes with the curves on agree within 12 levels; the map's moving parts are left out that way. Among the steady pixels, count those that differ by more than 12 levels between on and off, and whether the curves made them darker or lighter. The switch changes the curves' strength and nothing else (map-session.js, contour)."
+ },
+ "hole02Field": {
+  "sheet": "tjusta-h02",
+  "modelFeature": {
+   "id": "r401226",
+   "kind": "farmland",
+   "areaSquareMetres": 641725,
+   "source": "tjustabuild/course-model.json infra.landuse"
+  },
+  "edgeAlongTheHoleLocalXZ": [
+   [
+    323,
+    -576
+   ],
+   [
+    489,
+    -823
+   ]
+  ],
+  "edgeLengthMetres": 297.6,
+  "metresFromPin": 20,
+  "metresFromTheHoleLineAtMidHole": 40,
+  "photos": {
+   "2021-04-18": "bare sown soil with tramlines (the review's photograph)",
+   "2025-06-14": {
+    "file": "2025/north-e-2025.tif",
+    "fieldMeanRGB": [
+     48.9,
+     63.5,
+     66
+    ],
+    "besideTheFieldMeanRGB": [
+     78.7,
+     85.9,
+     78.9
+    ],
+    "reading": "a standing dark green crop"
+   }
+  },
+  "treesAlongTheEdge": {
+   "within12m": 17,
+   "heightsMetres": [
+    2.5,
+    4,
+    4.4,
+    4.6,
+    5,
+    5.3,
+    5.4,
+    6.8,
+    7.3,
+    7.6,
+    7.7,
+    10.4,
+    11.8,
+    13.5,
+    14.3,
+    14.9,
+    15.6
+   ],
+   "decision": "all drawn as single measured trees; none held, none in a wood"
+  },
+  "drawing": "Detaljerad 3D tints farmland toward the crop tone its photo record gives (main.js, kind farmland, 0.72 of the tone); Lätt 3D paints MAP_COLOURS.field. Neither draws a margin line or tramlines.",
+  "reading": "The field is in the model with the edge the photos show, and the game draws the summer it stood in a green crop, not April's bare soil. The trees along the edge are drawn. What the reviewer saw is true of the drawing: a crop field's green is close to the rough's and its edge is not marked, on every course."
+ },
+ "hole13Pines": {
+  "sheet": "tjusta-h13-approach",
+  "crownCoverage": {
+   "recorded-west-pine": {
+    "needlePixels": 2153,
+    "windowPixels": 63552,
+    "share": 0.0339,
+    "spanAcross": 0.456,
+    "spanUp": 0.74,
+    "tree": {
+     "x": -297.27,
+     "z": 725.79,
+     "height": 18.05,
+     "species": "tall"
+    }
+   },
+   "recorded-east-pine": {
+    "needlePixels": 440,
+    "windowPixels": 24720,
+    "share": 0.0178,
+    "spanAcross": 0.32,
+    "spanUp": 0.758,
+    "tree": {
+     "x": -261.04,
+     "z": 735.65,
+     "height": 21.92,
+     "species": "tall"
+    }
+   },
+   "current-west-pine": {
+    "needlePixels": 3244,
+    "windowPixels": 62379,
+    "share": 0.052,
+    "spanAcross": 0.625,
+    "spanUp": 0.715,
+    "tree": {
+     "x": -297.27,
+     "z": 725.79,
+     "height": 18.05,
+     "species": "tall"
+    }
+   },
+   "current-east-pine": {
+    "needlePixels": 680,
+    "windowPixels": 30686,
+    "share": 0.0222,
+    "spanAcross": 0.362,
+    "spanUp": 0.784,
+    "tree": {
+     "x": -261.04,
+     "z": 735.65,
+     "height": 21.92,
+     "species": "tall"
+    }
+   }
+  },
+  "method": "packages/course-workflow/render-cases.mjs shot-plan group: the same view drawn twice, then with each pine's crown hidden. Needle pixels are those inside the crown's window that change steadily when the crown is hidden; the share is their part of the window, the spans how far they reach across and up it.",
+  "design": "tools/blender-tree-study/realistic/scots_pine.py: the inland Scots pine carries its needles in cushions at the limbs' ends and top, over limbs left bare and orange on their inner part.",
+  "reading": "No crown is missing: every pine in the view is drawn with its needles. In this approach the west pine's needles fill 5.2% of its window and reach across 63% and up 72% of it; the east pine's fill 2.2%. From 15 m up the eye is level with the lower limbs, which are bare and bright orange by design and stand out against a wood drawn as dark as the needles. From a golfer's eye height at the same spot the crowns read above the limbs. Toning the limbs down is a change to the pine every course draws, and is reported to the owner as such."
+ },
+ "hole11Pond": {
+  "sheet": "tjusta-h11-approach",
+  "camera": {
+   "pos": [
+    -479.5056151976514,
+    29.393901686615216,
+    480.80347412963874
+   ],
+   "look": [
+    -430.8100944368717,
+    18.71332763658121,
+    544.2758796129389
+   ],
+   "ground": 14.39390168661522
+  },
+  "pond": {
+   "id": "lm-water-661_66-7",
+   "kind": "inland-pond",
+   "area": 1679.4,
+   "level": 11.44,
+   "ringPoints": 25,
+   "onScreen": 0,
+   "terrainClear": 0,
+   "screenBox": null,
+   "range": [
+    82.5,
+    137.9
+   ]
+  },
+  "reading": "The pond is drawn in Detaljerad 3D: looked down on from 70 m, 126,144 of 921,600 pixels are water round its centre. It lies outside the approach picture: none of its 25 outline points projects into the frame. Its centre is 88 m west and 36 m south of the pin, and the approach is drawn along the shot plan, which comes in from the north-west, so the pond is 82 to 138 m from the camera and to the right of the view, not behind the trees.",
+  "pondCentroidFromPin": {
+   "metresWest": 87.7,
+   "metresSouth": 36
+  },
+  "fromAbove": {
+   "centroidLocalXZ": [
+    -518.5,
+    580.3
+   ],
+   "bluePixels": 126144,
+   "of": 921600,
+   "centroidScreen": [
+    640,
+    360
+   ],
+   "view": "70 m above the pond, looking down at its centroid"
+  }
+ },
+ "hole03Green": {
+  "sheet": "tjusta-h03",
+  "eye": {
+   "pos": [
+    493.92135634655034,
+    17.980599999999995,
+    -812.4849724839171
+   ],
+   "look": [
+    518.3135999999998,
+    21.222103999999995,
+    -713.7224000000002
+   ],
+   "ground": 16.276344731273834
+  },
+  "pin": [
+   527.2411530490212,
+   -677.5802989997078
+  ],
+  "greenEdgePoints": 95,
+  "withAClearSightLineOverTheGround": 86,
+  "greenScreenBox": [
+   594.3,
+   363.2,
+   686.1,
+   367.5
+  ],
+  "greenEdgeHeights": {
+   "min": 21.04,
+   "max": 21.94
+  },
+  "groundAlongTheLineEvery5m": [
+   [
+    0,
+    16.28
+   ],
+   [
+    5,
+    16.29
+   ],
+   [
+    10,
+    16.29
+   ],
+   [
+    15,
+    16.27
+   ],
+   [
+    20,
+    16.21
+   ],
+   [
+    25,
+    15.67
+   ],
+   [
+    30,
+    15.7
+   ],
+   [
+    35,
+    15.78
+   ],
+   [
+    40,
+    15.9
+   ],
+   [
+    45,
+    16.05
+   ],
+   [
+    50,
+    16.21
+   ],
+   [
+    55,
+    16.38
+   ],
+   [
+    60,
+    16.54
+   ],
+   [
+    65,
+    16.73
+   ],
+   [
+    70,
+    16.95
+   ],
+   [
+    75,
+    17.18
+   ],
+   [
+    80,
+    17.34
+   ],
+   [
+    85,
+    17.46
+   ],
+   [
+    90,
+    17.59
+   ],
+   [
+    95,
+    17.82
+   ],
+   [
+    100,
+    18.1
+   ],
+   [
+    105,
+    18.55
+   ],
+   [
+    110,
+    19.2
+   ],
+   [
+    115,
+    19.74
+   ],
+   [
+    120,
+    20.12
+   ],
+   [
+    125,
+    20.49
+   ],
+   [
+    130,
+    21.05
+   ],
+   [
+    135,
+    21.25
+   ]
+  ],
+  "reading": "The eye on the tee is at 17.98 m and the green's edge lies between 21.04 and 21.94 m: the green is 3.1 to 4.0 m above the eye, at the top of a slope that rises 5.5 m over the last 105 m. It is seen edge-on from below, 4 pixels tall across 92, with 86 of its 95 edge points in clear sight. The ground is the April 2021 laser's."
+ },
+ "hole03Tree": {
+  "carried": "cannotTell@tjusta-h03",
+  "target": [
+   540.5,
+   -673.5
+  ],
+  "nearestBySpecies": [
+   {
+    "species": "tall",
+    "x": 540.5,
+    "z": -673.5,
+    "height": 5.83,
+    "distance": 0
+   },
+   {
+    "species": "gran",
+    "x": 546.16,
+    "z": -660.11,
+    "height": 8.92,
+    "distance": 14.54
+   },
+   {
+    "species": "björk",
+    "x": 548.95,
+    "z": -660.56,
+    "height": 7.4,
+    "distance": 15.45
+   }
+  ],
+  "metresFromGreenEdge": 5.84,
+  "pipelineRecord": {
+   "id": "tree-tjusta-009282",
+   "decision": "retain",
+   "easting": 669671,
+   "northing": 6611924,
+   "heightMetres": 5.83,
+   "type": "conifer"
+  },
+  "reading": "The player draws a 5.8 m pine exactly at the measured crown east of the third green, 5.8 m from the green's edge."
+ },
+ "hole17Green": {
+  "sheet": "tjusta-h17",
+  "ringPoints": 94,
+  "meanHeight": {
+   "inside3": 18.154,
+   "edge": 18.166,
+   "outside3": 18.157,
+   "outside7": 18.163,
+   "outside12": 18.077
+  },
+  "outside3MinusEdge": {
+   "min": -0.16,
+   "max": 0.14,
+   "higherShare": 0.03,
+   "lowerShare": 0.18
+  },
+  "earlier": "geo_data/course-v2/tjusta/acquisition/green-17-relief.json",
+  "reading": "There is no raised bank: the ground 3 m outside the green's edge is on average 1 cm lower than the edge, never more than 14 cm higher, and 10 cm or more higher along 3% of the edge only. The ring on the photograph is a change of turf tone, as the earlier section record found."
+ },
+ "rangePowerLine": {
+  "sheet": "tjusta-site-range-detailed",
+  "mappedWay": "OpenStreetMap w293867853, power=minor_line (tjustabuild/mapping/context.geojson; campus-r4-yard-range-line.json#powerLine)",
+  "verticesEN": [
+   [
+    668920.16,
+    6611733
+   ],
+   [
+    668896.52,
+    6611597.04
+   ],
+   [
+    668874.11,
+    6611475.57
+   ],
+   [
+    668858.38,
+    6611375.21
+   ]
+  ],
+  "photosAtTheMidFieldVertex": "On the 2021 and 2023 photos a pale oval about 4.5 by 3 m lies in the turf within 3 m of the mapped vertex at E 668896.5 N 6611597.0; on the June 2025 photo it has grassed over. At that vertex no photo (0.16 to 0.32 m a pixel) resolves a pole, a wire or a shadow.",
+  "uprightsAtTheFieldEdge": {
+   "pixel": [
+    795,
+    505
+   ],
+   "groundLocalXYZ": [
+    -243.68,
+    12.17,
+    -433.85
+   ],
+   "reading": "The scattered dark uprights along the range's west edge are reed clumps of the ground cover on the banks of the mapped channel that bounds the range there (looked at from 14 m). They are not a fence and do not cross the range.",
+   "channel": {
+    "id": "range-boundary-channel",
+    "kind": "drain",
+    "widthMetres": 4.92,
+    "metresFromThePoint": 0.3
+   }
+  },
+  "reading": "The poles and wires follow the mapped line. Nothing free establishes that the line still stands or where its poles are."
+ },
+ "siloLadder": {
+  "carried": [
+   "doubts@tjusta-site-farm-silo-detailed",
+   "doubts@tjusta-site-farm-silo-mast-detailed",
+   "doubts@tjusta-site-farm-silo-map",
+   "doubts@tjusta-site-farm-silo-mast-map"
+  ],
+  "model": "apps/golf/public/models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+  "modelSha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+  "meshesRH2000": {
+   "Tjusta-FarmSilo-facade_silo_red": [
+    20.91,
+    33.65
+   ],
+   "Tjusta-FarmSiloMast-facade_silo_mast": [
+    20.63,
+    36.45
+   ],
+   "Tjusta-FarmSiloMast-facade_silo_rail": [
+    24.5,
+    36.28
+   ]
+  },
+  "source": "geo_data/course-v2/tjusta/acquisition/farm-silo-and-yard-height.json#farmMast",
+  "reading": "The published model carries the ladder's rails from 36.28 m down to 24.50 m, the lowest point the farm photograph shows, 3.6 m above the silo's foot. In the four new pictures the guard cage and the narrow rails below it run down the silo in both modes."
+ },
+ "hole15Crossing": {
+  "carried": "cannotTell@tjusta-h15",
+  "detailed": {
+   "case": "packages/course-workflow/render-cases.mjs dryCrossing15",
+   "windows": 19,
+   "wetColumns": 0,
+   "reading": "all 19 windows across the crossing are dry in this capture"
+  },
+  "map": {
+   "oldFaultPoint": {
+    "local": [
+     169.536,
+     454.122
+    ],
+    "screenCss": [
+     63.2,
+     478
+    ],
+    "bluePixels": 0,
+    "of": 81,
+    "meanRGB": [
+     89,
+     130,
+     62
+    ]
+   },
+   "grassedTipEnd": {
+    "local": [
+     173.5,
+     453.2
+    ],
+    "screenCss": [
+     75.7,
+     479.4
+    ],
+    "bluePixels": 0,
+    "of": 81,
+    "meanRGB": [
+     91,
+     133,
+     64
+    ]
+   },
+   "dryCrossingMid": {
+    "local": [
+     198.9,
+     443.8
+    ],
+    "screenCss": [
+     161.1,
+     482.4
+    ],
+    "bluePixels": 0,
+    "of": 81,
+    "meanRGB": [
+     79,
+     117,
+     57
+    ]
+   },
+   "westBankWater": {
+    "local": [
+     161.7,
+     458.6
+    ],
+    "screenCss": [
+     35.1,
+     485.8
+    ],
+    "bluePixels": 0,
+    "of": 81,
+    "meanRGB": [
+     73,
+     107,
+     65
+    ]
+   },
+   "eastArm": {
+    "local": [
+     222,
+     439
+    ],
+    "screenCss": [
+     234.4,
+     496.1
+    ],
+    "bluePixels": 81,
+    "of": 81,
+    "meanRGB": [
+     35,
+     141,
+     175
+    ]
+   }
+  },
+  "source": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-15-reviewed-bank-ends.json",
+  "reading": "At the point where the earlier candidate drew water on the turf (E 669300.036 N 6610796.378) the phone map now draws turf: 0 of 81 pixels are blue, against 81 of 81 on the east arm. The overhead case finds no water in any of its 19 windows across the crossing."
+ }
+}
