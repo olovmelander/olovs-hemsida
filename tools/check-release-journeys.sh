@@ -59,5 +59,5 @@ if [ -n "${RUNNER_TEMP:-}" ]; then
     echo "::group::Full round and offline field tour on $slug"
     node tools/check-map-field.mjs --url "$origin/" --slug "$slug"
     echo '::endgroup::'
-  done < <(jq -r '.routings[]' "$RUNNER_TEMP/field-courses.json")
+  done < <(jq -r '.github[]' "$RUNNER_TEMP/field-courses.json")
 fi

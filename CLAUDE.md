@@ -356,7 +356,11 @@ land cover's WATER class is a colour verdict: never paint from it. See
   Cloudflare obeys `_headers`, so a year's `immutable` belongs only on a URL that
   changes with its bytes, and it answers `/name.html` with a 307 to `/name`: a page,
   a redirect or a service-worker rule that knows one spelling must know both. Pull
-  requests run the Cloudflare release journeys without deploying; main deploys
+  requests run the Cloudflare release journeys without deploying, with one full
+  round on the phone map for each changed ground; play every selected round here
+  first, on the real GPU (`node tools/check-release-rounds.mjs`, the rehearsal's
+  `rounds` step: GitHub's software renderer has failed rounds on its own
+  slowness); main deploys
   after them and checks the bookmarks and policy pages on the public site
   (`check-legacy-links.mjs --url`).
 - Use the existing camera clamp; do not add a second clamp or snap to terrain.

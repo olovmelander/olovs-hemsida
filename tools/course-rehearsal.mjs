@@ -17,8 +17,9 @@
    - the PROJ grid, which CI fetches and a worktree does not have: copied from the main checkout.
 
    The steps are the two pipelines a pull request runs (course-geo.yml and course-workflow.yml), the prepared-data
-   check cloudflare.yml makes of the build (GitHub Pages builds no app since it was retired, 27 November), and the
-   ground's walkthrough. A test holds this list to
+   check cloudflare.yml makes of the build (GitHub Pages builds no app since it was retired, 27 November), the
+   full rounds on the phone map (every routing the change touches, on this machine's renderer: GitHub plays one a
+   changed ground, 13 December) and the ground's walkthrough. A test holds this list to
    those files: a command added to a workflow fails it until it is rehearsed here or named in NOT_REHEARSED with
    the reason. One process at a time; a log a step under output/course-rehearsal; it stops at the first failure
    and keeps the worktree then, to be looked at. Uncommitted changes are not in the rehearsal: commit first. */
@@ -38,7 +39,7 @@ const TOOLCHAIN = 'packages/course-geo/toolchain';
 export const NOT_REHEARSED = {
   'python -m pip install -r packages/course-workflow/requirements-review.txt': 'CI installs its own Python for the overlay test; this machine\'s is the Pixi mapping environment',
   'python packages/course-workflow/source-overlays_test.py': 'the same: the overlay test runs in CI\'s Python',
-  'bash tools/check-release-journeys.sh': 'the Cloudflare journeys need a local Worker and a browser; run them against the build before a pull request that changes the start menu, the map or a club',
+  'bash tools/check-release-journeys.sh': 'the short Cloudflare journeys are a shell script for GitHub\'s Linux; the full rounds they end with are played here by the `rounds` step (tools/check-release-rounds.mjs), every one of them, where GitHub plays one a changed ground',
 };
 
 /** The rehearsal's steps. `main` is the checkout whose Pixi environment is used, `baseSha` what the branch is compared with. */
@@ -62,6 +63,7 @@ export function rehearsalPlan({ groundId = null, main = ROOT, baseSha = '<the ba
     step('renderer', 'the isolated renderer proof', node('packages/course-v2/check-renderer-build.mjs')),
     step('build', 'the player, and its isolated v2 debug chunk', pnpm('--filter', '@banvy/golf', 'build'), node('packages/course-v2/check-app-build.mjs')),
     step('prepared', 'the prepared data against the build', node('tools/check-prepared-startup.mjs', '--public', 'apps/golf/dist')),
+    step('rounds', 'a full round on the phone map for every routing the change touches, on this machine\'s renderer', node('tools/check-release-rounds.mjs', '--base', baseSha)),
     step('migration', 'the generated migration artifacts', pixi('packages/course-geo/migrate-legacy.mjs', '--check')),
     step('discovery', 'the source-discovery evidence', node('packages/course-geo/acquisition/check-discovery.mjs')),
     step('workflow', 'the production workflows: their stage lists, every configuration, every published ground',
@@ -156,7 +158,7 @@ async function main() {
   let plan = rehearsalPlan({ groundId, baseSha, main: home });
   for (const id of only) if (!plan.some(step => step.id === id)) throw new Error(`no step ${id} (there are: ${plan.map(step => step.id).join(', ')})`);
   // a step asked for alone still needs what it runs on
-  if (only.length) plan = plan.filter(step => only.includes(step.id) || step.id === 'install' || (step.id === 'copc' && only.includes('suite')) || (step.id === 'build' && only.includes('prepared')));
+  if (only.length) plan = plan.filter(step => only.includes(step.id) || step.id === 'install' || (step.id === 'copc' && only.includes('suite')) || (step.id === 'build' && (only.includes('prepared') || only.includes('rounds'))));
   if (argv.includes('--dry-run')) {
     console.log(`${commit.slice(0, 8)} against ${base} (${baseSha.slice(0, 8)}), in a worktree of its own\n`);
     for (const step of plan) console.log(`${step.id.padEnd(14)}${step.what}\n${step.commands.map(c => `              ${shown(c)}`).join('\n')}`);

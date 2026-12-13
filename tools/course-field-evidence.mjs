@@ -110,7 +110,16 @@ const landServed = land => {
   return { ...land, shores };
 };
 
-/** Exercise changed published grounds and a separate control. Shared phone changes replay both observed failures. */
+/* GitHub's renderer has no GPU. A round takes it 9 to 15 minutes, and on 13 December 2026 its slowness failed
+   four rounds that pass on a real one. It plays one round on each changed ground, on this many at most. */
+export const GITHUB_ROUNDS = 3;
+
+/**
+ * Exercise changed published grounds and a separate control. Shared phone changes replay both observed failures.
+ * `routings` is every round, played on this machine before a pull request (tools/check-release-rounds.mjs).
+ * `github` is the rounds GitHub plays: the first routing of each changed ground, or Tjusta alone when only
+ * shared map code changed.
+ */
 export function fieldCheckRoutings(before, after, sharedMapChanged = false) {
   const selected = new Set(), compare = (a, b) => !isDeepStrictEqual(a, b);
   for (const route of after.layouts) {
@@ -121,10 +130,12 @@ export function fieldCheckRoutings(before, after, sharedMapChanged = false) {
       selected.add(ground);
   }
   const affected = after.layouts.filter(c => selected.has(c.groundId) || sharedMapChanged && ['tjusta', 'bro-hof-stadium'].includes(c.slug));
-  if (!affected.length) return { routings: [], grounds: [], control: null };
+  if (!affected.length) return { routings: [], grounds: [], control: null, github: [] };
   const grounds = [...new Set(affected.map(c => c.groundId))];
   const control = ['veckefjarden', 'bro-hof-stadium', 'tjusta', ...after.layouts.map(c => c.slug)].find(slug => after.layouts.some(c => c.slug === slug && !grounds.includes(c.groundId)));
-  return { routings: [...new Set([...affected.map(c => c.slug), ...(control ? [control] : [])])], grounds, control: control ?? null };
+  const changed = [...selected].map(ground => after.layouts.find(c => c.groundId === ground).slug);
+  const github = (changed.length ? changed : [affected.find(c => c.slug === 'tjusta')?.slug ?? affected[0].slug]).slice(0, GITHUB_ROUNDS);
+  return { routings: [...new Set([...affected.map(c => c.slug), ...(control ? [control] : [])])], grounds, control: control ?? null, github };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
