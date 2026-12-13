@@ -27,10 +27,18 @@ export const TJUSTA_13_PINES = { west: [-297.27, 725.79], east: [-261.04, 735.65
 // The measured hole 13 pines have separate needle pads around exposed upper wood.
 // Measure the central 80% of stable pixels in the projected visible crown window.
 // This also applies when the near pine extends beyond the left of the frame.
+// The share of the crown window that must change when the needles are hidden. The east pine stands against
+// a wood as dark as itself since 13 December 2026, when every tree beside play took its laser position and the
+// wood behind it was drawn to its measured cover: hiding its needles changes 1.5 to 1.8% of the window from the
+// original approach, where the 6 December baseline read 3.3% against a lighter backdrop. Owner's decision of
+// 13 December 2026: the east pine is held to the share every other identified crown is held to (0.5%, beside at
+// least 128 pixels, in render-cases.mjs). Its needles must still span the crown as before, and the west pine
+// keeps 2%.
+export const SHOT_PINE_SHARE = { west: .02, east: .005 };
 export function shotPineSupport(view, row) {
-  const where = view.endsWith('-west-pine') ? TJUSTA_13_PINES.west : TJUSTA_13_PINES.east;
+  const side = view.endsWith('-west-pine') ? 'west' : 'east', where = TJUSTA_13_PINES[side];
   return Math.hypot(row?.tree?.x - where[0], row?.tree?.z - where[1]) <= .3 &&
-    row.fraction >= .02 && row.crownSpan?.horizontal >= .30 && row.crownSpan?.vertical >= .50;
+    row.fraction >= SHOT_PINE_SHARE[side] && row.crownSpan?.horizontal >= .30 && row.crownSpan?.vertical >= .50;
 }
 export function crownCoverage(a, repeat, hidden, observation) {
   if (a.width !== hidden.width || a.height !== repeat.height || a.width !== repeat.width || a.height !== hidden.height)
