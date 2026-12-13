@@ -197,7 +197,13 @@ Before the quality check, `node tools/bake-map-tree-placement.mjs --ground <id>`
 the exact candidate coordinates rejected by the detailed atlas, apron or campus. Each routing's small record in
 `apps/golf/public/models/map-tree-placement/` is bound to the pack, ground, mowing, landcover and club sources.
 Run with `--check` to compare the record with a fresh calculation. Missing detailed trees or changed species
-and heights need a planter fix. The bake stops and names them.
+and heights need a planter fix. The bake stops and names them. A tree standing in a club building's footprint is
+omitted wherever the building stands, near play or not (13 December: Johannesberg's roof returns at its barns,
+off every line of play, stood on the map only). The comparison runs on a ground with reviewed crossings, a
+landmark survey or tree plots; a ground with none (an own-builder ground) gets its record once it records a
+landmark. And a correction a ground's scenery module makes at boot from its own review is invisible to the map:
+carry the review in the course model, so both modes read it from the pack (Johannesberg's ground-surface review,
+`johannesbergbuild/mapping/apply-ground-surface-review.mjs`).
 The later image review covers seasonal appearance, glint, far canopy and the camera's actual LOD.
 The doctor reports the photographed crossings at stage 4 with `--ready crossings`. Its `--ready map` and
 `--ready release` views also report the draw inputs by routing at stage 5. A hidden or missing span names the

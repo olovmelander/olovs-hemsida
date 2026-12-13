@@ -1464,6 +1464,23 @@ test('near-play tree comparison exposes a dropped actual GPU-input buffer and ac
   assert.throws(() => treePlacementRecord(changed), /cannot resolve/);
 });
 
+test('a map tree standing in a club building away from play is recorded for omission, as the detailed player omits it', () => {
+  const publicRoot = path.join(ROOT, 'apps/golf/public'), published = file => JSON.parse(fs.readFileSync(path.join(publicRoot, file), 'utf8'));
+  const meta = published('courses/index.json').courses.find(c => c.slug === 'johannesberg');
+  const course = published(published('courses/v2-index.json').courses.find(c => c.slug === 'johannesberg').manifest.url);
+  const b = fs.readFileSync(path.join(publicRoot, meta.packUrl)), n = b.readUInt32LE(4), h = JSON.parse(b.subarray(8, 8 + n));
+  const fix = { meta, geo: h.GEO, course, ground: published(course.groundManifest.url),
+    vectors: JSON.parse(zlib.inflateRawSync(b.subarray(8 + n + h.HF0.bytes + h.HF1.bytes))) };
+  const map = buildMapCourse({ ...fix, landcover: readTreeRaster(publicRoot, fix.meta.landcover) });
+  const facility = JSON.parse(fs.readFileSync(path.join(publicRoot, 'models/johannesberg/facilities-v1.json')));
+  const args = { map, vectors: fix.vectors, publicRoot, heightAtWorld: () => 20, placementRecord: null };
+  const away = treeDrawProof({ ...args, facility }).differences.filter(d => d.hole === null);
+  // the laser's returns off the grey hall's annex and the black barn's gable (roof-returns-2026-12-13.json)
+  assert.deepEqual(away.map(d => d.id).sort(), ['tree-johannesberg-037318', 'tree-johannesberg-040976']);
+  assert.ok(away.every(d => /^campus exclusion johannesberg-/.test(d.reason)));
+  assert.deepEqual(treeDrawProof({ ...args, facility: null }).differences.filter(d => d.hole === null), []);
+});
+
 test('a measured crown the detailed planter seats moves the map tree with it instead of omitting it', () => {
   const at = [Math.fround(5.3), Math.fround(6.1)];
   const seats = [{ id: 'tree-1', tile: 't', at, seat: [6.55, 6.1] }];

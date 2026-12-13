@@ -1,5 +1,6 @@
 /* A full course atlas is too large for the phone map. Keep only the measured
-   near-play tree positions rejected by the detailed atlas, apron or grounds.
+   near-play tree positions rejected by the detailed atlas, apron or grounds,
+   and every tree standing in a club building's footprint, near play or not.
    The map uses this record while it draws the same pack and vegetation tiles. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,6 +58,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       } finally { fs.rmSync(tmp, { force: true }); }
     }
     const inPlace = seated.filter(s => Math.fround(s.seat[0]) === s.at[0] && Math.fround(s.seat[1]) === s.at[1]).length;
-    console.log(`${slug}: ${count} measured near-play map trees excluded by the detailed planter, ${seated.length - inPlace} stood beside the played ground they lean over, ${inPlace} where measured on ground the course keeps`);
+    console.log(`${slug}: ${count} map trees excluded by the detailed planter (near play, or standing in a club building), ${seated.length - inPlace} stood beside the played ground they lean over, ${inPlace} where measured on ground the course keeps`);
   }
 }
