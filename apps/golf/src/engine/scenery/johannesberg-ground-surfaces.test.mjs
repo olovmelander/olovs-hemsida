@@ -13,8 +13,19 @@ function pack(slug) {
   const p = readPack(fs.readFileSync(new URL(`../../../public/courses/${slug}/pack.bin`, import.meta.url)));
   return { model: JSON.parse(inflateStream(p.sv)), geo: p.header.GEO };
 }
+// The September ground the review was made against: the published pack carries the review
+// since 13 December (johannesbergbuild/mapping/apply-ground-surface-review.mjs).
+function baseline(slug) {
+  const { model, geo } = pack(slug);
+  const gravel = new Set(review.features.filter(f => f.material === 'gravel').map(f => f.id));
+  model.surround.yard = structuredClone(review.baseline.yard);
+  model.veg.rock = structuredClone(review.baseline.rock);
+  const mapped = model.scenery.mappedFeatures.filter(f => !gravel.has(f.id));
+  if (mapped.length) model.scenery.mappedFeatures = mapped; else delete model.scenery.mappedFeatures;
+  return { model, geo };
+}
 
-const CORE = { x0: -260, z0: -880, x1: 250, z1: -100 };
+const CORE = { x0: -260, z0: -880, x1: 300, z1: 320 };
 function atlas(model) {
   const features = buildGroundSurfaceFeatures({ holes: model.holes, model });
   const data = rasterizeGroundAtlas({ CORE, features, res: 1, classesOnly: true });
@@ -24,8 +35,18 @@ function atlas(model) {
 }
 
 describe('Johannesberg source-reviewed ground surfaces', () => {
-  it.each(review.courseSlugs)('corrects the actual %s pack before atlas construction', async slug => {
-    const { model, geo } = pack(slug);
+  it.each(review.courseSlugs)('the actual %s pack carries the review, and the boot only checks it', async slug => {
+    const published = pack(slug);
+    expect(published.model.surround.yard).toBeNull();
+    const check = JSON.stringify(published.model);
+    expect(applyGroundSurfaceReview(published.model, published.geo).id).toBe(review.id);
+    const { groundSurfaceReview, ...checked } = published.model;
+    expect(JSON.stringify(checked)).toBe(check);
+    expect(groundSurfaceReview.terrainModified).toBe(false);
+  });
+
+  it.each(review.courseSlugs)('corrects the September %s ground into the published one before atlas construction', async slug => {
+    const { model, geo } = baseline(slug);
     const holes = structuredClone(model.holes), water = structuredClone(model.water), infra = structuredClone(model.infra);
     const before = atlas(model);
     const scenery = await loadSceneryModule(slug);
@@ -45,6 +66,8 @@ describe('Johannesberg source-reviewed ground surfaces', () => {
     const rendered = JSON.stringify(model);
     expect(applyGroundSurfaceReview(model, geo).id).toBe(review.id);
     expect(JSON.stringify(model)).toBe(rendered);
+    const { groundSurfaceReview, ...reviewed } = model;
+    expect(reviewed).toEqual(pack(slug).model);
   });
 
   it('preserves the unpaved island as an interior exclusion, including through the compiler feature path', () => {
@@ -62,7 +85,14 @@ describe('Johannesberg source-reviewed ground surfaces', () => {
     for (const feature of review.features) {
       const source = review.sources.find(s => s.id === feature.sourceId);
       expect(source.sha256).toMatch(/^[a-f0-9]{64}$/);
-      expect(source.captureDate).toBeNull();
+      // a September mosaic carries no verified date; a pinned acquisition window carries its flight's
+      if (source.acquisition) {
+        const acquisition = JSON.parse(fs.readFileSync(new URL(`../../../../../${source.acquisition.path}`, import.meta.url), 'utf8'));
+        const window = acquisition.windows.find(w => w.id === source.acquisition.window);
+        expect(window.rgbSha256).toBe(source.sha256);
+        expect([window.width, window.height]).toEqual([source.width, source.height]);
+        expect(source.captureDate).toBe('2025-06-14');
+      } else expect(source.captureDate).toBeNull();
       expect(feature.rings.length).toBe(feature.pixelRings.length);
       feature.rings.forEach(r => validateRing(r, feature.id));
       for (const ring of feature.pixelRings) for (const [x, y] of ring) {
@@ -73,7 +103,7 @@ describe('Johannesberg source-reviewed ground surfaces', () => {
   });
 
   it('refuses a different frame or revised baseline before changing anything', () => {
-    const { model, geo } = pack('johannesberg');
+    const { model, geo } = baseline('johannesberg');
     const before = JSON.stringify(model);
     expect(() => applyGroundSurfaceReview(model, { origin: { lat: 60, lon: 18 } })).toThrow('frame');
     expect(JSON.stringify(model)).toBe(before);

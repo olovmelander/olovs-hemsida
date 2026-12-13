@@ -24,11 +24,22 @@ export function applyGroundSurfaceReview(model, geo) {
     id: f.id, kind: 'hardstanding', material: 'gravel', rings: structuredClone(f.rings),
     reviewId: review.id, sourceId: f.sourceId, boundaryUncertaintyMetres: f.boundaryUncertaintyMetres,
   }));
-  if (model.groundSurfaceReview?.id === review.id) {
+  const stamp = () => ({
+    id: review.id, source: 'Lantmäteriet Ortofoto_0.16',
+    rockSurfaces: rocks.length, hardstandingSurfaces: gravel.length,
+    terrainModified: false,
+  });
+  // Since 13 December the course models carry the review (johannesbergbuild/mapping/
+  // apply-ground-surface-review.mjs), so the map reads the same ground; a pack keeps
+  // the reviewed surfaces but not the stamp, and is recognised by its gravel's ids.
+  const carried = model.groundSurfaceReview?.id === review.id
+    || (model.surround?.yard === null && gravel.some(f => model.scenery?.mappedFeatures?.some(g => g.id === f.id)));
+  if (carried) {
     if (model.surround?.yard !== null || !same(vegetation?.rock, rocks)
       || !gravel.every(f => same(model.scenery?.mappedFeatures?.find(g => g.id === f.id), f))) {
       throw new Error('Johannesberg ground review: reviewed geometry changed');
     }
+    model.groundSurfaceReview ??= stamp();
     return model.groundSurfaceReview;
   }
   if (!same(model.surround?.yard, review.baseline.yard) || !same(vegetation?.rock, review.baseline.rock)) {
@@ -43,10 +54,6 @@ export function applyGroundSurfaceReview(model, geo) {
   model.surround.yard = null;
   vegetation.rock = rocks;
   model.scenery = { ...model.scenery, mappedFeatures: [...mapped, ...gravel] };
-  model.groundSurfaceReview = {
-    id: review.id, source: 'Lantmäteriet Ortofoto_0.16',
-    rockSurfaces: rocks.length, hardstandingSurfaces: gravel.length,
-    terrainModified: false,
-  };
+  model.groundSurfaceReview = stamp();
   return model.groundSurfaceReview;
 }
