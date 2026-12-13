@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ShapeUtils, Vector2 } from 'three/webgpu';
+import { hyp } from '../geom.js';
 import model from '../../../../../nvgkbuild/course-model.json' with { type: 'json' };
 import site from './norrfallsviken-range-site.json' with { type: 'json' };
 import refined from './norrfallsviken-range-shelter-meshes.json' with { type: 'json' };
@@ -77,6 +79,55 @@ describe('Norrfallsviken reviewed range outlines', () => {
       }
     }
     expect(mesh.vertices.flat().every(Number.isFinite)).toBe(true);
+  });
+
+  it('draws the triangles its tessellation gave before it moved to the shared module', () => {
+    /* The function as it stood in this module at the live release of 6 December 2026 (949a9d64), before
+       782b2bb3 moved it to ../subdivide-surface.mjs. On the strength of this test that one edit asks for no
+       review of the ground (sameDrawingChanges in packages/course-workflow/visual-impact.mjs). */
+    const before = (ring, maxEdge) => {
+      const vertices = ring.map(p => [...p]);
+      let faces = ShapeUtils.triangulateShape(ring.map(p => new Vector2(...p)), []).map(f => [...f]);
+      const edgeKey = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
+      for (let pass = 0; pass < 24; pass++) {
+        const split = new Map();
+        for (const face of faces) for (let i = 0; i < 3; i++) {
+          const a = face[i], b = face[(i + 1) % 3], key = edgeKey(a, b);
+          if (hyp(vertices[a], vertices[b]) <= maxEdge || split.has(key)) continue;
+          split.set(key, vertices.length);
+          vertices.push([(vertices[a][0] + vertices[b][0]) / 2, (vertices[a][1] + vertices[b][1]) / 2]);
+        }
+        if (!split.size) return { vertices, faces };
+        const next = [];
+        for (const face of faces) {
+          const mids = [0, 1, 2].map(i => split.get(edgeKey(face[i], face[(i + 1) % 3])));
+          const count = mids.filter(m => m !== undefined).length;
+          if (count === 0) { next.push(face); continue; }
+          let r = 0;
+          if (count === 1) r = mids.findIndex(m => m !== undefined);
+          else if (count === 2) r = (mids.findIndex(m => m === undefined) + 1) % 3;
+          const [p0, p1, p2] = [0, 1, 2].map(i => face[(r + i) % 3]);
+          const [m01, m12, m20] = [0, 1, 2].map(i => mids[(r + i) % 3]);
+          if (count === 1) next.push([p0, m01, p2], [m01, p1, p2]);
+          else if (count === 2) next.push([p0, m01, p2], [m01, p1, m12], [m01, m12, p2]);
+          else next.push([p0, m01, m20], [m01, p1, m12], [m20, m12, p2], [m01, m12, m20]);
+        }
+        faces = next;
+        if (faces.length >= 100000) throw new Error('Range surface exceeds geometry budget');
+      }
+      throw new Error('Range surface did not converge');
+    };
+    // Every outline of the range, at both edge lengths the module tessellates with.
+    const rings = ['hardstanding', 'pads', 'mats', 'targets'].flatMap(kind => rangeSite[kind].map(item => item.ring));
+    expect(rings.length).toBe(20);
+    let faces = 0;
+    for (const ring of rings) for (const maxEdge of [.5, .65]) {
+      const now = tessellateRangeSurface(ring, maxEdge), then = before(ring, maxEdge);
+      expect(now.vertices).toEqual(then.vertices);
+      expect(now.faces.map(face => [...face])).toEqual(then.faces);
+      faces += now.faces.length;
+    }
+    expect(faces).toBeGreaterThan(1000);
   });
 
   it('fits each platform as a plane that clears the sampled ground everywhere', () => {

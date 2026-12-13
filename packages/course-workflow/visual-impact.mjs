@@ -21,6 +21,14 @@ const sessionResponseChanges = new Set([
   'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2',
   '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533',
 ]);
+// 782b2bb3 moved Norrfällsviken's range tessellation, unchanged, into the shared subdivide-surface.mjs.
+// norrfallsviken-range.test.mjs holds the range to the triangles the function gave before the move, on every
+// ring it draws, so this one edit asks for no review of the ground (owner, 13 December 2026). An extra hunk
+// in the file is an unknown edit and is the ground's own again.
+const sameDrawingChanges = new Map([
+  ['apps/golf/src/engine/scenery/norrfallsviken-range.mjs',
+    new Set(['d525469748aa5703d7544376665c8378cf830b8ee3d062b0a0c1ea482925df41'])],
+]);
 export function visualEditDigest(patch){
   const text=patch.replaceAll('\r\n','\n'), start=text.indexOf('@@ ');
   if(start<0)return null;
@@ -38,6 +46,7 @@ export function measuredRange(scenery) {
 }
 export function rendererAffectsRoute(file, change, getScenery) {
   if (file === sessionFile && sessionResponseChanges.has(change)) return false;
+  if (sameDrawingChanges.get(file)?.has(change)) return false;
   return file!==rangeFile || !measuredMatChanges.has(change) || getScenery().some(measuredRange);
 }
 const PREPARED = ['preparedScatter', 'preparedWater', 'preparedVista', 'preparedTint'];
@@ -181,7 +190,7 @@ export function visualChanges(root, base, current, player, oldPlayer) {
     // A formerly imported source can be removed from the current graph; the
     // importing file also changes, handling that removal with its own scope.
     if (!everyCourse && !Object.values(parts.own).some((files) => files.includes(file))) continue;
-    const change = file === rangeFile || file === sessionFile
+    const change = file === rangeFile || file === sessionFile || sameDrawingChanges.has(file)
       ? visualEditDigest(git(['diff','--no-ext-diff','--unified=3',base,'--',file]))
       : null;
     for (const [slug, ground] of grounds) {

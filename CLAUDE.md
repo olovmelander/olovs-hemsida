@@ -29,8 +29,8 @@ A retained tree-placement gate also applies at final release. Every hole is draw
 (`tools/course-review-run.mjs`: no CLAUDE.md or memory reaches it; its doubts bind), recorded and admitted by
 `packages/course-workflow/visual-review.mjs`; never write an acceptance in the owner's name. Since
 13 December a course is reviewed itself when it changed itself, and a change to what every course
-shares is reviewed on the reference grounds (`VISUAL_REFERENCE_GROUNDS` in `check-new.mjs`: Tjusta,
-Johannesberg, Puttom), not on all twelve; see
+shares is reviewed on the reference grounds (`VISUAL_REFERENCE_GROUNDS` in `check-new.mjs`: Tjusta
+alone to begin with; a ground joins when it passes its first blind review), not on all twelve; see
 [which grounds a change sends for review](docs/course-visual-review.md).
 The owner's own page (`tools/course-review-page.mjs`) stays theirs to use. Begin a sitting with `node tools/course-doctor.mjs --ground
 <id>` (every record of the ground, sorted into broken, to do, the owner's and known), or hand

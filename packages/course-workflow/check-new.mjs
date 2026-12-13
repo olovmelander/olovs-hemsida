@@ -8,10 +8,11 @@ import { releaseCheck } from './release.mjs';
 import { admitAdvisory } from './visual-review.mjs';
 
 /* The grounds on which a change to the shared game is reviewed (owner's decision, 13 December 2026: a course
-   changed itself needs its own review, a change to what every course shares is checked on two or three reference
-   courses, not all twelve). Each has a production profile, so its pictures can be drawn and looked at blind.
-   None is a coast or a ground built from the laser alone: add Visby when it has a profile. */
-export const VISUAL_REFERENCE_GROUNDS = Object.freeze(['tjusta', 'johannesberg', 'puttom']);
+   changed itself needs its own review, a change to what every course shares is checked on reference courses, not
+   all twelve). The list starts with Tjusta alone, the one ground whose dated photos are on hand and whose review
+   is recorded. A ground joins the day it passes its first blind review: Johannesberg and Puttom next (each begins
+   with downloading its dated photos again), then Visby, the only coast, once it has a production profile. */
+export const VISUAL_REFERENCE_GROUNDS = Object.freeze(['tjusta']);
 
 export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, checkAcceptance = admitAdvisory, referenceGrounds = VISUAL_REFERENCE_GROUNDS } = {}) {
   if (!/^[a-f0-9]{40}$/.test(baseRef || '')) throw new Error('--base-ref must be a resolved full commit SHA');
