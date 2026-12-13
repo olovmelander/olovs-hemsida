@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "groundId": "johannesberg",
+  "radiusMetres": 1,
+  "source": {
+    "path": "geo_data/course-v2/johannesberg/acquisition/roof-returns-2026-12-13.json",
+    "sha256": "5196b46e4e698bcd9bf62d284adf0fc483eefec6405fc882e7b80fd444fd0084"
+  },
+  "controls": [
+    {
+      "id": "old-stable-roof-031414",
+      "expect": "no-tree",
+      "easting": 679356.59,
+      "northing": 6626166.19
+    },
+    {
+      "id": "grey-hall-annex-roof-037318",
+      "expect": "no-tree",
+      "easting": 679560.3,
+      "northing": 6626068.36
+    },
+    {
+      "id": "black-barn-gable-040976",
+      "expect": "no-tree",
+      "easting": 679484.9,
+      "northing": 6626101.46
+    }
+  ]
+}

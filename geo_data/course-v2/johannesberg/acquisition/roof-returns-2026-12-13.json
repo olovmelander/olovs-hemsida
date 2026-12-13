@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "observedOn": "2026-12-13",
+  "question": "Which measured tree records stand inside the club's modelled buildings, and are they trees?",
+  "trigger": "First blind look of 13 December: on the old stable's site sheets a broadleaf crown stood on the roof at the inner corner of the L, in both modes.",
+  "method": "Every add, adjust or retain record of the reviewed vegetation (review-2026-11-08, round 6) was tested against the 22 facility footprints of the site inventory in SWEREF 99 TM (inside, or within the 0.2 m both modes allow), then read on Lantmäteriet's June 2025 orthophoto (orto-o2-2025, 0.16 m) and its April 2021 flight.",
+  "sources": [
+    { "path": "geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/candidates.csv", "sha256": "83ccf034a83ae8ac9d09e64aaa2bf5ff0cdd211ab17af710edb0208c4b033c92" },
+    { "path": "johannesbergbuild/facilities/site-inventory.json", "sha256": "0c71d9fda0e9cde92066a79df593ad03be5a4a43e89432e6235a5f0e616a7aae" },
+    { "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json", "sha256": "420925586abae39c54f8ece89af990bafe5e5794b613beeb19e163bc54032a3e" }
+  ],
+  "records": [
+    {
+      "id": "tree-johannesberg-031414",
+      "easting": 679356.59, "northing": 6626166.19, "objectHeightMetres": 11.86, "radiusMetres": 8.01,
+      "facility": "johannesberg-old-stable", "footprint": "inside",
+      "reading": "The east end of the stable's south wing. On both photos the place is the wing's roof, its end in the building's own shade; no crown. The laser's highest return there is the roof, read as an 11.9 m tree with an 8 m crown.",
+      "verdict": "roof return"
+    },
+    {
+      "id": "tree-johannesberg-037318",
+      "easting": 679560.3, "northing": 6626068.36, "objectHeightMetres": 3.56, "radiusMetres": 1.93,
+      "facility": "johannesberg-building-w296165889", "footprint": "inside",
+      "reading": "The dark-roofed annex west of the grey hall. On both photos an unbroken dark roof; no crown.",
+      "verdict": "roof return"
+    },
+    {
+      "id": "tree-johannesberg-040976",
+      "easting": 679484.9, "northing": 6626101.46, "objectHeightMetres": 8.66, "radiusMetres": 1.55,
+      "facility": "johannesberg-building-w296165907", "footprint": "0.02 m outside the wall line",
+      "reading": "On the black-roofed barn's west gable, 1.8 m from its north corner. Its trunk would stand in the wall.",
+      "verdict": "roof return"
+    }
+  ],
+  "notExcluded": [
+    {
+      "id": "tree-johannesberg-034648",
+      "easting": 679483.1, "northing": 6626107.44, "objectHeightMetres": 9.18, "radiusMetres": 2.02,
+      "facility": "johannesberg-building-w296165907", "footprint": "0.25 m outside the wall line",
+      "reading": "Within a metre of the middle of the same gable, at about the ridge's height: probably the gable's peak. The June 2025 photo shows dark ground beside the gable that may be the barn's own shadow or a bush, and the record is left drawn.",
+      "next": "Decide this record with the next tree round (r7), on the tree records, not by widening the footprint."
+    }
+  ],
+  "decision": "No tree is drawn whose trunk stands inside a club building's footprint, or within 0.2 m of its wall (facilities-v1.json excludeVegetation and footprintLocal; johannesberg.js isFacilityInterior; the map's draw proof). The landmarks hold the three records' places open in both modes."
+}

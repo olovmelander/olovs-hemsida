@@ -87,6 +87,30 @@ describe('Johannesberg authored facility installation', () => {
     expect(result.replacedBuildingIds.size).toBe(0);
   });
 
+  it('keeps a trunk out of an installed footprint, and only while the model stands', async () => {
+    const f = fixture();
+    Object.assign(f.manifest.facilities[0], { excludeVegetation: true, footprintLocal: f.buildings[0].ring });
+    const scenery = await import('./johannesberg.js');
+    const result = await scenery.loadFacilities(f.context);
+    expect(result.report.status, result.report.reason).toBe('loaded');
+    expect(result.report.vegetationExclusionIds).toEqual(['facility-0']);
+    expect(scenery.isFacilityInterior(-230, -850)).toBe(true);
+    expect(scenery.isFacilityInterior(-226.9, -850)).toBe(true);
+    expect(scenery.isFacilityInterior(-226.7, -850)).toBe(false);
+    expect(scenery.isFacilityInterior(-222, -850)).toBe(false);
+    result.dispose();
+    expect(scenery.isFacilityInterior(-230, -850)).toBe(false);
+  });
+
+  it('refuses a vegetation exclusion without its footprint', async () => {
+    const f = fixture();
+    f.manifest.facilities[1].excludeVegetation = true;
+    const result = await loadJohannesbergFacilities(f.context);
+    expect(result.report.status).toBe('fallback');
+    expect(result.report.reason).toBe('Facility vegetation footprint is unavailable');
+    expect(result.facilityFootprints).toEqual([]);
+  });
+
   it('uses the visible terrain for a coarse-surroundings node and for all nodes in v2 fallback', async () => {
     const f = fixture();
     f.manifest.facilities[0].placement = 'terrain-anchor';

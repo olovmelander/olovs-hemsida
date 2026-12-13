@@ -12,6 +12,8 @@ export const JOHANNESBERG_FACILITY_SOURCE_IDS = Object.freeze([
 const SLUGS = ['johannesberg', 'johannesberg-9'];
 const MAX_BYTES = 32 * 1024 * 1024;
 const finitePair = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+const ringBounds = ring => ({ minX: Math.min(...ring.map(p => p[0])), maxX: Math.max(...ring.map(p => p[0])),
+  minZ: Math.min(...ring.map(p => p[1])), maxZ: Math.max(...ring.map(p => p[1])) });
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
 export function validateJohannesbergFacilitiesManifest(manifest, { courseSlug, buildings }) {
@@ -43,6 +45,10 @@ export function validateJohannesbergFacilitiesManifest(manifest, { courseSlug, b
     assert(x >= Math.min(...ring.map(p => p[0])) - 20 && x <= Math.max(...ring.map(p => p[0])) + 20
       && z >= Math.min(...ring.map(p => p[1])) - 20 && z <= Math.max(...ring.map(p => p[1])) + 20,
     'Facility anchor leaves its source footprint');
+    /* the footprint that keeps vegetation out of the model, as the other campuses state it (both modes read it) */
+    assert(facility.excludeVegetation === undefined || typeof facility.excludeVegetation === 'boolean', 'Invalid facility vegetation policy');
+    assert(!facility.excludeVegetation || (Array.isArray(facility.footprintLocal) && facility.footprintLocal.length >= 3
+      && facility.footprintLocal.every(finitePair)), 'Facility vegetation footprint is unavailable');
     ids.add(facility.id); names.add(facility.nodeName); sources.add(facility.sourceBuildingId);
   }
   return manifest;
@@ -196,11 +202,17 @@ export async function loadJohannesbergFacilities({ THREE, scene, courseSlug, bui
     root.userData = { ...root.userData, groundId: 'johannesberg', assetSha256: hash, facilityCount: manifest.facilities.length };
     scene.add(root);
     root.updateMatrixWorld(true);
-    for (const facility of manifest.facilities) replacedBuildingIds.add(facility.sourceBuildingId);
+    const facilityFootprints = [];
+    for (const facility of manifest.facilities) {
+      replacedBuildingIds.add(facility.sourceBuildingId);
+      if (facility.excludeVegetation) facilityFootprints.push({ id: facility.id,
+        ring: facility.footprintLocal.map(point => [...point]), bounds: ringBounds(facility.footprintLocal) });
+    }
     report.status = 'loaded';
     report.assetSha256 = hash;
     report.replacedBuildingIds = [...replacedBuildingIds];
-    return { report, replacedBuildingIds, root, dispose };
+    report.vegetationExclusionIds = facilityFootprints.map(facility => facility.id);
+    return { report, replacedBuildingIds, facilityFootprints, root, dispose };
   } catch (error) {
     dispose();
     report.status = 'fallback';
@@ -209,7 +221,7 @@ export async function loadJohannesbergFacilities({ THREE, scene, courseSlug, bui
     report.facilities = [];
     report.meshes = 0;
     report.triangles = 0;
-    return { report, replacedBuildingIds, root: null, dispose };
+    return { report, replacedBuildingIds, facilityFootprints: [], root: null, dispose };
   } finally {
     clearTimeout(timeout);
     signal?.removeEventListener('abort', abort);

@@ -15,6 +15,7 @@
 export { applyGroundSurfaceReview, groundAppearance } from './johannesberg-ground-surfaces.mjs';
 export { applyWaterSourceReview, reviewedWaterLevel } from './johannesberg-water.mjs';
 import roofColours from './johannesberg-roof-colours.json' with { type: 'json' };
+import { withinRing } from '../geom.js';
 
 /* The houses on Johannesberg's ground are drawn with the house kit (engine/house-kit.mjs; owner request,
    9 November: "Can we fix all the buildings in Johannesberg now"): a plinth, eaves and gables, and windows,
@@ -52,7 +53,22 @@ export const clubhouse = {
   terrace: true,
 };
 
+/* No tree grows inside a club building (13 December): the 2021 laser's returns off the old stable's
+   roof end, the long barn's west gable and the grey hall were planted as trees standing in them. A trunk
+   inside an installed model's footprint is left out, as on the other campus grounds; the map's draw
+   proof reads the same footprints from the facilities receipt. */
+let installedFacilities = null;
+export const isFacilityInterior = (x, z, margin = .2) =>
+  installedFacilities?.facilityFootprints.some(({ ring }) => withinRing(x, z, ring, margin)) ?? false;
+
 export async function loadFacilities(context) {
   const { loadJohannesbergFacilities } = await import('./johannesberg-facilities.mjs');
-  return loadJohannesbergFacilities(context);
+  const result = await loadJohannesbergFacilities(context);
+  if (result.report.status === 'loaded') installedFacilities = result;
+  const dispose = result.dispose;
+  result.dispose = () => {
+    if (installedFacilities === result) installedFacilities = null;
+    dispose();
+  };
+  return result;
 }

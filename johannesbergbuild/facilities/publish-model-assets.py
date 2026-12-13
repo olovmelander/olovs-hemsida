@@ -108,7 +108,12 @@ def main():
                            # (13 December 2026): read as a roof height grid, the manor's and villas' hipped
                            # roofs stood in stair steps, the dormers as holes, the open pavilion and range
                            # shelter as solid boxes, and slope-side walls hung down the hill as skirts.
-                           'mapSourceMesh':True,'mapSourceMeshCell':0.25})
+                           'mapSourceMesh':True,'mapSourceMeshCell':0.25,
+                           # No tree grows inside a building (13 December 2026): the 2021 laser's returns
+                           # off the old stable's roof end, the long barn's west gable and the grey hall
+                           # were planted as trees standing in them. Both modes keep a trunk out of this
+                           # footprint (the scenery module's isFacilityInterior, the map's draw proof).
+                           'excludeVegetation':True,'footprintLocal':[[x,z] for x,z in f['geometry']['ringLocal']]})
     assert len(facilities)==22 and len(roots)==22
     gltf.setdefault('asset',{})['copyright']='Procedurally modelled Johannesberg exterior geometry; no photographic textures.'
     gltf['asset']['extras']={'coordinateFrame':FRAME,'sourceGridGlbSha256':sha(raw),'modelEvidenceDate':'2026-09-10'}
