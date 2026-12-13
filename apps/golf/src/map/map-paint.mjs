@@ -11,6 +11,7 @@ import { softened } from './softened-ring.mjs';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { drawShores, shoreSprites } from './map-shores.mjs';
 import { RANGE_PASS_METRES, RANGE_TONE } from '../engine/range-mowing.mjs';
+import { PLAYED_OVER_FIELD_WIDTH } from '../engine/field-ground.mjs';
 import { canopyAlpha } from './map-trees.mjs';
 
 /* A third of a metre to the pixel on the 1 m tiles, where a green's edge and a
@@ -508,8 +509,9 @@ export function createMapPainter(course, atlases = null, land = null, shores = n
       fill(layers.clearfells, MAP_COLOURS.clearfell);
       fill(layers.yards, MAP_COLOURS.yard);
       /* A mapped field or meadow can run under a hole; where the course is played
-         it is rough, whatever the land was. */
-      stroke(holes, MAP_COLOURS.rough, () => 96);
+         it is rough, whatever the land was. The detailed ground fades a field's
+         crop out over the same line (engine/field-ground.mjs). */
+      stroke(holes, MAP_COLOURS.rough, () => PLAYED_OVER_FIELD_WIDTH);
       fill(layers.wetland, MAP_COLOURS.wetland);
       fill(layers.scrub, MAP_COLOURS.scrub);
       const canopied = paintCanopy(node, scale, size);

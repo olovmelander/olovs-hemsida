@@ -1,0 +1,619 @@
+{
+ "schemaVersion": 1,
+ "ground": "tjusta",
+ "date": "2026-12-13",
+ "purpose": "Measurements behind the answers to the blind look of 13 December 2026, night (capture 3f391aca19ea), the first build with the field rule: mapped farm fields drawn as fields in both modes on every course. The course pack, the ground's terrain, surfaces and trees are unchanged since the evening look; only the prepared ground colours were baked again.",
+ "candidateDigest": "3f391aca19ea7110ace6d0abd6571430c9f80c8d06dec694597908de8ea571ba",
+ "captureReportSha256": "3fe4ad439a1145e686f2c43f54876c1d0471f4c51ffb0c99392ec60f967d5bef",
+ "frame": "Local metres: x east and z south of E 669130.5, N 6611250.5 (EPSG:3006); heights RH2000. Pixels are from the top left of the named picture.",
+ "method": {
+  "player": "Detaljerad 3D at 1280 x 720, high quality, det=1, the capture's URL and cameras (V3D.setView). The ground under a pixel is found by marching the pixel's ray to the drawn ground (V3D.probeH). Trees are hidden with V3D.setMeshesVisible({tag: \"trees\"}); a pixel counts as changed when any channel moves by more than 12.",
+  "map": "Lätt 3D at 412 x 915 CSS pixels, device scale 2 (824 x 1830), the capture's hole and site cameras (camera.fit on the same corners and angles). The overlay canvas carries the pills, the lines and the flag.",
+  "privateProbe": "output/course-workflow/farm-fields/review-probe*.mjs and their pictures stay in ignored private output."
+ },
+ "sameCamerasAsTheEarlierLooks": {
+  "earlierEvidence": [
+   {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13.json",
+    "sha256": "ece085e3f35289a621e93473d95eb35bfde59096162f8a99ae86e1e8103e8e1c"
+   },
+   {
+    "path": "geo_data/course-v2/tjusta/acquisition/blind-look-2026-12-13b.json",
+    "sha256": "bbb148bcf1f07a7e9e2b9b0bf8efec6160c26b4c6fe126ec3d3ac0b0f302ddf5"
+   }
+  ],
+  "reading": "Every sheet questioned here was drawn at the same plan and camera as in the two earlier captures of 13 December (9ba602709c75 and a2f11284ff4f), and the ground's terrain layer (ground 693bd8b1) and the course pack (6264ae4b) are the ones the evening look measured.",
+  "groundSha256": "693bd8b1b75141b1d37b31591dc42379fd9e2193e062d9f5673c5dcb71ad59c7",
+  "pack": "6264ae4ba51daa1e257e2d59123d78a2c69dba24c1c030e0dad8c1b62a0e7809"
+ },
+ "hole08Ditch": {
+  "sheet": "tjusta-h08",
+  "record": [
+   {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/approach-drains.json",
+    "sha256": "cfa22be0882fd91991d60ac32ce48b9b486e7800a83483b33afbc205ae77669a"
+   },
+   {
+    "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-crossing.json",
+    "sha256": "f00f044f30adaa5e50aeb1ee3976d35a4e967f3b572cde40751dc95187e1a80d"
+   }
+  ],
+  "sourceWay": "w293867826",
+  "reaches": [
+   {
+    "id": "eighth-grassed-crossing",
+    "sourceWayId": "w293867826",
+    "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+    "fromMetres": 78.5,
+    "toMetres": 126,
+    "type": "no-distinct-open-water",
+    "note": "The preceding cut ends around 78 m. Worn turf and a diagonal path have no distinguishable water before a new vegetated hollow at 124–126 m. Separate ground features cast shadows here. The original source axis remains contextual, without a subsurface inference."
+   },
+   {
+    "id": "eighth-vegetated-channel",
+    "sourceWayId": "w293867826",
+    "sourceLineSha256": "ac01599c50dc854398e0f8f03e3f0b0dec3f9b6702e5fa42832e98139fe9b4a3",
+    "fromMetres": 126,
+    "toMetres": 142,
+    "type": "vegetated-channel",
+    "note": "At the eighth playing-line crossing, 2019 shows summer vegetation, April and May show a textured exposed or sparsely vegetated bed, and June shows mottled vegetation or shade beside a pale worn rim. Its photographed bed is mapped. The water width and the area under the mature trees after about 144 m remain unresolved.",
+    "sections": 17,
+    "searchCentres": [
+     [
+      126,
+      -1
+     ],
+     [
+      128,
+      -1.2
+     ],
+     [
+      130,
+      0
+     ],
+     [
+      132,
+      -0.3
+     ],
+     [
+      134,
+      1.1
+     ],
+     [
+      136,
+      1.2
+     ],
+     [
+      138,
+      1.25
+     ],
+     [
+      140,
+      0.5
+     ],
+     [
+      142,
+      1.5
+     ]
+    ],
+    "flights": [
+     "april",
+     "may",
+     "midWestJune"
+    ]
+   }
+  ],
+  "datedObservations": {
+   "2019-07-20": "Summer vegetation and a tree shadow cover the middle of the ditch.",
+   "2021-04-18": "The April bed is a textured, uneven grey-brown patch between two turf edges.",
+   "2023-05-10": "The May photograph repeats the cut and path, with textured vegetation or exposed soil rather than a distinguishable open water width.",
+   "2025-06-14": "Vegetation and dark shade continue along the centre, beside a pale worn edge. The mature crowns further downstream obscure the floor."
+  },
+  "knownExtent": {
+   "upstreamUnchangedM": [
+    0,
+    78.5
+   ],
+   "grassedPathAndTransitionM": [
+    78.5,
+    126
+   ],
+   "measuredVegetationM": [
+    126,
+    142
+   ],
+   "bankPairs": 17,
+   "directlyCorroborated": 17,
+   "widthMinMedianMaxM": [
+    3.49,
+    5.97,
+    7.24
+   ],
+   "widthAtCrossingM": 4.75,
+   "signedBanksAtCrossingM": [
+    -2.94,
+    1.81
+   ],
+   "downstreamUnchangedM": [
+    142,
+    264.108
+   ],
+   "independentControl": "The exposed pond lobe visible beside the line around chainage 185–197 lies outside this correction. The downstream way and previously mapped ponds keep their earlier geometry. Width, flow and continuity beneath the dense crowns are unresolved."
+  },
+  "drawnInThisPack": [
+   {
+    "id": "w293867826",
+    "sourceStatus": "unsurveyed",
+    "waterRuns": 1,
+    "drawnWetLengthM": 46,
+    "vertices": 72,
+    "drawnMapLines": 1,
+    "mapWaterRingPoints": [],
+    "mapWetlandIsMeasuredBed": false
+   },
+   {
+    "id": "eighth-grassed-crossing",
+    "sourceStatus": "no-distinct-open-water",
+    "waterRuns": 0,
+    "drawnWetLengthM": 0,
+    "vertices": 0,
+    "drawnMapLines": 0,
+    "mapWaterRingPoints": [],
+    "mapWetlandIsMeasuredBed": false
+   },
+   {
+    "id": "eighth-vegetated-channel",
+    "sourceStatus": "vegetated-channel",
+    "waterRuns": 0,
+    "drawnWetLengthM": 0,
+    "vertices": 0,
+    "drawnMapLines": 0,
+    "mapWaterRingPoints": [],
+    "mapWetlandIsMeasuredBed": true
+   },
+   {
+    "id": "w293867826-from-142",
+    "sourceStatus": "unsurveyed",
+    "waterRuns": 1,
+    "drawnWetLengthM": 124,
+    "vertices": 189,
+    "drawnMapLines": 1,
+    "mapWaterRingPoints": [],
+    "mapWetlandIsMeasuredBed": false
+   }
+  ],
+  "reading": "Along the mapped ditch w293867826 the open cut ends 78.5 m from its head. The next 47.5 m, where a worn diagonal path crosses, shows no distinguishable open water on any of the four photo years (2019, 2021, 2023, 2025), and the 16 m after it, where the line of play crosses, is a vegetated hollow whose bed is mapped (17 bank pairs, 3.5 to 7.2 m wide) and drawn as a wet bed, not open water. Open water is drawn again from 142 m. Both modes draw the same record, so both show the same gap."
+ },
+ "yardRise": {
+  "sheets": [
+   "tjusta-site-clubhouse-map",
+   "tjusta-site-clubhouse-terrace-map"
+  ],
+  "stationsLocalXZ": [
+   [
+    14.5,
+    -56.839
+   ],
+   [
+    17.509,
+    -56.839
+   ],
+   [
+    20.5,
+    -56.839
+   ],
+   [
+    17.509,
+    -53.8
+   ],
+   [
+    17.509,
+    -59.8
+   ]
+  ],
+  "detailedHeightsRH2000": [
+   20.691,
+   22.26,
+   21.945,
+   21.59,
+   22.01
+  ],
+  "mapHeightsRelative": [
+   -1.059,
+   0.51,
+   0.195,
+   -0.16,
+   0.26
+  ],
+  "sameAsTheMorning": true,
+  "mapReliefFactor": 2,
+  "reading": "Measured again on this build: between the west flank and the crest the ground rises 1.57 m within 3 m in both modes, the April 2021 laser ground the earlier record found at the farm yard (stored material noted there). Lätt 3D draws relief twice over, so it stands 3.1 m tall there."
+ },
+ "rangeShelterPole": {
+  "sheet": "tjusta-site-range-shelter-detailed",
+  "survey": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json#rangePoleSurvey (range-pole-south, E 669089 N 6611535, 5.5 m)",
+  "localXZ": [
+   -41.5,
+   -284.5
+  ],
+  "height": 5.5,
+  "ground": 17.16,
+  "foot": [
+   242.3,
+   412.8
+  ],
+  "top": [
+   194,
+   227.2
+  ],
+  "screenLeanDeg": -14.6,
+  "reviewerSaw": {
+   "foot": [
+    245,
+    410
+   ],
+   "top": [
+    190,
+    225
+   ]
+  },
+  "map": {
+   "sheet": "tjusta-site-range-shelter-map",
+   "viewportCss": [
+    412,
+    915
+   ],
+   "footCss": [
+    -44.9,
+    470.6
+   ],
+   "topCss": [
+    -53.6,
+    356.6
+   ],
+   "polesInMap": 3,
+   "reading": "The map holds all three range poles. In this map view the pole stands 45 CSS pixels outside the left edge of the frame.",
+   "carried": "measured on 13 December at the same map camera (unchanged since, as above)"
+  },
+  "reading": "An upright 5.5 m pole at the surveyed point projects to the line the reviewer saw (foot 242, 413; top 194, 227): the camera looks down from the side, so a vertical left of the picture's centre leans left, 14.6 degrees here. The map holds the same pole; its view leaves it 45 CSS pixels outside the left edge."
+ },
+ "rangeShelterGround": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "footprint": {
+   "id": "w293867832",
+   "ring": [
+    [
+     -49.45,
+     -288.44
+    ],
+    [
+     -44.27,
+     -286.24
+    ],
+    [
+     -48.61,
+     -276.06
+    ],
+    [
+     -53.79,
+     -278.26
+    ]
+   ]
+  },
+  "detailedCornerHeightsRH2000": [
+   17.15,
+   17.17,
+   17.35,
+   17.75
+  ],
+  "mapCornerHeightsRelative": [
+   -4.603,
+   -4.583,
+   -4.4,
+   -4.004
+  ],
+  "fallMetres": 0.6,
+  "mapReliefFactor": 2,
+  "mapDrawnFallMetres": 1.2,
+  "mapRule": "apps/golf/src/map/map-club-buildings.mjs openBuildingFaces: on exaggerated relief an open shelter's rigid floor takes the height of the highest ground touching its foundation, and its buried feet run down to the ground on the low side.",
+  "reading": "The ground under the shelter falls 0.6 m, from 17.75 m at its south-west corner to 17.15 m at its north (range) side, the same in both modes. Lätt 3D draws relief twice over, so there it falls 1.2 m, and the map keeps an open shelter's floor level at its highest ground and runs the foundation down to the ground: the wedge under the front of the bay is that foundation."
+ },
+ "rangeMats": {
+  "sheet": "tjusta-site-range-shelter-map",
+  "bays": 15,
+  "matCentresCss": [
+   [
+    46.7,
+    546.3
+   ],
+   [
+    -40,
+    571.8
+   ],
+   [
+    -108.5,
+    595
+   ],
+   [
+    -184.2,
+    626.4
+   ],
+   [
+    -249.6,
+    648.7
+   ],
+   [
+    -325.7,
+    675.2
+   ],
+   [
+    -422.5,
+    709.2
+   ],
+   [
+    -492.1,
+    737.7
+   ],
+   [
+    -581.5,
+    776.8
+   ],
+   [
+    -693.8,
+    821.3
+   ],
+   [
+    -820,
+    884.6
+   ],
+   [
+    -914.6,
+    934.5
+   ],
+   [
+    -1043,
+    998.6
+   ],
+   [
+    -1163.1,
+    1058.8
+   ],
+   [
+    -1355.3,
+    1161.9
+   ]
+  ],
+  "inFrame": 1,
+  "mapDraws": "apps/golf/src/map/map-course.mjs (mats from scenery.rangeFacilities), held to Tjusta's 15 bays by apps/golf/src/map/map.test.mjs",
+  "reading": "The map draws all 15 mats at the bays. In this view one mat centre falls inside the frame (CSS 47, 546: the grey spot at the edge) and the other 14 lie left of it, 40 to 1,355 CSS pixels outside."
+ },
+ "winter": {
+  "rule": "apps/golf/src/engine/snow.mjs SNOW.slope [0.6, 0.86]: snow lies fully where the ground's normal is within 31 degrees of upright and not at all past 53 degrees, with a blotch pattern between.",
+  "perPixel": "per pixel: the ground the pixel shows (ray against the rendered ground), its slope from the rendered ground 0.5 m either side, and the pixel in the picture drawn with every tree hidden; \"bare\" when green exceeds blue by 4 or luma is under 170 (snow reads blue-white, luma over 190)",
+  "tjusta-winter-campus": {
+   "changedWhenTreesHidden": {
+    "changed": 0,
+    "of": 3600
+   },
+   "smear": {
+    "box": [
+     60,
+     220,
+     100,
+     280
+    ],
+    "pixels": 651,
+    "bare": 183,
+    "snow": 468,
+    "bareSlopeMedian": 31.1,
+    "bareSlopeP10": 26.6,
+    "snowSlopeMedian": 16.4,
+    "snowSlopeP90": 29.9,
+    "bareSteeperThan31": 92,
+    "snowSteeperThan53": 0,
+    "rangeMetres": [
+     156.1,
+     201.9
+    ]
+   }
+  },
+  "tjusta-winter-play": {
+   "edge": {
+    "box": [
+     0,
+     315,
+     50,
+     335
+    ],
+    "pixels": 286,
+    "bare": 121,
+    "snow": 165,
+    "bareSlopeMedian": 53.6,
+    "bareSlopeP10": 47.6,
+    "snowSlopeMedian": 36.5,
+    "snowSlopeP90": 50.1,
+    "bareSteeperThan31": 121,
+    "snowSteeperThan53": 6,
+    "rangeMetres": [
+     154,
+     249.8
+    ],
+    "changedWhenTreesHidden": {
+     "changed": 2606,
+     "of": 3300
+    }
+   },
+   "left": {
+    "box": [
+     100,
+     340,
+     155,
+     360
+    ],
+    "pixels": 308,
+    "bare": 185,
+    "snow": 123,
+    "bareSlopeMedian": 53.3,
+    "bareSlopeP10": 48.1,
+    "snowSlopeMedian": 35.9,
+    "snowSlopeP90": 47.6,
+    "bareSteeperThan31": 185,
+    "snowSteeperThan53": 2,
+    "rangeMetres": [
+     150.5,
+     160.9
+    ],
+    "changedWhenTreesHidden": {
+     "changed": 1134,
+     "of": 3600
+    }
+   },
+   "note": "With every tree hidden both patches stay in the picture; the changed pixels round them are the trunks and crowns standing in front."
+  }
+ },
+ "hole04Bunker": {
+  "sheet": "tjusta-h04 (map panel)",
+  "bunkers": [
+   {
+    "centreLocal": [
+     403.5,
+     -444.7
+    ],
+    "teeToNearestMetres": 241.7,
+    "teeToFarthestMetres": 252.7,
+    "cssBox": [
+     123,
+     151.6,
+     160,
+     170.1
+    ],
+    "devicePixelsInside": 1495,
+    "pillCreamWithOverlay": 48,
+    "sandWithOverlayHidden": 999,
+    "changedByOverlay": 118
+   },
+   {
+    "centreLocal": [
+     421.6,
+     -437
+    ],
+    "teeToNearestMetres": 236.2,
+    "teeToFarthestMetres": 250.4,
+    "cssBox": [
+     40.6,
+     151.6,
+     107.4,
+     178.1
+    ],
+    "devicePixelsInside": 3078,
+    "pillCreamWithOverlay": 1944,
+    "sandWithOverlayHidden": 1968,
+    "changedByOverlay": 2772
+   }
+  ],
+  "pinCss": [
+   99,
+   133
+  ],
+  "rules": {
+   "cream": "pill fill #f6ecd2: R>=240, G>=228, 200<=B<=220",
+   "sand": "R>175, G>160, B>120, R>B+15 and not pill cream",
+   "device": "device pixels at ratio 2"
+  },
+  "pillPlacement": "apps/golf/src/map/map-overlay.mjs: a bunker left of the line tries beside the sand to the left (off the screen here), then above it, which falls on the flag; the flag rule then moves the pill 30 px down, back onto its own sand.",
+  "reading": "The pill \"236–250 m\" is this bunker's own carry label (236.2 to 250.4 m from the tee), and it covers 1,944 of the 3,078 pixels inside the bunker's outline. With the overlay hidden, 1,968 of them are sand: the map draws the bunker."
+ },
+ "hole11Pond": {
+  "sheet": "tjusta-h11-approach",
+  "camera": {
+   "pos": [
+    -479.5056151976514,
+    29.393901686615216,
+    480.80347412963874
+   ],
+   "look": [
+    -430.8100944368717,
+    18.71332763658121,
+    544.2758796129389
+   ],
+   "ground": 14.39390168661522
+  },
+  "pond": {
+   "id": "lm-water-661_66-7",
+   "area": 1679.4,
+   "ringPoints": 25,
+   "inFrame": 0,
+   "xRange": [
+    1544.5,
+    3245.2
+   ],
+   "yRange": [
+    416.8,
+    763.4
+   ],
+   "kind": "inland-pond",
+   "level": 11.44
+  },
+  "fromAbove": {
+   "bluePixels": 178644,
+   "of": 921600,
+   "view": "70 m above the pond, looking down at its centre",
+   "rule": "blue over green and over red by 15"
+  },
+  "reading": "Measured again on this build: none of the pond's 25 outline points projects into the approach picture (they fall 1,544 to 3,245 px from the left, right of the 1,280 px frame), and from above the pond is drawn."
+ },
+ "terracePine": {
+  "sheet": "tjusta-site-clubhouse-terrace-map",
+  "reviewerTrunkNative": [
+   450,
+   [
+    1300,
+    1680
+   ]
+  ],
+  "mapTrunkFootCss": [
+   225,
+   840
+  ],
+  "groundUnderTheFootLocalXZ": [
+   -46,
+   -155.5
+  ],
+  "projectsWithinCss": 4.6,
+  "detailedNearestTrees": [
+   {
+    "species": 1,
+    "key": "tall",
+    "x": -45.54,
+    "z": -154.78,
+    "height": 17.49,
+    "metres": 0.85
+   },
+   {
+    "species": 2,
+    "key": "björk",
+    "x": -53.4,
+    "z": -153.97,
+    "height": 18,
+    "metres": 7.55
+   },
+   {
+    "species": 0,
+    "key": "gran",
+    "x": -58.84,
+    "z": -154.29,
+    "height": 17.5,
+    "metres": 12.9
+   },
+   {
+    "species": 3,
+    "key": "al",
+    "x": -62.29,
+    "z": -160.29,
+    "height": 18.22,
+    "metres": 16.98
+   }
+  ],
+  "reading": "The trunk's foot in the map stands on the ground at local (-46.0, -155.5), and the detailed course draws a Scots pine 17.5 m tall 0.85 m from that point. Both modes plant the same tree records."
+ }
+}

@@ -96,6 +96,7 @@ import { createClassifier, SURFACE } from './engine/surface.js';
 import { createGroundAtlas } from './engine/atlas.js';
 import { canopySampler } from './engine/canopy-cover.mjs';
 import { LANDCOVER, decodeLandcover, landcoverSampler, isTreeClass, treeFraction } from './engine/landcover.mjs';
+import { cropToneKey, fieldCropWeight, fieldsBefore, isFieldKind } from './engine/field-ground.mjs';
 import { buildCoastalWater, buildSeaShoreField, SEA_SHORE } from './engine/coastal-water.mjs';
 import { coastalWorldBounds, seaLevelInWorld, excludeOceanFromFlatWater } from './engine/coastal-runtime.mjs';
 import { createCoastalTerrainMask } from './engine/coastal-terrain-mask.mjs';
@@ -891,6 +892,10 @@ const SHORE_LEVELS = new URLSearchParams(location.search).get('waterlevel') !== 
 /* A level flat on land mapped as a field is that field, not a lake (v2-flat-water.mjs
    FIELD_KINDS); ?fieldflats=0 is the before, every flat a lake. */
 const FIELD_FLATS = new URLSearchParams(location.search).get('fieldflats') !== '0';
+/* A mapped field is drawn as a field whatever the orthophoto's colour verdict, and
+   gives way to the course's rough where a hole is played over it, as in Lätt 3D
+   (engine/field-ground.mjs); ?fields=before is the ground as it was. */
+const FIELDS_BEFORE = fieldsBefore(location.search);
 const reachableWater = w => WATER_REACH_ON && !w.stream && w.ring?.length >= 3 && !w.isSea && !w.shoreline
   && !(w.artificialCutEdgeCount > 0) && !w.surr && !w.exactShore && M.infra.terrainPlacement !== 'measured-only';
 function reachWaters(bodies, heightAt, near = null) {
@@ -1696,23 +1701,26 @@ function canopyOpenFraction(x, z) {
    12 m squares across any field the record saw as a patchwork -- ochre beside
    green, 12.7 luma apart at the median, up to 84 in one channel -- and at Angso a
    farmland ring lies across the 2nd and 3rd holes, which is the squares the
-   owner photographed from above. `share` is how much of the point the record
-   calls FIELD at all: where it sees trees the crop is refused, as vistaGround
-   already refuses it for the far ground, so near and far agree. */
+   owner photographed from above. The record chooses only which crop: no verdict
+   refuses a mapped field (engine/field-ground.mjs), so a cell it reads as trees
+   is a dense green crop, as vistaGround reads it for the far ground. `share` is
+   how much of the point takes a crop at all, which is all of it but under
+   ?fields=before, where a cell read as trees refused it and the ground stayed rough. */
 function cropToneAt(x, z, k) {
-  const toneOf = lc => (lc === LANDCOVER.OPEN_GREEN ? C.cropB
-    : lc === LANDCOVER.OPEN_PALE ? (k < 0.5 ? C.cropA : C.hay)
-      : k < 0.4 ? C.cropA : k < 0.75 ? C.cropB : C.cropC);
+  const toneOf = lc => {
+    const key = cropToneKey(lc, k, { before: FIELDS_BEFORE });
+    return key ? C[key] : null;
+  };
   const cell = landAt.cell, lb = landAt.bounds;
-  if (!cell || !lb) return { tone: toneOf(landAt(x, z)), share: 1 };
+  if (!cell || !lb) return { tone: toneOf(landAt(x, z)) ?? C.cropB, share: 1 };
   const u = (x - lb.x0) / cell - 0.5, v = (z - lb.z0) / cell - 0.5;
   const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j;
   const tone = [0, 0, 0];
   let share = 0;
   for (const [di, dj, w] of [[0, 0, (1 - fu) * (1 - fv)], [1, 0, fu * (1 - fv)], [0, 1, (1 - fu) * fv], [1, 1, fu * fv]]) {
     const lc = landAt(lb.x0 + (i + di + 0.5) * cell, lb.z0 + (j + dj + 0.5) * cell);
-    if (isTreeClass(lc)) continue;
     const t = toneOf(lc);
+    if (!t) continue;
     tone[0] += t[0] * w; tone[1] += t[1] * w; tone[2] += t[2] * w; share += w;
   }
   return share > 1e-6 ? { tone: tone.map(v2 => v2 / share), share } : { tone: C.cropB, share: 0 };
@@ -1805,13 +1813,16 @@ function groundAt(x, z, h, { surfacesOwned = false } = {}) {
   for (const q of LI.at(x, z)) {
     const cover = 1 - smooth(-EDGE, EDGE, polygonSignedDistance(x, z, q, ringSD, EDGE + 2));
     if (cover <= 0) continue;
-    if (q.kind === 'farmland' || q.kind === 'farmyard') {
+    if (isFieldKind(q.kind)) {
       const k = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
       /* the orthophoto says whether this field stood green or pale; the hash
-         only decides where the record is silent, so near and far agree */
+         only decides where the record is silent, so near and far agree. Where a
+         hole is played over the field the ground is the course's rough, over the
+         line Lätt 3D strokes in rough (engine/field-ground.mjs). */
       const crop = cropToneAt(x, z, k);
-      col = col.map((v, i) => lerp(v, crop.tone[i], 0.72 * crop.share * cover));
-      if (crop.share * cover > 0.5) sid = S_SEMI;
+      const field = crop.share * fieldCropWeight(cover, c.dLine, { before: FIELDS_BEFORE });
+      col = col.map((v, i) => lerp(v, crop.tone[i], 0.72 * field));
+      if (field > 0.5) sid = S_SEMI;
     } else if (q.kind === 'meadow' || q.kind === 'grass') {
       col = col.map((v, i) => lerp(v, C.hay[i], 0.6 * cover)); if (cover > 0.5) sid = S_SEMI;
     } else if (q.kind === 'residential' || q.kind === 'allotments') {
@@ -3064,10 +3075,15 @@ function vistaGround(x, z, h, dx, Hf) {
      mismatch reads as a hue and only in that look. Both of groundAt's terms,
      so the two now agree to a percent at every slope. */
   const rocky = ROCK_FROM_SLOPE ? smooth(0.30, 0.78, sl) * smooth(0.45, 0.85, sl) : 0;
-  const lc = landAt(x, z);
-  const trees = isTreeClass(lc);
+  const read = landAt(x, z);
   /* the class alone never paints water; something that measured the ground must agree */
-  const wet = farSurveyedWater(x, z, h, lc !== LANDCOVER.WATER);
+  const wet = farSurveyedWater(x, z, h, read !== LANDCOVER.WATER);
+  /* nor does it say a mapped field is a stand: there a cell read as trees is a
+     dense green crop (engine/field-ground.mjs), and the field's crop below takes it */
+  const fieldCrop = !FIELDS_BEFORE && !wet && isTreeClass(read)
+    && LI.at(x, z).some(q => isFieldKind(q.kind) && polygonSignedDistance(x, z, q, ringSD) <= 0);
+  const lc = fieldCrop ? LANDCOVER.OPEN_GREEN : read;
+  const trees = isTreeClass(lc);
   let base;
   if (!wet && (lc === LANDCOVER.UNKNOWN || lc === LANDCOVER.WATER)) {
     const t = clampf((h - 24) / 150, 0, 1);
@@ -3096,7 +3112,7 @@ function vistaGround(x, z, h, dx, Hf) {
   for (const q of LI.at(x, z)) {
     if (polygonSignedDistance(x, z, q, ringSD) > 0) continue;
     if (trees || wet) break;   /* landuse never tints water; a refused cell is land */
-    if (q.kind === 'farmland' || q.kind === 'farmyard') {
+    if (isFieldKind(q.kind)) {
       const k2 = (q.appearanceSeed ?? hash2(Math.round(q.bb.x0 * 0.13), Math.round(q.bb.z0 * 0.13)));
       const crop = k2 < 0.4 ? C.cropA : k2 < 0.75 ? C.cropB : C.cropC;
       base = lc === LANDCOVER.OPEN_GREEN ? base.map((v, k3) => lerp(v, C.cropB[k3], 0.6))
@@ -5652,7 +5668,7 @@ lap('v2 vegetation: plan individuals + stand trees');
       for (const q of SI.at(px, pz)) if (ringSD(px, pz, q.ring, 1) < 0)
         wood *= q.kind === 'cut' ? 0.06 : 0;
       for (const q of LI.at(px, pz))
-        if ((q.kind === 'farmland' || q.kind === 'farmyard') && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) wood = 0;
+        if (isFieldKind(q.kind) && polygonSignedDistance(px, pz, q, ringSD, 1) < 0) wood = 0;
     }
     /* thin toward the ring's edge, where the far cones take over */
     wood *= midrEdgeFade(px, pz);
