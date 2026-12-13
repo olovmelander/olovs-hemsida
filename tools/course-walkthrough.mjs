@@ -187,9 +187,10 @@ function publishedReviewCount(root, ground) {
   return count;
 }
 
-export function treeFacts(groundId, root = ROOT) {
+/** The ground's tree facts on its active round, or on an earlier one (`{ round }`) to read what that round left. */
+export function treeFacts(groundId, root = ROOT, overrides = {}) {
   if (!fs.existsSync(path.join(root, 'course-workflows', groundId, 'trees.json'))) return null;
-  const ctx = loadGroundConfig(root, groundId);
+  const ctx = loadGroundConfig(root, groundId, overrides);
   const { config } = ctx;
   const summaryFile = ctx.reviewFile('candidates-summary.json');
   const summary = fs.existsSync(summaryFile) ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : null;

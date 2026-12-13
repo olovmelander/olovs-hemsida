@@ -764,15 +764,24 @@ test('Worker deployment compares the built course with live serving state on eve
   before.courses.find(c => c.groundId === 'tjusta').manifest.sha256 = 'f'.repeat(64);
   stored.set(list, before);
   // The earlier failed push leaves the Worker untouched. A subsequent UI-only change sees the same mismatch.
+  const refused = () => ['tjusta tree release blocked (fixture evidence)'];
   for (const trigger of ['course push', 'later docs push', 'manual or multicommit deployment']) {
-    const result = await workerTreeAdmission(root, pub, live);
+    const result = await workerTreeAdmission(root, pub, live, refused);
     assert.equal(result.ready, false, trigger);
-    assert.match(result.errors.join('\n'), /tjusta tree release blocked.*0.908, recall 0.725/);
+    assert.equal(result.grounds.find(row => row.groundId === 'tjusta').status, 'blocked', trigger);
+    assert.match(result.errors.join('\n'), /tjusta tree release blocked/);
+    // Tjusta's trees are released on the owner's exception of 12 December 2026, which names the published ground: a generation
+    // the Worker does not serve is admitted on that evidence, read again on every trigger and never waved through as unchanged.
+    const released = await workerTreeAdmission(root, pub, live);
+    assert.deepEqual(released.errors, [], trigger);
+    assert.equal(released.grounds.find(row => row.groundId === 'tjusta').status, 'qualified', trigger);
   }
   stored.set(list, original);
   stored.set(state, { version: 1, grounds: { ...same.state.grounds, previous: [{ decidedOn: '2026-12-05', benchmarks: [] }] } });
   assert.match((await workerTreeAdmission(root, pub, live)).errors.join('\n'), /previous: retain the previously deployed/);
-  assert.equal((await workerTreeAdmission(root, pub, async () => null)).ready, false, 'first deployment requires its own qualifying evidence');
+  const first = await workerTreeAdmission(root, pub, async () => null);
+  assert.equal(first.grounds.find(row => row.groundId === 'tjusta').status, 'qualified', 'first deployment requires its own qualifying evidence');
+  assert.equal((await workerTreeAdmission(root, pub, async () => null, refused)).ready, false, 'and is refused without it');
   await assert.rejects(workerTreeAdmission(root, pub, file => file === list ? null : live(file)), /indexes are incomplete/);
   const workflow = fs.readFileSync(safePath(root, '.github/workflows/cloudflare.yml'), 'utf8');
   const guard = workflow.indexOf('node tools/check-worker-tree-admission.mjs --record');

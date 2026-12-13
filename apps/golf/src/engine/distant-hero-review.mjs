@@ -22,3 +22,22 @@ export function nearTreeShares(search = '') {
   const off = distantHeroReviewPixels(search) === 0 || new URLSearchParams(search).get('neartree') === '0';
   return off ? { full: 0, hero: 0 } : { full: 0.13, hero: 0.39 };
 }
+
+/* A WOOD'S FILL IS NEVER HERO BY ITS PLACE (13 December 2026). A reviewed stand is drawn to its measured cover by
+   many representatives (v2-vegetation.mjs `canopyFill`), two to three times the trees the older planting stood.
+   At Tjusta they are two thirds of the corridor's trees, and as Hero they doubled a wooded hole's frame on the
+   owner's RTX 5080 (hole 9 from its tee: 9.8 ms with the trees published before, 20.8 ms with every tree placed,
+   13.7 ms with this rule; the free view 11.5, 25.9 and 17.7 ms). So a tree measured one by one keeps the corridor's
+   tiers, and a stand's representative inside the corridor draws as the band's Full model, in the Hero's materials.
+   It is still place, and what the tree is, fixed for the visit: no distance ladder, nothing switches in a flight,
+   and nearness raises a representative as it raises any tree. Low quality draws one model and is unchanged.
+   Sending the fill beyond 150 or 200 m to impostors was measured too: a millisecond or two, for trees that would
+   switch as a flight passes them. ?fillbands=before is the before. */
+export function standFillBands(search = '') {
+  return new URLSearchParams(search).get('fillbands') !== 'before';
+}
+
+/* The band a tree is drawn by (1 the corridor, 2 the band round it, 3 the outer band, 0 beyond). */
+export function treeBandZone(zone, canopyFill, fillBands) {
+  return fillBands && canopyFill && zone === 1 ? 2 : zone;
+}

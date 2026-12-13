@@ -29,8 +29,11 @@ async function generation([v2, player, land, buildings, trees], groundId, readAs
     treeSet: groundTreeSet(trees, groundId), facilities: facilities?.asset ?? null });
 }
 
-/** The comparison is against the currently served Worker, independent of which Git commit triggered a deploy. */
-export async function workerTreeAdmission(root, candidateRoot, readLive) {
+/**
+ * The comparison is against the currently served Worker, independent of which Git commit triggered a deploy.
+ * releaseErrors is the ground's release evidence; only a test passes its own.
+ */
+export async function workerTreeAdmission(root, candidateRoot, readLive, releaseErrors = treeReleaseErrors) {
   const current = {};
   for (const dir of fs.readdirSync(safePath(root, 'course-workflows'), { withFileTypes: true }).filter(d => d.isDirectory())) {
     const file = `course-workflows/${dir.name}/trees.json`;
@@ -54,7 +57,7 @@ export async function workerTreeAdmission(root, candidateRoot, readLive) {
     if (proposed === null || proposed === served) {
       grounds.push({ groundId: id, status: proposed === null ? 'absent' : 'unchanged-live-generation', served, proposed });
     } else {
-      const problems = treeReleaseErrors(root, id, candidateRoot);
+      const problems = releaseErrors(root, id, candidateRoot);
       grounds.push({ groundId: id, status: problems.length ? 'blocked' : 'qualified', served, proposed });
       errors.push(...problems);
     }

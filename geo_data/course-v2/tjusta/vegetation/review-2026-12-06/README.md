@@ -112,5 +112,16 @@ Left open, and not hidden:
 - Two or three knoll trees typed conifer look broadleaf, and three tiny records typed
   broadleaf may be no tree.
 - No phone was measured for speed.
+- Low quality is two to three times heavier than the course published before on the wooded
+  holes (hole 9 free view 6.1 to 16.4 ms on the owner's laptop). Whether it should thin a
+  reviewed wood's fill is the owner's decision.
+
+Published on 13 December 2026: the release check passes on the promoted ground
+(`release.allowed`). The speed the owner confirmed was measured on open holes against a
+like-for-like stage. Against the published course the wooded holes were two to three times
+slower, because a reviewed wood's fill was drawn as the Hero model inside the corridor. It is
+now drawn as the band's Full model there (hole 9 free view 11.5 ms before, 24.1 to 25.9 with
+the fill as Hero, 17.7 now); see `release.finalGround.speedCorrection` and
+[the fill tier](../../../../../docs/tree-fill-tier-2026-12-13.md).
 
 The figures and their sources are in `woods-rule-development.json` (`release`, `freshSample`).

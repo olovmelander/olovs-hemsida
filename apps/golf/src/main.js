@@ -82,7 +82,7 @@ import { persistDevOverlay, readDevOverlay, terrainBadgeVisible } from './engine
 import { teePadSurfaceOwners } from './engine/tee-surface-ownership.mjs';
 import { treeFadeClock, treeFadeDuration, attachTreeFade, createFadeAttribute, PAIR, drainAt, reversedFade, FADE_EPOCH_S } from './engine/tree-fade.mjs';
 import { initialTreeTierCapacity, reserveTreeTier, treeTierAllocation } from './engine/tree-tier-capacity.mjs';
-import { distantHeroReviewPixels, nearTreeShares } from './engine/distant-hero-review.mjs';
+import { distantHeroReviewPixels, nearTreeShares, standFillBands, treeBandZone } from './engine/distant-hero-review.mjs';
 import { createGroundClamp, GROUND_CLAMP } from './engine/camera-clamp.mjs';
 import { createCameraBreathing } from './engine/camera-breathing.mjs';
 import { coastalCameraNear } from './engine/coastal-camera-depth.mjs';
@@ -2161,6 +2161,10 @@ const CANOPY_ON = new URLSearchParams(location.search).get('canopy') !== '0';
    compares one tier throughout. */
 const TREE_BANDS = !LOWQ && new URLSearchParams(location.search).get('treebands') !== '0'
   && !new URLSearchParams(location.search).has('treemesh') && new URLSearchParams(location.search).get('treeset') !== 'v1';
+/* A WOOD'S FILL IS NEVER HERO BY ITS PLACE (engine/distant-hero-review.mjs standFillBands, 13 December 2026): a
+   reviewed stand's many representatives draw as band B's Full model inside the corridor too, and a tree measured
+   one by one keeps the corridor's Hero. ?fillbands=before is the before. */
+const STAND_FILL_BANDS = TREE_BANDS && standFillBands(location.search);
 const startGhibliLoad = async () => {
   try {
     const { loadGhibliTrees, playerTreeMeshTier, playerTreeSet } = await import('./engine/ghibli-trees.mjs');
@@ -5456,6 +5460,8 @@ const trees = SPECIES.map(() => []);
    is how the v2 cutover will be measured population by population instead of
    eyeballed. The reason changes nothing about where a tree lands. */
 const treeWhy = SPECIES.map(() => []);
+/* 1 where a tree is a reviewed stand's representative (v2-vegetation.mjs canopyFill): the wood's fill, not a measured tree */
+const treeFill = SPECIES.map(() => []);
 /* every species name the tiers, exports and impostors use; 3 and 4 exist only with the authored set */
 const SPECIES_NAMES = ['spruce', 'pine', 'birch', 'alder', 'oak'].slice(0, SPECIES.length);
 const WHY_FOREST_RING = 1, WHY_SCRUB_RING = 2, WHY_SATELLITE = 3, WHY_SHORE = 4, WHY_V2_INDIVIDUAL = 5, WHY_V2_STAND = 6;
@@ -5692,6 +5698,7 @@ lap('v2 vegetation: plan individuals + stand trees');
       landmarkArchitecture?.replacedLandmarkIds)) continue;
     trees[sp].push(px, h - 0.25, pz, sk, rnd(i + 3, j + 41) * TAU, sk);
     treeWhy[sp].push(why);
+    treeFill[sp].push(0);
     }
   }
 }
@@ -5715,6 +5722,7 @@ if (V2_VEG_PLAN) {
     }
     trees[t.species].push(t.x, t.y - 0.25, t.z, t.height / spec.templateHeight, t.rotation, t.radius / spec.templateRadius);
     treeWhy[t.species].push(t.kind === 'individual' ? WHY_V2_INDIVIDUAL : WHY_V2_STAND);
+    treeFill[t.species].push(t.canopyFill ? 1 : 0);
   }
 }
 /* The baseline export the vegetation plan's Phase 0 asks for: the legacy
@@ -6034,7 +6042,7 @@ const TREE_LOD = {
     const tpl = TEMPLATES[ti], s = tpl.s;
     const exactForm = TREE_LOD.atlases[s][tpl.v];
     const atlas = exactForm ?? TREE_LOD.atlases[s][0];
-    const T = trees[s], W = treeWhy[s];
+    const T = trees[s], W = treeWhy[s], F = treeFill[s];
     const nAll = T.length / 6;
     /* the trees this template draws: all of the species, or its variant's share */
     const ks = [];
@@ -6070,7 +6078,8 @@ const TREE_LOD = {
       const varied = measured ? 1 : (0.86 + (k % 7) * 0.045);
       treeH[j] = SPECIES[s].templateHeight * sy * varied;
       treeCY[j] = pos.y + treeH[j] * 0.5;
-      zone[j] = courseZone(pos.x, pos.z);
+      /* a wood's fill stands one band out of the corridor (STAND_FILL_BANDS) */
+      zone[j] = treeBandZone(courseZone(pos.x, pos.z), F[k] === 1, STAND_FILL_BANDS);
       if (zone[j] === 1) TREE_LOD.stats.zoneA++; else if (zone[j] === 2) TREE_LOD.stats.zoneB++;
       /* ky/kxz: this variant's own proportions brought to the species template's, so the drawn height stays the measured one */
       scl.set(sxz * tpl.kxz, sy * varied * tpl.ky, sxz * tpl.kxz);

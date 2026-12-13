@@ -1497,7 +1497,7 @@
   }
  },
  "release": {
-  "allowed": false,
+  "allowed": true,
   "why": "The fresh round r3 was opened once on 12 December 2026 on the owner's word and did not pass. Ten of 14 agreed canopy outlines pass in the map, detailed and low detail where 13 are needed, and the 15 fresh squares hold two scored free-standing trees where the gate needs 30. See freshSample. On the 22 practice plots each view still reads 16 free-standing matches, three extras and no misses (84.2% precision, 100% recall), with seven of seven complete outlines.",
   "freshPlotsMarked": 15,
   "freshQualificationUsed": true,
@@ -1505,7 +1505,7 @@
    "decidedOn": "2026-12-12",
    "asked": "What do you recommend to do next? The recommendation given: release Tjusta's trees on the blind tree-by-tree check (95.4% of the drawn trees beside play stand, 98.2% of the standing ones are drawn) and do not run another fresh test, although round r3 did not pass.",
    "ownerWords": "Now do what you recommend!!!",
-   "note": "allowed stays false until the release check passes on the promoted ground under the owner's exception. See ownerDecisions and ownerExceptions in course-workflows/tjusta/trees.json."
+   "note": "allowed was false until the release check passed on the promoted ground under the owner's exception; it passed on 13 December 2026 (allowedBy). See ownerDecisions and ownerExceptions in course-workflows/tjusta/trees.json."
   },
   "finalGround": {
    "date": "2026-12-12",
@@ -1528,8 +1528,19 @@
     "heldCrowns": "2,211 held laser crowns were read by nobody and stay undrawn (review-checklist.json holds-reviewed is open): 2,059 where the photos show no vegetation at the crown and 152 on buildings. Beside play: 198 wide crowns, 162 low vegetation, about 53 crown-only (49 of them 16 to 26 m tall; two blind readers disagreed on these in the audit, so none was entered), 12 on buildings. In woodland: 657 low vegetation, 508 crown-only, 424 wide crowns, 99 on buildings. Where the audit read the same reasons: crown-only 66 of 102 standing, wide-only 4 of 58, low vegetation 1 of 30, building 0 of 12. So about two in three of the crown-only holds are probably standing trees that are not drawn.",
     "speciesSpotCheck": "A blind reader named 41 sampled trees typed broadleaf: 30 broadleaf, 8 unclear, 3 not a tree (all three 0.28 m crowns, low confidence), no conifer. No table was changed on it.",
     "phone": "No phone was measured."
+   },
+   "speedCorrection": {
+    "date": "2026-12-13",
+    "what": "The speed the owner confirmed on 12 December was measured against a like-for-like stage on open holes. Against the published course, on the holes with the most trees, the released trees were two to three times slower. The owner's words covered the numbers shown then, not these.",
+    "cause": "A reviewed wood's fill (the many representatives that draw a wood to its measured cover) was drawn as the Hero model wherever it stood within 90 m of a hole line.",
+    "fix": "A reviewed cell's representative is never Hero by its place: inside the corridor it is drawn as the band's Full model (apps/golf/src/engine/distant-hero-review.mjs treeBandZone; ?fillbands=before is the before). Measured trees are untouched. See docs/tree-fill-tier-2026-12-13.md.",
+    "measured": "RTX 5080 laptop, 1920 by 1080, ordinary player, frame cap lifted, median frame in ms: published before, then every tree placed with the fill as Hero, then with the rule. Hole 9 free view 11.5, 24.1 to 25.9, 17.7. Hole 9 tee 9.8, 20.0 to 20.8, 13.7. Hole 15 free view 7.9, 17.0 to 17.8, 11.1 to 11.4. Hole 13 green 8.0, 13.0 to 13.1, 9.3 to 9.7. Hole 1 tee 4.2, 5.9 to 6.5 with the rule.",
+    "stillOpen": "Low quality is unchanged by the rule and is two to three times heavier than the published course on wooded holes (hole 9 free view 6.1 to 16.4 ms, 900 to 7,684 model trees; hole 9 tee 4.7 to 11.1; hole 15 free view 5.0 to 10.4; hole 1 tee 2.9 to 4.2). No phone or weak device was measured. Whether low quality should thin a reviewed wood's fill is the owner's decision.",
+    "note": "Entered by the agent (Claude). No owner words cover these numbers yet."
    }
-  }
+  },
+  "allowedOn": "2026-12-13",
+  "allowedBy": "The release check (packages/course-workflow/tree-admission.mjs treeReleaseErrors) returns no errors on the promoted ground ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12 in apps/golf/public, under the owner's exception of 12 December 2026 (course-workflows/tjusta/trees.json ownerExceptions). Round r3's held-out gate stays missed: this is a release on the owner's exception, never a passed gate."
  },
  "freshSample": {
   "date": "2026-12-12",

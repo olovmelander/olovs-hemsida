@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { assessBoots, assessRehearsal, gpuBootIdentity, writeExecution } from './course-reference-execution.mjs';
-import { documentFinding } from './course-walkthrough.mjs';
+import { documentFinding, treeFacts } from './course-walkthrough.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -845,14 +845,20 @@ test('every published ground\'s phone map is current: its frame, its pictures an
 
 test('named tree readiness reads the active benchmark and its actual authority', async () => {
   const [tjusta, bro, joh, norr] = await Promise.all(['tjusta', 'bro-hof', 'johannesberg', 'norrfallsviken'].map(id => inspectReadiness(id, 'trees')));
-  assert.equal(tjusta.ready, false);
-  assert.match(tjusta.next.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
-  assert.equal(tjusta.next.level, 'broken');
-  assert.equal(tjusta.next.status, 'failed');
-  const missingLandmark = tjusta.findings.find(row => row.feature === 'hole-03-east-green');
-  assert.equal(missingLandmark.observed.ok, false);
-  assert.match(missingLandmark.text, /no individual tree within 4 m/);
-  assert.match(tjusta.next.evidence, /benchmark-r2\.json$/);
+  /* Tjusta's trees are released on the owner's exception of 12 December 2026. The gate stays missed and the report says so. */
+  assert.equal(tjusta.ready, true);
+  assert.equal(tjusta.next, null);
+  assert.match(tjusta.findings[0].text, /r3: precision 0\.400, recall 1\.000 on 2 unseen crowns; gate missed; owner exception of 2026-12-12/);
+  assert.equal(tjusta.findings[0].level, 'known');
+  assert.match(tjusta.findings[0].evidence, /benchmark-r3\.json$/);
+  const landmark = tjusta.findings.find(row => row.feature === 'hole-03-east-green');
+  assert.equal(landmark.observed.ok, true);
+  assert.match(landmark.text, /Registered: tree-tjusta-009282 at 0\.79 m/);
+  /* The round the retained decision scored still reads as failed, with no exception of its own. */
+  const held = treeFinding('tjusta', treeFacts('tjusta', undefined, { round: 'r2' }));
+  assert.match(held.text, /r2: precision 0\.908, recall 0\.725 on 109 unseen crowns.*gate missed.*no exception/);
+  assert.equal(held.level, 'broken'); // a readiness row reads a broken finding as failed
+  assert.match(held.evidence, /benchmark-r2\.json$/);
   assert.match(treeFinding('example', null).text, /automatic trees/);
   assert.equal(bro.ready, true);
   assert.match(bro.findings[0].text, /0\.784.*0\.807.*166.*gate missed/);

@@ -486,6 +486,8 @@ export function planV2Vegetation(loaded, {
             species: pickSpecies(hash01(ce, cn, 16 + k * 5), x, y, z),
             kind: 'stand',
             id: null,
+            /* a reviewed cell's representative: one of the many that draw a wood to its measured cover */
+            ...(reviewed ? { canopyFill: true } : null),
           });
           standTrees++;
         }

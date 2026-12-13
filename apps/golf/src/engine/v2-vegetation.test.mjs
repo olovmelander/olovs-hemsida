@@ -345,6 +345,18 @@ describe('stand trees, drawn at their tops in a reviewed wood', () => {
     expect(reviewed.slice(0, machine.length).map(tree => [tree.x, tree.z, tree.radius])).toEqual(machine.map(tree => [tree.x, tree.z, tree.radius]));
   });
 
+  it('marks a reviewed cell\'s representatives as the wood\'s fill, and no other tree', () => {
+    const reviewed = stand(STAND_FLAG_MEASURED | STAND_FLAG_REVIEWED);
+    expect(reviewed.length).toBeGreaterThan(0);
+    expect(reviewed.every(tree => tree.canopyFill === true)).toBe(true);
+    expect(stand(STAND_FLAG_MEASURED).some(tree => 'canopyFill' in tree)).toBe(false);
+    const measured = planV2Vegetation({ tiles: [{ id: 't', bounds: { minEasting: 0, maxNorthing: 0 }, objects: [
+      { class: 'tree', id: 'tree-x-000001', easting: 4, northing: -4, heightRH2000: 1, objectHeightMetres: 12, radiusMetres: 3, headingDegrees: 0 },
+    ] }] }, { mapper: { toWorld: (e, n) => [e, -n] }, groundHeightAt: () => 1 }).instances;
+    expect(measured).toHaveLength(1);
+    expect('canopyFill' in measured[0]).toBe(false);
+  });
+
   it('keeps an unreviewed stand at its surface mean', () => {
     const machine = stand(STAND_FLAG_MEASURED);
     expect(machine.length).toBeGreaterThan(0);

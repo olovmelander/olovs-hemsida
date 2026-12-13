@@ -79,6 +79,13 @@ this guide or the current production workflow.
   brings a tree off the corridor that near, so those views still switch nothing. A
   Hero-to-Full band by pixels inside the corridor was tried the same day and
   removed: it drew two thirds of a tee view's Hero trees as Full.
+  Since 13 December a wood's fill is never Hero by its place: a reviewed stand's
+  representatives (`canopyFill`, the many trees that draw a wood to its measured
+  cover; only Tjusta has them) draw as band B's Full model inside band A too,
+  and a tree measured one by one keeps Hero (`standFillBands`,
+  `?fillbands=before`). As Hero they doubled a wooded hole's frame. It is place
+  and what the tree is, fixed for the visit; see
+  [the wood's fill](docs/tree-fill-tier-2026-12-13.md).
   The catalogue is the realistic one (owner request, 4 November; `?treeset=v1`
   is the painted before), and Visby has its own of each, for its coastal pine.
   Low quality
