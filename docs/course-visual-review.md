@@ -30,7 +30,18 @@ node packages/course-workflow/visual-review.mjs --ground GROUND --resolve 'SHEET
 node packages/course-workflow/visual-review.mjs --ground GROUND --fault 'SHEET=The observation and what is needed to examine it.' --needs-data path/to/source.json --next 'Identify the required survey or photograph and the local feature.'
 ```
 
-If both types of observation use the same sheet, pass `--kind doubts` or `--kind cannotTell`. An edited candidate receives fresh pictures and an independent look. An unchanged prepared file can retain its pictures when only its bake identity is refreshed. CI selects changed advisory grounds as well as added grounds. A general change to shared drawing code selects the importing grounds. The tested measured-mat renderer change selects grounds whose old or new vectors use that rendering. CI identifies that edit by the exact changed range code with its surrounding context. Unrelated movement elsewhere in the file retains its scope. An additional change in the same diff requests a fresh review from all importers.
+If both types of observation use the same sheet, pass `--kind doubts` or `--kind cannotTell`. An edited candidate receives fresh pictures and an independent look. An unchanged prepared file can retain its pictures when only its bake identity is refreshed. CI selects changed advisory grounds as well as added grounds. A general change to shared drawing code selects the reference grounds (see "Which grounds a change sends for review"). The tested measured-mat renderer change selects grounds whose old or new vectors use that rendering. CI identifies that edit by the exact changed range code with its surrounding context. Unrelated movement elsewhere in the file retains its scope. An additional change in the same diff is an ordinary shared change.
+
+## Which grounds a change sends for review
+
+Owner's decision of 13 December 2026: a course that changed itself needs its own review, and a change to what every course shares is reviewed on two or three reference courses, not on all twelve. Until then every shared change asked for a current verdict on every ground, eight of which have no production profile, and nothing reached the live site from 6 December.
+
+`visualChanges` in `packages/course-workflow/visual-impact.mjs` reads the change since the base and sorts each ground's reasons in two:
+
+- **The ground itself changed** (`own`): its course model (a pack or manifest checksum), its dated review photo, its facility record or the map's copy of its buildings, its map pictures (a water, forest or shore picture whose bytes moved), or a module only it runs. That ground needs a current verdict.
+- **Only what every course shares changed** (`shared`): code every course runs, the map's code and styles, the tree catalogue, and what follows from them on an unchanged course. That is its prepared scatter, water, vista and tint baked again, and the `rules` stamp on its map-land record. The reference grounds need a current verdict: `VISUAL_REFERENCE_GROUNDS` in `check-new.mjs`, today Tjusta, Johannesberg and Puttom, each with a production profile so that its pictures can be drawn.
+
+The cost is stated plainly: a shared change that happens to alter one other ground alone is not seen by a reviewer before it ships. None of the three references is a coast or a ground built from the laser alone, so add Visby when it has a production profile. A new course, a change to a tree placement decision, and the measured-mat edit that names the grounds it draws on are held as before.
 
 ## Measured render comparisons
 

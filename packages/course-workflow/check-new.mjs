@@ -2,12 +2,18 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { assertWorkflow } from './standard.mjs';
 import { readJson, safePath } from './io.mjs';
-import { changedVisualGrounds } from './visual-impact.mjs';
+import { visualChanges } from './visual-impact.mjs';
 import { retainedPlacements, preservesPlacements } from './tree-admission.mjs';
 import { releaseCheck } from './release.mjs';
 import { admitAdvisory } from './visual-review.mjs';
 
-export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, checkAcceptance = admitAdvisory } = {}) {
+/* The grounds on which a change to the shared game is reviewed (owner's decision, 13 December 2026: a course
+   changed itself needs its own review, a change to what every course shares is checked on two or three reference
+   courses, not all twelve). Each has a production profile, so its pictures can be drawn and looked at blind.
+   None is a coast or a ground built from the laser alone: add Visby when it has a profile. */
+export const VISUAL_REFERENCE_GROUNDS = Object.freeze(['tjusta', 'johannesberg', 'puttom']);
+
+export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, checkAcceptance = admitAdvisory, referenceGrounds = VISUAL_REFERENCE_GROUNDS } = {}) {
   if (!/^[a-f0-9]{40}$/.test(baseRef || '')) throw new Error('--base-ref must be a resolved full commit SHA');
   const baseRead = p => JSON.parse(execFileSync('git', ['show', `${baseRef}:${p}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024 }));
   const previous = baseRead('apps/golf/public/courses/v2-index.json');
@@ -35,7 +41,13 @@ export function checkNewCourses(root, baseRef, { checkRelease = releaseCheck, ch
     if(!before||before.manifest?.sha256!==entry.manifest?.sha256 || bySlug.get(entry.slug)?.sha256!==meta?.sha256)required.add(entry.groundId);
   }
   for(const entry of previous.courses)if(!current.courses.some(c=>c.slug===entry.slug) && current.courses.some(c=>c.groundId===entry.groundId))required.add(entry.groundId);
-  for(const ground of changedVisualGrounds(root,baseRef,current,currentPlayer,previousPlayer))required.add(ground);
+  const visual = visualChanges(root, baseRef, current, currentPlayer, previousPlayer);
+  for (const ground of visual.own) required.add(ground);
+  if (visual.shared.size) {
+    const references = referenceGrounds.filter(id => current.courses.some(c => c.groundId === id));
+    for (const ground of references) required.add(ground);
+    if (!references.length) results.push({ groundId: null, ready: false, errors: ['what every course shares changed, and no reference ground is published to review it on'] });
+  }
   for (const c of currentPlayer.courses.filter(c => !oldPlayerSlugs.has(c.slug))) {
     const entry = current.courses.find(e => e.slug === c.slug);
     if (entry) required.add(entry.groundId);
