@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "ground": "johannesberg",
+  "observedOn": "2026-12-13",
+  "question": "Why do the nine's 1st and 4th show open ground with scattered trees where the June 2025 photo shows dense woodland?",
+  "trigger": "First blind look of 13 December: the nine's 1st and 4th (overhead, approach and phone panels) show bare tan ground with a few birches where the dated photo shows forest against the greens.",
+  "finding": "The ground was clear-felled in or just before spring 2021 and has grown back since. Lantmäteriet's only laser flight over the ground (campaign 21C039, 17 April 2021) measured the felled ground: inside the windows below, 94% and 76% of the canopy model lies under 0.5 m. The April 2021 photo, flown the same spring, shows the same: stumps, slash and a few retained pines whose long shadows cross bare ground. The June 2025 photo shows a dense young stand over the same ground, closed against the 4th green's north and east sides and north of the 1st green. The trees drawn there are the retained ones the laser measured; the young stand has no measured height.",
+  "windows": [
+    {
+      "id": "nine-4-green-north-and-east",
+      "bboxEpsg3006": [678740, 6626180, 678860, 6626280],
+      "laserCanopyShare2021": { "under0.5m": 0.939, "0.5to3m": 0.017, "3to10m": 0.021, "over10m": 0.024 },
+      "april2021Photo": "clear-fell: stumps and slash, a few retained pines",
+      "june2025Photo": "dense young stand, closed against the green's north and east edges"
+    },
+    {
+      "id": "nine-1-green-north",
+      "bboxEpsg3006": [678830, 6626185, 678930, 6626260],
+      "laserCanopyShare2021": { "under0.5m": 0.755, "0.5to3m": 0.058, "3to10m": 0.123, "over10m": 0.064 },
+      "april2021Photo": "clear-fell with retained pines; an older stand stays standing at its eastern edge",
+      "june2025Photo": "dense young stand north of the green, joined to the older stand"
+    }
+  ],
+  "heightSources": {
+    "laser": "Only the April 2021 campaign covers the ground (laser-campaigns.json; Lantmäteriet's STAC searched again on 13 December 2026: no newer campaign).",
+    "photoSurfaceModel": "Lantmäteriet's photo-matched surface model of the June 2025 flight exists but is fee-based; the owner declined to buy it on 7 December 2026.",
+    "excluded": "Skogsstyrelsen's data is never used on this project."
+  },
+  "sources": [
+    { "path": "geo_data/course-v2/johannesberg/acquisition/laser-campaigns.json", "sha256": "9ab377a369556282725d1eb7a78e154f25db5adc2cafdf49385f3d9026d0ef2c" },
+    { "path": "geo_data/course-v2/johannesberg/reference/lm-ortho-acquisition-2026-09-09.json", "sha256": "420925586abae39c54f8ece89af990bafe5e5794b613beeb19e163bc54032a3e" },
+    { "path": "geo_data/course-v2/johannesberg/vegetation/canopy-evidence.json", "sha256": "bb3097c8e0b36f6d4d402b692b328ff7e892fb736509f2efba6f5479cb2a0998" }
+  ],
+  "decision": "Not drawn as woodland: no height is measured for the young stand, and inventing one would put trees of a guessed height beside two greens. Tjusta's regrowth is held the same way.",
+  "next": "Draw the young stand when a free height source flown after 2021 covers it (Lantmäteriet's next laser flight over the ground), or when the owner decides a rule that draws young regrowth from the 2025 photo alone."
+}

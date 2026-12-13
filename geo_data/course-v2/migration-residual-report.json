@@ -294,7 +294,7 @@
         "status": "horizontal-seed-only-pending-independent-control",
         "source": "legacyFrame.originWgs84"
       },
-      "coordinatePairCount": 18661,
+      "coordinatePairCount": 19035,
       "outsideCourseVicinity5km": 486,
       "scopes": {
         "playingGeometry": {
@@ -333,88 +333,88 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 18175,
+          "coordinatePairCount": 18549,
           "directFrameDelta": {
-            "count": 18175,
+            "count": 18549,
             "biasMetres": {
-              "x": -9.737185,
-              "z": 9.297286
+              "x": -9.971905,
+              "z": 9.020872
             },
-            "rmseMetres": 89.069558,
-            "p50Metres": 52.057872,
-            "p95Metres": 189.916696,
-            "p99Metres": 227.624049,
+            "rmseMetres": 88.267405,
+            "p50Metres": 50.701574,
+            "p95Metres": 188.301216,
+            "p99Metres": 227.310571,
             "maxMetres": 248.123971
           },
           "bestFitSimilarity": {
-            "scale": 1.001481999,
-            "rotationDegrees": -2.755988891,
+            "scale": 1.001481435,
+            "rotationDegrees": -2.755936737,
             "translationMetres": {
-              "x": -0.20325,
-              "z": -0.036503
+              "x": -0.197662,
+              "z": -0.029616
             },
             "residuals": {
-              "count": 18175,
+              "count": 18549,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 1.799615,
-              "p50Metres": 0.898134,
-              "p95Metres": 3.798908,
-              "p99Metres": 6.686014,
-              "maxMetres": 8.648805
+              "rmseMetres": 1.783025,
+              "p50Metres": 0.827506,
+              "p95Metres": 3.737694,
+              "p99Metres": 6.667559,
+              "maxMetres": 8.653128
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 18661,
+          "coordinatePairCount": 19035,
           "directFrameDelta": {
-            "count": 18661,
+            "count": 19035,
             "biasMetres": {
-              "x": -6.043812,
-              "z": 3.103086
+              "x": -6.345106,
+              "z": 2.955433
             },
-            "rmseMetres": 98.196469,
-            "p50Metres": 54.277602,
-            "p95Metres": 211.425623,
-            "p99Metres": 276.326271,
+            "rmseMetres": 97.3157,
+            "p50Metres": 52.54741,
+            "p95Metres": 210.344655,
+            "p99Metres": 276.13358,
             "maxMetres": 301.313237
           },
           "bestFitSimilarity": {
-            "scale": 1.001643238,
-            "rotationDegrees": -2.772530783,
+            "scale": 1.001641906,
+            "rotationDegrees": -2.772484751,
             "translationMetres": {
-              "x": 0.049134,
-              "z": -0.17319
+              "x": 0.052029,
+              "z": -0.162134
             },
             "residuals": {
-              "count": 18661,
+              "count": 19035,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 2.236305,
-              "p50Metres": 0.929433,
-              "p95Metres": 5.305739,
-              "p99Metres": 7.763437,
-              "maxMetres": 9.207914
+              "rmseMetres": 2.216318,
+              "p50Metres": 0.89856,
+              "p95Metres": 5.229452,
+              "p99Metres": 7.748672,
+              "maxMetres": 9.219455
             }
           }
         }
       },
       "report": {
         "path": "geo_data/course-v2/johannesberg/migration/residual-report.json",
-        "sha256": "eb2eee55b7e55cadc4e4340d68a7b3308fafd38571a61e7fe2b7eba77b4c98f6"
+        "sha256": "039e8d6f3dcba7ba252eb95c0895df48d964df617999f701140bb35e26de6e7b"
       },
       "outputs": [
         {
           "path": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
-          "sha256": "a859c9802ae63fce8883d5f5b37f24a05af9a83d36bfec77b0636089f9750d38"
+          "sha256": "c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993"
         },
         {
           "path": "geo_data/course-v2/johannesberg/migration/nine-course-model.epsg3006.json",
-          "sha256": "21951592165da6d76a769dd22ca19f9b485b245b8a25f6fa3c9b228d529d3597"
+          "sha256": "923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93"
         }
       ]
     },

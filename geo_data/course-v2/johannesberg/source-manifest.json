@@ -320,7 +320,7 @@
       "id": "legacy-course-model",
       "kind": "composite",
       "path": "johannesbergbuild/course-model.json",
-      "sha256": "57c71e646de6ca0ef736e4f6467ce641f432e8df76e1f3f2f4c145ae4a6cf083",
+      "sha256": "7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -395,7 +395,7 @@
       "id": "legacy-nine-course-model",
       "kind": "composite",
       "path": "johannesberg9build/course-model.json",
-      "sha256": "cb48a6b1c9ea0bb1543b18a67210e81e19797e889da1c6e4b5a440608018b902",
+      "sha256": "230b86a47510fdfba3ffef2fb166c04b3b0ac3d5cac6a567d1b66427fcb6a3e6",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -422,7 +422,7 @@
       "id": "migration-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
-      "sha256": "a859c9802ae63fce8883d5f5b37f24a05af9a83d36bfec77b0636089f9750d38",
+      "sha256": "c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -436,7 +436,7 @@
       "id": "migration-nine-course-model-epsg3006",
       "kind": "composite",
       "path": "geo_data/course-v2/johannesberg/migration/nine-course-model.epsg3006.json",
-      "sha256": "21951592165da6d76a769dd22ca19f9b485b245b8a25f6fa3c9b228d529d3597",
+      "sha256": "923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",
@@ -450,7 +450,7 @@
       "id": "migration-residual-report",
       "kind": "control",
       "path": "geo_data/course-v2/johannesberg/migration/residual-report.json",
-      "sha256": "eb2eee55b7e55cadc4e4340d68a7b3308fafd38571a61e7fe2b7eba77b4c98f6",
+      "sha256": "039e8d6f3dcba7ba252eb95c0895df48d964df617999f701140bb35e26de6e7b",
       "derivedFrom": [
         "terrarium-legacy",
         "osm-legacy",

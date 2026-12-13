@@ -23,7 +23,7 @@
   "independentControlAnchors": 0,
   "canonicalOriginPromoted": false,
   "aggregate": {
-    "coordinatePairCount": 18661,
+    "coordinatePairCount": 19035,
     "outsideCourseVicinity5km": 486,
     "scopes": {
       "playingGeometry": {
@@ -62,72 +62,72 @@
         }
       },
       "courseVicinity5km": {
-        "coordinatePairCount": 18175,
+        "coordinatePairCount": 18549,
         "directFrameDelta": {
-          "count": 18175,
+          "count": 18549,
           "biasMetres": {
-            "x": -9.737185,
-            "z": 9.297286
+            "x": -9.971905,
+            "z": 9.020872
           },
-          "rmseMetres": 89.069558,
-          "p50Metres": 52.057872,
-          "p95Metres": 189.916696,
-          "p99Metres": 227.624049,
+          "rmseMetres": 88.267405,
+          "p50Metres": 50.701574,
+          "p95Metres": 188.301216,
+          "p99Metres": 227.310571,
           "maxMetres": 248.123971
         },
         "bestFitSimilarity": {
-          "scale": 1.001481999,
-          "rotationDegrees": -2.755988891,
+          "scale": 1.001481435,
+          "rotationDegrees": -2.755936737,
           "translationMetres": {
-            "x": -0.20325,
-            "z": -0.036503
+            "x": -0.197662,
+            "z": -0.029616
           },
           "residuals": {
-            "count": 18175,
+            "count": 18549,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 1.799615,
-            "p50Metres": 0.898134,
-            "p95Metres": 3.798908,
-            "p99Metres": 6.686014,
-            "maxMetres": 8.648805
+            "rmseMetres": 1.783025,
+            "p50Metres": 0.827506,
+            "p95Metres": 3.737694,
+            "p99Metres": 6.667559,
+            "maxMetres": 8.653128
           }
         }
       },
       "allInventoriedGeometry": {
-        "coordinatePairCount": 18661,
+        "coordinatePairCount": 19035,
         "directFrameDelta": {
-          "count": 18661,
+          "count": 19035,
           "biasMetres": {
-            "x": -6.043812,
-            "z": 3.103086
+            "x": -6.345106,
+            "z": 2.955433
           },
-          "rmseMetres": 98.196469,
-          "p50Metres": 54.277602,
-          "p95Metres": 211.425623,
-          "p99Metres": 276.326271,
+          "rmseMetres": 97.3157,
+          "p50Metres": 52.54741,
+          "p95Metres": 210.344655,
+          "p99Metres": 276.13358,
           "maxMetres": 301.313237
         },
         "bestFitSimilarity": {
-          "scale": 1.001643238,
-          "rotationDegrees": -2.772530783,
+          "scale": 1.001641906,
+          "rotationDegrees": -2.772484751,
           "translationMetres": {
-            "x": 0.049134,
-            "z": -0.17319
+            "x": 0.052029,
+            "z": -0.162134
           },
           "residuals": {
-            "count": 18661,
+            "count": 19035,
             "biasMetres": {
               "x": 0,
               "z": 0
             },
-            "rmseMetres": 2.236305,
-            "p50Metres": 0.929433,
-            "p95Metres": 5.305739,
-            "p99Metres": 7.763437,
-            "maxMetres": 9.207914
+            "rmseMetres": 2.216318,
+            "p50Metres": 0.89856,
+            "p95Metres": 5.229452,
+            "p99Metres": 7.748672,
+            "maxMetres": 9.219455
           }
         }
       }
@@ -137,13 +137,13 @@
     {
       "source": {
         "path": "johannesbergbuild/course-model.json",
-        "sha256": "57c71e646de6ca0ef736e4f6467ce641f432e8df76e1f3f2f4c145ae4a6cf083"
+        "sha256": "7887451493f68b2775bd50eb755b19065b6c96cf19f6ad8febd9b0c8db7f40b7"
       },
       "output": {
         "path": "geo_data/course-v2/johannesberg/migration/course-model.epsg3006.json",
-        "sha256": "a859c9802ae63fce8883d5f5b37f24a05af9a83d36bfec77b0636089f9750d38"
+        "sha256": "c62ea24ed1897d526fa0b54766c939d3622d129698eeac31a318a6844464d993"
       },
-      "coordinatePairCount": 9482,
+      "coordinatePairCount": 9669,
       "ignoredMetadataPairCount": 87,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].c": 26,
@@ -170,50 +170,50 @@
         "scenery.bunkers.[].[]": 22,
         "scenery.fairways.[].[]": 463,
         "scenery.greens.[].[]": 196,
+        "scenery.mappedFeatures.[].rings.[].[]": 109,
         "scenery.practiceGreens.[].[]": 23,
         "scenery.range.[].[]": 42,
         "scenery.rangeFacilities.bays.[]": 2,
         "scenery.tees.[].[]": 111,
         "streams.[].line.[]": 62,
         "surround.clearfells.[].[]": 25,
-        "surround.yard.[]": 7,
         "vegetation.forest.[].[]": 1648,
-        "vegetation.rock.[].[]": 6,
+        "vegetation.rock.[].[]": 91,
         "vegetation.sand.[].[]": 12,
         "vegetation.wetland.[].[]": 49,
         "vegetation.wood.[].[]": 6,
         "water.[].ring.[]": 415
       },
       "directFrameDelta": {
-        "count": 9482,
+        "count": 9669,
         "biasMetres": {
-          "x": -5.499852,
-          "z": 2.787287
+          "x": -5.806945,
+          "z": 2.648055
         },
-        "rmseMetres": 97.426301,
-        "p50Metres": 52.76257,
-        "p95Metres": 210.538675,
-        "p99Metres": 276.167693,
+        "rmseMetres": 96.567567,
+        "p50Metres": 51.338348,
+        "p95Metres": 209.827772,
+        "p99Metres": 275.884312,
         "maxMetres": 301.313237
       },
       "bestFitSimilarity": {
-        "scale": 1.001643011,
-        "rotationDegrees": -2.772476933,
+        "scale": 1.001641639,
+        "rotationDegrees": -2.772431581,
         "translationMetres": {
-          "x": 0.049686,
-          "z": -0.176864
+          "x": 0.052531,
+          "z": -0.165911
         },
         "residuals": {
-          "count": 9482,
+          "count": 9669,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 2.218729,
-          "p50Metres": 0.902441,
-          "p95Metres": 5.229605,
-          "p99Metres": 7.741826,
-          "maxMetres": 9.211146
+          "rmseMetres": 2.19926,
+          "p50Metres": 0.88043,
+          "p95Metres": 5.174221,
+          "p99Metres": 7.722774,
+          "maxMetres": 9.222707
         }
       },
       "scopes": {
@@ -253,72 +253,72 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 9239,
+          "coordinatePairCount": 9426,
           "directFrameDelta": {
-            "count": 9239,
+            "count": 9426,
             "biasMetres": {
-              "x": -9.118355,
-              "z": 8.871609
+              "x": -9.361579,
+              "z": 8.608082
             },
-            "rmseMetres": 88.356028,
-            "p50Metres": 50.835099,
-            "p95Metres": 188.546725,
-            "p99Metres": 227.32789,
+            "rmseMetres": 87.574735,
+            "p50Metres": 49.60298,
+            "p95Metres": 186.973445,
+            "p99Metres": 227.196572,
             "maxMetres": 248.123971
           },
           "bestFitSimilarity": {
-            "scale": 1.001482154,
-            "rotationDegrees": -2.756024911,
+            "scale": 1.001481527,
+            "rotationDegrees": -2.755972888,
             "translationMetres": {
-              "x": -0.194673,
-              "z": -0.042928
+              "x": -0.18934,
+              "z": -0.036033
             },
             "residuals": {
-              "count": 9239,
+              "count": 9426,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 1.785848,
-              "p50Metres": 0.84082,
-              "p95Metres": 3.734193,
-              "p99Metres": 6.653899,
-              "maxMetres": 8.635064
+              "rmseMetres": 1.769674,
+              "p50Metres": 0.8004,
+              "p95Metres": 3.690189,
+              "p99Metres": 6.621899,
+              "maxMetres": 8.639769
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 9482,
+          "coordinatePairCount": 9669,
           "directFrameDelta": {
-            "count": 9482,
+            "count": 9669,
             "biasMetres": {
-              "x": -5.499852,
-              "z": 2.787287
+              "x": -5.806945,
+              "z": 2.648055
             },
-            "rmseMetres": 97.426301,
-            "p50Metres": 52.76257,
-            "p95Metres": 210.538675,
-            "p99Metres": 276.167693,
+            "rmseMetres": 96.567567,
+            "p50Metres": 51.338348,
+            "p95Metres": 209.827772,
+            "p99Metres": 275.884312,
             "maxMetres": 301.313237
           },
           "bestFitSimilarity": {
-            "scale": 1.001643011,
-            "rotationDegrees": -2.772476933,
+            "scale": 1.001641639,
+            "rotationDegrees": -2.772431581,
             "translationMetres": {
-              "x": 0.049686,
-              "z": -0.176864
+              "x": 0.052531,
+              "z": -0.165911
             },
             "residuals": {
-              "count": 9482,
+              "count": 9669,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 2.218729,
-              "p50Metres": 0.902441,
-              "p95Metres": 5.229605,
-              "p99Metres": 7.741826,
-              "maxMetres": 9.211146
+              "rmseMetres": 2.19926,
+              "p50Metres": 0.88043,
+              "p95Metres": 5.174221,
+              "p99Metres": 7.722774,
+              "maxMetres": 9.222707
             }
           }
         }
@@ -327,13 +327,13 @@
     {
       "source": {
         "path": "johannesberg9build/course-model.json",
-        "sha256": "cb48a6b1c9ea0bb1543b18a67210e81e19797e889da1c6e4b5a440608018b902"
+        "sha256": "230b86a47510fdfba3ffef2fb166c04b3b0ac3d5cac6a567d1b66427fcb6a3e6"
       },
       "output": {
         "path": "geo_data/course-v2/johannesberg/migration/nine-course-model.epsg3006.json",
-        "sha256": "21951592165da6d76a769dd22ca19f9b485b245b8a25f6fa3c9b228d529d3597"
+        "sha256": "923d27b2699cdcc896173c8b02144c3d7fee0112bd4978a14fc4498ba87b4a93"
       },
-      "coordinatePairCount": 9179,
+      "coordinatePairCount": 9366,
       "ignoredMetadataPairCount": 63,
       "coordinatePathCounts": {
         "holes.[].bunkers.[].c": 1,
@@ -359,50 +359,50 @@
         "scenery.bunkers.[].[]": 470,
         "scenery.fairways.[].[]": 892,
         "scenery.greens.[].[]": 451,
+        "scenery.mappedFeatures.[].rings.[].[]": 109,
         "scenery.practiceGreens.[].[]": 23,
         "scenery.range.[].[]": 42,
         "scenery.rangeFacilities.bays.[]": 2,
         "scenery.tees.[].[]": 551,
         "streams.[].line.[]": 62,
         "surround.clearfells.[].[]": 25,
-        "surround.yard.[]": 7,
         "vegetation.forest.[].[]": 1648,
-        "vegetation.rock.[].[]": 6,
+        "vegetation.rock.[].[]": 91,
         "vegetation.sand.[].[]": 12,
         "vegetation.wetland.[].[]": 49,
         "vegetation.wood.[].[]": 6,
         "water.[].ring.[]": 415
       },
       "directFrameDelta": {
-        "count": 9179,
+        "count": 9366,
         "biasMetres": {
-          "x": -6.605728,
-          "z": 3.42931
+          "x": -6.900676,
+          "z": 3.272755
         },
-        "rmseMetres": 98.985768,
-        "p50Metres": 55.459896,
-        "p95Metres": 212.020375,
-        "p99Metres": 276.451592,
+        "rmseMetres": 98.082049,
+        "p50Metres": 54.007016,
+        "p95Metres": 211.205915,
+        "p99Metres": 276.317723,
         "maxMetres": 301.313237
       },
       "bestFitSimilarity": {
-        "scale": 1.001643484,
-        "rotationDegrees": -2.772583793,
+        "scale": 1.001642192,
+        "rotationDegrees": -2.77253708,
         "translationMetres": {
-          "x": 0.048583,
-          "z": -0.169399
+          "x": 0.05153,
+          "z": -0.158236
         },
         "residuals": {
-          "count": 9179,
+          "count": 9366,
           "biasMetres": {
             "x": 0,
             "z": 0
           },
-          "rmseMetres": 2.254308,
-          "p50Metres": 0.95437,
-          "p95Metres": 5.344479,
-          "p99Metres": 7.764164,
-          "maxMetres": 9.204779
+          "rmseMetres": 2.233782,
+          "p50Metres": 0.915725,
+          "p95Metres": 5.302018,
+          "p99Metres": 7.760222,
+          "maxMetres": 9.216297
         }
       },
       "scopes": {
@@ -442,72 +442,72 @@
           }
         },
         "courseVicinity5km": {
-          "coordinatePairCount": 8936,
+          "coordinatePairCount": 9123,
           "directFrameDelta": {
-            "count": 8936,
+            "count": 9123,
             "biasMetres": {
-              "x": -10.376999,
-              "z": 9.737396
+              "x": -10.602501,
+              "z": 9.447371
             },
-            "rmseMetres": 89.801321,
-            "p50Metres": 53.583152,
-            "p95Metres": 190.746154,
-            "p99Metres": 228.046828,
+            "rmseMetres": 88.977416,
+            "p50Metres": 51.931811,
+            "p95Metres": 189.654494,
+            "p99Metres": 227.51845,
             "maxMetres": 248.123971
           },
           "bestFitSimilarity": {
-            "scale": 1.001481841,
-            "rotationDegrees": -2.755946921,
+            "scale": 1.001481344,
+            "rotationDegrees": -2.755894754,
             "translationMetres": {
-              "x": -0.212153,
-              "z": -0.029834
+              "x": -0.206294,
+              "z": -0.022957
             },
             "residuals": {
-              "count": 8936,
+              "count": 9123,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 1.813673,
-              "p50Metres": 0.948065,
-              "p95Metres": 3.840171,
-              "p99Metres": 6.706871,
-              "maxMetres": 8.663392
+              "rmseMetres": 1.796652,
+              "p50Metres": 0.882271,
+              "p95Metres": 3.803961,
+              "p99Metres": 6.700894,
+              "maxMetres": 8.667303
             }
           }
         },
         "allInventoriedGeometry": {
-          "coordinatePairCount": 9179,
+          "coordinatePairCount": 9366,
           "directFrameDelta": {
-            "count": 9179,
+            "count": 9366,
             "biasMetres": {
-              "x": -6.605728,
-              "z": 3.42931
+              "x": -6.900676,
+              "z": 3.272755
             },
-            "rmseMetres": 98.985768,
-            "p50Metres": 55.459896,
-            "p95Metres": 212.020375,
-            "p99Metres": 276.451592,
+            "rmseMetres": 98.082049,
+            "p50Metres": 54.007016,
+            "p95Metres": 211.205915,
+            "p99Metres": 276.317723,
             "maxMetres": 301.313237
           },
           "bestFitSimilarity": {
-            "scale": 1.001643484,
-            "rotationDegrees": -2.772583793,
+            "scale": 1.001642192,
+            "rotationDegrees": -2.77253708,
             "translationMetres": {
-              "x": 0.048583,
-              "z": -0.169399
+              "x": 0.05153,
+              "z": -0.158236
             },
             "residuals": {
-              "count": 9179,
+              "count": 9366,
               "biasMetres": {
                 "x": 0,
                 "z": 0
               },
-              "rmseMetres": 2.254308,
-              "p50Metres": 0.95437,
-              "p95Metres": 5.344479,
-              "p99Metres": 7.764164,
-              "maxMetres": 9.204779
+              "rmseMetres": 2.233782,
+              "p50Metres": 0.915725,
+              "p95Metres": 5.302018,
+              "p99Metres": 7.760222,
+              "maxMetres": 9.216297
             }
           }
         }
