@@ -46,7 +46,7 @@
     "reviewed": {
       "candidates": {
         "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates.csv",
-        "sha256": "6f5630d671852ea03d294390bd574830af01b8a1c08065a8acb3095a6f963499"
+        "sha256": "8dec3f2c4c4bce1f572cfc1eaa026c47178c3b5d12f6257100899589cda1a532"
       },
       "residualChm": {
         "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-chm-050.bin",
@@ -54,7 +54,7 @@
       },
       "residualLabels": {
         "path": "tjustabuild/cache/trees-2026-12-06/rasters/residual-labels-050.bin",
-        "sha256": "0849cacfd6a310eee8d01107851cf00b5aae3461bde6cbce328873c31b5f6515"
+        "sha256": "cdaf53b92d42375cf65f784d6fe0584974c452201ed013d5c38bce21a66e2545"
       },
       "scope": [
         668106.5,

@@ -36,12 +36,13 @@ test('every walkthrough is current with the records it is written from, and has 
 
 test('a tree sitting describes the trees the published ground holds, never a candidates table', () => {
   const tjusta = groundFacts('tjusta'), bro = groundFacts('bro-hof');
-  /* Tjusta's reviewed trees are published since 13 December 2026, on the owner's exception: the gate stays missed. */
-  assert.equal(tjusta.trees.placed, 14019);
+  /* Tjusta's reviewed trees are published since 13 December 2026, on the owner's exception: the gate stays missed.
+     The tree check of 13 December drew 19 more and removed 3. */
+  assert.equal(tjusta.trees.placed, 14035);
   assert.equal(tjusta.trees.placed, tjusta.trees.population.reviewed);
   assert.equal(tjusta.trees.gate, false);
   assert.equal(tjusta.trees.exception.decidedOn, '2026-12-12');
-  assert.match(blocks(tjusta).get('summary'), /14,019 placed one by one/);
+  assert.match(blocks(tjusta).get('summary'), /14,035 placed one by one/);
   assert.doesNotMatch(blocks(tjusta).get('summary'), /published trees are automatic/);
   assert.equal(bro.trees.placed, 15199);
   assert.equal(bro.trees.population.individualRecords, 17697);

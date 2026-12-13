@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-check",
+ "groundId": "tjusta",
+ "round": "r3",
+ "attempt": 1,
+ "checkedOn": "2026-12-13",
+ "gate": {
+  "id": "tree-check",
+  "drawnThatStand": 0.9,
+  "standingThatAreDrawn": 0.9,
+  "status": "PASS",
+  "reasons": [],
+  "measured": {
+   "drawnThatStand": 0.954,
+   "standingThatAreDrawn": 0.991,
+   "drawnThatStandAtWorst": 0.775,
+   "standingThatAreDrawnAtWorst": 0.94,
+   "drawnSettled": 65,
+   "drawnSheets": 80,
+   "heldStanding": 25,
+   "heldSheets": 424,
+   "drawnPopulation": 2767
+  }
+ },
+ "sources": {
+  "laser": "2021-04-17",
+  "leafOff": "2021-04-18",
+  "presence": "2025-06-14"
+ },
+ "population": {
+  "drawn": 2767,
+  "held": 424,
+  "earlier": {
+   "absent": 167,
+   "unclear": 17,
+   "not-tree": 25,
+   "structure": 15
+  },
+  "unreadable": 0,
+  "otherDrawn": 82
+ },
+ "sample": {
+  "seed": 20261213,
+  "sheets": 504,
+  "batches": 11,
+  "keySha256": "0fbcc3f7a53d3d7f971f0bc9138081191cbf014a4b0f2c7c1d3d7f88d794982a"
+ },
+ "readings": {
+  "batch-1.json": "7f4d0c2c3011b333706a097767b9290663077e3ad97c1f4987d553eff041d055",
+  "batch-2.json": "897fa28450c4c65685fd92bad2989e42493bd67852502e0551289529af40c022",
+  "batch-3.json": "533a110643ef10033d04f4fa5ec2037e7caeda7267aeadc9b6fa9fc37cec2901",
+  "batch-4.json": "d46029a6c7a595b511e40ed054f79a695785de308600787bf2ddadaf17dee298",
+  "batch-5.json": "49f315f852d89f5263955dcee9c43dd2f237b248b47d075a804df2d054d9e3f4",
+  "batch-6.json": "c5d6d4567671375c0796ed1289795007d64169c5a385c2a86b5b527ad8a1ad1b",
+  "batch-7.json": "96d584afc2498a64817f6414e5b94a2f52fe81af4935ca89dc046db71e52f179",
+  "batch-8.json": "6df67a1ef3935fd130e327470f7e67bc123ae12f4b219da2a5c4cd6298f8ff25",
+  "batch-9.json": "018866df5c8c8abe9782e415102f4ada8c39f4a3dad7c9ea73effdd6facde7fd",
+  "batch-10.json": "3e78751cdb898c340ef34fe8f51792861a84edffcc1831c5343c027bfe5d5ae7",
+  "batch-11.json": "ce156d3c1133a3e593b686dbe2758c5aad8cc23f6cefb31b6005c6710703e42a"
+ },
+ "result": {
+  "drawnPopulation": 2767,
+  "drawn": {
+   "sheets": 80,
+   "settled": 65,
+   "stand": 62,
+   "absent": 3,
+   "notTree": 0
+  },
+  "held": {
+   "sheets": 424,
+   "settled": 298,
+   "stand": 25,
+   "absent": 254,
+   "notTree": 19,
+   "earlierUnsettled": 17
+  },
+  "sheets": 504,
+  "readersAgree": 413
+ },
+ "corrections": {
+  "found": {
+   "removed": 3,
+   "returned": 19,
+   "heldGone": 273
+  },
+  "leftToOwnRule": [
+   "tree-tjusta-035284"
+  ],
+  "needsLook": [
+   "tree-tjusta-012513",
+   "tree-tjusta-013033",
+   "tree-tjusta-012379",
+   "tree-tjusta-012007",
+   "tree-tjusta-012373"
+  ],
+  "entered": {
+   "removed": 3,
+   "returned": 19,
+   "heldGone": 273
+  },
+  "conflictsWithEarlierReview": []
+ },
+ "table": {
+  "read": {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates.csv",
+   "sha256": "6f5630d671852ea03d294390bd574830af01b8a1c08065a8acb3095a6f963499"
+  },
+  "released": {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/candidates.csv",
+   "sha256": "8dec3f2c4c4bce1f572cfc1eaa026c47178c3b5d12f6257100899589cda1a532"
+  }
+ }
+}

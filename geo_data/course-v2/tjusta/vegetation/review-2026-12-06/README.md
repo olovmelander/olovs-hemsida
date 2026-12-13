@@ -125,3 +125,37 @@ the fill as Hero, 17.7 now); see `release.finalGround.speedCorrection` and
 [the fill tier](../../../../../docs/tree-fill-tier-2026-12-13.md).
 
 The figures and their sources are in `woods-rule-development.json` (`release`, `freshSample`).
+
+### The tree check, 13 December 2026
+
+What a golfer sees: 19 more trees beside the holes, nearly all trees left standing after the
+thinning in the logged wood west of the course and two by the new road in the east, and three
+trees fewer where the 2025 photo shows them cut. 14,035 trees are placed one by one.
+
+The owner, asked "Want me to run the tree check on Tjusta and add the trees it finds?",
+answered "Tun the tree check!". The standard tree check
+([the workflow](../../../../../docs/tree-placement-workflow.md#the-tree-check)) was read on the
+published trees: 80 drawn trees beside play picked by seed and all 424 undecided held crowns
+beside play, 504 coded sheets, two blind readers a sheet. It passed on its first reading
+(`tree-check.json`):
+
+- 95.4% of the drawn trees stand (62 of 65 settled; 77.5% if every unsettled sheet counted
+  against the drawing);
+- 99.1% of the standing trees are drawn (94.0% if every unsettled held crown stood);
+- the readers agreed on 413 of 504 sheets.
+
+What both readers found is entered in `hold-review.json` (295 verdicts, no conflict with an
+earlier review): 3 drawn trees removed, 19 held crowns drawn, 273 held crowns recorded as
+felled (they were not drawn before either). A shore bush held on mapped water keeps its rule,
+and five held crowns of 22 to 23 m where a reader saw a small tree stay held for a person's
+look. The rebuilt `candidates.csv` changes exactly those rows and is tied to the result
+(`--confirm`). Shown that the owner's exception had to name the ground with these corrections,
+the owner answered "Do that!": `ownerExceptions[r3].releasedGround` names ground 693bd8b1.
+On the round's own scored plots that ground draws what the ground before it drew (2 matched,
+4 extra, 0 missed; the pinned player scores are 2, 6 and 0).
+
+The usage limit of the model the readers ran on stopped ten of them partway. Two had already
+written complete files; the other eight readings were made again by fresh readers on another
+model (batches 4, 6, 7, 8, 9 and 10), each file checked complete before the join.
+
+Left open: 1,919 held laser crowns away from play were read by nobody (was 2,211).

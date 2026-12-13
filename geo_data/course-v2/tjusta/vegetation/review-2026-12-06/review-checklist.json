@@ -18,7 +18,7 @@
     {
       "id": "held-out-gate",
       "who": "auto",
-      "question": "The 90% held-out gate passed, or the owner recorded an exception pinning this benchmark in trees.json.",
+      "question": "The 90% held-out gate passed, the tree check passed on these candidates, or the owner recorded an exception pinning this benchmark in trees.json.",
       "status": "excepted",
       "by": "owner",
       "on": "2026-12-12",
@@ -30,7 +30,7 @@
       "who": "auto",
       "question": "Every felling-screened crown has a verdict in felling-review.json.",
       "status": "done",
-      "on": "2026-12-12",
+      "on": "2026-12-13",
       "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/felling-review.json",
       "note": "{\"absent\":34,\"present\":13,\"unclear\":30,\"structure\":42}"
     },
@@ -49,7 +49,7 @@
       "who": "auto",
       "question": "Every pole-like crown (holds.poleLike) has a verdict in pole-review.json, or the hold is switched off and recorded as such.",
       "status": "done",
-      "on": "2026-12-12",
+      "on": "2026-12-13",
       "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pole-review.json",
       "note": "{\"not-tree\":52,\"unclear\":126,\"tree\":59}"
     },
@@ -58,7 +58,7 @@
       "who": "auto",
       "question": "Every crown held on a mapped building or with no presence vegetation has a verdict in hold-review.json (bank, present, absent, not-tree or unclear).",
       "status": "open",
-      "note": "2211 held crowns unreviewed: draw them with --only holds"
+      "note": "1919 held crowns unreviewed: draw them with --only holds"
     },
     {
       "id": "species-spot-check-photos",

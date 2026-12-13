@@ -3108,21 +3108,21 @@
     "sha256": "a163664702d9c91cf1fb538e2e4a699140bc61cf0bababf59965b09aa527da63"
    },
    "startup": {
-    "url": "grounds/tjusta/startup/manifest-9019e84f6f34d62d7969cdd5d4211177fe75ef143f7318fbdd3856444591d1f4.json",
+    "url": "grounds/tjusta/startup/manifest-5dfc84397caafaf0bcb9365b97a230395b981f9ca61230ae4b92868ee3ffcfe0.json",
     "bytes": 156112,
-    "sha256": "9019e84f6f34d62d7969cdd5d4211177fe75ef143f7318fbdd3856444591d1f4"
+    "sha256": "5dfc84397caafaf0bcb9365b97a230395b981f9ca61230ae4b92868ee3ffcfe0"
    },
    "preparedWater": {
-    "identity": "02e375ec4f9fdbea6b82dd425a2ae1e5c82689b8cdf463f7c6339e430bd5435d",
-    "url": "courses/tjusta/prepared/water-c28c90a0af45dd2d44ef36132c62b3d6a15fc38d8ec4aa47a527e3161cb5d14f.bin",
-    "bytes": 452444,
+    "identity": "0c96706849be05a408c886f3cb1da85456abd941156baaded829777d96c84581",
+    "url": "courses/tjusta/prepared/water-f577d819cc0dabf3d81b2ab1cf75a756a75f427a3acb275514a02afdfa7db8a8.bin",
+    "bytes": 452440,
     "decodedBytes": 63217125,
-    "sha256": "c28c90a0af45dd2d44ef36132c62b3d6a15fc38d8ec4aa47a527e3161cb5d14f",
-    "decodedSha256": "8b0e770d2dcb605eec946284e0f7f8bf1311b9e48b6ef3f8972f481a7412a7c2"
+    "sha256": "f577d819cc0dabf3d81b2ab1cf75a756a75f427a3acb275514a02afdfa7db8a8",
+    "decodedSha256": "c88ce0980fa8d84c93d7c6369f76d13d0582dbf29be03027844733bd25bc0a27"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "ee7dbfcdcb1d309aa6506684faad12207804dc2dcbf2ad61c9ce6ae4ade01d58",
+     "identity": "58211e27acbe3cf12eaafe04160cb8260305c07a45ce0ec3f9001beb3281e41f",
      "url": "courses/tjusta/prepared/tint-6651e7909e44bec7f83b7b384f0285c673d52ddc3991137c903f1ec50b18b47f.bin",
      "bytes": 1566723,
      "decodedBytes": 2929576,
@@ -3156,7 +3156,7 @@
      ]
     },
     "painted-lo": {
-     "identity": "156edc021915a26e22d192abda4375f63001b5bc6fdd658a97625f0a5ff21f5d",
+     "identity": "8ad412a1843d5abdeac00d3f9c5b731ba8ee60d74a943d138c2a2fca5078b936",
      "url": "courses/tjusta/prepared/tint-6651e7909e44bec7f83b7b384f0285c673d52ddc3991137c903f1ec50b18b47f.bin",
      "bytes": 1566723,
      "decodedBytes": 2929576,
@@ -3192,7 +3192,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "28a8328dd9b0815aab2cbd5fca5d4e0d55884a24cad145e717c85157e06c4846",
+     "identity": "7ab13e59f632137ccd35c15fdf75071c2cc09854eb7743dc9542cb1d3c3a74d1",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":29834,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/vista-4486a0790df974f46ae9a801e9a7cd211a11c0b3906383a67a34f4587d7cf68a.bin",
      "bytes": 10023,
@@ -3205,7 +3205,7 @@
      "points": 65819
     },
     "vista-lo": {
-     "identity": "86127a310e728d477601b01cb8e3a1e7969463bea4ff87235157d83ed44623cf",
+     "identity": "0e660d838657576ef29fd6a8c34554aed7ec738ac7799d31645871d2aab26651",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":16351,\"mown\":false,\"ocean\":false,\"surroundings\":true,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/vista-4c5cd7463ee561e2fb4ce81ed46b5e9628dad52544836e2a53dd4b2179ef4e1c.bin",
      "bytes": 5723,
@@ -3220,7 +3220,7 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "0ac8ee5b366987d3e09475e716304985d7b4f541a89499f69dd72f68ba874600",
+     "identity": "2fde50fe961c63f9c3766e3dcfe9429d7835890a46bfa610d9ee0b34af5d084b",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/scatter-40fcece394fd9c01023f2034a187a458437b0c274e8028e31e2259811c2b7bcc.bin",
      "bytes": 19688,
@@ -3251,7 +3251,7 @@
      }
     },
     "scatter-lo": {
-     "identity": "7c1b669230ea4cbcbd48718e17192129d1a296f5d47ee16c2b2059a0adcb929e",
+     "identity": "77d4b6a98c3583d2525ffa41b28dcff5c9c8440b94eb4da7b2473783c2e1204e",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":true},\"landmarks\":[]}",
      "url": "courses/tjusta/prepared/scatter-723148d28efd0cc193a19676662a8f4f13b432c9711e05025a18a429a30e1aec.bin",
      "bytes": 18443,
