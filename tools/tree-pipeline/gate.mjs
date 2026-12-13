@@ -123,3 +123,56 @@ export function assertHeldOutUnseen({ action, existing, lockSha256 = null, round
     throw new Error(`round ${roundId}'s held-out sample was scored against detector lock ${existing.detectorLockSha256.slice(0, 12)}; the lock is now ${lockSha256.slice(0, 12)}. A changed detector needs a new round with a new, unseen sample.`);
   }
 }
+
+/* The tree check: the standard release measure since 13 December 2026 (owner: "Continue with your
+   recommendations!", to the rule as worded in docs/tree-placement-workflow.md, "The tree check").
+
+   Two blind readers look at a seeded sample of the drawn trees beside play and at every laser crown beside play
+   that is not drawn, each on the ground's dated photos. Only verdicts both readers give count. It passes when at
+   least 90% of the drawn trees stand and at least 90% of the standing trees are drawn. One reading, and one
+   repeat when it fails; after that the numbers go to the owner. Like the held-out gate's, these numbers are
+   constants: no config, flag or record can lower them. */
+export const TREE_CHECK_GATE = Object.freeze({
+  id: 'tree-check',
+  drawnThatStand: 0.9,
+  standingThatAreDrawn: 0.9,
+  sampleDrawn: 80,          // drawn trees beside play read each time, by seed
+  minimumSettledDrawn: 30,  // as the held-out gate's minimum: fewer settled sheets cannot carry a share
+  readersPerSheet: 2,
+  attempts: 2,              // one reading and one repeat
+});
+
+/**
+ * Evaluate the tree check on its counts (the `result` of a joined reading): `drawn` and `held` each as
+ * { sheets, settled, stand }, and `drawnPopulation`, the number of drawn trees the sample was drawn from.
+ * Nothing but the counts is read: a stored status or share is never trusted.
+ */
+export function evaluateTreeCheck(result) {
+  const { drawn, held, drawnPopulation } = result ?? {};
+  const whole = value => Number.isInteger(value) && value >= 0;
+  if (![drawn?.sheets, drawn?.settled, drawn?.stand, held?.sheets, held?.settled, held?.stand, drawnPopulation].every(whole) ||
+      drawn.stand > drawn.settled || drawn.settled > drawn.sheets || held.stand > held.settled || held.settled > held.sheets || drawn.sheets > drawnPopulation) {
+    return Object.freeze({ gate: TREE_CHECK_GATE.id, status: 'FAIL', measured: null, reasons: Object.freeze(['the tree check holds no usable counts']) });
+  }
+  const reasons = [];
+  const needSheets = Math.min(TREE_CHECK_GATE.sampleDrawn, drawnPopulation);
+  const needSettled = Math.min(TREE_CHECK_GATE.minimumSettledDrawn, Math.ceil(0.75 * needSheets));
+  if (drawn.sheets < needSheets) reasons.push(`only ${drawn.sheets} drawn trees were read; ${needSheets} are needed`);
+  if (drawn.settled < needSettled) reasons.push(`the readers settled only ${drawn.settled} drawn trees; at least ${needSettled} are needed`);
+  const stand = drawn.settled ? drawn.stand / drawn.settled : null;
+  const standing = stand === null ? null : drawnPopulation * stand;
+  const drawnShare = standing === null ? null : standing + held.stand === 0 ? null : standing / (standing + held.stand);
+  const unsettledHeld = held.sheets - held.settled + (held.earlierUnsettled ?? 0);
+  const measured = Object.freeze({
+    drawnThatStand: stand === null ? null : round3(stand),
+    standingThatAreDrawn: drawnShare === null ? null : round3(drawnShare),
+    /* the same two shares with every sheet the readers could not settle counted against the drawing */
+    drawnThatStandAtWorst: drawn.sheets ? round3(drawn.stand / drawn.sheets) : null,
+    standingThatAreDrawnAtWorst: standing === null || standing + held.stand + unsettledHeld === 0 ? null : round3(standing / (standing + held.stand + unsettledHeld)),
+    drawnSettled: drawn.settled, drawnSheets: drawn.sheets, heldStanding: held.stand, heldSheets: held.sheets, drawnPopulation,
+  });
+  if (!(stand >= TREE_CHECK_GATE.drawnThatStand)) reasons.push(`drawn trees that stand: ${measured.drawnThatStand} is below ${TREE_CHECK_GATE.drawnThatStand}`);
+  if (!(drawnShare >= TREE_CHECK_GATE.standingThatAreDrawn)) reasons.push(`standing trees that are drawn: ${measured.standingThatAreDrawn} is below ${TREE_CHECK_GATE.standingThatAreDrawn}`);
+  return Object.freeze({ gate: TREE_CHECK_GATE.id, status: reasons.length ? 'FAIL' : 'PASS',
+    thresholds: { drawnThatStand: TREE_CHECK_GATE.drawnThatStand, standingThatAreDrawn: TREE_CHECK_GATE.standingThatAreDrawn }, measured, reasons: Object.freeze(reasons) });
+}

@@ -55,7 +55,7 @@ export function topLossStratum(row, limits = TOP_LOSS) {
   return share >= limits.liveFrom ? 'drawn-top-live' : 'drawn-top-partial';
 }
 
-function mulberry(seed) {
+export function mulberry(seed) {
   let s = seed | 0;
   return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
@@ -163,6 +163,7 @@ export function measureTopLoss(ctx, candidates, { reachMetres = TOP_LOSS.reachMe
 function stretchFor(mosaic, view) {
   const px = new Float64Array(4), rgb = [], nir = [];
   for (let n = view[1]; n < view[3]; n += 0.32) for (let e = view[0]; e < view[2]; e += 0.32) { mosaicAt(mosaic, e, n, px); if (!Number.isNaN(px[0])) { rgb.push(px[0], px[1], px[2]); nir.push(px[3]); } }
+  if (!rgb.length) return undefined;
   rgb.sort((a, b) => a - b); nir.sort((a, b) => a - b);
   const q = (a, f) => a[Math.min(a.length - 1, Math.floor(a.length * f))];
   const lo = q(rgb, 0.01), hi = Math.max(lo + 40, q(rgb, 0.995)), nlo = q(nir, 0.01), nhi = Math.max(nlo + 40, q(nir, 0.995));
@@ -172,36 +173,43 @@ function stretchFor(mosaic, view) {
 /**
  * One tree's sheet: the leaf-off row and the presence row, each as the photo, the photo with a ring where the
  * crown top projects, and infrared with the upper laser cells; then the laser's height and a wide presence view.
+ * Where a photo cannot be aligned at the crown (or the segment is cut by the patch edge) that row is centred on
+ * the laser position and its header says so. `size` writes the laser height and crown radius in the header.
+ * Returns the PNG and what each photo row showed.
  */
-function drawSheet(ctx, raster, labels, tree, sheet) {
+export function drawSheet(ctx, raster, labels, tree, sheet, { size: showSize = false } = {}) {
   const half = 15, mpp = 1 / 12, size = Math.round(2 * half / mpp), gap = 6, head = 18;
   const patch = groupPatch(raster, labels.values, sheet.bbox), photos = groupPhotos(ctx, sheet.bbox);
   const canvas = new Canvas(4 * size + 3 * gap, 2 * (size + head) + gap, [20, 20, 20]);
   const ring = Math.max(1.5, tree.radiusMetres ?? 1.5) / mpp;
-  photos.forEach((photo, row) => {
-    const reading = readUpperCrown(patch, sheet.segmentId, photo);
-    const cx = reading.locations.reduce((a, p) => a + p[0], 0) / reading.locations.length, cy = reading.locations.reduce((a, p) => a + p[1], 0) / reading.locations.length;
+  const rows = photos.map((photo, row) => {
+    let reading;
+    try { reading = readUpperCrown(patch, sheet.segmentId, photo); } catch (error) { reading = { locations: [], vegetated: null, registration: ['none: ' + error.message] }; }
+    const has = reading.locations.length > 0;
+    const cx = has ? reading.locations.reduce((a, p) => a + p[0], 0) / reading.locations.length : tree.easting, cy = has ? reading.locations.reduce((a, p) => a + p[1], 0) / reading.locations.length : tree.northing;
     const view = [cx - half, cy - half, cx + half, cy + half], stretch = stretchFor(photo.mosaic, view), y0 = row * (size + head + gap);
     ['rgb', 'rgb', 'cir'].forEach((kind, col) => {
       const panel = renderLayer({ kind, mosaic: photo.mosaic, bbox: view, metresPerPixel: mpp, stretch });
       if (col === 1) panel.circle(size / 2, size / 2, ring, [255, 255, 255]);
       if (col === 2) for (const p of reading.locations) panel.dot(...toPixel(view, mpp, ...p), 1, [255, 215, 30]);
-      canvas.text(col * (size + gap) + 3, y0 + 3, [sheet.code, photo.pin.date, ['PHOTO', 'PHOTO + RING', 'INFRARED + TOP'][col]].join('  '), [255, 255, 255], 2);
+      canvas.text(col * (size + gap) + 3, y0 + 3, [sheet.code, photo.pin.date, ['PHOTO', has ? 'PHOTO + RING' : 'RING AT LASER POSITION', has ? 'INFRARED + TOP' : 'INFRARED (TOP NOT ALIGNED)'][col]].join('  '), [255, 255, 255], 2);
       canvas.blit(panel, col * (size + gap), y0 + head);
     });
     const x0 = 3 * (size + gap);
     if (row === 0) {
       const panel = renderLayer({ kind: 'hill', raster, bbox: [tree.easting - half, tree.northing - half, tree.easting + half, tree.northing + half], metresPerPixel: mpp });
       panel.circle(size / 2, size / 2, ring, [255, 255, 255]);
-      canvas.text(x0 + 3, y0 + 3, sheet.code + '  LASER HEIGHT ' + ctx.config.laser.capturedOn.slice(0, 7), [255, 255, 255], 2); canvas.blit(panel, x0, y0 + head);
+      const laser = ctx.config.laser.capturedOn.slice(0, 7);
+      canvas.text(x0 + 3, y0 + 3, sheet.code + (showSize ? `  LASER ${laser}  H ${tree.objectHeightMetres.toFixed(1)} M  R ${(tree.radiusMetres ?? 1.5).toFixed(1)} M` : '  LASER HEIGHT ' + laser), [255, 255, 255], 2); canvas.blit(panel, x0, y0 + head);
     } else {
       const wide = [cx - 2 * half, cy - 2 * half, cx + 2 * half, cy + 2 * half];
       const panel = renderLayer({ kind: 'rgb', mosaic: photo.mosaic, bbox: wide, metresPerPixel: 2 * mpp, stretch: stretchFor(photo.mosaic, wide) });
       panel.circle(size / 2, size / 2, ring / 2, [255, 255, 255]);
       canvas.text(x0 + 3, y0 + 3, sheet.code + '  ' + photo.pin.date + '  WIDE 60 M', [255, 255, 255], 2); canvas.blit(panel, x0, y0 + head);
     }
+    return { ...photo.pin, cells: reading.locations.length, vegetated: reading.vegetated, registration: reading.registration };
   });
-  return canvas.png();
+  return { png: canvas.png(), rows, patchSha256: patch.digest };
 }
 
 export function prepareTopLossReview(ctx, candidates, options = {}) {
@@ -246,7 +254,7 @@ export function prepareTopLossReview(ctx, candidates, options = {}) {
     for (const sheet of sheets) {
       const folder = path.join(out, 'batch-' + sheet.batch);
       fs.mkdirSync(folder, { recursive: true });
-      const png = drawSheet(ctx, raster, labels, byId.get(sheet.id), sheet);
+      const { png } = drawSheet(ctx, raster, labels, byId.get(sheet.id), sheet);
       fs.writeFileSync(path.join(folder, sheet.code + '.png'), png);
       sheet.sheetSha256 = sha256(png);
     }

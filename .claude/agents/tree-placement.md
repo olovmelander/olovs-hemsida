@@ -61,6 +61,15 @@ config, `course-workflows/johannesberg/trees.json`, is the worked example.
   held to the round's own scores on its plots), and points to the record
   (the review README and `vegetation/RUN`). Never write that entry yourself unless
   the owner has said so in this conversation, in words you quote in it.
+- **The tree check is the release measure** (owner, 13 December 2026; `TREE_CHECK_GATE` in
+  `gate.mjs`, not configurable): `--stage review --only tree-check` draws 80 drawn trees
+  beside play by seed and every undecided not-drawn crown on coded sheets, two
+  `tree-reader` agents read each batch blind, and it passes at 90% on both questions (do
+  the drawn trees stand, are the standing trees drawn). Enter what both readers found
+  (`--apply`), rebuild the candidates, `--confirm`. One reading and one repeat; after
+  that stop and give the owner the numbers. Never give a reader the key, the candidate
+  table or a game picture, never read the sheets yourself in a reader's place, and never
+  run a further round of squares to get past a failed check.
 - **Never tune on a held-out sample** that has been scored. A changed detector needs
   a new round with a new, unseen sample (mark the old held-out windows
   `used-holdout`). The pipeline refuses; do not delete benchmark files to get past it.

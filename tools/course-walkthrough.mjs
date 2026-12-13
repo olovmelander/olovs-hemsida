@@ -209,7 +209,7 @@ export function treeFacts(groundId, root = ROOT, overrides = {}) {
     reviewId: config.reviewId, reviewDir: config.reviewDir, placed: population.reviewed, population,
     held: summary?.candidates?.byDecision?.hold ?? null, before: summary?.today?.total ?? null,
     round: ctx.round.id, score, gate: score ? report.gate.status === 'PASS' : null,
-    benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null,
+    benchmark: ctx.rel(benchmark), exception: report?.verdict.ownerException ?? null, treeCheck: report?.verdict.treeCheck ?? null,
     retainedGate: report?.verdict.retainedGate ? { ...report.verdict.retainedGate, benchmark: report.benchmark } : null,
     history: history ? { record: productionFile, note: history } : null,
     acceptedTrees: config.historicalTreeAcceptance && previouslyAccepted(root, groundId, 'apps/golf/public', 'apps/golf/public', config.historicalTreeAcceptance)
@@ -306,6 +306,7 @@ function summaryBlock(f) {
     t ? `- **Trees:** ${t.placed ? 'individual placement review' : 'published trees are automatic. Candidate review'} (${t.reviewId}). ${treePopulationText(t.population)}`
       + (t.score ? ` ${t.round}, ${t.score.scored} unseen crowns, precision ${t.score.precision.toFixed(3)}, recall ${t.score.recall.toFixed(3)}. The ${HELD_OUT_GATE.precision * 100}% gate is ${t.gate ? 'met' : '**missed**'}` : `; benchmark unavailable for ${t.round}`)
       + (t.exception ? `. Owner exception dated ${t.exception.decidedOn}` : '')
+      + (t.treeCheck ? `. Released on the tree check of ${t.treeCheck.checkedOn}` : '')
       + (t.held != null ? `; ${number(t.held)} doubtful trees held back` : '') + `. [Review](../../${t.reviewDir}/README.md).`
       : `- **Trees:** automatic (${number(f.layers.objects)} object tiles, ${number(f.layers.stands)} stand tiles); not placed one by one.`,
     `- **Buildings:** ${number(f.buildings)} mapped`

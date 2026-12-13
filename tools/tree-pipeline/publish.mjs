@@ -114,7 +114,7 @@ export async function run(ctx, options) {
      felled list) until he marks them */
   const gatePending = pending.some(b => /PENDING OWNER APPROVAL/.test(b));
   const openOwnerItems = pending.filter(b => /^checklist /.test(b));
-  const gateLine = gate?.gate ? `held-out gate ${gate.gate.status}${gate.gate.status === 'FAIL' && gate.verdict.allowed ? ` (owner exception of ${gate.verdict.ownerException.decidedOn})` : ''}${gatePending ? '; STAGED PENDING OWNER APPROVAL' : openOwnerItems.length ? `; staged with ${openOwnerItems.length} owner checklist item(s) open` : ''}` : 'held-out gate: no result';
+  const gateLine = gate?.gate ? `held-out gate ${gate.gate.status}${gate.gate.status === 'FAIL' && gate.verdict.allowed ? (gate.verdict.treeCheck ? ` (released on the tree check of ${gate.verdict.treeCheck.checkedOn})` : ` (owner exception of ${gate.verdict.ownerException.decidedOn})`) : ''}${gatePending ? '; STAGED PENDING OWNER APPROVAL' : openOwnerItems.length ? `; staged with ${openOwnerItems.length} owner checklist item(s) open` : ''}` : 'held-out gate: no result';
   if (blockers.length) {
     return { status: gate?.gate && !gate.verdict.allowed ? 'gate-fail' : 'stop', message: `${gateLine}\nPUBLICATION BLOCKED:\n${blockers.map(b => `  - ${b}`).join('\n')}` };
   }
@@ -140,7 +140,7 @@ export async function run(ctx, options) {
   const reportPath = path.join(ctx.root, ctx.config.publication.compileOut, 'staging-verification.json');
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   const ownerApproval = {
-    gate: gate.gate.status === 'PASS' ? 'not-needed' : gate.verdict.allowed ? 'owner-exception' : gatePending ? 'pending-owner-approval' : 'none',
+    gate: gate.gate.status === 'PASS' || gate.verdict.treeCheck ? 'not-needed' : gate.verdict.allowed ? 'owner-exception' : gatePending ? 'pending-owner-approval' : 'none',
     ...(gate.verdict.ownerException ? { exception: gate.verdict.ownerException } : {}),
     ...(gatePending ? { pendingRecord: gate.pending } : {}),
     openOwnerItems,
