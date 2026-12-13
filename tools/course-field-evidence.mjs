@@ -98,6 +98,18 @@ export async function publicCheckFinding({ root = ROOT, dir = FIELD_EVIDENCE_DIR
   return { ...common, level: 'todo', text: `no candidate-bound ${kind} result on ${url}` };
 }
 
+/**
+ * A ground's map pictures as a phone is served them. The shores' `rules` stamp names the rule text the bake
+ * followed and no player reads it: an edit to any rule file restamps every ground, and a ground whose pictures
+ * and lakes came out byte for byte as they were has not changed. Counted as changed, nine such grounds asked
+ * for thirteen tours on 13 December 2026, more than the release job's 75 minutes hold.
+ */
+const landServed = land => {
+  if (!land?.shores) return land;
+  const { rules, ...shores } = land.shores;
+  return { ...land, shores };
+};
+
 /** Exercise changed published grounds and a separate control. Shared phone changes replay both observed failures. */
 export function fieldCheckRoutings(before, after, sharedMapChanged = false) {
   const selected = new Set(), compare = (a, b) => !isDeepStrictEqual(a, b);
@@ -105,7 +117,7 @@ export function fieldCheckRoutings(before, after, sharedMapChanged = false) {
     const slug = route.slug, ground = route.groundId;
     if (compare(before.layouts.find(c => c.slug === slug)?.manifest, route.manifest)
       || compare(before.packs.find(c => c.slug === slug)?.sha256, after.packs.find(c => c.slug === slug)?.sha256)
-      || compare(before.land[ground], after.land[ground]) || compare(before.clubs[ground], after.clubs[ground]))
+      || compare(landServed(before.land[ground]), landServed(after.land[ground])) || compare(before.clubs[ground], after.clubs[ground]))
       selected.add(ground);
   }
   const affected = after.layouts.filter(c => selected.has(c.groundId) || sharedMapChanged && ['tjusta', 'bro-hof-stadium'].includes(c.slug));

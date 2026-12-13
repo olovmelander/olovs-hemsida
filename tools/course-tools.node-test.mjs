@@ -914,6 +914,13 @@ test('a changed ground tours every routing and selects a control on independent 
   const next = structuredClone(original);
   next.packs[3].sha256 = 'changed control';
   assert.equal(fieldCheckRoutings(original, next).control, 'bro-hof-stadium');
+  /* A rule edit restamps every ground's shores. Only a ground whose pictures moved is toured. */
+  const shores = rules => ({ water: { sha256: 'w' }, shores: { picture: { sha256: 'p' }, lakes: { sha256: 'l' }, rules, packs: {} } });
+  const stamped = structuredClone(original), restamped = structuredClone(original);
+  for (const ground of ['bro-hof', 'tjusta', 'veckefjarden']) { stamped.land[ground] = shores('before'); restamped.land[ground] = shores('after'); }
+  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: [], grounds: [], control: null });
+  restamped.land.tjusta.shores.picture.sha256 = 'moved';
+  assert.deepEqual(fieldCheckRoutings(stamped, restamped), { routings: ['tjusta', 'veckefjarden'], grounds: ['tjusta'], control: 'veckefjarden' });
 });
 
 test('facility readiness keeps the dated source limitations visible and requires the private photographs', async t => {

@@ -105,6 +105,11 @@ const localHealth = new URL('/api/health', BASE);
 let offline = false;
 function consoleFailure(message) {
   const url = message.location().url;
+  /* The weather is a third party's. When its server cannot be reached the map shows no wind and goes on, so
+     that is no fault of the release (13 December 2026: a GitHub runner timed out on it). Any answer it does
+     give, and every request of our own, is still held. */
+  if (/net::ERR_(TIMED_OUT|CONNECTION_\w+|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|NETWORK_CHANGED)/.test(message.text())
+    && url.startsWith('https://api.open-meteo.com/')) return false;
   if (offline && /ERR_INTERNET_DISCONNECTED/.test(message.text()) &&
     [localHealth.href, new URL('/registerSW.js', BASE).href, 'https://api.open-meteo.com'].some(resource => url === resource || url.startsWith(resource + '/'))) return false;
   const staticProbe = ['127.0.0.1', 'localhost'].includes(localHealth.hostname)
@@ -362,6 +367,10 @@ const hazards = await page.evaluate(() => V3DMap.state.hazards);
 expect(hazards.every(hazard => hazard.front > 0), `hazards ahead carry their distances (${hazards.length} on this hole)`);
 await page.evaluate(() => V3DMap.setWeather({ windFromDeg: 0, windMs: 6, gustMs: 9, tempC: 12, code: 2, fetchedAt: Date.now(), source: 'test' }));
 await page.waitForTimeout(250);
+/* The arrow is turned by the next frame, which a software renderer may take longer than that to draw. Where the
+   weather service had answered, the arrow was already turned and nothing showed it. */
+await page.waitForFunction(() => /rotate\(/.test(document.querySelector('[data-green-wind-arrow]')?.style.transform ?? ''),
+  null, { timeout: GPU ? 5000 : 30000 }).catch(() => {});
 /* Since 22 November the wind is in the distance card's foot on a phone, not a button of its own. */
 const wind = await page.evaluate(() => {
   const shown = document.querySelector('[data-green-wind]'), arrow = document.querySelector('[data-green-wind-arrow]');
