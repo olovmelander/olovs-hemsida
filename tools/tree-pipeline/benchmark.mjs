@@ -1084,9 +1084,11 @@ export function gateReport(ctx) {
     d.benchmarks?.some(b => b.round === gate.round && b.path === benchmarkRef.path && b.sha256 === benchmarkRef.sha256));
   let verdict = publicationVerdict(gate, exception, retain);
   /* The tree check is the standard release measure (gate.mjs TREE_CHECK_GATE): where the squares did not pass and
-     the owner has recorded neither an exception nor a decision to keep this benchmark's gate, a tree check that
-     passes on these very candidates releases them. The held-out gate's own status is never rewritten. */
-  const treeCheck = verdict.allowed || retain ? null : treeCheckAdmission(ctx);
+     the owner has recorded neither an exception nor a decision to retain the placement gate (for any round of
+     this ground: such a decision is theirs to lift), a tree check that passes on these very candidates releases
+     them. The held-out gate's own status is never rewritten. */
+  const retains = ctx.config.ownerDecisions?.some(d => d.status === 'retain-placement-gate');
+  const treeCheck = verdict.allowed || retains ? null : treeCheckAdmission(ctx);
   if (treeCheck?.allowed) verdict = Object.freeze({ allowed: true, gate: gate.status, treeCheck: { checkedOn: treeCheck.checkedOn, record: treeCheck.record, measured: treeCheck.gate.measured },
     note: `held-out gate FAILED (${gate.reasons.join('; ')}); released on the tree check of ${treeCheck.checkedOn}: drawn trees that stand ${treeCheck.gate.measured.drawnThatStand}, standing trees that are drawn ${treeCheck.gate.measured.standingThatAreDrawn} (${treeCheck.record})` });
   else if (treeCheck && !verdict.allowed) verdict = Object.freeze({ ...verdict, note: `${verdict.note} The recorded tree check (${treeCheck.record}) does not release these candidates: ${treeCheck.why}.` });

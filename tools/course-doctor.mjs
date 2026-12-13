@@ -534,6 +534,9 @@ export function treeFinding(groundId, tree) {
     decision: tree.retainedGate, observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample',
     history: tree.history, evidence: tree.benchmark, run, after: [`node tools/course-doctor.mjs --ground ${groundId} --near-tree-review`],
     next: tree.retainedGate.next ?? 'Develop a new method on calibration data and score it on a fresh unseen sample.' };
+  if (tree.treeCheck) return { level: 'ok', about: 'trees', text: `${result}; the squares missed the gate; released on the tree check of ${tree.treeCheck.checkedOn}: ` +
+    `${(100 * tree.treeCheck.measured.drawnThatStand).toFixed(1)}% of the drawn trees stand and ${(100 * tree.treeCheck.measured.standingThatAreDrawn).toFixed(1)}% of the standing trees are drawn`,
+    observed: tree.treeCheck.measured, evidence: tree.treeCheck.record, history: tree.history };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
   return { level: tree.exception ? 'known' : tree.pending ? 'owner' : 'broken', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,

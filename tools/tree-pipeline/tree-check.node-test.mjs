@@ -57,10 +57,15 @@ test('tree check: who is read, and a sample that says nothing about which sheet 
   assert.deepEqual([...new Set(sheets.map(s => s.batch))], [1, 2, 3], 'forty-eight sheets a batch');
   const firstHalf = sheets.slice(0, 55).filter(s => s.role === 'held').length;
   assert.ok(firstHalf > 5 && firstHalf < 25, 'held and drawn sheets are shuffled together');
-  /* a repeat reads drawn trees the first reading did not */
-  const again = selectTreeCheckSheets(population, { seed: 8, already: new Set(sheets.filter(s => s.role === 'drawn').map(s => s.id)) });
+  /* a repeat reads the drawn trees the first reading did not, and only then some of the read ones again */
   const read = new Set(sheets.filter(s => s.role === 'drawn').map(s => s.id));
-  assert.deepEqual([again.filter(s => s.role === 'drawn').length, again.filter(s => s.role === 'drawn' && read.has(s.id)).length], [40, 0]);
+  const again = selectTreeCheckSheets(population, { seed: 8, already: read, reading: 2 });
+  assert.deepEqual([again.filter(s => s.role === 'drawn').length, again.filter(s => s.role === 'drawn' && read.has(s.id)).length], [80, 40], 'all forty unread ones, topped up to eighty');
+  const roomy = treeCheckPopulation(Array.from({ length: 400 }, (_, i) => tree(i, 'add')));
+  const first = new Set(selectTreeCheckSheets(roomy, { seed: 7 }).map(s => s.id));
+  assert.equal(selectTreeCheckSheets(roomy, { seed: 8, already: first, reading: 2 }).filter(s => first.has(s.id)).length, 0, 'none read twice where enough are left');
+  assert.deepEqual([sheets[0].code[0], again[0].code[0]], ['S', 'U'], 'each reading has its own code letter');
+  assert.throws(() => reconcileTreeCheck(again, [1, 2, 3].flatMap(batch => ['one', 'two'].map(reader => ({ batch, reader, readings: Object.fromEntries(sheets.filter(s => s.batch === batch).map(s => [s.code, said('tree')])) })))), /left it out/, 'the first reading\'s files do not join the repeat\'s key');
 });
 
 test('tree check: only what both readers find counts, and only that is entered', () => {
@@ -162,9 +167,11 @@ test('tree check: readings become a record, the agreed verdicts are entered, and
       fs.writeFileSync(file, JSON.stringify({ batch, reader, readings: Object.fromEntries(sheets.filter(s => s.batch === batch).map(s => [s.code, calls[s.code]])) })); return file; }));
     const joined = await prepareTreeCheck(ctx, candidates, { readings: files.join(','), apply: true }, { decided: none });
     assert.equal(joined.status, 'done');
-    assert.match(joined.message, /^TREE CHECK PASS \(reading 1 of 2\): drawn trees that stand 98\.8% .*standing trees that are drawn 98\.9% .*Both readers find 1 drawn trees gone and 1 held crowns standing\. .*11 decisions entered in hold-review\.json\. Rebuild the candidates, then run --only tree-check --confirm\.$/);
+    assert.match(joined.message, /^TREE CHECK PASS \(reading 1 of 2\): drawn trees that stand 98\.8% .*standing trees that are drawn 98\.9% .*Both readers find 1 drawn trees gone and 1 held crowns standing\. .*11 verdicts entered in hold-review\.json\. Rebuild the candidates, then run --only tree-check --confirm\.$/);
     const record = () => JSON.parse(fs.readFileSync(path.join(review, 'tree-check.json'), 'utf8'));
-    assert.deepEqual([record().gate.status, record().result.drawn, record().corrections.removed, record().corrections.returned, record().table.released], ['PASS', { sheets: 80, settled: 80, stand: 79, absent: 1, notTree: 0 }, 1, 1, null]);
+    assert.deepEqual([record().gate.status, record().result.drawn, record().corrections.found, record().corrections.entered, record().table.released], ['PASS', { sheets: 80, settled: 80, stand: 79, absent: 1, notTree: 0 }, { removed: 1, returned: 1, heldGone: 9 }, { removed: 1, returned: 1, heldGone: 9 }, null]);
+    await assert.rejects(prepareTreeCheck(ctx, candidates, { readings: files.join(',') }, { decided: none }), /Reading 1 is already joined\. A further reading starts with --sheets/);
+    assert.match((await prepareTreeCheck(ctx, candidates, { apply: true }, { decided: none })).message, /^11 verdicts entered/, 'entering twice changes nothing');
     assert.equal(treeCheckAdmission(ctx).allowed, false, 'not before the rebuilt candidates are confirmed');
     const hold = JSON.parse(fs.readFileSync(path.join(review, 'hold-review.json'), 'utf8')).decisions;
     assert.deepEqual(Object.values(hold).map(d => d.verdict).sort().filter((v, i, a) => a.indexOf(v) === i), ['absent', 'present']);
@@ -179,11 +186,51 @@ test('tree check: readings become a record, the agreed verdicts are entered, and
     assert.equal((await prepareTreeCheck(ctx, rebuilt, { confirm: true }, { decided: none })).status, 'done');
     assert.equal(treeCheckAdmission(ctx).allowed, true);
 
-    /* a reading that fails twice goes to the owner: no third set of sheets */
-    for (const index of [1, 2]) { const folder = path.join(cache, 'tree-check', 'r2', 'reading-' + index); fs.mkdirSync(folder, { recursive: true });
-      fs.writeFileSync(path.join(folder, 'key.json'), JSON.stringify({ attempt: index, sheets: [] }));
-      fs.writeFileSync(path.join(folder, 'joined.json'), JSON.stringify({ gate: evaluateTreeCheck({ drawn: { sheets: 80, settled: 80, stand: 60 }, held: { sheets: 0, settled: 0, stand: 0 }, drawnPopulation: 90 }) })); }
-    const third = await prepareTreeCheck({ ...ctx, round: { id: 'r2' } }, rebuilt, { sheets: path.join(dir, 'sheets-3') }, { decided: none });
+    /* a reading that fails twice goes to the owner: no third set of sheets. The record counts, not the cache. */
+    const failed = { drawn: { sheets: 80, settled: 80, stand: 60 }, held: { sheets: 0, settled: 0, stand: 0 }, drawnPopulation: 90 };
+    const other = { ...ctx, round: { id: 'r2' }, paths: { cacheDir: path.join(dir, 'empty-cache') }, reviewFile: name => path.join(dir, 'review-2', name) };
+    fs.mkdirSync(path.join(dir, 'review-2'));
+    fs.writeFileSync(path.join(dir, 'review-2', 'candidates.csv'), csvOf(rebuilt));
+    fs.writeFileSync(path.join(dir, 'review-2', 'tree-check.json'), JSON.stringify({ kind: 'tree-check', groundId: 'x', round: 'r2', attempt: 2, checkedOn: '2026-12-13', result: failed, gate: { status: 'PASS' } }));
+    const third = await prepareTreeCheck(other, rebuilt, { sheets: path.join(dir, 'sheets-3') }, { decided: none });
     assert.deepEqual([third.status, /read 2 times on this round and did not pass .* take the numbers to the owner/.test(third.message), fs.existsSync(path.join(dir, 'sheets-3'))], ['stop', true, false]);
+    assert.match((await prepareTreeCheck(other, rebuilt, {}, { decided: none })).message, /Recorded reading 2 of 2026-12-13: FAIL/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('tree check: verdicts are entered after the join, and an earlier review that says otherwise is left for a person', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tree-check-enter-'));
+  try {
+    const review = path.join(dir, 'review'), cache = path.join(dir, 'cache'), folder = path.join(cache, 'tree-check', 'r1', 'reading-1');
+    fs.mkdirSync(review); fs.mkdirSync(folder, { recursive: true });
+    const ctx = { groundId: 'x', round: { id: 'r1' }, paths: { cacheDir: cache }, reviewFile: name => path.join(review, name), rel: f => path.relative(dir, f).replaceAll('\\', '/') };
+    const candidates = Array.from({ length: 40 }, (_, i) => tree(i, 'add'));
+    const csvOf = list => 'id,decision\n' + list.map(t => t.id + ',' + t.decision).join('\n') + '\n';
+    fs.writeFileSync(path.join(review, 'candidates.csv'), csvOf(candidates));
+    const population = treeCheckPopulation(candidates);
+    const sheets = selectTreeCheckSheets(population, { seed: 5 }).map(s => ({ ...s, patchSha256: 'patch', photos: [photo('2021-04-18', 20), photo('2025-06-14', 3)] }));
+    fs.writeFileSync(path.join(folder, 'key.json'), JSON.stringify({ groundId: 'x', round: 'r1', attempt: 1, seed: 5, sources: {}, table: { path: 'review/candidates.csv', sha256: createHash('sha256').update(fs.readFileSync(path.join(review, 'candidates.csv'))).digest('hex') },
+      population: { drawn: 40, held: 0, earlier: {}, unreadable: 0, otherDrawn: 0 }, drawn: population.drawn.map(t => ({ id: t.id, easting: t.easting, northing: t.northing })), sheets }));
+    /* two drawn trees both readers find gone; one of them is drawn because an earlier review found it present */
+    const [gone, disputed] = sheets;
+    const key = sheet => `${sheet.easting.toFixed(1)}_${sheet.northing.toFixed(1)}`;
+    fs.writeFileSync(path.join(review, 'hold-review.json'), JSON.stringify({ schemaVersion: 1, kind: 'tree-hold-review', groundId: 'x', decisions: { [key(disputed)]: { kind: 'no-vegetation', verdict: 'present', sourceTreeId: disputed.id, note: 'An earlier reading.' } } }));
+    const file = reader => { const f = path.join(dir, reader + '.json'); fs.writeFileSync(f, JSON.stringify({ batch: 1, reader, readings: Object.fromEntries(sheets.map(s => [s.code, [gone.code, disputed.code].includes(s.code) ? said('absent', 'high') : said('tree', 'high')])) })); return f; };
+    const none = () => null;
+    const joined = await prepareTreeCheck(ctx, candidates, { readings: [file('one'), file('two')].join(',') }, { decided: none });
+    assert.match(joined.message, /^TREE CHECK PASS .*Enter what both readers found with --only tree-check --apply\. Rebuild the candidates/);
+    assert.equal((await prepareTreeCheck(ctx, candidates, { confirm: true }, { decided: none })).status, 'stop', 'not confirmed before the verdicts are entered');
+    const entered = await prepareTreeCheck(ctx, candidates, { apply: true }, { decided: none });
+    assert.match(entered.message, /^1 verdicts entered in hold-review\.json; 1 crowns carry an earlier review that says otherwise and are left for a person/);
+    const hold = JSON.parse(fs.readFileSync(path.join(review, 'hold-review.json'), 'utf8')).decisions;
+    assert.deepEqual([hold[key(disputed)].note, hold[key(gone)].verdict], ['An earlier reading.', 'absent'], 'an earlier entry is never overwritten');
+    const record = JSON.parse(fs.readFileSync(path.join(review, 'tree-check.json'), 'utf8'));
+    assert.deepEqual([record.corrections.found.removed, record.corrections.entered.removed, record.corrections.conflictsWithEarlierReview], [2, 1, [disputed.id]]);
+    assert.equal(record.result.drawn.stand, 38, 'the disputed tree still counts as gone in the share');
+    /* rebuilt: the one entered removal left; the disputed tree is still drawn, and that is the table the result is tied to */
+    const rebuilt = candidates.map(t => (t.id === gone.id ? { ...t, decision: 'remove' } : t));
+    fs.writeFileSync(path.join(review, 'candidates.csv'), csvOf(rebuilt));
+    assert.equal((await prepareTreeCheck(ctx, rebuilt, { confirm: true }, { decided: none })).status, 'done');
+    assert.equal(treeCheckAdmission(ctx).allowed, true);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

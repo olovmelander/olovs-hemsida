@@ -775,7 +775,7 @@ The rule, as the owner agreed it:
 - **Two readers look at every sheet, and only answers they agree on count** (the same verdict, at least one of them with medium or high confidence). Dead wood, a split and a doubt settle nothing.
 - It **passes at 90% on both questions**. The numbers are constants (`TREE_CHECK_GATE` in `tools/tree-pipeline/gate.mjs`); no config, flag or record can lower them, and a result on fewer than 30 settled drawn trees does not pass.
 - **Trees both readers find gone are removed, and missed ones are added.**
-- **One reading, and one repeat if it fails.** After that the numbers go to the owner; the tool draws no third set of sheets.
+- **One reading, and one repeat if it fails.** After that the numbers go to the owner; the tool draws no third set of sheets. The record in the review folder counts the readings, so another checkout or an emptied cache does not start over. A repeat reads drawn trees the first reading did not; only on a ground with too few left does it read some again.
 
 ```sh
 node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check                    # who would be read
@@ -787,13 +787,14 @@ node tools/tree-pipeline.mjs --ground GROUND --stage review --only tree-check --
 
 1. **Draw the sheets** into a new private folder. The key (which code is which crown) stays in the cache under `tree-check/ROUND/reading-N/`.
 2. **Give each batch folder to two `tree-reader` agents** (`.claude/agents/tree-reader.md`) that see nothing else: no key, no candidate table, no game picture, no other reader's file. Each writes one file: `{ "batch": 1, "reader": "one", "readings": { "S001": { "verdict": "tree | absent | not-tree | standing-dead | unclear", "confidence": "high | medium | low", "note": "what is at the ring" } } }`.
-3. **Join the readings.** The result is written to `tree-check.json` in the ground's review folder: the two shares, the same shares with every unsettled sheet counted against the drawing, how often the readers agree, and what both found. `--apply` enters the agreed verdicts in `hold-review.json` with each sheet's box, photo pins and laser patch pin.
+3. **Join the readings.** The result is written to `tree-check.json` in the ground's review folder: the two shares, the same shares with every unsettled sheet counted against the drawing, how often the readers agree, and what both found. `--apply`, with `--readings` or on its own afterwards, enters the agreed verdicts in `hold-review.json` with each sheet's box, photo pins and laser patch pin.
    - A drawn crown both find gone, or no tree, leaves the drawing.
    - A held crown both find standing returns when only a photo check held it. A crown held on a mapped building or a played surface stays with that rule and is listed.
    - A held crown of 15 m and more where a reader speaks of a small tree is listed for a person's look and stays held: drawn, it would stand at its old height.
+   - An earlier review's entry at the same crown is never overwritten. Where it says otherwise than the two readers, the crown is listed as a conflict for a person and stays as it is; it still counts in the share as the readers found it.
 4. **Rebuild the candidates and confirm.** `--confirm` checks that the rebuilt table is the read one with the check's own corrections (a crown within 10 m of a corrected one may change with it) and ties the result to that `candidates.csv`. Any other change to the trees beside play leaves the result untied: a changed ground needs its own reading.
 
-A passing result that is tied to the candidates lets the publish and promotion stages go ahead where the round's squares did not pass (`gateReport` in `benchmark.mjs`). The held-out gate's own status is never rewritten. It does not stand in for a decision the owner has recorded: a ground with an owner exception or a decision to retain its placement gate is released on that record, as before.
+A passing result that is tied to the candidates lets the publish and promotion stages go ahead where the round's squares did not pass (`gateReport` in `benchmark.mjs`). The held-out gate's own status is never rewritten. It does not stand in for a decision the owner has recorded: a ground with an owner exception for the round, or with a decision to retain its placement gate for any round, is released on that record, as before, until the owner records otherwise. The doctor and the walkthrough report a release on the tree check as such.
 
 **What it cannot see**: a tree the laser never separated from its neighbour or that grew after the scan, two drawn trees on one real crown, a wrong position or height, trees placed from other sources than the detector, and the woods drawn by rule, which are judged as canopy. Say so with the numbers.
 
