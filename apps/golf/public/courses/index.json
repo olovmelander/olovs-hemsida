@@ -1092,34 +1092,39 @@
    },
    "photos": 5,
    "scorecard": {
-    "url": "courses/johannesberg/scorecard-886e219a4391e5d003182f19b3b976907edf0a46762ffe299ca061e61aa161c1.json",
+    "url": "courses/johannesberg/scorecard-b841f490175f88d17fdb8dc794959436f9aa3030fc7b20a46430a11d487fb47c.json",
     "bytes": 6004,
-    "sha256": "886e219a4391e5d003182f19b3b976907edf0a46762ffe299ca061e61aa161c1"
+    "sha256": "b841f490175f88d17fdb8dc794959436f9aa3030fc7b20a46430a11d487fb47c"
    },
    "packUrl": "courses/johannesberg/pack.bin",
-   "bytes": 415114,
-   "sha256": "a34b1940feaeba6d4a33dc00f106c6d3121753d6847680000c30fbdaee8ee4ec",
+   "bytes": 418985,
+   "sha256": "7faea1cca69bfcd923b80b58e3b85407f9256640f7f2d5685400fde3583087a6",
    "landcover": {
     "url": "courses/johannesberg/landcover.json",
     "bytes": 159788,
     "sha256": "7b245169bcf2f8dbd7a630446e41dbf8f88f31dc62ffbeeabcde7837133c0ff0"
    },
+   "startup": {
+    "url": "grounds/johannesberg/startup/manifest-5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7.json",
+    "bytes": 173006,
+    "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
+   },
    "preparedWater": {
-    "identity": "41a0b3902c28a4ec4cee6df00817ddfe660e0b2970ec9012133ebeaf557b6083",
-    "url": "courses/johannesberg/prepared/water-29cb864e9db2301c46972078a5dda7c0f45976272f89b5d84df8ab6933a9e556.bin",
-    "bytes": 615511,
-    "decodedBytes": 63193337,
-    "sha256": "29cb864e9db2301c46972078a5dda7c0f45976272f89b5d84df8ab6933a9e556",
-    "decodedSha256": "560203a62834176935c721415c30f56b31bfca281b31e6b45bcc7db715b7dccd"
+    "identity": "3757d8c10946226b6a89d3120a3df16a0e7ad62b0d311d4c128336bee080afc8",
+    "url": "courses/johannesberg/prepared/water-37f1c4756d6eac85264fef241283c5e2d5f369ec42c0d228888f73e66064c9b5.bin",
+    "bytes": 617420,
+    "decodedBytes": 63198273,
+    "sha256": "37f1c4756d6eac85264fef241283c5e2d5f369ec42c0d228888f73e66064c9b5",
+    "decodedSha256": "fcd7deafbd501d68cf3f4445f5435e2bf89fc00cc256a02198c504b5521b1c19"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "314ce46a752de2f9d7f75018252058da6086f0216bb4df6dcb79bec7c2c382cf",
-     "url": "courses/johannesberg/prepared/tint-1f7520a4eb479684f545a63f75451a872640f10a2def8da7be29224c91602470.bin",
-     "bytes": 1399266,
+     "identity": "dc44fcd3c27aa4e156ee3c02d44c550ddf283486da563247aef12ded4b4586a3",
+     "url": "courses/johannesberg/prepared/tint-87227b7596c8ed1e20fb80de6acc79cf37d7513fe68e8914d533ebbf67b368a0.bin",
+     "bytes": 1399303,
      "decodedBytes": 2951560,
-     "sha256": "1f7520a4eb479684f545a63f75451a872640f10a2def8da7be29224c91602470",
-     "decodedSha256": "55cef31c6854d8786da877ba491850d1c46e4403942f52c8f6f431b8a1cfc193",
+     "sha256": "87227b7596c8ed1e20fb80de6acc79cf37d7513fe68e8914d533ebbf67b368a0",
+     "decodedSha256": "a10e063af4f4b0b700d1f1a12b0edcf5cd24f5983feb6dec4e97335fe7deec4a",
      "layers": [
       {
        "n": 513,
@@ -1148,12 +1153,12 @@
      ]
     },
     "painted-lo": {
-     "identity": "9aed40e51eec30660a97042f901b92e17a11e25547567174c2c964e9b3db6e79",
-     "url": "courses/johannesberg/prepared/tint-1f7520a4eb479684f545a63f75451a872640f10a2def8da7be29224c91602470.bin",
-     "bytes": 1399266,
+     "identity": "dcce221c9b39220a6b29b6a98bb938c9ad58b8012294e70fe33278932a0481e4",
+     "url": "courses/johannesberg/prepared/tint-87227b7596c8ed1e20fb80de6acc79cf37d7513fe68e8914d533ebbf67b368a0.bin",
+     "bytes": 1399303,
      "decodedBytes": 2951560,
-     "sha256": "1f7520a4eb479684f545a63f75451a872640f10a2def8da7be29224c91602470",
-     "decodedSha256": "55cef31c6854d8786da877ba491850d1c46e4403942f52c8f6f431b8a1cfc193",
+     "sha256": "87227b7596c8ed1e20fb80de6acc79cf37d7513fe68e8914d533ebbf67b368a0",
+     "decodedSha256": "a10e063af4f4b0b700d1f1a12b0edcf5cd24f5983feb6dec4e97335fe7deec4a",
      "layers": [
       {
        "n": 513,
@@ -1184,7 +1189,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "bb73b600bb3e195fcf78b0a1f30637d3581afdef9474ca46f84a9bd580a49d0d",
+     "identity": "23d73005b27d876553773371edbc2687ef29d9e7e5d68b05d0c9781989890852",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/vista-91e92bea48fd1f59c5b4a1884520c14e50289f04b98f074d453225f883e91e88.bin",
      "bytes": 174859,
@@ -1197,7 +1202,7 @@
      "points": 542066
     },
     "vista-lo": {
-     "identity": "9d655df6a224cba678d4fca91a09b8840f047cce28a819e25ecf64d3659c560e",
+     "identity": "4f2ae4cbcc87710d921e43f800f8f04ca0064245381051862ae643edcd43b985",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg/prepared/vista-540b507537987a1e3d07754efa6a133164aed72a186f1d5af421ca4c5d3174c8.bin",
      "bytes": 99868,
@@ -1212,24 +1217,24 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "ddcdb70799b25978441b6ff230d2dad0380d7b0787a7b3079a6f70a18fb6cab0",
+     "identity": "c74ed0f912b40425455924230e72c44d9d0d7850b52ae8073daad07eeae97172",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
-     "url": "courses/johannesberg/prepared/scatter-c07a5ded128c176c05b15e6f478b62dd9097afdd814992c7c33e7cfe667a3e94.bin",
-     "bytes": 17982,
+     "url": "courses/johannesberg/prepared/scatter-502557e87de759bfb64dc692c6a8b62fc1ac0f8a96bfc697f07a57d9ca4a5e08.bin",
+     "bytes": 18127,
      "decodedBytes": 988910,
-     "sha256": "c07a5ded128c176c05b15e6f478b62dd9097afdd814992c7c33e7cfe667a3e94",
-     "decodedSha256": "3d5b47fb3531179661798eaea3756e53f4d1fcc1ce1cb5aa15885fa8ab0e0767",
+     "sha256": "502557e87de759bfb64dc692c6a8b62fc1ac0f8a96bfc697f07a57d9ca4a5e08",
+     "decodedSha256": "47b574000c83a46735b552c035a54dbf346260ff7780e7204815ba2cc5a14c87",
      "sections": {
       "reeds": {
        "candidates": 3385413,
        "offset": 0,
-       "digest": "35d47d6647f7f5e0f90aa18c4dcec12245adb019ae5c30b935c0faa654b9ca4b",
+       "digest": "0d44cfb67ca29777fbe655cb0700e416b3fb9a7bc08fe16b3aa1c2c172849b33",
        "extra": {}
       },
       "cover": {
        "candidates": 361816,
        "offset": 423177,
-       "digest": "ee5adf7a64a1dc4b198f259d5069f0e0e9e707f76c29d559f696d6dcca122e04",
+       "digest": "febe9fe4adbb161dbbbcdeb8d84cd7cdb17dd16aaa8f5cd0a872da8effafa547",
        "extra": {
         "facilityExcludedClutter": 0
        }
@@ -1237,30 +1242,30 @@
       "edge": {
        "candidates": 4164048,
        "offset": 468404,
-       "digest": "94421c13685b751f6c965c0d9d5723be6737856a898a28e65e2fb2fa4e6745a6",
+       "digest": "0f287c4d797efa311622e2bc23e0930fe616fd68a8a5194eebae15711135099e",
        "extra": {}
       }
      }
     },
     "scatter-lo": {
-     "identity": "1894c2d8cf35c42d9321d69e6365faf3cbff788379dd99b92d016d284b2055b4",
+     "identity": "a771a630ddb62308e3fe325e28b918f33091ad192a067e3248e9bdcf9b3d8430",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
-     "url": "courses/johannesberg/prepared/scatter-5931cecac0f9b5998ba1a0df437f77212532d23144bb7154e7d1fdb35d2ad8d1.bin",
-     "bytes": 19641,
+     "url": "courses/johannesberg/prepared/scatter-8d04719870a683604b4d21dad99dd022b925ca29e2fbeef6ed0648591fa65e8c.bin",
+     "bytes": 19748,
      "decodedBytes": 988910,
-     "sha256": "5931cecac0f9b5998ba1a0df437f77212532d23144bb7154e7d1fdb35d2ad8d1",
-     "decodedSha256": "74772266a46c1f838774c8d681c9cc0d19016b919134e13ffb45cf76e5513047",
+     "sha256": "8d04719870a683604b4d21dad99dd022b925ca29e2fbeef6ed0648591fa65e8c",
+     "decodedSha256": "358fbe8413c61a62821f578106f54226031f816b4f1c154c3d3cdeaabc0a0ad1",
      "sections": {
       "reeds": {
        "candidates": 3385413,
        "offset": 0,
-       "digest": "f70a7de564fcb78440b0f558b28441e0f2fd5c2ab21bc37116a194c507dc417d",
+       "digest": "af160741eead720903a05c18173b6bb61066dfb25ca1321a0cb59976e6138924",
        "extra": {}
       },
       "cover": {
        "candidates": 361816,
        "offset": 423177,
-       "digest": "4d9d105c478a00b9107da223bcf0610ba0b71bf6f3075433177b7e2dafb7a4c9",
+       "digest": "7869012eda158a61106eb0d793c99085c532fc3bb412b2f1f165c16b89dc5951",
        "extra": {
         "facilityExcludedClutter": 0
        }
@@ -1268,16 +1273,11 @@
       "edge": {
        "candidates": 4164048,
        "offset": 468404,
-       "digest": "3e2d83421b4b73a017789f7133bddb0af1f27cee07a9401c8b4fb39731da3927",
+       "digest": "0616ef9c9df79d9ac14b57e14d6859aef249acaacbd6163fa5e794b58239f125",
        "extra": {}
       }
      }
     }
-   },
-   "startup": {
-    "url": "grounds/johannesberg/startup/manifest-5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7.json",
-    "bytes": 173006,
-    "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
    }
   },
   {
@@ -1304,34 +1304,39 @@
    },
    "photos": 5,
    "scorecard": {
-    "url": "courses/johannesberg-9/scorecard-ee278e1513b648fb23500064a0a4de04baea7c5f9e63b4b00bdc45f951e693ef.json",
+    "url": "courses/johannesberg-9/scorecard-e9a8ff81ad110c71a7c7a927ce62444aff919b96b93f1b5ab3141832a4a64549.json",
     "bytes": 1876,
-    "sha256": "ee278e1513b648fb23500064a0a4de04baea7c5f9e63b4b00bdc45f951e693ef"
+    "sha256": "e9a8ff81ad110c71a7c7a927ce62444aff919b96b93f1b5ab3141832a4a64549"
    },
    "packUrl": "courses/johannesberg-9/pack.bin",
-   "bytes": 409415,
-   "sha256": "6b4ee3888810bb985b8fb794cf069b563ab1ee8a976784a5cbeaa73ea87ccf24",
+   "bytes": 413363,
+   "sha256": "62e2a5c7da6fd9e9bef770e573d94e5cd61e1840e5e047383fce5dfc26ba8622",
    "landcover": {
     "url": "courses/johannesberg-9/landcover.json",
     "bytes": 159788,
     "sha256": "7b245169bcf2f8dbd7a630446e41dbf8f88f31dc62ffbeeabcde7837133c0ff0"
    },
+   "startup": {
+    "url": "grounds/johannesberg/startup/manifest-5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7.json",
+    "bytes": 173006,
+    "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
+   },
    "preparedWater": {
-    "identity": "3c6912186b68ddcad33ec3a9fceaf4c7b0e60e6158172f5d9bb3cdf7f240da76",
-    "url": "courses/johannesberg-9/prepared/water-737e689695f23e07be18999a15c20eba0d93888492a1f93c12bbfc69bace964b.bin",
-    "bytes": 615520,
-    "decodedBytes": 63193337,
-    "sha256": "737e689695f23e07be18999a15c20eba0d93888492a1f93c12bbfc69bace964b",
-    "decodedSha256": "aa0d66b63328d027e7fdea8ce8cc0e0a20a8ea17c7f00d40912ee18f105f7006"
+    "identity": "6dcb853bf776d178f48a8544dad2209038a4320ba6cfbd1564ca21bd85ee0ef2",
+    "url": "courses/johannesberg-9/prepared/water-e145ce6032cb96c9aa1584a555b6a743e15e7c261c2820e24680d50e3f582ba4.bin",
+    "bytes": 617419,
+    "decodedBytes": 63198269,
+    "sha256": "e145ce6032cb96c9aa1584a555b6a743e15e7c261c2820e24680d50e3f582ba4",
+    "decodedSha256": "01e76fdf6c92d12b950151e2f49d31313e65655f4d6264472f6af62e4d7bd18b"
    },
    "preparedTint": {
     "painted-hi": {
-     "identity": "429910f65f4d2c18a1c3c3e4fb90d1ca080482b3f30f90a2b86ccfb23584751f",
-     "url": "courses/johannesberg-9/prepared/tint-223ab58192c80e3d88a54e7d6b6d75a22c1da26af77832475a76d94a7fe9dd4c.bin",
-     "bytes": 1390177,
+     "identity": "e830f7f89606428f3adbb320ce276bd6582710a75d484036275c1bc5d65de065",
+     "url": "courses/johannesberg-9/prepared/tint-c140869ec6465ab47fa997020d49e969098abaeca401cf78864f2e5a59e191c1.bin",
+     "bytes": 1390213,
      "decodedBytes": 2951560,
-     "sha256": "223ab58192c80e3d88a54e7d6b6d75a22c1da26af77832475a76d94a7fe9dd4c",
-     "decodedSha256": "2ae4861aa5dfb88b58878fc82e724e14db41813eae8f0611a46787b523d3f91b",
+     "sha256": "c140869ec6465ab47fa997020d49e969098abaeca401cf78864f2e5a59e191c1",
+     "decodedSha256": "eb533daca616c5d7dcce01827ff0c98c8490441df9a31269d0bc898c675bd412",
      "layers": [
       {
        "n": 513,
@@ -1360,12 +1365,12 @@
      ]
     },
     "painted-lo": {
-     "identity": "df5020dee190464cfc0f7c64d3ae5794b2c8dbaf0b2b6cfb38c60dae76ee01cd",
-     "url": "courses/johannesberg-9/prepared/tint-223ab58192c80e3d88a54e7d6b6d75a22c1da26af77832475a76d94a7fe9dd4c.bin",
-     "bytes": 1390177,
+     "identity": "9ef365d025db269241a8ea4758da21095a49a5dd7794028fdbd1374998d9c052",
+     "url": "courses/johannesberg-9/prepared/tint-c140869ec6465ab47fa997020d49e969098abaeca401cf78864f2e5a59e191c1.bin",
+     "bytes": 1390213,
      "decodedBytes": 2951560,
-     "sha256": "223ab58192c80e3d88a54e7d6b6d75a22c1da26af77832475a76d94a7fe9dd4c",
-     "decodedSha256": "2ae4861aa5dfb88b58878fc82e724e14db41813eae8f0611a46787b523d3f91b",
+     "sha256": "c140869ec6465ab47fa997020d49e969098abaeca401cf78864f2e5a59e191c1",
+     "decodedSha256": "eb533daca616c5d7dcce01827ff0c98c8490441df9a31269d0bc898c675bd412",
      "layers": [
       {
        "n": 513,
@@ -1396,7 +1401,7 @@
    },
    "preparedVista": {
     "vista-hi": {
-     "identity": "91bec66d53473a2be00ac2935f6c528bf7c98854efa8a718edcbb6f1231a1550",
+     "identity": "a5f9d620e0a79dad7c1f1d663661776bc87dee56b1edcd1f1d4edbaf054f560d",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/vista-91e92bea48fd1f59c5b4a1884520c14e50289f04b98f074d453225f883e91e88.bin",
      "bytes": 174859,
@@ -1409,7 +1414,7 @@
      "points": 542066
     },
     "vista-lo": {
-     "identity": "99982c80de9635c8b88f24cdbfda57fb37e403a59d5c30daa38fa7d6add6a637",
+     "identity": "d130af83265fa25b7785233934b4c0366653ee1940c9540eec8e92b9a4adb22b",
      "inputs": "{\"flags\":{\"coastal\":false,\"coverage\":true,\"flatWater\":true,\"landcover\":true,\"legacyLattice\":0,\"mown\":false,\"ocean\":false,\"surroundings\":false,\"vegetation\":true},\"landmarks\":[]}",
      "url": "courses/johannesberg-9/prepared/vista-540b507537987a1e3d07754efa6a133164aed72a186f1d5af421ca4c5d3174c8.bin",
      "bytes": 99868,
@@ -1424,24 +1429,24 @@
    },
    "preparedScatter": {
     "scatter-hi": {
-     "identity": "c2504caabd7949a602291ddeea1098265aa6974e5b2a13039e971d1d7520d044",
+     "identity": "87bd66ae1ccc4bd39ae15cd7a60b60962f571c18ff98ce68f76ab7b46bf228b8",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
-     "url": "courses/johannesberg-9/prepared/scatter-8785a216ded6bd66f26c08f50c493baba6f093af7db6620f0b8601cd6f47aa35.bin",
-     "bytes": 9017,
+     "url": "courses/johannesberg-9/prepared/scatter-a7cee7db99a4810562f5050a5e9cfbc51213490b14c1951803e18ed90ccf618c.bin",
+     "bytes": 8979,
      "decodedBytes": 988910,
-     "sha256": "8785a216ded6bd66f26c08f50c493baba6f093af7db6620f0b8601cd6f47aa35",
-     "decodedSha256": "77b6171b72ea029b303ce130960c0c758023b2e6eb6eb7759896d683180b9538",
+     "sha256": "a7cee7db99a4810562f5050a5e9cfbc51213490b14c1951803e18ed90ccf618c",
+     "decodedSha256": "ab350f97a64a12a0913526f40962ed45ee536e00cdbdcca3afe3beed3a5dc464",
      "sections": {
       "reeds": {
        "candidates": 3385413,
        "offset": 0,
-       "digest": "a19db96f34f66903d49a4828c20ba637c6673718ef11f411600ebc52c67e261a",
+       "digest": "ba6a4231ba30e77443adba9916c53b3274a9e7588d0ee49d1e5230bc63104aef",
        "extra": {}
       },
       "cover": {
        "candidates": 361816,
        "offset": 423177,
-       "digest": "d49a651764cd7b31cf6ff6e5a35647e9775ebcf6c4f1c33f4bcf8ba873a60a01",
+       "digest": "6c8dd3d2012af9c3cedb4ec144d5930e530f231b754d4cf4d608ff072b1fa7d5",
        "extra": {
         "facilityExcludedClutter": 0
        }
@@ -1449,30 +1454,30 @@
       "edge": {
        "candidates": 4164048,
        "offset": 468404,
-       "digest": "5378ef1f17c614b542170887760ddacdb607df7762f93b16f00d4b0753131ae0",
+       "digest": "fc0186e6a881aa55346793b49481da9b7b6fbdbe345776c1398db2f03d2edea6",
        "extra": {}
       }
      }
     },
     "scatter-lo": {
-     "identity": "66db64e1285472ebfeac223eab8187bf0774dba8b3129649500014f4aa0ce6ba",
+     "identity": "bcf1b5ba6fd84f5ead96b9b314879bce28039a139dae6b8718f9b7d4ca4897cb",
      "inputs": "{\"flags\":{\"atlas\":true,\"coastal\":false,\"exactEdges\":true,\"flatWater\":true,\"landcover\":true,\"mown\":false,\"ocean\":false,\"surroundings\":false},\"landmarks\":[]}",
-     "url": "courses/johannesberg-9/prepared/scatter-110a843e4fd514f77fcb71c3c25c05bf31115de3b0975a2343eebad1aa387d11.bin",
-     "bytes": 8957,
+     "url": "courses/johannesberg-9/prepared/scatter-bb5e20e717e791e7d5ce142e2db8d3fa97f793c6bee4f6ad21345313db8898ea.bin",
+     "bytes": 8904,
      "decodedBytes": 988910,
-     "sha256": "110a843e4fd514f77fcb71c3c25c05bf31115de3b0975a2343eebad1aa387d11",
-     "decodedSha256": "0de5af97ffbe3f4b63f7c8d70d44aaa3df359c9dcd778bd32324a26db3f9480b",
+     "sha256": "bb5e20e717e791e7d5ce142e2db8d3fa97f793c6bee4f6ad21345313db8898ea",
+     "decodedSha256": "7fd8204cdfa5c066275dee5762e38edb36add56995b980cc212384b4bab3f36b",
      "sections": {
       "reeds": {
        "candidates": 3385413,
        "offset": 0,
-       "digest": "6280868f8c4289bac4bbfdbf32053555136c1a13a46dcb86b2dce3b662d1c059",
+       "digest": "6a0ae8691968b7136c1afc6f421c11b43ba2c640d778b34cc5bcd6eee4d45cc9",
        "extra": {}
       },
       "cover": {
        "candidates": 361816,
        "offset": 423177,
-       "digest": "d5e63433ffc78a919cd65dc9c7caead2e0aff963de82d5b741b149c1803f25b9",
+       "digest": "e6b160f1dceb1d50475beddbf1db478a3427f56a3973ca305bf2518bbeb1811d",
        "extra": {
         "facilityExcludedClutter": 0
        }
@@ -1480,16 +1485,11 @@
       "edge": {
        "candidates": 4164048,
        "offset": 468404,
-       "digest": "86b27b865f3be3b67fe192bca89bd8fe1e58c65a31a5cc2b49a8d556110c6514",
+       "digest": "a02e128d473387d145d0c1899a7d68fed795542d049670ed57d051bf904395ed",
        "extra": {}
       }
      }
     }
-   },
-   "startup": {
-    "url": "grounds/johannesberg/startup/manifest-5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7.json",
-    "bytes": 173006,
-    "sha256": "5a1469e2fdf934c485056b6ede70796ab706ec2c5f5b1802c15ac59c476dfaf7"
    }
   },
   {
