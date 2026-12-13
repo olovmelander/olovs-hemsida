@@ -1136,7 +1136,10 @@ await detailedBoot(desktop, 'a plain course link on a computer');
 if (!GPU) await desktop.evaluate(() => window.V3D?.harness().renderer.setAnimationLoop(null));
 /* The map is a mode of its own on a computer too (Lätt 3D), on every club's page. */
 async function openDesktopClub(url) {
-  await desktop.goto(url, { waitUntil: 'domcontentloaded' });
+  /* A software renderer is still compiling the outgoing course when the visitor leaves it: the first run on
+     GitHub's runner drew its first frame in 156 s and then spent more than the default 30 s leaving. The
+     allowance is for the journey there, as detailedBoot's is; what is asserted of the club page is unchanged. */
+  await desktop.goto(url, { waitUntil: 'domcontentloaded', timeout: GPU ? 30000 : 240000 });
   const first = desktop.locator('#home:visible .home-club:visible').first();
   try {
     await first.click({ timeout: 60000 });
