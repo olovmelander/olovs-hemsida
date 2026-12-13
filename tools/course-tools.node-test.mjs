@@ -130,6 +130,10 @@ test('an ordinary Windows status reader can hold a live execution receipt', { sk
       windowsHide: true, env: { ...process.env, BANVY_TEST_RECEIPT: file }, stdio: ['pipe', 'pipe', 'inherit'],
     });
     const closed = once(reader, 'close');
+    /* The temporary reader leaves by itself after its 400 ms. On an idle machine it is gone before the closing
+       newline is written, and the broken pipe is no fault of the receipt (13 December 2026: the test failed
+       every time once the machine went quiet). */
+    reader.stdin.on('error', () => {});
     try {
       const [signal] = await Promise.race([once(reader.stdout, 'data'), closed.then(() => {
         throw Error('PowerShell exited before reading the receipt');
