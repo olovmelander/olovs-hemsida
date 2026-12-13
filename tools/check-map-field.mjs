@@ -1057,9 +1057,19 @@ const pressDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touc
   touchPoints: [{ x: dropBox.x + dropBox.width / 2, y: dropBox.y + dropBox.height / 2 }] });
 const releaseDrop = () => dropTouch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 try {
-  await pressDrop();
-  await golfer.waitForSelector('[data-round-drop].is-holding');
-  await releaseDrop();
+  /* A release is early only inside the 1.2 s hold. Asked whether the hold had begun before the finger was
+     lifted, a software renderer answered after it was over (Tjusta on GitHub, 13 December 2026: 2.5 s), and
+     the round was removed by the harness's own slowness. The lift is sent right behind the press, and the
+     page records that the hold began. */
+  await golfer.evaluate(() => {
+    const button = document.querySelector('[data-round-drop]');
+    window.mapHoldBegan = false;
+    new MutationObserver(records => {
+      if (button.classList.contains('is-holding') || records.some(record => /\bis-holding\b/.test(record.oldValue ?? ''))) window.mapHoldBegan = true;
+    }).observe(button, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  });
+  await Promise.all([pressDrop(), releaseDrop()]);
+  await golfer.waitForFunction(() => window.mapHoldBegan && !document.querySelector('[data-round-drop]').classList.contains('is-holding'));
   expect(await roundDrop.textContent() === 'Säker? Håll inne' && JSON.stringify(await savedIds()) === JSON.stringify(roundsHeld),
     'releasing early keeps every saved round');
   await pressDrop();
