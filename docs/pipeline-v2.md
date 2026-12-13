@@ -430,7 +430,7 @@ With automatic trees, so that everything else can be looked at.
 | Do | Tool |
 | --- | --- |
 | Terrain before anything is published, then canopy | `course-workflow/bootstrap-terrain.mjs`, `packages/course-geo/copc-reader/build-canopy.mjs --ground-document <bootstrap ground.json>` (the rasters are bound to the finest tiles: 4,096 cells a side, never the 16 km world) |
-| Pin the inputs, run the six stages, promote | `pin-production.mjs --ground <ground>` (the checksums in `production.json`), `production.mjs --ground <ground> --configure`, `$PX node packages/course-workflow/cli.mjs run --ground <ground> --through validate`, `promote.mjs` |
+| Pin the inputs, run the six stages, promote | `pin-production.mjs --ground <ground>` (the checksums in `production.json`, each the digest its readers check: a text ledger kept with CRLF endings in git is pinned as LF, since 13 December), `production.mjs --ground <ground> --configure`, `$PX node packages/course-workflow/cli.mjs run --ground <ground> --through validate`, `promote.mjs` |
 | Verify the sources of the model being built | List the dated edge controls, both ring looks, crossing review, deck and sand measurements, and the campus and footage evidence under `mappingEvidence`. The stage runner watches terrain and canopy rasters under the directories named by the profile. Model inventory projects each surveyed stream-bank pair together with the centreline. |
 | Register the ground | the rebuild's `register` step, after `promote`, runs all of this with no hand step, the phone map's frame (`MAP_GROUND_FRAMES`) among the tables. `ground-card.mjs --ground <ground> --apply` adds the card's row to every table the ground is missing from (ten files; it adds at a table's end, never changes a row, and waits with the scenery registry until the scenery module is written), then `ground-card.mjs --ground <ground> --check` and `node tools/sync-course-registries.mjs --check`. A new club changes the start menu's list and the Sverigekarta's groups: on a served build run `tools/check-chooser-ui.mjs` and `tools/check-lobby-scale.mjs` |
 | Scenery: roofs, sand, buildings, species, water, campus | `geobuild/facilities/roof-colours.py`, `<build>/facilities/build_campus.py` on `tools/facility-pipeline/campus_mesh.py` (frames, faces that know which way they look, roofs, the export), `tools/facility-pipeline/*` |
@@ -519,7 +519,7 @@ For an apparent bump on a fairway outline, use the independent edge stations to 
 | Every course's prepared water, tints, vista and scatter, then the boots | `BANVY_GPU=1 node tools/gpu-pass.mjs` (one sitting; `--dry-run` shows the order; it takes the first free port by itself and says which, so a pass beside another session's never serves or bakes the other checkout's build) |
 | Posters, then the catalogue row and scorecard | `tools/make-posters.mjs --candidates` then `--write`; `packages/course-pack/emit-manifest.mjs --only=<slug>` |
 | The walkthrough | `node tools/course-walkthrough.mjs --ground <ground>`, then write its hand parts |
-| Release | The reviewer's verdict: `tools/course-review-pictures.mjs`, `tools/course-review-run.mjs --record` (the blind look), `--resolve`/`--fault` each doubt, `--open` each open item, `--check` (the rebuild's `pictures` and `verdict` steps). Earlier grounds: `cli.mjs release`, or the owner's recorded acceptance: `acceptance.mjs --ground <ground>` prints what is open, and `--record --accepted-on <date> --basis "<what the owner was asked and answered>" --reasons <file>` writes the record, refusing one that leaves an open item out |
+| Release | The reviewer's verdict: `tools/course-review-pictures.mjs` (every hole needs a playable line to its pin; a facility record without `boundsLocalRh2000`, as on the older grounds, takes its extent from its own GLB node, which must carry no transform), `tools/course-review-run.mjs --record` (the blind look), `--resolve`/`--fault` each doubt, `--open` each open item, `--check` (the rebuild's `pictures` and `verdict` steps). Earlier grounds: `cli.mjs release`, or the owner's recorded acceptance: `acceptance.mjs --ground <ground>` prints what is open, and `--record --accepted-on <date> --basis "<what the owner was asked and answered>" --reasons <file>` writes the record, refusing one that leaves an open item out |
 
 **Gate:** the rehearsal, which is one command: `node tools/course-rehearsal.mjs --ground <ground>`. It makes a
 clean worktree of the commit to be pushed, with no private caches, and runs there what the pull request's two
@@ -725,7 +725,13 @@ the best place to start improving it.
   Spela's rule counts crossings of open lines, so a stake line must run unbroken past the play it borders.
 - The water lines name two ponds on published grounds. Upsala's by the 4th (the outline misses its basin by 0.33 m)
   was looked at on 27 November: it is a creek drawn as a pond, partly off its channel, and its walkthrough keeps it
-  as a fault for the layers step. Johannesberg 11 (it stands at the height of its bank) has not been looked at yet.
+  as a fault for the layers step. Johannesberg 11 (it stands at the height of its bank) was looked at on 13 December:
+  on the 2021 and 2023 photos it is open water filling its traced outline to a low, flat meadow bank (in June 2025
+  it is mostly under water plants), and it is one of the ground's reviewed ponds, which the app stands at its
+  measured surface plus 6 cm (`reviewedWaterLevel` in `johannesberg-water.mjs`): 17.00 m, 0.24 m under its bank.
+  The audit's `boot` column still reckons the level the boot used before 8 November (`simulatorLevel`), without the
+  reviewed levels or the shore rule, so it reads 17.21 m and names the pond. It stays named until the audit reads the
+  engine's own order (the first item above).
 - The tracer does not stop on a low score by itself; the recorded review is what holds it.
 - The deck check names a deck that is not on level ground; it cannot tell a ring off its deck from a deck newer
   than the terrain. The ground's age is read from three signs (a deck not level, a bunker without a bowl, a

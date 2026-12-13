@@ -290,13 +290,20 @@ def main():
             share = m['poly'].intersection(sand_all).area / m['poly'].area
             if share < SAND_SHARE_LINE or spill[m['id']] >= max(SPILL_LINE_M2, SPILL_LINE_SHARE * m['poly'].area):
                 old = next((r for r in previous.get('rings', []) if r['id'] == m['id']), {})
+                # A word holds for a ring until the ring changes (as a look does, ring-review.mjs): a redrawn bunker
+                # kept the fault said of its old outline.
+                if old and abs(old.get('areaM2', 0) - m['poly'].area) > max(0.5, 0.005 * m['poly'].area):
+                    old = {}
                 rings.append(dict(id=m['id'], kind=kind, slug=m['slug'], hole=m['hole'], areaM2=round(m['poly'].area, 1), sandShare=round(share, 2), sandOutsideM2=round(spill[m['id']], 1), **said(old)))
                 to_draw.append((m['id'], f"{m['id']}  sand {share:.0%}, {spill[m['id']]:.0f} m2 outside", m['poly']))
 
     areas.sort(key=lambda a: (a['on'] is not None, a['kind'], a['slug'], a['hole'], -a['at'][1], a['at'][0]))
     for i, a in enumerate(areas):
         a['id'] = f"sand-{i + 1:03d}"
-        old = next((o for o in previous.get('areas', []) if o['kind'] == a['kind'] and (o.get('verdict') or o.get('fault')) and a['poly'].distance(Point(o['at'])) < 4.0), {})
+        # The nearest earlier area with a word said of it, not the first within reach: two areas 4 m apart (a path
+        # under a roof's gable) swapped their verdicts when the list was read in order.
+        said_near = [(a['poly'].distance(Point(o['at'])), o) for o in previous.get('areas', []) if o['kind'] == a['kind'] and (o.get('verdict') or o.get('fault'))]
+        old = min((x for x in said_near if x[0] < 4.0), key=lambda x: x[0], default=(None, {}))[1]
         a.update(said(old))
         if a['on'] is None:
             to_draw.append((a['id'], f"{a['id']}  {a['kind']}  {a['areaM2']:.0f} m2  {a['slug'].split('-')[-1]} {a['hole']}", a['poly']))
