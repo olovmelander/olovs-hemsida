@@ -19,7 +19,8 @@ import { loadGroundConfig } from '../../tools/tree-pipeline/config.mjs';
 import { loadReference, samplePlayerPopulation, scoreWindows } from '../../tools/tree-pipeline/benchmark.mjs';
 import { publishedGround } from '../../tools/tree-pipeline/published-population.mjs';
 import { treeRecord } from '../course-v2/vegetation/object-compiler.mjs';
-import { checkNewCourses } from './check-new.mjs';
+import { checkNewCourses, VISUAL_REFERENCE_GROUNDS } from './check-new.mjs';
+import { visualChanges } from './visual-impact.mjs';
 import { comparisonBase } from './comparison-base.mjs';
 import { acceptancePath, admitAccepted, openItems } from './acceptance.mjs';
 import { admitAdvisory, admitReviewed, answer, recordVerdicts, verifyHistoricalReview, verdictProblems, visualReviewPath } from './visual-review.mjs';
@@ -826,6 +827,57 @@ test('CI rechecks an existing advisory routing when its rendered metadata change
   writeJson(root,'apps/golf/public/courses/index.json',player);assert.deepEqual(check(),[]);
   player.courses[0].preparedWater.sha256='c'.repeat(64);
   writeJson(root,'apps/golf/public/courses/index.json',player);assert.deepEqual(check(),[tjusta]);
+  /* Owner's decision of 13 December 2026. Pictures prepared again from an unchanged course follow from what every
+     course shares: they are reviewed on the reference grounds, never on all twelve. A course changed itself is
+     reviewed itself. */
+  player.courses[0].preparedWater.sha256=hash64;player.courses[1].preparedWater.sha256='d'.repeat(64);
+  writeJson(root,'apps/golf/public/courses/index.json',player);
+  assert.deepEqual(check(),[tjusta],'Bro Hof\'s prepared water baked again is reviewed on the reference ground');
+  const impact=()=>{const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8')),old=file=>JSON.parse(git('show',base+':'+file));
+    const {own,shared}=visualChanges(root,base,read('apps/golf/public/courses/v2-index.json'),read('apps/golf/public/courses/index.json'),old('apps/golf/public/courses/index.json'));
+    return {own:[...own].sort(),shared:[...shared].sort()};};
+  assert.deepEqual(impact(),{own:[],shared:[bro]});
+  assert.deepEqual(checkNewCourses(root,base,{referenceGrounds:['johannesberg']}).grounds.map(g=>g.errors[0]),
+    ['what every course shares changed, and no reference ground is published to review it on']);
+  player.courses[1].sha256='e'.repeat(64);
+  writeJson(root,'apps/golf/public/courses/index.json',player);
+  assert.deepEqual(impact(),{own:[bro],shared:[]});
+  assert.deepEqual(check(),[bro],'a course whose own pack changed is reviewed itself, and no reference ground with it');
+  player.courses[1].sha256=hash64;player.courses[1].preparedWater.sha256=hash64;
+  writeJson(root,'apps/golf/public/courses/index.json',player);assert.deepEqual(check(),[]);
+  /* A rule edit restamps a ground's map record. Its pictures decide whether the ground itself changed. */
+  const land=rules=>({grounds:{[bro]:{water:{sha256:hash64},shores:{picture:{sha256:hash64},rules,packs:{}}}}});
+  writeJson(root,'apps/golf/public/models/map-land.json',land('before'));
+  git('add','apps/golf/public/models');git('-c','commit.gpgsign=false','commit','-qm','land');
+  const stamped=git('rev-parse','HEAD'),after=land('after');
+  const since=()=>{const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+    const {own,shared}=visualChanges(root,stamped,read('apps/golf/public/courses/v2-index.json'),read('apps/golf/public/courses/index.json'),read('apps/golf/public/courses/index.json'));
+    return {own:[...own],shared:[...shared]};};
+  writeJson(root,'apps/golf/public/models/map-land.json',after);assert.deepEqual(since(),{own:[],shared:[bro]});
+  after.grounds[bro].shores.picture.sha256='f'.repeat(64);
+  writeJson(root,'apps/golf/public/models/map-land.json',after);assert.deepEqual(since(),{own:[bro],shared:[]});
+});
+
+test('every reference ground is published, has a production profile and has been through a blind review', () => {
+  const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+  const published=new Set(readJson(root,'apps/golf/public/courses/v2-index.json').courses.map(c=>c.groundId));
+  assert.ok(VISUAL_REFERENCE_GROUNDS.length>=1);
+  for(const ground of VISUAL_REFERENCE_GROUNDS)
+    for(const record of ['production.json','visual-review.json'])
+      assert.ok(published.has(ground)&&fs.existsSync(path.join(root,'course-workflows',ground,record)),ground+' '+record);
+});
+
+test('the one tidy-up proven to draw the same asks for no review, and any other edit to that file does', () => {
+  const file='apps/golf/src/engine/scenery/norrfallsviken-range.mjs';
+  const moved='d525469748aa5703d7544376665c8378cf830b8ee3d062b0a0c1ea482925df41';
+  assert.equal(rendererAffectsRoute(file,moved,()=>[]),false);
+  assert.equal(rendererAffectsRoute(file,'0'.repeat(64),()=>[]),true);
+  assert.equal(rendererAffectsRoute(file,null,()=>[]),true);
+  assert.equal(rendererAffectsRoute('apps/golf/src/engine/scenery/tjusta.js',moved,()=>[]),true);
+  // The fingerprint is of the edit as git shows it: hunk positions are dropped, every changed line counts.
+  const patch=['diff --git a/x b/x','@@ -1,3 +1,4 @@','+import { a } from "b";',' keep','@@ -35,4 +36,3 @@','-old',' end'].join('\n');
+  assert.equal(visualEditDigest(patch),visualEditDigest(patch.replace('-35,4 +36,3','-40,4 +41,3')));
+  assert.notEqual(visualEditDigest(patch),visualEditDigest(patch.replace('-old','-older')));
 });
 
 test('a later blind look cannot erase an actionable fault on either ground by redrawing the sheet', () => {

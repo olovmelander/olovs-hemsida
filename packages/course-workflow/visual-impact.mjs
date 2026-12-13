@@ -21,6 +21,14 @@ const sessionResponseChanges = new Set([
   'efaf72bc7dc043bf96fa708fc3d369f7c10e3d58a24c0979c151f0d49fdf8ae2',
   '1cf173fc2605e8a07aaa6aab7b36ef756782bf035f2d6d99b83dfad1252b4533',
 ]);
+// 782b2bb3 moved Norrfällsviken's range tessellation, unchanged, into the shared subdivide-surface.mjs.
+// norrfallsviken-range.test.mjs holds the range to the triangles the function gave before the move, on every
+// ring it draws, so this one edit asks for no review of the ground (owner, 13 December 2026). An extra hunk
+// in the file is an unknown edit and is the ground's own again.
+const sameDrawingChanges = new Map([
+  ['apps/golf/src/engine/scenery/norrfallsviken-range.mjs',
+    new Set(['d525469748aa5703d7544376665c8378cf830b8ee3d062b0a0c1ea482925df41'])],
+]);
 export function visualEditDigest(patch){
   const text=patch.replaceAll('\r\n','\n'), start=text.indexOf('@@ ');
   if(start<0)return null;
@@ -38,9 +46,44 @@ export function measuredRange(scenery) {
 }
 export function rendererAffectsRoute(file, change, getScenery) {
   if (file === sessionFile && sessionResponseChanges.has(change)) return false;
+  if (sameDrawingChanges.get(file)?.has(change)) return false;
   return file!==rangeFile || !measuredMatChanges.has(change) || getScenery().some(measuredRange);
 }
+const PREPARED = ['preparedScatter', 'preparedWater', 'preparedVista', 'preparedTint'];
+/* A ground's own content in its player entry: everything but the pictures prepared from it by the shared code. */
+const ownPlayerEntry = (meta) => {
+  if (!meta) return null;
+  const entry = structuredClone(meta);
+  /* `preparedWaterUnsupported` holds no picture: the revision of the code that found nothing to prepare */
+  for (const key of [...PREPARED, 'preparedWaterUnsupported']) delete entry[key];
+  return entry;
+};
+/* A map-land record without the stamp of the rule text its bake followed, which no player reads. */
+const landPictures = (land) => {
+  if (!land?.shores) return land ?? null;
+  const { rules, ...shores } = land.shores;
+  return { ...land, shores };
+};
+
+/**
+ * Every ground a change may have altered the look of: its own, or through the code every course runs.
+ * `visualChanges` says which of the two.
+ */
 export function changedVisualGrounds(root, base, current, player, oldPlayer) {
+  const { own, shared } = visualChanges(root, base, current, player, oldPlayer);
+  return new Set([...own, ...shared]);
+}
+
+/**
+ * What changed the look of each ground since `base`.
+ * - `own`: the ground itself changed. Its course model or review photo, its buildings, its map pictures, or a
+ *   module only it runs.
+ * - `shared`: only what every course shares changed. Code every course runs, the tree catalogue, and what is
+ *   derived from them: a ground's prepared pictures baked again, the stamp on its map record.
+ * Owner's decision of 13 December 2026: a ground changed itself is reviewed itself, and a shared change is
+ * reviewed on the reference grounds (check-new.mjs), not on all twelve.
+ */
+export function visualChanges(root, base, current, player, oldPlayer) {
   const git = (args, binary = false) =>
     execFileSync('git', args, {
       cwd: root,
@@ -54,11 +97,12 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
     fs.existsSync(safePath(root, file)) ? JSON.parse(fs.readFileSync(safePath(root, file))) : null;
   const changes = git(['diff', '--name-only', base, '--']).trim().split(/\r?\n/).filter(Boolean);
   const grounds = new Map(current.courses.map((c) => [c.slug, c.groundId])),
-    results = new Set();
+    own = new Set(),
+    shared = new Set();
   const bySlug = new Map(oldPlayer.courses.map((c) => [c.slug, c]));
   for (const p of player.courses)
     if (grounds.has(p.slug) && identity(visualPlayerEntry(p)) !== identity(visualPlayerEntry(bySlug.get(p.slug))))
-      results.add(grounds.get(p.slug));
+      (identity(ownPlayerEntry(p)) !== identity(ownPlayerEntry(bySlug.get(p.slug))) ? own : shared).add(grounds.get(p.slug));
   for (const ground of new Set(grounds.values())) {
     const config = 'course-workflows/' + ground + '/production.json';
     const photo = read(config)?.review?.acquisition;
@@ -67,7 +111,7 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
       (changes.includes(photo.path) ||
         (changes.includes(config) && identity(photo) !== identity(baseFile(config)?.review?.acquisition ?? null)))
     )
-      results.add(ground);
+      own.add(ground);
   }
   const models = 'apps/golf/public/models/';
   const published = 'apps/golf/public/';
@@ -92,19 +136,17 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
       const inRouting = files.some(
         (p) => p.startsWith('grounds/' + ground + '/') || p.startsWith('courses/' + slug + '/')
       );
-      let graphChanged = false;
+      let graphChanged = false,
+        preparedChanged = false;
       if (inRouting) {
         const entry = current.courses.find((c) => c.slug === slug),
           publicCourse = entry?.manifest?.url && read(published + entry.manifest.url);
         const groundFile = publicCourse?.groundManifest?.url;
         if (groundFile && !groundManifests.has(groundFile))
           groundManifests.set(groundFile, read(published + groundFile));
-        graphChanged = [
-          entry,
-          publicCourse,
-          groundManifests.get(groundFile),
-          player.courses.find((c) => c.slug === slug)
-        ].some(referencesChanged);
+        const meta = player.courses.find((c) => c.slug === slug);
+        graphChanged = [entry, publicCourse, groundManifests.get(groundFile), ownPlayerEntry(meta)].some(referencesChanged);
+        preparedChanged = PREPARED.some((key) => referencesChanged(meta?.[key]));
       }
       const facility = files.some((p) => p.startsWith('models/' + ground + '/'))
         ? read(models + ground + '/facilities-v1.json')
@@ -113,10 +155,10 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
         graphChanged ||
         referencesChanged(facility) ||
         referencesChanged(lands?.grounds?.[ground]) ||
-        referencesChanged(buildings?.grounds?.[ground]) ||
-        referencesChanged(groundTreeSet(trees, ground))
+        referencesChanged(buildings?.grounds?.[ground])
       )
-        results.add(ground);
+        own.add(ground);
+      if (preparedChanged || referencesChanged(groundTreeSet(trees, ground))) shared.add(ground);
     }
   }
   for (const file of ['map-buildings.json', 'map-land.json', 'map-trees.json'])
@@ -124,30 +166,35 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
       const before = baseFile(models + file),
         after = read(models + file);
       const select = (c, g) => (file === 'map-trees.json' ? groundTreeSet(c, g) : (c?.grounds?.[g] ?? null));
-      for (const g of new Set(grounds.values()))
-        if (identity(select(before, g)) !== identity(select(after, g))) results.add(g);
+      for (const g of new Set(grounds.values())) {
+        if (identity(select(before, g)) === identity(select(after, g))) continue;
+        /* the tree catalogue is every ground's; a land record restamped by a rule edit holds the same pictures */
+        const derived = file === 'map-trees.json'
+          || (file === 'map-land.json' && identity(landPictures(select(before, g))) === identity(landPictures(select(after, g))));
+        (derived ? shared : own).add(g);
+      }
     }
-  for (const g of new Set(grounds.values())) if (changes.includes(models + g + '/facilities-v1.json')) results.add(g);
+  for (const g of new Set(grounds.values())) if (changes.includes(models + g + '/facilities-v1.json')) own.add(g);
   const runtime = changes.filter(
     (file) =>
       /\.(?:mjs|js|css)$/.test(file) &&
       !/\.(?:node-)?test\.mjs$/.test(file) &&
       /^(?:apps\/golf\/src\/|packages\/)/.test(file)
   );
-  if (!runtime.length) return results;
+  if (!runtime.length) return { own, shared };
   const slugList = [...grounds.keys()],
     parts = courseRevisionParts(root, slugList);
   const map = new Set(importClosure(root, ['apps/golf/src/map/map-session.js']));
   for (const file of runtime) {
-    const shared = parts.shared.includes(file) || map.has(file) || file.startsWith('apps/golf/src/styles/');
+    const everyCourse = parts.shared.includes(file) || map.has(file) || file.startsWith('apps/golf/src/styles/');
     // A formerly imported source can be removed from the current graph; the
     // importing file also changes, handling that removal with its own scope.
-    if (!shared && !Object.values(parts.own).some((files) => files.includes(file))) continue;
-    const change = file === rangeFile || file === sessionFile
+    if (!everyCourse && !Object.values(parts.own).some((files) => files.includes(file))) continue;
+    const change = file === rangeFile || file === sessionFile || sameDrawingChanges.has(file)
       ? visualEditDigest(git(['diff','--no-ext-diff','--unified=3',base,'--',file]))
       : null;
     for (const [slug, ground] of grounds) {
-      if (!shared && !parts.own[slug]?.includes(file)) continue;
+      if (!everyCourse && !parts.own[slug]?.includes(file)) continue;
       if (
         !rendererAffectsRoute(file, change, () => {
           const prev = bySlug.get(slug),
@@ -158,8 +205,10 @@ export function changedVisualGrounds(root, base, current, player, oldPlayer) {
         })
       )
         continue;
-      results.add(ground);
+      // The measured-mat edit names the grounds it draws on: those are reviewed themselves.
+      const named = file === rangeFile && measuredMatChanges.has(change);
+      (everyCourse && !named ? shared : own).add(ground);
     }
   }
-  return results;
+  return { own, shared };
 }
