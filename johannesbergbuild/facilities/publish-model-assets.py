@@ -103,7 +103,12 @@ def main():
                            'groundAnchorLocal':[round(float(x),6),round(float(z),6)],
                            'groundAnchorRh2000M':a['groundAnchorRh2000M'],
                            'placement':'absolute-rh2000' if 678403.5<=e<=680451.5 and 6624276.5<=n<=6626324.5 else 'terrain-anchor',
-                           'appearance':'evidence-led-model-with-estimated-dimensions'})
+                           'appearance':'evidence-led-model-with-estimated-dimensions',
+                           # The map draws these models' own faces, gathered onto a quarter-metre grid
+                           # (13 December 2026): read as a roof height grid, the manor's and villas' hipped
+                           # roofs stood in stair steps, the dormers as holes, the open pavilion and range
+                           # shelter as solid boxes, and slope-side walls hung down the hill as skirts.
+                           'mapSourceMesh':True,'mapSourceMeshCell':0.25})
     assert len(facilities)==22 and len(roots)==22
     gltf.setdefault('asset',{})['copyright']='Procedurally modelled Johannesberg exterior geometry; no photographic textures.'
     gltf['asset']['extras']={'coordinateFrame':FRAME,'sourceGridGlbSha256':sha(raw),'modelEvidenceDate':'2026-09-10'}

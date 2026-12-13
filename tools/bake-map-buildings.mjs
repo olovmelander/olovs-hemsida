@@ -129,9 +129,13 @@ function ownAxes(points) {
 
 // A roof height grid closes every side down to the ground. Small open structures
 // retain their source faces instead. Shared centimetre vertices keep the map record compact.
-function recordSourceMesh(id, triangles, referenceLevel) {
+// A detailed model may be simplified for the map by gathering its vertices onto a coarser
+// grid (`mapSourceMeshCell`, metres): window frames and trims fold away while the roof
+// planes, eaves and walls keep their shape, and folded or repeated faces are left out.
+function recordSourceMesh(id, triangles, referenceLevel, cell = 0.01) {
   const vertices = [], faces = [], palette = [];
-  const vertexIndices = new Map(), colourIndices = new Map();
+  const vertexIndices = new Map(), colourIndices = new Map(), seen = new Set();
+  const step = Math.max(1, Math.round(cell * 100));
   const indexOf = (array, indices, values) => {
     const key = values.join(',');
     if (!indices.has(key)) { indices.set(key, array.length); array.push(values); }
@@ -139,9 +143,15 @@ function recordSourceMesh(id, triangles, referenceLevel) {
   };
   for (const {a,b,c,colour} of triangles) {
     const corners = [a,b,c].map(([x,y,z]) => indexOf(vertices,vertexIndices,
-      [x,y-referenceLevel,z].map(m => Math.round(m*100))));
+      [x,y-referenceLevel,z].map(m => Math.round(m*100/step)*step)));
     const tint = indexOf(palette,colourIndices,colour.map(v => Math.round(v*255)));
-    if (new Set(corners).size === 3) faces.push([...corners,tint]);
+    if (new Set(corners).size !== 3) continue;
+    if (step > 1) {
+      const first = corners.indexOf(Math.min(...corners)), turn = [0,1,2].map(k => corners[(first+k)%3]).join(',');
+      if (seen.has(turn)) continue;
+      seen.add(turn);
+    }
+    faces.push([...corners,tint]);
   }
   const xs=vertices.map(v=>v[0]/100), zs=vertices.map(v=>v[2]/100);
   const x0=Math.min(...xs), x1=Math.max(...xs), z0=Math.min(...zs), z1=Math.max(...zs);
@@ -349,7 +359,7 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
     const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
     const record = useSourceMesh
-      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M)
+      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M, facility.mapSourceMeshCell)
       : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }

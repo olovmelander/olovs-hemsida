@@ -30,7 +30,9 @@
       ],
       "groundAnchorRh2000M": 17.246,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-manor",
@@ -42,7 +44,9 @@
       ],
       "groundAnchorRh2000M": 28.822,
       "placement": "terrain-anchor",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-old-stable",
@@ -54,7 +58,9 @@
       ],
       "groundAnchorRh2000M": 20.195,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-east-slottsvilla",
@@ -66,7 +72,9 @@
       ],
       "groundAnchorRh2000M": 23.924,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-east-wing",
@@ -78,7 +86,9 @@
       ],
       "groundAnchorRh2000M": 28.446,
       "placement": "terrain-anchor",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-clubhouse",
@@ -90,7 +100,9 @@
       ],
       "groundAnchorRh2000M": 16.679,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-clubhouse-shed",
@@ -102,7 +114,9 @@
       ],
       "groundAnchorRh2000M": 18.157,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-west-slottsvilla",
@@ -114,7 +128,9 @@
       ],
       "groundAnchorRh2000M": 22.927,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-karolinerhuset",
@@ -126,7 +142,9 @@
       ],
       "groundAnchorRh2000M": 26.483,
       "placement": "terrain-anchor",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w296165900",
@@ -138,7 +156,9 @@
       ],
       "groundAnchorRh2000M": 22.041,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-west-wing",
@@ -150,7 +170,9 @@
       ],
       "groundAnchorRh2000M": 24.664,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w296165903",
@@ -162,7 +184,9 @@
       ],
       "groundAnchorRh2000M": 23.807,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-johannesbergsvillan",
@@ -174,7 +198,9 @@
       ],
       "groundAnchorRh2000M": 23.172,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-johannesbergsflygeln",
@@ -186,7 +212,9 @@
       ],
       "groundAnchorRh2000M": 22.212,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w296165906",
@@ -198,7 +226,9 @@
       ],
       "groundAnchorRh2000M": 20.046,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w296165907",
@@ -210,7 +240,9 @@
       ],
       "groundAnchorRh2000M": 21.247,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w296165908",
@@ -222,7 +254,9 @@
       ],
       "groundAnchorRh2000M": 24.379,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-private-residence",
@@ -234,7 +268,9 @@
       ],
       "groundAnchorRh2000M": 24.264,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-range-hut",
@@ -246,7 +282,9 @@
       ],
       "groundAnchorRh2000M": 11.309,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-w426174582",
@@ -258,7 +296,9 @@
       ],
       "groundAnchorRh2000M": 16.929,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-building-trace-tower",
@@ -270,7 +310,9 @@
       ],
       "groundAnchorRh2000M": 23.544,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     },
     {
       "id": "johannesberg-range-shelter",
@@ -282,7 +324,9 @@
       ],
       "groundAnchorRh2000M": 12.622,
       "placement": "absolute-rh2000",
-      "appearance": "evidence-led-model-with-estimated-dimensions"
+      "appearance": "evidence-led-model-with-estimated-dimensions",
+      "mapSourceMesh": true,
+      "mapSourceMeshCell": 0.25
     }
   ],
   "modelStatus": "Exterior appearance models with explicitly estimated dimensions",
