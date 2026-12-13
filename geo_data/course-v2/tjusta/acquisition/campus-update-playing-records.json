@@ -1,0 +1,92 @@
+{
+  "priorPack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+  "pack": "2b1088db2b02af17eb622fd7db17badbe41998b90a138059cf68c45ac047652f",
+  "method": "SHA-256 of every complete per-hole vector and playing record after decoding GPK1. This covers the fairways, greens, tees, sand, routing, pin and hole metadata together.",
+  "perHole": [
+    {
+      "hole": 1,
+      "identicalSha256": "3c568db6cabeb52304c3f3f0baa18f636123bfa45b0c1393d202c25a9e5526c9"
+    },
+    {
+      "hole": 2,
+      "identicalSha256": "490e117e017591ba6c174838082a9e4ed1202b331266f15104ccc696782c4e75"
+    },
+    {
+      "hole": 3,
+      "identicalSha256": "ef4d2b5dcc736bee74a58dfadc32056d2357a85c23334a766f59de49541a0f28"
+    },
+    {
+      "hole": 4,
+      "identicalSha256": "c7a65bdf725a25075266077776b71fd18e866922f8d99c074208ddb9ef12cd10"
+    },
+    {
+      "hole": 5,
+      "identicalSha256": "4e407a1ea521db3be14592052b524d3b552afe3507479838cee0ade4f5991cb8"
+    },
+    {
+      "hole": 6,
+      "identicalSha256": "e52daf3c5750b22c46143f3951ca4845b580e318a94fca9c83a47e7e49c84bcf"
+    },
+    {
+      "hole": 7,
+      "identicalSha256": "250735efcf6cfe5efce3c16721eda664b5657aff67761edefc8ece2d4ace0277"
+    },
+    {
+      "hole": 8,
+      "identicalSha256": "d5befa9758253cdb90fd9fafe38ed1c35d73257c749f4d3cc8dbe8461bb4abf1"
+    },
+    {
+      "hole": 9,
+      "identicalSha256": "f9278208c870779b8bdce77518df9d537d1896b9a0d01004064bc8b5bd29004c"
+    },
+    {
+      "hole": 10,
+      "identicalSha256": "d40ee4a161e519038328cfb6701dacbb0fdfd2d9f044b10c64dc0d7734074bf2"
+    },
+    {
+      "hole": 11,
+      "identicalSha256": "127ad86138fb951ed0806bce91e0e0f57f9f669c9cd83fda1aaf8ff6368f4287"
+    },
+    {
+      "hole": 12,
+      "identicalSha256": "83767cd25169e48f739bf0db867c78c54a914cfc01b008499e4e43615d00c41d"
+    },
+    {
+      "hole": 13,
+      "identicalSha256": "f26a5df0545c92a2572ccd1ef57a7856fa3abc1cc419e532d4c8ad7de9e76bc2"
+    },
+    {
+      "hole": 14,
+      "identicalSha256": "342f6fd75af09c50d9ef142a48a499dc663e746cc16f9311c83bf9fcc0453dd6"
+    },
+    {
+      "hole": 15,
+      "identicalSha256": "b96c2a9f9c030ab803fed3bf111b9e6caf6e680673a434dc72f869a0adf247d6"
+    },
+    {
+      "hole": 16,
+      "identicalSha256": "05db7b4ea4f3fd426b79e85fe9c12f5ce991597d14f85278cf1f6688dbc0ec9b"
+    },
+    {
+      "hole": 17,
+      "identicalSha256": "ecd2c9cf0f32cdada0133fbbfd1e47d4ace5cb9a7ce131701580516d954eab6d"
+    },
+    {
+      "hole": 18,
+      "identicalSha256": "9107fc380577491b348740aee7d29e7e17653bab17eff785c8368242972d723f"
+    }
+  ],
+  "terrainStreams": {
+    "s0": {
+      "prior": "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac",
+      "current": "2b64de570990fa020ac847ea6b9d10c8ecd94a8f5855825524f696b9c0d511ac"
+    },
+    "s1": {
+      "prior": "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff",
+      "current": "1b024ecdb075a0c9cb99e77324b5e6e5b7e041c715ca5cb453e100202dd57dff"
+    }
+  },
+  "sourceFairwayRings": 19,
+  "sourceFairwayVertices": 3074,
+  "registeredPhotoStations": 106
+}

@@ -39,11 +39,17 @@ import { nativeBrightness, photoValley } from './relief.mjs';
 import { crownSubtypeFeatures, packPixel, writeSubtypeRule } from './subtype.mjs';
 import { HELD_OUT_GATE, assertHeldOutUnseen, evaluateGate, ownerExceptionFor, pendingApprovalFor, publicationVerdict, staleExceptions } from './gate.mjs';
 import { loadMosaic, loadRaster, openCampaignPacks } from './panels.mjs';
-import { publishedPopulation } from './published-population.mjs';
+import { publishedGround, publishedPopulation } from './published-population.mjs';
+import { checkGroundQuality } from '../check-course-quality.mjs';
 import { writeReceipt } from './receipts.mjs';
 import { buildingMask, buildingRings, playGeometry } from './geometry.mjs';
 import { CONFIRM_DEFAULTS, CONFIRM_SEARCH, CONFIRM_TUNE_GRID, CONFIRM_TUNE_GRID_PRECISION, SPLIT_DEFAULTS, SPLIT_SEARCH, SPLIT_TUNE_GRID, centresNear, combinations, confirmedFromPrepared, loadPhotoCrowns, photoCentres, splitFromPrepared, typicalCrownRadius } from './photo-fusion.mjs';
 import { crownsFile, photoRecordPath } from './photo-detect.mjs';
+import { crownPresence, loadPresenceEvidence, meetsPresence } from './photo-presence.mjs';
+import { insidePolygon, WOODS_AS_CANOPY, WOODS_AS_FOREST } from './woodland.mjs';
+import { PAIRINGS, pairMostTrees } from './pairing.mjs';
+
+export { WOODS_AS_CANOPY, WOODS_AS_FOREST };
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const round = (v, d = 3) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
@@ -67,21 +73,37 @@ export function loadReference(ctx, roundId = ctx.round.id) {
   const windows = JSON.parse(fs.readFileSync(file(names.windows), 'utf8'));
   const geojson = JSON.parse(fs.readFileSync(file(names.reference), 'utf8'));
   const crowns = geojson.features.filter(f => f.properties.heightMetres !== undefined).map(f => ({ ...f.properties, radius: f.properties.segment?.equivalentRadiusMetres || 1 }));
-  const ambiguity = geojson.features.filter(f => f.properties.ambiguity).map(f => ({ window: f.properties.window, ring: f.geometry.coordinates[0] }));
-  return { lock, windows, crowns, ambiguity, lockSha256: sha(file(ctx.sampleFile('reference-lock', 'json', roundId))) };
+  const ambiguity = geojson.features.filter(f => f.properties.ambiguity).map(f => ({ window: f.properties.window, ring: f.geometry.coordinates[0], rings: f.geometry.coordinates }));
+  const standCores = geojson.features.filter(f => f.properties.standCore).map(f => ({ window: f.properties.window, rings: f.geometry.coordinates }));
+  return { lock, windows, crowns, ambiguity, standCores, lockSha256: sha(file(ctx.sampleFile('reference-lock', 'json', roundId))) };
 }
 
-function inBoxes(easting, northing, boxes) {
-  return boxes.some(({ ring }) => {
-    const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
-    return easting >= Math.min(...xs) && easting < Math.max(...xs) && northing >= Math.min(...ys) && northing < Math.max(...ys);
-  });
+function inAmbiguity(easting, northing, areas) {
+  return areas.some(({ ring, rings }) => insidePolygon(easting, northing, rings ?? [ring]));
 }
 
-/** Score one method's predictions [{easting, northing, radius, height}] over windows. */
-export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4 } = {}) {
+/**
+ * Score one method's predictions [{easting, northing, radius, height}] over windows.
+ * `pairing` is the round's declared rule (see pairing.mjs). `counted(easting, northing)` narrows what is counted
+ * to a zone, such as the ground beside play, after the trees have been paired over the whole plot.
+ * A round that declares matchingRule.woods "as-forest" (owner decision, 7 December 2026) judges dense forest as
+ * forest: a wood's drawn tree left over inside a stand core the readers traced is no extra, whichever way the
+ * population is counted. A stand tree outside every core is an extra, and an identifiable tree a reader marked
+ * inside a core still wants a single tree of its own when individuals are counted.
+ * A round that declares "as-canopy" (the owner's decision of that evening) judges the canopy its readers traced,
+ * groups and edges with the woods, as canopy: no drawn tree inside it is an extra, of either kind, and its marks are
+ * not scored (the freeze leaves them unscored). Its cover, height and edge are judged in both players instead.
+ */
+export function scoreWindows(reference, predictionsByWindow, windowIds, { radius = reference.windows.matchingRule?.radiusMetres ?? 4, individualsOnly = false, pairing = reference.windows.matchingRule?.pairing ?? 'nearest-first', counted = null, explain = false } = {}) {
+  if (!PAIRINGS.includes(pairing)) throw Error(`unknown pairing rule ${pairing}`);
+  const on = point => !counted || counted(point.easting, point.northing);
+  const asCanopy = reference.windows.matchingRule?.woods === WOODS_AS_CANOPY;
+  const coresExempt = individualsOnly || asCanopy || reference.windows.matchingRule?.woods === WOODS_AS_FOREST;
   const rows = [];
   const pairs = [];
+  // Keep the scorer's actual assignment, including unscored reference marks
+  // that absorb a prediction. A second nearest-neighbour pass can disagree.
+  const assignments = [];
   let tp = 0, missed = 0, extra = 0;
   const strata = {};
   const add = (key, hit) => { strata[key] = strata[key] || { tp: 0, missed: 0 }; strata[key][hit ? 'tp' : 'missed']++; };
@@ -90,25 +112,48 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     const [we, wn, ee, en] = window.bbox;
     const refs = reference.crowns.filter(c => c.window === id);
     const boxes = reference.ambiguity.filter(a => a.window === id);
-    const predicted = (predictionsByWindow.get(id) || []).filter(p => p.easting >= we - radius && p.easting < ee + radius && p.northing >= wn - radius && p.northing < en + radius);
-    const { matches, unmatchedReference, unmatchedPredicted } = matchOneToOne(refs, predicted, radius);
+    const cores = (reference.standCores ?? []).filter(a => a.window === id);
+    const draws = (predictionsByWindow.get(id) || []).filter(p => p.easting >= we - radius && p.easting < ee + radius && p.northing >= wn - radius && p.northing < en + radius);
+    if (individualsOnly && draws.some(p => !p.id || !['individual', 'stand'].includes(p.kind))) throw Error(id + ': missing drawn tree identity');
+    const predicted = individualsOnly ? draws.filter(p => p.kind === 'individual') : draws;
+    /* A drawn tree left over is an extra inside the plot, outside its ambiguity masks. */
+    const countsAsExtra = p => {
+      if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) return false;
+      const inCore = coresExempt && inAmbiguity(p.easting, p.northing, cores);
+      return !(inCore ? asCanopy || p.kind === 'stand' : inAmbiguity(p.easting, p.northing, boxes));
+    };
+    const { matches, unmatchedReference, unmatchedPredicted } = pairing === 'most-pairs'
+      ? pairMostTrees(refs, predicted, radius, { countedReference: r => Boolean(r.scored), countedPredicted: countsAsExtra })
+      : matchOneToOne(refs, predicted, radius);
     let wtp = 0, wmissed = 0, wextra = 0;
     const matchedRef = new Set(matches.map(m => m.ri));
     for (const m of matches) {
       const ref = refs[m.ri];
-      if (!ref.scored) continue;
+      if (!ref.scored || !on(ref)) continue;
       wtp++;
       const p = predicted[m.pi];
       pairs.push({ ref: ref.id, offset: m.d, iou: circleIoU({ easting: p.easting, northing: p.northing, radius: Math.max(0.5, p.radius) }, { easting: ref.easting, northing: ref.northing, radius: ref.radius }), heightError: Number.isFinite(p.height) ? p.height - ref.heightMetres : null });
     }
-    for (const ri of unmatchedReference) if (refs[ri].scored) wmissed++;
-    for (const ref of refs.filter(r => r.scored)) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
-    for (const pi of unmatchedPredicted) {
-      const p = predicted[pi];
-      if (p.easting < we || p.easting >= ee || p.northing < wn || p.northing >= en) continue;
-      if (inBoxes(p.easting, p.northing, boxes)) continue;
-      wextra++;
+    const detail = explain ? {
+      window: id,
+      matched: matches.map(({ ri, pi, d }) => ({
+        reference: refs[ri].id, draw: predicted[pi].id, distanceMetres: d,
+        counted: Boolean(refs[ri].scored && on(refs[ri]))
+      })),
+      missed: [], extra: []
+    } : null;
+    for (const ri of unmatchedReference) if (refs[ri].scored && on(refs[ri])) {
+      wmissed++;
+      detail?.missed.push(refs[ri].id);
     }
+    for (const ref of refs.filter(r => r.scored && on(r))) { const hit = matchedRef.has(refs.indexOf(ref)); add(`stratum:${ref.stratum}`, hit); add(`type:${ref.type}`, hit); add(`height:${ref.heightMetres < 8 ? '3-8' : ref.heightMetres < 15 ? '8-15' : '15+'}`, hit); }
+    const extras = unmatchedPredicted.map(i => predicted[i]);
+    if (individualsOnly) extras.push(...draws.filter(p => p.kind === 'stand'));
+    for (const p of extras) if (countsAsExtra(p) && on(p)) {
+      wextra++;
+      detail?.extra.push({ id: p.id, kind: p.kind, easting: p.easting, northing: p.northing, height: p.height });
+    }
+    if (detail) assignments.push(detail);
     tp += wtp; missed += wmissed; extra += wextra;
     rows.push({ window: id, role: window.role, ...detectionScores(wtp, wextra, wmissed) });
   }
@@ -123,6 +168,7 @@ export function scoreWindows(reference, predictionsByWindow, windowIds, { radius
     heightErrorMedianMetres: round(quantile(heightErrors, 0.5), 2),
     recallBy: Object.fromEntries(Object.entries(strata).sort().map(([k, v]) => [k, { ...v, recall: round(v.tp / Math.max(1, v.tp + v.missed)) }])),
     windows: rows,
+    ...(explain ? { assignments } : {}),
     pairs,
   };
 }
@@ -813,7 +859,56 @@ function classifyTypes(ctx) {
 
 /* ---------- scoring ---------- */
 
+// Fixed typed geometry. Learn the leaf-on foliage test only on old or declared
+// calibration windows. Keep the starting detector's calibration recall.
+function tunePhotoPresence(ctx, reference) {
+  const parentPath = lockPathOf(ctx, ctx.round.startFrom);
+  const parameters = JSON.parse(fs.readFileSync(parentPath)).selected.parameters;
+  const windows = reference.windows.windows.filter(w => w.role === 'calibration');
+  const ids = windows.map(w => w.id);
+  const chm = loadRaster(ctx, 'chm-pitfree-050');
+  const entries = prepareWindows(windows, chm, loadMosaic(ctx, ctx.leafOff.key));
+  const evidence = loadPresenceEvidence(ctx);
+  const predictions = new Map(entries.map(e => [e.window.id, typedPredictions(e, parameters)]));
+  const summary = rows => {
+    const { precision, recall, f1, tp, extra, missed } = scoreWindows(reference, rows, ids);
+    return { precision, recall, f1, tp, extra, missed };
+  };
+  const baseline = summary(predictions);
+  let best = baseline;
+  let selected = { displacementFraction: 1, ndvi: 0.12, minimumShare: 0 };
+  const search = { displacementFraction: [0.5, 0.75, 1], ndvi: [0.08, 0.12, 0.16], minimumShare: [0.1, 0.2, 0.3, 0.4, 0.5] };
+  for (const displacementFraction of search.displacementFraction) {
+    for (const ndvi of search.ndvi) {
+      const rule = { displacementFraction, ndvi };
+      const measured = new Map([...predictions].map(([id, rows]) =>
+        [id, rows.map(crown => ({ crown, share: crownPresence(evidence, crown, rule) }))]));
+      for (const minimumShare of search.minimumShare) {
+        const candidate = { ...rule, minimumShare };
+        const filtered = new Map([...measured].map(([id, rows]) =>
+          [id, rows.filter(row => meetsPresence(row.share, candidate)).map(row => row.crown)]));
+        const score = summary(filtered);
+        if (score.tp >= baseline.tp && score.extra < best.extra) { best = score; selected = candidate; }
+      }
+    }
+  }
+  return {
+    schemaVersion: 1, kind: 'detector-lock', detector: 'photo-presence', round: ctx.round.id, frozenAt: new Date().toISOString(),
+    method: 'Type-aware laser detector with subsequent relief-corrected leaf-on RGBI confirmation.',
+    selection: 'Minimize extras on calibration only while retaining the starting count of correctly matched crowns. Ties keep the earlier rule. No pruning if none improves.',
+    referenceLockSha256: reference.lockSha256, chmSha256: chm.sidecar.sha256, startLockSha256: sha(parentPath),
+    code: { ...codeHashes(ctx), 'tools/tree-pipeline/photo-presence.mjs': sha(path.join(ctx.root, 'tools/tree-pipeline/photo-presence.mjs')) },
+    inputs: evidence.identity, search, baseline, selected: { parameters, presence: selected, calibration: best },
+  };
+}
+
 function predictorFor(ctx, roundConfig, lock, { chm, entries, referee }) {
+  if (roundConfig.detector === 'photo-presence') {
+    const evidence = loadPresenceEvidence(ctx, lock.inputs);
+    const rule = lock.selected.presence;
+    return w => typedPredictions(entries.get(w.id), lock.selected.parameters)
+      .filter(crown => meetsPresence(crownPresence(evidence, crown, rule), rule));
+  }
   if (roundConfig.detector === 'fused') {
     const { record, field } = fusedInputs(ctx, roundConfig.id);
     if (record.sources[lock.selected.photo.source]?.all?.sha256 !== lock.selected.photo.allCrownsSha256) throw new Error('the photo crowns the fused lock names are not the ones photo-detect recorded');
@@ -839,12 +934,44 @@ function predictorFor(ctx, roundConfig, lock, { chm, entries, referee }) {
     : w => newDetector(crop(chm, w.bbox), lock.selected.parameters, { position: lock.selected.position });
 }
 
-function score(ctx, reference, lock, lockSha256) {
+/** Sample the real two player planters at full near LOD. The matching halo
+ * admits nearby crowns; scoreWindows counts extras only inside each plot. */
+export function samplePlayerPopulation(ctx, reference) {
+  const halo = reference.windows.matchingRule?.radiusMetres ?? 4;
+  const treePlots = reference.windows.windows.map(({ id, bbox: [w, s, e, n] }) =>
+    ({ id, bbox: [w - halo, s - halo, e + halo, n + halo] }));
+  const { summary } = checkGroundQuality({ groundId: ctx.groundId, repoRoot: ctx.root, publicRoot: ctx.paths.publicDir, treePlots });
+  const methods = {};
+  for (const course of summary.courses) {
+    const plots = course.drawProof?.trees?.plots;
+    if (!plots || treePlots.some(p => !plots[p.id])) throw Error(course.slug + ': missing tree placement plots');
+    for (const mode of ['map', 'detailed']) {
+      const byWindow = new Map(treePlots.map(({ id }) =>
+        [id, plots[id][mode].sort((a, b) => a.easting - b.easting || a.northing - b.northing || a.height - b.height || a.radius - b.radius)]));
+      methods['player-' + mode + ':' + course.slug] = byWindow;
+    }
+  }
+  const names = Object.keys(methods).sort();
+  if (!names.length) throw Error(ctx.groundId + ': missing playable routings');
+  const hash = crypto.createHash('sha256'), typed = crypto.createHash('sha256');
+  for (const name of names) {
+    const plots = [...methods[name]];
+    typed.update(JSON.stringify([name, plots]));
+    // Reproduce earlier frozen player snapshots, which stored geometry only.
+    hash.update(JSON.stringify([name, plots.map(([id, draws]) => [id, draws.map(({easting, northing, height, radius}) =>
+      ({easting, northing, height, radius}))])]));
+  }
+  return { methods, names, sha256: hash.digest('hex'), typedSha256: typed.digest('hex') };
+}
+
+function score(ctx, reference, lock, lockSha256, playerPopulation) {
   const chm = loadRaster(ctx, 'chm-pitfree-050');
   const legacy = loadRaster(ctx, 'chm-legacy-100');
   const m21 = loadMosaic(ctx, ctx.leafOff.key);
   const windows = reference.windows.windows;
   const all = windows.map(w => w.bbox).reduce((a, b) => [Math.min(a[0], b[0]) - 10, Math.min(a[1], b[1]) - 10, Math.max(a[2], b[2]) + 10, Math.max(a[3], b[3]) + 10]);
+  if (lock.populationGroundManifest && lock.populationGroundManifest !== ctx.config.published.baselineGroundManifest)
+    throw Error('The comparison ground changed after tuning. Freeze it in a fresh round before scoring.');
   const published = publishedPopulation(ctx, { bbox: all, groundManifestUrl: ctx.config.published.baselineGroundManifest });
   const byWindow = fn => new Map(windows.map(w => [w.id, fn(w)]));
   const entries = new Map(prepareWindows(windows, chm, m21).map(e => [e.window.id, e]));
@@ -853,6 +980,7 @@ function score(ctx, reference, lock, lockSha256) {
   const methods = {
     'published-individuals': byWindow(() => published.records.map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }))),
     'published-individuals+stands': byWindow(() => [...published.records, ...published.standTrees].map(r => ({ easting: r.easting, northing: r.northing, radius: r.radiusMetres, height: r.objectHeightMetres }))),
+    ...playerPopulation?.methods,
     'current-detector-all-crowns': byWindow(w => currentDetector(crop(legacy, w.bbox))),
   };
   /* every earlier round with a lock, under the name later rounds compare it by */
@@ -867,10 +995,18 @@ function score(ctx, reference, lock, lockSha256) {
   const roles = Object.fromEntries(ctx.round.roles.map(role => [role, windows.filter(w => w.role === role).map(w => w.id)]));
   const out = { schemaVersion: 1, kind: 'tree-benchmark', round: ctx.round.id, scoredAt: new Date().toISOString(), referenceLock: reference.lock.hashes, detectorLockSha256: lockSha256, comparedLocks, publishedGroundManifest: published.groundManifestUrl, matchingRule: reference.windows.matchingRule,
     gate: { precision: HELD_OUT_GATE.precision, recall: HELD_OUT_GATE.recall, minimumScoredCrowns: HELD_OUT_GATE.minimumScoredCrowns, on: `${ctx.round.evaluationRole} (unseen held-out)`, method: ctx.round.methodName }, roles, results: {} };
+  if (playerPopulation) out.playerPopulation = { methods: playerPopulation.names, sha256: playerPopulation.sha256,
+    ...(lock.playerPopulation?.typedSha256 ? { typedSha256: playerPopulation.typedSha256 } : {}) };
   for (const [name, predictions] of Object.entries(methods)) {
     out.results[name] = {};
     for (const [role, ids] of Object.entries(roles)) {
-      const { pairs, ...rest } = scoreWindows(reference, predictions, ids);
+      const typed = Boolean(lock.playerPopulation?.typedSha256 && playerPopulation?.names.includes(name));
+      const { pairs, ...rest } = scoreWindows(reference, predictions, ids, {individualsOnly: typed});
+      if (typed) {
+        const {tp, missed, extra, precision, recall} = scoreWindows(reference, predictions, ids);
+        (out.legacyPlayerResults ??= {})[name] ??= {};
+        out.legacyPlayerResults[name][role] = {tp, missed, extra, precision, recall};
+      }
       out.results[name][role] = { ...rest, matchedReferenceIds: pairs.map(p => p.ref) };
       out.results[name][`${role}Pairs`] = pairs.map(p => ({ ref: p.ref, offset: round(p.offset, 2), iou: round(p.iou, 3), heightError: round(p.heightError, 2) }));
     }
@@ -893,6 +1029,46 @@ function score(ctx, reference, lock, lockSha256) {
   return out;
 }
 
+/* Local photographic recoveries change the registered population but do not
+   qualify a detector. Use the existing whole-population comparison on fresh
+   geography, bound to the exact staged object/stand manifest. */
+export function surveyedPopulationGate(ctx, groundManifest, survey, slugs) {
+  const file = benchmarkPathOf(ctx, ctx.round.id), lockFile = lockPathOf(ctx, ctx.round.id);
+  const benchmark = JSON.parse(fs.readFileSync(file, 'utf8')), lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+  if (!groundManifest || benchmark.round !== ctx.round.id || benchmark.detectorLockSha256 !== sha(lockFile) ||
+      lock.populationGroundManifest !== groundManifest || benchmark.publishedGroundManifest !== groundManifest)
+    throw Error(ctx.groundId + ': changed tree population needs an independent score for its exact staged ground on a fresh round');
+  const reference = loadReference(ctx);
+  if (lock.referenceLockSha256 !== reference.lockSha256 || !Object.keys(reference.lock.hashes).every(k => benchmark.referenceLock?.[k] === reference.lock.hashes[k]))
+    throw Error(ctx.groundId + ': reference changed after the population was scored');
+  const plots = reference.windows.windows.filter(w => w.role === ctx.round.evaluationRole);
+  const ids = plots.map(w => w.id);
+  if (!ids.length || JSON.stringify(ids) !== JSON.stringify(benchmark.roles?.[ctx.round.evaluationRole]))
+    throw Error(ctx.groundId + ': independently scored plots differ');
+  const radius = reference.windows.matchingRule?.radiusMetres ?? 4;
+  for (const w of survey.windows) for (const plot of plots) {
+    const [west, south, east, north] = plot.bbox;
+    if (w.west <= east + radius && w.west + w.width * w.spacing >= west - radius &&
+        w.north >= south - radius && w.north - w.height * w.spacing <= north + radius)
+      throw Error(w.id + ': photographic calibration overlaps an evaluation plot');
+  }
+  const modes = lock.playerPopulation?.methods;
+  const expectedModes = slugs.flatMap(slug => ['player-map:' + slug, 'player-detailed:' + slug]).sort();
+  if (!expectedModes.length || JSON.stringify(modes) !== JSON.stringify(expectedModes) ||
+      !/^[a-f0-9]{64}$/.test(lock.playerPopulation.sha256) || lock.playerPopulation.sha256 !== benchmark.playerPopulation?.sha256 ||
+      lock.playerPopulation.typedSha256 !== benchmark.playerPopulation?.typedSha256 ||
+      JSON.stringify(modes) !== JSON.stringify(benchmark.playerPopulation?.methods))
+    throw Error(ctx.groundId + ': both players need independently scored placements frozen before evaluation');
+  for (const methodName of modes) {
+    const gate = evaluateGate(benchmark, { ...ctx.round, methodName });
+    const m = gate.measured;
+    if (gate.status !== 'PASS' || ![m.tp, m.missed, m.extra].every(n => Number.isSafeInteger(n) && n >= 0) || m.tp === 0 ||
+        m.tp / (m.tp + m.extra) < HELD_OUT_GATE.precision || m.tp / (m.tp + m.missed) < HELD_OUT_GATE.recall)
+      throw Error(ctx.groundId + ': ' + methodName + ' misses the independent placement gate');
+  }
+  return { status: 'passed', gate: 'PASS', evidence: ctx.rel(file), populationGroundManifest: groundManifest, modes };
+}
+
 /** The gate report for the active round from its benchmark file. */
 export function gateReport(ctx) {
   const file = benchmarkPathOf(ctx, ctx.round.id);
@@ -902,13 +1078,22 @@ export function gateReport(ctx) {
   const published = ctx.round.publishes ? ctx.config.rounds.find(r => r.id === ctx.round.publishes) : null;
   const gate = evaluateGate(benchmark, published ? { ...ctx.round, methodName: published.comparedAs || published.methodName } : ctx.round);
   const exception = gate.status === 'PASS' ? null : ownerExceptionFor(ctx.config, gate, benchmarkSha256);
-  const verdict = publicationVerdict(gate, exception);
+  const benchmarkRef = { path: ctx.rel(file), sha256: benchmarkSha256 };
+  const retain = ctx.config.ownerDecisions?.find(d => d.status === 'retain-placement-gate' &&
+    d.benchmarks?.some(b => b.round === gate.round && b.path === benchmarkRef.path && b.sha256 === benchmarkRef.sha256));
+  const verdict = publicationVerdict(gate, exception, retain);
   const stale = gate.status === 'PASS' || exception ? [] : staleExceptions(ctx.config, gate, benchmarkSha256);
   const pending = gate.status === 'PASS' || exception ? null : pendingApprovalFor(ctx.config, gate, benchmarkSha256);
-  return { gate, verdict, pending, benchmark: { path: ctx.rel(file), sha256: benchmarkSha256 }, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
+  return { gate, verdict, pending, benchmark: benchmarkRef, scoredBaseline: benchmark.publishedGroundManifest ?? null, staleExceptions: stale, recallBy: benchmark.results[gate.method]?.[ctx.round.evaluationRole]?.recallBy ?? null };
 }
 
 export async function run(ctx, options) {
+  if (options['population-root']) {
+    const publicDir = path.resolve(ctx.root, options['population-root']);
+    ctx = { ...ctx, paths: { ...ctx.paths, publicDir } };
+    const { groundManifestUrl } = publishedGround(ctx);
+    ctx = { ...ctx, config: { ...ctx.config, published: { ...ctx.config.published, baselineGroundManifest: groundManifestUrl } } };
+  }
   const lockPath = lockPathOf(ctx, ctx.round.id);
   const benchmarkPath = benchmarkPathOf(ctx, ctx.round.id);
   const explicit = options.tune || options.types || options.subtypes || options.score || options.gate;
@@ -920,7 +1105,13 @@ export async function run(ctx, options) {
     if (step === 'tune') {
       assertHeldOutUnseen({ action: 'tune', existing: readJsonIf(benchmarkPath), roundId: ctx.round.id });
       const reference = loadReference(ctx);
-      const lock = ctx.round.detector === 'fused' ? tuneFused(ctx, reference) : ctx.round.detector === 'refined' ? tuneRefined(ctx, reference) : ctx.round.detector === 'typed' ? tuneTyped(ctx, reference) : tuneV2(ctx, reference);
+      const lock = ctx.round.detector === 'photo-presence' ? tunePhotoPresence(ctx, reference) : ctx.round.detector === 'fused' ? tuneFused(ctx, reference) : ctx.round.detector === 'refined' ? tuneRefined(ctx, reference) : ctx.round.detector === 'typed' ? tuneTyped(ctx, reference) : tuneV2(ctx, reference);
+      // Freeze the comparison population before a fresh round sees its evaluation labels.
+      lock.populationGroundManifest = ctx.config.published.baselineGroundManifest;
+      if (options['population-root']) {
+        const { names, sha256, typedSha256 } = samplePlayerPopulation(ctx, reference);
+        lock.playerPopulation = { methods: names, sha256, typedSha256 };
+      }
       fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
       writeReceipt(ctx, 'benchmark-tune', { inputs: [ctx.reviewFile(ctx.sampleFile('reference-lock')), path.join(ctx.paths.rasters, 'chm-pitfree-050.bin')], outputs: [lockPath], perRound: true, result: { detector: ctx.round.detector, calibration: lock.selected.calibration } });
       messages.push(`tuned ${ctx.round.detector} on calibration windows only: ${JSON.stringify(lock.selected.calibration)}`);
@@ -947,7 +1138,11 @@ export async function run(ctx, options) {
       if (lock.referenceLockSha256 !== reference.lockSha256) throw new Error(`the detector lock of round ${ctx.round.id} belongs to another reference`);
       const existing = readJsonIf(benchmarkPath);
       assertHeldOutUnseen({ action: 'score', existing, lockSha256, roundId: ctx.round.id });
-      const out = score(ctx, reference, lock, lockSha256);
+      const population = lock.playerPopulation || options['population-root'] ? samplePlayerPopulation(ctx, reference) : null;
+      if (population && (population.sha256 !== lock.playerPopulation?.sha256 ||
+          (lock.playerPopulation?.typedSha256 && population.typedSha256 !== lock.playerPopulation.typedSha256)))
+        throw Error('Player placements changed after tuning. Freeze both modes on a fresh round before scoring.');
+      const out = score(ctx, reference, lock, lockSha256, population);
       if (existing) {
         /* the same lock on the same sample: a reproduction. Keep the recorded
            file (an owner exception may pin its bytes); differing results mean

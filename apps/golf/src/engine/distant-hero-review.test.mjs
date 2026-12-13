@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { distantHeroReviewPixels, nearTreeShares } from './distant-hero-review.mjs';
+import { distantHeroReviewPixels, nearTreeShares, standFillBands, treeBandZone } from './distant-hero-review.mjs';
 import { preparedTintAllowed } from './prepared-ground-tint.mjs';
 import { preparedWaterAllowed } from './prepared-water.mjs';
 import { preparedVistaAllowed } from './prepared-vista.mjs';
@@ -9,7 +9,8 @@ import { preparedScatterAllowed } from './prepared-scatter.mjs';
 import { createTreeReplay } from '../../../../tools/tree-update-replay.mjs';
 
 const { createReplay, stepReplay, treeFunctions } = createTreeReplay(THREE);
-const source = treeFunctions(readFileSync(new URL('../main.js', import.meta.url), 'utf8'));
+const MAIN = readFileSync(new URL('../main.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const source = treeFunctions(MAIN);
 function fixture(threshold, detailHeight, coordinateSystem) {
   const mats = Array.from({ length: 4 }, () => new THREE.Matrix4().elements).flat();
   const input = { config: { fadeS: .3, cellMode: false, nominalHeight: 12, heroPx: 64, switchPx: 24,
@@ -51,7 +52,21 @@ describe('distant Hero policy', () => {
     for (const allowed of [preparedTintAllowed, preparedWaterAllowed, preparedVistaAllowed, preparedScatterAllowed]) {
       for (const value of ['0', '16', '24', '32', '48']) expect(allowed(`?bana=puttom&distanthero=${value}`)).toBe(true);
       for (const key of ['neartree', 'crownsun']) expect(allowed(`?bana=puttom&${key}=0`)).toBe(true);
+      expect(allowed('?bana=tjusta&fillbands=before')).toBe(true);
     }
+  });
+  it('draws a wood\'s fill as the band\'s model inside the corridor, and every other tree by its place', () => {
+    expect(standFillBands('?bana=tjusta')).toBe(true);
+    expect(standFillBands('?bana=tjusta&fillbands=before')).toBe(false);
+    /* a reviewed stand's representative: the corridor's becomes the band's, the others stay */
+    expect([0, 1, 2, 3].map(zone => treeBandZone(zone, true, true))).toEqual([0, 2, 2, 3]);
+    /* a measured tree, an older stand's tree, and the before */
+    expect([0, 1, 2, 3].map(zone => treeBandZone(zone, false, true))).toEqual([0, 1, 2, 3]);
+    expect([0, 1, 2, 3].map(zone => treeBandZone(zone, true, false))).toEqual([0, 1, 2, 3]);
+    /* the renderer asks it for every tree, from the planner's own mark, and only where the bands are drawn */
+    expect(MAIN).toContain('zone[j] = treeBandZone(courseZone(pos.x, pos.z), F[k] === 1, STAND_FILL_BANDS);');
+    expect(MAIN).toContain('treeFill[t.species].push(t.canopyFill ? 1 : 0);');
+    expect(MAIN).toContain('const STAND_FILL_BANDS = TREE_BANDS && standFillBands(location.search);');
   });
   /* WHAT STANDS NEAR THE EYE IS A MODEL (nearTreeShares): place sets the least a tree is drawn with, and nearness
      raises it -- beyond the corridor to the Full model once the tree is taller than its impostor's picture, anywhere

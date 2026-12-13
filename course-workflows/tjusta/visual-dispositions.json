@@ -8,6 +8,118 @@
       "source": "tjustabuild/mapping/sand-decisions.json",
       "next": "Obtain a surveyed bunker bowl or a laser terrain flight after construction for tjusta-bunker-11-1 on hole 11.",
       "observation": "Detaljerad 3D inspel: a large smooth grey dome, not sand-coloured and unlike any bunker, tree or rock elsewhere, sits in the bottom-centre foreground of the fairway, and the green is shown only as a thin white ring with no readable surface or flag."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "In the detailed panel the practice green has no visible cups or flags, and the images cannot show whether practice cups should be rendered."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "In the detailed panel the chipping practice green has no visible cup or flag, and the images cannot show whether one should be rendered."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation.",
+      "observation": "In the detailed panel the grey hall has a red long wall and a grey gable end, but the approaches in tjusta-h09-approach (x 490-690, y 210-260) and tjusta-h16-approach (x 0-275, y 270-335) show grey long walls. Without a photograph of the building the images cannot show whether the sides really differ in colour."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the putting green by the range.",
+      "observation": "Single panel: the practice putting green shows no hole flags or cup markers, and the images cannot show whether practice flags are expected here."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "A dated geolocated ground photograph or current club pin plan locating cups on the separate chipping green.",
+      "observation": "Single panel: the inner chipping green has no flag or cup marker, and the images cannot show whether one is expected."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "Practice putting green (centre ellipse): there are no cups or flags. These images cannot show whether the real practice green should have target flags."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-chipping-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "Practice/chipping green centre: there are no cups or flags. Without a photograph of the facility, I cannot tell whether targets are missing. No dated photograph exists for any site sheet, so photo agreement cannot be checked for facilities."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "No flags or cups are visible on the practice putting green in the foreground; it cannot be told whether they are missing or are only too small to see."
+    },
+    {
+      "sheet": "tjusta-site-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A geolocated photograph or site survey must establish the independent portable target footing and net spans before representing them as fixed objects.",
+      "observation": "No target flags, target greens or distance markers are visible anywhere on the striped range area; the images cannot show whether the real range has them."
+    },
+    {
+      "sheet": "tjusta-site-range-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A geolocated photograph or site survey must establish the independent portable target footing and net spans before representing them as fixed objects.",
+      "observation": "As in the detailed view, the striped range area shows no targets or distance markers; it cannot be checked against reality."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-map",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A dated oblique photograph of the east, south and west walls or a site survey is needed to verify their cladding and openings.",
+      "observation": "The same mixed red/grey cladding appears on the grey hall in the map; its accuracy cannot be checked without a facility photograph."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+      "next": "A dated oblique photograph of the east, south and west walls or a site survey is needed to verify their cladding and openings.",
+      "observation": "The grey hall has red long walls with a grey near gable and a red far gable carrying a grey door; there is no photograph of the facility, so it cannot be told whether this mixed cladding is accurate or a material assignment error."
+    },
+    {
+      "sheet": "tjusta-h08-approach",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/hole-08-approach-canopy.json",
+      "next": "Obtain individually located stems and species on the right of the eighth approach, or a georeferenced ground-level inventory, to verify the two rendered trees.",
+      "observation": "Detailed approach: a very close conifer and dense trees fill the right third of the frame and frame the green tightly. The dated photograph is too coarse to confirm whether trees really stand this close to the right of the approach line."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/practice-flags.json",
+      "next": "Obtain a dated, geolocated photograph or a club setting-out plan showing the active cups on this specific practice green.",
+      "observation": "Detailed view, centre: the practice putting green has no collar or fringe ring and shows no cups or flags, unlike the course greens. No photograph of this green is supplied, so I cannot tell whether that matches the real green."
+    },
+    {
+      "sheet": "tjusta-site-grey-hall-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-map-parity.json",
+      "next": "Obtain a dated photograph of the grey hall’s south elevation, with the yard or a known gable in view to identify its orientation.",
+      "observation": "Detailed view: the grey hall has red long walls and grey gable walls, with an irregular hip-and-gable junction at the left end. Without a photograph of the building I cannot confirm that the colours and roof form are correct."
+    },
+    {
+      "sheet": "tjusta-site-practice-green-range-detailed",
+      "kind": "needs-data",
+      "source": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+      "next": "Locate the range-side practice cups using a dated, freely available geolocated photograph or a published club pin plan.",
+      "observation": "Practice putting green by the range shows no cups or flags; the images cannot tell whether practice holes are intended there."
     }
   ]
 }

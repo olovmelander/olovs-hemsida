@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "date": "2026-12-07",
+  "registeredCandidate": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "renderer": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+  "sourceCorrectionCommit": "01978044",
+  "comparison": {
+    "path": "docs/courses/images/tjusta-mast-native-comparison.jpg",
+    "sha256": "6a312ef647087eeedc6e401f33eede94bd3f9878fc6e9669cd8a0e82827a10e4"
+  },
+  "landmarks": {
+    "mast": {
+      "sourcePhoto": "https://xn--tjustagrd-c3a.se/wp-content/uploads/2025/10/Tjusta-gard22.jpg",
+      "calibration": "April 2021 national laser and April 2025 golf footage provide height and site controls. The October 2025 farm photograph distinguishes the narrow rails below the guard.",
+      "topRH2000": 36.51,
+      "guardEndsRH2000": 30.15,
+      "visibleNarrowLadderRH2000": 24.5,
+      "unknown": "Lower attachment is occluded by the roof. Mast fittings and dimensions between observed endpoints are estimated.",
+      "nativeMeshes": {
+        "registered": [
+          {
+            "name": "Tjusta-FarmSiloMast",
+            "triangles": null
+          },
+          {
+            "name": "Tjusta-FarmSiloMast-facade_silo_cap",
+            "vertices": 36,
+            "triangles": 12
+          },
+          {
+            "name": "Tjusta-FarmSiloMast-facade_silo_mast",
+            "vertices": 188,
+            "triangles": 94
+          }
+        ],
+        "sourceRepair": [
+          {
+            "name": "Tjusta-FarmSiloMast",
+            "triangles": null
+          },
+          {
+            "name": "Tjusta-FarmSiloMast-facade_silo_cap",
+            "vertices": 36,
+            "triangles": 12
+          },
+          {
+            "name": "Tjusta-FarmSiloMast-facade_silo_mast",
+            "vertices": 48,
+            "triangles": 24
+          },
+          {
+            "name": "Tjusta-FarmSiloMast-facade_silo_rail",
+            "vertices": 1420,
+            "triangles": 710
+          }
+        ]
+      }
+    },
+    "yard": {
+      "terrainBeforeAfter": "Five points checked in each mode. The crest and west flank differ by 1.57 m in both. The map uses twofold relief and heights relative to 21.75 m RH2000. Stored material obscures the present underlying surface.",
+      "reference": "geo_data/course-v2/tjusta/acquisition/campus-r4-yard-range-line.json",
+      "tjusta-site-clubhouse-detailed": [
+        {
+          "p": [
+            17.509,
+            -56.839
+          ],
+          "height": 22.260493370000002,
+          "screen": [
+            606.0960732169758,
+            257.9724072786201
+          ]
+        },
+        {
+          "p": [
+            14.5,
+            -56.839
+          ],
+          "height": 20.690804999999997,
+          "screen": [
+            621.998423213294,
+            270.0378093687534
+          ]
+        },
+        {
+          "p": [
+            20.5,
+            -56.839
+          ],
+          "height": 21.945089999999997,
+          "screen": [
+            590.7370540689416,
+            256.79896352460304
+          ]
+        },
+        {
+          "p": [
+            17.509,
+            -52.839
+          ],
+          "height": 21.2163951,
+          "screen": [
+            618.3074461965413,
+            256.67813998780275
+          ]
+        },
+        {
+          "p": [
+            17.509,
+            -60.839
+          ],
+          "height": 21.879829289999996,
+          "screen": [
+            593.4416148537185,
+            267.68624917388246
+          ]
+        }
+      ],
+      "tjusta-site-clubhouse-map": [
+        {
+          "p": [
+            17.509,
+            -56.839
+          ],
+          "height": 0.5104933803729715,
+          "screen": [
+            374.5959122828413,
+            716.0014398873595
+          ]
+        },
+        {
+          "p": [
+            14.5,
+            -56.839
+          ],
+          "height": -1.0591950031518937,
+          "screen": [
+            398.88013045321634,
+            747.8275838831959
+          ]
+        },
+        {
+          "p": [
+            20.5,
+            -56.839
+          ],
+          "height": 0.19509000393468845,
+          "screen": [
+            350.72062259697316,
+            715.9698099794253
+          ]
+        },
+        {
+          "p": [
+            17.509,
+            -52.839
+          ],
+          "height": -0.5336048974218074,
+          "screen": [
+            392.4766134934319,
+            720.4846477076476
+          ]
+        },
+        {
+          "p": [
+            17.509,
+            -60.839
+          ],
+          "height": 0.12982928565573723,
+          "screen": [
+            356.5149574800093,
+            735.6313424513808
+          ]
+        }
+      ]
+    }
+  },
+  "models": {
+    "registered": {
+      "detailed": {
+        "url": "models/tjusta/facilities-0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670.glb",
+        "sha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+        "bytes": 166332
+      },
+      "map": {
+        "file": "models/map-buildings/tjusta-5d5391fdb3115474.json",
+        "sha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
+        "bytes": 98969
+      },
+      "verifiedResponses": {
+        "detailed": [
+          {
+            "file": "models/tjusta/facilities-0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670.glb",
+            "sha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+            "bytes": 166332,
+            "status": 200
+          }
+        ],
+        "map": [
+          {
+            "file": "models/map-buildings/tjusta-5d5391fdb3115474.json",
+            "sha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
+            "bytes": 98969,
+            "status": 200
+          }
+        ]
+      }
+    },
+    "sourceRepair": {
+      "detailed": {
+        "url": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+        "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+        "bytes": 201844
+      },
+      "map": {
+        "file": "models/map-buildings/tjusta-af0ac1ab4b230a8b.json",
+        "sha256": "af0ac1ab4b230a8b9fe86f0b50bc34e15d6b6de261eeb45ce04d9cb5477840f5",
+        "bytes": 118147
+      },
+      "verifiedResponses": {
+        "detailed": [
+          {
+            "file": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+            "sha256": "4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6",
+            "bytes": 201844,
+            "status": 200
+          }
+        ],
+        "map": [
+          {
+            "file": "models/map-buildings/tjusta-af0ac1ab4b230a8b.json",
+            "sha256": "af0ac1ab4b230a8b9fe86f0b50bc34e15d6b6de261eeb45ce04d9cb5477840f5",
+            "bytes": 118147,
+            "status": 200
+          }
+        ]
+      }
+    }
+  },
+  "views": {
+    "tjusta-site-farm-silo-mast-detailed": {
+      "registeredSheetSha256": "aeb10bd08aab49435c9755ae9bb0622b18fc8b246d1eb8c7fa4dd451ce741948",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            19.330536958165816,
+            38.28028342018238,
+            -79.53863440335091
+          ],
+          "look": [
+            29.79,
+            27.464509,
+            -60.43
+          ],
+          "ground": 20.28707911035275
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            19.330536958165816,
+            38.28028342018238,
+            -79.53863440335091
+          ],
+          "look": [
+            29.79,
+            27.464509,
+            -60.43
+          ],
+          "ground": 20.28707911035275
+        }
+      },
+      "beforeJpegSha256": "878740eb7a4fa3f621487adaf5557e614cd62e3712e629e4f0dca519bcb3ce34",
+      "sourceRepairJpegSha256": "1ff64858df5a1e883e0f3d87118127c399f731f25f4a789fc1aceca902b45b9e"
+    },
+    "tjusta-site-farm-silo-detailed": {
+      "registeredSheetSha256": "3e509869b44acce22433000c92959eca02237fa5fd4e14dc2a453b8d7f37165e",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            25.463637542181928,
+            35.592413655865954,
+            -70.39527756716762
+          ],
+          "look": [
+            34,
+            26.6888,
+            -54.8
+          ],
+          "ground": 20.41312714067866
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            25.463637542181928,
+            35.592413655865954,
+            -70.39527756716762
+          ],
+          "look": [
+            34,
+            26.6888,
+            -54.8
+          ],
+          "ground": 20.41312714067866
+        }
+      },
+      "beforeJpegSha256": "2f6cfc4bcfdf0a3cada4b5a2ca8ec65b3b2f94b4cfb9a4f70a088c6654f9f374",
+      "sourceRepairJpegSha256": "8e0f757b71d3711f396e17e3fe0ec3314786021deb3484789556cbd634980086"
+    },
+    "tjusta-site-machine-hall-detailed": {
+      "registeredSheetSha256": "d2b8e40ae853b22991c65406b496d4aa13b36fd498c41fe612b764e35aa0c70b",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            -58.513999999999996,
+            63.34492100000001,
+            -99.37
+          ],
+          "look": [
+            -23.570000000000004,
+            25.910521000000003,
+            -35.53
+          ],
+          "ground": 23.8552564
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            -58.513999999999996,
+            63.34492100000001,
+            -99.37
+          ],
+          "look": [
+            -23.570000000000004,
+            25.910521000000003,
+            -35.53
+          ],
+          "ground": 23.8552564
+        }
+      },
+      "beforeJpegSha256": "9e409c86d9424f57af34c21b62bdf4dbe3b98a447aa8e113b30d67b0449e0d40",
+      "sourceRepairJpegSha256": "6f1aac3373de5562a4e235c3ee96f80e57aa773f6ee2bb0a69597be7d9874086"
+    },
+    "tjusta-site-clubhouse-detailed": {
+      "registeredSheetSha256": "e6a2d2be69cee359a9ad5da072427ae4475690ff5889e1748fe8ffb1097d25c6",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            -48.1503196405098,
+            68.2655492560297,
+            -165.12962242016215
+          ],
+          "look": [
+            -8.74,
+            26.128700000000006,
+            -93.13000000000001
+          ],
+          "ground": 18.400024248494937
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            -48.1503196405098,
+            68.2655492560297,
+            -165.12962242016215
+          ],
+          "look": [
+            -8.74,
+            26.128700000000006,
+            -93.13000000000001
+          ],
+          "ground": 18.400024248494937
+        }
+      },
+      "beforeJpegSha256": "b47d761ffe1acca98e92be83ae3189dc288f491270af75665ef44ccea8d78d16",
+      "sourceRepairJpegSha256": "1107fff344323e69861413a137c1f9bbabfb2600ec0b81654fe3667ce72113f6"
+    },
+    "tjusta-site-clubhouse-terrace-detailed": {
+      "registeredSheetSha256": "34404844534f70093e837f9514b4d672c74de34e139391bf9dea3bbb15d16f15",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            -40.19825987265695,
+            36.45817535875419,
+            -146.70662861350786
+          ],
+          "look": [
+            -27.43,
+            22.88419999999999,
+            -123.38
+          ],
+          "ground": 20.0481839209268
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            -40.19825987265695,
+            36.45817535875419,
+            -146.70662861350786
+          ],
+          "look": [
+            -27.43,
+            22.88419999999999,
+            -123.38
+          ],
+          "ground": 20.0481839209268
+        }
+      },
+      "beforeJpegSha256": "cb9fac0d31c2685daed78a9fc79fe96096c2a9b7ee8686ac40ea0abf0ddf66e1",
+      "sourceRepairJpegSha256": "4d43a6306dd22a9997e259c612396fcdb93da370df1f4f6d92a5695027aa2f13"
+    },
+    "tjusta-site-practice-green-range-detailed": {
+      "registeredSheetSha256": "c2771342a3b107365d186361980648a07a3102980bffc5da65a68e543679b81d",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            -33.28122638418614,
+            31.44938779835431,
+            -379.6566635864939
+          ],
+          "look": [
+            -21.229999999999997,
+            18.471144,
+            -357.64
+          ],
+          "ground": 18.658099567057153
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            -33.28122638418614,
+            31.44938779835431,
+            -379.6566635864939
+          ],
+          "look": [
+            -21.229999999999997,
+            18.471144,
+            -357.64
+          ],
+          "ground": 18.658099567057153
+        }
+      },
+      "beforeJpegSha256": "874dfbee7df725da2708590485a7fc013615fdd38c0fecd5f0e1bf01232f421f",
+      "sourceRepairJpegSha256": "5c87c5390f88476d2ede29c8011fe7be17637b98b034cc95d25832a771efd7d2"
+    },
+    "tjusta-site-chipping-target-1-detailed": {
+      "registeredSheetSha256": "6e6f969fb210128d9eb9f9208915d066356f8248aca064cf7e1af34537d37ec7",
+      "registeredCamera": {
+        "camera": {
+          "pos": [
+            -69.7,
+            25.998692,
+            -435.04
+          ],
+          "look": [
+            -62.42,
+            18.158692,
+            -421.74
+          ],
+          "ground": 18.50092
+        }
+      },
+      "sourceRepairCamera": {
+        "camera": {
+          "pos": [
+            -69.7,
+            25.998692,
+            -435.04
+          ],
+          "look": [
+            -62.42,
+            18.158692,
+            -421.74
+          ],
+          "ground": 18.50092
+        }
+      },
+      "beforeJpegSha256": "bc89dd89b4ae152788e435e160a70e0a0e56744229b093353900fc92fb917f86",
+      "sourceRepairJpegSha256": "c3b80e8801de63d0e61dbb810b8e390a99db7f288d98f83d75dd0c20c3ff21db"
+    },
+    "tjusta-site-farm-silo-mast-map": {
+      "registeredSheetSha256": "0a407ecca85b4fcb6175d2bbd64d58a48202b136486a1a2218cdcd6dbea73484",
+      "registeredCamera": {
+        "pos": [
+          7.962259333553202,
+          23.21467198610211,
+          -100.29720896237421
+        ],
+        "look": [
+          30.87239422347061,
+          -0.47591804841688,
+          -58.44215483656356
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          7.962259333553202,
+          23.236139668690306,
+          -100.29720896237421
+        ],
+        "look": [
+          30.87239422347061,
+          -0.45445036582868403,
+          -58.44215483656356
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "e189929e3dff467152f5d574b0d04eec2437c8521840b512f2c3b583e71c9dc0",
+      "sourceRepairJpegSha256": "c1a72a4993b18dfd76ba67562f702f8da9dc8ab4b7c8219c780195d7a8de5a6a"
+    },
+    "tjusta-site-farm-silo-map": {
+      "registeredSheetSha256": "ce679fc2e217a7c658676311cf25ee32a97e158dbea609fcf77ed301b177e875",
+      "registeredCamera": {
+        "pos": [
+          12.803002021862689,
+          22.64112672685082,
+          -93.59620304574688
+        ],
+        "look": [
+          34.85629168656412,
+          -0.360939081117704,
+          -53.306539235234645
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          12.803002021862689,
+          22.64112672685082,
+          -93.59620304574688
+        ],
+        "look": [
+          34.85629168656412,
+          -0.360939081117704,
+          -53.306539235234645
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "22b4016631b4d22f6c5ea8dd5322e957faa59a221002b6ba5cba1a7899700950",
+      "sourceRepairJpegSha256": "c7ff2dda55bb049491ce3829c226a6d5b3220aa9c381729875eb06255e775f3d"
+    },
+    "tjusta-site-clubhouse-map": {
+      "registeredSheetSha256": "4186af1c8c3bcc66e503a94a554f3f8d13455102d5b6d74e45956ef5735359b4",
+      "registeredCamera": {
+        "pos": [
+          -149.37576040121988,
+          151.31952798243157,
+          -353.2556348892021
+        ],
+        "look": [
+          -5.768890880481429,
+          -2.2225155311086056,
+          -90.89693095708374
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          -149.37576040121988,
+          151.33955810189173,
+          -353.2556348892021
+        ],
+        "look": [
+          -5.768890880481429,
+          -2.2024854116484343,
+          -90.89693095708374
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "285a4783f1180dc9875cd41ac262c413070309c944bff7df1f7e38d0b6254127",
+      "sourceRepairJpegSha256": "629e7c8efe3c8d71c823d9048d7457e64feef8b39ca3b9b67fd8910c5c82b39f"
+    },
+    "tjusta-site-clubhouse-terrace-map": {
+      "registeredSheetSha256": "412334c010cfee918866387fe485b1d305ace6cfaf0d056bc8356ec2030c07fe",
+      "registeredCamera": {
+        "pos": [
+          -74.30089827578755,
+          47.65015131421625,
+          -209.419407261763
+        ],
+        "look": [
+          -26.59402974377717,
+          -3.0671636805702494,
+          -122.262628212898
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          -74.30089827578755,
+          47.65015131421625,
+          -209.419407261763
+        ],
+        "look": [
+          -26.59402974377717,
+          -3.0671636805702494,
+          -122.262628212898
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "86bb372ccd0526542e9b1756ec151d2a52ed26e50042c73f44da9e38d7b7566a",
+      "sourceRepairJpegSha256": "afa63dfc5b80eaffd67c732017c415b0ca843ce38293f7afb771d25db7824011"
+    },
+    "tjusta-site-machine-hall-map": {
+      "registeredSheetSha256": "c0821f8f1003d431647e50b251fa4add5a0d68b4775228b9d8510827ebd33c84",
+      "registeredCamera": {
+        "pos": [
+          -181.09307323464498,
+          171.94376839073152,
+          -323.43608664392764
+        ],
+        "look": [
+          -20.75653413134768,
+          0.1803143096740123,
+          -30.51356328213442
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          -181.09307323464498,
+          171.94376839073152,
+          -323.43608664392764
+        ],
+        "look": [
+          -20.75653413134768,
+          0.1803143096740123,
+          -30.51356328213442
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "72cde0a6fb500e128cc3fa1b6a73e055cb9ec605e7f696ecb28f2702b992578f",
+      "sourceRepairJpegSha256": "da40ce513ea5030bbb2f8670e66f9112d7a25c8bd414e7621b8ae8ba0630420a"
+    },
+    "tjusta-site-practice-green-range-map": {
+      "registeredSheetSha256": "6238a5782b9ed3b440818209f48f798709e4c2cb89627740f3ff1a14e1384f7d",
+      "registeredCamera": {
+        "pos": [
+          -71.13379935474325,
+          48.38068151599725,
+          -450.0871538556901
+        ],
+        "look": [
+          -20.00097472178829,
+          -6.685437319492703,
+          -356.671416545484
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          -71.13379935474325,
+          48.36981308347503,
+          -450.0871538556901
+        ],
+        "look": [
+          -20.00097472178829,
+          -6.696305752014921,
+          -356.671416545484
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "55679d21409deeae82846d802a56ee30b8f1cde30a04eeebcf9f3f274fbdee08",
+      "sourceRepairJpegSha256": "90b0ce50c40f3038187ee053211ae0b486bf9d2c2b0ce49ecf33b6dbe623c133"
+    },
+    "tjusta-site-chipping-target-1-map": {
+      "registeredSheetSha256": "5b3a4cffdb0ecb1ffb23b9421b85386f3b37a3b478f0cee6c86751d5250b3335",
+      "registeredCamera": {
+        "pos": [
+          -87.82806530857349,
+          20.702962812685204,
+          -468.49803886318324
+        ],
+        "look": [
+          -61.88543293396807,
+          -7.235256667659073,
+          -421.1028451018849
+        ],
+        "exaggeration": 2
+      },
+      "sourceRepairCamera": {
+        "pos": [
+          -87.82806530857349,
+          20.702962812685204,
+          -468.49803886318324
+        ],
+        "look": [
+          -61.88543293396807,
+          -7.235256667659073,
+          -421.1028451018849
+        ],
+        "exaggeration": 2
+      },
+      "beforeJpegSha256": "d29f6171835191f9cefe8497cc803f9f38fec53fa042cdd1591968eb6fddec88",
+      "sourceRepairJpegSha256": "07ee940c6d24352a8e11658efb052510d40fba1937bc598836b8939d4ef6483a"
+    }
+  },
+  "practice": {
+    "photographs": [
+      {
+        "mediaId": 12025,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492769.jpg",
+        "sha256": "cc0c0cf4b853e5f24b23761bbd0e4deabe13fcc64c2066fd41230c5ae57103ec",
+        "exifDateTimeOriginal": "2025:10:28 11:22:40"
+      },
+      {
+        "mediaId": 12032,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492764.jpg",
+        "sha256": "68834545a4f7d1b5f9ba10fb9a0b6bb56be2e1a7a3962afb43b20ade5c05584f",
+        "exifDateTimeOriginal": "2025:10:28 11:22:33"
+      }
+    ],
+    "operator": "https://tjustagolf.se/ovningsomraden/",
+    "reading": "Two dated club photographs seven seconds apart show the putting-only sign and short flags. Neither has a surveyed camera pose or identifies a current cup position. The distant marker in the rough is separate.",
+    "sightlines": {
+      "practice-green-range": {
+        "idealizedPositions": 432,
+        "withZeroMeasuredCanopyObstruction": 406,
+        "example": [
+          {
+            "hypotheticalCamera": [
+              669120.0,
+              6611608.0
+            ],
+            "hypotheticalFarTarget": "3",
+            "hypotheticalNearWhiteFlagDistanceM": 8.5,
+            "farRedDistanceM": 47.7,
+            "obstructedDenseCanopyCells": 0,
+            "canopyCoverage": 0.804
+          },
+          {
+            "hypotheticalCamera": [
+              669110.0,
+              6611592.0
+            ],
+            "hypotheticalFarTarget": "2",
+            "hypotheticalNearWhiteFlagDistanceM": 13.2,
+            "farRedDistanceM": 72.6,
+            "obstructedDenseCanopyCells": 0,
+            "canopyCoverage": 0.803
+          }
+        ]
+      },
+      "practice-green-chipping": {
+        "idealizedPositions": 581,
+        "withZeroMeasuredCanopyObstruction": 217,
+        "example": [
+          {
+            "hypotheticalCamera": [
+              669161.0,
+              6611553.0
+            ],
+            "hypotheticalFarTarget": "1",
+            "hypotheticalNearWhiteFlagDistanceM": 11.7,
+            "farRedDistanceM": 151.1,
+            "obstructedDenseCanopyCells": 0,
+            "canopyCoverage": 0.807
+          },
+          {
+            "hypotheticalCamera": [
+              669158.0,
+              6611557.0
+            ],
+            "hypotheticalFarTarget": "1",
+            "hypotheticalNearWhiteFlagDistanceM": 10.3,
+            "farRedDistanceM": 146.1,
+            "obstructedDenseCanopyCells": 0,
+            "canopyCoverage": 0.793
+          }
+        ]
+      }
+    },
+    "limits": "The two plotted stances are examples. Open sightlines exist on each green, with incomplete canopy coverage. No unique position or repeatable pin setting can be inferred.",
+    "actualPlayerMarkers": [
+      {
+        "id": "practice-green-range",
+        "flag": null
+      },
+      {
+        "id": "practice-green-chipping",
+        "flag": null
+      },
+      {
+        "id": "chipping-target-1",
+        "flag": {
+          "id": "chipping-target-1-flag",
+          "c": [
+            -62.42,
+            -421.7
+          ],
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+        }
+      },
+      {
+        "id": "chipping-target-2",
+        "flag": {
+          "id": "chipping-target-2-flag",
+          "c": [
+            -30.22,
+            -413.46
+          ],
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+        }
+      },
+      {
+        "id": "chipping-target-3",
+        "flag": {
+          "id": "chipping-target-3-flag",
+          "c": [
+            -38.29,
+            -396.21
+          ],
+          "sourceId": "geo_data/course-v2/tjusta/acquisition/practice-flags.json"
+        }
+      }
+    ]
+  }
+}

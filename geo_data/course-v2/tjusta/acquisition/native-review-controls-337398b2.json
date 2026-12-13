@@ -1,0 +1,400 @@
+{
+  "groundId": "tjusta",
+  "capturedOn": "2026-12-07",
+  "candidate": {
+    "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "course": "2a13051f6de8042bb4978d9d1edc0a7d453e102e3902d19845fca99549aaabf4",
+    "ground": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+    "review": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+    "rendererBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+    "mapRevision": "75d71b08b5a984358687854fc51b4bcc6938e80b50592b53f38212a844b957a7"
+  },
+  "lowPhone": {
+    "opening": {
+      "id": "tjusta-phone-low",
+      "width": 412,
+      "height": 915,
+      "sha256": "28de3f61dc7254e0774d1f31c09c54951ac7f3383fb716107c1ce56fb852f212",
+      "device": "browser-emulation",
+      "quality": "low",
+      "shotGuide": true
+    },
+    "approach": {
+      "id": "tjusta-phone-low-approach",
+      "width": 412,
+      "height": 915,
+      "sha256": "6fdc4522df636571d3a5e63551f9da0cfedbc5a2b24984409c982681892f607a",
+      "device": "browser-emulation",
+      "quality": "low",
+      "camera": {
+        "camera": [
+          258.56260483607997,
+          -356.3264876537509
+        ],
+        "pin": [
+          338.081722930717,
+          -365.084904031794
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          338.081722930717,
+          -365.084904031794
+        ],
+        "distance": 80,
+        "fromShotPlan": true,
+        "shotGuide": false,
+        "viewport": [
+          412,
+          915
+        ],
+        "flag": [
+          203.1144555437448,
+          444.55706075438167,
+          208.80745056453486,
+          453.54794055315887
+        ],
+        "greenInFrame": 1
+      }
+    }
+  },
+  "cleanApproaches": [
+    {
+      "id": "tjusta-h01-approach",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2c614a72d7dd1559d48327e5693cd6b66ed0d7c77e83ada6eeb92a936909a509",
+      "camera": {
+        "camera": [
+          258.56260483607997,
+          -356.3264876537509
+        ],
+        "pin": [
+          338.081722930717,
+          -365.084904031794
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          338.081722930717,
+          -365.084904031794
+        ],
+        "distance": 80,
+        "fromShotPlan": true,
+        "shotGuide": false
+      }
+    },
+    {
+      "id": "tjusta-h11-approach",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7a283a7740699f87b61f2468159ac70484cb74c7d1f66dc652b704bd0b9ff66d",
+      "camera": {
+        "camera": [
+          -476.4621866251464,
+          478.5804727808531
+        ],
+        "pin": [
+          -430.8100944368717,
+          544.2758796129389
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          -430.8100944368717,
+          544.2758796129389
+        ],
+        "distance": 79.99999999999997,
+        "fromShotPlan": true,
+        "shotGuide": false
+      }
+    },
+    {
+      "id": "tjusta-h16-approach",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4c8cc77d74ec77bf79bc70037f5a5f76bfc8c6144063fc51edfca23ff5b693d0",
+      "camera": {
+        "camera": [
+          79.04616172919931,
+          95.23574043455132
+        ],
+        "pin": [
+          111.47128601004492,
+          22.101539711690368
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          111.47128601004492,
+          22.101539711690368
+        ],
+        "distance": 79.99999999999999,
+        "fromShotPlan": true,
+        "shotGuide": false
+      }
+    },
+    {
+      "id": "tjusta-h17-approach",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7b8d7860e43a8b1c882bc0993313b6981880e59b0671b069fbf32a56144dceaf",
+      "camera": {
+        "camera": [
+          256.0645606378338,
+          -196.04033445805612
+        ],
+        "pin": [
+          290.6234480060171,
+          -245.09533635511238
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          290.6234480060171,
+          -245.09533635511238
+        ],
+        "distance": 60.00591560210521,
+        "fromShotPlan": true,
+        "shotGuide": false
+      }
+    }
+  ],
+  "hole13": {
+    "method": "Render each tree at the original 15 m-high approach and the player-selected approach, repeat at the same camera, then hide its drawn crown. Count stable changed pixels inside the projected crown after removing ambiguous pixel changes. A second calculation with the crown removed in both frames controls for other scene changes.",
+    "observations": {
+      "recorded-west-pine": {
+        "tree": {
+          "x": -295.01599999994505,
+          "y": 13.753718160002721,
+          "z": 723.4890000000596,
+          "scale": 0.9536578287144231,
+          "height": 18.05,
+          "radius": 10.404677790493128,
+          "key": "tall"
+        },
+        "roi": [
+          1,
+          318,
+          164,
+          350
+        ],
+        "interior": 4662,
+        "pixels": 59466,
+        "fraction": 0.0783977398849763,
+        "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.6823899371069182,
+          "vertical": 0.7219251336898396
+        },
+        "camera": {
+          "pos": [
+            -336.4,
+            27.9,
+            740.4
+          ],
+          "look": [
+            -250.2,
+            15.4,
+            753.1
+          ],
+          "mode": "tee"
+        },
+        "shot": [
+          [
+            -547.43,
+            656.49
+          ],
+          [
+            -375.28,
+            734.74
+          ],
+          [
+            -250.22864485504107,
+            753.0994578094719
+          ]
+        ],
+        "reach": 87.09831289177896,
+        "sourceImages": {
+          "recorded-west-pine-mask.png": "5d79fb4877f0b584005056c6cc47a4464ab5f1614ec1d9cd09b9b837ff7d9ab4",
+          "recorded-west-pine-repeat.png": "331864c43600d9abbc8a6303547eee54e252324c6e71638487819a6c00013adf",
+          "recorded-west-pine-without-crown.png": "a16cde50dcbca461d70093bb72b142f9cfd38f3c58010471dab48112e59e033d",
+          "recorded-west-pine.png": "93bf333529d25fde50e2af0d5b6693b722feaaa337296caf4fdb4b74c6d3b6cb"
+        }
+      },
+      "recorded-east-pine": {
+        "tree": {
+          "x": -263.45410963427275,
+          "y": 14.233055325576766,
+          "z": 737.7713578846306,
+          "scale": 0.9663164748083649,
+          "height": 18.28959176458884,
+          "radius": 10.542787214969724,
+          "key": "tall"
+        },
+        "roi": [
+          402,
+          577,
+          193,
+          295
+        ],
+        "interior": 1107,
+        "pixels": 18128,
+        "fraction": 0.0610657546337158,
+        "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.42613636363636365,
+          "vertical": 0.7961165048543689
+        },
+        "camera": {
+          "pos": [
+            -336.4,
+            27.9,
+            740.4
+          ],
+          "look": [
+            -250.2,
+            15.4,
+            753.1
+          ],
+          "mode": "tee"
+        },
+        "shot": [
+          [
+            -547.43,
+            656.49
+          ],
+          [
+            -375.28,
+            734.74
+          ],
+          [
+            -250.22864485504107,
+            753.0994578094719
+          ]
+        ],
+        "reach": 87.09831289177896,
+        "sourceImages": {
+          "recorded-east-pine-mask.png": "ee3aebc96dac1c27e9a23d3d3270532d0959b9b539a686248a69faf7d11dab2f",
+          "recorded-east-pine-repeat.png": "abecd32ddb1a7ac6ba09eebbcdc6f886d449ef2674de1a0b2680a5e9b50d258e",
+          "recorded-east-pine-without-crown.png": "716cd0b526aa49458711bb829de31fa7af16ddddba1d0e8b2fc28c526fb833c7",
+          "recorded-east-pine.png": "bf1409a6c04c652055270b8835e284faac21fd4e75c72a506d806e56a05288c2"
+        }
+      },
+      "current-west-pine": {
+        "tree": {
+          "x": -295.01599999994505,
+          "y": 13.753718160002721,
+          "z": 723.4890000000596,
+          "scale": 0.9536578287144231,
+          "height": 18.05,
+          "radius": 10.404677790493128,
+          "key": "tall"
+        },
+        "roi": [
+          1,
+          245,
+          132,
+          361
+        ],
+        "interior": 3044,
+        "pixels": 56350,
+        "fraction": 0.05401952085181899,
+        "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.6040816326530613,
+          "vertical": 0.7260869565217392
+        },
+        "camera": {
+          "pos": [
+            -329.4,
+            27.7,
+            741.5
+          ],
+          "look": [
+            -250.2,
+            15.4,
+            753.1
+          ],
+          "mode": "tee"
+        },
+        "shot": [
+          [
+            -547.43,
+            656.49
+          ],
+          [
+            -375.28,
+            734.74
+          ],
+          [
+            -250.22864485504107,
+            753.0994578094719
+          ]
+        ],
+        "reach": 80,
+        "sourceImages": {
+          "current-west-pine-mask.png": "3838383b3e457a1fa2db82f0ff7396d89feada19a22c52917e065c7f36c4450a",
+          "current-west-pine-repeat.png": "9e1d57fc573638dedbaf9f78f1deb2b7932285dc3162a72a33da473111b35799",
+          "current-west-pine-without-crown.png": "8aaf785f7197032c0af99bfa292a8413a6f09e79507883de5f0b2587cd651c8a",
+          "current-west-pine.png": "af8c7b3471b02fc0a44da33cabede9b447e179f0df383cc9ad75dd3ab44d0348"
+        }
+      },
+      "current-east-pine": {
+        "tree": {
+          "x": -263.45410963427275,
+          "y": 14.233055325576766,
+          "z": 737.7713578846306,
+          "scale": 0.9663164748083649,
+          "height": 18.28959176458884,
+          "radius": 10.542787214969724,
+          "key": "tall"
+        },
+        "roi": [
+          375,
+          570,
+          176,
+          290
+        ],
+        "interior": 1408,
+        "pixels": 22540,
+        "fraction": 0.06246672582076309,
+        "mutatedInterior": 0,
+        "crownSpan": {
+          "horizontal": 0.44387755102040816,
+          "vertical": 0.7913043478260869
+        },
+        "camera": {
+          "pos": [
+            -329.4,
+            27.7,
+            741.5
+          ],
+          "look": [
+            -250.2,
+            15.4,
+            753.1
+          ],
+          "mode": "tee"
+        },
+        "shot": [
+          [
+            -547.43,
+            656.49
+          ],
+          [
+            -375.28,
+            734.74
+          ],
+          [
+            -250.22864485504107,
+            753.0994578094719
+          ]
+        ],
+        "reach": 80,
+        "sourceImages": {
+          "current-east-pine-mask.png": "c7845c04e12d4637cbd580b9b834d2b100c26853ef739a4e5bcbb708308efbcc",
+          "current-east-pine-repeat.png": "019dab2a841e2f97326906446ef295f70ae2dab84c14990834e9d5543e2a7294",
+          "current-east-pine-without-crown.png": "671647640dfaf5ef4bf95dc29e0a1f7910ff3256bd612608881bbc09adcf7930",
+          "current-east-pine.png": "c299497b6a3e32f2ee78619cfe1098ecc2ad358fe097d6d65a4cc081d5109839"
+        }
+      }
+    }
+  },
+  "source": "tools/course-review-pictures.mjs and tools/course-render-repro.mjs. Image hashes identify the private native capture."
+}

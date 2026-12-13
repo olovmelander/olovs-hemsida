@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "kind": "detector-lock",
+  "round": "r1",
+  "detector": "typed",
+  "method": "type-aware detector (tree-detect-v2.mjs detectTreesTyped): leaf-off 2021-04-18 conifer map before detection, per-type smoothing / window / merge / position, simultaneous growth",
+  "frozenAt": "2026-12-06T13:44:02.055Z",
+  "referenceLockSha256": "7b5bb60e26386fd23f75ec602464d598d3cba8f2edcdaae35dfbcfe0f2d3a64a",
+  "chmSha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+  "code": {
+    "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+    "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+    "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+    "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+    "tools/tree-pipeline/relief.mjs": "9cc2b4ea3db9a4afb1c0f4ca09839d8b0eab4e7f102411d303a843cdcfb2b28e",
+    "tools/tree-pipeline/benchmark.mjs": "fe6eacbbb3747b0ee0ab166eff9ced11b9ca84cd0d47325e30d2371d9dab0f42",
+    "tools/tree-pipeline/photo-fusion.mjs": "7f7681260ea72d8a2171512a0db566f0df5303e5375f95d82674d5150edd85ae"
+  },
+  "selection": "calibration windows only; coordinate descent from TYPED_DEFAULTS over SEARCH, ranked by F1, then mean crown IoU, then median centre offset; ties keep the current value",
+  "search": {
+    "type.coniferShare": [
+      0.35,
+      0.45,
+      0.5,
+      0.55,
+      0.65
+    ],
+    "type.radiusSlope": [
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
+    "conifer.smoothingSigmaMetres": [
+      0,
+      0.25,
+      0.4,
+      0.6
+    ],
+    "conifer.windowBaseMetres": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "conifer.windowSlope": [
+      0,
+      0.03,
+      0.05,
+      0.08
+    ],
+    "conifer.windowMinimumMetres": [
+      0.75,
+      1,
+      1.5
+    ],
+    "conifer.windowMaximumMetres": [
+      2,
+      2.5,
+      3,
+      4
+    ],
+    "conifer.prominenceMetres": [
+      0,
+      0.5,
+      1
+    ],
+    "conifer.position": [
+      "apex",
+      "centroid"
+    ],
+    "broadleaf.smoothingSigmaMetres": [
+      0.4,
+      0.6,
+      0.8,
+      1,
+      1.25
+    ],
+    "broadleaf.windowBaseMetres": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "broadleaf.windowSlope": [
+      0,
+      0.05,
+      0.08,
+      0.12
+    ],
+    "broadleaf.windowMinimumMetres": [
+      1,
+      1.5,
+      2,
+      3
+    ],
+    "broadleaf.windowMaximumMetres": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "broadleaf.prominenceMetres": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2.5
+    ],
+    "broadleaf.prominenceFraction": [
+      0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "broadleaf.position": [
+      "apex",
+      "centroid"
+    ],
+    "shared.extentFraction": [
+      0.15,
+      0.2,
+      0.3
+    ],
+    "conifer.minimumCandidateHeightMetres": [
+      2,
+      2.5,
+      3
+    ],
+    "broadleaf.minimumCandidateHeightMetres": [
+      2,
+      2.5,
+      3
+    ],
+    "shared.minimumCrownAreaSquareMetres": [
+      0.25,
+      1,
+      2,
+      4
+    ],
+    "split": "325 joint settings (areaFactor 0 | 1.5, 2, 3 x slope 0.06, 0.1, 0.14 x fine sigma 0, 0.25 x window 1, 1.5 x separation 1.5, 2, 2.5 x seed fraction 0.5, 0.7, 0.85)"
+  },
+  "evaluations": 1924,
+  "selected": {
+    "parameters": {
+      "type": {
+        "ndviThreshold": 0.12,
+        "coniferShare": 0.55,
+        "radiusBaseMetres": 1.5,
+        "radiusSlope": 0.15
+      },
+      "conifer": {
+        "smoothingSigmaMetres": 0.4,
+        "windowBaseMetres": 2,
+        "windowSlope": 0.03,
+        "windowMinimumMetres": 1,
+        "windowMaximumMetres": 2,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "broadleaf": {
+        "smoothingSigmaMetres": 0.6,
+        "windowBaseMetres": 2.5,
+        "windowSlope": 0.05,
+        "windowMinimumMetres": 3,
+        "windowMaximumMetres": 4,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "shared": {
+        "seedFraction": 0.45,
+        "crownFraction": 0.55,
+        "maximumCrownRadiusMetres": 10,
+        "extentFraction": 0.15,
+        "minimumCrownAreaSquareMetres": 0.25
+      },
+      "split": {
+        "areaFactor": 3,
+        "allometryBaseMetres": 1,
+        "allometrySlope": 0.1,
+        "fineSigmaMetres": 0.25,
+        "windowMetres": 1.5,
+        "minimumSeparationMetres": 2.5,
+        "seedFraction": 0.5
+      }
+    },
+    "calibration": {
+      "f1": 0.911,
+      "precision": 0.856,
+      "recall": 0.974,
+      "iou": 0.424,
+      "offset": 1.53,
+      "tp": 113,
+      "missed": 3,
+      "extra": 19
+    }
+  },
+  "trajectory": [
+    {
+      "step": "start (TYPED_DEFAULTS)",
+      "f1": 0.776,
+      "precision": 0.712,
+      "recall": 0.853,
+      "iou": 0.415,
+      "offset": 1.54,
+      "tp": 99,
+      "missed": 17,
+      "extra": 40
+    },
+    {
+      "step": "pass 1: type.coniferShare = 0.35",
+      "f1": 0.781,
+      "precision": 0.714,
+      "recall": 0.862,
+      "iou": 0.418,
+      "offset": 1.51,
+      "tp": 100,
+      "missed": 16,
+      "extra": 40
+    },
+    {
+      "step": "pass 1: type.coniferShare = 0.45",
+      "f1": 0.781,
+      "precision": 0.714,
+      "recall": 0.862,
+      "iou": 0.422,
+      "offset": 1.53,
+      "tp": 100,
+      "missed": 16,
+      "extra": 40
+    },
+    {
+      "step": "pass 1: type.coniferShare = 0.65",
+      "f1": 0.784,
+      "precision": 0.719,
+      "recall": 0.862,
+      "iou": 0.434,
+      "offset": 1.39,
+      "tp": 100,
+      "missed": 16,
+      "extra": 39
+    },
+    {
+      "step": "pass 1: conifer.smoothingSigmaMetres = 0.25",
+      "f1": 0.794,
+      "precision": 0.723,
+      "recall": 0.879,
+      "iou": 0.413,
+      "offset": 1.44,
+      "tp": 102,
+      "missed": 14,
+      "extra": 39
+    },
+    {
+      "step": "pass 1: conifer.smoothingSigmaMetres = 0.4",
+      "f1": 0.806,
+      "precision": 0.758,
+      "recall": 0.862,
+      "iou": 0.433,
+      "offset": 1.57,
+      "tp": 100,
+      "missed": 16,
+      "extra": 32
+    },
+    {
+      "step": "pass 1: conifer.windowBaseMetres = 1.5",
+      "f1": 0.812,
+      "precision": 0.805,
+      "recall": 0.819,
+      "iou": 0.462,
+      "offset": 1.61,
+      "tp": 95,
+      "missed": 21,
+      "extra": 23
+    },
+    {
+      "step": "pass 1: conifer.windowSlope = 0.03",
+      "f1": 0.817,
+      "precision": 0.79,
+      "recall": 0.845,
+      "iou": 0.45,
+      "offset": 1.59,
+      "tp": 98,
+      "missed": 18,
+      "extra": 26
+    },
+    {
+      "step": "pass 1: broadleaf.windowBaseMetres = 2",
+      "f1": 0.822,
+      "precision": 0.808,
+      "recall": 0.836,
+      "iou": 0.453,
+      "offset": 1.56,
+      "tp": 97,
+      "missed": 19,
+      "extra": 23
+    },
+    {
+      "step": "pass 1: broadleaf.windowSlope = 0.05",
+      "f1": 0.824,
+      "precision": 0.803,
+      "recall": 0.845,
+      "iou": 0.45,
+      "offset": 1.56,
+      "tp": 98,
+      "missed": 18,
+      "extra": 24
+    },
+    {
+      "step": "pass 1: broadleaf.prominenceFraction = 0",
+      "f1": 0.843,
+      "precision": 0.81,
+      "recall": 0.879,
+      "iou": 0.459,
+      "offset": 1.4,
+      "tp": 102,
+      "missed": 14,
+      "extra": 24
+    },
+    {
+      "step": "pass 1: shared.extentFraction = 0.15",
+      "f1": 0.846,
+      "precision": 0.816,
+      "recall": 0.879,
+      "iou": 0.462,
+      "offset": 1.38,
+      "tp": 102,
+      "missed": 14,
+      "extra": 23
+    },
+    {
+      "step": "pass 1: conifer.minimumCandidateHeightMetres = 2",
+      "f1": 0.851,
+      "precision": 0.817,
+      "recall": 0.888,
+      "iou": 0.459,
+      "offset": 1.38,
+      "tp": 103,
+      "missed": 13,
+      "extra": 23
+    },
+    {
+      "step": "pass 1: broadleaf.minimumCandidateHeightMetres = 2.5",
+      "f1": 0.855,
+      "precision": 0.803,
+      "recall": 0.914,
+      "iou": 0.454,
+      "offset": 1.37,
+      "tp": 106,
+      "missed": 10,
+      "extra": 26
+    },
+    {
+      "step": "pass 2: conifer.windowMaximumMetres = 2",
+      "f1": 0.858,
+      "precision": 0.809,
+      "recall": 0.914,
+      "iou": 0.454,
+      "offset": 1.37,
+      "tp": 106,
+      "missed": 10,
+      "extra": 25
+    },
+    {
+      "step": "pass 2: conifer.position = \"centroid\"",
+      "f1": 0.861,
+      "precision": 0.8,
+      "recall": 0.931,
+      "iou": 0.432,
+      "offset": 1.57,
+      "tp": 108,
+      "missed": 8,
+      "extra": 27
+    },
+    {
+      "step": "pass 2: broadleaf.windowMinimumMetres = 3",
+      "f1": 0.863,
+      "precision": 0.811,
+      "recall": 0.922,
+      "iou": 0.43,
+      "offset": 1.55,
+      "tp": 107,
+      "missed": 9,
+      "extra": 25
+    },
+    {
+      "step": "pass 2: broadleaf.windowMaximumMetres = 3",
+      "f1": 0.863,
+      "precision": 0.811,
+      "recall": 0.922,
+      "iou": 0.43,
+      "offset": 1.54,
+      "tp": 107,
+      "missed": 9,
+      "extra": 25
+    },
+    {
+      "step": "pass 2: broadleaf.prominenceMetres = 0.5",
+      "f1": 0.867,
+      "precision": 0.812,
+      "recall": 0.931,
+      "iou": 0.431,
+      "offset": 1.54,
+      "tp": 108,
+      "missed": 8,
+      "extra": 25
+    },
+    {
+      "step": "pass 2: split = {\"areaFactor\":2,\"allometryBaseMetres\":1,\"allometrySlope\":0.14,\"fineSigmaMetres\":0.25,\"windowMetres\":1.5,\"minimumSeparationMetres\":2.5,\"seedFraction\":0.85}",
+      "f1": 0.867,
+      "precision": 0.812,
+      "recall": 0.931,
+      "iou": 0.432,
+      "offset": 1.54,
+      "tp": 108,
+      "missed": 8,
+      "extra": 25
+    },
+    {
+      "step": "pass 3: type.coniferShare = 0.55",
+      "f1": 0.878,
+      "precision": 0.806,
+      "recall": 0.966,
+      "iou": 0.42,
+      "offset": 1.6,
+      "tp": 112,
+      "missed": 4,
+      "extra": 27
+    },
+    {
+      "step": "pass 3: conifer.windowBaseMetres = 2",
+      "f1": 0.882,
+      "precision": 0.812,
+      "recall": 0.966,
+      "iou": 0.418,
+      "offset": 1.55,
+      "tp": 112,
+      "missed": 4,
+      "extra": 26
+    },
+    {
+      "step": "pass 3: conifer.prominenceMetres = 0.5",
+      "f1": 0.9,
+      "precision": 0.842,
+      "recall": 0.966,
+      "iou": 0.428,
+      "offset": 1.53,
+      "tp": 112,
+      "missed": 4,
+      "extra": 21
+    },
+    {
+      "step": "pass 3: broadleaf.windowMaximumMetres = 4",
+      "f1": 0.903,
+      "precision": 0.848,
+      "recall": 0.966,
+      "iou": 0.428,
+      "offset": 1.53,
+      "tp": 112,
+      "missed": 4,
+      "extra": 20
+    },
+    {
+      "step": "pass 3: conifer.minimumCandidateHeightMetres = 2.5",
+      "f1": 0.907,
+      "precision": 0.855,
+      "recall": 0.966,
+      "iou": 0.427,
+      "offset": 1.53,
+      "tp": 112,
+      "missed": 4,
+      "extra": 19
+    },
+    {
+      "step": "pass 3: split = {\"areaFactor\":2,\"allometryBaseMetres\":1,\"allometrySlope\":0.14,\"fineSigmaMetres\":0.25,\"windowMetres\":1.5,\"minimumSeparationMetres\":2.5,\"seedFraction\":0.7}",
+      "f1": 0.908,
+      "precision": 0.85,
+      "recall": 0.974,
+      "iou": 0.422,
+      "offset": 1.53,
+      "tp": 113,
+      "missed": 3,
+      "extra": 20
+    },
+    {
+      "step": "pass 3: split = {\"areaFactor\":3,\"allometryBaseMetres\":1,\"allometrySlope\":0.1,\"fineSigmaMetres\":0.25,\"windowMetres\":1.5,\"minimumSeparationMetres\":2.5,\"seedFraction\":0.5}",
+      "f1": 0.911,
+      "precision": 0.856,
+      "recall": 0.974,
+      "iou": 0.423,
+      "offset": 1.53,
+      "tp": 113,
+      "missed": 3,
+      "extra": 19
+    },
+    {
+      "step": "pass 4: broadleaf.windowBaseMetres = 2.5",
+      "f1": 0.911,
+      "precision": 0.856,
+      "recall": 0.974,
+      "iou": 0.424,
+      "offset": 1.53,
+      "tp": 113,
+      "missed": 3,
+      "extra": 19
+    }
+  ],
+  "windowRadiusIs": "radius (not diameter) of the circular local-maximum window, metres",
+  "photoDetector": "not run: no GPU work (no deep-learning photo detector)"
+}

@@ -147,7 +147,8 @@ async function reviewedVegetation(ctx, out) {
   const result = await compileReviewedVegetation({ groundId: ctx.groundId, observedOn: c.observedOn,
     campaigns: readPinned(ctx.root, c.campaigns), rows: parseCandidateCsv(fs.readFileSync(pinned(ctx.root, r.candidates), 'utf8')),
     scope: r.scope, residual: { raster, labels: labels.values }, geometry, ground: target,
-    readAsset: async url => ground.resources.get(url) ?? asset(ctx, 'apps/golf/public', url), review: r.review });
+    readAsset: async url => ground.resources.get(url) ?? asset(ctx, 'apps/golf/public', url), review: r.review,
+    surveyedRecords: r.surveyed ? readPinned(ctx.root, r.surveyed).records : [] });
   assert.equal(result.evidence.records.baseHeightMisses.length, 0, 'candidate tree bases missing terrain');
   assertCompiledLandmarks(ctx.root, ctx.groundId, result.records);
   writeCompilation(safePath(ctx.root, out), result);
@@ -176,7 +177,7 @@ async function vegetation(ctx, out) {
   const result = await compileVegetation({ groundId: ctx.groundId, observedOn: c.observedOn,
     campaigns: readPinned(ctx.root, c.campaigns), rasters, geometry, ground,
     readAsset: async url => ground.resources.get(url), previousRecords: priorTrees,
-    machineReview: MACHINE_REVIEW_RULES });
+    machineReview: MACHINE_REVIEW_RULES, isolatedCrownSurvey: c.isolatedCrowns ? readPinned(ctx.root, c.isolatedCrowns) : null });
   // A direct production run can bypass pin-production. Check the existing player in that case.
   const reference = c.identityBaseline ?? ctx.config.baselineGround ?? publishedTreeBaseline(ctx.root, ctx.groundId);
   if (reference) {

@@ -1,0 +1,225 @@
+{
+  "ground": "tjusta",
+  "observedOnUtc": "2026-12-06",
+  "archive": "e10cd314d426-JKlqYr",
+  "candidateDigest": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+  "rendererBuild": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5",
+  "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+  "groundSha256": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+  "nativePanels": {
+    "tjusta-site-chipping-target-1-map.jpg": "aacb4af1022b81d95038c15e2037a969f3d6ef3617ff3326971da8e8bcfda59c",
+    "tjusta-site-chipping-target-2-map.jpg": "d730c909733c22f7ed0e6da682db1a5327f21415e790969ccc15160ecdc0d1fc",
+    "tjusta-site-chipping-target-3-map.jpg": "2e81da87da068fa5e4e23017560bf6a4ab1d7d27524cc053c662058d3bd10188",
+    "tjusta-site-practice-green-range-map.jpg": "82ca2f065e9730a117794f37fca8293b69f6f9704c24d7ecc79d7ad14eef5642",
+    "tjusta-site-practice-green-chipping-map.jpg": "00f99cd847f1c0ecc2b999a678223deddaede3a2ee4d2635fa0a26f7f34ff19b",
+    "tjusta-h09-approach.jpg": "993a636403c462efac1f4b2bec052f7093d920b89464cad6423b59e4d91a5ccd",
+    "tjusta-h09-map.jpg": "cfb7a4c8715e73d0a6bca1e535d586670cb9333da31d4cf5e48f3fb8163bcd95",
+    "tjusta-h11-approach.jpg": "ba2687e638b4e9430ab79437d161f48a374b6a0af27ffa87ed31763fd8e38ec7",
+    "tjusta-h11-map.jpg": "0ab28889df7699b680e8a5abbde7a07804c9106d1a42da3ff4e822eda242c0de"
+  },
+  "method": {
+    "practice": "Normal Lätt 3D cameras, 412 x 915 CSS pixels at 2x. Replayed the archived Detailed partner pose and the same map fitting function, insets and resident feature set on the identical pack and renderer. One setting or feature changes per control. Each native image comes from the original hardware archive. The repeat/toggled controls were captured on Chromium SwiftShader. Physical pixel origin is top left.",
+    "contours": "In the fixed x=50..579, y=250..1599 turf window, count pixels whose maximum RGB channel difference from the contours-off image exceeds both 5 and the immediate-repeat channel difference plus 4. In the quadrilateral formed by projecting the four measured site corners, count pixels changing more than 8 against both original and repeat where their immediate difference is 3 or less. This excludes the noisy pixels on the standalone chipping green. Counts describe the named cameras and scale.",
+    "flag": "Crop x=233..309, y=1694..1774. Count near-white pixels with red >200 and blue >195 and dark pixels with red <110. Hide only the map navigation marks, then remove and restore one practiceFlags entry while re-emitting its normal tile geometry. Validates object and shadow despite minor raster differences.",
+    "approach": "Probe the recorded 80 m eye-to-pin segment via the live map and Detailed scene, at 1 m longitudinal stations including both endpoints. Forest is the minimum RGB channel of the actual 1 m uploaded map mask texel from the visible patch. For crowns, use the accepted map centres/radii and the Detailed instance transforms. Intersect the actual map fairway and putting rings with the same segment. Laser samples and four source-flight bounds, dates and hashes are defined in hole-sightlines-2026-12-06.json. Sky, vegetation and water animate in Detailed; changing only the pond need not give a static whole-frame screenshot."
+  },
+  "practice": {
+    "chipping-target-1": {
+      "cameraDistanceM": 60.85,
+      "archivedDistanceM": 60.85,
+      "turfChangedAboveRepeat": 11316,
+      "turfRepeatAbove5": 0,
+      "targetBoxChangedAboveRepeat": 1071,
+      "targetBoxLargestConnectedPixels": 915
+    },
+    "chipping-target-2": {
+      "cameraDistanceM": 59.919,
+      "archivedDistanceM": 59.919,
+      "turfChangedAboveRepeat": 10348,
+      "turfRepeatAbove5": 0,
+      "targetBoxChangedAboveRepeat": 1599,
+      "targetBoxLargestConnectedPixels": 1427
+    },
+    "chipping-target-3": {
+      "cameraDistanceM": 57.087,
+      "archivedDistanceM": 57.087,
+      "turfChangedAboveRepeat": 4956,
+      "turfRepeatAbove5": 0,
+      "targetBoxChangedAboveRepeat": 77,
+      "targetBoxLargestConnectedPixels": 4
+    },
+    "practice-green-range": {
+      "cameraDistanceM": 119.845,
+      "archivedDistanceM": 119.845,
+      "turfChangedAboveRepeat": 42526,
+      "turfRepeatAbove5": 0,
+      "targetBoxChangedAboveRepeat": 1707,
+      "targetBoxLargestConnectedPixels": 1447
+    },
+    "practice-green-chipping": {
+      "cameraDistanceM": 154.317,
+      "archivedDistanceM": 154.317,
+      "turfChangedAboveRepeat": 28858,
+      "turfRepeatAbove5": 39945,
+      "targetBoxChangedAboveRepeat": 2356,
+      "targetBoxLargestConnectedPixels": 1323
+    }
+  },
+  "practiceBunker": {
+    "camera": "chipping-target-1-map",
+    "vertices": 35,
+    "projectedX": [
+      1013.42,
+      1555.506
+    ],
+    "viewportWidthPx": 824
+  },
+  "flag": {
+    "camera": "practice-green-range-map",
+    "id": "chipping-target-3-flag",
+    "centreEPSG3006": [
+      669092.21,
+      6611646.71
+    ],
+    "basePx": [
+      289.755,
+      1749.39
+    ],
+    "tipPx": [
+      288.886,
+      1708.254
+    ],
+    "opticalPixels": {
+      "native": {
+        "cloth": 27,
+        "shadowAndPole": 57
+      },
+      "on": {
+        "cloth": 25,
+        "shadowAndPole": 57
+      },
+      "repeat": {
+        "cloth": 25,
+        "shadowAndPole": 57
+      },
+      "no-navigation-layer": {
+        "cloth": 28,
+        "shadowAndPole": 58
+      },
+      "one-flag-removed": {
+        "cloth": 0,
+        "shadowAndPole": 0
+      },
+      "one-flag-restored": {
+        "cloth": 25,
+        "shadowAndPole": 53
+      }
+    },
+    "source": "practice-flags.json",
+    "limit": "Operator identifies a central marker on the short-cut target. Its 2025 mapped circle provides the placement. Historical club photographs support a white flag in the area. Exact current cup, pole height and cloth colour are unmeasured. Neither separate practice green has repeatable cup positions documented in the surveys."
+  },
+  "hole9": {
+    "recordedEyeXYZ": [
+      -17.79043667573322,
+      45.60851825036944,
+      108.33795525058086
+    ],
+    "pinLocalXZ": [
+      15.305666552266452,
+      35.50494109407633
+    ],
+    "cameraToPinM": 80.0,
+    "nearestFairwayFromEyeM": 37.193,
+    "nearestFairwayFromPinM": 113.536,
+    "fairwayLengthOnSegmentM": 0.0,
+    "greenLengthOnSegmentM": 10.745,
+    "beforeGreenM": 69.255,
+    "forestMasks": {
+      "final80m": {
+        "stations": 81,
+        "max": 0,
+        "over128": 0
+      },
+      "nearestFairwayEdgeToPin": {
+        "stations": 115,
+        "max": 188,
+        "over128": 4
+      },
+      "directTeeToPin": {
+        "stations": 370,
+        "max": 255,
+        "over128": 197
+      },
+      "doglegLegs": [
+        {
+          "stations": 225,
+          "max": 0,
+          "over128": 0
+        },
+        {
+          "stations": 171,
+          "max": 0,
+          "over128": 0
+        }
+      ]
+    },
+    "within25m": {
+      "near25mMap": 8,
+      "near25mDetailed": 7,
+      "mapWithin0.1mOfDetailed": 7
+    },
+    "nearestMappedCrownEdgeM": 8.33,
+    "laser": {
+      "centre": {
+        "validStations": 64,
+        "maximumM": 0.03,
+        "stationsOver5m": 0
+      },
+      "halfWidth5m": {
+        "validStations": 81,
+        "maximumM": 0.07,
+        "stationsOver5m": 0
+      },
+      "halfWidth15m": {
+        "validStations": 81,
+        "maximumM": 23.74,
+        "stationsOver5m": 20
+      },
+      "nearestFairwayEdgeToPinCentre": {
+        "validStations": 85,
+        "maximumM": 9.96,
+        "stationsOver5m": 1
+      }
+    },
+    "limit": "The camera starts beyond the fairway. Its corridor measurements and the more wooded fairway-to-green alternatives answer different sightlines. Raw April 2021 canopy height does not date later growth."
+  },
+  "hole11": {
+    "recordedEyeXYZ": [
+      -476.4621866251464,
+      29.387853176122682,
+      478.5804727808531
+    ],
+    "pond": {
+      "id": "lm-water-661_66-7",
+      "positions": 3410,
+      "projected": 3410,
+      "visible": 0,
+      "bounds": [
+        1487.26081416934,
+        403.98195022946265,
+        3323.8800043153065,
+        755.1916769465175
+      ]
+    },
+    "viewportPx": [
+      1280,
+      720
+    ],
+    "nearestScreenEdgeDistancePx": 207.261,
+    "bunkerCrossSectionFromSandCentroidM": [
+      5.98,
+      34.74
+    ],
+    "limit": "The entire selected pond lies outside this camera frustum. The release image cannot measure terrain occlusion from other stations. The mapped bunker is independently left of the fairway at its cross section."
+  }
+}

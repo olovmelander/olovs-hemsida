@@ -1,0 +1,92 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "tjusta",
+    "photo": {
+      "date": "2025-06-14",
+      "file": "geo_data/course-v2/tjusta/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "tjusta",
+        "12699e27e31e5f8650befb8d77158ddb676e314c4aa8ca826136c03666404e68",
+        "ace4e1e1fb192184ddc5b0441d0646b41e62f73b0836332104e4556768eb4d12"
+      ]
+    ],
+    "grid": {
+      "west": 668280,
+      "north": 6612360,
+      "width": 171,
+      "height": 218
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2C_33VXG_20250614_0_L2A",
+      "date": "2025-06-14",
+      "epsg": 32633,
+      "clearFraction": 0.9984
+    },
+    "onOrAfterPhoto": {
+      "id": "S2C_33VXG_20250614_0_L2A",
+      "date": "2025-06-14",
+      "epsg": 32633,
+      "clearFraction": 0.9984
+    },
+    "after": [
+      {
+        "id": "S2A_33VXG_20260817_1_L2A",
+        "date": "2026-08-17",
+        "epsg": 32633,
+        "clearFraction": 1
+      },
+      {
+        "id": "S2A_33VXG_20260820_1_L2A",
+        "date": "2026-08-20",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 6604,
+    "comparedCells": 6604
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"repeated","areaM2":17800,"besidePlayM2":4300,"nearestHolesM2":{"tjusta/8":1000,"tjusta/14":3300},"standTrees":999,"individuals":38,"spans":[[156,56,56],[156,59,59],[157,56,59],[158,56,59],[159,57,59],[160,57,57],[161,56,57],[162,56,57],[163,56,57],[164,56,58],[165,57,59],[165,66,69],[166,57,70],[167,57,63],[167,65,72],[167,74,74],[168,58,73],[168,75,75],[169,58,68],[169,70,75],[170,58,75],[171,59,70],[171,72,75],[172,60,69],[172,71,73],[173,60,66],[173,69,73],[174,61,66],[174,68,70],[175,62,63],[175,67,71],[176,66,70],[177,67,69],[178,67,67]]},
+    {"status":"repeated","areaM2":2500,"besidePlayM2":2500,"nearestHolesM2":{"tjusta/8":2500},"standTrees":160,"individuals":3,"spans":[[160,73,75],[161,72,75],[162,71,71],[162,73,75],[163,71,75],[164,72,76],[165,73,73],[165,75,77]]},
+    {"status":"repeated","areaM2":1200,"besidePlayM2":1200,"nearestHolesM2":{"tjusta/16":1100,"tjusta/8":100},"standTrees":71,"individuals":2,"spans":[[152,90,91],[153,91,91],[154,91,93],[155,91,92],[156,90,91],[157,90,91]]},
+    {"status":"repeated","areaM2":500,"besidePlayM2":500,"nearestHolesM2":{"tjusta/9":400,"tjusta/16":100},"standTrees":41,"individuals":0,"spans":[[151,86,86],[152,86,87],[153,86,87]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":300,"nearestHolesM2":{"tjusta/16":300},"standTrees":17,"individuals":0,"spans":[[151,87,87],[152,88,88],[153,88,88]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":200,"nearestHolesM2":{"tjusta/9":100,"tjusta/16":100},"standTrees":8,"individuals":1,"spans":[[137,84,85]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/16":100},"standTrees":10,"individuals":0,"spans":[[153,90,90]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/16":100},"standTrees":9,"individuals":0,"spans":[[155,90,90]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/8":100},"standTrees":4,"individuals":1,"spans":[[165,74,74]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/8":100},"standTrees":8,"individuals":0,"spans":[[168,74,74]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/14":100},"standTrees":6,"individuals":0,"spans":[[174,71,71]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"tjusta/14":100},"standTrees":6,"individuals":0,"spans":[[176,71,71]]},
+    {"status":"one-date","areaM2":800,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":63,"individuals":0,"spans":[[160,58,59],[161,58,59],[162,58,58],[163,58,58],[164,59,59],[165,60,60]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[3,80,80]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":1,"spans":[[159,56,56]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":1,"spans":[[164,67,67]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[177,64,64]]}
+  ]
+}

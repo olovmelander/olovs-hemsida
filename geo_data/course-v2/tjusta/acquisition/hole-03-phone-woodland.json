@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "hole": 3,
+  "reviewCase": "tjusta-h03",
+  "question": "The final phone view appears open 40–110 m off the tee, 12–35 m to the left of the play line. Does the map omit the eastern woods visible in the June aerial and Detailed overhead?",
+  "finding": "The portrait hole view crops twelve of the fourteen drawn bases on its left. Separated trees and patches of open turf match the dated canopy evidence. Widening the same view shows the three tall groups. Individual stem identity, crown shape and current species in this corridor are unresolved.",
+  "recordedUtc": "2026-12-07T03:38:45.344Z",
+  "candidateDigest": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+  "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "courseSha256": "24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2",
+  "groundSha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+  "stableServedAssetsSha256": {
+    "courses/v2-index.json": "f57434ab8127e1bdaeb926e27485d70791e3d67bc38b630b3f7b19024c297916",
+    "course-review-build.json": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+    "models/map-land.json": "a7979f4eb361167bb5a3ebb1c6fedcd5f61e72d1084eb3715af41ff4199d46ce",
+    "models/map-tree-placement/tjusta.json": "9a42b1fdeb470db80f161705eff923f2d602a8b58724c0cd01e0cb3cc1c751be",
+    "courses/tjusta/course-v2-24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2.json": "24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2",
+    "grounds/tjusta/ground-v2-b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0.json": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0"
+  },
+  "archiveDirectory": "26c51e2cf8f8-SacUOn",
+  "officialReportSha256": "4f569528322ca7acbbaba46886cbe4e5c83ad5205b199bea2dd0274e9031819f",
+  "officialPhoneJpegSha256": "3cf04395c876fd525077a8a61e55d2af96969d6511b439549e3025bcf63084b4",
+  "officialOverheadJpegSha256": "13fb941628c6eb0694bc3e2af95d526082d96bd10bb4eff5e9204ee35c50417c",
+  "gameOnlyComparison": {
+    "path": "docs/courses/images/tjusta-h03-phone-woodland.jpg",
+    "sha256": "90ff21a2301fffe97959310a9f477f656f5f2a4061ce6946602b26989fbe02d7"
+  },
+  "corridor": {
+    "crs": "EPSG:3006",
+    "teeAndPin": [
+      [
+        669625.86,
+        6612057.16
+      ],
+      [
+        669657.74,
+        6611928.08
+      ]
+    ],
+    "stationsFromGoldTeeM": [
+      40,
+      110
+    ],
+    "perpendicularLeftOffLineM": [
+      12,
+      35
+    ],
+    "leftDirection": "east and slightly north",
+    "binStartsM": [
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ]
+  },
+  "sources": {
+    "flights": {
+      "2019": {
+        "raster": "course-2019.tif",
+        "nativeStep": 0.25,
+        "windowResampledSHA256": "287f2a96a5bc217ec7f58fc5f5fee1c438a2691f88e0ac329ab8c6b0382beaa6"
+      },
+      "2021": {
+        "raster": "overview-2021.tif",
+        "nativeStep": 0.31998687233344275,
+        "windowResampledSHA256": "82c5481d47f2b47dbb9372f9799cb7175fe1deda166b94002279ad8d2485b587"
+      },
+      "2023": {
+        "raster": "course-2023.tif",
+        "nativeStep": 0.25,
+        "windowResampledSHA256": "004ffc6405a349f12a976e6913bd3a63fb9ebcaf3e4542305514b9f1a8ccdaaa"
+      },
+      "2025": {
+        "raster": "north-e-2025.tif",
+        "nativeStep": 0.16,
+        "windowResampledSHA256": "deed6b1c2d9fb6d24c23ad131e189ad59665aceaa277316b9d9d5a9f2af34c6d"
+      }
+    },
+    "photoIntakeRecords": [
+      "orthophoto-summer-2019.json",
+      "orthophoto-leafoff-2021.json",
+      "orthophoto-spring-2023.json",
+      "orthophoto-review.json"
+    ],
+    "flightDates": [
+      "2019-07-20",
+      "2021-04-18",
+      "2023-05-10",
+      "2025-06-14"
+    ],
+    "interpretation": "Independent source-only review of the unmarked registered flights showed separated crowns with open terrain visible in leaf-off flights. Westward shadows in the June view enlarge the apparent tree cover.",
+    "laser": {
+      "surveyDate": "2021-04-17/2021-04-18",
+      "campaign": "21c038-66100_6675_25",
+      "cellMetres": 1,
+      "windowSha256": "c8fa90dbb95fa96965174425f41657c91bc4ffa7347572f31c9fc43ce5fcb762",
+      "metadataSha256": "a53386e560dc55a8f111b5b6b24eb4a501dd31b25d95b1ccc3b822e8b186e711",
+      "eastCorridor": {
+        "cells": 1612,
+        "positive": 296,
+        "above3": 241,
+        "above8": 150,
+        "above15": 57,
+        "maxM": 22.13
+      },
+      "cellsAbove8mBy10mEast": [
+        1,
+        5,
+        47,
+        19,
+        21,
+        5,
+        52
+      ],
+      "cellsAbove8mInEquivalentWestBand": 0,
+      "cellsAbove8mIn10mPlayLineBand": 0
+    }
+  },
+  "registeredSources": [
+    {
+      "easting": 669665.5,
+      "northing": 6611997.5,
+      "heightAboveGroundM": 15.6,
+      "stationAndLeftM": [
+        67.4,
+        24.2
+      ],
+      "nativeDefaultBaseCssPx": [
+        -42.69,
+        436.84
+      ],
+      "nativeWiderBaseCssPx": [
+        66.86,
+        445.94
+      ]
+    },
+    {
+      "easting": 669667.5,
+      "northing": 6611976.5,
+      "heightAboveGroundM": 17.1,
+      "stationAndLeftM": [
+        88.3,
+        21.1
+      ],
+      "nativeDefaultBaseCssPx": [
+        -8.67,
+        304.63
+      ],
+      "nativeWiderBaseCssPx": [
+        83.27,
+        370.1
+      ]
+    },
+    {
+      "easting": 669668.5,
+      "northing": 6611955.5,
+      "heightAboveGroundM": 19.1,
+      "stationAndLeftM": [
+        108.9,
+        17.0
+      ],
+      "nativeDefaultBaseCssPx": [
+        30.67,
+        213.45
+      ],
+      "nativeWiderBaseCssPx": [
+        103.26,
+        314.5
+      ]
+    },
+    {
+      "easting": 669675.5,
+      "northing": 6611999.5,
+      "heightAboveGroundM": 16.3,
+      "stationAndLeftM": [
+        67.9,
+        34.4
+      ],
+      "nativeDefaultBaseCssPx": [
+        -118.99,
+        428.63
+      ],
+      "nativeWiderBaseCssPx": [
+        24.28,
+        441.35
+      ]
+    }
+  ],
+  "method": "Open the served player at ?bana=tjusta&karta=1&hal=1 in software Chromium at 412×915 CSS px with DPR 2. Visit 1, 2 and 3 with the release photographer settling interval. Match the hashed individual and deterministic stand positions to their nearest uploaded x/z pair within 0.02 m in both coordinates, reading the actual foreground WebGL buffers. Take the normal and repeated frames, then temporarily zero just those fourteen tree instances’ radius and height scales in memory. Restore both original scale values and redraw. Widen only camera distance by 1.8×, preserving aim, tilt, bearing, lens and display size. A pixel differs if its maximum absolute RGB channel change exceeds 6. No course files change.",
+  "nativeViewportPx": [
+    824,
+    1830
+  ],
+  "cpuPublishedTreeKinds": {
+    "individual": 1,
+    "standRepresentatives": 13
+  },
+  "views": {
+    "default": {
+      "pose": {
+        "x": 501.49303503795164,
+        "y": -9.462907155352351,
+        "z": -743.4200456722101,
+        "distance": 225.60780655811456,
+        "bearing": 2.8994507010700294,
+        "tilt": 0.9,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 412,
+        "height": 915
+      },
+      "matchedActiveForegroundInstances": 14,
+      "instanceBasesOnScreen": 2,
+      "totalForestInstancesReported": 1481,
+      "groundFractionOfSampleGridOnScreenBy10m": [
+        0.181,
+        0.223,
+        0.266,
+        0.309,
+        0.33,
+        0.362,
+        0.394
+      ],
+      "only14RemovedChangedPixels": 23123,
+      "only14RemovedChangedPixelsOverProjectedGroundBy10m": {
+        "east": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2106,
+          8337
+        ],
+        "line": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "west": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeUnchangedPixelsAfterRestoring": 1507920,
+      "nativePixels": 1507920,
+      "nativeSha256": {
+        "normal": "1ed7c01e8a485dd3c8847ddafcaf96eaa884d12f32714ea88a5e187c56cf5377",
+        "repeat": "1ed7c01e8a485dd3c8847ddafcaf96eaa884d12f32714ea88a5e187c56cf5377",
+        "only14Removed": "430913d9edc85891f23f53376d96a825d9972dd40775314ed11651f979bcfc41",
+        "restored": "1ed7c01e8a485dd3c8847ddafcaf96eaa884d12f32714ea88a5e187c56cf5377",
+        "allForestRemoved": "9dcdf0cf1fc06fd447d53b1feb4125db04b1e388cd050b8672e7e8a947e7ca8d"
+      }
+    },
+    "wide": {
+      "pose": {
+        "x": 501.49303503795164,
+        "y": -9.462907155352351,
+        "z": -743.4200456722101,
+        "distance": 406.09405180460624,
+        "bearing": 2.8994507010700294,
+        "tilt": 0.9,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 412,
+        "height": 915
+      },
+      "matchedActiveForegroundInstances": 14,
+      "instanceBasesOnScreen": 14,
+      "totalForestInstancesReported": 2218,
+      "groundFractionOfSampleGridOnScreenBy10m": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "only14RemovedChangedPixels": 44160,
+      "only14RemovedChangedPixelsOverProjectedGroundBy10m": {
+        "east": [
+          620,
+          1124,
+          5971,
+          5654,
+          3868,
+          4866,
+          7617
+        ],
+        "line": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "west": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nativeUnchangedPixelsAfterRestoring": 1507920,
+      "nativePixels": 1507920,
+      "nativeSha256": {
+        "normal": "dd578f9b382bbb5ee758199f57865ee3765fcbfee54be6e0b36b82ca02b2b4e1",
+        "repeat": "dd578f9b382bbb5ee758199f57865ee3765fcbfee54be6e0b36b82ca02b2b4e1",
+        "only14Removed": "95bb7709a5b43f64ea4f1a8928b77620fc36ead1d226fd5b9932049d44493906",
+        "restored": "dd578f9b382bbb5ee758199f57865ee3765fcbfee54be6e0b36b82ca02b2b4e1",
+        "allForestRemoved": "0bcec257eb8809ed61ff2767b2177e8cb83283d059faceaeed05ca5cbf0d2e93"
+      }
+    }
+  },
+  "independentLimit": "The 2021 height maximum in a cell is canopy elevation, not a trunk survey. Stand representatives draw a statistical population. This local camera proof does not measure Tjusta’s overall tree precision or recall and does not change its held release decision.",
+  "replayBundle": {
+    "directory": "hole-03-tree-coverage-4e6450e4b475-26c51e2cf8f8",
+    "scriptSha256": "e16ba3d73179a559f4b25992d0796f74a4be1a5e547e954c11106fd6f0d4272f",
+    "rawProjectionsSha256": "3a3bc41f939cd560fba0f2c71fb5a602bbb1e415499485dcf8af959e125e6358",
+    "sourceReadingSha256": "8b7e2c8be5a39907decf885c546bcff1a4091496ce2b6c3ab4fd39f3b99ee7f7",
+    "servedIdentityUnchanged": true,
+    "pageErrors": []
+  }
+}

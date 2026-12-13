@@ -40,6 +40,318 @@
           "putting": 669651.5
         }
       ]
+    },
+    {
+      "id": "tjusta-01-west-putting-collar",
+      "featureId": "tjusta-green-01",
+      "side": "west",
+      "tile": "north-e-2025.tif",
+      "observation": "The narrow western band persists on both flights among wider concentric mowing bands.",
+      "stations": [
+        {
+          "station": 6611615,
+          "collar": 669457.65,
+          "putting": 669460
+        },
+        {
+          "station": 6611616,
+          "collar": 669457.65,
+          "putting": 669460
+        },
+        {
+          "station": 6611617,
+          "collar": 669457.65,
+          "putting": 669460
+        }
+      ]
+    },
+    {
+      "id": "tjusta-04-west-putting-collar",
+      "featureId": "tjusta-green-04",
+      "side": "west",
+      "tile": "north-e-2025.tif",
+      "observation": "The narrow pale western lip borders a dark apron. Both years retain the inner turf transition.",
+      "stations": [
+        {
+          "station": 6611676,
+          "collar": 669526.6,
+          "putting": 669528.7
+        },
+        {
+          "station": 6611677,
+          "collar": 669526.6,
+          "putting": 669528.7
+        },
+        {
+          "station": 6611678,
+          "collar": 669526.6,
+          "putting": 669528.7
+        }
+      ]
+    },
+    {
+      "id": "tjusta-05-west-putting-collar",
+      "featureId": "tjusta-green-05",
+      "side": "west",
+      "tile": "north-e-2025.tif",
+      "observation": "The upright western band is distinct from the mottled rough and longitudinal putting stripes.",
+      "stations": [
+        {
+          "station": 6611182,
+          "collar": 669457.85,
+          "putting": 669459.8
+        },
+        {
+          "station": 6611183,
+          "collar": 669457.85,
+          "putting": 669459.8
+        },
+        {
+          "station": 6611184,
+          "collar": 669457.85,
+          "putting": 669459.8
+        }
+      ]
+    },
+    {
+      "id": "tjusta-07-west-putting-collar",
+      "featureId": "tjusta-green-07",
+      "side": "west",
+      "tile": "mid-e-2025.tif",
+      "observation": "The western lip is illuminated in June, away from the crown shadow on the opposite side. The earlier image corroborates the flank.",
+      "stations": [
+        {
+          "station": 6610694,
+          "collar": 669393.7,
+          "putting": 669395.7
+        },
+        {
+          "station": 6610695,
+          "collar": 669393.7,
+          "putting": 669395.7
+        },
+        {
+          "station": 6610696,
+          "collar": 669393.7,
+          "putting": 669395.7
+        }
+      ]
+    },
+    {
+      "id": "tjusta-08-west-putting-collar",
+      "featureId": "tjusta-green-08",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "observation": "The June western cut is visible between the two bands and away from the northeastern tree shadow. The May cut is softer.",
+      "stations": [
+        {
+          "station": 6610721,
+          "collar": 669069.4,
+          "putting": 669071.6
+        },
+        {
+          "station": 6610722,
+          "collar": 669069.4,
+          "putting": 669071.6
+        },
+        {
+          "station": 6610723,
+          "collar": 669069.4,
+          "putting": 669071.6
+        }
+      ]
+    },
+    {
+      "id": "tjusta-09-south-putting-collar",
+      "featureId": "tjusta-green-09",
+      "side": "south",
+      "tile": "north-w-2025.tif",
+      "observation": "A pale southern band separates June turf from lighter worn ground. The spring palette differs, with a bright outer band and an interior edge.",
+      "stations": [
+        {
+          "station": 669146,
+          "collar": 6611202.9,
+          "putting": 6611205
+        },
+        {
+          "station": 669147,
+          "collar": 6611202.9,
+          "putting": 6611205
+        },
+        {
+          "station": 669148,
+          "collar": 6611202.9,
+          "putting": 6611205
+        }
+      ]
+    },
+    {
+      "id": "tjusta-10-north-putting-collar",
+      "featureId": "tjusta-green-10",
+      "side": "north",
+      "tile": "north-w-2025.tif",
+      "observation": "The short illuminated northern tip has a pale band in June and a dark outer change in May. The southern and eastern shadows are outside this arcuate sample.",
+      "stations": [
+        {
+          "station": 668708,
+          "collar": 6611236.3,
+          "putting": 6611234.3
+        },
+        {
+          "station": 668709,
+          "collar": 6611236.3,
+          "putting": 6611234.3
+        },
+        {
+          "station": 668710,
+          "collar": 6611236.3,
+          "putting": 6611234.3
+        }
+      ]
+    },
+    {
+      "id": "tjusta-12-south-putting-collar",
+      "featureId": "tjusta-green-12",
+      "side": "south",
+      "tile": "mid-w-2025.tif",
+      "observation": "The southern lip lies inside a wider sequence of circular mowing bands. The short central grass is distinct in both crops.",
+      "stations": [
+        {
+          "station": 668587,
+          "collar": 6610626.65,
+          "putting": 6610629
+        },
+        {
+          "station": 668588,
+          "collar": 6610626.65,
+          "putting": 6610629
+        },
+        {
+          "station": 668589,
+          "collar": 6610626.65,
+          "putting": 6610629
+        }
+      ]
+    },
+    {
+      "id": "tjusta-13-west-putting-collar",
+      "featureId": "tjusta-green-13",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "observation": "The western side is visible outside the crown shadows. The narrow dark-to-light boundary also crosses the May image.",
+      "stations": [
+        {
+          "station": 6610496,
+          "collar": 668869.7,
+          "putting": 668871.85
+        },
+        {
+          "station": 6610497,
+          "collar": 668869.7,
+          "putting": 668871.85
+        },
+        {
+          "station": 6610498,
+          "collar": 668869.7,
+          "putting": 668871.85
+        }
+      ]
+    },
+    {
+      "id": "tjusta-14-south-putting-collar",
+      "featureId": "tjusta-green-14",
+      "side": "south",
+      "tile": "mid-e-2025.tif",
+      "observation": "The immediate southern band differs from the greener putting stripes and the larger outer apron bands. The spring color cut is less sharp.",
+      "stations": [
+        {
+          "station": 669378,
+          "collar": 6610611.1,
+          "putting": 6610613
+        },
+        {
+          "station": 669379,
+          "collar": 6610611.1,
+          "putting": 6610613
+        },
+        {
+          "station": 669380,
+          "collar": 6610611.1,
+          "putting": 6610613
+        }
+      ]
+    },
+    {
+      "id": "tjusta-15-west-putting-collar",
+      "featureId": "tjusta-green-15",
+      "side": "west",
+      "tile": "mid-w-2025.tif",
+      "observation": "Both photos show a continuous pale/dark western band before the inner striped green.",
+      "stations": [
+        {
+          "station": 6610975,
+          "collar": 669238.7,
+          "putting": 669240.7
+        },
+        {
+          "station": 6610976,
+          "collar": 669238.7,
+          "putting": 669240.7
+        },
+        {
+          "station": 6610977,
+          "collar": 669238.7,
+          "putting": 669240.7
+        }
+      ]
+    },
+    {
+      "id": "tjusta-17-west-putting-collar",
+      "featureId": "tjusta-green-17",
+      "side": "west",
+      "tile": "north-e-2025.tif",
+      "observation": "A bright western strip is bordered by a dark seam before the putting grass. The spring image also shows the dark stripe.",
+      "stations": [
+        {
+          "station": 6611495,
+          "collar": 669410.2,
+          "putting": 669412.1
+        },
+        {
+          "station": 6611496,
+          "collar": 669410.2,
+          "putting": 669412.1
+        },
+        {
+          "station": 6611497,
+          "collar": 669410.2,
+          "putting": 669412.1
+        }
+      ]
+    },
+    {
+      "id": "tjusta-18-west-putting-collar",
+      "featureId": "tjusta-green-18",
+      "side": "west",
+      "tile": "north-w-2025.tif",
+      "observation": "The western narrow collar is lighter than the shaded centre in June. Its adjacent cut persists in May.",
+      "stations": [
+        {
+          "station": 6611422,
+          "collar": 669118.4,
+          "putting": 669120.4
+        },
+        {
+          "station": 6611423,
+          "collar": 669118.4,
+          "putting": 669120.4
+        },
+        {
+          "station": 6611424,
+          "collar": 669118.4,
+          "putting": 669120.4
+        }
+      ]
     }
   ],
   "limits": [
@@ -66,6 +378,256 @@
       "arc": "east and south",
       "reason": "June and May canopy conceals part of both rims. April restores portions of the southern edge. The eastern tip still meets a tree shadow.",
       "next": "Obtain a differently illuminated growing-season view or an on-site measured cut before fixing its position."
+    },
+    {
+      "featureId": "tjusta-green-06",
+      "arc": "west",
+      "reason": "Mottling and a displaced bright spring patch obscure the inner cut on this selected western transect.",
+      "next": "Revisit a different native flank or using an independently measured putting boundary."
+    },
+    {
+      "featureId": "tjusta-green-11",
+      "arc": "west",
+      "reason": "The June western flank is recognizable, but the corresponding May swath does not separate the inner cut reliably enough to freeze matching turf samples.",
+      "next": "Measure another flank or obtain a clear flight before setting western stations."
+    },
+    {
+      "featureId": "tjusta-green-02",
+      "arc": "north",
+      "reason": "June contains a broad first brightening at +8.8 to +9.7 m from the routing end, a darker groove at +10.76 to +10.88 m and a farther outer change near +12.4 m. In May the first rise shifts outward. The 0.04 m original exceedance is one quarter of a June pixel.",
+      "next": "Three original points remain in additionalSurvey.sourceLimitedPairs. A field measurement or differently lit inspection must identify which parallel mowing mark is the maintained edge."
+    },
+    {
+      "featureId": "tjusta-green-16",
+      "arc": "east",
+      "reason": "The June broad inner rise spans offsets +11.0 to +12.1 m and a separate dark cut spans +12.76 to +13.16 m. May displaces the transitions. The 0.14 and 0.30 m exceedances are close to one or two June pixels and smaller than the repeatability of identifying the inner rise.",
+      "next": "Retain the original sided measurements and acquire a view separating the maintained cut from the bright mowing band."
     }
-  ]
+  ],
+  "additionalTiles": [
+    {
+      "tile": "mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "captured": "2025-06-14",
+      "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "resolutionMetres": 0.16
+    },
+    {
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "captured": "2025-06-14",
+      "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "resolutionMetres": 0.16
+    },
+    {
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14",
+      "acquisition": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json",
+      "resolutionMetres": 0.16
+    }
+  ],
+  "additionalSurvey": {
+    "surveyedOn": "2026-12-06",
+    "frozenSourceReadSha256": "33cb895a14258ca71b33a7c0447de13654690e173807ec0cd3be513be22c30c1",
+    "method": "The routing endpoints located 17 more greens. Inspect unmarked 36 m RGB windows and native west/east/north/south swaths from June 2025 and May 2023 before opening the polygons. Fifteen had three frozen pairs each. Two other western swaths were indistinct. A second source-only reader independently read June/May and adjacent stations on the five disputed greens before seeing the polygon or first answers. July 2019 provides secondary context. All original numerical misses remain below.",
+    "before": "R pack fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+    "strictMissesBefore": [
+      {
+        "hole": 2,
+        "arc": "tjusta-02-north-putting-collar",
+        "stations": [
+          {
+            "station": 669603,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          },
+          {
+            "station": 669604,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          },
+          {
+            "station": 669605,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          }
+        ],
+        "coordinatesMetres": [
+          6612020.677,
+          6612020.74,
+          6612020.653
+        ],
+        "disposition": "source-limited"
+      },
+      {
+        "hole": 7,
+        "arc": "tjusta-07-west-putting-collar",
+        "stations": [
+          {
+            "station": 6610694,
+            "collar": 669393.7,
+            "putting": 669395.7
+          },
+          {
+            "station": 6610695,
+            "collar": 669393.7,
+            "putting": 669395.7
+          },
+          {
+            "station": 6610696,
+            "collar": 669393.7,
+            "putting": 669395.7
+          }
+        ],
+        "coordinatesMetres": [
+          669393.332,
+          669393.366,
+          669393.399
+        ],
+        "disposition": "independently confirmed and reauthored"
+      },
+      {
+        "hole": 10,
+        "arc": "tjusta-10-north-putting-collar",
+        "stations": [
+          {
+            "station": 668708,
+            "collar": 6611236.3,
+            "putting": 6611234.3
+          },
+          {
+            "station": 668709,
+            "collar": 6611236.3,
+            "putting": 6611234.3
+          },
+          {
+            "station": 668710,
+            "collar": 6611236.3,
+            "putting": 6611234.3
+          }
+        ],
+        "coordinatesMetres": [
+          6611236.966,
+          6611237.221,
+          6611237.29
+        ],
+        "disposition": "independently confirmed and reauthored"
+      },
+      {
+        "hole": 15,
+        "arc": "tjusta-15-west-putting-collar",
+        "stations": [
+          {
+            "station": 6610975,
+            "collar": 669238.7,
+            "putting": 669240.7
+          },
+          {
+            "station": 6610976,
+            "collar": 669238.7,
+            "putting": 669240.7
+          },
+          {
+            "station": 6610977,
+            "collar": 669238.7,
+            "putting": 669240.7
+          }
+        ],
+        "coordinatesMetres": [
+          669239.275,
+          669238.836,
+          669238.293
+        ],
+        "disposition": "independently confirmed and reauthored"
+      },
+      {
+        "hole": 16,
+        "arc": "tjusta-16-east-putting-collar",
+        "stations": [
+          {
+            "station": 6611227,
+            "collar": 669254.8,
+            "putting": 669253
+          },
+          {
+            "station": 6611228,
+            "collar": 669254.8,
+            "putting": 669253
+          },
+          {
+            "station": 6611229,
+            "collar": 669254.8,
+            "putting": 669253
+          }
+        ],
+        "coordinatesMetres": [
+          669254.73,
+          669254.94,
+          669255.102
+        ],
+        "disposition": "source-limited"
+      }
+    ],
+    "sourceLimitedPairs": [
+      {
+        "id": "tjusta-02-north-putting-collar",
+        "featureId": "tjusta-green-02",
+        "side": "north",
+        "tile": "north-e-2025.tif",
+        "observation": "The pale band immediately outside the lighter central turf is visible on the northern curve in both years.",
+        "stations": [
+          {
+            "station": 669603,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          },
+          {
+            "station": 669604,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          },
+          {
+            "station": 669605,
+            "collar": 6612020.7,
+            "putting": 6612018.5
+          }
+        ],
+        "observedBefore": [
+          6612020.677,
+          6612020.74,
+          6612020.653
+        ]
+      },
+      {
+        "id": "tjusta-16-east-putting-collar",
+        "featureId": "tjusta-green-16",
+        "side": "east",
+        "tile": "north-w-2025.tif",
+        "observation": "A light eastern band surrounds the darker putting turf before the dark rough begins. Both flights show this flank.",
+        "stations": [
+          {
+            "station": 6611227,
+            "collar": 669254.8,
+            "putting": 669253
+          },
+          {
+            "station": 6611228,
+            "collar": 669254.8,
+            "putting": 669253
+          },
+          {
+            "station": 6611229,
+            "collar": 669254.8,
+            "putting": 669253
+          }
+        ],
+        "observedBefore": [
+          669254.73,
+          669254.94,
+          669255.102
+        ]
+      }
+    ]
+  }
 }

@@ -28,7 +28,7 @@ export function caseProblems(ground, proof, candidate, dir) {
     const r = c.coverage;
     const waterFiles =
       name === 'pine-ditch'
-        ? ['ditch-draped.png', 'ditch-undraped.png']
+        ? ['ditch-draped.png', 'ditch-undraped.png', 'dry-crossing-15.png']
         : name === 'stadium-island'
           ? ['bro-h17-island.png']
           : [];
@@ -51,18 +51,22 @@ export function caseProblems(ground, proof, candidate, dir) {
       if (name === 'shot-plan' && !shotPineSupport(view, row))
         errors.push(name + '/' + view + ': the measured pine must retain distributed needles across its visible crown');
     }
+    const continuous = w => w?.columns > 0 && w.wet / w.columns >= 0.98 && w.longestDry <= 3;
+    const dry = w => w?.columns >= 25 && w.wet === 0 && w.longestDry === w.columns;
     const wet = (rows) =>
       rows?.length === 3 &&
-      rows.slice(0, 2).every((w) => w.wet / w.columns >= 0.98 && w.longestDry <= 3) &&
-      rows[2].wet === 0 &&
-      rows[2].longestDry >= 25;
-    if (
-      name === 'pine-ditch' &&
-      (!wet(r['ditch-draped']) ||
-        !r['ditch-undraped']?.slice(0, 2).every((w) => w.longestDry >= 12) ||
-        r['ditch-undraped']?.[2].wet !== 0)
-    )
-      errors.push('tjusta-h12: dashed water ribbon, filled dry interval or lost undraped control');
+      rows.slice(0, 2).every(continuous) && dry(rows[2]);
+    if (name === 'pine-ditch') {
+      const drawn = r['ditch-draped'], before = r['ditch-undraped'];
+      if (drawn?.length !== 5 || !drawn.slice(0, 3).every(continuous))
+        errors.push('tjusta-h12: open water is missing along the photographed reach or bend');
+      if (![drawn, before].every(rows => rows?.length === 5 && rows.slice(3).every(dry)))
+        errors.push('tjusta-h12: water covers a photographed dry bank');
+      if (before?.length !== 5 || !before.slice(0, 2).every(w => w.longestDry >= 12))
+        errors.push('tjusta-h12: undraped control no longer reproduces the interrupted water');
+      if (r.dryCrossing15?.length !== 19 || !r.dryCrossing15.every(w => w.columns === 3 && w.longestDry === 3 && w.wet === 0))
+        errors.push('tjusta-h15: water covers the dry interval before the headwall, or its capture is missing');
+    }
     if (
       name === 'stadium-island' &&
       (!wet(r.island) || !(r.islandGap?.[0].longestDry >= 25) || r.islandGap?.[2].wet !== 0)

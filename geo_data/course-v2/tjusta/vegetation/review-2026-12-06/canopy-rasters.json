@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "kind": "pilot-canopy-rasters",
+  "groundId": "tjusta",
+  "reviewId": "review-2026-12-06",
+  "builtFrom": {
+    "laserCampaigns": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
+    "laserCampaignsSha256": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757",
+    "items": [
+      {
+        "itemId": "21c038-66100_6675_25",
+        "sha256": "02314a14ec526f724f957617b4efb61719d6617937c7bd1a3ba2dbb4dd6d1459",
+        "windowEpsg3006": [
+          668046.5,
+          6610166.5,
+          670000,
+          6612334.5
+        ],
+        "nodes": 1334,
+        "decodedPoints": 9469895,
+        "pointsInWindow": 8434978,
+        "firstReturns": 7009578,
+        "byClass": {
+          "1": 2421023,
+          "2": 6001972,
+          "7": 1945,
+          "9": 10038
+        },
+        "headerPointCount": 14304315
+      },
+      {
+        "itemId": "21c038-66100_6700_25",
+        "sha256": "1b58ac0a61c116abd046f5e70da759aec114072536ed4f0c4fb0125394102410",
+        "windowEpsg3006": [
+          670000,
+          6610166.5,
+          670214.5,
+          6612334.5
+        ],
+        "nodes": 43,
+        "decodedPoints": 1732825,
+        "pointsInWindow": 972420,
+        "firstReturns": 714339,
+        "byClass": {
+          "1": 397781,
+          "2": 574419,
+          "7": 220
+        },
+        "headerPointCount": 12636884
+      }
+    ]
+  },
+  "windowEpsg3006": [
+    668046.5,
+    6610166.5,
+    670214.5,
+    6612334.5
+  ],
+  "innerWindowEpsg3006": [
+    668106.5,
+    6610226.5,
+    670154.5,
+    6612274.5
+  ],
+  "points": {
+    "total": 9407398,
+    "noiseDropped": 2165,
+    "clippedAbove60m": 0,
+    "unreferenced": 0
+  },
+  "innerDensity": {
+    "cells": 16777216,
+    "squareMetres": 4194304,
+    "allReturnsPerSquareMetre": 2.003,
+    "firstReturnsPerSquareMetre": 1.651,
+    "emptyCellFraction050": 0.6245,
+    "voidFractionAfterPitFree": 0.00727,
+    "emptyCellFraction100": 0.1449
+  },
+  "pitFree": {
+    "parameters": {
+      "thresholdsMetres": [
+        0,
+        2,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "radiusMetres": 1.5,
+      "groundRadiusMetres": 2,
+      "minimumQuadrants": 3,
+      "pit": {
+        "minimumHeightMetres": 2,
+        "absoluteMetres": 1.5,
+        "relativeFraction": 0.25,
+        "passes": 2
+      }
+    },
+    "layers": [
+      {
+        "thresholdMetres": 0,
+        "radiusMetres": 2,
+        "seedCells": 7064205,
+        "filledCells": 11600042,
+        "cellsRaised": 0
+      },
+      {
+        "thresholdMetres": 2,
+        "radiusMetres": 1.5,
+        "seedCells": 1786527,
+        "filledCells": 3029259,
+        "cellsRaised": 2034770
+      },
+      {
+        "thresholdMetres": 5,
+        "radiusMetres": 1.5,
+        "seedCells": 1554891,
+        "filledCells": 2679352,
+        "cellsRaised": 416144
+      },
+      {
+        "thresholdMetres": 10,
+        "radiusMetres": 1.5,
+        "seedCells": 1166362,
+        "filledCells": 2097773,
+        "cellsRaised": 563438
+      },
+      {
+        "thresholdMetres": 15,
+        "radiusMetres": 1.5,
+        "seedCells": 625257,
+        "filledCells": 1157270,
+        "cellsRaised": 492470
+      },
+      {
+        "thresholdMetres": 20,
+        "radiusMetres": 1.5,
+        "seedCells": 160155,
+        "filledCells": 283863,
+        "cellsRaised": 179225
+      },
+      {
+        "thresholdMetres": 25,
+        "radiusMetres": 1.5,
+        "seedCells": 7332,
+        "filledCells": 8546,
+        "cellsRaised": 6172
+      },
+      {
+        "thresholdMetres": 30,
+        "radiusMetres": 1.5,
+        "seedCells": 2,
+        "filledCells": 0,
+        "cellsRaised": 0
+      }
+    ],
+    "pitCellsFilled": 644415,
+    "emptyCells050": 11736691,
+    "voidCells050": 133767
+  },
+  "groundCheck": {
+    "statement": "cloud ground (mean of class 2/9 returns per 1 m cell, measured cells only) minus the published RH2000 terrain the app draws, inner window, every measured cell",
+    "publishedGroundManifest": "grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json",
+    "samples": 3183681,
+    "medianMetres": 0,
+    "meanMetres": 0,
+    "p05Metres": -0.072,
+    "p95Metres": 0.073,
+    "absoluteMedianMetres": 0.015,
+    "absoluteP95Metres": 0.105,
+    "absoluteP99Metres": 0.197
+  },
+  "files": {
+    "chmPitFree": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/chm-pitfree-050.bin",
+      "sha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05"
+    },
+    "chmHighest": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/chm-highest-050.bin",
+      "sha256": "aaf4d51c7bbabd2f91b7279c70c6439f9428343409052eb964fedf577cb213f2"
+    },
+    "returnsAll": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/returns-all-050.bin",
+      "sha256": "95eaaf1ef8503a0adffe428c45b8ed6ef0f1f894f910509dfcf8846b5edeb3c8"
+    },
+    "returnsFirst": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/returns-first-050.bin",
+      "sha256": "96c3622d8e84bf9d7786c86e1d1126d09e18e95e16c2c6755dd5b53dc5d9175d"
+    },
+    "returnsGround": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/returns-ground-050.bin",
+      "sha256": "5c249083f2f71ae68c767b99e8b31e6a28016b617bee11f7f6dd53da42631853"
+    },
+    "emptyCells": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/empty-050.bin",
+      "sha256": "f52f1bc690dbe0f9b097b227f6cf6740aa924481450f48ae26eb5f254d0b78fa"
+    },
+    "groundCloud": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/ground-cloud-100.bin",
+      "sha256": "d95c455748ba9b4924693e2a4fc70930f9cc01c996fb30876f77b1ea52478b7d"
+    },
+    "groundFillDistance": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/ground-fill-100.bin",
+      "sha256": "1134f45ea2a1313f0b5046b9fdabc4015394d85e3a4adfba02c36ea255f378db"
+    },
+    "chmLegacy": {
+      "file": "tjustabuild/cache/trees-2026-12-06/rasters/chm-legacy-100.bin",
+      "sha256": "e07c72753001d4ac11391e795b4124d4260861f267836aa4f7de0b53e436e616"
+    }
+  },
+  "elapsedSeconds": 63.9
+}

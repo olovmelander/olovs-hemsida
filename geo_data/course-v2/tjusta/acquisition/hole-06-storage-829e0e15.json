@@ -1,0 +1,122 @@
+{
+  "ground": "tjusta",
+  "served": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "renderer": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+  "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "sheet": "tjusta-h06",
+  "nativePanels": {
+    "tee": "71517b3f9da99db4107c22019d37069c19590d657ddefe49074fc499e27ae6c3",
+    "top": "86d40ee00c6afd07a0a3a6e7c0c0c4684322a8bce3f66dcd5946cee5506a7a75",
+    "map": "600a82d26959f37455983dfd1dc3653f10d6ce0e32a07b8431c296fb250b6720",
+    "approach": "a8965964493050860aa436c7a3f999a9b704f91ace8fcd0b0fdca75b00fb2b56",
+    "photo": "92c0d4e9bc0a2c18c8d4ab3cf266ef27f3db423e4c8a963ab43ca05ad45a60c6"
+  },
+  "centreEPSG3006": [
+    669334.96,
+    6611258.77
+  ],
+  "signedPhotoPixel": [
+    81.99050726760979,
+    177.01271380326068
+  ],
+  "changeFromEarlierUnannotatedNativeCrop": {
+    "olderPhoto": "29a9c1be8b4e69ce147a003fd5ba44bc606d7eae52625b822e87e5249e4dc92b",
+    "olderPixel": [
+      82,
+      177
+    ],
+    "width": 21,
+    "height": 21,
+    "meanAbsoluteRgb": 0.0,
+    "maximumAbsoluteRgb": 0
+  },
+  "locationFromGreenCentreMetres": {
+    "east": -38.84,
+    "north": 18.49,
+    "distanceToBoundary": 30.1
+  },
+  "datedSourceControls": [
+    {
+      "file": "course-2019.tif",
+      "sourceSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "localSamples": 100,
+      "medianRGBNIR": [
+        116.0,
+        117.5,
+        124.0,
+        74.5
+      ]
+    },
+    {
+      "file": "overview-2021.tif",
+      "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "localSamples": 64,
+      "medianRGBNIR": [
+        125.0,
+        137.0,
+        145.0,
+        76.0
+      ]
+    },
+    {
+      "file": "course-2023.tif",
+      "sourceSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "localSamples": 100,
+      "medianRGBNIR": [
+        129.5,
+        136.0,
+        135.5,
+        72.0
+      ]
+    },
+    {
+      "file": "north-e-2025.tif",
+      "sourceSha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "localSamples": 256,
+      "medianRGBNIR": [
+        98.0,
+        101.0,
+        107.0,
+        54.0
+      ]
+    }
+  ],
+  "terrain": {
+    "sourceSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "atPhotoPointM": 25.87,
+    "controlMetresEast": [
+      {
+        "eastOffsetM": -12,
+        "heightM": 26.09
+      },
+      {
+        "eastOffsetM": -8,
+        "heightM": 25.43
+      },
+      {
+        "eastOffsetM": -4,
+        "heightM": 25.02
+      },
+      {
+        "eastOffsetM": 0,
+        "heightM": 25.87
+      },
+      {
+        "eastOffsetM": 4,
+        "heightM": 25.28
+      },
+      {
+        "eastOffsetM": 8,
+        "heightM": 24.87
+      },
+      {
+        "eastOffsetM": 12,
+        "heightM": 24.06
+      }
+    ]
+  },
+  "closestMappedBuildingMetres": 145.06,
+  "observedUse": "The June grey shape lies in a material storage clearing reached from the gravel road. The July 2019 and April 2021 piles extend north–south in lobes, May 2023 shows a pale open centre and exposed tracks, and June 2025 shows grey material split into adjoining heaps. No consistent eave, roof plane or footprint is visible on the four flights. The observed ground and changing heaps do not establish a permanent building or a fixed material height.",
+  "originalRecord": "geo_data/course-v2/tjusta/acquisition/hole-06-storage-and-hole-09-pond.json"
+}

@@ -52,7 +52,7 @@ function fixture({ tour = false, reducedMotion = false, flying = true, courseHol
     V3: (x, y, z) => new Vector3(x, y, z),
     HOLES: [courseHole ?? { tees: { marks: [{ c: [0, 0] }] }, line: [[0, 0], [0, 100]], pin: [0, 100] }],
     hole: 1, teeIdx, camMode: 'tee', RMOTION: reducedMotion,
-    terrainH: () => 0, alongLine, polyLen, teeView, GROUND_CLAMP,
+    terrainH: () => 0, alongLine, polyLen, teeView, GROUND_CLAMP, SCENERY: null,
   };
   runInNewContext(['flyTo', 'setCam', 'stopFlight', 'endTour'].map(declaration).join('\n'), state);
   const unbind = bindCameraGestureInterrupt({
@@ -65,6 +65,28 @@ function fixture({ tour = false, reducedMotion = false, flying = true, courseHol
 }
 
 describe('application camera handoff', () => {
+  it('steps up to the tee only for a measured crown between the camera and the player', () => {
+    const f = fixture();
+    const tree = { x: -2.6, z: -3.4, radius: 3.62 };
+    f.state.V2_VEG_PLAN = { instances: [tree] };
+    f.state.setCam('tee', true);
+    expect(f.camera.position.z).toBe(-6);
+    const aim = f.controls.target.clone();
+    f.state.SCENERY = { useMeasuredCrownWidths: true };
+    f.state.setCam('tee', true);
+    expect(f.camera.position.toArray()).toEqual([0, GROUND_CLAMP.eye, 0]);
+    expect(f.controls.target).toEqual(aim);
+    expect(f.state.HOLES[0].tees.marks[0].c).toEqual([0, 0]);
+    // A real obstacle ahead, a crown behind the lens and one beside the
+    // viewing axis must all leave the normal tee framing alone.
+    for (const [x, z] of [[0, 3], [0, -8], [5, -3]]) {
+      Object.assign(tree, { x, z });
+      f.state.setCam('tee', true);
+      expect(f.camera.position.z).toBe(-6);
+    }
+    f.unbind();
+  });
+
   it('frames all 108 Visby tees from six metres behind their selected references', () => {
     const model = JSON.parse(readFileSync(new URL('../../../../visbybuild/course-model.json', import.meta.url)));
     let covered = 0;

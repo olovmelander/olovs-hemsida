@@ -34,7 +34,12 @@ const vec = {
      hole plans) */
   marking: (model.marking || []).map(m => ({ c: m.color, pts: m.pts, ...(m.reviewId ? { id: m.id, reviewId: m.reviewId, hole: m.hole, boundaryStatus: m.boundaryStatus, corridorUncertaintyM: m.corridorUncertaintyM, postPlacementKind: m.postPlacementKind, physicalPostPositionsObserved: m.physicalPostPositionsObserved } : {}) })),
   ...(model.outOfBounds ? { outOfBounds: model.outOfBounds } : {}),
-  streams: model.streams.map(s => ({ line: s.line, w: s.w, ...(model.infra.bridgePlacement === 'mapped-only' ? Object.fromEntries(['id', 'kind', 'tunnel', 'covered', 'layer', 'width', ...(s.contextOnly ? ['widthMetres', 'widthStatus', 'sourceId', 'waterSurfaceStatus', 'contextOnly'] : [])].filter(k => s[k] !== undefined).map(k => [k, s[k]])) : {}) })),
+  streams: model.streams.map(s => ({ line: s.line, w: s.w,
+    ...(s.sourceWayId ? { sourceWayId: s.sourceWayId } : {}),
+    ...(s.observation ? { observation: s.observation } : {}),
+    ...(s.observation && s.contextOnly ? { contextOnly: true, waterSurfaceStatus: s.waterSurfaceStatus } : {}),
+    ...(s.reviewedBanks ? { reviewedBanks: s.reviewedBanks } : {}),
+    ...(model.infra.bridgePlacement === 'mapped-only' ? Object.fromEntries(['id', 'kind', 'tunnel', 'covered', 'layer', 'width', ...(s.contextOnly ? ['widthMetres', 'widthStatus', 'sourceId', 'waterSurfaceStatus', 'contextOnly'] : [])].filter(k => s[k] !== undefined).map(k => [k, s[k]])) : {}) })),
   veg: model.vegetation,
   cover,
   infra: model.infra,

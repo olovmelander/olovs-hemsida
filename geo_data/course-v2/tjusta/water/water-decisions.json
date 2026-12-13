@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "groundId": "tjusta",
- "about": "The ground's judgement on its traced water (tools/water-trace.mjs): notWater rings the trace may not take, keepSeed bodies drawn as their builder made them. Each with the look that asked for it.",
+ "about": "The ground's judgement on its traced water (tools/water-trace.mjs): notWater identifies anchored land, observedWater identifies directly measured wet interiors on a second dated photo, and keepSeed retains builder geometry. Each with the look that asked for it.",
  "keepSeed": {},
  "notWater": [
   {
@@ -801,6 +801,402 @@
    ],
    "decidedOn": "2026-12-05",
    "why": "The blind second look of 5 December: the line ran out as a tail about 15 m past the seed's southern finger, 25 m south of the pond's end. It is the outlet creek: a dark channel (dark teal in the June 2025 near infrared, white in the probability) on the agency-level strip the laser has south of the pond, along the stream line that draws this creek from the pond's south end. That line lies 3-4 m east of the photo's channel, so the creek flowed round the west side of the stream gate. This ring closes it where the gate meant to, 5 m past the seed; the creek beyond is the stream line's to draw."
+  },
+  {
+   "id": "tjusta-w27",
+   "ring": [
+    [
+     668659.6,
+     6612121.65
+    ],
+    [
+     668660.4,
+     6612121.58
+    ],
+    [
+     668661.2,
+     6612121.5
+    ],
+    [
+     668661.9,
+     6612121.42
+    ],
+    [
+     668662.6,
+     6612121.38
+    ],
+    [
+     668662.6,
+     6612124.0
+    ],
+    [
+     668659.6,
+     6612124.0
+    ]
+   ],
+   "why": "The northern canopy nib at E668661.06 N6612122.50 extended beyond the visible bank in two open-season flights. An independent native profile at E668661.1 from N6612118 to 6612124 found May 2023 NIR 31/35/55/103/104/98/81 and April 2021 NIR 14/17/29/46/66/104/138. The neighbouring columns show the same transition into uninterrupted textured bank. The bounded exclusion starts on the landward side of the approximately 1 m seasonal edge uncertainty. June 2025 leaves obscure the margin."
+  }
+ ],
+ "observedWater": [
+  {
+   "id": "tjusta-w06",
+   "reason": "The observed interior is continuous open water in the April flight. June shows a mottled floating mat or shadow without a continuous terrestrial bank. 1 to 3 m at the northeast exterior below tree shadow. This positive interior bridges the dubious shaded tongue. Do not move the outside bank on its basis.",
+   "reference": {
+    "id": "overview-2021",
+    "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+    "capturedAt": "2021-04-18T09:10:18Z"
+   },
+   "comparison": {
+    "id": "south-w-2025",
+    "sha256": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a",
+    "capturedAt": "2025-06-14T07:19:41Z"
+   },
+   "maxReferenceNir": 26,
+   "regions": [
+    [
+     [
+      669135.62,
+      6609552.61
+     ],
+     [
+      669143.09,
+      6609553.77
+     ],
+     [
+      669148.45,
+      6609554.28
+     ],
+     [
+      669154.03,
+      6609554.71
+     ],
+     [
+      669156.71,
+      6609553.99
+     ],
+     [
+      669158.09,
+      6609552.83
+     ],
+     [
+      669157.0,
+      6609550.8
+     ],
+     [
+      669154.76,
+      6609548.84
+     ],
+     [
+      669152.95,
+      6609547.46
+     ],
+     [
+      669149.83,
+      6609546.96
+     ],
+     [
+      669146.79,
+      6609548.84
+     ],
+     [
+      669139.25,
+      6609548.55
+     ],
+     [
+      669135.62,
+      6609552.61
+     ]
+    ]
+   ],
+   "controls": {
+    "wet": [
+     {
+      "xy": [
+       669141.78,
+       6609552.1
+      ],
+      "nir": 13
+     },
+     {
+      "xy": [
+       669148.67,
+       6609551.16
+      ],
+      "nir": 13
+     },
+     {
+      "xy": [
+       669152.58,
+       6609550.36
+      ],
+      "nir": 13
+     }
+    ],
+    "dry": [
+     {
+      "xy": [
+       669135.62,
+       6609557.97
+      ],
+      "nir": 167
+     },
+     {
+      "xy": [
+       669141.06,
+       6609557.61
+      ],
+      "nir": 85
+     },
+     {
+      "xy": [
+       669145.19,
+       6609557.1
+      ],
+      "nir": 39
+     }
+    ]
+   }
+  },
+  {
+   "id": "tjusta-w15",
+   "reason": "The observed interior is continuous open water in the April flight. June shows a mottled floating mat or shadow without a continuous terrestrial bank. 1 to 2 m on these exposed south banks. Restrict union to April-verified water around the two lobes; retain the permanent western peninsula, green peninsula with paved neck, and exterior banks. Two 18 m native April and June comparisons show isolated summer mats at E669863.8 N6609970.7 and E669824.9 N6609951.7. April NIR is 25 at both centres, at measured water height. June NIR 87 and 91 separates the mats from adjoining water; the mown exterior lies east of the dark April water-edge transition. The two small regions apply only on measured April wet pixels.",
+   "reference": {
+    "id": "overview-2021",
+    "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+    "capturedAt": "2021-04-18T09:10:18Z"
+   },
+   "comparison": {
+    "id": "south-e-2025",
+    "sha256": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26",
+    "capturedAt": "2025-06-14T07:19:41Z"
+   },
+   "maxReferenceNir": 56,
+   "regions": [
+    [
+     [
+      669808.63,
+      6609947.97
+     ],
+     [
+      669819.78,
+      6609951.94
+     ],
+     [
+      669825.98,
+      6609949.71
+     ],
+     [
+      669826.97,
+      6609942.27
+     ],
+     [
+      669830.93,
+      6609937.32
+     ],
+     [
+      669831.68,
+      6609931.87
+     ],
+     [
+      669829.69,
+      6609927.16
+     ],
+     [
+      669823.75,
+      6609922.45
+     ],
+     [
+      669819.78,
+      6609920.96
+     ],
+     [
+      669812.35,
+      6609922.95
+     ],
+     [
+      669805.66,
+      6609925.42
+     ],
+     [
+      669808.63,
+      6609931.37
+     ],
+     [
+      669809.62,
+      6609936.57
+     ],
+     [
+      669808.63,
+      6609947.97
+     ]
+    ],
+    [
+     [
+      669843.32,
+      6609969.53
+     ],
+     [
+      669849.52,
+      6609973.49
+     ],
+     [
+      669858.19,
+      6609975.97
+     ],
+     [
+      669864.13,
+      6609975.97
+     ],
+     [
+      669861.9,
+      6609966.56
+     ],
+     [
+      669858.19,
+      6609958.63
+     ],
+     [
+      669856.45,
+      6609953.67
+     ],
+     [
+      669852.24,
+      6609948.22
+     ],
+     [
+      669849.27,
+      6609950.2
+     ],
+     [
+      669845.06,
+      6609956.64
+     ],
+     [
+      669843.32,
+      6609969.53
+     ]
+    ],
+    [
+     [
+      669859,
+      6609969
+     ],
+     [
+      669862,
+      6609967
+     ],
+     [
+      669866,
+      6609969
+     ],
+     [
+      669868,
+      6609973
+     ],
+     [
+      669862,
+      6609975
+     ]
+    ],
+    [
+     [
+      669821,
+      6609953
+     ],
+     [
+      669822,
+      6609948
+     ],
+     [
+      669826,
+      6609948
+     ],
+     [
+      669827,
+      6609954
+     ],
+     [
+      669825,
+      6609956
+     ]
+    ]
+   ],
+   "controls": {
+    "wet": [
+     {
+      "xy": [
+       669818.54,
+       6609930.88
+      ],
+      "nir": 27
+     },
+     {
+      "xy": [
+       669824.98,
+       6609937.81
+      ],
+      "nir": 24
+     },
+     {
+      "xy": [
+       669816.06,
+       6609926.91
+      ],
+      "nir": 25
+     },
+     {
+      "xy": [
+       669849.27,
+       6609956.64
+      ],
+      "nir": 26
+     },
+     {
+      "xy": [
+       669853.48,
+       6609957.64
+      ],
+      "nir": 25
+     },
+     {
+      "xy": [
+       669857.69,
+       6609968.54
+      ],
+      "nir": 24
+     }
+    ],
+    "dry": [
+     {
+      "xy": [
+       669794.76,
+       6609939.05
+      ],
+      "nir": 135
+     },
+     {
+      "xy": [
+       669832.17,
+       6609949.95
+      ],
+      "nir": 146
+     },
+     {
+      "xy": [
+       669835.14,
+       6609938.56
+      ],
+      "nir": 84
+     },
+     {
+      "xy": [
+       669862.4,
+       6609949.46
+      ],
+      "nir": 159
+     }
+    ]
+   }
   }
  ]
 }

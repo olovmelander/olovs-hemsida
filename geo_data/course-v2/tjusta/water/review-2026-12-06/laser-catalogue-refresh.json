@@ -1,0 +1,37 @@
+{
+  "url": "https://api.lantmateriet.se/stac-hojd/v1/search?collections=dsm-skoglig-copc&bbox=17.982%2C59.584%2C18.018%2C59.614&limit=100",
+  "catalogResponseSha256": "0d1fe5d023b2d15e0cc9556f0d356a1f647b09f67a9cbcecf57abfbace1e5330",
+  "observedOn": "2026-12-06",
+  "items": [
+    {
+      "id": "21c038-66100_6700_25",
+      "datetime": "2021-04-17T12:00:00Z",
+      "start": "2021-04-17T00:00:00Z",
+      "end": "2021-04-18T00:00:00Z",
+      "updated": "2026-10-14T11:41:35Z"
+    },
+    {
+      "id": "21c038-66100_6675_25",
+      "datetime": "2021-04-17T12:00:00Z",
+      "start": "2021-04-17T00:00:00Z",
+      "end": "2021-04-18T00:00:00Z",
+      "updated": "2026-10-14T11:41:35Z"
+    },
+    {
+      "id": "21c038-66075_6700_25",
+      "datetime": "2021-04-17T12:00:00Z",
+      "start": "2021-04-17T00:00:00Z",
+      "end": "2021-04-18T00:00:00Z",
+      "updated": "2026-10-14T11:41:35Z"
+    },
+    {
+      "id": "21c038-66075_6675_25",
+      "datetime": "2021-04-17T12:00:00Z",
+      "start": "2021-04-17T00:00:00Z",
+      "end": "2021-04-18T00:00:00Z",
+      "updated": "2026-10-14T11:41:35Z"
+    }
+  ],
+  "providerRevision": "https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/rattning-av-laserdata-nedladdning-skog/",
+  "conclusion": "The four catalogue items intersecting the AOI are from the same April 2021 campaign. The national COPC tile/index change did not resurvey this area."
+}

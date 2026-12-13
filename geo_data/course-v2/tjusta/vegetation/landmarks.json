@@ -18,6 +18,54 @@
       "expect": "no-tree",
       "easting": 669658,
       "northing": 6611928
+    },
+    {
+      "id": "hole-01-southwest",
+      "expect": "tree",
+      "easting": 669257.25,
+      "northing": 6611539.25
+    },
+    {
+      "id": "hole-01-northeast",
+      "expect": "tree",
+      "easting": 669271.25,
+      "northing": 6611544.75
+    },
+    {
+      "id": "hole-01-open-rough",
+      "expect": "no-tree",
+      "easting": 669245,
+      "northing": 6611515
+    },
+    {
+      "id": "hole-01-fairway-southwest",
+      "easting": 669230.75,
+      "northing": 6611560.25,
+      "expect": "tree"
+    },
+    {
+      "id": "hole-01-fairway-northeast",
+      "easting": 669234.25,
+      "northing": 6611562.75,
+      "expect": "tree"
+    },
+    {
+      "id": "hole-01-fairway-open",
+      "expect": "no-tree",
+      "easting": 669222,
+      "northing": 6611561
+    },
+    {
+      "id": "hole-02-fairway-tree",
+      "expect": "tree",
+      "easting": 669538.25,
+      "northing": 6611875.25
+    }
+  ],
+  "additionalSources": [
+    {
+      "path": "geo_data/course-v2/tjusta/acquisition/isolated-crown-survey.json",
+      "sha256": "937e4a4263330f156ea39d76cfab6d0cd0427813999d9350da216f1da84be109"
     }
   ]
 }

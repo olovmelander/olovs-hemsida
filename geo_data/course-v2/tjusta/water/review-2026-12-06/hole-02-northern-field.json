@@ -1,0 +1,406 @@
+{
+  "sourceWay": "w33918522",
+  "originalChainageM": 1385.308,
+  "nativeReport": {
+    "candidate": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+    "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "panelSha256": "f5c168c8963d900a78fa726af3d1abdabc4294d0eb2e5978ca75ed6f415d0e78"
+  },
+  "reference": {
+    "source": "northern-ditch RGBI images, three flights, EPSG:3006; signed offsets increase along the original left normal (-tangentNorth,tangentEast). Each production section is two original-way metres from its neighbour.",
+    "fourthPhoto": "The existing 2019 course window covers only the southern part, from about chainage 877 m. Summer vegetation there obscures much of the bed. Its colour and width are not a calibration for the June 2025 exposed surface.",
+    "interpretation": "Independent source-only readings of the 2019/2021/2023/2025 strips agreed on a dark, sometimes planted or shaded corridor at the six release-ray stations. In June the southern grey-brown, low-infrared core has a visible edge against the eastern, bluer bank. The applied wet width covers this demonstrable portion; shaded or submerged margins, velocity, depth and year-round flow are unresolved."
+  },
+  "rays": [
+    {
+      "nativePixel": [
+        18,
+        170
+      ],
+      "oldRayEPSG": [
+        669234.2,
+        6612152.04
+      ],
+      "sourceChainageM": 867.294,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 1.48,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": -3.05,
+          "bedWidthM": 1.98,
+          "floorNIR": 45.5,
+          "outerNIR": 138.3
+        },
+        "2023": {
+          "signedCentreM": -2.89,
+          "bedWidthM": 1.68,
+          "floorNIR": 58.8,
+          "outerNIR": 114.2
+        },
+        "2025": {
+          "signedCentreM": -1.93,
+          "bedWidthM": 2.06,
+          "floorNIR": 54.0,
+          "outerNIR": 106.2
+        }
+      },
+      "appliedBedCentreOffsetM": -2.84,
+      "appliedBedWidthM": 1.88,
+      "oldRayInsideBed": false,
+      "oldRayDistanceToBedM": 0.42
+    },
+    {
+      "nativePixel": [
+        52,
+        201
+      ],
+      "oldRayEPSG": [
+        669242.78,
+        6612124.1
+      ],
+      "sourceChainageM": 896.493,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 2.69,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": -2.17,
+          "bedWidthM": 1.99,
+          "floorNIR": 56.8,
+          "outerNIR": 128.2
+        },
+        "2023": {
+          "signedCentreM": -2.12,
+          "bedWidthM": 2.57,
+          "floorNIR": 67.5,
+          "outerNIR": 111.7
+        },
+        "2025": {
+          "signedCentreM": -0.8,
+          "bedWidthM": 3.21,
+          "floorNIR": 59.9,
+          "outerNIR": 115.8
+        }
+      },
+      "appliedBedCentreOffsetM": -1.83,
+      "appliedBedWidthM": 2.97,
+      "oldRayInsideBed": true,
+      "oldRayDistanceToBedM": 0.0
+    },
+    {
+      "nativePixel": [
+        87,
+        231
+      ],
+      "oldRayEPSG": [
+        669252.46,
+        6612096.16
+      ],
+      "sourceChainageM": 926.066,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 2.86,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": -1.7,
+          "bedWidthM": 3.51,
+          "floorNIR": 59.3,
+          "outerNIR": 138.3
+        },
+        "2023": {
+          "signedCentreM": -1.48,
+          "bedWidthM": 4.01,
+          "floorNIR": 52.2,
+          "outerNIR": 110.8
+        },
+        "2025": {
+          "signedCentreM": 0.4,
+          "bedWidthM": 4.22,
+          "floorNIR": 49.9,
+          "outerNIR": 114.0
+        }
+      },
+      "appliedBedCentreOffsetM": -1.3,
+      "appliedBedWidthM": 4.06,
+      "oldRayInsideBed": true,
+      "oldRayDistanceToBedM": 0.0
+    },
+    {
+      "nativePixel": [
+        73,
+        295
+      ],
+      "oldRayEPSG": [
+        669224.31,
+        6612065.0
+      ],
+      "sourceChainageM": 972.992,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 1.49,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": -2.96,
+          "bedWidthM": 5.57,
+          "floorNIR": 84.5,
+          "outerNIR": 135.6
+        },
+        "2023": {
+          "signedCentreM": -3.71,
+          "bedWidthM": 5.0,
+          "floorNIR": 66.7,
+          "outerNIR": 112.4
+        },
+        "2025": {
+          "signedCentreM": -2.14,
+          "bedWidthM": 3.17,
+          "floorNIR": 50.2,
+          "outerNIR": 117.3
+        }
+      },
+      "appliedBedCentreOffsetM": -2.68,
+      "appliedBedWidthM": 3.7,
+      "oldRayInsideBed": true,
+      "oldRayDistanceToBedM": 0.0
+    },
+    {
+      "nativePixel": [
+        35,
+        428
+      ],
+      "oldRayEPSG": [
+        669159.93,
+        6612003.85
+      ],
+      "sourceChainageM": 1061.783,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 0.99,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": -0.61,
+          "bedWidthM": 3.62,
+          "floorNIR": 37.0,
+          "outerNIR": 129.2
+        },
+        "2023": {
+          "signedCentreM": -0.52,
+          "bedWidthM": 3.55,
+          "floorNIR": 46.5,
+          "outerNIR": 107.3
+        },
+        "2025": {
+          "signedCentreM": -0.6,
+          "bedWidthM": 2.78,
+          "floorNIR": 44.8,
+          "outerNIR": 116.0
+        }
+      },
+      "appliedBedCentreOffsetM": -0.71,
+      "appliedBedWidthM": 3.24,
+      "oldRayInsideBed": true,
+      "oldRayDistanceToBedM": 0.0
+    },
+    {
+      "nativePixel": [
+        6,
+        523
+      ],
+      "oldRayEPSG": [
+        669113.05,
+        6611960.64
+      ],
+      "sourceChainageM": 1125.537,
+      "oldFallbackWidthM": 1,
+      "oldRayDistanceFromWayM": 1.6,
+      "datedBeds": {
+        "2021": {
+          "signedCentreM": 0.59,
+          "bedWidthM": 3.82,
+          "floorNIR": 37.1,
+          "outerNIR": 131.9
+        },
+        "2023": {
+          "signedCentreM": 0.66,
+          "bedWidthM": 3.57,
+          "floorNIR": 38.8,
+          "outerNIR": 107.7
+        },
+        "2025": {
+          "signedCentreM": 0.99,
+          "bedWidthM": 3.7,
+          "floorNIR": 38.0,
+          "outerNIR": 114.2
+        }
+      },
+      "appliedBedCentreOffsetM": 0.42,
+      "appliedBedWidthM": 3.25,
+      "oldRayInsideBed": false,
+      "oldRayDistanceToBedM": 0.39
+    }
+  ],
+  "sections": {
+    "northern-field-channel": {
+      "sections": 305,
+      "fromMetres": 578,
+      "toMetres": 1186,
+      "widthMinMedianMaxM": [
+        1.69,
+        3.07,
+        5.72
+      ],
+      "signedCentreOffsetMinMedianMaxM": [
+        -5.01,
+        -1.94,
+        2.38
+      ],
+      "bankPolygonAreaM2": 1862.24
+    },
+    "northern-field-exposed-core": {
+      "sections": 91,
+      "fromMetres": 1186,
+      "toMetres": 1366,
+      "widthMinMedianMaxM": [
+        0.91,
+        1.51,
+        2.17
+      ],
+      "signedCentreOffsetMinMedianMaxM": [
+        1.29,
+        2.45,
+        2.92
+      ],
+      "bankPolygonAreaM2": 271.59
+    }
+  },
+  "cutoffs": {
+    "farmCrossingM": [
+      555,
+      578
+    ],
+    "farmCrossing": "Northern bed is dark at 552 m, below NIR 49 on all three dates. At the middle of the crossing (566 m) the June floor and field have similar NIR and the channel edges disappear from all three flights. The southern bed is again below 55 at 579 m. The 23 m mapped crossing has no open-water polygon.",
+    "wetClassificationM": 1186,
+    "wetClassification": "A conservative start within a gradual transition to a smooth, neutral-coloured exposed June floor. The dark band around 1125 m remains ambiguous between shadow, plants and water.",
+    "roadsideCoverM": 1366,
+    "roadsideCover": "The shaded roadside crown crosses the bed after about 1367 m. A fixed water width and subsurface continuation cannot be verified.",
+    "northernContext": "The original way from 0 to 555 m keeps its existing mapping. The distant upstream head was not resurveyed."
+  },
+  "opticalSensitivity": [
+    {
+      "maximumNir": 55,
+      "maximumBlueMinusRed": 6,
+      "neighbourSupportedCount": 5,
+      "widthMinMedianMaxM": [
+        0.42,
+        1.05,
+        1.54
+      ],
+      "edgeDisplacementFromAppliedM": [
+        0.06,
+        0.22,
+        0.52
+      ]
+    },
+    {
+      "maximumNir": 65,
+      "maximumBlueMinusRed": 10,
+      "neighbourSupportedCount": 1,
+      "widthMinMedianMaxM": [
+        0.91,
+        1.51,
+        2.17
+      ],
+      "edgeDisplacementFromAppliedM": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "maximumNir": 75,
+      "maximumBlueMinusRed": 14,
+      "neighbourSupportedCount": 0,
+      "widthMinMedianMaxM": [
+        1.3,
+        1.92,
+        3.33
+      ],
+      "edgeDisplacementFromAppliedM": [
+        0.04,
+        0.15,
+        1.41
+      ]
+    }
+  ],
+  "playerControls": {
+    "method": "Emit the real pack from the source model, decode its vectors and build the normal Lätt 3D course and Detailed stream mesh. For Detailed sample the same 4097 x 4097 native 1 m terrain used by the compiler. These are geometry measurements. The original software and hardware camera images identify the suspect pixels; this control does not award the corrected candidate a visual verdict.",
+    "before": {
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "segments": [
+        {
+          "id": "w33918522",
+          "sourceStatus": "unsurveyed",
+          "waterRuns": 5,
+          "drawnWetLengthM": 1206,
+          "vertices": 1824,
+          "drawnMapLines": 1,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        }
+      ]
+    },
+    "candidate": {
+      "pack": "4eaa37f62bbd79282efc62cdd1ab63ed16aff445eda19c1e21db3fad32702c69",
+      "segments": [
+        {
+          "id": "w33918522",
+          "sourceStatus": "unsurveyed",
+          "waterRuns": 3,
+          "drawnWetLengthM": 434,
+          "vertices": 660,
+          "drawnMapLines": 1,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        },
+        {
+          "id": "northern-field-crossing",
+          "sourceStatus": "no-distinct-open-water",
+          "waterRuns": 0,
+          "drawnWetLengthM": 0,
+          "vertices": 0,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        },
+        {
+          "id": "northern-field-channel",
+          "sourceStatus": "vegetated-channel",
+          "waterRuns": 0,
+          "drawnWetLengthM": 0,
+          "vertices": 0,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": true
+        },
+        {
+          "id": "northern-field-exposed-core",
+          "sourceStatus": "observed-open-water",
+          "waterRuns": 1,
+          "drawnWetLengthM": 180.08,
+          "vertices": 273,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [
+            182
+          ],
+          "mapWetlandIsMeasuredBed": false
+        },
+        {
+          "id": "northern-field-road-verge",
+          "sourceStatus": "no-distinct-open-water",
+          "waterRuns": 0,
+          "drawnWetLengthM": 0,
+          "vertices": 0,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        }
+      ]
+    }
+  }
+}

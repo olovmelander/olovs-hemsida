@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "surveyedOn": "2026-12-06",
+  "crs": "EPSG:3006",
+  "primary": "2025-06-14, Lantmateriet RGBI, 0.16 m",
+  "comparison": "2023-05-10, Lantmateriet RGBI, 0.25 m",
+  "confirmation": "The earlier reader viewed source-only RGB crops first and froze all 45 pairs before opening a single current ring from this set. A separate reader received five native windows with station positions and no vectors, expected answers or feature marks. The second reader inspected the full unmarked photographs and the local RGB slopes over five adjacent lines within 0.32 m, with 0.23 m Gaussian width across the cut. July 2019 provides secondary context.",
+  "survey": "tjustabuild/mapping/green-edges.json",
+  "beforePack": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+  "arcs": [
+    {
+      "id": "tjusta-green-07-west-2025",
+      "feature": "tjusta-green-07",
+      "origin": [669404, 6610696],
+      "side": "west",
+      "stationOffsets": [
+        -2,
+        -1,
+        0
+      ],
+      "beforeCrossOffsets": [
+        -10.668,
+        -10.634,
+        -10.601
+      ],
+      "separatelyReadOffsets": {
+        "june": [
+          -9,
+          -9.1,
+          -9
+        ],
+        "may": [
+          -9.2,
+          -9.3,
+          -9.3
+        ],
+        "uncertainty": "0.4 to 0.6 m, broadest at northing offset -2.",
+        "adjacent": [
+          [
+            -3,
+            -8.8,
+            -9.0
+          ],
+          [
+            1,
+            -9.0,
+            -9.2
+          ]
+        ],
+        "before": "The far darker outer band at -10.7 m is the June change the old boundary followed."
+      },
+      "primary": {
+        "captured": "2025-06-14",
+        "tile": "mid-e-2025.tif",
+        "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+      },
+      "comparison": {
+        "captured": "2023-05-10",
+        "tile": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      },
+      "priorArc": [
+        [669395.7, 6610704.86],
+        [669395.33, 6610704.51],
+        [669395.15, 6610704.31],
+        [669394.98, 6610704.1],
+        [669394.83, 6610703.87],
+        [669394.7, 6610703.63],
+        [669394.48, 6610703.16],
+        [669394.36, 6610702.86],
+        [669394.27, 6610702.56],
+        [669393.9, 6610700.98],
+        [669393.85, 6610700.66],
+        [669393.46, 6610697.47],
+        [669393.44, 6610697.21],
+        [669393.31, 6610693.34],
+        [669393.32, 6610692.93],
+        [669393.34, 6610692.77],
+        [669393.39, 6610692.44],
+        [669393.47, 6610692.12],
+        [669393.97, 6610690.63],
+        [669394.12, 6610690.27],
+        [669395.19, 6610688.08],
+        [669395.37, 6610687.76],
+        [669395.85, 6610687.01],
+        [669396.04, 6610686.75],
+        [669396.26, 6610686.51],
+        [669396.73, 6610686.05],
+        [669396.94, 6610685.86],
+        [669397.17, 6610685.7],
+        [669397.41, 6610685.55]
+      ],
+      "joins": [
+        [669395.7, 6610704.86],
+        [669397.41, 6610685.55]
+      ],
+      "unchanged": "Every rounded vertex from the second join round the remainder of the old polygon to the first is retained. The earlier contained route target preserves the independently traced line and fairway training."
+    },
+    {
+      "id": "tjusta-green-10-north-2025",
+      "feature": "tjusta-green-10",
+      "origin": [668709, 6611227],
+      "side": "north",
+      "stationOffsets": [
+        -1,
+        0,
+        1
+      ],
+      "beforeCrossOffsets": [
+        9.966,
+        10.221,
+        10.29
+      ],
+      "separatelyReadOffsets": {
+        "june": [
+          8.8,
+          8.8,
+          8.7
+        ],
+        "may": [
+          8.7,
+          8.8,
+          9.1
+        ],
+        "uncertainty": "The inner transition is about 0.6 to 0.9 m wide.",
+        "adjacent": [
+          [
+            -2,
+            7.6,
+            8.2
+          ],
+          [
+            2,
+            8.8,
+            9.1
+          ]
+        ],
+        "before": "June has a separately identifiable outside shoulder at +10.0 to +10.4 m. Moving the original input ring inwards without constraining the second search pass still yielded +9.79/+10.01/+10.08 m."
+      },
+      "primary": {
+        "captured": "2025-06-14",
+        "tile": "north-w-2025.tif",
+        "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+      },
+      "comparison": {
+        "captured": "2023-05-10",
+        "tile": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      },
+      "priorArc": [
+        [668717.05, 6611232.51],
+        [668716.58, 6611233.28],
+        [668716.42, 6611233.51],
+        [668716.24, 6611233.72],
+        [668715.23, 6611234.83],
+        [668715.01, 6611235.05],
+        [668714.76, 6611235.25],
+        [668713.58, 6611236.09],
+        [668713.3, 6611236.27],
+        [668713.01, 6611236.41],
+        [668711.73, 6611236.95],
+        [668711.5, 6611237.04],
+        [668711.26, 6611237.11],
+        [668711.02, 6611237.16],
+        [668710.37, 6611237.26],
+        [668710.13, 6611237.29],
+        [668709.88, 6611237.29],
+        [668709.64, 6611237.28],
+        [668708.99, 6611237.22],
+        [668708.74, 6611237.19],
+        [668708.5, 6611237.14],
+        [668708.27, 6611237.06],
+        [668707.61, 6611236.83],
+        [668707.31, 6611236.71],
+        [668707.03, 6611236.56],
+        [668706.29, 6611236.1],
+        [668705.96, 6611235.87],
+        [668704.63, 6611234.78],
+        [668704.38, 6611234.55],
+        [668703.14, 6611233.28],
+        [668702.96, 6611233.07],
+        [668699.71, 6611229.06]
+      ],
+      "joins": [
+        [668717.05, 6611232.51],
+        [668699.71, 6611229.06]
+      ],
+      "unchanged": "Every rounded vertex from the second join round the remainder of the old polygon to the first is retained. The earlier contained route target preserves the independently traced line and fairway training."
+    },
+    {
+      "id": "tjusta-green-15-west-2025",
+      "feature": "tjusta-green-15",
+      "origin": [669248, 6610977],
+      "side": "west",
+      "stationOffsets": [
+        -2,
+        -1,
+        0
+      ],
+      "beforeCrossOffsets": [
+        -8.725,
+        -9.164,
+        -9.707
+      ],
+      "separatelyReadOffsets": {
+        "june": [
+          -8.6,
+          -8.8,
+          -9
+        ],
+        "may": [
+          -8.7,
+          -9.1,
+          -9.4
+        ],
+        "uncertainty": "About 0.35 to 0.5 m, broader at offset +1 where flights differ by 0.6 m.",
+        "adjacent": [
+          [
+            -4,
+            -7.8,
+            -7.8
+          ],
+          [
+            -3,
+            -8.2,
+            -8.2
+          ],
+          [
+            1,
+            -9.0,
+            -9.6
+          ]
+        ],
+        "before": "The western cut turns west towards increasing northing. The discrepancy was largest near N6610977 in the original three stations."
+      },
+      "primary": {
+        "captured": "2025-06-14",
+        "tile": "mid-w-2025.tif",
+        "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+      },
+      "comparison": {
+        "captured": "2023-05-10",
+        "tile": "course-2023.tif",
+        "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      },
+      "priorArc": [
+        [669240.26, 6610985.0],
+        [669239.29, 6610983.76],
+        [669239.15, 6610983.56],
+        [669239.03, 6610983.35],
+        [669238.31, 6610982.05],
+        [669238.16, 6610981.73],
+        [669238.04, 6610981.39],
+        [669237.85, 6610980.69],
+        [669237.78, 6610980.38],
+        [669237.75, 6610980.07],
+        [669237.71, 6610979.36],
+        [669237.71, 6610979.1],
+        [669237.73, 6610978.83],
+        [669237.77, 6610978.58],
+        [669237.89, 6610978.01],
+        [669237.96, 6610977.73],
+        [669238.06, 6610977.45],
+        [669238.19, 6610977.19],
+        [669238.95, 6610975.79],
+        [669239.03, 6610975.62],
+        [669239.94, 6610973.32],
+        [669240.13, 6610972.92]
+      ],
+      "joins": [
+        [669240.26, 6610985.0],
+        [669240.13, 6610972.92]
+      ],
+      "unchanged": "Every rounded vertex from the second join round the remainder of the old polygon to the first is retained. The earlier contained route target preserves the independently traced line and fairway training."
+    }
+  ]
+}

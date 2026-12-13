@@ -1,0 +1,241 @@
+{
+  "current": {
+    "servedPack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "rendererEntry": "417898e450c928726bacb7252a900962d13bc25cd1d809387b31925745d49b2d",
+    "rendererDocument": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+    "checkoutAtCapture": "4e275a8c3fa589c4fe0ebfe8eaca8b17befde0f7",
+    "servedCandidate": "26547984d73dbdef4d51e5d150d48d9eba7930c08f9fe1919f9db943a6f1cead"
+  },
+  "earlier": "72859e332bfeaf8eb84ecfa595bd875a7a625945fdb43a0907422c16ed93df6b",
+  "previouslyChecked": "fe4a4f7f4e0144fb3ddcc22e94179868d7d9d5f1c1ffe933bd0505f3e6aac371",
+  "method": "Detailed: luma vertical-gradient extremum (Rec709, axis-aligned Gaussian 2 x 4 px SD y,x). Map: first outer material B/G crossing .520 (Gaussian y2,x5; thresholds .516/.524 for sensitivity), linear interpolation between rows. Median across 15 columns per tabulated x. Map contour-off sensitivity excluded by on/off comparison where supplied. Scale at the camera centre is indicative at 36 m: 22.453 pixels/metre detailed (48 deg), 37.321 pixels/metre map (30 deg).",
+  "camera": "Independent SwiftShader player control at 1024 × 720, 36 m above the surveyed join. All four cameras have identical projection, viewport and crop across the three builds. Captures contain game output only.",
+  "comparisons": [
+    {
+      "hole": 1,
+      "mode": "detailed",
+      "projection": {
+        "pos": [
+          167.5,
+          55.5,
+          -364.6
+        ],
+        "look": [
+          167.5,
+          19.5,
+          -365.5
+        ],
+        "mode": "tee"
+      },
+      "sourceTarget": [
+        669298,
+        6611616
+      ],
+      "images": {
+        "before": "66df91e9ab99752b9d51f1c36d22110189739293a02a7826c5283c0aa3e307c0",
+        "previouslyChecked": "fd8c3a4f7ca39e645d9eb6186c3c16f826142f65a0179ffaac04c4846bb90b1f",
+        "current": "fd8c3a4f7ca39e645d9eb6186c3c16f826142f65a0179ffaac04c4846bb90b1f",
+        "repeat": "fd8c3a4f7ca39e645d9eb6186c3c16f826142f65a0179ffaac04c4846bb90b1f"
+      },
+      "stations": [
+        {
+          "role": "same ground A",
+          "x": 302,
+          "beforeY": 127.0,
+          "previouslyCheckedY": 123.0,
+          "currentY": 123.0,
+          "currentMinusBefore": -3.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "same ground B",
+          "x": 353,
+          "beforeY": 120.0,
+          "previouslyCheckedY": 119.0,
+          "currentY": 119.0,
+          "currentMinusBefore": -1.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "east control",
+          "x": 473,
+          "beforeY": 119.0,
+          "previouslyCheckedY": 119.0,
+          "currentY": 119.0,
+          "currentMinusBefore": 0.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 14,
+      "mode": "detailed",
+      "projection": {
+        "pos": [
+          45.5,
+          49.8,
+          667.4
+        ],
+        "look": [
+          45.5,
+          13.8,
+          666.5
+        ],
+        "mode": "tee"
+      },
+      "sourceTarget": [
+        669176,
+        6610584
+      ],
+      "images": {
+        "before": "835e79a325f308e2aed176a8b38d0e386e606241334df505c61eefa3e8828590",
+        "previouslyChecked": "fa33cdad1ae95740e295ad9dc5de5a05311a9ef1713601264a06f5785f8f64f2",
+        "current": "fa33cdad1ae95740e295ad9dc5de5a05311a9ef1713601264a06f5785f8f64f2",
+        "repeat": "fa33cdad1ae95740e295ad9dc5de5a05311a9ef1713601264a06f5785f8f64f2"
+      },
+      "stations": [
+        {
+          "role": "same ground A",
+          "x": 389,
+          "beforeY": 143.0,
+          "previouslyCheckedY": 119.0,
+          "currentY": 119.0,
+          "currentMinusBefore": -24.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "same ground B",
+          "x": 397,
+          "beforeY": 145.0,
+          "previouslyCheckedY": 119.0,
+          "currentY": 119.0,
+          "currentMinusBefore": -25.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "west control",
+          "x": 192,
+          "beforeY": 125.0,
+          "previouslyCheckedY": 125.0,
+          "currentY": 125.0,
+          "currentMinusBefore": 0.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 1,
+      "mode": "map",
+      "projection": {
+        "x": 167.5,
+        "y": -4.415000081062317,
+        "z": -365.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "sourceTarget": [
+        669298,
+        6611616
+      ],
+      "images": {
+        "before": "e93b4857dd51636a5806260e09f91563807b9768adf6cdfa512a1a810679e20a",
+        "previouslyChecked": "058c7264b551529dffea5a0c3d171b3318464f8a1a4c0455efa07150154ef4f9",
+        "current": "058c7264b551529dffea5a0c3d171b3318464f8a1a4c0455efa07150154ef4f9",
+        "repeat": "058c7264b551529dffea5a0c3d171b3318464f8a1a4c0455efa07150154ef4f9"
+      },
+      "stations": [
+        {
+          "role": "same ground A",
+          "x": 256,
+          "beforeY": 135.16,
+          "previouslyCheckedY": 122.42,
+          "currentY": 122.42,
+          "currentMinusBefore": -12.74,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "same ground B",
+          "x": 340,
+          "beforeY": 138.12,
+          "previouslyCheckedY": 113.56,
+          "currentY": 113.56,
+          "currentMinusBefore": -24.46,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "east control",
+          "x": 540,
+          "beforeY": 116.82,
+          "previouslyCheckedY": 116.82,
+          "currentY": 116.82,
+          "currentMinusBefore": 0.0,
+          "currentMinusPreviouslyChecked": 0.0,
+          "repeatDifference": 0.0
+        }
+      ]
+    },
+    {
+      "hole": 14,
+      "mode": "map",
+      "projection": {
+        "x": 45.5,
+        "y": -15.278105357312597,
+        "z": 666.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "sourceTarget": [
+        669176,
+        6610584
+      ],
+      "images": {
+        "before": "f6720b911794378261ad7d54dd1a437e3b769731f68179e5da75d4c1a0a47bfb",
+        "previouslyChecked": "5d2fcbf84e192867a65059be4d62b1b221d0e459ac74c27c7895cb9c0d0b15f4",
+        "current": "d6cea44ce9691421bae5d6e9a78091c4c5d4ec9e5e6162a1c52bb907dab12883",
+        "repeat": "d6cea44ce9691421bae5d6e9a78091c4c5d4ec9e5e6162a1c52bb907dab12883"
+      },
+      "stations": [
+        {
+          "role": "same ground A",
+          "x": 400,
+          "beforeY": 175.57,
+          "previouslyCheckedY": 119.21,
+          "currentY": 119.19,
+          "currentMinusBefore": -56.38,
+          "currentMinusPreviouslyChecked": -0.04,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "same ground B",
+          "x": 413,
+          "beforeY": 170.75,
+          "previouslyCheckedY": 119.13,
+          "currentY": 119.06,
+          "currentMinusBefore": -51.71,
+          "currentMinusPreviouslyChecked": -0.07,
+          "repeatDifference": 0.0
+        },
+        {
+          "role": "west control",
+          "x": 193,
+          "beforeY": 120.06,
+          "previouslyCheckedY": 120.07,
+          "currentY": 120.06,
+          "currentMinusBefore": 0.0,
+          "currentMinusPreviouslyChecked": -0.01,
+          "repeatDifference": 0.0
+        }
+      ]
+    }
+  ]
+}

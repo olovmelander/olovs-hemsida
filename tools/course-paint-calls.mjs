@@ -15,13 +15,13 @@ class PaintContext {
   calls = [];
   globalCompositeOperation = 'source-over';
   stack = [];
-  save() { this.stack.push([this.globalCompositeOperation, this.fillStyle, this.strokeStyle, this.lineWidth]); }
-  restore() { [this.globalCompositeOperation, this.fillStyle, this.strokeStyle, this.lineWidth] = this.stack.pop(); }
+  save() { this.stack.push([this.globalCompositeOperation, this.fillStyle, this.strokeStyle, this.lineWidth, this.clipRings]); }
+  restore() { [this.globalCompositeOperation, this.fillStyle, this.strokeStyle, this.lineWidth, this.clipRings] = this.stack.pop(); }
   fill(path, rule) {
     if (path instanceof RecordedPath) this.calls.push({ method: 'fill', rings: path.rings, colour: this.fillStyle, rule, operation: this.globalCompositeOperation });
   }
   stroke(path) {
-    if (path instanceof RecordedPath) this.calls.push({ method: 'stroke', rings: path.rings, colour: this.strokeStyle, width: this.lineWidth, operation: this.globalCompositeOperation });
+    if (path instanceof RecordedPath) this.calls.push({ method: 'stroke', rings: path.rings, colour: this.strokeStyle, width: this.lineWidth, clipRings: this.clipRings, operation: this.globalCompositeOperation });
   }
   createPattern() { return { setTransform() {} }; }
   createImageData(w, h) { return { data: new Uint8ClampedArray(w * h * 4) }; }
@@ -29,7 +29,8 @@ class PaintContext {
   // recorder only reports calls carrying the published vector geometry.
   fillRect() {} clearRect() {} setTransform() {} transform() {} translate() {} rotate() {}
   beginPath() {} closePath() {} moveTo() {} lineTo() {} arc() {} ellipse() {}
-  setLineDash() {} clip() {} putImageData() {}
+  setLineDash() {} putImageData() {}
+  clip(path) { this.clipRings = path?.rings; }
   drawImage() { this.calls.push({ method: 'image', operation: this.globalCompositeOperation }); }
 }
 

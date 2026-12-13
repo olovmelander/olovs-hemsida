@@ -49,12 +49,15 @@ describe.skipIf(!existsSync(published))('the published campus at Tjusta', () => 
     const top = id => new THREE.Box3().setFromObject(result.root.children.find(c => c.userData.facilityId === id)).max.y;
     expect(top('clubhouse')).toBeCloseTo(33.69, 1);                       // the barn's ridge, in RH 2000
     expect(top('machine-hall')).toBeCloseTo(31.54, 1);
+    expect(top('farm-silo')).toBeCloseTo(33.85, 1);
+    expect(top('farm-silo-mast')).toBeCloseTo(36.51, 1);
     expect(top('grey-hall')).toBeCloseTo(30.2, 1);
     expect(top('range-shelter')).toBeCloseTo(21.8, 1);
     const deck = manifest.facilities.find(f => f.id === 'clubhouse-terrace');
     expect(deck.evidence.levels).toMatch(/deck floor 22\.26/);
     expect(result.isFacilityInterior(669118.12 - 669130.5, 6611250.5 - 6611343.57)).toBe(true);   // under the barn's ridge
     expect(result.isFacilityInterior(0, 0)).toBe(false);
+    expect(result.isFacilityInterior(669148.009 - 669130.5, 6611250.5 - 6611307.339)).toBe(false);
     result.dispose();
     expect(scene.children).toEqual([]);
   });

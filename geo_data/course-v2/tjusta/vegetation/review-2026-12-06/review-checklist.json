@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "tree-review-checklist",
+  "groundId": "tjusta",
+  "reviewId": "review-2026-12-06",
+  "round": "r3",
+  "howToMark": "person and owner items: set status to done (with by, on and evidence or a note) or not-applicable with a reason; only the owner marks owner items. Automatic items are recomputed on every review run.",
+  "items": [
+    {
+      "id": "reference-frozen",
+      "who": "auto",
+      "question": "The round's reference sample is frozen and its lock matches (who interpreted it is recorded in the lock).",
+      "status": "done",
+      "by": "agent-led interpretation (Claude), not a survey or human approval",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/reference-lock-r3.json"
+    },
+    {
+      "id": "held-out-gate",
+      "who": "auto",
+      "question": "The 90% held-out gate passed, or the owner recorded an exception pinning this benchmark in trees.json.",
+      "status": "excepted",
+      "by": "owner",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json",
+      "note": "held-out gate FAILED (only 2 scored held-out crowns; at least 30 are needed; precision 0.4 is below 0.9); published only under the owner's exception of 2026-12-12 (geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json)"
+    },
+    {
+      "id": "felling-screen-reviewed",
+      "who": "auto",
+      "question": "Every felling-screened crown has a verdict in felling-review.json.",
+      "status": "done",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/felling-review.json",
+      "note": "{\"absent\":34,\"present\":13,\"unclear\":30,\"structure\":42}"
+    },
+    {
+      "id": "felled-list-confirmed",
+      "who": "owner",
+      "question": "The owner confirmed the trees decided felled or not a tree since the laser (removals and not placed).",
+      "status": "done",
+      "by": "owner",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json",
+      "note": "Asked on 12 December 2026: \"Do you confirm these three, so that I can go through those four steps: (1) the 196 trees I judged cut since the laser scan and the 106 objects I judged not to be trees stay out (the overview picture from earlier); (2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta; (3) the speed is acceptable as measured?\" The owner answered: \"I confirm!\" Entered by the agent (Claude) from the owner's words in that session; point (1). The list is the candidate table's 302 rows decided remove or not-placed: 196 read as cut since the April 2021 laser and 106 read as no tree. The owner saw them on the overview picture of the course sent the same day."
+    },
+    {
+      "id": "pole-like-reviewed",
+      "who": "auto",
+      "question": "Every pole-like crown (holds.poleLike) has a verdict in pole-review.json, or the hold is switched off and recorded as such.",
+      "status": "done",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/pole-review.json",
+      "note": "{\"not-tree\":52,\"unclear\":126,\"tree\":59}"
+    },
+    {
+      "id": "holds-reviewed",
+      "who": "auto",
+      "question": "Every crown held on a mapped building or with no presence vegetation has a verdict in hold-review.json (bank, present, absent, not-tree or unclear).",
+      "status": "open",
+      "note": "2211 held crowns unreviewed: draw them with --only holds"
+    },
+    {
+      "id": "species-spot-check-photos",
+      "who": "person",
+      "question": "The broadleaf calls near play were checked on the leaf-off and presence photos (type-panels chips); tally of verdicts recorded in the note.",
+      "status": "done",
+      "by": "blind reader: a separate Claude given only the eight chip sheets under coded names, not told what the trees were called (agent-led, not the owner)",
+      "on": "2026-12-12",
+      "evidence": null,
+      "note": "The 44 sampled broadleaf calls near holes 7, 11, 13 and 16 are 41 trees (three stand near two holes). Read on the April 2021 and June 2025 chips: 30 broadleaf (14 high, 8 medium and 8 low confidence), 0 conifer, 8 unclear and 3 not a tree (all three low confidence). No crown was red in the April infrared, so no call is a conifer. Of the 32 trees with a crown radius of 0.5 m and more, 29 read broadleaf and 3 unclear. The nine with a radius of 0.28 m, placed from sparse laser returns, are a few pixels wide and could not be typed: one broadleaf, five unclear and the three read as no tree (035714, 035822, 035865: open ground at the mark in June, where a thin sapling could stand unseen). A single low-confidence reading changes nothing: none was entered as a verdict. One id was misread by a digit (034470 for 034478) and is counted as that tree. The reading and its key are kept privately (range-2026-12-12/species-spot/reading.json, SHA-256 7c06d1edf6eb71d98f05ef1d51529e8bf5976ef1b3756eda101b5e3e0e6efbb5)."
+    },
+    {
+      "id": "species-mix-flags",
+      "who": "auto",
+      "question": "No hole is flagged for a high broadleaf share near play (species-mix.json), or the owner accepted each flag.",
+      "status": "excepted",
+      "note": "flagged for the owner: tjusta hole 17: 9 of 28 near-play records typed broadleaf (32%). Accepted with the owner's \"I confirm!\" of 12 December 2026 to \"(2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta\", asked after the report that hole 17 has the most leafy trees beside play (9 of 28) and with hole 17's tee among the nine pictures. Entered by the agent (Claude) from the owner's words in that session.",
+      "by": "owner",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json"
+    },
+    {
+      "id": "species-mix-screenshots",
+      "who": "owner",
+      "question": "The owner compared before/after screenshots of the app on the GPU (holes near play) and the species mix reads right.",
+      "status": "done",
+      "by": "owner",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json",
+      "note": "Asked on 12 December 2026: \"Do you confirm these three, so that I can go through those four steps: (1) the 196 trees I judged cut since the laser scan and the 106 objects I judged not to be trees stay out (the overview picture from earlier); (2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta; (3) the speed is acceptable as measured?\" The owner answered: \"I confirm!\" Entered by the agent (Claude) from the owner's words in that session; point (2). The pictures were nine tees (2, 5, 7, 9, 11, 13, 16, 17 and 18) before and after, in the map and in the detailed course, taken on the owner's GPU from the same app build on the same rebuilt ground."
+    },
+    {
+      "id": "runtime-cost-measured",
+      "who": "owner",
+      "question": "Frame times before/after were measured on the owner's GPU (interleaved runs, high and low quality) and accepted.",
+      "status": "done",
+      "by": "owner",
+      "on": "2026-12-12",
+      "evidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woods-rule-development.json",
+      "note": "Asked on 12 December 2026: \"Do you confirm these three, so that I can go through those four steps: (1) the 196 trees I judged cut since the laser scan and the 106 objects I judged not to be trees stay out (the overview picture from earlier); (2) the mix of conifers and leafy trees in the tee pictures looks like Tjusta; (3) the speed is acceptable as measured?\" The owner answered: \"I confirm!\" Entered by the agent (Claude) from the owner's words in that session; point (3). Measured on the owner's RTX 5080 laptop at 1920 by 1080 on WebGPU, frame cap lifted, runs interleaved before, after, after, before. High quality: six still views 3.6 to 5.6 ms before and 4.4 to 7.9 ms after (median frame); the fast flight along hole 1 4.9 to 6.9 ms median and 8.4 to 26.9 ms at the 95th percentile. Low quality: still views 1.2 to 2.8 ms before and 1.2 to 3.7 ms after; the flight 2.4 to 4.7 ms median and 4.4 to 8.6 ms at the 95th percentile. No phone was measured."
+    }
+  ]
+}

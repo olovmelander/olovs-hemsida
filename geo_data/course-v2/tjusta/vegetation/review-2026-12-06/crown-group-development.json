@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "groundId": "tjusta",
+  "scope": "Development comparison on 14 calibration plots and retrospective comparison on eight previously scored plots. No fresh evaluation or release approval.",
+  "inputGround": "dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f",
+  "calibrationCrowns": 230,
+  "previouslyScoredCrowns": 109,
+  "sourceSelection": "Complete 2,048 m square, 0.5 m laser. Render native 2021-04-18 and 2025-06-14 dated imagery with campaign-specific height displacement. No reference crown coordinates enter group proposals. The reviewed locations came from the declared calibration areas.",
+  "queue": {
+    "splitPairs": 2694,
+    "mergePairs": 10514,
+    "windows": 620,
+    "calibrationSplitPairs": 20,
+    "calibrationMergePairs": 101,
+    "mergePairsInspectedWithBothPhotoValleysAtMostPointOne": 45
+  },
+  "runs": {
+    "previousStaged": {
+      "ground": "dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f",
+      "populationSha256": "bfc0661346e1e9ea469fb8966cab5e2cab9aaecde5cdbdb9cf60aa664fb14f68",
+      "methods": {
+        "player-map:tjusta": {
+          "calibration": {
+            "matched": 108,
+            "extra": 81,
+            "missed": 122,
+            "precision": 0.571,
+            "recall": 0.47
+          },
+          "previouslyScored": {
+            "matched": 51,
+            "extra": 31,
+            "missed": 58,
+            "precision": 0.622,
+            "recall": 0.468
+          }
+        },
+        "player-detailed:tjusta": {
+          "calibration": {
+            "matched": 108,
+            "extra": 81,
+            "missed": 122,
+            "precision": 0.571,
+            "recall": 0.47
+          },
+          "previouslyScored": {
+            "matched": 51,
+            "extra": 31,
+            "missed": 58,
+            "precision": 0.622,
+            "recall": 0.468
+          }
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "passed": 9,
+          "total": 9
+        },
+        "map": {
+          "passed": 9,
+          "total": 9
+        }
+      }
+    },
+    "fineDetector": {
+      "ground": "764a66e80663ffff164f979e1d389909575674ba49d6601714508e0f6f348e64",
+      "populationSha256": "50f23c4d1e91d7433fb49d7c71f717f40cf3b9339cbc5171ef373f6ea8b7638f",
+      "methods": {
+        "player-map:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 49,
+            "missed": 26,
+            "precision": 0.806,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        },
+        "player-detailed:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 49,
+            "missed": 26,
+            "precision": 0.806,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "passed": 9,
+          "total": 9
+        },
+        "map": {
+          "passed": 9,
+          "total": 9
+        }
+      }
+    },
+    "splitTrial": {
+      "ground": "4b6e9139c67ae80d3377f432fa3b3030bb6cb92a27941912c122405c5a27316e",
+      "populationSha256": "83cd04b03299d0a6e4d080f4d3093dcdc8f1d529710fc097e58e8b0215cf160d",
+      "methods": {
+        "player-map:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 52,
+            "missed": 26,
+            "precision": 0.797,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        },
+        "player-detailed:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 52,
+            "missed": 26,
+            "precision": 0.797,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "passed": 5,
+          "total": 9
+        },
+        "map": {
+          "passed": 5,
+          "total": 9
+        }
+      }
+    },
+    "mergeTrial": {
+      "ground": "544997d2df0cf60c87c3c54b1100be078ae7316c099e9eec82a3e7c5b2f3eb2a",
+      "populationSha256": "71cc42e28158a803083728b65aad152e82fbd29b1a63210757ee1475b6d998ee",
+      "methods": {
+        "player-map:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 47,
+            "missed": 26,
+            "precision": 0.813,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        },
+        "player-detailed:tjusta": {
+          "calibration": {
+            "matched": 204,
+            "extra": 47,
+            "missed": 26,
+            "precision": 0.813,
+            "recall": 0.887
+          },
+          "previouslyScored": {
+            "matched": 78,
+            "extra": 11,
+            "missed": 31,
+            "precision": 0.876,
+            "recall": 0.716
+          }
+        }
+      },
+      "landmarks": {
+        "detailed": {
+          "passed": 9,
+          "total": 9
+        },
+        "map": {
+          "passed": 9,
+          "total": 9
+        }
+      }
+    }
+  },
+  "hole11Browser": {
+    "before": {
+      "ground": [
+        "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json"
+      ],
+      "map": 24,
+      "detailed": 24,
+      "maximumNearestDifferenceMetres": 0.005849210803509534,
+      "pageErrors": []
+    },
+    "after": {
+      "ground": [
+        "ground-v2-544997d2df0cf60c87c3c54b1100be078ae7316c099e9eec82a3e7c5b2f3eb2a.json"
+      ],
+      "map": 29,
+      "detailed": 29,
+      "maximumNearestDifferenceMetres": 1.9871826005533944e-05,
+      "pageErrors": []
+    }
+  },
+  "mergeReview": "development-crown-group-merges.json",
+  "splitTrial": [
+    {
+      "bbox": [
+        669233.5,
+        6611048.5,
+        669285.5,
+        6611100.5
+      ],
+      "patchSha256": "14339984e79bc1fe34d9d032e5ecc864feb62a30b0bef2bd6d971a1e5e2d0a3f",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "70decfce0f98a41aa239da43569cdf5ee369454139518192842e14764389be9e",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "5c8540acdcd9fc1d7115223d4b458e78ecd78ecd2576836c4cb043b517059a55",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        13279
+      ],
+      "keep": [
+        7724,
+        7607
+      ],
+      "note": "The pale, leafless western crown and darker eastern crown show different branch structure in April and separate foliage in June."
+    },
+    {
+      "bbox": [
+        669622.5,
+        6612064.5,
+        669676.5,
+        6612118.5
+      ],
+      "patchSha256": "846bb01dd93493b5d49ed0d732a7549f8959b27ab97eaf33866fc742841f99ff",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "7d79cbc2b60a703fe6cb600e5125665e431521800259aa1ab24ec9e5771e2b52",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "0142173bf335cb72b86d09fa715693c47c9867a603c3e0b235022dffdcb38b38",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        19616
+      ],
+      "keep": [
+        9539,
+        9958
+      ],
+      "note": "The small western crown and larger eastern crown have separate tops and distinct foliage on the two dated views."
+    },
+    {
+      "bbox": [
+        669546.5,
+        6611469.5,
+        669598.5,
+        6611521.5
+      ],
+      "patchSha256": "86d4809cce1c9cb72e1790715b92994d6553fbdddf4db18e0d1a3fe654982bff",
+      "photos": [
+        {
+          "date": "2021-04-18",
+          "pixelsSha256": "447f4be815b245d534759dc106f50bc57a8ed3e9c0ce395979956933e9d688d3",
+          "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "c574679efb7419a6ca4d8f5e2a29a9efd5c934e572c36eb41fc6702eb6c3a6af",
+          "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+        }
+      ],
+      "owners": [
+        24137
+      ],
+      "keep": [
+        3200,
+        1949
+      ],
+      "note": "The southwestern/northern lobes have distinct outlines in the April branches and June foliage with a shadow gap between the tops."
+    }
+  ],
+  "finding": "Three split decisions added three extras and no matches. Four alternative merge decisions removed two extras and retained all 204 calibration matches. A full reviewed import initially lost four photographed controls. Restoring the already confirmed baseline individuals and their measured cells restored all nine in both players.",
+  "release": "The registered course and frozen R2 benchmark retain their prior evidence. Score the final player populations on new independent ground before promotion.",
+  "countModelTrial": {
+    "scope": "Development only. Train a crown-count rule on other holes, excluding training plots within 64 metres of the scored plot. Match resulting coordinates with the same one-to-one scorer.",
+    "matched": 186,
+    "extra": 49,
+    "missed": 44,
+    "precision": 0.791,
+    "recall": 0.809,
+    "decision": "Rejected. The reviewed player candidate retains 204 matches."
+  },
+  "peakSelectionDiagnostic": {
+    "scope": "Development wiring diagnosis. Adding every additional local peak in bounded group panels; exclude returns below 3 m and footprints clipped by the panel, and deduplicate within 0.5 m of a drawn tree. The score is a diagnostic only.",
+    "data": "Use the unchanged R2 detector labels with a 6 m halo around each calibration window to inventory local tops. Compare the staged map with the same positions plus the local tops using scoreWindows.",
+    "withEveryLocalPeak": {
+      "matches": 228,
+      "missed": 2,
+      "extra": 1135
+    },
+    "plotsWithMostErrors": [
+      {
+        "name": "closed-west",
+        "hole": 9,
+        "matched": 38,
+        "missed": 3,
+        "extra": 13,
+        "withEveryLocalPeak": {
+          "matched": 41,
+          "missed": 0,
+          "extra": 175
+        }
+      },
+      {
+        "name": "felled",
+        "hole": 10,
+        "matched": 22,
+        "missed": 8,
+        "extra": 6,
+        "withEveryLocalPeak": {
+          "matched": 30,
+          "missed": 0,
+          "extra": 126
+        }
+      },
+      {
+        "name": "thinned",
+        "hole": 11,
+        "matched": 21,
+        "missed": 5,
+        "extra": 9,
+        "withEveryLocalPeak": {
+          "matched": 25,
+          "missed": 1,
+          "extra": 157
+        }
+      }
+    ]
+  }
+}

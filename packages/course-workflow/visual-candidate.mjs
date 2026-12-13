@@ -69,11 +69,11 @@ export function cameraPlan(ground, routings, facilities, mapBuildings, scenery) 
         { id: id + '-approach', slug, hole: n, kind: 'approach', panels: ['approach'], width: 1280, height: 720 }
       );
     }
-    views.push({
-      id: slug + '-phone-low',
+    for (const kind of ['phone-low', 'phone-low-approach']) views.push({
+      id: slug + '-' + kind,
       slug,
       hole: 1,
-      kind: 'phone-low',
+      kind,
       panels: ['detailed-mobile-emulation'],
       width: 412,
       height: 915

@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "crs": "EPSG:3006 metres, elevation RH2000",
+  "archive": "829e0e15d57d-cZFqKg",
+  "reportSha256": "240f2dbf2e70a3ed6fa22edc57d5303f991080906ee7b52536ca17a3db13d3f9",
+  "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "releaseServedSha256": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "playingSurfacesSha256": "7ae6f17b8776042f8ec8671891639f06d1639435fbfcb2a760dc513bdfb9ddec",
+  "nativeSurfaceInput": {
+    "pathSuffix": "tjusta-ground-rings/l0.f32",
+    "sha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "spacingM": 1
+  },
+  "laser": {
+    "originalCampaign": "21c038-66100_6675_25",
+    "gridSpacingM": 1,
+    "groundSha256": "baaf3cf43f14d9aa7fa6587c509631e32d531257fe154242b5ba8bd02403c1fa",
+    "canopyHeightSha256": "186a00f2a1553d46cb386dae3d4c9bc121d40fcd24b827ace097104942c805cf"
+  },
+  "flightWindows": [
+    {
+      "id": "course-2019",
+      "dates": [
+        "2019-07-20"
+      ],
+      "spacingM": 0.25,
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+    },
+    {
+      "id": "overview-2021",
+      "dates": [
+        "2021-04-18"
+      ],
+      "spacingM": 0.32,
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+    },
+    {
+      "id": "course-2023",
+      "dates": [
+        "2023-05-10"
+      ],
+      "spacingM": 0.25,
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    },
+    {
+      "id": "overview-2025",
+      "dates": [
+        "2025-06-14"
+      ],
+      "spacingM": 0.32,
+      "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+    },
+    {
+      "id": "north-w-2025",
+      "dates": [
+        "2025-06-14"
+      ],
+      "spacingM": 0.16,
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+    },
+    {
+      "id": "mid-w-2025",
+      "dates": [
+        "2025-06-14"
+      ],
+      "spacingM": 0.16,
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+    }
+  ],
+  "holes": {
+    "10": {
+      "sourcePanelSHA256": "cb942dda12b248e1d00d2d4e41ae86c88a15a21b2fce5d2bc04a8ae1211e7535",
+      "panelPixels": [
+        1440,
+        449
+      ],
+      "panelExtentEPSG3006": [
+        668648.69,
+        6611167.45,
+        669028.28,
+        6611383
+      ],
+      "sourcePanelCentrePx": [
+        323.7,
+        157.6
+      ],
+      "annotationOffsetXPx": 720,
+      "surveyedJuneOutlineEPSG3006": [
+        [
+          668795.7,
+          6611328.6
+        ],
+        [
+          668795.9,
+          6611330.7
+        ],
+        [
+          668799.6,
+          6611333.0
+        ],
+        [
+          668804.2,
+          6611334.0
+        ],
+        [
+          668809.5,
+          6611333.6
+        ],
+        [
+          668817.2,
+          6611331.4
+        ],
+        [
+          668826.3,
+          6611328.1
+        ],
+        [
+          668834.9,
+          6611323.6
+        ],
+        [
+          668840.7,
+          6611318.0
+        ],
+        [
+          668843.2,
+          6611313.5
+        ],
+        [
+          668841.2,
+          6611310.4
+        ],
+        [
+          668837.0,
+          6611308.1
+        ],
+        [
+          668832.3,
+          6611307.8
+        ],
+        [
+          668823.3,
+          6611309.9
+        ],
+        [
+          668814.1,
+          6611313.5
+        ],
+        [
+          668805.5,
+          6611317.6
+        ],
+        [
+          668799.1,
+          6611322.3
+        ],
+        [
+          668795.7,
+          6611328.6
+        ]
+      ],
+      "approximateJuneAreaM2": 724.8,
+      "centroidEPSG3006": [
+        668819.35,
+        6611321.02
+      ],
+      "boundsEPSG3006": [
+        668795.7,
+        6611307.81,
+        668843.15,
+        6611333.97
+      ],
+      "minimumOrientedRectangleEdgesM": [
+        18.0,
+        50.3
+      ],
+      "nearestPlayingPolygon": {
+        "id": "tjusta-fairway-10-1",
+        "centreToPolygonM": 7.21,
+        "overlapM2": 52.98
+      },
+      "namedHoleFairway": {
+        "id": "tjusta-fairway-10-1",
+        "centreToPolygonM": 7.21,
+        "overlapM2": 52.98
+      },
+      "adjacentGrassControlEPSG3006": [
+        668820.73,
+        6611302.29
+      ],
+      "spectral": {
+        "2019": {
+          "inside": {
+            "medianRGBNIR": [
+              128.0,
+              122.0,
+              112.0,
+              128.0
+            ],
+            "medianNDVI": 0.0,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 96.3
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              105.0,
+              111.0,
+              100.0,
+              141.0
+            ],
+            "medianNDVI": 0.15,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 27.7
+          }
+        },
+        "2021": {
+          "inside": {
+            "medianRGBNIR": [
+              96.0,
+              102.0,
+              97.0,
+              157.0
+            ],
+            "medianNDVI": 0.236,
+            "percentAreaNDVIAbove025": 37.5,
+            "percentAreaRedOver110AndNDVIBelow015": 3.2
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              98.0,
+              111.0,
+              99.0,
+              164.0
+            ],
+            "medianNDVI": 0.246,
+            "percentAreaNDVIAbove025": 44.3,
+            "percentAreaRedOver110AndNDVIBelow015": 0.0
+          }
+        },
+        "2023": {
+          "inside": {
+            "medianRGBNIR": [
+              98.0,
+              109.0,
+              100.0,
+              127.0
+            ],
+            "medianNDVI": 0.123,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 8.6
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              107.0,
+              119.0,
+              105.0,
+              128.0
+            ],
+            "medianNDVI": 0.089,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 39.1
+          }
+        },
+        "2025": {
+          "inside": {
+            "medianRGBNIR": [
+              113.0,
+              109.0,
+              97.0,
+              119.0
+            ],
+            "medianNDVI": 0.027,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 58.3
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              95.0,
+              107.0,
+              89.0,
+              139.0
+            ],
+            "medianNDVI": 0.188,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 0.0
+          }
+        }
+      },
+      "terrain": {
+        "samples": 726,
+        "elevationRH2000Range": [
+          12.45,
+          13.56
+        ],
+        "medianRH2000": 13.18,
+        "planeSlopePercent": 3.9,
+        "planeResidualP10ToP90M": [
+          -0.29,
+          0.24
+        ]
+      },
+      "laserGround": {
+        "samples": 726,
+        "elevationRH2000Range": [
+          12.47,
+          13.53
+        ],
+        "medianRH2000": 13.17,
+        "planeSlopePercent": 4.1,
+        "planeResidualP10ToP90M": [
+          -0.26,
+          0.23
+        ]
+      },
+      "laserHeightOverGroundM": {
+        "n": 656,
+        "p10MedianP90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above2m": 0
+      },
+      "nearestPond": {
+        "id": "lm-water-661_66-8",
+        "patchCentroidToShoreM": 47.9,
+        "patchBoundaryToShoreM": 38.8
+      },
+      "publishedL0Ground": {
+        "sampledProjectedCells": 725,
+        "tileSha256": {
+          "l0/6/7": "9dbdeac624516b9767f227fd74d0fe999e31b4da5225ef265de80198792b75c3"
+        },
+        "maximumDifferenceM": 0.004999999999999005,
+        "meanAbsoluteDifferenceM": 0.0025768149540341986
+      },
+      "nearestTracedBunkerControl": {
+        "featureId": "tjusta-bunker-18-2",
+        "centreEPSG3006": [
+          669139.81,
+          6611404.08
+        ],
+        "distanceM": 319.7,
+        "radiusM": 1.5,
+        "years": {
+          "2019": {
+            "sourceWindow": "course-2019",
+            "medianRGBNIR": [
+              182.0,
+              174.0,
+              161.0,
+              126.0
+            ],
+            "medianNDVI": -0.184
+          },
+          "2021": {
+            "sourceWindow": "overview-2021",
+            "medianRGBNIR": [
+              182.0,
+              185.0,
+              180.0,
+              142.0
+            ],
+            "medianNDVI": -0.125
+          },
+          "2023": {
+            "sourceWindow": "course-2023",
+            "medianRGBNIR": [
+              184.0,
+              180.0,
+              172.0,
+              112.0
+            ],
+            "medianNDVI": -0.243
+          },
+          "2025": {
+            "sourceWindow": "north-w-2025",
+            "medianRGBNIR": [
+              181.0,
+              167.0,
+              155.0,
+              116.0
+            ],
+            "medianNDVI": -0.217
+          }
+        }
+      },
+      "aprilGroundFilm": [
+        {
+          "second": 1073,
+          "sha256": "1a5c772d19109a3674119bcce147b931d82e4d5fb94a183187c564bb6c9d2d04"
+        },
+        {
+          "second": 1081,
+          "sha256": "ea285cc14cb665bd57f9512257ecd7a7efe2ff0556b77ffa832b2eb913f17b38"
+        },
+        {
+          "second": 1085,
+          "sha256": "301b2f6f9e66697b323d322905d57de1b3ae84d1200ce02a7dbc2536141f4b31"
+        },
+        {
+          "second": 1113,
+          "sha256": "e6e450a23902022678d9fe40de63c174a98e7baa604b53e78782a67f05ebbcaf"
+        }
+      ],
+      "surfaceOverlapUncertainty": "Mapped area uses the manually drawn June outline. The reported overlap is approximate at the 1–2 m boundary uncertainty.",
+      "observation": "The long rounded pale area near the NE end of the fairway is mostly outside its mowing ring. The ring follows the shorter grass on its southwest side. The ellipse is tan in July 2019 and June 2025, when the southern margin includes small brighter patches. In April 2021 and May 2023 most of the same area is vegetated, with a colour-infrared response like the adjacent turf. The independently marked bunker on 18 remains much brighter and has negative NDVI on all four flights. The April 2025 tee, fairway and green sequence shows ordinary grass and a brown outer fringe between the short play lane and the field. The camera has no surveyed position on this ellipse.",
+      "decision": "Retain the mapped playing ring and terrain. A recurrent seasonally pale or worn turf/soil area can be described. The four dates do not support registering the complete ellipse as a sand bunker or waste hazard. Cause, management, substrate and permanence of the southern bare pockets remain unresolved."
+    },
+    "12": {
+      "sourcePanelSHA256": "e63b8696f18f91b9347357d51204259a9eb94312bd7d3e8b10bd1d3d223fb150",
+      "panelPixels": [
+        1440,
+        546
+      ],
+      "panelExtentEPSG3006": [
+        668523.37,
+        6610559.52,
+        668767.72,
+        6610731.26
+      ],
+      "sourcePanelCentrePx": [
+        371.5,
+        141.0
+      ],
+      "annotationOffsetXPx": 720,
+      "surveyedJuneOutlineEPSG3006": [
+        [
+          668632.5,
+          6610704.3
+        ],
+        [
+          668634.6,
+          6610706.2
+        ],
+        [
+          668637.9,
+          6610707.4
+        ],
+        [
+          668641.3,
+          6610707.0
+        ],
+        [
+          668644.8,
+          6610705.8
+        ],
+        [
+          668647.5,
+          6610704.7
+        ],
+        [
+          668651.0,
+          6610703.7
+        ],
+        [
+          668655.1,
+          6610702.4
+        ],
+        [
+          668660.1,
+          6610699.9
+        ],
+        [
+          668663.9,
+          6610697.2
+        ],
+        [
+          668666.2,
+          6610694.8
+        ],
+        [
+          668665.5,
+          6610691.1
+        ],
+        [
+          668663.5,
+          6610687.7
+        ],
+        [
+          668660.0,
+          6610686.1
+        ],
+        [
+          668656.8,
+          6610686.4
+        ],
+        [
+          668652.9,
+          6610688.4
+        ],
+        [
+          668650.0,
+          6610691.4
+        ],
+        [
+          668646.4,
+          6610691.9
+        ],
+        [
+          668643.5,
+          6610691.8
+        ],
+        [
+          668640.4,
+          6610691.8
+        ],
+        [
+          668637.3,
+          6610693.4
+        ],
+        [
+          668635.5,
+          6610696.3
+        ],
+        [
+          668634.3,
+          6610700.9
+        ],
+        [
+          668632.5,
+          6610704.3
+        ]
+      ],
+      "approximateJuneAreaM2": 415.5,
+      "centroidEPSG3006": [
+        668649.44,
+        6610696.98
+      ],
+      "boundsEPSG3006": [
+        668632.48,
+        6610686.13,
+        668666.2,
+        6610707.38
+      ],
+      "minimumOrientedRectangleEdgesM": [
+        14.7,
+        35.5
+      ],
+      "nearestPlayingPolygon": {
+        "id": "tjusta-fairway-11-2",
+        "centreToPolygonM": 22.53,
+        "overlapM2": 0.0
+      },
+      "namedHoleFairway": {
+        "id": "tjusta-fairway-12-1",
+        "centreToPolygonM": 31.94,
+        "overlapM2": 0.0
+      },
+      "adjacentGrassControlEPSG3006": [
+        668650.75,
+        6610683.15
+      ],
+      "spectral": {
+        "2019": {
+          "inside": {
+            "medianRGBNIR": [
+              83.0,
+              85.0,
+              82.0,
+              107.0
+            ],
+            "medianNDVI": 0.121,
+            "percentAreaNDVIAbove025": 0.4,
+            "percentAreaRedOver110AndNDVIBelow015": 9.2
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              89.0,
+              86.0,
+              82.0,
+              104.0
+            ],
+            "medianNDVI": 0.079,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 1.6
+          }
+        },
+        "2021": {
+          "inside": {
+            "medianRGBNIR": [
+              124.0,
+              123.0,
+              121.0,
+              120.0
+            ],
+            "medianNDVI": -0.008,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 92.8
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              127.0,
+              127.0,
+              122.0,
+              131.0
+            ],
+            "medianNDVI": 0.014,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 100.0
+          }
+        },
+        "2023": {
+          "inside": {
+            "medianRGBNIR": [
+              138.0,
+              135.0,
+              129.0,
+              108.0
+            ],
+            "medianNDVI": -0.126,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 96.0
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              151.0,
+              146.0,
+              139.0,
+              108.0
+            ],
+            "medianNDVI": -0.163,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 100.0
+          }
+        },
+        "2025": {
+          "inside": {
+            "medianRGBNIR": [
+              114.0,
+              112.0,
+              109.0,
+              93.0
+            ],
+            "medianNDVI": -0.121,
+            "percentAreaNDVIAbove025": 0.0,
+            "percentAreaRedOver110AndNDVIBelow015": 53.8
+          },
+          "adjacentGrass": {
+            "medianRGBNIR": [
+              63.0,
+              74.0,
+              72.0,
+              102.0
+            ],
+            "medianNDVI": 0.235,
+            "percentAreaNDVIAbove025": 34.6,
+            "percentAreaRedOver110AndNDVIBelow015": 0.0
+          }
+        }
+      },
+      "terrain": {
+        "samples": 417,
+        "elevationRH2000Range": [
+          12.79,
+          14.31
+        ],
+        "medianRH2000": 13.61,
+        "planeSlopePercent": 6.2,
+        "planeResidualP10ToP90M": [
+          -0.18,
+          0.15
+        ]
+      },
+      "laserGround": {
+        "samples": 417,
+        "elevationRH2000Range": [
+          12.81,
+          14.28
+        ],
+        "medianRH2000": 13.61,
+        "planeSlopePercent": 6.3,
+        "planeResidualP10ToP90M": [
+          -0.18,
+          0.14
+        ]
+      },
+      "laserHeightOverGroundM": {
+        "n": 385,
+        "p10MedianP90": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above2m": 0
+      },
+      "nearestPond": {
+        "id": "lm-water-661_66-7",
+        "patchCentroidToShoreM": 25.4,
+        "patchBoundaryToShoreM": 12.9
+      },
+      "publishedL0Ground": {
+        "sampledProjectedCells": 417,
+        "tileSha256": {
+          "l0/6/10": "602844abf9ba89a2f2496aa38ce35faff61a32a25cb19bd987ccedc96956449e"
+        },
+        "maximumDifferenceM": 0.00499725341796875,
+        "meanAbsoluteDifferenceM": 0.002412729606353977
+      },
+      "nearestTracedBunkerControl": {
+        "featureId": "tjusta-bunker-11-1",
+        "centreEPSG3006": [
+          668648.63,
+          6610780.22
+        ],
+        "distanceM": 79.7,
+        "radiusM": 1.5,
+        "years": {
+          "2019": {
+            "sourceWindow": "course-2019",
+            "medianRGBNIR": [
+              47.0,
+              53.0,
+              59.0,
+              57.0
+            ],
+            "medianNDVI": 0.093
+          },
+          "2021": {
+            "sourceWindow": "overview-2021",
+            "medianRGBNIR": [
+              90.0,
+              97.0,
+              91.0,
+              144.0
+            ],
+            "medianNDVI": 0.231
+          },
+          "2023": {
+            "sourceWindow": "course-2023",
+            "medianRGBNIR": [
+              167.0,
+              166.0,
+              161.0,
+              97.0
+            ],
+            "medianNDVI": -0.266
+          },
+          "2025": {
+            "sourceWindow": "mid-w-2025",
+            "medianRGBNIR": [
+              159.0,
+              146.0,
+              136.0,
+              97.0
+            ],
+            "medianNDVI": -0.241
+          }
+        }
+      },
+      "aprilGroundFilm": [
+        {
+          "second": 1262,
+          "sha256": "a376eda365b0b311683bfca96393cc9557860b257440603e2fd15b3f524dc5f6"
+        },
+        {
+          "second": 1277,
+          "sha256": "cc903cc7ef2e695194699cf8a530af1a62ab6e0b9efb5e6b1e25ad46b1a29799"
+        },
+        {
+          "second": 1282,
+          "sha256": "d4d05eee45ca6a0de62e3331b8a2913a8990ba9d55be9a0c70020776f52eed9e"
+        },
+        {
+          "second": 1304,
+          "sha256": "ec1cd723fef90e4817cc097c51d50c91d203467f036a7bd951cbc3dc26781153"
+        }
+      ],
+      "surfaceOverlapUncertainty": "Mapped area uses the manually drawn June outline. The reported overlap is approximate at the 1–2 m boundary uncertainty.",
+      "observation": "The mottled pale area is in pond-side rough, beyond every registered playing polygon. June 2025 exposes an irregular, low-NIR light surface with darker tufts. The July 2019 summer photo at the same position shows a few smaller pale spots through brown/green cover. Both spring photographs show a much wider pale dormant meadow. Its nearby unmarked rough is as bright as the outlined patch; the June footprint is not independently traceable in those two images. The 2025 April view from the green shows pond, reeds and a pale grassy bank, without a clear gravel or exposed-bedrock boundary. The registered bunker by hole 11 supplies a local June bright-sand control.",
+      "decision": "Record the dated June cover difference and residual small pale spots in 2019. Keep the measured ground relief and existing playing-surface classifications. A permanent broad gravel/rock outcrop or golf sand hazard is unverified. A date-specific visual treatment of the mottled rough would need a material-specific source. Geological substrate and maintenance cause remain unresolved."
+    }
+  },
+  "method": "North-up actual archived source half has 720 columns. Pixel (0,40) is the projected upper-left extent. June irregular boundaries manually located on registered native RGB, uncertainty roughly 1–2 m. Spectral medians use a 1.5 m inset and a 2.5 m radius adjacent grass control, bilinear four-band values sampled every 0.2 m. The simple brightness/NDVI proportions describe cover only. A least-squares plane was fitted on each full footprint at the native 1 m grid centres; shape and cover do not establish geological material or a golf hazard.",
+  "sourcePanelRegistration": "The left half is the unannotated photograph. The same point appears 720 pixels to its right on the printed source overlay. Ground RGB and CIR windows are the pinned Lantmäteriet rasters; photographs remain in private acquisition storage.",
+  "geometrySourceSha256": "b8781b93f4c8c75a1bf98d3c0acf371248f58ae56965528f307f008141ec7b72",
+  "groundFilm": {
+    "publisher": "Svenska Golfbanor",
+    "url": "https://www.youtube.com/watch?v=urEq4xGfWoE",
+    "filmed": "2025-04-08",
+    "sourceFileSha256": "28d9daec7a9a10ba556d7ff2e53565f733f4ec4fe3c0f1f0a8d239532c21761b",
+    "scope": "The film registers the hole, pond, treeline and general grassy setting. It does not survey the patch boundaries or resolve geological composition."
+  },
+  "spectralBands": "RGBNIR values are in native distributed digital numbers, without reflectance adjustment. NDVI = (NIR-R)/(NIR+R). Compare the patch, nearby grass and bunker within each flight; exposure, camera and phenology differ over time."
+}

@@ -18,9 +18,12 @@ export const SNOW = Object.freeze({
   settle: Object.freeze({ wild: 0.97, mown: 0.86, bare: 0.92 }),
   /* the terrain normal's height over which a face holds snow: a 45 degree bank sheds most of it */
   slope: Object.freeze([0.6, 0.86]),
-  /* a crown holds snow on its tops alone, and not all of them: from 0.2 up the whole upper half of a
-     crown went white, and a stand of pines read as snowballs from the tee (6 November) */
-  crown: Object.freeze({ facing: Object.freeze([0.5, 0.95]), share: 0.6 }),
+  /* Full snow lies on crown tops. Upward-tilted needles lower in the same crown catch a dusting.
+     Lowering the full-snow threshold turned a whole stand of pines white in the 6 November study. */
+  crown: Object.freeze({
+    facing: Object.freeze([0.5, 0.95]), share: 0.6,
+    needleFacing: Object.freeze([0.12, 0.62]), needleShare: 0.18,
+  }),
   /* the ice on a frozen lake: snow on it, wind-scoured into a darker grey-blue in patches */
   ice: Object.freeze({ snow: Object.freeze([0.78, 0.83, 0.89]), scoured: Object.freeze([0.5, 0.6, 0.68]) }),
   /* a roof holds snow up to a 60 degree pitch, and most of it: the eaves' drip lines and its seams show */
@@ -56,8 +59,9 @@ export function snowOnGround({ colour, normal, turf = float(1), gloss = null, bl
 /** Snow on the faces of a conifer's crown that look up, over its lit colour; `light` is what lights the crown. */
 export function snowOnCrown({ colour, normal, light, key, dabs = float(0) }) {
   if (!SNOW_ON || isBroadleaf(key)) return colour;
-  const facing = smoothstep(SNOW.crown.facing[0], SNOW.crown.facing[1], normal.y.add(dabs.mul(2)));
-  return mix(colour, vec3(...SNOW.albedo).mul(light), paintedSnow.mul(facing).mul(SNOW.crown.share));
+  const top = smoothstep(...SNOW.crown.facing, normal.y.add(dabs.mul(2)));
+  const needles = smoothstep(...SNOW.crown.needleFacing, normal.y).mul(SNOW.crown.needleShare);
+  return mix(colour, vec3(...SNOW.albedo).mul(light), paintedSnow.mul(top.max(needles)).mul(SNOW.crown.share));
 }
 
 /** Snow on a roof, or anything built that faces the sky, over its colour (vec4, alpha passed through). */

@@ -5,6 +5,7 @@
    runtime stand payload will be versioned separately; this is the compiler
    side and the review evidence.                                              */
 import { assertRaster } from './canopy-fields.mjs';
+import { VERIFIED_STAND, OPEN_GROUND } from './reviewed-canopy.mjs';
 
 function quantile(sorted, q) {
   if (!sorted.length) return null;
@@ -127,6 +128,7 @@ export function tileStandField({
   const measured = new Uint8Array(count);
   const northFlags = new Uint8Array(count).fill(north ? 1 : 0);
   const excluded = new Uint8Array(count);
+  const reviewed = new Uint8Array(count);
   const perCell = Math.max(1, Math.round((cellMetres / sampleSpacingMetres) ** 2));
   for (let cellRow = 0; cellRow < rows; cellRow++) {
     const northing1 = bbox[3] - cellRow * cellMetres;
@@ -140,27 +142,32 @@ export function tileStandField({
       const row1 = Math.min(height, Math.ceil((originNorthing - northing0) / sampleSpacingMetres - 1e-9));
       let seen = 0;
       let measuredCells = 0;
-      let excludedCells = 0;
+      let excludedCells = 0, reviewedCanopy = 0, confirmedOpen = false;
       const canopy = [];
       for (let row = row0; row < row1; row++) {
         for (let column = column0; column < column1; column++) {
           const index = row * width + column;
           seen++;
           if (excludeMask && excludeMask[index]) excludedCells++;
+          if (extentLabels?.[index] === OPEN_GROUND) confirmedOpen = true;
           if (voids[index]) continue;
           const value = values[index];
           if (Number.isNaN(value)) continue;
           measuredCells++;
           if (extentLabels && extentLabels[index] >= 0) continue;
           if (excludeMask && excludeMask[index]) continue;
-          if (value >= canopyThresholdMetres) canopy.push(value);
+          if (value >= canopyThresholdMetres) {
+            canopy.push(value);
+            if (extentLabels?.[index] === VERIFIED_STAND) reviewedCanopy++;
+          }
         }
       }
       const output = cellRow * columns + cellColumn;
       if (!seen || measuredCells * 4 < Math.min(seen, perCell)) continue;
       measured[output] = 1;
-      excluded[output] = excludedCells * 2 >= seen ? 1 : 0;
+      excluded[output] = confirmedOpen || excludedCells * 2 >= seen ? 1 : 0;
       fraction[output] = canopy.length / measuredCells;
+      if (reviewedCanopy && reviewedCanopy === canopy.length && !excluded[output]) reviewed[output] = 1;
       if (canopy.length) {
         canopy.sort((a, b) => a - b);
         meanHeight[output] = canopy.reduce((sum, value) => sum + value, 0) / canopy.length;
@@ -171,7 +178,7 @@ export function tileStandField({
       }
     }
   }
-  return Object.freeze({ width: columns, height: rows, cellMetres, fraction, meanHeight, p95Height, measured, north: northFlags, excluded });
+  return Object.freeze({ width: columns, height: rows, cellMetres, fraction, meanHeight, p95Height, measured, north: northFlags, excluded, reviewed });
 }
 
 /** Cell-wise merge of per-campaign tile fields: the first measured value wins. */
@@ -186,6 +193,7 @@ export function mergeTileStandFields(fields) {
     measured: new Uint8Array(base.fraction.length),
     north: new Uint8Array(base.fraction.length),
     excluded: new Uint8Array(base.fraction.length),
+    reviewed: new Uint8Array(base.fraction.length),
   };
   for (const field of fields) {
     if (field.width !== base.width || field.height !== base.height) throw new RangeError('tile fields differ in shape');
@@ -197,6 +205,7 @@ export function mergeTileStandFields(fields) {
       out.p95Height[i] = field.p95Height[i];
       out.north[i] = field.north[i];
       out.excluded[i] = field.excluded[i];
+      out.reviewed[i] = field.reviewed?.[i] ?? 0;
     }
   }
   return Object.freeze(out);

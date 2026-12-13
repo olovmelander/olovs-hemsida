@@ -1,34 +1,75 @@
-/* Run against a dev server. One renderer boot, all Upsala tees, plus the three
-   reported views. Uses the rendered tree population, surfaces and terrain. */
+/* Run against the reviewed build. With --course, check every tee on that
+   layout. The default also exercises the original Upsala UI regressions. */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
-import { browserArgs } from './browser-args.mjs';
+import { browserArgs, browserExecutable } from './browser-args.mjs';
 
-const base = process.argv[2] || 'http://localhost:5173';
-const output = path.resolve(process.argv[3] || 'output/spellinje');
+const { positionals, values } = parseArgs({ allowPositionals: true, options: {
+  course: { type: 'string' }, quality: { type: 'string' },
+} });
+const [base = 'http://localhost:5173', directory = 'output/spellinje'] = positionals;
+const output = path.resolve(directory);
+const course = values.course ?? 'upsala';
+const tier = values.quality ?? 'hi';
+if (!course || !['hi', 'lo'].includes(tier) || (!values.course && values.quality) || positionals.length > 2) {
+  throw Error('Usage: node tools/check-spellinje.mjs [BASE] [OUTPUT] [--course SLUG [--quality hi|lo]]');
+}
+const query = values.course
+  ? `bana=${encodeURIComponent(course)}&hal=1&vy=tee&tee=1&ljus=dag&vind=270,0&det=1&karta=0&qualitylock=1&q=${tier}`
+  : 'bana=upsala&hal=1&vy=ovan&ljus=kvall&tee=2&det=1';
 await fs.mkdir(output, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', args: browserArgs() });
+const browser = await chromium.launch({ ...browserExecutable(), args: browserArgs() });
 const errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
   page.on('pageerror', error => errors.push(String(error)));
-  await page.goto(`${base}/?bana=upsala&hal=1&vy=ovan&ljus=kvall&tee=2&det=1`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`${base}/?${query}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!window.V3D?.strategyCheck, null, { timeout: 240000 });
   await page.waitForFunction(() => {
     const boot = document.getElementById('boot');
     return !boot || (boot.classList.contains('done') && Number(getComputedStyle(boot).opacity) < 0.01);
   }, null, { timeout: 120000 });
-  console.log('Upsala renderer ready');
+  const { slug, holes, quality } = await page.evaluate(() => ({
+    slug: V3D.course().slug, holes: V3D.HOLES.length, quality: V3D.quality().lowq ? 'lo' : 'hi',
+  }));
+  if (slug !== course || !holes) throw Error(`Expected ${course}, loaded ${slug} with ${holes} holes`);
+  if (values.course && quality !== tier) throw Error(`Expected ${tier}, got ${quality}`);
   const reports = [];
-  for (let n = 1; n <= 18; n++) {
+  for (let n = 1; n <= holes; n++) {
     const row = await page.evaluate(number => {
       const h = V3D.HOLES[number - 1];
       return h.tees.marks.map((_, tee) => ({ hole: number, tee: tee + 1, ...V3D.strategyCheck(number, tee) }));
     }, n);
+    if (!row.length) errors.push(`Hole ${n} has no tee marks`);
     reports.push(...row);
     console.log(`Hole ${n}: ${row.map(r => `${r.tee}:${r.status}(${Math.round(r.elapsedMs)}ms)`).join(' ')}`);
   }
+  if (!values.course) await checkUpsalaUI(page, reports);
+  const playable = reports.filter(r => r.status === 'playable');
+  const invalid = playable.filter(r => !r.primary || !r.zones?.length || !r.segmentsClear || !r.landingsAllowed);
+  if (invalid.length) errors.push(`${invalid.length} invalid recommendations`);
+  const blocked = reports.filter(r => r.status !== 'playable').map(r => [r.hole, r.tee, r.status]);
+  if (values.course && blocked.length) errors.push(`${blocked.length} tees without a playable line`);
+  // The planner can find a legal start beside the reference mark. Show it
+  // separately so a usable route doesn't conceal an obstructed mark.
+  const shifted = playable.flatMap(({ hole, tee, zones, origin }) => {
+    const from = zones[0]?.from;
+    if (!from) return [];
+    const metres = Math.hypot(from[0] - origin[0], from[1] - origin[1]);
+    return metres > 0.01 ? [{ hole, tee, metres: +metres.toFixed(2) }] : [];
+  });
+  const summary = { course, quality, total: reports.length, playable: playable.length - invalid.length, blocked, shifted,
+    maxMs: Math.max(...reports.map(r => r.elapsedMs)), errors };
+  await fs.writeFile(path.join(output, 'audit.json'), JSON.stringify({ summary, reports }, null, 2));
+  console.log(JSON.stringify(summary, null, 2));
+  if (errors.length) process.exitCode = 1;
+} finally {
+  await browser.close();
+}
+
+async function checkUpsalaUI(page, reports) {
   for (const n of [1, 7, 11]) {
     await page.evaluate(number => { V3D.goHole(number, true, true); V3D.setCam('top', true); }, n);
     await page.waitForTimeout(1000);
@@ -56,17 +97,7 @@ try {
     await page.click('#strategyBtn');
     if (await page.locator('#strategyStatus').isVisible()) errors.push('Status remains visible when strategy is off');
   }
-  const invalid = reports.filter(r => r.status === 'playable' && (!r.segmentsClear || !r.landingsAllowed || !r.primary));
-  if (invalid.length) errors.push(`${invalid.length} invalid recommendations`);
   for (const n of [1, 7, 11]) {
     if (reports.find(r => r.hole === n && r.tee === 2)?.status !== 'playable') errors.push(`Reported hole ${n} has no playable line`);
   }
-  const summary = { total: reports.length, playable: reports.filter(r => r.status === 'playable').length,
-    blocked: reports.filter(r => r.status !== 'playable').map(r => [r.hole, r.tee, r.status]),
-    maxMs: Math.max(...reports.map(r => r.elapsedMs)), errors };
-  await fs.writeFile(path.join(output, 'audit.json'), JSON.stringify({ summary, reports }, null, 2));
-  console.log(JSON.stringify(summary, null, 2));
-  if (errors.length) process.exitCode = 1;
-} finally {
-  await browser.close();
 }

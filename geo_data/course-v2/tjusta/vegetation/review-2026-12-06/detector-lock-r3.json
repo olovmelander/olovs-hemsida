@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "detector-lock",
+  "detector": "photo-presence",
+  "round": "r3",
+  "frozenAt": "2026-12-12T19:21:36.979Z",
+  "method": "Type-aware laser detector with subsequent relief-corrected leaf-on RGBI confirmation.",
+  "selection": "Minimize extras on calibration only while retaining the starting count of correctly matched crowns. Ties keep the earlier rule. No pruning if none improves.",
+  "referenceLockSha256": "a55e4b7a2395151e1fd1a9c26c9266e7e887c18239992878ae7498de047399fa",
+  "chmSha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05",
+  "startLockSha256": "8a96fdc67aea6a546f701a1b358b5dbb6b56d9cbcd4ecfe0244fc724719efcfd",
+  "code": {
+    "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+    "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+    "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+    "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+    "tools/tree-pipeline/relief.mjs": "63634b1a6323e5ca568fdeabddcd0e78f6bdbb61fa8c42e74445e5654cbdf25d",
+    "tools/tree-pipeline/benchmark.mjs": "15506a309c35e279722d97a2d27fa059f22905fcc7d3a310dc01b0428b96ddf3",
+    "tools/tree-pipeline/photo-fusion.mjs": "7f7681260ea72d8a2171512a0db566f0df5303e5375f95d82674d5150edd85ae",
+    "tools/tree-pipeline/photo-presence.mjs": "ba30b6bd6ef0da27dd4579c9662f4c6019fe1b141f6df4a8f3f84ec6d928def1"
+  },
+  "inputs": {
+    "campaign": "2025",
+    "photoSha256": "38b11794cc059fce1219b607faff9520251082b823915d817712c453f161300a",
+    "reliefSha256": "c78ee0fa33c85b30153e266da6630a5f68ed14e0a9ccb840f79f22a49459293b"
+  },
+  "search": {
+    "displacementFraction": [
+      0.5,
+      0.75,
+      1
+    ],
+    "ndvi": [
+      0.08,
+      0.12,
+      0.16
+    ],
+    "minimumShare": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ]
+  },
+  "baseline": {
+    "precision": 0.881,
+    "recall": 0.866,
+    "f1": 0.873,
+    "tp": 245,
+    "extra": 33,
+    "missed": 38
+  },
+  "selected": {
+    "parameters": {
+      "type": {
+        "ndviThreshold": 0.12,
+        "coniferShare": 0.55,
+        "radiusBaseMetres": 1.5,
+        "radiusSlope": 0.15
+      },
+      "conifer": {
+        "smoothingSigmaMetres": 0.4,
+        "windowBaseMetres": 2,
+        "windowSlope": 0.03,
+        "windowMinimumMetres": 1,
+        "windowMaximumMetres": 2,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "broadleaf": {
+        "smoothingSigmaMetres": 0.6,
+        "windowBaseMetres": 2.5,
+        "windowSlope": 0.05,
+        "windowMinimumMetres": 3,
+        "windowMaximumMetres": 4,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "shared": {
+        "seedFraction": 0.45,
+        "crownFraction": 0.55,
+        "maximumCrownRadiusMetres": 10,
+        "extentFraction": 0.15,
+        "minimumCrownAreaSquareMetres": 0.25
+      },
+      "split": {
+        "areaFactor": 3,
+        "allometryBaseMetres": 1,
+        "allometrySlope": 0.1,
+        "fineSigmaMetres": 0.25,
+        "windowMetres": 1.5,
+        "minimumSeparationMetres": 2.5,
+        "seedFraction": 0.5
+      }
+    },
+    "presence": {
+      "displacementFraction": 1,
+      "ndvi": 0.12,
+      "minimumShare": 0
+    },
+    "calibration": {
+      "precision": 0.881,
+      "recall": 0.866,
+      "f1": 0.873,
+      "tp": 245,
+      "extra": 33,
+      "missed": 38
+    }
+  },
+  "populationGroundManifest": "grounds/tjusta/ground-v2-203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629.json",
+  "playerPopulation": {
+    "methods": [
+      "player-detailed:tjusta",
+      "player-map:tjusta"
+    ],
+    "sha256": "d1b6f736a94ad6b72c9c02c2f40caedf41dc0930b938f61b2c34697980b55283",
+    "typedSha256": "570a174fe5d7d3b4675a2c1ab6083c92ec0a99764ca4490fa8db9f29e1a22f9e"
+  }
+}

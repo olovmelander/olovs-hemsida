@@ -9,6 +9,7 @@
    release check this computes no candidate fingerprint: the ground manifest's own hash says what is admitted.
    A ground that has been mandatory can never be admitted this way, so it is no way to downgrade one. */
 import fs from 'node:fs';
+import { treeReleaseErrors } from './tree-admission.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectGround, loadGround } from './audit.mjs';
@@ -33,7 +34,7 @@ export function openItems(root, w, { publicRoot }) {
 }
 
 export function admitAccepted(root, w, { publicRoot = 'apps/golf/public' } = {}) {
-  const errors = [];
+  const errors = treeReleaseErrors(root, w.groundId, publicRoot);
   let acceptance = null, byteVerification = 'not-run';
   try {
     const file = acceptancePath(w.groundId);

@@ -75,7 +75,7 @@ export function preparedTintAllowed(search) {
     // nor do the martall's further forms: the same trees, planted where they were, drawn by more templates
     'martallforms',
     // nor the tree shading and detail befores: the sun through a crown, and a model for what stands near the eye
-    'crownsun', 'neartree',
+    'crownsun', 'neartree', 'fillbands',
     // nor the ditches' water drawn over the coarser ground round it: its depth is drawn nearer the eye
     'ditchdrape',
     // and the surface relief pilot, which the painted finish never read

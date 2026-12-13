@@ -18,10 +18,13 @@
    individuals' crowns and the semantic exclusions removed), published as its
    own chunk kind.                                                            */
 import fs from 'node:fs';
+import { FAIRWAY_CROWN_SOURCE, ISOLATED_CROWN_SOURCE, isSurveyedFairwayTree, isSurveyedIsolatedCrown } from '../object-registry.mjs';
+import { matchIsolatedCrowns, measuredRoughSingle, subtractIsolatedCrowns } from './isolated-crowns.mjs';
+import { CONFLICTING_CANOPY, OPEN_GROUND, SURVEYED_OR_SPARSE, UNRESOLVED_CANOPY, VERIFIED_STAND } from './reviewed-canopy.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assetReferenceForChunk, readChunk, writeChunk } from '../chunk-node.mjs';
-import { STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField, inspectStandFieldPayload } from '../stand-field.mjs';
+import { STAND_ALLOMETRY_FEATURE, STAND_FIELD_FEATURE, STAND_FIELD_FORMAT, encodeStandField, inspectStandFieldPayload, validStandAllometry } from '../stand-field.mjs';
 import {
   cellOf,
   createRaster,
@@ -212,7 +215,7 @@ function intersects(bounds, extent) {
  * Stand chunks for every finest tile with measured forest, merged across
  * campaigns cell by cell (newest first). Returns chunks and a tile -> reference map.
  */
-export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres = STAND_CELL_METRES, canopyThresholdMetres = 2 }) {
+export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres = STAND_CELL_METRES, canopyThresholdMetres = 2, reviewedPlanting }) {
   const chunks = [];
   const layers = new Map();
   for (const tile of tiles) {
@@ -237,7 +240,7 @@ export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres
     let measured = 0;
     for (const flag of merged.measured) measured += flag;
     if (!measured) continue;
-    const { payload, standField: section } = encodeStandField({ ...merged, cellMetres });
+    const { payload, standField: section } = encodeStandField({ ...merged, cellMetres, reviewedPlanting });
     const header = {
       schemaVersion: 2,
       id: tile.id,
@@ -245,7 +248,7 @@ export function compileStandChunks({ groundId, tiles, campaignFields, cellMetres
       owner: { type: 'ground', id: groundId },
       bounds: { ...tile.bounds },
       payloadFormat: STAND_FIELD_FORMAT,
-      requiredFeatures: ['chunk-envelope-v2', STAND_FIELD_FEATURE],
+      requiredFeatures: ['chunk-envelope-v2', ...(section.reviewedPlanting ? [STAND_ALLOMETRY_FEATURE] : []), STAND_FIELD_FEATURE],
       standField: section,
     };
     const chunk = writeChunk({ header, payload });
@@ -299,6 +302,7 @@ export async function compileVegetation({
   approvals = null,
   approveAllIndividuals = false,
   machineReview = null,
+  isolatedCrownSurvey = null,
   minimumConfidence = DEFAULT_MINIMUM_CONFIDENCE,
   parameters = CROWN_PARAMETERS,
   zones = PROVISIONAL_ZONES,
@@ -437,11 +441,20 @@ export async function compileVegetation({
      distinct crown standing clear; the two records never entered each other.
      A promoted record keeps the laser's own height and radius. */
   const promotedKeys = approvals ? new Set(approvals.filter(entry => entry && typeof entry === 'object' && entry.promote).map(entry => entry.key)) : null;
+  const surveyed = matchIsolatedCrowns(isolatedCrownSurvey, groundId, candidates);
+  if (surveyed.size && !machineReview) throw Error('isolated crown observations require the machine review adapter');
+  const recovered = [];
   const reviewRejections = {};
   const eligible = candidates.filter(candidate => {
     if (machineReview) {
       const decision = machineReviewDecision(candidate, machineReview);
       for (const reason of decision.reasons) reviewRejections[reason] = (reviewRejections[reason] || 0) + 1;
+      if (!decision.approved && surveyed.has(candidate.key)) {
+        const observation = surveyed.get(candidate.key);
+        recovered.push({ observationId: observation.id, candidateKey: candidate.key, originalReasons: decision.reasons,
+          heightMetres: round(observation.heightMetres), radiusMetres: round(observation.radiusMetres), leafType: observation.leafType, playingSurface: observation.playingSurface });
+        return true;
+      }
       return decision.approved;
     }
     if (candidate.representation === 'excluded') return false;
@@ -454,7 +467,10 @@ export async function compileVegetation({
   });
   const baseHeightMisses = [];
   const drafts = [];
-  for (const candidate of eligible) {
+  const recoveries = new Map(recovered.map(row => [row.candidateKey, row]));
+  for (const detected of eligible) {
+    const recovery = recoveries.get(detected.key);
+    const candidate = recovery ? { ...detected, heightMetres: recovery.heightMetres, radiusMetres: recovery.radiusMetres } : detected;
     /* a stand crown promoted on an independent record may have no extent of
        its own (its cells went to a neighbour), so no centroid: the apex is the
        measured point and stands in for it */
@@ -471,6 +487,8 @@ export async function compileVegetation({
   }
   /* the stand field leaves out exactly the crowns that became records */
   markRecordExtents(drafts, campaignFields);
+  const recoveredExtents = drafts.filter(d => recoveries.has(d.candidate.key)).map(d => surveyed.get(d.candidate.key));
+  subtractIsolatedCrowns(recoveredExtents, campaignFields);
   const identity = assignStableIds({ groundId, previous: previousRecords, candidates: drafts });
   const records = identity.records.map(draft => treeRecord({
     id: draft.id,
@@ -480,6 +498,10 @@ export async function compileVegetation({
     northing: draft.northing,
     baseHeightRH2000: draft.base.heightRH2000,
     sourceId: `laser-lm-skog-${draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`,
+    ...(recoveries.has(draft.candidate.key) ? {
+      sourceId: (recoveries.get(draft.candidate.key).playingSurface === 'fairway' ? FAIRWAY_CROWN_SOURCE : ISOLATED_CROWN_SOURCE) + draft.candidate.campaignId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+      placementMethod: 'survey', subtype: recoveries.get(draft.candidate.key).leafType,
+    } : {}),
     capturedAt: draft.candidate.capturedAt,
     truthZone: draft.candidate.truthZone,
     confidence: draft.candidate.confidence,
@@ -514,7 +536,8 @@ export async function compileVegetation({
       ? 'HARNESS AUTO-APPROVAL: every eligible individual was approved without review; not for publication'
       : machineReview ? machineReview.statement
         : approvals ? `approvals file with ${approvedKeys.size} keys` : 'no approvals: no records compiled',
-    machineReview: machineReview ? { rules: machineReview, approved: eligible.length, rejectedByRule: reviewRejections } : null,
+    machineReview: machineReview ? { rules: machineReview, approved: eligible.length - recovered.length, rejectedByRule: reviewRejections } : null,
+    ...(surveyed.size ? { isolatedCrowns: { measured: surveyed.size, recovered } } : {}),
     campaigns: campaignEvidence,
     candidates: {
       total: candidates.length,
@@ -554,6 +577,40 @@ function countBy(list, key) {
 
 export const REVIEWED_IMPORT_VERSION = 1;
 export const REVIEWED_PLACED_DECISIONS = Object.freeze(['retain', 'adjust', 'add']);
+
+// Use the measured individual crowns from the same import. A one-pixel footprint
+// has no measurable width. Candidate radii are rounded to centimetres.
+function fitReviewedCrowns(crowns, spacing) {
+  const floor = Math.round(100 * spacing / Math.sqrt(Math.PI)) / 100;
+  const sample = crowns.filter(c => c.objectHeightMetres >= 5 && c.radiusMetres > floor);
+  if (sample.length < 30) return null;
+  const meanRadius = sample.reduce((sum, c) => sum + c.radiusMetres, 0) / sample.length;
+  const minHeight = sample.reduce((min, c) => Math.min(min, c.objectHeightMetres), Infinity);
+  const maxHeight = sample.reduce((max, c) => Math.max(max, c.objectHeightMetres), -Infinity);
+  // Crowns can stop widening as trees grow taller. Fit the height of that plateau
+  // on the individual measurements, including a straight line over the whole range.
+  let best = null, leastError = Infinity;
+  for (let top = Math.floor(minHeight) + 1; top <= Math.ceil(maxHeight); top++) {
+    const meanHeight = sample.reduce((sum, c) => sum + Math.min(top, c.objectHeightMetres), 0) / sample.length;
+    let variance = 0, covariance = 0;
+    for (const c of sample) {
+      const dh = Math.min(top, c.objectHeightMetres) - meanHeight;
+      variance += dh * dh;
+      covariance += dh * (c.radiusMetres - meanRadius);
+    }
+    if (!variance) continue;
+    const slope = covariance / variance, intercept = meanRadius - slope * meanHeight;
+    const model = { interceptMetres: round(intercept, 6), slope: round(slope, 6),
+      minimumRadius: round(intercept + slope * minHeight, 6), maximumRadius: round(intercept + slope * Math.min(top, maxHeight), 6) };
+    if (!validStandAllometry(model)) continue;
+    const error = sample.reduce((sum, c) => sum + (intercept + slope * Math.min(top, c.objectHeightMetres) - c.radiusMetres) ** 2, 0);
+    if (error < leastError) {
+      leastError = error;
+      best = { individuals: sample.length, minHeight, maxHeight, plateauHeight: Math.min(top, maxHeight), model };
+    }
+  }
+  return best;
+}
 /* record confidence by source: the round-2 detector's held-out precision
    (0.95) rounded down for laser crowns; a sparse leaf-off recovery has no
    crown structure and the photo only confirms it */
@@ -603,11 +660,14 @@ function sourceIdFor(campaigns, easting, northing) {
  * `rows` from parseCandidateCsv; `scope` [minE, minN, maxE, maxN] on finest
  * tile edges; `residual` { raster (createRaster, the canopy model the review
  * used), labels (Int32Array, >= 0 where a detected or recovered crown claims
- * the cell) }.
+ * the cell) }. `surveyedRecords`: the review's own retained surveyed trees
+ * (the candidates stage's surveyed-records.json), for a tree surveyed after
+ * the baseline generation was published; a surveyed row restates the baseline's
+ * record where it has one, and otherwise one of these.
  */
 export async function compileReviewedVegetation({
   groundId, observedOn, campaigns, rows, scope, residual, geometry, ground, readAsset,
-  review, zones = PROVISIONAL_ZONES, standCellMetres = STAND_CELL_METRES, canopyThresholdMetres = 3,
+  review, surveyedRecords = [], zones = PROVISIONAL_ZONES, standCellMetres = STAND_CELL_METRES, canopyThresholdMetres = 3,
 }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn || '')) throw new Error('observedOn must be YYYY-MM-DD');
   if (!review || /^HARNESS/.test(review)) throw new Error('a reviewed import needs its review statement');
@@ -627,11 +687,20 @@ export async function compileReviewedVegetation({
     const records = readChunk(await readAsset(tile.layers.objects.url)).content.records;
     (inScope(tile) ? replacedRecords : retainedRecords).push(...records);
   }
+  const surveyedById = new Map(replacedRecords.filter(record => isSurveyedFairwayTree(record) || isSurveyedIsolatedCrown(record))
+    .map(record => [record.id, record]));
+  for (const record of surveyedRecords) {
+    if (!(isSurveyedFairwayTree(record) || isSurveyedIsolatedCrown(record)) || record.groundId !== groundId || !parseTreeId(record.id))
+      throw new Error(`${record?.id}: a retained surveyed record must be a surveyed tree of ${groundId}`);
+    if (!surveyedById.has(record.id)) surveyedById.set(record.id, record);
+  }
   const retainedIds = new Set(retainedRecords.map(record => record.id));
   const seen = new Set();
   const records = [];
   const baseHeightMisses = [];
   const counts = { rows: rows.length, placed: 0, byDecision: {}, byType: {}, byPlay: {} };
+  const confirmedSingles = [];
+  const detectorCrowns = [];
   for (const row of rows) {
     counts.byDecision[row.decision] = (counts.byDecision[row.decision] || 0) + 1;
     if (!REVIEWED_PLACED_DECISIONS.includes(row.decision)) continue;
@@ -645,13 +714,27 @@ export async function compileReviewedVegetation({
     if (!base || base.nodata) { baseHeightMisses.push(row.id); continue; }
     const zone = provisionalZone(row.easting, row.northing, geometry.holes || [], zones);
     const { sourceId, capturedAt } = sourceIdFor(campaigns, row.easting, row.northing);
+    if (row.source === 'surveyed-baseline') {
+      const record = surveyedById.get(row.id);
+      if (!record || row.decision !== 'retain' || ['easting','northing','radiusMetres','objectHeightMetres'].some(k => row[k] !== record[k]) ||
+          (record.subtype ?? 'unknown') !== row.type) throw Error(row.id + ': surveyed placement differs from the baseline record');
+      records.push({ ...record, heightRH2000: round(base.heightRH2000), play: row.play, typeConfidence: record.typeConfidence ?? null });
+      counts.placed++;
+      counts.byType[row.type] = (counts.byType[row.type] || 0) + 1;
+      counts.byPlay[row.play] = (counts.byPlay[row.play] || 0) + 1;
+      continue;
+    }
     const confidence = REVIEWED_CONFIDENCE[row.source];
     if (!Number.isFinite(confidence)) throw new Error(`${row.id}: unknown source ${row.source}`);
+    const single = row.confirmedSingle ? measuredRoughSingle(row, JSON.parse(row.confirmedSingle), residual.raster) : null;
+    if (row.source === 'detector') detectorCrowns.push(single ? { objectHeightMetres: single.heightMetres, radiusMetres: single.radiusMetres } : row);
+    if (single) confirmedSingles.push(single);
     records.push(treeRecord({
       id: row.id, groundId,
-      candidate: { heightMetres: row.objectHeightMetres, radiusMetres: row.radiusMetres },
+      candidate: { heightMetres: single?.heightMetres ?? row.objectHeightMetres, radiusMetres: single?.radiusMetres ?? row.radiusMetres },
       easting: row.easting, northing: row.northing,
       baseHeightRH2000: base.heightRH2000, sourceId, capturedAt, truthZone: zone.zone, confidence, accuracyTier: 'C',
+      ...(single ? { sourceId: ISOLATED_CROWN_SOURCE + sourceId.replace(/^laser-lm-skog-/, ''), placementMethod: 'survey' } : {}),
       /* a measured species (an optional 'species' column, pine or spruce, written
          only when the review's pine/spruce rule passed) refines a conifer */
       subtype: row.species === 'pine' || row.species === 'spruce' ? (row.type === 'conifer' ? row.species : (() => { throw new Error(`${row.id}: species ${row.species} on a ${row.type} row`); })()) : row.type === 'unknown' ? null : row.type,
@@ -666,11 +749,20 @@ export async function compileReviewedVegetation({
   const compiledNew = compileObjectChunks({ groundId, tiles: scopeTiles, records });
   /* the residual stand field over the scope */
   const raster = residual.raster;
+  if (confirmedSingles.length) {
+    for (const crown of confirmedSingles) {
+      if (records.filter(r => crown.contains(r.easting, r.northing)).length !== 1)
+        throw Error(crown.id + ': multiple individual records in one measured crown');
+    }
+    residual = { ...residual, labels: residual.labels.slice() };
+    subtractIsolatedCrowns(confirmedSingles, [{raster, individualExtents: residual.labels}], SURVEYED_OR_SPARSE);
+  }
   if (residual.labels.length !== raster.values.length) throw new Error('residual labels must match the residual raster');
   const voids = new Uint8Array(raster.values.length);
   for (let i = 0; i < voids.length; i++) voids[i] = Number.isNaN(raster.values[i]) ? 1 : 0;
   const exclusions = rasterizeExclusions(raster, courseExclusionFeatures(geometry), { groundHeightAt: groundLookup.heightAt });
-  const residualStats = { canopyCells: 0, claimedCells: 0, excludedCells: 0, residualCells: 0, cellSquareMetres: raster.sampleSpacingMetres ** 2 };
+  const residualStats = { canopyCells: 0, claimedCells: 0, excludedCells: 0, unresolvedCells: 0, residualCells: 0, cellSquareMetres: raster.sampleSpacingMetres ** 2 };
+  let noDataCells = 0, lowCells = 0;
   for (let row = 0; row < raster.height; row++) {
     const northing = raster.originNorthing - (row + 0.5) * raster.sampleSpacingMetres;
     if (northing < sy0 || northing >= sy1) continue;
@@ -678,15 +770,23 @@ export async function compileReviewedVegetation({
       const easting = raster.originEasting + (column + 0.5) * raster.sampleSpacingMetres;
       if (easting < sx0 || easting >= sx1) continue;
       const i = row * raster.width + column;
-      if (!(raster.values[i] >= canopyThresholdMetres)) continue;
+      const label = residual.labels[i];
+      const unresolved = label === UNRESOLVED_CANOPY || label === CONFLICTING_CANOPY;
+      if (label === OPEN_GROUND || unresolved) exclusions.mask[i] = 1;
+      if (!Number.isFinite(raster.values[i])) { noDataCells++; continue; }
+      if (raster.values[i] < canopyThresholdMetres) { lowCells++; continue; }
       residualStats.canopyCells++;
-      if (residual.labels[i] >= 0) residualStats.claimedCells++;
+      if (label === OPEN_GROUND) residualStats.excludedCells++;
+      else if (unresolved) residualStats.unresolvedCells++;
+      else if (label >= 0) residualStats.claimedCells++;
       else if (exclusions.mask[i]) residualStats.excludedCells++;
       else residualStats.residualCells++;
     }
   }
+  const crownFit = residual.labels.includes(VERIFIED_STAND) ? fitReviewedCrowns(detectorCrowns, raster.sampleSpacingMetres) : null;
   const standNew = compileStandChunks({
     groundId, tiles: scopeTiles, cellMetres: standCellMetres, canopyThresholdMetres,
+    reviewedPlanting: crownFit ? { allometry: crownFit.model, samplesPerCell: Math.round((standCellMetres / raster.sampleSpacingMetres) ** 2) } : undefined,
     campaignFields: [{ extent: scope, raster, voids, excludeMask: exclusions.mask, extentLabels: residual.labels, north: 0 }],
   });
   /* everything outside the scope, kept as published */
@@ -721,10 +821,13 @@ export async function compileReviewedVegetation({
       canopySquareMetres: Math.round(residualStats.canopyCells * square),
       claimedByCrownsSquareMetres: Math.round(residualStats.claimedCells * square),
       excludedSquareMetres: Math.round(residualStats.excludedCells * square),
+      ...(residualStats.unresolvedCells ? { unresolvedSquareMetres: residualStats.unresolvedCells * square } : {}),
+      cells: { noData: noDataCells, belowThreshold: lowCells, canopy: residualStats.canopyCells, individual: residualStats.claimedCells, openOrExcluded: residualStats.excludedCells,
+        unresolved: residualStats.unresolvedCells, stand: residualStats.residualCells, squareMetresPerCell: square },
       residualSquareMetres: Math.round(residualStats.residualCells * square),
       residualShareOfCanopy: residualStats.canopyCells ? Math.round((residualStats.residualCells / residualStats.canopyCells) * 1e4) / 1e4 : 0,
     },
-    stands: { cellMetres: standCellMetres, scopeTiles: standNew.chunks.length, retainedTiles: retained.stands.length },
+    stands: { cellMetres: standCellMetres, scopeTiles: standNew.chunks.length, retainedTiles: retained.stands.length, ...(crownFit ? { crownFit } : {}) },
     objects: { scopeTiles: compiledNew.chunks.length, retainedTiles: retained.objects.length },
   };
   return Object.freeze({
@@ -834,7 +937,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (groundId && outDir && flag('reviewed')) {
     /* the reviewed import: --reviewed <candidates.csv> --scope minE,minN,maxE,maxN
        --residual-chm <float32.bin> --residual-labels <int32.bin> (each with a .json
-       sidecar beside it) --review "<statement>" [--campaigns <inventory>] */
+       sidecar beside it) --review "<statement>" [--campaigns <inventory>]
+       [--surveyed <surveyed-records.json>] */
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
     const dataDir = path.join(root, 'geo_data/course-v2', groundId);
     const campaigns = JSON.parse(fs.readFileSync(path.resolve(root, flag('campaigns', path.join(dataDir, 'acquisition/laser-campaigns.json'))), 'utf8'));
@@ -859,6 +963,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       residual: { raster, labels: labels.values },
       geometry: loadGroundGeometry(dataDir, groundId), ground, readAsset,
       review: flag('review'),
+      surveyedRecords: flag('surveyed') ? JSON.parse(fs.readFileSync(path.resolve(root, flag('surveyed')), 'utf8')).records : [],
     });
     writeCompilation(outDir, result);
     console.log(JSON.stringify(result.evidence, null, 2));

@@ -165,11 +165,15 @@ export function displacementField(chm, mosaic, sun, bbox, {
   };
 }
 
-/** k at a point from a field (its block's, or null). */
-export function fieldAt(field, easting, northing) {
+/** The block also records whether registration was measured locally or filled from a neighbour. */
+export function fieldBlockAt(field, easting, northing) {
   const i = Math.floor((easting - field.bbox[0]) / field.blockMetres), j = Math.floor((field.bbox[3] - northing) / field.blockMetres);
   if (i < 0 || j < 0 || i >= field.columns || j >= field.rows) return null;
-  const b = field.blocks[j * field.columns + i];
+  return field.blocks[j * field.columns + i] ?? null;
+}
+
+export function fieldAt(field, easting, northing) {
+  const b = fieldBlockAt(field, easting, northing);
   return b && b.kx !== null ? { kx: b.kx, ky: b.ky } : null;
 }
 

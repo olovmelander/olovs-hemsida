@@ -1,0 +1,2602 @@
+{
+ "schemaVersion": 1,
+ "kind": "conifer-broadleaf-rule",
+ "method": "detected crowns matched (4 m, one-to-one) to reference crowns typed conifer or broadleaf by the interpreter; thresholds searched on calibration examples by balanced accuracy; reported on evaluation examples",
+ "examples": {
+  "calibration": 114,
+  "evaluation": 94
+ },
+ "chosen": {
+  "rule": "aprilVegetatedShare >= 0.191",
+  "terms": [
+   {
+    "name": "aprilVegetatedShare",
+    "dir": ">=",
+    "t": 0.191
+   }
+  ],
+  "op": null,
+  "calibration": {
+   "balanced": 0.7788697788697789,
+   "coniferRecall": 0.9090909090909091,
+   "broadleafRecall": 0.6486486486486487,
+   "conifers": 77,
+   "broadleaves": 37
+  },
+  "evaluation": {
+   "balanced": 1,
+   "coniferRecall": 1,
+   "broadleafRecall": 1,
+   "conifers": 71,
+   "broadleaves": 23
+  }
+ },
+ "singleFeatureBest": [
+  {
+   "rule": "firstCanopyShare >= 0.722",
+   "calibration": {
+    "balanced": 0.6809406809406809,
+    "coniferRecall": 0.7402597402597403,
+    "broadleafRecall": 0.6216216216216216,
+    "conifers": 77,
+    "broadleaves": 37
+   },
+   "evaluation": {
+    "balanced": 0.711573790569504,
+    "coniferRecall": 0.9014084507042254,
+    "broadleafRecall": 0.5217391304347826,
+    "conifers": 71,
+    "broadleaves": 23
+   }
+  },
+  {
+   "rule": "groundShare < 0.404",
+   "calibration": {
+    "balanced": 0.6646191646191646,
+    "coniferRecall": 0.5454545454545454,
+    "broadleafRecall": 0.7837837837837838,
+    "conifers": 77,
+    "broadleaves": 37
+   },
+   "evaluation": {
+    "balanced": 0.7945499081445193,
+    "coniferRecall": 0.676056338028169,
+    "broadleafRecall": 0.9130434782608695,
+    "conifers": 71,
+    "broadleaves": 23
+   }
+  },
+  {
+   "rule": "aprilContrastP90 >= 0.244",
+   "calibration": {
+    "balanced": 0.7593892593892594,
+    "coniferRecall": 0.8701298701298701,
+    "broadleafRecall": 0.6486486486486487,
+    "conifers": 77,
+    "broadleaves": 37
+   },
+   "evaluation": {
+    "balanced": 1,
+    "coniferRecall": 1,
+    "broadleafRecall": 1,
+    "conifers": 71,
+    "broadleaves": 23
+   }
+  },
+  {
+   "rule": "aprilVegetatedShare >= 0.191",
+   "calibration": {
+    "balanced": 0.7788697788697789,
+    "coniferRecall": 0.9090909090909091,
+    "broadleafRecall": 0.6486486486486487,
+    "conifers": 77,
+    "broadleaves": 37
+   },
+   "evaluation": {
+    "balanced": 1,
+    "coniferRecall": 1,
+    "broadleafRecall": 1,
+    "conifers": 71,
+    "broadleaves": 23
+   }
+  }
+ ],
+ "examplesTable": [
+  {
+   "ref": "south-group-02",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 6.675,
+   "features": {
+    "firstCanopyShare": 0.7,
+    "groundShare": 0.5,
+    "aprilContrastP90": -0.044,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "south-group-05",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 6.719,
+   "features": {
+    "firstCanopyShare": 0.813,
+    "groundShare": 0.517,
+    "aprilContrastP90": -0.026,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "south-group-01",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 8.58,
+   "features": {
+    "firstCanopyShare": 0.633,
+    "groundShare": 0.54,
+    "aprilContrastP90": 0.014,
+    "aprilVegetatedShare": 0.006
+   }
+  },
+  {
+   "ref": "south-group-04",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 6.087,
+   "features": {
+    "firstCanopyShare": 0.615,
+    "groundShare": 0.558,
+    "aprilContrastP90": -0.038,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "south-group-06",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 7.736,
+   "features": {
+    "firstCanopyShare": 0.65,
+    "groundShare": 0.515,
+    "aprilContrastP90": -0.023,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "south-group-03",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 4.579,
+   "features": {
+    "firstCanopyShare": 0.625,
+    "groundShare": 0.5,
+    "aprilContrastP90": -0.043,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "rough-hedge-02",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 3.083,
+   "features": {
+    "firstCanopyShare": 0.95,
+    "groundShare": 0.208,
+    "aprilContrastP90": 0.22,
+    "aprilVegetatedShare": 0.231
+   }
+  },
+  {
+   "ref": "rough-hedge-05",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 2.874,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.1,
+    "aprilContrastP90": 0.148,
+    "aprilVegetatedShare": 0.149
+   }
+  },
+  {
+   "ref": "rough-hedge-04",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 3.04,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0,
+    "aprilContrastP90": 0.155,
+    "aprilVegetatedShare": 0.141
+   }
+  },
+  {
+   "ref": "rough-hedge-06",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 3.085,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0,
+    "aprilContrastP90": 0.202,
+    "aprilVegetatedShare": 0.195
+   }
+  },
+  {
+   "ref": "planting-08",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 4.034,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.471,
+    "aprilContrastP90": 0.009,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "planting-07",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 4.953,
+   "features": {
+    "firstCanopyShare": 0.897,
+    "groundShare": 0.458,
+    "aprilContrastP90": 0.071,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "planting-02",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 4.692,
+   "features": {
+    "firstCanopyShare": 0.707,
+    "groundShare": 0.535,
+    "aprilContrastP90": 0.083,
+    "aprilVegetatedShare": 0.005
+   }
+  },
+  {
+   "ref": "planting-06",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 4.973,
+   "features": {
+    "firstCanopyShare": 0.844,
+    "groundShare": 0.542,
+    "aprilContrastP90": 0.072,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "planting-05",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 5.26,
+   "features": {
+    "firstCanopyShare": 0.766,
+    "groundShare": 0.5,
+    "aprilContrastP90": 0.072,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "planting-04",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 5.676,
+   "features": {
+    "firstCanopyShare": 0.799,
+    "groundShare": 0.502,
+    "aprilContrastP90": 0.074,
+    "aprilVegetatedShare": 0.002
+   }
+  },
+  {
+   "ref": "road-10",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 17.355,
+   "features": {
+    "firstCanopyShare": 0.533,
+    "groundShare": 0.444,
+    "aprilContrastP90": 0.105,
+    "aprilVegetatedShare": 0.06
+   }
+  },
+  {
+   "ref": "road-08",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 15.371,
+   "features": {
+    "firstCanopyShare": 0.679,
+    "groundShare": 0.441,
+    "aprilContrastP90": 0.061,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "road-07",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 15.752,
+   "features": {
+    "firstCanopyShare": 0.641,
+    "groundShare": 0.441,
+    "aprilContrastP90": 0.054,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "road-09",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 16.601,
+   "features": {
+    "firstCanopyShare": 0.69,
+    "groundShare": 0.477,
+    "aprilContrastP90": 0.042,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "road-06",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 15.602,
+   "features": {
+    "firstCanopyShare": 0.736,
+    "groundShare": 0.473,
+    "aprilContrastP90": 0.051,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "road-05",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 17.724,
+   "features": {
+    "firstCanopyShare": 0.692,
+    "groundShare": 0.421,
+    "aprilContrastP90": 0.057,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "road-04",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 16.811,
+   "features": {
+    "firstCanopyShare": 0.525,
+    "groundShare": 0.522,
+    "aprilContrastP90": 0.072,
+    "aprilVegetatedShare": 0.007
+   }
+  },
+  {
+   "ref": "road-01",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 18.878,
+   "features": {
+    "firstCanopyShare": 0.736,
+    "groundShare": 0.377,
+    "aprilContrastP90": 0.077,
+    "aprilVegetatedShare": 0.037
+   }
+  },
+  {
+   "ref": "road-12",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 2.594,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.5,
+    "aprilContrastP90": -0.013,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "mixed-01",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 11.879,
+   "features": {
+    "firstCanopyShare": 0.66,
+    "groundShare": 0.53,
+    "aprilContrastP90": 0.268,
+    "aprilVegetatedShare": 0.318
+   }
+  },
+  {
+   "ref": "mixed-17",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.838,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.177,
+    "aprilContrastP90": 0.263,
+    "aprilVegetatedShare": 0.3
+   }
+  },
+  {
+   "ref": "mixed-15",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.903,
+   "features": {
+    "firstCanopyShare": 0.769,
+    "groundShare": 0.393,
+    "aprilContrastP90": 0.262,
+    "aprilVegetatedShare": 0.204
+   }
+  },
+  {
+   "ref": "mixed-03",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.141,
+   "features": {
+    "firstCanopyShare": 0.603,
+    "groundShare": 0.512,
+    "aprilContrastP90": 0.233,
+    "aprilVegetatedShare": 0.314
+   }
+  },
+  {
+   "ref": "mixed-08",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 13.456,
+   "features": {
+    "firstCanopyShare": 0.651,
+    "groundShare": 0.443,
+    "aprilContrastP90": 0.317,
+    "aprilVegetatedShare": 0.393
+   }
+  },
+  {
+   "ref": "mixed-06",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.497,
+   "features": {
+    "firstCanopyShare": 0.667,
+    "groundShare": 0.392,
+    "aprilContrastP90": 0.279,
+    "aprilVegetatedShare": 0.44
+   }
+  },
+  {
+   "ref": "mixed-11",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.709,
+   "features": {
+    "firstCanopyShare": 0.699,
+    "groundShare": 0.395,
+    "aprilContrastP90": 0.291,
+    "aprilVegetatedShare": 0.391
+   }
+  },
+  {
+   "ref": "mixed-04",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.534,
+   "features": {
+    "firstCanopyShare": 0.621,
+    "groundShare": 0.434,
+    "aprilContrastP90": 0.266,
+    "aprilVegetatedShare": 0.398
+   }
+  },
+  {
+   "ref": "mixed-10",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.573,
+   "features": {
+    "firstCanopyShare": 0.752,
+    "groundShare": 0.3,
+    "aprilContrastP90": 0.273,
+    "aprilVegetatedShare": 0.362
+   }
+  },
+  {
+   "ref": "mixed-21",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.962,
+   "features": {
+    "firstCanopyShare": 0.639,
+    "groundShare": 0.4,
+    "aprilContrastP90": 0.265,
+    "aprilVegetatedShare": 0.204
+   }
+  },
+  {
+   "ref": "mixed-16",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.041,
+   "features": {
+    "firstCanopyShare": 0.763,
+    "groundShare": 0.37,
+    "aprilContrastP90": 0.28,
+    "aprilVegetatedShare": 0.367
+   }
+  },
+  {
+   "ref": "mixed-19",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.168,
+   "features": {
+    "firstCanopyShare": 0.723,
+    "groundShare": 0.439,
+    "aprilContrastP90": 0.294,
+    "aprilVegetatedShare": 0.322
+   }
+  },
+  {
+   "ref": "mixed-05",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.121,
+   "features": {
+    "firstCanopyShare": 0.687,
+    "groundShare": 0.364,
+    "aprilContrastP90": 0.262,
+    "aprilVegetatedShare": 0.365
+   }
+  },
+  {
+   "ref": "mixed-20",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.984,
+   "features": {
+    "firstCanopyShare": 0.783,
+    "groundShare": 0.311,
+    "aprilContrastP90": 0.148,
+    "aprilVegetatedShare": 0.134
+   }
+  },
+  {
+   "ref": "mixed-09",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 21.648,
+   "features": {
+    "firstCanopyShare": 0.748,
+    "groundShare": 0.283,
+    "aprilContrastP90": 0.302,
+    "aprilVegetatedShare": 0.312
+   }
+  },
+  {
+   "ref": "mixed-12",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.185,
+   "features": {
+    "firstCanopyShare": 0.775,
+    "groundShare": 0.402,
+    "aprilContrastP90": 0.301,
+    "aprilVegetatedShare": 0.419
+   }
+  },
+  {
+   "ref": "mixed-22",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.759,
+   "features": {
+    "firstCanopyShare": 0.784,
+    "groundShare": 0.356,
+    "aprilContrastP90": 0.253,
+    "aprilVegetatedShare": 0.209
+   }
+  },
+  {
+   "ref": "mixed-02",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 10.759,
+   "features": {
+    "firstCanopyShare": 0.746,
+    "groundShare": 0.452,
+    "aprilContrastP90": 0.293,
+    "aprilVegetatedShare": 0.342
+   }
+  },
+  {
+   "ref": "mixed-14",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 22.344,
+   "features": {
+    "firstCanopyShare": 0.907,
+    "groundShare": 0.255,
+    "aprilContrastP90": 0.308,
+    "aprilVegetatedShare": 0.393
+   }
+  },
+  {
+   "ref": "mixed-07",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.459,
+   "features": {
+    "firstCanopyShare": 0.748,
+    "groundShare": 0.377,
+    "aprilContrastP90": 0.291,
+    "aprilVegetatedShare": 0.387
+   }
+  },
+  {
+   "ref": "mixed-18",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.821,
+   "features": {
+    "firstCanopyShare": 0.698,
+    "groundShare": 0.362,
+    "aprilContrastP90": 0.295,
+    "aprilVegetatedShare": 0.386
+   }
+  },
+  {
+   "ref": "mixed-13",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 18.637,
+   "features": {
+    "firstCanopyShare": 0.946,
+    "groundShare": 0.229,
+    "aprilContrastP90": 0.311,
+    "aprilVegetatedShare": 0.37
+   }
+  },
+  {
+   "ref": "north-edge-10",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 20.921,
+   "features": {
+    "firstCanopyShare": 0.792,
+    "groundShare": 0.42,
+    "aprilContrastP90": 0.053,
+    "aprilVegetatedShare": 0.002
+   }
+  },
+  {
+   "ref": "north-edge-01",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 21.025,
+   "features": {
+    "firstCanopyShare": 0.653,
+    "groundShare": 0.438,
+    "aprilContrastP90": -0.013,
+    "aprilVegetatedShare": 0.062
+   }
+  },
+  {
+   "ref": "north-edge-14",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.041,
+   "features": {
+    "firstCanopyShare": 0.641,
+    "groundShare": 0.449,
+    "aprilContrastP90": 0.254,
+    "aprilVegetatedShare": 0.148
+   }
+  },
+  {
+   "ref": "north-edge-02",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.569,
+   "features": {
+    "firstCanopyShare": 0.614,
+    "groundShare": 0.451,
+    "aprilContrastP90": -0.039,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "north-edge-03",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 17.618,
+   "features": {
+    "firstCanopyShare": 0.574,
+    "groundShare": 0.544,
+    "aprilContrastP90": -0.059,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "north-edge-12",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 17.686,
+   "features": {
+    "firstCanopyShare": 0.831,
+    "groundShare": 0.379,
+    "aprilContrastP90": 0.044,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "north-edge-09",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 17.026,
+   "features": {
+    "firstCanopyShare": 0.615,
+    "groundShare": 0.484,
+    "aprilContrastP90": 0.234,
+    "aprilVegetatedShare": 0.147
+   }
+  },
+  {
+   "ref": "north-edge-07",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.458,
+   "features": {
+    "firstCanopyShare": 0.515,
+    "groundShare": 0.497,
+    "aprilContrastP90": -0.057,
+    "aprilVegetatedShare": 0.004
+   }
+  },
+  {
+   "ref": "north-edge-04",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 16.634,
+   "features": {
+    "firstCanopyShare": 0.642,
+    "groundShare": 0.476,
+    "aprilContrastP90": 0.046,
+    "aprilVegetatedShare": 0.062
+   }
+  },
+  {
+   "ref": "north-edge-05",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 17.54,
+   "features": {
+    "firstCanopyShare": 0.543,
+    "groundShare": 0.531,
+    "aprilContrastP90": 0.105,
+    "aprilVegetatedShare": 0.098
+   }
+  },
+  {
+   "ref": "north-edge-08",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 10.375,
+   "features": {
+    "firstCanopyShare": 0.484,
+    "groundShare": 0.565,
+    "aprilContrastP90": 0.212,
+    "aprilVegetatedShare": 0.162
+   }
+  },
+  {
+   "ref": "north-edge-13",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 11.485,
+   "features": {
+    "firstCanopyShare": 0.859,
+    "groundShare": 0.272,
+    "aprilContrastP90": 0.309,
+    "aprilVegetatedShare": 0.256
+   }
+  },
+  {
+   "ref": "north-edge-06",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.393,
+   "features": {
+    "firstCanopyShare": 0.704,
+    "groundShare": 0.351,
+    "aprilContrastP90": 0.248,
+    "aprilVegetatedShare": 0.162
+   }
+  },
+  {
+   "ref": "north-edge-11",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 22.387,
+   "features": {
+    "firstCanopyShare": 0.794,
+    "groundShare": 0.36,
+    "aprilContrastP90": 0.056,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "east-edge-03",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 26.196,
+   "features": {
+    "firstCanopyShare": 0.808,
+    "groundShare": 0.272,
+    "aprilContrastP90": 0.247,
+    "aprilVegetatedShare": 0.456
+   }
+  },
+  {
+   "ref": "east-edge-18",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.352,
+   "features": {
+    "firstCanopyShare": 0.621,
+    "groundShare": 0.442,
+    "aprilContrastP90": 0,
+    "aprilVegetatedShare": 0.035
+   }
+  },
+  {
+   "ref": "east-edge-11",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 23.663,
+   "features": {
+    "firstCanopyShare": 0.709,
+    "groundShare": 0.375,
+    "aprilContrastP90": 0.253,
+    "aprilVegetatedShare": 0.456
+   }
+  },
+  {
+   "ref": "east-edge-22",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.6,
+   "features": {
+    "firstCanopyShare": 0.625,
+    "groundShare": 0.423,
+    "aprilContrastP90": 0.009,
+    "aprilVegetatedShare": 0.03
+   }
+  },
+  {
+   "ref": "east-edge-04",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 22.742,
+   "features": {
+    "firstCanopyShare": 0.47,
+    "groundShare": 0.535,
+    "aprilContrastP90": 0.245,
+    "aprilVegetatedShare": 0.324
+   }
+  },
+  {
+   "ref": "east-edge-17",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 16.786,
+   "features": {
+    "firstCanopyShare": 0.517,
+    "groundShare": 0.5,
+    "aprilContrastP90": 0.216,
+    "aprilVegetatedShare": 0.149
+   }
+  },
+  {
+   "ref": "east-edge-01",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 22.984,
+   "features": {
+    "firstCanopyShare": 0.837,
+    "groundShare": 0.172,
+    "aprilContrastP90": 0.244,
+    "aprilVegetatedShare": 0.382
+   }
+  },
+  {
+   "ref": "east-edge-12",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 19.443,
+   "features": {
+    "firstCanopyShare": 0.604,
+    "groundShare": 0.516,
+    "aprilContrastP90": 0.189,
+    "aprilVegetatedShare": 0.153
+   }
+  },
+  {
+   "ref": "east-edge-19",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 21.217,
+   "features": {
+    "firstCanopyShare": 0.478,
+    "groundShare": 0.442,
+    "aprilContrastP90": 0.075,
+    "aprilVegetatedShare": 0.072
+   }
+  },
+  {
+   "ref": "east-edge-16",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 22.281,
+   "features": {
+    "firstCanopyShare": 0.76,
+    "groundShare": 0.404,
+    "aprilContrastP90": 0.165,
+    "aprilVegetatedShare": 0.142
+   }
+  },
+  {
+   "ref": "east-edge-24",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 22.318,
+   "features": {
+    "firstCanopyShare": 0.506,
+    "groundShare": 0.491,
+    "aprilContrastP90": 0.133,
+    "aprilVegetatedShare": 0.106
+   }
+  },
+  {
+   "ref": "east-edge-10",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 16.29,
+   "features": {
+    "firstCanopyShare": 0.66,
+    "groundShare": 0.548,
+    "aprilContrastP90": 0.237,
+    "aprilVegetatedShare": 0.274
+   }
+  },
+  {
+   "ref": "east-edge-08",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 18.228,
+   "features": {
+    "firstCanopyShare": 0.754,
+    "groundShare": 0.369,
+    "aprilContrastP90": 0.131,
+    "aprilVegetatedShare": 0.109
+   }
+  },
+  {
+   "ref": "east-edge-13",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 19.572,
+   "features": {
+    "firstCanopyShare": 0.826,
+    "groundShare": 0.405,
+    "aprilContrastP90": 0.17,
+    "aprilVegetatedShare": 0.135
+   }
+  },
+  {
+   "ref": "east-edge-20",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 15.82,
+   "features": {
+    "firstCanopyShare": 0.627,
+    "groundShare": 0.484,
+    "aprilContrastP90": -0.006,
+    "aprilVegetatedShare": 0.02
+   }
+  },
+  {
+   "ref": "east-edge-21",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.134,
+   "features": {
+    "firstCanopyShare": 0.55,
+    "groundShare": 0.513,
+    "aprilContrastP90": 0,
+    "aprilVegetatedShare": 0.025
+   }
+  },
+  {
+   "ref": "east-edge-09",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 21.996,
+   "features": {
+    "firstCanopyShare": 0.455,
+    "groundShare": 0.657,
+    "aprilContrastP90": 0.104,
+    "aprilVegetatedShare": 0.09
+   }
+  },
+  {
+   "ref": "east-edge-05",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 21.261,
+   "features": {
+    "firstCanopyShare": 0.723,
+    "groundShare": 0.336,
+    "aprilContrastP90": 0.213,
+    "aprilVegetatedShare": 0.191
+   }
+  },
+  {
+   "ref": "east-edge-25",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 21.075,
+   "features": {
+    "firstCanopyShare": 0.781,
+    "groundShare": 0.318,
+    "aprilContrastP90": 0.066,
+    "aprilVegetatedShare": 0.056
+   }
+  },
+  {
+   "ref": "east-edge-14",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 18.58,
+   "features": {
+    "firstCanopyShare": 0.603,
+    "groundShare": 0.419,
+    "aprilContrastP90": 0.074,
+    "aprilVegetatedShare": 0.07
+   }
+  },
+  {
+   "ref": "east-edge-07",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.245,
+   "features": {
+    "firstCanopyShare": 0.525,
+    "groundShare": 0.419,
+    "aprilContrastP90": 0.182,
+    "aprilVegetatedShare": 0.161
+   }
+  },
+  {
+   "ref": "east-edge-06",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.737,
+   "features": {
+    "firstCanopyShare": 0.426,
+    "groundShare": 0.582,
+    "aprilContrastP90": 0.293,
+    "aprilVegetatedShare": 0.321
+   }
+  },
+  {
+   "ref": "east-edge-02",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 24.516,
+   "features": {
+    "firstCanopyShare": 0.784,
+    "groundShare": 0.429,
+    "aprilContrastP90": 0.25,
+    "aprilVegetatedShare": 0.65
+   }
+  },
+  {
+   "ref": "closed-west-13",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.991,
+   "features": {
+    "firstCanopyShare": 0.767,
+    "groundShare": 0.474,
+    "aprilContrastP90": 0.305,
+    "aprilVegetatedShare": 0.989
+   }
+  },
+  {
+   "ref": "closed-west-17",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.45,
+   "features": {
+    "firstCanopyShare": 0.771,
+    "groundShare": 0.475,
+    "aprilContrastP90": 0.328,
+    "aprilVegetatedShare": 0.984
+   }
+  },
+  {
+   "ref": "closed-west-34",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 13.93,
+   "features": {
+    "firstCanopyShare": 0.636,
+    "groundShare": 0.457,
+    "aprilContrastP90": 0.312,
+    "aprilVegetatedShare": 0.849
+   }
+  },
+  {
+   "ref": "closed-west-08",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.691,
+   "features": {
+    "firstCanopyShare": 0.552,
+    "groundShare": 0.458,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.999
+   }
+  },
+  {
+   "ref": "closed-west-16",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.439,
+   "features": {
+    "firstCanopyShare": 0.862,
+    "groundShare": 0.34,
+    "aprilContrastP90": 0.327,
+    "aprilVegetatedShare": 0.975
+   }
+  },
+  {
+   "ref": "closed-west-39",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.399,
+   "features": {
+    "firstCanopyShare": 0.775,
+    "groundShare": 0.438,
+    "aprilContrastP90": 0.323,
+    "aprilVegetatedShare": 0.989
+   }
+  },
+  {
+   "ref": "closed-west-02",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.017,
+   "features": {
+    "firstCanopyShare": 0.938,
+    "groundShare": 0.25,
+    "aprilContrastP90": 0.338,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "closed-west-37",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.807,
+   "features": {
+    "firstCanopyShare": 0.588,
+    "groundShare": 0.476,
+    "aprilContrastP90": 0.325,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "closed-west-38",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.887,
+   "features": {
+    "firstCanopyShare": 0.813,
+    "groundShare": 0.448,
+    "aprilContrastP90": 0.323,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "closed-west-24",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 12.826,
+   "features": {
+    "firstCanopyShare": 0.702,
+    "groundShare": 0.478,
+    "aprilContrastP90": 0.322,
+    "aprilVegetatedShare": 0.917
+   }
+  },
+  {
+   "ref": "closed-west-14",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.391,
+   "features": {
+    "firstCanopyShare": 0.857,
+    "groundShare": 0.376,
+    "aprilContrastP90": 0.304,
+    "aprilVegetatedShare": 0.996
+   }
+  },
+  {
+   "ref": "closed-west-25",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 12.392,
+   "features": {
+    "firstCanopyShare": 0.924,
+    "groundShare": 0.394,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.879
+   }
+  },
+  {
+   "ref": "closed-west-31",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.443,
+   "features": {
+    "firstCanopyShare": 0.803,
+    "groundShare": 0.445,
+    "aprilContrastP90": 0.313,
+    "aprilVegetatedShare": 0.895
+   }
+  },
+  {
+   "ref": "closed-west-10",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.469,
+   "features": {
+    "firstCanopyShare": 0.915,
+    "groundShare": 0.4,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.998
+   }
+  },
+  {
+   "ref": "closed-west-03",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 20.461,
+   "features": {
+    "firstCanopyShare": 0.932,
+    "groundShare": 0.32,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.999
+   }
+  },
+  {
+   "ref": "closed-west-35",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.299,
+   "features": {
+    "firstCanopyShare": 0.813,
+    "groundShare": 0.4,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.923
+   }
+  },
+  {
+   "ref": "closed-west-09",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 18.236,
+   "features": {
+    "firstCanopyShare": 0.895,
+    "groundShare": 0.419,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.998
+   }
+  },
+  {
+   "ref": "closed-west-28",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.347,
+   "features": {
+    "firstCanopyShare": 0.857,
+    "groundShare": 0.182,
+    "aprilContrastP90": 0.322,
+    "aprilVegetatedShare": 0.992
+   }
+  },
+  {
+   "ref": "closed-west-21",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 18.396,
+   "features": {
+    "firstCanopyShare": 0.829,
+    "groundShare": 0.45,
+    "aprilContrastP90": 0.311,
+    "aprilVegetatedShare": 0.996
+   }
+  },
+  {
+   "ref": "closed-west-22",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.204,
+   "features": {
+    "firstCanopyShare": 0.915,
+    "groundShare": 0.422,
+    "aprilContrastP90": 0.308,
+    "aprilVegetatedShare": 0.963
+   }
+  },
+  {
+   "ref": "closed-west-41",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.597,
+   "features": {
+    "firstCanopyShare": 0.818,
+    "groundShare": 0.302,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.979
+   }
+  },
+  {
+   "ref": "closed-west-15",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.097,
+   "features": {
+    "firstCanopyShare": 0.806,
+    "groundShare": 0.4,
+    "aprilContrastP90": 0.325,
+    "aprilVegetatedShare": 0.979
+   }
+  },
+  {
+   "ref": "closed-west-32",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.527,
+   "features": {
+    "firstCanopyShare": 0.8,
+    "groundShare": 0.446,
+    "aprilContrastP90": 0.301,
+    "aprilVegetatedShare": 0.812
+   }
+  },
+  {
+   "ref": "closed-west-05",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.043,
+   "features": {
+    "firstCanopyShare": 0.722,
+    "groundShare": 0.446,
+    "aprilContrastP90": 0.312,
+    "aprilVegetatedShare": 0.994
+   }
+  },
+  {
+   "ref": "closed-west-36",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.702,
+   "features": {
+    "firstCanopyShare": 0.868,
+    "groundShare": 0.371,
+    "aprilContrastP90": 0.318,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "closed-west-12",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.13,
+   "features": {
+    "firstCanopyShare": 0.833,
+    "groundShare": 0.379,
+    "aprilContrastP90": 0.312,
+    "aprilVegetatedShare": 0.993
+   }
+  },
+  {
+   "ref": "closed-west-20",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.027,
+   "features": {
+    "firstCanopyShare": 0.857,
+    "groundShare": 0.345,
+    "aprilContrastP90": 0.314,
+    "aprilVegetatedShare": 0.898
+   }
+  },
+  {
+   "ref": "closed-west-23",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 13.979,
+   "features": {
+    "firstCanopyShare": 0.574,
+    "groundShare": 0.531,
+    "aprilContrastP90": 0.303,
+    "aprilVegetatedShare": 0.876
+   }
+  },
+  {
+   "ref": "closed-west-29",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.589,
+   "features": {
+    "firstCanopyShare": 0.881,
+    "groundShare": 0.482,
+    "aprilContrastP90": 0.318,
+    "aprilVegetatedShare": 0.925
+   }
+  },
+  {
+   "ref": "closed-west-19",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.839,
+   "features": {
+    "firstCanopyShare": 0.833,
+    "groundShare": 0.329,
+    "aprilContrastP90": 0.306,
+    "aprilVegetatedShare": 0.897
+   }
+  },
+  {
+   "ref": "closed-west-33",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.454,
+   "features": {
+    "firstCanopyShare": 0.59,
+    "groundShare": 0.471,
+    "aprilContrastP90": 0.315,
+    "aprilVegetatedShare": 0.875
+   }
+  },
+  {
+   "ref": "closed-west-06",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 17.119,
+   "features": {
+    "firstCanopyShare": 0.863,
+    "groundShare": 0.455,
+    "aprilContrastP90": 0.323,
+    "aprilVegetatedShare": 0.992
+   }
+  },
+  {
+   "ref": "closed-west-40",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 16.673,
+   "features": {
+    "firstCanopyShare": 0.875,
+    "groundShare": 0.434,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.976
+   }
+  },
+  {
+   "ref": "closed-west-18",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 14.787,
+   "features": {
+    "firstCanopyShare": 0.81,
+    "groundShare": 0.362,
+    "aprilContrastP90": 0.319,
+    "aprilVegetatedShare": 0.987
+   }
+  },
+  {
+   "ref": "closed-west-11",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.401,
+   "features": {
+    "firstCanopyShare": 0.817,
+    "groundShare": 0.459,
+    "aprilContrastP90": 0.311,
+    "aprilVegetatedShare": 0.994
+   }
+  },
+  {
+   "ref": "closed-west-04",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 21.124,
+   "features": {
+    "firstCanopyShare": 0.957,
+    "groundShare": 0.371,
+    "aprilContrastP90": 0.328,
+    "aprilVegetatedShare": 0.999
+   }
+  },
+  {
+   "ref": "closed-west-01",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 19.064,
+   "features": {
+    "firstCanopyShare": 0.779,
+    "groundShare": 0.445,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.999
+   }
+  },
+  {
+   "ref": "closed-west-26",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 12.78,
+   "features": {
+    "firstCanopyShare": 0.742,
+    "groundShare": 0.373,
+    "aprilContrastP90": 0.303,
+    "aprilVegetatedShare": 0.904
+   }
+  },
+  {
+   "ref": "closed-west-07",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 18.891,
+   "features": {
+    "firstCanopyShare": 0.744,
+    "groundShare": 0.467,
+    "aprilContrastP90": 0.327,
+    "aprilVegetatedShare": 0.999
+   }
+  },
+  {
+   "ref": "closed-west-30",
+   "role": "calibration",
+   "type": "conifer",
+   "heightMetres": 15.556,
+   "features": {
+    "firstCanopyShare": 0.795,
+    "groundShare": 0.521,
+    "aprilContrastP90": 0.307,
+    "aprilVegetatedShare": 0.905
+   }
+  },
+  {
+   "ref": "thinned-09",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.1,
+   "features": {
+    "firstCanopyShare": 0.757,
+    "groundShare": 0.433,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.905
+   }
+  },
+  {
+   "ref": "thinned-12",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 25.041,
+   "features": {
+    "firstCanopyShare": 0.774,
+    "groundShare": 0.389,
+    "aprilContrastP90": 0.351,
+    "aprilVegetatedShare": 0.978
+   }
+  },
+  {
+   "ref": "thinned-11",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 25.656,
+   "features": {
+    "firstCanopyShare": 0.789,
+    "groundShare": 0.357,
+    "aprilContrastP90": 0.341,
+    "aprilVegetatedShare": 0.937
+   }
+  },
+  {
+   "ref": "thinned-22",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.864,
+   "features": {
+    "firstCanopyShare": 0.871,
+    "groundShare": 0.185,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.97
+   }
+  },
+  {
+   "ref": "thinned-10",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.187,
+   "features": {
+    "firstCanopyShare": 0.895,
+    "groundShare": 0.258,
+    "aprilContrastP90": 0.318,
+    "aprilVegetatedShare": 0.872
+   }
+  },
+  {
+   "ref": "thinned-04",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.708,
+   "features": {
+    "firstCanopyShare": 0.859,
+    "groundShare": 0.281,
+    "aprilContrastP90": 0.3,
+    "aprilVegetatedShare": 0.912
+   }
+  },
+  {
+   "ref": "thinned-16",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.988,
+   "features": {
+    "firstCanopyShare": 0.691,
+    "groundShare": 0.482,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.958
+   }
+  },
+  {
+   "ref": "thinned-21",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.37,
+   "features": {
+    "firstCanopyShare": 0.885,
+    "groundShare": 0.291,
+    "aprilContrastP90": 0.346,
+    "aprilVegetatedShare": 0.98
+   }
+  },
+  {
+   "ref": "thinned-06",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.535,
+   "features": {
+    "firstCanopyShare": 0.924,
+    "groundShare": 0.357,
+    "aprilContrastP90": 0.341,
+    "aprilVegetatedShare": 0.929
+   }
+  },
+  {
+   "ref": "thinned-20",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.389,
+   "features": {
+    "firstCanopyShare": 0.921,
+    "groundShare": 0.386,
+    "aprilContrastP90": 0.34,
+    "aprilVegetatedShare": 0.932
+   }
+  },
+  {
+   "ref": "thinned-05",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.845,
+   "features": {
+    "firstCanopyShare": 0.869,
+    "groundShare": 0.301,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.908
+   }
+  },
+  {
+   "ref": "thinned-19",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.556,
+   "features": {
+    "firstCanopyShare": 0.836,
+    "groundShare": 0.286,
+    "aprilContrastP90": 0.352,
+    "aprilVegetatedShare": 0.967
+   }
+  },
+  {
+   "ref": "thinned-14",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.75,
+   "features": {
+    "firstCanopyShare": 0.951,
+    "groundShare": 0.247,
+    "aprilContrastP90": 0.355,
+    "aprilVegetatedShare": 0.998
+   }
+  },
+  {
+   "ref": "thinned-08",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.381,
+   "features": {
+    "firstCanopyShare": 0.75,
+    "groundShare": 0.364,
+    "aprilContrastP90": 0.308,
+    "aprilVegetatedShare": 0.837
+   }
+  },
+  {
+   "ref": "thinned-18",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.396,
+   "features": {
+    "firstCanopyShare": 0.86,
+    "groundShare": 0.333,
+    "aprilContrastP90": 0.349,
+    "aprilVegetatedShare": 0.988
+   }
+  },
+  {
+   "ref": "thinned-17",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 25.723,
+   "features": {
+    "firstCanopyShare": 0.869,
+    "groundShare": 0.343,
+    "aprilContrastP90": 0.338,
+    "aprilVegetatedShare": 0.977
+   }
+  },
+  {
+   "ref": "thinned-02",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.425,
+   "features": {
+    "firstCanopyShare": 0.782,
+    "groundShare": 0.322,
+    "aprilContrastP90": 0.308,
+    "aprilVegetatedShare": 0.828
+   }
+  },
+  {
+   "ref": "thinned-07",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.788,
+   "features": {
+    "firstCanopyShare": 0.914,
+    "groundShare": 0.343,
+    "aprilContrastP90": 0.348,
+    "aprilVegetatedShare": 0.954
+   }
+  },
+  {
+   "ref": "thinned-01",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.568,
+   "features": {
+    "firstCanopyShare": 0.825,
+    "groundShare": 0.31,
+    "aprilContrastP90": 0.286,
+    "aprilVegetatedShare": 0.783
+   }
+  },
+  {
+   "ref": "thinned-15",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.856,
+   "features": {
+    "firstCanopyShare": 0.923,
+    "groundShare": 0.178,
+    "aprilContrastP90": 0.345,
+    "aprilVegetatedShare": 0.941
+   }
+  },
+  {
+   "ref": "thinned-03",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.803,
+   "features": {
+    "firstCanopyShare": 0.776,
+    "groundShare": 0.417,
+    "aprilContrastP90": 0.298,
+    "aprilVegetatedShare": 0.847
+   }
+  },
+  {
+   "ref": "felled-22",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.202,
+   "features": {
+    "firstCanopyShare": 0.76,
+    "groundShare": 0.114,
+    "aprilContrastP90": 0.309,
+    "aprilVegetatedShare": 0.982
+   }
+  },
+  {
+   "ref": "felled-23",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.68,
+   "features": {
+    "firstCanopyShare": 0.792,
+    "groundShare": 0.231,
+    "aprilContrastP90": 0.322,
+    "aprilVegetatedShare": 0.987
+   }
+  },
+  {
+   "ref": "felled-03",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.375,
+   "features": {
+    "firstCanopyShare": 0.772,
+    "groundShare": 0.366,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.813
+   }
+  },
+  {
+   "ref": "felled-04",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.531,
+   "features": {
+    "firstCanopyShare": 0.82,
+    "groundShare": 0.297,
+    "aprilContrastP90": 0.314,
+    "aprilVegetatedShare": 0.928
+   }
+  },
+  {
+   "ref": "felled-21",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.93,
+   "features": {
+    "firstCanopyShare": 0.803,
+    "groundShare": 0.078,
+    "aprilContrastP90": 0.318,
+    "aprilVegetatedShare": 0.986
+   }
+  },
+  {
+   "ref": "felled-14",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.344,
+   "features": {
+    "firstCanopyShare": 0.818,
+    "groundShare": 0.288,
+    "aprilContrastP90": 0.314,
+    "aprilVegetatedShare": 0.982
+   }
+  },
+  {
+   "ref": "felled-24",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.893,
+   "features": {
+    "firstCanopyShare": 0.879,
+    "groundShare": 0.34,
+    "aprilContrastP90": 0.325,
+    "aprilVegetatedShare": 0.983
+   }
+  },
+  {
+   "ref": "felled-09",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.418,
+   "features": {
+    "firstCanopyShare": 0.762,
+    "groundShare": 0.306,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.836
+   }
+  },
+  {
+   "ref": "felled-10",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.716,
+   "features": {
+    "firstCanopyShare": 0.645,
+    "groundShare": 0.362,
+    "aprilContrastP90": 0.313,
+    "aprilVegetatedShare": 0.762
+   }
+  },
+  {
+   "ref": "felled-08",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.637,
+   "features": {
+    "firstCanopyShare": 0.855,
+    "groundShare": 0.408,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.961
+   }
+  },
+  {
+   "ref": "felled-20",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.358,
+   "features": {
+    "firstCanopyShare": 0.753,
+    "groundShare": 0.299,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.935
+   }
+  },
+  {
+   "ref": "felled-12",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.28,
+   "features": {
+    "firstCanopyShare": 0.873,
+    "groundShare": 0.268,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.974
+   }
+  },
+  {
+   "ref": "felled-17",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.806,
+   "features": {
+    "firstCanopyShare": 0.98,
+    "groundShare": 0.165,
+    "aprilContrastP90": 0.318,
+    "aprilVegetatedShare": 0.894
+   }
+  },
+  {
+   "ref": "felled-11",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.388,
+   "features": {
+    "firstCanopyShare": 0.676,
+    "groundShare": 0.375,
+    "aprilContrastP90": 0.323,
+    "aprilVegetatedShare": 0.8
+   }
+  },
+  {
+   "ref": "felled-01",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 24.643,
+   "features": {
+    "firstCanopyShare": 0.791,
+    "groundShare": 0.284,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.774
+   }
+  },
+  {
+   "ref": "felled-26",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.903,
+   "features": {
+    "firstCanopyShare": 0.921,
+    "groundShare": 0.151,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.95
+   }
+  },
+  {
+   "ref": "felled-15",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 22.125,
+   "features": {
+    "firstCanopyShare": 0.859,
+    "groundShare": 0.234,
+    "aprilContrastP90": 0.328,
+    "aprilVegetatedShare": 0.948
+   }
+  },
+  {
+   "ref": "felled-06",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 21.475,
+   "features": {
+    "firstCanopyShare": 0.95,
+    "groundShare": 0.25,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.996
+   }
+  },
+  {
+   "ref": "felled-13",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.212,
+   "features": {
+    "firstCanopyShare": 0.932,
+    "groundShare": 0.366,
+    "aprilContrastP90": 0.313,
+    "aprilVegetatedShare": 0.981
+   }
+  },
+  {
+   "ref": "felled-05",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 23.062,
+   "features": {
+    "firstCanopyShare": 0.663,
+    "groundShare": 0.388,
+    "aprilContrastP90": 0.316,
+    "aprilVegetatedShare": 0.857
+   }
+  },
+  {
+   "ref": "felled-16",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.849,
+   "features": {
+    "firstCanopyShare": 0.928,
+    "groundShare": 0.215,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.936
+   }
+  },
+  {
+   "ref": "first-tee-05",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 3.302,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0,
+    "aprilContrastP90": 0.356,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "first-tee-07",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 6.841,
+   "features": {
+    "firstCanopyShare": 0.87,
+    "groundShare": 0.451,
+    "aprilContrastP90": 0.367,
+    "aprilVegetatedShare": 0.744
+   }
+  },
+  {
+   "ref": "first-tee-01",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 3.673,
+   "features": {
+    "firstCanopyShare": 0.778,
+    "groundShare": 0.467,
+    "aprilContrastP90": 0.28,
+    "aprilVegetatedShare": 0.985
+   }
+  },
+  {
+   "ref": "first-tee-09",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 5.494,
+   "features": {
+    "firstCanopyShare": 0.833,
+    "groundShare": 0.464,
+    "aprilContrastP90": 0.339,
+    "aprilVegetatedShare": 0.931
+   }
+  },
+  {
+   "ref": "first-tee-02",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 5.691,
+   "features": {
+    "firstCanopyShare": 0.615,
+    "groundShare": 0.529,
+    "aprilContrastP90": 0.31,
+    "aprilVegetatedShare": 0.942
+   }
+  },
+  {
+   "ref": "first-tee-04",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 2.825,
+   "features": {
+    "firstCanopyShare": null,
+    "groundShare": null,
+    "aprilContrastP90": 0.267,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "first-tee-03",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 5.372,
+   "features": {
+    "firstCanopyShare": 0.714,
+    "groundShare": 0.444,
+    "aprilContrastP90": 0.362,
+    "aprilVegetatedShare": 0.951
+   }
+  },
+  {
+   "ref": "first-tee-08",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 5.716,
+   "features": {
+    "firstCanopyShare": 0.8,
+    "groundShare": 0.475,
+    "aprilContrastP90": 0.328,
+    "aprilVegetatedShare": 0.864
+   }
+  },
+  {
+   "ref": "first-tee-10",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 4.278,
+   "features": {
+    "firstCanopyShare": 0.867,
+    "groundShare": 0.381,
+    "aprilContrastP90": 0.355,
+    "aprilVegetatedShare": 1
+   }
+  },
+  {
+   "ref": "first-tee-06",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 6.295,
+   "features": {
+    "firstCanopyShare": 0.87,
+    "groundShare": 0.462,
+    "aprilContrastP90": 0.275,
+    "aprilVegetatedShare": 0.915
+   }
+  },
+  {
+   "ref": "first-tee-11",
+   "role": "calibration",
+   "type": "broadleaf",
+   "heightMetres": 14.113,
+   "features": {
+    "firstCanopyShare": 0.957,
+    "groundShare": 0.21,
+    "aprilContrastP90": 0.283,
+    "aprilVegetatedShare": 0.309
+   }
+  },
+  {
+   "ref": "open-grass-03",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 3.264,
+   "features": {
+    "firstCanopyShare": 0.778,
+    "groundShare": 0.563,
+    "aprilContrastP90": -0.048,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "open-grass-01",
+   "role": "evaluation",
+   "type": "broadleaf",
+   "heightMetres": 3.022,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.286,
+    "aprilContrastP90": -0.027,
+    "aprilVegetatedShare": 0
+   }
+  },
+  {
+   "ref": "standing-east-29",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.57,
+   "features": {
+    "firstCanopyShare": 0.85,
+    "groundShare": 0.36,
+    "aprilContrastP90": 0.329,
+    "aprilVegetatedShare": 0.94
+   }
+  },
+  {
+   "ref": "standing-east-07",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.111,
+   "features": {
+    "firstCanopyShare": 0.865,
+    "groundShare": 0.474,
+    "aprilContrastP90": 0.319,
+    "aprilVegetatedShare": 0.945
+   }
+  },
+  {
+   "ref": "standing-east-26",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 17.319,
+   "features": {
+    "firstCanopyShare": 0.828,
+    "groundShare": 0.405,
+    "aprilContrastP90": 0.337,
+    "aprilVegetatedShare": 0.949
+   }
+  },
+  {
+   "ref": "standing-east-08",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.7,
+   "features": {
+    "firstCanopyShare": 0.848,
+    "groundShare": 0.416,
+    "aprilContrastP90": 0.301,
+    "aprilVegetatedShare": 0.818
+   }
+  },
+  {
+   "ref": "standing-east-24",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.407,
+   "features": {
+    "firstCanopyShare": 0.784,
+    "groundShare": 0.429,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.958
+   }
+  },
+  {
+   "ref": "standing-east-13",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.382,
+   "features": {
+    "firstCanopyShare": 0.837,
+    "groundShare": 0.466,
+    "aprilContrastP90": 0.324,
+    "aprilVegetatedShare": 0.974
+   }
+  },
+  {
+   "ref": "standing-east-01",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.753,
+   "features": {
+    "firstCanopyShare": 0.8,
+    "groundShare": 0.354,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.968
+   }
+  },
+  {
+   "ref": "standing-east-15",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.592,
+   "features": {
+    "firstCanopyShare": 0.76,
+    "groundShare": 0.414,
+    "aprilContrastP90": 0.325,
+    "aprilVegetatedShare": 0.877
+   }
+  },
+  {
+   "ref": "standing-east-25",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 17.628,
+   "features": {
+    "firstCanopyShare": 0.667,
+    "groundShare": 0.483,
+    "aprilContrastP90": 0.326,
+    "aprilVegetatedShare": 0.913
+   }
+  },
+  {
+   "ref": "standing-east-20",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.351,
+   "features": {
+    "firstCanopyShare": 1,
+    "groundShare": 0.406,
+    "aprilContrastP90": 0.326,
+    "aprilVegetatedShare": 0.903
+   }
+  },
+  {
+   "ref": "standing-east-12",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.489,
+   "features": {
+    "firstCanopyShare": 0.638,
+    "groundShare": 0.451,
+    "aprilContrastP90": 0.327,
+    "aprilVegetatedShare": 0.87
+   }
+  },
+  {
+   "ref": "standing-east-31",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.27,
+   "features": {
+    "firstCanopyShare": 0.726,
+    "groundShare": 0.48,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.905
+   }
+  },
+  {
+   "ref": "standing-east-11",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 17.794,
+   "features": {
+    "firstCanopyShare": 0.963,
+    "groundShare": 0.373,
+    "aprilContrastP90": 0.314,
+    "aprilVegetatedShare": 0.777
+   }
+  },
+  {
+   "ref": "standing-east-17",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.361,
+   "features": {
+    "firstCanopyShare": 0.765,
+    "groundShare": 0.369,
+    "aprilContrastP90": 0.329,
+    "aprilVegetatedShare": 0.871
+   }
+  },
+  {
+   "ref": "standing-east-30",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.575,
+   "features": {
+    "firstCanopyShare": 0.945,
+    "groundShare": 0.336,
+    "aprilContrastP90": 0.329,
+    "aprilVegetatedShare": 0.92
+   }
+  },
+  {
+   "ref": "standing-east-19",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.399,
+   "features": {
+    "firstCanopyShare": 0.809,
+    "groundShare": 0.389,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.915
+   }
+  },
+  {
+   "ref": "standing-east-22",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.792,
+   "features": {
+    "firstCanopyShare": 0.902,
+    "groundShare": 0.446,
+    "aprilContrastP90": 0.323,
+    "aprilVegetatedShare": 0.863
+   }
+  },
+  {
+   "ref": "standing-east-21",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.28,
+   "features": {
+    "firstCanopyShare": 0.734,
+    "groundShare": 0.461,
+    "aprilContrastP90": 0.33,
+    "aprilVegetatedShare": 0.884
+   }
+  },
+  {
+   "ref": "standing-east-03",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.339,
+   "features": {
+    "firstCanopyShare": 0.935,
+    "groundShare": 0.433,
+    "aprilContrastP90": 0.319,
+    "aprilVegetatedShare": 0.959
+   }
+  },
+  {
+   "ref": "standing-east-23",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.479,
+   "features": {
+    "firstCanopyShare": 0.766,
+    "groundShare": 0.421,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.898
+   }
+  },
+  {
+   "ref": "standing-east-32",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.927,
+   "features": {
+    "firstCanopyShare": 0.782,
+    "groundShare": 0.377,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.946
+   }
+  },
+  {
+   "ref": "standing-east-10",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.156,
+   "features": {
+    "firstCanopyShare": 0.773,
+    "groundShare": 0.457,
+    "aprilContrastP90": 0.306,
+    "aprilVegetatedShare": 0.826
+   }
+  },
+  {
+   "ref": "standing-east-33",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.184,
+   "features": {
+    "firstCanopyShare": 0.911,
+    "groundShare": 0.298,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.972
+   }
+  },
+  {
+   "ref": "standing-east-27",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.627,
+   "features": {
+    "firstCanopyShare": 0.816,
+    "groundShare": 0.416,
+    "aprilContrastP90": 0.339,
+    "aprilVegetatedShare": 0.97
+   }
+  },
+  {
+   "ref": "standing-east-28",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.303,
+   "features": {
+    "firstCanopyShare": 0.856,
+    "groundShare": 0.389,
+    "aprilContrastP90": 0.333,
+    "aprilVegetatedShare": 0.954
+   }
+  },
+  {
+   "ref": "standing-east-04",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 20.403,
+   "features": {
+    "firstCanopyShare": 0.808,
+    "groundShare": 0.455,
+    "aprilContrastP90": 0.315,
+    "aprilVegetatedShare": 0.819
+   }
+  },
+  {
+   "ref": "standing-east-14",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.652,
+   "features": {
+    "firstCanopyShare": 0.857,
+    "groundShare": 0.407,
+    "aprilContrastP90": 0.322,
+    "aprilVegetatedShare": 0.912
+   }
+  },
+  {
+   "ref": "standing-east-05",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 19.836,
+   "features": {
+    "firstCanopyShare": 0.803,
+    "groundShare": 0.384,
+    "aprilContrastP90": 0.312,
+    "aprilVegetatedShare": 0.879
+   }
+  },
+  {
+   "ref": "standing-east-02",
+   "role": "evaluation",
+   "type": "conifer",
+   "heightMetres": 18.703,
+   "features": {
+    "firstCanopyShare": 0.717,
+    "groundShare": 0.438,
+    "aprilContrastP90": 0.32,
+    "aprilVegetatedShare": 0.967
+   }
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { segmentsIntersect } from '../course-geo/mapping/segments.mjs';
 import { SURFACE } from '../../apps/golf/src/engine/surface.js';
 import {
   CANONICAL_CRS,
@@ -82,27 +83,6 @@ function validDate(value) {
 
 function samePoint(left, right) {
   return Math.abs(left[0] - right[0]) <= EPSILON && Math.abs(left[1] - right[1]) <= EPSILON;
-}
-
-function cross(a, b, c) {
-  return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-}
-
-function onSegment(a, b, point) {
-  return Math.abs(cross(a, b, point)) <= EPSILON &&
-    point[0] >= Math.min(a[0], b[0]) - EPSILON && point[0] <= Math.max(a[0], b[0]) + EPSILON &&
-    point[1] >= Math.min(a[1], b[1]) - EPSILON && point[1] <= Math.max(a[1], b[1]) + EPSILON;
-}
-
-function segmentsIntersect(a, b, c, d) {
-  const abC = cross(a, b, c), abD = cross(a, b, d);
-  const cdA = cross(c, d, a), cdB = cross(c, d, b);
-  if (((abC > EPSILON && abD < -EPSILON) || (abC < -EPSILON && abD > EPSILON)) &&
-      ((cdA > EPSILON && cdB < -EPSILON) || (cdA < -EPSILON && cdB > EPSILON))) return true;
-  return (Math.abs(abC) <= EPSILON && onSegment(a, b, c)) ||
-    (Math.abs(abD) <= EPSILON && onSegment(a, b, d)) ||
-    (Math.abs(cdA) <= EPSILON && onSegment(c, d, a)) ||
-    (Math.abs(cdB) <= EPSILON && onSegment(c, d, b));
 }
 
 function ringsIntersect(left, right) {

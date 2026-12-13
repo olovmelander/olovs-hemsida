@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { hemiOctahedralEncode, hemiOctahedralDecode, frameBlend, viewBasis, frameNdcOffset, frameUv, impostorViewDirection } from './tree-impostor.mjs';
+import { hemiOctahedralEncode, hemiOctahedralDecode, frameBlend, viewBasis, frameNdcOffset, frameUv, impostorViewDirection, setBareBranchBlending, inspectBareBranchBlending } from './tree-impostor.mjs';
 
 let seed = 3;
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -180,6 +180,39 @@ describe('the direction an impostor faces', () => {
          these two trees, 550 and 650 m off it in the light's plane, it tilted by 18 and 74 degrees --
          5.5 and 21.7 m deep across their sixteen, a squashed and misdrawn shadow */
       if (centre[0] !== 0) expect(depthSpread(centre, ray)).toBeGreaterThan(5);
+    }
+  });
+});
+
+describe('bare branches in a single-sample temporal scene', () => {
+  it('finds opaque wood in either instance batch and restores summer coverage', () => {
+    const scene = new THREE.Scene();
+    function batch(name, key) {
+      const material = new THREE.MeshBasicNodeMaterial();
+      setBareBranchBlending(material, false);
+      material.userData.foliageKey = key;
+      const mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
+      mesh.name = name;
+      scene.add(mesh);
+      return material;
+    }
+    const oak = batch('trees-oak-impostor-t3', 'ek');
+    const birch = batch('vista-birch-impostor-1', 'bjork');
+    const pine = batch('trees-pine-impostor-t3', 'tall');
+    batch('trees-oak-trunk-t1', 'ek');
+    const historicallyOpaque = ['trees-oak-impostor-t3', 'vista-birch-impostor-1'];
+    expect(inspectBareBranchBlending(scene)).toEqual({ checked: 2, opaque: historicallyOpaque });
+    setBareBranchBlending(oak, true);
+    expect(inspectBareBranchBlending(scene).opaque).toEqual(['vista-birch-impostor-1']);
+    setBareBranchBlending(birch, true);
+    expect(inspectBareBranchBlending(scene)).toEqual({ checked: 2, opaque: [] });
+    expect(pine.transparent).toBe(false);
+    for (const material of [oak, birch]) {
+      setBareBranchBlending(material, false);
+      expect(material.transparent).toBe(false);
+      expect(material.depthWrite).toBe(true);
+      expect(material.alphaToCoverage).toBe(true);
+      expect(material.blending).toBe(THREE.CustomBlending);
     }
   });
 });

@@ -30,6 +30,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { parseChunkEnvelope } from '../packages/course-v2/chunk.mjs';
+import { atSurveyedWaterLevel, visitSurveyedWater } from '../apps/golf/src/engine/surveyed-vista-water.mjs';
+import { markLandArea, projectLandArea } from './map-land-polygons.mjs';
 import { ringSD } from '../apps/golf/src/engine/geom.js';
 import { decodeLandcover, isTreeClass, LANDCOVER, landcoverSampler } from '../apps/golf/src/engine/landcover.mjs';
 import { detectFlatWater, mappedFields, rasterFromRingTiles } from '../apps/golf/src/engine/v2-flat-water.mjs';
@@ -154,25 +156,6 @@ function readOutline(points, raster, mask, frame) {
   return { points: points.length, first: points[0], landHectares: Math.round(land * spacing ** 2 / 10000) };
 }
 
-/* Marks the cells a ring encloses, by even-odd crossings along each row. */
-function markRing(target, ring, { x0, z0, spacing, width, height }) {
-  let top = Infinity, bottom = -Infinity;
-  for (const [, z] of ring) { top = Math.min(top, z); bottom = Math.max(bottom, z); }
-  const first = Math.max(0, Math.floor((top - z0) / spacing)), last = Math.min(height - 1, Math.ceil((bottom - z0) / spacing));
-  for (let row = first; row <= last; row++) {
-    const z = z0 + (row + 0.5) * spacing, crossings = [];
-    for (let k = 0; k < ring.length; k++) {
-      const [ax, az] = ring[k], [bx, bz] = ring[(k + 1) % ring.length];
-      if ((az <= z) !== (bz <= z)) crossings.push(ax + (z - az) / (bz - az) * (bx - ax));
-    }
-    crossings.sort((a, b) => a - b);
-    for (let k = 0; k + 1 < crossings.length; k += 2) {
-      const from = Math.max(0, Math.ceil((crossings[k] - x0) / spacing - 0.5)), to = Math.min(width - 1, Math.floor((crossings[k + 1] - x0) / spacing - 0.5));
-      for (let column = from; column <= to; column++) target[row * width + column] = 1;
-    }
-  }
-}
-
 /* The laser's canopy over the core, as alpha on the picture's own cells. */
 function coreCanopy(ground, raster) {
   const { easting, northing } = ground.frame.origin;
@@ -276,31 +259,42 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     const meta = layouts.find(course => course.slug === slug);
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     return mappedFields([...(packVectors(meta).vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])]);
-  }).map(ring => ring.map(point => frame.toWorld(point[0], point[1])));
+  }).map(area => projectLandArea(area, frame));
   const flat = detectFlatWater({ raster, quantizationAware: QUANTIZATION_AWARE.has(groundId), fields });
   const { width, height, spacing, x0, z0 } = flat;
   const { closed, filled } = closeSeams({ mask: flat.mask, width, height, heights: raster.heights });
   const dry = new Map();
   const open = new Uint8Array(width * height);
-  const known = { raster: { x0, z0, spacing, width, height } };
+  const landGrid = { x0, z0, spacing, width, height };
   let cover = null;
   const shoreLayouts = [];
+  const surveyedWaterSources = {};
   for (const { slug } of entries) {
     const meta = layouts.find(course => course.slug === slug);
     const { header, vectors } = packVectors(meta);
     const far = meta.surroundings ? json(meta.surroundings.url) : null;
     const review = WATER_REVIEWS[slug] ? { ...WATER_REVIEWS[slug], datum: frame.verticalDatumOffsetMetres } : null;
     shoreLayouts.push({ slug, vectors, geo: header.GEO, review, pack: meta.sha256 });
+    if (far?.water?.some(water => water.surveyedBreak)) {
+      surveyedWaterSources[slug] = { surroundings: meta.surroundings.sha256, landcover: meta.landcover?.sha256 ?? null };
+    }
     for (const water of [...(vectors.water ?? []), ...(far?.water ?? [])]) {
       if (water.stream || !(water.ring?.length >= 3)) continue;
+      if (water.surveyedBreak) {
+        visitSurveyedWater(water, raster, (index, wet) => {
+          const elevation = raster.heights[index] + frame.verticalDatumOffsetMetres;
+          closed[index] = wet && atSurveyedWaterLevel(elevation, water.level) ? 1 : 0;
+        }, ([x, z]) => frame.toWorld(x, z));
+        continue;
+      }
       const outline = readOutline(water.ring, raster, closed, frame);
       if (outline) dry.set(outline.first.join(), outline);
     }
     /* What is mapped as open keeps no guessed forest: main.js's openLand. */
     const single = value => (typeof value?.[0]?.[0] === 'number' ? [value] : value ?? []);
-    const openRings = [...[...(vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])].filter(item => item.kind !== 'industrial' && item.kind !== 'commercial').map(item => item.ring),
+    const openAreas = [...[...(vectors.infra?.landuse ?? []), ...(far?.landuse ?? [])].filter(item => item.kind !== 'industrial' && item.kind !== 'commercial' && item.ring?.length >= 3),
       ...single(vectors.surround?.clearfells), ...single(vectors.surround?.yard), ...single(vectors.surround?.hayfields)];
-    for (const ring of openRings) if (ring?.length >= 3) markRing(open, ring.map(point => frame.toWorld(point[0], point[1])), known.raster);
+    for (const area of openAreas) markLandArea(open, projectLandArea(area, frame), landGrid);
     if (!cover && meta.landcover?.url) cover = await decodeLandcover(json(meta.landcover.url), async text => new Uint8Array(zlib.inflateRawSync(Buffer.from(text, 'base64'))));
   }
 
@@ -368,6 +362,7 @@ for (const [groundId, entries] of [...seen].sort(([a], [b]) => a.localeCompare(b
     x0,
     z0,
     dry: [...dry.values()],
+    ...(Object.keys(surveyedWaterSources).length ? { surveyedWaterSources } : {}),
     ...(shores ? { shores } : {}),
     ground: ground.frame.fingerprint,
     terrain: groundManifest.sha256,

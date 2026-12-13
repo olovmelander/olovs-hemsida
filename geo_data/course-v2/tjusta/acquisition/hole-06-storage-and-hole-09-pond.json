@@ -1,0 +1,245 @@
+{
+  "ground": "tjusta",
+  "reviewedOn": "2026-12-07",
+  "frame": "EPSG:3006 / RH2000",
+  "blindCandidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+  "groundSha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+  "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "observations": {
+    "6": {
+      "sheet": "tjusta-h06",
+      "sourcePanelSha256": "29a9c1be8b4e69ce147a003fd5ba44bc606d7eae52625b822e87e5249e4dc92b",
+      "sourcePanelPixel": [
+        82,
+        177
+      ],
+      "photoPixelOrigin": "native unannotated left panel, including 40 pixel title",
+      "eastingNorthing": [
+        669334.96,
+        6611258.77
+      ],
+      "distanceToGreenEdgeM": 30.1,
+      "distanceToNearestMappedBuildingM": 145.06,
+      "fourDatedLooks": [
+        {
+          "file": "course-2019.tif",
+          "sourceSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "capturedAt": [
+            "2019-07-20T07:05:46Z"
+          ],
+          "resolutionM": 0.25,
+          "medianRGBNIRInCentral2point5m": [
+            114.5,
+            115.0,
+            122.0,
+            73.0
+          ]
+        },
+        {
+          "file": "overview-2021.tif",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "capturedAt": [
+            "2021-04-18T08:48:51Z",
+            "2021-04-18T08:49:16Z",
+            "2021-04-18T09:09:52Z",
+            "2021-04-18T09:10:18Z"
+          ],
+          "resolutionM": 0.31998687233344275,
+          "medianRGBNIRInCentral2point5m": [
+            124.0,
+            135.5,
+            145.0,
+            76.0
+          ]
+        },
+        {
+          "file": "course-2023.tif",
+          "sourceSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "capturedAt": [
+            "2023-05-10T08:14:19Z"
+          ],
+          "resolutionM": 0.25,
+          "medianRGBNIRInCentral2point5m": [
+            131.5,
+            137.0,
+            138.5,
+            72.0
+          ]
+        },
+        {
+          "file": "north-e-2025.tif",
+          "sourceSha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+          "capturedAt": [
+            "2025-06-14T07:14:49Z",
+            "2025-06-14T07:19:41Z"
+          ],
+          "resolutionM": 0.16,
+          "medianRGBNIRInCentral2point5m": [
+            98.0,
+            100.0,
+            106.0,
+            54.0
+          ]
+        }
+      ],
+      "nationalTerrain": {
+        "sourceSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+        "atPhotoPointM": 25.87,
+        "controlMetresEast": [
+          {
+            "eastOffsetM": -12,
+            "heightM": 26.09
+          },
+          {
+            "eastOffsetM": -8,
+            "heightM": 25.43
+          },
+          {
+            "eastOffsetM": -4,
+            "heightM": 25.02
+          },
+          {
+            "eastOffsetM": 0,
+            "heightM": 25.87
+          },
+          {
+            "eastOffsetM": 4,
+            "heightM": 25.28
+          },
+          {
+            "eastOffsetM": 8,
+            "heightM": 24.87
+          },
+          {
+            "eastOffsetM": 12,
+            "heightM": 24.06
+          }
+        ]
+      },
+      "finding": "The June grey shape lies in a material storage clearing reached from the gravel road. The July 2019 and April 2021 piles extend north–south in lobes, May 2023 shows a pale open centre and exposed tracks, and June 2025 shows grey material split into adjoining heaps. No consistent eave, roof plane or footprint is visible on the four flights. The observed ground and changing heaps do not establish a permanent building or a fixed material height."
+    },
+    "9": {
+      "sheet": "tjusta-h09",
+      "sourcePanelSha256": "508a3e7ad90af08d23ccc7c339eae10e582958ba482b93425d1b71b77b324bc9",
+      "sourcePanelPixel": [
+        55,
+        425
+      ],
+      "photoPixelOrigin": "native unannotated left panel, including 40 pixel title",
+      "eastingNorthing": [
+        669049.48,
+        6611014.79
+      ],
+      "distanceToGreenEdgeM": 211.38,
+      "distanceToNearestMappedBuildingM": 265.15,
+      "fourDatedLooks": [
+        {
+          "file": "course-2019.tif",
+          "sourceSha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+          "capturedAt": [
+            "2019-07-20T07:05:46Z"
+          ],
+          "resolutionM": 0.25,
+          "medianRGBNIRInCentral2point5m": [
+            47.0,
+            51.0,
+            58.0,
+            54.0
+          ]
+        },
+        {
+          "file": "overview-2021.tif",
+          "sourceSha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+          "capturedAt": [
+            "2021-04-18T08:48:51Z",
+            "2021-04-18T08:49:16Z",
+            "2021-04-18T09:09:52Z",
+            "2021-04-18T09:10:18Z"
+          ],
+          "resolutionM": 0.31998687233344275,
+          "medianRGBNIRInCentral2point5m": [
+            31.0,
+            37.0,
+            59.0,
+            17.0
+          ]
+        },
+        {
+          "file": "course-2023.tif",
+          "sourceSha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+          "capturedAt": [
+            "2023-05-10T08:14:19Z"
+          ],
+          "resolutionM": 0.25,
+          "medianRGBNIRInCentral2point5m": [
+            47.0,
+            52.0,
+            64.0,
+            34.0
+          ]
+        },
+        {
+          "file": "mid-w-2025.tif",
+          "sourceSha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+          "capturedAt": [
+            "2025-06-14T07:19:41Z"
+          ],
+          "resolutionM": 0.16,
+          "medianRGBNIRInCentral2point5m": [
+            48.0,
+            53.0,
+            63.0,
+            37.0
+          ]
+        }
+      ],
+      "nationalTerrain": {
+        "sourceSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+        "atPhotoPointM": 37.67,
+        "controlMetresEast": [
+          {
+            "eastOffsetM": -12,
+            "heightM": 37.92
+          },
+          {
+            "eastOffsetM": -8,
+            "heightM": 37.69
+          },
+          {
+            "eastOffsetM": -4,
+            "heightM": 37.69
+          },
+          {
+            "eastOffsetM": 0,
+            "heightM": 37.67
+          },
+          {
+            "eastOffsetM": 4,
+            "heightM": 37.61
+          },
+          {
+            "eastOffsetM": 8,
+            "heightM": 37.61
+          },
+          {
+            "eastOffsetM": 12,
+            "heightM": 38.21
+          }
+        ]
+      },
+      "finding": "A pond with a persistent vegetated margin lies immediately west of the fairway. Its southern taper and both banks recur on all four flights. Spring open water is more extensive than summer water among growing vegetation. The previous national-break and game inventories omitted it.",
+      "mapping": {
+        "nearestPreviousSourceWaterM": 356.62,
+        "measuredSeedAreaM2": 119.75,
+        "seedLowerQuartileDtmM": 37.62,
+        "calibratedTrialAreaM2": 235.5,
+        "trialEdgeVertices": 97,
+        "trialWaterLevelM": 37.7,
+        "trialLevelMethod": "outline-ground",
+        "sourceSeedId": "ortho-pond-tjusta-09-west",
+        "tracedBodyId": "tjusta-w30",
+        "limit": "The dated shore and terrain constrain this reconstruction. Seasonal water level, buried connections and water depth remain unknown."
+      }
+    }
+  }
+}

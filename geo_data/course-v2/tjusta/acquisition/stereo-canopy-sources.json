@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "checkedOn": "2026-12-06",
+  "result": "The accessible June 2025 stereo previews distinguish some stands. Their 3 m pixels and 5–6 m median absolute crown-height disagreement do not support the held 90%/90% gate. A specific 15 cm licensed stereo input is identified.",
+  "national": {
+    "provider": "Lantmäteriet",
+    "date": "2025-06-14",
+    "sensor": "Vexcel UltraCam Eagle Mark 3-97",
+    "nominalFlyingHeightMetres": 3000,
+    "nominalFocalLengthMillimetres": 79.8,
+    "nativeGroundSamplingMetres": 0.15,
+    "nominalFootprintKm": [
+      4.0,
+      2.6
+    ],
+    "forwardOverlapPercent": 60,
+    "sideOverlapPercent": 26,
+    "flightStrip": 27,
+    "supplierProduct": "https://geotorget.lantmateriet.se/dokument/projects/flygbilder-nedladdning/released/2019.09/",
+    "archivedFlightCentreIndex": {
+      "url": "https://www.lantmateriet.se/External/geolex/bild_hojd/utfall/utfall_flygfoto_from2006_shape.zip",
+      "http": 200,
+      "sha256": "c4184ff30c2caad3243398466edbf560e9eb2eed50593156885df168da0e8812",
+      "member": "utfall_flygfoto2025_15_pt.shp"
+    },
+    "december2026Index": {
+      "url": "https://www.lantmateriet.se/External/geolex/bild_hojd/utfall/utfall_flygfoto_shape.zip",
+      "http": 200,
+      "sha256": "795b3477a507ea1b82455520367b160f7c145c4a76e5a9dc0fbe12b9a10e3eeb",
+      "resolutionLayersMetres": [
+        0.15,
+        0.37
+      ],
+      "searchedEN": [
+        663046,
+        6603863,
+        675408,
+        6617335
+      ],
+      "cameraCentresInExpandedBox": 0
+    },
+    "publicViewerGuide": "https://www.lantmateriet.se/geolextips",
+    "frames": [
+      {
+        "frame": 3505,
+        "id": "25o215ss97_27~2025-06-14_071941_3505",
+        "sourceTimeField": "09:19:41",
+        "cameraCentreEN": [
+          669181.0,
+          6611229.0
+        ],
+        "preview": [
+          {
+            "band": "RGB",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071941_3505/RGB",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "8223fad96169f1fe62c2d3459b9695f1a151ae8b2d3db7a1d65d03334f93a1d2"
+          },
+          {
+            "band": "IR",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071941_3505/IR",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "a5438d9c4b5a4e737b20520b3793af4ddf8c47e45f6925fd91c03df9d3cd0aa7"
+          }
+        ]
+      },
+      {
+        "frame": 3504,
+        "id": "25o215ss97_27~2025-06-14_071933_3504",
+        "sourceTimeField": "09:19:33",
+        "cameraCentreEN": [
+          669178.0,
+          6610206.0
+        ],
+        "preview": [
+          {
+            "band": "RGB",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071933_3504/RGB",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "f0c55aa4d5702292e0e25cb457d063dbe6480de56a70d1a93072625056e2194f"
+          },
+          {
+            "band": "IR",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071933_3504/IR",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "45777b197b12b94f5a7c292c670e2d80058ee520f3a3f4cd9a43e4b8ded7663b"
+          }
+        ]
+      },
+      {
+        "frame": 3506,
+        "id": "25o215ss97_27~2025-06-14_071950_3506",
+        "sourceTimeField": "09:19:50",
+        "cameraCentreEN": [
+          669169.0,
+          6612242.0
+        ],
+        "preview": [
+          {
+            "band": "RGB",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071950_3506/RGB",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "a4a1dfe744d71813c0016ce4669651024f25d2f3dd0f31b0e3797a6fec1efa7d"
+          },
+          {
+            "band": "IR",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071950_3506/IR",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "518a3f60d04f1785b36a323ab3b967319dae28c8632364a335ec4fbf8174cee4"
+          }
+        ]
+      },
+      {
+        "frame": 3503,
+        "id": "25o215ss97_27~2025-06-14_071925_3503",
+        "sourceTimeField": "09:19:25",
+        "cameraCentreEN": [
+          669176.0,
+          6609178.0
+        ],
+        "preview": [
+          {
+            "band": "RGB",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071925_3503/RGB",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "53eba06fe01ed2aa5540cc48486548e1c13b8d2ff3389505da6ee3f490891511"
+          },
+          {
+            "band": "IR",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071925_3503/IR",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "e310db41caa96378546f2e8b7668458e326b29c9007ba279828f3ab675910958"
+          }
+        ]
+      },
+      {
+        "frame": 3502,
+        "id": "25o215ss97_27~2025-06-14_071917_3502",
+        "sourceTimeField": "09:19:17",
+        "cameraCentreEN": [
+          669175.0,
+          6608170.0
+        ],
+        "preview": [
+          {
+            "band": "RGB",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071917_3502/RGB",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "1f6bb93cab5334db2aedb626dd590931a209afbf60a3cebfcacb59b9c543e631"
+          },
+          {
+            "band": "IR",
+            "url": "https://api.lantmateriet.se/distribution/produkter/tumnagel/v1/25o215ss97_27~2025-06-14_071917_3502/IR",
+            "dimensions": [
+              1323,
+              850
+            ],
+            "sha256": "fd5d545d85f72fd6ee0f643bf6073b44a6fcb0d9c0d38f200ecb86afb6b175d7"
+          }
+        ]
+      }
+    ],
+    "minimumNativeSetForSpentPlots": [
+      3504,
+      3505,
+      3506
+    ],
+    "coverage": "All 22 spent plot rectangles fall wholly within the nominal footprints of at least two of these three frames, based on the supplier-reported 4.0 km east–west by 2.6 km north–south footprints. Actual preview pixels also fully cover the 22 windows in pairs.",
+    "nativeAccess": "The product page requires a purchased licence. GeoLex supplies previews. No order, presumed licence or production redistribution. The source requires the actual native RGBI TIFFs plus .ori/.prj orientation and calibration files. Reconstruct them against independent ground control, then calibrate on spent windows before locking a candidate.",
+    "feeDocument": "https://www2.lantmateriet.se/globalassets/geodata/geodataprodukter/avgifter_och_leveransinformation_for_geodata.pdf",
+    "feeTable": "Pages 46–48 list SEK 385 per full image and SEK 65 per orientation plus an administrative SEK 750 for a manual order. Applicable end-user factors and VAT depend on the intended use. No quote or purchase.",
+    "previewSamplingMetres": [
+      3.023,
+      3.059
+    ]
+  },
+  "reconstruction": {
+    "inputs": "RGB JPEG previews and native same-date registered orthophoto, 2021 DTM and low-return control mask. IR previews were also retrieved and identified; the stereo measurement used RGB.",
+    "registration": "SIFT ratio 0.74 between preview and 3 m average of the native June ortho. Ground ties require local 2021 canopy p95 below 1.4 m within 4.5 m, at least 30 finite half-metre cells. Fit a separate RANSAC homography to height-corrected rays from each reported camera centre. Withhold one fifth of the spatial 100 m cells. Convert correspondence error to preview pixels; conditional quantiles below use only matches within 5 px and the unconditional raw median is shown as well.",
+    "controls": [
+      {
+        "frame": 3505,
+        "groundMatches": 1327,
+        "spatialHoldout": 276,
+        "holdoutWithin5px": 273,
+        "p50px": 0.218,
+        "p90px": 0.567,
+        "rawHeldoutMedianPx": 0.219
+      },
+      {
+        "frame": 3504,
+        "groundMatches": 894,
+        "spatialHoldout": 213,
+        "holdoutWithin5px": 210,
+        "p50px": 0.222,
+        "p90px": 0.578,
+        "rawHeldoutMedianPx": 0.23
+      },
+      {
+        "frame": 3506,
+        "groundMatches": 797,
+        "spatialHoldout": 181,
+        "holdoutWithin5px": 181,
+        "p50px": 0.218,
+        "p90px": 0.672,
+        "rawHeldoutMedianPx": 0.218
+      },
+      {
+        "frame": 3503,
+        "groundMatches": 185,
+        "spatialHoldout": 41,
+        "holdoutWithin5px": 39,
+        "p50px": 0.207,
+        "p90px": 0.692,
+        "rawHeldoutMedianPx": 0.228
+      }
+    ],
+    "excluded": "Frame 3502 had 10 low-ground matches and zero spatially held support. Frame 3503 was calibrated but never needed as the closest pair at a spent window.",
+    "windowPairs": {
+      "farm": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "south-group": {
+        "frames": [
+          3504,
+          3505
+        ]
+      },
+      "rough-hedge": {
+        "frames": [
+          3504,
+          3505
+        ]
+      },
+      "planting": {
+        "frames": [
+          3504,
+          3505
+        ]
+      },
+      "road": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "mixed": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "north-edge": {
+        "frames": [
+          3506,
+          3505
+        ]
+      },
+      "east-edge": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "closed-west": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "thinned": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "felled": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "first-tee": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "open-grass": {
+        "frames": [
+          3504,
+          3505
+        ]
+      },
+      "standing-east": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "north-stand": {
+        "frames": [
+          3506,
+          3505
+        ]
+      },
+      "range-side": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "gully": {
+        "frames": [
+          3504,
+          3505
+        ]
+      },
+      "east-canopy": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "practice-yard": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "open-tee": {
+        "frames": [
+          3505,
+          3506
+        ]
+      },
+      "closed-eighth": {
+        "frames": [
+          3505,
+          3504
+        ]
+      },
+      "meadow-copse": {
+        "frames": [
+          3505,
+          3504
+        ]
+      }
+    },
+    "method": "Choose nearest source pair with full support at each spent plot. Warp public previews over native DTM at 0–34 m above ground in 1 m increments. Compare local grayscale normalized cross correlation on a 1 m interpolation grid with radii of 4, 7 and 10 m. Its effective independent samples remain ~3 m apart. Compare inferred heights at existing locked crown centres without changing their identities or class assignments.",
+    "heightAgreement": {
+      "knownCrowns": 339,
+      "areasAwayFromAllMarkedCentres": 793,
+      "crownHeights": [
+        {
+          "lagRadiusMetres": 4,
+          "medianError": -5.25,
+          "medianAbsError": 5.879999999999999,
+          "p90AbsError": 17.921999999999997,
+          "correlation": 0.3499580955823473,
+          "pointsAwayFromLabelMedian": 0.0,
+          "pointsAwayFromLabelP90": 9.800000000000068
+        },
+        {
+          "lagRadiusMetres": 7,
+          "medianError": -5.120000000000001,
+          "medianAbsError": 5.210000000000001,
+          "p90AbsError": 18.125999999999998,
+          "correlation": 0.4080706312196889,
+          "pointsAwayFromLabelMedian": 0.0,
+          "pointsAwayFromLabelP90": 3.0
+        },
+        {
+          "lagRadiusMetres": 10,
+          "medianError": -5.449999999999999,
+          "medianAbsError": 5.49,
+          "p90AbsError": 18.944000000000003,
+          "correlation": 0.39002655594199653,
+          "pointsAwayFromLabelMedian": 0.0,
+          "pointsAwayFromLabelP90": 3.0
+        }
+      ]
+    },
+    "matcher": "Existing scoreWindows one-to-one matcher, 339 scored crowns over 22 previously used calibration/evaluation plots. Five previous laser geometries × 3 correlation radii × 3 minimum stereo/laser height ratios × 2 height caps × 4 proposal-add thresholds × 2 optical presence thresholds.",
+    "selection": "Maximize the lesser of precision and recall using unrounded counts; break ties by matches. Geographic folds use only other primary holes when choosing the setting.",
+    "settings": 720,
+    "passesBoth": 0,
+    "thresholds": {
+      "precision": 0.9,
+      "recall": 0.9
+    },
+    "baseline": {
+      "rule": "reference",
+      "tp": 289,
+      "extra": 52,
+      "missed": 50
+    },
+    "best": {
+      "rule": {
+        "method": "strict-h8",
+        "area": 0,
+        "fraction": 0,
+        "cap": 8,
+        "minNew": 0,
+        "minPhoto": 0.1
+      },
+      "tp": 289,
+      "extra": 51,
+      "missed": 50
+    },
+    "at90Precision": null,
+    "at90Recall": null,
+    "leaveOnePrimaryHoleOut": {
+      "matched": 287,
+      "extra": 56,
+      "missed": 52
+    },
+    "firstFivePreviewFramesVerified": true,
+    "study": "tjustabuild/reference/stereo-tree-study/README.md",
+    "heightComparisonLimit": "The earlier laser contribution to the labelled crown heights and real cross-date vegetation change also affect the difference; these numbers do not estimate the accuracy of source 15 cm stereo.",
+    "privateCanonicalJsonSha256": {
+      "national-stereo-fit.json": "e98970b60349c69b625f98c4fd5e580759fcb02e7662623ada20b12bb5c10892",
+      "stereo-diag.json": "b8812b34a38f26130e4214d9e2f28366aa61bdebe069a69d346306ac84f374ee",
+      "stereo-points.json": "9f7aaa37e8a7c8e5b0dfc22e6b8bfc8208b025df886627d6561bfb3f368176ab",
+      "stereo-scored.json": "e0ca2e4afadea9f07eb5e43e9a6fd766282a42a25bbcd9e37a5ef1177cda720c"
+    },
+    "replay": "Two complete CPU runs from the public preview and registered private inputs reproduced the same canonical JSON for all four outputs. The digest convention is UTF-8 compact JSON with keys recursively sorted by Python json.dumps."
+  },
+  "clubDrone": {
+    "source": "https://tjustagolf.se/wp-json/wp/v2/media?search=DJI&per_page=100",
+    "inventory": "Six original exposures dated 20 October 2025, retrieved privately with their own EXIF/XMP. Camera altitudes are DJI estimates. Media rights were not established for redistribution; no image or reconstructed crown mesh is shipped.",
+    "cameras": [
+      {
+        "id": 11369,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155202_0210_D.jpg",
+        "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+        "cameraEN": [
+          669538.53,
+          6610672.2
+        ],
+        "relativeHeight": 101.5,
+        "absAlt": 134.363,
+        "gimbalYaw": -64.1,
+        "gimbalPitch": -14.2,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:52:02",
+        "size": [
+          4032,
+          2268
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      },
+      {
+        "id": 4048,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155143_0207_D.jpg",
+        "sha256": "21d7e77949154256cc722b7e54c9a47b939a786a2a96556e4f81167a07765b6b",
+        "cameraEN": [
+          669549.91,
+          6610673.64
+        ],
+        "relativeHeight": 114.6,
+        "absAlt": 147.463,
+        "gimbalYaw": -50.0,
+        "gimbalPitch": -20.8,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:51:43",
+        "size": [
+          2268,
+          4032
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      },
+      {
+        "id": 4047,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155039_0198_D.jpg",
+        "sha256": "5eb6ee0e40dbeeb61b2b76c46b41fe8cb69ba89f23c6356954a2f569ee910d47",
+        "cameraEN": [
+          669413.65,
+          6610672.52
+        ],
+        "relativeHeight": 33.8,
+        "absAlt": 66.663,
+        "gimbalYaw": -158.8,
+        "gimbalPitch": -23.9,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:50:39",
+        "size": [
+          2268,
+          4032
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      },
+      {
+        "id": 4046,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155014_0196_D.jpg",
+        "sha256": "13fbb7a1194cb429f74eac570e4b38306d03f5a53fb4a253eaab8d58dffde5fb",
+        "cameraEN": [
+          669403.5,
+          6610721.42
+        ],
+        "relativeHeight": 2.3,
+        "absAlt": 35.163,
+        "gimbalYaw": 164.8,
+        "gimbalPitch": -4.1,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:50:14",
+        "size": [
+          1646,
+          2926
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      },
+      {
+        "id": 4045,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020154948_0193_D.jpg",
+        "sha256": "4d9d916c6896ea2e3111c51e9bec4b038a5e7ed6d37ebf0260f9aba602e30a75",
+        "cameraEN": [
+          669403.49,
+          6610727.31
+        ],
+        "relativeHeight": 47.0,
+        "absAlt": 79.863,
+        "gimbalYaw": 164.7,
+        "gimbalPitch": -59.9,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:49:48",
+        "size": [
+          2150,
+          3822
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      },
+      {
+        "id": 4002,
+        "url": "https://tjustagolf.se/wp-content/uploads/2025/10/DJI_20251020155157_0208_D.jpg",
+        "sha256": "ab92ec5f3efc4f397a6a1252f57bc66c36f9661512b16c2248db856b61b20de9",
+        "cameraEN": [
+          669538.73,
+          6610671.99
+        ],
+        "relativeHeight": 101.6,
+        "absAlt": 134.463,
+        "gimbalYaw": -124.0,
+        "gimbalPitch": -16.2,
+        "gimbalRoll": 0.0,
+        "date": "2025:10:20 15:51:57",
+        "size": [
+          4032,
+          2268
+        ],
+        "focal35": 24.0,
+        "rated": "Normal"
+      }
+    ],
+    "imagePairChecks": [
+      {
+        "pair": [
+          11369,
+          4048
+        ],
+        "distinctMatches": 1721,
+        "validationCount": 317,
+        "heldoutInliers": 277,
+        "medianSampsonPx": 0.485235866618949
+      },
+      {
+        "pair": [
+          11369,
+          4002
+        ],
+        "distinctMatches": 284,
+        "validationCount": 50,
+        "heldoutInliers": 48,
+        "medianSampsonPx": 0.23286273729860107
+      },
+      {
+        "pair": [
+          4047,
+          4002
+        ],
+        "distinctMatches": 12,
+        "validationCount": 1,
+        "heldoutInliers": 0,
+        "medianSampsonPx": 680.4608215044734
+      }
+    ],
+    "groundControls": [
+      {
+        "group": "bridge",
+        "name": "south-east threshold centre",
+        "photoPoint": [
+          2214.7,
+          1742.2
+        ],
+        "epsg3006": [
+          669391.07,
+          6610810.89
+        ],
+        "tiesWithin150Pixels": 29
+      },
+      {
+        "group": "bridge",
+        "name": "north-west threshold centre",
+        "photoPoint": [
+          2283.0,
+          1695.7
+        ],
+        "epsg3006": [
+          669389.11,
+          6610820.54
+        ],
+        "tiesWithin150Pixels": 35
+      },
+      {
+        "group": "island",
+        "name": "north tip",
+        "photoPoint": [
+          1330.4,
+          1789.9
+        ],
+        "epsg3006": [
+          669355.18,
+          6610756.79
+        ],
+        "tiesWithin150Pixels": 0
+      },
+      {
+        "group": "island",
+        "name": "south tip",
+        "photoPoint": [
+          1025.5,
+          1939.6
+        ],
+        "epsg3006": [
+          669358.57,
+          6610732.5
+        ],
+        "tiesWithin150Pixels": 0
+      },
+      {
+        "group": "track",
+        "name": "bend by tee centreline",
+        "photoPoint": [
+          468.5,
+          2026.8
+        ],
+        "epsg3006": [
+          669345.89,
+          6610702.32
+        ],
+        "tiesWithin150Pixels": 0
+      },
+      {
+        "group": "rough-islet",
+        "name": "southern island top edge",
+        "photoPoint": [
+          258.4,
+          2009.9
+        ],
+        "epsg3006": [
+          669331.43,
+          6610693.21
+        ],
+        "tiesWithin150Pixels": 0
+      },
+      {
+        "group": "tee",
+        "name": "pad centre",
+        "photoPoint": [
+          541.7,
+          1891.0
+        ],
+        "epsg3006": [
+          669334.11,
+          6610708.75
+        ],
+        "tiesWithin150Pixels": 0
+      },
+      {
+        "group": "fairway-east",
+        "name": "west shoulder of neighbouring striped patch",
+        "photoPoint": [
+          1824.7,
+          1716.4
+        ],
+        "epsg3006": [
+          669366.79,
+          6610792.86
+        ],
+        "tiesWithin150Pixels": 0
+      }
+    ],
+    "limit": "The 11369/4002 camera stations were just 0.31 m apart in 3D. The 17.41 m 11369/4048 pair has strong real multiview correspondences, but only two ends of the same bridge among the eight established October geodetic controls had nearby independently matched features. Their spatial distribution cannot check a multi-hectare absolute height reconstruction. For 4047/4002 the camera-centre baseline was ~142 m, yet the 12 unique mutual feature matches yielded one held spatial match and zero epipolar inliers. No club photograph provided a validated canopy-height surface."
+  }
+}

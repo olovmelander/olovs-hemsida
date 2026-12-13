@@ -1,0 +1,206 @@
+{
+  "ground": "tjusta",
+  "served": {
+    "candidateDigest": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "rendererBuild": "ad84bfdfc3434d51eea48bb3b37efb0d4c3822ff23fe9a960cd7efd7f13f4653",
+    "base": "http://127.0.0.1:52760/"
+  },
+  "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "method": "Recreate both signed cameras. Bisect tree visibility, sun shadows and the snow slope response on the actual native renderer. Count pixels whose largest absolute RGB change exceeds 10 compared with an immediate repeat. Coordinates are native game pixels.",
+  "snowSlopeControl": {
+    "file": "main-Dr1WMVeo.js",
+    "original": "9c5b689814bdeca0823ca9f9b447da3db19fc911bda86629cd60cce59f1b504e",
+    "modified": "6fa5659f0d6734a8df355131ca795ebf04f8b6953b03d390919282bba3ee2d56",
+    "originalSlope": [
+      0.6,
+      0.86
+    ],
+    "testSlope": [
+      -1,
+      -0.999
+    ]
+  },
+  "regions": [
+    {
+      "scene": "winter-campus",
+      "region": "campus smudge",
+      "box": [
+        60,
+        230,
+        101,
+        291
+      ],
+      "pixels": 2501,
+      "signedCamera": {
+        "pos": [
+          -48.1503196405098,
+          68.2655492560297,
+          -165.12962242016215
+        ],
+        "look": [
+          -8.74,
+          26.128700000000006,
+          -93.13000000000001
+        ]
+      },
+      "imageHashes": [
+        "db55ac11f559c60211c7063df029c9dc1e1a19ec98b015906632e4e1d447ea7a",
+        "febba6efcd7d6c4d60963e73fcdc9bfa21e8a417268da40259e844494f664ce8",
+        "74ef44e72fdb13fa45ab43892e2d043262b8c3a6e3e258072078c7cd12ca6a87",
+        "7cad87b2e39f8c6cb4739e4407d18891bc81810606859972e0a8c37921c50b98",
+        "038dac6232ef128e7a12460c611f2982a1007a2ce672bb368d77f202c10714ec",
+        "9d5244f33d053d1f8adfed90e7b8d148461817bec3c329337d3dbbafc555d552"
+      ],
+      "luminanceCorrelationToArchivedPicture": 0.993,
+      "unchangedCameraRepeat": 24,
+      "trees": 427,
+      "sunAfterTrees": 647,
+      "snowSlopeAfterTreesAndSun": 696
+    },
+    {
+      "scene": "winter-play",
+      "region": "left whole",
+      "box": [
+        0,
+        320,
+        161,
+        361
+      ],
+      "pixels": 6601,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "imageHashes": [
+        "bd19f7331f871b16e61a0eb30bf1e4323f656d79d180b6b39c40d57f68d0256f",
+        "326686f4fbfe59f9da52d5e7451bc2bb3553e28313680b2308ef4b757d517bdc",
+        "7f96ff2e0c7b9b7e81bebef6a90f6357bf5566a56999cca8a8319352861d0a00",
+        "211837737a1b82642543e4db75c31cf8975aea7a3d34244ebed6d4917f176860",
+        "434f3e2baa66d92ce3c3d0cc26373ad5562c34a2a53465b2797a9d2514a50aba",
+        "32421a7b48f09a50ad240674070d9c10e312b94f140289daa0fb2ca129752e2b"
+      ],
+      "luminanceCorrelationToArchivedPicture": 0.9966,
+      "unchangedCameraRepeat": 66,
+      "trees": 3432,
+      "sunAfterTrees": 0,
+      "snowSlopeAfterTreesAndSun": 2159
+    },
+    {
+      "scene": "winter-play",
+      "region": "left outer",
+      "box": [
+        0,
+        320,
+        41,
+        331
+      ],
+      "pixels": 451,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "imageHashes": [
+        "bd19f7331f871b16e61a0eb30bf1e4323f656d79d180b6b39c40d57f68d0256f",
+        "326686f4fbfe59f9da52d5e7451bc2bb3553e28313680b2308ef4b757d517bdc",
+        "7f96ff2e0c7b9b7e81bebef6a90f6357bf5566a56999cca8a8319352861d0a00",
+        "211837737a1b82642543e4db75c31cf8975aea7a3d34244ebed6d4917f176860",
+        "434f3e2baa66d92ce3c3d0cc26373ad5562c34a2a53465b2797a9d2514a50aba",
+        "32421a7b48f09a50ad240674070d9c10e312b94f140289daa0fb2ca129752e2b"
+      ],
+      "luminanceCorrelationToArchivedPicture": 0.9967,
+      "unchangedCameraRepeat": 0,
+      "trees": 307,
+      "sunAfterTrees": 0,
+      "snowSlopeAfterTreesAndSun": 386
+    },
+    {
+      "scene": "winter-play",
+      "region": "left inner",
+      "box": [
+        95,
+        340,
+        151,
+        361
+      ],
+      "pixels": 1176,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "imageHashes": [
+        "bd19f7331f871b16e61a0eb30bf1e4323f656d79d180b6b39c40d57f68d0256f",
+        "326686f4fbfe59f9da52d5e7451bc2bb3553e28313680b2308ef4b757d517bdc",
+        "7f96ff2e0c7b9b7e81bebef6a90f6357bf5566a56999cca8a8319352861d0a00",
+        "211837737a1b82642543e4db75c31cf8975aea7a3d34244ebed6d4917f176860",
+        "434f3e2baa66d92ce3c3d0cc26373ad5562c34a2a53465b2797a9d2514a50aba",
+        "32421a7b48f09a50ad240674070d9c10e312b94f140289daa0fb2ca129752e2b"
+      ],
+      "luminanceCorrelationToArchivedPicture": 0.9972,
+      "unchangedCameraRepeat": 1,
+      "trees": 302,
+      "sunAfterTrees": 0,
+      "snowSlopeAfterTreesAndSun": 898
+    },
+    {
+      "scene": "winter-play",
+      "region": "right",
+      "box": [
+        1190,
+        335,
+        1261,
+        346
+      ],
+      "pixels": 781,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "imageHashes": [
+        "bd19f7331f871b16e61a0eb30bf1e4323f656d79d180b6b39c40d57f68d0256f",
+        "326686f4fbfe59f9da52d5e7451bc2bb3553e28313680b2308ef4b757d517bdc",
+        "7f96ff2e0c7b9b7e81bebef6a90f6357bf5566a56999cca8a8319352861d0a00",
+        "211837737a1b82642543e4db75c31cf8975aea7a3d34244ebed6d4917f176860",
+        "434f3e2baa66d92ce3c3d0cc26373ad5562c34a2a53465b2797a9d2514a50aba",
+        "32421a7b48f09a50ad240674070d9c10e312b94f140289daa0fb2ca129752e2b"
+      ],
+      "luminanceCorrelationToArchivedPicture": 0.9938,
+      "unchangedCameraRepeat": 0,
+      "trees": 0,
+      "sunAfterTrees": 0,
+      "snowSlopeAfterTreesAndSun": 498
+    }
+  ]
+}

@@ -11,9 +11,10 @@ every traced ring that is recorded (`ring-review.mjs`), the first pictures befor
 and a rehearsal of CI in a clean worktree before the pull request. Each ground has a
 walkthrough (`node tools/course-walkthrough.mjs --ground <id>`): its numbers are generated,
 its known faults are written by hand, and a test fails when it is stale. Start an upgrade
-there. Bro Hof (24 November) is the first ground built this way; see
-[its walkthrough](docs/courses/bro-hof-walkthrough.md); Tjusta (26 November) is the second, and the first
-with no club hole map ([its walkthrough](docs/courses/tjusta-walkthrough.md)). Since 25 November the steps are tools
+there. Bro Hof was the first ground built this way on 24 November. [Bro Hof walkthrough](docs/courses/bro-hof-walkthrough.md)
+Tjusta followed on 26 November. The club's 18-hole map and a current competition scorecard
+with both tee lengths and all stroke indexes were recovered on 6 December. [Tjusta source records](tjustabuild/reference/club-archive-2026-12-06.json)
+Since 25 November the steps are tools
 in the repository: `tools/course-rebuild.mjs --ground <id>` runs them in their one order
 (`--dry-run` lists them), a ground's hand-chosen facts live in its card
 (`course-workflows/<id>/ground.json`, held to every table by `ground-card.mjs --check`), a
@@ -21,15 +22,17 @@ second reviewer looks at the rings blind (`.claude/agents/ring-reviewer.md`; its
 `deck-ground.mjs` measures the terrain under every tee deck and bunker, `audit-sand.py` reads
 the photo round every hole against the model's sand (and, with an older photo, says which
 bunkers were built since: together the ground's age, hole by hole), `tools/rounds-evidence.mjs`
-reads where golfers really tee off and putt from an extract only the owner may make, and a
-course is released on the reviewer's verdict alone (the owner's decision, 27 November): every
-hole drawn in both modes (`tools/course-review-pictures.mjs`), looked at blind by
+reads where golfers really tee off and putt from an extract only the owner may make. The
+blind reviewer's verdict decides visual admission (the owner's decision of 27 November).
+A retained tree-placement gate also applies at final release. Every hole is drawn in both modes (`tools/course-review-pictures.mjs`), looked at blind by
 `.claude/agents/course-reviewer.md` run as its own Claude outside the repository
 (`tools/course-review-run.mjs`: no CLAUDE.md or memory reaches it; its doubts bind), recorded and admitted by
 `packages/course-workflow/visual-review.mjs`; never write an acceptance in the owner's name.
 The owner's own page (`tools/course-review-page.mjs`) stays theirs to use. Begin a sitting with `node tools/course-doctor.mjs --ground
 <id>` (every record of the ground, sorted into broken, to do, the owner's and known), or hand
-the work to `.claude/agents/course-builder.md`. Never import a gallery or poster tool to read
+the work to `.claude/agents/course-builder.md`. For a tracing update, use
+`node tools/course-doctor.mjs --ground <id> --ready outlines`. Use `--ready reference`
+to see the first blocking stage and the supporting evidence for each finding. Never import a gallery or poster tool to read
 its table: importing one starts a browser. Since the review of 27 November
 ([what building the courses taught](docs/pipeline-v2-lessons.md): where the time of nine
 sessions went, and what is still heavier than it earns) a look is kept ring by ring and photo by
@@ -76,6 +79,13 @@ this guide or the current production workflow.
   brings a tree off the corridor that near, so those views still switch nothing. A
   Hero-to-Full band by pixels inside the corridor was tried the same day and
   removed: it drew two thirds of a tee view's Hero trees as Full.
+  Since 13 December a wood's fill is never Hero by its place: a reviewed stand's
+  representatives (`canopyFill`, the many trees that draw a wood to its measured
+  cover; only Tjusta has them) draw as band B's Full model inside band A too,
+  and a tree measured one by one keeps Hero (`standFillBands`,
+  `?fillbands=before`). As Hero they doubled a wooded hole's frame. It is place
+  and what the tree is, fixed for the visit; see
+  [the wood's fill](docs/tree-fill-tier-2026-12-13.md).
   The catalogue is the realistic one (owner request, 4 November; `?treeset=v1`
   is the painted before), and Visby has its own of each, for its coastal pine.
   Low quality
@@ -302,7 +312,16 @@ land cover's WATER class is a colour verdict: never paint from it. See
   [the tree placement workflow](docs/tree-placement-workflow.md). Species is measured
   there too (its "Species" section): Naturvårdsverket's NMD2023 species map, kept in git
   for every ground, and Lantmäteriet's photo-matched surface model, both allowed by the
-  owner on 25 November 2026; Skogsstyrelsen data is still never used.
+  owner on 25 November 2026; Skogsstyrelsen data is still never used. Dense forest is drawn
+  by rule and judged as forest, by its cover, height and edge, never tree by tree, and ground
+  logged since the laser scan is marked uncertain and not counted (owner, 7 December 2026;
+  `--stage woods`, the rule in the ground's `trees.json`). Fix that rule on ground whose state
+  a person named, never on a tree score. Single trees outside dense forest are still traced
+  and counted one by one, at the unchanged 90%.
+  Tree work uses free sources only. Each ground rebuild checks free Sentinel-2 L2A for possible woodland change since its newest
+  dated Lantmäteriet photo. Use repeated signals to prioritise a look near play. The laser and
+  dated course evidence determine any edits to trees, woodland outlines or scoring masks.
+  Record the decision separately after inspecting both game views from the hole.
 
 ## Rendering and performance verification
 

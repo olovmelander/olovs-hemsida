@@ -1,13 +1,17 @@
-"""Photo-fit regressions on synthetic geometry with metre coordinates and unsigned RGBI."""
+"""Photo-fit regressions using synthetic RGBI and a labelled copy of a measured Bro Hof bank."""
+import hashlib
+import importlib.util
 import json
-import unittest
 from pathlib import Path
+import tempfile
+import unittest
 
 import numpy as np
+from shapely.affinity import translate
 from shapely.geometry import LineString, Point, Polygon, box, shape
 
 import turf_tracing as tt
-from fairway_edge_fit import fit_edge, fit_reviewed_outline, seed_hash, splice_reviewed_outline, validate_decisions, validate_perimeter_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_perimeter_comparison
 
 
 class Photo:
@@ -23,6 +27,51 @@ class Photo:
 
 
 class FitTests(unittest.TestCase):
+    def test_local_green_repair_requires_both_dated_sources_and_the_exact_joins(self):
+        path = Path(__file__).with_name('trace-course-surfaces.py')
+        spec = importlib.util.spec_from_file_location('course_surface_test', path)
+        tracer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tracer)
+        seed = Polygon([(0, 0), (12, 0), (12, 12), (0, 12)])
+        original = tt.clean_rings(seed)[0]
+        a, b = original[0], original[1]
+        towards = seed.centroid
+        mid = [(a[0] + b[0] + towards.x) / 3, (a[1] + b[1] + towards.y) / 3]
+        points = [a, mid, b]
+        window = list(LineString(points).envelope.buffer(0.1, join_style=2).exterior.coords)
+        with tempfile.TemporaryDirectory() as tmp:
+            comparison = Path(tmp) / 'comparison.tif'
+            comparison.write_bytes(b'independent spring image')
+            primary = dict(captured='2025-06-14', tile='primary.tif', sha256='a'*64)
+            older = dict(captured='2023-05-10', tile=comparison.name, sha256=tracer.sha(comparison))
+            cfg = {'imagery': {'captured': primary['captured']},
+                   'reviewComparisons': {'spring': {'captured': older['captured'], 'rasters': [str(comparison)]}}}
+            review = dict(id='sample-west', reviewer='independent reader', reason='two distinct photographed cuts',
+                          seedSha256=seed_hash(seed), primary=primary, comparison=older, points=points,
+                          uncertaintyMetres=0.25, window=window)
+            def repaired(observation, poly=seed):
+                return tracer.reviewed_green_arc(observation, poly, cfg, {primary['tile']: primary['sha256']})
+            self.assertTrue(seed.covers(repaired(review)))
+            with self.assertRaisesRegex(ValueError, 'seed changed'):
+                repaired(review, translate(seed, xoff=0.1))
+            for changes, error in [
+                    ({'primary': {**primary, 'sha256': 'b'*64}}, 'primary photo'),
+                    ({'comparison': {**older, 'sha256': 'c'*64}}, 'comparison photo'),
+                    ({'points': [[a[0]+0.01, a[1]], mid, b]}, 'both original vertices'),
+                    ({'points': [b, mid, a]}, 'broke the green'),
+                    ({'window': list(box(20, 20, 30, 30).exterior.coords)}, 'outside its photographed window')]:
+                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                    repaired({**review, **changes})
+
+    def test_one_missing_component_does_not_transfer_its_id_to_the_next_fairway(self):
+        pieces = {'04-1': (4, box(0, 0, 10, 10), 'a'), '04-2': (4, box(20, 0, 80, 20), 'b')}
+        seen = {}
+        self.assertEqual(match_fairway_footprint(box(19, -1, 80, 20), 4, pieces, seen), '04-2')
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            match_fairway_footprint(box(20, 0, 79, 20), 4, pieces, seen)
+        with self.assertRaisesRegex(ValueError, 'review'):
+            match_fairway_footprint(box(20, 0, 80, 20), 7, pieces, {})
+
     def test_reacquire_a_rounded_terminal_without_moving_the_other_end(self):
         class TexturedPhoto(Photo):
             def read(self, *args):
@@ -90,7 +139,23 @@ class FitTests(unittest.TestCase):
         measured_side = box(0, -2, 15.29, 12)
         self.assertLess(repaired.symmetric_difference(observed).intersection(measured_side).area, 1e-12)
 
-    def test_perimeter_comparison_requires_its_registered_date_and_actual_bytes(self):
+    def test_terminal_preserves_the_other_banks_and_rejects_bad_landmarks(self):
+        seed = Polygon([(0, 0), (50, 0), (70, -5), (140, 0), (140, 40), (85, 39), (10, 40)])
+        observation = {'points': [(115, -3), (110, 20), (117, 50)], 'reason': 'the rear band surrounds the green',
+                       'reviewer': 'test', 'playingSide': (50, 20), 'excludedSide': (130, 20),
+                       'boundaryInterpretationUncertaintyMetres': 1.5}
+        result = cut_reviewed_terminal(seed, observation, Photo())
+        self.assertTrue(result.contains(Point(50, 20)))
+        self.assertFalse(result.covers(Point(130, 20)))
+        control = box(-10, -10, 65, 50)
+        self.assertEqual(seed.intersection(control), result.intersection(control))
+        for bad in [{'excludedSide': (90, 20)}, {'playingSide': (200, 200)}, {'points': [(85, -8), (90, 1), (88, 3)]}]:
+            with self.assertRaisesRegex(ValueError, 'landmarks'):
+                cut_reviewed_terminal(seed, {**observation, **bad}, Photo())
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            cut_reviewed_terminal(seed, observation, Photo(no_data=True))
+
+    def test_terminal_comparison_requires_its_registered_date_and_actual_bytes(self):
         flight = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'rasters': ['private/2019.tif']}
         check = {'sourceId': 'older-flight', 'captured': '2019-07-20', 'path': 'private/2019.tif', 'sha256': 'a' * 64}
         digest = {'private/2019.tif': 'a' * 64}.__getitem__
@@ -101,24 +166,44 @@ class FitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'comparison flight'):
             validate_perimeter_comparison(check, [flight], check['captured'], digest)
 
-    def test_labelled_stadium_one_splice_preserves_the_measured_bank(self):
+    def test_labelled_stadium_1_copy_retains_its_other_banks(self):
+        # The four stations were surveyed blind to this fault injection on 2025-06-14.
+        # Running from a checkout with the private tile also verifies its bytes and actual coverage.
         mapping = Path(__file__).resolve().parents[3] / 'brohofbuild/mapping'
         survey = json.loads((mapping / 'fairway-edges.json').read_text(encoding='utf8'))
         arc = next(a for a in survey['arcs'] if a['id'] == '1-east-open')
-        surfaces = json.loads((mapping / 'playing-surfaces.geojson').read_text(encoding='utf8'))
-        original = shape(next(f['geometry'] for f in surfaces['features'] if f['id'] == arc['featureId']))
+        features = json.loads((mapping / 'playing-surfaces.geojson').read_text(encoding='utf8'))['features']
+        original = shape(next(f['geometry'] for f in features if f['id'] == arc['featureId']))
         stations = [(s['cut'], s['station']) for s in arc['stations']]
         band = Polygon([(x - 5, y) for x, y in stations] + [(x + 7, y) for x, y in reversed(stations)])
         padded = original.union(band)
+        observation = {'sourceId': survey['sourceId'], 'captured': survey['captured'], 'tile': arc['tile'],
+                       'sha256': survey['sources'][arc['tile']], 'seedSha256': seed_hash(padded),
+                       'reviewer': 'labelled method control', 'reason': '7 m artificial extension on a copy',
+                       'boundaryInterpretationUncertaintyMetres': 1, 'playingSide': (648832, 6598320),
+                       'excludedSide': (648842, 6598320), 'points': [(stations[0][0] + 10, stations[0][1] - .5),
+                                                                    *stations, (stations[-1][0] + 10, stations[-1][1] + .5)]}
+        photo = Photo()
+        tile_path = Path('brohofbuild/cache/ortho/2025') / arc['tile']
+        if tile_path.exists():
+            with tile_path.open('rb') as raster:
+                self.assertEqual(hashlib.file_digest(raster, 'sha256').hexdigest(), observation['sha256'])
+            photo = tt.Imagery([tile_path])
+        validate_decisions([observation], padded, survey['sourceId'], survey['captured'], survey['sources'])
+        with self.assertRaisesRegex(ValueError, 'seed changed'):
+            validate_decisions([observation], translate(padded, xoff=.1), survey['sourceId'], survey['captured'], survey['sources'])
+        window = box(648800, 6598320, 648880, 6598350)
         with self.assertRaisesRegex(ValueError, 'unsupported'):
-            splice_reviewed_outline(padded, original, box(648800, 6598320, 648880, 6598350), arc['limitMetres'])
-        local = box(*band.buffer(1).bounds)
-        restored = splice_reviewed_outline(padded, original, local, arc['limitMetres'])
-        self.assertLess(restored.symmetric_difference(original).area, 1e-7)
-        self.assertLess(restored.hausdorff_distance(original), 1e-8)
+            splice_reviewed_outline(original, padded, window, arc['limitMetres'])
+        self.assertTrue(splice_reviewed_outline(original, original, window, arc['limitMetres']).equals_exact(original, 0))
+        repaired = cut_reviewed_terminal(padded, observation, photo)
+        control = box(648819, 6598300, 648869, 6598350)
+        self.assertTrue(original.difference(control).equals(repaired.difference(control)))
         for x, y in stations:
-            line = LineString([(x - 10, y), (x + 12, y)])
-            self.assertLessEqual(abs(restored.intersection(line).bounds[2] - x), arc['limitMetres'])
+            transect = LineString([(x - 10, y), (x + 12, y)])
+            self.assertLessEqual(abs(original.intersection(transect).bounds[2] - x), arc['limitMetres'])
+            self.assertAlmostEqual(padded.intersection(transect).bounds[2] - x, 7)
+            self.assertLess(abs(repaired.intersection(transect).bounds[2] - x), .01)
 
     def test_interior_bite_and_protected_strip(self):
         bitten = Polygon([(0, 0), (140, 0), (140, 40), (92, 40), (80, 36), (74, 29),
@@ -150,6 +235,26 @@ class FitTests(unittest.TestCase):
         self.assertLess(restored.exterior.distance(Point(70, 40)), 1)
         unreadable, _ = fit_edge(seed, Photo(no_data=True), reviewed=[guide])
         self.assertEqual(unreadable.exterior.distance(Point(70, 40)), 7)
+
+
+    def test_labelled_stadium_one_splice_preserves_the_measured_bank(self):
+        mapping = Path(__file__).resolve().parents[3] / 'brohofbuild/mapping'
+        survey = json.loads((mapping / 'fairway-edges.json').read_text(encoding='utf8'))
+        arc = next(a for a in survey['arcs'] if a['id'] == '1-east-open')
+        surfaces = json.loads((mapping / 'playing-surfaces.geojson').read_text(encoding='utf8'))
+        original = shape(next(f['geometry'] for f in surfaces['features'] if f['id'] == arc['featureId']))
+        stations = [(s['cut'], s['station']) for s in arc['stations']]
+        band = Polygon([(x - 5, y) for x, y in stations] + [(x + 7, y) for x, y in reversed(stations)])
+        padded = original.union(band)
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            splice_reviewed_outline(padded, original, box(648800, 6598320, 648880, 6598350), arc['limitMetres'])
+        local = box(*band.buffer(1).bounds)
+        restored = splice_reviewed_outline(padded, original, local, arc['limitMetres'])
+        self.assertLess(restored.symmetric_difference(original).area, 1e-7)
+        self.assertLess(restored.hausdorff_distance(original), 1e-8)
+        for x, y in stations:
+            line = LineString([(x - 10, y), (x + 12, y)])
+            self.assertLessEqual(abs(restored.intersection(line).bounds[2] - x), arc['limitMetres'])
 
 
 if __name__ == '__main__':

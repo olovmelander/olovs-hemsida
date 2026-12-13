@@ -20,6 +20,10 @@ export const groundAppearance = Object.freeze({
   palette: Object.freeze({ sand: 0xaa9d94 }),
 });
 
+/* The reviewed vegetation supplies both height and crown radius. Keep the
+   same crown widths in the map, the detailed view and its shot obstacles. */
+export const useMeasuredCrownWidths = true;
+
 /* THE TREES. The first generation's crowns are untyped. On the leafless April 2021 photo the woods the
    holes run through are dark and green, so conifers: spruce on the slopes and in the big wood between
    the two halves, pine on the rock knolls. The bare crowns stand round the farm, along the ditches and

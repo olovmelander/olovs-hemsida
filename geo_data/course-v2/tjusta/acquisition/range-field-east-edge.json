@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "feature": "driving-range",
+  "reviewed": "2026-12-12",
+  "crs": "EPSG:3006",
+  "source": "Lantmateriet orthophotos at native acquisition resolution, with the April 2021 laser canopy model as a check on where trees stand.",
+  "flights": {
+    "2021-04-18": {
+      "file": "2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+    },
+    "2025-06-14": {
+      "file": "2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+    }
+  },
+  "observation": "The earlier east side of the field was four straight corners. It ran through a rocky knoll with trees that stands in the field's south-east part, across the west edge of the short-game turf (which has its own surface and mowing), and under the first trees of the wood at the north-east corner. On both photos the close-mown range turf ends against the knoll's unmown skirt, against the short-game turf's own cut and against the rough under the wood. Ten standing trees, 3 m and taller in the laser, stood inside the old outline and so were never drawn.",
+  "method": "Read the mown edge by eye on national-grid crops of both flights at 0.125 m a pixel with a 10 m grid (the tree pipeline's native mosaics of the same flights), from the retained south-east corner round the knoll and north to the retained north-east join. An automatic move of each read point onto the green/not-green step across it on the April photo was tried and not applied: bare-crown shadows left 8 of 37 points clear and moved others by up to 2.75 m. The line as read is used, corrected at the three places two blind looks named (independentCheck): a tongue of turf between a crown and the knoll's rim, the knoll's south rim on close-ups at 0.04 m a pixel, and one corner by a crown. The ten unaffected original corners and the measured west edge are kept exactly.",
+  "precisionMetres": {
+    "open": 1,
+    "inShadowAtTheWood": 1.5,
+    "underTheKnollsBroadleafCrowns": 3
+  },
+  "replacedCorners": [
+    [
+      669082,
+      6611600
+    ],
+    [
+      669052,
+      6611640
+    ],
+    [
+      669038,
+      6611662
+    ],
+    [
+      668998,
+      6611680
+    ]
+  ],
+  "retainedSouthEastJoin": [
+    669088,
+    6611560
+  ],
+  "retainedNorthJoin": [
+    668955,
+    6611726
+  ],
+  "tracedEdge": [
+    [
+      669088.12,
+      6611588.76
+    ],
+    [
+      669085.2,
+      6611588.76
+    ],
+    [
+      669082.52,
+      6611589
+    ],
+    [
+      669080,
+      6611589.6
+    ],
+    [
+      669076,
+      6611591.2
+    ],
+    [
+      669073.12,
+      6611593.04
+    ],
+    [
+      669070.4,
+      6611595.2
+    ],
+    [
+      669068,
+      6611597.28
+    ],
+    [
+      669065.63,
+      6611600.25
+    ],
+    [
+      669061.5,
+      6611602.8
+    ],
+    [
+      669060,
+      6611599.8
+    ],
+    [
+      669058.13,
+      6611598
+    ],
+    [
+      669052.5,
+      6611596.5
+    ],
+    [
+      669048.13,
+      6611597.5
+    ],
+    [
+      669045,
+      6611600
+    ],
+    [
+      669043.13,
+      6611603.75
+    ],
+    [
+      669041.88,
+      6611608.75
+    ],
+    [
+      669040.63,
+      6611613.75
+    ],
+    [
+      669038.75,
+      6611618.75
+    ],
+    [
+      669035.63,
+      6611623.13
+    ],
+    [
+      669032.25,
+      6611627.25
+    ],
+    [
+      669033.5,
+      6611650
+    ],
+    [
+      669033.75,
+      6611658.13
+    ],
+    [
+      669029.38,
+      6611658.13
+    ],
+    [
+      669022.5,
+      6611659
+    ],
+    [
+      669015,
+      6611660
+    ],
+    [
+      669007.5,
+      6611661
+    ],
+    [
+      669000,
+      6611662.25
+    ],
+    [
+      668993.75,
+      6611663.75
+    ],
+    [
+      668989.38,
+      6611666.25
+    ],
+    [
+      668986.5,
+      6611670
+    ],
+    [
+      668984.38,
+      6611675
+    ],
+    [
+      668981.88,
+      6611680
+    ],
+    [
+      668978.75,
+      6611685
+    ],
+    [
+      668975.63,
+      6611690.63
+    ],
+    [
+      668972.75,
+      6611697.5
+    ],
+    [
+      668970.88,
+      6611703.75
+    ],
+    [
+      668969,
+      6611710.63
+    ],
+    [
+      668966.25,
+      6611716.88
+    ],
+    [
+      668963.13,
+      6611721.88
+    ],
+    [
+      668958.75,
+      6611725.63
+    ]
+  ],
+  "oldRangeSquareMetres": 30562.02,
+  "correctedRangeSquareMetres": 28174.3,
+  "oldVertices": 22,
+  "correctedVertices": 59,
+  "trees": {
+    "population": "the reviewed candidate table of the private stage with ground SHA-256 9728357209dd8cd2912c8afb0ecf2f526adbaecb72642d08d2368a48f5c4785f",
+    "crownsWithheldForStandingOnTheOldField": 13,
+    "nowOutsideTheTracedEdge": [
+      {
+        "id": "tree-tjusta-017904",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          668979.87,
+          6611689.09
+        ],
+        "heightMetres": 19.5,
+        "outsideTracedEdgeMetres": 3
+      },
+      {
+        "id": "tree-tjusta-029447",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669056.25,
+          6611604.83
+        ],
+        "heightMetres": 12.7,
+        "outsideTracedEdgeMetres": 5.6
+      },
+      {
+        "id": "tree-tjusta-029449",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669052.24,
+          6611600.37
+        ],
+        "heightMetres": 12.8,
+        "outsideTracedEdgeMetres": 3.7
+      },
+      {
+        "id": "tree-tjusta-030034",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669050.21,
+          6611606.13
+        ],
+        "heightMetres": 12.4,
+        "outsideTracedEdgeMetres": 7.4
+      },
+      {
+        "id": "tree-tjusta-031495",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669060.8,
+          6611609.05
+        ],
+        "heightMetres": 11,
+        "outsideTracedEdgeMetres": 6.3
+      },
+      {
+        "id": "tree-tjusta-031745",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669050.26,
+          6611612.63
+        ],
+        "heightMetres": 9.9,
+        "outsideTracedEdgeMetres": 9.1
+      },
+      {
+        "id": "tree-tjusta-032447",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          668990.53,
+          6611672.73
+        ],
+        "heightMetres": 9.1,
+        "outsideTracedEdgeMetres": 4.8
+      },
+      {
+        "id": "tree-tjusta-033438",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          668993.73,
+          6611666.55
+        ],
+        "heightMetres": 7.3,
+        "outsideTracedEdgeMetres": 2.4
+      },
+      {
+        "id": "tree-tjusta-034560",
+        "judgedStandingByTwoBlindReaders": false,
+        "eastingNorthing": [
+          668983.68,
+          6611679.56
+        ],
+        "heightMetres": 5.2,
+        "outsideTracedEdgeMetres": 1.4
+      },
+      {
+        "id": "tree-tjusta-034669",
+        "judgedStandingByTwoBlindReaders": false,
+        "eastingNorthing": [
+          668998.32,
+          6611676.93
+        ],
+        "heightMetres": 4.5,
+        "outsideTracedEdgeMetres": 13.6
+      },
+      {
+        "id": "tree-tjusta-034683",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669071.86,
+          6611606.11
+        ],
+        "heightMetres": 4.6,
+        "outsideTracedEdgeMetres": 8.6
+      },
+      {
+        "id": "tree-tjusta-037126",
+        "judgedStandingByTwoBlindReaders": true,
+        "eastingNorthing": [
+          669048.04,
+          6611616.86
+        ],
+        "heightMetres": 9.8,
+        "outsideTracedEdgeMetres": 8
+      }
+    ],
+    "stillInsideTheTracedEdge": [
+      {
+        "id": "tree-tjusta-033252",
+        "eastingNorthing": [
+          668874.22,
+          6611628.67
+        ],
+        "heightMetres": 8.5,
+        "insideTracedEdgeMetres": 8.3
+      }
+    ],
+    "drawnTreesInsideTheTracedEdge": 0
+  },
+  "independentCheck": {
+    "firstLook": {
+      "reader": "Claude Fable 5.2 as the ring-reviewer agent, blind, on 12 December 2026. It was given eight sheets (two crops at 0.125 m a pixel on the April 2021 and June 2025 photos, each with the grid only and with the traced line) and a one-page key. It saw no trees, no laser, no earlier outline and none of this record.",
+      "tracedLineReviewed": "the line as first read, before the correction of doubt 2",
+      "agrees": "Within about 1 m of the turf's edge on the leaf-off photo at the knoll's west tip and along its south rim, and at the wood along the top edge, round the corner, down the side from N 6611697 to N 6611666 and along the whole south edge of the short-game turf. Where the June photo shows the edge it is in the same place.",
+      "doubts": [
+        {
+          "where": "E 669059-669065, N 6611598-6611602",
+          "finding": "The line cut 2-4 m into what looks like the field's own turf: a wedge about 6 m long between the broadleaf crown and the knoll's unmown rim, green in April 2021 and pale in June 2025 as the field beside it is. Moderate confidence.",
+          "answer": "Corrected. The edge now runs up that tongue of turf to its tip at [669061.5, 6611602.8] and back down the crown's edge through [669060, 6611599.8]; the corner at [669062.5, 6611598.13] is gone. The second look below found the tip within about 0.3 m on both photos."
+        },
+        {
+          "where": "E 669088, N 6611560-6611590",
+          "finding": "The straight leg north from the south-east corner is not an edge of mowing on either photo. The same turf continues east of it: about 2.5 m to the row of range mats and 9-12 m to the gravel path.",
+          "answer": "Kept, and known. This leg closes the field toward the teeing ground and is the earlier reviewed footprint's, not a traced mowing edge: the photos show none to trace. The strip between it and the mats stays outside the field, as it was. No tree stands there."
+        },
+        {
+          "where": "E 669043-669058, N 6611596.5-6611605",
+          "finding": "Round the two broadleaf trees on the knoll's south-west shoulder the line follows the crown's outline, not a turf edge that can be seen: in June the crown covers the ground and in April the ground under the twigs is mottled.",
+          "answer": "A limit of the photos, stated in precisionMetres. The line is the crown's outline there; the trees' laser positions stand 3-10 m outside it."
+        },
+        {
+          "where": "E 669014.5-669024, N 6611654.5-6611659.5",
+          "finding": "Two dark heaps that are not turf lie on the field's side of the line on the June 2025 photo. They are not on the April 2021 photo.",
+          "answer": "Objects lying on the field in June 2025, not a boundary of mowing. The April 2021 laser found no crown there (its table starts at 1.65 m). The field is unchanged by them."
+        },
+        {
+          "where": "E 668965-668971, N 6611700-6611717",
+          "finding": "The edge is hidden by tree shadow on both photos. The line agrees to 1-1.5 m with a straight join of the edge seen above and below it, which is interpolation.",
+          "answer": "A limit of the photos. The April 2021 laser found no crown on the field's side of that stretch (its table starts at 1.65 m)."
+        },
+        {
+          "where": "E 669032-669034, N 6611627-6611658",
+          "finding": "The straight north-south leg runs inside a band 2.5-6 m wide between two mown areas, the field and the turf round the practice bunker. The photos do not settle which mowing owns the band.",
+          "answer": "The leg takes the short-game turf's own reviewed west edge (facility short-game-area), so the two mown surfaces meet without overlap (0.0 m² measured). Both sides are mown turf."
+        }
+      ]
+    },
+    "secondLook": {
+      "reader": "Claude Fable 5.2 as the ring-reviewer agent, blind, on 12 December 2026, a second sitting with no knowledge of the first. It was given four sheets (one 26 m by 22 m close-up at 0.04 m a pixel on the April 2021 and June 2025 photos, with the grid only and with the line as corrected after the first look) and a one-page key.",
+      "tracedLineReviewed": "the line after the correction of the first look's wedge, before the two corrections below",
+      "agrees": "The tip of the turf tongue at [669061.5, 6611602.8] is within about 0.3 m on both photos, and the rim from there to about E 669067 within about 0.5 m. No tree stem and no bush on the field's side on either photo.",
+      "doubts": [
+        {
+          "where": "E 669067.5-669074, N 6611593.6-6611598.7 (the knoll's south rim, to the close-up's edge)",
+          "finding": "The line ran 1-2 m too far out on both photos, leaving unmown ground on the field's side: pale straw in April 2021 (0.3 m at [669065.6, 6611600.2], 0.9 m at [669069, 6611597.5], 1.4 m at [669073.1, 6611594]) and long grass, perhaps with its shadow, in June 2025 (1.5-2 m).",
+          "answer": "Corrected along the whole south rim to E 669088, which the first look had passed at about 1 m on the smaller-scale sheets. The five rim corners are replaced by eight on the boundary both photos show: April's straw edge and June's turf edge lie 0.2-0.5 m apart on the close-ups and the line takes the middle. The line moved 0.6-1.4 m toward the field and the field shrank by about 20 m² there. The corrected rim was checked by the tracer on close-ups of both photos; it was not looked at blind again."
+        },
+        {
+          "where": "E 669048-669058, N 6611596.5-6611597.5 (under the broadleaf crowns west of the tongue)",
+          "finding": "Low confidence, April only: ground of the field's own tone runs 2.5-3.5 m north of the line under the bare twigs, with no edge visible at the line or beyond it. In June the crown hides it, except that about 1.3 m of pale mown turf shows beyond the line at the corner [669058.13, 6611596.88].",
+          "answer": "The corner is lifted 1.1 m to the crown's edge, [669058.13, 6611598]. The rest stays on the crown's outline: neither photo shows where the mowing ends under these crowns, and the nearest tree's laser position (tree-tjusta-029449, 12.8 m tall) is at N 6611600.4, so a line 2.5-3.5 m further north would take a standing tree into the field. The field may be up to about 3 m short under those crowns; precisionMetres says so."
+        }
+      ]
+    }
+  }
+}

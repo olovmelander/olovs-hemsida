@@ -18,18 +18,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { laserPartProblems } from './laser-parts.mjs';
 import { photoDetectProblems } from './photo-detect.mjs';
+import { woodsProblems } from './woods-rule.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const CONFIG_KIND = 'banvy-tree-pipeline-ground';
-export const DETECTORS = Object.freeze(['v2', 'typed', 'refined', 'fused']);
+export const DETECTORS = Object.freeze(['v2', 'typed', 'refined', 'fused', 'photo-presence']);
 export const configPath = groundId => `course-workflows/${groundId}/trees.json`;
 
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TOP_KEYS = ['$comment', 'schemaVersion', 'kind', 'groundId', 'courseSlugs', 'provider', 'reviewId', 'reviewDir', 'cacheDir', 'geometryDir',
   'window', 'laser', 'orthophotos', 'registration', 'published', 'playZone', 'rounds', 'activeRound', 'typeRule', 'holds', 'review',
-  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'photoDetect'];
+  'publication', 'ownerExceptions', 'pendingOwnerApprovals', 'ownerDecisions', 'historicalTreeAcceptance', 'photoDetect', 'woods'];
 
 class ConfigProblems {
   constructor() { this.list = []; }
@@ -185,12 +186,13 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     p.check(typeof r.sampleSuffix === 'string' && /^(-[a-z0-9]+)?$/.test(r.sampleSuffix) && !rounds.slice(0, i).some(o => o.sampleSuffix === r.sampleSuffix),
       `${label}.sampleSuffix must be '' or -<word>, unique per round`);
     p.check(DETECTORS.includes(r.detector), `${label}.detector must be one of ${DETECTORS.join(', ')}`);
+    if (r.detector === 'photo-presence') p.check(rounds.find(o => o.id === r.startFrom)?.detector === 'typed', `${label}.startFrom must name an earlier typed detector`);
     if (r.startFrom !== undefined && r.startFrom !== null) {
       p.check(roundIds.includes(r.startFrom), `${label}.startFrom must name an earlier round`);
       const from = rounds.find(o => o.id === r.startFrom);
       if (from && r.detector === 'fused') p.check(from.detector === 'refined', `${label}.startFrom must be a refined round (a fused round keeps its laser lock and adds the photo crown detector)`);
       else if (from && r.detector === 'refined') p.check(from.detector === 'typed', `${label}.startFrom must be a typed round (a refined round keeps its typed settings and searches only the recovery)`);
-      else if (from) p.check(from.detector === 'v2', `${label}.startFrom must be a v2 round (its lock seeds the typed descent)`);
+      else if (from && r.detector !== 'photo-presence') p.check(from.detector === 'v2', `${label}.startFrom must be a v2 round (its lock seeds the typed descent)`);
     }
     p.check(typeof r.methodName === 'string' && r.methodName.length > 0, `${label}.methodName must name the round's detector in its benchmark`);
     p.check(Array.isArray(r.roles) && r.roles.includes('calibration') && r.roles.includes(r.evaluationRole), `${label}.roles must include calibration and the evaluation role`);
@@ -199,6 +201,7 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
   });
   p.check(roundIds.includes(config.activeRound), 'activeRound must name a declared round');
   for (const problem of photoDetectProblems(config)) p.check(false, problem);
+  for (const problem of woodsProblems(config.woods, roundIds)) p.check(false, problem);
   for (const r of rounds.filter(o => o.detector === 'fused')) p.check(Boolean(config.photoDetect?.rounds?.includes(r.id)), `round ${r.id} is fused: photoDetect.rounds must name it`);
 
   if (keys(p, config.typeRule, ['round', 'broadleafMaximumAprilShare', 'broadleafMinimumPresenceShare', 'unknownBelowConfidence', 'note'], 'typeRule')) {
@@ -210,7 +213,8 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     if (t.broadleafMinimumPresenceShare !== undefined) p.check(finite(t.broadleafMinimumPresenceShare) && t.broadleafMinimumPresenceShare > 0 && t.broadleafMinimumPresenceShare < 1, 'typeRule.broadleafMinimumPresenceShare must be in (0, 1): a broadleaf call also needs a crown in leaf in the presence photo');
   }
 
-  if (keys(p, config.holds, ['poleLike', 'bank', 'note'], 'holds')) {
+  if (keys(p, config.holds, ['poleLike', 'bank', 'singlePixelSparsePair', 'note'], 'holds')) {
+    if (config.holds.singlePixelSparsePair !== undefined) p.check(typeof config.holds.singlePixelSparsePair === 'boolean', 'holds.singlePixelSparsePair must be a boolean');
     const pole = config.holds.poleLike;
     if (pole !== null && keys(p, pole, ['maximumRadiusMetres', 'minimumHeightMetres'], 'holds.poleLike')) {
       p.check(finite(pole.maximumRadiusMetres) && pole.maximumRadiusMetres > 0 && finite(pole.minimumHeightMetres) && pole.minimumHeightMetres > 0,
@@ -255,17 +259,32 @@ export function validateGroundConfig(config, { groundId = null } = {}) {
     p.check(typeof pub.reviewStatement === 'string' && pub.reviewStatement.length > 20, 'publication.reviewStatement must state the review');
   }
 
+  if (config.historicalTreeAcceptance !== undefined) {
+    const receipt = config.historicalTreeAcceptance;
+    p.check(isObject(receipt) && receipt.path === `course-workflows/${config.groundId}/owner-acceptance.json` &&
+      /^[0-9a-f]{64}$/.test(receipt.sha256 || ''), 'historicalTreeAcceptance must pin this ground’s existing owner acceptance');
+  }
   const exceptions = config.ownerExceptions ?? [];
   p.check(Array.isArray(exceptions), 'ownerExceptions must be a list (empty when none)');
   (Array.isArray(exceptions) ? exceptions : []).forEach((x, i) => {
     const label = `ownerExceptions[${i}]`;
-    if (!keys(p, x, ['gate', 'round', 'decidedOn', 'decidedBy', 'benchmark', 'measured', 'decision', 'record'], label)) return;
+    if (!keys(p, x, ['gate', 'round', 'decidedOn', 'decidedBy', 'benchmark', 'measured', 'releasedGround', 'decision', 'record'], label)) return;
     p.check(x.gate === 'held-out-precision-recall', `${label}.gate must be held-out-precision-recall`);
     p.check(roundIds.includes(x.round), `${label}.round must name a declared round`);
     p.check(DATE.test(x.decidedOn || ''), `${label}.decidedOn must be YYYY-MM-DD`);
     p.check(x.decidedBy === 'owner', `${label}.decidedBy must be "owner": only the owner can accept a failed gate`);
     p.check(isObject(x.benchmark) && typeof x.benchmark.path === 'string' && /^[a-f0-9]{64}$/.test(x.benchmark.sha256 || ''), `${label}.benchmark must pin the scored benchmark file and its SHA-256`);
     p.check(isObject(x.measured) && finite(x.measured.precision) && finite(x.measured.recall), `${label}.measured must restate the failed precision and recall`);
+    const outlines = x.measured?.canopyOutlines;
+    p.check(outlines === undefined || (isObject(outlines) && Number.isInteger(outlines.passed) && Number.isInteger(outlines.of) && outlines.passed >= 0 && outlines.passed <= outlines.of && outlines.of > 0),
+      `${label}.measured.canopyOutlines, when the owner also accepted canopy outlines that failed, must restate { passed, of }`);
+    /* the ground the owner released, when it was reviewed further after the round was scored */
+    if (x.releasedGround !== undefined && keys(p, x.releasedGround, ['groundManifest', 'changedSince', 'record'], `${label}.releasedGround`)) {
+      const released = x.releasedGround;
+      p.check(/^grounds\/[a-z0-9-]+\/ground-v2-[0-9a-f]{64}\.json$/.test(released.groundManifest || ''), `${label}.releasedGround.groundManifest must name the released ground manifest by its SHA-256`);
+      p.check(typeof released.changedSince === 'string' && released.changedSince.length > 40, `${label}.releasedGround.changedSince must say what was reviewed after the round was scored`);
+      repoPath(p, released.record, `${label}.releasedGround.record`);
+    }
     p.check(typeof x.decision === 'string' && x.decision.length > 40, `${label}.decision must state the owner's decision and its reason`);
     repoPath(p, x.record, `${label}.record`);
   });

@@ -1,0 +1,298 @@
+{
+  "ground": "tjusta",
+  "sourceWayId": "w34627498",
+  "imageSize": [
+    1280,
+    720
+  ],
+  "camera": {
+    "pos": [
+      -494.5,
+      27,
+      599.1
+    ],
+    "look": [
+      -543,
+      13.6,
+      611.4
+    ],
+    "mode": "tee"
+  },
+  "sourceMosaics": [
+    {
+      "date": "2021-04-18",
+      "sha256": "0b0bd01e8e9afc63a37d86e7aab6f8540d59d88ae0297f78cc1a07293863ee43",
+      "band": "near-infrared",
+      "pixelMetres": 0.32
+    },
+    {
+      "date": "2025-06-14",
+      "sha256": "38b11794cc059fce1219b607faff9520251082b823915d817712c453f161300a",
+      "band": "near-infrared",
+      "pixelMetres": 0.32
+    }
+  ],
+  "method": "Project three pixels of the bend onto the stream mesh. Intersect the two neighbouring grass windows with the independently gridded 1 m DEM using the recorded 48 degree camera. Sample band four in the April and June rasters at the resulting national grid positions. The wet-bank profiles and sensitivities are in reach-comparison.json.",
+  "bend": [
+    {
+      "pixel": [
+        116,
+        299
+      ],
+      "gridEPSG3006": [
+        668566.4,
+        6610575.4
+      ],
+      "hit": "water-stream",
+      "april2021NIR": 35,
+      "june2025NIR": 34
+    },
+    {
+      "pixel": [
+        126,
+        298
+      ],
+      "gridEPSG3006": [
+        668565.7,
+        6610576.0
+      ],
+      "hit": "water-stream",
+      "april2021NIR": 34,
+      "june2025NIR": 35
+    },
+    {
+      "pixel": [
+        137,
+        297
+      ],
+      "gridEPSG3006": [
+        668564.9,
+        6610576.6
+      ],
+      "hit": "water-stream",
+      "april2021NIR": 34,
+      "june2025NIR": 32
+    }
+  ],
+  "grass": [
+    {
+      "screenBoundsLRTB": [
+        112,
+        142,
+        276,
+        283
+      ],
+      "gridBoundsEN": [
+        668558.28,
+        6610567.27,
+        668562.23,
+        6610573.55
+      ],
+      "april2021NIRMedian": 129,
+      "june2025NIRMedian": 101
+    },
+    {
+      "screenBoundsLRTB": [
+        112,
+        142,
+        309,
+        316
+      ],
+      "gridBoundsEN": [
+        668574.21,
+        6610583.71,
+        668577.78,
+        6610589.83
+      ],
+      "april2021NIRMedian": 152,
+      "june2025NIRMedian": 107
+    }
+  ],
+  "previousGap": {
+    "columns": 31,
+    "wet": 0
+  },
+  "current": {
+    "windows": {
+      "ditch-draped": [
+        {
+          "window": [
+            165,
+            536,
+            289,
+            309
+          ],
+          "wet": 372,
+          "columns": 372,
+          "longestDry": 0,
+          "dry": []
+        },
+        {
+          "window": [
+            760,
+            974,
+            301,
+            325
+          ],
+          "wet": 215,
+          "columns": 215,
+          "longestDry": 0,
+          "dry": []
+        },
+        {
+          "window": [
+            112,
+            142,
+            290,
+            305
+          ],
+          "wet": 31,
+          "columns": 31,
+          "longestDry": 0,
+          "dry": []
+        },
+        {
+          "window": [
+            112,
+            142,
+            276,
+            283
+          ],
+          "wet": 0,
+          "columns": 31,
+          "longestDry": 31,
+          "dry": [
+            [
+              112,
+              142
+            ]
+          ]
+        },
+        {
+          "window": [
+            112,
+            142,
+            309,
+            316
+          ],
+          "wet": 0,
+          "columns": 31,
+          "longestDry": 31,
+          "dry": [
+            [
+              112,
+              142
+            ]
+          ]
+        }
+      ],
+      "ditch-undraped": [
+        {
+          "window": [
+            165,
+            536,
+            289,
+            309
+          ],
+          "wet": 0,
+          "columns": 372,
+          "longestDry": 372,
+          "dry": [
+            [
+              165,
+              536
+            ]
+          ]
+        },
+        {
+          "window": [
+            760,
+            974,
+            301,
+            325
+          ],
+          "wet": 1,
+          "columns": 215,
+          "longestDry": 205,
+          "dry": [
+            [
+              760,
+              964
+            ],
+            [
+              966,
+              974
+            ]
+          ]
+        },
+        {
+          "window": [
+            112,
+            142,
+            290,
+            305
+          ],
+          "wet": 0,
+          "columns": 31,
+          "longestDry": 31,
+          "dry": [
+            [
+              112,
+              142
+            ]
+          ]
+        },
+        {
+          "window": [
+            112,
+            142,
+            276,
+            283
+          ],
+          "wet": 0,
+          "columns": 31,
+          "longestDry": 31,
+          "dry": [
+            [
+              112,
+              142
+            ]
+          ]
+        },
+        {
+          "window": [
+            112,
+            142,
+            309,
+            316
+          ],
+          "wet": 0,
+          "columns": 31,
+          "longestDry": 31,
+          "dry": [
+            [
+              112,
+              142
+            ]
+          ]
+        }
+      ]
+    },
+    "dryCrossing15": {
+      "sourceWayId": "w293867846",
+      "source": "sources.json, crossing evidence on 2019, 2021, 2023 and 2025 flights",
+      "centrelineMetres": [
+        3,
+        21
+      ],
+      "spacingMetres": 1,
+      "positions": 19,
+      "stationsWithOpenWater": 0
+    }
+  },
+  "renderDigests": {
+    "ditch-draped.png": "248e39f8cd7bc4e4e9be3fe186a6bc04b9086b86d23c4393b0c7f1d853262bb3",
+    "dry-crossing-15.png": "8bf5a630e99e2bd2804663bead3a0be896221faa605d81fcb7290c0f9c9a9516",
+    "ditch-undraped.png": "bdb00e63c7797f6795961c5e5847446a85f6513cb1de61c03a1b24f31caeb616"
+  }
+}

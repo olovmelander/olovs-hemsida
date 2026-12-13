@@ -1,0 +1,229 @@
+{
+  "groundId": "tjusta",
+  "scope": "Private development trial on the larger of two alerts. Areas are in square metres. Satellites locate changes since the newest course aerial photo. Boundaries for the trial come from the existing laser and course woodland.",
+  "source": {
+    "collection": "sentinel-2-l2a",
+    "catalog": "https://earth-search.aws.element84.com/v1",
+    "attribution": "Contains modified Copernicus Sentinel data 2025, 2026",
+    "tile": "33VXG",
+    "scenes": [
+      {
+        "id": "S2C_33VXG_20250614_0_L2A",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "S2A_33VXG_20250626_0_L2A",
+        "date": "2025-06-26"
+      },
+      {
+        "id": "S2B_33VXG_20250716_1_L2A",
+        "date": "2025-07-16"
+      },
+      {
+        "id": "S2B_33VXG_20260714_0_L2A",
+        "date": "2026-07-14"
+      }
+    ],
+    "aerialPhotoDate": "2025-06-14",
+    "bands": [
+      "red",
+      "nir",
+      "swir16",
+      "scl"
+    ],
+    "reflectance": "The four scenes declare earthsearch:boa_offset_applied. Reflectance uses the recorded 0.0001 scale."
+  },
+  "detection": {
+    "sclClasses": [4, 5],
+    "baselineNdviAbove": 0.7,
+    "baselineSwirBelow": 0.15,
+    "ndviDecreaseAbove": 0.12,
+    "swirIncreaseAbove": 0.07,
+    "minimumEightConnectedPixels": 3,
+    "method": "Both later 2025 observations must meet both change thresholds relative to the 14 June baseline. Recheck the same pixels in July 2026. A positive signal establishes spectral change. Its cause requires interpretation.",
+    "outlineGrid": "Rings are alert pixel corners [column,row] in EPSG:32633. E = 668050 + 10 * column. N = 6612330 - 10 * row. Clockwise in image space is exterior. Areas beside play use the nearest routed hole within 90 m."
+  },
+  "alerts": [
+    {
+      "id": "larger",
+      "centreEN": [668938, 6610663],
+      "changedM2": 21400,
+      "inStagedWoodlandM2": 17221,
+      "inStagedWoodlandBesidePlayM2": 4437,
+      "besidePlayByNearestHoleM2": {
+        "8": 1068,
+        "13": 7,
+        "14": 3362
+      },
+      "observedAgainJuly2026": [201, 214],
+      "rings": [
+        [
+          [79, 153], [80, 153], [80, 154], [82, 154], [82, 153], [83, 153], [83, 159], [81, 159], [81, 161], [82, 161], [82, 163], [87, 163], [87, 164], [89, 164], [89, 162], [91, 162], [91, 161], [93, 161], [93, 163], [94, 163], [94, 164], [98, 164], [98, 165], [100, 165], [100, 169], [99, 169], [99, 171], [95, 171], [95, 174], [93, 174], [93, 175], [91, 175], [91, 176], [89, 176], [89, 175], [86, 175], [86, 174], [85, 174], [85, 172], [84, 172], [84, 171], [83, 171], [83, 169], [82, 169], [82, 168], [81, 168], [81, 165], [80, 165], [80, 162], [79, 162], [79, 153]
+        ]
+      ]
+    },
+    {
+      "id": "smaller",
+      "centreEN": [669022, 6610727],
+      "changedM2": 2600,
+      "inStagedWoodlandM2": 2338,
+      "inStagedWoodlandBesidePlayM2": 2333,
+      "besidePlayByNearestHoleM2": {
+        "8": 2333
+      },
+      "observedAgainJuly2026": [26, 26],
+      "rings": [
+        [
+          [94, 159], [95, 159], [95, 158], [96, 158], [96, 157], [98, 157], [98, 158], [99, 158], [99, 161], [100, 161], [100, 162], [101, 162], [101, 163], [96, 163], [96, 162], [95, 162], [95, 161], [94, 161], [94, 159]
+        ]
+      ]
+    }
+  ],
+  "trial": {
+    "parentGroundSha256": "2bbc581526c865dcaacd0f23ee455ea1c255917ce3b6978c085f1cf755eb95ae",
+    "trialGroundSha256": "9e04752e18787f374bb2137bc4cd88f6796fb68fa56a4bf3b1a4eeb8ff13fc25",
+    "selection": "Use the larger alert only. Keep the 10 m pixels whose eight neighbours also repeated in July 2026. Select full 2021 detector segments contained inside that interior. Change only previously verified stand samples inside the existing 1 m woodland mask. Individual records and their placements come from the same input ledger.",
+    "interiorSignalM2": 11200,
+    "segments": 164,
+    "nativeSamplesReclassified": 23006,
+    "standFootprintReclassifiedM2": 5751.5,
+    "uncertaintyAddedM2": 5377,
+    "parentLabelsSha256": "7a24d3f2fc91bf56d8e7d2fe6ab187800b155852a148627140e8f72689311586",
+    "trialLabelsSha256": "df49145a32871eb6301e0dc8936007d62f59805e2e77bc1024206f5fe6cc5b5e",
+    "trialUncertainSha256": "6114539a9b26290efaa131fa96661928e209dee8c4cf09e35f1a1a7027b2817b",
+    "drawing": {
+      "before": {
+        "detailed": {
+          "larger": {
+            "stand": 1101,
+            "individual": 70
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        },
+        "map": {
+          "larger": {
+            "stand": 1101,
+            "individual": 70
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        },
+        "detailedLow": {
+          "larger": {
+            "stand": 1100,
+            "individual": 50
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        }
+      },
+      "trial": {
+        "detailed": {
+          "larger": {
+            "stand": 641,
+            "individual": 70
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        },
+        "map": {
+          "larger": {
+            "stand": 641,
+            "individual": 70
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        },
+        "detailedLow": {
+          "larger": {
+            "stand": 641,
+            "individual": 50
+          },
+          "smaller": {
+            "stand": 158,
+            "individual": 5
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "fairwayEyeEN": [
+      669101.5,
+      6610607.5
+    ],
+    "eyeHeightMetres": 1.7,
+    "aimEN": [
+      668940.45,
+      6610655.86
+    ],
+    "distanceMetres": 168.16,
+    "angleFromGreenDegrees": 160.58,
+    "fieldOfViewDegrees": 52,
+    "overheadHeightMetres": 245,
+    "observation": "The overhead images show a clearing in both players. From the selected fairway position, facing back towards it, intervening crowns screen most of the changed interior in both players. The small openings do little to change the skyline.",
+    "pixelCheck": "Two independent loads of the parent bracket the trial. A pixel qualifies when the smaller difference between the trial and either parent exceeds the parent-repeat difference by the stated levels in the largest RGB channel.",
+    "fairwayPixels": {
+      "map": {
+        "pixels": 777600,
+        "baselineRepeatOver8": 1,
+        "trialBeyondRepeatPlus8": 7177,
+        "trialBeyondRepeatPlus16": 3398,
+        "trialBeyondRepeatPlus32": 1239
+      },
+      "detailed": {
+        "pixels": 777600,
+        "baselineRepeatOver8": 22949,
+        "trialBeyondRepeatPlus8": 987,
+        "trialBeyondRepeatPlus16": 503,
+        "trialBeyondRepeatPlus32": 144
+      }
+    }
+  },
+  "checks": {
+    "candidateCsvSha256": "f3378f1920d47df5d6c840879d76a14620c4aa3c8b3a1ee801e92d03a754ae0d",
+    "identicalIndividualRegistry": true,
+    "landmarks": {
+      "detailed": {
+        "checked": 9,
+        "failed": []
+      },
+      "map": {
+        "checked": 9,
+        "failed": []
+      }
+    },
+    "preparedStartup": {
+      "chunks": 822,
+      "packages": 9,
+      "water": "prepared",
+      "tintsVistaAndScatter": ["hi", "lo"],
+      "groundVerifiedIn": ["map", "detailed"]
+    },
+    "doctorFindings": 684,
+    "changedDoctorMeasurements": 6,
+    "newFailures": 0,
+    "r2PracticePlots": 22,
+    "referenceLockSha256": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+    "freeStandingMapAndDetailed": {
+      "tp": 16,
+      "extra": 4,
+      "missed": 0,
+      "precision": 0.8,
+      "recall": 1
+    },
+    "jointCanopyPass": [9, 14],
+    "practiceReplay": "All per-plot measurements match the parent with frozen inputs and again using the trial uncertainty record. The fresh sample remains sealed."
+  }
+}

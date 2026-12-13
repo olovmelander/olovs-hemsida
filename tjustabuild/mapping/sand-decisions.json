@@ -16,7 +16,198 @@
    "hole": 1,
    "material": "tan-sand",
    "areaM2": 97.8,
-   "why": "short left of the 1st green"
+   "why": "short left of the 1st green",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The curved elongated bunker lies SW of green 1. Both recent dates show its NE shoulder separate from the darker turf under the bank.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669453.73,
+         6611610.19
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 167.7,
+         "ndvi": -0.197
+        },
+        "oneMetreOutside": {
+         "brightness": 87.0,
+         "ndvi": 0.155
+        },
+        "finalSignedMetres": -0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         669453.73,
+         6611610.19
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 196.3,
+         "ndvi": -0.219
+        },
+        "oneMetreOutside": {
+         "brightness": 90.0,
+         "ndvi": 0.149
+        },
+        "finalSignedMetres": -0.02
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669465.56,
+         6611597.66
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 153.3,
+         "ndvi": -0.224
+        },
+        "oneMetreOutside": {
+         "brightness": 90.3,
+         "ndvi": 0.016
+        },
+        "finalSignedMetres": -0.15
+       },
+       {
+        "year": "2023",
+        "at": [
+         669465.56,
+         6611597.8
+        ],
+        "candidateSignedMetres": -0.12,
+        "oneMetreInside": {
+         "brightness": 178.3,
+         "ndvi": -0.244
+        },
+        "oneMetreOutside": {
+         "brightness": 94.0,
+         "ndvi": 0.059
+        },
+        "finalSignedMetres": -0.12
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669461.98,
+         6611595.05
+        ],
+        "candidateSignedMetres": -0.32,
+        "oneMetreInside": {
+         "brightness": 152.0,
+         "ndvi": -0.208
+        },
+        "oneMetreOutside": {
+         "brightness": 99.0,
+         "ndvi": 0.084
+        },
+        "finalSignedMetres": -0.32
+       },
+       {
+        "year": "2023",
+        "at": [
+         669462.12,
+         6611594.91
+        ],
+        "candidateSignedMetres": -0.19,
+        "oneMetreInside": {
+         "brightness": 168.3,
+         "ndvi": -0.241
+        },
+        "oneMetreOutside": {
+         "brightness": 99.7,
+         "ndvi": 0.125
+        },
+        "finalSignedMetres": -0.19
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669451.39,
+         6611605.51
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 168.7,
+         "ndvi": -0.188
+        },
+        "oneMetreOutside": {
+         "brightness": 102.7,
+         "ndvi": 0.094
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669451.53,
+         6611605.51
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 181.0,
+         "ndvi": -0.231
+        },
+        "oneMetreOutside": {
+         "brightness": 101.7,
+         "ndvi": 0.115
+        },
+        "finalSignedMetres": -0.15
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -28,7 +219,237 @@
    "hole": 4,
    "material": "tan-sand",
    "areaM2": 57.3,
-   "why": "behind the 4th green, west"
+   "why": "behind the 4th green, west",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The northern green complex has two separate bunkers. The western one curves round a narrow grass cove, repeated in both recent years.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669535.77,
+         6611698.56
+        ],
+        "candidateSignedMetres": -0.3,
+        "oneMetreInside": {
+         "brightness": 153.3,
+         "ndvi": -0.215
+        },
+        "oneMetreOutside": {
+         "brightness": 96.3,
+         "ndvi": 0.096
+        },
+        "finalSignedMetres": -0.3
+       },
+       {
+        "year": "2023",
+        "at": [
+         669535.77,
+         6611698.69
+        ],
+        "candidateSignedMetres": -0.17,
+        "oneMetreInside": {
+         "brightness": 171.0,
+         "ndvi": -0.245
+        },
+        "oneMetreOutside": {
+         "brightness": 104.7,
+         "ndvi": 0.056
+        },
+        "finalSignedMetres": -0.17
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669540.64,
+         6611696.56
+        ],
+        "candidateSignedMetres": -0.1,
+        "oneMetreInside": {
+         "brightness": 141.0,
+         "ndvi": -0.212
+        },
+        "oneMetreOutside": {
+         "brightness": 90.0,
+         "ndvi": 0.162
+        },
+        "finalSignedMetres": -0.1
+       },
+       {
+        "year": "2023",
+        "at": [
+         669540.64,
+         6611696.56
+        ],
+        "candidateSignedMetres": -0.1,
+        "oneMetreInside": {
+         "brightness": 165.7,
+         "ndvi": -0.249
+        },
+        "oneMetreOutside": {
+         "brightness": 97.0,
+         "ndvi": 0.103
+        },
+        "finalSignedMetres": -0.1
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669529.77,
+         6611692.19
+        ],
+        "candidateSignedMetres": -0.07,
+        "oneMetreInside": {
+         "brightness": 161.0,
+         "ndvi": -0.181
+        },
+        "oneMetreOutside": {
+         "brightness": 95.0,
+         "ndvi": 0.152
+        },
+        "finalSignedMetres": -0.07
+       },
+       {
+        "year": "2023",
+        "at": [
+         669530.02,
+         6611692.06
+        ],
+        "candidateSignedMetres": -0.05,
+        "oneMetreInside": {
+         "brightness": 163.7,
+         "ndvi": -0.242
+        },
+        "oneMetreOutside": {
+         "brightness": 91.7,
+         "ndvi": 0.113
+        },
+        "finalSignedMetres": -0.05
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669528.27,
+         6611694.44
+        ],
+        "candidateSignedMetres": -0.0,
+        "oneMetreInside": {
+         "brightness": 164.7,
+         "ndvi": -0.196
+        },
+        "oneMetreOutside": {
+         "brightness": 90.3,
+         "ndvi": 0.151
+        },
+        "finalSignedMetres": -0.0
+       },
+       {
+        "year": "2023",
+        "at": [
+         669528.27,
+         6611694.31
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 159.7,
+         "ndvi": -0.247
+        },
+        "oneMetreOutside": {
+         "brightness": 97.7,
+         "ndvi": 0.112
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669534.64,
+         6611694.31
+        ],
+        "candidateSignedMetres": -0.23,
+        "oneMetreInside": {
+         "brightness": 141.7,
+         "ndvi": -0.219
+        },
+        "oneMetreOutside": {
+         "brightness": 101.0,
+         "ndvi": 0.089
+        },
+        "finalSignedMetres": -0.23
+       },
+       {
+        "year": "2023",
+        "at": [
+         669534.64,
+         6611694.19
+        ],
+        "candidateSignedMetres": -0.12,
+        "oneMetreInside": {
+         "brightness": 155.3,
+         "ndvi": -0.253
+        },
+        "oneMetreOutside": {
+         "brightness": 91.7,
+         "ndvi": 0.043
+        },
+        "finalSignedMetres": -0.12
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -40,7 +461,237 @@
    "hole": 4,
    "material": "tan-sand",
    "areaM2": 116.7,
-   "why": "behind the 4th green, east"
+   "why": "behind the 4th green, east",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The eastern bunker beside 4 has a long narrow southern finger. The entire finger remains pale through the end in June and May.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669548.29,
+         6611696.5
+        ],
+        "candidateSignedMetres": -0.37,
+        "oneMetreInside": {
+         "brightness": 158.0,
+         "ndvi": -0.208
+        },
+        "oneMetreOutside": {
+         "brightness": 98.7,
+         "ndvi": 0.08
+        },
+        "finalSignedMetres": -0.37
+       },
+       {
+        "year": "2023",
+        "at": [
+         669548.45,
+         6611696.66
+        ],
+        "candidateSignedMetres": -0.22,
+        "oneMetreInside": {
+         "brightness": 181.0,
+         "ndvi": -0.243
+        },
+        "oneMetreOutside": {
+         "brightness": 101.3,
+         "ndvi": 0.084
+        },
+        "finalSignedMetres": -0.22
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669557.43,
+         6611681.37
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 162.7,
+         "ndvi": -0.218
+        },
+        "oneMetreOutside": {
+         "brightness": 92.3,
+         "ndvi": 0.108
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669557.59,
+         6611681.37
+        ],
+        "candidateSignedMetres": 0.15,
+        "oneMetreInside": {
+         "brightness": 173.0,
+         "ndvi": -0.25
+        },
+        "oneMetreOutside": {
+         "brightness": 97.3,
+         "ndvi": 0.121
+        },
+        "finalSignedMetres": 0.15
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669554.59,
+         6611677.59
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 160.7,
+         "ndvi": -0.201
+        },
+        "oneMetreOutside": {
+         "brightness": 102.7,
+         "ndvi": 0.085
+        },
+        "finalSignedMetres": -0.15
+       },
+       {
+        "year": "2023",
+        "at": [
+         669554.75,
+         6611677.59
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 168.7,
+         "ndvi": -0.238
+        },
+        "oneMetreOutside": {
+         "brightness": 93.7,
+         "ndvi": 0.147
+        },
+        "finalSignedMetres": -0.15
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669545.45,
+         6611694.29
+        ],
+        "candidateSignedMetres": 0.35,
+        "oneMetreInside": {
+         "brightness": 152.3,
+         "ndvi": -0.189
+        },
+        "oneMetreOutside": {
+         "brightness": 92.7,
+         "ndvi": 0.211
+        },
+        "finalSignedMetres": 0.35
+       },
+       {
+        "year": "2023",
+        "at": [
+         669545.45,
+         6611694.45
+        ],
+        "candidateSignedMetres": 0.34,
+        "oneMetreInside": {
+         "brightness": 167.0,
+         "ndvi": -0.24
+        },
+        "oneMetreOutside": {
+         "brightness": 103.7,
+         "ndvi": 0.11
+        },
+        "finalSignedMetres": 0.34
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669552.07,
+         6611681.84
+        ],
+        "candidateSignedMetres": 0.25,
+        "oneMetreInside": {
+         "brightness": 172.0,
+         "ndvi": -0.185
+        },
+        "oneMetreOutside": {
+         "brightness": 108.0,
+         "ndvi": 0.117
+        },
+        "finalSignedMetres": 0.25
+       },
+       {
+        "year": "2023",
+        "at": [
+         669552.23,
+         6611681.84
+        ],
+        "candidateSignedMetres": 0.09,
+        "oneMetreInside": {
+         "brightness": 180.7,
+         "ndvi": -0.225
+        },
+        "oneMetreOutside": {
+         "brightness": 94.0,
+         "ndvi": 0.191
+        },
+        "finalSignedMetres": 0.09
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -52,7 +703,198 @@
    "hole": 6,
    "material": "tan-sand",
    "areaM2": 55.4,
-   "why": "south of the 6th green, east"
+   "why": "south of the 6th green, east",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The small eastern greenside pit has a rounded west side and a flatter north side in both recent flights.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669406.71,
+         6611229.28
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 172.3,
+         "ndvi": -0.188
+        },
+        "oneMetreOutside": {
+         "brightness": 100.0,
+         "ndvi": 0.099
+        },
+        "finalSignedMetres": -0.15
+       },
+       {
+        "year": "2023",
+        "at": [
+         669406.71,
+         6611229.41
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 185.7,
+         "ndvi": -0.212
+        },
+        "oneMetreOutside": {
+         "brightness": 94.7,
+         "ndvi": 0.189
+        },
+        "finalSignedMetres": -0.02
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669408.96,
+         6611226.53
+        ],
+        "candidateSignedMetres": -0.18,
+        "oneMetreInside": {
+         "brightness": 160.7,
+         "ndvi": -0.207
+        },
+        "oneMetreOutside": {
+         "brightness": 110.3,
+         "ndvi": 0.067
+        },
+        "finalSignedMetres": -0.18
+       },
+       {
+        "year": "2023",
+        "at": [
+         669408.96,
+         6611226.53
+        ],
+        "candidateSignedMetres": -0.18,
+        "oneMetreInside": {
+         "brightness": 173.3,
+         "ndvi": -0.23
+        },
+        "oneMetreOutside": {
+         "brightness": 102.7,
+         "ndvi": 0.121
+        },
+        "finalSignedMetres": -0.18
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669403.71,
+         6611221.28
+        ],
+        "candidateSignedMetres": -0.06,
+        "oneMetreInside": {
+         "brightness": 171.0,
+         "ndvi": -0.186
+        },
+        "oneMetreOutside": {
+         "brightness": 95.7,
+         "ndvi": 0.162
+        },
+        "finalSignedMetres": -0.06
+       },
+       {
+        "year": "2023",
+        "at": [
+         669403.83,
+         6611221.16
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 183.3,
+         "ndvi": -0.216
+        },
+        "oneMetreOutside": {
+         "brightness": 101.3,
+         "ndvi": 0.153
+        },
+        "finalSignedMetres": 0.05
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669400.71,
+         6611224.78
+        ],
+        "candidateSignedMetres": -0.03,
+        "oneMetreInside": {
+         "brightness": 176.0,
+         "ndvi": -0.183
+        },
+        "oneMetreOutside": {
+         "brightness": 105.3,
+         "ndvi": 0.101
+        },
+        "finalSignedMetres": -0.03
+       },
+       {
+        "year": "2023",
+        "at": [
+         669400.71,
+         6611224.78
+        ],
+        "candidateSignedMetres": -0.03,
+        "oneMetreInside": {
+         "brightness": 190.3,
+         "ndvi": -0.208
+        },
+        "oneMetreOutside": {
+         "brightness": 102.7,
+         "ndvi": 0.149
+        },
+        "finalSignedMetres": -0.03
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -64,7 +906,237 @@
    "hole": 6,
    "material": "tan-sand",
    "areaM2": 67.5,
-   "why": "south of the 6th green, west"
+   "why": "south of the 6th green, west",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The longer western greenside bunker bends inward along the north bank. Its bright June and May sand ends before the road beyond its south side.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669372.96,
+         6611224.42
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 160.3,
+         "ndvi": -0.181
+        },
+        "oneMetreOutside": {
+         "brightness": 93.3,
+         "ndvi": 0.197
+        },
+        "finalSignedMetres": -0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         669373.09,
+         6611224.68
+        ],
+        "candidateSignedMetres": 0.2,
+        "oneMetreInside": {
+         "brightness": 184.7,
+         "ndvi": -0.219
+        },
+        "oneMetreOutside": {
+         "brightness": 112.0,
+         "ndvi": 0.083
+        },
+        "finalSignedMetres": 0.2
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669384.94,
+         6611221.97
+        ],
+        "candidateSignedMetres": -0.14,
+        "oneMetreInside": {
+         "brightness": 162.3,
+         "ndvi": -0.211
+        },
+        "oneMetreOutside": {
+         "brightness": 91.0,
+         "ndvi": 0.218
+        },
+        "finalSignedMetres": -0.14
+       },
+       {
+        "year": "2023",
+        "at": [
+         669385.07,
+         6611221.97
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 182.0,
+         "ndvi": -0.233
+        },
+        "oneMetreOutside": {
+         "brightness": 102.3,
+         "ndvi": 0.126
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669380.04,
+         6611217.98
+        ],
+        "candidateSignedMetres": -0.06,
+        "oneMetreInside": {
+         "brightness": 166.0,
+         "ndvi": -0.199
+        },
+        "oneMetreOutside": {
+         "brightness": 93.0,
+         "ndvi": 0.2
+        },
+        "finalSignedMetres": -0.06
+       },
+       {
+        "year": "2023",
+        "at": [
+         669380.3,
+         6611217.98
+        ],
+        "candidateSignedMetres": -0.06,
+        "oneMetreInside": {
+         "brightness": 179.7,
+         "ndvi": -0.236
+        },
+        "oneMetreOutside": {
+         "brightness": 114.3,
+         "ndvi": 0.042
+        },
+        "finalSignedMetres": -0.06
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669371.16,
+         6611222.23
+        ],
+        "candidateSignedMetres": 0.37,
+        "oneMetreInside": {
+         "brightness": 161.7,
+         "ndvi": -0.121
+        },
+        "oneMetreOutside": {
+         "brightness": 95.0,
+         "ndvi": 0.207
+        },
+        "finalSignedMetres": 0.37
+       },
+       {
+        "year": "2023",
+        "at": [
+         669371.16,
+         6611222.36
+        ],
+        "candidateSignedMetres": 0.35,
+        "oneMetreInside": {
+         "brightness": 176.3,
+         "ndvi": -0.23
+        },
+        "oneMetreOutside": {
+         "brightness": 123.7,
+         "ndvi": -0.096
+        },
+        "finalSignedMetres": 0.35
+       }
+      ]
+     },
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669379.01,
+         6611223.26
+        ],
+        "candidateSignedMetres": -0.03,
+        "oneMetreInside": {
+         "brightness": 161.7,
+         "ndvi": -0.207
+        },
+        "oneMetreOutside": {
+         "brightness": 96.3,
+         "ndvi": 0.13
+        },
+        "finalSignedMetres": -0.03
+       },
+       {
+        "year": "2023",
+        "at": [
+         669379.14,
+         6611223.39
+        ],
+        "candidateSignedMetres": 0.14,
+        "oneMetreInside": {
+         "brightness": 177.0,
+         "ndvi": -0.229
+        },
+        "oneMetreOutside": {
+         "brightness": 97.3,
+         "ndvi": 0.126
+        },
+        "finalSignedMetres": 0.14
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -77,8 +1149,555 @@
    "material": "tan-sand",
    "areaM2": 102.1,
    "why": "round bunker in the 7th fairway",
-   "trimMetres": 2.2,
-   "trimWhy": "a bare patch 3.5 m across on the north-west lip read as sand and hung on the ring as a knob (the blind look of 26 November named it); the sand is a disc 10 m across"
+   "reviewedBoundary": {
+    "seedSha256": "c23894d37a9995d8b34c50107cee5b31fefb9189d1560c5b77996ea049e33f91",
+    "reason": "Both June and May have exposed sand inside a grubbed or grassed mound. The high-contrast older contour included a brown/olive NW lip before reaching the pale sand. The May grey lower face remains distinct from the rough opening beyond it; the outer earthworks are not all sand.",
+    "primary": {
+     "captured": "2025-06-14",
+     "tile": "mid-e-2025.tif",
+     "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+    },
+    "comparison": {
+     "captured": "2023-05-10",
+     "tile": "course-2023.tif",
+     "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    },
+    "areaM2": 78.63,
+    "ring": [
+     [
+      669345.75,
+      6610931.21
+     ],
+     [
+      669345.86,
+      6610931.79
+     ],
+     [
+      669346.05,
+      6610932.33
+     ],
+     [
+      669346.38,
+      6610932.78
+     ],
+     [
+      669346.83,
+      6610933.14
+     ],
+     [
+      669347.32,
+      6610933.47
+     ],
+     [
+      669347.81,
+      6610933.78
+     ],
+     [
+      669348.31,
+      6610934.05
+     ],
+     [
+      669348.83,
+      6610934.27
+     ],
+     [
+      669349.38,
+      6610934.44
+     ],
+     [
+      669349.94,
+      6610934.58
+     ],
+     [
+      669350.51,
+      6610934.69
+     ],
+     [
+      669351.07,
+      6610934.79
+     ],
+     [
+      669351.65,
+      6610934.84
+     ],
+     [
+      669352.23,
+      6610934.84
+     ],
+     [
+      669352.8,
+      6610934.77
+     ],
+     [
+      669353.33,
+      6610934.58
+     ],
+     [
+      669353.83,
+      6610934.29
+     ],
+     [
+      669354.29,
+      6610933.93
+     ],
+     [
+      669354.71,
+      6610933.52
+     ],
+     [
+      669355.08,
+      6610933.09
+     ],
+     [
+      669355.39,
+      6610932.61
+     ],
+     [
+      669355.65,
+      6610932.09
+     ],
+     [
+      669355.85,
+      6610931.55
+     ],
+     [
+      669356.01,
+      6610930.99
+     ],
+     [
+      669356.1,
+      6610930.43
+     ],
+     [
+      669356.12,
+      6610929.85
+     ],
+     [
+      669356.04,
+      6610929.28
+     ],
+     [
+      669355.87,
+      6610928.73
+     ],
+     [
+      669355.61,
+      6610928.22
+     ],
+     [
+      669355.27,
+      6610927.75
+     ],
+     [
+      669354.87,
+      6610927.33
+     ],
+     [
+      669354.44,
+      6610926.95
+     ],
+     [
+      669353.99,
+      6610926.6
+     ],
+     [
+      669353.51,
+      6610926.28
+     ],
+     [
+      669353.0,
+      6610926.01
+     ],
+     [
+      669352.47,
+      6610925.78
+     ],
+     [
+      669351.92,
+      6610925.6
+     ],
+     [
+      669351.36,
+      6610925.49
+     ],
+     [
+      669350.78,
+      6610925.44
+     ],
+     [
+      669350.21,
+      6610925.46
+     ],
+     [
+      669349.65,
+      6610925.55
+     ],
+     [
+      669349.09,
+      6610925.68
+     ],
+     [
+      669348.53,
+      6610925.83
+     ],
+     [
+      669347.96,
+      6610926.0
+     ],
+     [
+      669347.41,
+      6610926.2
+     ],
+     [
+      669346.91,
+      6610926.47
+     ],
+     [
+      669346.49,
+      6610926.84
+     ],
+     [
+      669346.15,
+      6610927.31
+     ],
+     [
+      669345.88,
+      6610927.83
+     ],
+     [
+      669345.68,
+      6610928.38
+     ],
+     [
+      669345.54,
+      6610928.94
+     ],
+     [
+      669345.5,
+      6610929.5
+     ],
+     [
+      669345.54,
+      6610930.07
+     ],
+     [
+      669345.64,
+      6610930.63
+     ]
+    ]
+   },
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "Both June and May have exposed sand inside a grubbed or grassed mound. The high-contrast older contour included a brown/olive NW lip before reaching the pale sand. The May grey lower face remains distinct from the rough opening beyond it; the outer earthworks are not all sand.",
+    "dateInteriorSandShare": {
+     "2025": 0.97,
+     "2023": 0.93,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "NW",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669347.25,
+         6610933.09
+        ],
+        "candidateSignedMetres": -1.64,
+        "oneMetreInside": {
+         "brightness": 168.0,
+         "ndvi": -0.216
+        },
+        "oneMetreOutside": {
+         "brightness": 116.3,
+         "ndvi": -0.046
+        },
+        "finalSignedMetres": -0.28
+       },
+       {
+        "year": "2023",
+        "at": [
+         669347.25,
+         6610933.09
+        ],
+        "candidateSignedMetres": -1.64,
+        "oneMetreInside": {
+         "brightness": 171.7,
+         "ndvi": -0.243
+        },
+        "oneMetreOutside": {
+         "brightness": 105.0,
+         "ndvi": 0.05
+        },
+        "finalSignedMetres": -0.28
+       }
+      ]
+     },
+     {
+      "side": "NW",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669348.62,
+         6610933.84
+        ],
+        "candidateSignedMetres": -1.47,
+        "oneMetreInside": {
+         "brightness": 166.7,
+         "ndvi": -0.22
+        },
+        "oneMetreOutside": {
+         "brightness": 114.3,
+         "ndvi": -0.051
+        },
+        "finalSignedMetres": -0.31
+       },
+       {
+        "year": "2023",
+        "at": [
+         669348.62,
+         6610933.96
+        ],
+        "candidateSignedMetres": -1.37,
+        "oneMetreInside": {
+         "brightness": 165.3,
+         "ndvi": -0.252
+        },
+        "oneMetreOutside": {
+         "brightness": 130.3,
+         "ndvi": -0.04
+        },
+        "finalSignedMetres": -0.2
+       }
+      ]
+     },
+     {
+      "side": "NW",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669347.88,
+         6610933.59
+        ],
+        "candidateSignedMetres": -1.84,
+        "oneMetreInside": {
+         "brightness": 168.7,
+         "ndvi": -0.216
+        },
+        "oneMetreOutside": {
+         "brightness": 119.7,
+         "ndvi": -0.054
+        },
+        "finalSignedMetres": -0.2
+       },
+       {
+        "year": "2023",
+        "at": [
+         669347.88,
+         6610933.59
+        ],
+        "candidateSignedMetres": -1.84,
+        "oneMetreInside": {
+         "brightness": 166.0,
+         "ndvi": -0.25
+        },
+        "oneMetreOutside": {
+         "brightness": 115.3,
+         "ndvi": 0.004
+        },
+        "finalSignedMetres": -0.2
+       }
+      ]
+     },
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669351.62,
+         6610934.84
+        ],
+        "candidateSignedMetres": -0.72,
+        "oneMetreInside": {
+         "brightness": 168.3,
+         "ndvi": -0.218
+        },
+        "oneMetreOutside": {
+         "brightness": 119.0,
+         "ndvi": -0.024
+        },
+        "finalSignedMetres": 0.0
+       },
+       {
+        "year": "2023",
+        "at": [
+         669351.75,
+         6610934.84
+        ],
+        "candidateSignedMetres": -0.75,
+        "oneMetreInside": {
+         "brightness": 161.7,
+         "ndvi": -0.258
+        },
+        "oneMetreOutside": {
+         "brightness": 124.7,
+         "ndvi": -0.058
+        },
+        "finalSignedMetres": 0.0
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669356.12,
+         6610929.96
+        ],
+        "candidateSignedMetres": -0.29,
+        "oneMetreInside": {
+         "brightness": 157.3,
+         "ndvi": -0.231
+        },
+        "oneMetreOutside": {
+         "brightness": 103.7,
+         "ndvi": 0.036
+        },
+        "finalSignedMetres": 0.0
+       },
+       {
+        "year": "2023",
+        "at": [
+         669356.12,
+         6610929.84
+        ],
+        "candidateSignedMetres": -0.28,
+        "oneMetreInside": {
+         "brightness": 168.7,
+         "ndvi": -0.255
+        },
+        "oneMetreOutside": {
+         "brightness": 105.7,
+         "ndvi": 0.062
+        },
+        "finalSignedMetres": 0.0
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669350.75,
+         6610925.46
+        ],
+        "candidateSignedMetres": -0.34,
+        "oneMetreInside": {
+         "brightness": 146.3,
+         "ndvi": -0.224
+        },
+        "oneMetreOutside": {
+         "brightness": 109.7,
+         "ndvi": 0.0
+        },
+        "finalSignedMetres": -0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         669350.88,
+         6610925.59
+        ],
+        "candidateSignedMetres": -0.48,
+        "oneMetreInside": {
+         "brightness": 143.3,
+         "ndvi": -0.255
+        },
+        "oneMetreOutside": {
+         "brightness": 128.7,
+         "ndvi": -0.075
+        },
+        "finalSignedMetres": -0.14
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669345.5,
+         6610929.46
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 159.7,
+         "ndvi": -0.199
+        },
+        "oneMetreOutside": {
+         "brightness": 109.3,
+         "ndvi": 0.038
+        },
+        "finalSignedMetres": 0.0
+       },
+       {
+        "year": "2023",
+        "at": [
+         669345.62,
+         6610929.71
+        ],
+        "candidateSignedMetres": -0.17,
+        "oneMetreInside": {
+         "brightness": 185.3,
+         "ndvi": -0.219
+        },
+        "oneMetreOutside": {
+         "brightness": 103.7,
+         "ndvi": 0.118
+        },
+        "finalSignedMetres": -0.11
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only.",
+    "previousTrim": {
+     "metres": 2.2,
+     "why": "a bare patch 3.5 m across on the north-west lip read as sand and hung on the ring as a knob (the blind look of 26 November named it); the sand is a disc 10 m across"
+    }
+   }
   },
   {
    "at": [
@@ -90,7 +1709,198 @@
    "hole": 7,
    "material": "tan-sand",
    "areaM2": 66,
-   "why": "short of the 7th green"
+   "why": "short of the 7th green",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "A sparser grey face near the south end in May meets an abrupt rim; June shows an uninterrupted tan face there. April 2021 has grass on the modern footprint.",
+    "dateInteriorSandShare": {
+     "2025": 0.98,
+     "2023": 0.8,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669406.32,
+         6610724.68
+        ],
+        "candidateSignedMetres": -0.12,
+        "oneMetreInside": {
+         "brightness": 128.0,
+         "ndvi": -0.234
+        },
+        "oneMetreOutside": {
+         "brightness": 91.3,
+         "ndvi": 0.135
+        },
+        "finalSignedMetres": -0.12
+       },
+       {
+        "year": "2023",
+        "at": [
+         669406.45,
+         6610724.8
+        ],
+        "candidateSignedMetres": 0.0,
+        "oneMetreInside": {
+         "brightness": 132.7,
+         "ndvi": -0.253
+        },
+        "oneMetreOutside": {
+         "brightness": 101.7,
+         "ndvi": 0.075
+        },
+        "finalSignedMetres": 0.0
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669410.45,
+         6610720.43
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 142.7,
+         "ndvi": -0.253
+        },
+        "oneMetreOutside": {
+         "brightness": 78.3,
+         "ndvi": 0.219
+        },
+        "finalSignedMetres": 0.05
+       },
+       {
+        "year": "2023",
+        "at": [
+         669410.45,
+         6610720.43
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 160.7,
+         "ndvi": -0.266
+        },
+        "oneMetreOutside": {
+         "brightness": 106.7,
+         "ndvi": 0.018
+        },
+        "finalSignedMetres": 0.05
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669407.82,
+         6610714.55
+        ],
+        "candidateSignedMetres": 0.02,
+        "oneMetreInside": {
+         "brightness": 136.0,
+         "ndvi": -0.223
+        },
+        "oneMetreOutside": {
+         "brightness": 85.7,
+         "ndvi": 0.194
+        },
+        "finalSignedMetres": 0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         669407.7,
+         6610714.55
+        ],
+        "candidateSignedMetres": 0.03,
+        "oneMetreInside": {
+         "brightness": 139.0,
+         "ndvi": -0.236
+        },
+        "oneMetreOutside": {
+         "brightness": 86.7,
+         "ndvi": 0.17
+        },
+        "finalSignedMetres": 0.03
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669402.2,
+         6610720.68
+        ],
+        "candidateSignedMetres": 0.08,
+        "oneMetreInside": {
+         "brightness": 157.7,
+         "ndvi": -0.209
+        },
+        "oneMetreOutside": {
+         "brightness": 110.7,
+         "ndvi": 0.085
+        },
+        "finalSignedMetres": 0.08
+       },
+       {
+        "year": "2023",
+        "at": [
+         669402.2,
+         6610720.68
+        ],
+        "candidateSignedMetres": 0.08,
+        "oneMetreInside": {
+         "brightness": 178.3,
+         "ndvi": -0.22
+        },
+        "oneMetreOutside": {
+         "brightness": 106.0,
+         "ndvi": 0.121
+        },
+        "finalSignedMetres": 0.08
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -102,7 +1912,237 @@
    "hole": 16,
    "material": "tan-sand",
    "areaM2": 79.2,
-   "why": "short left of the 16th green (the plates put 16, not 9, on this green)"
+   "why": "short left of the 16th green (the plates put 16, not 9, on this green)",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The waist and both lobes, including the southeast terminal, contain sand in June and May, with the green lip immediately outside. The shape does not continue into the adjacent mowing on the south.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669217.99,
+         6611227.57
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 148.3,
+         "ndvi": -0.208
+        },
+        "oneMetreOutside": {
+         "brightness": 82.7,
+         "ndvi": 0.188
+        },
+        "finalSignedMetres": 0.05
+       },
+       {
+        "year": "2023",
+        "at": [
+         669218.11,
+         6611227.57
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 172.7,
+         "ndvi": -0.225
+        },
+        "oneMetreOutside": {
+         "brightness": 89.7,
+         "ndvi": 0.187
+        },
+        "finalSignedMetres": 0.05
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669228.61,
+         6611219.2
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 151.7,
+         "ndvi": -0.227
+        },
+        "oneMetreOutside": {
+         "brightness": 79.3,
+         "ndvi": 0.25
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669228.74,
+         6611219.07
+        ],
+        "candidateSignedMetres": 0.14,
+        "oneMetreInside": {
+         "brightness": 163.0,
+         "ndvi": -0.256
+        },
+        "oneMetreOutside": {
+         "brightness": 85.0,
+         "ndvi": 0.226
+        },
+        "finalSignedMetres": 0.14
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669224.99,
+         6611214.82
+        ],
+        "candidateSignedMetres": 0.11,
+        "oneMetreInside": {
+         "brightness": 151.0,
+         "ndvi": -0.203
+        },
+        "oneMetreOutside": {
+         "brightness": 78.0,
+         "ndvi": 0.232
+        },
+        "finalSignedMetres": 0.11
+       },
+       {
+        "year": "2023",
+        "at": [
+         669225.11,
+         6611214.82
+        ],
+        "candidateSignedMetres": 0.12,
+        "oneMetreInside": {
+         "brightness": 163.0,
+         "ndvi": -0.232
+        },
+        "oneMetreOutside": {
+         "brightness": 87.7,
+         "ndvi": 0.217
+        },
+        "finalSignedMetres": 0.12
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669215.86,
+         6611224.07
+        ],
+        "candidateSignedMetres": 0.04,
+        "oneMetreInside": {
+         "brightness": 155.0,
+         "ndvi": -0.2
+        },
+        "oneMetreOutside": {
+         "brightness": 89.7,
+         "ndvi": 0.132
+        },
+        "finalSignedMetres": 0.04
+       },
+       {
+        "year": "2023",
+        "at": [
+         669215.86,
+         6611224.07
+        ],
+        "candidateSignedMetres": 0.04,
+        "oneMetreInside": {
+         "brightness": 174.3,
+         "ndvi": -0.225
+        },
+        "oneMetreOutside": {
+         "brightness": 86.0,
+         "ndvi": 0.234
+        },
+        "finalSignedMetres": 0.04
+       }
+      ]
+     },
+     {
+      "side": "SW",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669221.86,
+         6611219.95
+        ],
+        "candidateSignedMetres": -0.14,
+        "oneMetreInside": {
+         "brightness": 153.3,
+         "ndvi": -0.227
+        },
+        "oneMetreOutside": {
+         "brightness": 83.0,
+         "ndvi": 0.171
+        },
+        "finalSignedMetres": -0.14
+       },
+       {
+        "year": "2023",
+        "at": [
+         669222.11,
+         6611220.07
+        ],
+        "candidateSignedMetres": -0.4,
+        "oneMetreInside": {
+         "brightness": 170.7,
+         "ndvi": -0.258
+        },
+        "oneMetreOutside": {
+         "brightness": 95.3,
+         "ndvi": 0.137
+        },
+        "finalSignedMetres": -0.4
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -114,7 +2154,475 @@
    "hole": 11,
    "material": "tan-sand",
    "areaM2": 43.9,
-   "why": "in the 11th fairway"
+   "why": "in the 11th fairway",
+   "reviewedBoundary": {
+    "seedSha256": "3e357d0cecba5e753d7860b75956e7e03ec0782458dc0a890c3c3b3024356ebd",
+    "reason": "The west and south rims bound a distinct oval in both dates. Across the middle of the eastern shoulder, June and May RGBI transects show a strip of shadowed sand past the classified edge. The eastern rim is adjusted to their shared transition. Disturbed pale ground continues southwest in May beyond a darker lip, and appears patchy in June; its material is uncertain and it supplies no continuous second sand face.",
+    "primary": {
+     "captured": "2025-06-14",
+     "tile": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+    },
+    "comparison": {
+     "captured": "2023-05-10",
+     "tile": "course-2023.tif",
+     "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    },
+    "areaM2": 45.97,
+    "ring": [
+     [
+      668644.39,
+      6610778.67
+     ],
+     [
+      668644.99,
+      6610777.31
+     ],
+     [
+      668645.75,
+      6610776.84
+     ],
+     [
+      668646.62,
+      6610776.64
+     ],
+     [
+      668648.42,
+      6610776.64
+     ],
+     [
+      668648.7,
+      6610776.7
+     ],
+     [
+      668649.79,
+      6610777.21
+     ],
+     [
+      668650.65,
+      6610777.42
+     ],
+     [
+      668650.92,
+      6610777.52
+     ],
+     [
+      668651.18,
+      6610777.72
+     ],
+     [
+      668651.62,
+      6610777.92
+     ],
+     [
+      668652.27,
+      6610778.54
+     ],
+     [
+      668652.71,
+      6610779.12
+     ],
+     [
+      668653.15,
+      6610780.01
+     ],
+     [
+      668653.13,
+      6610780.3
+     ],
+     [
+      668653.05,
+      6610780.59
+     ],
+     [
+      668652.78,
+      6610781.18
+     ],
+     [
+      668652.56,
+      6610782.07
+     ],
+     [
+      668652.03,
+      6610782.78
+     ],
+     [
+      668651.11,
+      6610783.2
+     ],
+     [
+      668649.65,
+      6610783.52
+     ],
+     [
+      668647.56,
+      6610783.34
+     ],
+     [
+      668646.78,
+      6610782.91
+     ],
+     [
+      668645.44,
+      6610781.72
+     ],
+     [
+      668645.26,
+      6610781.49
+     ],
+     [
+      668644.52,
+      6610779.85
+     ]
+    ]
+   },
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The west and south rims bound a distinct oval in both dates. Across the middle of the eastern shoulder, June and May RGBI transects show a strip of shadowed sand past the classified edge. The eastern rim is adjusted to their shared transition. Disturbed pale ground continues southwest in May beyond a darker lip, and appears patchy in June; its material is uncertain and it supplies no continuous second sand face.",
+    "dateInteriorSandShare": {
+     "2025": 0.99,
+     "2023": 1.0,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668648.31,
+         6610783.33
+        ],
+        "candidateSignedMetres": -0.07,
+        "oneMetreInside": {
+         "brightness": 160.3,
+         "ndvi": -0.214
+        },
+        "oneMetreOutside": {
+         "brightness": 81.3,
+         "ndvi": 0.127
+        },
+        "finalSignedMetres": -0.07
+       },
+       {
+        "year": "2023",
+        "at": [
+         668648.31,
+         6610783.46
+        ],
+        "candidateSignedMetres": 0.05,
+        "oneMetreInside": {
+         "brightness": 173.3,
+         "ndvi": -0.244
+        },
+        "oneMetreOutside": {
+         "brightness": 98.7,
+         "ndvi": 0.11
+        },
+        "finalSignedMetres": 0.06
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668652.56,
+         6610782.08
+        ],
+        "candidateSignedMetres": 0.1,
+        "oneMetreInside": {
+         "brightness": 147.3,
+         "ndvi": -0.224
+        },
+        "oneMetreOutside": {
+         "brightness": 59.3,
+         "ndvi": 0.081
+        },
+        "finalSignedMetres": 0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         668652.56,
+         6610782.08
+        ],
+        "candidateSignedMetres": 0.1,
+        "oneMetreInside": {
+         "brightness": 169.7,
+         "ndvi": -0.241
+        },
+        "oneMetreOutside": {
+         "brightness": 124.3,
+         "ndvi": -0.074
+        },
+        "finalSignedMetres": 0.01
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668652.81,
+         6610781.08
+        ],
+        "candidateSignedMetres": 0.35,
+        "oneMetreInside": {
+         "brightness": 140.7,
+         "ndvi": -0.24
+        },
+        "oneMetreOutside": {
+         "brightness": 61.7,
+         "ndvi": 0.033
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         668652.81,
+         6610781.08
+        ],
+        "candidateSignedMetres": 0.35,
+        "oneMetreInside": {
+         "brightness": 165.0,
+         "ndvi": -0.258
+        },
+        "oneMetreOutside": {
+         "brightness": 130.3,
+         "ndvi": -0.165
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668653.06,
+         6610780.33
+        ],
+        "candidateSignedMetres": 0.73,
+        "oneMetreInside": {
+         "brightness": 128.3,
+         "ndvi": -0.235
+        },
+        "oneMetreOutside": {
+         "brightness": 56.0,
+         "ndvi": 0.051
+        },
+        "finalSignedMetres": -0.06
+       },
+       {
+        "year": "2023",
+        "at": [
+         668652.94,
+         6610780.33
+        ],
+        "candidateSignedMetres": 0.61,
+        "oneMetreInside": {
+         "brightness": 164.3,
+         "ndvi": -0.26
+        },
+        "oneMetreOutside": {
+         "brightness": 124.0,
+         "ndvi": -0.173
+        },
+        "finalSignedMetres": -0.18
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668652.94,
+         6610779.58
+        ],
+        "candidateSignedMetres": 0.74,
+        "oneMetreInside": {
+         "brightness": 123.0,
+         "ndvi": -0.231
+        },
+        "oneMetreOutside": {
+         "brightness": 58.3,
+         "ndvi": 0.01
+        },
+        "finalSignedMetres": 0.0
+       },
+       {
+        "year": "2023",
+        "at": [
+         668652.94,
+         6610779.58
+        ],
+        "candidateSignedMetres": 0.74,
+        "oneMetreInside": {
+         "brightness": 163.7,
+         "ndvi": -0.258
+        },
+        "oneMetreOutside": {
+         "brightness": 129.0,
+         "ndvi": -0.208
+        },
+        "finalSignedMetres": 0.0
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668652.69,
+         6610779.08
+        ],
+        "candidateSignedMetres": 0.58,
+        "oneMetreInside": {
+         "brightness": 134.3,
+         "ndvi": -0.229
+        },
+        "oneMetreOutside": {
+         "brightness": 61.7,
+         "ndvi": 0.0
+        },
+        "finalSignedMetres": 0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         668652.69,
+         6610779.08
+        ],
+        "candidateSignedMetres": 0.58,
+        "oneMetreInside": {
+         "brightness": 161.3,
+         "ndvi": -0.259
+        },
+        "oneMetreOutside": {
+         "brightness": 124.7,
+         "ndvi": -0.204
+        },
+        "finalSignedMetres": 0.01
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668647.31,
+         6610776.71
+        ],
+        "candidateSignedMetres": -0.07,
+        "oneMetreInside": {
+         "brightness": 146.0,
+         "ndvi": -0.225
+        },
+        "oneMetreOutside": {
+         "brightness": 75.7,
+         "ndvi": 0.115
+        },
+        "finalSignedMetres": -0.07
+       },
+       {
+        "year": "2023",
+        "at": [
+         668647.31,
+         6610776.83
+        ],
+        "candidateSignedMetres": -0.19,
+        "oneMetreInside": {
+         "brightness": 165.0,
+         "ndvi": -0.257
+        },
+        "oneMetreOutside": {
+         "brightness": 115.0,
+         "ndvi": -0.087
+        },
+        "finalSignedMetres": -0.19
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668644.44,
+         6610778.71
+        ],
+        "candidateSignedMetres": -0.05,
+        "oneMetreInside": {
+         "brightness": 157.0,
+         "ndvi": -0.211
+        },
+        "oneMetreOutside": {
+         "brightness": 86.7,
+         "ndvi": 0.122
+        },
+        "finalSignedMetres": -0.05
+       },
+       {
+        "year": "2023",
+        "at": [
+         668644.31,
+         6610778.71
+        ],
+        "candidateSignedMetres": 0.08,
+        "oneMetreInside": {
+         "brightness": 170.0,
+         "ndvi": -0.23
+        },
+        "oneMetreOutside": {
+         "brightness": 100.3,
+         "ndvi": 0.069
+        },
+        "finalSignedMetres": 0.08
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -126,7 +2634,198 @@
    "hole": 13,
    "material": "tan-sand",
    "areaM2": 37.3,
-   "why": "in the 13th fairway, north"
+   "why": "in the 13th fairway, north",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The small oval has consistent N/W/S limits. Gray disturbed ground on the eastern side of the May image sits beyond a dark rim. Mowing in April 2021 predates the bunker.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668782.17,
+         6610525.59
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 163.0,
+         "ndvi": -0.211
+        },
+        "oneMetreOutside": {
+         "brightness": 72.3,
+         "ndvi": 0.138
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         668782.17,
+         6610525.46
+        ],
+        "candidateSignedMetres": -0.14,
+        "oneMetreInside": {
+         "brightness": 174.0,
+         "ndvi": -0.242
+        },
+        "oneMetreOutside": {
+         "brightness": 102.3,
+         "ndvi": 0.059
+        },
+        "finalSignedMetres": -0.14
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668785.17,
+         6610522.59
+        ],
+        "candidateSignedMetres": 0.09,
+        "oneMetreInside": {
+         "brightness": 151.7,
+         "ndvi": -0.224
+        },
+        "oneMetreOutside": {
+         "brightness": 83.0,
+         "ndvi": -0.058
+        },
+        "finalSignedMetres": 0.09
+       },
+       {
+        "year": "2023",
+        "at": [
+         668785.17,
+         6610522.59
+        ],
+        "candidateSignedMetres": 0.09,
+        "oneMetreInside": {
+         "brightness": 165.0,
+         "ndvi": -0.256
+        },
+        "oneMetreOutside": {
+         "brightness": 118.0,
+         "ndvi": -0.128
+        },
+        "finalSignedMetres": 0.09
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668781.92,
+         6610518.09
+        ],
+        "candidateSignedMetres": 0.11,
+        "oneMetreInside": {
+         "brightness": 153.3,
+         "ndvi": -0.204
+        },
+        "oneMetreOutside": {
+         "brightness": 75.3,
+         "ndvi": 0.149
+        },
+        "finalSignedMetres": 0.11
+       },
+       {
+        "year": "2023",
+        "at": [
+         668781.79,
+         6610518.21
+        ],
+        "candidateSignedMetres": -0.04,
+        "oneMetreInside": {
+         "brightness": 168.3,
+         "ndvi": -0.248
+        },
+        "oneMetreOutside": {
+         "brightness": 128.7,
+         "ndvi": -0.071
+        },
+        "finalSignedMetres": -0.04
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668778.67,
+         6610522.09
+        ],
+        "candidateSignedMetres": 0.08,
+        "oneMetreInside": {
+         "brightness": 164.3,
+         "ndvi": -0.201
+        },
+        "oneMetreOutside": {
+         "brightness": 76.0,
+         "ndvi": 0.174
+        },
+        "finalSignedMetres": 0.08
+       },
+       {
+        "year": "2023",
+        "at": [
+         668778.67,
+         6610522.09
+        ],
+        "candidateSignedMetres": 0.08,
+        "oneMetreInside": {
+         "brightness": 176.0,
+         "ndvi": -0.228
+        },
+        "oneMetreOutside": {
+         "brightness": 102.0,
+         "ndvi": 0.09
+        },
+        "finalSignedMetres": 0.08
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -138,7 +2837,198 @@
    "hole": 13,
    "material": "tan-sand",
    "areaM2": 90.9,
-   "why": "in the 13th fairway, south"
+   "why": "in the 13th fairway, south",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The longer adjacent bunker has two rounded ends. The pale May disturbed surround is distinct from the bright interior; June identifies the southeast terminal.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 0.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668771.82,
+         6610486.7
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 159.7,
+         "ndvi": -0.213
+        },
+        "oneMetreOutside": {
+         "brightness": 78.0,
+         "ndvi": 0.157
+        },
+        "finalSignedMetres": -0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         668771.95,
+         6610486.57
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 178.3,
+         "ndvi": -0.24
+        },
+        "oneMetreOutside": {
+         "brightness": 117.0,
+         "ndvi": 0.056
+        },
+        "finalSignedMetres": -0.15
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668780.82,
+         6610479.32
+        ],
+        "candidateSignedMetres": 0.03,
+        "oneMetreInside": {
+         "brightness": 153.3,
+         "ndvi": -0.23
+        },
+        "oneMetreOutside": {
+         "brightness": 107.3,
+         "ndvi": -0.01
+        },
+        "finalSignedMetres": 0.03
+       },
+       {
+        "year": "2023",
+        "at": [
+         668780.82,
+         6610479.45
+        ],
+        "candidateSignedMetres": 0.06,
+        "oneMetreInside": {
+         "brightness": 173.0,
+         "ndvi": -0.253
+        },
+        "oneMetreOutside": {
+         "brightness": 139.3,
+         "ndvi": -0.131
+        },
+        "finalSignedMetres": 0.06
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668777.57,
+         6610475.82
+        ],
+        "candidateSignedMetres": -0.14,
+        "oneMetreInside": {
+         "brightness": 158.0,
+         "ndvi": -0.22
+        },
+        "oneMetreOutside": {
+         "brightness": 91.3,
+         "ndvi": 0.05
+        },
+        "finalSignedMetres": -0.14
+       },
+       {
+        "year": "2023",
+        "at": [
+         668777.45,
+         6610475.95
+        ],
+        "candidateSignedMetres": -0.27,
+        "oneMetreInside": {
+         "brightness": 173.3,
+         "ndvi": -0.259
+        },
+        "oneMetreOutside": {
+         "brightness": 136.3,
+         "ndvi": -0.137
+        },
+        "finalSignedMetres": -0.27
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         668767.95,
+         6610483.2
+        ],
+        "candidateSignedMetres": -0.08,
+        "oneMetreInside": {
+         "brightness": 169.3,
+         "ndvi": -0.204
+        },
+        "oneMetreOutside": {
+         "brightness": 94.3,
+         "ndvi": 0.086
+        },
+        "finalSignedMetres": -0.08
+       },
+       {
+        "year": "2023",
+        "at": [
+         668767.95,
+         6610483.32
+        ],
+        "candidateSignedMetres": -0.08,
+        "oneMetreInside": {
+         "brightness": 181.7,
+         "ndvi": -0.241
+        },
+        "oneMetreOutside": {
+         "brightness": 131.7,
+         "ndvi": -0.004
+        },
+        "finalSignedMetres": -0.08
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -150,7 +3040,198 @@
    "hole": 18,
    "material": "tan-sand",
    "areaM2": 27.1,
-   "why": "right of the 18th green"
+   "why": "right of the 18th green",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The small round bunker northeast of the green remains distinct from its dark lip in both recent dates and in 2021.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669143.27,
+         6611433.83
+        ],
+        "candidateSignedMetres": -0.17,
+        "oneMetreInside": {
+         "brightness": 169.7,
+         "ndvi": -0.196
+        },
+        "oneMetreOutside": {
+         "brightness": 99.0,
+         "ndvi": 0.084
+        },
+        "finalSignedMetres": -0.17
+       },
+       {
+        "year": "2023",
+        "at": [
+         669143.39,
+         6611433.7
+        ],
+        "candidateSignedMetres": -0.31,
+        "oneMetreInside": {
+         "brightness": 181.3,
+         "ndvi": -0.234
+        },
+        "oneMetreOutside": {
+         "brightness": 111.3,
+         "ndvi": 0.069
+        },
+        "finalSignedMetres": -0.31
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669146.77,
+         6611430.7
+        ],
+        "candidateSignedMetres": -0.04,
+        "oneMetreInside": {
+         "brightness": 159.0,
+         "ndvi": -0.21
+        },
+        "oneMetreOutside": {
+         "brightness": 98.3,
+         "ndvi": 0.124
+        },
+        "finalSignedMetres": -0.04
+       },
+       {
+        "year": "2023",
+        "at": [
+         669146.77,
+         6611430.7
+        ],
+        "candidateSignedMetres": -0.04,
+        "oneMetreInside": {
+         "brightness": 181.7,
+         "ndvi": -0.234
+        },
+        "oneMetreOutside": {
+         "brightness": 108.7,
+         "ndvi": 0.093
+        },
+        "finalSignedMetres": -0.04
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669144.77,
+         6611428.33
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 158.7,
+         "ndvi": -0.197
+        },
+        "oneMetreOutside": {
+         "brightness": 90.7,
+         "ndvi": 0.212
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669144.89,
+         6611428.33
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 184.3,
+         "ndvi": -0.226
+        },
+        "oneMetreOutside": {
+         "brightness": 98.7,
+         "ndvi": 0.157
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669140.64,
+         6611432.2
+        ],
+        "candidateSignedMetres": 0.01,
+        "oneMetreInside": {
+         "brightness": 180.3,
+         "ndvi": -0.179
+        },
+        "oneMetreOutside": {
+         "brightness": 102.0,
+         "ndvi": 0.104
+        },
+        "finalSignedMetres": 0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669140.77,
+         6611432.33
+        ],
+        "candidateSignedMetres": -0.06,
+        "oneMetreInside": {
+         "brightness": 184.3,
+         "ndvi": -0.217
+        },
+        "oneMetreOutside": {
+         "brightness": 105.0,
+         "ndvi": 0.109
+        },
+        "finalSignedMetres": -0.06
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -162,7 +3243,237 @@
    "hole": 18,
    "material": "tan-sand",
    "areaM2": 72.3,
-   "why": "short of the 18th green"
+   "why": "short of the 18th green",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The curved southern bunker has a distinct grass island-like inward curve along the north side. The pale face reaches both ends on both recent dates.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669140.92,
+         6611407.95
+        ],
+        "candidateSignedMetres": -0.04,
+        "oneMetreInside": {
+         "brightness": 171.3,
+         "ndvi": -0.187
+        },
+        "oneMetreOutside": {
+         "brightness": 82.0,
+         "ndvi": 0.243
+        },
+        "finalSignedMetres": -0.04
+       },
+       {
+        "year": "2023",
+        "at": [
+         669141.05,
+         6611408.09
+        ],
+        "candidateSignedMetres": 0.1,
+        "oneMetreInside": {
+         "brightness": 178.3,
+         "ndvi": -0.219
+        },
+        "oneMetreOutside": {
+         "brightness": 95.3,
+         "ndvi": 0.171
+        },
+        "finalSignedMetres": 0.1
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669143.06,
+         6611405.15
+        ],
+        "candidateSignedMetres": -0.11,
+        "oneMetreInside": {
+         "brightness": 163.3,
+         "ndvi": -0.207
+        },
+        "oneMetreOutside": {
+         "brightness": 92.0,
+         "ndvi": 0.175
+        },
+        "finalSignedMetres": -0.11
+       },
+       {
+        "year": "2023",
+        "at": [
+         669143.06,
+         6611405.15
+        ],
+        "candidateSignedMetres": -0.11,
+        "oneMetreInside": {
+         "brightness": 174.3,
+         "ndvi": -0.239
+        },
+        "oneMetreOutside": {
+         "brightness": 94.3,
+         "ndvi": 0.159
+        },
+        "finalSignedMetres": -0.11
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669132.51,
+         6611399.67
+        ],
+        "candidateSignedMetres": -0.21,
+        "oneMetreInside": {
+         "brightness": 165.3,
+         "ndvi": -0.208
+        },
+        "oneMetreOutside": {
+         "brightness": 99.0,
+         "ndvi": 0.111
+        },
+        "finalSignedMetres": -0.21
+       },
+       {
+        "year": "2023",
+        "at": [
+         669132.51,
+         6611399.67
+        ],
+        "candidateSignedMetres": -0.21,
+        "oneMetreInside": {
+         "brightness": 184.7,
+         "ndvi": -0.235
+        },
+        "oneMetreOutside": {
+         "brightness": 126.0,
+         "ndvi": -0.012
+        },
+        "finalSignedMetres": -0.21
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669128.37,
+         6611403.28
+        ],
+        "candidateSignedMetres": 0.13,
+        "oneMetreInside": {
+         "brightness": 175.0,
+         "ndvi": -0.179
+        },
+        "oneMetreOutside": {
+         "brightness": 85.7,
+         "ndvi": 0.196
+        },
+        "finalSignedMetres": 0.13
+       },
+       {
+        "year": "2023",
+        "at": [
+         669128.37,
+         6611403.28
+        ],
+        "candidateSignedMetres": 0.13,
+        "oneMetreInside": {
+         "brightness": 194.7,
+         "ndvi": -0.218
+        },
+        "oneMetreOutside": {
+         "brightness": 96.0,
+         "ndvi": 0.143
+        },
+        "finalSignedMetres": 0.13
+       }
+      ]
+     },
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669133.57,
+         6611404.08
+        ],
+        "candidateSignedMetres": 0.06,
+        "oneMetreInside": {
+         "brightness": 170.3,
+         "ndvi": -0.195
+        },
+        "oneMetreOutside": {
+         "brightness": 80.3,
+         "ndvi": 0.216
+        },
+        "finalSignedMetres": 0.06
+       },
+       {
+        "year": "2023",
+        "at": [
+         669133.57,
+         6611404.21
+        ],
+        "candidateSignedMetres": 0.19,
+        "oneMetreInside": {
+         "brightness": 190.7,
+         "ndvi": -0.223
+        },
+        "oneMetreOutside": {
+         "brightness": 88.0,
+         "ndvi": 0.154
+        },
+        "finalSignedMetres": 0.19
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   },
   {
    "at": [
@@ -174,7 +3485,237 @@
    "hole": null,
    "material": "tan-sand",
    "areaM2": 94.1,
-   "why": "by the target green on the driving range"
+   "why": "by the target green on the driving range",
+   "photoReview": {
+    "reviewedOn": "2026-12-06",
+    "sourceInterpretation": "The last feature is a range-target bunker. Both recent photos show the long thin western arm and curved southern bowl.",
+    "dateInteriorSandShare": {
+     "2025": 1.0,
+     "2023": 1.0,
+     "2021": 1.0,
+     "2019": null
+    },
+    "sources": [
+     {
+      "file": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+      "captured": "2025-06-14"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captured": "2023-05-10"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2021/overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captured": "2021-04-18"
+     },
+     {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captured": "2019-07-20"
+     }
+    ],
+    "edgeControls": [
+     {
+      "side": "N",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669052.98,
+         6611677.74
+        ],
+        "candidateSignedMetres": -0.34,
+        "oneMetreInside": {
+         "brightness": 164.0,
+         "ndvi": -0.199
+        },
+        "oneMetreOutside": {
+         "brightness": 92.7,
+         "ndvi": 0.056
+        },
+        "finalSignedMetres": -0.34
+       },
+       {
+        "year": "2023",
+        "at": [
+         669053.14,
+         6611677.9
+        ],
+        "candidateSignedMetres": -0.18,
+        "oneMetreInside": {
+         "brightness": 187.7,
+         "ndvi": -0.214
+        },
+        "oneMetreOutside": {
+         "brightness": 97.7,
+         "ndvi": 0.128
+        },
+        "finalSignedMetres": -0.18
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669059.63,
+         6611661.9
+        ],
+        "candidateSignedMetres": -0.04,
+        "oneMetreInside": {
+         "brightness": 155.7,
+         "ndvi": -0.209
+        },
+        "oneMetreOutside": {
+         "brightness": 95.0,
+         "ndvi": 0.113
+        },
+        "finalSignedMetres": -0.04
+       },
+       {
+        "year": "2023",
+        "at": [
+         669059.63,
+         6611662.06
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 183.3,
+         "ndvi": -0.218
+        },
+        "oneMetreOutside": {
+         "brightness": 98.7,
+         "ndvi": 0.133
+        },
+        "finalSignedMetres": -0.02
+       }
+      ]
+     },
+     {
+      "side": "S",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669054.72,
+         6611658.42
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 156.7,
+         "ndvi": -0.201
+        },
+        "oneMetreOutside": {
+         "brightness": 97.0,
+         "ndvi": 0.095
+        },
+        "finalSignedMetres": -0.02
+       },
+       {
+        "year": "2023",
+        "at": [
+         669054.88,
+         6611658.42
+        ],
+        "candidateSignedMetres": -0.02,
+        "oneMetreInside": {
+         "brightness": 172.0,
+         "ndvi": -0.232
+        },
+        "oneMetreOutside": {
+         "brightness": 103.7,
+         "ndvi": 0.08
+        },
+        "finalSignedMetres": -0.02
+       }
+      ]
+     },
+     {
+      "side": "W",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669050.6,
+         6611662.7
+        ],
+        "candidateSignedMetres": -0.15,
+        "oneMetreInside": {
+         "brightness": 165.7,
+         "ndvi": -0.196
+        },
+        "oneMetreOutside": {
+         "brightness": 97.0,
+         "ndvi": 0.088
+        },
+        "finalSignedMetres": -0.15
+       },
+       {
+        "year": "2023",
+        "at": [
+         669050.45,
+         6611662.85
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 176.3,
+         "ndvi": -0.19
+        },
+        "oneMetreOutside": {
+         "brightness": 105.0,
+         "ndvi": 0.088
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     },
+     {
+      "side": "E",
+      "dates": [
+       {
+        "year": "2025",
+        "at": [
+         669053.77,
+         6611670.3
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 156.0,
+         "ndvi": -0.22
+        },
+        "oneMetreOutside": {
+         "brightness": 70.7,
+         "ndvi": 0.093
+        },
+        "finalSignedMetres": -0.01
+       },
+       {
+        "year": "2023",
+        "at": [
+         669053.77,
+         6611670.3
+        ],
+        "candidateSignedMetres": -0.01,
+        "oneMetreInside": {
+         "brightness": 182.0,
+         "ndvi": -0.235
+        },
+        "oneMetreOutside": {
+         "brightness": 79.3,
+         "ndvi": 0.127
+        },
+        "finalSignedMetres": -0.01
+       }
+      ]
+     }
+    ],
+    "historicalLimit": "The July 2019 flight did not meet the course-wide sand/turf brightness-separation threshold. The 2019 comparison is visual only."
+   }
   }
  ],
  "add": []

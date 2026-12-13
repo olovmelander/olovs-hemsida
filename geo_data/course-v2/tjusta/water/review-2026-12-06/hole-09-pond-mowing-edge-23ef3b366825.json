@@ -1,0 +1,306 @@
+{
+  "ground": "tjusta",
+  "candidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+  "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "frame": "EPSG:3006",
+  "reference": "hole-09-pond-native-26c51e2cf8f8-23ef3b366825.json",
+  "question": "Do any actually rendered east or northeast reed origins fall on repeatedly identifiable maintained ground beyond the ninth-hole wet fringe?",
+  "population": {
+    "nearbyRadiusM": 25,
+    "instancesInRadius": 30,
+    "visiblyConfirmedInPairedFrames": 28,
+    "eastOfCentreEasting": 669049.48,
+    "allInstanceIndicesEastOfCentre": [
+      1384,
+      1397
+    ]
+  },
+  "sourceMethod": "On each of four original RGB and near-infrared flights use native 21 by 18 m crops centred on each physical mesh origin. Compute the normal from the nearest point of the calibrated native shore to the origin and a 3 by 3 native-pixel median at the stated offsets. Read the continuous material boundaries in the RGB image. Near-infrared brightness alone cannot establish mowing.",
+  "sourceFlights": [
+    {
+      "date": "2019-07-20T07:05:46Z",
+      "id": "course-2019",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+    },
+    {
+      "date": "2021-04-18T09:10:18Z",
+      "id": "overview-2021",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+    },
+    {
+      "date": "2023-05-10T08:14:19Z",
+      "id": "course-2023",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+    },
+    {
+      "date": "2025-06-14T07:19:41Z",
+      "id": "mid-w-2025",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+    }
+  ],
+  "stationReads": [
+    {
+      "instance": 1397,
+      "centreEPSG": [
+        669056.947,
+        6611010.148
+      ],
+      "distanceLandwardOfCalibratedShoreM": 0.24,
+      "outwardUnitVectorEastNorth": [
+        0.715,
+        -0.699
+      ],
+      "landwardControlAt5mEPSG": [
+        669060.524,
+        6611006.653
+      ],
+      "outwardOffsetsFromInstanceM": [
+        -3,
+        -2,
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "native3x3PixelMedianNIRByFlight": [
+        [
+          43,
+          70,
+          140,
+          139,
+          127,
+          117,
+          130
+        ],
+        [
+          20,
+          28,
+          90,
+          124,
+          133,
+          143,
+          143
+        ],
+        [
+          24,
+          36,
+          82,
+          101,
+          123,
+          116,
+          124
+        ],
+        [
+          32,
+          27,
+          79,
+          97,
+          110,
+          121,
+          122
+        ]
+      ],
+      "materialRead": "East-southeast bank. At the point, spring shows the intermediate, light shoreline belt. June has a narrow green fringe. The separate maintained turf lies farther out. July texture and the 0.24 m distance to the June trace prevent certifying close-cut turf here."
+    },
+    {
+      "instance": 1384,
+      "centreEPSG": [
+        669051.782,
+        6611021.707
+      ],
+      "distanceLandwardOfCalibratedShoreM": 0.81,
+      "outwardUnitVectorEastNorth": [
+        0.446,
+        0.895
+      ],
+      "landwardControlAt5mEPSG": [
+        669054.013,
+        6611026.182
+      ],
+      "outwardOffsetsFromInstanceM": [
+        -3,
+        -2,
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "native3x3PixelMedianNIRByFlight": [
+        [
+          66,
+          91,
+          153,
+          140,
+          131,
+          136,
+          126
+        ],
+        [
+          20,
+          34,
+          156,
+          162,
+          163,
+          163,
+          163
+        ],
+        [
+          37,
+          48,
+          122,
+          129,
+          136,
+          126,
+          131
+        ],
+        [
+          28,
+          32,
+          105,
+          121,
+          120,
+          131,
+          117
+        ]
+      ],
+      "materialRead": "Northeast corner. The point is in the pale band in April and May; June places it in the green marginal strip. Its April near-infrared value resembles the lawn, although the visible material is continuous with the shoreline. The mown turf is distinguishable farther north."
+    },
+    {
+      "instance": 1409,
+      "centreEPSG": [
+        669047.405,
+        6611000.509
+      ],
+      "distanceLandwardOfCalibratedShoreM": 4.57,
+      "outwardUnitVectorEastNorth": [
+        -0.453,
+        -0.891
+      ],
+      "landwardControlAt5mEPSG": [
+        669045.14,
+        6610996.051
+      ],
+      "outwardOffsetsFromInstanceM": [
+        -3,
+        -2,
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "native3x3PixelMedianNIRByFlight": [
+        [
+          164,
+          146,
+          95,
+          125,
+          172,
+          154,
+          130
+        ],
+        [
+          80,
+          73,
+          44,
+          40,
+          40,
+          41,
+          40
+        ],
+        [
+          82,
+          92,
+          75,
+          76,
+          91,
+          82,
+          92
+        ],
+        [
+          116,
+          127,
+          104,
+          117,
+          115,
+          98,
+          132
+        ]
+      ],
+      "materialRead": "Southwestern return. Source texture and light change between spring and summer. It belongs to the mixed margin and provides no stable short-cut-lawn observation."
+    },
+    {
+      "instance": 1404,
+      "centreEPSG": [
+        669035.365,
+        6611004.632
+      ],
+      "distanceLandwardOfCalibratedShoreM": 9.04,
+      "outwardUnitVectorEastNorth": [
+        -0.821,
+        -0.571
+      ],
+      "landwardControlAt5mEPSG": [
+        669031.259,
+        6611001.78
+      ],
+      "outwardOffsetsFromInstanceM": [
+        -3,
+        -2,
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "native3x3PixelMedianNIRByFlight": [
+        [
+          109,
+          151,
+          156,
+          164,
+          146,
+          145,
+          123
+        ],
+        [
+          54,
+          82,
+          87,
+          87,
+          73,
+          64,
+          64
+        ],
+        [
+          91,
+          101,
+          80,
+          73,
+          86,
+          87,
+          81
+        ],
+        [
+          94,
+          142,
+          149,
+          128,
+          115,
+          104,
+          96
+        ]
+      ],
+      "materialRead": "Western ground control passes through irregular woody cover on the four flights. It is the most inland of the clumps confirmed by selective suppression. It does not establish a mown east-bank exclusion."
+    }
+  ],
+  "independentReview": "A second reader viewed the original unlined and registered crops and independently placed both origins on the seasonal marginal band. The 3 m and 5 m landward controls approach the more uniform lawn. July 2019 shows textured vegetation at both origins. The western margin is mixed.",
+  "decision": "Keep the present water and mown-bank configuration. The two rendered eastern origins are 0.24 and 0.81 m from the traced water. No observed eastern origin occupies the repeatedly maintained grass beyond the fringe. A source polygon covering an actual eastern clump would include the unresolved edge community. The modelled geometry of the individual plants still lacks ground-level verification.",
+  "existingMechanism": "The shared scoped mown-bank mechanism is in apps/golf/src/engine/ground-cover.mjs; the source-backed Bro Hof partial-bank controls remain in apps/golf/src/engine/scenery/bro-hof.test.mjs.",
+  "privatePanelHashes": {
+    "east-unmarked.jpg": "c3a3b3b1de87998e53667ee8c6af07d51fd296bd469b5cd49079c1f76eb92c44",
+    "east-registered.jpg": "6f2492502d28f3f7cc2c39473f2a6e0d6bce235a747e6d9b0c6d5fe16bc0951e"
+  }
+}

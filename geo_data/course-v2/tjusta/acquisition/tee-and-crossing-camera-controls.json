@@ -1,0 +1,107 @@
+{
+  "candidate": {
+    "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "course": "0f60a2675e1095a2502f5a50cb51e526bc5dc5a1c62f0d6753d3833b9c41a94b",
+    "ground": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+    "review": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+    "rendererBuild": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5",
+    "mapRevision": "7190c0b73db6a069f63019e848bb5e5ee82e9cc3b35fd5cf27cd518b86a8aae1"
+  },
+  "h01Phone": {
+    "nativePanel": "abd84c052ee02143496104bfe6cc813402d33fdfe5105623efb274c7e1fc4ec5",
+    "viewportCssPx": [
+      412,
+      915
+    ],
+    "capturedCamera": {
+      "pos": [
+        -50.2,
+        62.6,
+        -141.8
+      ],
+      "look": [
+        106.9,
+        22.4,
+        -318.1
+      ],
+      "mode": "orbit"
+    },
+    "firstShotMeasuredAimLocalXZ": [
+      137.66,
+      -343.01
+    ],
+    "actualPinLocalXZ": [
+      338.081722930717,
+      -365.084904031794
+    ],
+    "pinClothInOpeningCssPx": [
+      546.7950035339575,
+      385.5123831565089,
+      547.7883148004371,
+      387.31097130092115
+    ],
+    "native80MetreClothCssPx": [
+      203.1144555437448,
+      444.55706075438167,
+      208.80745056453486,
+      453.54794055315887
+    ],
+    "ringBoxCssPx": [
+      150,
+      420,
+      270,
+      500
+    ],
+    "changedPixelsAtMaxRgbOver12": {
+      "repeat": 0,
+      "guideHidden": 394,
+      "guideAndFlagsHidden": 394
+    }
+  },
+  "h08Crossing": {
+    "nativePanel": "648d1eff4f13eba0b010c0d0d695a92833b099470c329e0c59baef963f929746",
+    "source": "geo_data/course-v2/tjusta/water/review-2026-12-06/sources.json",
+    "sourceWay": "w293867826",
+    "photographs": {
+      "2019": {
+        "file": "w293867826-8-129.4-2019.png",
+        "sha256": "5c1ca89b5f0a0847e7680f584be19db203cddd8324d64174d67ac634ad9ed4cb"
+      },
+      "2021": {
+        "file": "w293867826-8-129.4-2021.png",
+        "sha256": "98506978570d4c32a224687c0cea532dffb13c76b1bc33864dedbf3d5221968e"
+      },
+      "2023": {
+        "file": "w293867826-8-129.4-2023.png",
+        "sha256": "0e8b288d1aaba46ac1c33d3340eb116b628e2c6c99dc5eb7cba2b69ed1725eb3"
+      },
+      "2025": {
+        "file": "w293867826-8-129.4-2025.png",
+        "sha256": "ca1baedcac88f934fd02c7afd12cfb502441638c4228d7c75ed3cfc372c03f13"
+      }
+    },
+    "crossingEastingNorthing": [
+      669252.7460074284,
+      6610687.1468517
+    ],
+    "groundAtCrossingRH2000": 13.438758294536894,
+    "eyeLocalXYZ": [
+      255.84867198298866,
+      17.43415999999999,
+      590.6505064416425
+    ],
+    "lineOfSightDistanceM": 136.42133620654533,
+    "projectedCssPx": [
+      640.0804205097015,
+      389.87511136452923
+    ],
+    "visibilityTest": "Sample the same loaded terrain between the release camera and the surveyed crossing every 0.25 m. Count locations where terrain exceeds the sight line by over 0.025 m.",
+    "obstructedQuarterMetreSteps": 187,
+    "largestObstructionM": 1.7301052347347152,
+    "currentFrame": [
+      1280,
+      720
+    ],
+    "localWaterClassification": false
+  }
+}

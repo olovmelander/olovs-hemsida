@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "purpose": "development",
+  "use": "Development continuation. One woodland interior beside the hole 9 access road is represented as a stand. The preceding source readings are retained in full.",
+  "patches": [
+    {
+      "bbox": [668933.5, 6611049.5, 668973.5, 6611089.5],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "316ebd911f949935a864688df5e3a67421e4d5fefe1143f067aa4f814bd56c32", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "d415464dfbfbd2efffd92fef3c952ea8573fe731a726b4d38a15ec4db287278c", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "25cc28f2be70e2f64aefb8b869e859aa62629f77eb7e49bdf0edb85733e2a19a",
+      "features": [
+        {
+          "id": "h09-southern-canopy",
+          "hole": 9,
+          "treatment": "unresolved",
+          "note": "Dark depression with adjacent crown shoulders. Only 6 of 17 square metres exceed 3 m in the April scan. The June image does not establish a continuous interior or distinct tree centres.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668950.3, 6611049.5], [668955.9, 6611049.5], [668955.9, 6611055.8], [668955, 6611055.8], [668954.2, 6611053.3], [668953.9, 6611051.6], [668951.8, 6611050.8], [668950.3, 6611050.8], [668950.3, 6611049.5]]
+          ]}
+        }
+      ]
+    },
+    {
+      "bbox": [668839.5, 6611155.5, 668880.5, 6611195.5],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "0a223a4370dd0e25461e44f1f06e1a5e8864daaf38b7737f3a3f039c3f844b07", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "20ebefa99b6d54b96fbd071dae0470c917c891b2911aee776ea6bafb38e12d80", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "6d8ffe7720c912f3288042a344788815d7d241dfdac7179dff8a2fdcbc4ace85",
+      "features": [
+        {
+          "id": "h10-west-timber",
+          "hole": 10,
+          "treatment": "open",
+          "note": "Pale stacked lengths on exposed ground on the June photo. The retained crowns beyond the pile are outside this outline.",
+          "visibleFromAbove": true,
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668844.3, 6611182], [668844.8, 6611184.5], [668847.7, 6611184.5], [668850.3, 6611183], [668849.6, 6611181.9], [668845.5, 6611181.4], [668844.3, 6611182]]
+          ]}
+        },
+        {
+          "id": "h10-south-timber",
+          "hole": 10,
+          "treatment": "open",
+          "note": "The June photo resolves pale parallel timber in an opening where the April laser recorded standing vegetation.",
+          "visibleFromAbove": true,
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668868.3, 6611159.9], [668869, 6611163.1], [668869.9, 6611162.8], [668872.1, 6611160.9], [668871.7, 6611159.7], [668870.2, 6611159.3], [668868.3, 6611159.9]]
+          ]}
+        }
+      ]
+    },
+    {
+      "bbox": [668741.5, 6610756.5, 668783.5, 6610799.5],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "520091258fb32e827b6ab9e6d8141260646b02f4ba0f35102042ee34980596f6", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "4c154f7ae27364475c7c20443ca476a926bc29466ed263b2869585a490a96547", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "2e6c8bd5841d95d3fc4823428e5cea5cf1fcc7d444f724355b7f8f2ea2ec7aa4",
+      "features": [
+        {
+          "id": "h11-track-overhang",
+          "hole": 11,
+          "treatment": "unresolved",
+          "note": "The two dates show a new logging track under adjacent crowns. A supported present-day stem or canopy height along this strip cannot be established.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668752, 6610776], [668756.9, 6610775.5], [668765.5, 6610773.6], [668765.5, 6610772.4], [668758, 6610774], [668752, 6610774.8], [668752, 6610776]]
+          ]}
+        }
+      ]
+    },
+    {
+      "bbox": [668867.5, 6611017.5, 668933.5, 6611083.5],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "9b656ce2f9091a1b4ab770287250c546b2713206a23d3e8220e9ce5246e9fb97", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "130bc743e97e64dbbb7daf79c698cbdbaf84654539718612f878e221842250e4", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "d6542dbc490c54fff7429214a023378596a8ccf62b02a6bfaf445911c5e3372c",
+      "features": [
+        {
+          "id": "h09-interior",
+          "hole": 9,
+          "treatment": "stand",
+          "note": "Continuous interior west of the existing hole 9 plot. Crowns merge across the central strip in June and the April scan supports tall connected canopy. Two distinguishable leaders have individual cutouts. The depressions to the west and east are outside the traced interior. Development interpretation only.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668881.5, 6611037.5], [668886.5, 6611035.5], [668894.5, 6611036.5], [668899.5, 6611039.5], [668903.5, 6611042.5], [668902.5, 6611048.5], [668899.3928571428, 6611050.985714286], [668900.1, 6611049.7], [668899.5, 6611047.7], [668896.2, 6611048], [668896.2, 6611051.1], [668898.6056338028, 6611051.615492958], [668897.5, 6611052.5], [668891.5, 6611053.5], [668886.5, 6611049.5], [668884.5, 6611045.5], [668881.5, 6611037.5]],
+            [[668888, 6611044], [668888.5, 6611047.5], [668892.5, 6611048.5], [668893.5, 6611045.5], [668892, 6611043.4], [668888, 6611044]]
+          ]}
+        }
+      ]
+    },
+    {
+      "bbox": [668830.5, 6611138.5, 668902.5, 6611210.5],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "688bd5f907a2f6311f8781786043bc2b8af9bac20209863223d914a499501b7b", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "9eefb748be6938d937b31622779b51f2fd6d04b34b6731b1c707df48dccd0f9b", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "23aa0e2f388b43c05e63ebfacd75c689c5bb93e75a8ff4592ed3532fa56cc2df",
+      "features": [
+        {
+          "id": "h10-stack-northwest",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668849.7, 6611202.7], [668850.3, 6611203.1], [668853.2, 6611201.4], [668853.1, 6611201.0], [668851.3, 6611201.0], [668849.7, 6611202.7]]
+          ]}
+        },
+        {
+          "id": "h10-stack-northeast",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668869.5, 6611198.1], [668871.0, 6611197.8], [668873.5, 6611196.6], [668873.5, 6611196.1], [668872.3, 6611196.2], [668869.6, 6611197.5], [668869.5, 6611198.1]]
+          ]}
+        },
+        {
+          "id": "h10-stack-central",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668862.3, 6611180.5], [668864.0, 6611180.9], [668866.8, 6611180.5], [668867.0, 6611179.8], [668865.5, 6611179.4], [668862.9, 6611179.0], [668862.0, 6611179.4], [668862.3, 6611180.5]]
+          ]}
+        },
+        {
+          "id": "h10-stack-south-central",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668862.2, 6611152.8], [668864.0, 6611153.1], [668864.7, 6611149.2], [668863.9, 6611148.9], [668863.1, 6611150.7], [668862.9, 6611149.1], [668861.8, 6611149.1], [668862.2, 6611152.8]]
+          ]}
+        },
+        {
+          "id": "h10-stack-south-central-east",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668865.7, 6611152.5], [668867.3, 6611152.5], [668868.5, 6611149.1], [668867.9, 6611148.9], [668866.6, 6611150.5], [668866.6, 6611149.3], [668866.0, 6611149.3], [668865.7, 6611152.5]]
+          ]}
+        },
+        {
+          "id": "h10-stack-southwest",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668834.1, 6611158.4], [668837.0, 6611158.4], [668837.8, 6611157.9], [668837.0, 6611157.3], [668834.4, 6611157.1], [668834.1, 6611158.4]]
+          ]}
+        },
+        {
+          "id": "h10-stack-southwest-lower",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668834.4, 6611156.0], [668836.0, 6611155.9], [668838.0, 6611154.8], [668837.9, 6611154.2], [668836.6, 6611154.4], [668834.6, 6611155.4], [668834.4, 6611156.0]]
+          ]}
+        },
+        {
+          "id": "h10-stack-fork-west",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668846.7, 6611154.9], [668848.9, 6611157.5], [668849.4, 6611157.8], [668849.1, 6611156.8], [668847.3, 6611154.9], [668846.7, 6611154.9]]
+          ]}
+        },
+        {
+          "id": "h10-stack-fork-east",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668851.2, 6611156.1], [668852.3, 6611156.5], [668852.6, 6611155.8], [668852.3, 6611153.0], [668851.7, 6611153.0], [668851.7, 6611154.9], [668851.3, 6611153.7], [668851.2, 6611156.1]]
+          ]}
+        },
+        {
+          "id": "h10-stack-southeast",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668872.8, 6611152.8], [668875.1, 6611155.1], [668875.7, 6611155.1], [668875.0, 6611153.8], [668873.7, 6611152.4], [668872.8, 6611152.8]]
+          ]}
+        },
+        {
+          "id": "h10-stack-west-middle",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668835.5, 6611175.6], [668838.6, 6611176.5], [668839.0, 6611176.0], [668838.6, 6611175.5], [668835.8, 6611174.6], [668835.5, 6611175.6]]
+          ]}
+        },
+        {
+          "id": "h10-stack-west-diagonal",
+          "hole": 10,
+          "treatment": "open",
+          "visibleFromAbove": true,
+          "note": "Visible parallel cut timber on the 14 June 2025 ground-plane image within the former wooded area. Boundary follows the exposed stack.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668841.5, 6611169.6], [668843.9, 6611171.9], [668844.4, 6611171.9], [668843.8, 6611171.0], [668842.1, 6611169.7], [668841.5, 6611169.6]]
+          ]}
+        }
+      ]
+    },
+    {
+      "bbox": [668920, 6610860, 669040, 6610980],
+      "photos": [
+        {"date": "2021-04-18", "pixelsSha256": "c9134a6b26ac816990444718b176cf7273a9dd50f1c3f4322e63099c657b9176", "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"},
+        {"date": "2025-06-14", "pixelsSha256": "7330a0d6e1b94a11de038484fcfe5dd7a3ad761a676490bd365d839ef4fdb437", "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"}
+      ],
+      "laserSha256": "6f5ed26eb23cca59bff186f5d6f90b9d156d6310553598edf3f9fdf167dd742f",
+      "features": [
+        {
+          "id": "h09-woodland-above-access-road",
+          "hole": 9,
+          "treatment": "stand",
+          "note": "Continuous tree cover on the April scan and June photo north and west of the access road. The course-facing fringe and the open apron are outside the stand. Heights and density come from the measured canopy within this boundary.",
+          "geometry": {"type": "Polygon", "coordinates": [
+            [[668930, 6610885], [668945, 6610883], [668954, 6610886], [668963, 6610898], [668966, 6610907], [668977, 6610913], [668984, 6610916], [668990, 6610923], [668998, 6610925], [669005, 6610921], [669009, 6610911], [669016, 6610905], [669030, 6610904], [669032, 6610908], [669032, 6610965], [668930, 6610965], [668930, 6610885]]
+          ]}
+        }
+      ]
+    }
+  ]
+}

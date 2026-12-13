@@ -1,0 +1,208 @@
+{
+  "previousPack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+  "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "previousBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+  "build": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+  "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+  "capture": "Matched 1024 × 720 game cameras, 36 m above the surveyed target. Both panels are the 744 × 400 crop of the play view. Two immediate game captures check drawing noise.",
+  "source": "geo_data/course-v2/tjusta/acquisition/hole-11-approach-mowing.json",
+  "views": [
+    {
+      "hole": 11,
+      "mode": "detailed",
+      "target": [
+        668666,
+        6610709
+      ],
+      "projection": {
+        "pos": [
+          -464.5,
+          49.8,
+          542.4
+        ],
+        "look": [
+          -464.5,
+          13.8,
+          541.5
+        ],
+        "mode": "tee"
+      },
+      "beforeSha256": "f22202fb8d95ef50971cc86e34c194dfba7127a893cb39107ed14615203526da",
+      "afterSha256": "d32cc14af961c047bdcc73a7fef1abdcfa725252a2f3abb5e8b33bffd5071ea7",
+      "beforeRepeatSha256": "f22202fb8d95ef50971cc86e34c194dfba7127a893cb39107ed14615203526da",
+      "afterRepeatSha256": "d32cc14af961c047bdcc73a7fef1abdcfa725252a2f3abb5e8b33bffd5071ea7",
+      "meanAbsoluteRGBChange": 31.991,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0,
+      "preBakePixelSha256": "d32cc14af961c047bdcc73a7fef1abdcfa725252a2f3abb5e8b33bffd5071ea7",
+      "identicalBeforeAndAfterBake": true
+    },
+    {
+      "hole": 1,
+      "mode": "detailed",
+      "target": [
+        669298,
+        6611616
+      ],
+      "projection": {
+        "pos": [
+          167.5,
+          55.5,
+          -364.6
+        ],
+        "look": [
+          167.5,
+          19.5,
+          -365.5
+        ],
+        "mode": "tee"
+      },
+      "beforeSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "afterSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "beforeRepeatSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "afterRepeatSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "meanAbsoluteRGBChange": 0.0,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0,
+      "preBakePixelSha256": "9573d95782af096828aefbe159c3d15448258cbdc99a6cfb70933fae6fcf12f4",
+      "identicalBeforeAndAfterBake": true
+    },
+    {
+      "hole": 11,
+      "mode": "map",
+      "target": [
+        668666,
+        6610709
+      ],
+      "projection": {
+        "x": -464.5,
+        "y": -16.147890528663993,
+        "z": 541.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "beforeSha256": "cee37f6b696cb5f7c2d27010c33499a883a7ba501ba920ed2e735c531de85068",
+      "afterSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+      "beforeRepeatSha256": "cee37f6b696cb5f7c2d27010c33499a883a7ba501ba920ed2e735c531de85068",
+      "afterRepeatSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+      "meanAbsoluteRGBChange": 22.83,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0,
+      "preBakePixelSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+      "identicalBeforeAndAfterBake": true
+    },
+    {
+      "hole": 1,
+      "mode": "map",
+      "target": [
+        669298,
+        6611616
+      ],
+      "projection": {
+        "x": 167.5,
+        "y": -4.415000081062317,
+        "z": -365.5,
+        "distance": 36,
+        "bearing": 0,
+        "tilt": 0.025
+      },
+      "beforeSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "afterSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "beforeRepeatSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "afterRepeatSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "meanAbsoluteRGBChange": 0.0,
+      "beforeRepeatDifference": 0.0,
+      "afterRepeatDifference": 0.0,
+      "preBakePixelSha256": "e369f83d4d120673162484ea99cf37ac27a9159fa1f415ed027d149124ff9110",
+      "identicalBeforeAndAfterBake": true
+    }
+  ],
+  "finalServedCandidate": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+  "previousGround": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+  "previousNativeCandidate": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+  "controlRenderer": "Playwright Chromium, software WebGL. Separate release sheets use the native hardware pass.",
+  "overview": {
+    "previousBuild": "e1a9af4d681b9972b58cf6ee4df3434961358d51852bde0522c935f3bf06b9f3",
+    "build": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+    "target": [
+      668666,
+      6610712
+    ],
+    "heightMetres": 105,
+    "viewport": [
+      1024,
+      720
+    ],
+    "crop": [
+      96,
+      104,
+      832,
+      514
+    ],
+    "views": [
+      {
+        "mode": "detailed",
+        "projection": {
+          "pos": [
+            -464.5,
+            118.8,
+            541.1
+          ],
+          "look": [
+            -464.5,
+            13.8,
+            538.5
+          ],
+          "mode": "tee"
+        },
+        "before": {
+          "sha256": "cf7c7dccfe6d3d6f9fc15a8305f198333f49843aa45ef103a823b7c39e361546",
+          "repeat": "0b4f0caba7f2731210111237807f2e143dd75d89869ee95145f9cc7727b1d22d"
+        },
+        "after": {
+          "sha256": "1ee003069a365ce1d9fc0f6b3911251b37ae65c52b00c4972e231fe2036c3ee7",
+          "repeat": "efde785204c21dc3c11b11c052044efacd5072b5733e26caccd795905f011df4"
+        },
+        "preBakePixelSha256": "7669a8fd08d37a01cf32a69e6fb2071a5d74c1a525e74356eb03cf35b8bf3de6",
+        "identicalBeforeAndAfterBake": false
+      },
+      {
+        "mode": "map",
+        "projection": {
+          "x": -464.5,
+          "y": -16.103359321132302,
+          "z": 538.5,
+          "distance": 105,
+          "bearing": 0,
+          "tilt": 0.025
+        },
+        "before": {
+          "sha256": "d5f919756ee9d1c556127b9d7d073380ac82970ef00c0d01a49befb96ce988cc",
+          "repeat": "06d722c8e3c31a02e85773e157d37d4e25234bef0a99e74ca332c841b9735fa8"
+        },
+        "after": {
+          "sha256": "e2dd4fea0afd02416ff3c4612c625807fadf8424bd76a4612d6fd0fdac99d5ca",
+          "repeat": "e2dd4fea0afd02416ff3c4612c625807fadf8424bd76a4612d6fd0fdac99d5ca"
+        },
+        "preBakePixelSha256": "e2dd4fea0afd02416ff3c4612c625807fadf8424bd76a4612d6fd0fdac99d5ca",
+        "identicalBeforeAndAfterBake": true
+      }
+    ]
+  },
+  "preBakeCandidate": "4a6f92ce96b1cdb9b18c8c09b49ef9728c9980f318ef40dfc1835ba49e13d155",
+  "mapPoseControl": {
+    "hole": 11,
+    "target": [
+      668666,
+      6610709
+    ],
+    "historicalCameraTargetY": -16.147890528663993,
+    "firstAutomaticTargetY": -15.914472862903494,
+    "finalTerrainAfterSettlingY": -15.920000076293945,
+    "automaticShiftInDisplayedMapUnits": 0.233418,
+    "automaticScreenshotSha256": "3338a30311a9ce081bff7ad488b609477568eee84c52f2f175497a4b0894415b",
+    "fixedScreenshotSha256": "6aaf60c32941ab552876fc6276eeb12d3ac7c839848d9def10a3da19293a440c",
+    "method": "The first comparison sampled the map terrain on arrival. It moved the camera target vertically while the map streamed terrain. The repeat held the target at its recorded world Y. The published source-to-source comparison uses that matched position. Its close pixels agree across the pre-bake and prepared candidate."
+  }
+}

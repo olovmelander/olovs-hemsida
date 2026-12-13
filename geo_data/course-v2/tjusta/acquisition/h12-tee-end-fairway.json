@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "featureId": "tjusta-fairway-12-1",
+  "checkedOn": "2026-12-06",
+  "crs": "EPSG:3006",
+  "reference": "Source-only unmarked photographs read before opening final ring for this question. Bounding-box search for H12 used no vertices, overlays or guide labels. Crop extends 668576..668712, 6610590..6610702, north up. This reader previously worked on this course.",
+  "dates": [
+    "2025-06-14",
+    "2023-05-10",
+    "2019-07-20"
+  ],
+  "cuts": [
+    {
+      "northing": 6610640,
+      "2019VisibleStripeTerminationEastBand": [
+        668685.5,
+        668690
+      ],
+      "2025PublishedEast": 668689.5,
+      "differenceFromOutsideOfHistoricalTurnM": -0.5,
+      "limit": "broad"
+    },
+    {
+      "northing": 6610650,
+      "2019VisibleStripeTerminationEastBand": [
+        668680.5,
+        668683.5
+      ],
+      "2025PublishedEast": 668689.1,
+      "differenceFromOutsideOfHistoricalTurnM": 5.6,
+      "limit": "visible stripes ending at bending turn"
+    },
+    {
+      "northing": 6610660,
+      "2019VisibleStripeTerminationEastBand": [
+        668677.5,
+        668680
+      ],
+      "2025PublishedEast": 668683.75,
+      "differenceFromOutsideOfHistoricalTurnM": 3.75,
+      "limit": "visible striping ending before shade"
+    },
+    {
+      "northing": 6610670,
+      "2019VisibleStripeTerminationEastBand": [
+        668675,
+        668678.5
+      ],
+      "2025PublishedEast": 668682.55,
+      "differenceFromOutsideOfHistoricalTurnM": 4.05,
+      "limit": "partially shaded"
+    }
+  ],
+  "observation": "Eastern terminal has two connected tips and an inward arc. The auxiliary tee is a separate oval in the top view. The 2019 stripes meet a smoother inner curving mowing turn along the tree row. These registered bands refer to the end of visibly straight stripes, not a contemporaneous fairway-height break. On May 2023 the auxiliary tee collar/turn is obvious; June 2025 has a broad curving worn/mown strip and canopy shadow. Neither later native image establishes comparable exact edge stations inside that transition. The June ring extends several metres beyond the 2019 inner mowing turn on three stations. No direction or amount of a 2025 correction follows from that cross-date result.",
+  "sources": {
+    "2025": {
+      "file": "tjustabuild/cache/ortho/2025/mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "cropSha256": "98614662844531a72f833e6bb79eaff568182039a2eb9390efc9638905be96fa"
+    },
+    "2023": {
+      "file": "tjustabuild/cache/ortho/2023/course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "cropSha256": "eff7d11648ba5f040bd2de2a79e686175d4db1c3a06608597f24df2417447944"
+    },
+    "2019": {
+      "file": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "cropSha256": "8b163acd0ba1ccefcacd9674c24519e93912b253a710c6b62d49f446a8e645bf"
+    }
+  },
+  "sourceLayout": {
+    "eastTipsEN": [
+      [
+        668690.96,
+        6610644
+      ],
+      [
+        668685.69,
+        6610677
+      ]
+    ],
+    "inwardTurnEN": [
+      668681.97,
+      6610665
+    ],
+    "separateFeature": "tjusta-tee-12-2"
+  }
+}

@@ -1,16 +1,18 @@
 {
  "schemaVersion": 1,
  "slug": "tjusta",
- "surfacesSha256": "cb6efb7cc472c6d25d59e91356a9e99524da74c8eb08475598837db13a7ea730",
+ "surfacesSha256": "7ae6f17b8776042f8ec8671891639f06d1639435fbfcb2a760dc513bdfb9ddec",
  "terrainSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
  "line": {
   "slopePercent": 3,
   "offPlaneMetres": 0.08
  },
  "decks": 37,
- "measured": 36,
+ "measured": 34,
  "tooSmall": [
-  "tjusta-tee-04-2"
+  "tjusta-tee-02-2",
+  "tjusta-tee-04-2",
+  "tjusta-tee-16-1"
  ],
  "level": 33,
  "off": [
@@ -24,28 +26,6 @@
    "slope": 6.3,
    "offPlane": 0.21,
    "aboveRim": 1.38
-  },
-  {
-   "id": "tjusta-tee-10-2",
-   "hole": 10,
-   "tees": [
-    "rod"
-   ],
-   "cells": 22,
-   "slope": 6,
-   "offPlane": 0.07,
-   "aboveRim": 0.62
-  },
-  {
-   "id": "tjusta-tee-18-1",
-   "hole": 18,
-   "tees": [
-    "gul"
-   ],
-   "cells": 56,
-   "slope": 0.3,
-   "offPlane": 0.13,
-   "aboveRim": 0.7
   }
  ],
  "bunkers": {
@@ -59,8 +39,8 @@
    {
     "id": "tjusta-bunker-07-1",
     "hole": 7,
-    "cells": 63,
-    "depth": -0.06
+    "cells": 49,
+    "depth": -0.07
    },
    {
     "id": "tjusta-bunker-07-2",
@@ -71,8 +51,8 @@
    {
     "id": "tjusta-bunker-11-1",
     "hole": 11,
-    "cells": 21,
-    "depth": -0.01
+    "cells": 24,
+    "depth": 0
    },
    {
     "id": "tjusta-bunker-13-1",

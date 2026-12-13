@@ -1,0 +1,97 @@
+{
+  "ground": "tjusta",
+  "candidate": {
+    "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "ground": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+    "review": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+    "rendererBuild": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5"
+  },
+  "reference": {
+    "file": "tjustabuild/reference/club-scorecard-git-2026.json",
+    "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339"
+  },
+  "directRangefinder": "Front and back are half-metre samples of the ray from the tee through the green centre. The official tee length follows its rating.",
+  "views": [
+    {
+      "viewportCss": [
+        320,
+        568
+      ],
+      "tee": "Gul",
+      "holes": 18,
+      "completePreviewFactsBefore": 0,
+      "completePreviewFactsAfter": 17,
+      "previewsRetainingPlayingHole": 17,
+      "maximumOverlapCssPx": 0
+    },
+    {
+      "viewportCss": [
+        412,
+        860
+      ],
+      "tee": "Gul",
+      "holes": 18,
+      "completePreviewFactsBefore": 0,
+      "completePreviewFactsAfter": 17,
+      "previewsRetainingPlayingHole": 17,
+      "maximumOverlapCssPx": 0
+    },
+    {
+      "viewportCss": [
+        568,
+        320
+      ],
+      "tee": "Röd",
+      "holes": 18,
+      "completePreviewFactsBefore": 0,
+      "completePreviewFactsAfter": 17,
+      "previewsRetainingPlayingHole": 17,
+      "maximumOverlapCssPx": 0
+    }
+  ],
+  "standalone": [
+    {
+      "hole": 2,
+      "playing": 2,
+      "tee": 0,
+      "started": false,
+      "header": "Hål 2\nPar 4 · 370 m · Index 11\nFörhandsvisning",
+      "aria": "Hål 2. Par 4 · 370 m · Index 11. Förhandsvisning. Öppna hålinformation",
+      "front": "357",
+      "mid": "368",
+      "back": "380"
+    },
+    {
+      "hole": 16,
+      "playing": 16,
+      "tee": 0,
+      "started": false,
+      "header": "Hål 16\nPar 5 · 395 m · Index 16\nFörhandsvisning",
+      "aria": "Hål 16. Par 5 · 395 m · Index 16. Förhandsvisning. Öppna hålinformation",
+      "front": "365",
+      "mid": "373",
+      "back": "382"
+    },
+    {
+      "hole": 16,
+      "playing": 16,
+      "tee": 1,
+      "started": false,
+      "header": "Hål 16\nPar 5 · 350 m · Index 16\nFörhandsvisning",
+      "aria": "Hål 16. Par 5 · 350 m · Index 16. Förhandsvisning. Öppna hålinformation",
+      "front": "328",
+      "mid": "336",
+      "back": "345"
+    }
+  ],
+  "captures": {
+    "map-scorecard-before-h2-t0.png": "c0c6583059c3969a191c92733dc035e498bde790825d604d150f417458aaedd7",
+    "map-scorecard-before-h16-t1.png": "71c7ed7529d13a471b86d9b097c99e5fc95a6602ee77cdc5db7b15e150714e95",
+    "map-scorecard-after-h2-t0.png": "1926c6fe1339577b42564b536b5234e8d7515709f1599e1e30de2f0f754e90c1",
+    "map-scorecard-after-h16-t1.png": "a3fca8b5485629bd80b50496ac7f191516b0bbb5e9fc4e99cf2acda9220bfbf9"
+  },
+  "rawPhoneRoundReports": {
+    "before": "ad7e3bb11702e81b39a6dc12ad1e46da9b4086a5c5bb7c164659c7455685f977",
+    "after": "d894a63df5d815f18d618701707f743b9c991982684ad963764b4c4cab3626bb"
+  }
+}

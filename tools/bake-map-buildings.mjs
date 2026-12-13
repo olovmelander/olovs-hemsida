@@ -10,8 +10,8 @@
    of cells, each with how high the building stands there and the colour seen from
    above, and the colour its walls show most. The map raises that as walls and a roof
    (map-club-buildings.mjs): the same outline, height, roof shape, towers and colours,
-   without windows and trim. Flagpoles, nets, mats, terraces and other site pieces are
-   left to the ground.
+   with simplified detail. Authored open shelters and raised decks can retain their
+   indexed faces. Other site equipment stays in the ground's own layers.
 
      node tools/bake-map-buildings.mjs
 
@@ -68,7 +68,7 @@ export function readGlb(file) {
 }
 
 /* Every triangle under a node, in the GLB's own coordinates, with its material's colour. */
-function nodeTriangles({ gltf, accessor }, nodeIndex, place) {
+function nodeTriangles({ gltf, accessor }, nodeIndex, place, mapFacades = false) {
   const triangles = [];
   const visit = index => {
     const node = gltf.nodes[index];
@@ -80,9 +80,10 @@ function nodeTriangles({ gltf, accessor }, nodeIndex, place) {
         const indices = primitive.indices !== undefined ? accessor(primitive.indices) : Uint32Array.from({ length: positions.length / 3 }, (_, i) => i);
         const factor = gltf.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorFactor ?? [0.6, 0.6, 0.6, 1];
         const colour = linearToSrgb(factor);
+        const facade = mapFacades && gltf.materials?.[primitive.material]?.name?.startsWith('facade_');
         for (let i = 0; i + 2 < indices.length; i += 3) {
           const corner = k => place(positions[indices[i + k] * 3], positions[indices[i + k] * 3 + 1], positions[indices[i + k] * 3 + 2]);
-          triangles.push({ a: corner(0), b: corner(1), c: corner(2), colour });
+          triangles.push({ a: corner(0), b: corner(1), c: corner(2), colour, facade });
         }
       }
     }
@@ -126,6 +127,28 @@ function ownAxes(points) {
   return best.angle;
 }
 
+// A roof height grid closes every side down to the ground. Small open structures
+// retain their source faces instead. Shared centimetre vertices keep the map record compact.
+function recordSourceMesh(id, triangles, referenceLevel) {
+  const vertices = [], faces = [], palette = [];
+  const vertexIndices = new Map(), colourIndices = new Map();
+  const indexOf = (array, indices, values) => {
+    const key = values.join(',');
+    if (!indices.has(key)) { indices.set(key, array.length); array.push(values); }
+    return indices.get(key);
+  };
+  for (const {a,b,c,colour} of triangles) {
+    const corners = [a,b,c].map(([x,y,z]) => indexOf(vertices,vertexIndices,
+      [x,y-referenceLevel,z].map(m => Math.round(m*100))));
+    const tint = indexOf(palette,colourIndices,colour.map(v => Math.round(v*255)));
+    if (new Set(corners).size === 3) faces.push([...corners,tint]);
+  }
+  const xs=vertices.map(v=>v[0]/100), zs=vertices.map(v=>v[2]/100);
+  const x0=Math.min(...xs), x1=Math.max(...xs), z0=Math.min(...zs), z1=Math.max(...zs);
+  return {id, cells:0, palette, feet:[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[(x0+x1)/2,(z0+z1)/2]],
+    openMesh:{referenceLevel,vertices,faces}};
+}
+
 export function recordBuilding(id, triangles) {
   const plan = triangles.flatMap(t => [t.a, t.b, t.c]).map(p => [p[0], p[2]]);
   const angle = ownAxes(plan);
@@ -137,7 +160,7 @@ export function recordBuilding(id, triangles) {
     for (const [u, y, v] of pts) {
       minU = Math.min(minU, u); maxU = Math.max(maxU, u); minV = Math.min(minV, v); maxV = Math.max(maxV, v); base = Math.min(base, y);
     }
-    return { pts, colour: t.colour };
+    return { pts, colour: t.colour, facade: t.facade };
   });
   const cell = Math.min(BAKE.cellMost, Math.max(BAKE.cellLeast, Math.max(maxU - minU, maxV - minV) / BAKE.cellsAcross));
   const cols = Math.max(1, Math.ceil((maxU - minU) / cell)), rows = Math.max(1, Math.ceil((maxV - minV) / cell));
@@ -229,6 +252,42 @@ export function recordBuilding(id, triangles) {
   /* where the building meets the ground: its corners and middle, as the map's houses */
   const u0 = minU + firstCol * cell, u1 = minU + (lastCol + 1) * cell, v0 = minV + firstRow * cell, v1 = minV + (lastRow + 1) * cell;
   const feet = [world(u0, v0), world(u1, v0), world(u1, v1), world(u0, v1), world((u0 + u1) / 2, (v0 + v1) / 2)];
+  // The simplified map wall stands at the roof grid's outside edge. Bring a
+  // marked, upright facade to that wall, keeping marks proud of their backing.
+  const sides = new Map(), facades = [];
+  for (const { pts, colour, facade } of flat) {
+    if (!facade) continue;
+    const [a,b,c] = pts;
+    const du = (b[1]-a[1])*(c[2]-a[2]) - (b[2]-a[2])*(c[1]-a[1]);
+    const dv = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+    const len = Math.hypot(du,dv);
+    if (len < 1e-8) continue;
+    const nu = Math.round(1000*du/len)/1000, nv = Math.round(1000*dv/len)/1000;
+    const plane = Math.round(2*(nu*a[0]+nv*a[2]))/2;
+    const key = [nu,nv,plane].join(',');
+    if (!sides.has(key)) sides.set(key, { nu, nv, plane, faces: [], extent: [] });
+    const side = sides.get(key);
+    side.faces.push({pts,colour});
+    side.extent.push(...pts.map(([u,,v]) => -nv*u+nu*v));
+  }
+  for (const { nu, nv, plane, faces, extent } of sides.values()) {
+    const start = Math.min(...extent), end = Math.max(...extent);
+    const half = .5*cell*(Math.abs(nu)+Math.abs(nv));
+    let outer = plane;
+    for (let k=0; k<heights.length; k++) {
+      if (!heights[k]) continue;
+      const u=minU+((k%cols)+.5)*cell, v=minV+(Math.floor(k/cols)+.5)*cell;
+      const along=-nv*u+nu*v, edge=nu*u+nv*v+half;
+      if (along >= start-half && along <= end+half && edge <= plane+1.5*cell) outer=Math.max(outer,edge);
+    }
+    const backing = Math.min(...faces.flatMap(({pts}) => pts.map(([u,,v]) => nu*u+nv*v)));
+    const offset=Math.max(0,outer-backing)+.08;
+    for (const { pts,colour } of faces) {
+      const corners=pts.map(([u,y,v])=>[u-minU+offset*nu,y-base,v-minV+offset*nv]
+        .map(m=>Math.round(m*100)/100));
+      facades.push([colourIndex(colour), nu, nv, ...corners]);
+    }
+  }
   return {
     id,
     origin: world(minU, minV),
@@ -240,6 +299,7 @@ export function recordBuilding(id, triangles) {
     heights: Buffer.from(heights.buffer).toString('base64'),
     colours: Buffer.from(colours.buffer).toString('base64'),
     feet,
+    ...(facades.length ? {facades} : {}),
     cells: kept,
   };
 }
@@ -283,10 +343,14 @@ export function facilityReceipt(groundId, { ground, frame }, publicRoot = PUBLIC
        its layouts: the map finds them by where they stand instead. */
     for (const { ring } of facility.sourceBuildingRingsLocal ?? []) replaces.rings.push(centroid(ring.map(([x, z]) => place(x, 0, z)).map(p => [p[0], p[2]])));
     const building = facility.kind ? BUILDING_KINDS.has(facility.kind) : !SITE_PIECE.test(facility.id);
-    if (!building) continue;
+    const useSourceMesh = facility.mapSourceMesh || facility.mapOpenStructure;
+    if (!building && !useSourceMesh) continue;
     const index = nodes.get(facility.nodeName);
     if (index === undefined) throw new Error(`${groundId}: the GLB has no node ${facility.nodeName}`);
-    const record = recordBuilding(facility.id, nodeTriangles(glb, index, place));
+    const triangles = nodeTriangles(glb, index, place, facility.mapFacades);
+    const record = useSourceMesh
+      ? recordSourceMesh(facility.id, triangles, facility.groundAnchorRh2000M)
+      : recordBuilding(facility.id, triangles);
     if (record) buildings.push(record);
   }
   replaces.ids.push(...(receipt.suppressedSourceBuildingIds ?? []));

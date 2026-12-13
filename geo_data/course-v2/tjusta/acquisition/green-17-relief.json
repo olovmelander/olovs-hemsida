@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "hole": 17,
+  "crs": "EPSG:3006; metres RH2000",
+  "question": "Does the ring visible around the green correspond to a continuous raised earth collar?",
+  "sources": [
+    "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json#north-e-2025",
+    "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json#course-2023",
+    "tjustabuild/mapping/trace-config.json#terrain"
+  ],
+  "nativeTerrainSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+  "photographs": "The May 2023 and June 2025 orthophotos show a continuous change of turf tone. Neither view measures height.",
+  "virtualPin": [
+    669421.123,
+    6611495.595
+  ],
+  "method": "From the same virtual pin cast eight horizontal rays in EPSG:3006 at the listed clockwise bearings from north. Intersect each ray with the compiled putting-green edge. Sample the native one-metre terrain bilinearly every 0.25 m from 4 m inside the edge to 8 m outside it. Here inner is 3 m in, rim is the edge, outer3 and outer7 are 3 and 7 m out. Edge gives the distance from the pin to the cut. Heights share RH2000.",
+  "radialSectionsMetres": [
+    {
+      "bearing": 0,
+      "edge": 10.64,
+      "pin": 18.026,
+      "inner": 18.313,
+      "rim": 18.335,
+      "outer3": 18.382,
+      "outer7": 18.679
+    },
+    {
+      "bearing": 45,
+      "edge": 9.57,
+      "pin": 18.026,
+      "inner": 18.295,
+      "rim": 18.34,
+      "outer3": 18.332,
+      "outer7": 18.245
+    },
+    {
+      "bearing": 90,
+      "edge": 10.52,
+      "pin": 18.026,
+      "inner": 18.282,
+      "rim": 18.328,
+      "outer3": 18.356,
+      "outer7": 18.284
+    },
+    {
+      "bearing": 135,
+      "edge": 11.01,
+      "pin": 18.026,
+      "inner": 18.204,
+      "rim": 18.109,
+      "outer3": 18.007,
+      "outer7": 17.876
+    },
+    {
+      "bearing": 180,
+      "edge": 10.27,
+      "pin": 18.026,
+      "inner": 18.097,
+      "rim": 18.049,
+      "outer3": 17.932,
+      "outer7": 17.538
+    },
+    {
+      "bearing": 225,
+      "edge": 10.41,
+      "pin": 18.026,
+      "inner": 17.863,
+      "rim": 17.885,
+      "outer3": 17.866,
+      "outer7": 17.833
+    },
+    {
+      "bearing": 270,
+      "edge": 9.93,
+      "pin": 18.026,
+      "inner": 17.916,
+      "rim": 17.944,
+      "outer3": 17.964,
+      "outer7": 18.097
+    },
+    {
+      "bearing": 315,
+      "edge": 11.28,
+      "pin": 18.026,
+      "inner": 18.23,
+      "rim": 18.329,
+      "outer3": 18.337,
+      "outer7": 18.437
+    }
+  ],
+  "playerCheck": {
+    "baselinePackSha256": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "groundSha256": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+    "sampling": "Bilinear samples at pin, inner 3 m, cut and outer 3 and 7 m on each ray. Decode the correct published finest tile separately for each point across the tile boundary and decode the GPK1 4 m fallback. Rounded row distances limit comparison to millimetres.",
+    "largestDifferenceFromNativeMetres": {
+      "published1m": 0.0043,
+      "packFallback4m": 0.0775
+    }
+  },
+  "disposition": "The 2021 surveyed surface slopes across the green and continues downhill to its south. A slight shoulder is present in some directions. The eight sections do not show an encircling raised earth bank. Subsequent grading and present elevation are unmeasured; the mowing band alone does not establish a newer mound."
+}

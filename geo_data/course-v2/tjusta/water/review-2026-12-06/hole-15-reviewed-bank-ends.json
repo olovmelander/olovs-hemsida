@@ -1,0 +1,207 @@
+{
+  "ground": "tjusta",
+  "hole": 15,
+  "registeredPlayer": {
+    "nativeObservations": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-08-13-15-native-crossings-829e0e15d57d.json",
+    "sha256": "0d80a6d9f26937c440b6f918624c8d6aa26932c23d39cb2eff898460543e71e7"
+  },
+  "modelSha256": "7932f75a24430ac31c4576a97b19ac846288a14ad9636c05ee78952c7c15a327",
+  "bankLayerSha256": "077dde0f5ad94bab84646f98aa71f2c4ecf8503e647218174207d7e5d3496681",
+  "fourFlightRead": {
+    "crs": "EPSG:3006 (SWEREF 99 TM), metres",
+    "sources": [
+      "overview.jpg (4-panel mosaic, ~7.5 display px/m)",
+      "tips.jpg (west/east magnified tiles, ~26 display px/m, native GSD appears ~0.25 m)"
+    ],
+    "method": "Positions read visually from labelled tick axes in tips.jpg and checked against linear scaling of overview.jpg panels (E669281-669365, N6610780-6610840). No other material used. No assumption that the two features connect, that water lies under vegetation, or about any engineered structure.",
+    "west_feature": {
+      "description": "Dark linear channel band trending ENE, bordered on its north side by a bright bare bank/spoil surface; both fade eastward into grass/track surface.",
+      "channel_end_optical_range": {
+        "E_min": 669296.5,
+        "E_max": 669299.0,
+        "N_min": 6610792.8,
+        "N_max": 6610795.0
+      },
+      "bank_end_optical_range": {
+        "E_min": 669297.5,
+        "E_max": 669299.5,
+        "N_min": 6610793.0,
+        "N_max": 6610797.5
+      },
+      "best_estimate_end": {
+        "E": 669297.8,
+        "N": 6610794.0
+      },
+      "source_limited_confidence_interval": {
+        "E": [
+          669296.0,
+          669300.0
+        ],
+        "N": [
+          6610792.5,
+          6610796.0
+        ],
+        "basis": "3-6 native pixel blur of the terminus (~1-1.5 m) plus unverified inter-flight registration (~0.5-1 m)"
+      },
+      "clear_dry_side_point": {
+        "E": 669293.5,
+        "N": 6610797.0,
+        "note": "bright bare bank surface in 2021 and 2023"
+      },
+      "clear_channel_side_point": {
+        "E": 669292.0,
+        "N": 6610792.5,
+        "note": "dark channel band in 2021 and 2023"
+      },
+      "orientation": "Channel axis ~ENE (bearing ~75 deg, ~15 deg oblique to grid easting); terminus is slanted/tapered rather than square, so the end is a gradient over ~1.5-2 m along-axis.",
+      "per_flight": {
+        "2019": {
+          "supports": false,
+          "note": "Area covered by shrubs/green vegetation (E289-298); dark blob near E297, N793-795 but no distinguishable channel edge or bank. Indeterminate, not counted."
+        },
+        "2021": {
+          "supports": true,
+          "note": "Dark band ends ~E296.9-297.5, N793.5-794.5; bright bank fades into grass ~E298-299. Some vertical striping/smear in overview panel."
+        },
+        "2023": {
+          "supports": true,
+          "note": "Dark band ends ~E298.5-299.0, N793-794.7; bright bank boundary consistent with 2021 within ~1.5 m."
+        },
+        "2025": {
+          "supports": false,
+          "note": "Overgrown; mottled dark green patches around E295-298, N792-795 but no defensible edge. Indeterminate."
+        }
+      }
+    },
+    "east_feature": {
+      "description": "Dark channel/cut trending roughly E (slightly ENE), with bright bare bank/spoil rim on its west and north; west end fades into grass.",
+      "channel_end_optical_range": {
+        "E_min": 669342.8,
+        "E_max": 669344.0,
+        "N_min": 6610807.7,
+        "N_max": 6610809.6
+      },
+      "bank_end_optical_range": {
+        "E_min": 669341.0,
+        "E_max": 669342.5,
+        "N_min": 6610804.2,
+        "N_max": 6610812.0
+      },
+      "best_estimate_end": {
+        "E": 669343.4,
+        "N": 6610808.6
+      },
+      "source_limited_confidence_interval": {
+        "E": [
+          669341.0,
+          669344.5
+        ],
+        "N": [
+          6610807.0,
+          6610810.0
+        ],
+        "basis": "west rim blur ~1-1.5 m, inter-flight registration ~0.5-1 m; the 2019 boundary at ~E341.7 sets the western limit"
+      },
+      "clear_dry_side_point": {
+        "E": 669342.0,
+        "N": 6610810.5,
+        "note": "bright bare bank surface in 2021 and 2023"
+      },
+      "clear_channel_side_point": {
+        "E": 669345.0,
+        "N": 6610808.8,
+        "note": "dark channel interior in 2021 and 2023"
+      },
+      "orientation": "Axis bearing ~78 deg (~12 deg oblique to grid easting); west end is blunt, with a bright rim wrapping around it, so the dark channel end lies ~1-2 m east of the outer bank edge.",
+      "per_flight": {
+        "2019": {
+          "supports": "partial",
+          "note": "Rectangular vegetated dark feature with a sharp west boundary at ~E341.7-342, N805-812 and a thin dark line at ~E341.9; interior plant-covered, so channel end itself not readable."
+        },
+        "2021": {
+          "supports": true,
+          "note": "Dark channel begins ~E343.3, N808.6; bright rim to ~E341.2-342.4."
+        },
+        "2023": {
+          "supports": true,
+          "note": "Dark channel begins ~E343.6, N808.5; bright rim to ~E342."
+        },
+        "2025": {
+          "supports": "weak",
+          "note": "Overgrown; only a dark line from ~E344.5-345, N806-807.3 eastward, ~2 m south of the 2021/2023 axis. Not used for end placement."
+        }
+      }
+    },
+    "limits": [
+      "Only two flights (2021, 2023) show unvegetated, well-contrasted ends; 2019 and 2025 are plant-covered and not used to locate ends.",
+      "Panels come from differently named sources (course-*.tif vs overview-*.tif); inter-flight registration is unverified and offsets of ~1 m cannot be excluded.",
+      "tips.jpg tiles are upsampled; positional reading is limited to ~0.25 m native pixels and edge blur of several pixels.",
+      "The 2021 overview panel shows streaking/smear artefacts.",
+      "Nothing is asserted about the gap between E~299 and E~341 (no channel distinguishable there in any flight); continuity is not assumed."
+    ]
+  },
+  "independentReadSha256": "78261f55375cc17a223ac470189e7c6e6596a13ca29bc1ce407fb7f52e6fb7e5",
+  "authorSelectionSha256": "41350d9f769ce15d924ee28b090f947f848c1e673c2ee43cce79016061e59070",
+  "sourceLimit": "Only spring 2021 and spring 2023 have unobstructed channel edges. Preserve summer vegetation and the interruption on the playing route. The depth, buried alignment and seasonal open-water width remain unmeasured.",
+  "unchangedPlayingRecords": 18,
+  "banks": [
+    {
+      "sourceWay": "w293867826",
+      "visibleBedReach": "fifteenth-west-bank",
+      "fromMetres": 245,
+      "toMetres": 257.7,
+      "selectedTerminationOnSourceWayMetres": 257.7,
+      "bedAreaSquareMetres": 47.76,
+      "pairedBankSections": 14,
+      "controls": [
+        {
+          "role": "clear_channel_side_point",
+          "EPSG3006": [
+            669292.0,
+            6610792.5
+          ],
+          "insideBed": true,
+          "distanceToBedEdgeMetres": 0.779
+        },
+        {
+          "role": "clear_dry_side_point",
+          "EPSG3006": [
+            669293.5,
+            6610797.0
+          ],
+          "insideBed": false,
+          "distanceToBedEdgeMetres": 2.625
+        }
+      ]
+    },
+    {
+      "sourceWay": "w293867846",
+      "visibleBedReach": "fifteenth-east-bank",
+      "fromMetres": 26.45,
+      "toMetres": 31.2,
+      "selectedTerminationOnSourceWayMetres": 26.45,
+      "bedAreaSquareMetres": 18.256,
+      "pairedBankSections": 6,
+      "controls": [
+        {
+          "role": "clear_channel_side_point",
+          "EPSG3006": [
+            669345.0,
+            6610808.8
+          ],
+          "insideBed": true,
+          "distanceToBedEdgeMetres": 0.624
+        },
+        {
+          "role": "clear_dry_side_point",
+          "EPSG3006": [
+            669342.0,
+            6610810.5
+          ],
+          "insideBed": false,
+          "distanceToBedEdgeMetres": 2.143
+        }
+      ]
+    }
+  ]
+}

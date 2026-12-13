@@ -1,0 +1,252 @@
+{
+  "groundId": "tjusta",
+  "capturedOn": "2026-12-07",
+  "scope": "Tjusta after the shared phone water-distance repair and the current application update. The complete GPU pass used all published routings.",
+  "previous": {
+    "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "packSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "courseSha256": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a",
+    "servedCandidate": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "rendererBuild": "ad84bfdfc3434d51eea48bb3b37efb0d4c3822ff23fe9a960cd7efd7f13f4653"
+  },
+  "preBake": {
+    "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "served": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+    "renderer": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+    "sheets": 67,
+    "panels": 139,
+    "reportSha256": "240f2dbf2e70a3ed6fa22edc57d5303f991080906ee7b52536ca17a3db13d3f9"
+  },
+  "registered": {
+    "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+    "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+    "served": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+    "renderer": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+    "sheets": 67,
+    "panels": 139,
+    "reportSha256": "240f2dbf2e70a3ed6fa22edc57d5303f991080906ee7b52536ca17a3db13d3f9"
+  },
+  "courseManifestSha256": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a",
+  "normalGpuPass": {
+    "baseRef": "cb8b898ccd363d714762cd45638310845347f7dd",
+    "summarySha256": "f5ae263e4b7bf39ab56eadf194a684caa0a079381d6e92c049cdb10045b64580",
+    "stages": [
+      {
+        "stage": "build",
+        "seconds": 40,
+        "logSha256": "c3b47821c0974adaac01b10ee8fbaf0a08657899a2a413af3117f98c807ba275"
+      },
+      {
+        "stage": "water",
+        "seconds": 67,
+        "logSha256": "768d2009536706f00b8daffa5a90b067ef5dce8687f4a754003c688063885609"
+      },
+      {
+        "stage": "build",
+        "seconds": 28,
+        "logSha256": "71385a00dbd9dde310b8a5eaaf82fcedb871fd887fcecd3da51afdecd0fd8815"
+      },
+      {
+        "stage": "tints",
+        "seconds": 163,
+        "logSha256": "721a0be531d7248bfbb43c2c6b8985eadddd86302d670933368413b2282851b4"
+      },
+      {
+        "stage": "build",
+        "seconds": 22,
+        "logSha256": "f5767a23bc847ea9b42d9d4e8d85e52b29871deca7af5ca364f436b05b2af226"
+      },
+      {
+        "stage": "vista",
+        "seconds": 284,
+        "logSha256": "24fdc4d21871115c22fdb34c51a7dcd5539be52c532f379cd5ada06b1f10dd69"
+      },
+      {
+        "stage": "build",
+        "seconds": 19,
+        "logSha256": "77b59e3cb5219942d4b8b5ae822fe95f4e746b6e8a09126086d671642a647b0d"
+      },
+      {
+        "stage": "prepared",
+        "seconds": 2,
+        "logSha256": "0184fd2d633c80f48e06f01a4341685d4e038d399c5d5b30a3aaa3a0d8dc3f7b"
+      },
+      {
+        "stage": "prepared-water",
+        "seconds": 68,
+        "logSha256": "5c8016230b9084ef88be65676ebef20133f0666e1f2a1f2b0431f616ae6cb041"
+      },
+      {
+        "stage": "boot-hi",
+        "seconds": 324,
+        "logSha256": "1ab241f333ccd5bc9f6e56aa31a69b1d016ff30ea10ee5f8776e412120f9db3c"
+      },
+      {
+        "stage": "boot-lo",
+        "seconds": 299,
+        "logSha256": "fe437ec1bec38322928a86845a31f9428ad6f1bf25e2a0481a342ff51c68dfb5"
+      },
+      {
+        "stage": "gallery",
+        "seconds": 269,
+        "logSha256": "bf78a9bb8492b7ecaf4b487f2e29b4e838e2df7d5478d83d28552d8c7458e9dd"
+      },
+      {
+        "stage": "map",
+        "seconds": 99,
+        "logSha256": "56bdcd323dcb9b4239213338afbc817a7991397fc971f5f658ae7a2a201ac230"
+      }
+    ],
+    "boots": {
+      "hi": {
+        "webgpu": [
+          "angso",
+          "bro-hof-castle",
+          "bro-hof-stadium",
+          "johannesberg",
+          "johannesberg-9",
+          "lidingo",
+          "norrfallsviken",
+          "puttom",
+          "ribbingsfors",
+          "tjusta",
+          "tortuna",
+          "upsala",
+          "upsala-mellanbanan",
+          "veckefjarden",
+          "veckefjarden-korthalsbanan",
+          "visby"
+        ],
+        "webgl2": [
+          "angso",
+          "bro-hof-castle",
+          "bro-hof-stadium",
+          "johannesberg",
+          "johannesberg-9",
+          "lidingo",
+          "norrfallsviken",
+          "puttom",
+          "ribbingsfors",
+          "tjusta",
+          "tortuna",
+          "upsala",
+          "upsala-mellanbanan",
+          "veckefjarden",
+          "veckefjarden-korthalsbanan",
+          "visby"
+        ]
+      },
+      "lo": {
+        "webgpu": [
+          "angso",
+          "bro-hof-castle",
+          "bro-hof-stadium",
+          "johannesberg",
+          "johannesberg-9",
+          "lidingo",
+          "norrfallsviken",
+          "puttom",
+          "ribbingsfors",
+          "tjusta",
+          "tortuna",
+          "upsala",
+          "upsala-mellanbanan",
+          "veckefjarden",
+          "veckefjarden-korthalsbanan",
+          "visby"
+        ],
+        "webgl2": [
+          "angso",
+          "bro-hof-castle",
+          "bro-hof-stadium",
+          "johannesberg",
+          "johannesberg-9",
+          "lidingo",
+          "norrfallsviken",
+          "puttom",
+          "ribbingsfors",
+          "tjusta",
+          "tortuna",
+          "upsala",
+          "upsala-mellanbanan",
+          "veckefjarden",
+          "veckefjarden-korthalsbanan",
+          "visby"
+        ]
+      }
+    },
+    "detailedGalleryViews": [
+      "puttom-h1-tee-kvall",
+      "puttom-h5-green-dag",
+      "angso-h3-green-kvall",
+      "angso-h1-fritt-dag",
+      "norrfallsviken-h2-fritt-dag",
+      "norrfallsviken-h1-tee-kvall",
+      "johannesberg-h1-tee-sommar",
+      "upsala-h4-tee-gryning",
+      "veckefjarden-h13-tee-kvall",
+      "visby-h1-fritt-dag",
+      "ribbingsfors-h3-tee-host",
+      "lidingo-h1-ovan-dag",
+      "bro-hof-stadium-h18-green-dag",
+      "bro-hof-stadium-h17-tee-kvall",
+      "bro-hof-castle-h9-ovan-sommar",
+      "tjusta-h18-green-kvall",
+      "tjusta-h12-tee-dag"
+    ],
+    "mapGalleryViews": [
+      "veckefjarden-h1",
+      "veckefjarden-h13",
+      "veckefjarden-bana",
+      "angso-h3",
+      "johannesberg-h7",
+      "visby-h5",
+      "visby-bana",
+      "lidingo-h1",
+      "puttom-h5",
+      "upsala-h4",
+      "tortuna-h9",
+      "norrfallsviken-h2",
+      "ribbingsfors-h3",
+      "bro-hof-stadium-h17",
+      "bro-hof-stadium-bana",
+      "bro-hof-castle-h5",
+      "tjusta-h18",
+      "tjusta-bana",
+      "upsala-mellanbanan-h2",
+      "johannesberg-9-h1",
+      "veckefjarden-korthalsbanan-h4",
+      "veckefjarden-green",
+      "club-angso",
+      "club-bro-hof",
+      "club-johannesberg",
+      "club-lidingo",
+      "club-norrfallsviken",
+      "club-puttom",
+      "club-ribbingsfors",
+      "club-tjusta",
+      "club-tortuna",
+      "club-upsala",
+      "club-veckefjarden",
+      "club-visby",
+      "tjusta-zoom400",
+      "tjusta-zoom1500",
+      "tjusta-zoom4000",
+      "bro-hof-castle-zoom400",
+      "bro-hof-castle-zoom1500",
+      "bro-hof-castle-zoom4000",
+      "johannesberg-zoom400",
+      "johannesberg-zoom1500",
+      "johannesberg-zoom4000"
+    ]
+  },
+  "comparison": {
+    "hole": "Tjusta 13 yellow tee",
+    "source": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-13-phone-water-carry.json",
+    "picture": "docs/courses/images/tjusta-h13-map-carry-before-after.jpg",
+    "playingGroundAndPackUnchanged": true,
+    "previousServed": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "registeredServed": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7"
+  }
+}

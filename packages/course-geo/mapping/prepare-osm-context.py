@@ -9,13 +9,14 @@ Footprints inside `innerHalfMetres` stay footprints; further out they become far
 drawn twice, and mapped features of the course itself (`dropIds`) are left out.
 """
 import argparse
+import hashlib
 import json
 import math
 import sys
 from pathlib import Path
 
-from shapely.geometry import box, mapping, shape
-from shapely.ops import unary_union
+from shapely.geometry import LineString, Point, box, mapping, shape
+from shapely.ops import substring, unary_union
 from shapely.validation import make_valid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,6 +39,51 @@ def lines(geom):
     return [g for g in getattr(geom, 'geoms', []) if g.geom_type == 'LineString']
 
 
+def reviewed_road_sections(feature, cleaned, review):
+    """Replace only the identified interval; keep the incoming way and its tags on both ends."""
+    way = feature['id']
+    coordinates = feature['geometry']['coordinates']
+    digest = hashlib.sha256(json.dumps(coordinates, separators=(',', ':')).encode()).hexdigest()
+    if digest != review['sourceLineSha256'] or not feature['properties']['tags'].get('highway'):
+        raise ValueError(f'{way}: surveyed road source changed')
+    coverage = {}
+    for source in review['sources']:
+        acquisition = tt.load_json(source['acquisition'])
+        window = next((w for w in acquisition['windows'] if w['id'] == source['window']), None)
+        if (not window or acquisition.get('horizontalCrs') != 'EPSG:3006' or window['sha256'] != source['sha256']
+                or not any(f['id'] == source['sourceId'] and f['capturedAt'] == source['capturedAt'] for f in window['sources'])):
+            raise ValueError(f"{way}: road photograph changed: {source['window']}")
+        coverage.setdefault(source['capturedAt'][:10], []).append(box(*window['boundsEpsg3006']))
+    if len(coverage) < 2:
+        raise ValueError(f'{way}: road survey needs two distinct flights')
+
+    sections = []
+    names = set()
+    for part in review['sections']:
+        name = part['name']
+        if not name or name in names:
+            raise ValueError(f'{way}: duplicate or missing surveyed section name')
+        names.add(name)
+        line = LineString(part['points'])
+        if line.length == 0 or not line.is_simple or any(not unary_union(tiles).covers(line) for tiles in coverage.values()):
+            raise ValueError(f'{way}: invalid or unphotographed interval {name}')
+        if sections and sections[-1][1].coords[-1] != line.coords[0]:
+            raise ValueError(f'{way}: gap between adjacent road sections at {name}')
+        width = part.get('widthMetres')
+        if width is not None and (not math.isfinite(width) or width <= 0):
+            raise ValueError(f'{way}: invalid measured road width')
+        sections.append((f'{way}-survey-{name}', line, {'width': str(width)} if width is not None else {}))
+    if not sections:
+        raise ValueError(f'{way}: empty reviewed road')
+    first = Point(sections[0][1].coords[0])
+    last = Point(sections[-1][1].coords[-1])
+    start, end = cleaned.project(first), cleaned.project(last)
+    if start >= end or max(cleaned.distance(first), cleaned.distance(last)) > 0.02:
+        raise ValueError(f'{way}: survey endpoints must rejoin the source in way order')
+    return [(way, substring(cleaned, 0, start), {}), *sections,
+            (f'{way}-after-survey', substring(cleaned, end, cleaned.length), {})]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, required=True)
@@ -47,6 +93,10 @@ def main():
     outer = box(e0 - cfg['outerHalfMetres'], n0 - cfg['outerHalfMetres'], e0 + cfg['outerHalfMetres'], n0 + cfg['outerHalfMetres'])
     water = unary_union([shape(f['geometry']).buffer(0) for f in tt.load_json(cfg['water'])['features']])
     drop = set(cfg.get('dropIds', []))
+    surveys = tt.load_json(cfg['reviewedRoads'])['roads'] if cfg.get('reviewedRoads') else []
+    road_reviews = {r['way']: r for r in surveys}
+    if len(road_reviews) != len(surveys):
+        raise ValueError('duplicate road survey')
     out, far, counts = [], [], {}
 
     def put(f, geom, tags, k=0):
@@ -103,6 +153,18 @@ def main():
                 continue
             if tags.get('waterway') in ('floating_barrier', 'flowline', 'dam', 'weir'):
                 continue
+            if f['id'] in road_reviews:
+                if not outer.covers(g):
+                    raise ValueError(f"{f['id']}: road review requires a complete way within the context window")
+                review = road_reviews.pop(f['id'])
+                for road_id, part, width in reviewed_road_sections(f, g.simplify(0.15), review):
+                    if part.geom_type != 'LineString' or part.length == 0:
+                        continue
+                    put({'id': road_id}, part, {**tags, **width})
+                    out[-1]['properties']['sourceWay'] = f['id']
+                    out[-1]['properties']['review'] = cfg['reviewedRoads']
+                    counts['highway'] = counts.get('highway', 0) + 1
+                continue
             clip = g.intersection(outer)
             if tags.get('waterway'):
                 clip = clip.difference(water.buffer(1.0))
@@ -115,6 +177,8 @@ def main():
         elif f['geometry']['type'] == 'Point' and tags.get('power') in ('pole', 'tower') and outer.contains(g):
             put(f, g, tags)
             counts['power-point'] = counts.get('power-point', 0) + 1
+    if road_reviews:
+        raise ValueError(f'road survey source ways absent: {sorted(road_reviews)}')
     # buildings the photo shows and OSM lacks, traced and named in the configuration
     for b in cfg.get('extraBuildings', []):
         ring = [*b['ring'], b['ring'][0]]

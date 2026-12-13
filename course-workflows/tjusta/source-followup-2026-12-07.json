@@ -1,0 +1,78 @@
+{
+  "ground": "tjusta",
+  "date": "2026-12-07",
+  "registeredReview": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+  "releaseStatus": "staged through validate; promotion held at independent tree placement",
+  "command": "node packages/course-workflow/cli.mjs run --ground tjusta --through validate",
+  "stages": {
+    "sources": {
+      "path": "course-workflows/tjusta/build-records/sources.json",
+      "sha256": "98d26d83c2f4894aa29f5da6497e59bb85abc38496d32c0d19d4c68d1c5cfbb2",
+      "status": "passed"
+    },
+    "terrain": {
+      "path": "course-workflows/tjusta/build-records/terrain.json",
+      "sha256": "16dfb8c48e0ce9e4129e2d6f4adc1c400965d6ff7599d04e5ab92b45349fe2fd",
+      "status": "passed"
+    },
+    "mapping": {
+      "path": "course-workflows/tjusta/build-records/mapping.json",
+      "sha256": "510a0b4efc952e380b462c155fd5e980dec0a258cb019728ccd433265cfe23d6",
+      "status": "passed"
+    },
+    "vegetation": {
+      "path": "course-workflows/tjusta/build-records/vegetation.json",
+      "sha256": "4d42dc936e9787d1b6fa75c716193d2bbd4d4c37f737d9daf89d0e14eae65590",
+      "status": "passed"
+    },
+    "assemble": {
+      "path": "course-workflows/tjusta/build-records/assemble.json",
+      "sha256": "08c3f24a6c00609b1868d36f7c68e4803448c5514312a8ba3c920971824bb304",
+      "status": "passed"
+    },
+    "validate": {
+      "path": "course-workflows/tjusta/build-records/validate.json",
+      "sha256": "0547c02d863b5f165ddc183fe242b9281edd73a00390122096db1f4734dce601",
+      "status": "passed"
+    }
+  },
+  "mappingStagePack": {
+    "sha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+    "playerComparison": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-15-mapping-stage-player-controls.json"
+  },
+  "localSourceChecks": {
+    "courseModelTestsPassed": 16,
+    "nativeWaterEngineTestsPassed": 10,
+    "waterTrace": "passed with all near-play signals accounted for",
+    "reviewedBanks": {
+      "newWestCrossSections": 14,
+      "newEastCrossSections": 6,
+      "interpolatedInTheseSections": 0
+    },
+    "facility": "Seven modelled parts and ten photographed sides. Seven ownership questions remain.",
+    "photos": "geo_data/course-v2/tjusta/acquisition/campus-source-review-829e0e15.json",
+    "mapTreePlacement": {
+      "ground": "tjusta",
+      "excludedPositions": 24,
+      "previousPositionsIdentical": true,
+      "changedInput": "campus",
+      "record": "apps/golf/public/models/map-tree-placement/tjusta.json"
+    }
+  },
+  "unseenBenchmark": {
+    "matched": 79,
+    "reference": 109,
+    "precision": 0.908,
+    "recall": 0.725,
+    "minimumEach": 0.9
+  },
+  "crownDiagnosis": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/crown-selection-diagnosis.json",
+  "next": "Review distinct crowns in close groups from free sources across additional geography. Freeze the resulting staged population before independent scoring. Run the final bake and release review once both actual players meet 90 percent precision and recall.",
+  "earlierVegetationStop": {
+    "error": "Vegetation landmark check: hole-03-east-green: no matching individual tree within 4 m; candidate 21c038-66100_6675_25/669671/6611924 at 0.79 m was classified as stand (too-small, not-prominent)",
+    "stageLogSha256": "6b2bd895d194f15c45d4e8a1efb6d4a0ce7cd312a0f26e6fbc2834fc592c30d8"
+  },
+  "stagedGroundManifest": "ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+  "treePlayerEvidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/isolated-crown-player-check.json",
+  "fairwayTreePlayerEvidence": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/fairway-crown-player-check.json"
+}

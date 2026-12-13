@@ -1,0 +1,276 @@
+{
+  "candidate": {
+    "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+    "course": "0f60a2675e1095a2502f5a50cb51e526bc5dc5a1c62f0d6753d3833b9c41a94b",
+    "ground": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+    "review": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+    "rendererBuild": "36a98f5c6c6d6fabd719098fba101a400ff6cd2875af0cfea0f3a7bc0c81d8b5",
+    "mapRevision": "7190c0b73db6a069f63019e848bb5e5ee82e9cc3b35fd5cf27cd518b86a8aae1"
+  },
+  "archive": "e10cd314d426-JKlqYr",
+  "conditions": "Identical native cameras in the frozen player build. First suppress all tree groups, then separately remove the sun shadow or change only ground snow slope thresholds. Differences use maximum RGB-channel distance over 12.",
+  "groundSnowControl": {
+    "file": "main-enxqCDvu.js",
+    "original": "85ac1e0f7afef167bd842ded3af86b1bdcf28e47731e446fc95ce236eff49d6e",
+    "modified": "6a2c3d23f30d8fa8c0b00bf8070254c7d70901ce88bfd7d0ca7faa20b50e9a6b",
+    "originalSlope": [
+      0.6,
+      0.86
+    ],
+    "testSlope": [
+      -1,
+      -0.999
+    ]
+  },
+  "scenes": {
+    "winter-campus": {
+      "nativeJpeg": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713",
+      "expectedCamera": {
+        "pos": [
+          -42.3,
+          62,
+          -154.5
+        ],
+        "look": [
+          -8.7,
+          26.1,
+          -93.1
+        ],
+        "mode": "green"
+      },
+      "treeGroupsHidden": 75,
+      "nativeTerrainRays": [
+        {
+          "u": 16,
+          "v": 256,
+          "rangeM": 162.73180198669434,
+          "easting": 669233.2548966649,
+          "northing": 6611345.843512524,
+          "terrainHeight": 18.090840289104136,
+          "slopeDeg": 14.485054394925758
+        },
+        {
+          "u": 22,
+          "v": 250,
+          "rangeM": 164.67336750030518,
+          "easting": 669234.7824750644,
+          "northing": 6611344.111226417,
+          "terrainHeight": 18.294603805185673,
+          "slopeDeg": 22.627245970096546
+        },
+        {
+          "u": 35,
+          "v": 235,
+          "rangeM": 168.80122184753418,
+          "easting": 669238.0072502189,
+          "northing": 6611340.17976301,
+          "terrainHeight": 19.144950961794777,
+          "slopeDeg": 33.27305528250332
+        },
+        {
+          "u": 18,
+          "v": 238,
+          "rangeM": 173.04757404327393,
+          "easting": 669242.7074564627,
+          "northing": 6611340.763251779,
+          "terrainHeight": 18.037206815036328,
+          "slopeDeg": 5.8206661419856625
+        },
+        {
+          "u": 55,
+          "v": 238,
+          "rangeM": 159.2672872543335,
+          "easting": 669228.3653905181,
+          "northing": 6611341.771841444,
+          "terrainHeight": 20.656773658097507,
+          "slopeDeg": 3.921718797017605
+        },
+        {
+          "u": 33,
+          "v": 252,
+          "rangeM": 156.24898433685303,
+          "easting": 669226.6638139612,
+          "northing": 6611346.150188268,
+          "terrainHeight": 19.981006858919024,
+          "slopeDeg": 26.57659676709743
+        }
+      ],
+      "nativeRuns": {
+        "geometry-baseline": "078e72499bc3aeee42aed9cfda697b93dfc9f4608cc0f71ee0c32960c5e60d6d",
+        "geometry-repeat": "5cb8db5b7e263735b09b106ea1421b3a9567a724ea801d0711740a2f4d7762ac",
+        "geometry-bit-0": "6ed19f6768b90731ccff6edf8bbf3c910665e2bff681cbf723351ded98e910fa",
+        "geometry-bit-1": "4f0ba41a5c07cd285676ecba83dd111acebdb5cdd0fff57dc7a4f9b083352052",
+        "geometry-bit-2": "1e591e31ebf72dacff5e954e943fd857619194eedee3c1b34a9e4f96ed4ba044",
+        "geometry-bit-3": "b914cf3a99133ff67dff9d71421476801d9c35cd78ad104d629bb9edabcf62cb",
+        "geometry-bit-4": "d1dfadccde667343bf51c619f0f8ddc9cc0816f2fc669f4c85e75b2a295435cf",
+        "geometry-bit-5": "3a19572494c11b1cee9bb8ab19afae98ea01c779a43aa3a218e0f061b5bd586e",
+        "geometry-bit-6": "134a58fe5cba94843b8043bc06587e1082335df4337c5c72c8524f04d89a4c3d",
+        "normal": "aba0a2cb7d1500eadaddb4a444baed995a64eb93c44ef3a0552d276334341169",
+        "repeat": "5fded3927f8e464c4b0daa17fdd3f4caf43c7073b10a4915de7ccc53b23d40f7",
+        "no-trees": "c5df06dcdf71227602bfaa4f91a3ea237ba9b6b8051950dcbfe4dc4080ab2503",
+        "no-tree-or-sun-shadow": "69c8b7d1362fabbe72bcd57c5fafe446efef6af5e7b887b503a0038e1e8cf397"
+      },
+      "groundSlopeOverrideRuns": {
+        "normal": "021b5abcbb759a4032f8ae1499144fae50954eac988c0e918161a08cab815407",
+        "repeat": "19e70fb68afeba7a2c0e0d9ab30a83e05fefcec380e3e05c4f5d683efca42e42",
+        "no-trees": "8040b73e8a3d426492cb1bba7c83ef0ab1e17bb5bc726aa6df085a37c8c2bda1",
+        "no-tree-or-sun-shadow": "b8487545804860038878abf1dadd909dc1c93a5803f96a164f87679774b4fdae"
+      }
+    },
+    "winter-play": {
+      "nativeJpeg": "b3fc440685697ab94d1f0e73fba72f25d81746ded533887a854da7bd16e736f4",
+      "expectedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ],
+        "mode": "tee"
+      },
+      "treeGroupsHidden": 75,
+      "nativeTerrainRays": [
+        {
+          "u": 15,
+          "v": 328,
+          "rangeM": 154.86426544189453,
+          "easting": 668728.6295048624,
+          "northing": 6610630.503439821,
+          "terrainHeight": 19.324355584592546,
+          "slopeDeg": 54.29233349858985
+        },
+        {
+          "u": 28,
+          "v": 332,
+          "rangeM": 154.93988704681396,
+          "easting": 668729.059296263,
+          "northing": 6610628.986923275,
+          "terrainHeight": 18.759090212661185,
+          "slopeDeg": 47.56960227919255
+        },
+        {
+          "u": 46,
+          "v": 328,
+          "rangeM": 158.3608341217041,
+          "easting": 668732.838324242,
+          "northing": 6610627.481884548,
+          "terrainHeight": 19.551583729194988,
+          "slopeDeg": 45.09534140247634
+        },
+        {
+          "u": 1240,
+          "v": 337,
+          "rangeM": 110.64251613616943,
+          "easting": 668630.2073876464,
+          "northing": 6610499.239053431,
+          "terrainHeight": 16.83222546917568,
+          "slopeDeg": 26.33277823009571
+        },
+        {
+          "u": 1256,
+          "v": 340,
+          "rangeM": 109.43582057952881,
+          "easting": 668628.4190009674,
+          "northing": 6610499.643704019,
+          "terrainHeight": 16.449333184445834,
+          "slopeDeg": 28.010747350908037
+        },
+        {
+          "u": 1268,
+          "v": 340,
+          "rangeM": 109.24462413787842,
+          "easting": 668627.426868347,
+          "northing": 6610499.344399019,
+          "terrainHeight": 16.426326826855785,
+          "slopeDeg": 25.741378977390987
+        }
+      ],
+      "nativeRuns": {
+        "normal": "905e0de5ae5dcfcd5966010af5fc7a932094626633944354235c8ddea677a80a",
+        "repeat": "a267a92e02b54cc7f924837206924154b9714bd16eb236935eabd7dd24ecde62",
+        "no-trees": "e43d2b4d130fb75c04f47534aca795bdcd3464f04852c9fa2241a4bc02bb755a",
+        "no-tree-or-sun-shadow": "5f3b2b1586b4a091dbb2d9e09239f17fba8b21a5e73f6d80bf8b7982a6974325"
+      },
+      "groundSlopeOverrideRuns": {
+        "normal": "517f28fac6b855aac9748429d167139d1f63130591f8138562cbe2387477a825",
+        "repeat": "bf682f4650fa00df4b9a19fe4eccdbdafcaf2b49fd68a501090a24a0b271b152",
+        "no-trees": "0418ac10c7593a233992bd2a17029a05a6d003881c081f9d64f9d39d908c988d",
+        "no-tree-or-sun-shadow": "12323c981a2d16c36e74805a173c4567dc922e7e75caaac4f4b986ef1ad4863a"
+      }
+    }
+  },
+  "patches": [
+    {
+      "scene": "winter-campus",
+      "patch": "Campus bank",
+      "nativeBounds": [
+        9,
+        218,
+        63,
+        269
+      ],
+      "pixels": 2754,
+      "repeatNoise": 35,
+      "removingTrees": 956,
+      "removingShadowAfterTrees": 251,
+      "changingSlopeResponseAfterTrees": 645,
+      "darkFractionTreesHidden": 0.0338,
+      "darkFractionSlopeDisabled": 0.0
+    },
+    {
+      "scene": "winter-campus",
+      "patch": "Campus dark stroke",
+      "nativeBounds": [
+        15,
+        252,
+        31,
+        266
+      ],
+      "pixels": 224,
+      "repeatNoise": 0,
+      "removingTrees": 0,
+      "removingShadowAfterTrees": 3,
+      "changingSlopeResponseAfterTrees": 137,
+      "darkFractionTreesHidden": 0.2321,
+      "darkFractionSlopeDisabled": 0.0
+    },
+    {
+      "scene": "winter-play",
+      "patch": "Tee view, left",
+      "nativeBounds": [
+        0,
+        320,
+        61,
+        346
+      ],
+      "pixels": 1586,
+      "repeatNoise": 35,
+      "removingTrees": 1222,
+      "removingShadowAfterTrees": 0,
+      "changingSlopeResponseAfterTrees": 831,
+      "darkFractionTreesHidden": 0.1255,
+      "darkFractionSlopeDisabled": 0.0
+    },
+    {
+      "scene": "winter-play",
+      "patch": "Tee view, right",
+      "nativeBounds": [
+        1209,
+        320,
+        1271,
+        348
+      ],
+      "pixels": 1736,
+      "repeatNoise": 0,
+      "removingTrees": 0,
+      "removingShadowAfterTrees": 0,
+      "changingSlopeResponseAfterTrees": 629,
+      "darkFractionTreesHidden": 0.0467,
+      "darkFractionSlopeDisabled": 0.0
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "candidate": {
+    "candidateDigest": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+    "rendererBuild": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+    "base": "http://127.0.0.1:64939/"
+  },
+  "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+  "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+  "units": "native 1280 × 720 game-canvas pixels",
+  "hole11": {
+    "mesh": {
+      "id": "lm-water-661_66-7",
+      "count": 3410,
+      "depth": 3410,
+      "visible": 0,
+      "xMin": 1487.26081416934,
+      "xMax": 3323.8800043153065,
+      "yMin": 403.98195022946265,
+      "yMax": 755.1916769465175
+    },
+    "approachSha256": "d7de29b8284cec6a95ccf7f9fd9136f7fa090a2d628c291f836dd33ecb92b6e0",
+    "source": "Project each current Detailed water mesh vertex through its actual release approach camera after the game settles. The nearest point of this particular pond is beyond the right edge.",
+    "distanceOutsideRightPixels": 207.26
+  },
+  "method": "Restore the full recorded Detailed campus and tee cameras. Compare the archived JPEG, the ordinary native canvas, an immediate repeat, the same shot with trees hidden, and the trees-hidden shot with sun shadows disabled. In a separate local control alter only the terrain snow slope response. Count pixels whose largest absolute RGB channel change exceeds ten. Geometry studies change only the local probe.",
+  "slopeProbe": {
+    "file": "main-DJNW8yQc.js",
+    "original": "185f02c260b03da8b84bbae6d30ddb5fbad88ad01d16c0dfe5c010f5118a7b84",
+    "modified": "6e04ae75b368a141b42071e2e92c0f719a21988264d107fcba3d7bf9bbe62a17",
+    "originalSlope": [
+      0.6,
+      0.86
+    ],
+    "testSlope": [
+      -1,
+      -0.999
+    ]
+  },
+  "winter": [
+    {
+      "region": "reviewed campus region",
+      "scene": "winter-campus",
+      "nativeRegion": [
+        60,
+        230,
+        101,
+        286
+      ],
+      "pixels": 2296,
+      "releaseSha256": "055d942b969525f4ab5d9d4cb99f1e908c6700cd422537e33843efec2caabd7c",
+      "archivedToNormalLuminanceCorrelation": 0.9934,
+      "unchangedCameraRepeat": 23,
+      "hidingTrees": 431,
+      "removingSunShadowAfterTrees": 613,
+      "changingSlopeResponseAfterTreesAndSunShadow": 697
+    },
+    {
+      "region": "left outer",
+      "scene": "winter-play",
+      "nativeRegion": [
+        0,
+        320,
+        41,
+        331
+      ],
+      "pixels": 451,
+      "releaseSha256": "f789653f9b54140a876f4273c1ff9ec3533cf4c69db88fa6f1d063b7030204b6",
+      "archivedToNormalLuminanceCorrelation": 0.9978,
+      "unchangedCameraRepeat": 0,
+      "hidingTrees": 311,
+      "removingSunShadowAfterTrees": 0,
+      "changingSlopeResponseAfterTreesAndSunShadow": 388
+    },
+    {
+      "region": "left inner",
+      "scene": "winter-play",
+      "nativeRegion": [
+        95,
+        340,
+        151,
+        361
+      ],
+      "pixels": 1176,
+      "releaseSha256": "f789653f9b54140a876f4273c1ff9ec3533cf4c69db88fa6f1d063b7030204b6",
+      "archivedToNormalLuminanceCorrelation": 0.9984,
+      "unchangedCameraRepeat": 2,
+      "hidingTrees": 298,
+      "removingSunShadowAfterTrees": 0,
+      "changingSlopeResponseAfterTreesAndSunShadow": 902
+    },
+    {
+      "region": "right",
+      "scene": "winter-play",
+      "nativeRegion": [
+        1220,
+        335,
+        1271,
+        346
+      ],
+      "pixels": 561,
+      "releaseSha256": "f789653f9b54140a876f4273c1ff9ec3533cf4c69db88fa6f1d063b7030204b6",
+      "archivedToNormalLuminanceCorrelation": 0.9977,
+      "unchangedCameraRepeat": 0,
+      "hidingTrees": 0,
+      "removingSunShadowAfterTrees": 0,
+      "changingSlopeResponseAfterTreesAndSunShadow": 488
+    }
+  ]
+}

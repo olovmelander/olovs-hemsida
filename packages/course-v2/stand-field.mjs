@@ -12,16 +12,18 @@
    Byte 1  mean canopy height, 0.25 m steps (0..63.75 m)
    Byte 2  95th-percentile canopy height, 0.25 m steps
    Byte 3  flags: bit 0 measured, bit 1 campaign (1 = north/east of the seam),
-                  bit 2 excluded (never plant), bits 3-7 reserved zero         */
+                  bit 2 excluded, bit 3 reviewed interior in registry v2       */
 
 export const STAND_FIELD_FORMAT = 'stand-field-u8-v1';
 export const STAND_FIELD_FEATURE = 'stand-field-u8-v1';
+export const STAND_ALLOMETRY_FEATURE = 'stand-crown-allometry-v1';
 export const STAND_FIELD_BYTES_PER_SAMPLE = 4;
 export const STAND_FIELD_HEIGHT_SCALE_METRES = 0.25;
 export const STAND_FIELD_CHANNELS = Object.freeze(['canopyFraction', 'meanHeight', 'p95Height', 'flags']);
 export const STAND_FLAG_MEASURED = 1;
 export const STAND_FLAG_NORTH_CAMPAIGN = 2;
 export const STAND_FLAG_EXCLUDED = 4;
+export const STAND_FLAG_REVIEWED = 8;
 
 function dimensions(width, height) {
   if (!Number.isSafeInteger(width) || width < 1 || width > 4096 || !Number.isSafeInteger(height) || height < 1 || height > 4096) {
@@ -36,8 +38,22 @@ function byteView(value) {
   throw new TypeError('payload must be an ArrayBuffer or Uint8Array');
 }
 
-export function standFieldHeaderSection({ width, height, cellMetres }) {
+export function validStandAllometry(model) {
+  return model != null && typeof model === 'object' && Object.keys(model).length === 4 &&
+    Number.isFinite(model.interceptMetres) && Number.isFinite(model.slope) && model.slope >= 0 &&
+    Number.isFinite(model.minimumRadius) && model.minimumRadius >= 0.5 &&
+    Number.isFinite(model.maximumRadius) && model.maximumRadius >= model.minimumRadius && model.maximumRadius <= 100;
+}
+
+export function validReviewedPlanting(planting) {
+  return planting != null && typeof planting === 'object' && Object.keys(planting).length === 2 &&
+    Number.isSafeInteger(planting.samplesPerCell) && planting.samplesPerCell >= 1 && planting.samplesPerCell <= 65536 &&
+    validStandAllometry(planting.allometry);
+}
+
+export function standFieldHeaderSection({ width, height, cellMetres, reviewed = false, reviewedPlanting }) {
   dimensions(width, height);
+  if (reviewedPlanting !== undefined && (!reviewed || !validReviewedPlanting(reviewedPlanting))) throw Error('invalid reviewed stand allometry');
   if (!Number.isFinite(cellMetres) || cellMetres <= 0) throw new RangeError('cellMetres must be positive');
   return Object.freeze({
     width,
@@ -49,7 +65,8 @@ export function standFieldHeaderSection({ width, height, cellMetres }) {
     heightScaleMetres: STAND_FIELD_HEIGHT_SCALE_METRES,
     rowOrder: 'north-to-south',
     columnOrder: 'west-to-east',
-    standRegistryVersion: 1,
+    standRegistryVersion: reviewed ? 2 : 1,
+    ...(reviewedPlanting === undefined ? {} : { reviewedPlanting }),
   });
 }
 
@@ -58,11 +75,12 @@ export function standFieldHeaderSection({ width, height, cellMetres }) {
  * (0..1, NaN where unmeasured), meanHeight and p95Height in metres (NaN where
  * no canopy), measured (0/1), north (0/1), excluded (0/1).
  */
-export function encodeStandField({ width, height, cellMetres, fraction, meanHeight, p95Height, measured, north, excluded }) {
+export function encodeStandField({ width, height, cellMetres, fraction, meanHeight, p95Height, measured, north, excluded, reviewed, reviewedPlanting }) {
   const count = dimensions(width, height);
   for (const [name, array] of Object.entries({ fraction, meanHeight, p95Height, measured, north, excluded })) {
     if (!array || array.length !== count) throw new RangeError(`${name} must hold ${count} samples`);
   }
+  if (reviewed && reviewed.length !== count) throw Error('reviewed mask must match the stand field');
   const payload = new Uint8Array(count * STAND_FIELD_BYTES_PER_SAMPLE);
   const quantize = value => (Number.isNaN(value) ? 0 : Math.max(0, Math.min(255, Math.round(value / STAND_FIELD_HEIGHT_SCALE_METRES))));
   for (let i = 0; i < count; i++) {
@@ -71,13 +89,18 @@ export function encodeStandField({ width, height, cellMetres, fraction, meanHeig
     payload[o] = isMeasured && !Number.isNaN(fraction[i]) ? Math.max(0, Math.min(255, Math.round(fraction[i] * 255))) : 0;
     payload[o + 1] = isMeasured ? quantize(meanHeight[i]) : 0;
     payload[o + 2] = isMeasured ? quantize(p95Height[i]) : 0;
-    payload[o + 3] = (isMeasured ? STAND_FLAG_MEASURED : 0) | (north[i] ? STAND_FLAG_NORTH_CAMPAIGN : 0) | (excluded[i] ? STAND_FLAG_EXCLUDED : 0);
+    payload[o + 3] = (isMeasured ? STAND_FLAG_MEASURED : 0) | (north[i] ? STAND_FLAG_NORTH_CAMPAIGN : 0) | (excluded[i] ? STAND_FLAG_EXCLUDED : 0) | (reviewed?.[i] ? STAND_FLAG_REVIEWED : 0);
   }
-  return { payload, standField: standFieldHeaderSection({ width, height, cellMetres }) };
+  const hasReviewed = reviewed?.some(Boolean);
+  return { payload, standField: standFieldHeaderSection({ width, height, cellMetres, reviewed: hasReviewed, reviewedPlanting: hasReviewed ? reviewedPlanting : undefined }) };
 }
 
 export function decodeStandField(payload, standField) {
   const bytes = byteView(payload);
+  if (standField.reviewedPlanting !== undefined && (standField.standRegistryVersion !== 2 || !validReviewedPlanting(standField.reviewedPlanting))) throw Error('invalid reviewed stand allometry');
+  if (standField.standRegistryVersion !== undefined && ![1, 2].includes(standField.standRegistryVersion)) {
+    throw Error('unsupported stand registry version');
+  }
   const count = dimensions(standField.width, standField.height);
   if (bytes.byteLength !== count * STAND_FIELD_BYTES_PER_SAMPLE) {
     throw new RangeError(`stand field payload has ${bytes.byteLength} bytes; expected ${count * STAND_FIELD_BYTES_PER_SAMPLE}`);
@@ -97,7 +120,8 @@ export function decodeStandField(payload, standField) {
     p95Height[i] = bytes[o + 2] * scale;
     flags[i] = bytes[o + 3];
   }
-  return { width: standField.width, height: standField.height, cellMetres: standField.cellMetres, fraction, meanHeight, p95Height, flags };
+  return { width: standField.width, height: standField.height, cellMetres: standField.cellMetres, fraction, meanHeight, p95Height, flags,
+    ...(standField.reviewedPlanting === undefined ? {} : { reviewedPlanting: standField.reviewedPlanting }) };
 }
 
 /** Validation and the counts a loader reports; throws on a malformed payload. */
@@ -113,7 +137,8 @@ export function inspectStandFieldPayload(payload, header) {
   let heightCount = 0;
   for (let i = 0; i < decoded.flags.length; i++) {
     const flag = decoded.flags[i];
-    if (flag & ~(STAND_FLAG_MEASURED | STAND_FLAG_NORTH_CAMPAIGN | STAND_FLAG_EXCLUDED)) {
+    const allowed = STAND_FLAG_MEASURED | STAND_FLAG_NORTH_CAMPAIGN | STAND_FLAG_EXCLUDED | (section.standRegistryVersion === 2 ? STAND_FLAG_REVIEWED : 0);
+    if (flag & ~allowed || ((flag & STAND_FLAG_REVIEWED) && (!(flag & STAND_FLAG_MEASURED) || (flag & STAND_FLAG_EXCLUDED)))) {
       throw new Error(`stand field cell ${i} carries reserved flag bits`);
     }
     if (flag & STAND_FLAG_MEASURED) measured++;

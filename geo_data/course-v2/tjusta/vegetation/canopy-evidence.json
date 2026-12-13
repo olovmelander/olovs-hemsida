@@ -10,7 +10,7 @@
   "groundManifest": "output/course-workflow/tjusta/bootstrap/ground.json",
   "campaignsSha256": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757",
   "censusSha256": null,
-  "rasterDirectory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation",
+  "rasterDirectory": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core",
   "campaigns": [
     {
       "campaignId": "21c038-66075_6675_25",
@@ -47,24 +47,24 @@
       "censusChecks": [],
       "files": {
         "chm": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66075-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66075-6675-25.json",
-          "sha256": "bdc6120742b57838a2bfec1a7424991570d2561bb3d921ff5111edba78a8c0b5"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66075-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66075-6675-25.json",
+          "sha256": "30c2deaba006151677d095b0b91445436398f1d52864bfb74f670b19696f44fb"
         },
         "ground": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66075-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66075-6675-25.json",
-          "sha256": "42b0adbd916013e28c07d380025165abbe2700e758bd26503c66387d21f92752"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66075-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66075-6675-25.json",
+          "sha256": "ef6f1d1c2543ca7d9107d8a5a6748e387409ebd6eea62bde51570df970aceb15"
         },
         "allReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66075-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66075-6675-25.json",
-          "sha256": "14d96174ef1f0407654d749ae439cef90b4a45987ba9fb043fd24fd80c782e5e"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66075-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66075-6675-25.json",
+          "sha256": "f47ad94006a0b95c4f620b002cb4767d311198ee4e7c4c5c1aa3ca99d56bbe09"
         },
         "firstReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66075-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66075-6675-25.json",
-          "sha256": "68b491d394406b1a4f35a1e68f97f0c548021c5cb909faf27df253ccc2d0e5cd"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66075-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66075-6675-25.json",
+          "sha256": "81b849882d87ec312c19a52647778b352f6239ba4878f9a98bde4e9b42b268ea"
         }
       },
       "perTile": [
@@ -2717,24 +2717,24 @@
       "censusChecks": [],
       "files": {
         "chm": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66075-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66075-6700-25.json",
-          "sha256": "cf6cc3916fc73f18bb340cf7bd1ad096c2b2d6ac3384ae193c57f4a9ad351413"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66075-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66075-6700-25.json",
+          "sha256": "3964f5bd16b8bb05b7c5605bfc393453f949a6ae804b7bbdae0b6293333f767e"
         },
         "ground": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66075-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66075-6700-25.json",
-          "sha256": "cf6cc3916fc73f18bb340cf7bd1ad096c2b2d6ac3384ae193c57f4a9ad351413"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66075-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66075-6700-25.json",
+          "sha256": "3964f5bd16b8bb05b7c5605bfc393453f949a6ae804b7bbdae0b6293333f767e"
         },
         "allReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66075-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66075-6700-25.json",
-          "sha256": "bafb64a30a5a02680365b9d4471e017cb82c2de53ec7bebdac6fdd7a42433f17"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66075-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66075-6700-25.json",
+          "sha256": "1b3e5fd8ba4c35468a2fae6d7f4c9c7288d004c46f421bec4c6b11f03fd67bcd"
         },
         "firstReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66075-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66075-6700-25.json",
-          "sha256": "bafb64a30a5a02680365b9d4471e017cb82c2de53ec7bebdac6fdd7a42433f17"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66075-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66075-6700-25.json",
+          "sha256": "1b3e5fd8ba4c35468a2fae6d7f4c9c7288d004c46f421bec4c6b11f03fd67bcd"
         }
       },
       "perTile": [
@@ -3755,24 +3755,24 @@
       "censusChecks": [],
       "files": {
         "chm": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6675-25.json",
-          "sha256": "2e12de1ff67eac4985743da96e5261d50fce3a0747496a6efd4ce85d4d90bfbc"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6675-25.json",
+          "sha256": "186a00f2a1553d46cb386dae3d4c9bc121d40fcd24b827ace097104942c805cf"
         },
         "ground": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66100-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66100-6675-25.json",
-          "sha256": "348a9903da1ef5139041b72b940b195d6c007f02fb9d690cc3f28f60f1418e9b"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66100-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66100-6675-25.json",
+          "sha256": "baaf3cf43f14d9aa7fa6587c509631e32d531257fe154242b5ba8bd02403c1fa"
         },
         "allReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66100-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66100-6675-25.json",
-          "sha256": "080f01fb12c186474bc154da7539bfd4a10afdb021f2916c7aa780ea04b60670"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66100-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66100-6675-25.json",
+          "sha256": "0bf64b3cfb9fd21a86ff993df40578efb1f4beec7909cab050a3e320e7e7c140"
         },
         "firstReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66100-6675-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66100-6675-25.json",
-          "sha256": "607c47849b7f4c422a3f4f2baa8ed015c3eebcd9e58383ee85dd4a08ea5f40ba"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66100-6675-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66100-6675-25.json",
+          "sha256": "90dc72e80f477c8acad546bb6eb1908efcecead33f1255026c3befcdb5a5710e"
         }
       },
       "perTile": [
@@ -10325,24 +10325,24 @@
       "censusChecks": [],
       "files": {
         "chm": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/chm-21c038-66100-6700-25.json",
-          "sha256": "837f2f25322ad7fa99598a578723345f22bd869ca69008a1cd4d14e6c2b058b0"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/chm-21c038-66100-6700-25.json",
+          "sha256": "a16ce43a2d8766b81e909692fcd046cae57b9f4e859bf0ee04c49a84e1c830f1"
         },
         "ground": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66100-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/ground-21c038-66100-6700-25.json",
-          "sha256": "a8439e43afb14bab49c9aa319ccf128c5d08f75ae24ad88d1103d960b4974e37"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66100-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/ground-21c038-66100-6700-25.json",
+          "sha256": "451976efd3286781341d23737a7cd972cb2a75080c641a5493bd65ab92802b33"
         },
         "allReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66100-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/allReturns-21c038-66100-6700-25.json",
-          "sha256": "a6016bdd0ea8465ef4eef187f5f0e534185244f79bf8e1c54792b380e73f9657"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66100-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/allReturns-21c038-66100-6700-25.json",
+          "sha256": "3b754376b8f40b7847f4f283d3d57ed2258fa77e81d33999c7a294ea45d413fc"
         },
         "firstReturns": {
-          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66100-6700-25.f32",
-          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation/firstReturns-21c038-66100-6700-25.json",
-          "sha256": "8bd5d00f457b1b42eb905714df09103bd1b45322f07599dcff76f2ebca924dfa"
+          "data": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66100-6700-25.f32",
+          "sidecar": "packages/course-geo/toolchain/.cache/acquisition/tjusta-vegetation-core/firstReturns-21c038-66100-6700-25.json",
+          "sha256": "a272061511ec5a0280413840085786e47c93c2699967245f30ad8c0bdd8f9bca"
         }
       },
       "perTile": [
@@ -13275,5 +13275,6 @@
         }
       ]
     }
-  ]
+  ],
+  "extentVerification": "geo_data/course-v2/tjusta/vegetation/canopy-grid-2026-12-06.json"
 }

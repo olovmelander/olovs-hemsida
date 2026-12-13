@@ -15,10 +15,16 @@ import { createMapFrame } from './map-frames.mjs';
 import { groupBunkers } from './map-measure.mjs';
 import { outlineOverLand } from './map-land.mjs';
 import { clubRecord } from './map-club-buildings.mjs';
+import { rangeMowing } from '../engine/range-mowing.mjs';
+import { isTurfRangeTarget, mappedPathSurface } from '../engine/surface-features.mjs';
+import { measuredMatLine } from '../engine/range-mat-line.mjs';
+import { fittedTransportLine } from '../engine/transport-line.mjs';
+import { roadSurface, parkingSurface } from '../engine/road-surface.mjs';
+import { surveyedParkingSpots } from '../engine/surveyed-parking.mjs';
 
 /* Traced ground, by the layer the map paints it in. */
 const TRACED_SURFACES = Object.freeze({
-  practice_green: 'otherGreens', practice_bunker: 'otherBunkers', range_bunker: 'otherBunkers',
+  practice_bunker: 'otherBunkers', range_bunker: 'otherBunkers',
   mown_approach: 'otherFairways', range_tee_pad: 'otherTees', range_mat: 'mats', range_target_surface: 'grass',
   paved_path: 'paved', terrace: 'paved', non_turf_island: 'bare', sports_court: 'courts',
   clubhouse_roof_section: 'roofs', roof_solar: 'solar',
@@ -31,14 +37,15 @@ const ISLANDED_SURFACES = Object.freeze({ waste_sand: 'wasteAreas', hardstanding
    list under `infra` or `scenery`, that is not here fails the test until it is painted, or named under
    `notDrawn` with the reason it is not ground. */
 export const MAP_KNOWS = Object.freeze({
-  mappedKinds: Object.freeze([...Object.keys(TRACED_SURFACES), ...Object.keys(ISLANDED_SURFACES), 'ditch']),
+  mappedKinds: Object.freeze([...Object.keys(TRACED_SURFACES), ...Object.keys(ISLANDED_SURFACES), 'practice_green', 'ditch']),
   infra: Object.freeze(['paths', 'tracks', 'roads', 'buildings', 'farB', 'parking', 'piers', 'landuse', 'reserves', 'power', 'basins', 'pitches',
     'railway', 'mappedPoints', 'barriers', 'bridges', 'drainage', 'bulkheads']),
   scenery: Object.freeze(['range', 'greens', 'tees', 'fairways', 'bunkers', 'grass', 'practiceGreens', 'mappedFeatures', 'sourceFeatures',
-    'rangeFacilities', 'cartPark', 'cartParks', 'woodlandContext']),
+    'rangeFacilities', 'rangeTee', 'cartPark', 'cartParks', 'woodlandContext']),
   notDrawn: Object.freeze({
     'infra.preserveMappedBoundaries': 'a flag for the detailed course', 'infra.bridgePlacement': 'a placement policy', 'infra.objectPlacement': 'a placement policy',
     'infra.vegetationPlacement': 'a placement policy', 'infra.terrainPlacement': 'a placement policy',
+    'infra.wayfindingPlacement': 'controls automatic physical signs in the detailed view; the map draws its navigation from the route',
     'scenery.retiredSourceFeatures': 'traces withdrawn by review', 'scenery.ownerRingHashes': 'checksums of the rings the owner approved',
   }),
 });
@@ -96,6 +103,9 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   const placeAll = points => points.map(place);
   const rings = (items, least = 3) => (items ?? []).map(ringOf).filter(ring => validRing(ring, least)).map(placeAll);
 
+  const vegetationAreas = areas => (areas ?? []).filter(area => validRing(ringOf(area))).map(area =>
+    area.innerRings?.length ? { ring: placeAll(area.ring), innerRings: area.innerRings.map(placeAll) } : placeAll(ringOf(area)));
+
   const holes = vectors.holes.map(hole => ({
     n: hole.n,
     par: hole.par,
@@ -118,53 +128,80 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
   }));
 
   const { scenery = {}, veg = {}, infra = {}, surround = {} } = vectors;
-  const lines = items => (items ?? [])
+  const photographedMats = measuredMatLine(scenery.rangeFacilities);
+  const lines = (items, { fit = false, surface = false } = {}) => (items ?? [])
     .filter(item => validRing(item?.line, 2))
-    .map(item => ({ line: placeAll(item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
+    .map(item => ({ line: placeAll(fit ? fittedTransportLine(item.line) : item.line), width: Number.isFinite(item.w) ? item.w : null, kind: item.kind ?? null,
+      ...(surface ? { surface: roadSurface(item) } : {}),
       ...(item.id ? { id: item.id } : {}) }));
+  const streams = vectors.streams ?? [];
+  const surveyedWater = streams.filter(stream => !stream.contextOnly && stream.reviewedBanks?.length >= 2).map(stream => ({
+    ring: [...stream.reviewedBanks.map(pair => pair[0]), ...stream.reviewedBanks.map(pair => pair[1]).reverse()],
+    surveyedChannel: true,
+  }));
   const far = validSurroundings(surroundings);
   /* A yard or a hayfield is published as one ring, a clear-fell as a list of them. */
   const ringOrRings = value => (isPoint(value?.[0]) ? rings([value]) : rings(value));
   const traced = Object.fromEntries(Object.values(TRACED_SURFACES).map(name => [name, []]));
-  const rangeMarkers = [];
+  const rangeMarkers = [], hardstandingSurfaces = [], practice = new Map();
+  // Older packs list the same outer ring under practiceGreens and mappedFeatures.
+  // The mapped polygon also carries its islands; keep that representation.
+  for (const item of scenery.practiceGreens ?? []) {
+    const ring = ringOf(item);
+    if (validRing(ring)) practice.set(JSON.stringify(ring), [ring]);
+  }
   const tracedLines = [], islanded = Object.fromEntries(Object.values(ISLANDED_SURFACES).map(name => [name, []]));
   const named = (scenery.sourceFeatures ?? []).filter(item => TRACED_SOURCES[item.id]).map(item => ({ ...item, kind: TRACED_SOURCES[item.id] }));
   for (const item of [...(scenery.mappedFeatures ?? []), ...named]) {
+    if (item.kind === 'practice_green' || isTurfRangeTarget(item)) {
+      const outlines = (item.rings ?? [item.ring]).filter(ring => validRing(ring));
+      if (outlines.length) practice.set(JSON.stringify(outlines[0]), outlines);
+      continue;
+    }
     if (item.kind === 'ditch') tracedLines.push(item);
     const islands = islanded[ISLANDED_SURFACES[item.kind]];
     if (islands) {
       const list = (item.rings ?? []).filter(ring => validRing(ring)).map(placeAll);
-      if (list.length) islands.push(list);
+      if (list.length) {
+        islands.push(list);
+        if (item.kind === 'hardstanding') hardstandingSurfaces.push(mappedPathSurface(item));
+      }
       continue;
     }
     const layer = item.kind === 'range_target_surface' && item.material === 'dark-marker'
       ? rangeMarkers : traced[TRACED_SURFACES[item.kind]];
     if (layer) layer.push(...(item.rings ?? (item.ring ? [item.ring] : [])));
   }
+  const parking = (infra.parking ?? []).filter(lot => validRing(ringOf(lot)));
   const power = [infra.power, far?.power];
   const allBuildings = [...(infra.farB ?? []), ...(far?.buildings ?? [])].filter(box => box.length >= 5 && box.slice(0, 5).every(Number.isFinite));
 
   const features = {
+    parkedCars: (infra.parking ?? []).flatMap(lot => surveyedParkingSpots(lot, place)),
     landuse: [...(infra.landuse ?? []), ...(far?.landuse ?? [])].filter(item => validRing(item?.ring))
-      .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null })),
-    forest: rings([...(veg.forest ?? []), ...(veg.wood ?? [])]),
-    scrub: rings(veg.scrub),
-    wetland: rings(veg.wetland),
-    openSand: rings(veg.sand),
-    ...islanded,
-    rock: rings(veg.rock),
-    water: [...(vectors.water ?? []), ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
+      .map(item => ({ ring: placeAll(item.ring), kind: item.kind ?? null,
+        ...(item.innerRings?.length ? { innerRings: item.innerRings.filter(ring => validRing(ring)).map(placeAll) } : {}) })),
+    forest: vegetationAreas([...(veg.forest ?? []), ...(veg.wood ?? [])]),
+    scrub: vegetationAreas(veg.scrub),
+    wetland: vegetationAreas(veg.wetland),
+    openSand: vegetationAreas(veg.sand),
+    ...islanded, hardstandingSurfaces,
+    rock: vegetationAreas(veg.rock),
+    water: [...(vectors.water ?? []), ...surveyedWater, ...(far?.water ?? []).filter(item => Number.isFinite(item.level))]
       .filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), ...(item.id ? { id: item.id } : {}), sea: Boolean(item.isSea), overLand: outlineOverLand(ground.groundId, item.ring),
+        ...(item.surveyedChannel ? { surveyedChannel: true } : {}),
         /* the islands the outline holds, land as the detailed course draws them (Malaren's at Bro Hof) */
         islands: (item.innerRings ?? []).filter(ring => validRing(ring)).map(placeAll),
         /* a pack's own body, known by its outline as the shores were baked from it */
         shoreKey: vectors.water?.includes(item) ? { points: item.ring.length, first: item.ring[0] } : null })),
-    streams: lines(vectors.streams),
-    roads: lines([...(infra.roads ?? []), ...(far?.roads ?? []).map(road => ({ ...road, w: ROAD_WIDTHS[road.kind] ?? 5 }))]),
-    tracks: lines(infra.tracks),
-    paths: lines(infra.paths),
-    parking: rings(infra.parking),
+    streams: lines(streams.filter(stream => !stream.reviewedBanks?.length && stream.waterSurfaceStatus !== 'no-distinct-open-water')),
+    roads: [...lines(infra.roads, { fit: true, surface: true }),
+      ...lines((far?.roads ?? []).map(road => ({ ...road, w: ROAD_WIDTHS[road.kind] ?? 5 })), { surface: true })],
+    tracks: lines(infra.tracks, { fit: true, surface: true }),
+    paths: lines(infra.paths, { fit: true, surface: true }),
+    parking: parking.map(lot => placeAll(ringOf(lot))),
+    parkingSurfaces: parking.map(parkingSurface),
     buildings: rings([...(infra.buildings ?? []), ...(far?.landmarks ?? [])]),
     /* Everything beyond the extract: thousands of boxes, kept as bare corners. */
     farBuildings: allBuildings.map(box => placeAll(buildingCorners(box))),
@@ -174,10 +211,17 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
       .filter(({ item }) => validRing(item?.ring))
       .map(({ item, index }) => ({ ring: placeAll(item.ring), height: Number.isFinite(item.h) ? item.h : null, id: typeof item.id === 'string' ? item.id : null,
         index, check: index === null ? null : ringCheck(item.ring) })),
-    range: rings(scenery.range),
+    range: rangeMowing(scenery, infra.buildings).map(({ ring, axis }) => {
+      const origin = place(ring[0]), tip = place([ring[0][0] + axis[0], ring[0][1] + axis[1]]);
+      return { ring: placeAll(ring), axis: [tip[0] - origin[0], tip[1] - origin[1]] };
+    }),
+    practiceGreens: [...practice.values()].map(group => group.map(placeAll)),
+    practiceFlags: (scenery.mappedFeatures ?? []).filter(f => isPoint(f.practiceFlag?.c)).map(f => ({
+      id: f.practiceFlag.id, c: place(f.practiceFlag.c), targetId: f.id,
+    })),
     /* The other layouts on a shared ground are real grass on the same land, and
        a short layout's bunkers are only here: the 9-hole records carry none. */
-    otherGreens: rings([...(scenery.greens ?? []), ...(scenery.practiceGreens ?? []), ...traced.otherGreens]),
+    otherGreens: rings((scenery.greens ?? []).filter(item => !practice.has(JSON.stringify(ringOf(item))))),
     otherFairways: rings([...(scenery.fairways ?? []), ...traced.otherFairways]),
     otherTees: rings([...(scenery.tees ?? []), ...traced.otherTees]),
     otherBunkers: rings([...(scenery.bunkers ?? []), ...traced.otherBunkers]),
@@ -192,20 +236,23 @@ export function buildMapCourse({ meta, geo, vectors, ground, course, landcover =
     bridgeLines: lines((infra.bridges ?? []).filter(item => !validRing(item?.ring))),
     bulkheads: lines(infra.bulkheads),
     drains: lines([...(infra.drainage ?? []), ...tracedLines]),
-    railways: lines([...(infra.railway ?? []), ...(far?.railway ?? [])]),
+    railways: [...lines(infra.railway, { fit: true }), ...lines(far?.railway)],
     piers: lines([...(infra.piers ?? []), ...(far?.piers ?? [])]),
     barriers: lines(infra.barriers),
     lifts: lines(far?.lifts),
     powerLines: power.flatMap(each => lines(each?.lines)),
     masts: [...power.flatMap(each => (each?.towers ?? [])), ...(far?.towers ?? []).map(item => item.c),
       ...(infra.mappedPoints ?? []).filter(item => item.tags?.man_made === 'mast').map(item => item.c)].filter(isPoint).map(place),
-    poles: power.flatMap(each => (each?.poles ?? []).filter(isPoint)).map(place),
+    poles: power.flatMap(each => each?.poles ?? [])
+      .filter(isPoint).map(place),
     pitches: [...(infra.pitches ?? []), ...(far?.sports ?? [])].filter(item => validRing(item?.ring))
       .map(item => ({ ring: placeAll(item.ring), court: /tennis|padel/.test(item.sport ?? '') || item.kind === 'track' })),
     pistes: rings(far?.pistes),
     rangeMarkers: rings(rangeMarkers),
-    mats: rings([...traced.mats, ...(scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) => [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]])]),
-    paved: rings(traced.paved),
+    rangePoles: (scenery.rangeFacilities?.poles ?? []).map(({ id, c, height }) => ({ id, c: place(c), height })),
+    mats: rings([...traced.mats, ...(photographedMats?.mats ?? (scenery.rangeFacilities?.bays ?? []).filter(isPoint).map(([x, z]) =>
+      [[x - 1.2, z - 1.2], [x + 1.2, z - 1.2], [x + 1.2, z + 1.2], [x - 1.2, z + 1.2]]))]),
+    paved: rings([...traced.paved, ...(photographedMats?.paving ?? [])]),
     bareGround: rings(traced.bare),
     courts: rings(traced.courts),
     roofs: rings(traced.roofs),

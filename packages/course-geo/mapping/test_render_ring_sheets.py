@@ -53,6 +53,22 @@ class RingSheetTests(unittest.TestCase):
             sheets.main()
         return json.loads((dest / 'manifest.json').read_text())
 
+    def test_each_photo_has_its_own_date_on_the_blind_image(self):
+        labels = []
+        draw_text = ImageDraw.ImageDraw.text
+        def capture(draw, position, value, *args, **kwargs):
+            labels.append((position, value))
+            return draw_text(draw, position, value, *args, **kwargs)
+        with patch.object(ImageDraw.ImageDraw, 'text', capture):
+            manifest = self.render('dates', '--blind', '--only', self.ids[0])
+        [(x1, y1)] = [pos for pos, value in labels if value == '2025-06-14']
+        [(x2, y2)] = [pos for pos, value in labels if value == '2023-05-10']
+        width, height = manifest['sheets'][0]['panels'][0]['pixels']
+        self.assertTrue(x1 < width < x2 and y1 == y2 > height)
+        with Image.open(self.root / 'dates' / manifest['sheets'][0]['file']) as image:
+            for x in (x1, x2):
+                self.assertGreater(image.crop((x, y1, x + 80, image.height)).convert('L').getextrema()[1], 200)
+
     def test_full_and_changed_only_retain_exact_presented_evidence(self):
         for mode, flags in [('first', []), ('blind', ['--blind'])]:
             manifest = self.render(mode, *flags)

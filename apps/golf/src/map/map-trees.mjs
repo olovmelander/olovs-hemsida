@@ -5,6 +5,7 @@
    LiDAR tiles, under the same local rules as main.js. So a tree on the map is the
    tree in the simulator, not a similar one. It is drawn as that tree's own impostor,
    baked from the player by tools/bake-map-trees.mjs: two triangles for each. */
+import { isSurveyedFairwayTree } from '../../../../packages/course-v2/object-registry.mjs';
 import { hash2, ringSD } from '../engine/geom.js';
 import { LANDCOVER, landcoverSampler } from '../engine/landcover.mjs';
 import { planV2Vegetation, SPECIES_INDEX } from '../engine/v2-vegetation.mjs';
@@ -22,6 +23,14 @@ const SHORE_REACH = [12, 26];
    hands kept the numbers: map.test.mjs compares each with its original. */
 const defaultTreeSpecies = r => (r < 0.58 ? SPECIES_INDEX.pine : r < 0.94 ? SPECIES_INDEX.spruce : SPECIES_INDEX.birch);
 export const SPECIES_RULES = Object.freeze({
+  tjusta: ({ r, x, z, extended = false }) => {
+    const oak = extended ? 4 : 2, alder = extended ? 3 : 2;
+    const farm = Math.hypot(x + 15, z + 95) < 260;
+    const conifers = farm ? 0.3 : 0.72;
+    if (r < conifers) return r < conifers * 0.58 ? 0 : 1;
+    const b = (r - conifers) / (1 - conifers);
+    return b < (farm ? 0.3 : 0.1) ? oak : b < (farm ? 0.42 : 0.28) ? alder : 2;
+  },
   angso: ({ r, h, extended = false }) => {
     if (h < 3) return r < 0.72 ? (extended && r < 0.4 ? 3 : 2) : 0;
     return r < 0.36 ? 0 : r < 0.68 ? 1 : (extended && r > 0.86 ? 4 : 2);
@@ -39,8 +48,8 @@ export const SPECIES_RULES = Object.freeze({
   },
 });
 
-/* Only these two courses plant the extended species, so only they load them. */
-export const speciesCount = slug => (/^(?:angso|veckefjarden)/.test(slug) ? 5 : 3);
+/* Courses that use alder and oak need their pictures both online and offline. */
+export const speciesCount = slug => (/^(?:angso|tjusta|veckefjarden)/.test(slug) ? 5 : 3);
 
 export const catalogueFor = groundId => {
   const named = Object.values(catalogues.catalogues).find(entry => entry.grounds?.includes(groundId));
@@ -57,17 +66,26 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
   const RES = course.reserves;
   const landAt = landcoverSampler(course.landcover);
   const mownAt = course.mown ? landcoverSampler(course.mown) : null;
-  const corrections = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
-    .every(([k, digest]) => placementRecord.inputs?.[k] === digest) ? placementRecord.exclude : null;
+  const current = placementRecord?.version === 1 && course.treePlacementInputs && Object.entries(course.treePlacementInputs)
+    .every(([k, digest]) => placementRecord.inputs?.[k] === digest);
+  const corrections = current ? placementRecord.exclude : null;
+  /* a measured crown the detailed planter stood beside the played ground it leans
+     over: [origin x, origin z, seat x, seat z] per tile, as the bake recorded them */
+  const seatsByTile = current && placementRecord.seats ? placementRecord.seats : null;
+  const tileSeats = node => {
+    const rows = seatsByTile?.[node.id];
+    return rows?.length ? new Map(rows.map(([x, z, sx, sz]) => [`${Math.fround(x)},${Math.fround(z)}`, [sx, sz]])) : null;
+  };
 
-  /* The same test main.js makes before a measured tree may stand: nothing on a
-     played surface, by the course's own outlines, or on ground measured as mown. */
+  // Check each playing surface so a verified fairway tree still respects an overlapping green or bunker.
   const played = [...course.holes.flatMap(hole => [...hole.fairways, hole.green.ring, ...hole.teePads, ...hole.bunkers]),
-    ...course.features.otherFairways, ...course.features.otherGreens, ...course.features.otherTees, ...course.features.otherBunkers]
-    .map(ring => {
+    ...course.features.otherFairways, ...course.features.otherGreens, ...course.features.otherTees, ...course.features.otherBunkers];
+  const fairways = new Set([...course.holes.flatMap(h => h.fairways), ...course.features.otherFairways]);
+  const playedSurfaces = [...played.map(ring => [ring]), ...(course.features.practiceGreens ?? [])]
+    .map(([ring, ...islands]) => {
       let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
       for (const [x, z] of ring) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-      return { ring, x0, z0, x1, z1 };
+      return { ring, islands, fairway: fairways.has(ring), x0, z0, x1, z1 };
     });
 
   const species = ({ r, x, z, h }) => {
@@ -95,11 +113,20 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
     excludeFor(node) {
       const omitted = corrections?.[node.id];
       const absent = omitted?.length ? new Set(omitted.map(([x, z]) => `${x},${z}`)) : null;
-      const near = played.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
+      const seated = tileSeats(node);
+      const near = playedSurfaces.filter(item => item.x1 >= node.x0 - 2 && item.x0 <= node.x0 + node.size + 2
         && item.z1 >= node.z0 - 2 && item.z0 <= node.z0 + node.size + 2);
-      return (x, z) => {
-        if (absent?.has(`${Math.fround(x)},${Math.fround(z)}`)) return true;
-        for (const item of near) if (ringSD(x, z, item.ring) < 1.2) return true;
+      return (x, z, record) => {
+        const at = `${Math.fround(x)},${Math.fround(z)}`;
+        if (absent?.has(at) || (record && seated?.has(at))) return true;
+        let onSurveyedFairway = false;
+        for (const item of near) {
+          const distance = ringSD(x, z, item.ring);
+          if (distance >= 1.2 || item.islands.some(inner => ringSD(x, z, inner) < -1.2)) continue;
+          if (!item.fairway || distance >= 0 || !isSurveyedFairwayTree(record)) return true;
+          onSurveyedFairway = true;
+        }
+        if (onSurveyedFairway) return false;
         if (mownAt) {
           const [px, pz] = course.frame.toPack(x, z);
           return mownAt(px, pz) === 1;
@@ -107,12 +134,16 @@ export function createTreeRules(course, placementRecord = course.treePlacementRe
         return false;
       };
     },
+    seatFor(node) {
+      const seated = tileSeats(node);
+      return seated ? (x, z) => seated.get(`${Math.fround(x)},${Math.fround(z)}`) ?? null : null;
+    },
   };
 }
 
 /* One tile's trees, in the map's world, packed for the GPU: x, ground, z, yaw, then
    crown scale, height scale, species and tone. */
-export function plantTile({ node, heights, stand, objects, ground, rules, groundAt = null }) {
+export function plantTile({ node, heights, stand, objects, ground, rules, groundAt = null, onPacked = null }) {
   const { easting, northing } = ground.frame.origin;
   const loaded = {
     tiles: [{
@@ -129,6 +160,7 @@ export function plantTile({ node, heights, stand, objects, ground, rules, ground
     species: rules.species,
     defaultSpecies: rules.defaultSpecies,
     excludeAt: rules.excludeFor(node),
+    seatAt: rules.seatFor?.(node) ?? null,
   });
   const templates = rules.catalogue.species;
   /* Shuffled, so a far tile can draw the first few and still be the same wood. */
@@ -140,6 +172,7 @@ export function plantTile({ node, heights, stand, objects, ground, rules, ground
   const out = new Float32Array(instances.length * TREE_FLOATS);
   order.forEach((index, k) => {
     const tree = instances[index], shape = templates[tree.species] ?? templates[0];
+    if (onPacked) onPacked(tree, k);
     out.set([tree.x, tree.y, tree.z, tree.rotation, tree.radius / shape.templateRadius, tree.height / shape.templateHeight,
       Math.min(tree.species, templates.length - 1), hash2(tree.x * 7, tree.z * 3)], k * TREE_FLOATS);
   });

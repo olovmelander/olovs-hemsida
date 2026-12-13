@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "lidingo",
+    "photo": {
+      "date": "2025-05-31",
+      "file": "geo_data/course-v2/lidingo/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "lidingo",
+        "e499268b0ab1f381f6420038af92b0e4ea656a29402809e962055eeb96d3eeea",
+        "f7a0d942d5e91b3f30578403ff28211a5cee3b20458734b476009dd8e2a415aa"
+      ]
+    ],
+    "grid": {
+      "west": 676870,
+      "north": 6587300,
+      "width": 158,
+      "height": 176
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2024, 2025, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2A_33VXF_20240828_0_L2A",
+      "date": "2024-08-28",
+      "epsg": 32633,
+      "clearFraction": 1
+    },
+    "onOrAfterPhoto": {
+      "id": "S2C_33VXF_20250601_0_L2A",
+      "date": "2025-06-01",
+      "epsg": 32633,
+      "clearFraction": 0.9991
+    },
+    "after": [
+      {
+        "id": "S2A_33VXF_20260820_1_L2A",
+        "date": "2026-08-20",
+        "epsg": 32633,
+        "clearFraction": 0.9751
+      },
+      {
+        "id": "S2A_33VXF_20260827_1_L2A",
+        "date": "2026-08-27",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 15307,
+    "comparedCells": 14826
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"one-date","areaM2":1200,"besidePlayM2":1200,"nearestHolesM2":{"lidingo/12":1200},"standTrees":25,"individuals":0,"spans":[[22,28,30],[23,28,28],[23,30,30],[24,27,27],[24,29,30],[25,27,30]]},
+    {"status":"one-date","areaM2":5100,"besidePlayM2":600,"nearestHolesM2":{"lidingo/12":600},"standTrees":114,"individuals":0,"spans":[[8,23,24],[9,23,24],[10,23,23],[11,22,24],[12,22,24],[13,22,24],[14,22,22],[15,22,22],[16,21,22],[16,24,24],[17,22,24],[18,22,24],[19,21,24],[20,21,21],[20,23,24],[21,21,24],[22,21,22],[23,21,22],[24,21,24],[25,21,24],[26,23,24],[27,24,24]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":400,"nearestHolesM2":{"lidingo/15":400},"standTrees":9,"individuals":0,"spans":[[37,95,98]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":400,"nearestHolesM2":{"lidingo/15":400},"standTrees":6,"individuals":0,"spans":[[40,81,82],[41,80,80],[41,82,82]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":300,"nearestHolesM2":{"lidingo/15":300},"standTrees":4,"individuals":0,"spans":[[31,93,93],[32,93,93],[33,93,93]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":100,"nearestHolesM2":{"lidingo/12":100},"standTrees":1,"individuals":0,"spans":[[29,26,26]]},
+    {"status":"one-date","areaM2":67700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1352,"individuals":0,"spans":[[0,28,28],[0,30,32],[0,34,37],[0,39,43],[1,27,27],[1,29,30],[1,32,40],[1,43,43],[2,29,40],[2,42,43],[3,29,31],[3,33,43],[4,28,29],[4,31,33],[4,35,35],[4,37,39],[4,41,46],[5,28,28],[5,30,41],[5,43,43],[5,45,46],[6,30,39],[6,42,43],[6,45,46],[6,48,50],[7,29,35],[7,37,39],[7,41,41],[7,43,49],[8,29,32],[8,34,34],[8,37,37],[8,39,45],[8,47,52],[9,29,29],[9,31,33],[9,35,42],[9,44,46],[9,49,52],[10,28,34],[10,36,48],[10,51,54],[10,64,64],[10,66,67],[11,28,32],[11,35,43],[11,46,54],[11,59,59],[11,62,63],[11,65,68],[12,29,33],[12,35,35],[12,37,37],[12,39,39],[12,41,47],[12,49,56],[12,58,58],[12,60,60],[12,62,64],[12,66,69],[12,71,71],[12,85,86],[13,28,44],[13,46,50],[13,52,55],[13,58,60],[13,62,63],[13,65,70],[13,85,86],[14,28,29],[14,34,37],[14,39,39],[14,41,44],[14,46,52],[14,54,57],[14,59,61],[14,63,64],[14,66,67],[14,69,73],[14,85,88],[15,27,27],[15,34,36],[15,38,40],[15,42,42],[15,45,46],[15,48,58],[15,61,61],[15,63,72],[15,74,75],[15,78,78],[15,85,88],[16,35,38],[16,41,47],[16,49,49],[16,51,53],[16,55,58],[16,60,60],[16,62,63],[16,65,71],[16,73,77],[16,79,81],[16,85,86],[17,35,36],[17,38,38],[17,41,41],[17,44,45],[17,47,56],[17,58,60],[17,62,70],[17,73,74],[17,77,85],[18,47,49],[18,51,52],[18,54,56],[18,61,65],[18,67,75],[18,77,77],[18,79,79],[18,81,84],[19,45,46],[19,48,56],[19,61,66],[19,68,69],[19,71,76],[19,78,84],[20,45,47],[20,50,66],[20,71,78],[20,80,80],[20,82,84],[21,45,51],[21,53,56],[21,59,63],[21,65,66],[21,71,81],[21,83,84],[22,50,54],[22,56,59],[22,61,62],[22,72,72],[22,74,76],[22,81,82],[23,49,56],[23,58,62],[23,71,76],[23,81,84],[24,51,53],[24,56,60],[24,73,74],[24,76,76],[24,82,84],[25,51,55],[25,57,60],[25,73,75],[25,81,83],[26,51,53],[26,55,60],[26,73,74],[27,51,60],[27,73,74],[28,53,56],[28,73,74],[29,53,56],[29,74,74],[30,53,53],[30,55,56],[31,53,56]]},
+    {"status":"one-date","areaM2":4200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":65,"individuals":0,"spans":[[27,81,82],[28,80,82],[29,80,81],[30,77,81],[31,75,81],[32,78,79],[33,78,78],[33,80,80],[34,78,80],[35,77,79],[36,77,80],[37,77,80],[38,78,79],[39,77,77],[40,77,77],[41,77,77]]},
+    {"status":"one-date","areaM2":3900,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":80,"individuals":0,"spans":[[0,45,52],[0,54,59],[1,45,56],[1,59,60],[2,53,54],[2,59,61],[3,53,54],[3,59,62]]},
+    {"status":"one-date","areaM2":1900,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":41,"individuals":0,"spans":[[11,17,18],[12,16,17],[13,18,19],[14,13,15],[14,18,18],[15,12,17],[16,17,18],[17,17,17]]},
+    {"status":"one-date","areaM2":1700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":28,"individuals":0,"spans":[[7,123,124],[8,123,126],[9,124,126],[10,123,126],[11,123,126]]},
+    {"status":"one-date","areaM2":1700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":33,"individuals":0,"spans":[[19,4,6],[20,1,6],[21,1,2],[22,3,4],[23,3,6]]},
+    {"status":"one-date","areaM2":1600,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":36,"individuals":0,"spans":[[2,85,86],[2,88,90],[3,85,85],[3,87,88],[3,90,90],[4,85,85],[5,85,86],[6,85,85],[7,84,86]]},
+    {"status":"one-date","areaM2":700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":14,"individuals":0,"spans":[[0,127,128],[1,127,128],[2,126,126],[3,125,126]]},
+    {"status":"one-date","areaM2":500,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":10,"individuals":0,"spans":[[6,12,12],[7,9,12]]},
+    {"status":"one-date","areaM2":500,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":9,"individuals":0,"spans":[[50,18,18],[51,17,17],[52,18,18],[53,17,18]]},
+    {"status":"one-date","areaM2":400,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":0,"spans":[[16,9,10],[17,9,10]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[24,8,8],[25,8,8]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[51,0,1]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[14,83,83]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[26,11,11]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[27,5,5]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[28,8,8]]}
+  ]
+}

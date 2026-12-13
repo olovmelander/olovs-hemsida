@@ -1,0 +1,101 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "veckefjarden",
+    "photo": {
+      "date": "2024-06-27",
+      "file": "geo_data/course-v2/veckefjarden/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "veckefjarden",
+        "b36b064b450d323acf663a5ec4978532dd65b5e83d33b3b7e0ffd50de1ccefcb",
+        "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83"
+      ],
+      [
+        "veckefjarden-korthalsbanan",
+        "5a5bb20f451d0383f6ed9ab63c64db849eaba9a4b6275553885121298af1ed0f",
+        "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83"
+      ]
+    ],
+    "grid": {
+      "west": 683070,
+      "north": 7024010,
+      "width": 164,
+      "height": 202
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2024, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2B_33VXL_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9949
+    },
+    "onOrAfterPhoto": {
+      "id": "S2B_33VXL_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9949
+    },
+    "after": [
+      {
+        "id": "S2C_33VXL_20260825_0_L2A",
+        "date": "2026-08-25",
+        "epsg": 32633,
+        "clearFraction": 1
+      },
+      {
+        "id": "S2B_33VXL_20260826_0_L2A",
+        "date": "2026-08-26",
+        "epsg": 32633,
+        "clearFraction": 1
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 10547,
+    "comparedCells": 10541
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+    {"status":"one-date","areaM2":700,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":13,"individuals":0,"spans":[[193,136,138],[194,138,140],[195,141,141]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":6,"individuals":1,"spans":[[189,118,118],[190,117,118]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[190,127,128],[191,129,129]]},
+    {"status":"repeated","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":3,"spans":[[192,125,125],[193,126,126],[194,126,126]]},
+    {"status":"repeated","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":1,"spans":[[195,147,147],[196,147,147],[197,146,146]]},
+    {"status":"one-date","areaM2":300,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":1,"spans":[[199,127,127],[200,127,128]]},
+    {"status":"small","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[189,125,125],[190,126,126]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":5,"individuals":0,"spans":[[192,131,132]]},
+    {"status":"one-date","areaM2":200,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":1,"spans":[[194,125,125],[195,126,126]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[187,120,120]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":2,"individuals":0,"spans":[[187,122,122]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":3,"individuals":0,"spans":[[188,124,124]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":1,"spans":[[193,115,115]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":1,"spans":[[195,124,124]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[195,140,140]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[196,119,119]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[196,127,127]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":4,"individuals":0,"spans":[[196,144,144]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[197,150,150]]},
+    {"status":"one-date","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[198,121,121]]},
+    {"status":"small","areaM2":100,"besidePlayM2":0,"nearestHolesM2":{},"standTrees":1,"individuals":0,"spans":[[198,127,127]]}
+  ]
+}

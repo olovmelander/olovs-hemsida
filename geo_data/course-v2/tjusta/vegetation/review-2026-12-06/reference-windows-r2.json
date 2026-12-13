@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "round": "r2",
+  "matchingRule": {
+    "declaredBeforeScoring": true,
+    "radiusMetres": 4,
+    "assignment": "one-to-one within the window; see the benchmark implementation"
+  },
+  "minimumScoredHeightMetres": 3,
+  "selection": "All 14 round-one windows are now training only. New test rectangles use six other primary holes and are over 30 m from any training or other test rectangle. For each unseen hole inspect 70 m June source-only RGB neighbourhoods 45 m each side at 25%, 60%, 85% of route. Select standing forest, disturbed/open woodland, grouped/isolated vegetation, golf infrastructure and open negatives before inspecting any predictions at the new holes. Match within 4 m using identical scoring rules. An independent reference interpretation for this trial is frozen before scoring. Before scoring, added two separate plots on the previously unused holes to retain an intact closed forest stratum and a meadow copse. No new scores or detector plots had been viewed.",
+  "windows": [
+    {
+      "id": "farm",
+      "role": "calibration",
+      "holes": [
+        "tjusta/9"
+      ],
+      "bbox": [
+        669146.5,
+        6611254.5,
+        669186.5,
+        6611294.5
+      ],
+      "setting": "farm"
+    },
+    {
+      "id": "south-group",
+      "role": "calibration",
+      "holes": [
+        "tjusta/13"
+      ],
+      "bbox": [
+        668558.5,
+        6610456.5,
+        668603.5,
+        6610501.5
+      ],
+      "setting": "south group"
+    },
+    {
+      "id": "rough-hedge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/14"
+      ],
+      "bbox": [
+        669333.5,
+        6610543.5,
+        669378.5,
+        6610581.5
+      ],
+      "setting": "rough hedge"
+    },
+    {
+      "id": "planting",
+      "role": "calibration",
+      "holes": [
+        "tjusta/12"
+      ],
+      "bbox": [
+        668535.5,
+        6610670.5,
+        668578.5,
+        6610712.5
+      ],
+      "setting": "planting"
+    },
+    {
+      "id": "road",
+      "role": "calibration",
+      "holes": [
+        "tjusta/4"
+      ],
+      "bbox": [
+        669534.5,
+        6611628.5,
+        669577.5,
+        6611664.5
+      ],
+      "setting": "road"
+    },
+    {
+      "id": "mixed",
+      "role": "calibration",
+      "holes": [
+        "tjusta/7"
+      ],
+      "bbox": [
+        669239.5,
+        6611054.5,
+        669279.5,
+        6611094.5
+      ],
+      "setting": "mixed"
+    },
+    {
+      "id": "north-edge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/3"
+      ],
+      "bbox": [
+        669628.5,
+        6612070.5,
+        669670.5,
+        6612112.5
+      ],
+      "setting": "north edge"
+    },
+    {
+      "id": "east-edge",
+      "role": "calibration",
+      "holes": [
+        "tjusta/5"
+      ],
+      "bbox": [
+        669552.5,
+        6611475.5,
+        669592.5,
+        6611515.5
+      ],
+      "setting": "east edge"
+    },
+    {
+      "id": "closed-west",
+      "role": "calibration",
+      "holes": [
+        "tjusta/9"
+      ],
+      "bbox": [
+        668933.5,
+        6611049.5,
+        668973.5,
+        6611089.5
+      ],
+      "setting": "closed west"
+    },
+    {
+      "id": "thinned",
+      "role": "calibration",
+      "holes": [
+        "tjusta/11"
+      ],
+      "bbox": [
+        668741.5,
+        6610756.5,
+        668783.5,
+        6610799.5
+      ],
+      "setting": "thinned"
+    },
+    {
+      "id": "felled",
+      "role": "calibration",
+      "holes": [
+        "tjusta/10"
+      ],
+      "bbox": [
+        668839.5,
+        6611155.5,
+        668880.5,
+        6611195.5
+      ],
+      "setting": "felled"
+    },
+    {
+      "id": "first-tee",
+      "role": "calibration",
+      "holes": [
+        "tjusta/1"
+      ],
+      "bbox": [
+        669106.5,
+        6611541.5,
+        669134.5,
+        6611606.5
+      ],
+      "setting": "first tee"
+    },
+    {
+      "id": "open-grass",
+      "role": "calibration",
+      "holes": [
+        "tjusta/13"
+      ],
+      "bbox": [
+        668513.5,
+        6610450.5,
+        668547.5,
+        6610482.5
+      ],
+      "setting": "open grass"
+    },
+    {
+      "id": "standing-east",
+      "role": "calibration",
+      "holes": [
+        "tjusta/11"
+      ],
+      "bbox": [
+        668772.5,
+        6610957.5,
+        668801.5,
+        6610998.5
+      ],
+      "setting": "standing east"
+    },
+    {
+      "id": "north-stand",
+      "role": "unseen",
+      "holes": [
+        "tjusta/2"
+      ],
+      "bbox": [
+        669420.0,
+        6611769.5,
+        669453.0,
+        6611807.5
+      ],
+      "setting": "north stand"
+    },
+    {
+      "id": "range-side",
+      "role": "unseen",
+      "holes": [
+        "tjusta/6"
+      ],
+      "bbox": [
+        669353.0,
+        6611156.0,
+        669390.0,
+        6611191.0
+      ],
+      "setting": "range side"
+    },
+    {
+      "id": "gully",
+      "role": "unseen",
+      "holes": [
+        "tjusta/8"
+      ],
+      "bbox": [
+        669166.0,
+        6610635.0,
+        669217.0,
+        6610674.0
+      ],
+      "setting": "gully"
+    },
+    {
+      "id": "east-canopy",
+      "role": "unseen",
+      "holes": [
+        "tjusta/16"
+      ],
+      "bbox": [
+        669221.5,
+        6611134.5,
+        669261.5,
+        6611174.5
+      ],
+      "setting": "east canopy"
+    },
+    {
+      "id": "practice-yard",
+      "role": "unseen",
+      "holes": [
+        "tjusta/18"
+      ],
+      "bbox": [
+        669153.0,
+        6611351.0,
+        669198.0,
+        6611384.0
+      ],
+      "setting": "practice yard"
+    },
+    {
+      "id": "open-tee",
+      "role": "unseen",
+      "holes": [
+        "tjusta/17"
+      ],
+      "bbox": [
+        669399.5,
+        6611394.5,
+        669433.5,
+        6611426.5
+      ],
+      "setting": "open tee"
+    },
+    {
+      "id": "closed-eighth",
+      "role": "unseen",
+      "holes": [
+        "tjusta/8"
+      ],
+      "bbox": [
+        669116.5,
+        6610739.5,
+        669152.5,
+        6610775.5
+      ],
+      "setting": "closed eighth"
+    },
+    {
+      "id": "meadow-copse",
+      "role": "unseen",
+      "holes": [
+        "tjusta/15"
+      ],
+      "bbox": [
+        669243.5,
+        6610820.5,
+        669275.5,
+        6610854.5
+      ],
+      "setting": "meadow copse"
+    }
+  ]
+}

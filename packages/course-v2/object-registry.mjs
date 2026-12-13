@@ -10,6 +10,22 @@ export const OBJECT_REGISTRY_CLASSES = Object.freeze([
   'tree',
 ]);
 
+// A laser-derived crown confirmed individually on dated photographs. Its source
+// retains the laser campaign and distinguishes it from conventional survey records.
+export const ISOLATED_CROWN_SOURCE = 'photo-confirmed-laser-';
+export const FAIRWAY_CROWN_SOURCE = 'surveyed-fairway-laser-';
+export const isSurveyedFairwayTree = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
+  record.sourceId?.startsWith(FAIRWAY_CROWN_SOURCE);
+export const isSurveyedIsolatedCrown = record => record?.class === 'tree' && record.placementMethod === 'survey' &&
+  record.sourceId?.startsWith(ISOLATED_CROWN_SOURCE);
+
+// A tree whose own position was measured -- on the laser, traced by hand off a
+// photo, or surveyed -- as against one a rule placed. Its spot is judged by the
+// course's exact surfaces, never by the margin kept round greens and tees for
+// trees placed by rule, and its trunk may stand beside ground its crown leans over.
+export const MEASURED_TREE_METHODS = Object.freeze(['derived-lidar', 'digitized', 'survey']);
+export const isMeasuredTree = record => record?.class === 'tree' && MEASURED_TREE_METHODS.includes(record.placementMethod);
+
 export const OBJECT_PLACEMENT_METHODS = Object.freeze([
   'derived-lidar',
   'digitized',

@@ -1,0 +1,14 @@
+{
+  "reviewed": "2026-12-06",
+  "baselineCandidate": "9a8c4e4b8fb56e1875dd99340ee505321ac759390ac935ef77d83c0969ef67b3",
+  "blindManifestSha256": "6e1465bb1ee43552a4e519c7f65f51cf3f1328dbddaf6ecc8a7fffd2f76ce3be",
+  "viewport": [1280,720],
+  "method": "Replay each archived approach camera against the same built course. Project the base and upper edge of the representative next-tee sign into CSS pixels. Its producer uses the green centre, the greatest radius of its ring plus five metres and the bearing to the next tee.",
+  "controls": [
+    {"hole":6,"modelXZ":[229.45,22.85],"upper":[334.75,361.13],"base":[336.30,378.83],"reviewedPixel":[335,369]},
+    {"hole":12,"modelXZ":[-544.88,630.65],"upper":[387.56,346.83],"base":[388.80,361.81],"reviewedPixel":[387,352]},
+    {"hole":15,"modelXZ":[107.12,286.88],"upper":[476.44,380.44],"base":[476.70,392.82],"reviewedPixel":[478,385]}
+  ],
+  "sourceLimit": "The mapped inventory has no measured location for these next-tee signs. The projected procedural mesh explains all three marks. The evidence does not establish whether signs stand elsewhere on the physical course.",
+  "disposition": "The course opts into mapped-only physical wayfinding. The player can still use the tactical guide. Flag positions remain virtual green targets under the course input's existing evidence record."
+}

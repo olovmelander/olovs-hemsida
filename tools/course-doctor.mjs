@@ -7,6 +7,10 @@
    node tools/course-doctor.mjs --private            the private data every ground depends on, which only this machine holds
    node tools/course-doctor.mjs --ground <id> --check   as the first, and fails when something is broken
    node tools/course-doctor.mjs [--ground <id>] --ready sources|outlines|crossings|facilities|trees|map|release|reference [--json]
+   node tools/course-doctor.mjs --ground <id> --woodland-review <source polygons> [--public-root <candidate>] [--json]
+   node tools/course-doctor.mjs --ground <id> --canopy-development <set> [--public-root <candidate>] [--laser-rasters <directory>] [--json]
+   node tools/course-doctor.mjs --ground <id> --tree-corridors [--public-root <candidate>] [--json]
+   node tools/course-doctor.mjs --ground <id> --near-tree-review [--public-root <candidate>] [--base <served build>] [--json]
 
    The pipeline keeps a record for every step (the card, the decisions, the ring review and its second look, the
    deck and sand measurements, the quality gate, the walkthrough, the pins, the release). Each has its own tool and
@@ -26,7 +30,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PIXI, MAPPING_ENVIRONMENT } from '../packages/course-geo/toolchain/mapping-environment.mjs';
-import { groundFacts, treeFacts, blocks, catalogueTable, documentFinding, currentVisualAdmission } from './course-walkthrough.mjs';
+import { groundFacts, treeFacts, treePopulationText, blocks, catalogueTable, documentFinding, currentVisualAdmission } from './course-walkthrough.mjs';
 import { gpuReferenceFindings, rehearsalReferenceFinding } from './course-reference-execution.mjs';
 import { rehearsalPlan } from './course-rehearsal.mjs';
 import { readPack, inflateStream } from '../packages/course-pack/lib.mjs';
@@ -35,11 +39,15 @@ import { groundCardErrors, groundCardPath, registration } from '../packages/cour
 import { decisionErrors, loadDecisionFiles } from '../packages/course-geo/mapping/check-decisions.mjs';
 import { reviewErrors as ringReviewErrors } from '../packages/course-geo/mapping/ring-review.mjs';
 import { greenEdgeAssessment } from '../packages/course-geo/mapping/green-edge.mjs';
+import { landuseIslandErrors } from '../packages/course-geo/mapping/compile-grid-course.mjs';
 import { fairwayEdgeAssessment } from '../packages/course-geo/mapping/fairway-edge.mjs';
 import { deckGroundErrors } from '../packages/course-geo/mapping/deck-ground.mjs';
 import { sandAuditOf } from '../packages/course-geo/mapping/sand-audit.mjs';
 import { exportErrors, isExported } from '../packages/course-geo/mapping/export-model-surfaces.mjs';
 import { baselineTrees, publishedTreeBaseline, treeIdentityComparison } from '../packages/course-workflow/tree-identity-baseline.mjs';
+import { loadGround } from '../packages/course-workflow/audit.mjs';
+import { loadGroundConfig } from './tree-pipeline/config.mjs';
+import { surveyedPopulationGate } from './tree-pipeline/benchmark.mjs';
 import { landmarkFile, treeLandmarks } from './tree-pipeline/landmarks.mjs';
 import { pinProduction, pinnedFiles } from '../packages/course-workflow/pin-production.mjs';
 import { prunePlan } from '../packages/course-workflow/promote.mjs';
@@ -96,8 +104,10 @@ export function buildingFindings(groundId, { reference = false } = {}) {
     say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.join('; ') : 'can be traced', `node packages/course-geo/mapping/check-decisions.mjs --config ${config}`);
   } catch (error) { say('broken', 'decisions', error.message); }
   for (const build of [...new Set(builds)]) {
+    const routings = card.routings.filter(routing => routing.build === build);
+    for (const routing of routings) out.push(...landuseFindings(routing));
     if (!exists(`${build}/mapping/playing-surfaces.geojson`)) { say('todo', 'trace', `${build}: not traced`); continue; }
-    for (const routing of card.routings.filter(r => r.build === build)) {
+    for (const routing of routings) {
       out.push(...greenEdgeFindings(routing, greenEdgeAssessment(path.join(ROOT, build)), { packed: false }));
       out.push(...tracedFairwayFindings(routing, { reference }));
     }
@@ -143,7 +153,6 @@ export function waterFindings(facts) {
 export async function examine(groundId, facts = groundFacts(groundId), { water = false, verifyLand = false, reference = false } = {}) {
   const out = [], say = (level, about, text, run) => out.push({ level, about, text, ...(run ? { run } : {}) });
   const builds = facts.routings.map(x => x.build), home = builds.find(build => exists(`${build}/mapping/trace-config.json`)) ?? null;
-
   out.push(...sourceIntegrityFindings(groundId), ...sourceFindings(groundId, facts.release.blockers, reference));
 
   // the card and the tables
@@ -173,6 +182,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
       say(errors.length ? 'broken' : 'ok', 'decisions', errors.length ? errors.slice(0, 3).join('; ') : 'the decision files can be traced');
     }
     for (const x of facts.routings) {
+      out.push(...landuseFindings(x));
       const greenPack = path.join(ROOT, 'apps/golf/public/courses', x.slug, 'pack.bin');
       out.push(...greenEdgeFindings(x, greenEdgeAssessment(path.join(ROOT, x.build), { pack: greenPack })));
       out.push(...tracedFairwayFindings(x, { reference }));
@@ -233,7 +243,9 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
   for (const message of facts.quality.errorMessages) {
     if (owned.has(message)) continue;
     const command = `node tools/check-course-quality.mjs --ground ${groundId}`;
-    say('broken', 'quality gate', message, command);
+    const rerun = message.includes('of its surveyed exposed bed (source ')
+      ? `node tools/course-rebuild.mjs --ground ${groundId} --from layers --to compile` : command;
+    say('broken', 'quality gate', message, rerun);
   }
   if (!facts.quality.errors) say('ok', 'quality gate', `no errors, ${facts.quality.warnings} warnings`);
   for (const x of facts.routings) {
@@ -243,7 +255,7 @@ export async function examine(groundId, facts = groundFacts(groundId), { water =
     const tests = `${x.build}/course.node-test.mjs`;
     if (exists(tests) && !json('package.json').scripts.test.includes(tests)) say('broken', 'tests', `${tests} is not in the suite`, 'add it to package.json scripts.test');
   }
-  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId));
+  out.push(treeFinding(groundId, facts.trees), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId), ...woodlandPilotFindings(groundId));
 
   // the walkthrough
   const page = `docs/courses/${groundId}-walkthrough.md`;
@@ -290,6 +302,24 @@ export function sandAgeFindings(routing, before, build) {
     text: `${slug}: ${flat.length} without a measured bowl in the terrain${before ? ', ' + changed.length + ' changed since the ' + before.captured + ' photo' : ''}`,
     run: 'compare the marked bunker footprints against a newer dated terrain survey' });
   return findings;
+}
+
+function landuseFindings({ build, slug }) {
+  const mapping = path.join(build, 'mapping'), config = path.join(mapping, 'course-input.json');
+  if (!exists(config)) return [];
+  const input = json(config);
+  if (!input.context) return [];
+  const source = path.normalize(path.join(mapping, input.context)), model = path.join(build, 'course-model.json');
+  const finding = { about: 'land-use islands', routing: slug, evidence: source, run: `node packages/course-geo/mapping/compile-grid-course.mjs --config ${config}` };
+  if (!exists(source)) return [{ ...finding, level: 'broken', text: `Missing declared land-use source ${source}` }];
+  const context = json(source);
+  if (!exists(model)) {
+    if (!landuseIslandErrors(context, input.frame, [], {}).length) return [];
+    return [{ ...finding, level: 'todo', text: `Run the source compiler to check ${model}` }];
+  }
+  const compiled = json(model);
+  const errors = landuseIslandErrors(context, input.frame, compiled.infra?.landuse, compiled.vegetation);
+  return errors.map(error => ({ ...finding, level: 'broken', text: `${slug}: ${error}` }));
 }
 
 export function greenEdgeFindings(routing, report, { packed = true } = {}) {
@@ -413,12 +443,55 @@ function treeLandmarkFindings(groundId) {
   try {
     const result = treeLandmarks(ROOT, groundId);
     if (!result) return [];
-    return result.checks.map(row => ({ ...common, level: row.ok ? 'ok' : 'broken', feature: row.id, observed: row,
-      expected: row.expect === 'tree' ? 'A registered individual at the measured crown.' : 'No registered tree at the measured location.',
-      text: `${row.id} (E${row.easting}, N${row.northing}): ${row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m'} (${row.expect}).` }));
+    const stage = `output/course-workflow/${groundId}`;
+    const validation = stage + '/stages/validate/validation.json', receipt = `course-workflows/${groundId}/build-records/validate.json`;
+    const index = stage + '/public/courses/v2-index.json';
+    const hash = file => createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex');
+    let staged;
+    if (exists(validation) && exists(receipt) && exists(index) &&
+        json(receipt).outputs?.[validation] === hash(validation) && json(validation).candidateFiles?.[index] === hash(index)) {
+      staged = new Map(treeLandmarks(ROOT, groundId, stage + '/public').checks.map(row => [row.id, row]));
+    }
+    const describe = row => row.treeId ? row.treeId + ' at ' + row.distanceMetres.toFixed(2) + ' m' : 'no individual tree within ' + result.radiusMetres + ' m';
+    const findings = result.checks.map(row => {
+      const candidate = staged?.get(row.id);
+      return { ...common, level: row.ok && (!candidate || candidate.ok) ? 'ok' : 'broken', feature: row.id,
+        observed: candidate ? { ...row, staged: candidate } : row,
+        expected: row.expect === 'tree' ? 'An individual at the measured crown.' : 'Clear ground at the measured location.',
+        text: `${row.id} (E${row.easting}, N${row.northing}). Registered: ${describe(row)}. ` +
+          (candidate ? `Validated candidate: ${describe(candidate)}. ` : '') + `Expected ${row.expect}.` };
+    });
+    const profile = 'course-workflows/' + groundId + '/production.json';
+    const evidence = staged && exists(profile) && json(profile).vegetation?.isolatedCrowns;
+    if (evidence) {
+      const { courses } = loadGround(ROOT, groundId, stage + '/public');
+      const manifest = courses[0].groundManifest.url;
+      const finding = { ...common, feature: 'staged-player-population', evidence: evidence.path, observed: { manifest },
+        expected: 'At least 90% precision and recall in each player on fresh independent plots.',
+        run: `node packages/course-workflow/promote.mjs --ground ${groundId} --dry-run` };
+      try {
+        if (hash(evidence.path) !== evidence.sha256) throw Error('Surveyed crown evidence changed.');
+        const gate = surveyedPopulationGate(loadGroundConfig(ROOT, groundId), manifest, json(evidence.path), courses.map(c => c.slug));
+        findings.push({ ...finding, level: 'ok', text: 'Validated candidate passed the independent placement gate in both players.', measured: gate });
+      } catch (error) {
+        findings.push({ ...finding, level: 'broken', text: error.message, next: 'Resolve errors on calibration plots before freezing a fresh evaluation.' });
+      }
+    }
+    return findings;
   } catch (error) {
     return [{ ...common, level: 'broken', text: error.message }];
   }
+}
+
+function woodlandPilotFindings(groundId) {
+  if (!exists('course-workflows/' + groundId + '/trees.json')) return [];
+  const ctx = loadGroundConfig(ROOT, groundId);
+  const file = ctx.reviewFile(ctx.sampleFile('woodland-pilot'));
+  if (!fs.existsSync(file)) return [];
+  const evidence = ctx.rel(file);
+  return [{ about: 'trees', stage: 7, level: 'known', blocking: false, feature: 'woodland-development',
+    evidence, text: 'Dated woodland pilot available. Replay both players on the selected ground to inspect canopy, overhangs and open corridors.',
+    run: 'node tools/course-doctor.mjs --ground ' + groundId + ' --woodland-review ' + evidence + ' --json' }];
 }
 
 function treeIdentityFindings(groundId) {
@@ -450,9 +523,20 @@ export function treeFinding(groundId, tree) {
   const { precision, recall, scored } = tree.score;
   const result = `${tree.round}: precision ${precision.toFixed(3)}, recall ${recall.toFixed(3)} on ${scored} unseen crowns`;
   if (tree.gate) return { level: 'ok', about: 'trees', text: `${result}; gate met`, observed: tree.score, evidence: tree.benchmark };
+  const inventory = tree.population ? ' ' + treePopulationText(tree.population) : '';
+  if (tree.acceptedTrees) return { level: 'known', status: 'historical-acceptance', about: 'trees',
+    text: `${result}. Placement gate missed. This exact tree generation has the archived owner publication decision.${inventory}`,
+    population: tree.population,
+    observed: tree.score, evidence: tree.benchmark, history: { ...tree.history, acceptance: tree.acceptedTrees }, run };
+  if (tree.retainedGate) return { level: 'broken', about: 'trees',
+    text: `${result}. Placement gate missed. ${tree.retainedGate.decision} Decision of ${tree.retainedGate.decidedOn}.${inventory}`,
+    population: tree.population,
+    decision: tree.retainedGate, observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample',
+    history: tree.history, evidence: tree.benchmark, run, after: [`node tools/course-doctor.mjs --ground ${groundId} --near-tree-review`],
+    next: tree.retainedGate.next ?? 'Develop a new method on calibration data and score it on a fresh unseen sample.' };
   const disposition = tree.exception ? `owner exception of ${tree.exception.decidedOn} (${tree.exception.record})`
     : tree.pending ? 'owner decision pending' : 'no exception pinned to this benchmark';
-  return { level: tree.exception ? 'known' : 'owner', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
+  return { level: tree.exception ? 'known' : tree.pending ? 'owner' : 'broken', about: 'trees', text: `${result}; gate missed; ${disposition}${!tree.exception && tree.history ? '. Published generation: ' + tree.history.note.split(':')[0] : ''}`,
     observed: tree.score, expected: 'at least 0.90 precision and recall on the held-out sample', history: tree.history, evidence: tree.benchmark, run };
 }
 
@@ -556,7 +640,7 @@ function print(title, findings) {
 
 // Named scopes use the same findings the overview prints. Stage numbers follow docs/pipeline-v2.md.
 const stages = {
-  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3,
+  workflow: 0, card: 0, sources: 1, outlines: 3, decisions: 3, trace: 3, 'fairway edges': 3, 'green edges': 3, 'land-use islands': 4,
   'ring review': 3, 'second look': 3, 'tee decks': 3, sand: 3, 'ground age': 3,
   water: 4, 'traced water': 4, 'near-play water': 4, crossings: 4, facilities: 4, model: 4, production: 5, 'quality gate': 5, 'draw inputs': 5, tests: 5,
   'phone map': 5, 'map pictures': 5, 'map buildings': 5, 'old files': 5,
@@ -565,7 +649,7 @@ const stages = {
 };
 const readyScopes = {
   sources: new Set(['sources']),
-  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
+  outlines: new Set(['outlines', 'decisions', 'trace', 'fairway edges', 'green edges', 'land-use islands', 'ring review', 'second look', 'tee decks', 'sand', 'ground age']),
   crossings: new Set(['crossings']), map: new Set(['phone map', 'map pictures', 'map buildings', 'draw inputs', 'prepared data']),
   facilities: new Set(['facilities']), trees: new Set(['trees']), release: null, reference: null,
 };
@@ -641,7 +725,7 @@ function drawFindings(groundId, summary) {
     const errors = proof.errors.filter(text => text !== MISSING_WATER_PREPARATION && text !== proof.water?.preparationIssue);
     if (!errors.length && proof.errors.length) return [];
     return errors.length ? errors.map(text => ({ about, level: 'broken', text: `${slug}: ${text}`, evidence, run }))
-      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree`, evidence, run }];
+      : [{ about, level: 'ok', text: `${slug}: ${proof.records} geometry records, ${proof.islands} island cutouts and ${proof.trees.mapCount} near-play trees agree${proof.channels ? ` · ${proof.channels.checked.length} surveyed channel reaches checked in both players` : ''}`, evidence, run }];
   });
 }
 
@@ -656,7 +740,7 @@ function readinessFinding(groundId, finding) {
 export async function inspectReadiness(groundId, scope, { published = grounds().includes(groundId), evidenceDir = FIELD_EVIDENCE_DIR, privateRoot, catalogue = catalogueTable } = {}) {
   if (!Object.hasOwn(readyScopes, scope)) throw new Error(`unknown readiness scope ${scope}; use ${Object.keys(readyScopes).join(', ')}`);
   const reference = scope === 'reference';
-  const reviewingRelease = reference || scope === 'release';
+  const reviewingRelease = scope === 'release' || reference;
   let findings = [], candidate = null;
   try {
     if (scope === 'sources') {
@@ -680,7 +764,7 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
       const route = json('apps/golf/public/courses/v2-index.json').courses.find(c => c.groundId === groundId);
       candidate = json('apps/golf/public/' + route.manifest.url).groundManifest.sha256;
       if (scope === 'map') findings = mapFindings(groundId, ROOT, { verifyLand: true });
-      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId)];
+      if (scope === 'trees') findings = [treeFinding(groundId, treeFacts(groundId)), ...treeIdentityFindings(groundId), ...treeLandmarkFindings(groundId), ...woodlandPilotFindings(groundId)];
       if (scope === 'map') {
         const { summary } = checkGroundQuality({ groundId });
         const preparation = await preparationForPictures({ groundId }, (summary?.courses ?? []).map(row => row.slug));
@@ -732,7 +816,77 @@ export async function inspectReadiness(groundId, scope, { published = grounds().
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2), flag = name => { const i = argv.indexOf(`--${name}`); return i < 0 ? null : argv[i + 1]; };
   const groundId = flag('ground');
-  if (argv.includes('--ready')) {
+  if (argv.includes('--near-tree-review')) {
+    if (!groundId) throw Error('Near-tree review needs --ground');
+    const ctx = loadGroundConfig(ROOT, groundId, { cache: flag('cache'), raw: flag('raw'), reviewDir: flag('review-dir'), round: flag('round') });
+    const { prepareNearTreeReview } = await import('./tree-pipeline/near-tree-review.mjs');
+    const report = await prepareNearTreeReview(ctx, path.resolve(flag('public-root') ?? ctx.paths.publicDir), { base: flag('base') });
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else {
+      console.log(`${report.inPlayers} near-play placements matched this game build. ${report.unavailable.length} lacked complete source evidence.`);
+      console.log(`${report.selected.length} of ${report.totalSites} locations prepared. Open ${path.join(report.directory, 'index.html')}`);
+      console.log(`Reused ${report.reused.length} earlier reviews, including ${report.reused.filter(r => r.verdict === 'unresolved').length} unresolved.`);
+      for (const site of report.selected) console.log(`  ${site.course} hole ${site.hole}: ${site.flags.map(f => f.reason).filter((v,i,a) => a.indexOf(v) === i).join(', ')}`);
+    }
+  } else if (argv.includes('--tree-corridors')) {
+    if (!groundId) throw Error('Tree corridor diagnostics need --ground');
+    const { treeCorridors } = await import('./tree-pipeline/playing-lines.mjs');
+    const report = treeCorridors(ROOT, groundId, path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else {
+      console.log(`Review crowns within ${report.bandMetres} m of the route. An overlap alone cannot establish a blocked shot.`);
+      for (const [slug, route] of Object.entries(report.routings)) for (const hole of route.holes) {
+        const { number, nearest, crossings, differences } = hole;
+        const closest = nearest ? `nearest edge ${nearest.clearanceMetres} m (${nearest.id})` : 'no nearby crowns';
+        console.log(`  ${slug} hole ${number} · ${closest} · ${crossings.length} overlaps · ${differences.length} view differences`);
+      }
+      for (const issue of [...report.errors, ...report.warnings]) console.warn(issue);
+    }
+    if (argv.includes('--check') && report.errors.length) process.exitCode = 1;
+  } else if (argv.includes('--canopy-development')) {
+    if (!groundId || !flag('canopy-development')) throw Error('Canopy diagnostics need --ground and --canopy-development');
+    const { canopyDevelopment } = await import('./tree-pipeline/canopy-development.mjs');
+    const laserRasters = flag('laser-rasters');
+    if (argv.includes('--laser-rasters') && !laserRasters) throw Error('Supply the staged raster directory after --laser-rasters');
+    const report = canopyDevelopment(ROOT, groundId, path.resolve(flag('canopy-development')),
+      path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')), { laserRasters });
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else for (const [slug, result] of Object.entries(report.routings)) {
+      console.log(`${slug} development · ${result.jointPass}/${result.checked} complete outlines pass in all views`);
+      const { stable, sensitive, incomplete } = result.alignmentSummary;
+      console.log(`  ${stable.length} also pass at every tested alignment · ${sensitive.length} sensitive · ${incomplete.length} without a complete comparison`);
+      for (const group of result.groups) for (const row of Object.values(group.views)) {
+        const { outline, projectedCoverPercent } = row.measured;
+        const { sourceToPlayer, playerToSource } = row.inspection;
+        const worst = [sourceToPlayer[0], playerToSource[0]].filter(Boolean).sort((a, b) => b.metres - a.metres)[0];
+        console.log(`  ${row.feature} ${row.mode} · ${projectedCoverPercent}% covered · edge p95 ${outline.sourceToPlayerP95Metres ?? 'missing'} / ${outline.playerToSourceP95Metres ?? 'missing'} m · ${row.failures.join(', ') || 'pass'}`);
+        if (worst) console.log(`    Largest ${worst.kind} ${worst.metres} m at ${worst.en.join(', ')} · ${worst.crownIds.join(', ') || 'no crown on edge cell'}`);
+        for (const alt of row.inspection.alignments) {
+          if (alt.unavailable || alt.failures.length)
+            console.log(`    Alternative ${alt.heightMetres} m plane · ${alt.unavailable ?? alt.failures.join(', ')}`);
+        }
+        const laser = row.inspection.uncoveredLaser;
+        if (laser) console.log(`    Uncovered laser returns near gaps · ${laser.returnsAtLeast3mENH.length} at least 3 m · ${laser.highest ? 'highest ' + laser.highest.heightMetres + ' m at ' + laser.highest.en.join(', ') : 'no positive returns'}`);
+      }
+    }
+    if (argv.includes('--check') && Object.values(report.routings).some(r => r.jointPass !== r.checked)) process.exitCode = 1;
+  } else if (argv.includes('--woodland-review')) {
+    if (!groundId || !flag('woodland-review')) throw Error('woodland diagnostics need --ground and --woodland-review');
+    const { woodlandProof } = await import('./tree-pipeline/woodland-proof.mjs');
+    const report = woodlandProof(ROOT, groundId, path.resolve(flag('woodland-review')), path.resolve(flag('public-root') ?? path.join(ROOT, 'apps/golf/public')));
+    if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+    else for (const f of report.findings) {
+      const { individuals, representatives, projectedCoverPercent, outline } = f.measured;
+      const edge = outline?.playerEdgeBeyondLimit;
+      const line = [`Hole ${f.hole} ${f.feature} ${f.course} ${f.mode} (${f.date}) · ${individuals} individuals, ${representatives} representatives, ${projectedCoverPercent}% crown cover.`];
+      if (edge && (edge.insideCells || edge.outsideCells)) {
+        line.push(`Of the drawn edge cells beyond ${edge.limitMetres} m, ${edge.insideCells} are inside the reference canopy and ${edge.outsideCells} are outside. Crowns extend up to ${outline.maximumOutwardMetres} m outside in this plot.`);
+      }
+      console.log([...line, ...f.failures].join(' '));
+    }
+    if (argv.includes('--check') && (report.findings.some(f=>f.failures.length) ||
+        Object.values(report.landmarks).some(modes=>Object.values(modes).some(m=>m.failed.length)))) process.exitCode = 1;
+  } else if (argv.includes('--ready')) {
     const value = flag('ready'), scope = !value || value.startsWith('--') ? 'release' : value;
     const all = [];
     let catalogueBody;

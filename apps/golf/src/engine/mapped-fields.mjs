@@ -3,7 +3,7 @@
    without a static import of a v2 module (packages/course-v2/check-app-build.mjs). */
 export const FIELD_KINDS = Object.freeze(['farmland']);
 
-/** The rings of the land a pack maps as fields (`infra.landuse`, the surroundings' too). */
+/** The land a pack maps as fields (`infra.landuse`, the surroundings' too). */
 export function mappedFields(landuse = []) {
-  return landuse.filter(item => FIELD_KINDS.includes(item?.kind) && item.ring?.length >= 3).map(item => item.ring);
+  return landuse.filter(item => FIELD_KINDS.includes(item?.kind) && item.ring?.length >= 3).map(item => item.innerRings?.length ? { ring: item.ring, innerRings: item.innerRings } : item.ring);
 }

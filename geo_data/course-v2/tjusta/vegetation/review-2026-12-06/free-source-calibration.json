@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Calibration on previously scored windows. No new blind sample was used. No change to the locked population result.",
+  "method": "Leave all windows from one primary hole out of each fit. Extra Trees uses 16 detector agreement distances, native summer RGBI source features, box support, candidate height, radius and local density. No absolute coordinates enter the classifier. Sweep only probability, spacing and the typed-detector prior on the spent windows.",
+  "windows": 22,
+  "primaryHoles": 17,
+  "referenceLock": "24502490014df45bfba71eacdb385a175bc1fc9532860a78e3fc6dbfcf53c349",
+  "trees": 339,
+  "uniqueProposals": 4424,
+  "optimisticReferencesWithAnyProposalWithin4m": 329,
+  "settings": 54,
+  "bestBalance": {
+    "key": "0.1_3.8_0.56",
+    "typedPrior": 0.1,
+    "minSeparationM": 3.8,
+    "cut": 0.56,
+    "matches": 275,
+    "extra": 37,
+    "missed": 64,
+    "precision": 0.8814102564102564,
+    "recall": 0.8112094395280236,
+    "f1": 0.8448540706605223
+  },
+  "highestRecallAt90Precision": null,
+  "qualifying": 0,
+  "inputHashes": {
+    "geometry.json": "2735a2048af8c49c8175868a0b6525574ac2d53be6f740d0f69e812eb028dbcc",
+    "labels.json": "d7ba039fae0a9fe77c99cef98f3c72f4ce874fb56495ca7fcef3cc95fb108277",
+    "cpu-pretrained-crowns.json": "708db4e660dabb45cb4099f73dd180f3f51468eb6a0651e62bfc5060136d2ce3"
+  },
+  "canonicalBest": {
+    "tp": 275,
+    "extra": 37,
+    "missed": 64,
+    "precision": 0.881,
+    "recall": 0.811,
+    "f1": 0.845,
+    "precisionInterval95": [
+      0.841,
+      0.913
+    ],
+    "recallInterval95": [
+      0.766,
+      0.849
+    ],
+    "centreOffsetMedianMetres": 1.76,
+    "centreOffsetP95Metres": 3.59,
+    "crownIoUMean": 0.409,
+    "heightErrorMedianMetres": 0.38,
+    "recallBy": {
+      "height:15+": {
+        "tp": 188,
+        "missed": 36,
+        "recall": 0.839
+      },
+      "height:3-8": {
+        "tp": 34,
+        "missed": 13,
+        "recall": 0.723
+      },
+      "height:8-15": {
+        "tp": 53,
+        "missed": 15,
+        "recall": 0.779
+      },
+      "stratum:closed": {
+        "tp": 120,
+        "missed": 10,
+        "recall": 0.923
+      },
+      "stratum:edge": {
+        "tp": 99,
+        "missed": 36,
+        "recall": 0.733
+      },
+      "stratum:group": {
+        "tp": 39,
+        "missed": 18,
+        "recall": 0.684
+      },
+      "stratum:isolated": {
+        "tp": 17,
+        "missed": 0,
+        "recall": 1
+      },
+      "type:broadleaf": {
+        "tp": 69,
+        "missed": 23,
+        "recall": 0.75
+      },
+      "type:conifer": {
+        "tp": 196,
+        "missed": 29,
+        "recall": 0.871
+      },
+      "type:unknown": {
+        "tp": 10,
+        "missed": 12,
+        "recall": 0.455
+      }
+    },
+    "windows": [
+      {
+        "window": "farm",
+        "role": "calibration",
+        "tp": 0,
+        "extra": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null,
+        "f1": 0,
+        "precisionInterval95": null,
+        "recallInterval95": null
+      },
+      {
+        "window": "south-group",
+        "role": "calibration",
+        "tp": 6,
+        "extra": 4,
+        "missed": 0,
+        "precision": 0.6,
+        "recall": 1,
+        "f1": 0.75,
+        "precisionInterval95": [
+          0.313,
+          0.832
+        ],
+        "recallInterval95": [
+          0.61,
+          1
+        ]
+      },
+      {
+        "window": "rough-hedge",
+        "role": "calibration",
+        "tp": 6,
+        "extra": 1,
+        "missed": 1,
+        "precision": 0.857,
+        "recall": 0.857,
+        "f1": 0.857,
+        "precisionInterval95": [
+          0.487,
+          0.974
+        ],
+        "recallInterval95": [
+          0.487,
+          0.974
+        ]
+      },
+      {
+        "window": "planting",
+        "role": "calibration",
+        "tp": 6,
+        "extra": 0,
+        "missed": 2,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.857,
+        "precisionInterval95": [
+          0.61,
+          1
+        ],
+        "recallInterval95": [
+          0.409,
+          0.929
+        ]
+      },
+      {
+        "window": "road",
+        "role": "calibration",
+        "tp": 7,
+        "extra": 0,
+        "missed": 2,
+        "precision": 1,
+        "recall": 0.778,
+        "f1": 0.875,
+        "precisionInterval95": [
+          0.646,
+          1
+        ],
+        "recallInterval95": [
+          0.453,
+          0.937
+        ]
+      },
+      {
+        "window": "mixed",
+        "role": "calibration",
+        "tp": 22,
+        "extra": 1,
+        "missed": 1,
+        "precision": 0.957,
+        "recall": 0.957,
+        "f1": 0.957,
+        "precisionInterval95": [
+          0.79,
+          0.992
+        ],
+        "recallInterval95": [
+          0.79,
+          0.992
+        ]
+      },
+      {
+        "window": "north-edge",
+        "role": "calibration",
+        "tp": 12,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "precisionInterval95": [
+          0.757,
+          1
+        ],
+        "recallInterval95": [
+          0.757,
+          1
+        ]
+      },
+      {
+        "window": "east-edge",
+        "role": "calibration",
+        "tp": 23,
+        "extra": 2,
+        "missed": 2,
+        "precision": 0.92,
+        "recall": 0.92,
+        "f1": 0.92,
+        "precisionInterval95": [
+          0.75,
+          0.978
+        ],
+        "recallInterval95": [
+          0.75,
+          0.978
+        ]
+      },
+      {
+        "window": "closed-west",
+        "role": "calibration",
+        "tp": 40,
+        "extra": 9,
+        "missed": 1,
+        "precision": 0.816,
+        "recall": 0.976,
+        "f1": 0.889,
+        "precisionInterval95": [
+          0.686,
+          0.9
+        ],
+        "recallInterval95": [
+          0.874,
+          0.996
+        ]
+      },
+      {
+        "window": "thinned",
+        "role": "calibration",
+        "tp": 16,
+        "extra": 3,
+        "missed": 10,
+        "precision": 0.842,
+        "recall": 0.615,
+        "f1": 0.711,
+        "precisionInterval95": [
+          0.624,
+          0.945
+        ],
+        "recallInterval95": [
+          0.425,
+          0.776
+        ]
+      },
+      {
+        "window": "felled",
+        "role": "calibration",
+        "tp": 21,
+        "extra": 5,
+        "missed": 9,
+        "precision": 0.808,
+        "recall": 0.7,
+        "f1": 0.75,
+        "precisionInterval95": [
+          0.621,
+          0.915
+        ],
+        "recallInterval95": [
+          0.521,
+          0.833
+        ]
+      },
+      {
+        "window": "first-tee",
+        "role": "calibration",
+        "tp": 8,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "precisionInterval95": [
+          0.676,
+          1
+        ],
+        "recallInterval95": [
+          0.676,
+          1
+        ]
+      },
+      {
+        "window": "open-grass",
+        "role": "calibration",
+        "tp": 2,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "precisionInterval95": [
+          0.342,
+          1
+        ],
+        "recallInterval95": [
+          0.342,
+          1
+        ]
+      },
+      {
+        "window": "standing-east",
+        "role": "calibration",
+        "tp": 29,
+        "extra": 6,
+        "missed": 4,
+        "precision": 0.829,
+        "recall": 0.879,
+        "f1": 0.853,
+        "precisionInterval95": [
+          0.673,
+          0.919
+        ],
+        "recallInterval95": [
+          0.727,
+          0.952
+        ]
+      },
+      {
+        "window": "north-stand",
+        "role": "unseen",
+        "tp": 12,
+        "extra": 0,
+        "missed": 4,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.857,
+        "precisionInterval95": [
+          0.757,
+          1
+        ],
+        "recallInterval95": [
+          0.505,
+          0.898
+        ]
+      },
+      {
+        "window": "range-side",
+        "role": "unseen",
+        "tp": 13,
+        "extra": 4,
+        "missed": 10,
+        "precision": 0.765,
+        "recall": 0.565,
+        "f1": 0.65,
+        "precisionInterval95": [
+          0.527,
+          0.904
+        ],
+        "recallInterval95": [
+          0.368,
+          0.744
+        ]
+      },
+      {
+        "window": "gully",
+        "role": "unseen",
+        "tp": 1,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "precisionInterval95": [
+          0.207,
+          1
+        ],
+        "recallInterval95": [
+          0.207,
+          1
+        ]
+      },
+      {
+        "window": "east-canopy",
+        "role": "unseen",
+        "tp": 16,
+        "extra": 0,
+        "missed": 11,
+        "precision": 1,
+        "recall": 0.593,
+        "f1": 0.744,
+        "precisionInterval95": [
+          0.806,
+          1
+        ],
+        "recallInterval95": [
+          0.407,
+          0.755
+        ]
+      },
+      {
+        "window": "practice-yard",
+        "role": "unseen",
+        "tp": 0,
+        "extra": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null,
+        "f1": 0,
+        "precisionInterval95": null,
+        "recallInterval95": null
+      },
+      {
+        "window": "open-tee",
+        "role": "unseen",
+        "tp": 0,
+        "extra": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null,
+        "f1": 0,
+        "precisionInterval95": null,
+        "recallInterval95": null
+      },
+      {
+        "window": "closed-eighth",
+        "role": "unseen",
+        "tp": 29,
+        "extra": 2,
+        "missed": 4,
+        "precision": 0.935,
+        "recall": 0.879,
+        "f1": 0.906,
+        "precisionInterval95": [
+          0.793,
+          0.982
+        ],
+        "recallInterval95": [
+          0.727,
+          0.952
+        ]
+      },
+      {
+        "window": "meadow-copse",
+        "role": "unseen",
+        "tp": 6,
+        "extra": 0,
+        "missed": 3,
+        "precision": 1,
+        "recall": 0.667,
+        "f1": 0.8,
+        "precisionInterval95": [
+          0.61,
+          1
+        ],
+        "recallInterval95": [
+          0.354,
+          0.879
+        ]
+      }
+    ]
+  }
+}

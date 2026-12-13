@@ -1,0 +1,226 @@
+{
+  "sourceWay": "w293867826",
+  "crossingEPSG3006": [
+    669252.7460074284,
+    6610687.1468517
+  ],
+  "originalWayM": 264.108,
+  "routeChainageM": 129.4,
+  "archive": "e10cd314d426f8a7daac0caf4707ba6d5415f8fae4aca192c1597c2379ac79e1",
+  "archivedTeeSha256": "648d1eff4f13eba0b010c0d0d695a92833b099470c329e0c59baef963f929746",
+  "sourceCrops": {
+    "2019": {
+      "file": "w293867826-8-129.4-2019.png",
+      "sha256": "5c1ca89b5f0a0847e7680f584be19db203cddd8324d64174d67ac634ad9ed4cb"
+    },
+    "2021": {
+      "file": "w293867826-8-129.4-2021.png",
+      "sha256": "98506978570d4c32a224687c0cea532dffb13c76b1bc33864dedbf3d5221968e"
+    },
+    "2023": {
+      "file": "w293867826-8-129.4-2023.png",
+      "sha256": "0e8b288d1aaba46ac1c33d3340eb116b628e2c6c99dc5eb7cba2b69ed1725eb3"
+    },
+    "2025": {
+      "file": "w293867826-8-129.4-2025.png",
+      "sha256": "ca1baedcac88f934fd02c7afd12cfb502441638c4228d7c75ed3cfc372c03f13"
+    }
+  },
+  "datedObservations": {
+    "2019-07-20": "Summer vegetation and a tree shadow cover the middle of the ditch.",
+    "2021-04-18": "The April bed is a textured, uneven grey-brown patch between two turf edges.",
+    "2023-05-10": "The May photograph repeats the cut and path, with textured vegetation or exposed soil rather than a distinguishable open water width.",
+    "2025-06-14": "Vegetation and dark shade continue along the centre, beside a pale worn edge. The mature crowns further downstream obscure the floor."
+  },
+  "transect": {
+    "axis": "Original way chainage in metres. Signed offsets increase along the original left normal (-tangentNorth,tangentEast).",
+    "colocatedPointRgbI": {
+      "2019": [
+        97,
+        117,
+        100,
+        189
+      ],
+      "2021": [
+        97,
+        95,
+        98,
+        82
+      ],
+      "2023": [
+        119,
+        118,
+        115,
+        82
+      ],
+      "2025": [
+        73,
+        78,
+        73,
+        78
+      ]
+    },
+    "controlAt123mRgbI": {
+      "2019": [
+        103,
+        115,
+        98,
+        144
+      ],
+      "2021": [
+        138,
+        137,
+        129,
+        166
+      ],
+      "2023": [
+        136,
+        139,
+        126,
+        135
+      ],
+      "2025": [
+        113,
+        115,
+        100,
+        133
+      ]
+    }
+  },
+  "knownExtent": {
+    "upstreamUnchangedM": [
+      0,
+      78.5
+    ],
+    "grassedPathAndTransitionM": [
+      78.5,
+      126
+    ],
+    "measuredVegetationM": [
+      126,
+      142
+    ],
+    "bankPairs": 17,
+    "directlyCorroborated": 17,
+    "widthMinMedianMaxM": [
+      3.49,
+      5.97,
+      7.24
+    ],
+    "widthAtCrossingM": 4.75,
+    "signedBanksAtCrossingM": [
+      -2.94,
+      1.81
+    ],
+    "downstreamUnchangedM": [
+      142,
+      264.108
+    ],
+    "independentControl": "The exposed pond lobe visible beside the line around chainage 185–197 lies outside this correction. The downstream way and previously mapped ponds keep their earlier geometry. Width, flow and continuity beneath the dense crowns are unresolved."
+  },
+  "teeCamera": {
+    "x": 122.24600742838811,
+    "z": 563.3531483002007,
+    "y": 13.438758294536894,
+    "range": 136.42133620654533,
+    "eye": [
+      255.84867198298866,
+      17.43415999999999,
+      590.6505064416425
+    ],
+    "css": [
+      640.0804205097015,
+      389.87511136452923
+    ],
+    "projectedDepth": 0.007264323747530708,
+    "groundObstructedSteps": 187,
+    "largestGroundOcclusion": 1.7301052347347152,
+    "water": {
+      "inWater": false,
+      "depth": 0,
+      "level": null,
+      "flat": false,
+      "ground": 13.438758294536894,
+      "adapter": 13.438758294536894,
+      "world": 13.438758294536894
+    },
+    "classification": {
+      "green": 0,
+      "fringe": 0,
+      "tee": 0,
+      "sand": 0,
+      "waste": 0,
+      "fair": 0,
+      "path": 0,
+      "forest": 0,
+      "wet": 0,
+      "dLine": 0.07950302958488464,
+      "hole": 8,
+      "surface": 0,
+      "inBounds": true,
+      "apron": 0
+    }
+  },
+  "packComparison": [
+    {
+      "pack": "2b1088db2b02af17eb622fd7db17badbe41998b90a138059cf68c45ac047652f",
+      "segments": [
+        {
+          "id": "w293867826",
+          "sourceStatus": "unsurveyed",
+          "waterRuns": 3,
+          "drawnWetLengthM": 192,
+          "vertices": 297,
+          "drawnMapLines": 1,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        }
+      ]
+    },
+    {
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "segments": [
+        {
+          "id": "w293867826",
+          "sourceStatus": "unsurveyed",
+          "waterRuns": 1,
+          "drawnWetLengthM": 46,
+          "vertices": 72,
+          "drawnMapLines": 1,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        },
+        {
+          "id": "eighth-grassed-crossing",
+          "sourceStatus": "no-distinct-open-water",
+          "waterRuns": 0,
+          "drawnWetLengthM": 0,
+          "vertices": 0,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        },
+        {
+          "id": "eighth-vegetated-channel",
+          "sourceStatus": "vegetated-channel",
+          "waterRuns": 0,
+          "drawnWetLengthM": 0,
+          "vertices": 0,
+          "drawnMapLines": 0,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": true
+        },
+        {
+          "id": "w293867826-from-142",
+          "sourceStatus": "unsurveyed",
+          "waterRuns": 1,
+          "drawnWetLengthM": 124,
+          "vertices": 189,
+          "drawnMapLines": 1,
+          "mapWaterRingPoints": [],
+          "mapWetlandIsMeasuredBed": false
+        }
+      ]
+    }
+  ]
+}

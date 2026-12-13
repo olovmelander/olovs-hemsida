@@ -1,0 +1,184 @@
+{
+  "title": "Höstklubban 2026 utflykt till Tjusta Golf",
+  "date": "2026-08-27",
+  "venue": "Tjusta Golf, Rosersberg",
+  "organiser": "Arninge Golfklubb",
+  "competitionId": 5581287,
+  "roundId": 6928325,
+  "handicapQualifying": true,
+  "courseId": 2545252,
+  "url": "https://www.arningegk.se/taevla/taevlingskalender-2026/#/competition/5581287/results",
+  "clubCalendar": "https://tjustagolf.se/tavlingar-2/",
+  "dataPath": "Courses.C2545252.Holes in the public GolfBox leaderboard loaded by the embedded GIT widget. Number, Index and both Tees entries give the 18 ordered hole records. Compare each tee to the named Gul and Röd lengths and both nine-hole totals.",
+  "courseOnlySha256": "3b62e34d29b954661ea7768036bad657b97d18bb62ed21b19345376308be3c2e",
+  "digestMethod": "SHA-256 of JSON.stringify(leaderboard.Courses.C2545252, null, 2) plus LF, UTF-8. Only the course subdocument was retained.",
+  "teeIds": {
+    "gul": "T646EB87B-AD47-4F50-B133-AF2645CDF83B",
+    "rod": "T7A11D194-869B-41B2-ABED-758247A91936"
+  },
+  "sourceName": "GIT competition 5581287, course 2545252 (2026-08-27)",
+  "holes": [
+    {
+      "number": 1,
+      "par": 4,
+      "index": 5,
+      "lengths": {
+        "gul": 400,
+        "rod": 355
+      }
+    },
+    {
+      "number": 2,
+      "par": 4,
+      "index": 11,
+      "lengths": {
+        "gul": 370,
+        "rod": 318
+      }
+    },
+    {
+      "number": 3,
+      "par": 3,
+      "index": 15,
+      "lengths": {
+        "gul": 133,
+        "rod": 128
+      }
+    },
+    {
+      "number": 4,
+      "par": 4,
+      "index": 13,
+      "lengths": {
+        "gul": 257,
+        "rod": 201
+      }
+    },
+    {
+      "number": 5,
+      "par": 5,
+      "index": 9,
+      "lengths": {
+        "gul": 436,
+        "rod": 374
+      }
+    },
+    {
+      "number": 6,
+      "par": 3,
+      "index": 17,
+      "lengths": {
+        "gul": 127,
+        "rod": 121
+      }
+    },
+    {
+      "number": 7,
+      "par": 5,
+      "index": 3,
+      "lengths": {
+        "gul": 505,
+        "rod": 424
+      }
+    },
+    {
+      "number": 8,
+      "par": 4,
+      "index": 7,
+      "lengths": {
+        "gul": 310,
+        "rod": 262
+      }
+    },
+    {
+      "number": 9,
+      "par": 4,
+      "index": 1,
+      "lengths": {
+        "gul": 393,
+        "rod": 335
+      }
+    },
+    {
+      "number": 10,
+      "par": 4,
+      "index": 8,
+      "lengths": {
+        "gul": 346,
+        "rod": 281
+      }
+    },
+    {
+      "number": 11,
+      "par": 5,
+      "index": 2,
+      "lengths": {
+        "gul": 500,
+        "rod": 425
+      }
+    },
+    {
+      "number": 12,
+      "par": 3,
+      "index": 18,
+      "lengths": {
+        "gul": 130,
+        "rod": 105
+      }
+    },
+    {
+      "number": 13,
+      "par": 4,
+      "index": 14,
+      "lengths": {
+        "gul": 323,
+        "rod": 257
+      }
+    },
+    {
+      "number": 14,
+      "par": 4,
+      "index": 4,
+      "lengths": {
+        "gul": 365,
+        "rod": 323
+      }
+    },
+    {
+      "number": 15,
+      "par": 4,
+      "index": 12,
+      "lengths": {
+        "gul": 332,
+        "rod": 280
+      }
+    },
+    {
+      "number": 16,
+      "par": 5,
+      "index": 16,
+      "lengths": {
+        "gul": 395,
+        "rod": 350
+      }
+    },
+    {
+      "number": 17,
+      "par": 3,
+      "index": 6,
+      "lengths": {
+        "gul": 180,
+        "rod": 120
+      }
+    },
+    {
+      "number": 18,
+      "par": 4,
+      "index": 10,
+      "lengths": {
+        "gul": 376,
+        "rod": 300
+      }
+    }
+  ]
+}

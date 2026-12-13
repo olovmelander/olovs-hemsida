@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "kind": "tree-pipeline-receipt",
+ "stage": "canopy",
+ "groundId": "tjusta",
+ "reviewId": "review-2026-12-06",
+ "round": null,
+ "ranAt": "2026-12-06T13:30:58.803Z",
+ "node": "v24.20.0",
+ "config": {
+  "path": "course-workflows/tjusta/trees.json",
+  "bytes": 4231,
+  "sha256": "de404d5af23a5ba43ef1a2c48f88a3b50cc8c8a551ee46a4155558a9e0314a7b"
+ },
+ "options": {},
+ "code": {
+  "tools/tree-pipeline.mjs": "902b5b9274dc934bafaa26fcd20a3149d70552ea0a94dc79891b8abe721b69b5",
+  "tools/tree-pipeline/config.mjs": "0d4325b9401da1c814db9b5478d4416989052cd27afcd15717d4aff9ce3c1f2f",
+  "tools/tree-pipeline/stages.mjs": "0a98b71ced8dafa54be0dc368354a0ed9519321c2ee34a4e94c07d3fed8cf106",
+  "tools/tree-pipeline/gate.mjs": "165baac530a6afd3027d2b992ebb760e3386ae83e6c2614cae119b42fed8cdb9",
+  "tools/tree-pipeline/source-policy.mjs": "9250cc8657000a1c3d4d432ed2e329b50ac528c8dacaa364511399946e0c35d2",
+  "tools/tree-pipeline/receipts.mjs": "6d7adc7b9eae9686d4adbfc43887b9b8d74d479498508d0c8df34c5760aafe70",
+  "tools/tree-pipeline/ortho-store.mjs": "cc7549657c67ad161a9b7fb331dd086be8c2b6bdcda04ea8c7f7288029746dec",
+  "tools/tree-pipeline/panels.mjs": "62ca86da7231a277aaf0a2014dd2392bb9ee802330e5d4281db3250484770a55",
+  "tools/tree-pipeline/crown-evidence.mjs": "b01687228bb0c91910a51f4201f39a52577ef6c9f7d2b8bd02e4859edb80afec",
+  "tools/tree-pipeline/published-population.mjs": "c8687b7ce8511b776acdb517a7db9ac7292c970bebf4af2028fb968397f76ff2",
+  "tools/tree-pipeline/geometry.mjs": "08471353d981e22d7a473c5797c0c1196bb14c97f1747bd1a2875992593a07a2",
+  "tools/tree-pipeline/acquire.mjs": "c37a324e6c87860bf9e27f3fc08314a8fef4a458de821d29966bdf9f0e82c140",
+  "tools/tree-pipeline/canopy.mjs": "48bde1ad12e02fc3660753f35e058c29f939a23267367c4e2d7d9ff7c550eee2",
+  "tools/tree-pipeline/laser-parts.mjs": "b94cf5756aecd1c7cba6b37939db6221cea80315280b91d7dff8b0da7d8724bd",
+  "tools/tree-pipeline/detect.mjs": "84b123699d1f327ccadbdc6b07a83772abd7145f4ba7a4e53665adbc5935fa78",
+  "tools/tree-pipeline/verify.mjs": "b0e98daa5567ffd01407e5a0ad61e082133296885b54f9586776f7f5e5483a22",
+  "tools/tree-pipeline/reference.mjs": "5d097c318c4d6766d10aad7f7c247d9b270ad848e11d1afbde3b8d7e13afb72a",
+  "tools/tree-pipeline/benchmark.mjs": "fe6eacbbb3747b0ee0ab166eff9ced11b9ca84cd0d47325e30d2371d9dab0f42",
+  "tools/tree-pipeline/candidates.mjs": "88b52e54003b1a39bf92f47e9802d8326bc7bd75cfddc9655ab2f4412a108af7",
+  "tools/tree-pipeline/review.mjs": "9ec7d0288c7e77198e5b77dd7d1f08e7ad1dce817a2a6df4c7b191a8b46e014d",
+  "tools/tree-pipeline/publish.mjs": "055505fa2332fd627465fd27e32b71883c90f590b9e018622c2e3fbf3f9b7835",
+  "tools/tree-pipeline/relief.mjs": "9cc2b4ea3db9a4afb1c0f4ca09839d8b0eab4e7f102411d303a843cdcfb2b28e",
+  "tools/tree-pipeline/tree-refine.mjs": "516c828f85c33586e2bd3ef2aa228d6b8deb5d8259b20ef1b90c2e6c69b619ef",
+  "tools/tree-pipeline/subtype.mjs": "806afc8eeed48dc0d29adfd8ba0d9b70f09434a4560a7b295c5ad06e1469c845",
+  "packages/course-v2/vegetation/pit-free-chm.mjs": "d43317bfd98714467edd8e717202d7a1cf028ba6edce9be2ddfd734d16cd33ea",
+  "packages/course-v2/vegetation/tree-detect-v2.mjs": "c90eec72e45a7c849716b21c73032ccd7564d8d0cafdf84f6367952f59426b01",
+  "packages/course-v2/vegetation/crown-detect.mjs": "11ccb9dbe344c6626e3dc9acbdf836c92128b34d14ad88f417ab589b324d8fac",
+  "packages/course-v2/vegetation/canopy-fields.mjs": "0cdfb031f0584b81d177695b6efca5105606ff25c2cc3df50952dce142f2dc6c",
+  "packages/course-geo/copc-reader/canopy-build.mjs": "3a28170b067f1d9a798ca6d28a5f2a8606e0ea36e06786d8ca427dfc612570cf"
+ },
+ "inputs": [
+  {
+   "path": "geo_data/course-v2/tjusta/acquisition/laser-campaigns.json",
+   "bytes": 20311,
+   "sha256": "1d6a2ec5da6b7190acb09ffa5589d2b9944c7e3c4fc1ca364000606b3aa89757"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/copc/y21c038-66100_6675_25.copc.laz",
+   "bytes": 72454168,
+   "sha256": "02314a14ec526f724f957617b4efb61719d6617937c7bd1a3ba2dbb4dd6d1459"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/copc/y21c038-66100_6700_25.copc.laz",
+   "bytes": 52068558,
+   "sha256": "1b58ac0a61c116abd046f5e70da759aec114072536ed4f0c4fb0125394102410"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/canopy-rasters.json",
+   "bytes": 6105,
+   "sha256": "9c18f817721e73ca7a9424fd424254d89190b6a52366badf1443a1c6d94ed066"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/chm-pitfree-050.bin",
+   "bytes": 75203584,
+   "sha256": "15b57290af721d919e5745fe785ac81540213545bec950ee1100d7365d79cc05"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/chm-highest-050.bin",
+   "bytes": 75203584,
+   "sha256": "aaf4d51c7bbabd2f91b7279c70c6439f9428343409052eb964fedf577cb213f2"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/returns-all-050.bin",
+   "bytes": 37601792,
+   "sha256": "95eaaf1ef8503a0adffe428c45b8ed6ef0f1f894f910509dfcf8846b5edeb3c8"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/returns-first-050.bin",
+   "bytes": 37601792,
+   "sha256": "96c3622d8e84bf9d7786c86e1d1126d09e18e95e16c2c6755dd5b53dc5d9175d"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/returns-ground-050.bin",
+   "bytes": 37601792,
+   "sha256": "5c249083f2f71ae68c767b99e8b31e6a28016b617bee11f7f6dd53da42631853"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/empty-050.bin",
+   "bytes": 18800896,
+   "sha256": "f52f1bc690dbe0f9b097b227f6cf6740aa924481450f48ae26eb5f254d0b78fa"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/ground-cloud-100.bin",
+   "bytes": 18800896,
+   "sha256": "d95c455748ba9b4924693e2a4fc70930f9cc01c996fb30876f77b1ea52478b7d"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/ground-fill-100.bin",
+   "bytes": 18800896,
+   "sha256": "1134f45ea2a1313f0b5046b9fdabc4015394d85e3a4adfba02c36ea255f378db"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/chm-legacy-100.bin",
+   "bytes": 18800896,
+   "sha256": "e07c72753001d4ac11391e795b4124d4260861f267836aa4f7de0b53e436e616"
+  },
+  {
+   "path": "tjustabuild/cache/trees-2026-12-06/rasters/points.bin",
+   "bytes": 169333164,
+   "sha256": "56494811bba1f64c0f93485762265452734e079992ffa10f6fd5d72de7d59fdc"
+  }
+ ],
+ "result": {
+  "innerDensity": {
+   "cells": 16777216,
+   "squareMetres": 4194304,
+   "allReturnsPerSquareMetre": 2.003,
+   "firstReturnsPerSquareMetre": 1.651,
+   "emptyCellFraction050": 0.6245,
+   "voidFractionAfterPitFree": 0.00727,
+   "emptyCellFraction100": 0.1449
+  },
+  "groundCheck": {
+   "statement": "cloud ground (mean of class 2/9 returns per 1 m cell, measured cells only) minus the published RH2000 terrain the app draws, inner window, every measured cell",
+   "publishedGroundManifest": "grounds/tjusta/ground-v2-bfa6f9771aea93a597f3d75b4551648da741028c59733134abbe65f16692e95e.json",
+   "samples": 3183681,
+   "medianMetres": 0,
+   "meanMetres": 0,
+   "p05Metres": -0.072,
+   "p95Metres": 0.073,
+   "absoluteMedianMetres": 0.015,
+   "absoluteP95Metres": 0.105,
+   "absoluteP99Metres": 0.197
+  },
+  "terrain": {
+   "stop": false,
+   "reason": null
+  }
+ }
+}

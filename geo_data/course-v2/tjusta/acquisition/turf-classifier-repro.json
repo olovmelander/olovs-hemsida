@@ -1,0 +1,164 @@
+{
+  "observedOn": "2026-12-06",
+  "purpose": "Regression of the raw photo seed stage on the revised tee, green and sand source. These provisional component IDs precede source-based identity assignment, reviewed edges and retirement.",
+  "runtime": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "rasterio": "1.5.2",
+      "shapely": "2.2.0"
+    }
+  },
+  "sources": {
+    "terrain": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+    "osm": "f7ca15ba4ee23169517c1ceb660a60f5df6c9db735237b7811aaae69cc501932",
+    "sandDecisions": "46827832871003f1ab28361e41233fa4a7481ac28582831980044aff8363b8df",
+    "binaryTeachingLabelsPerFlightGreenFairwayRough": {
+      "orto-o2-2025": [
+        "3a7cdcfb948ddc54d945688dd84b66372e1f7a2be6e9813e6e6c04fc48789529",
+        "f891d32fe96068ba7badb211cc19bd2c69917e2ea5a982b22d1b7ed12bde22a7",
+        "6513685a236fdf236169bed753fb7e11c747532e0eae631686a56b7c265d0dec"
+      ],
+      "orto-o2-2023": [
+        "7515db2e2186f18c770b2daa8bfc4261306cdf5ada6e7a98352577c730d23433",
+        "42bd547536fe2c709881469ab15555cbced8d599e5b8d233a5ff1877b27a6e48",
+        "c9fbac84c664d9578c5f7c983e2bceed1998eb427ce6de382ee205888d6c459d"
+      ],
+      "orto-o2-2021": [
+        "1e8cfdf2116f423fe15050897971bbe20f34ff2b7bdbe93b955a7dea0033b63d",
+        "01f86a7bdd3ed0e65825c869c911c43b92f0a73d149dbbf5b788abab0e10674c",
+        "d7417c87506bedc83740f8207a7249e144f0335f4d25614714d745f2bfe8ecf2"
+      ]
+    },
+    "ortho": {
+      "orto-o2-2025": {
+        "south-w-2025.tif": "eeec2ebbc494e645d81db98169e8055140eaeeb5560cb88531f09837e754695a",
+        "south-e-2025.tif": "c2e396136c9fcc4e774721a727a4afd3e781350a626aba39653edaeab9483a26",
+        "mid-w-2025.tif": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+        "mid-e-2025.tif": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+        "north-w-2025.tif": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+        "north-e-2025.tif": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2",
+        "overview-2025.tif": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+      },
+      "orto-o2-2023": {
+        "course-2023.tif": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+      },
+      "orto-o2-2021": {
+        "overview-2021.tif": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+      }
+    }
+  },
+  "oldUnpinnedCold": {
+    "primaryGrid": "b4e9cd30d978a465df6a5574e473596dc84c72c23e17d5bc6e6adad765e610fc",
+    "fairwayGrid": "baa0186cc1abc5df0f4d8fb6532bf0ad7a0c6e8a3c2f98e5c2d3788830dd9dc5",
+    "rawFairwayCount": 35,
+    "outputs": {
+      "playing-surfaces.geojson": "c6b4ea20de938b57f732c05300a23be0007c34b4fe1b3a3836292d0a6d9596fa",
+      "routes.geojson": "96a46c117d7c9df28afc1e941a2be5ed340bd57260b96919d8731f1db5506e44",
+      "trace-report.json": "5105548a4e768419471b190aff3f9fcf9e1f67853ed3be8537435538cafc7ca0"
+    }
+  },
+  "priorOneThreadIndependentRefit": {
+    "primaryGrid": "b4e9cd30d978a465df6a5574e473596dc84c72c23e17d5bc6e6adad765e610fc",
+    "fairwayGrid": "517f8ead4da8dff4564d30df82872a651fd070ce7b96c7cb9473aafd78e19a57",
+    "rawFairwayCount": 34,
+    "outputs": {
+      "playing-surfaces.geojson": "d092a2f50768981d28b49d537f405e109052ad6f318a7948c67ca68bbb728eca",
+      "routes.geojson": "96a46c117d7c9df28afc1e941a2be5ed340bd57260b96919d8731f1db5506e44",
+      "trace-report.json": "79fb5332ded4002c6916ee122a2d3c5776fc3bf8ab375fce99ee959083f95fa4"
+    }
+  },
+  "patchedColdInheritedFourThreads": {
+    "primaryGrid": "b4e9cd30d978a465df6a5574e473596dc84c72c23e17d5bc6e6adad765e610fc",
+    "fairwayGrid": "517f8ead4da8dff4564d30df82872a651fd070ce7b96c7cb9473aafd78e19a57",
+    "rawFairwayCount": 34,
+    "outputs": {
+      "playing-surfaces.geojson": "d092a2f50768981d28b49d537f405e109052ad6f318a7948c67ca68bbb728eca",
+      "routes.geojson": "96a46c117d7c9df28afc1e941a2be5ed340bd57260b96919d8731f1db5506e44",
+      "trace-report.json": "79fb5332ded4002c6916ee122a2d3c5776fc3bf8ab375fce99ee959083f95fa4"
+    }
+  },
+  "patchedCacheHitInheritedEightThreads": {
+    "primaryGrid": "b4e9cd30d978a465df6a5574e473596dc84c72c23e17d5bc6e6adad765e610fc",
+    "fairwayGrid": "517f8ead4da8dff4564d30df82872a651fd070ce7b96c7cb9473aafd78e19a57",
+    "rawFairwayCount": 34,
+    "outputs": {
+      "playing-surfaces.geojson": "d092a2f50768981d28b49d537f405e109052ad6f318a7948c67ca68bbb728eca",
+      "routes.geojson": "96a46c117d7c9df28afc1e941a2be5ed340bd57260b96919d8731f1db5506e44",
+      "trace-report.json": "79fb5332ded4002c6916ee122a2d3c5776fc3bf8ab375fce99ee959083f95fa4"
+    }
+  },
+  "cacheKeys": [
+    "fairways-5a54b6e67fb08cf4.npz",
+    "trace-bb66267745e41646.npz"
+  ],
+  "comparison": {
+    "trainingAccuracyIdentical": true,
+    "float16Probabilities": 40162500,
+    "differentProbabilities": 478625,
+    "maxAbsoluteDifference": 0.00048828125,
+    "positiveThresholdCrossings": 19,
+    "topClassCrossings": 14,
+    "geometryChanges": {
+      "tjusta-fairway-01-1": {
+        "oldSquareMetres": 9129.43,
+        "oneThreadSquareMetres": 8978.15
+      },
+      "tjusta-fairway-07-1": {
+        "oldSquareMetres": 247.31,
+        "oneThreadSquareMetres": 247.24
+      },
+      "tjusta-fairway-07-2": {
+        "oldSquareMetres": 7703.7,
+        "oneThreadSquareMetres": 7721.12
+      },
+      "tjusta-fairway-07-3": {
+        "oldSquareMetres": 3022.95,
+        "oneThreadSquareMetres": 3017.95
+      },
+      "tjusta-fairway-11-1": {
+        "oldSquareMetres": 2572.15,
+        "oneThreadSquareMetres": 2904.89
+      },
+      "tjusta-fairway-11-2": {
+        "oldSquareMetres": 6922.51,
+        "oneThreadSquareMetres": 6851.75
+      },
+      "tjusta-fairway-12-1": {
+        "oldSquareMetres": 3631.6,
+        "oneThreadSquareMetres": 3624.15
+      },
+      "tjusta-fairway-14-1": {
+        "oldSquareMetres": 2030.31,
+        "oneThreadSquareMetres": 2026.78
+      },
+      "tjusta-fairway-14-2": {
+        "oldSquareMetres": 6172.19,
+        "oneThreadSquareMetres": 6219.87
+      },
+      "tjusta-fairway-14-3": {
+        "oldSquareMetres": 975.83,
+        "oneThreadSquareMetres": 352.05
+      },
+      "tjusta-fairway-14-4": {
+        "oldSquareMetres": 352.45,
+        "oneThreadSquareMetres": null
+      },
+      "tjusta-fairway-16-1": {
+        "oldSquareMetres": 7669.47,
+        "oneThreadSquareMetres": 7670.92
+      },
+      "tjusta-fairway-16-2": {
+        "oldSquareMetres": 437.36,
+        "oneThreadSquareMetres": 442.9
+      },
+      "tjusta-fairway-18-1": {
+        "oldSquareMetres": 7850.88,
+        "oneThreadSquareMetres": 7862.56
+      }
+    }
+  },
+  "reproduction": "From the normal Tjusta trace configuration and accepted revised tee, green and sand source, request the raw seeds in a private output directory (fitFairwayEdges false; omit fairway identities and all fairway decision keys). Run the locked mapping Pixi Python trace-course-surfaces.py once with an empty private --cache, then again with the same cache and separate output. Compare the three written files, not class training accuracy. The environment proof supplies hostile thread counts of four and eight respectively; the CLI always selects one. The separately prewarmed cache contained the independently refitted one-thread grid, verified byte-identical to the patched cold grid. Use the retained georaster payloads checked by the source hashes; no public publishing is necessary."
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "facilityId": "range-shelter",
+  "tested": "2026-12-06",
+  "photoSource": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+  "modelSource": "apps/golf/public/models/map-buildings/tjusta-1439ffbf79925782.json",
+  "modelSha256": "1439ffbf79925782dee00c62a428a9660c681da8c41f6f0cf045b289704f2ad5",
+  "terrain": {
+    "tileId": "l0/7/6",
+    "grid": "257 by 257, 1 metre spacing",
+    "encodedSha256": "547f2a6f23a9d7c0e1492a4b9dcd841bc502fbdcf215374acb91f36e68d6053c",
+    "datumRh2000": 21.75
+  },
+  "camera": {
+    "role": "tjusta-site-range-shelter-map",
+    "pairedDetailedRole": "tjusta-site-range-shelter-detailed",
+    "originalPrivateReviewId": "d35131fdfcfb-uBmpOT",
+    "viewportCss": [
+      412,
+      915
+    ],
+    "devicePixelRatio": 2,
+    "bearingRadians": 2.645412148242188,
+    "tiltRadians": 1.0998709839793936,
+    "framingDistanceMetres": [
+      74.59,
+      74.71
+    ]
+  },
+  "method": "Software Chromium. Sample both triangles in each authored horizontal bay at 80 barycentric subdivisions on each side, including their boundaries, for 6,480 samples per floor. Reconstruct the displayed 2 m terrain triangles using their actual patch and southwest?northeast diagonal. Record minimum vertical floor clearance in metres, with positive values above the rendered ground. Model levels are estimated from the club bay photographs and laser roof profile.",
+  "physicalFloorsRh2000": [
+    18.23,
+    17.79
+  ],
+  "oldUniformAnchorRh2000": 17.59,
+  "foundationContactRh2000": 17.838,
+  "before": [
+    {
+      "relief": 2,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.092,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": -0.064,
+          "intersectedSamples": 53
+        }
+      ]
+    },
+    {
+      "relief": 1,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.366,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": 0.068,
+          "intersectedSamples": 0
+        }
+      ]
+    },
+    {
+      "relief": 3,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": -0.181,
+          "intersectedSamples": 850
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": -0.195,
+          "intersectedSamples": 196
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "relief": 1,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.366,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": 0.068,
+          "intersectedSamples": 0
+        }
+      ]
+    },
+    {
+      "relief": 1.5,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.353,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": 0.126,
+          "intersectedSamples": 0
+        }
+      ]
+    },
+    {
+      "relief": 2,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.34,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": 0.184,
+          "intersectedSamples": 0
+        }
+      ]
+    },
+    {
+      "relief": 3,
+      "floors": [
+        {
+          "level": 18.23,
+          "minimumClearanceM": 0.315,
+          "intersectedSamples": 0
+        },
+        {
+          "level": 17.79,
+          "minimumClearanceM": 0.301,
+          "intersectedSamples": 0
+        }
+      ]
+    }
+  ],
+  "finding": "The rear/side outlook and the two different heights make the floors appear as two projecting decks in the phone camera. Both floors are horizontal. The old map let exaggerated ground obscure parts of the low bay at its default relief and both bays at maximum relief. The supported rigid upper structure keeps the two original physical levels and their 0.44 m separation throughout. Buried foundation vertices continue below the downhill grade.",
+  "regression": "apps/golf/src/map/map-club-buildings.test.mjs"
+}

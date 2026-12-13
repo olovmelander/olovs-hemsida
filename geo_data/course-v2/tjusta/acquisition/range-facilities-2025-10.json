@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "crs": "EPSG:3006",
+  "referenceOnly": true,
+  "sources": [
+    {
+      "mediaId": 12026,
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492702.jpg",
+      "metadata": "https://tjustagolf.se/wp-json/wp/v2/media/12026",
+      "originalSha256": "029621a0b2fbe9cc0b434f328347c0e97dd4daa5f022b083d30de5f0ea10808a",
+      "size": [
+        6000,
+        4000
+      ],
+      "capturedCameraLocal": "2025-10-28T11:19:30",
+      "uploaded": "2025-10-29",
+      "credit": "Johanna Hennerberg / Tjusta Golf",
+      "summary": "Range shelter, field equipment and farm in the background"
+    },
+    {
+      "mediaId": 12031,
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492749.jpg",
+      "metadata": "https://tjustagolf.se/wp-json/wp/v2/media/12031",
+      "originalSha256": "99eacf4dc959da749c2e1d9388cb380ccc5be35b2aa394450e0ebbd9412e0ab8",
+      "size": [
+        6000,
+        4000
+      ],
+      "capturedCameraLocal": "2025-10-28T11:20:51",
+      "uploaded": "2025-10-29",
+      "credit": "Johanna Hennerberg / Tjusta Golf",
+      "summary": "Two open shelter bays"
+    },
+    {
+      "mediaId": 12032,
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492764.jpg",
+      "metadata": "https://tjustagolf.se/wp-json/wp/v2/media/12032",
+      "originalSha256": "68834545a4f7d1b5f9ba10fb9a0b6bb56be2e1a7a3962afb43b20ade5c05584f",
+      "size": [
+        4000,
+        6000
+      ],
+      "capturedCameraLocal": "2025-10-28T11:22:33",
+      "uploaded": "2025-10-29",
+      "credit": "Johanna Hennerberg / Tjusta Golf",
+      "summary": "Portable putting-green sign reads PUTTING GREEN / ej chipping. Its site cannot be identified uniquely from this view."
+    },
+    {
+      "mediaId": 12025,
+      "url": "https://tjustagolf.se/wp-content/uploads/2025/10/P1492769.jpg",
+      "metadata": "https://tjustagolf.se/wp-json/wp/v2/media/12025",
+      "originalSha256": "cc0c0cf4b853e5f24b23761bbd0e4deabe13fcc64c2066fd41230c5ae57103ec",
+      "size": [
+        4000,
+        6000
+      ],
+      "capturedCameraLocal": "2025-10-28T11:22:40",
+      "uploaded": "2025-10-29",
+      "credit": "Johanna Hennerberg / Tjusta Golf",
+      "summary": "Second putting-green photograph"
+    }
+  ],
+  "crops": {
+    "shelter-north-october": [
+      2570,
+      2130,
+      3280,
+      2760
+    ],
+    "cross-hall-north-october": [
+      1770,
+      2070,
+      2790,
+      2560
+    ],
+    "shelter-bay-thresholds-october": [
+      2940,
+      2130,
+      4120,
+      2760
+    ]
+  },
+  "shelter": {
+    "id": "w293867832",
+    "face": "north-northeast, next to outdoor mats",
+    "board": "White upright board on red end, attached beside a green door. Two amber circles, one central orange, two red, one central blue and two pale circles with dark outlines. Numerals lack consistent legibility. Graphic and placing are approximated from their proportions.",
+    "estimatedWidthMetres": 2.52,
+    "estimatedHeightMetres": 2.47,
+    "dimensionUncertaintyMetres": 0.5,
+    "thresholds": {
+      "evidence": "In the original oblique image at the central post, the front lips are at native y≈2655 and y≈2606. The nearer north bay is lower. The south threshold remains above the green ground rising in front. Head-on P1492749 confirms two light diagonal knee braces, one at each end of a continuous dark front gutter, and its downpipe on the north side. The P1492702 view reveals the rear south doorway and clear space above the centre division.",
+      "estimatedLevelsRH2000": {
+        "north": 17.79,
+        "south": 18.23
+      },
+      "levelUncertaintyMetres": 0.15,
+      "basis": "The roughly 49 px relative step at the same front post scales to about 0.4–0.5 m against the known high roof edge and two bay spans. Absolute heights are inferred from the neighbouring April 2021 class-2 returns and visible exposed concrete; no surveyed indoor threshold.",
+      "terrainCheck": {
+        "source": "acquisition/tjusta-ground-rings/l0.f32",
+        "rawSha256": "1440dad3d3c6b2a322c16719e56f937399b40d3abd8cbbe101e53b593555aecb",
+        "publishedTile": "l0/7/6",
+        "terrainSha256": "547f2a6f23a9d7c0e1492a4b9dcd841bc502fbdcf215374acb91f36e68d6053c",
+        "frame": [
+          669081.47,
+          6611532.75,
+          23.1
+        ],
+        "longitudinalRangesMetres": {
+          "south": [
+            -8.6,
+            -3.3
+          ],
+          "north": [
+            -3.3,
+            2
+          ]
+        },
+        "acrossRangeMetres": [
+          -1.4,
+          5.0
+        ],
+        "sampleMetres": 0.1,
+        "pointsPerBay": 3510,
+        "sourceBilinearRangesMetres": {
+          "south": [
+            17.396,
+            17.874
+          ],
+          "north": [
+            17.213,
+            17.675
+          ]
+        },
+        "detailedTerrainTriangleRangesMetres": {
+          "south": [
+            17.392,
+            17.874
+          ],
+          "north": [
+            17.212,
+            17.674
+          ]
+        },
+        "previousCommonDeck": 17.74617,
+        "previousAboveDeckPointCount": {
+          "south": 1008,
+          "north": 0
+        },
+        "lightMapMaximaBySpacingMetres": {
+          "spacing": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "south": [
+            17.864,
+            17.843,
+            17.825,
+            17.648
+          ],
+          "north": [
+            17.722,
+            17.742,
+            17.744,
+            17.492
+          ]
+        },
+        "laser": "22 class-2 returns inside the slab plan at its opening, 2021-04-17. Highest 17.88 at u=-5.13/v=4.73. No laser measurements of either indoor slab surface."
+      }
+    }
+  },
+  "crossHall": {
+    "id": "w189730445",
+    "face": "north cross-gable and adjoining north wall",
+    "observation": "Red vertical siding, single broad grey sectional door with dark surround, pale strip beneath the long north eave. Upright stakes stand on the separately visible trailer, in front of the door.",
+    "doorEstimatedMetres": [
+      8.6,
+      4.7
+    ],
+    "dimensionUncertaintyMetres": 1.4,
+    "remaining": "East, south and west sides and door mechanisms unseen."
+  },
+  "inclinedTarget": {
+    "observation": "Black-back inclined perforated board with at least two slender metal supports, a low end and an oval-looking through-opening, in front of the bays. The front face is hidden.",
+    "photoPixelFoot1400": [
+      888,
+      691
+    ],
+    "mappedIndividually": false,
+    "approximateSearchEpsg3006": [
+      669064,
+      6611539,
+      669074,
+      6611557
+    ],
+    "registration": "Full-frame 50 mm lens, image reduced to 1,400 px across. Shelter front roof ends and partition foot, north barn ridge and northern cross-hall ridge locate the viewing direction. Five-control robust fit about E669055/N6611593, azimuth 157.4 degrees. Leave out each of the two distant ridges or the floor to intersect the 1 m DTM; inferred feet lie E669068–669070/N6611546–6611550. The floor disagrees by ~21 image pixels. The search rectangle deliberately widens for this obstruction/model uncertainty. No resolvable footing in June 2025 at 0.16 m or May 2023 / April 2021. All three mapped downrange dark marks lie outside the October field of view.",
+    "controls1400px": {
+      "shelterRoofLeft": [
+        718,
+        511
+      ],
+      "shelterRoofRight": [
+        953,
+        521
+      ],
+      "shelterCentreFloor": [
+        829,
+        618
+      ],
+      "barnNorthRidge": [
+        852,
+        466
+      ],
+      "crossHallNorthRidge": [
+        477,
+        511
+      ]
+    }
+  },
+  "netting": "No continuous mesh or attachment is readable: only part of the pole alignment lies within the photograph. Three previously measured footings and heights remain in on-course-footage.json.",
+  "coverage": "P1492749 looks at the two white-lined bays. P1492764 confirms the dated putting-green sign and multiple pins, without a unique coordinate. No source pixels redistributed.",
+  "northDistanceBoard": {
+    "source": "12026, P1492702, original 6000 × 4000, 2025-10-28",
+    "observations": {
+      "rearCorner": {
+        "top": [
+          2793,
+          2323
+        ],
+        "bottom": [
+          2793,
+          2605
+        ],
+        "vergeUndersideRow": 2278,
+        "concreteShoulderRow": 2678
+      },
+      "fieldCorner": {
+        "top": [
+          2995,
+          2321
+        ],
+        "bottom": [
+          2995,
+          2606
+        ],
+        "vergeUndersideRow": 2221,
+        "concreteShoulderRow": 2681
+      },
+      "pixelReadingUncertainty": 4
+    },
+    "calibration": "Compare the two board ends separately. Divide each vertical pixel offset by the span between concrete shoulder and verge on the same side. The two original roof inputs give verge heights 20.574 and 21.096 m RH2000 at v=0.15 and 2.67 m. The estimated lower-bay floor is 17.79 m RH2000. Interpolation gives board-head estimates 20.26 m and 20.38 m, and sill estimates 18.30 m and 18.33 m. Oblique perspective, a recessed verge, and the estimated floor limit the absolute level to about ±0.15 m.",
+    "geometry": {
+      "cornerVM": [
+        0.15,
+        2.67
+      ],
+      "facadeNormalOffsetM": 0.04,
+      "modelSillRH2000M": 18.31,
+      "modelHeadRH2000M": 20.32,
+      "vergeDepthM": 0.2,
+      "modelClearanceBelowVergeAtCornersM": [
+        0.254,
+        0.776
+      ],
+      "previousHeadRH2000M": 20.96,
+      "previousClearanceBelowVergeAtCornersM": [
+        -0.386,
+        0.136
+      ]
+    },
+    "datedMarks": "Two amber, one orange, two red, one blue and two pale marks remain at their observed relative positions. The sign face is mounted wholly on the red end wall. No printing or distance numerals are reconstructed."
+  }
+}

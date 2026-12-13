@@ -1,0 +1,336 @@
+{
+  "groundId": "tjusta",
+  "purpose": "Development on 14 previously marked calibration plots. No fresh qualification sample was opened.",
+  "review": {
+    "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-felling-r2.json",
+    "sha256": "fd21814adee168905c0c22e26dd4eaec5c6b2d492de2465cc0950407b34559ef"
+  },
+  "photoChecks": {
+    "date": "2025-06-14",
+    "detectors": 33870,
+    "withBothMeasurements": 33870,
+    "heldCrownOnly": 689,
+    "heldWideOnly": 778,
+    "heldNearPlay": 435,
+    "example": {
+      "id": "tree-tjusta-011332",
+      "direction": "crown-only",
+      "discs": {
+        "direction": "crown-only",
+        "date": "2025-06-14",
+        "inputs": {
+          "campaign": "2025",
+          "photoSha256": "38b11794cc059fce1219b607faff9520251082b823915d817712c453f161300a",
+          "reliefSha256": "c78ee0fa33c85b30153e266da6630a5f68ed14e0a9ccb840f79f22a49459293b"
+        },
+        "wide": {
+          "easting": 668780.75,
+          "northing": 6610794.75,
+          "radiusMetres": 12.061399999999999,
+          "vegetatedShare": 0.095,
+          "minimumShare": 0.15,
+          "contrastThreshold": 0.12
+        },
+        "crown": {
+          "easting": 668779.0904499999,
+          "northing": 6610793.3432,
+          "radiusMetres": 2.9625000000000004,
+          "registration": "filled",
+          "vegetatedShare": 0.13382899628252787,
+          "minimumShare": 0.1,
+          "contrastThreshold": 0.08
+        }
+      }
+    },
+    "exampleDisposition": "Hold. Two dates and the old laser give a recovery suggestion beside the logging track. The wider and smaller June samples disagree. Individual survival and identity are ambiguous."
+  },
+  "trials": {
+    "baseline": [
+      204,
+      47
+    ],
+    "laserApex": [
+      192,
+      58
+    ],
+    "smoothedLaserApex1m": [
+      191,
+      65
+    ],
+    "upperTenPercentMean": [
+      197,
+      55
+    ],
+    "halfwayToFootprintCentroid": [
+      205,
+      45
+    ],
+    "opticalPeakAndVegetationFilter": [
+      203,
+      43
+    ],
+    "unit": "[matched marked trees, extra placements] on the development plots. Centre moves and optical rejection were diagnostic only.",
+    "recovery": "Requiring two dated optical peaks within 2 m of a laser maximum, 6 m separation from placed neighbours and at least 5 brightness units of local prominence produced one possible recovery in these plots and their matching halo. An existing held candidate was 2.0 m away. No additional tree was placed."
+  },
+  "before": {
+    "ground": "grounds/tjusta/ground-v2-1122f349d90fc4ab1c2dc8acd861a9d5b4fc5929109329210d91f227b5d45b0c.json",
+    "populationSha256": "43da8e3f8233b0ad929819970a12038d274cc0129fbeba74d6572f4092e29996",
+    "players": {
+      "player-map:tjusta": {
+        "tp": 204,
+        "extra": 47,
+        "missed": 26,
+        "precision": 0.813,
+        "recall": 0.887
+      },
+      "player-detailed:tjusta": {
+        "tp": 204,
+        "extra": 47,
+        "missed": 26,
+        "precision": 0.813,
+        "recall": 0.887
+      }
+    }
+  },
+  "after": {
+    "ground": "grounds/tjusta/ground-v2-0c5465dd15b24bb79483637e2ca8ce768586b6f8613eddf78d11e8696c75e2f9.json",
+    "populationSha256": "88d055642f11362dc965f47c22bef51d0429b7a60635c6d644c92bbe79f553fb",
+    "players": {
+      "player-map:tjusta": {
+        "tp": 204,
+        "extra": 47,
+        "missed": 26,
+        "precision": 0.813,
+        "recall": 0.887
+      },
+      "player-detailed:tjusta": {
+        "tp": 204,
+        "extra": 47,
+        "missed": 26,
+        "precision": 0.813,
+        "recall": 0.887
+      }
+    }
+  },
+  "openingBefore": {
+    "landmarks": {
+      "tjusta": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      }
+    },
+    "openings": [
+      {
+        "id": "h10-west-timber",
+        "areaM2": 14,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-south-timber",
+        "areaM2": 9.125,
+        "coverPercent": 100,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-northwest",
+        "areaM2": 3.375,
+        "coverPercent": 100,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-northeast",
+        "areaM2": 3.1875,
+        "coverPercent": 37.25,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-central",
+        "areaM2": 6.5625,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-south-central",
+        "areaM2": 8.4375,
+        "coverPercent": 100,
+        "trunks": [
+          "tree-tjusta-012590"
+        ]
+      },
+      {
+        "id": "h10-stack-south-central-east",
+        "areaM2": 5.9375,
+        "coverPercent": 91.58,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southwest",
+        "areaM2": 4,
+        "coverPercent": 45.31,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southwest-lower",
+        "areaM2": 3.25,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-fork-west",
+        "areaM2": 1.8125,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-fork-east",
+        "areaM2": 3.25,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southeast",
+        "areaM2": 2.25,
+        "coverPercent": 97.22,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-west-middle",
+        "areaM2": 3.4375,
+        "coverPercent": 10.91,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-west-diagonal",
+        "areaM2": 1.8125,
+        "coverPercent": 100,
+        "trunks": []
+      }
+    ],
+    "bothPlayers": true
+  },
+  "openingAfter": {
+    "landmarks": {
+      "tjusta": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      }
+    },
+    "openings": [
+      {
+        "id": "h10-west-timber",
+        "areaM2": 14,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-south-timber",
+        "areaM2": 9.125,
+        "coverPercent": 100,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-northwest",
+        "areaM2": 3.375,
+        "coverPercent": 100,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-northeast",
+        "areaM2": 3.1875,
+        "coverPercent": 37.25,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-central",
+        "areaM2": 6.5625,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-south-central",
+        "areaM2": 8.4375,
+        "coverPercent": 2.22,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-south-central-east",
+        "areaM2": 5.9375,
+        "coverPercent": 21.05,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southwest",
+        "areaM2": 4,
+        "coverPercent": 45.31,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southwest-lower",
+        "areaM2": 3.25,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-fork-west",
+        "areaM2": 1.8125,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-fork-east",
+        "areaM2": 3.25,
+        "coverPercent": 0,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-southeast",
+        "areaM2": 2.25,
+        "coverPercent": 97.22,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-west-middle",
+        "areaM2": 3.4375,
+        "coverPercent": 10.91,
+        "trunks": []
+      },
+      {
+        "id": "h10-stack-west-diagonal",
+        "areaM2": 1.8125,
+        "coverPercent": 100,
+        "trunks": []
+      }
+    ],
+    "bothPlayers": true
+  },
+  "nativeViews": {
+    "path": "docs/courses/images/tjusta-h10-timber-stack.jpg",
+    "tree": "tree-tjusta-012590",
+    "centre": [
+      668863.53,
+      6611152.28
+    ],
+    "source": "June 2025 exposed timber, with a historical crown in the April 2021 scan.",
+    "beforeAfterObjects": "One tree at this position before and zero after in both native players. All other submitted trees in the 19 x 20 m readout were retained.",
+    "residual": "Rendered branches are still visible inside the traced opening, particularly in detailed 3D. A circular footprint is a geometric approximation."
+  },
+  "broHof": {
+    "round": "r1",
+    "detectors": 17478,
+    "withBothMeasurements": 0,
+    "result": "Review stopped. This generation supplies no paired measurements."
+  }
+}

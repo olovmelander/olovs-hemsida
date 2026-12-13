@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "status": "development",
+  "observedOn": "2026-12-07",
+  "purpose": "The trial the owner asked for on 7 December 2026: wood outlines drawn by rule from the laser, against the wood drawn by hand on hole 9, in both players, with the time it takes. No fresh qualification data were opened. Nothing is released and the release target is unchanged.",
+  "decisionPending": "Whether closed woodland is judged as woodland, by its cover, height and edge, in rounds marked from now on.",
+  "baselineCommit": "a8db26ed",
+  "sources": {
+    "laser": "2021-04 (21C038), 0.5 m canopy model",
+    "photo": "2025-06-14",
+    "reviewedOpenings": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json"
+  },
+  "rule": {
+    "canopyMetres": 3,
+    "windowHalfMetres": 8,
+    "cover": 0.75,
+    "measured": 0.9,
+    "juneVegetatedShare": 0.5,
+    "fringeMetres": 10,
+    "minimumAreaM2": 400,
+    "sliverM2": 25,
+    "tileMetres": 200,
+    "simplifyMetres": 1,
+    "keepClearMetres": 2,
+    "text": "A 1 m cell is closed where 75% of the measured laser cells within 8 m stand 3 m and over. It is standing where half of the June 2025 photo within 8 m is green. A wood is the closed, standing ground more than 10 m inside that edge, at least 400 m2, inside the published area. Landmarks, surveyed and confirmed single trees and the reviewed openings are left out."
+  },
+  "generator": {
+    "note": "A trial script, not a repository tool. It is kept with its outlines in the ignored folder output/course-workflow/tjusta/woodland-trial-2026-12-07.",
+    "sha256": "c443b7b70e0e4d7cf8b66aca560f7edd8991404b965c11fd502fc30b2987c452",
+    "outlinesSha256": "bb98ea7f7345a8f8ac0d3bd637a44faa1be1ab3d6b2c7d0d8956b05546d135ad"
+  },
+  "outlines": {
+    "patches": 52,
+    "polygons": 88,
+    "vertices": 2917,
+    "cutouts": 11,
+    "cellsClearedForValidOutlines": 91,
+    "keptClear": {
+      "landmarks": 0,
+      "surveyed": 0,
+      "confirmedSingles": 0,
+      "reviewedAreas": 1
+    }
+  },
+  "areasHa": {
+    "canopy3mAndOver": 132.5,
+    "closedOnLaser": 91.9,
+    "woods": 22.6,
+    "woodsBesidePlay": 3.1,
+    "closedOnLaserNotGreenInJune": 16.1
+  },
+  "timingsSeconds": {
+    "outlines": {
+      "masksAndOutlines": 1.73,
+      "sourcePins": 22.71,
+      "handComparisonAndCounts": 3.45,
+      "total": 27.89
+    },
+    "rebuild": {
+      "candidates": 77.8,
+      "compilePublishScore": 18.4,
+      "candidatesWithoutTheseWoods": 57.4
+    },
+    "courseDoctorWoodland": 12,
+    "nativeViewsPerBuild": 43
+  },
+  "handDrawn": {
+    "feature": "h09-woodland-above-access-road",
+    "file": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+    "note": "The hand outline is cut square by its panel on three sides. Areas are compared inside those lines, and the edge on its fourth, course-facing side.",
+    "handM2": 6153,
+    "automaticM2": 7432,
+    "sharedM2": 6103,
+    "handInsideAutomaticShare": 0.992,
+    "overlapOverUnion": 0.816,
+    "courseFacingEdge": {
+      "samples": 142,
+      "automaticBeyondHandMetres": {
+        "p05": -3.6,
+        "median": 2.8,
+        "p95": 19.9
+      },
+      "absoluteMetres": {
+        "median": 3,
+        "p95": 19.9
+      }
+    },
+    "byFringeMetres": {
+      "6": {
+        "handInsideAutomaticShare": 1,
+        "overlapOverUnion": 0.752,
+        "edgeMedianMetres": 6.7
+      },
+      "8": {
+        "handInsideAutomaticShare": 0.998,
+        "overlapOverUnion": 0.782,
+        "edgeMedianMetres": 5
+      },
+      "10": {
+        "handInsideAutomaticShare": 0.992,
+        "overlapOverUnion": 0.816,
+        "edgeMedianMetres": 3
+      },
+      "12": {
+        "handInsideAutomaticShare": 0.974,
+        "overlapOverUnion": 0.831,
+        "edgeMedianMetres": 3
+      },
+      "15": {
+        "handInsideAutomaticShare": 0.917,
+        "overlapOverUnion": 0.82,
+        "edgeMedianMetres": 5
+      },
+      "18": {
+        "handInsideAutomaticShare": 0.854,
+        "overlapOverUnion": 0.789,
+        "edgeMedianMetres": 7.2
+      },
+      "20": {
+        "handInsideAutomaticShare": 0.803,
+        "overlapOverUnion": 0.755,
+        "edgeMedianMetres": 8.9
+      },
+      "25": {
+        "handInsideAutomaticShare": 0.66,
+        "overlapOverUnion": 0.641,
+        "edgeMedianMetres": 13
+      }
+    }
+  },
+  "populations": {
+    "before": {
+      "ground": "grounds/tjusta/ground-v2-20793c2a77aa4c21525438e92327e5271fb39c02ad91258426f0cbbf08ab4516.json",
+      "playerPopulationSha256": "ce20fcf4b0ce7ff952d29f9d7e5316c9496bcfc6fc18874b448143153bba865c",
+      "decisions": {
+        "add": 28858,
+        "hold": 2748,
+        "adjust": 2165,
+        "not-placed": 9,
+        "stand": 193,
+        "remove": 1,
+        "retain": 272,
+        "merge": 335
+      },
+      "placedTrees": 31295,
+      "placedInsideTheWoods": 6429,
+      "placedInsideTheWoodsByType": {
+        "unknown": 79,
+        "conifer": 6350
+      }
+    },
+    "after": {
+      "ground": "grounds/tjusta/ground-v2-9cd072eca85091979c502605ecfe56746045d1b2066b8294ab0232a7eac47e1b.json",
+      "playerPopulationSha256": "e170a4c363e96a518fac7ec8c4314be070dd8ce6e9ad131c5b6b11689cb554af",
+      "decisions": {
+        "add": 22744,
+        "stand": 6418,
+        "hold": 2762,
+        "adjust": 2058,
+        "not-placed": 9,
+        "remove": 1,
+        "retain": 268,
+        "merge": 321
+      },
+      "placedTrees": 25070,
+      "treesBecomeStand": 6418,
+      "ofWhichBesidePlay": 811
+    }
+  },
+  "woodsInBothPlayers": {
+    "note": "Course Doctor reads the union of drawn crown discs on 1 m cells against the laser cover inside each outline, and the 95th percentile of drawn heights against the laser canopy. Tolerances are 10 cover points and the larger of 2 m and 15% of the height. 46 of the 88 woods lie inside the detailed player surface atlas and are drawn by both players. For the other 42 the draw proof has trees in the map only.",
+    "woods": {
+      "total": 88,
+      "inBothPlayers": 46,
+      "mapOnly": 42
+    },
+    "players": [
+      {
+        "player": "Lätt 3D",
+        "before": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 3261,
+          "representatives": 245,
+          "drawnCoverPercent": 84,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -10.58,
+          "woodsWithin10Points": 18,
+          "medianHeightDifferenceMetres": 1.66,
+          "woodsWithHeight": 45,
+          "woodsHeightWithinTolerance": 43
+        },
+        "after": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 105,
+          "representatives": 4377,
+          "drawnCoverPercent": 94.7,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -0.97,
+          "woodsWithin10Points": 43,
+          "medianHeightDifferenceMetres": 0.16,
+          "woodsWithHeight": 45,
+          "woodsHeightWithinTolerance": 42,
+          "outsideTolerance": [
+            "auto-e9647-n1935-01 1763 m2 cover -14.8",
+            "auto-e9647-n1335-02 437 m2 cover -11.8",
+            "auto-e9647-n1335-02 437 m2 height -4.3 of 22.68",
+            "auto-e9647-n1135-01 434 m2 height 8.3 of 15.75",
+            "auto-e9047-n0935-01 49 m2 cover -24.0",
+            "auto-e9447-n0535-02 491 m2 height -5.0 of 18.56"
+          ]
+        }
+      },
+      {
+        "player": "Detaljerad 3D",
+        "before": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 3258,
+          "representatives": 245,
+          "drawnCoverPercent": 83.7,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -10.62,
+          "woodsWithin10Points": 17,
+          "medianHeightDifferenceMetres": 1.65,
+          "woodsWithHeight": 45,
+          "woodsHeightWithinTolerance": 43
+        },
+        "after": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 105,
+          "representatives": 4377,
+          "drawnCoverPercent": 94.6,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -0.97,
+          "woodsWithin10Points": 42,
+          "medianHeightDifferenceMetres": 0.16,
+          "woodsWithHeight": 45,
+          "woodsHeightWithinTolerance": 42,
+          "outsideTolerance": [
+            "auto-e9647-n1935-01 1763 m2 cover -16.8",
+            "auto-e9647-n1335-02 437 m2 cover -11.8",
+            "auto-e9647-n1335-02 437 m2 height -4.3 of 22.68",
+            "auto-e9647-n1135-01 434 m2 height 8.3 of 15.75",
+            "auto-e9047-n0935-01 49 m2 cover -24.0",
+            "auto-e9447-n0535-02 491 m2 height -5.0 of 18.56",
+            "auto-e8847-n0335-03 1216 m2 cover -12.7"
+          ]
+        }
+      },
+      {
+        "player": "Detaljerad 3D, low quality",
+        "before": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 2164,
+          "representatives": 245,
+          "drawnCoverPercent": 60.2,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -30.44,
+          "woodsWithin10Points": 0,
+          "medianHeightDifferenceMetres": 1.56,
+          "woodsWithHeight": 44,
+          "woodsHeightWithinTolerance": 42
+        },
+        "after": {
+          "woods": 46,
+          "areaHa": 11.86,
+          "individuals": 69,
+          "representatives": 4376,
+          "drawnCoverPercent": 93.4,
+          "laserCoverPercent": 93.8,
+          "medianCoverDifferencePoints": -2.03,
+          "woodsWithin10Points": 38,
+          "medianHeightDifferenceMetres": 0.14,
+          "woodsWithHeight": 44,
+          "woodsHeightWithinTolerance": 41,
+          "outsideTolerance": [
+            "auto-e9647-n1935-01 1763 m2 cover -20.1",
+            "auto-e9647-n1735-01 1179 m2 cover -12.8",
+            "auto-e9647-n1535-01 254 m2 cover -13.6",
+            "auto-e9647-n1335-02 437 m2 cover -20.2",
+            "auto-e9647-n1335-02 437 m2 height -4.3 of 22.68",
+            "auto-e9647-n1135-01 434 m2 cover -13.9",
+            "auto-e9647-n1135-01 434 m2 height -6.9 of 15.75",
+            "auto-e8647-n0935-03 24 m2 cover -50.0",
+            "auto-e9047-n0935-01 49 m2 cover -24.0",
+            "auto-e9447-n0535-02 491 m2 height -5.0 of 18.56",
+            "auto-e8847-n0335-03 1216 m2 cover -14.5"
+          ]
+        }
+      },
+      {
+        "player": "Lätt 3D, woods outside the detailed atlas",
+        "before": {
+          "woods": 42,
+          "areaHa": 10.64,
+          "individuals": 3160,
+          "representatives": 0,
+          "drawnCoverPercent": 84.2,
+          "laserCoverPercent": 95.5,
+          "medianCoverDifferencePoints": -11.24,
+          "woodsWithin10Points": 13,
+          "medianHeightDifferenceMetres": 1.51,
+          "woodsWithHeight": 42,
+          "woodsHeightWithinTolerance": 39
+        },
+        "after": {
+          "woods": 42,
+          "areaHa": 10.64,
+          "individuals": 90,
+          "representatives": 4446,
+          "drawnCoverPercent": 95.6,
+          "laserCoverPercent": 95.5,
+          "medianCoverDifferencePoints": -0.88,
+          "woodsWithin10Points": 35,
+          "medianHeightDifferenceMetres": -0.4,
+          "woodsWithHeight": 41,
+          "woodsHeightWithinTolerance": 33,
+          "outsideTolerance": [
+            "auto-e8247-n2135-01 180 m2 cover -40.3",
+            "auto-e8247-n2135-01 180 m2 height -4.2 of 12.99",
+            "auto-e8247-n2135-02 138 m2 height -3.3 of 11.93",
+            "auto-e9847-n1535-04 213 m2 cover -10.3",
+            "auto-e0047-n1535-02 54 m2 cover -10.2",
+            "auto-e0047-n1335-01 31 m2 cover 17.0",
+            "auto-e9847-n1135-01 304 m2 height -2.7 of 9.71",
+            "auto-e9847-n1135-02 126 m2 height -5.0 of 21.2",
+            "auto-e9847-n0935-02 421 m2 cover -13.7",
+            "auto-e9847-n0935-02 421 m2 height 2.2 of 13.63",
+            "auto-e9847-n0935-03 1735 m2 height -2.1 of 13.74",
+            "auto-e9847-n0735-01 139 m2 height -3.0 of 19.57",
+            "auto-e8047-n0167-01 133 m2 cover -15.8",
+            "auto-e8047-n0167-01 133 m2 height -4.1 of 24.57",
+            "auto-e8847-n0167-02 862 m2 cover -18.6"
+          ]
+        }
+      }
+    ]
+  },
+  "controls": {
+    "tjustaLandmarks": {
+      "before": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      },
+      "after": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      }
+    },
+    "reviewedOpenings": {
+      "before": [
+        "detailed h10-stack-northwest: flagged",
+        "map h10-stack-northwest: flagged",
+        "detailedLow h10-stack-northwest: flagged",
+        "detailed h10-stack-west-diagonal: flagged",
+        "map h10-stack-west-diagonal: flagged"
+      ],
+      "after": [
+        "detailed h10-stack-northwest: flagged",
+        "map h10-stack-northwest: flagged",
+        "detailedLow h10-stack-northwest: flagged",
+        "detailed h10-stack-west-diagonal: flagged",
+        "map h10-stack-west-diagonal: flagged"
+      ],
+      "unchanged": true
+    }
+  },
+  "developmentScores": {
+    "note": "The 14 development plots under the adopted most-pairs rule, with each zone applied after pairing. Both players give the same counts. Logged ground is closed canopy on the 2021 laser that the June 2025 photo does not show green. It also takes in some dark conifer groups.",
+    "wholePopulationRecordedRule": {
+      "before": {
+        "matched": 204,
+        "extra": 41,
+        "missed": 26,
+        "precision": 0.833,
+        "recall": 0.887
+      },
+      "after": {
+        "matched": 200,
+        "extra": 49,
+        "missed": 30,
+        "precision": 0.803,
+        "recall": 0.87
+      }
+    },
+    "before": {
+      "all": {
+        "matched": 208,
+        "extra": 36,
+        "missed": 22,
+        "precision": 0.852,
+        "recall": 0.904
+      },
+      "besidePlay": {
+        "matched": 91,
+        "extra": 10,
+        "missed": 6,
+        "precision": 0.901,
+        "recall": 0.938
+      },
+      "inWood": {
+        "matched": 30,
+        "extra": 5,
+        "missed": 1,
+        "precision": 0.857,
+        "recall": 0.968
+      },
+      "outsideWood": {
+        "matched": 178,
+        "extra": 31,
+        "missed": 21,
+        "precision": 0.852,
+        "recall": 0.894
+      },
+      "loggedGround": {
+        "matched": 47,
+        "extra": 12,
+        "missed": 12,
+        "precision": 0.797,
+        "recall": 0.797
+      },
+      "outsideWoodAndLogged": {
+        "matched": 131,
+        "extra": 19,
+        "missed": 9,
+        "precision": 0.873,
+        "recall": 0.936
+      },
+      "besidePlayOutsideWoodAndLogged": {
+        "matched": 85,
+        "extra": 8,
+        "missed": 5,
+        "precision": 0.914,
+        "recall": 0.944
+      }
+    },
+    "after": {
+      "all": {
+        "matched": 205,
+        "extra": 44,
+        "missed": 25,
+        "precision": 0.823,
+        "recall": 0.891
+      },
+      "besidePlay": {
+        "matched": 91,
+        "extra": 10,
+        "missed": 6,
+        "precision": 0.901,
+        "recall": 0.938
+      },
+      "inWood": {
+        "matched": 28,
+        "extra": 13,
+        "missed": 3,
+        "precision": 0.683,
+        "recall": 0.903
+      },
+      "outsideWood": {
+        "matched": 177,
+        "extra": 31,
+        "missed": 22,
+        "precision": 0.851,
+        "recall": 0.889
+      },
+      "loggedGround": {
+        "matched": 47,
+        "extra": 12,
+        "missed": 12,
+        "precision": 0.797,
+        "recall": 0.797
+      },
+      "outsideWoodAndLogged": {
+        "matched": 130,
+        "extra": 19,
+        "missed": 10,
+        "precision": 0.872,
+        "recall": 0.929
+      },
+      "besidePlayOutsideWoodAndLogged": {
+        "matched": 85,
+        "extra": 8,
+        "missed": 5,
+        "precision": 0.914,
+        "recall": 0.944
+      }
+    },
+    "onLoggedGround": {
+      "placedTrees": 2383,
+      "besidePlay": 602,
+      "alreadyHeld": 1756
+    }
+  },
+  "photoTestSensitivity": {
+    "note": "Scored only, on the population before the trial. The built trial uses green alone at a half share. Counting shadowed pixels as canopy closes the holes the green test leaves in dark conifer stands and still leaves the thinned and felled plots out. These variants were tried after the scores were seen.",
+    "greenOnlyHalf": {
+      "woodHa": 22.6,
+      "plots": {
+        "closed-west": 0.34,
+        "thinned": 0,
+        "felled": 0,
+        "standing-east": 0.51
+      },
+      "scores": {
+        "inWood": {
+          "matched": 30,
+          "extra": 5,
+          "missed": 1,
+          "precision": 0.857,
+          "recall": 0.968
+        },
+        "outsideWood": {
+          "matched": 178,
+          "extra": 31,
+          "missed": 21,
+          "precision": 0.852,
+          "recall": 0.894
+        },
+        "outsideWoodAndLogged": {
+          "matched": 131,
+          "extra": 19,
+          "missed": 9,
+          "precision": 0.873,
+          "recall": 0.936
+        },
+        "besidePlayOutsideWoodAndLogged": {
+          "matched": 85,
+          "extra": 8,
+          "missed": 5,
+          "precision": 0.914,
+          "recall": 0.944
+        }
+      }
+    },
+    "variants": [
+      {
+        "juneShare": 0.6,
+        "shadowCountsAsCanopy": true,
+        "woodHa": 27,
+        "handInsideAutomaticShare": 0.997,
+        "courseFacingEdgeMedianMetres": 6.4,
+        "plots": {
+          "closed-west": 0.97,
+          "thinned": 0,
+          "felled": 0,
+          "standing-east": 0.93
+        },
+        "scores": {
+          "inWood": {
+            "matched": 67,
+            "extra": 15,
+            "missed": 4,
+            "precision": 0.817,
+            "recall": 0.944
+          },
+          "outsideWood": {
+            "matched": 141,
+            "extra": 21,
+            "missed": 18,
+            "precision": 0.87,
+            "recall": 0.887
+          },
+          "outsideWoodAndLogged": {
+            "matched": 102,
+            "extra": 11,
+            "missed": 7,
+            "precision": 0.903,
+            "recall": 0.936
+          },
+          "besidePlayOutsideWoodAndLogged": {
+            "matched": 85,
+            "extra": 8,
+            "missed": 5,
+            "precision": 0.914,
+            "recall": 0.944
+          }
+        }
+      },
+      {
+        "juneShare": 0.7,
+        "shadowCountsAsCanopy": true,
+        "woodHa": 24.9,
+        "handInsideAutomaticShare": 0.992,
+        "courseFacingEdgeMedianMetres": 3.6,
+        "plots": {
+          "closed-west": 0.44,
+          "thinned": 0,
+          "felled": 0,
+          "standing-east": 0.77
+        },
+        "scores": {
+          "inWood": {
+            "matched": 41,
+            "extra": 10,
+            "missed": 4,
+            "precision": 0.804,
+            "recall": 0.911
+          },
+          "outsideWood": {
+            "matched": 167,
+            "extra": 26,
+            "missed": 18,
+            "precision": 0.865,
+            "recall": 0.903
+          },
+          "outsideWoodAndLogged": {
+            "matched": 122,
+            "extra": 15,
+            "missed": 6,
+            "precision": 0.891,
+            "recall": 0.953
+          },
+          "besidePlayOutsideWoodAndLogged": {
+            "matched": 85,
+            "extra": 8,
+            "missed": 5,
+            "precision": 0.914,
+            "recall": 0.944
+          }
+        }
+      }
+    ]
+  },
+  "views": {
+    "image": "docs/courses/images/tjusta-woodland-outline-views.jpg",
+    "map": "docs/courses/images/tjusta-woodland-outline-map.jpg",
+    "cameras": "Three matched cameras over hole 9 in each player, before and after, with no page errors."
+  },
+  "limits": [
+    "The outlines were not blind-reviewed and no fresh plot was marked.",
+    "The green test leaves standing dark conifer groups out of the woods. They stay individually placed trees.",
+    "The laser is from April 2021. A wood felled after June 2025 would still be drawn.",
+    "Inside a wood the players draw representative trees at the measured cover and height, not each measured tree."
+  ],
+  "release": {
+    "allowed": false,
+    "requiredPrecision": 0.9,
+    "requiredRecall": 0.9,
+    "freshQualificationUsed": false
+  }
+}

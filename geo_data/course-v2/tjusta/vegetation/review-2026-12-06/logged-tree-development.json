@@ -1,0 +1,618 @@
+{
+  "scope": "Development only. Four individual removals on logged ground. All comparisons use the existing 14 calibration plots. No fresh qualification sample was scored.",
+  "placementSource": {
+    "holdReview": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/hold-review.json",
+    "sha256": "c7d619a35a1562e3cfde0ed4d8cc9a7deec088f514e0cfe564d431832d934168",
+    "woodland": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-near-singles-r2.json",
+    "woodlandSha256": "73f734e71a5e67afe342c0ebe1cb57f0da1cc744f41c3a69709d509fe1c849d4"
+  },
+  "population": [
+    {
+      "name": "before",
+      "ground": "grounds/tjusta/ground-v2-48b5dbfcb09a35ec6f3a7094d52baf66995a0389295149afa90daf9022fc3b1c.json",
+      "playerPopulationSha256": "88d055642f11362dc965f47c22bef51d0429b7a60635c6d644c92bbe79f553fb",
+      "players": {
+        "player-map:tjusta": {
+          "matched": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        },
+        "player-detailed:tjusta": {
+          "matched": 204,
+          "extra": 47,
+          "missed": 26,
+          "precision": 0.813,
+          "recall": 0.887
+        }
+      },
+      "focusPlots": [
+        {
+          "plot": "closed-west",
+          "matched": 38,
+          "extra": 13,
+          "missed": 3
+        },
+        {
+          "plot": "thinned",
+          "matched": 21,
+          "extra": 9,
+          "missed": 5
+        },
+        {
+          "plot": "felled",
+          "matched": 22,
+          "extra": 6,
+          "missed": 8
+        }
+      ]
+    },
+    {
+      "name": "rejectedStand",
+      "ground": "grounds/tjusta/ground-v2-17dac45bdfaf91702000c1ba32b349200c6c296034b4f3346ac842144a62eecf.json",
+      "playerPopulationSha256": "377fefd53255f62df28a3766aca22addec68c27c97969034df589d93154dc00b",
+      "players": {
+        "player-map:tjusta": {
+          "matched": 202,
+          "extra": 53,
+          "missed": 28,
+          "precision": 0.792,
+          "recall": 0.878
+        },
+        "player-detailed:tjusta": {
+          "matched": 202,
+          "extra": 53,
+          "missed": 28,
+          "precision": 0.792,
+          "recall": 0.878
+        }
+      },
+      "focusPlots": [
+        {
+          "plot": "closed-west",
+          "matched": 36,
+          "extra": 19,
+          "missed": 5
+        },
+        {
+          "plot": "thinned",
+          "matched": 21,
+          "extra": 9,
+          "missed": 5
+        },
+        {
+          "plot": "felled",
+          "matched": 22,
+          "extra": 6,
+          "missed": 8
+        }
+      ]
+    },
+    {
+      "name": "retained",
+      "ground": "grounds/tjusta/ground-v2-e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c.json",
+      "playerPopulationSha256": "969bc212622d95aed5733368be51ed0a5a2ff6b92834ba270ccb7b63acd5fd39",
+      "players": {
+        "player-map:tjusta": {
+          "matched": 203,
+          "extra": 44,
+          "missed": 27,
+          "precision": 0.822,
+          "recall": 0.883
+        },
+        "player-detailed:tjusta": {
+          "matched": 203,
+          "extra": 44,
+          "missed": 27,
+          "precision": 0.822,
+          "recall": 0.883
+        }
+      },
+      "focusPlots": [
+        {
+          "plot": "closed-west",
+          "matched": 38,
+          "extra": 13,
+          "missed": 3
+        },
+        {
+          "plot": "thinned",
+          "matched": 21,
+          "extra": 8,
+          "missed": 5
+        },
+        {
+          "plot": "felled",
+          "matched": 21,
+          "extra": 4,
+          "missed": 9
+        }
+      ]
+    }
+  ],
+  "nearPlay": {
+    "radiusMetres": 90,
+    "rule": "Filter reference and drawn centres by the existing hole and practice geometry before applying the same one-to-one matcher.",
+    "comparison": {
+      "near-singles": {
+        "player-map:tjusta": {
+          "matched": 90,
+          "extra": 17,
+          "missed": 7,
+          "precision": 0.841,
+          "recall": 0.928
+        },
+        "player-detailed:tjusta": {
+          "matched": 90,
+          "extra": 17,
+          "missed": 7,
+          "precision": 0.841,
+          "recall": 0.928
+        }
+      },
+      "three-confirmed-logging": {
+        "player-map:tjusta": {
+          "matched": 90,
+          "extra": 16,
+          "missed": 7,
+          "precision": 0.849,
+          "recall": 0.928
+        },
+        "player-detailed:tjusta": {
+          "matched": 90,
+          "extra": 16,
+          "missed": 7,
+          "precision": 0.849,
+          "recall": 0.928
+        }
+      }
+    }
+  },
+  "removed": [
+    {
+      "id": "tree-tjusta-010665",
+      "segmentId": 1778,
+      "readings": [
+        {
+          "date": "2021-04-18",
+          "cells": 31,
+          "vegetated": 31,
+          "registration": [
+            "measured"
+          ]
+        },
+        {
+          "date": "2025-06-14",
+          "cells": 31,
+          "vegetated": 0,
+          "registration": [
+            "filled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree-tjusta-011933",
+      "segmentId": 3530,
+      "readings": [
+        {
+          "date": "2021-04-18",
+          "cells": 39,
+          "vegetated": 39,
+          "registration": [
+            "measured"
+          ]
+        },
+        {
+          "date": "2025-06-14",
+          "cells": 39,
+          "vegetated": 2,
+          "registration": [
+            "filled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree-tjusta-010319",
+      "segmentId": 1347,
+      "readings": [
+        {
+          "date": "2021-04-18",
+          "cells": 33,
+          "vegetated": 33,
+          "registration": [
+            "measured"
+          ]
+        },
+        {
+          "date": "2025-06-14",
+          "cells": 33,
+          "vegetated": 0,
+          "registration": [
+            "measured"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree-tjusta-013256",
+      "segmentId": 5344,
+      "readings": [
+        {
+          "date": "2021-04-18",
+          "cells": 41,
+          "vegetated": 41,
+          "registration": [
+            "measured"
+          ]
+        },
+        {
+          "date": "2025-06-14",
+          "cells": 41,
+          "vegetated": 0,
+          "registration": [
+            "filled"
+          ]
+        }
+      ]
+    }
+  ],
+  "standTrial": {
+    "site": "h09-west-closed-shoulder",
+    "areaM2": 877,
+    "fullDetailCoverPercent": [
+      85.18,
+      95.21
+    ],
+    "individuals": [
+      32,
+      2
+    ],
+    "representatives": [
+      0,
+      33
+    ],
+    "outcome": "Excluded from the retained population. Increased cover added positional errors on the development plots. The existing 6194 m² stand above the access road remains in both players."
+  },
+  "openings": [
+    {
+      "feature": "h10-south-timber",
+      "byMode": {
+        "map": {
+          "sampledAreaM2": 9.125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            86.99
+          ]
+        },
+        "detailed": {
+          "sampledAreaM2": 9.125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            86.99
+          ]
+        },
+        "detailedLow": {
+          "sampledAreaM2": 9.125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            93.84,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "feature": "h10-stack-northwest",
+      "byMode": {
+        "map": {
+          "sampledAreaM2": 3.375,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            100
+          ]
+        },
+        "detailed": {
+          "sampledAreaM2": 3.375,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            100
+          ]
+        },
+        "detailedLow": {
+          "sampledAreaM2": 3.375,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "feature": "h10-stack-west-diagonal",
+      "byMode": {
+        "map": {
+          "sampledAreaM2": 1.8125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            100
+          ]
+        },
+        "detailed": {
+          "sampledAreaM2": 1.8125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            100,
+            100
+          ]
+        },
+        "detailedLow": {
+          "sampledAreaM2": 1.8125,
+          "trunksBefore": 0,
+          "trunksAfter": 0,
+          "projectedCoverPercent": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "landmarks": {
+    "tjusta": {
+      "detailed": {
+        "checked": 9,
+        "failed": []
+      },
+      "map": {
+        "checked": 9,
+        "failed": []
+      }
+    }
+  },
+  "broHofControls": [
+    {
+      "id": "tree-bro-hof-016671",
+      "kind": "car-park tree",
+      "photos": [
+        {
+          "date": "2021-04-16",
+          "pixelsSha256": "d2c9261ac7d1610202c405501a352b8e661f7e473b4e44ea16a974ed1bc9fd42",
+          "fieldSha256": "14c9e53e3ccdc2911b40e4abaab2c130761e960a31bd7b3542897dcd9dd1f43b"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "d0215663b60651467b71e421a9652db586fddf2f6dd62d6bb4a579f22bef2088",
+          "fieldSha256": "efb639a9de23770abe23c304212ea3651f697ff26df0a16096c758919c9874ca"
+        }
+      ],
+      "patchSha256": "921c88de1166dc1ab27f82580f4d1f94030137fe8f65d82594ae8beaa405eb64",
+      "upperCells": 9,
+      "vegetated": [
+        0,
+        9
+      ],
+      "treesWithin2mInBothRoutingsAndBothPlayers": 1
+    },
+    {
+      "id": "tree-bro-hof-016557",
+      "kind": "lamp post",
+      "photos": [
+        {
+          "date": "2021-04-16",
+          "pixelsSha256": "b9f639214cd909cf38516cdf967a3871814f3e04aeb0d6213970bb25b6724aba",
+          "fieldSha256": "14c9e53e3ccdc2911b40e4abaab2c130761e960a31bd7b3542897dcd9dd1f43b"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "2c2dc837fdfeaa7744e5f485310dd2bb88fc7127f66da48f4a831f38b836ffbe",
+          "fieldSha256": "efb639a9de23770abe23c304212ea3651f697ff26df0a16096c758919c9874ca"
+        }
+      ],
+      "patchSha256": "aa084c089665bfff07a6c8e1935866f1731365a86e39e993c0846d0067bcd947",
+      "upperCells": 2,
+      "vegetated": [
+        1,
+        0
+      ],
+      "treesWithin2mInBothRoutingsAndBothPlayers": 0
+    },
+    {
+      "id": "tree-bro-hof-014605",
+      "kind": "lamp post",
+      "photos": [
+        {
+          "date": "2021-04-16",
+          "pixelsSha256": "5676f3c5a929bc2f9b73e9152cae01e93f3a9f5a20c1b132e687c4640a143e2f",
+          "fieldSha256": "14c9e53e3ccdc2911b40e4abaab2c130761e960a31bd7b3542897dcd9dd1f43b"
+        },
+        {
+          "date": "2025-06-14",
+          "pixelsSha256": "b4d54f78a75063af1eb2c5669d49d0c89de86dc6f845cff63283ff26f7ec3939",
+          "fieldSha256": "efb639a9de23770abe23c304212ea3651f697ff26df0a16096c758919c9874ca"
+        }
+      ],
+      "patchSha256": "444a1efd9c766ad4b909d0edea37125e599003dcd24c0d7bd1e32e9ccc61a61d",
+      "upperCells": 1,
+      "vegetated": [
+        0,
+        1
+      ],
+      "treesWithin2mInBothRoutingsAndBothPlayers": 0
+    }
+  ],
+  "sourceScreen": {
+    "eligibleIndividualDetectorTreesBesidePlay": 105,
+    "upperVegetationFractionAtMost0_15": [
+      "tree-tjusta-023701",
+      "tree-tjusta-009712",
+      "tree-tjusta-009726",
+      "tree-tjusta-012246",
+      "tree-tjusta-014096",
+      "tree-tjusta-015362",
+      "tree-tjusta-035647"
+    ],
+    "decision": "Diagnostic only. The northern-edge image still shows a crown. On the first tee only one upper cell was available. On the thinned plot the later treetop correction is interpolated, with adjacent surviving canopy."
+  },
+  "nativeHole10": {
+    "before": {
+      "map": {
+        "ground": "ground-v2-48b5dbfcb09a35ec6f3a7094d52baf66995a0389295149afa90daf9022fc3b1c.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "trees": [
+          [
+            668871.93,
+            6611163.96
+          ],
+          [
+            668867.35,
+            6611157.88
+          ]
+        ]
+      },
+      "detailed": {
+        "ground": "ground-v2-48b5dbfcb09a35ec6f3a7094d52baf66995a0389295149afa90daf9022fc3b1c.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "trees": [
+          [
+            668867.35,
+            6611157.88
+          ],
+          [
+            668871.93,
+            6611163.96
+          ]
+        ]
+      }
+    },
+    "after": {
+      "map": {
+        "ground": "ground-v2-e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "trees": [
+          [
+            668867.35,
+            6611157.88
+          ]
+        ]
+      },
+      "detailed": {
+        "ground": "ground-v2-e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c.json",
+        "packSha256": "4dbd5c943958e297fc38898debd385c26e29bdfe82c93b072035798dfa84639a",
+        "trees": [
+          [
+            668867.35,
+            6611157.88
+          ]
+        ]
+      }
+    }
+  },
+  "preBake": {
+    "channelControls": {
+      "checked": [
+        "wet-reach-12-13",
+        "dry-crossing-15",
+        "pond-bank-context",
+        "tee-three-boundary",
+        "fifth-approach-channel",
+        "fifth-northern-crossing",
+        "range-boundary-channel",
+        "fifth-field-pond-margin",
+        "fifth-field-vegetated-channel",
+        "fifth-field-road-verge",
+        "northern-field-crossing",
+        "northern-field-channel",
+        "northern-field-exposed-core",
+        "northern-field-road-verge",
+        "eighth-grassed-crossing",
+        "eighth-vegetated-channel",
+        "fifteenth-west-bank",
+        "fifteenth-west-grassed-tip",
+        "fifteenth-east-grassed-lip",
+        "fifteenth-east-bank"
+      ],
+      "errors": []
+    },
+    "buildingErrors": [],
+    "facilities": 7,
+    "facilityAsset": "models/tjusta/facilities-4b3c0bd2886677f3edf9aaad6980139558fd0fd7e74e8c09a9f9e40afbac9da6.glb",
+    "blockingErrors": [
+      "tjusta: published detailed water preparation missing",
+      "tjusta: missing detailed water preparation without a matching newly validated pack and ground"
+    ]
+  },
+  "admission": {
+    "eligible": false,
+    "minimumPrecisionAndRecall": 0.9,
+    "reason": "Development precision is below the admission target both near play and across the full plots. Fresh independent qualification, final Tjusta GPU bake and blind visual release remain outstanding."
+  },
+  "hole11PlayingView": {
+    "earlierCanopy": {
+      "source": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "flight": "2023-05-10T08:14:19Z",
+      "finding": "The standing canopy on the thinned development plot predates the opening seen in June 2025."
+    },
+    "field": {
+      "creator": "StefanosGolf",
+      "published": "2025-11-16",
+      "captureDate": "unverified",
+      "url": "https://www.youtube.com/watch?v=2H3m1FarwVI&t=350s",
+      "observations": [
+        {
+          "seconds": 320,
+          "view": "From the rough toward the surviving stand. Daylight is visible between trunks."
+        },
+        {
+          "seconds": 350,
+          "view": "The flag reads 11. Tall trunks frame the green with open space underneath and between crowns."
+        }
+      ]
+    },
+    "native": {
+      "ground": "e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c",
+      "detailed": {
+        "eyeEpsg3006": [
+          668695.3,
+          6610696.5
+        ],
+        "heightAboveGroundMetres": 1.7,
+        "towardEpsg3006": [
+          668708.8,
+          6610721.7
+        ],
+        "localEye": [
+          -435.1999999999535,
+          18.420000000006986,
+          554
+        ]
+      },
+      "map": {
+        "view": "Green, through the player menu",
+        "localEye": [
+          -433.9709771208038,
+          28.004683173936964,
+          497.1775766745847
+        ]
+      }
+    },
+    "result": "The detailed camera shows foliage extending low in front of the green-side stand. The field camera has an unknown pose and the visible stand is more open between trunks. The native map view shows the placement around the green. Use the exposed edge and sightline for review. Individual trees deep in the stand cannot be identified from the footage."
+  }
+}

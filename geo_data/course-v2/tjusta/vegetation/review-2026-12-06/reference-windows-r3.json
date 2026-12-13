@@ -1,0 +1,539 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "round": "r3",
+ "matchingRule": {
+  "declaredBeforeScoring": true,
+  "radiusMetres": 4,
+  "pairing": "most-pairs",
+  "woods": "as-canopy",
+  "canopyPassFraction": 0.9,
+  "assignment": "most pairs, one-to-one within the radius; canopy the readers agreed on is judged as canopy"
+ },
+ "minimumScoredHeightMetres": 3,
+ "uncertainGround": {
+  "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/uncertain-ground-r3.json",
+  "sha256": "4842524dc9cb228e9d28c7b52b3364989b6b039ce1f542d08a5cf7e6e0db3d81"
+ },
+ "selection": "All 22 plots of round two are training only. Fifteen fresh 40 m squares within 70 m of a hole line were drawn once by a seeded rule written down beforehand (private fresh-2026-12-12/WINDOWS-RULE.md: a 40 m lattice, 30 m clear of every earlier plot, 4 m clear of every box a person or reader examined, under half uncertain ground, at least three laser tops; ten free-standing, three edge and two closed-canopy squares, at most two a hole). No candidate table, game draw or screen reading was read for the draw, and no photo or game picture of the squares was looked at before it.",
+ "windows": [
+  {
+   "id": "farm",
+   "role": "calibration",
+   "holes": [
+    "tjusta/9"
+   ],
+   "bbox": [
+    669146.5,
+    6611254.5,
+    669186.5,
+    6611294.5
+   ],
+   "setting": "farm"
+  },
+  {
+   "id": "south-group",
+   "role": "calibration",
+   "holes": [
+    "tjusta/13"
+   ],
+   "bbox": [
+    668558.5,
+    6610456.5,
+    668603.5,
+    6610501.5
+   ],
+   "setting": "south group"
+  },
+  {
+   "id": "rough-hedge",
+   "role": "calibration",
+   "holes": [
+    "tjusta/14"
+   ],
+   "bbox": [
+    669333.5,
+    6610543.5,
+    669378.5,
+    6610581.5
+   ],
+   "setting": "rough hedge"
+  },
+  {
+   "id": "planting",
+   "role": "calibration",
+   "holes": [
+    "tjusta/12"
+   ],
+   "bbox": [
+    668535.5,
+    6610670.5,
+    668578.5,
+    6610712.5
+   ],
+   "setting": "planting"
+  },
+  {
+   "id": "road",
+   "role": "calibration",
+   "holes": [
+    "tjusta/4"
+   ],
+   "bbox": [
+    669534.5,
+    6611628.5,
+    669577.5,
+    6611664.5
+   ],
+   "setting": "road"
+  },
+  {
+   "id": "mixed",
+   "role": "calibration",
+   "holes": [
+    "tjusta/7"
+   ],
+   "bbox": [
+    669239.5,
+    6611054.5,
+    669279.5,
+    6611094.5
+   ],
+   "setting": "mixed"
+  },
+  {
+   "id": "north-edge",
+   "role": "calibration",
+   "holes": [
+    "tjusta/3"
+   ],
+   "bbox": [
+    669628.5,
+    6612070.5,
+    669670.5,
+    6612112.5
+   ],
+   "setting": "north edge"
+  },
+  {
+   "id": "east-edge",
+   "role": "calibration",
+   "holes": [
+    "tjusta/5"
+   ],
+   "bbox": [
+    669552.5,
+    6611475.5,
+    669592.5,
+    6611515.5
+   ],
+   "setting": "east edge"
+  },
+  {
+   "id": "closed-west",
+   "role": "calibration",
+   "holes": [
+    "tjusta/9"
+   ],
+   "bbox": [
+    668933.5,
+    6611049.5,
+    668973.5,
+    6611089.5
+   ],
+   "setting": "closed west"
+  },
+  {
+   "id": "thinned",
+   "role": "calibration",
+   "holes": [
+    "tjusta/11"
+   ],
+   "bbox": [
+    668741.5,
+    6610756.5,
+    668783.5,
+    6610799.5
+   ],
+   "setting": "thinned"
+  },
+  {
+   "id": "felled",
+   "role": "calibration",
+   "holes": [
+    "tjusta/10"
+   ],
+   "bbox": [
+    668839.5,
+    6611155.5,
+    668880.5,
+    6611195.5
+   ],
+   "setting": "felled"
+  },
+  {
+   "id": "first-tee",
+   "role": "calibration",
+   "holes": [
+    "tjusta/1"
+   ],
+   "bbox": [
+    669106.5,
+    6611541.5,
+    669134.5,
+    6611606.5
+   ],
+   "setting": "first tee"
+  },
+  {
+   "id": "open-grass",
+   "role": "calibration",
+   "holes": [
+    "tjusta/13"
+   ],
+   "bbox": [
+    668513.5,
+    6610450.5,
+    668547.5,
+    6610482.5
+   ],
+   "setting": "open grass"
+  },
+  {
+   "id": "standing-east",
+   "role": "calibration",
+   "holes": [
+    "tjusta/11"
+   ],
+   "bbox": [
+    668772.5,
+    6610957.5,
+    668801.5,
+    6610998.5
+   ],
+   "setting": "standing east"
+  },
+  {
+   "id": "north-stand",
+   "role": "calibration",
+   "holes": [
+    "tjusta/2"
+   ],
+   "bbox": [
+    669420,
+    6611769.5,
+    669453,
+    6611807.5
+   ],
+   "setting": "north stand"
+  },
+  {
+   "id": "range-side",
+   "role": "calibration",
+   "holes": [
+    "tjusta/6"
+   ],
+   "bbox": [
+    669353,
+    6611156,
+    669390,
+    6611191
+   ],
+   "setting": "range side"
+  },
+  {
+   "id": "gully",
+   "role": "calibration",
+   "holes": [
+    "tjusta/8"
+   ],
+   "bbox": [
+    669166,
+    6610635,
+    669217,
+    6610674
+   ],
+   "setting": "gully"
+  },
+  {
+   "id": "east-canopy",
+   "role": "calibration",
+   "holes": [
+    "tjusta/16"
+   ],
+   "bbox": [
+    669221.5,
+    6611134.5,
+    669261.5,
+    6611174.5
+   ],
+   "setting": "east canopy"
+  },
+  {
+   "id": "practice-yard",
+   "role": "calibration",
+   "holes": [
+    "tjusta/18"
+   ],
+   "bbox": [
+    669153,
+    6611351,
+    669198,
+    6611384
+   ],
+   "setting": "practice yard"
+  },
+  {
+   "id": "open-tee",
+   "role": "calibration",
+   "holes": [
+    "tjusta/17"
+   ],
+   "bbox": [
+    669399.5,
+    6611394.5,
+    669433.5,
+    6611426.5
+   ],
+   "setting": "open tee"
+  },
+  {
+   "id": "closed-eighth",
+   "role": "calibration",
+   "holes": [
+    "tjusta/8"
+   ],
+   "bbox": [
+    669116.5,
+    6610739.5,
+    669152.5,
+    6610775.5
+   ],
+   "setting": "closed eighth"
+  },
+  {
+   "id": "meadow-copse",
+   "role": "calibration",
+   "holes": [
+    "tjusta/15"
+   ],
+   "bbox": [
+    669243.5,
+    6610820.5,
+    669275.5,
+    6610854.5
+   ],
+   "setting": "meadow copse"
+  },
+  {
+   "id": "f01",
+   "role": "unseen",
+   "bbox": [
+    669346.5,
+    6611026.5,
+    669386.5,
+    6611066.5
+   ],
+   "holes": [
+    "tjusta/7"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 4 laser tops of 3 m and more (0 isolated, 4 in groups, 0 on edges, 0 in closed canopy), 18.7 m from the line of hole 7."
+  },
+  {
+   "id": "f02",
+   "role": "unseen",
+   "bbox": [
+    669226.5,
+    6611626.5,
+    669266.5,
+    6611666.5
+   ],
+   "holes": [
+    "tjusta/1"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 8 laser tops of 3 m and more (3 isolated, 5 in groups, 0 on edges, 0 in closed canopy), 66.2 m from the line of hole 1."
+  },
+  {
+   "id": "f03",
+   "role": "unseen",
+   "bbox": [
+    669426.5,
+    6611546.5,
+    669466.5,
+    6611586.5
+   ],
+   "holes": [
+    "tjusta/18"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 5 laser tops of 3 m and more (1 isolated, 2 in groups, 2 on edges, 0 in closed canopy), 22.5 m from the line of hole 18."
+  },
+  {
+   "id": "f04",
+   "role": "unseen",
+   "bbox": [
+    669346.5,
+    6611626.5,
+    669386.5,
+    6611666.5
+   ],
+   "holes": [
+    "tjusta/1"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 12 laser tops of 3 m and more (4 isolated, 7 in groups, 1 on edges, 0 in closed canopy), 46.9 m from the line of hole 1."
+  },
+  {
+   "id": "f05",
+   "role": "unseen",
+   "bbox": [
+    668746.5,
+    6610426.5,
+    668786.5,
+    6610466.5
+   ],
+   "holes": [
+    "tjusta/13"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 3 laser tops of 3 m and more (3 isolated, 0 in groups, 0 on edges, 0 in closed canopy), 53.7 m from the line of hole 13."
+  },
+  {
+   "id": "f06",
+   "role": "unseen",
+   "bbox": [
+    669186.5,
+    6610546.5,
+    669226.5,
+    6610586.5
+   ],
+   "holes": [
+    "tjusta/14"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 5 laser tops of 3 m and more (5 isolated, 0 in groups, 0 on edges, 0 in closed canopy), 26.4 m from the line of hole 14."
+  },
+  {
+   "id": "f07",
+   "role": "unseen",
+   "bbox": [
+    668666.5,
+    6610466.5,
+    668706.5,
+    6610506.5
+   ],
+   "holes": [
+    "tjusta/13"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 40 laser tops of 3 m and more (2 isolated, 22 in groups, 14 on edges, 2 in closed canopy), 50.5 m from the line of hole 13."
+  },
+  {
+   "id": "f08",
+   "role": "unseen",
+   "bbox": [
+    669386.5,
+    6610626.5,
+    669426.5,
+    6610666.5
+   ],
+   "holes": [
+    "tjusta/8"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 5 laser tops of 3 m and more (5 isolated, 0 in groups, 0 on edges, 0 in closed canopy), 29.8 m from the line of hole 8."
+  },
+  {
+   "id": "f09",
+   "role": "unseen",
+   "bbox": [
+    669306.5,
+    6610906.5,
+    669346.5,
+    6610946.5
+   ],
+   "holes": [
+    "tjusta/7"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 4 laser tops of 3 m and more (4 isolated, 0 in groups, 0 on edges, 0 in closed canopy), 39.8 m from the line of hole 7."
+  },
+  {
+   "id": "f10",
+   "role": "unseen",
+   "bbox": [
+    669386.5,
+    6611226.5,
+    669426.5,
+    6611266.5
+   ],
+   "holes": [
+    "tjusta/6"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum free: 5 laser tops of 3 m and more (5 isolated, 0 in groups, 0 on edges, 0 in closed canopy), 29.4 m from the line of hole 6."
+  },
+  {
+   "id": "f11",
+   "role": "unseen",
+   "bbox": [
+    669426.5,
+    6611066.5,
+    669466.5,
+    6611106.5
+   ],
+   "holes": [
+    "tjusta/6"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum edge: 24 laser tops of 3 m and more (3 isolated, 7 in groups, 10 on edges, 4 in closed canopy), 55.4 m from the line of hole 6."
+  },
+  {
+   "id": "f12",
+   "role": "unseen",
+   "bbox": [
+    669706.5,
+    6611826.5,
+    669746.5,
+    6611866.5
+   ],
+   "holes": [
+    "tjusta/4"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum edge: 41 laser tops of 3 m and more (0 isolated, 8 in groups, 26 on edges, 7 in closed canopy), 56.6 m from the line of hole 4."
+  },
+  {
+   "id": "f13",
+   "role": "unseen",
+   "bbox": [
+    669066.5,
+    6610506.5,
+    669106.5,
+    6610546.5
+   ],
+   "holes": [
+    "tjusta/14"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum edge: 5 laser tops of 3 m and more (0 isolated, 2 in groups, 3 on edges, 0 in closed canopy), 46.9 m from the line of hole 14."
+  },
+  {
+   "id": "f14",
+   "role": "unseen",
+   "bbox": [
+    669026.5,
+    6610746.5,
+    669066.5,
+    6610786.5
+   ],
+   "holes": [
+    "tjusta/8"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum closed: 74 laser tops of 3 m and more (0 isolated, 0 in groups, 22 on edges, 52 in closed canopy), 55 m from the line of hole 8."
+  },
+  {
+   "id": "f15",
+   "role": "unseen",
+   "bbox": [
+    669706.5,
+    6611906.5,
+    669746.5,
+    6611946.5
+   ],
+   "holes": [
+    "tjusta/4"
+   ],
+   "note": "Fresh square drawn by rule (seed 20261216), stratum closed: 51 laser tops of 3 m and more (0 isolated, 6 in groups, 12 on edges, 33 in closed canopy), 53.9 m from the line of hole 4."
+  }
+ ]
+}

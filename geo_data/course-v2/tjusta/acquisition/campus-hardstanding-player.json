@@ -1,0 +1,169 @@
+{
+  "groundId": "tjusta",
+  "source": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-hardstanding.json",
+    "sha256": "ecec212303177db509c2d164a0cd9ceed66463696ae24a8c013d8a175a591653"
+  },
+  "roadControl": {
+    "path": "geo_data/course-v2/tjusta/acquisition/campus-player-review.json",
+    "sha256": "636139cd7fdaa62f8fdc3e4f8d0c24741afbb3b897e808d381be54d478d592af"
+  },
+  "isolatedCourse": {
+    "packSha256": "6f6a0f5826c7328de00736ab94354c996fea26517a2240770071c42ce615c7a6",
+    "courseSha256": "2a6017af2abbed74c88f07c4a4be29c237f5e9618bfdf3d2d4451da7a1eb4867",
+    "groundSha256": "f438075a222f796aca7cdc1637c3932ed5fb7e83a8a3717d9601558be609612a",
+    "build": "Normal layers and course compiler, GPK1 emitter, grid model inventory and v2 fallback binding with the three new yard polygons. Both panels were captured in a fresh local player over the same pack and dated source model."
+  },
+  "cameraSource": "e10cd314d426-JKlqYr/tjusta-site-machine-hall, same recorded site views. Chromium SwiftShader rendered the phone at 412 x 915 CSS pixels and DPR 2, and the Detailed view at 1280 x 720. The earlier full phone image uses the angular road and preceding unsurveyed ground. The intervening road-only comparison is preserved separately.",
+  "phone": {
+    "path": "docs/courses/images/tjusta-campus-yard-map.jpg",
+    "sha256": "b2db7a0fd9409664cd379f86c29ec1b5840db5675d7bd3b405f491fe35b17281",
+    "nativePixels": [
+      824,
+      1830
+    ],
+    "finalCameraEye": [
+      -180.8608451030103,
+      173.2277796689331,
+      -323.6522464095152
+    ],
+    "roadVertices": 71,
+    "hardstandingCount": 3
+  },
+  "detailed": {
+    "path": "docs/courses/images/tjusta-campus-yard-detailed.jpg",
+    "sha256": "9c18b3aad0f75d23ccdcab195a2ad975b8cc39d2351676747d2207166891697b",
+    "nativePixels": [
+      1280,
+      720
+    ],
+    "camera": {
+      "pos": [
+        -58.5,
+        63.3,
+        -99.4
+      ],
+      "look": [
+        -23.6,
+        25.9,
+        -35.5
+      ],
+      "mode": "tee"
+    },
+    "features": [
+      "clubhouse-north-apron",
+      "campus-service-hardstanding",
+      "west-service-apron"
+    ]
+  },
+  "beforePhone": {
+    "path": "docs/courses/images/tjusta-campus-road-old.jpg",
+    "sha256": "3a9d0411bc916d9b447cf0f6a76d3bcd4a579b0592c61b5446d0bd6adf8d7cc5",
+    "nativePixels": [
+      824,
+      1830
+    ]
+  },
+  "observations": "In the new phone view the yard extends around the machine hall. The route and grass islands through the campus remain distinct. Four positive ground samples resolve to the gravel display class (14). All seven exclusions resolve to rough (0), including the machine-hall cutout, western rock and changing bale stacks. The surface class describes the rendering convention for unverified hardstanding material. Ownership and public access remain unverified.",
+  "controlsEPSG3006": [
+    {
+      "name": "clubhouse north access",
+      "point": [
+        669122,
+        6611377
+      ],
+      "expected": "clubhouse-north-apron",
+      "detailedGroundSampleSurface": 14
+    },
+    {
+      "name": "loading apron north of the east hall",
+      "point": [
+        669173,
+        6611351
+      ],
+      "expected": "campus-service-hardstanding",
+      "detailedGroundSampleSurface": 14
+    },
+    {
+      "name": "central open yard",
+      "point": [
+        669127,
+        6611316
+      ],
+      "expected": "campus-service-hardstanding",
+      "detailedGroundSampleSurface": 14
+    },
+    {
+      "name": "west apron",
+      "point": [
+        669061,
+        6611317
+      ],
+      "expected": "west-service-apron",
+      "detailedGroundSampleSurface": 14
+    },
+    {
+      "name": "west rock",
+      "point": [
+        669049,
+        6611287
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "grass above loading area",
+      "point": [
+        669170,
+        6611376
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "grass north of west apron",
+      "point": [
+        669057,
+        6611339
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "tank margin",
+      "point": [
+        669158,
+        6611306
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "bale stacks",
+      "point": [
+        669182,
+        6611282
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "machine hall interior",
+      "point": [
+        669109.23,
+        6611285.33
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    },
+    {
+      "name": "vegetated strip south of east hall",
+      "point": [
+        669178,
+        6611304
+      ],
+      "expected": null,
+      "detailedGroundSampleSurface": 0
+    }
+  ]
+}

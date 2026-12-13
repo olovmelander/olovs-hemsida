@@ -12,11 +12,22 @@ otherwise; nothing is warped to reach a card length.
 """
 import argparse
 import hashlib
+import inspect
 import json
+import os
+import platform
 import math
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
+
+# BLAS reads its thread environment when NumPy/SciPy load. Changing the reduction
+# order after a cold L-BFGS fit moved 19 Tjusta cells across a class threshold
+# and changed the component count at hole 14. Configure the normal CLI before import.
+if __name__ == '__main__':
+    for variable in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'BLIS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+        os.environ[variable] = '1'
 
 import numpy as np
 from rasterio.features import rasterize
@@ -27,7 +38,7 @@ from shapely.ops import substring, unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turf_tracing as tt  # noqa: E402
 
-from fairway_edge_fit import fit_edge, fit_reviewed_outline, seed_hash, validate_decisions, validate_perimeter_comparison
+from fairway_edge_fit import cut_reviewed_terminal, fit_edge, fit_reviewed_outline, match_fairway_footprint, seed_hash, splice_reviewed_outline, validate_decisions, validate_perimeter_comparison
 
 TURF_RES = 0.4
 
@@ -38,6 +49,20 @@ def sha(path):
         for block in iter(lambda: f.read(1 << 20), b''):
             h.update(block)
     return h.hexdigest()
+
+
+def classifier_cache_identity():
+    # Fingerprint only the code involved in classifying pixels. Changes in later
+    # edge fitting, reporting or publishing do not incur a fresh classifier fit.
+    return dict(blasThreads=1, latticeMetres=TURF_RES, system=platform.system(), machine=platform.machine(),
+                versions={name: version(name) for name in ('numpy', 'scipy', 'shapely', 'rasterio')},
+                routines=[hashlib.sha256(inspect.getsource(fn).encode()).hexdigest()
+                          for fn in (train_turf, line_labels, flights_agree)])
+
+
+def labelled_line_inputs(holes):
+    # Hole number and card par select the positive sample strips in line_labels.
+    return [[number, par, list(line.coords)] for number, par, line in holes]
 
 
 def osm_index(path):
@@ -156,12 +181,26 @@ def pad_point(spec, osm):
     return Polygon(spec['ring']).centroid.coords[0]
 
 
+def reviewed_green_ring(g, osm):
+    outline = g['ring']
+    ring = tt.largest(osm[outline.split(':', 1)[1]][1]) if isinstance(outline, str) else Polygon(outline)
+    if 'trainingSeed' in g:
+        seed = g['trainingSeed']
+        if (not isinstance(seed, (tuple, list)) or len(seed) != 2 or
+                any(type(v) not in (int, float) or not math.isfinite(v) for v in seed) or
+                not ring.contains(Point(seed))):
+            raise ValueError(f'green trainingSeed {seed} must be a finite point inside the surveyed ring')
+    return ring
+
+
 def green_point(g, osm):
+    """Return the centre for the turf training line. A new measured perimeter may retain its interior label."""
     if 'seed' in g:
+        if 'trainingSeed' in g:
+            raise ValueError('green trainingSeed belongs to a surveyed ring; a classified green already has a seed')
         return tuple(g['seed'])
-    if isinstance(g['ring'], str):
-        return tt.largest(osm[g['ring'].split(':', 1)[1]][1]).centroid.coords[0]
-    return Polygon(g['ring']).centroid.coords[0]
+    ring = reviewed_green_ring(g, osm)
+    return tuple(g['trainingSeed']) if 'trainingSeed' in g else ring.centroid.coords[0]
 
 
 def decision_holes(courses, osm):
@@ -202,12 +241,12 @@ def trace_course(course, ctx):
     order = [t['id'] for t in card['tees']]
     greens_mask = nd.binary_closing(prob[0] > 0.4, iterations=3)
     features, routes, report = [], [], []
-    greens, pads_by_hole, route_lines = {}, {}, {}
+    greens, green_exclusions, pads_by_hole, route_lines = {}, {}, {}, {}
     for key in sorted(dec['holes'], key=int):
         n, hole = int(key), dec['holes'][key]
         g = hole['green']
         if 'seed' in g:
-            m = nd.binary_fill_holes(component_at(greens_mask, tr, tuple(g['seed'])))
+            m = nd.binary_fill_holes(component_at(greens_mask, tr, green_point(g, osm)))
             m = nd.binary_opening(m, iterations=3)
             start = tt.largest(unary_union(tt.polygon_from_mask(m, tr, 60)).buffer(1.5).buffer(-1.5).buffer(-1).buffer(1))
             src = 'classified-component'
@@ -218,10 +257,9 @@ def trace_course(course, ctx):
             inset = g.get('inset', dec.get('greenInsetMetres', 0))
             if inset:
                 start = tt.largest(start.buffer(-inset)) or start
-        elif isinstance(g['ring'], str):
-            start, src = tt.largest(osm[g['ring'].split(':', 1)[1]][1]), g['ring']
         else:
-            start, src = Polygon(g['ring']), 'reviewed-ring'
+            start = reviewed_green_ring(g, osm)
+            src = g['ring'] if isinstance(g['ring'], str) else 'reviewed-ring'
         reach = g.get('reach', dec.get('greenReachMetres', 3.0) if 'seed' in g else 3.0)
         poly, st = tt.refine_ring(imagery, start, reach, avoid=ctx['bunkerAvoid'], smooth_m=0.8, stiffness=1.0)
         if poly is None or st['dPrime'] < 0.8:
@@ -233,6 +271,16 @@ def trace_course(course, ctx):
         if dec.get('greenOpenMetres'):
             clear = tt.largest(poly.difference(ctx['bunkerAvoid'])) or poly
             poly = tt.largest(clear.buffer(-dec['greenOpenMetres']).buffer(dec['greenOpenMetres'])) or clear
+        # Turf removed by a photographed collar correction is still collar. Hold that outer mowing
+        # boundary for fairway classification and exclusion, independently of the inner putting line.
+        green_exclusions[n] = poly
+        # A local edge correction preserves the existing line of play when its target remains on the green.
+        route_target = poly.centroid if poly.contains(poly.centroid) else poly.representative_point()
+        if 'reviewedArc' in g:
+            poly = reviewed_green_arc(g['reviewedArc'], poly, ctx['config'], ctx['rasterSha'])
+            if not poly.contains(route_target):
+                raise ValueError(f'hole {n}: reviewed green arc removes the existing route target; review the routing')
+            st = {**st, 'reviewedArc': g['reviewedArc']['id']}
         greens[n] = poly
         features.append(tt.feature(f"{course['prefix']}-green-{n:02d}", 'green', poly, hole=n, sourceId=ctx['imageId'], start=src, edge=st))
         report.append(dict(hole=n, kind='green', start=src, area=round(poly.area, 1), **st))
@@ -265,7 +313,7 @@ def trace_course(course, ctx):
             fid = f"{course['prefix']}-tee-{n:02d}-{k}"
             pads.append(dict(id=fid, poly=poly, tees=spec['tees'], src=src, st=st))
         back = next(p for p in pads if order[0] in p['tees'])
-        c = greens[n].centroid if greens[n].contains(greens[n].centroid) else greens[n].representative_point()
+        c = route_target
         route = [(back['poly'].centroid.x, back['poly'].centroid.y), *[tuple(b) for b in hole['bends']], (c.x, c.y)]
         marks = {}
         for p in pads:
@@ -285,7 +333,7 @@ def trace_course(course, ctx):
                        'properties': {'kind': 'hole', 'hole': n, 'par': rows[n]['par'], 'lengthMetres': round(LineString(route).length, 1)},
                        'geometry': {'type': 'LineString', 'coordinates': [[round(x, 2), round(y, 2)] for x, y in route]}})
         pads_by_hole[n], route_lines[n] = pads, LineString(route)
-    return dict(features=features, routes=routes, report=report, greens=greens, pads=pads_by_hole, lines=route_lines, dec=dec)
+    return dict(features=features, routes=routes, report=report, greens=greens, greenExclusions=green_exclusions, pads=pads_by_hole, lines=route_lines, dec=dec)
 
 
 def fairways_by_hole(courses, ctx, mown, greens, reach):
@@ -334,7 +382,7 @@ def assign_fairways(courses, ctx, reach=None):
     prob, tr = ctx['prob'], ctx['tr']
     mown = nd.gaussian_filter(prob[0] + prob[1], 1.2) > 0.5
     # A green is mown whatever its colour says (shade, a dry ridge), so it never opens a hole in its own fairway.
-    greens = unary_union([g.buffer(1.0) for c in courses for g in c['out']['greens'].values()])
+    greens = unary_union([g.buffer(1.0) for c in courses for g in c['out']['greenExclusions'].values()])
     mown |= rasterize([(greens, 1)], out_shape=mown.shape, transform=tr, fill=0, dtype=np.uint8).astype(bool)
     block = unary_union([p['polygon'] for p in ctx['sandKept']] + [ctx['water']] + ctx['fairwayExclude'])
     mown &= ~rasterize([(block, 1)], out_shape=mown.shape, transform=tr, fill=0, dtype=np.uint8).astype(bool)
@@ -381,7 +429,7 @@ def split_fairways(made, images, ctx, courses, opts):
     a point of `keepWhole` ([{at: [E, N], why}]) is a reviewer's decision: it is all fairway, and is not split."""
     opts = dict(opts or {})
     keep_at = [Point(k['at']) for k in opts.pop('keepWhole', [])]
-    pads = unary_union([g.buffer(6) for c in courses for g in c['out']['greens'].values()]
+    pads = unary_union([g.buffer(6) for c in courses for g in c['out']['greenExclusions'].values()]
                        + [p['poly'].buffer(4) for c in courses for ps in c['out']['pads'].values() for p in ps])
     holes = {}
     for c, hn, poly, st in made:
@@ -424,6 +472,59 @@ def snap_fairways(made, images, ids, edge, ctx):
     return out
 
 
+def check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, subject):
+    """Both dated source bytes and the original rounded component must still identify this observation."""
+    if review.get('seedSha256') != seed_hash(extracted):
+        raise ValueError(f'{subject}: the extracted seed changed')
+    primary = review.get('primary', {})
+    if (primary.get('captured') != cfg['imagery'].get('captured') or not primary.get('tile')
+            or not raster_sha.get(primary['tile']) or raster_sha[primary['tile']] != primary.get('sha256')):
+        raise ValueError(f'{subject}: the primary photo changed')
+    comparison = review.get('comparison', {})
+    flights = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+    matches = {p for flight in flights if flight.get('captured') == comparison.get('captured')
+               for p in flight.get('rasters', []) if Path(p).name == comparison.get('tile')}
+    if (not comparison.get('captured') or comparison['captured'] == primary['captured']
+            or not any(sha(p) == comparison.get('sha256') for p in matches)):
+        raise ValueError(f'{subject}: the independent comparison photo changed')
+
+def reviewed_green_arc(review, extracted, cfg, raster_sha):
+    """Replace one observed arc between two precise old vertices. Every other rounded edge stays in place."""
+    check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, 'reviewed green arc')
+    rings = tt.clean_rings(extracted)
+    arc = review.get('points', [])
+    if (len(rings) != 1 or len(arc) < 3 or not review.get('id') or not review.get('reviewer') or not review.get('reason')
+            or not math.isfinite(review.get('uncertaintyMetres', 0)) or review.get('uncertaintyMetres', 0) <= 0
+            or not all(len(p) == 2 and all(math.isfinite(v) for v in p) for p in arc)):
+        raise ValueError('reviewed green arc needs dated observations, a reviewer and finite points')
+    old = rings[0][:-1]
+    if arc[0] == arc[-1] or arc[0] not in old or arc[-1] not in old:
+        raise ValueError('reviewed green arc does not meet both original vertices')
+    start = old.index(arc[0])
+    rotated = old[start:] + old[:start]
+    restored = Polygon(arc + rotated[rotated.index(arc[-1]) + 1:])
+    # Equal endpoints forbid an artificial connector. The photographed window bounds the replacement,
+    # including a mistakenly reversed pair of joins, using the existing partial-observation seam check.
+    window = Polygon(review['window'])
+    prior = Polygon(old)
+    if (not restored.is_valid or restored.is_empty or not prior.covers(restored) or not restored.contains(prior.representative_point())
+            or not window.is_valid or not window.covers(LineString(arc))
+            or not window.covers(prior.symmetric_difference(restored))):
+        raise ValueError('reviewed green arc moved outside its photographed window or broke the green')
+    splice_reviewed_outline(prior, restored, window, review['uncertaintyMetres'])
+    return restored
+
+
+def reviewed_sand_ring(review, extracted, cfg, raster_sha):
+    """Keep the original candidate identity while tracing a sand face that the material threshold misses."""
+    check_reviewed_boundary_sources(review, extracted, cfg, raster_sha, 'reviewed sand boundary')
+    ring = Polygon(review['ring'])
+    if (not ring.is_valid or ring.is_empty or not ring.contains(extracted.representative_point())
+            or not isinstance(review.get('reason'), str) or not review['reason'].strip()):
+        raise ValueError('reviewed sand boundary needs a valid ring around the identified face and its reason')
+    return ring
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--config', type=Path, required=True)
@@ -441,7 +542,7 @@ def main():
     train = [g for tags, g in osm.values() if tags.get('golf') == 'hole']
     raster_sha = {Path(p).name: sha(p) for p in cfg['imagery']['rasters']}
     # The slow, decision-free steps are cached on exactly what they read.
-    keyed = [raster_sha, sha(cfg['osm']), box, sha(Path(__file__).parent / 'turf_tracing.py')]
+    keyed = [classifier_cache_identity(), raster_sha, sha(cfg['osm']), box, sha(Path(__file__).parent / 'turf_tracing.py')]
     if not train:
         # Then the classifier reads the decisions' lines, so they belong in its cache key. They are taken to 10 m: the
         # training reads 55-60 m round each line, and a tee moved a few metres (or a reason reworded) must not
@@ -483,7 +584,11 @@ def main():
             q = tt.largest(hit['polygon'].buffer(-0.9).buffer(1.8).buffer(-0.9))
             q = Polygon(q.exterior, [r for r in q.interiors if Polygon(r).area > 8])
             hit = {**hit, 'polygon': tt.largest(q.simplify(0.15))}
-        if rule.get('trimMetres'):
+        if 'reviewedBoundary' in rule:
+            boundary = rule['reviewedBoundary']
+            hit = {**hit, 'polygon': reviewed_sand_ring(boundary, hits[0]['polygon'], cfg, raster_sha),
+                   'reviewedBoundary': {k: boundary[k] for k in ('seedSha256', 'primary', 'comparison')}}
+        elif rule.get('trimMetres'):
             # A bare patch on a bunker's lip reads as sand and hangs on its ring as a knob: an opening of this radius takes
             # off what is narrower than twice it (a decision of the ground's, with its reason, per bunker).
             hit = {**hit, 'polygon': tt.largest(hit['polygon'].buffer(-rule['trimMetres']).buffer(rule['trimMetres'])) or hit['polygon']}
@@ -494,7 +599,7 @@ def main():
         kept.append(dict(kind=rule['kind'], polygon=poly if poly is not None and st['dPrime'] > 1 else start,
                          **{k: rule.get(k) for k in ('hole', 'course', 'role', 'material')}))
     water = unary_union([shape(f['geometry']) for f in tt.load_json(cfg['water'])['features']])
-    ctx = dict(imagery=imagery, osm=osm, prob=prob, tr=tr, platforms=platforms, sand=sand, sandKept=kept, water=water,
+    ctx = dict(config=cfg, rasterSha=raster_sha, imagery=imagery, osm=osm, prob=prob, tr=tr, platforms=platforms, sand=sand, sandKept=kept, water=water,
                imageId=cfg['imagery']['sourceId'], bunkerAvoid=unary_union([k['polygon'].buffer(0.8) for k in kept] + [water.buffer(0.5)]),
                fairwayExclude=[Polygon(r) for r in cfg.get('fairwayExclude', [])])
     courses = cfg['courses']
@@ -525,7 +630,7 @@ def main():
             # sixth of the line ground at Tjusta).
             holes = [(n, par, LineString([(round(x / 2) * 2, round(y / 2) * 2) for x, y in line.coords])) for n, par, line in decision_holes(cfg['courses'], osm)]
             labels = line_labels(holes, fw.get('skipHoles', []))
-            frules['lines'] = [[list(p) for p in line.coords] for _, _, line in holes]
+            frules['lines'] = labelled_line_inputs(holes)
         fkey = hashlib.sha256(json.dumps([key, fshas[0] if len(flights) == 1 and not frules else [fshas, frules]]).encode()).hexdigest()[:16]
         fcached = args.cache / f'fairways-{fkey}.npz' if args.cache else None
         if fcached and fcached.exists():
@@ -561,12 +666,22 @@ def main():
     mower = (fw or {}).get('mowerRadiusMetres')
     edge_context = osm_index(cfg['fairwayEdgeContext']) if cfg.get('fairwayEdgeContext') else {}
     protected = unary_union([ctx['bunkerAvoid'], *ctx['fairwayExclude'],
-        *[g for course in courses for g in course['out']['greens'].values()],
+        *[g for course in courses for g in course['out']['greenExclusions'].values()],
         *[p['poly'] for course in courses for pads in course['out']['pads'].values() for p in pads],
         *[geom.buffer(1) if geom.geom_type.endswith('LineString') else geom for tags, geom in edge_context.values()
           if tags.get('highway') or tags.get('waterway') in ('ditch', 'drain') or tags.get('golf') == 'driving_range']])
     piece_counts = {}
     retired = {}
+    footprints = {}
+    seen = {c['slug']: {} for c in courses}
+    for c in courses:
+        if c.get('fairwayIdentities'):
+            survey = tt.load_json(c['fairwayIdentities'])
+            rows = {r['id']: (r['hole'], Polygon(r['footprint']), r['seedSha256']) for r in survey['pieces']}
+            if (survey['slug'] != c['slug'] or len(rows) != len(survey['pieces'])
+                    or not all(p.is_valid and p.area > 0 for _, p, _ in rows.values())):
+                raise ValueError(f"{c['slug']}: invalid fairway footprint inventory")
+            footprints[c['slug']] = rows
     for c, hn, poly, st in made:
         if mower:
             poly = tt.largest(tt.mower_smooth(poly, mower).difference(ctx['bunkerAvoid'])) or poly
@@ -577,6 +692,8 @@ def main():
         k = piece_counts[identity] = piece_counts.get(identity, 0) + 1
         fid = f"{c['prefix']}-fairway-{hn:02d}-{k}"
         poly = Polygon(poly.exterior)
+        if c['slug'] in footprints:
+            fid = match_fairway_footprint(poly, hn, footprints[c['slug']], seen[c['slug']])
         if c.get('fitFairwayEdges', True):
             # Start at the final, centimetre-rounded polygon. All checks see the same geometry the compiler reads.
             poly = shape(tt.feature(fid, 'fairway', poly)['geometry'])
@@ -591,7 +708,8 @@ def main():
             decision = c['out']['dec'].get('reviewedFairwayEdges', {})
             reviewed = decision.get(fid, [])
             perimeter = c['out']['dec'].get('reviewedFairwayOutlines', {}).get(fid)
-            observations = [*reviewed, perimeter] if perimeter else reviewed
+            terminal = c['out']['dec'].get('reviewedFairwayTerminals', {}).get(fid)
+            observations = [*reviewed, *(d for d in (perimeter, terminal) if d)]
             validate_decisions(observations, poly, cfg['imagery']['sourceId'], cfg['imagery']['captured'], raster_sha)
             seed_digest = seed_hash(poly)
             if perimeter:
@@ -602,6 +720,11 @@ def main():
                 poly, fit = fit_reviewed_outline(poly, perimeter, imagery, protected)
             else:
                 poly, fit = fit_edge(poly, imagery, protected, reviewed)
+            if terminal:
+                comparisons = [*cfg.get('reviewComparisons', {}).values(), *cfg.get('fairways', {}).get('flights', [])]
+                validate_perimeter_comparison(terminal.get('crosscheck', {}), comparisons, cfg['imagery']['captured'], sha)
+                poly = cut_reviewed_terminal(poly, terminal, imagery)
+                fit = {**fit, 'reviewedTerminal': {k: terminal[k] for k in ('sourceId', 'captured', 'tile', 'sha256', 'crosscheck', 'playingSide', 'excludedSide')}}
             st = {**st, 'continuousEdge': {**fit, 'seedSha256': seed_digest, 'flight': cfg['imagery']['sourceId']}}
         c['out']['features'].append(tt.feature(fid, 'fairway', poly, hole=hn,
                                                sourceId=fctx['imageId'], start='classified-mown-ground', edge=st))
@@ -613,8 +736,9 @@ def main():
         kind = s['kind']
         i = 1 + sum(1 for f in c['out']['features'] if f['properties']['kind'] == kind and f['properties']['hole'] == s['hole'])
         tag = f"{s['hole']:02d}" if s['hole'] is not None else 'p'
+        source = {'start': 'reviewed-sand-ring', 'reviewedBoundary': s['reviewedBoundary']} if 'reviewedBoundary' in s else {'start': 'extracted-sand'}
         c['out']['features'].append(tt.feature(f"{c['prefix']}-{kind.replace('_', '-')}-{tag}-{i}", kind, s['polygon'], hole=s['hole'],
-                                               sourceId=ctx['imageId'], start='extracted-sand', material=s.get('material')))
+                                               sourceId=ctx['imageId'], **source, material=s.get('material')))
     provenance = dict(imagery=cfg['imagery']['sourceId'], imagerySha256=raster_sha,
                       terrainSha256=t['sha256'], osmSha256=sha(cfg['osm']), tool='packages/course-geo/mapping/trace-course-surfaces.py')
     if fw:
@@ -628,21 +752,35 @@ def main():
         out, where = c.pop('out'), Path(c['outDir'])
         course_provenance = dict(provenance)
         retirements = retired.get(c['slug'], [])
+        if c['slug'] in footprints:
+            course_provenance['fairwayIdentitiesSha256'] = sha(c['fairwayIdentities'])
+            # A better classifier can stop proposing a previously reviewed false fairway.
+            # Preserve the reason for its disappearance and keep its ID reserved.
+            for fid in sorted(footprints[c['slug']].keys() - seen[c['slug']].keys()):
+                record = out['dec'].get('retiredFairways', {}).get(fid, {})
+                if (record.get('seedSha256') != footprints[c['slug']][fid][2] or not record.get('reason')
+                        or not record.get('reviewer') or not record.get('sources')):
+                    raise ValueError(f'{fid}: the historical fairway disappeared without a matching source decision')
+                previous = footprints[c['slug']][fid][1]
+                absorbed = [key for key, polygon in seen[c['slug']].items()
+                            if polygon.intersection(previous).area > .5 * previous.area]
+                if any(key not in out['dec'].get('retiredFairways', {}) and key != record.get('mergedInto') for key in absorbed):
+                    raise ValueError(f'{fid}: the retired footprint was absorbed by an unreviewed playing fairway {absorbed}')
+                retirements.append({'featureId': fid, **record, 'noSeparateComponent': True, 'absorbedBy': absorbed})
         if {item['featureId'] for item in retirements} != set(out['dec'].get('retiredFairways', {})):
             raise ValueError(f"{c['slug']}: a reviewed fairway retirement did not match a seed")
         if retirements:
             course_provenance['retiredFairways'] = retirements
-        feats = sorted(out['features'], key=lambda f: (f['properties']['hole'] if f['properties']['hole'] is not None else 99, f['properties']['kind'], f['id']))
-        if out['dec'].get('reviewedFairwayOutlines') and not c.get('fitFairwayEdges', True):
-            raise ValueError(f"{c['slug']}: reviewed fairway perimeters require the photo fit")
-        reviewed_ids = set(out['dec'].get('reviewedFairwayEdges', {})) | set(out['dec'].get('reviewedFairwayOutlines', {}))
-        unmatched = reviewed_ids - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
-        if unmatched:
-            raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
         tt.write_json(where / 'routes.geojson', tt.collection(out['routes'], status='traced-awaiting-review', provenance=course_provenance))
+        feats = sorted(out['features'], key=lambda f: (f['properties']['hole'] if f['properties']['hole'] is not None else 99, f['properties']['kind'], f['id']))
         tt.write_json(where / 'playing-surfaces.geojson', tt.collection(feats, status='traced-awaiting-review', provenance=course_provenance))
         tt.write_json(where / 'trace-report.json', dict(schemaVersion=1, slug=c['slug'], classifierAccuracy=dict(zip(('green', 'fairway', 'otherGrass'), [round(a, 4) for a in acc])),
                                                        provenance=course_provenance, rows=out['report']))
+        reviewed_ids = {fid for group in ('reviewedFairwayEdges', 'reviewedFairwayOutlines', 'reviewedFairwayTerminals')
+                        for fid in out['dec'].get(group, {})}
+        unmatched = reviewed_ids - {f['id'] for f in feats if f['properties']['kind'] == 'fairway'}
+        if unmatched:
+            raise ValueError(f'reviewed fairway decisions do not match trace feature IDs: {sorted(unmatched)}')
         counts = {}
         for f in feats:
             counts[f['properties']['kind']] = counts.get(f['properties']['kind'], 0) + 1

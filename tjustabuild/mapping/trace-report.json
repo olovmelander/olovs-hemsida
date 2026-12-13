@@ -2,9 +2,9 @@
  "schemaVersion": 1,
  "slug": "tjusta",
  "classifierAccuracy": {
-  "green": 0.9879,
-  "fairway": 0.9537,
-  "otherGrass": 0.941
+  "green": 0.9858,
+  "fairway": 0.931,
+  "otherGrass": 0.9384
  },
  "provenance": {
   "imagery": "orto-o2-2025",
@@ -57,7 +57,695 @@
     "reachMetres": 8
    },
    "mowerRadiusMetres": 3
-  }
+  },
+  "fairwayIdentitiesSha256": "8e3ce03bc9c63af4d5469079ed376367a218e163a0e34e88040b9ff4ca43ce3a",
+  "retiredFairways": [
+   {
+    "featureId": "tjusta-fairway-02-2",
+    "seedSha256": "b73c856a651a87cd879858131b279cb57ed50f7c95a21fc71e18b8ea2b7a0404",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "Both the rear and forward tee decks lie entirely or partly inside this detached funnel immediately north of the paved road. The persistent outer mowing line connects the two tee stations. The registered hole guide puts the starting mark on the southern deck and the playing fairway beyond the road-side teeing ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h02-diagram",
+      "sha256": "ad3cf0c8ba5921df997c2972488a944779893e4964e8e3a59a5296cb9455031e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "b95c4bd8cb13d5e012a9f68a178e818c56cb0fdba1ca9d435e514af5ad05a1ed"
+   },
+   {
+    "featureId": "tjusta-fairway-03-1",
+    "seedSha256": "2c6b83fe49a0d3ca79fd861fcf101c6538850a8461111008e0a4bbf87d730a6a",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The par-3 back tee and the mown access corridor ahead of it are identifiable in all four flights. The proposed ring crosses tyre tracks and overruns the tee. The line at the east is the mown-to-woodland edge. No separate fairway cut is visible on the west. The hole diagram registration was rejected and did not determine this decision.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "b569019bc61f85bfb2fe5927f7ec2b948e59db518fc563394732c43f47740507"
+   },
+   {
+    "featureId": "tjusta-fairway-03-2",
+    "seedSha256": "7b50e9612902f6db22c017506bd0804635b774afff43f7db859874999f6ce69f",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "At the other end of the par 3 the visible ring is the putting green and concentric apron. The candidate extends into the mown access strip north and forest shadow east. July 2019, May 2023 and June 2025 do not identify a discrete playable fairway following its boundary. Keep the separately mapped green. A shade-free summer survey is needed to assign any separate approach.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "fb63be0260c768623a8a59de0d38ef89c692f5db667f1b330563fe6863624b0c"
+   },
+   {
+    "featureId": "tjusta-fairway-05-1",
+    "seedSha256": "9dca13ceb32655c6ebf1f7b85018cc997cde95c0181f25f3b98083b837e8e5bb",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The ring follows a worn north-south access strip between the previous green and the two hole 5 tee stations. The forward tee is at its southern end and the registered rear tee is east of its northern end. The longitudinal worn track and outside rough boundary are visible in 2019, 2021, 2023 and 2025, with no separate fairway cut following the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h05-diagram",
+      "sha256": "c944bd609ed8ee84db377316ecc430f08c4db793248a81cabb00d2de3e7f905e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ec249de17d92fd419641626cbef322abeea840825cf3e7736d2f80768e550165"
+   },
+   {
+    "featureId": "tjusta-fairway-06-1",
+    "seedSha256": "9b5fe2018df4f44d1c7694644804e96d52f14bb9cd8f83e3e9ca4182439e9ca3",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The yellow tee and its mat are southeast of the green played on this par 3. The four dates show a broad area of common mown ground and cart tracks between them instead of a separate landing surface. The oval green of neighbouring hole 5 and the sharply defined striped fairway leading to it are to the east. Do not assign their mowing boundary to hole 6.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h06-diagram",
+      "sha256": "7a0aa7f6660e1c8c0c38db60af1745c3c2bdcaf0d3b1ac5958b2a7682da872b3",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "5431073b8512ab1a778b0a938b26baf7d40b0e23aecc987e0a51fcac41658286"
+   },
+   {
+    "featureId": "tjusta-fairway-07-1",
+    "seedSha256": "770f2a2132f151aac0bf4f12ca6d70392c50c720aee732833ad0af6657125cec",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "A narrow mown access corridor connects the rear and forward tee decks in the woods. The 251 m² classified oval lies on the route only 27 m from the rear tee, before the forward deck at 81 m. Neither endpoint matches the visible corridor on the four flights. The two sides continue past the oval and the path joins on its east. The photographed playing fairway begins much farther south.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h07-diagram",
+      "sha256": "56aa21247a4743d25b8f211038e6241d2fbfe735008de9423b3acd1d23294821",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ff40add56103c1d2bab996950986db01089d0857fffc2b6c34368681ea033df7"
+   },
+   {
+    "featureId": "tjusta-fairway-08-2",
+    "seedSha256": "316c417fd0370251c8e3ae66b056477fd72d94254cf6f5f8d6b4a78c27db2557",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The east-west access track crosses this detached lobe between the teeing ground and the striped landing fairway. Its northwest and southeast edges pass across strips of coarser turf. Four dated images and the registered diagram show the track continuing through the entire component and no surrounding fairway-height cut.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "e91ea3eb736290e9dea823db57a061bf9664d3f5c6b8b822ad1ba37ae585b368"
+   },
+   {
+    "featureId": "tjusta-fairway-08-3",
+    "seedSha256": "938a04ed80173c862d5b74340d4c323c176526939e21a077bf7945a7c986fc97",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "At the east end of the hole the candidate follows the perimeter of three tee decks, their mown surrounds and the adjacent access path. The registered diagram marks the start at the eastern station. The apparent second landing surface is the connected teeing area, separate from the striped fairway west of it.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "bfe780d008a70cc81dbfae2a91ee047f0537c2339b33ea4d1de4131ef0a05506"
+   },
+   {
+    "featureId": "tjusta-fairway-09-1",
+    "seedSha256": "9721cf48d755c48ab242e75d9249e6a1e98f326a676779510dd035f3539b0b64",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The oval green and concentric apron are visible throughout. The July 2019 photograph also shows a narrow straight approach tongue to its southwest. The tongue does not delimit a separately identifiable fairway in May 2023 or June 2025. None of those sources supports the large classified lobe encircling the green and reaching the forest. The active green remains mapped. Confirm current approach mowing on the ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "fdbce17c27970e7d49e9eed5dcd70002917abde89a83a6e4e3c05800c0c5098b"
+   },
+   {
+    "featureId": "tjusta-fairway-09-3",
+    "seedSha256": "21b5fb4226fae0c29bc9e59e29c29ee758411d33bdf49f866fd54c04734b2936",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval encloses the rectangular tee pad beside the north-south path, just north of the east-west gravel road and west of the rock outcrop. The uniform outer short turf is the tee surround in all four years. The hole fairway lies farther north beyond this isolated teeing station.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "303688edae47a10aec47f06bc883ae605b1596247ba551c70908ddafd0f43f76"
+   },
+   {
+    "featureId": "tjusta-fairway-14-3",
+    "seedSha256": "e78af8f91cdc19bae3ae9cbf24c838d2718abec120c6fbad82205491aacbdb05",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This isolated ring is the strip between two parallel paths surrounding the rear rectangular tee. The guide puts its tee mark on that deck. The outer line intersects the deck on the north and crosses the mown strip on the south without delimiting a landing fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h14-diagram",
+      "sha256": "f3babd17dd00e3e53af3b213f962a7501e8fb160deff2af7fb7278cd4b509834",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "82af3c6cacaa692e841e3679ccad6aea0308fef12f84ed87530b239da9671db6"
+   },
+   {
+    "featureId": "tjusta-fairway-15-2",
+    "seedSha256": "63f4b0c109b4c514aba7561d8114507bf917e127816856318fffc3ed3feb6ccf",
+    "footprintIdentitySha256": "c5f7393285d87ff1b921a8f817cd2d9406e6d97ce42291669f2ff287f5a2b12a",
+    "reviewer": "Independent original-club-photo readings by reference and facilities reviewers, 6 December 2026; checked against dated vertical photography and two filmed rounds.",
+    "reason": "Two independent readings of the original 20 October 2025 club DJI image locate the striped oval on 07-3 and the broad uphill striped landing on 15-1. The proposed separate 15-2 footprint crosses a continuous less-striped corridor. The diagonal line follows a worn wheel track beside the rough/rock island; neither end closes a fairway. Three summer/spring orthophotos and two on-course films also failed to separate this piece from its surroundings.",
+    "next": "Leave the corridor without a separate playing fairway. Other seasons remain unverified. A dated mowing plan or independently located photo showing two cut edges and endcaps could reopen the decision.",
+    "sources": [
+     {
+      "sourceId": "tjusta-club-dji-11369",
+      "captured": "2025-10-20",
+      "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "tile": "mid-e-2025.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr23",
+      "captured": "2023-05-10",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "tile": "course-2023.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr19",
+      "captured": "2019-07-20",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "tile": "course-2019.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json"
+     },
+     {
+      "manifest": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "observationGroup": "hole-15-2"
+     }
+    ]
+   },
+   {
+    "featureId": "tjusta-fairway-16-2",
+    "seedSha256": "f84603cbaeb16028181b08a8dae6db96c09c500d80de2f6e37fa2aadd3985f00",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The detached strip is in the tee/access corridor at the east edge of the woods north of the east-west road. The pad lies within its west edge, the worn access strip continues north and the golf guide routes the tee shot out from here. No discrete landing surface with these boundaries can be identified in the four photos.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h16-diagram",
+      "sha256": "eacca266c4243d1652e42947270831916c3c75120cf4143ec82d5afca6b462c2",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "55d4766b3643c213823b1922b1696c861dd26814489c8a50c2cb2b94e7733b78"
+   },
+   {
+    "featureId": "tjusta-fairway-17-1",
+    "seedSha256": "3c4c70a4d1da169983681b49aa63b43fa836e9955839b63074ae2363b9f06b80",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This 110 m patch crosses the independently visible rocky and shrubby hollow centred near E669420 N6611455, reaches the round green, and extends into the mottled rough south of it. All four flights separate the green and its concentric surround from that hollow. The registered par-3 diagram joins the tee to that green across open rough. The long combined component is unsupported as fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "d82daadebbe0a2550c3a6a2450ba09969d8f83548398076c679bc0d78014c113"
+   },
+   {
+    "featureId": "tjusta-fairway-17-3",
+    "seedSha256": "662df10a0dcc5e4614733ff14c523ae99285ff4fb75da9d7d7782e124ecd5ec4",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval surrounds the forward rectangular par-3 tee and overlaps its mown margins beside the pale path. The terrace and pad are separately recognizable in every flight and on the registered hole guide. There is no independent fairway boundary around the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "65ba3789a2a60906aed1191b868783e2d87b87485df2412278d5238dc4535878"
+   },
+   {
+    "featureId": "tjusta-fairway-01-2",
+    "seedSha256": "345b42ffbfb056cdcc62c187565fb233029cdcefe1035fcf4c4bcf9d4564c507",
+    "reviewer": "First and blind ring reviews, two orthophoto years and separate club guide registration, 6 December 2026",
+    "reason": "First and blind looks could not identify a triangular cut beside the car-park road on the June 2025 and May 2023 orthophotos. The Golf i Sverige plate independently places this piece behind/beside the gold tee along the brown verge, between the deck and the separate chipping green/apron.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "id": "golfisverige-h01-diagram",
+      "sha256": "3a9455c12d1393a4982c353d39ab69723dc481b7582090ccf049e1246fea3727",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": []
+   },
+   {
+    "featureId": "tjusta-fairway-04-1",
+    "seedSha256": "3c86b3d3061c5e762ca07d3c9b2df27336baba77ee608500e18eae6aa16da95f",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "A small ring is drawn on uniformly mottled turf southeast of the scrub island at E669578 N6611725. Its oval crosses the curved mowing passes and follows no cut on any of the four dates. The clearly striped playing fairway is a separate leg west of the island, also identifiable on the registered hole diagram.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h04-diagram",
+      "sha256": "bc408f9b7f2fc396caf38457aaac59901b4acb7e1411c59b4474d9b8c555be61",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": []
+   },
+   {
+    "featureId": "tjusta-fairway-17-2",
+    "seedSha256": "b1a8de0f0f65ce1484d0cb06790dd5e0591d3e161217a1864492361f3de350c2",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The small kidney at E669373 N6611445 cuts through a mottled strip west of the rocky hollow. Four dates show the vegetation and patchy rough extending across the line. The registered diagram locates the par-3 shot here without a separate short-turf landing patch.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "noSeparateComponent": true,
+    "absorbedBy": [
+     "tjusta-fairway-17-1"
+    ]
+   }
+  ]
  },
  "rows": [
   {
@@ -75,91 +763,83 @@
    "hole": 1,
    "kind": "tee",
    "id": "tjusta-tee-01-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 182.8,
-   "dPrime": 1.8,
-   "meanShift": 0.05,
-   "rmsShift": 0.15,
-   "weakShare": 0.2,
-   "meanEdge": 0.55
+   "area": 78.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 1,
    "kind": "tee",
    "id": "tjusta-tee-01-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 39.3,
-   "dPrime": 3.82,
-   "meanShift": -0.03,
-   "rmsShift": 0.05,
-   "weakShare": 0.21,
-   "meanEdge": 0.46
+   "area": 39.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 1,
    "kind": "route",
-   "length": 399.9,
+   "length": 397.4,
    "card": 400,
    "cardResidual": {
-    "gul": -0.1,
-    "rod": -0.9
+    "gul": -2.6,
+    "rod": -1.0
    }
   },
   {
    "hole": 2,
    "kind": "green",
-   "start": "classified-component",
-   "area": 311.9,
-   "dPrime": 4.8,
-   "meanShift": 0.04,
-   "rmsShift": 0.1,
-   "weakShare": 0.36,
+   "start": "reviewed-ring",
+   "area": 305.9,
+   "dPrime": 5.72,
+   "meanShift": 0.19,
+   "rmsShift": 0.35,
+   "weakShare": 0.34,
    "meanEdge": 0.32
   },
   {
    "hole": 2,
    "kind": "tee",
    "id": "tjusta-tee-02-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 147.8,
-   "dPrime": 1.6,
-   "meanShift": 0.02,
-   "rmsShift": 0.3,
-   "weakShare": 0.16,
-   "meanEdge": 0.65
+   "area": 48.0,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 2,
    "kind": "tee",
    "id": "tjusta-tee-02-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 70.7,
-   "dPrime": 1.88,
-   "meanShift": 0.04,
-   "rmsShift": 0.18,
-   "weakShare": 0.18,
-   "meanEdge": 0.53
+   "area": 16.3,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 2,
    "kind": "route",
-   "length": 370.1,
+   "length": 370.0,
    "card": 370,
    "cardResidual": {
-    "gul": 0.1,
-    "rod": 0.0
+    "gul": 0.0,
+    "rod": -0.3
    }
   },
   {
@@ -177,17 +857,15 @@
    "hole": 3,
    "kind": "tee",
    "id": "tjusta-tee-03-1",
-   "start": "reviewed-ellipse",
+   "start": "reviewed-ring",
    "tees": [
     "gul",
     "rod"
    ],
    "area": 109.1,
-   "dPrime": 2.94,
-   "meanShift": -0.09,
-   "rmsShift": 0.21,
-   "weakShare": 0.08,
-   "meanEdge": 0.55
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 3,
@@ -195,20 +873,20 @@
    "length": 133.0,
    "card": 133,
    "cardResidual": {
-    "gul": 0.0,
-    "rod": -0.0
+    "gul": -0.0,
+    "rod": 0.0
    }
   },
   {
    "hole": 4,
    "kind": "green",
-   "start": "classified-component",
-   "area": 464.1,
-   "dPrime": 5.6,
-   "meanShift": 0.09,
-   "rmsShift": 0.14,
-   "weakShare": 0.18,
-   "meanEdge": 0.4
+   "start": "reviewed-ring",
+   "area": 350.0,
+   "dPrime": 5.2,
+   "meanShift": 0.03,
+   "rmsShift": 0.24,
+   "weakShare": 0.52,
+   "meanEdge": 0.26
   },
   {
    "hole": 4,
@@ -255,14 +933,12 @@
    "hole": 4,
    "kind": "tee",
    "id": "tjusta-tee-04-4",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [],
-   "area": 45.7,
-   "dPrime": 3.03,
-   "meanShift": 0.12,
-   "rmsShift": 0.18,
-   "weakShare": 0.29,
-   "meanEdge": 0.42
+   "area": 34.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 4,
@@ -277,51 +953,47 @@
   {
    "hole": 5,
    "kind": "green",
-   "start": "classified-component",
-   "area": 442.1,
-   "dPrime": 4.21,
-   "meanShift": 0.13,
-   "rmsShift": 0.2,
-   "weakShare": 0.26,
-   "meanEdge": 0.32
+   "start": "reviewed-ring",
+   "area": 451.1,
+   "dPrime": 4.86,
+   "meanShift": 0.34,
+   "rmsShift": 0.42,
+   "weakShare": 0.08,
+   "meanEdge": 0.4
   },
   {
    "hole": 5,
    "kind": "tee",
    "id": "tjusta-tee-05-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 107.0,
-   "dPrime": 4.4,
-   "meanShift": 0.06,
-   "rmsShift": 0.09,
-   "weakShare": 0.15,
-   "meanEdge": 0.41
+   "area": 107.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 5,
    "kind": "tee",
    "id": "tjusta-tee-05-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 56.9,
-   "dPrime": 6.08,
-   "meanShift": 0.05,
-   "rmsShift": 0.12,
-   "weakShare": 0.0,
-   "meanEdge": 0.61
+   "area": 56.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 5,
    "kind": "route",
-   "length": 436.0,
+   "length": 435.8,
    "card": 436,
    "cardResidual": {
-    "gul": -0.0,
+    "gul": -0.2,
     "rod": -0.0
    }
   },
@@ -340,76 +1012,71 @@
    "hole": 6,
    "kind": "tee",
    "id": "tjusta-tee-06-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul",
     "rod"
    ],
-   "area": 194.5,
-   "dPrime": 1.42,
-   "meanShift": -0.12,
-   "rmsShift": 0.3,
-   "weakShare": 0.31,
-   "meanEdge": 0.6
+   "area": 71.3,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 6,
    "kind": "route",
-   "length": 126.9,
+   "length": 127.0,
    "card": 127,
    "cardResidual": {
-    "gul": -0.1,
-    "rod": -0.1
+    "gul": 0.0,
+    "rod": 4.5
    }
   },
   {
    "hole": 7,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 429.8,
+   "area": 401.7,
    "dPrime": 4.43,
    "meanShift": 0.0,
    "rmsShift": 0.11,
    "weakShare": 0.47,
-   "meanEdge": 0.29
+   "meanEdge": 0.29,
+   "reviewedArc": "tjusta-green-07-west-2025"
   },
   {
    "hole": 7,
    "kind": "tee",
    "id": "tjusta-tee-07-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 189.2,
-   "dPrime": 2.2,
-   "meanShift": 0.08,
-   "rmsShift": 0.21,
-   "weakShare": 0.12,
-   "meanEdge": 0.52
+   "area": 77.9,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 7,
    "kind": "tee",
    "id": "tjusta-tee-07-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 48.4,
-   "dPrime": 4.03,
-   "meanShift": 0.01,
-   "rmsShift": 0.15,
-   "weakShare": 0.0,
-   "meanEdge": 0.65
+   "area": 52.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 7,
    "kind": "route",
-   "length": 505.1,
+   "length": 505.0,
    "card": 505,
    "cardResidual": {
-    "gul": 0.1,
+    "gul": 0.0,
     "rod": -0.0
    }
   },
@@ -441,16 +1108,14 @@
    "hole": 8,
    "kind": "tee",
    "id": "tjusta-tee-08-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 78.2,
-   "dPrime": 4.84,
-   "meanShift": 0.09,
-   "rmsShift": 0.14,
-   "weakShare": 0.03,
-   "meanEdge": 0.6
+   "area": 69.7,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 8,
@@ -459,19 +1124,19 @@
    "card": 310,
    "cardResidual": {
     "gul": -2.9,
-    "rod": -2.4
+    "rod": -3.0
    }
   },
   {
    "hole": 9,
    "kind": "green",
-   "start": "classified-component",
-   "area": 363.7,
-   "dPrime": 5.96,
-   "meanShift": 0.06,
-   "rmsShift": 0.25,
-   "weakShare": 0.35,
-   "meanEdge": 0.32
+   "start": "reviewed-ring",
+   "area": 327.4,
+   "dPrime": 6.62,
+   "meanShift": 0.04,
+   "rmsShift": 0.18,
+   "weakShare": 0.29,
+   "meanEdge": 0.31
   },
   {
    "hole": 9,
@@ -490,89 +1155,83 @@
    "hole": 9,
    "kind": "tee",
    "id": "tjusta-tee-09-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 48.4,
-   "dPrime": 3.99,
-   "meanShift": -0.09,
-   "rmsShift": 0.16,
-   "weakShare": 0.15,
-   "meanEdge": 0.63
+   "area": 60.6,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 9,
    "kind": "route",
-   "length": 393.0,
+   "length": 392.9,
    "card": 393,
    "cardResidual": {
-    "gul": -0.0,
-    "rod": -0.0
+    "gul": -0.1,
+    "rod": 0.0
    }
   },
   {
    "hole": 10,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 290.6,
+   "area": 272.2,
    "dPrime": 1.87,
    "meanShift": 0.18,
    "rmsShift": 0.25,
    "weakShare": 0.45,
-   "meanEdge": 0.33
+   "meanEdge": 0.33,
+   "reviewedArc": "tjusta-green-10-north-2025"
   },
   {
    "hole": 10,
    "kind": "tee",
    "id": "tjusta-tee-10-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 39.6,
-   "dPrime": 1.91,
-   "meanShift": 0.07,
-   "rmsShift": 0.15,
-   "weakShare": 0.0,
-   "meanEdge": 0.75
+   "area": 19.9,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 10,
    "kind": "tee",
    "id": "tjusta-tee-10-2",
-   "start": "reviewed-ellipse",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 44.9,
-   "dPrime": 3.42,
-   "meanShift": -0.01,
-   "rmsShift": 0.17,
-   "weakShare": 0.19,
-   "meanEdge": 0.42,
-   "kept": "start"
+   "area": 24.8,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 10,
    "kind": "route",
-   "length": 346.0,
+   "length": 344.3,
    "card": 346,
    "cardResidual": {
-    "gul": 0.0,
-    "rod": -2.4
+    "gul": -1.7,
+    "rod": -0.8
    }
   },
   {
    "hole": 11,
    "kind": "green",
-   "start": "classified-component",
-   "area": 276.3,
-   "dPrime": 6.33,
-   "meanShift": 0.2,
-   "rmsShift": 0.31,
-   "weakShare": 0.12,
-   "meanEdge": 0.41
+   "start": "reviewed-ring",
+   "area": 267.6,
+   "dPrime": 6.2,
+   "meanShift": 0.07,
+   "rmsShift": 0.48,
+   "weakShare": 0.05,
+   "meanEdge": 0.4
   },
   {
    "hole": 11,
@@ -593,25 +1252,23 @@
    "hole": 11,
    "kind": "tee",
    "id": "tjusta-tee-11-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 123.9,
-   "dPrime": 6.73,
-   "meanShift": -0.19,
-   "rmsShift": 0.22,
-   "weakShare": 0.0,
-   "meanEdge": 0.49
+   "area": 73.7,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 11,
    "kind": "route",
-   "length": 506.4,
+   "length": 506.2,
    "card": 500,
    "cardResidual": {
-    "gul": 6.4,
-    "rod": -0.0
+    "gul": 6.2,
+    "rod": 0.1
    }
   },
   {
@@ -633,12 +1290,10 @@
    "tees": [
     "gul"
    ],
-   "area": 70.9,
-   "dPrime": 3.32,
-   "meanShift": 0.11,
-   "rmsShift": 0.22,
-   "weakShare": 0.2,
-   "meanEdge": 0.41
+   "area": 27.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 12,
@@ -680,31 +1335,27 @@
    "hole": 13,
    "kind": "tee",
    "id": "tjusta-tee-13-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 82.6,
-   "dPrime": 3.32,
-   "meanShift": -0.01,
-   "rmsShift": 0.15,
-   "weakShare": 0.09,
-   "meanEdge": 0.52
+   "area": 59.8,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 13,
    "kind": "tee",
    "id": "tjusta-tee-13-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 110.9,
-   "dPrime": 3.6,
-   "meanShift": -0.06,
-   "rmsShift": 0.12,
-   "weakShare": 0.36,
-   "meanEdge": 0.38
+   "area": 48.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 13,
@@ -713,57 +1364,53 @@
    "card": 323,
    "cardResidual": {
     "gul": -0.0,
-    "rod": -0.1
+    "rod": -0.0
    }
   },
   {
    "hole": 14,
    "kind": "green",
-   "start": "classified-component",
-   "area": 353.3,
-   "dPrime": 3.54,
-   "meanShift": 0.04,
-   "rmsShift": 0.13,
-   "weakShare": 0.05,
-   "meanEdge": 0.53
+   "start": "reviewed-ring",
+   "area": 299.4,
+   "dPrime": 3.71,
+   "meanShift": 0.23,
+   "rmsShift": 0.36,
+   "weakShare": 0.09,
+   "meanEdge": 0.38
   },
   {
    "hole": 14,
    "kind": "tee",
    "id": "tjusta-tee-14-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 186.3,
-   "dPrime": 1.52,
-   "meanShift": 0.1,
-   "rmsShift": 0.18,
-   "weakShare": 0.27,
-   "meanEdge": 0.42
+   "area": 66.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 14,
    "kind": "tee",
    "id": "tjusta-tee-14-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 31.9,
-   "dPrime": 4.61,
-   "meanShift": 0.01,
-   "rmsShift": 0.04,
-   "weakShare": 0.23,
-   "meanEdge": 0.6
+   "area": 40.1,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 14,
    "kind": "route",
-   "length": 365.1,
+   "length": 365.0,
    "card": 365,
    "cardResidual": {
-    "gul": 0.1,
+    "gul": -0.0,
     "rod": -0.0
    }
   },
@@ -771,12 +1418,13 @@
    "hole": 15,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 313.9,
+   "area": 304.1,
    "dPrime": 3.11,
    "meanShift": 0.04,
    "rmsShift": 0.18,
    "weakShare": 0.45,
-   "meanEdge": 0.38
+   "meanEdge": 0.38,
+   "reviewedArc": "tjusta-green-15-west-2025"
   },
   {
    "hole": 15,
@@ -795,16 +1443,14 @@
    "hole": 15,
    "kind": "tee",
    "id": "tjusta-tee-15-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 62.3,
-   "dPrime": 5.97,
-   "meanShift": 0.02,
-   "rmsShift": 0.09,
-   "weakShare": 0.0,
-   "meanEdge": 0.62
+   "area": 51.9,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 15,
@@ -831,83 +1477,74 @@
    "hole": 16,
    "kind": "tee",
    "id": "tjusta-tee-16-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 159.6,
-   "dPrime": 1.72,
-   "meanShift": 0.04,
-   "rmsShift": 0.22,
-   "weakShare": 0.28,
-   "meanEdge": 0.52
+   "area": 16.0,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 16,
    "kind": "tee",
    "id": "tjusta-tee-16-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 61.1,
-   "dPrime": 2.22,
-   "meanShift": -0.02,
-   "rmsShift": 0.12,
-   "weakShare": 0.08,
-   "meanEdge": 0.7,
-   "kept": "start"
+   "area": 35.4,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 16,
    "kind": "route",
-   "length": 394.9,
+   "length": 386.8,
    "card": 395,
    "cardResidual": {
-    "gul": -0.1,
-    "rod": -0.9
+    "gul": -8.2,
+    "rod": -2.2
    }
   },
   {
    "hole": 17,
    "kind": "green",
    "start": "reviewed-ring",
-   "area": 435.4,
-   "dPrime": 4.04,
-   "meanShift": 0.1,
-   "rmsShift": 0.17,
-   "weakShare": 0.22,
-   "meanEdge": 0.43
+   "area": 344.1,
+   "dPrime": 4.75,
+   "meanShift": 0.22,
+   "rmsShift": 0.33,
+   "weakShare": 0.25,
+   "meanEdge": 0.3
   },
   {
    "hole": 17,
    "kind": "tee",
    "id": "tjusta-tee-17-1",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "gul"
    ],
-   "area": 123.9,
-   "dPrime": 2.97,
-   "meanShift": 0.16,
-   "rmsShift": 0.27,
-   "weakShare": 0.38,
-   "meanEdge": 0.37
+   "area": 33.6,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 17,
    "kind": "tee",
    "id": "tjusta-tee-17-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 55.0,
-   "dPrime": 3.86,
-   "meanShift": 0.04,
-   "rmsShift": 0.1,
-   "weakShare": 0.13,
-   "meanEdge": 0.56
+   "area": 42.7,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 17,
@@ -915,7 +1552,7 @@
    "length": 180.0,
    "card": 180,
    "cardResidual": {
-    "gul": -0.0,
+    "gul": 0.0,
     "rod": -0.0
    }
   },
@@ -938,754 +1575,987 @@
    "tees": [
     "gul"
    ],
-   "area": 89.7,
-   "dPrime": 2.81,
-   "meanShift": 0.07,
-   "rmsShift": 0.22,
-   "weakShare": 0.15,
-   "meanEdge": 0.64
+   "area": 60.7,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 18,
    "kind": "tee",
    "id": "tjusta-tee-18-2",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [
     "rod"
    ],
-   "area": 47.4,
-   "dPrime": 4.26,
-   "meanShift": -0.02,
-   "rmsShift": 0.17,
-   "weakShare": 0.25,
-   "meanEdge": 0.5
+   "area": 32.5,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 18,
    "kind": "tee",
    "id": "tjusta-tee-18-3",
-   "start": "terrain-platform",
+   "start": "reviewed-ring",
    "tees": [],
-   "area": 117.4,
-   "dPrime": 2.56,
-   "meanShift": 0.04,
-   "rmsShift": 0.11,
-   "weakShare": 0.11,
-   "meanEdge": 0.53
+   "area": 99.2,
+   "dPrime": 0.0,
+   "weakShare": 1.0,
+   "kept": "as-drawn"
   },
   {
    "hole": 18,
    "kind": "route",
-   "length": 369.7,
+   "length": 369.1,
    "card": 376,
    "cardResidual": {
-    "gul": -6.3,
-    "rod": -13.7
+    "gul": -6.9,
+    "rod": -13.9
    }
   },
   {
    "hole": 1,
    "kind": "fairway",
-   "area": 8212,
+   "area": 7962,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.56,
-    "windowsSplit": "8/10",
+    "fairwayShareOfMown": 0.5,
+    "windowsSplit": "10/10",
     "separations": [
-     1.73,
-     1.75,
-     1.12,
-     1.48,
-     1.4,
-     1.85,
-     2.32,
-     2.95,
+     1.86,
+     1.56,
+     1.28,
+     1.34,
+     1.46,
+     1.88,
+     2.49,
+     3.09,
      2.37,
-     2.16
+     2.17
     ]
    },
    "snap": {
-    "dPrime": 1.97,
-    "meanShift": -0.01,
-    "rmsShift": 0.56,
-    "weakShare": 0.3,
-    "meanEdge": 0.45,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 1,
-   "kind": "fairway",
-   "area": 640,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.56,
-    "windowsSplit": "8/10",
-    "separations": [
-     1.73,
-     1.75,
-     1.12,
-     1.48,
-     1.4,
-     1.85,
-     2.32,
-     2.95,
-     2.37,
-     2.16
-    ]
-   },
-   "snap": {
-    "dPrime": 1.2,
-    "meanShift": -1.49,
-    "rmsShift": 1.89,
-    "weakShare": 0.56,
-    "meanEdge": 0.37,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 2,
-   "kind": "fairway",
-   "area": 6280,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.7,
-    "windowsSplit": "9/10",
-    "separations": [
-     1.48,
-     1.12,
-     1.37,
-     2.21,
-     2.2,
-     2.27,
-     2.14,
-     1.59,
-     2.36,
-     2.63
-    ]
-   },
-   "snap": {
-    "dPrime": 1.86,
-    "meanShift": 0.08,
-    "rmsShift": 0.51,
-    "weakShare": 0.18,
-    "meanEdge": 0.63,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 2,
-   "kind": "fairway",
-   "area": 1145,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.7,
-    "windowsSplit": "9/10",
-    "separations": [
-     1.48,
-     1.12,
-     1.37,
-     2.21,
-     2.2,
-     2.27,
-     2.14,
-     1.59,
-     2.36,
-     2.63
-    ]
-   },
-   "snap": {
-    "dPrime": 2.64,
-    "meanShift": 0.8,
-    "rmsShift": 1.18,
-    "weakShare": 0.06,
-    "meanEdge": 0.74,
-    "kept": "split"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 3,
-   "kind": "fairway",
-   "area": 2084,
-   "dPrime": 1.1,
-   "meanShift": 0.24,
-   "rmsShift": 1.15,
-   "weakShare": 0.24,
-   "meanEdge": 0.55,
-   "snap": {
-    "dPrime": 1.42,
-    "meanShift": 0.22,
-    "rmsShift": 0.53,
-    "weakShare": 0.29,
-    "meanEdge": 0.6,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 3,
-   "kind": "fairway",
-   "area": 1826,
-   "dPrime": 1.42,
-   "meanShift": -0.02,
-   "rmsShift": 0.86,
-   "weakShare": 0.45,
-   "meanEdge": 0.3,
-   "snap": {
-    "dPrime": 2.02,
-    "meanShift": 0.14,
-    "rmsShift": 0.54,
-    "weakShare": 0.43,
-    "meanEdge": 0.38,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 4,
-   "kind": "fairway",
-   "area": 232,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.96,
-    "windowsSplit": "1/7",
-    "separations": [
-     null,
-     2.2,
-     2.03,
-     1.22,
-     0.87,
-     0.87,
-     0.58
-    ]
-   },
-   "snap": {
-    "dPrime": 1.16,
-    "meanShift": 0.36,
-    "rmsShift": 0.59,
-    "weakShare": 0.35,
-    "meanEdge": 0.49,
-    "kept": "split"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 4,
-   "kind": "fairway",
-   "area": 7591,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.96,
-    "windowsSplit": "1/7",
-    "separations": [
-     null,
-     2.2,
-     2.03,
-     1.22,
-     0.87,
-     0.87,
-     0.58
-    ]
-   },
-   "snap": {
-    "dPrime": 1.86,
-    "meanShift": 0.29,
-    "rmsShift": 0.9,
-    "weakShare": 0.37,
+    "dPrime": 2.0,
+    "meanShift": 0.24,
+    "rmsShift": 0.55,
+    "weakShare": 0.36,
     "meanEdge": 0.4,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.31,
+     "meanShift": 0.03,
+     "rmsShift": 0.18,
+     "weakShare": 0.2,
+     "meanEdge": 0.54
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "81b6d56c81344c371197e9681dab8523bf51b87b17aa3fecb05dbb105ea9ecbf",
+    "flight": "orto-o2-2025"
+   }
   },
   {
-   "hole": 5,
+   "hole": 2,
    "kind": "fairway",
-   "area": 1279,
+   "area": 6219,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.6,
-    "windowsSplit": "9/11",
+    "fairwayShareOfMown": 0.7,
+    "windowsSplit": "9/10",
     "separations": [
-     1.5,
-     1.44,
-     1.25,
-     1.49,
-     1.44,
-     1.35,
-     1.28,
-     1.16,
-     1.4,
-     1.67,
-     1.64
+     1.43,
+     1.18,
+     1.39,
+     2.25,
+     2.21,
+     2.2,
+     2.1,
+     1.55,
+     2.35,
+     2.7
     ]
    },
    "snap": {
-    "dPrime": 0.92,
-    "meanShift": 0.23,
-    "rmsShift": 0.57,
-    "weakShare": 0.17,
-    "meanEdge": 0.68,
-    "kept": "split"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 5,
-   "kind": "fairway",
-   "area": 5265,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.6,
-    "windowsSplit": "9/11",
-    "separations": [
-     1.5,
-     1.44,
-     1.25,
-     1.49,
-     1.44,
-     1.35,
-     1.28,
-     1.16,
-     1.4,
-     1.67,
-     1.64
-    ]
-   },
-   "snap": {
-    "dPrime": 1.45,
-    "meanShift": 0.15,
-    "rmsShift": 1.13,
-    "weakShare": 0.28,
-    "meanEdge": 0.45,
+    "dPrime": 1.87,
+    "meanShift": 0.07,
+    "rmsShift": 0.37,
+    "weakShare": 0.18,
+    "meanEdge": 0.64,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.69,
+     "meanShift": 0.04,
+     "rmsShift": 0.25,
+     "weakShare": 0.2,
+     "meanEdge": 0.6
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "89ddde368479d1abdef9897d9706fe6afc0bfdacee667f72ac73b56fda8553e9",
+    "flight": "orto-o2-2025"
+   }
+  },
+  {
+   "hole": 2,
+   "kind": "fairway",
+   "id": "tjusta-fairway-02-2",
+   "retired": {
+    "seedSha256": "b73c856a651a87cd879858131b279cb57ed50f7c95a21fc71e18b8ea2b7a0404",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "Both the rear and forward tee decks lie entirely or partly inside this detached funnel immediately north of the paved road. The persistent outer mowing line connects the two tee stations. The registered hole guide puts the starting mark on the southern deck and the playing fairway beyond the road-side teeing ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h02-diagram",
+      "sha256": "ad3cf0c8ba5921df997c2972488a944779893e4964e8e3a59a5296cb9455031e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "b95c4bd8cb13d5e012a9f68a178e818c56cb0fdba1ca9d435e514af5ad05a1ed"
+   }
+  },
+  {
+   "hole": 3,
+   "kind": "fairway",
+   "id": "tjusta-fairway-03-1",
+   "retired": {
+    "seedSha256": "2c6b83fe49a0d3ca79fd861fcf101c6538850a8461111008e0a4bbf87d730a6a",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The par-3 back tee and the mown access corridor ahead of it are identifiable in all four flights. The proposed ring crosses tyre tracks and overruns the tee. The line at the east is the mown-to-woodland edge. No separate fairway cut is visible on the west. The hole diagram registration was rejected and did not determine this decision.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "b569019bc61f85bfb2fe5927f7ec2b948e59db518fc563394732c43f47740507"
+   }
+  },
+  {
+   "hole": 3,
+   "kind": "fairway",
+   "id": "tjusta-fairway-03-2",
+   "retired": {
+    "seedSha256": "7b50e9612902f6db22c017506bd0804635b774afff43f7db859874999f6ce69f",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "At the other end of the par 3 the visible ring is the putting green and concentric apron. The candidate extends into the mown access strip north and forest shadow east. July 2019, May 2023 and June 2025 do not identify a discrete playable fairway following its boundary. Keep the separately mapped green. A shade-free summer survey is needed to assign any separate approach.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     }
+    ],
+    "previousSeedSha256": "fb63be0260c768623a8a59de0d38ef89c692f5db667f1b330563fe6863624b0c"
+   }
+  },
+  {
+   "hole": 4,
+   "kind": "fairway",
+   "area": 3175,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.96,
+    "windowsSplit": "1/7",
+    "separations": [
+     null,
+     2.11,
+     2.14,
+     1.3,
+     0.92,
+     0.89,
+     0.59
+    ]
+   },
+   "snap": {
+    "dPrime": 1.84,
+    "meanShift": 0.37,
+    "rmsShift": 0.9,
+    "weakShare": 0.39,
+    "meanEdge": 0.4,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 2.93,
+     "meanShift": -0.01,
+     "rmsShift": 0.12,
+     "weakShare": 0.08,
+     "meanEdge": 0.65
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "daa1af8cd223b66ec2dac2526c87859f9b632a45e2f72f8b26a1f882f02c1973",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 5,
    "kind": "fairway",
-   "area": 4763,
+   "id": "tjusta-fairway-05-1",
+   "retired": {
+    "seedSha256": "9dca13ceb32655c6ebf1f7b85018cc997cde95c0181f25f3b98083b837e8e5bb",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The ring follows a worn north-south access strip between the previous green and the two hole 5 tee stations. The forward tee is at its southern end and the registered rear tee is east of its northern end. The longitudinal worn track and outside rough boundary are visible in 2019, 2021, 2023 and 2025, with no separate fairway cut following the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h05-diagram",
+      "sha256": "c944bd609ed8ee84db377316ecc430f08c4db793248a81cabb00d2de3e7f905e",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ec249de17d92fd419641626cbef322abeea840825cf3e7736d2f80768e550165"
+   }
+  },
+  {
+   "hole": 5,
+   "kind": "fairway",
+   "area": 5445,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.6,
+    "fairwayShareOfMown": 0.61,
     "windowsSplit": "9/11",
     "separations": [
+     1.47,
+     1.47,
+     1.29,
+     1.52,
+     1.46,
+     1.45,
+     1.41,
+     1.29,
      1.5,
-     1.44,
-     1.25,
-     1.49,
-     1.44,
-     1.35,
-     1.28,
-     1.16,
-     1.4,
-     1.67,
-     1.64
+     1.69,
+     1.69
     ]
    },
    "snap": {
-    "dPrime": 2.66,
-    "meanShift": 0.04,
-    "rmsShift": 0.52,
-    "weakShare": 0.1,
-    "meanEdge": 0.62,
+    "dPrime": 1.68,
+    "meanShift": 0.25,
+    "rmsShift": 1.2,
+    "weakShare": 0.38,
+    "meanEdge": 0.4,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 2.13,
+     "meanShift": 0.08,
+     "rmsShift": 0.24,
+     "weakShare": 0.2,
+     "meanEdge": 0.58
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "db3fa55bda3f682cd352efb9a801195cc4c7b0cb5928fdf5d53572cef471f97f",
+    "flight": "orto-o2-2025"
+   }
+  },
+  {
+   "hole": 5,
+   "kind": "fairway",
+   "area": 4023,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.61,
+    "windowsSplit": "9/11",
+    "separations": [
+     1.47,
+     1.47,
+     1.29,
+     1.52,
+     1.46,
+     1.45,
+     1.41,
+     1.29,
+     1.5,
+     1.69,
+     1.69
+    ]
+   },
+   "snap": {
+    "dPrime": 2.59,
+    "meanShift": 0.0,
+    "rmsShift": 0.5,
+    "weakShare": 0.08,
+    "meanEdge": 0.63,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 2.43,
+     "meanShift": -0.0,
+     "rmsShift": 0.09,
+     "weakShare": 0.04,
+     "meanEdge": 0.74
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "cbef87f86969e60c15ddda944ce242eb86e82ad2004d9157bef4a22b5fb50fbe",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 6,
    "kind": "fairway",
-   "area": 4852,
-   "dPrime": 1.74,
-   "meanShift": -0.14,
-   "rmsShift": 1.1,
-   "weakShare": 0.54,
-   "meanEdge": 0.36,
-   "snap": {
-    "dPrime": 1.7,
-    "meanShift": 0.08,
-    "rmsShift": 0.33,
-    "weakShare": 0.43,
-    "meanEdge": 0.47,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-06-1",
+   "retired": {
+    "seedSha256": "9b5fe2018df4f44d1c7694644804e96d52f14bb9cd8f83e3e9ca4182439e9ca3",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The yellow tee and its mat are southeast of the green played on this par 3. The four dates show a broad area of common mown ground and cart tracks between them instead of a separate landing surface. The oval green of neighbouring hole 5 and the sharply defined striped fairway leading to it are to the east. Do not assign their mowing boundary to hole 6.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h06-diagram",
+      "sha256": "7a0aa7f6660e1c8c0c38db60af1745c3c2bdcaf0d3b1ac5958b2a7682da872b3",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "5431073b8512ab1a778b0a938b26baf7d40b0e23aecc987e0a51fcac41658286"
+   }
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 251,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.54,
-    "windowsSplit": "10/13",
-    "separations": [
-     null,
-     null,
-     2.48,
-     1.72,
-     2.43,
-     3.26,
-     3.48,
-     3.98,
-     3.93,
-     3.95,
-     2.96,
-     2.66,
-     3.08
-    ]
-   },
-   "snap": {
-    "dPrime": 1.76,
-    "meanShift": 0.13,
-    "rmsShift": 0.24,
-    "weakShare": 0.22,
-    "meanEdge": 0.67,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-07-1",
+   "retired": {
+    "seedSha256": "770f2a2132f151aac0bf4f12ca6d70392c50c720aee732833ad0af6657125cec",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "A narrow mown access corridor connects the rear and forward tee decks in the woods. The 251 m² classified oval lies on the route only 27 m from the rear tee, before the forward deck at 81 m. Neither endpoint matches the visible corridor on the four flights. The two sides continue past the oval and the path joins on its east. The photographed playing fairway begins much farther south.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h07-diagram",
+      "sha256": "56aa21247a4743d25b8f211038e6241d2fbfe735008de9423b3acd1d23294821",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "ff40add56103c1d2bab996950986db01089d0857fffc2b6c34368681ea033df7"
+   }
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 7626,
+   "area": 6247,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.54,
+    "fairwayShareOfMown": 0.55,
     "windowsSplit": "10/13",
     "separations": [
      null,
      null,
-     2.48,
-     1.72,
-     2.43,
-     3.26,
-     3.48,
-     3.98,
-     3.93,
-     3.95,
-     2.96,
-     2.66,
-     3.08
+     2.5,
+     1.75,
+     2.36,
+     3.29,
+     3.42,
+     3.94,
+     3.68,
+     3.75,
+     2.99,
+     2.73,
+     3.14
     ]
    },
    "snap": {
     "dPrime": 1.16,
-    "meanShift": 0.14,
-    "rmsShift": 0.38,
-    "weakShare": 0.13,
-    "meanEdge": 0.75,
+    "meanShift": 0.12,
+    "rmsShift": 0.36,
+    "weakShare": 0.16,
+    "meanEdge": 0.74,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.91,
+     "meanShift": 0.02,
+     "rmsShift": 0.08,
+     "weakShare": 0.02,
+     "meanEdge": 0.95
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "492fff57b11532f334f0c7501a4ad9391dbdf6cb20fadd1a99757b8154143187",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 7,
    "kind": "fairway",
-   "area": 3036,
+   "area": 2474,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.54,
+    "fairwayShareOfMown": 0.55,
     "windowsSplit": "10/13",
     "separations": [
      null,
      null,
-     2.48,
-     1.72,
-     2.43,
-     3.26,
-     3.48,
-     3.98,
-     3.93,
-     3.95,
-     2.96,
-     2.66,
-     3.08
+     2.5,
+     1.75,
+     2.36,
+     3.29,
+     3.42,
+     3.94,
+     3.68,
+     3.75,
+     2.99,
+     2.73,
+     3.14
     ]
    },
    "snap": {
-    "dPrime": 1.83,
-    "meanShift": 0.09,
-    "rmsShift": 0.55,
-    "weakShare": 0.12,
-    "meanEdge": 0.61,
+    "dPrime": 1.85,
+    "meanShift": 0.27,
+    "rmsShift": 0.44,
+    "weakShare": 0.11,
+    "meanEdge": 0.62,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 2.08,
+     "meanShift": 0.03,
+     "rmsShift": 0.08,
+     "weakShare": 0.13,
+     "meanEdge": 0.63
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "a87f2172d1023bf7476305580e383bee6f8e93c23e6d2414cfac523255505fb2",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 4624,
+   "area": 4365,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.56,
-    "windowsSplit": "6/8",
+    "fairwayShareOfMown": 0.54,
+    "windowsSplit": "7/8",
     "separations": [
-     null,
-     2.58,
-     1.88,
-     1.66,
-     1.61,
-     1.52,
-     1.36,
-     1.41
+     2.17,
+     2.46,
+     1.86,
+     1.73,
+     1.64,
+     1.53,
+     1.37,
+     1.39
     ]
    },
    "snap": {
-    "dPrime": 1.66,
-    "meanShift": 0.13,
+    "dPrime": 1.64,
+    "meanShift": 0.15,
     "rmsShift": 0.29,
     "weakShare": 0.37,
-    "meanEdge": 0.4,
+    "meanEdge": 0.42,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.21,
+     "meanShift": -0.08,
+     "rmsShift": 0.21,
+     "weakShare": 0.49,
+     "meanEdge": 0.41
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "38781de16ed9bae6c90f65de851a4d6e0b2ece9fbf8741670fe389b5de6f1937",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 1223,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.56,
-    "windowsSplit": "6/8",
-    "separations": [
-     null,
-     2.58,
-     1.88,
-     1.66,
-     1.61,
-     1.52,
-     1.36,
-     1.41
-    ]
-   },
-   "snap": {
-    "dPrime": 1.59,
-    "meanShift": 0.09,
-    "rmsShift": 0.43,
-    "weakShare": 0.38,
-    "meanEdge": 0.39,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-08-2",
+   "retired": {
+    "seedSha256": "316c417fd0370251c8e3ae66b056477fd72d94254cf6f5f8d6b4a78c27db2557",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The east-west access track crosses this detached lobe between the teeing ground and the striped landing fairway. Its northwest and southeast edges pass across strips of coarser turf. Four dated images and the registered diagram show the track continuing through the entire component and no surrounding fairway-height cut.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "e91ea3eb736290e9dea823db57a061bf9664d3f5c6b8b822ad1ba37ae585b368"
+   }
   },
   {
    "hole": 8,
    "kind": "fairway",
-   "area": 1171,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.56,
-    "windowsSplit": "6/8",
-    "separations": [
-     null,
-     2.58,
-     1.88,
-     1.66,
-     1.61,
-     1.52,
-     1.36,
-     1.41
-    ]
-   },
-   "snap": {
-    "dPrime": 1.59,
-    "meanShift": 0.1,
-    "rmsShift": 0.83,
-    "weakShare": 0.2,
-    "meanEdge": 0.75,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-08-3",
+   "retired": {
+    "seedSha256": "938a04ed80173c862d5b74340d4c323c176526939e21a077bf7945a7c986fc97",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "At the east end of the hole the candidate follows the perimeter of three tee decks, their mown surrounds and the adjacent access path. The registered diagram marks the start at the eastern station. The apparent second landing surface is the connected teeing area, separate from the striped fairway west of it.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-e-2025.tif",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h08-diagram",
+      "sha256": "11afea01e1a3120dafe02f1bfb1b1b1488727449fe20449762c5c15e87bfd937",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "bfe780d008a70cc81dbfae2a91ee047f0537c2339b33ea4d1de4131ef0a05506"
+   }
   },
   {
    "hole": 9,
    "kind": "fairway",
-   "area": 4386,
+   "id": "tjusta-fairway-09-1",
+   "retired": {
+    "seedSha256": "9721cf48d755c48ab242e75d9249e6a1e98f326a676779510dd035f3539b0b64",
+    "reviewer": "Independent source-only feature reading and Codex comparison of the historic component, dated photographs and hole routing, 6 December 2026",
+    "reason": "The oval green and concentric apron are visible throughout. The July 2019 photograph also shows a narrow straight approach tongue to its southwest. The tongue does not delimit a separately identifiable fairway in May 2023 or June 2025. None of those sources supports the large classified lobe encircling the green and reaching the forest. The active green remains mapped. Confirm current approach mowing on the ground.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-w-2025.tif",
+      "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "fdbce17c27970e7d49e9eed5dcd70002917abde89a83a6e4e3c05800c0c5098b"
+   }
+  },
+  {
+   "hole": 9,
+   "kind": "fairway",
+   "area": 3172,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.76,
+    "fairwayShareOfMown": 0.75,
     "windowsSplit": "7/10",
     "separations": [
      null,
-     3.61,
-     2.39,
+     3.84,
+     2.46,
      2.42,
-     2.83,
-     2.12,
+     2.85,
+     2.16,
      1.55,
      1.15,
-     1.17,
+     1.14,
      0.7
     ]
    },
    "snap": {
-    "dPrime": 1.79,
-    "meanShift": 0.02,
-    "rmsShift": 0.35,
-    "weakShare": 0.48,
+    "dPrime": 1.78,
+    "meanShift": 0.11,
+    "rmsShift": 0.36,
+    "weakShare": 0.52,
     "meanEdge": 0.31,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.52,
+     "meanShift": 0.02,
+     "rmsShift": 0.19,
+     "weakShare": 0.28,
+     "meanEdge": 0.45
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "b2e9e83283a505d2653b032f51f12d2c51cf6dba3cff0f82cc4a94a2afb2fbc2",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 9,
    "kind": "fairway",
-   "area": 4654,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.76,
-    "windowsSplit": "7/10",
-    "separations": [
-     null,
-     3.61,
-     2.39,
-     2.42,
-     2.83,
-     2.12,
-     1.55,
-     1.15,
-     1.17,
-     0.7
-    ]
-   },
-   "snap": {
-    "dPrime": 1.77,
-    "meanShift": 0.08,
-    "rmsShift": 0.41,
-    "weakShare": 0.53,
-    "meanEdge": 0.3,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 9,
-   "kind": "fairway",
-   "area": 381,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.76,
-    "windowsSplit": "7/10",
-    "separations": [
-     null,
-     3.61,
-     2.39,
-     2.42,
-     2.83,
-     2.12,
-     1.55,
-     1.15,
-     1.17,
-     0.7
-    ]
-   },
-   "snap": {
-    "dPrime": 2.82,
-    "meanShift": 0.17,
-    "rmsShift": 0.32,
-    "weakShare": 0.55,
-    "meanEdge": 0.27,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-09-3",
+   "retired": {
+    "seedSha256": "21b5fb4226fae0c29bc9e59e29c29ee758411d33bdf49f866fd54c04734b2936",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval encloses the rectangular tee pad beside the north-south path, just north of the east-west gravel road and west of the rock outcrop. The uniform outer short turf is the tee surround in all four years. The hole fairway lies farther north beyond this isolated teeing station.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h09-diagram",
+      "sha256": "b1c18bc061510e3095be1c2ba8f953dee190455419056157e9c96a2ab1a76605",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "303688edae47a10aec47f06bc883ae605b1596247ba551c70908ddafd0f43f76"
+   }
   },
   {
    "hole": 10,
    "kind": "fairway",
-   "area": 5016,
+   "area": 4284,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.53,
-    "windowsSplit": "7/9",
+    "fairwayShareOfMown": 0.71,
+    "windowsSplit": "6/9",
     "separations": [
      null,
-     3.28,
-     4.72,
+     3.2,
+     4.63,
+     1.77,
+     1.83,
+     1.3,
+     1.2,
+     1.14,
+     1.17
+    ]
+   },
+   "snap": {
+    "dPrime": 1.51,
+    "meanShift": 0.11,
+    "rmsShift": 0.34,
+    "weakShare": 0.31,
+    "meanEdge": 0.47,
+    "flight": "orto-o2-2025"
+   },
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.66,
+     "meanShift": 0.08,
+     "rmsShift": 0.28,
+     "weakShare": 0.26,
+     "meanEdge": 0.58
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "north-w-2025.tif",
+     "sha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668719,
+      6611254
+     ],
+     "excludedSide": [
+      668693,
+      6611217
+     ]
+    },
+    "seedSha256": "e283c2bb7f8f8f56006d17c1c67cb23465c375a82a3e897a9c2434ec8d271c87",
+    "flight": "orto-o2-2025"
+   }
+  },
+  {
+   "hole": 11,
+   "kind": "fairway",
+   "area": 4274,
+   "kept": "semi-rough split",
+   "semiRough": {
+    "status": "split",
+    "fairwayShareOfMown": 0.66,
+    "windowsSplit": "8/13",
+    "separations": [
+     null,
+     2.34,
+     1.51,
+     1.31,
+     1.07,
+     0.97,
+     1.04,
      1.76,
-     1.82,
-     1.29,
-     1.19,
-     1.17,
-     1.22
+     1.74,
+     2.09,
+     1.91,
+     2.18,
+     2.66
     ]
    },
    "snap": {
-    "dPrime": 1.4,
-    "meanShift": 0.26,
-    "rmsShift": 0.66,
-    "weakShare": 0.14,
-    "meanEdge": 0.69,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 11,
-   "kind": "fairway",
-   "area": 3210,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.66,
-    "windowsSplit": "8/13",
-    "separations": [
-     null,
-     2.33,
-     1.58,
-     1.48,
-     1.17,
-     0.93,
-     0.99,
-     1.61,
-     1.69,
-     2.06,
-     1.9,
-     2.1,
-     2.59
-    ]
-   },
-   "snap": {
-    "dPrime": 1.82,
-    "meanShift": 0.13,
-    "rmsShift": 0.47,
+    "dPrime": 1.68,
+    "meanShift": 0.08,
+    "rmsShift": 0.42,
     "weakShare": 0.49,
-    "meanEdge": 0.32,
+    "meanEdge": 0.31,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.49,
+     "meanShift": 0.01,
+     "rmsShift": 0.38,
+     "weakShare": 0.58,
+     "meanEdge": 0.23
+    },
+    "boundaryInterpretationUncertaintyMetres": 4,
+    "seedSha256": "beee471a88f6120599b2ea3f99a0839cbea4ba8d3a2c255509136a8c476805e3",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 11,
    "kind": "fairway",
-   "area": 6294,
+   "area": 6177,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -1693,53 +2563,105 @@
     "windowsSplit": "8/13",
     "separations": [
      null,
-     2.33,
-     1.58,
-     1.48,
-     1.17,
-     0.93,
-     0.99,
-     1.61,
-     1.69,
-     2.06,
-     1.9,
-     2.1,
-     2.59
+     2.34,
+     1.51,
+     1.31,
+     1.07,
+     0.97,
+     1.04,
+     1.76,
+     1.74,
+     2.09,
+     1.91,
+     2.18,
+     2.66
     ]
    },
    "snap": {
-    "dPrime": 1.88,
-    "meanShift": 0.13,
-    "rmsShift": 0.33,
-    "weakShare": 0.3,
-    "meanEdge": 0.37,
+    "dPrime": 2.02,
+    "meanShift": 0.18,
+    "rmsShift": 0.39,
+    "weakShare": 0.46,
+    "meanEdge": 0.31,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "acceptedArcs": 3,
+    "reviewedArcs": 1,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668675,
+      6610718
+     ],
+     "excludedSide": [
+      668708,
+      6610694
+     ]
+    },
+    "seedSha256": "4a1b063ef57b09cacbb050ac11ce465a6196d79506c801c6e353740047c2bcdc",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 12,
    "kind": "fairway",
-   "area": 3712,
-   "dPrime": 1.43,
-   "meanShift": 0.0,
-   "rmsShift": 0.7,
-   "weakShare": 0.56,
+   "area": 3039,
+   "dPrime": 1.46,
+   "meanShift": -0.03,
+   "rmsShift": 0.8,
+   "weakShare": 0.52,
    "meanEdge": 0.3,
    "snap": {
     "dPrime": 1.85,
-    "meanShift": 0.29,
-    "rmsShift": 0.76,
-    "weakShare": 0.25,
-    "meanEdge": 0.6,
+    "meanShift": 0.19,
+    "rmsShift": 0.67,
+    "weakShare": 0.26,
+    "meanEdge": 0.61,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "acceptedArcs": 2,
+    "reviewedArcs": 1,
+    "reviewedTerminal": {
+     "sourceId": "orto-o2-2025",
+     "captured": "2025-06-14",
+     "tile": "mid-w-2025.tif",
+     "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+     "crosscheck": {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "path": "tjustabuild/cache/ortho/2019/course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     "playingSide": [
+      668615,
+      6610621
+     ],
+     "excludedSide": [
+      668598,
+      6610627
+     ]
+    },
+    "seedSha256": "36723949cecb443aebf02d63de8bc5d6ea8eb10c4de6300d64f9d23785a74d98",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 13,
    "kind": "fairway",
-   "area": 4293,
+   "area": 4663,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -1749,48 +2671,67 @@
      null,
      null,
      null,
-     3.2,
-     2.62,
-     2.16,
-     2.19,
-     2.37,
-     2.38
+     3.23,
+     2.67,
+     2.27,
+     2.22,
+     2.35,
+     2.36
     ]
    },
    "snap": {
-    "dPrime": 1.73,
-    "meanShift": 0.23,
-    "rmsShift": 0.44,
+    "dPrime": 1.74,
+    "meanShift": 0.34,
+    "rmsShift": 0.7,
     "weakShare": 0.15,
-    "meanEdge": 0.67,
+    "meanEdge": 0.69,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.93,
+     "meanShift": -0.02,
+     "rmsShift": 0.13,
+     "weakShare": 0.05,
+     "meanEdge": 0.66
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "1fbbbe0fa1314831084417a80890d91bb4b0a8d1d632ba01d21b762d836275db",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 2068,
-   "dPrime": 1.95,
-   "meanShift": 0.4,
-   "rmsShift": 0.9,
+   "area": 2027,
+   "dPrime": 1.96,
+   "meanShift": 0.7,
+   "rmsShift": 1.08,
    "weakShare": 0.37,
-   "meanEdge": 0.38,
+   "meanEdge": 0.39,
    "kept": "mown ground kept whole (keepWhole)",
    "snap": {
-    "dPrime": 1.27,
-    "meanShift": 0.34,
-    "rmsShift": 0.71,
+    "dPrime": 1.13,
+    "meanShift": 0.1,
+    "rmsShift": 0.34,
     "weakShare": 0.15,
-    "meanEdge": 0.77,
+    "meanEdge": 0.82,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "kept": "no supported alternative",
+    "reviewedArcs": 0,
+    "seedSha256": "f927951f7c6aca78cd446b7c32e94e1c1fc076dafac6b564bfb17b173b42bcf9",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 5756,
+   "area": 5150,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
@@ -1800,272 +2741,388 @@
      null,
      null,
      null,
-     2.34,
-     2.41,
-     3.2,
-     3.3,
-     3.32,
-     3.75,
-     3.64
+     2.58,
+     2.64,
+     3.18,
+     3.29,
+     3.13,
+     3.6,
+     3.44
     ]
    },
    "snap": {
-    "dPrime": 1.47,
-    "meanShift": 0.16,
-    "rmsShift": 0.52,
-    "weakShare": 0.05,
-    "meanEdge": 1.01,
+    "dPrime": 1.38,
+    "meanShift": 0.13,
+    "rmsShift": 0.58,
+    "weakShare": 0.13,
+    "meanEdge": 0.76,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.8,
+     "meanShift": 0.0,
+     "rmsShift": 0.1,
+     "weakShare": 0.01,
+     "meanEdge": 1.06
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "818a59352f87012ddc94fbd84a32be04020c8d86ef342da68b87aeff2753d935",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 14,
    "kind": "fairway",
-   "area": 390,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.59,
-    "windowsSplit": "7/10",
-    "separations": [
-     null,
-     null,
-     null,
-     2.34,
-     2.41,
-     3.2,
-     3.3,
-     3.32,
-     3.75,
-     3.64
-    ]
-   },
-   "snap": {
-    "dPrime": 2.61,
-    "meanShift": 0.15,
-    "rmsShift": 0.25,
-    "weakShare": 0.28,
-    "meanEdge": 0.49,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-14-3",
+   "retired": {
+    "seedSha256": "e78af8f91cdc19bae3ae9cbf24c838d2718abec120c6fbad82205491aacbdb05",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This isolated ring is the strip between two parallel paths surrounding the rear rectangular tee. The guide puts its tee mark on that deck. The outer line intersects the deck on the north and crosses the mown strip on the south without delimiting a landing fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h14-diagram",
+      "sha256": "f3babd17dd00e3e53af3b213f962a7501e8fb160deff2af7fb7278cd4b509834",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "82af3c6cacaa692e841e3679ccad6aea0308fef12f84ed87530b239da9671db6"
+   }
   },
   {
    "hole": 15,
    "kind": "fairway",
-   "area": 5182,
+   "area": 5026,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
     "fairwayShareOfMown": 0.49,
     "windowsSplit": "9/9",
     "separations": [
-     1.63,
-     2.21,
-     1.83,
-     2.01,
-     3.37,
-     3.94,
-     4.67,
-     4.51,
-     4.92
+     1.48,
+     2.03,
+     1.71,
+     2.03,
+     3.35,
+     3.9,
+     4.64,
+     4.49,
+     4.86
     ]
    },
    "snap": {
     "dPrime": 1.76,
-    "meanShift": 0.12,
-    "rmsShift": 0.36,
-    "weakShare": 0.19,
-    "meanEdge": 0.65,
+    "meanShift": 0.07,
+    "rmsShift": 0.24,
+    "weakShare": 0.18,
+    "meanEdge": 0.67,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.87,
+     "meanShift": -0.04,
+     "rmsShift": 0.16,
+     "weakShare": 0.08,
+     "meanEdge": 0.78
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "e4f5e0b2f5e47fd7c8ff8170a6311297a6a8d87e5e9693cf620062411fbcf50f",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 15,
    "kind": "fairway",
-   "area": 1580,
+   "id": "tjusta-fairway-15-2",
+   "retired": {
+    "seedSha256": "63f4b0c109b4c514aba7561d8114507bf917e127816856318fffc3ed3feb6ccf",
+    "footprintIdentitySha256": "c5f7393285d87ff1b921a8f817cd2d9406e6d97ce42291669f2ff287f5a2b12a",
+    "reviewer": "Independent original-club-photo readings by reference and facilities reviewers, 6 December 2026; checked against dated vertical photography and two filmed rounds.",
+    "reason": "Two independent readings of the original 20 October 2025 club DJI image locate the striped oval on 07-3 and the broad uphill striped landing on 15-1. The proposed separate 15-2 footprint crosses a continuous less-striped corridor. The diagonal line follows a worn wheel track beside the rough/rock island; neither end closes a fairway. Three summer/spring orthophotos and two on-course films also failed to separate this piece from its surroundings.",
+    "next": "Leave the corridor without a separate playing fairway. Other seasons remain unverified. A dated mowing plan or independently located photo showing two cut edges and endcaps could reopen the decision.",
+    "sources": [
+     {
+      "sourceId": "tjusta-club-dji-11369",
+      "captured": "2025-10-20",
+      "sha256": "8edea21233bbc0b0893aebf191c852e667f2b4ce49b06ef95a33077faceb4f4e",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/hole-15-drone-2025-10.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr25",
+      "captured": "2025-06-14",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "tile": "mid-e-2025.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-review.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr23",
+      "captured": "2023-05-10",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "tile": "course-2023.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-spring-2023.json"
+     },
+     {
+      "sourceId": "o66100_6675_25_mr19",
+      "captured": "2019-07-20",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "tile": "course-2019.tif",
+      "manifest": "geo_data/course-v2/tjusta/acquisition/orthophoto-summer-2019.json"
+     },
+     {
+      "manifest": "geo_data/course-v2/tjusta/acquisition/on-course-footage.json",
+      "observationGroup": "hole-15-2"
+     }
+    ]
+   }
+  },
+  {
+   "hole": 16,
+   "kind": "fairway",
+   "area": 4363,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.49,
-    "windowsSplit": "9/9",
+    "fairwayShareOfMown": 0.6,
+    "windowsSplit": "7/10",
     "separations": [
-     1.63,
-     2.21,
-     1.83,
-     2.01,
-     3.37,
-     3.94,
-     4.67,
-     4.51,
-     4.92
+     null,
+     null,
+     2.61,
+     1.88,
+     2.26,
+     1.76,
+     1.71,
+     1.24,
+     1.09,
+     1.3
     ]
    },
    "snap": {
-    "dPrime": 2.16,
-    "meanShift": 0.23,
-    "rmsShift": 0.59,
+    "dPrime": 1.53,
+    "meanShift": 0.16,
+    "rmsShift": 0.47,
     "weakShare": 0.29,
     "meanEdge": 0.44,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.02,
+     "meanShift": -0.06,
+     "rmsShift": 0.22,
+     "weakShare": 0.31,
+     "meanEdge": 0.48
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "d8d10ced343a5c3c3e38695f9fe47ded0c4460727436ce1ab4482fedefe4c994",
+    "flight": "orto-o2-2025"
+   }
   },
   {
    "hole": 16,
    "kind": "fairway",
-   "area": 7869,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.67,
-    "windowsSplit": "6/10",
-    "separations": [
-     null,
-     null,
-     2.79,
-     1.81,
-     2.01,
-     1.76,
-     1.58,
-     1.3,
-     0.99,
-     1.39
-    ]
-   },
-   "snap": {
-    "dPrime": 1.56,
-    "meanShift": 0.19,
-    "rmsShift": 0.44,
-    "weakShare": 0.3,
-    "meanEdge": 0.44,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 16,
-   "kind": "fairway",
-   "area": 440,
-   "kept": "semi-rough split",
-   "semiRough": {
-    "status": "split",
-    "fairwayShareOfMown": 0.67,
-    "windowsSplit": "6/10",
-    "separations": [
-     null,
-     null,
-     2.79,
-     1.81,
-     2.01,
-     1.76,
-     1.58,
-     1.3,
-     0.99,
-     1.39
-    ]
-   },
-   "snap": {
-    "dPrime": 1.39,
-    "meanShift": 0.16,
-    "rmsShift": 0.52,
-    "weakShare": 0.37,
-    "meanEdge": 0.46,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-16-2",
+   "retired": {
+    "seedSha256": "f84603cbaeb16028181b08a8dae6db96c09c500d80de2f6e37fa2aadd3985f00",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The detached strip is in the tee/access corridor at the east edge of the woods north of the east-west road. The pad lies within its west edge, the worn access strip continues north and the golf guide routes the tee shot out from here. No discrete landing surface with these boundaries can be identified in the four photos.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "mid-w-2025.tif",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h16-diagram",
+      "sha256": "eacca266c4243d1652e42947270831916c3c75120cf4143ec82d5afca6b462c2",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "55d4766b3643c213823b1922b1696c861dd26814489c8a50c2cb2b94e7733b78"
+   }
   },
   {
    "hole": 17,
    "kind": "fairway",
-   "area": 5135,
-   "dPrime": 0.81,
-   "meanShift": 0.6,
-   "rmsShift": 1.16,
-   "weakShare": 0.27,
-   "meanEdge": 0.55,
-   "snap": {
-    "dPrime": 1.02,
-    "meanShift": -0.12,
-    "rmsShift": 0.54,
-    "weakShare": 0.21,
-    "meanEdge": 0.6,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-17-1",
+   "retired": {
+    "seedSha256": "3c4c70a4d1da169983681b49aa63b43fa836e9955839b63074ae2363b9f06b80",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "This 110 m patch crosses the independently visible rocky and shrubby hollow centred near E669420 N6611455, reaches the round green, and extends into the mottled rough south of it. All four flights separate the green and its concentric surround from that hollow. The registered par-3 diagram joins the tee to that green across open rough. The long combined component is unsupported as fairway.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "d82daadebbe0a2550c3a6a2450ba09969d8f83548398076c679bc0d78014c113"
+   }
   },
   {
    "hole": 17,
    "kind": "fairway",
-   "area": 451,
-   "dPrime": 0.52,
-   "meanShift": 0.21,
-   "rmsShift": 0.94,
-   "weakShare": 0.11,
-   "meanEdge": 0.94,
-   "kept": "classified",
-   "snap": {
-    "dPrime": 1.17,
-    "meanShift": 0.03,
-    "rmsShift": 0.51,
-    "weakShare": 0.16,
-    "meanEdge": 0.71,
-    "kept": "split"
-   },
-   "mowerRadius": 3
-  },
-  {
-   "hole": 17,
-   "kind": "fairway",
-   "area": 277,
-   "dPrime": 3.15,
-   "meanShift": -0.28,
-   "rmsShift": 0.63,
-   "weakShare": 0.6,
-   "meanEdge": 0.23,
-   "snap": {
-    "dPrime": 4.81,
-    "meanShift": 0.22,
-    "rmsShift": 0.27,
-    "weakShare": 0.41,
-    "meanEdge": 0.3,
-    "flight": "orto-o2-2025"
-   },
-   "mowerRadius": 3
+   "id": "tjusta-fairway-17-3",
+   "retired": {
+    "seedSha256": "662df10a0dcc5e4614733ff14c523ae99285ff4fb75da9d7d7782e124ecd5ec4",
+    "reviewer": "Codex, source-only four-flight review followed by independent hole guide registration and comparison with traced surfaces, 2026-12-06",
+    "reason": "The oval surrounds the forward rectangular par-3 tee and overlaps its mown margins beside the pale path. The terrace and pad are separately recognizable in every flight and on the registered hole guide. There is no independent fairway boundary around the oval.",
+    "sources": [
+     {
+      "sourceId": "orto-o2-2025",
+      "captured": "2025-06-14",
+      "tile": "north-e-2025.tif",
+      "sha256": "1ec910c758c02245440ed615f863c301d202796c9c4405f05f588b483c79f4f2"
+     },
+     {
+      "sourceId": "orto-o2-2023",
+      "captured": "2023-05-10",
+      "tile": "course-2023.tif",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+     },
+     {
+      "sourceId": "orto-o2-2021",
+      "captured": "2021-04-18",
+      "tile": "overview-2021.tif",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+     },
+     {
+      "sourceId": "orto-o2-2019",
+      "captured": "2019-07-20",
+      "tile": "course-2019.tif",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+     },
+     {
+      "id": "golfisverige-h17-diagram",
+      "sha256": "1c9e9e6240e7b98e701345475ff51716c4afb2abbc44ea6c21d923ab0985aabd",
+      "manifest": "tjustabuild/reference/club-sources-manifest.json",
+      "registration": "tjustabuild/mapping/guide-plates.json"
+     }
+    ],
+    "previousSeedSha256": "65ba3789a2a60906aed1191b868783e2d87b87485df2412278d5238dc4535878"
+   }
   },
   {
    "hole": 18,
    "kind": "fairway",
-   "area": 9383,
+   "area": 7590,
    "kept": "semi-rough split",
    "semiRough": {
     "status": "split",
-    "fairwayShareOfMown": 0.53,
+    "fairwayShareOfMown": 0.52,
     "windowsSplit": "10/10",
     "separations": [
-     2.68,
-     1.49,
-     1.13,
-     1.42,
-     2.13,
-     1.93,
-     2.21,
-     2.37,
-     3.24,
-     5.51
+     2.5,
+     1.47,
+     1.15,
+     1.54,
+     2.22,
+     2.17,
+     2.33,
+     2.49,
+     3.36,
+     5.57
     ]
    },
    "snap": {
-    "dPrime": 1.58,
-    "meanShift": 0.18,
-    "rmsShift": 0.81,
-    "weakShare": 0.21,
-    "meanEdge": 0.56,
+    "dPrime": 1.72,
+    "meanShift": -0.06,
+    "rmsShift": 0.68,
+    "weakShare": 0.11,
+    "meanEdge": 0.66,
     "flight": "orto-o2-2025"
    },
-   "mowerRadius": 3
+   "mowerRadius": 3,
+   "continuousEdge": {
+    "reviewedPerimeter": true,
+    "photoFit": {
+     "dPrime": 1.38,
+     "meanShift": 0.05,
+     "rmsShift": 0.21,
+     "weakShare": 0.33,
+     "meanEdge": 0.49
+    },
+    "boundaryInterpretationUncertaintyMetres": 2,
+    "seedSha256": "b35d42801a3de4e1a5db49fdd837e2eaf14f24a8d165a8da37d64457cfa05145",
+    "flight": "orto-o2-2025"
+   }
   }
  ]
 }

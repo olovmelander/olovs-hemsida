@@ -11,7 +11,7 @@ import { registerBanguide, transformPixelToEpsg3006, projectPixelAnnotations } f
 import { checkExportedFairways } from './fairway-edge-export.mjs';
 import { assessGreenEdges, greenEdgeAssessment } from './green-edge.mjs';
 import { assessFairwayEdges, fairwayEdgeAssessment } from './fairway-edge.mjs';
-import { compileGridCourse, assertNoEpsg3006Leakage } from './compile-grid-course.mjs';
+import { compileGridCourse, assertNoEpsg3006Leakage, landuseIslandErrors } from './compile-grid-course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -464,7 +464,7 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   const holes = Array.from({ length: 9 }, (_, i) => ({ number: i + 1, par: i % 3 === 0 ? 3 : i % 3 === 1 ? 4 : 5, index: i * 2 + 1, lengths: { club: 130 + i * 25 } }));
   const card = { par: { front: 36, total: 36 }, tees: [{ id: 'club', name: 'Club', total: holes.reduce((s, h) => s + h.lengths.club, 0) }], holes };
   const at = h => -100 + h.number * 10;
-  const build = (mark, placement) => compileGridCourse({
+  const build = (mark, placement, bayProperties = { bayPitch: 3 }, extraFacilities = []) => compileGridCourse({
     groundId: 'g', slug: 'g-one', frame, card,
     guideNotes: { schemaVersion: 1, holes: holes.map(h => ({ n: h.number, name: `Hole ${h.number}`, note: 'Synthetic unit test hole description.', basis: 'unit-test' })) },
     routesGeoJson: { type: 'FeatureCollection', crs, features: holes.map(h => ({ type: 'Feature', id: `r${h.number}`, properties: { hole: h.number }, geometry: { type: 'LineString', coordinates: [[E(at(h)), N(-50)], [E(at(h)), N(100)]] } })) },
@@ -473,8 +473,15 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
       { type: 'Feature', id: `t${h.number}`, properties: { kind: 'tee', hole: h.number, teeIds: ['club'], teeMarks: { club: [E(at(h) + mark), N(-48)] } }, geometry: { type: 'Polygon', coordinates: [rect(at(h) - 4, -55, at(h) + 4, -45)] } },
     ]) },
     facilitiesGeoJson: { type: 'FeatureCollection', crs, features: [{ type: 'Feature', id: 'rf', properties: { kind: 'range_fairway' }, geometry: { type: 'Polygon', coordinates: [rect(20, 20, 60, 40)] } },
-      { type: 'Feature', id: 'bays', properties: { kind: 'range_bay_line', bayPitch: 3 }, geometry: { type: 'LineString', coordinates: [[E(20), N(10)], [E(30), N(10)], [E(32), N(10)]] } }] },
+      { type: 'Feature', id: 'bays', properties: { kind: 'range_bay_line', ...bayProperties }, geometry: { type: 'LineString', coordinates: [[E(20), N(10)], [E(30), N(10)], [E(32), N(10)]] } }, ...extraFacilities] },
     contextGeoJson: { type: 'FeatureCollection', crs, features: [
+      { type: 'Feature', id: 'tagged-drain', properties: { tags: { waterway: 'drain', width: '4.4' } },
+        geometry: { type: 'LineString', coordinates: [[E(45), N(20)], [E(55), N(20)]] } },
+      { type: 'Feature', id: 'copse', properties: { tags: { landuse: 'forest' } }, geometry: {
+        type: 'MultiPolygon', coordinates: [[rect(15, 15, 50, 50), rect(20, 20, 30, 30)], [rect(70, 50, 75, 55)]],
+      } },
+      { type: 'Feature', id: 'field', properties: { tags: { landuse: 'farmland' } },
+        geometry: { type: 'Polygon', coordinates: [rect(0, 0, 60, 60), rect(20, 20, 35, 40)] } },
       { type: 'Feature', id: 'b1', properties: { tags: { building: 'semidetached_house', 'building:levels': '2' } }, geometry: { type: 'Polygon', coordinates: [rect(70, 70, 80, 80)] } },
       { type: 'Feature', id: 'p1', properties: { tags: { amenity: 'parking' } }, geometry: { type: 'Polygon', coordinates: [rect(90, 70, 110, 80)] } },
       { type: 'Feature', id: 's1', properties: { tags: { highway: 'service' } }, geometry: { type: 'LineString', coordinates: [[E(0), N(120)], [E(40), N(120)]] } },
@@ -488,15 +495,53 @@ test('compileGridCourse keeps reviewed tee marks on their platform, far boxes, a
   assert.equal(model.holes[2].tees.markerLayout, 'separate-reviewed-colours');
   assert.equal('teeMarks' in model.holes[2].tees.pads[0], false);
   assert.equal('objectPlacement' in model.infra, false);
+  assert.equal('wayfindingPlacement' in model.infra, false);
+  const signedGround = build(1.5, { objectPlacement: null, wayfindingPlacement: 'mapped-only' }).model;
+  assert.equal(signedGround.infra.wayfindingPlacement, 'mapped-only');
+  assert.equal('objectPlacement' in signedGround.infra, false);
+  assert.throws(() => build(1.5, { wayfindingPlacement: 'guess' }), /wayfindingPlacement/);
   assert.equal(model.infra.bridgePlacement, 'mapped-only');
   assert.deepEqual(model.infra.farB, [[1500, -900, 12, 6, 0.4, 2, 9.6]]);
   assert.deepEqual([model.infra.buildings[0].kind, model.infra.buildings[0].h], ['semidetached_house', 6.8]);
   assert.equal('cars' in model.infra.parking[0], false);
   assert.equal(model.infra.tracks[0].kind, 'service');
+  assert.equal(model.streams.find(stream => stream.id === 'tagged-drain').w, 4.4, 'both stream renderers take a full width in metres');
+  assert.deepEqual(model.infra.landuse.find(area => area.id === 'copse-p0').innerRings, model.vegetation.forest[0].innerRings);
+  assert.ok(Array.isArray(model.vegetation.forest[1]));
+  assert.deepEqual(model.infra.landuse.find(area => area.id === 'field').innerRings,
+    [[[20, 20], [35, 20], [35, 40], [20, 40]]]);
+  const context = { features: [{ id: 'field', properties: { tags: { landuse: 'farmland' } },
+    geometry: { type: 'Polygon', coordinates: [rect(0, 0, 60, 60), rect(20, 20, 35, 40)] } }] };
+  assert.deepEqual(landuseIslandErrors(context, frame, model.infra.landuse), []);
+  const wood = { features: [{ ...context.features[0], id: 'wood', properties: { tags: { natural: 'wood' } } }] };
+  const compiledField = model.infra.landuse.find(area => area.id === 'field');
+  assert.match(landuseIslandErrors(wood, frame, [], { wood: [compiledField.ring] })[0], /wood:.*island/);
+  assert.deepEqual(landuseIslandErrors(wood, frame, [], { wood: [compiledField] }), []);
+
+  assert.match(landuseIslandErrors(context, frame, [{ id: 'field', ring: model.infra.landuse[0].ring }])[0], /field:.*island/);
   assert.equal(model.scenery.fairways.length, 1);
   // a range's bay line becomes its bays, one every pitch along the line and across its bends, and is no mapped feature
   assert.deepEqual(model.scenery.rangeFacilities.bays.map(([x]) => x), [20, 23, 26, 29, 32]);
   assert.equal(model.scenery.rangeFacilities.bayPitch, 3);
+  const target = { type: 'Feature', id: 'target', properties: { kind: 'practice_green' },
+    geometry: { type: 'Polygon', coordinates: [rect(70, 40, 85, 55), rect(73, 43, 76, 46)] } };
+  const makeFlag = (x, z) => ({ type: 'Feature', id: 'target-flag', properties: { kind: 'practice_flag',
+    parentFacilityId: 'target', sourceId: 'dated-source' }, geometry: { type: 'Point', coordinates: [E(x), N(z)] } });
+  const practice = extra => build(1.5, {}, {}, extra).model.scenery.mappedFeatures.find(f => f.id === 'target');
+  assert.deepEqual(practice([makeFlag(80, 50), target]).practiceFlag, { id: 'target-flag', c: [80, 50], sourceId: 'dated-source' });
+  assert.equal(practice([target]).practiceFlag, undefined);
+  for (const flags of [[makeFlag(90, 50)], [makeFlag(75, 45)], [makeFlag(80, 50), makeFlag(81, 50)]])
+    assert.throws(() => practice([target, ...flags]), /one photographed target/);
+  assert.equal('matFootprint' in model.scenery.rangeFacilities, false);
+  const matFootprint = { matAlong: 1.8, matAcross: 1.4, pavingAcross: 2, terminalMargin: 0, pavingLift: 0.02, backingHeight: 0, survey: 'reference/range.json' };
+  const stations = { placement: 'mat-centres', centreEvidence: 'individual surveyed stations', dividers: false };
+  assert.equal('matFootprint' in build(1.5, {}, stations).model.scenery.rangeFacilities, false);
+  assert.deepEqual(build(1.5, {}, { ...stations, matFootprint }).model.scenery.rangeFacilities.matFootprint, matFootprint);
+  assert.throws(() => build(1.5, {}, { bayPitch: 3, matFootprint }), /matFootprint requires individual mat centres/);
+  for (const [field, value] of [['matAlong', 0], ['matAcross', '1'], ['pavingAcross', 1], ['terminalMargin', -1],
+    ['pavingLift', null], ['backingHeight', undefined], ['survey', '']]) {
+    assert.throws(() => build(1.5, {}, { ...stations, matFootprint: { ...matFootprint, [field]: value } }), /bays: matFootprint/);
+  }
   assert.ok(!model.scenery.mappedFeatures.some(f => f.kind === 'range_bay_line'));
   assert.throws(() => build(9, {}), /reviewed mark lies outside its platform/);
   assert.equal(build(1.5, {}).model.infra.objectPlacement, 'mapped-only');
@@ -510,7 +555,7 @@ test('dated fairway references reject the original bows and retain their neighbo
     const features = Object.entries(rings).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-').at(-2)) },
       geometry: { type: 'Polygon', coordinates: [ring] } }));
     const surfaces = { crs: { properties: { name: 'EPSG:3006' } }, provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources }, features };
-    return { surfaces, evidence: { ...evidence, uncertain: [], arcs: evidence.arcs.filter(a => rings[a.featureId]) } };
+    return { surfaces, evidence: { ...evidence, uncertain: [], turfControls: [], arcs: evidence.arcs.filter(a => rings[a.featureId]) } };
   };
   const tjusta = baseline('tjusta');
   const original = assessFairwayEdges(tjusta.surfaces, tjusta.evidence);
@@ -540,76 +585,94 @@ test('dated fairway references reject the original bows and retain their neighbo
   assert.match(assessFairwayEdges(stadium.surfaces, stadium.evidence).errors[0], /imagery changed/);
 });
 
-test('the original three collar overlaps fail the photographic turf controls while a measured Stadium edge passes', () => {
+test('fairway turf controls preserve the approach and exclude a confirmed collar in the drawn polygons', () => {
   const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
-  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json');
-  const { evidence } = historic;
-  const surfaces = { type: 'FeatureCollection', crs: { type: 'name', properties: { name: evidence.crs } },
-    provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources },
-    features: Object.entries(historic.clippedPolygons).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-')[2]) },
-      geometry: { type: 'Polygon', coordinates: [ring] } })) };
-  const report = assessFairwayEdges(surfaces, evidence);
-  assert.equal(report.turfControls.length, 3);
-  for (const control of report.turfControls) {
-    assert.ok(control.insideClearanceMetres > 0);
-    assert.ok(control.outsideClearanceMetres < 0);
-    assert.equal(control.status, 'failed');
-  }
-  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson'), reference = read('brohofbuild/mapping/fairway-edges.json');
-  const arc = reference.arcs.find(a => a.id === '1-east-open'), { station, cut } = arc.stations[2];
-  const point = { id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile, inside: [cut - 5, station],
-    outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' };
-  for (const control of [point, { ...point, outside: undefined }, { ...point, inside: undefined }]) {
-    assert.equal(assessFairwayEdges(stadium, { ...reference, turfControls: [control] }).turfControls[0].status, 'passed');
-  }
+  const surfaces = read('tjustabuild/mapping/playing-surfaces.geojson'), evidence = read('tjustabuild/mapping/fairway-edges.json');
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json').clippedPolygons;
+  const before = structuredClone(surfaces);
+  for (const f of before.features) if (historic[f.id]) f.geometry.coordinates = [historic[f.id]];
+  const wrapped = assessFairwayEdges(before, evidence);
+  assert.equal(wrapped.turfControls.filter(c => c.role === 'calibration' && c.insideClearanceMetres > 0 && c.outsideClearanceMetres < 0).length, 3);
+
+  const corrected = assessFairwayEdges(surfaces, evidence);
+  const southernCut = result => result.arcs.find(a => a.id === '11-2-southern-approach-cut');
+  // The November fixture ends before the westernmost station. Its two remaining
+  // sections followed the outside of the darker mown belt, beside the rock.
+  assert.deepEqual(southernCut(wrapped).samples.map(s => s.axisErrorMetres), [null, 15.621, 16.81]);
+  assert.equal(southernCut(corrected).status, 'passed');
+  const firstCut = result => result.turfControls.find(c => c.id === '11-2-june-short-turf-and-first-cut');
+  assert.equal(firstCut(wrapped).status, 'failed');
+  assert.equal(firstCut(corrected).status, 'passed');
+  assert.equal(corrected.turfControls.filter(c => c.status === 'passed').length, evidence.turfControls.length);
+
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson');
+  const control = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = control.arcs.find(a => a.id === '1-east-open');
+  const { station, cut } = arc.stations[2];
+  control.turfControls = [{ id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile,
+    inside: [cut - 5, station], outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' }];
+  assert.equal(assessFairwayEdges(stadium, control).turfControls[0].status, 'passed');
+  // Simulate a second component including the non-fairway side while the actual playing edge stays correct.
+  const extra = structuredClone(stadium.features.find(f => f.id === arc.featureId));
+  extra.id += '-injected'; extra.geometry.coordinates = [[[cut + 3, station - 2], [cut + 7, station - 2],
+    [cut + 7, station + 2], [cut + 3, station + 2], [cut + 3, station - 2]]];
+  stadium.features.push(extra);
+  assert.match(assessFairwayEdges(stadium, control).errors.join(' '), /stadium-open-east paints observed non-fairway turf/);
 });
 
 test('fairway evidence distinguishes a missing registered set, unsupported layouts and unreadable pieces', t => {
   const empty = tempDir(t);
   assert.equal(fairwayEdgeAssessment(empty).status, 'unmeasured');
   fs.mkdirSync(path.join(empty, 'mapping'));
-  const strict = { requireMeasured: true }, mapping = path.join(empty, 'mapping');
+  const strict = { requireMeasured: true };
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
-  const published = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/playing-surfaces.geojson')));
-  const reference = JSON.parse(fs.readFileSync(path.join(ROOT, 'brohofcastlebuild/mapping/fairway-edges.json')));
-  const green = published.features.find(f => f.properties.kind === 'green');
-  const checked = published.features.find(f => f.id === reference.arcs[0].featureId);
-  const other = published.features.find(f => f.properties.kind === 'fairway' && f.id !== checked.id);
-  const surfacesPath = path.join(mapping, 'playing-surfaces.geojson'), evidencePath = path.join(mapping, 'fairway-edges.json');
-  const save = (file, value) => fs.writeFileSync(file, JSON.stringify(value));
-  save(surfacesPath, { ...published, features: [] });
+  const collection = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
+  const surfacesPath = path.join(empty, 'mapping/playing-surfaces.geojson');
+  fs.writeFileSync(surfacesPath, JSON.stringify(collection));
+  assert.match(fairwayEdgeAssessment(empty, strict).errors.join(' '), /traced fairway pieces lack independent dated measurements/);
+  const canonical = path.join(empty, 'mapping/fairway-edges.json');
+  fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
+  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'sampled');
+  const limited = JSON.parse(fs.readFileSync(canonical));
+  const left = 'tjusta-fairway-09-2', right = 'tjusta-fairway-15-1';
+  limited.uncertain = limited.uncertain.filter(note => note.featureId !== left);
+  assert.ok(limited.arcs.some(arc => arc.featureId === right), 'the nearby uphill landing has a measured cut');
+  limited.arcs = limited.arcs.filter(arc => arc.featureId !== right);
+  limited.uncertain.find(note => note.featureId === right).sources = ['absent-flight'];
+  fs.writeFileSync(canonical, JSON.stringify(limited));
+  const incomplete = fairwayEdgeAssessment(empty, strict);
+  assert.equal(incomplete.status, 'failed');
+  assert.deepEqual(incomplete.features.filter(f => f.coverage === 'missing').map(f => f.id).sort(), [left, right]);
+  fs.rmSync(canonical);
+  fs.writeFileSync(surfacesPath, JSON.stringify({ ...collection, features: [] }));
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
-  save(surfacesPath, { ...published, features: [green] });
+  fs.writeFileSync(surfacesPath, JSON.stringify({ ...collection, features: collection.features.filter(f => f.properties.kind === 'green') }));
   assert.equal(fairwayEdgeAssessment(empty, strict).status, 'no-fairways');
-  save(surfacesPath, { ...published, features: [green, checked, other] });
-  assert.equal(fairwayEdgeAssessment(empty, strict).features.length, 2);
-  save(evidencePath, reference);
-  assert.deepEqual(fairwayEdgeAssessment(empty, strict).features.filter(f => f.coverage === 'missing').map(f => f.id), [other.id]);
-  const surfaces = { ...published, features: [checked, other] }, frame = { easting: 648000, northing: 6598000 };
-  const model = { holes: [...new Set(surfaces.features.map(f => f.properties.hole))].map(n => ({ n,
-    fairway: { rings: surfaces.features.filter(f => f.properties.hole === n).map(f =>
-      f.geometry.coordinates[0].slice(0, -1).map(([e, north]) => [e - frame.easting, frame.northing - north])) } })),
-    infra: { preserveMappedBoundaries: true } };
-  const exported = checkExportedFairways(surfaces, frame, model, model, reference, strict);
-  for (const mode of ['detailed', 'light']) assert.ok(exported.errors.some(error => error.startsWith(mode + ':') && error.includes(other.id)));
-  const note = { featureId: other.id, finding: 'uncertain', reason: 'Tree shadow in the calibration fixture', next: 'A new clear view', sources: [reference.sourceId] };
-  save(evidencePath, { ...reference, uncertain: [note] });
-  const covered = fairwayEdgeAssessment(empty, strict);
-  assert.equal(covered.status, 'sampled');
-  assert.equal(covered.features.find(f => f.id === other.id).coverage, 'source-limited');
-  assert.deepEqual(checkExportedFairways(surfaces, frame, model, model, { ...reference, uncertain: [note] }, strict).errors, []);
-  save(evidencePath, { ...reference, arcs: [], uncertain: [note, { ...note, featureId: checked.id }] });
-  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'source-limited');
-  save(evidencePath, { ...reference, uncertain: [{ ...note, sources: ['unregistered-flight'] }] });
-  assert.equal(fairwayEdgeAssessment(empty, strict).status, 'failed');
   fs.writeFileSync(path.join(empty, 'mapping/trace-config.json'), JSON.stringify({ courses: [
     { outDir: path.basename(empty) + '/mapping', fairwayEdgeEvidence: 'missing.json' }] }));
+  fs.copyFileSync(path.join(ROOT, 'tjustabuild/mapping/fairway-edges.json'), canonical);
   assert.equal(fairwayEdgeAssessment(empty).status, 'failed');
   const current = fairwayEdgeAssessment(path.join(ROOT, 'tjustabuild'));
   assert.ok(current.features.find(f => f.id === 'tjusta-fairway-08-1'));
   const currentSurfaces = JSON.parse(fs.readFileSync(path.join(ROOT, 'tjustabuild/mapping/playing-surfaces.geojson')));
-  assert.equal(current.features.length, currentSurfaces.features.filter(f => f.properties.kind === 'fairway').length);
-  assert.ok(current.holes.length >= 18);
+  const droneRetirement = 'tjusta-fairway-15-2';
+  assert.ok(current.retirements.some(r => r.featureId === droneRetirement));
+  assert.ok(current.features.find(f => f.id === 'tjusta-fairway-15-1' && f.coverage === 'measured'));
+  assert.ok(current.features.find(f => f.id === 'tjusta-fairway-07-3' && f.coverage === 'measured'));
+  const unsigned = structuredClone(currentSurfaces);
+  unsigned.provenance.retiredFairways = unsigned.provenance.retiredFairways.filter(r => r.featureId !== droneRetirement);
+  assert.match(assessFairwayEdges(unsigned, JSON.parse(fs.readFileSync(canonical)), strict).errors.join(' '),
+    /Incomplete disposition for tjusta-fairway-15-2/);
+  const fairways = currentSurfaces.features.filter(f => f.properties.kind === 'fairway');
+  assert.equal(current.features.length, fairways.length);
+  const fairwayHoles = new Set(fairways.map(f => f.properties.hole));
+  assert.deepEqual(new Set(current.holes.map(h => h.hole)), fairwayHoles);
+  // A hole whose complete fairway was retired must retain its source decision.
+  const greens = currentSurfaces.features.filter(f => f.properties.kind === 'green');
+  for (const { properties: { hole } } of greens) {
+    const prefix = 'tjusta-fairway-' + String(hole).padStart(2, '0') + '-';
+    assert.ok(fairwayHoles.has(hole) || current.retirements.some(r => r.featureId.startsWith(prefix)), 'undocumented hole ' + hole);
+  }
 });
 
 test('the continuous photo fit protects exclusions and rejects unsupported reviewed edges', { skip: NEEDS_MAPPING }, () => {
@@ -654,12 +717,12 @@ test('native putting/collar stations reject the archived 427 m2 green and pass e
   assert.equal(JSON.parse(cli.stdout).errors.length, 3);
   assert.equal(failed.status, 'failed');
   assert.equal(failed.samples.filter(s => !s.ok).length, 3);
-  assert.ok(failed.samples.every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
-  for (const [build, slug, count] of [['tjustabuild','tjusta',3], ['brohofbuild','bro-hof-stadium',4]]) {
+  assert.ok(failed.samples.filter(s => !s.ok).every(s => s.coordinate < s.collar), JSON.stringify(failed.samples));
+  for (const [build, slug, count, unmeasured] of [['tjustabuild', 'tjusta', 42, 4], ['brohofbuild', 'bro-hof-stadium', 4, 17]]) {
     const report = greenEdgeAssessment(path.join(ROOT, build), { pack: path.join(ROOT, 'apps/golf/public/courses', slug, 'pack.bin') });
     assert.equal(report.status, 'sampled', report.errors.join('\n'));
     for (const mode of ['trace', 'model', 'light', 'detailed']) assert.equal(report.samples.filter(s => s.mode === mode && s.ok).length, count);
-    assert.equal(report.unmeasured.length, 17);
+    assert.equal(report.unmeasured.length, unmeasured);
   }
   assert.equal(greenEdgeAssessment(path.join(ROOT, 'brohofcastlebuild')).status, 'unmeasured');
   assert.equal(assessGreenEdges(surfaces, { ...evidence, sha256: '0'.repeat(64) }).status, 'failed');
@@ -676,4 +739,51 @@ test('native putting/collar stations reject the archived 427 m2 green and pass e
   assert.equal(exportedRed.status, 'failed');
   assert.deepEqual(new Set(exportedRed.samples.filter(s => !s.ok).map(s => s.mode)), new Set(['light','detailed']));
   assert.ok(exportedRed.samples.filter(s => ['model','trace'].includes(s.mode)).every(s => s.ok));
+});
+
+
+test('unrestricted green fits miss seven frozen stations and the corrected joins preserve the adjacent exterior', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const surfaces = read('tjustabuild/mapping/playing-surfaces.geojson');
+  const evidence = read('tjustabuild/mapping/green-edges.json');
+  const receipt = read('geo_data/course-v2/tjusta/acquisition/putting-collar-arcs.json');
+  const decisions = read('tjustabuild/mapping/decisions.json').holes;
+  for (const arc of receipt.arcs) {
+    const feature = surfaces.features.find(f => f.id === arc.feature);
+    const reviewed = decisions[feature.properties.hole].green.reviewedArc;
+    const current = feature.geometry.coordinates[0].slice(0,-1);
+    const first = current.findIndex(p => p[0] === arc.joins[0][0] && p[1] === arc.joins[0][1]);
+    assert.ok(first >= 0, arc.id);
+    const ordered = [...current.slice(first), ...current.slice(0, first)];
+    assert.deepEqual(ordered.slice(0, reviewed.points.length), reviewed.points);
+    const old = [...arc.priorArc, ...ordered.slice(reviewed.points.length)];
+    feature.geometry.coordinates = [[...old, old[0]]];
+  }
+  const original = assessGreenEdges(surfaces, evidence);
+  assert.deepEqual(original.samples.filter(s => !s.ok).map(s => s.hole), [7,7,7,10,10,10,15]);
+  assert.deepEqual(evidence.additionalSurvey.sourceLimitedPairs.map(a => a.featureId), ['tjusta-green-02', 'tjusta-green-16']);
+});
+
+test('the original three collar overlaps fail the photographic turf controls while a measured Stadium edge passes', () => {
+  const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file)));
+  const historic = read('packages/course-geo/mapping/fixtures/green-surround-controls.json');
+  const { evidence } = historic;
+  const surfaces = { type: 'FeatureCollection', crs: { type: 'name', properties: { name: evidence.crs } },
+    provenance: { imagery: evidence.sourceId, imagerySha256: evidence.sources },
+    features: Object.entries(historic.clippedPolygons).map(([id, ring]) => ({ id, properties: { kind: 'fairway', hole: Number(id.split('-')[2]) },
+      geometry: { type: 'Polygon', coordinates: [ring] } })) };
+  const report = assessFairwayEdges(surfaces, evidence);
+  assert.equal(report.turfControls.length, 3);
+  for (const control of report.turfControls) {
+    assert.ok(control.insideClearanceMetres > 0);
+    assert.ok(control.outsideClearanceMetres < 0);
+    assert.equal(control.status, 'failed');
+  }
+  const stadium = read('brohofbuild/mapping/playing-surfaces.geojson'), reference = read('brohofbuild/mapping/fairway-edges.json');
+  const arc = reference.arcs.find(a => a.id === '1-east-open'), { station, cut } = arc.stations[2];
+  const point = { id: 'stadium-open-east', featureId: arc.featureId, tile: arc.tile, inside: [cut - 5, station],
+    outside: [cut + 5, station], observation: 'Five metres either side of the dated open east cut.' };
+  for (const control of [point, { ...point, outside: undefined }, { ...point, inside: undefined }]) {
+    assert.equal(assessFairwayEdges(stadium, { ...reference, turfControls: [control] }).turfControls[0].status, 'passed');
+  }
 });

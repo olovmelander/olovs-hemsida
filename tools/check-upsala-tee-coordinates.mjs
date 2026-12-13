@@ -149,7 +149,7 @@ export function standaloneTeeCamera(source, holes, holeNumber, markIndex) {
   const evaluate = new Function('HOLES', 'hole', 'teeIdx', 'alongLine', 'clampf', 'polyLen', 'teeView', `
     let camMode, result, heldFlightLens = false;
     const RMOTION = false, syncURL = () => {}, terrainH = () => 0;
-    const window = {}, GROUND_CLAMP = { eye: 2.4 };
+    const window = {}, GROUND_CLAMP = { eye: 2.4 }, SCENERY = null;
     const document = { querySelectorAll: () => [] };
     const V3 = (x, y, z) => ({ x, y, z });
     const flyTo = (position, aim) => { result = { position, aim }; };

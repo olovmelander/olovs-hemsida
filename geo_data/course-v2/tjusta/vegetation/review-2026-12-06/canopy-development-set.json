@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "development",
+ "baselineGroundSha256": "d2fcde91e8f424ceab956d9824a0e6e0dedd21eb6ec04d58304c2f3eb03aeb4e",
+ "date": "2026-12-08",
+ "selection": "Include every previously traced complete group below and every fully traced group intersecting the three stated study cores. The cores cover a mixed stand beside play, a closed woodland and its clearing, and a field-facing woodland margin. The independent automated reader sees the dated sources only. Select the outlines before comparing player draws or changing placement. Known prior scores for the three existing groups make this a development comparison.",
+ "outlines": [
+  {"source":"bounded-canopy-source-reading.json","sha256":"e0614829bb38bf0a52999bd6e0b6005e1a2f9c6a179d842472dd6df9b7c66c23","features":["h02-field-margin-group","h04-west-roadside-group"]},
+  {"source":"planting-canopy-source-reading.json","sha256":"d3839dddf9fd0cd79dc05005ce622d1556ada79b9b2b6c3e107b81077b5675b9","features":["h12-planting-ditch-row"]}
+ ],
+ "crs": "EPSG:3006",
+ "independentReading": {"source":"independent-canopy-reading.json","sha256":"46abbffbd96d90de7f3ec43787b72cdfc8ca192b60f6ad65e0f405918e154105"},
+ "coverage": "The reader found partial mature woodland boundaries in all three additional surveys and no confidently complete mature group. The two small clearing features have uncertain individual identity or stature. The two field satellites are a probable individual and a tentative group envelope. Preserve all of them as observations. The three complete existing groups form the repeatable scored subset. Its percentage describes these groups only. Continuous forest edges need the accompanying open-line diagnostics.",
+ "surveys": [
+  {"id":"A","setting":"mixed canopy beside play","bbox":[669187,6611030,669315,6611158],"core":[669229,6611068,669273,6611112]},
+  {"id":"B","setting":"closed woodland and clearing","bbox":[668726,6610882,669039,6611189],"core":[668850,6610980,668916,6611050]},
+  {"id":"C","setting":"field-facing woodland margin","bbox":[669315,6611715,669495,6611895],"core":[669380,6611764,669443,6611822]}
+ ],
+ "scoring": "Use the existing canopy limits and actual draws in both players on fully traced groups with usable dated height. Record partial boundaries and uncertain ground separately. Retain every outcome including failures. Keep the 22 historical practice plots as a separate replay. If an interpretation is clipped or disputable, record its coverage limitation.",
+ "repair": "Prioritise the largest confirmed discrepancy visible from play. Inspect the signed error and sensitivity to plausible photo registration before changing placement. Where a dated group supports a change, preserve measured tree positions and heights, verify both native player draws and replay the same development set."
+}

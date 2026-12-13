@@ -1,0 +1,35 @@
+{
+  "method": "Run the current normal source-to-player geometry check against three actual GPK1 vector streams in the registered ground frame. Each historical player is compared against the observations available now. Actual fixed-camera pixel controls are recorded separately.",
+  "source": "tjustabuild/mapping/reviewed-stream-banks.geojson",
+  "sourceSha256": "cad2f3eed50940995e2258f653eba277e31bf4b50bb138db72111370993c47e0",
+  "results": [
+    {
+      "generation": "before both drainage surveys",
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "checked": 10,
+      "errors": [
+        "northern-field-crossing: photographed reach missing, repeated or differently classified in the pack",
+        "northern-field-channel: photographed reach missing, repeated or differently classified in the pack",
+        "northern-field-exposed-core: photographed reach missing, repeated or differently classified in the pack",
+        "northern-field-road-verge: photographed reach missing, repeated or differently classified in the pack",
+        "eighth-grassed-crossing: photographed reach missing, repeated or differently classified in the pack",
+        "eighth-vegetated-channel: photographed reach missing, repeated or differently classified in the pack"
+      ]
+    },
+    {
+      "generation": "after hole 2, before hole 8",
+      "pack": "2b1088db2b02af17eb622fd7db17badbe41998b90a138059cf68c45ac047652f",
+      "checked": 14,
+      "errors": [
+        "eighth-grassed-crossing: photographed reach missing, repeated or differently classified in the pack",
+        "eighth-vegetated-channel: photographed reach missing, repeated or differently classified in the pack"
+      ]
+    },
+    {
+      "generation": "current player",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "checked": 16,
+      "errors": []
+    }
+  ]
+}

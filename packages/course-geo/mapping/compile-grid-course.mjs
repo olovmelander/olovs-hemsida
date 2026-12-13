@@ -19,6 +19,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { applyReviewedStreams } from './reviewed-streams.mjs';
+import { rangeMowingSurveys, surveyedRangeBedErrors } from './range-bed.mjs';
+import { matFootprintProblem } from '../../../apps/golf/src/engine/range-mat-line.mjs';
 import { centroid, pointInPoly, polyArea, polyLen, quantizeHF } from '../../../geobuild/lib.mjs';
 import { validateOrthoRing } from '../../../geobuild/mapping/apply-ortho-review.mjs';
 import { verifyScorecard } from '../intake/verify-scorecard.mjs';
@@ -87,6 +90,37 @@ function projectPolygonRings(feature, local, { allowHoles = false } = {}) {
     const projected = ring.map(local);
     return validateOrthoRing(projected, `${feature.id || 'feature'}[${idx}]`);
   });
+}
+
+// The context importer emits polygon parts. An explicitly supplied MultiPolygon
+// carries the same local part identity through compilation and verification.
+function contextParts(feature) {
+  const tags = feature.properties?.tags;
+  if (feature.geometry.type !== 'MultiPolygon' || (!tags?.landuse && tags?.natural !== 'wood')) return [feature];
+  return feature.geometry.coordinates.map((coordinates, part) => ({
+    ...feature, id: `${feature.id}-p${part}`, geometry: { type: 'Polygon', coordinates },
+  }));
+}
+
+export function landuseIslandErrors(context, frame, landuse, vegetation) {
+  const local = makeLocalProjector(frame);
+  const compiled = new Map((landuse ?? []).map(area => [area.id, area]));
+  const errors = [];
+  for (const feature of context.features.flatMap(contextParts)) {
+    const { geometry, properties, id } = feature;
+    const tags = properties?.tags ?? {};
+    const woodlandKind = tags.landuse === 'forest' ? 'forest' : tags.natural === 'wood' ? 'wood' : null;
+    if ((!tags.landuse && !woodlandKind) || geometry.type !== 'Polygon' || geometry.coordinates.length < 2) continue;
+    const [outer, ...islands] = projectPolygonRings(feature, local, { allowHoles: true });
+    const expected = JSON.stringify(islands);
+    const outerKey = JSON.stringify(outer);
+    const woodland = vegetation?.[woodlandKind]?.find(area => JSON.stringify(area.ring ?? area) === outerKey);
+    if ((tags.landuse && JSON.stringify(compiled.get(id)?.innerRings) !== expected) ||
+        (woodlandKind && JSON.stringify(woodland?.innerRings) !== expected)) {
+      errors.push(`${id}: compiled ${tags.landuse ?? woodlandKind} lost or moved one of its ${islands.length} source islands`);
+    }
+  }
+  return errors;
 }
 
 export function validateGuideNotes(guide, expectedHoles) {
@@ -172,6 +206,9 @@ export function compileGridCourse({
   waterGeoJson = null,
   infrastructureGeoJson = null,
   contextGeoJson = null,
+  parkingSurvey = null,
+  reviewedStreamsGeoJson = null,
+  mowingSurveys = [],
   fineTerrain, // { float32, side, spacing, x0, z0, sha256 }
   vistaTerrain = null, // { float32, side, spacing, x0, z0, sha256 }
   defaultTeeIndex = 1,
@@ -182,6 +219,9 @@ export function compileGridCourse({
   hf0SpanMetres = 2048,
   evidence = {},
 }) {
+  if (placement.wayfindingPlacement != null && placement.wayfindingPlacement !== 'mapped-only') {
+    throw new Error('wayfindingPlacement must be mapped-only or omitted');
+  }
   const local = makeLocalProjector(frame);
   const cardCheck = verifyScorecard(card, { requireRated });
   if (!cardCheck.valid) {
@@ -405,21 +445,44 @@ export function compileGridCourse({
 
   // Facilities (range, practice greens, Puttingbanan, courtyard paving, etc.)
   if (facilitiesGeoJson) {
+    const practiceFlags = [];
     for (const f of requireEpsg3006Collection(facilitiesGeoJson, 'facilities')) {
       const p = f.properties || {};
       /* A range's tee line, as a line: the engine lays a strip, a mat in every bay and a divider between bays along it
          (scenery.rangeFacilities.bays), and the phone map draws a mat at each bay. Kept as points one bay apart, so both
          read the same bays. */
+      if (p.kind === 'practice_flag') {
+        const c = f.geometry.coordinates;
+        if (f.geometry.type !== 'Point' || !Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite) ||
+            !f.id || !p.parentFacilityId || !p.sourceId) throw new Error(f.id + ': practice flag needs an observed centre, target and source');
+        practiceFlags.push({ id: f.id, targetId: p.parentFacilityId, c: local(c), sourceId: p.sourceId });
+        continue;
+      }
+      if (p.kind === 'range_pole') {
+        const c = f.geometry.coordinates;
+        if (f.geometry.type !== 'Point' || !Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite) ||
+            !p.sourceId || !Number.isFinite(p.heightMetres) || p.heightMetres <= 0) {
+          throw new Error(`${f.id}: a range pole needs a measured position, height and source`);
+        }
+        const range = scenery.rangeFacilities ??= {};
+        (range.poles ??= []).push({ id: f.id, c: local(c), height: p.heightMetres, sourceId: p.sourceId });
+        continue;
+      }
       if (p.kind === 'range_bay_line') {
         if (f.geometry.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${f.id}: a bay line is a LineString`);
         const pitch = Number.isFinite(p.bayPitch) && p.bayPitch > 1 ? p.bayPitch : 3;
         const line = f.geometry.coordinates.map(local);
+        if ('matFootprint' in p) {
+          const issue = p.placement !== 'mat-centres' ? 'requires individual mat centres' : matFootprintProblem(p.matFootprint);
+          if (issue) throw new Error(`${f.id}: matFootprint ${issue}`);
+        }
         if (p.placement === 'mat-centres') {
           if (!p.centreEvidence || typeof p.dividers !== 'boolean' || line.some(([x,z],i) =>
             !Number.isFinite(x) || !Number.isFinite(z) || (i && Math.hypot(x-line[i-1][0], z-line[i-1][1]) < 0.5)))
             throw new Error(`${f.id}: individual mat centres need separate locations and equipment evidence`);
           scenery.rangeFacilities = { ...(scenery.rangeFacilities || {}), bays: line, placement: p.placement,
-            dividers: p.dividers, ...(p.authoredPart ? { authoredPart: p.authoredPart } : {}), prov: p.sourceId, evidence: p.centreEvidence };
+            dividers: p.dividers, ...(p.authoredPart ? { authoredPart: p.authoredPart } : {}),
+            ...(p.matFootprint ? { matFootprint: p.matFootprint } : {}), prov: p.sourceId, evidence: p.centreEvidence };
           continue;
         }
         const bays = [line[0]];
@@ -455,6 +518,12 @@ export function compileGridCourse({
           }
         }
       }
+    }
+    for (const { id, targetId, c, sourceId } of practiceFlags) {
+      const target = scenery.mappedFeatures.find(feature => feature.id === targetId && feature.kind === 'practice_green');
+      if (!target || target.practiceFlag || !pointInPoly(...c, target.rings[0]) || target.rings.slice(1).some(island => pointInPoly(...c, island)))
+        throw new Error(id + ': practice flag must belong to one photographed target and lie on its turf');
+      target.practiceFlag = { id, c, sourceId };
     }
   }
 
@@ -506,7 +575,7 @@ export function compileGridCourse({
 
   // OSM context (buildings, roads, streams, parking, landcover)
   if (contextGeoJson) {
-    for (const f of requireEpsg3006Collection(contextGeoJson, 'context')) {
+    for (const f of requireEpsg3006Collection(contextGeoJson, 'context').flatMap(contextParts)) {
       const t = f.properties?.tags || {};
       const g = f.geometry;
       const id = f.id;
@@ -526,9 +595,11 @@ export function compileGridCourse({
           });
         }
         if (t.amenity === 'parking') infra.parking.push({ id, ring, surface: t.surface || 'unknown', ...(mappedOnly ? { cars: false } : {}) });
-        if (t.landuse) infra.landuse.push({ id, ring, kind: t.landuse });
+        if (t.landuse) infra.landuse.push({ id, ring, kind: t.landuse, ...(rings.length > 1 ? { innerRings: rings.slice(1) } : {}) });
         const vegKind = t.landuse === 'forest' ? 'forest' : t.natural === 'bare_rock' ? 'rock' : t.natural;
-        if (Object.hasOwn(vegetation, vegKind)) vegetation[vegKind].push(ring);
+        if (Object.hasOwn(vegetation, vegKind)) {
+          vegetation[vegKind].push(rings.length > 1 ? { ring, innerRings: rings.slice(1) } : ring);
+        }
       } else if (g.type === 'LineString') {
         const line = g.coordinates.map(local);
         if (t.highway && !['platform', 'construction', 'proposed'].includes(t.highway)) {
@@ -537,7 +608,7 @@ export function compileGridCourse({
           infra[group].push({ id, line, w: width, widthMetres: width, kind: t.highway, surface: t.surface || 'unknown', ...(t.name ? { name: t.name } : {}), ...(t.oneway === 'yes' ? { oneway: true } : {}) });
         }
         if (t.waterway && !['culvert', 'yes'].includes(t.tunnel) && !t.covered) {
-          streams.push({ id, line, w: Number.parseFloat(t.width) / 2 || 1, kind: t.waterway });
+          streams.push({ id, line, w: Number.parseFloat(t.width) || 1, kind: t.waterway });
         }
         if (['wall', 'fence', 'hedge', 'retaining_wall'].includes(t.barrier)) (infra.barriers ??= []).push({ id, line, kind: t.barrier === 'retaining_wall' ? 'wall' : t.barrier, sourceId: 'osm' });
         if (['line', 'minor_line'].includes(t.power)) infra.power.lines.push({ id, line, kind: t.power });
@@ -548,6 +619,33 @@ export function compileGridCourse({
   }
 
   const mPerLon = +(111320 * Math.cos(frame.latitude * Math.PI / 180)).toFixed(2);
+  if (parkingSurvey) {
+    const lot = infra.parking.find(p => p.id === parkingSurvey.lotId);
+    if (!lot || parkingSurvey.groundId !== groundId || parkingSurvey.horizontalCrs !== 'EPSG:3006' ||
+        !parkingSurvey.sourceId || !parkingSurvey.captured || !(parkingSurvey.boundary?.length >= 3)) {
+      throw Error('Parking survey needs a mapped lot, dated source and EPSG:3006 boundary');
+    }
+    lot.ring = parkingSurvey.boundary.map(local);
+    const ids = new Set();
+    lot.observedCars = parkingSurvey.vehicles.map(({ id, centre, axisBearingDegrees, roof }) => {
+      const c = local(centre);
+      if (!id || ids.has(id) || !pointInPoly(c[0], c[1], lot.ring) || !Number.isFinite(axisBearingDegrees) ||
+          axisBearingDegrees < 0 || axisBearingDegrees >= 180 || !['light', 'dark', 'red'].includes(roof)) {
+        throw Error(`Invalid surveyed vehicle ${id} in ${lot.id}`);
+      }
+      ids.add(id);
+      return { id, c, axisBearingDegrees, roof };
+    });
+    lot.sourceId = parkingSurvey.sourceId;
+    lot.captured = parkingSurvey.captured;
+  }
+  const reviewedStreams = reviewedStreamsGeoJson
+    ? applyReviewedStreams(streams, requireEpsg3006Collection(reviewedStreamsGeoJson, 'stream banks'), local) : streams;
+  for (const stream of reviewedStreams) {
+    if (stream.waterSurfaceStatus !== 'vegetated-channel') continue;
+    const banks = stream.reviewedBanks;
+    vegetation.wetland.push([...banks.map(pair => pair[0]), ...banks.map(pair => pair[1]).reverse()]);
+  }
   const model = {
     version: 1,
     drawRecordVersion: 1,
@@ -558,7 +656,7 @@ export function compileGridCourse({
     seaLevel,
     holes,
     water,
-    streams,
+    streams: reviewedStreams,
     coast: [],
     vegetation,
     infra,
@@ -578,6 +676,12 @@ export function compileGridCourse({
 
   // Hard guard: refuse to emit if ANY EPSG:3006 coordinate leaked into the local model
   assertNoEpsg3006Leakage(model);
+  const mowingErrors = surveyedRangeBedErrors(model, mowingSurveys);
+  if (mowingErrors.length) throw Error(slug + ': ' + mowingErrors.join(' / '));
+  if (contextGeoJson) {
+    const errors = landuseIslandErrors(contextGeoJson, frame, model.infra.landuse, model.vegetation);
+    if (errors.length) throw Error(errors.join('\n'));
+  }
 
   // Build GPK1 compatibility HF0 (4 m) + HF1 (vista) directly from measured Float32 arrays
   const hf0Span = Math.min(hf0SpanMetres, (fineTerrain.side - 1) * fineTerrain.spacing);
@@ -661,9 +765,13 @@ function main() {
     surfacesGeoJson: readJson(rel(cfg.surfaces)),
     siblingSurfacesGeoJson: cfg.siblingSurfaces ? readJson(rel(cfg.siblingSurfaces)) : null,
     facilitiesGeoJson: cfg.facilities ? readJson(rel(cfg.facilities)) : null,
+    mowingSurveys: cfg.facilities ? rangeMowingSurveys(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'),
+      cfg.groundId, [path.join(path.dirname(rel(cfg.facilities)), 'layer-decisions.json')]) : [],
     waterGeoJson: cfg.water ? readJson(rel(cfg.water)) : null,
     infrastructureGeoJson: cfg.infrastructure ? readJson(rel(cfg.infrastructure)) : null,
     contextGeoJson: cfg.context ? readJson(rel(cfg.context)) : null,
+    parkingSurvey: cfg.parkingSurvey ? readJson(rel(cfg.parkingSurvey)) : null,
+    reviewedStreamsGeoJson: cfg.reviewedStreams ? readJson(rel(cfg.reviewedStreams)) : null,
     fineTerrain: loadRawTerrain({ ...cfg.fineTerrain, path: rel(cfg.fineTerrain.path) }, cfg.frame),
     vistaTerrain: cfg.vistaTerrain ? loadRawTerrain({ ...cfg.vistaTerrain, path: rel(cfg.vistaTerrain.path) }, cfg.frame) : null,
     defaultTeeIndex: cfg.defaultTeeIndex ?? 1,

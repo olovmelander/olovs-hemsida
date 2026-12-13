@@ -1,0 +1,1143 @@
+{
+  "kind": "Tjusta waterway inventory",
+  "baselineCommit": "e29641b7",
+  "sourceWayCount": 26,
+  "datedStationCount": 78,
+  "datedPhotoCount": 156,
+  "summerHydroperiod": "unmeasured; observations refer to the recorded flights",
+  "transects": "20%, 50%, 80% of arclength. Additional 10 H12 sections and five route crossings plus bridge in sources.json.",
+  "probeScope": "Bilinear public L0 where present, native DTM fallback elsewhere. The prior walkthrough counted 22 on its renderer run. The two counts use different paths.",
+  "ways": [
+    {
+      "index": 1,
+      "id": "w33918522",
+      "kind": "drain",
+      "nearestHole": 2,
+      "nearestRouteDistance": 352.2,
+      "length": 1385.31,
+      "stations": [
+        {
+          "at": 277.062,
+          "e": 669276.063,
+          "n": 6612727.923,
+          "te": 0.236488,
+          "tn": -0.971634
+        },
+        {
+          "at": 692.654,
+          "e": 669244.129,
+          "n": 6612319.719,
+          "te": -0.261208,
+          "tn": -0.965283
+        },
+        {
+          "at": 1108.246,
+          "e": 669126.747,
+          "n": 6611971.315,
+          "te": -0.728855,
+          "tn": -0.684668
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "Dark water is visible in the April swaths. The June first swath supports a roughly 2.2 m band; plants interrupt the other two.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w33918522",
+        "samples": 699,
+        "wet": 607
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 2,
+      "id": "w34627498",
+      "kind": "drain",
+      "nearestHole": 13,
+      "nearestRouteDistance": 0.0,
+      "length": 2475.75,
+      "stations": [
+        {
+          "at": 495.149,
+          "e": 668620.442,
+          "n": 6611027.323,
+          "te": -0.286005,
+          "tn": -0.958228
+        },
+        {
+          "at": 1237.873,
+          "e": 668746.234,
+          "n": 6610400.164,
+          "te": 0.413314,
+          "tn": -0.910589
+        },
+        {
+          "at": 1980.596,
+          "e": 668585.024,
+          "n": 6609685.882,
+          "te": -0.206844,
+          "tn": -0.978374
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "observed-reach",
+      "interpretation": "Open water behind 12 crosses the hole 13 route twice. The bank trace covers chainages 394.062–1080.062 m; the remaining way includes occluded banks.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w34627498",
+        "samples": 1253,
+        "wet": 1167
+      },
+      "playedRouteIntersections": [
+        {
+          "hole": 13,
+          "chainage": 1039.2,
+          "e": 668648.34,
+          "n": 6610561.89
+        },
+        {
+          "hole": 13,
+          "chainage": 1079.9,
+          "e": 668682.86,
+          "n": 6610544.75
+        }
+      ],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 3,
+      "id": "w48232432",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 403.0,
+      "length": 482.72,
+      "stations": [
+        {
+          "at": 96.544,
+          "e": 669467.419,
+          "n": 6610130.314,
+          "te": 0.166336,
+          "tn": -0.986069
+        },
+        {
+          "at": 241.36,
+          "e": 669490.91,
+          "n": 6609990.537,
+          "te": 0.316978,
+          "tn": -0.948433
+        },
+        {
+          "at": 386.176,
+          "e": 669535.377,
+          "n": 6609855.984,
+          "te": 0.640593,
+          "tn": -0.767881
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "The April channel is open. June vegetation obscures much of it. Station 3 supports a localized band about 2.5 m wide, offset from the line.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w48232432",
+        "samples": 250,
+        "wet": 222
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 4,
+      "id": "w49184706",
+      "kind": "drain",
+      "nearestHole": 10,
+      "nearestRouteDistance": 870.4,
+      "length": 769.96,
+      "stations": [
+        {
+          "at": 153.992,
+          "e": 667350.133,
+          "n": 6611751.293,
+          "te": 0.984417,
+          "tn": -0.175848
+        },
+        {
+          "at": 384.98,
+          "e": 667577.649,
+          "n": 6611711.394,
+          "te": 0.985086,
+          "tn": -0.172064
+        },
+        {
+          "at": 615.968,
+          "e": 667793.406,
+          "n": 6611658.533,
+          "te": 0.999489,
+          "tn": -0.031976
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "An April agricultural cut is visible at the first two stations. June growth and a track at station 3 obscure the water boundary.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49184706",
+        "samples": 392,
+        "wet": 383
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 5,
+      "id": "w49481708",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 833.9,
+      "length": 125.47,
+      "stations": [
+        {
+          "at": 25.095,
+          "e": 669556.915,
+          "n": 6609783.47,
+          "te": -0.191488,
+          "tn": -0.981495
+        },
+        {
+          "at": 62.737,
+          "e": 669548.028,
+          "n": 6609746.924,
+          "te": -0.189941,
+          "tn": -0.981795
+        },
+        {
+          "at": 100.379,
+          "e": 669533.387,
+          "n": 6609713.736,
+          "te": -0.218808,
+          "tn": -0.975768
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "Three broad dark April sections become vegetated in June; these flight dates do not establish persistent open water.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49481708",
+        "samples": 65,
+        "wet": 61
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 6,
+      "id": "w49482082",
+      "kind": "drain",
+      "nearestHole": 5,
+      "nearestRouteDistance": 27.7,
+      "length": 126.47,
+      "stations": [
+        {
+          "at": 25.295,
+          "e": 669511.899,
+          "n": 6611204.727,
+          "te": -0.029936,
+          "tn": 0.999552
+        },
+        {
+          "at": 63.237,
+          "e": 669510.763,
+          "n": 6611242.652,
+          "te": -0.029936,
+          "tn": 0.999552
+        },
+        {
+          "at": 101.178,
+          "e": 669509.627,
+          "n": 6611280.577,
+          "te": -0.029936,
+          "tn": 0.999552
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "An April furrow runs beside the road; the June image shows vegetation and the access crossing. The road is a separate feature.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482082",
+        "samples": 64,
+        "wet": 50
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 7,
+      "id": "w49482082-4",
+      "kind": "drain",
+      "nearestHole": 5,
+      "nearestRouteDistance": 24.3,
+      "length": 64.26,
+      "stations": [
+        {
+          "at": 12.852,
+          "e": 669517.61,
+          "n": 6611406.318,
+          "te": 0.091812,
+          "tn": 0.995776
+        },
+        {
+          "at": 32.131,
+          "e": 669519.38,
+          "n": 6611425.515,
+          "te": 0.091812,
+          "tn": 0.995776
+        },
+        {
+          "at": 51.409,
+          "e": 669521.15,
+          "n": 6611444.712,
+          "te": 0.091812,
+          "tn": 0.995776
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "pond-adjacent",
+      "interpretation": "Both dates resolve the neighbouring pond edge. They do not establish a second open channel on the adjacent way.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482082-4",
+        "samples": 33,
+        "wet": 0
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 8,
+      "id": "w49482082-5",
+      "kind": "drain",
+      "nearestHole": 5,
+      "nearestRouteDistance": 21.7,
+      "length": 143.17,
+      "stations": [
+        {
+          "at": 28.635,
+          "e": 669525.068,
+          "n": 6611487.194,
+          "te": 0.091776,
+          "tn": 0.99578
+        },
+        {
+          "at": 71.587,
+          "e": 669529.01,
+          "n": 6611529.965,
+          "te": 0.091776,
+          "tn": 0.99578
+        },
+        {
+          "at": 114.539,
+          "e": 669532.952,
+          "n": 6611572.736,
+          "te": 0.091776,
+          "tn": 0.99578
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "A narrow agricultural line and adjoining hedge cross the section. Independent summer wet banks are unresolved.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482082-5",
+        "samples": 72,
+        "wet": 66
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 9,
+      "id": "w49482222",
+      "kind": "ditch",
+      "nearestHole": 3,
+      "nearestRouteDistance": 227.4,
+      "length": 463.51,
+      "stations": [
+        {
+          "at": 92.702,
+          "e": 669456.984,
+          "n": 6612336.542,
+          "te": 0.967876,
+          "tn": -0.251429
+        },
+        {
+          "at": 231.755,
+          "e": 669591.57,
+          "n": 6612301.58,
+          "te": 0.967876,
+          "tn": -0.251429
+        },
+        {
+          "at": 370.808,
+          "e": 669726.156,
+          "n": 6612266.618,
+          "te": 0.967876,
+          "tn": -0.251429
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "The two flights show short narrow bands at stations 1 and 3. June low-NIR water-like cores span about 1.3 m at each; station 2 has a less distinct edge.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482222",
+        "samples": 232,
+        "wet": 229
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 10,
+      "id": "w49482228",
+      "kind": "ditch",
+      "nearestHole": 3,
+      "nearestRouteDistance": 398.5,
+      "length": 440.38,
+      "stations": [
+        {
+          "at": 88.077,
+          "e": 669502.876,
+          "n": 6612685.01,
+          "te": -0.384936,
+          "tn": -0.922943
+        },
+        {
+          "at": 220.192,
+          "e": 669452.02,
+          "n": 6612563.075,
+          "te": -0.384936,
+          "tn": -0.922943
+        },
+        {
+          "at": 352.308,
+          "e": 669401.164,
+          "n": 6612441.14,
+          "te": -0.384936,
+          "tn": -0.922943
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "A faint field line is visible in both dates. Neither resolves two wet banks at the sampled cross-sections.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482228",
+        "samples": 221,
+        "wet": 10
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 11,
+      "id": "w49482240",
+      "kind": "ditch",
+      "nearestHole": 3,
+      "nearestRouteDistance": 15.7,
+      "length": 302.68,
+      "stations": [
+        {
+          "at": 60.535,
+          "e": 669576.119,
+          "n": 6612005.242,
+          "te": -0.583811,
+          "tn": -0.81189
+        },
+        {
+          "at": 151.338,
+          "e": 669523.107,
+          "n": 6611931.52,
+          "te": -0.583811,
+          "tn": -0.81189
+        },
+        {
+          "at": 242.141,
+          "e": 669470.095,
+          "n": 6611857.798,
+          "te": -0.583811,
+          "tn": -0.81189
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "The line lies beside or partly under trees. Station 3 is shaded in both flights.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w49482240",
+        "samples": 152,
+        "wet": 152
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 12,
+      "id": "w147911267",
+      "kind": "drain",
+      "nearestHole": 4,
+      "nearestRouteDistance": 1544.0,
+      "length": 73.02,
+      "stations": [
+        {
+          "at": 14.604,
+          "e": 671164.394,
+          "n": 6611418.674,
+          "te": -0.418111,
+          "tn": -0.908396
+        },
+        {
+          "at": 36.509,
+          "e": 671155.235,
+          "n": 6611398.775,
+          "te": -0.418111,
+          "tn": -0.908396
+        },
+        {
+          "at": 58.415,
+          "e": 671146.076,
+          "n": 6611378.876,
+          "te": -0.418111,
+          "tn": -0.908396
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "Parallel field strips are visible; there is no repeatable open-water boundary at any station.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w147911267",
+        "samples": 37,
+        "wet": 32
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 13,
+      "id": "w293865740",
+      "kind": "drain",
+      "nearestHole": 10,
+      "nearestRouteDistance": 695.1,
+      "length": 790.06,
+      "stations": [
+        {
+          "at": 158.012,
+          "e": 668114.67,
+          "n": 6611627.765,
+          "te": 0.996795,
+          "tn": 0.08
+        },
+        {
+          "at": 395.03,
+          "e": 668157.912,
+          "n": 6611834.015,
+          "te": -0.133147,
+          "tn": 0.991096
+        },
+        {
+          "at": 632.047,
+          "e": 668090.305,
+          "n": 6612056.599,
+          "te": -0.097694,
+          "tn": 0.995216
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "The first section is beside a track; trees or tall vegetation obscure the next two.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293865740",
+        "samples": 405,
+        "wet": 398
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 14,
+      "id": "w293867826",
+      "kind": "drain",
+      "nearestHole": 8,
+      "nearestRouteDistance": 0.0,
+      "length": 264.11,
+      "stations": [
+        {
+          "at": 52.822,
+          "e": 669195.191,
+          "n": 6610636.698,
+          "te": 0.763727,
+          "tn": 0.64554
+        },
+        {
+          "at": 132.054,
+          "e": 669254.627,
+          "n": 6610689.019,
+          "te": 0.708849,
+          "tn": 0.70536
+        },
+        {
+          "at": 211.287,
+          "e": 669269.616,
+          "n": 6610766.215,
+          "te": 0.166447,
+          "tn": 0.98605
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "vegetated-crossing",
+      "interpretation": "At the eighth route crossing, 2019 is shadowed, while 2021/2023/2025 show the vegetated cut and path. The open-water width is unresolved.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293867826",
+        "samples": 135,
+        "wet": 99
+      },
+      "playedRouteIntersections": [
+        {
+          "hole": 8,
+          "chainage": 129.4,
+          "e": 669252.73,
+          "n": 6610687.14
+        }
+      ],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 15,
+      "id": "w293867836",
+      "kind": "drain",
+      "nearestHole": 13,
+      "nearestRouteDistance": 16.5,
+      "length": 149.79,
+      "stations": [
+        {
+          "at": 29.959,
+          "e": 668862.859,
+          "n": 6610472.543,
+          "te": -0.952679,
+          "tn": -0.30398
+        },
+        {
+          "at": 74.897,
+          "e": 668824.691,
+          "n": 6610449.367,
+          "te": -0.825817,
+          "tn": -0.563938
+        },
+        {
+          "at": 119.835,
+          "e": 668787.58,
+          "n": 6610424.025,
+          "te": -0.825817,
+          "tn": -0.563938
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "An April cut enters vegetation. June leaf-on cover does not resolve a stable water width.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293867836",
+        "samples": 76,
+        "wet": 76
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 16,
+      "id": "w293867838",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 21.8,
+      "length": 178.47,
+      "stations": [
+        {
+          "at": 35.693,
+          "e": 669030.708,
+          "n": 6610544.04,
+          "te": 0.972385,
+          "tn": 0.233381
+        },
+        {
+          "at": 89.233,
+          "e": 669083.853,
+          "n": 6610547.731,
+          "te": 0.999956,
+          "tn": 0.009425
+        },
+        {
+          "at": 142.773,
+          "e": 669136.383,
+          "n": 6610542.938,
+          "te": 0.983287,
+          "tn": -0.182061
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "Station 1 shows dark April water, roughly 3.2 m in the low-NIR core; June vegetation and tree shadow obscure the width.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293867838",
+        "samples": 91,
+        "wet": 90
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 17,
+      "id": "w293867846",
+      "kind": "drain",
+      "nearestHole": 7,
+      "nearestRouteDistance": 0.0,
+      "length": 95.19,
+      "stations": [
+        {
+          "at": 19.038,
+          "e": 669336.338,
+          "n": 6610808.071,
+          "te": 0.980074,
+          "tn": 0.198632
+        },
+        {
+          "at": 47.594,
+          "e": 669364.326,
+          "n": 6610813.744,
+          "te": 0.980074,
+          "tn": 0.198632
+        },
+        {
+          "at": 76.151,
+          "e": 669392.537,
+          "n": 6610818.024,
+          "te": 0.992991,
+          "tn": 0.118188
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "observed-dry-span",
+      "interpretation": "At the fifteenth route crossing the first 24 m are turf through four flights. The channel opens after its headwall. At the seventh crossing the concrete deck is visible on all four dates; the dark cut below it contains different growth from year to year.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293867846",
+        "samples": 49,
+        "wet": 47
+      },
+      "playedRouteIntersections": [
+        {
+          "hole": 7,
+          "chainage": 67.9,
+          "e": 669384.37,
+          "n": 6610817.05
+        },
+        {
+          "hole": 15,
+          "chainage": 3.7,
+          "e": 669321.31,
+          "n": 6610805.03
+        }
+      ],
+      "bridgeIntersections": [
+        {
+          "id": "bridge-07-drain",
+          "distance": 0.0,
+          "chainage": 73.66
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "w293871046",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 23.5,
+      "length": 31.55,
+      "stations": [
+        {
+          "at": 6.309,
+          "e": 669171.595,
+          "n": 6610560.655,
+          "te": -0.541219,
+          "tn": -0.840882
+        },
+        {
+          "at": 15.773,
+          "e": 669166.474,
+          "n": 6610552.697,
+          "te": -0.541219,
+          "tn": -0.840882
+        },
+        {
+          "at": 25.236,
+          "e": 669161.591,
+          "n": 6610544.622,
+          "te": -0.378199,
+          "tn": -0.925724
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "The short section lies beside planted/maintained ground and a path. No persistent wet width can be read in the two flights.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293871046",
+        "samples": 17,
+        "wet": 12
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 19,
+      "id": "w293871049",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 131.6,
+      "length": 131.32,
+      "stations": [
+        {
+          "at": 26.265,
+          "e": 669430.448,
+          "n": 6610392.461,
+          "te": -0.097151,
+          "tn": 0.99527
+        },
+        {
+          "at": 65.662,
+          "e": 669426.621,
+          "n": 6610431.672,
+          "te": -0.097151,
+          "tn": 0.99527
+        },
+        {
+          "at": 105.06,
+          "e": 669422.799,
+          "n": 6610470.883,
+          "te": -0.085458,
+          "tn": 0.996342
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "The dark narrow agricultural line approaches trees and a road crossing. June shadows prevent a stable wet width.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293871049",
+        "samples": 67,
+        "wet": 64
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 20,
+      "id": "w293875994",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 802.8,
+      "length": 202.96,
+      "stations": [
+        {
+          "at": 40.593,
+          "e": 669696.039,
+          "n": 6609828.216,
+          "te": 0.952217,
+          "tn": 0.305424
+        },
+        {
+          "at": 101.482,
+          "e": 669742.631,
+          "n": 6609865.547,
+          "te": 0.618755,
+          "tn": 0.785584
+        },
+        {
+          "at": 162.371,
+          "e": 669773.054,
+          "n": 6609917.88,
+          "te": 0.648231,
+          "tn": 0.761444
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "Three April sections show distinct dark water, approximately 2.7–3.9 m low-NIR core. June growth largely obscures the banks.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293875994",
+        "samples": 106,
+        "wet": 89
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 21,
+      "id": "w293875994-1",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 797.6,
+      "length": 38.52,
+      "stations": [
+        {
+          "at": 7.703,
+          "e": 669832.738,
+          "n": 6609964.988,
+          "te": 0.776058,
+          "tn": 0.630661
+        },
+        {
+          "at": 19.258,
+          "e": 669841.705,
+          "n": 6609972.275,
+          "te": 0.776058,
+          "tn": 0.630661
+        },
+        {
+          "at": 30.812,
+          "e": 669850.672,
+          "n": 6609979.562,
+          "te": 0.776058,
+          "tn": 0.630661
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "no-independent-channel",
+      "interpretation": "The entire 38.52 m way follows open ground, a path and the shore of a separate pond in both 2021 and 2025. Only the extra open-water stroke is retired.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293875994-1",
+        "samples": 20,
+        "wet": 11
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 22,
+      "id": "w293875994-2",
+      "kind": "drain",
+      "nearestHole": 14,
+      "nearestRouteDistance": 797.1,
+      "length": 749.17,
+      "stations": [
+        {
+          "at": 149.833,
+          "e": 669988.185,
+          "n": 6610100.573,
+          "te": 0.797989,
+          "tn": 0.602673
+        },
+        {
+          "at": 374.583,
+          "e": 670161.898,
+          "n": 6610240.564,
+          "te": 0.561336,
+          "tn": 0.827588
+        },
+        {
+          "at": 599.333,
+          "e": 670288.845,
+          "n": 6610425.813,
+          "te": 0.527656,
+          "tn": 0.849458
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "A shaded wooded cut; one April opening is visible, but leaf-on imagery does not separate wet banks from shadow.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w293875994-2",
+        "samples": 380,
+        "wet": 299
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 23,
+      "id": "w922490104",
+      "kind": "drain",
+      "nearestHole": 10,
+      "nearestRouteDistance": 1548.3,
+      "length": 542.44,
+      "stations": [
+        {
+          "at": 108.487,
+          "e": 667405.706,
+          "n": 6612254.629,
+          "te": -0.27507,
+          "tn": -0.961424
+        },
+        {
+          "at": 271.218,
+          "e": 667360.944,
+          "n": 6612098.176,
+          "te": -0.27507,
+          "tn": -0.961424
+        },
+        {
+          "at": 433.949,
+          "e": 667316.182,
+          "n": 6611941.722,
+          "te": -0.27507,
+          "tn": -0.961424
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "A field drainage strip crosses all stations. June vegetation leaves no stable pair of wet banks.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w922490104",
+        "samples": 273,
+        "wet": 269
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 24,
+      "id": "w1116909370",
+      "kind": "drain",
+      "nearestHole": 10,
+      "nearestRouteDistance": 174.5,
+      "length": 490.42,
+      "stations": [
+        {
+          "at": 98.084,
+          "e": 668880.185,
+          "n": 6611678.278,
+          "te": -0.425704,
+          "tn": -0.904862
+        },
+        {
+          "at": 245.211,
+          "e": 668817.553,
+          "n": 6611545.149,
+          "te": -0.425704,
+          "tn": -0.904862
+        },
+        {
+          "at": 392.338,
+          "e": 668693.997,
+          "n": 6611510.56,
+          "te": -0.990847,
+          "tn": 0.134987
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "seasonal",
+      "interpretation": "The ditch runs by a road and hedge; stations 1 and 2 have local dark bands in both flights while station 3 is vegetated.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w1116909370",
+        "samples": 248,
+        "wet": 247
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 25,
+      "id": "w1116909602",
+      "kind": "drain",
+      "nearestHole": 10,
+      "nearestRouteDistance": 271.3,
+      "length": 419.7,
+      "stations": [
+        {
+          "at": 83.941,
+          "e": 668497.923,
+          "n": 6611536.403,
+          "te": -0.992096,
+          "tn": 0.125482
+        },
+        {
+          "at": 209.852,
+          "e": 668372.767,
+          "n": 6611546.564,
+          "te": -0.999163,
+          "tn": -0.040904
+        },
+        {
+          "at": 335.764,
+          "e": 668246.961,
+          "n": 6611541.413,
+          "te": -0.999163,
+          "tn": -0.040904
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "The long straight agricultural lane changes appearance between the flights. Its June water and bare ground are not separable by NIR at these stations.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w1116909602",
+        "samples": 210,
+        "wet": 210
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    },
+    {
+      "index": 26,
+      "id": "w1413422476",
+      "kind": "ditch",
+      "nearestHole": 10,
+      "nearestRouteDistance": 1200.0,
+      "length": 444.16,
+      "stations": [
+        {
+          "at": 88.832,
+          "e": 667915.919,
+          "n": 6612257.39,
+          "te": 0.068156,
+          "tn": 0.997675
+        },
+        {
+          "at": 222.081,
+          "e": 667947.183,
+          "n": 6612386.506,
+          "te": 0.269709,
+          "tn": 0.962942
+        },
+        {
+          "at": 355.33,
+          "e": 667942.187,
+          "n": 6612516.109,
+          "te": -0.018701,
+          "tn": 0.999825
+        }
+      ],
+      "storedWidthMetres": 1,
+      "widthStatus": "untagged OSM full-width 1 m display fallback",
+      "status": "unresolved",
+      "interpretation": "Tree cover and strong shadows overlap the mapped drain. A nearby brighter access strip has a different alignment.",
+      "publishedL0WithNativeFallbackProbe": {
+        "id": "w1413422476",
+        "samples": 226,
+        "wet": 105
+      },
+      "playedRouteIntersections": [],
+      "bridgeIntersections": []
+    }
+  ]
+}

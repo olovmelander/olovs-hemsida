@@ -141,7 +141,7 @@ const panelsOf = batch => batch.sheets.flatMap(sheet => sheet.panels);
 // public ring geometry on which this panel was drawn. Equal shapes compare as strings; only a changed ring
 // needs a geometric tolerance check. Compression is lossless and no aerial pixels enter the record.
 const encoded = new WeakMap();
-function shapeAtLook(feature) {
+export function shapeAtLook(feature) {
   if (!encoded.has(feature)) encoded.set(feature, deflateRawSync(Buffer.from(JSON.stringify(feature.geometry.coordinates))).toString('base64'));
   return encoded.get(feature);
 }
@@ -168,7 +168,7 @@ function position({ points, fractions }, fraction) {
 /** Match a closed boundary by distance along its length, allowing either winding or a new starting vertex.
  * Between corresponding vertices each position is linear, so checking every vertex of BOTH curves bounds
  * the displacement of the segments between them as well. Ambiguous correspondences ask for a new look. */
-function boundaryHolds(before, after) {
+export function boundaryHolds(before, after) {
   const limit = LOOK_HOLDS.movedMetres;
   if (before.length === after.length && before.every((p, i) => dist(p, after[i]) <= limit)) return true;
   const a = boundary(before), b = boundary(after), start = before[0];
@@ -201,7 +201,7 @@ function shapeHolds(panel, feature) {
     && poly.every((ring, j) => boundaryHolds(ring, now[i][j])));
 }
 
-function decodeShape(encodedShape) {
+export function decodeShape(encodedShape) {
   try {
     return JSON.parse(inflateRawSync(Buffer.from(encodedShape, 'base64'), { maxOutputLength: 16 * 1024 * 1024 }));
   } catch {

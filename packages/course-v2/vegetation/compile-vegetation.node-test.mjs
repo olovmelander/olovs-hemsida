@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import Ajv2020 from 'ajv/dist/2020.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createSyntheticAssetGraph } from '../synthetic-fixture.mjs';
 import { readChunk } from '../chunk-node.mjs';
+import { STAND_ALLOMETRY_FEATURE, decodeStandField } from '../stand-field.mjs';
+import { VERIFIED_STAND } from './reviewed-canopy.mjs';
 import { validateObjectRegistry } from '../object-registry.mjs';
 import { createRaster } from './canopy-fields.mjs';
 import { createGroundSampler } from './ground-sampler.mjs';
@@ -292,6 +296,70 @@ test('extra exclusion features a ground carries beyond its model exclude a maxim
   assert.equal(refused.records.length, 0);
 });
 
+test('a dated individual rough tree retains its measured placement through reviewed compilation', async () => {
+  const { compileReviewedVegetation } = await import('./compile-vegetation.mjs');
+  const { isSurveyedIsolatedCrown, isSurveyedFairwayTree } = await import('../object-registry.mjs');
+  const raster = canopy(), labels = new Int32Array(raster.values.length).fill(-1);
+  raster.values.fill(0);
+  const row = { id: 'tree-synthetic-ground-000101', easting: 650180.5, northing: 6640060.5,
+    decision: 'add', source: 'detector', play: 'near', type: 'conifer', objectHeightMetres: 6, radiusMetres: 2 };
+  const window = { id: row.id, width: 11, height: 11, west: 650175, north: 6640066, spacing: 1,
+    seed: {easting: row.easting, northing: row.northing} };
+  const cut = new Float32Array(121);
+  for (let j = 4; j <= 6; j++) for (let i = 4; i <= 6; i++) {
+    cut[j * 11 + i] = 6;
+    raster.values[(raster.originNorthing - window.north + j) * raster.width + window.west - raster.originEasting + i] = 6;
+  }
+  window.floatWindowSha256 = createHash('sha256').update(Buffer.from(cut.buffer)).digest('hex');
+  const photos = ['2021-04-18', '2025-06-14'].map(date => ({date, pixelsSha256: 'a'.repeat(64), fieldSha256: 'b'.repeat(64)}));
+  const run = (observations, extra = [], play = row.play) => compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS,
+    rows: [{...row, play, confirmedSingle: JSON.stringify(observations)}, ...extra], scope: [650128, 6640000, 650256, 6640128],
+    residual: {raster, labels}, geometry: GEOMETRY, ground, readAsset, review: 'Photo and laser review' });
+  const [record] = (await run({window, photos})).records;
+  assert.ok(isSurveyedIsolatedCrown(record));
+  assert.equal(isSurveyedFairwayTree(record), false);
+  assert.ok(Math.abs(record.radiusMetres - Math.sqrt(9 / Math.PI)) < 0.001);
+  const { confirmedSingleCandidate } = await import('./isolated-crowns.mjs');
+  const reviewed = confirmedSingleCandidate({...row, objectHeightMetres: 5.8}, {window, photos}, raster);
+  assert.equal(reviewed.objectHeightMetres, record.objectHeightMetres);
+  assert.equal(reviewed.radiusMetres, record.radiusMetres);
+  assert.deepEqual(reviewed.evidence.confirmedSingle, {window, photos});
+  const [landmark] = (await run({window, photos}, [], 'woodland')).records;
+  assert.ok(isSurveyedIsolatedCrown(landmark));
+  assert.equal(landmark.play, 'woodland');
+  await assert.rejects(run({window, photos: [photos[0]]}), /photographs/);
+  await assert.rejects(run({window: {...window, floatWindowSha256: '0'.repeat(64)}, photos}), /digest/);
+  await assert.rejects(run({window, photos}, [{...row, id: 'tree-synthetic-ground-000102'}]), /multiple individual records/);
+});
+
+test('reviewed fields carry a ground-wide radius fit from placed detector crowns', async () => {
+  const { compileReviewedVegetation } = await import('./compile-vegetation.mjs');
+  const raster = canopy(), labels = new Int32Array(raster.values.length).fill(VERIFIED_STAND);
+  const rows = Array.from({ length: 30 }, (_, k) => {
+    const height = 5 + k;
+    return { id: 'tree-synthetic-ground-' + String(101 + k).padStart(6, '0'), decision: 'add', source: 'detector',
+      type: 'unknown', play: 'woodland', easting: 650160.5 + k, northing: 6640060.5,
+      objectHeightMetres: height, radiusMetres: 1 + 0.1 * Math.min(height, 18) };
+  });
+  rows.push({ ...rows[0], id: 'tree-synthetic-ground-000201', decision: 'hold', radiusMetres: 50 },
+    { ...rows[1], id: 'tree-synthetic-ground-000202', source: 'sparse-laser-recovery', radiusMetres: 20 });
+  const result = await compileReviewedVegetation({ groundId: 'synthetic-ground', observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows,
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY, ground, readAsset, review: 'dated laser' });
+  assert.equal(result.evidence.stands.crownFit.individuals, 30);
+  const chunk = readChunk(result.stands.chunks.find(c => c.tileId === 'l0/1/0').bytes);
+  assert.ok(chunk.header.requiredFeatures.includes(STAND_ALLOMETRY_FEATURE));
+  const ajv = new Ajv2020({ strict: true });
+  for (const name of ['common-v2', 'chunk-header-v2']) {
+    ajv.addSchema(JSON.parse(fs.readFileSync(new URL('../schemas/' + name + '.schema.json', import.meta.url), 'utf8')));
+  }
+  const validate = ajv.getSchema('chunk-header-v2.schema.json');
+  assert.equal(validate(chunk.header), true, ajv.errorsText(validate.errors));
+  assert.equal(validate({ ...chunk.header, requiredFeatures: chunk.header.requiredFeatures.filter(f => f !== STAND_ALLOMETRY_FEATURE) }), false);
+  assert.equal(validate({ ...chunk.header, standField: { ...chunk.header.standField, standRegistryVersion: 1 } }), false);
+  const field = decodeStandField(chunk.payload, chunk.header.standField);
+  assert.deepEqual(field.reviewedPlanting, { samplesPerCell: 16, allometry: { interceptMetres: 1, slope: 0.1, minimumRadius: 1.5, maximumRadius: 2.8 } });
+});
+
 test('the reviewed import publishes decided trees with their type and play zone, tops up only residual canopy and keeps tiles outside its scope', async () => {
   const { compileReviewedVegetation, parseCandidateCsv } = await import('./compile-vegetation.mjs');
   const { TREE_ATTRIBUTES_FEATURE } = await import('../object-registry.mjs');
@@ -339,6 +407,41 @@ test('the reviewed import publishes decided trees with their type and play zone,
     rows: parseCandidateCsv(csv.replace('650180.5,6640060.5', '650020.5,6640060.5')),
     scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY, ground, readAsset, review: 'test',
   }), /outside the reviewed scope/);
+  // The next detector generation can carry a photographed tree through a reviewed import.
+  const { compileObjectChunks } = await import('./object-compiler.mjs');
+  const surveyed = { ...conifer, sourceId: 'surveyed-fairway-laser-test', placementMethod: 'survey' };
+  const surveyChunk = compileObjectChunks({ groundId: ground.groundId, tiles: ground.tiles, records: [surveyed] })
+    .chunks.find(chunk => chunk.tileId === scoped.tileId);
+  const surveyGround = { ...ground, tiles: ground.tiles.map(tile => tile.id === scoped.tileId
+    ? { ...tile, layers: { ...tile.layers, objects: surveyChunk.reference } } : tile) };
+  const retain = row => compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [row],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground: surveyGround, readAsset: url => url === surveyChunk.reference.url ? surveyChunk.bytes : readAsset(url),
+    review: 'reviewed candidates (test)',
+  });
+  const retainedRow = { ...rows[0], decision: 'retain', source: 'surveyed-baseline' };
+  assert.deepEqual((await retain(retainedRow)).records, [surveyed]);
+  await assert.rejects(() => retain({ ...retainedRow, easting: retainedRow.easting + 1 }), /differs from the baseline/);
+  await assert.rejects(() => retain({ ...retainedRow, id: rows[1].id }), /differs from the baseline/);
+  // A tree surveyed after the baseline was published comes from the review's own retained records.
+  const later = (row, surveyedRecords) => compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [row],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground, readAsset, review: 'reviewed candidates (test)', surveyedRecords,
+  });
+  await assert.rejects(() => later(retainedRow, []), /differs from the baseline/);
+  assert.deepEqual((await later(retainedRow, [surveyed])).records, [surveyed]);
+  await assert.rejects(() => later({ ...retainedRow, radiusMetres: retainedRow.radiusMetres + 1 }, [surveyed]), /differs from the baseline/);
+  await assert.rejects(() => later(retainedRow, [conifer]), /must be a surveyed tree/);
+  await assert.rejects(() => later(retainedRow, [{ ...surveyed, groundId: 'another-ground' }]), /must be a surveyed tree/);
+  // The baseline's own surveyed record wins over a pinned one with the same identity.
+  assert.deepEqual((await compileReviewedVegetation({
+    groundId: ground.groundId, observedOn: '2026-11-08', campaigns: CAMPAIGNS, rows: [retainedRow],
+    scope: [650128, 6640000, 650256, 6640128], residual: { raster, labels }, geometry: GEOMETRY,
+    ground: surveyGround, readAsset: url => url === surveyChunk.reference.url ? surveyChunk.bytes : readAsset(url),
+    review: 'reviewed candidates (test)', surveyedRecords: [{ ...surveyed, radiusMetres: surveyed.radiusMetres + 2 }],
+  })).records, [surveyed]);
   /* an optional species column: a measured pine or spruce refines a conifer, and the chunk says so */
   const { TREE_SPECIES_FEATURE } = await import('../object-registry.mjs');
   const withSpecies = csv.split('\n').map((line, i) => (i === 0 ? `${line},species` : line ? `${line},${i === 1 ? 'pine' : ''}` : line)).join('\n');

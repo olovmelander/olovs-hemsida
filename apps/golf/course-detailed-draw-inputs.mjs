@@ -30,7 +30,7 @@ const functions = new Script(`(function () {
   ${config}
   return {
     decks(M, meshH) {
-      const footprints = [], mappedDeckFootprints = { add: ring => footprints.push(ring) };
+      const footprints = [], grassExclusions = { add: ring => footprints.push(ring) };
       const L = () => [0, 0, 0]; // vertex positions and material kind are independent of colour conversion
       ${deck}
       return rendered.map((r, i) => ({ ...r, ring: footprints[i], vertices: V.length / 3 }));

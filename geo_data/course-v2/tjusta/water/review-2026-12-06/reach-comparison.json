@@ -1,0 +1,767 @@
+{
+  "sourceWayId": "w34627498",
+  "frozenPhotoControls": "Every 20 m from −80 through +100 around the closest approach to the twelfth green. The +60 m cross section meets a tributary mouth and is recorded separately.",
+  "crossSections": [
+    {
+      "offsetFromGreenMetres": -80,
+      "arclength": 814.062,
+      "april2021": {
+        "chainage": 814.062,
+        "offset": -80,
+        "bankOffsets": [
+          -8.53,
+          -4.06
+        ],
+        "wetWidth": 4.47,
+        "centreOffset": -6.29,
+        "e": 668547.17,
+        "n": 6610717.89,
+        "boundsSensitivity": [
+          [
+            -8.42,
+            -4.27
+          ],
+          [
+            -8.53,
+            -4.06
+          ],
+          [
+            -8.62,
+            -3.88
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "june2025": {
+        "chainage": 814.062,
+        "offset": -80,
+        "bankOffsets": [
+          -8.75,
+          -5.21
+        ],
+        "wetWidth": 3.54,
+        "centreOffset": -6.98,
+        "e": 668546.49,
+        "n": 6610717.94,
+        "boundsSensitivity": [
+          [
+            -8.61,
+            -5.38
+          ],
+          [
+            -8.75,
+            -5.21
+          ],
+          [
+            -8.85,
+            -4.88
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "original": {
+        "distance": 5.05,
+        "width": 1.95,
+        "level": 11.31,
+        "cut": 0.44
+      },
+      "candidate": {
+        "offset": -80,
+        "sourceWidth": 3.54,
+        "meshWidth": 4.05,
+        "meshAboveDtmWidth": 3.6,
+        "surface": 10.79,
+        "meshCentreError": 0.41,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": -60,
+      "arclength": 834.062,
+      "april2021": {
+        "chainage": 834.062,
+        "offset": -60,
+        "bankOffsets": [
+          -7.83,
+          -3.03
+        ],
+        "wetWidth": 4.8,
+        "centreOffset": -5.43,
+        "e": 668546.54,
+        "n": 6610697.88,
+        "boundsSensitivity": [
+          [
+            -7.76,
+            -3.14
+          ],
+          [
+            -7.83,
+            -3.03
+          ],
+          [
+            -7.9,
+            -2.94
+          ]
+        ],
+        "surveyMinimum": 10.75
+      },
+      "june2025": {
+        "chainage": 834.062,
+        "offset": -60,
+        "bankOffsets": [
+          -7.44,
+          -3.35
+        ],
+        "wetWidth": 4.09,
+        "centreOffset": -5.4,
+        "e": 668546.58,
+        "n": 6610697.88,
+        "boundsSensitivity": [
+          [
+            -5.72,
+            -3.54
+          ],
+          [
+            -7.44,
+            -3.35
+          ],
+          [
+            -7.52,
+            -3.16
+          ]
+        ],
+        "surveyMinimum": 10.75
+      },
+      "original": {
+        "distance": 3.49,
+        "width": 2,
+        "level": 11.11,
+        "cut": 0.54
+      },
+      "candidate": {
+        "offset": -60,
+        "sourceWidth": 4.09,
+        "meshWidth": 4.09,
+        "meshAboveDtmWidth": 4.09,
+        "surface": 10.81,
+        "meshCentreError": 0,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": -40,
+      "arclength": 854.062,
+      "april2021": {
+        "chainage": 854.062,
+        "offset": -40,
+        "bankOffsets": [
+          -6.74,
+          -1.46
+        ],
+        "wetWidth": 5.28,
+        "centreOffset": -4.1,
+        "e": 668548.96,
+        "n": 6610677.14,
+        "boundsSensitivity": [
+          [
+            -6.64,
+            -1.81
+          ],
+          [
+            -6.74,
+            -1.46
+          ],
+          [
+            -6.88,
+            -1.27
+          ]
+        ],
+        "surveyMinimum": 10.72
+      },
+      "june2025": {
+        "chainage": 854.062,
+        "offset": -40,
+        "bankOffsets": [
+          -6.25,
+          -2.55
+        ],
+        "wetWidth": 3.7,
+        "centreOffset": -4.4,
+        "e": 668548.66,
+        "n": 6610677.11,
+        "boundsSensitivity": [
+          [
+            -6.14,
+            -2.67
+          ],
+          [
+            -6.25,
+            -2.55
+          ],
+          [
+            -6.32,
+            -2.44
+          ]
+        ],
+        "surveyMinimum": 10.72
+      },
+      "original": {
+        "distance": 2.66,
+        "width": 1.85,
+        "level": 10.92,
+        "cut": 0.61
+      },
+      "candidate": {
+        "offset": -40,
+        "sourceWidth": 3.7,
+        "meshWidth": 4.03,
+        "meshAboveDtmWidth": 4.03,
+        "surface": 10.79,
+        "meshCentreError": 0.17,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": -20,
+      "arclength": 874.062,
+      "april2021": {
+        "chainage": 874.062,
+        "offset": -20,
+        "bankOffsets": [
+          -5.99,
+          0.82
+        ],
+        "wetWidth": 6.81,
+        "centreOffset": -2.58,
+        "e": 668552.58,
+        "n": 6610657.41,
+        "boundsSensitivity": [
+          [
+            -5.87,
+            0.66
+          ],
+          [
+            -5.99,
+            0.82
+          ],
+          [
+            -6.08,
+            1.0
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "june2025": {
+        "chainage": 874.062,
+        "offset": -20,
+        "bankOffsets": [
+          -5.48,
+          -1.38
+        ],
+        "wetWidth": 4.1,
+        "centreOffset": -3.43,
+        "e": 668551.74,
+        "n": 6610657.32,
+        "boundsSensitivity": [
+          [
+            -5.38,
+            -1.47
+          ],
+          [
+            -5.48,
+            -1.38
+          ],
+          [
+            -5.58,
+            -1.27
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "original": {
+        "distance": 2.69,
+        "width": 2,
+        "level": 10.89,
+        "cut": 0.49
+      },
+      "candidate": {
+        "offset": -20,
+        "sourceWidth": 4.1,
+        "meshWidth": 4.32,
+        "meshAboveDtmWidth": 4.32,
+        "surface": 10.8,
+        "meshCentreError": 0.03,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": 0,
+      "arclength": 894.062,
+      "april2021": {
+        "chainage": 894.062,
+        "offset": 0,
+        "bankOffsets": [
+          -4.79,
+          1.26
+        ],
+        "wetWidth": 6.05,
+        "centreOffset": -1.77,
+        "e": 668555.51,
+        "n": 6610637.61,
+        "boundsSensitivity": [
+          [
+            -4.66,
+            1.14
+          ],
+          [
+            -4.79,
+            1.26
+          ],
+          [
+            -4.91,
+            1.38
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "june2025": {
+        "chainage": 894.062,
+        "offset": 0,
+        "bankOffsets": [
+          -4.61,
+          0.11
+        ],
+        "wetWidth": 4.72,
+        "centreOffset": -2.25,
+        "e": 668555.02,
+        "n": 6610637.56,
+        "boundsSensitivity": [
+          [
+            -4.46,
+            0.01
+          ],
+          [
+            -4.61,
+            0.11
+          ],
+          [
+            -4.69,
+            0.22
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "original": {
+        "distance": 1.77,
+        "width": 2,
+        "level": 10.86,
+        "cut": 0.42
+      },
+      "candidate": {
+        "offset": 0,
+        "sourceWidth": 4.72,
+        "meshWidth": 4.56,
+        "meshAboveDtmWidth": 4.56,
+        "surface": 10.79,
+        "meshCentreError": 0.09,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": 20,
+      "arclength": 914.062,
+      "april2021": {
+        "chainage": 914.062,
+        "offset": 20,
+        "bankOffsets": [
+          -3.17,
+          1.26
+        ],
+        "wetWidth": 4.43,
+        "centreOffset": -0.95,
+        "e": 668558.58,
+        "n": 6610617.77,
+        "boundsSensitivity": [
+          [
+            -3.06,
+            -1.12
+          ],
+          [
+            -3.17,
+            1.26
+          ],
+          [
+            -3.24,
+            1.4
+          ]
+        ],
+        "surveyMinimum": 10.7
+      },
+      "june2025": {
+        "chainage": 914.062,
+        "offset": 20,
+        "bankOffsets": [
+          -3.7,
+          0.83
+        ],
+        "wetWidth": 4.53,
+        "centreOffset": -1.44,
+        "e": 668558.11,
+        "n": 6610617.69,
+        "boundsSensitivity": [
+          [
+            -3.57,
+            0.69
+          ],
+          [
+            -3.7,
+            0.83
+          ],
+          [
+            -3.81,
+            0.97
+          ]
+        ],
+        "surveyMinimum": 10.7
+      },
+      "original": {
+        "distance": 0.51,
+        "width": 2,
+        "level": 10.84,
+        "cut": 0.39
+      },
+      "candidate": {
+        "offset": 20,
+        "sourceWidth": 4.53,
+        "meshWidth": 4.46,
+        "meshAboveDtmWidth": 3.79,
+        "surface": 10.78,
+        "meshCentreError": 0.13,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": 40,
+      "arclength": 934.062,
+      "april2021": {
+        "chainage": 934.062,
+        "offset": 40,
+        "bankOffsets": [
+          -3.21,
+          2.17
+        ],
+        "wetWidth": 5.38,
+        "centreOffset": -0.52,
+        "e": 668562.3,
+        "n": 6610598.12,
+        "boundsSensitivity": [
+          [
+            -2.0,
+            1.38
+          ],
+          [
+            -3.21,
+            2.17
+          ],
+          [
+            -3.62,
+            2.33
+          ]
+        ],
+        "surveyMinimum": 10.72
+      },
+      "june2025": {
+        "chainage": 934.062,
+        "offset": 40,
+        "bankOffsets": [
+          -4.3,
+          0.86
+        ],
+        "wetWidth": 5.16,
+        "centreOffset": -1.72,
+        "e": 668561.12,
+        "n": 6610597.92,
+        "boundsSensitivity": [
+          [
+            -4.19,
+            0.72
+          ],
+          [
+            -4.3,
+            0.86
+          ],
+          [
+            -4.38,
+            1.04
+          ]
+        ],
+        "surveyMinimum": 10.72
+      },
+      "original": {
+        "distance": 1.79,
+        "width": 2,
+        "level": 10.83,
+        "cut": 0.33
+      },
+      "candidate": {
+        "offset": 40,
+        "sourceWidth": 5.16,
+        "meshWidth": 4.71,
+        "meshAboveDtmWidth": 4.6,
+        "surface": 10.79,
+        "meshCentreError": 0.27,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": 60,
+      "arclength": 954.062,
+      "april2021": {
+        "chainage": 954.062,
+        "offset": 60,
+        "bankOffsets": [
+          -2.9,
+          0.61
+        ],
+        "wetWidth": 3.51,
+        "centreOffset": -1.15,
+        "e": 668564.98,
+        "n": 6610578.25,
+        "boundsSensitivity": [
+          [
+            -2.8,
+            0.42
+          ],
+          [
+            -2.9,
+            0.61
+          ],
+          [
+            -2.98,
+            0.75
+          ]
+        ],
+        "surveyMinimum": 10.74
+      },
+      "june2025": {
+        "chainage": 954.062,
+        "offset": 60,
+        "bankOffsets": [
+          -6.41,
+          -1.0
+        ],
+        "wetWidth": 5.41,
+        "centreOffset": -3.71,
+        "e": 668562.48,
+        "n": 6610577.73,
+        "boundsSensitivity": [
+          [
+            -6.23,
+            -1.11
+          ],
+          [
+            -6.41,
+            -1.0
+          ],
+          [
+            -6.62,
+            -0.89
+          ]
+        ],
+        "surveyMinimum": 10.74
+      },
+      "original": {
+        "distance": 2.53,
+        "width": 2,
+        "level": 10.89,
+        "cut": 0.42
+      },
+      "candidate": {
+        "offset": 60,
+        "sourceWidth": 5.41,
+        "meshWidth": 3.68,
+        "meshAboveDtmWidth": 3.03,
+        "surface": 10.82,
+        "meshCentreError": 1.61,
+        "inMapPolygon": true
+      },
+      "label": "tributary junction"
+    },
+    {
+      "offsetFromGreenMetres": 80,
+      "arclength": 974.062,
+      "april2021": {
+        "chainage": 974.062,
+        "offset": 80,
+        "bankOffsets": [
+          -3.35,
+          0.94
+        ],
+        "wetWidth": 4.29,
+        "centreOffset": -1.21,
+        "e": 668584.06,
+        "n": 6610572.25,
+        "boundsSensitivity": [
+          [
+            -3.25,
+            0.83
+          ],
+          [
+            -3.35,
+            0.94
+          ],
+          [
+            -3.44,
+            1.06
+          ]
+        ],
+        "surveyMinimum": 10.73
+      },
+      "june2025": {
+        "chainage": 974.062,
+        "offset": 80,
+        "bankOffsets": [
+          -2.68,
+          0.71
+        ],
+        "wetWidth": 3.39,
+        "centreOffset": -0.99,
+        "e": 668584.1,
+        "n": 6610572.46,
+        "boundsSensitivity": [
+          [
+            -2.5,
+            0.6
+          ],
+          [
+            -2.68,
+            0.71
+          ],
+          [
+            -2.8,
+            0.78
+          ]
+        ],
+        "surveyMinimum": 10.74
+      },
+      "original": {
+        "distance": 1.74,
+        "width": 2,
+        "level": 10.86,
+        "cut": 0.44
+      },
+      "candidate": {
+        "offset": 80,
+        "sourceWidth": 3.39,
+        "meshWidth": 3.21,
+        "meshAboveDtmWidth": 2.85,
+        "surface": 10.8,
+        "meshCentreError": 0.03,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    },
+    {
+      "offsetFromGreenMetres": 100,
+      "arclength": 994.062,
+      "april2021": {
+        "chainage": 994.062,
+        "offset": 100,
+        "bankOffsets": [
+          -3.23,
+          0.59
+        ],
+        "wetWidth": 3.82,
+        "centreOffset": -1.32,
+        "e": 668603.72,
+        "n": 6610568.59,
+        "boundsSensitivity": [
+          [
+            -2.95,
+            0.35
+          ],
+          [
+            -3.23,
+            0.59
+          ],
+          [
+            -3.58,
+            0.84
+          ]
+        ],
+        "surveyMinimum": 10.71
+      },
+      "june2025": {
+        "chainage": 994.062,
+        "offset": 100,
+        "bankOffsets": [
+          -2.82,
+          0.5
+        ],
+        "wetWidth": 3.32,
+        "centreOffset": -1.16,
+        "e": 668603.75,
+        "n": 6610568.74,
+        "boundsSensitivity": [
+          [
+            -2.7,
+            0.4
+          ],
+          [
+            -2.82,
+            0.5
+          ],
+          [
+            -2.91,
+            0.58
+          ]
+        ],
+        "surveyMinimum": 10.71
+      },
+      "original": {
+        "distance": 0.44,
+        "width": 2,
+        "level": 10.88,
+        "cut": 0.64
+      },
+      "candidate": {
+        "offset": 100,
+        "sourceWidth": 3.32,
+        "meshWidth": 3.52,
+        "meshAboveDtmWidth": 3.17,
+        "surface": 10.76,
+        "meshCentreError": 0.11,
+        "inMapPolygon": true
+      },
+      "label": "single channel"
+    }
+  ],
+  "rebuild": {
+    "n": 344,
+    "wet": 344,
+    "kinds": 26,
+    "meshRuns": 1,
+    "meshMetres": 689.07,
+    "mapWetVertices": 688,
+    "waterWithReach": 30,
+    "anchor": {
+      "easting": 669130.5,
+      "heightRH2000": 21.75,
+      "northing": 6611250.5
+    }
+  },
+  "geometry": "344 bank pairs, every 2 m on source arclength 394.062–1080.062; paired medians over ±4 m, excluding unbounded or 1.25–7.25 m range failures. June branches/shadow in three nearby sections use adjacent bank reads, April confirms the channel.",
+  "registration": "June 2025 registered E +0.051 m, N −0.345 m vs terrain; source mosaic and registration in the tree reference sitting.",
+  "sources": {
+    "2021": "orto-o2-2021 on 2021-04-18",
+    "2025": "orto-o2-2025 on 2025-06-14"
+  },
+  "waterElevation": "Display estimate from median of five local DTM floors plus 0.06 m. No measured channel water surface or engineering schematic is asserted."
+}

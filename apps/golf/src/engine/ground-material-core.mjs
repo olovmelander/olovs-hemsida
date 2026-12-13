@@ -2,6 +2,7 @@
  * The player supplies painted shading; isolated studies supply their own finish.
  * Keeping class/SDF transitions here prevents duplicate surface implementations. */
 
+import { RANGE_PASS_METRES, RANGE_TONE } from './range-mowing.mjs';
 import * as THREE from 'three/webgpu';
 import {
   float, vec2, vec3, attribute, texture, positionWorld, cameraPosition,
@@ -542,7 +543,7 @@ const MOW_BAND_METRES = Object.freeze({ fairway: 3.2, semi: 3.2, green: 1.1, fri
 /* where two passes overlap the lay is mixed: the edge of a stripe is this wide */
 /* the range: a gang mower's width, a little over half the fairway's tone, and a
    line that wanders a couple of metres over a hundred -- nobody stripes a range */
-const RANGE_PASS_METRES = 5.5, RANGE_TONE = 0.6, RANGE_WOBBLE_METRES = 2.2;
+const RANGE_WOBBLE_METRES = 2.2;
 const MOW_OVERLAP_METRES = 0.22;
 /* how much of a stripe is left seen square across it, or from straight above */
 const MOW_SEEN_ACROSS = 0.7;

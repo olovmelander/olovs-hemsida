@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "scope": "Hole 2 woodland, with registered northern ditch and hole 8 camera checks.",
+  "source": {
+    "measurement": {
+      "path": "geo_data/course-v2/tjusta/acquisition/mowing-and-woodland-rebuild.json",
+      "sha256": "70be835456a01e3ff602fcb49cece82f9fa1109c49a2a586773abd78c567d19f"
+    },
+    "osmRelation": "r401226",
+    "woodPolygon": "w49482211",
+    "interiorRings": 4,
+    "woodlandAreaM2": 47521.7,
+    "terrainAndCensus": {
+      "previous": {
+        "cells": 2966,
+        "measured": 2954,
+        "excluded": 2954,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "current": {
+        "cells": 2966,
+        "measured": 2954,
+        "excluded": 9,
+        "positiveCanopy": 2486,
+        "meanCanopyFraction": 0.6032
+      },
+      "changedCells": 2948
+    },
+    "fieldInterior": {
+      "previous": {
+        "cells": 4907,
+        "measured": 4895,
+        "excluded": 4895,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "current": {
+        "cells": 4907,
+        "measured": 4895,
+        "excluded": 4895,
+        "positiveCanopy": 0,
+        "meanCanopyFraction": 0
+      },
+      "changedCells": 0
+    }
+  },
+  "nativeRelease": {
+    "order": [
+      "former registered post-bake",
+      "corrected pre-bake",
+      "corrected post-bake"
+    ],
+    "captures": [
+      {
+        "archive": "e5bc363c2512-2GSBRI",
+        "reportSha256": "b90ae0faa59d5af17735a751b7d99d8c5e207fc937087cbbb47edd7d083c5f62",
+        "preparedPlayerDigest": "e5bc363c251239fc738276e8c60c7f9396e11a5111c874b559f75e1ade2dc35d",
+        "groundSha256": "337398b2744ec0b7f1702cae6eca82bb4b1755bc2ff20e3ca81c1b1d8532ad81",
+        "packSha256": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+        "files": {
+          "tjusta-h02-approach.jpg": "31c3054d43d036c013e840bf901e709199bc267fa2e886d3edd804c6084c9b21",
+          "tjusta-h02-top.jpg": "c1b5aa29618a3bea2c272529aef9c3f138a3d89370aee2218c70813caf695e75",
+          "tjusta-h02-map.jpg": "93274b4aefd0b9c3054f054bf6188283fc54622aca19c61392c638e0c54bccc2",
+          "tjusta-h08-tee.jpg": "4a8cab8f4d85efdd50c11b4f9bc8ca1f4a28d3026f3a093c620f7810022cb1c9",
+          "tjusta-h08-top.jpg": "5d70ca5f1af1f5e24abfadc72f49b8fec61cf4a10af108e8a0e368e9b6a6a9ff",
+          "tjusta-h08-approach.jpg": "ad6076b854b58f053981c29ca9940dacae9a2aa3b9ac1d14c6b2f86343af7fa7",
+          "tjusta-h08-map.jpg": "5c654245de7144e0bd74e00bc1c70d4e8b8cd19db27a86c1c368598cd3857aa3"
+        }
+      },
+      {
+        "archive": "4a6f92ce96b1-QeC9uw",
+        "reportSha256": "d5175ad2df759c12df5ec0a8249ec437e8f4cc8e19a87d4d19f52eff1ac5d00e",
+        "preparedPlayerDigest": "4a6f92ce96b1cdb9b18c8c09b49ef9728c9980f318ef40dfc1835ba49e13d155",
+        "groundSha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+        "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+        "files": {
+          "tjusta-h02-approach.jpg": "3bf54b7c957f621ba92ac77f58c66eb4e987f45895549475c73ddc1493522ad5",
+          "tjusta-h02-top.jpg": "84c3a19d84f745cddf9c9d8e9a9736b89f5394ab1f612864b7eb296b69541909",
+          "tjusta-h02-map.jpg": "f3e1347555a4ffed3b8ed71ebe6612a77bb24d51749f9f82b060891ff69132c6",
+          "tjusta-h08-tee.jpg": "1619c8893a2a26b65ed905e36d9e2a0bb20be874eda057bebdb9ff36387ce04e",
+          "tjusta-h08-top.jpg": "9a1fbed2cdfee3e6a34d6c87dac994201cf48130b704f2aee2f4cfff63a29424",
+          "tjusta-h08-approach.jpg": "de2b46bdcd2e1e03eeefefa02d9e3c07513f7960ef9862efa206d0cdae9f6128",
+          "tjusta-h08-map.jpg": "fa3260e8dc21a9ee8fcf7bdef16a70bf55b6982ea8fd5bf69aef64a7d36be8ab"
+        }
+      },
+      {
+        "archive": "26c51e2cf8f8-SacUOn",
+        "reportSha256": "4f569528322ca7acbbaba46886cbe4e5c83ad5205b199bea2dd0274e9031819f",
+        "preparedPlayerDigest": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+        "groundSha256": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+        "packSha256": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+        "files": {
+          "tjusta-h02-approach.jpg": "a76e42b859b7f3cdbf9d8daf3c12dc97e3caf59c0b1cf943c2cd8f217ae6faa7",
+          "tjusta-h02-top.jpg": "f130b3408c6da929b4044f6bba86793022315722bf361b46f0a2640ff6a33f54",
+          "tjusta-h02-map.jpg": "ecf3af9d0ec038fbe2f6268de26ad1affc09e861b610eb8873f411dde2cebdc1",
+          "tjusta-h08-tee.jpg": "90aeea6f1ea05c29d181f11f49742edeb46a3f64082afa671c6a52130fc0003c",
+          "tjusta-h08-top.jpg": "702b8e5112dbb8818e2c611779de4035aad5e86512881f500fb45206adf19056",
+          "tjusta-h08-approach.jpg": "9c3deeaa72c678e93e92efca3560d1fd6f976d60b3335a60429587290caab8fa",
+          "tjusta-h08-map.jpg": "6e0e93f792e190493e8574b209409f4bb5185fc9a034adba100ce5a3cdd70cd2"
+        }
+      }
+    ],
+    "detailedSource": "Actual hardware release photographs on the same 1280 × 720 pose; the PNG/JPEG colour difference also includes normal variation between captures."
+  },
+  "detailed": {
+    "regularCamera": {
+      "camera": [
+        437.6854177512171,
+        -686.7838078390789
+      ],
+      "pin": [
+        470.6056748149813,
+        -759.6964725473152
+      ],
+      "tee": "player-default",
+      "surveyedPin": [
+        470.6056748149813,
+        -759.6964725473152
+      ],
+      "distance": 80.00000000000004,
+      "fromShotPlan": true,
+      "shotGuide": false
+    },
+    "surveyRegistration": "Each pixel is a terrain intersection inside the same source wood polygon. The canopy and height samples belong to the surveyed area. Individual crown identity is unresolved.",
+    "rayPixelCoordinates": "Upper-left origin in the 1280 × 720 normal release JPG. Pixel windows span [x−14, x+14] and [y−36, y] inclusive immediately above the terrain intersection.",
+    "stationColourMetric": "Percent of pixels whose maximum absolute RGB channel change is strictly greater than 15 (8-bit RGB).",
+    "stations": [
+      {
+        "pixel": [
+          30,
+          255
+        ],
+        "sourceMetres": 23.04,
+        "xy3006": [
+          669502.14,
+          6612234.69
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0,
+        "changedOver15Percent": 96.27
+      },
+      {
+        "pixel": [
+          94,
+          262
+        ],
+        "sourceMetres": 22.52,
+        "xy3006": [
+          669527.58,
+          6612178.29
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0.898,
+        "changedOver15Percent": 90.77
+      },
+      {
+        "pixel": [
+          135,
+          264
+        ],
+        "sourceMetres": 24.19,
+        "xy3006": [
+          669534.69,
+          6612190.48
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0.502,
+        "changedOver15Percent": 97.67
+      },
+      {
+        "pixel": [
+          252,
+          286
+        ],
+        "sourceMetres": 23.46,
+        "xy3006": [
+          669563.05,
+          6612162.44
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0.2,
+        "changedOver15Percent": 98.14
+      },
+      {
+        "pixel": [
+          386,
+          275
+        ],
+        "sourceMetres": 17.69,
+        "xy3006": [
+          669592.31,
+          6612135.73
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0.6,
+        "changedOver15Percent": 98.42
+      },
+      {
+        "pixel": [
+          568,
+          272
+        ],
+        "sourceMetres": 22.37,
+        "xy3006": [
+          669634.14,
+          6612126.01
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0,
+        "changedOver15Percent": 95.43
+      },
+      {
+        "pixel": [
+          737,
+          263
+        ],
+        "sourceMetres": 18.87,
+        "xy3006": [
+          669677.47,
+          6612118.16
+        ],
+        "beforeExcluded": true,
+        "afterExcluded": false,
+        "afterCanopyFraction": 0.847,
+        "changedOver15Percent": 94.13
+      }
+    ],
+    "ridgeWindowsCombined": {
+      "beforeToAfter": {
+        "pixels": 7511,
+        "over15": 7198,
+        "percent": 95.83
+      },
+      "fixedSourceBeforeBakeToAfter": {
+        "pixels": 7511,
+        "over15": 217,
+        "percent": 2.89
+      }
+    },
+    "foregroundControl": {
+      "boundsXYXYExclusive": [
+        90,
+        410,
+        220,
+        500
+      ],
+      "beforeToAfter": {
+        "pixels": 11700,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "fixedSourceBeforeBakeToAfter": {
+        "pixels": 11700,
+        "over15": 0,
+        "percent": 0.0
+      }
+    }
+  },
+  "map": {
+    "basis": "Normal Lätt game camera, software Chromium using SwiftShader at 1280 × 720 DPR 1, same focus/elevation/bearing/clip. Original render without any draw override in each published panel. Each 412 × 915 DPR 2 overview follows the gallery hole-1 to hole-2 sequence.",
+    "camera": {
+      "state": {
+        "x": 407.5,
+        "y": -6.575000047683716,
+        "z": -918.5,
+        "distance": 409,
+        "bearing": 0,
+        "tilt": 0.63,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 1280,
+        "height": 720
+      },
+      "eye": [
+        407.5,
+        323.9082508519864,
+        -677.5397940016118
+      ],
+      "exaggeration": 2
+    },
+    "projectedIslandSource": "w49482211 perimeter projected through the active Lätt camera at each vertex’s decoded ground height.",
+    "patchMetric": "Max absolute 8-bit RGB channel difference >15. Rasterise polygon including boundary, erode 12 screen pixels using four-neighbour steps, intersect [28,1135) × [80,635); no erosion on field control. Immediate same-source repeat and full stand-command suppression use the same camera.",
+    "islandInterior": {
+      "beforeToAfter": {
+        "pixels": 277888,
+        "over15": 272213,
+        "percent": 97.96
+      },
+      "repeatBefore": {
+        "pixels": 277888,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "repeatAfter": {
+        "pixels": 277888,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "suppressStandDrawBefore": {
+        "pixels": 277888,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "suppressStandDrawAfter": {
+        "pixels": 277888,
+        "over15": 171263,
+        "percent": 61.63
+      }
+    },
+    "fieldControl": {
+      "cornersEPSG3006": [
+        [
+          669594,
+          6612197
+        ],
+        [
+          669605,
+          6612197
+        ],
+        [
+          669605,
+          6612208
+        ],
+        [
+          669594,
+          6612208
+        ]
+      ],
+      "minimumCornerToBoundaryMetres": 26.4,
+      "projectedXY": [
+        [
+          813.822,
+          306.405
+        ],
+        [
+          847.931,
+          306.579
+        ],
+        [
+          844.798,
+          280.53
+        ],
+        [
+          811.194,
+          280.413
+        ]
+      ],
+      "beforeToAfter": {
+        "pixels": 931,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "repeatBefore": {
+        "pixels": 931,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "repeatAfter": {
+        "pixels": 931,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "suppressStandDrawBefore": {
+        "pixels": 931,
+        "over15": 0,
+        "percent": 0.0
+      },
+      "suppressStandDrawAfter": {
+        "pixels": 931,
+        "over15": 0,
+        "percent": 0.0
+      }
+    },
+    "projectedSevenPixels": [
+      [
+        531.88,
+        195.25
+      ],
+      [
+        605.98,
+        328.77
+      ],
+      [
+        629.43,
+        303.27
+      ],
+      [
+        721.69,
+        393.64
+      ],
+      [
+        826.97,
+        454.76
+      ],
+      [
+        976.0,
+        483.29
+      ],
+      [
+        1136.63,
+        501.77
+      ]
+    ],
+    "mapPhoneOverview": {
+      "viewportCSS": [
+        412,
+        915
+      ],
+      "devicePixelRatio": 2,
+      "maximumBeforeAfterStationDifferenceCSSpx": 6.6e-05,
+      "insideViewportCount": 1,
+      "sevenProjectedCSS": [
+        [
+          -256.58,
+          -24.34
+        ],
+        [
+          -168.36,
+          6.8
+        ],
+        [
+          -161.16,
+          -0.05
+        ],
+        [
+          -80.86,
+          28.84
+        ],
+        [
+          -1.92,
+          22.83
+        ],
+        [
+          89.62,
+          12.46
+        ],
+        [
+          180.21,
+          -5.58
+        ]
+      ],
+      "limit": "The single station inside the phone viewport lies at the very top of the course view; that overview does not show the full island."
+    },
+    "before": {
+      "started": "2026-12-07T02:56:17.817Z",
+      "finished": "2026-12-07T02:56:47.849Z",
+      "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+      "course": "ed9560fc930b488eb13bfc0f99f39b14a08aacc115bf03fb41b4dd71d9aead0d",
+      "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+      "gameBuildSha256": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+      "mapLandSha256": "4663c4b2de42cdf9579bce8335aaf822308d4b439f47d3d8893d71dcc02da3a2",
+      "mapStandPlacementSha256": "9620ab48d70adcb98d9e537ab9a6d30b711d14130d8c3b5c7fbc125775953030",
+      "normalTrees": 1605,
+      "files": {
+        "normal": {
+          "file": "priorMeasured-normal.png",
+          "sha256": "e591c310a7a873befab59e0980d6b770e676dfef6aa93cb1dc6710e7ce09031d"
+        },
+        "repeat": {
+          "file": "priorMeasured-repeat.png",
+          "sha256": "e591c310a7a873befab59e0980d6b770e676dfef6aa93cb1dc6710e7ce09031d"
+        },
+        "stand-draw-off": {
+          "file": "priorMeasured-stand-draw-off.png",
+          "sha256": "e591c310a7a873befab59e0980d6b770e676dfef6aa93cb1dc6710e7ce09031d"
+        }
+      }
+    },
+    "after": {
+      "started": "2026-12-07T03:21:35.081Z",
+      "finished": "2026-12-07T03:22:13.350Z",
+      "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+      "course": "24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2",
+      "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+      "gameBuildSha256": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+      "mapLandSha256": "a7979f4eb361167bb5a3ebb1c6fedcd5f61e72d1084eb3715af41ff4199d46ce",
+      "mapStandPlacementSha256": "9a42b1fdeb470db80f161705eff923f2d602a8b58724c0cd01e0cb3cc1c751be",
+      "normalTrees": 2294,
+      "files": {
+        "normal": {
+          "file": "postMeasured-normal.png",
+          "sha256": "2abaa7dde59079110c8c8fae749aa2d340e5c680406d00a4731a1bf4e98345b7"
+        },
+        "repeat": {
+          "file": "postMeasured-repeat.png",
+          "sha256": "2abaa7dde59079110c8c8fae749aa2d340e5c680406d00a4731a1bf4e98345b7"
+        },
+        "stand-draw-off": {
+          "file": "postMeasured-stand-draw-off.png",
+          "sha256": "eb098682764a7781f27b6e8f38b48c178d0991b51894b5eee96e50889ffe3d2a"
+        }
+      }
+    },
+    "beforeGround": "The original software Worker and the former registered native photographs use separate manifest identities for the original ground. All 469 terrain, stand and object tile payload references across that source-registration change were unchanged."
+  },
+  "adjacentCameraControls": {
+    "hole2NorthernDrain": {
+      "previousSource": {
+        "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-02-08-post-bake.json",
+        "sha256": "cca74303096d6047370f6e15c9e4c956fbb8861b43477ea57df6abd5235a4f50"
+      },
+      "method": "Count native blue samples in [0,100) × [0,540) on the normal H02 top JPG. Blue requires B−R >35 and B−G >6.",
+      "oldUnsurveyed": 1104,
+      "currentSequence": [
+        0,
+        0,
+        0
+      ],
+      "map": {
+        "method": "Six original centreline stations, fitted into a second normal Lätt view. Sample the feature-mask texture attached to each drawn tile.",
+        "stationsMetres": [
+          867.3,
+          896.5,
+          926.1,
+          973.0,
+          1061.8,
+          1125.5
+        ],
+        "maskRGB": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "texelMetres": 1,
+        "mapGamePhotoSha256": "77a9c26df28a6bde227ad22b50d8f64d3d415cba7f4c2a99d338d81c69e04c87",
+        "immediateRepeatIdentical": true
+      }
+    },
+    "hole8": {
+      "regularCamera": {
+        "camera": [
+          16.780060626704334,
+          570.5950515436834
+        ],
+        "pin": [
+          -50.937594990922314,
+          528.0002265334488
+        ],
+        "tee": "player-default",
+        "surveyedPin": [
+          -50.937594990922314,
+          528.0002265334488
+        ],
+        "distance": 79.99999999999996,
+        "fromShotPlan": true,
+        "shotGuide": false
+      },
+      "source": {
+        "path": "geo_data/course-v2/tjusta/acquisition/hole-08-approach-canopy.json",
+        "sha256": "3c5a7c88f0db37dc8727ab32255b80b9e1d76b59139a2cc5c05670bd8fd2664f"
+      },
+      "unchangedCamera": true,
+      "nativePatchMethod": "Pearson correlation of 0.299R+0.587G+0.114B at the same native patch and best integer translation within ±4 pixels; box is [x0,y0,x1,y1), origin upper-left.",
+      "tee": [
+        {
+          "box": [
+            96,
+            328,
+            168,
+            398
+          ],
+          "nccAtZero": 0.85977,
+          "percentPixelsWithin3Levels": 48.17,
+          "bestShift": [
+            0,
+            0
+          ],
+          "bestNcc": 0.85977
+        },
+        {
+          "box": [
+            233,
+            533,
+            305,
+            603
+          ],
+          "nccAtZero": 0.99645,
+          "percentPixelsWithin3Levels": 93.06,
+          "bestShift": [
+            0,
+            0
+          ],
+          "bestNcc": 0.99645
+        },
+        {
+          "box": [
+            932,
+            521,
+            1004,
+            591
+          ],
+          "nccAtZero": 0.99778,
+          "percentPixelsWithin3Levels": 93.83,
+          "bestShift": [
+            0,
+            0
+          ],
+          "bestNcc": 0.99778
+        }
+      ],
+      "approach": [
+        {
+          "box": [
+            915,
+            235,
+            1095,
+            442
+          ],
+          "nccAtZero": 0.75475,
+          "percentPixelsWithin3Levels": 22.72,
+          "bestShift": [
+            -2,
+            0
+          ],
+          "bestNcc": 0.83527
+        },
+        {
+          "box": [
+            936,
+            443,
+            1116,
+            651
+          ],
+          "nccAtZero": 0.85692,
+          "percentPixelsWithin3Levels": 45.11,
+          "bestShift": [
+            -1,
+            0
+          ],
+          "bestNcc": 0.87895
+        },
+        {
+          "box": [
+            860,
+            350,
+            966,
+            530
+          ],
+          "nccAtZero": 0.92869,
+          "percentPixelsWithin3Levels": 55.01,
+          "bestShift": [
+            -1,
+            0
+          ],
+          "bestNcc": 0.94919
+        }
+      ],
+      "standLayers": {
+        "l0/8/10": {
+          "standMatches": true,
+          "objectsMatch": false
+        },
+        "l0/7/10": {
+          "standMatches": true,
+          "objectsMatch": false
+        }
+      },
+      "limit": "The right-hand stand records are model representatives of a merged canopy. Seasonal images and the laser support local vegetation, without assigning species or independent measured crown widths to those two instances.",
+      "mapCrossing": {
+        "source": {
+          "path": "geo_data/course-v2/tjusta/water/review-2026-12-06/hole-02-08-map-camera.json",
+          "sha256": "7f9bc8aa5911fed170a580a0723ae45b9d8879f0c95948f02242d79a5f9a065e"
+        },
+        "epsg3006": [
+          669252.746,
+          6610687.147
+        ],
+        "method": "Normal phone overview and a second north-up camera, 1 m texels. Sample the bound feature mask from −4 to +4 m at half-metre intervals across the observed bed. RGB [0,0,0] means no water paint. Overlapping samples can fall in the same texel.",
+        "observations": [
+          {
+            "camera": "h08-release",
+            "nativeXY": [
+              463.24,
+              1003.97
+            ],
+            "widthOffsetsMetres": [
+              -4,
+              -3.5,
+              -3,
+              -2.5,
+              -2,
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3,
+              3.5,
+              4
+            ],
+            "clearSamples": 17,
+            "normalSha256": "19dddd7e9f5f90f4e697a11641f3d5dc5e263c6f9e7af2c83a23a60989000230",
+            "immediateRepeatIdentical": false
+          },
+          {
+            "camera": "h08-registered",
+            "nativeXY": [
+              436.05,
+              942.28
+            ],
+            "widthOffsetsMetres": [
+              -4,
+              -3.5,
+              -3,
+              -2.5,
+              -2,
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3,
+              3.5,
+              4
+            ],
+            "clearSamples": 17,
+            "normalSha256": "206bd080d3c8ca43609163f8bdff487667ada522a49f65bf58d28117cc450f0d",
+            "immediateRepeatIdentical": true
+          }
+        ]
+      },
+      "plantingReplay": {
+        "basis": "Direct planV2Vegetation replay on each old and rebuilt ground. The two stand layers and the four nearest planned trees per recorded tile/stock remained identical. The individual-object tile files changed; both 12 m neighbourhoods contain zero individual records. Stock labels name renderer templates.",
+        "matches": [
+          {
+            "stockLabel": "tall",
+            "tile": "l0/7/10",
+            "standLayerSha256": "4baa8dee7e782282373f897704d43d2e79db22869fadec13ac222cac79eee729",
+            "sourceXY3006": [
+              669130.496,
+              6610705.356
+            ],
+            "plannedHeightM": 15.007,
+            "plannedRadiusM": 3.776,
+            "individualRecordsWithin12m": 0
+          },
+          {
+            "stockLabel": "gran",
+            "tile": "l0/8/10",
+            "standLayerSha256": "44401a275463f350b9a7d2d9cb0e3c336f1e9a6b4e60b30da3893e23c3f8925d",
+            "sourceXY3006": [
+              669134.026,
+              6610700.121
+            ],
+            "plannedHeightM": 13.228,
+            "plannedRadiusM": 4.592,
+            "individualRecordsWithin12m": 0
+          }
+        ]
+      }
+    }
+  },
+  "publishedFigure": {
+    "path": "docs/courses/images/tjusta-h02-woodland.jpg",
+    "sha256": "f0f2634f0b7d6d79adc64bf1e30519972df192c6d64bc97accafba4bbd1ecc40",
+    "detailedCropXYXYExclusive": [
+      0,
+      100,
+      1060,
+      460
+    ],
+    "mapCropXYXYExclusive": [
+      20,
+      60,
+      1150,
+      600
+    ],
+    "method": "Crop original game photographs at the same coordinates on each row, resample to 680 px wide with Lanczos; labels are outside the pictures."
+  }
+}

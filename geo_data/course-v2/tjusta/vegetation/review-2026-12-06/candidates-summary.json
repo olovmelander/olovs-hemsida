@@ -1,0 +1,1685 @@
+{
+  "schemaVersion": 1,
+  "kind": "inner-ring-tree-candidates",
+  "state": "candidate, not published",
+  "groundId": "tjusta",
+  "innerWindowEpsg3006": [
+    668106.5,
+    6610226.5,
+    670154.5,
+    6612274.5
+  ],
+  "detectorLockSha256": {
+    "parameters": {
+      "type": {
+        "ndviThreshold": 0.12,
+        "coniferShare": 0.55,
+        "radiusBaseMetres": 1.5,
+        "radiusSlope": 0.15
+      },
+      "conifer": {
+        "smoothingSigmaMetres": 0.4,
+        "windowBaseMetres": 2,
+        "windowSlope": 0.03,
+        "windowMinimumMetres": 1,
+        "windowMaximumMetres": 2,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "broadleaf": {
+        "smoothingSigmaMetres": 0.6,
+        "windowBaseMetres": 2.5,
+        "windowSlope": 0.05,
+        "windowMinimumMetres": 3,
+        "windowMaximumMetres": 4,
+        "minimumCandidateHeightMetres": 2.5,
+        "prominenceMetres": 0.5,
+        "prominenceFraction": 0,
+        "position": "centroid"
+      },
+      "shared": {
+        "seedFraction": 0.45,
+        "crownFraction": 0.55,
+        "maximumCrownRadiusMetres": 10,
+        "extentFraction": 0.15,
+        "minimumCrownAreaSquareMetres": 0.25
+      },
+      "split": {
+        "areaFactor": 3,
+        "allometryBaseMetres": 1,
+        "allometrySlope": 0.1,
+        "fineSigmaMetres": 0.25,
+        "windowMetres": 1.5,
+        "minimumSeparationMetres": 2.5,
+        "seedFraction": 0.5
+      }
+    },
+    "presence": {
+      "displacementFraction": 0.5,
+      "ndvi": 0.08,
+      "minimumShare": 0.1
+    },
+    "calibration": {
+      "precision": 0.827,
+      "recall": 0.913,
+      "f1": 0.868,
+      "tp": 210,
+      "extra": 44,
+      "missed": 20
+    }
+  },
+  "woodlandReview": {
+    "file": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-review-r3.json",
+    "sha256": "4b07ad8f44cc8f143d2106d4385a45db67033347fe3b43a807c39f0b35eb1a81",
+    "areas": [
+      {
+        "id": "h09-southern-canopy",
+        "hole": 9,
+        "treatment": "unresolved",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-west-timber",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-south-timber",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h11-track-overhang",
+        "hole": 11,
+        "treatment": "unresolved",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-northwest",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-northeast",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-central",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-south-central",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-south-central-east",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-southwest",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-southwest-lower",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-fork-west",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-fork-east",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-southeast",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-west-middle",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-stack-west-diagonal",
+        "hole": 10,
+        "treatment": "open",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "h10-north-felling-strip",
+        "hole": 10,
+        "treatment": "unresolved",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n2135-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n2135-02",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n2135-03",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n2135-04",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n2135-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n2135-02",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n2135-01",
+        "hole": 2,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n2135-01",
+        "hole": 2,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n2135-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n2135-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n2135-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n2135-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n2135-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n2135-03",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n2135-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n2135-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n1935-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n1935-02",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n1935-03",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n1935-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n1935-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1935-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1935-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1935-01",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1935-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1935-03",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1935-04",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1935-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1935-02",
+        "hole": 3,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1935-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1935-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1935-03",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1735-01",
+        "hole": 1,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1735-02",
+        "hole": 1,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n1735-01",
+        "hole": 2,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n1735-02",
+        "hole": 1,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1735-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1735-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1735-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1735-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1735-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n1535-01",
+        "hole": 1,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1535-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1535-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1535-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1535-03",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1535-04",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1535-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1535-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1535-03",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1535-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1535-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n1335-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n1335-02",
+        "hole": 18,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n1335-03",
+        "hole": 18,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1335-01",
+        "hole": 18,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1335-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1335-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1335-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1335-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1335-03",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1335-04",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1335-05",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1335-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1335-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1335-03",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1335-01",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1335-02",
+        "hole": 4,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1335-03",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n1135-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n1135-02",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n1135-03",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n1135-04",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n1135-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1135-01",
+        "hole": 10,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1135-02",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1135-03",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n1135-04",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n1135-01",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1135-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n1135-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1135-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1135-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1135-03",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1135-04",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n1135-05",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1135-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1135-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1135-03",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1135-04",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n1135-05",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n1135-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0935-01",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0935-02",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0935-01",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0935-02",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0935-03",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0935-01",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-01",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-02",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-03",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-04",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-05",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-06",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0935-07",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0935-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0935-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0935-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0935-04",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0935-01",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0935-02",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-02",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-03",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-04",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-05",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-06",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0935-07",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-03",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-04",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-05",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0935-06",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0935-01",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0935-02",
+        "hole": 5,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0735-01",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0735-02",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0735-03",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0735-04",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0735-05",
+        "hole": 11,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0735-01",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0735-01",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0735-02",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0735-03",
+        "hole": 9,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0735-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0735-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0735-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0735-04",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0735-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0735-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0735-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0735-04",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0735-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0735-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0735-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0735-01",
+        "hole": 6,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0735-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0735-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n0535-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n0535-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0535-01",
+        "hole": 12,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0535-02",
+        "hole": 12,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0535-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0535-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0535-02",
+        "hole": 8,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0535-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0535-01",
+        "hole": 8,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0535-02",
+        "hole": 8,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0535-03",
+        "hole": 8,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0535-04",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9247-n0535-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0535-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0535-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0535-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0535-04",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0535-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0535-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9847-n0535-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0535-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n0335-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0335-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0335-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0335-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0335-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0335-04",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0335-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0335-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0335-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0335-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0335-02",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0335-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0335-02",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0335-03",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0335-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0335-02",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0335-03",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0335-04",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0335-05",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9647-n0335-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-01",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-02",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-03",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-04",
+        "hole": 7,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-05",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0335-06",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8047-n0167-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0167-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0167-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8247-n0167-04",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0167-02",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8447-n0167-03",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8647-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e8847-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0167-01",
+        "hole": 13,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0167-02",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9047-n0167-03",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e9447-n0167-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      },
+      {
+        "id": "wood-e0047-n0167-01",
+        "hole": 14,
+        "treatment": "stand",
+        "date": "2025-06-14"
+      }
+    ]
+  },
+  "publishedGroundManifest": "grounds/tjusta/ground-v2-dbdbf551117e9f925f5db5b33c691bffc294b264247c74cf673d7d2d302cfd2f.json",
+  "today": {
+    "individualRecords": 2874,
+    "standTreesHighQuality": 18717,
+    "total": 21591
+  },
+  "notPlacedOrRemovedByReview": {
+    "not-placed:felled after 2021": 183,
+    "remove:felled after 2021": 13,
+    "not-placed:not a tree": 106
+  },
+  "candidates": {
+    "total": 34588,
+    "byDecision": {
+      "stand": 17578,
+      "add": 12127,
+      "hold": 2431,
+      "adjust": 1636,
+      "not-placed": 289,
+      "remove": 13,
+      "retain": 256,
+      "merge": 258
+    },
+    "placedTrees": 14019,
+    "placedByType": {
+      "conifer": 8972,
+      "unknown": 4002,
+      "broadleaf": 1045
+    },
+    "placedBySource": {
+      "detector": 13663,
+      "sparse-laser-recovery": 351,
+      "surveyed-baseline": 5
+    },
+    "holdByReason": {
+      "photo checks disagree": 1182,
+      "low June 2025 vegetation (unreviewed)": 819,
+      "other": 9,
+      "structure suspect": 33,
+      "felling screen": 57,
+      "on a mapped building": 112,
+      "pole-like crown": 125,
+      "crown over a played surface": 1,
+      "on water, road or path": 2,
+      "record without crown": 91
+    }
+  },
+  "fellingScreen": {
+    "screened": 119,
+    "byVerdict": {
+      "absent": 34,
+      "present": 13,
+      "unclear": 30,
+      "structure": 42
+    }
+  },
+  "poleScreen": {
+    "rule": {
+      "maximumRadiusMetres": 1,
+      "minimumHeightMetres": 5
+    },
+    "screened": 237,
+    "byVerdict": {
+      "not-tree": 52,
+      "unclear": 126,
+      "tree": 59
+    }
+  },
+  "bank": {
+    "rule": {
+      "surfaces": [
+        "water",
+        "path",
+        "road",
+        "railway",
+        "green",
+        "tee",
+        "bunker",
+        "fairway",
+        "practice"
+      ],
+      "insetMetres": 0.5,
+      "reachMetres": 1.5,
+      "minimumPresenceVegetatedShare": 0.15,
+      "groundReturnsForLand": 2
+    },
+    "banked": 22,
+    "bySurface": {
+      "path": 4,
+      "road": 13,
+      "water": 5
+    },
+    "byWho": {
+      "rule": 22
+    },
+    "placed": 22
+  },
+  "heldPhotoConflicts": {
+    "crown-only": 582,
+    "wide-only": 698
+  },
+  "holdScreen": {
+    "screened": 2412,
+    "byKind": {
+      "no-vegetation": 2260,
+      "building": 152
+    },
+    "byVerdict": {
+      "no-vegetation:unreviewed": 2059,
+      "no-vegetation:absent": 122,
+      "no-vegetation:present": 71,
+      "building:unreviewed": 152,
+      "no-vegetation:not-tree": 8
+    }
+  },
+  "playTypeDecision": {
+    "near|conifer": {
+      "stand": 2359,
+      "add": 1602,
+      "adjust": 127,
+      "hold": 407,
+      "not-placed": 141,
+      "remove": 8,
+      "retain": 29
+    },
+    "woodland|unknown": {
+      "stand": 386,
+      "add": 2401,
+      "adjust": 589,
+      "remove": 2,
+      "retain": 90,
+      "hold": 266,
+      "not-placed": 16,
+      "merge": 212
+    },
+    "woodland|conifer": {
+      "stand": 14739,
+      "hold": 1586,
+      "add": 6434,
+      "adjust": 694,
+      "not-placed": 12,
+      "retain": 86,
+      "remove": 2
+    },
+    "woodland|broadleaf": {
+      "adjust": 70,
+      "stand": 12,
+      "add": 753,
+      "retain": 13,
+      "not-placed": 50,
+      "hold": 111
+    },
+    "near|unknown": {
+      "stand": 76,
+      "adjust": 136,
+      "add": 750,
+      "retain": 36,
+      "remove": 1,
+      "hold": 30,
+      "not-placed": 18,
+      "merge": 46
+    },
+    "near|broadleaf": {
+      "add": 187,
+      "stand": 6,
+      "adjust": 20,
+      "not-placed": 52,
+      "hold": 31,
+      "retain": 2
+    }
+  },
+  "typeModel": {
+    "feature": "share of vegetated pixels ((NIR-red)/(NIR+red) > 0.12) in the April 2021 crown disc (crown radius + 0.3 h + 1 m)",
+    "fit": "logistic, round-1 calibration examples only",
+    "w0": -0.4075,
+    "w1": 2.3929,
+    "examples": 114,
+    "unknownBelowConfidence": 0.6,
+    "broadleafBelowAprilShare": 0.2,
+    "unknownTypeConfidence": null
+  },
+  "playZone": {
+    "rule": "near = within 90 m of any hole tee-to-green line of the routing (the app zone A) or of the driving range / practice greens; woodland otherwise",
+    "holeLines": 18,
+    "practiceRings": 6
+  },
+  "identity": {
+    "matchedWithin15m": 1493,
+    "matchedWithin3m": 1027,
+    "newIds": 14398,
+    "nextSequence": 40997,
+    "previousGenerationRecords": 0,
+    "previousGenerationLineageCarried": 0
+  },
+  "presence": {
+    "referenceFloor": 0.582,
+    "scale": {
+      "vegetatedShare": 0.8356643356643356,
+      "nirTexture": 6.0992123598909425,
+      "darkShare": 0.1015249634426572
+    }
+  },
+  "unresolved": {
+    "sparseLaserWithoutPhotoCrown": 116,
+    "photoOnlyCanopy": 67
+  },
+  "elapsedSeconds": 99.7,
+  "typeCheck": {
+    "method": "placed or held candidates matched (nearest within 4 m) to reference crowns typed conifer/broadleaf by the interpreter; calibration was used to fit the model, unseen was not",
+    "calibration": {
+      "matched": 183,
+      "typed": 102,
+      "correct": 92,
+      "accuracyOfTyped": 0.902,
+      "unknown": 81,
+      "confidence80": {
+        "n": 60,
+        "accuracy": 0.85
+      }
+    },
+    "unseen": {
+      "matched": 7,
+      "typed": 2,
+      "correct": 2,
+      "accuracyOfTyped": 1,
+      "unknown": 5,
+      "confidence80": {
+        "n": 0,
+        "accuracy": 0
+      }
+    }
+  }
+}

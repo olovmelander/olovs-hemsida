@@ -94,7 +94,7 @@ export function buildGroundSurfaceFeatures({
   rings(SURFACE.TEE, scenery.tees);
   rings(SURFACE.SEMI, scenery.grass);
   const sceneryBunkers = scenery.bunkers || [];
-  rings(SURFACE.SAND, [...sceneryBunkers.filter(b => Array.isArray(b) || !b?.innerRings?.length).map(b => Array.isArray(b) ? b : b?.ring), ...(vegetation.sand || [])], { pad: sandPad });
+  rings(SURFACE.SAND, [...sceneryBunkers.filter(b => Array.isArray(b) || !b?.innerRings?.length).map(b => Array.isArray(b) ? b : b?.ring), ...(vegetation.sand || []).filter(Array.isArray)], { pad: sandPad });
   for (const bunker of sceneryBunkers) if (!Array.isArray(bunker) && bunker?.innerRings?.length) {
     features.push({ surface: SURFACE.SAND, polygons: [{ rings: [bunker.ring, ...bunker.innerRings] }] });
   }
@@ -113,12 +113,15 @@ export function buildGroundSurfaceFeatures({
   }
 
   for (const [kind, source] of Object.entries(vegetation)) {
-    if (kind === 'sand') continue;
-    const surface = /forest|wood|scrub/.test(kind) ? SURFACE.FOREST
+    const surface = kind === 'sand' ? SURFACE.SAND : /forest|wood|scrub/.test(kind) ? SURFACE.FOREST
       : /wet|marsh|bog/.test(kind) ? SURFACE.WETLAND
         : /rock|stone|scree/.test(kind) ? SURFACE.ROCK
           : /mud/.test(kind) ? SURFACE.MUD : null;
-    if (surface !== null) rings(surface, source);
+    if (surface === null) continue;
+    if (kind !== 'sand') rings(surface, source.filter(Array.isArray));
+    for (const area of source) {
+      if (area.innerRings?.length) features.push({ surface, polygons: [{ rings: [area.ring, ...area.innerRings] }] });
+    }
   }
 
   // Surveyed hard-surface boundaries must override broad woodland polygons.

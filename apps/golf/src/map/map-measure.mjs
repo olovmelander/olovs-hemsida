@@ -147,7 +147,7 @@ const between = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
 /* Intersect a leg with the surveyed banks. Classifying the open intervals
    handles concave lakes, bends, tangencies and a stream narrower than a metre.
    The 18 m corridor only identifies nearby water beside the line. */
-function waterAlongLine(water, path, origin) {
+function waterAlongLine(water, path, origin, crossings) {
   const spans = [];
   let walked = 0, nearby = false;
   for (let i = 1; i < path.length; i++) {
@@ -179,28 +179,46 @@ function waterAlongLine(water, path, origin) {
     walked += length;
   }
   if (spans.length) {
-    // Adjacent legs through the same pond and overlapping stream strips make
-    // one crossing. Dry ground between two arms of a lake separates them.
-    const runs = [];
-    for (const span of spans.sort((a, b) => a.start - b.start)) {
-      const last = runs.at(-1);
-      if (!last || span.start > last.end + bankEpsilon) runs.push(span);
-      else if (span.end > last.end) { last.end = span.end; last.exit = span.exit; }
+    for (const span of spans) {
+      span.endsInWater = span.end >= walked - bankEpsilon && water.rings.some(ring => ringSD(...span.exit, ring) < -bankEpsilon);
+      span.approximate = water.approximate;
+      crossings.push(span);
     }
-    return runs.map(({ start, end, entry, exit }) => {
-      const endsInWater = end >= walked - bankEpsilon && water.rings.some(ring => ringSD(...exit, ring) < -bankEpsilon);
-      return { kind: 'water', at: start < bankEpsilon && !endsInWater ? exit : entry, front: groundDistance(origin, entry),
-        carry: endsInWater ? null : groundDistance(origin, exit), openWater: endsInWater, side: 'mitt' };
-    });
+    return null;
   }
-  if (!nearby) return [];
+  if (!nearby) return null;
   let nearest = null;
   for (const ring of water.rings) {
     const hit = nearestPointOnLine(origin, [...ring, ring[0]]);
     if (!nearest || hit.distance < nearest.distance) nearest = hit;
   }
-  if (!nearest || nearest.distance < WATER_WORTH_METRES) return [];
-  return [{ kind: 'water', at: nearest.point, front: nearest.distance, carry: null, side: sideOfPlay(nearest.point, path) }];
+  if (!nearest || nearest.distance < WATER_WORTH_METRES) return null;
+  return { kind: 'water', at: nearest.point, front: nearest.distance, carry: null,
+    side: sideOfPlay(nearest.point, path), ...(water.approximate ? { approximate: true } : {}) };
+}
+
+// A surveyed reach can join an adjoining published stream while the ball is
+// still crossing it. Continuous wet intervals have a single near and far bank.
+function crossingHazards(spans, origin) {
+  const runs = [];
+  for (const span of spans.sort((a, b) => a.start - b.start)) {
+    const last = runs.at(-1);
+    if (!last || span.start > last.end + bankEpsilon) {
+      runs.push(span);
+      continue;
+    }
+    if (span.end > last.end) {
+      last.end = span.end;
+      last.exit = span.exit;
+    }
+    last.endsInWater ||= span.endsInWater;
+    last.approximate ||= span.approximate;
+  }
+  return runs.map(({ start, entry, exit, endsInWater, approximate }) => ({
+    kind: 'water', at: start < bankEpsilon && !endsInWater ? exit : entry, front: groundDistance(origin, entry),
+    carry: endsInWater ? null : groundDistance(origin, exit), openWater: endsInWater, side: 'mitt',
+    ...(approximate ? { approximate: true } : {}),
+  }));
 }
 
 /* The reference line runs from the current ball to the next point on the
@@ -219,14 +237,14 @@ export function hazardsAhead({ origin, path, bunkers, waters, limit = 5 }) {
 
   const remaining = [origin, ...path.slice(segment + 1)];
   const hole = ringBBox(remaining);
+  const crossings = [];
   for (const water of waters) {
     if (water.x1 < hole.x0 - WATER_NEAR_METRES || water.x0 > hole.x1 + WATER_NEAR_METRES
       || water.z1 < hole.z0 - WATER_NEAR_METRES || water.z0 > hole.z1 + WATER_NEAR_METRES) continue;
-    for (const hazard of waterAlongLine(water, remaining, origin)) {
-      if (water.approximate) hazard.approximate = true;
-      found.push(hazard);
-    }
+    const nearby = waterAlongLine(water, remaining, origin, crossings);
+    if (nearby) found.push(nearby);
   }
+  found.push(...crossingHazards(crossings, origin));
   return found.sort((a, b) => a.front - b.front).slice(0, limit);
 }
 

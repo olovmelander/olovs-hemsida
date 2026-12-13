@@ -1,0 +1,708 @@
+{
+  "ground": "tjusta",
+  "served": {
+    "candidateDigest": "829e0e15d57df1c9aba273be264830d88e3ca3c9c9dd9322d922571a0e6609d7",
+    "rendererBuild": "afeef432c12791842f903c3b7323cbb5173ae3a282e4540a7396a988b2f782aa",
+    "base": "http://127.0.0.1:59635/"
+  },
+  "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "groundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "method": "Recreate the registered cameras on the real hardware renderer. Disable one named instanced tree group at a time, then all vegetation, then sun shadows. In a separate capture change the snow response to hold on slopes. Each region uses native game pixels. A change exceeds ten in at least one RGB channel. The repeat at the same camera measures animation and frame variability.",
+  "snowSlopeControl": {
+    "file": "main-B71YUZLA.js",
+    "original": "16ecd65734e8b85d348075b373f46e0fb4e227ef87f4b74e9e2b039b1d323a9e",
+    "modified": "aaabb0df483294ac1795468bf89c9f48e3f334ac6d64b4f265bf64114f56c46c",
+    "originalSlope": [
+      0.6,
+      0.86
+    ],
+    "testSlope": [
+      -1,
+      -0.999
+    ]
+  },
+  "regions": [
+    {
+      "scene": "winter-campus",
+      "region": "lower right evergreen",
+      "pixelBox": [
+        1002,
+        523,
+        1137,
+        685
+      ],
+      "pixels": 21870,
+      "signedCamera": {
+        "pos": [
+          -48.1503196405098,
+          68.2655492560297,
+          -165.12962242016215
+        ],
+        "look": [
+          -8.74,
+          26.128700000000006,
+          -93.13000000000001
+        ]
+      },
+      "sourceImages": {
+        "normal": "b6087f3ee4843ae8e17aae64598dc71ec4ee059f5d43c62b531d5b5914ce71c1",
+        "repeat": "79f823dd050d28dafd7d11cbee00a4e46543b4ce742f7eae8e998311420c21b8",
+        "no-trees": "540b99da35d03de5e5132f2469ccbba0b6548012f52d4497d5995d2264ecc236",
+        "no-tree-or-sun-shadow": "7c146605466f4f7c95972b7ff67d2e1993f02ed4a792cd35b7eb01320f7461ae",
+        "hide-species:alder": "a5f4fac8112f9d603e78bcb0ca0fb15fa8dc828aa1e7a2a9cf9ef7826bc5535f",
+        "hide-species:alder0": "8b14f4d169320140e91da0e8b14b9662747a11d10bc6eaefdb88883c4302ca22",
+        "hide-species:alder1": "9a4d75480e5ed599d8f3e1b1fdf739c46dc2419885074c5ddf4d082c84c3ebf0",
+        "hide-species:alder2": "98ab7fb938223e1703213194de7d2f660bd4a4f943f2f061d9ef2e7764069b6f",
+        "hide-species:birch": "3586e2cd4460f759b8b38c7d80bf460adf3ba15dda78a83728d5096f97b491a7",
+        "hide-species:birch0": "16f73b9579ddb0b07cbe36a98c999665a06dbe5be08851f1b22666b193208c8b",
+        "hide-species:birch1": "c023c4ef1362803fb4cbc6deec7f26f6da27b4326ee99502ae15df1af74d51ec",
+        "hide-species:birch2": "98591bc9c01c82d7be92d670465885e01f0c44dbfc0d7f5a1afc6ef0321b8d0c",
+        "hide-species:oak": "e877e59680cd85b25c875f1e191ab97ccdf0967a9fef625bc125f324d6e15a96",
+        "hide-species:oak0": "e0f3c88f583ac9ce21497e7559cee278b14844aafa3705bc52d4a31d2f41a8b9",
+        "hide-species:oak1": "2801c90495bb946734bfb38fd8b5c269bf4a0ec56645e78759b97eca4dd6d1c2",
+        "hide-species:oak2": "e44cc70ae3af87c8873865d3fe0f9889c3aa919134761e5fae933da994918869",
+        "hide-species:pine": "3756c45e756fd199fdd9e06ee7e447605da90f7782c80c9ad383d571597e2917",
+        "hide-species:pine0": "59144ee7c11ab0cf9e962c39e877d9281fe87357a2b46cbd6598e633b5f4099a",
+        "hide-species:pine1": "1d2be1f271ac44a448dce592dd7b1289d271759589a2b0dd9d8afdb54bc05669",
+        "hide-species:pine2": "15a77f32b88fc4c361407d48c82187a65e865fe92f51e8dbbd4f79743787670d",
+        "hide-species:spruce": "7d31827e0b1ea2f30be8af328f7498a0e921a81b78de16edd33220a0ee2976e4",
+        "hide-species:spruce0": "435072f0a4153fa6e13833f0bbf43cc6bf5554dc1e13fa5b08fb0967f8460ac5",
+        "hide-species:spruce1": "e151c9f1b0c56113e35e56cb6c56c5a2ee7cf413829bd9bd4b260fa05ece488c",
+        "hide-species:spruce2": "7827d31aa85ceb3119525ef3b19ae519f17c2fe86663a6cd2ad55254fab8d131",
+        "snow-holds-on-steep-ground": "4625d706f243a8fe6a6cb44b2f49307d8a25a8b2fd9ad4c450534f5afe246a59",
+        "signed": "d0c86c3195433c5c0b6409cbc732f9bbec24acad7a4f5669bf812c8ae43f5704"
+      },
+      "luminanceCorrelationToSigned": 0.9748,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 4225,
+          "meanPeakChannelChange": 6.64
+        },
+        "no-trees": {
+          "changedPixels": 16884,
+          "meanPeakChannelChange": 87.54
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 16885,
+          "meanPeakChannelChange": 87.54
+        },
+        "hide-species:alder": {
+          "changedPixels": 6401,
+          "meanPeakChannelChange": 9.82
+        },
+        "hide-species:alder0": {
+          "changedPixels": 4409,
+          "meanPeakChannelChange": 8.19
+        },
+        "hide-species:alder1": {
+          "changedPixels": 4368,
+          "meanPeakChannelChange": 6.83
+        },
+        "hide-species:alder2": {
+          "changedPixels": 6609,
+          "meanPeakChannelChange": 9.9
+        },
+        "hide-species:birch": {
+          "changedPixels": 5145,
+          "meanPeakChannelChange": 7.58
+        },
+        "hide-species:birch0": {
+          "changedPixels": 4731,
+          "meanPeakChannelChange": 7.3
+        },
+        "hide-species:birch1": {
+          "changedPixels": 5172,
+          "meanPeakChannelChange": 7.56
+        },
+        "hide-species:birch2": {
+          "changedPixels": 6532,
+          "meanPeakChannelChange": 13.99
+        },
+        "hide-species:oak": {
+          "changedPixels": 5934,
+          "meanPeakChannelChange": 9.1
+        },
+        "hide-species:oak0": {
+          "changedPixels": 2461,
+          "meanPeakChannelChange": 4.36
+        },
+        "hide-species:oak1": {
+          "changedPixels": 5576,
+          "meanPeakChannelChange": 8.4
+        },
+        "hide-species:oak2": {
+          "changedPixels": 2606,
+          "meanPeakChannelChange": 4.61
+        },
+        "hide-species:pine": {
+          "changedPixels": 5485,
+          "meanPeakChannelChange": 8.3
+        },
+        "hide-species:pine0": {
+          "changedPixels": 4091,
+          "meanPeakChannelChange": 6.21
+        },
+        "hide-species:pine1": {
+          "changedPixels": 4648,
+          "meanPeakChannelChange": 7.61
+        },
+        "hide-species:pine2": {
+          "changedPixels": 5566,
+          "meanPeakChannelChange": 8.26
+        },
+        "hide-species:spruce": {
+          "changedPixels": 4172,
+          "meanPeakChannelChange": 6.67
+        },
+        "hide-species:spruce0": {
+          "changedPixels": 15798,
+          "meanPeakChannelChange": 78.64
+        },
+        "hide-species:spruce1": {
+          "changedPixels": 5795,
+          "meanPeakChannelChange": 8.49
+        },
+        "hide-species:spruce2": {
+          "changedPixels": 5564,
+          "meanPeakChannelChange": 8.51
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.11
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.11
+      }
+    },
+    {
+      "scene": "winter-campus",
+      "region": "dense inner canopy",
+      "pixelBox": [
+        1010,
+        570,
+        1124,
+        656
+      ],
+      "pixels": 9804,
+      "signedCamera": {
+        "pos": [
+          -48.1503196405098,
+          68.2655492560297,
+          -165.12962242016215
+        ],
+        "look": [
+          -8.74,
+          26.128700000000006,
+          -93.13000000000001
+        ]
+      },
+      "sourceImages": {
+        "normal": "b6087f3ee4843ae8e17aae64598dc71ec4ee059f5d43c62b531d5b5914ce71c1",
+        "repeat": "79f823dd050d28dafd7d11cbee00a4e46543b4ce742f7eae8e998311420c21b8",
+        "no-trees": "540b99da35d03de5e5132f2469ccbba0b6548012f52d4497d5995d2264ecc236",
+        "no-tree-or-sun-shadow": "7c146605466f4f7c95972b7ff67d2e1993f02ed4a792cd35b7eb01320f7461ae",
+        "hide-species:alder": "a5f4fac8112f9d603e78bcb0ca0fb15fa8dc828aa1e7a2a9cf9ef7826bc5535f",
+        "hide-species:alder0": "8b14f4d169320140e91da0e8b14b9662747a11d10bc6eaefdb88883c4302ca22",
+        "hide-species:alder1": "9a4d75480e5ed599d8f3e1b1fdf739c46dc2419885074c5ddf4d082c84c3ebf0",
+        "hide-species:alder2": "98ab7fb938223e1703213194de7d2f660bd4a4f943f2f061d9ef2e7764069b6f",
+        "hide-species:birch": "3586e2cd4460f759b8b38c7d80bf460adf3ba15dda78a83728d5096f97b491a7",
+        "hide-species:birch0": "16f73b9579ddb0b07cbe36a98c999665a06dbe5be08851f1b22666b193208c8b",
+        "hide-species:birch1": "c023c4ef1362803fb4cbc6deec7f26f6da27b4326ee99502ae15df1af74d51ec",
+        "hide-species:birch2": "98591bc9c01c82d7be92d670465885e01f0c44dbfc0d7f5a1afc6ef0321b8d0c",
+        "hide-species:oak": "e877e59680cd85b25c875f1e191ab97ccdf0967a9fef625bc125f324d6e15a96",
+        "hide-species:oak0": "e0f3c88f583ac9ce21497e7559cee278b14844aafa3705bc52d4a31d2f41a8b9",
+        "hide-species:oak1": "2801c90495bb946734bfb38fd8b5c269bf4a0ec56645e78759b97eca4dd6d1c2",
+        "hide-species:oak2": "e44cc70ae3af87c8873865d3fe0f9889c3aa919134761e5fae933da994918869",
+        "hide-species:pine": "3756c45e756fd199fdd9e06ee7e447605da90f7782c80c9ad383d571597e2917",
+        "hide-species:pine0": "59144ee7c11ab0cf9e962c39e877d9281fe87357a2b46cbd6598e633b5f4099a",
+        "hide-species:pine1": "1d2be1f271ac44a448dce592dd7b1289d271759589a2b0dd9d8afdb54bc05669",
+        "hide-species:pine2": "15a77f32b88fc4c361407d48c82187a65e865fe92f51e8dbbd4f79743787670d",
+        "hide-species:spruce": "7d31827e0b1ea2f30be8af328f7498a0e921a81b78de16edd33220a0ee2976e4",
+        "hide-species:spruce0": "435072f0a4153fa6e13833f0bbf43cc6bf5554dc1e13fa5b08fb0967f8460ac5",
+        "hide-species:spruce1": "e151c9f1b0c56113e35e56cb6c56c5a2ee7cf413829bd9bd4b260fa05ece488c",
+        "hide-species:spruce2": "7827d31aa85ceb3119525ef3b19ae519f17c2fe86663a6cd2ad55254fab8d131",
+        "snow-holds-on-steep-ground": "4625d706f243a8fe6a6cb44b2f49307d8a25a8b2fd9ad4c450534f5afe246a59",
+        "signed": "d0c86c3195433c5c0b6409cbc732f9bbec24acad7a4f5669bf812c8ae43f5704"
+      },
+      "luminanceCorrelationToSigned": 0.9497,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 1783,
+          "meanPeakChannelChange": 6.74
+        },
+        "no-trees": {
+          "changedPixels": 9527,
+          "meanPeakChannelChange": 131.74
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 9528,
+          "meanPeakChannelChange": 131.75
+        },
+        "hide-species:alder": {
+          "changedPixels": 2954,
+          "meanPeakChannelChange": 9.64
+        },
+        "hide-species:alder0": {
+          "changedPixels": 1850,
+          "meanPeakChannelChange": 6.68
+        },
+        "hide-species:alder1": {
+          "changedPixels": 1748,
+          "meanPeakChannelChange": 6.56
+        },
+        "hide-species:alder2": {
+          "changedPixels": 3127,
+          "meanPeakChannelChange": 10.28
+        },
+        "hide-species:birch": {
+          "changedPixels": 2370,
+          "meanPeakChannelChange": 8.08
+        },
+        "hide-species:birch0": {
+          "changedPixels": 1787,
+          "meanPeakChannelChange": 6.59
+        },
+        "hide-species:birch1": {
+          "changedPixels": 2425,
+          "meanPeakChannelChange": 8.17
+        },
+        "hide-species:birch2": {
+          "changedPixels": 3100,
+          "meanPeakChannelChange": 16.27
+        },
+        "hide-species:oak": {
+          "changedPixels": 2483,
+          "meanPeakChannelChange": 8.37
+        },
+        "hide-species:oak0": {
+          "changedPixels": 1016,
+          "meanPeakChannelChange": 4.46
+        },
+        "hide-species:oak1": {
+          "changedPixels": 2273,
+          "meanPeakChannelChange": 7.74
+        },
+        "hide-species:oak2": {
+          "changedPixels": 1088,
+          "meanPeakChannelChange": 4.74
+        },
+        "hide-species:pine": {
+          "changedPixels": 2223,
+          "meanPeakChannelChange": 7.59
+        },
+        "hide-species:pine0": {
+          "changedPixels": 1814,
+          "meanPeakChannelChange": 6.45
+        },
+        "hide-species:pine1": {
+          "changedPixels": 1798,
+          "meanPeakChannelChange": 6.69
+        },
+        "hide-species:pine2": {
+          "changedPixels": 2523,
+          "meanPeakChannelChange": 8.37
+        },
+        "hide-species:spruce": {
+          "changedPixels": 2062,
+          "meanPeakChannelChange": 7.79
+        },
+        "hide-species:spruce0": {
+          "changedPixels": 9324,
+          "meanPeakChannelChange": 125.51
+        },
+        "hide-species:spruce1": {
+          "changedPixels": 2811,
+          "meanPeakChannelChange": 9.51
+        },
+        "hide-species:spruce2": {
+          "changedPixels": 2355,
+          "meanPeakChannelChange": 7.93
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.12
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.11
+      }
+    },
+    {
+      "scene": "winter-campus",
+      "region": "foreground branches",
+      "pixelBox": [
+        1048,
+        655,
+        1128,
+        718
+      ],
+      "pixels": 5040,
+      "signedCamera": {
+        "pos": [
+          -48.1503196405098,
+          68.2655492560297,
+          -165.12962242016215
+        ],
+        "look": [
+          -8.74,
+          26.128700000000006,
+          -93.13000000000001
+        ]
+      },
+      "sourceImages": {
+        "normal": "b6087f3ee4843ae8e17aae64598dc71ec4ee059f5d43c62b531d5b5914ce71c1",
+        "repeat": "79f823dd050d28dafd7d11cbee00a4e46543b4ce742f7eae8e998311420c21b8",
+        "no-trees": "540b99da35d03de5e5132f2469ccbba0b6548012f52d4497d5995d2264ecc236",
+        "no-tree-or-sun-shadow": "7c146605466f4f7c95972b7ff67d2e1993f02ed4a792cd35b7eb01320f7461ae",
+        "hide-species:alder": "a5f4fac8112f9d603e78bcb0ca0fb15fa8dc828aa1e7a2a9cf9ef7826bc5535f",
+        "hide-species:alder0": "8b14f4d169320140e91da0e8b14b9662747a11d10bc6eaefdb88883c4302ca22",
+        "hide-species:alder1": "9a4d75480e5ed599d8f3e1b1fdf739c46dc2419885074c5ddf4d082c84c3ebf0",
+        "hide-species:alder2": "98ab7fb938223e1703213194de7d2f660bd4a4f943f2f061d9ef2e7764069b6f",
+        "hide-species:birch": "3586e2cd4460f759b8b38c7d80bf460adf3ba15dda78a83728d5096f97b491a7",
+        "hide-species:birch0": "16f73b9579ddb0b07cbe36a98c999665a06dbe5be08851f1b22666b193208c8b",
+        "hide-species:birch1": "c023c4ef1362803fb4cbc6deec7f26f6da27b4326ee99502ae15df1af74d51ec",
+        "hide-species:birch2": "98591bc9c01c82d7be92d670465885e01f0c44dbfc0d7f5a1afc6ef0321b8d0c",
+        "hide-species:oak": "e877e59680cd85b25c875f1e191ab97ccdf0967a9fef625bc125f324d6e15a96",
+        "hide-species:oak0": "e0f3c88f583ac9ce21497e7559cee278b14844aafa3705bc52d4a31d2f41a8b9",
+        "hide-species:oak1": "2801c90495bb946734bfb38fd8b5c269bf4a0ec56645e78759b97eca4dd6d1c2",
+        "hide-species:oak2": "e44cc70ae3af87c8873865d3fe0f9889c3aa919134761e5fae933da994918869",
+        "hide-species:pine": "3756c45e756fd199fdd9e06ee7e447605da90f7782c80c9ad383d571597e2917",
+        "hide-species:pine0": "59144ee7c11ab0cf9e962c39e877d9281fe87357a2b46cbd6598e633b5f4099a",
+        "hide-species:pine1": "1d2be1f271ac44a448dce592dd7b1289d271759589a2b0dd9d8afdb54bc05669",
+        "hide-species:pine2": "15a77f32b88fc4c361407d48c82187a65e865fe92f51e8dbbd4f79743787670d",
+        "hide-species:spruce": "7d31827e0b1ea2f30be8af328f7498a0e921a81b78de16edd33220a0ee2976e4",
+        "hide-species:spruce0": "435072f0a4153fa6e13833f0bbf43cc6bf5554dc1e13fa5b08fb0967f8460ac5",
+        "hide-species:spruce1": "e151c9f1b0c56113e35e56cb6c56c5a2ee7cf413829bd9bd4b260fa05ece488c",
+        "hide-species:spruce2": "7827d31aa85ceb3119525ef3b19ae519f17c2fe86663a6cd2ad55254fab8d131",
+        "snow-holds-on-steep-ground": "4625d706f243a8fe6a6cb44b2f49307d8a25a8b2fd9ad4c450534f5afe246a59",
+        "signed": "d0c86c3195433c5c0b6409cbc732f9bbec24acad7a4f5669bf812c8ae43f5704"
+      },
+      "luminanceCorrelationToSigned": 0.9919,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 513,
+          "meanPeakChannelChange": 3.91
+        },
+        "no-trees": {
+          "changedPixels": 2255,
+          "meanPeakChannelChange": 42.82
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 2253,
+          "meanPeakChannelChange": 42.82
+        },
+        "hide-species:alder": {
+          "changedPixels": 410,
+          "meanPeakChannelChange": 3.19
+        },
+        "hide-species:alder0": {
+          "changedPixels": 425,
+          "meanPeakChannelChange": 3.28
+        },
+        "hide-species:alder1": {
+          "changedPixels": 492,
+          "meanPeakChannelChange": 3.82
+        },
+        "hide-species:alder2": {
+          "changedPixels": 509,
+          "meanPeakChannelChange": 3.78
+        },
+        "hide-species:birch": {
+          "changedPixels": 512,
+          "meanPeakChannelChange": 3.85
+        },
+        "hide-species:birch0": {
+          "changedPixels": 501,
+          "meanPeakChannelChange": 3.71
+        },
+        "hide-species:birch1": {
+          "changedPixels": 486,
+          "meanPeakChannelChange": 3.53
+        },
+        "hide-species:birch2": {
+          "changedPixels": 1288,
+          "meanPeakChannelChange": 16.67
+        },
+        "hide-species:oak": {
+          "changedPixels": 452,
+          "meanPeakChannelChange": 3.44
+        },
+        "hide-species:oak0": {
+          "changedPixels": 183,
+          "meanPeakChannelChange": 1.98
+        },
+        "hide-species:oak1": {
+          "changedPixels": 530,
+          "meanPeakChannelChange": 3.99
+        },
+        "hide-species:oak2": {
+          "changedPixels": 269,
+          "meanPeakChannelChange": 2.49
+        },
+        "hide-species:pine": {
+          "changedPixels": 491,
+          "meanPeakChannelChange": 3.67
+        },
+        "hide-species:pine0": {
+          "changedPixels": 348,
+          "meanPeakChannelChange": 2.96
+        },
+        "hide-species:pine1": {
+          "changedPixels": 499,
+          "meanPeakChannelChange": 3.75
+        },
+        "hide-species:pine2": {
+          "changedPixels": 374,
+          "meanPeakChannelChange": 3.03
+        },
+        "hide-species:spruce": {
+          "changedPixels": 619,
+          "meanPeakChannelChange": 4.62
+        },
+        "hide-species:spruce0": {
+          "changedPixels": 1627,
+          "meanPeakChannelChange": 39.58
+        },
+        "hide-species:spruce1": {
+          "changedPixels": 640,
+          "meanPeakChannelChange": 4.6
+        },
+        "hide-species:spruce2": {
+          "changedPixels": 380,
+          "meanPeakChannelChange": 3.11
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.1
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.1
+      }
+    },
+    {
+      "scene": "winter-play",
+      "region": "left complete",
+      "pixelBox": [
+        0,
+        320,
+        161,
+        361
+      ],
+      "pixels": 6601,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "sourceImages": {
+        "normal": "1b7572df575625d846871addd40f8f3573f78045755666537691041ca881827c",
+        "repeat": "d6b5eed73bbdb37e349b2ca218659c729413a3bb2f8ae2bbb8fb8ad6ed530567",
+        "no-trees": "5edefe707a7847975f978dd89d96f2f6e08dad31eab20d2850a9a89d55f3acb9",
+        "no-tree-or-sun-shadow": "6ababebcf8835351d16fdb4a4c9fb7de3c68e64103b26e8351d6b296c53e24a9",
+        "snow-holds-on-steep-ground": "2bbb63bf4ba758c37a8a69f819a0486f0a84ef058d8a2a5ae0da05814a666136",
+        "signed": "24cd3acc6d8f3c8f058a7f49ce3dc88bc738b26f888ae8f0099965284484103e"
+      },
+      "luminanceCorrelationToSigned": 0.9967,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 60,
+          "meanPeakChannelChange": 0.88
+        },
+        "no-trees": {
+          "changedPixels": 3430,
+          "meanPeakChannelChange": 40.75
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 3437,
+          "meanPeakChannelChange": 40.9
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.45
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 2158,
+        "meanPeakChannelChange": 24.59
+      }
+    },
+    {
+      "scene": "winter-play",
+      "region": "left outer",
+      "pixelBox": [
+        0,
+        320,
+        41,
+        331
+      ],
+      "pixels": 451,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "sourceImages": {
+        "normal": "1b7572df575625d846871addd40f8f3573f78045755666537691041ca881827c",
+        "repeat": "d6b5eed73bbdb37e349b2ca218659c729413a3bb2f8ae2bbb8fb8ad6ed530567",
+        "no-trees": "5edefe707a7847975f978dd89d96f2f6e08dad31eab20d2850a9a89d55f3acb9",
+        "no-tree-or-sun-shadow": "6ababebcf8835351d16fdb4a4c9fb7de3c68e64103b26e8351d6b296c53e24a9",
+        "snow-holds-on-steep-ground": "2bbb63bf4ba758c37a8a69f819a0486f0a84ef058d8a2a5ae0da05814a666136",
+        "signed": "24cd3acc6d8f3c8f058a7f49ce3dc88bc738b26f888ae8f0099965284484103e"
+      },
+      "luminanceCorrelationToSigned": 0.9968,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 0,
+          "meanPeakChannelChange": 0.61
+        },
+        "no-trees": {
+          "changedPixels": 307,
+          "meanPeakChannelChange": 25.34
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 311,
+          "meanPeakChannelChange": 25.98
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.99
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 385,
+        "meanPeakChannelChange": 71.94
+      }
+    },
+    {
+      "scene": "winter-play",
+      "region": "left inner",
+      "pixelBox": [
+        95,
+        340,
+        151,
+        361
+      ],
+      "pixels": 1176,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "sourceImages": {
+        "normal": "1b7572df575625d846871addd40f8f3573f78045755666537691041ca881827c",
+        "repeat": "d6b5eed73bbdb37e349b2ca218659c729413a3bb2f8ae2bbb8fb8ad6ed530567",
+        "no-trees": "5edefe707a7847975f978dd89d96f2f6e08dad31eab20d2850a9a89d55f3acb9",
+        "no-tree-or-sun-shadow": "6ababebcf8835351d16fdb4a4c9fb7de3c68e64103b26e8351d6b296c53e24a9",
+        "snow-holds-on-steep-ground": "2bbb63bf4ba758c37a8a69f819a0486f0a84ef058d8a2a5ae0da05814a666136",
+        "signed": "24cd3acc6d8f3c8f058a7f49ce3dc88bc738b26f888ae8f0099965284484103e"
+      },
+      "luminanceCorrelationToSigned": 0.9977,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 2,
+          "meanPeakChannelChange": 0.57
+        },
+        "no-trees": {
+          "changedPixels": 301,
+          "meanPeakChannelChange": 10.15
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 303,
+          "meanPeakChannelChange": 10.4
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.63
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 898,
+        "meanPeakChannelChange": 78.66
+      }
+    },
+    {
+      "scene": "winter-play",
+      "region": "right control",
+      "pixelBox": [
+        1190,
+        335,
+        1261,
+        346
+      ],
+      "pixels": 781,
+      "signedCamera": {
+        "pos": [
+          -552.9,
+          13.9,
+          654
+        ],
+        "look": [
+          -337.3,
+          15.2,
+          754.5
+        ]
+      },
+      "sourceImages": {
+        "normal": "1b7572df575625d846871addd40f8f3573f78045755666537691041ca881827c",
+        "repeat": "d6b5eed73bbdb37e349b2ca218659c729413a3bb2f8ae2bbb8fb8ad6ed530567",
+        "no-trees": "5edefe707a7847975f978dd89d96f2f6e08dad31eab20d2850a9a89d55f3acb9",
+        "no-tree-or-sun-shadow": "6ababebcf8835351d16fdb4a4c9fb7de3c68e64103b26e8351d6b296c53e24a9",
+        "snow-holds-on-steep-ground": "2bbb63bf4ba758c37a8a69f819a0486f0a84ef058d8a2a5ae0da05814a666136",
+        "signed": "24cd3acc6d8f3c8f058a7f49ce3dc88bc738b26f888ae8f0099965284484103e"
+      },
+      "luminanceCorrelationToSigned": 0.9947,
+      "comparisonToNormal": {
+        "repeat": {
+          "changedPixels": 0,
+          "meanPeakChannelChange": 0.34
+        },
+        "no-trees": {
+          "changedPixels": 0,
+          "meanPeakChannelChange": 0.53
+        },
+        "no-tree-or-sun-shadow": {
+          "changedPixels": 0,
+          "meanPeakChannelChange": 0.67
+        }
+      },
+      "sunAfterRemovingTrees": {
+        "changedPixels": 0,
+        "meanPeakChannelChange": 0.45
+      },
+      "snowSlopeAfterRemovingTreesAndSun": {
+        "changedPixels": 496,
+        "meanPeakChannelChange": 22.51
+      }
+    }
+  ],
+  "findings": [
+    "The lower-right winter foliage in the signed campus picture belongs to the modeled spruce group. Bare birch branches cross its foreground. The test identifies what the player draws. The planted species at this ground position remains unverified.",
+    "The dark areas on the left of the winter playing view combine tree cover with exposed ground on slopes. The right comparison patch responds to slope snow after tree and sun contributions are removed."
+  ]
+}

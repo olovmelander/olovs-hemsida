@@ -40,23 +40,27 @@ export function reasonForKind(kind) {
 /** Even-odd scanline fill of a ring (EPSG:3006 [easting, northing] pairs) into `target` (1 = inside).
  * `accept(index, column, row)`, when given, is consulted per interior cell and
  * an unaccepted cell is left unmarked; `target` may be null to only iterate. */
-export function rasterizeRing(raster, ring, target, accept = null) {
+export function rasterizeRing(raster, ring, target, accept = null, innerRings = []) {
   assertRaster(raster);
   const { width, height, sampleSpacingMetres, originEasting, originNorthing } = raster;
   if (!Array.isArray(ring) || ring.length < 3) return 0;
-  const xs = ring.map(point => (point[0] - originEasting) / sampleSpacingMetres);
-  const ys = ring.map(point => (originNorthing - point[1]) / sampleSpacingMetres);
-  const minRow = Math.max(0, Math.floor(Math.min(...ys)));
-  const maxRow = Math.min(height - 1, Math.ceil(Math.max(...ys)));
+  const loops = [ring, ...innerRings].map(points => ({
+    xs: points.map(point => (point[0] - originEasting) / sampleSpacingMetres),
+    ys: points.map(point => (originNorthing - point[1]) / sampleSpacingMetres),
+  }));
+  const minRow = Math.max(0, Math.floor(Math.min(...loops[0].ys)));
+  const maxRow = Math.min(height - 1, Math.ceil(Math.max(...loops[0].ys)));
   let filled = 0;
   for (let row = minRow; row <= maxRow; row++) {
     const y = row + 0.5;
     const crossings = [];
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const yi = ys[i];
-      const yj = ys[j];
-      if ((yi > y) === (yj > y)) continue;
-      crossings.push(xs[i] + ((y - yi) * (xs[j] - xs[i])) / (yj - yi));
+    for (const { xs, ys } of loops) {
+      for (let i = 0, j = xs.length - 1; i < xs.length; j = i++) {
+        const yi = ys[i];
+        const yj = ys[j];
+        if ((yi > y) === (yj > y)) continue;
+        crossings.push(xs[i] + ((y - yi) * (xs[j] - xs[i])) / (yj - yi));
+      }
     }
     crossings.sort((a, b) => a - b);
     for (let k = 0; k + 1 < crossings.length; k += 2) {
@@ -158,7 +162,7 @@ export function rasterizeExclusions(raster, features, { groundHeightAt = null } 
     const entry = byClass.get(key);
     entry.features++;
     for (const ring of feature.rings || []) {
-      rasterizeRing(raster, ring, entry.cells, feature.kind === 'water' ? waterAccept(ring) : null);
+      rasterizeRing(raster, ring, entry.cells, feature.kind === 'water' ? waterAccept(ring) : null, feature.innerRings);
     }
     for (const line of feature.lines || []) rasterizeLine(raster, line, entry.cells);
   }
@@ -237,6 +241,10 @@ export function courseExclusionFeatures(geometry) {
   lines('path', [...(infra.paths || []), ...(infra.tracks || [])].map(path => path.line));
   lines('railway', (infra.railway || []).map(rail => rail.line));
   lines('power-corridor', ((infra.power?.lines) || []).filter(line => (line.voltage || 0) >= 100000).map(line => line.line));
-  rings('farmland', (infra.landuse || []).filter(area => area.kind === 'farmland' || area.kind === 'farmyard').map(area => area.ring));
+  for (const area of infra.landuse || []) {
+    if (area.kind === 'farmland' || area.kind === 'farmyard') {
+      rings('farmland', [area.ring], area.innerRings?.length ? { innerRings: area.innerRings } : {});
+    }
+  }
   return features;
 }

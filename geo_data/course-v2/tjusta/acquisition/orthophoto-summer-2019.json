@@ -4,7 +4,7 @@
   "horizontalCrs": "EPSG:3006",
   "attribution": "\u00a9 Lantm\u00e4teriet (Ortofoto Nedladdning RGBI)",
   "terms": "CC-BY-4.0 with Lantm\u00e4teriet special access / GDPR terms \u2014 offline measurement & review only; never published as runtime textures.",
-  "generatedAt": "2026-11-26T14:32:06.514932Z",
+  "generatedAt": "2026-12-06T16:17:20.144400Z",
   "windows": [
     {
       "id": "course-2019",
@@ -40,6 +40,50 @@
       "solar": {
         "solarElevationDeg": 34.32,
         "solarAzimuthDeg": 108.15,
+        "timeAssumedUtcNoon": false
+      },
+      "sources": [
+        {
+          "id": "o66100_6675_25_mr19",
+          "capturedAt": "2019-07-20T07:05:46Z",
+          "collection": "orto-o2-2019"
+        }
+      ]
+    },
+    {
+      "id": "pond-w28-2019",
+      "rasterFile": "pond-w28-2019.tif",
+      "sha256": "59af2fe18e00ab0025cd7f43a7ad9e97f5cdac3634dbbe348c8e5c256c6ec7ef",
+      "bytes": 501135,
+      "validFraction": 1,
+      "boundsEpsg3006": [
+        669819.0,
+        6612205.0,
+        669885.0,
+        6612267.0
+      ],
+      "width": 412,
+      "height": 388,
+      "geoTransform": [
+        669819.0,
+        0.16019417475728157,
+        0.0,
+        6612267.0,
+        0.0,
+        -0.15979381443298968
+      ],
+      "resolutionMetres": 0.1602,
+      "bands": [
+        "R",
+        "G",
+        "B",
+        "NIR"
+      ],
+      "vintage": "2019",
+      "leafState": "leaf-on",
+      "solar": {
+        "solarElevationDeg": 34.32,
+        "solarAzimuthDeg": 108.17,
         "timeAssumedUtcNoon": false
       },
       "sources": [

@@ -1,3 +1,4 @@
+import { pointInPolygon } from './polygon-geometry.mjs';
 import { inRingIndexed } from './ring-index.mjs';
 /* Water the model does not know, read off the ground itself.
  *
@@ -71,7 +72,7 @@ export function detectFlatWater({
      raise it past 0.78 and the sea stops being water. */
   levelToleranceMetres = 0.05,
   levelFractionMinimum = 0.7,
-  /* rings of land mapped as fields (`mappedFields`), in the frame of `knownBodies` */
+  /* field rings and polygons with interior islands (`mappedFields`), in the frame of `knownBodies` */
   fields = [],
   fieldShareMaximum = FIELD_SHARE_MAXIMUM,
 } = {}) {
@@ -143,7 +144,8 @@ export function detectFlatWater({
   /* cells inside a body the model already draws are left to that body; the
      component takes the body's level so the two sheets meet without a step */
   const known = knownBodies.filter(body => body.ring?.length >= 3).map(body => ({ ...body, bb: bbox(body.ring) }));
-  const fieldRings = fields.filter(ring => ring?.length >= 3).map(ring => ({ ring, bb: bbox(ring) }));
+  const fieldRings = fields.map(field => Array.isArray(field) ? { ring: field } : field)
+    .filter(field => field?.ring?.length >= 3).map(field => ({ ...field, bb: bbox(field.ring) }));
   const mask = new Uint8Array(width * height);
   const covered = new Map();
   const onField = new Map();
@@ -167,7 +169,7 @@ export function detectFlatWater({
       }
       mask[i] = 1;
       if (fieldRings.some(field => lx >= field.bb.x0 && lx <= field.bb.x1 && lz >= field.bb.z0 && lz <= field.bb.z1 &&
-          inRingIndexed(lx, lz, field.ring))) onField.set(component.id, (onField.get(component.id) ?? 0) + 1);
+          pointInPolygon(lx, lz, field, inRingIndexed))) onField.set(component.id, (onField.get(component.id) ?? 0) + 1);
     }
   }
   /* a flat lying mostly on a mapped field is that field, not a lake */

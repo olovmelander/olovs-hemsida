@@ -34,6 +34,26 @@ test('every walkthrough is current with the records it is written from, and has 
   }
 });
 
+test('a tree sitting describes the trees the published ground holds, never a candidates table', () => {
+  const tjusta = groundFacts('tjusta'), bro = groundFacts('bro-hof');
+  /* Tjusta's reviewed trees are published since 13 December 2026, on the owner's exception: the gate stays missed. */
+  assert.equal(tjusta.trees.placed, 14019);
+  assert.equal(tjusta.trees.placed, tjusta.trees.population.reviewed);
+  assert.equal(tjusta.trees.gate, false);
+  assert.equal(tjusta.trees.exception.decidedOn, '2026-12-12');
+  assert.match(blocks(tjusta).get('summary'), /14,019 placed one by one/);
+  assert.doesNotMatch(blocks(tjusta).get('summary'), /published trees are automatic/);
+  assert.equal(bro.trees.placed, 15199);
+  assert.equal(bro.trees.population.individualRecords, 17697);
+  assert.equal(bro.trees.population.potentialStandTrees, 41730);
+  assert.equal(tjusta.trees.population.scoredBaseline, 'grounds/tjusta/ground-v2-203d3faaff2fa0bca4d1e26393775e1f8042b1ddc1f6fce3a8c87438ebfb8629.json');
+  assert.notEqual(tjusta.trees.population.manifest, tjusta.trees.population.scoredBaseline, 'the released ground was reviewed after its round was scored');
+  assert.match(tjusta.trees.population.manifest, new RegExp(tjusta.trees.population.sha256));
+  assert.ok(tjusta.trees.population.individualRecords > tjusta.trees.population.reviewed);
+  assert.ok(tjusta.trees.population.potentialStandTrees > 0);
+  assert.match(blocks(bro).get('summary'), /15,199 placed one by one/);
+});
+
 test('the status of every ground in pipeline v2 is current', () => {
   const page = read('docs/pipeline-v2.md');
   assert.equal(merge(page, new Map([['catalogue', catalogueTable()]])), page, 'run node tools/course-walkthrough.mjs --catalogue');
@@ -60,4 +80,24 @@ test('the first pictures include the practice ground, which no hole\'s view show
   const plan = picturePlan(groundFacts('tjusta'));
   assert.match(plan, /# 5\. The practice ground\./);
   assert.match(plan, /\?bana=tjusta&hal=1 {3}V3D\.setView\(-?\d+, \d+, -?\d+, -?\d+, 0, -?\d+\) {3}\/\/ 1 range, 5 practice greens/);
+});
+
+test('Doctor shows the retained decision and remedy only for the exact failed placement benchmark', async () => {
+  const { treeFacts } = await import('./course-walkthrough.mjs');
+  const { treeFinding } = await import('./course-doctor.mjs');
+  /* Round r2 is the one the retained decision of 6 December scored; the active round r3 is released on an exception. */
+  const facts = treeFacts('tjusta', undefined, { round: 'r2' });
+  const current = treeFinding('tjusta', facts);
+  assert.equal(current.level, 'broken');
+  assert.match(current.text, /90% precision and 90% recall.*no exception/);
+  assert.equal(current.decision.benchmark.sha256, 'e568e64bdf3c2cf8d3904f7f2dc21d02bf427263b609ef3ac9f7b129a014be71');
+  assert.match(current.next, /6 of 15 crowns at 3–8 m.*new, geographically disjoint unseen plots/);
+  assert.match(current.run, /--stage benchmark --gate$/);
+  const uncovered = treeFinding('tjusta', { ...facts, retainedGate: null });
+  assert.equal(uncovered.decision, undefined);
+  assert.equal(uncovered.next, undefined);
+  const released = treeFinding('tjusta', treeFacts('tjusta'));
+  assert.equal(released.level, 'known');
+  assert.match(released.text, /r3: precision 0\.400, recall 1\.000 on 2 unseen crowns; gate missed; owner exception of 2026-12-12/);
+  assert.equal(released.decision, undefined);
 });

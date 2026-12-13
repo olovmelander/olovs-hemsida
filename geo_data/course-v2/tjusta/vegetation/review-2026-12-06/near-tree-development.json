@@ -1,0 +1,309 @@
+{
+  "purpose": "Development on 14 existing plots and whole-ground screening. No fresh qualification data were opened.",
+  "baselineCommit": "d933742b",
+  "photos": [
+    "2021-04-18",
+    "2025-06-14"
+  ],
+  "matchToleranceMetres": 4,
+  "nearPlayMetres": 90,
+  "stagedRebuildFrom": "candidates",
+  "inputs": {
+    "hold-review.json": "b89a63e75162fa8bab455013d0d785c107a736adcb97cbd73fae00b071ba843b",
+    "development-crown-group-merges.json": "b079b71ce41e3e6cb5d214ccb4831c584a8f37da81f806dcc235ecdb76530743",
+    "near-tree-reviews-r2.json": "98dedfbaa2569b2d603e4ac21f156b49478ceb6a4c5ea13054c1a5e15d9f0c53"
+  },
+  "populations": {
+    "before": {
+      "ground": "grounds/tjusta/ground-v2-e9059674ed26880c578824eabc6915c157c92840e1861f784f1977c0ba56cc0c.json",
+      "playerPopulationSha256": "969bc212622d95aed5733368be51ed0a5a2ff6b92834ba270ccb7b63acd5fd39",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 44,
+            "missed": 27,
+            "precision": 0.822,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 16,
+            "missed": 7,
+            "precision": 0.849,
+            "recall": 0.928
+          }
+        },
+        "player-detailed:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 44,
+            "missed": 27,
+            "precision": 0.822,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 16,
+            "missed": 7,
+            "precision": 0.849,
+            "recall": 0.928
+          }
+        }
+      }
+    },
+    "after": {
+      "ground": "grounds/tjusta/ground-v2-9c8c299a55d4656119fcc23f8ee172b9d229a78b22b3c6f6e18e7199ff0d14f1.json",
+      "playerPopulationSha256": "5ce599b00ad2a2d6ef9bccb72f9012e38485bd466b583e8d275d756d1f6a8da4",
+      "perPlayer": {
+        "player-map:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 42,
+            "missed": 27,
+            "precision": 0.829,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 14,
+            "missed": 7,
+            "precision": 0.865,
+            "recall": 0.928
+          }
+        },
+        "player-detailed:tjusta": {
+          "all": {
+            "matched": 203,
+            "extra": 42,
+            "missed": 27,
+            "precision": 0.829,
+            "recall": 0.883
+          },
+          "near": {
+            "matched": 90,
+            "extra": 14,
+            "missed": 7,
+            "precision": 0.865,
+            "recall": 0.928
+          }
+        }
+      }
+    }
+  },
+  "corrections": [
+    {
+      "idInBaseline": "tree-tjusta-009726",
+      "hole": 11,
+      "description": "Former crown over logging debris",
+      "easting": 668743.89,
+      "northing": 6610760.53,
+      "baselineScreenRank": 79,
+      "insideScoredPlots": true,
+      "neighbour": "tree-tjusta-012773",
+      "players": {
+        "map": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        },
+        "detailed": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        }
+      }
+    },
+    {
+      "idInBaseline": "tree-tjusta-036344",
+      "hole": 3,
+      "description": "Lower lobe of a single crown",
+      "easting": 669655.75,
+      "northing": 6612072.85,
+      "baselineScreenRank": 143,
+      "insideScoredPlots": true,
+      "neighbour": "tree-tjusta-009262",
+      "players": {
+        "map": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        },
+        "detailed": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        }
+      }
+    },
+    {
+      "idInBaseline": "tree-tjusta-009977",
+      "hole": 11,
+      "description": "Timber stack",
+      "easting": 668670.65,
+      "northing": 6610986.68,
+      "baselineScreenRank": 3,
+      "insideScoredPlots": false,
+      "neighbour": "tree-tjusta-012589",
+      "players": {
+        "map": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        },
+        "detailed": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        }
+      }
+    },
+    {
+      "idInBaseline": "tree-tjusta-003336",
+      "hole": 11,
+      "description": "Logging track",
+      "easting": 668695.29,
+      "northing": 6611076.18,
+      "baselineScreenRank": 7,
+      "insideScoredPlots": false,
+      "neighbour": "tree-tjusta-011156",
+      "players": {
+        "map": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        },
+        "detailed": {
+          "before": {
+            "trunksWithin2m": 1,
+            "neighbourDrawn": true
+          },
+          "after": {
+            "trunksWithin2m": 0,
+            "neighbourDrawn": true
+          }
+        }
+      }
+    }
+  ],
+  "screening": {
+    "tjustaBaseline": {
+      "round": "r2",
+      "placedNear": 5195,
+      "incompleteEvidence": 132,
+      "flaggedLocations": 281,
+      "prepared": 10,
+      "priorReadsReused": 0,
+      "preparationSeconds": 33.39,
+      "nativeCaptureSeconds": null
+    },
+    "broHof": {
+      "round": "r1",
+      "placedNear": 7472,
+      "incompleteEvidence": 670,
+      "flaggedLocations": 262,
+      "prepared": 10,
+      "priorReadsReused": 0,
+      "preparationSeconds": 50.12,
+      "nativeCaptureSeconds": null
+    },
+    "tjustaFirstGallery": {
+      "round": "r2",
+      "placedNear": 5193,
+      "incompleteEvidence": 132,
+      "flaggedLocations": 280,
+      "prepared": 10,
+      "priorReadsReused": 0,
+      "preparationSeconds": 35.64,
+      "nativeCaptureSeconds": 28.88
+    },
+    "tjustaFinalGallery": {
+      "round": "r2",
+      "placedNear": 5191,
+      "incompleteEvidence": 132,
+      "flaggedLocations": 279,
+      "prepared": 10,
+      "priorReadsReused": 4,
+      "preparationSeconds": 35.3,
+      "nativeCaptureSeconds": 26.89
+    },
+    "firstTenReadings": {
+      "confirmedLocations": 2,
+      "inconclusiveLocations": 8,
+      "manualReviewTimeMeasured": false
+    }
+  },
+  "controls": {
+    "tjustaLandmarks": {
+      "tjusta": {
+        "detailed": {
+          "checked": 9,
+          "failed": []
+        },
+        "map": {
+          "checked": 9,
+          "failed": []
+        }
+      }
+    },
+    "tjustaUnflagged": [
+      "tree-tjusta-023701",
+      "tree-tjusta-035647"
+    ],
+    "broHofUnflagged": [
+      {
+        "id": "tree-bro-hof-016671",
+        "kind": "car-park tree"
+      },
+      {
+        "id": "tree-bro-hof-016557",
+        "kind": "lamp post"
+      },
+      {
+        "id": "tree-bro-hof-014605",
+        "kind": "lamp post"
+      }
+    ]
+  },
+  "release": {
+    "allowed": false,
+    "requiredPrecision": 0.9,
+    "requiredRecall": 0.9,
+    "freshQualificationUsed": false
+  }
+}

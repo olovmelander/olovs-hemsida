@@ -1,0 +1,162 @@
+{
+  "phase": "before-bake",
+  "identity": {
+    "source": "0ea6192f151336c27ae6c898ffecbe1e5c78a1a0",
+    "pack": "0a28394b16cb3f327f4b3978afccea8547156b798d9cba3a9f471aade14c4032",
+    "ground": "bec93719725d86a00a3ba0b3f2481bce3167c352c543a2db6576ed58621d24b1",
+    "mapRevision": "e310c1418a6cf7e0849bd62dd0aa965545bbab5bcbeb828ef328a980fdace285",
+    "rendererBuild": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+    "candidateDigest": "575ebcf156892295b60eb5c01f191f2cd006c293a9f3cc99e88f0427a30917f3",
+    "mapLand": "f4d9eed4496ff105cebfe9f3b17fc1008f91052aa327798c91b453298954a18a",
+    "mapBuildings": "0a4ad907018cfc45896fc151247add0af67a8bcddd0f7cd984b74442b77a552e",
+    "views": "378db92b34b3d0ca2f7bf8e195ad74a65fc62c2aa76ec1b269b899826a6da880",
+    "sourceRowsSha256": "8e8464c458aa8d12ff919e6a9f6be1a11667e3fedcaca2f046f7365dcafacd70",
+    "servedMapModules": {
+      "assets/map-session-BZeFv5O8.js": "cf3df7e85b26dd588fc29bd001cc2c6e765709fef725ec1a9e598d687a203ab7",
+      "assets/main-B9eub8j_.css": "1d40c878116f98dfa3834f06521b8c544cb0881c93474cd765a00901c26d6aa4",
+      "assets/main-BHBwysSy.css": "b5f5e5def49bcfc23337d3841e38f16cf2db9f21de9192c8cbea4eb6466545b2",
+      "assets/map-session-CtJZzIwQ.css": "e5979ee9529725d099b4acc50d975700c5753846fde00d9540a6cb2bec226477"
+    }
+  },
+  "officialScorecard": {
+    "file": "tjustabuild/reference/club-scorecard-git-2026.json",
+    "sha256": "1b9dba7033a95940c8704d0a6d9b90e5b6cabb5f2eeacee7f9a5c707299fd339"
+  },
+  "method": "At each viewport open a standalone preview and separately start a real round at hole 1. In each session use the normal next-hole button 17 times and read the card, preview label, active hole, rangefinder and rendered text bounds at every step. Test the six actual CSS viewport sizes below. The card uses the selected tee length and stroke index.",
+  "views": {
+    "320x568 active-round": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "320x568 standalone-preview": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "390x844 active-round": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "390x844 standalone-preview": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "412x860 active-round": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "412x860 standalone-preview": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "412x915 active-round": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "412x915 standalone-preview": {
+      "tee": "Gul",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "568x320 active-round": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 6,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "568x320 standalone-preview": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 6,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "1080x720 active-round": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 17,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    },
+    "1080x720 standalone-preview": {
+      "tee": "Röd",
+      "holes": 18,
+      "previews": 18,
+      "minimumClearanceToCardEdgePx": 3,
+      "maximumOverlapWithRangefinderPx": 0
+    }
+  },
+  "rangefinderDetailColumns": ["card", "frontM", "middleM", "backM"],
+  "rangefinderDetails": {
+    "Gul": {
+      "1": ["Par 4 · 400 m · Index 5", 372, 381, 391],
+      "16": ["Par 5 · 395 m · Index 16", 365, 373, 382]
+    },
+    "Röd": {
+      "1": ["Par 4 · 355 m · Index 5", 334, 343, 353],
+      "16": ["Par 5 · 350 m · Index 16", 328, 336, 345]
+    }
+  },
+  "privateSourceSha256": "14db6490a9369145d155ffd186223e552c03adebe874d83d8329bf764eac0c5e",
+  "privateHeaderPngSha256": {
+    "header-1-1080x720-h1.png": "0d7645999e8d68e5eb1c50606338663b7ff8e711e7a5e508c59a280abc4e3e0e",
+    "header-1-1080x720-h16.png": "d4508b92d7b900e03224ad996417a7adddd8f0b7fe8d2d79406b7e49e9c1c545",
+    "header-1-1080x720-h2.png": "c8d8e414d1b2e8300094ec30361e6f9e12d4158d02f15cdd8e4e8e21c8d0314c",
+    "header-1-320x568-h1.png": "e00b64820b88527a594aa654596e1a4bacb749b0d06904ff7fe1856064b63f4a",
+    "header-1-320x568-h16.png": "fd7233db2d6461ab55ec36df1f118d418271af93324b50466ba018c5e4007f30",
+    "header-1-320x568-h2.png": "28e70aaa0f8b8bddada6ded46be94db05b3328ac20312d3cf37ccb5250194eea",
+    "header-1-390x844-h1.png": "681c932dec04009df288a09d9ef5bf3a2747021c4df4779a87a8bb515847d7ee",
+    "header-1-390x844-h16.png": "274b86fa7ec718c899790d3606b796e6426de60aa86ba0ba35fb7b4a2ac00a98",
+    "header-1-390x844-h2.png": "935b9bad2a9f6fd0c58759a3a4a24f46c68d25c9586c47ca60a5dfd3f68ac4aa",
+    "header-1-412x860-h1.png": "03036bdeed8647abedbd3670b96aec41cde2e238d192341aa374e1cea3e96525",
+    "header-1-412x860-h16.png": "27e223f6b3dbb6cb99455fcc243cad75fcea176bd449113ab9ec5939adffebb5",
+    "header-1-412x860-h2.png": "ab66b07c0539393b112b44910eb3301695f444603bc109c6ff41acf1690aa09f",
+    "header-1-412x915-h1.png": "62dbe28dea51825f1e86aad0a2ca64124977768974f40c8ac73f5bcfb6660b24",
+    "header-1-412x915-h16.png": "43a0febfad61e5460d9f7adc41957073f3f7538ab30eb987e0eb8bb54dacbc3c",
+    "header-1-412x915-h2.png": "5829079796a434281b2818d1038edd1242b21e6175c1bcd52da1f4b5cb74c322",
+    "header-1-568x320-h1.png": "7c145d578a3af9f55c25f81c0e071e06c5230ae7e90aaeded555f9b650fbe8ff",
+    "header-1-568x320-h16.png": "7494f35d8ae8811e739c14c794dd376044aea8e200964cf55e483dab9f48624d",
+    "header-1-568x320-h2.png": "581f282f6ad9e1d00ae44bc66c4f8a408517cd36b6770f052b12d32de83e1669",
+    "header-visa-1080x720-h1.png": "e640d1fff84f25bd80eabc7315db03ef9fdfc7aad7fa7d995832d7845bc053e9",
+    "header-visa-1080x720-h16.png": "eb6d3e95641ea1f7a4f1bfe18c58ddf3bca00d9f8efd514cd3ad62f3129db752",
+    "header-visa-1080x720-h2.png": "62d1095a8aed8005ee32561c0529647bb452afc44d669538ee59cf6f84c14360",
+    "header-visa-320x568-h1.png": "f24de05037ad5e824f6de791496bbf4fae63b88ed1fc35828b3329f97edbbe08",
+    "header-visa-320x568-h16.png": "3bf810fa1a7ee8b03df5db662db19b3327341d7c7802ef8fd9c439fd204c7ebb",
+    "header-visa-320x568-h2.png": "e0bb7d76dcdd53f0aaab1c5a283e9fbbd8cd510e3eb481350d8d54a7d6ed40a3",
+    "header-visa-390x844-h1.png": "6c7c4eb279d0887d2c84c8c81cb667be3317bcbb4a6986ace316604318f17bdf",
+    "header-visa-390x844-h16.png": "8f911ae86f0b257aefd9aa4f84d883b97b38b7fe46a6231eb39c79e29080c8a1",
+    "header-visa-390x844-h2.png": "e3ac10d99462e215631ebddd823ecb39983014203ef532b91583657753269ade",
+    "header-visa-412x860-h1.png": "9b94574fd8116d1ab737ba8132892e1262fffcd881248f2d81cdb963731c5c19",
+    "header-visa-412x860-h16.png": "03c325477844c8ed5429957e2c7433434827a9ed32c9e1583de1c9222cc34421",
+    "header-visa-412x860-h2.png": "61928da89b84694b4be00fdeaa7a741c4d883a333f3aad0f29109eee5e095975",
+    "header-visa-412x915-h1.png": "3d73b5bcd9f05baf86e46acabdb75bb914ad24d38002f63cc4c27b2add7e008c",
+    "header-visa-412x915-h16.png": "d38bb3f8b3f29f7346535aa4b6ddb259155f08da895806243584d0825049803e",
+    "header-visa-412x915-h2.png": "63ef477e98eb7ff4149fc4d75ad0c925e0cfaa7d272848945f655e269552cc24",
+    "header-visa-568x320-h1.png": "7a937b8d670ef453c8d056f9b2c43f1386bee68f75ea3c92932d3c594d702b23",
+    "header-visa-568x320-h16.png": "0fbc10dc4bdabba69946491db3b56165ce514a7cdb65ded05223660c4a897d7b",
+    "header-visa-568x320-h2.png": "29172d9d79c1b2192b59edfcfb4d7ec8bc3e238bb1e91abfbcccecc5d8134ccd"
+  }
+}

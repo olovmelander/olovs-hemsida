@@ -1,0 +1,4290 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "purpose": "qualification",
+ "date": "2026-12-12",
+ "crs": "EPSG:3006",
+ "reconciliation": "Joined by the rule written down before any fresh panel was drawn (private fresh-2026-12-12/READING-RULE.md). Canopy: the laser's connected canopy (1 m cells with at least half their samples at 3 m or more, off the uncertain ground, enclosed gaps under 50 m2 traced over); a piece of 25 m2 and more with at least 80% of it inside each reader's line is an outline, with the laser's 95th-percentile top inside. A piece the readers' lines do not agree on is an ambiguity box. A single tree both readers gave is a reference crown; one only one gave is unscored. An opening is the overlap of both readers' open rectangles, drawn in by 1 m, of 36 m2 and more.",
+ "limits": {
+  "coverErrorPoints": 10,
+  "edgeMetres": 4,
+  "heightMetres": 2,
+  "heightFraction": 0.15,
+  "rationale": "The pipeline's own canopy limits, fixed on 7 December 2026 before any fresh plot was marked: cover within 10 points, both edges within the 4 m a single tree is matched within, height within 2 m or 15%. The edge is the laser's, so reader tracing error does not enter it; the photos are registered to the laser within about a metre at canopy height."
+ },
+ "readings": [
+  {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-reading-r3-reader1.json",
+   "sha256": "d178ffd1a89f47796fc65a61173c92a048d2be3ee692c2a36d1c5a548f11f295"
+  },
+  {
+   "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-reading-r3-reader2.json",
+   "sha256": "f3496874891ceab1ea97cd73825a9c4b9431e0eadc4aeba83c1e794d02bec9e3"
+  }
+ ],
+ "patches": [
+  {
+   "bbox": [
+    669346.5,
+    6611026.5,
+    669386.5,
+    6611066.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "610c0be4aac06c3f5866a822023ea7d79b02e01fc21355cd9e691bd7aac0e47d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "93ebc60fcbc8ce91f9dd8d06812b1a758cbc347533214f068b44146314a648b3",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "2a6e9b4027092288be39ae73f9e5c4736e39b4290a0d8b5386e69cf730e4cbbe",
+   "features": [
+    {
+     "id": "f01-canopy-01",
+     "hole": 7,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 8.66,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 106,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f01); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669367.5,
+         6611060.5
+        ],
+        [
+         669373.5,
+         6611060.5
+        ],
+        [
+         669373.5,
+         6611059.5
+        ],
+        [
+         669375.5,
+         6611059.5
+        ],
+        [
+         669375.5,
+         6611055.5
+        ],
+        [
+         669374.5,
+         6611055.5
+        ],
+        [
+         669374.5,
+         6611054.5
+        ],
+        [
+         669373.5,
+         6611054.5
+        ],
+        [
+         669373.5,
+         6611052.5
+        ],
+        [
+         669372.5,
+         6611052.5
+        ],
+        [
+         669372.5,
+         6611050.5
+        ],
+        [
+         669369.5,
+         6611050.5
+        ],
+        [
+         669369.5,
+         6611049.5
+        ],
+        [
+         669366.5,
+         6611049.5
+        ],
+        [
+         669366.5,
+         6611050.5
+        ],
+        [
+         669363.5,
+         6611050.5
+        ],
+        [
+         669363.5,
+         6611052.5
+        ],
+        [
+         669362.5,
+         6611052.5
+        ],
+        [
+         669362.5,
+         6611053.5
+        ],
+        [
+         669363.5,
+         6611053.5
+        ],
+        [
+         669363.5,
+         6611058.5
+        ],
+        [
+         669364.5,
+         6611058.5
+        ],
+        [
+         669364.5,
+         6611059.5
+        ],
+        [
+         669367.5,
+         6611059.5
+        ],
+        [
+         669367.5,
+         6611060.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f01-opening",
+     "hole": 7,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f01): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669347.5,
+         6611027.5
+        ],
+        [
+         669375.5,
+         6611027.5
+        ],
+        [
+         669375.5,
+         6611044.5
+        ],
+        [
+         669347.5,
+         6611044.5
+        ],
+        [
+         669347.5,
+         6611027.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669226.5,
+    6611626.5,
+    669266.5,
+    6611666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "50d12ff1098d7108e4fb73433279f5a6bc1361a00e359382409e3c2bbece35e2",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "69abb95f5ba1ec305168a16b8e3b5ceeb3e60b7c2c9dff365c998c10a9d8ef79",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "3137e3ab85d1e05ca7111e8d259ef27f8c26b94a219b0e8f634fe7abd80f22b7",
+   "features": [
+    {
+     "id": "f02-canopy-01",
+     "hole": 1,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 6.31,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 71,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f02); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669251.5,
+         6611626.5
+        ],
+        [
+         669250.5,
+         6611626.5
+        ],
+        [
+         669250.5,
+         6611627.5
+        ],
+        [
+         669248.5,
+         6611627.5
+        ],
+        [
+         669248.5,
+         6611626.5
+        ],
+        [
+         669247.5,
+         6611626.5
+        ],
+        [
+         669247.5,
+         6611628.5
+        ],
+        [
+         669246.5,
+         6611628.5
+        ],
+        [
+         669246.5,
+         6611629.5
+        ],
+        [
+         669244.5,
+         6611629.5
+        ],
+        [
+         669244.5,
+         6611634.5
+        ],
+        [
+         669245.5,
+         6611634.5
+        ],
+        [
+         669245.5,
+         6611636.5
+        ],
+        [
+         669246.5,
+         6611636.5
+        ],
+        [
+         669246.5,
+         6611637.5
+        ],
+        [
+         669247.5,
+         6611637.5
+        ],
+        [
+         669247.5,
+         6611638.5
+        ],
+        [
+         669248.5,
+         6611638.5
+        ],
+        [
+         669248.5,
+         6611637.5
+        ],
+        [
+         669250.5,
+         6611637.5
+        ],
+        [
+         669250.5,
+         6611636.5
+        ],
+        [
+         669251.5,
+         6611636.5
+        ],
+        [
+         669251.5,
+         6611635.5
+        ],
+        [
+         669252.5,
+         6611635.5
+        ],
+        [
+         669252.5,
+         6611627.5
+        ],
+        [
+         669251.5,
+         6611627.5
+        ],
+        [
+         669251.5,
+         6611626.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f02-canopy-02",
+     "hole": 1,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 5.98,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 44,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f02); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669240.5,
+         6611626.5
+        ],
+        [
+         669238.5,
+         6611626.5
+        ],
+        [
+         669238.5,
+         6611627.5
+        ],
+        [
+         669237.5,
+         6611627.5
+        ],
+        [
+         669237.5,
+         6611628.5
+        ],
+        [
+         669236.5,
+         6611628.5
+        ],
+        [
+         669236.5,
+         6611629.5
+        ],
+        [
+         669234.5,
+         6611629.5
+        ],
+        [
+         669234.5,
+         6611630.5
+        ],
+        [
+         669235.5,
+         6611630.5
+        ],
+        [
+         669235.5,
+         6611632.5
+        ],
+        [
+         669236.5,
+         6611632.5
+        ],
+        [
+         669236.5,
+         6611634.5
+        ],
+        [
+         669237.5,
+         6611634.5
+        ],
+        [
+         669237.5,
+         6611633.5
+        ],
+        [
+         669239.5,
+         6611633.5
+        ],
+        [
+         669239.5,
+         6611634.5
+        ],
+        [
+         669241.5,
+         6611634.5
+        ],
+        [
+         669241.5,
+         6611633.5
+        ],
+        [
+         669242.5,
+         6611633.5
+        ],
+        [
+         669242.5,
+         6611631.5
+        ],
+        [
+         669241.5,
+         6611631.5
+        ],
+        [
+         669241.5,
+         6611630.5
+        ],
+        [
+         669242.5,
+         6611630.5
+        ],
+        [
+         669242.5,
+         6611629.5
+        ],
+        [
+         669243.5,
+         6611629.5
+        ],
+        [
+         669243.5,
+         6611628.5
+        ],
+        [
+         669242.5,
+         6611628.5
+        ],
+        [
+         669242.5,
+         6611627.5
+        ],
+        [
+         669240.5,
+         6611627.5
+        ],
+        [
+         669240.5,
+         6611626.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f02-opening",
+     "hole": 1,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f02): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669243.5,
+         6611646.5
+        ],
+        [
+         669265.5,
+         6611646.5
+        ],
+        [
+         669265.5,
+         6611665.5
+        ],
+        [
+         669243.5,
+         6611665.5
+        ],
+        [
+         669243.5,
+         6611646.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669426.5,
+    6611546.5,
+    669466.5,
+    6611586.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "08fc1157e5443eff2adb6a5a45fe1fa0c6fae3d39ffc6c14120c7d2fa031047a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "1fac936977a2484de11ba5971a974d7a61e643b5c9752e9003dc3804cb9bd38c",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "e204271bca96e690b9a22bd3690d2a67255adc065405dd9d84bfbef98b200125",
+   "features": [
+    {
+     "id": "f03-opening",
+     "hole": 18,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f03): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669442.5,
+         6611552.5
+        ],
+        [
+         669459.5,
+         6611552.5
+        ],
+        [
+         669459.5,
+         6611585.5
+        ],
+        [
+         669442.5,
+         6611585.5
+        ],
+        [
+         669442.5,
+         6611552.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669346.5,
+    6611626.5,
+    669386.5,
+    6611666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6a125f9b5c8edce3e6eac4f28e4879e8afe96f376059080fd1f0e3c3c74c9a6a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "cd5c7416e442dbeb468c377afe24340da9b9d30c2747a2891c88699f6e3da3bf",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "7db2a73d5c9c05e5602906b99cf3ffa8ed902344072c9e90385faae1aed6b4d2",
+   "features": [
+    {
+     "id": "f04-wood-no-edge-01",
+     "hole": 1,
+     "treatment": "unresolved",
+     "areaM2": 79,
+     "edgeMetresInWindow": 15,
+     "laserP95Metres": 16.86,
+     "note": "Canopy both readers drew (window f04) that fills the window: 15 m of edge inside it, so it has no outline to judge. Its cover and height are reported, not judged.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669346.5,
+         6611666.5
+        ],
+        [
+         669353.5,
+         6611666.5
+        ],
+        [
+         669353.5,
+         6611665.5
+        ],
+        [
+         669354.5,
+         6611665.5
+        ],
+        [
+         669354.5,
+         6611664.5
+        ],
+        [
+         669355.5,
+         6611664.5
+        ],
+        [
+         669355.5,
+         6611662.5
+        ],
+        [
+         669356.5,
+         6611662.5
+        ],
+        [
+         669356.5,
+         6611660.5
+        ],
+        [
+         669355.5,
+         6611660.5
+        ],
+        [
+         669355.5,
+         6611659.5
+        ],
+        [
+         669354.5,
+         6611659.5
+        ],
+        [
+         669354.5,
+         6611658.5
+        ],
+        [
+         669352.5,
+         6611658.5
+        ],
+        [
+         669352.5,
+         6611657.5
+        ],
+        [
+         669348.5,
+         6611657.5
+        ],
+        [
+         669348.5,
+         6611656.5
+        ],
+        [
+         669347.5,
+         6611656.5
+        ],
+        [
+         669347.5,
+         6611655.5
+        ],
+        [
+         669346.5,
+         6611655.5
+        ],
+        [
+         669346.5,
+         6611666.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f04-opening",
+     "hole": 1,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f04): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669357.5,
+         6611628.5
+        ],
+        [
+         669367.5,
+         6611628.5
+        ],
+        [
+         669367.5,
+         6611632.5
+        ],
+        [
+         669357.5,
+         6611632.5
+        ],
+        [
+         669357.5,
+         6611628.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    668746.5,
+    6610426.5,
+    668786.5,
+    6610466.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "1f5f1d901133889c33af2799ac8a6ad876bb4a0ee6daac7a16341ee0d7506b10",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "e6b48088dd83ce81be0af238c5cb6fcdf84e51464056f1b9d646facbbd6f26e2",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "b508773acb6e55882fc1bf59b15264238652e7dda9b12b149eeece5b489f0c55",
+   "features": [
+    {
+     "id": "f05-opening",
+     "hole": 13,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f05): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668747.5,
+         6610427.5
+        ],
+        [
+         668754.5,
+         6610427.5
+        ],
+        [
+         668754.5,
+         6610433.5
+        ],
+        [
+         668747.5,
+         6610433.5
+        ],
+        [
+         668747.5,
+         6610427.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669186.5,
+    6610546.5,
+    669226.5,
+    6610586.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "39e4640ce88d4e389e4c30385bcc1ea826cb907a5ffdd0248c366d6dfc160389",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c1796ceea634d859a8ecc58ae16fa9b3388d2d52ddece1bc2813ab7e9bc91479",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "2ef0a672cf59b86b3c19e82e2268e555dae868d9bac70ba1aee5b6d4774de417",
+   "features": [
+    {
+     "id": "f06-opening",
+     "hole": 14,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f06): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669187.5,
+         6610574.5
+        ],
+        [
+         669225.5,
+         6610574.5
+        ],
+        [
+         669225.5,
+         6610585.5
+        ],
+        [
+         669187.5,
+         6610585.5
+        ],
+        [
+         669187.5,
+         6610574.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    668666.5,
+    6610466.5,
+    668706.5,
+    6610506.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "ef9be3e99fbb247df6b4f540fb7d29a869542d99326aaa8ccde05e386f8fdac4",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "950eede6e3d8fa2b0c0a237ece1a9d7200c322f17922e8908d5cf4eb416e100a",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "c5c95ffe44308fefc419edbbedf3be1f2c52502cea36d37cf8ac76ab2829fd00",
+   "features": [
+    {
+     "id": "f07-canopy-01",
+     "hole": 13,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 17.73,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 106,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f07); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668687.5,
+         6610466.5
+        ],
+        [
+         668675.5,
+         6610466.5
+        ],
+        [
+         668675.5,
+         6610467.5
+        ],
+        [
+         668677.5,
+         6610467.5
+        ],
+        [
+         668677.5,
+         6610476.5
+        ],
+        [
+         668676.5,
+         6610476.5
+        ],
+        [
+         668676.5,
+         6610479.5
+        ],
+        [
+         668677.5,
+         6610479.5
+        ],
+        [
+         668677.5,
+         6610481.5
+        ],
+        [
+         668678.5,
+         6610481.5
+        ],
+        [
+         668678.5,
+         6610480.5
+        ],
+        [
+         668680.5,
+         6610480.5
+        ],
+        [
+         668680.5,
+         6610481.5
+        ],
+        [
+         668681.5,
+         6610481.5
+        ],
+        [
+         668681.5,
+         6610482.5
+        ],
+        [
+         668682.5,
+         6610482.5
+        ],
+        [
+         668682.5,
+         6610481.5
+        ],
+        [
+         668683.5,
+         6610481.5
+        ],
+        [
+         668683.5,
+         6610482.5
+        ],
+        [
+         668684.5,
+         6610482.5
+        ],
+        [
+         668684.5,
+         6610483.5
+        ],
+        [
+         668687.5,
+         6610483.5
+        ],
+        [
+         668687.5,
+         6610481.5
+        ],
+        [
+         668688.5,
+         6610481.5
+        ],
+        [
+         668688.5,
+         6610480.5
+        ],
+        [
+         668687.5,
+         6610480.5
+        ],
+        [
+         668687.5,
+         6610479.5
+        ],
+        [
+         668686.5,
+         6610479.5
+        ],
+        [
+         668686.5,
+         6610478.5
+        ],
+        [
+         668680.5,
+         6610478.5
+        ],
+        [
+         668680.5,
+         6610477.5
+        ],
+        [
+         668679.5,
+         6610477.5
+        ],
+        [
+         668679.5,
+         6610469.5
+        ],
+        [
+         668681.5,
+         6610469.5
+        ],
+        [
+         668681.5,
+         6610470.5
+        ],
+        [
+         668683.5,
+         6610470.5
+        ],
+        [
+         668683.5,
+         6610473.5
+        ],
+        [
+         668684.5,
+         6610473.5
+        ],
+        [
+         668684.5,
+         6610472.5
+        ],
+        [
+         668685.5,
+         6610472.5
+        ],
+        [
+         668685.5,
+         6610473.5
+        ],
+        [
+         668686.5,
+         6610473.5
+        ],
+        [
+         668686.5,
+         6610472.5
+        ],
+        [
+         668687.5,
+         6610472.5
+        ],
+        [
+         668687.5,
+         6610466.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f07-wood-no-edge-01",
+     "hole": 13,
+     "treatment": "unresolved",
+     "areaM2": 52,
+     "edgeMetresInWindow": 17,
+     "laserP95Metres": 14.99,
+     "note": "Canopy both readers drew (window f07) that fills the window: 17 m of edge inside it, so it has no outline to judge. Its cover and height are reported, not judged.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668666.5,
+         6610506.5
+        ],
+        [
+         668672.5,
+         6610506.5
+        ],
+        [
+         668672.5,
+         6610505.5
+        ],
+        [
+         668673.5,
+         6610505.5
+        ],
+        [
+         668673.5,
+         6610506.5
+        ],
+        [
+         668676.5,
+         6610506.5
+        ],
+        [
+         668676.5,
+         6610503.5
+        ],
+        [
+         668674.5,
+         6610503.5
+        ],
+        [
+         668674.5,
+         6610502.5
+        ],
+        [
+         668672.5,
+         6610502.5
+        ],
+        [
+         668672.5,
+         6610501.5
+        ],
+        [
+         668671.5,
+         6610501.5
+        ],
+        [
+         668671.5,
+         6610500.5
+        ],
+        [
+         668670.5,
+         6610500.5
+        ],
+        [
+         668670.5,
+         6610499.5
+        ],
+        [
+         668669.5,
+         6610499.5
+        ],
+        [
+         668669.5,
+         6610498.5
+        ],
+        [
+         668667.5,
+         6610498.5
+        ],
+        [
+         668667.5,
+         6610501.5
+        ],
+        [
+         668666.5,
+         6610501.5
+        ],
+        [
+         668666.5,
+         6610506.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f07-wood-no-edge-02",
+     "hole": 13,
+     "treatment": "unresolved",
+     "areaM2": 38,
+     "edgeMetresInWindow": 9,
+     "laserP95Metres": 15.31,
+     "note": "Canopy both readers drew (window f07) that fills the window: 9 m of edge inside it, so it has no outline to judge. Its cover and height are reported, not judged.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         668666.5,
+         6610474.5
+        ],
+        [
+         668668.5,
+         6610474.5
+        ],
+        [
+         668668.5,
+         6610473.5
+        ],
+        [
+         668669.5,
+         6610473.5
+        ],
+        [
+         668669.5,
+         6610471.5
+        ],
+        [
+         668670.5,
+         6610471.5
+        ],
+        [
+         668670.5,
+         6610470.5
+        ],
+        [
+         668671.5,
+         6610470.5
+        ],
+        [
+         668671.5,
+         6610469.5
+        ],
+        [
+         668672.5,
+         6610469.5
+        ],
+        [
+         668672.5,
+         6610468.5
+        ],
+        [
+         668673.5,
+         6610468.5
+        ],
+        [
+         668673.5,
+         6610467.5
+        ],
+        [
+         668674.5,
+         6610467.5
+        ],
+        [
+         668674.5,
+         6610466.5
+        ],
+        [
+         668666.5,
+         6610466.5
+        ],
+        [
+         668666.5,
+         6610474.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669386.5,
+    6610626.5,
+    669426.5,
+    6610666.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cc7c8378affc0d98d42b9dd0203d96c21c29d1d82eb197c24b434860bd24c3dd",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "a1192cdfb348a9ff2bc37360cbab41dccbd8ff05b8f94c0c959fdd03c2186b2d",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "60720b3b9095cda538c97d987a368600bfd07346895af82953c8e92feeb0f47a",
+   "features": [
+    {
+     "id": "f08-canopy-01",
+     "hole": 8,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 7.86,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 59,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f08); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669391.5,
+         6610644.5
+        ],
+        [
+         669392.5,
+         6610644.5
+        ],
+        [
+         669392.5,
+         6610643.5
+        ],
+        [
+         669395.5,
+         6610643.5
+        ],
+        [
+         669395.5,
+         6610635.5
+        ],
+        [
+         669394.5,
+         6610635.5
+        ],
+        [
+         669394.5,
+         6610633.5
+        ],
+        [
+         669391.5,
+         6610633.5
+        ],
+        [
+         669391.5,
+         6610634.5
+        ],
+        [
+         669389.5,
+         6610634.5
+        ],
+        [
+         669389.5,
+         6610636.5
+        ],
+        [
+         669388.5,
+         6610636.5
+        ],
+        [
+         669388.5,
+         6610637.5
+        ],
+        [
+         669389.5,
+         6610637.5
+        ],
+        [
+         669389.5,
+         6610641.5
+        ],
+        [
+         669388.5,
+         6610641.5
+        ],
+        [
+         669388.5,
+         6610642.5
+        ],
+        [
+         669389.5,
+         6610642.5
+        ],
+        [
+         669389.5,
+         6610643.5
+        ],
+        [
+         669391.5,
+         6610643.5
+        ],
+        [
+         669391.5,
+         6610644.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f08-opening",
+     "hole": 8,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f08): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669396.5,
+         6610650.5
+        ],
+        [
+         669417.5,
+         6610650.5
+        ],
+        [
+         669417.5,
+         6610665.5
+        ],
+        [
+         669396.5,
+         6610665.5
+        ],
+        [
+         669396.5,
+         6610650.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669306.5,
+    6610906.5,
+    669346.5,
+    6610946.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "02600fa84a191a446a31b8f9e624726c5645d4b226b0dc315edae8d5a10a5017",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "c97fca12f9de31bdd1015bc196de38ec37fb762a15b1efe510d3cb1d813c08df",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "dae0e2013ab4da727dfc37081890e31513d0045873da81030f08b606fbf75129",
+   "features": [
+    {
+     "id": "f09-canopy-01",
+     "hole": 7,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 4.76,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 34,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f09); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669313.5,
+         6610930.5
+        ],
+        [
+         669315.5,
+         6610930.5
+        ],
+        [
+         669315.5,
+         6610923.5
+        ],
+        [
+         669314.5,
+         6610923.5
+        ],
+        [
+         669314.5,
+         6610921.5
+        ],
+        [
+         669311.5,
+         6610921.5
+        ],
+        [
+         669311.5,
+         6610923.5
+        ],
+        [
+         669309.5,
+         6610923.5
+        ],
+        [
+         669309.5,
+         6610925.5
+        ],
+        [
+         669311.5,
+         6610925.5
+        ],
+        [
+         669311.5,
+         6610927.5
+        ],
+        [
+         669312.5,
+         6610927.5
+        ],
+        [
+         669312.5,
+         6610929.5
+        ],
+        [
+         669313.5,
+         6610929.5
+        ],
+        [
+         669313.5,
+         6610930.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f09-opening",
+     "hole": 7,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f09): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669322.5,
+         6610907.5
+        ],
+        [
+         669345.5,
+         6610907.5
+        ],
+        [
+         669345.5,
+         6610945.5
+        ],
+        [
+         669322.5,
+         6610945.5
+        ],
+        [
+         669322.5,
+         6610907.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669386.5,
+    6611226.5,
+    669426.5,
+    6611266.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "6f8262f0a2a5eaec3dd14490be5ac27f6bea23436663d8f83176af6b1bedfd39",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "6d17f06fdb9e104905e750e9e4b35c244f4c20148d7759925602a22ebe94c8ce",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "a08a8654f16394a49c66489940bd9f18c5b702df941e42af1e347cdfcaad0d30",
+   "features": [
+    {
+     "id": "f10-canopy-01",
+     "hole": 6,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 6.99,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 55,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f10); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669415.5,
+         6611261.5
+        ],
+        [
+         669417.5,
+         6611261.5
+        ],
+        [
+         669417.5,
+         6611260.5
+        ],
+        [
+         669419.5,
+         6611260.5
+        ],
+        [
+         669419.5,
+         6611258.5
+        ],
+        [
+         669421.5,
+         6611258.5
+        ],
+        [
+         669421.5,
+         6611256.5
+        ],
+        [
+         669422.5,
+         6611256.5
+        ],
+        [
+         669422.5,
+         6611253.5
+        ],
+        [
+         669421.5,
+         6611253.5
+        ],
+        [
+         669421.5,
+         6611252.5
+        ],
+        [
+         669419.5,
+         6611252.5
+        ],
+        [
+         669419.5,
+         6611251.5
+        ],
+        [
+         669418.5,
+         6611251.5
+        ],
+        [
+         669418.5,
+         6611252.5
+        ],
+        [
+         669415.5,
+         6611252.5
+        ],
+        [
+         669415.5,
+         6611253.5
+        ],
+        [
+         669414.5,
+         6611253.5
+        ],
+        [
+         669414.5,
+         6611255.5
+        ],
+        [
+         669415.5,
+         6611255.5
+        ],
+        [
+         669415.5,
+         6611257.5
+        ],
+        [
+         669414.5,
+         6611257.5
+        ],
+        [
+         669414.5,
+         6611260.5
+        ],
+        [
+         669415.5,
+         6611260.5
+        ],
+        [
+         669415.5,
+         6611261.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f10-opening",
+     "hole": 6,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f10): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669387.5,
+         6611227.5
+        ],
+        [
+         669425.5,
+         6611227.5
+        ],
+        [
+         669425.5,
+         6611241.5
+        ],
+        [
+         669387.5,
+         6611241.5
+        ],
+        [
+         669387.5,
+         6611227.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669426.5,
+    6611066.5,
+    669466.5,
+    6611106.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "f3a8249ec699cd7199152e18cff05fad238f6fbe03cf84127386048582f63eba",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "f60d777bd3b6d45a803baa87ec3cde44f512a861c775543f4d84549a22c4e9e5",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "065a825360c4193504c202c8bf0351ef9c6eb8db1b3425abd20cf1d51c2db2c3",
+   "features": [
+    {
+     "id": "f11-canopy-01",
+     "hole": 6,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 17.15,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 287,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f11); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669466.5,
+         6611088.5
+        ],
+        [
+         669466.5,
+         6611066.5
+        ],
+        [
+         669456.5,
+         6611066.5
+        ],
+        [
+         669456.5,
+         6611067.5
+        ],
+        [
+         669461.5,
+         6611067.5
+        ],
+        [
+         669461.5,
+         6611069.5
+        ],
+        [
+         669460.5,
+         6611069.5
+        ],
+        [
+         669460.5,
+         6611073.5
+        ],
+        [
+         669459.5,
+         6611073.5
+        ],
+        [
+         669459.5,
+         6611074.5
+        ],
+        [
+         669458.5,
+         6611074.5
+        ],
+        [
+         669458.5,
+         6611072.5
+        ],
+        [
+         669457.5,
+         6611072.5
+        ],
+        [
+         669457.5,
+         6611071.5
+        ],
+        [
+         669456.5,
+         6611071.5
+        ],
+        [
+         669456.5,
+         6611069.5
+        ],
+        [
+         669455.5,
+         6611069.5
+        ],
+        [
+         669455.5,
+         6611068.5
+        ],
+        [
+         669454.5,
+         6611068.5
+        ],
+        [
+         669454.5,
+         6611067.5
+        ],
+        [
+         669455.5,
+         6611067.5
+        ],
+        [
+         669455.5,
+         6611066.5
+        ],
+        [
+         669452.5,
+         6611066.5
+        ],
+        [
+         669452.5,
+         6611067.5
+        ],
+        [
+         669450.5,
+         6611067.5
+        ],
+        [
+         669450.5,
+         6611066.5
+        ],
+        [
+         669447.5,
+         6611066.5
+        ],
+        [
+         669447.5,
+         6611067.5
+        ],
+        [
+         669445.5,
+         6611067.5
+        ],
+        [
+         669445.5,
+         6611068.5
+        ],
+        [
+         669446.5,
+         6611068.5
+        ],
+        [
+         669446.5,
+         6611070.5
+        ],
+        [
+         669447.5,
+         6611070.5
+        ],
+        [
+         669447.5,
+         6611071.5
+        ],
+        [
+         669448.5,
+         6611071.5
+        ],
+        [
+         669448.5,
+         6611073.5
+        ],
+        [
+         669447.5,
+         6611073.5
+        ],
+        [
+         669447.5,
+         6611076.5
+        ],
+        [
+         669448.5,
+         6611076.5
+        ],
+        [
+         669448.5,
+         6611077.5
+        ],
+        [
+         669449.5,
+         6611077.5
+        ],
+        [
+         669449.5,
+         6611078.5
+        ],
+        [
+         669448.5,
+         6611078.5
+        ],
+        [
+         669448.5,
+         6611083.5
+        ],
+        [
+         669449.5,
+         6611083.5
+        ],
+        [
+         669449.5,
+         6611084.5
+        ],
+        [
+         669453.5,
+         6611084.5
+        ],
+        [
+         669453.5,
+         6611085.5
+        ],
+        [
+         669454.5,
+         6611085.5
+        ],
+        [
+         669454.5,
+         6611091.5
+        ],
+        [
+         669456.5,
+         6611091.5
+        ],
+        [
+         669456.5,
+         6611092.5
+        ],
+        [
+         669457.5,
+         6611092.5
+        ],
+        [
+         669457.5,
+         6611091.5
+        ],
+        [
+         669458.5,
+         6611091.5
+        ],
+        [
+         669458.5,
+         6611090.5
+        ],
+        [
+         669457.5,
+         6611090.5
+        ],
+        [
+         669457.5,
+         6611088.5
+        ],
+        [
+         669456.5,
+         6611088.5
+        ],
+        [
+         669456.5,
+         6611080.5
+        ],
+        [
+         669458.5,
+         6611080.5
+        ],
+        [
+         669458.5,
+         6611079.5
+        ],
+        [
+         669459.5,
+         6611079.5
+        ],
+        [
+         669459.5,
+         6611078.5
+        ],
+        [
+         669460.5,
+         6611078.5
+        ],
+        [
+         669460.5,
+         6611075.5
+        ],
+        [
+         669461.5,
+         6611075.5
+        ],
+        [
+         669461.5,
+         6611078.5
+        ],
+        [
+         669462.5,
+         6611078.5
+        ],
+        [
+         669462.5,
+         6611080.5
+        ],
+        [
+         669463.5,
+         6611080.5
+        ],
+        [
+         669463.5,
+         6611081.5
+        ],
+        [
+         669464.5,
+         6611081.5
+        ],
+        [
+         669464.5,
+         6611083.5
+        ],
+        [
+         669465.5,
+         6611083.5
+        ],
+        [
+         669465.5,
+         6611087.5
+        ],
+        [
+         669464.5,
+         6611087.5
+        ],
+        [
+         669464.5,
+         6611088.5
+        ],
+        [
+         669466.5,
+         6611088.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f11-wood-no-edge-01",
+     "hole": 6,
+     "treatment": "unresolved",
+     "areaM2": 30,
+     "edgeMetresInWindow": 16,
+     "laserP95Metres": 7.55,
+     "note": "Canopy both readers drew (window f11) that fills the window: 16 m of edge inside it, so it has no outline to judge. Its cover and height are reported, not judged.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669466.5,
+         6611103.5
+        ],
+        [
+         669466.5,
+         6611098.5
+        ],
+        [
+         669465.5,
+         6611098.5
+        ],
+        [
+         669465.5,
+         6611097.5
+        ],
+        [
+         669463.5,
+         6611097.5
+        ],
+        [
+         669463.5,
+         6611096.5
+        ],
+        [
+         669461.5,
+         6611096.5
+        ],
+        [
+         669461.5,
+         6611095.5
+        ],
+        [
+         669459.5,
+         6611095.5
+        ],
+        [
+         669459.5,
+         6611096.5
+        ],
+        [
+         669460.5,
+         6611096.5
+        ],
+        [
+         669460.5,
+         6611100.5
+        ],
+        [
+         669461.5,
+         6611100.5
+        ],
+        [
+         669461.5,
+         6611101.5
+        ],
+        [
+         669464.5,
+         6611101.5
+        ],
+        [
+         669464.5,
+         6611102.5
+        ],
+        [
+         669465.5,
+         6611102.5
+        ],
+        [
+         669465.5,
+         6611103.5
+        ],
+        [
+         669466.5,
+         6611103.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f11-opening",
+     "hole": 6,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f11): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669427.5,
+         6611076.5
+        ],
+        [
+         669443.5,
+         6611076.5
+        ],
+        [
+         669443.5,
+         6611105.5
+        ],
+        [
+         669427.5,
+         6611105.5
+        ],
+        [
+         669427.5,
+         6611076.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669706.5,
+    6611826.5,
+    669746.5,
+    6611866.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "8d064e75b10bd96c0a1e1026ab55e27494ac7593af12ddea2a7b24ccce6c694d",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "91ebc388c9b4cc0acee23744b24a8883ec0f4fd0941ed7b720f8ae281989f6d4",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "46fbc944affc31442b354180fefb0b04012747f2219dddf227df0922b02820f8",
+   "features": [
+    {
+     "id": "f12-canopy-01",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 14.71,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 151,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f12); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669707.5,
+         6611866.5
+        ],
+        [
+         669716.5,
+         6611866.5
+        ],
+        [
+         669716.5,
+         6611865.5
+        ],
+        [
+         669717.5,
+         6611865.5
+        ],
+        [
+         669717.5,
+         6611864.5
+        ],
+        [
+         669718.5,
+         6611864.5
+        ],
+        [
+         669718.5,
+         6611863.5
+        ],
+        [
+         669720.5,
+         6611863.5
+        ],
+        [
+         669720.5,
+         6611862.5
+        ],
+        [
+         669721.5,
+         6611862.5
+        ],
+        [
+         669721.5,
+         6611859.5
+        ],
+        [
+         669720.5,
+         6611859.5
+        ],
+        [
+         669720.5,
+         6611857.5
+        ],
+        [
+         669713.5,
+         6611857.5
+        ],
+        [
+         669713.5,
+         6611858.5
+        ],
+        [
+         669712.5,
+         6611858.5
+        ],
+        [
+         669712.5,
+         6611859.5
+        ],
+        [
+         669710.5,
+         6611859.5
+        ],
+        [
+         669710.5,
+         6611857.5
+        ],
+        [
+         669709.5,
+         6611857.5
+        ],
+        [
+         669709.5,
+         6611856.5
+        ],
+        [
+         669710.5,
+         6611856.5
+        ],
+        [
+         669710.5,
+         6611855.5
+        ],
+        [
+         669711.5,
+         6611855.5
+        ],
+        [
+         669711.5,
+         6611854.5
+        ],
+        [
+         669712.5,
+         6611854.5
+        ],
+        [
+         669712.5,
+         6611853.5
+        ],
+        [
+         669711.5,
+         6611853.5
+        ],
+        [
+         669711.5,
+         6611852.5
+        ],
+        [
+         669710.5,
+         6611852.5
+        ],
+        [
+         669710.5,
+         6611851.5
+        ],
+        [
+         669709.5,
+         6611851.5
+        ],
+        [
+         669709.5,
+         6611852.5
+        ],
+        [
+         669708.5,
+         6611852.5
+        ],
+        [
+         669708.5,
+         6611850.5
+        ],
+        [
+         669709.5,
+         6611850.5
+        ],
+        [
+         669709.5,
+         6611847.5
+        ],
+        [
+         669706.5,
+         6611847.5
+        ],
+        [
+         669706.5,
+         6611865.5
+        ],
+        [
+         669707.5,
+         6611865.5
+        ],
+        [
+         669707.5,
+         6611866.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f12-canopy-02",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 12.46,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 158,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f12); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669736.5,
+         6611866.5
+        ],
+        [
+         669740.5,
+         6611866.5
+        ],
+        [
+         669740.5,
+         6611864.5
+        ],
+        [
+         669741.5,
+         6611864.5
+        ],
+        [
+         669741.5,
+         6611866.5
+        ],
+        [
+         669746.5,
+         6611866.5
+        ],
+        [
+         669746.5,
+         6611852.5
+        ],
+        [
+         669745.5,
+         6611852.5
+        ],
+        [
+         669745.5,
+         6611851.5
+        ],
+        [
+         669744.5,
+         6611851.5
+        ],
+        [
+         669744.5,
+         6611850.5
+        ],
+        [
+         669742.5,
+         6611850.5
+        ],
+        [
+         669742.5,
+         6611851.5
+        ],
+        [
+         669740.5,
+         6611851.5
+        ],
+        [
+         669740.5,
+         6611852.5
+        ],
+        [
+         669739.5,
+         6611852.5
+        ],
+        [
+         669739.5,
+         6611856.5
+        ],
+        [
+         669736.5,
+         6611856.5
+        ],
+        [
+         669736.5,
+         6611857.5
+        ],
+        [
+         669735.5,
+         6611857.5
+        ],
+        [
+         669735.5,
+         6611858.5
+        ],
+        [
+         669734.5,
+         6611858.5
+        ],
+        [
+         669734.5,
+         6611859.5
+        ],
+        [
+         669733.5,
+         6611859.5
+        ],
+        [
+         669733.5,
+         6611860.5
+        ],
+        [
+         669732.5,
+         6611860.5
+        ],
+        [
+         669732.5,
+         6611864.5
+        ],
+        [
+         669733.5,
+         6611864.5
+        ],
+        [
+         669733.5,
+         6611865.5
+        ],
+        [
+         669736.5,
+         6611865.5
+        ],
+        [
+         669736.5,
+         6611866.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f12-canopy-03",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 18.95,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 437,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f12); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669706.5,
+         6611827.5
+        ],
+        [
+         669706.5,
+         6611843.5
+        ],
+        [
+         669708.5,
+         6611843.5
+        ],
+        [
+         669708.5,
+         6611844.5
+        ],
+        [
+         669712.5,
+         6611844.5
+        ],
+        [
+         669712.5,
+         6611843.5
+        ],
+        [
+         669713.5,
+         6611843.5
+        ],
+        [
+         669713.5,
+         6611842.5
+        ],
+        [
+         669714.5,
+         6611842.5
+        ],
+        [
+         669714.5,
+         6611841.5
+        ],
+        [
+         669715.5,
+         6611841.5
+        ],
+        [
+         669715.5,
+         6611843.5
+        ],
+        [
+         669714.5,
+         6611843.5
+        ],
+        [
+         669714.5,
+         6611845.5
+        ],
+        [
+         669713.5,
+         6611845.5
+        ],
+        [
+         669713.5,
+         6611847.5
+        ],
+        [
+         669714.5,
+         6611847.5
+        ],
+        [
+         669714.5,
+         6611848.5
+        ],
+        [
+         669717.5,
+         6611848.5
+        ],
+        [
+         669717.5,
+         6611847.5
+        ],
+        [
+         669718.5,
+         6611847.5
+        ],
+        [
+         669718.5,
+         6611843.5
+        ],
+        [
+         669717.5,
+         6611843.5
+        ],
+        [
+         669717.5,
+         6611841.5
+        ],
+        [
+         669721.5,
+         6611841.5
+        ],
+        [
+         669721.5,
+         6611844.5
+        ],
+        [
+         669722.5,
+         6611844.5
+        ],
+        [
+         669722.5,
+         6611845.5
+        ],
+        [
+         669723.5,
+         6611845.5
+        ],
+        [
+         669723.5,
+         6611846.5
+        ],
+        [
+         669724.5,
+         6611846.5
+        ],
+        [
+         669724.5,
+         6611845.5
+        ],
+        [
+         669726.5,
+         6611845.5
+        ],
+        [
+         669726.5,
+         6611844.5
+        ],
+        [
+         669728.5,
+         6611844.5
+        ],
+        [
+         669728.5,
+         6611845.5
+        ],
+        [
+         669729.5,
+         6611845.5
+        ],
+        [
+         669729.5,
+         6611846.5
+        ],
+        [
+         669730.5,
+         6611846.5
+        ],
+        [
+         669730.5,
+         6611845.5
+        ],
+        [
+         669731.5,
+         6611845.5
+        ],
+        [
+         669731.5,
+         6611844.5
+        ],
+        [
+         669732.5,
+         6611844.5
+        ],
+        [
+         669732.5,
+         6611841.5
+        ],
+        [
+         669730.5,
+         6611841.5
+        ],
+        [
+         669730.5,
+         6611840.5
+        ],
+        [
+         669736.5,
+         6611840.5
+        ],
+        [
+         669736.5,
+         6611841.5
+        ],
+        [
+         669735.5,
+         6611841.5
+        ],
+        [
+         669735.5,
+         6611842.5
+        ],
+        [
+         669736.5,
+         6611842.5
+        ],
+        [
+         669736.5,
+         6611843.5
+        ],
+        [
+         669738.5,
+         6611843.5
+        ],
+        [
+         669738.5,
+         6611841.5
+        ],
+        [
+         669739.5,
+         6611841.5
+        ],
+        [
+         669739.5,
+         6611840.5
+        ],
+        [
+         669742.5,
+         6611840.5
+        ],
+        [
+         669742.5,
+         6611837.5
+        ],
+        [
+         669741.5,
+         6611837.5
+        ],
+        [
+         669741.5,
+         6611835.5
+        ],
+        [
+         669736.5,
+         6611835.5
+        ],
+        [
+         669736.5,
+         6611833.5
+        ],
+        [
+         669733.5,
+         6611833.5
+        ],
+        [
+         669733.5,
+         6611834.5
+        ],
+        [
+         669732.5,
+         6611834.5
+        ],
+        [
+         669732.5,
+         6611835.5
+        ],
+        [
+         669731.5,
+         6611835.5
+        ],
+        [
+         669731.5,
+         6611831.5
+        ],
+        [
+         669729.5,
+         6611831.5
+        ],
+        [
+         669729.5,
+         6611830.5
+        ],
+        [
+         669724.5,
+         6611830.5
+        ],
+        [
+         669724.5,
+         6611831.5
+        ],
+        [
+         669723.5,
+         6611831.5
+        ],
+        [
+         669723.5,
+         6611833.5
+        ],
+        [
+         669721.5,
+         6611833.5
+        ],
+        [
+         669721.5,
+         6611830.5
+        ],
+        [
+         669720.5,
+         6611830.5
+        ],
+        [
+         669720.5,
+         6611829.5
+        ],
+        [
+         669718.5,
+         6611829.5
+        ],
+        [
+         669718.5,
+         6611828.5
+        ],
+        [
+         669715.5,
+         6611828.5
+        ],
+        [
+         669715.5,
+         6611829.5
+        ],
+        [
+         669713.5,
+         6611829.5
+        ],
+        [
+         669713.5,
+         6611830.5
+        ],
+        [
+         669710.5,
+         6611830.5
+        ],
+        [
+         669710.5,
+         6611829.5
+        ],
+        [
+         669709.5,
+         6611829.5
+        ],
+        [
+         669709.5,
+         6611828.5
+        ],
+        [
+         669707.5,
+         6611828.5
+        ],
+        [
+         669707.5,
+         6611827.5
+        ],
+        [
+         669706.5,
+         6611827.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669066.5,
+    6610506.5,
+    669106.5,
+    6610546.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "cf3ff5b0716df9ddb1210ccd3b85f0bc076b0678cfab56fc1496124df1d81b2a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "165d3769bbb816446e7ba036c5a9aa4cdb83b24aed734ae48733d8b2c01cbbdd",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "8f20bcf64b130f5fe568374eb791009c5fdd268a2d6df8e2d653ff516d2a0e9e",
+   "features": [
+    {
+     "id": "f13-canopy-01",
+     "hole": 14,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 13.48,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 100,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f13); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669077.5,
+         6610546.5
+        ],
+        [
+         669100.5,
+         6610546.5
+        ],
+        [
+         669100.5,
+         6610545.5
+        ],
+        [
+         669099.5,
+         6610545.5
+        ],
+        [
+         669099.5,
+         6610543.5
+        ],
+        [
+         669098.5,
+         6610543.5
+        ],
+        [
+         669098.5,
+         6610542.5
+        ],
+        [
+         669096.5,
+         6610542.5
+        ],
+        [
+         669096.5,
+         6610543.5
+        ],
+        [
+         669094.5,
+         6610543.5
+        ],
+        [
+         669094.5,
+         6610541.5
+        ],
+        [
+         669091.5,
+         6610541.5
+        ],
+        [
+         669091.5,
+         6610540.5
+        ],
+        [
+         669086.5,
+         6610540.5
+        ],
+        [
+         669086.5,
+         6610541.5
+        ],
+        [
+         669081.5,
+         6610541.5
+        ],
+        [
+         669081.5,
+         6610542.5
+        ],
+        [
+         669080.5,
+         6610542.5
+        ],
+        [
+         669080.5,
+         6610543.5
+        ],
+        [
+         669078.5,
+         6610543.5
+        ],
+        [
+         669078.5,
+         6610544.5
+        ],
+        [
+         669077.5,
+         6610544.5
+        ],
+        [
+         669077.5,
+         6610546.5
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "f13-opening",
+     "hole": 14,
+     "treatment": "open",
+     "visibleFromAbove": true,
+     "note": "Open ground with no tree or bush in June 2025 by two independent readers of the dated sources (window f13): the overlap of their rectangles, drawn in by 1 m.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669067.5,
+         6610507.5
+        ],
+        [
+         669105.5,
+         6610507.5
+        ],
+        [
+         669105.5,
+         6610534.5
+        ],
+        [
+         669067.5,
+         6610534.5
+        ],
+        [
+         669067.5,
+         6610507.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669026.5,
+    6610746.5,
+    669066.5,
+    6610786.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "16f8082735ffaade4c49c74ee1284fdcc2b6eb34b4d18d7e3d387f46b119aada",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "683662a2616068f20cd7712daff4a6957ae5f8b5b712904846d30ddb43cfdf98",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "ef225bfe55cfe9a2df1ca721e676c9548448123e5834a30eb5f19665b7a37006",
+   "features": [
+    {
+     "id": "f14-canopy-01",
+     "hole": 8,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 17.7,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 1437,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f14); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669026.5,
+         6610786.5
+        ],
+        [
+         669031.5,
+         6610786.5
+        ],
+        [
+         669031.5,
+         6610785.5
+        ],
+        [
+         669032.5,
+         6610785.5
+        ],
+        [
+         669032.5,
+         6610786.5
+        ],
+        [
+         669050.5,
+         6610786.5
+        ],
+        [
+         669050.5,
+         6610785.5
+        ],
+        [
+         669052.5,
+         6610785.5
+        ],
+        [
+         669052.5,
+         6610786.5
+        ],
+        [
+         669066.5,
+         6610786.5
+        ],
+        [
+         669066.5,
+         6610775.5
+        ],
+        [
+         669065.5,
+         6610775.5
+        ],
+        [
+         669065.5,
+         6610776.5
+        ],
+        [
+         669064.5,
+         6610776.5
+        ],
+        [
+         669064.5,
+         6610777.5
+        ],
+        [
+         669065.5,
+         6610777.5
+        ],
+        [
+         669065.5,
+         6610778.5
+        ],
+        [
+         669064.5,
+         6610778.5
+        ],
+        [
+         669064.5,
+         6610779.5
+        ],
+        [
+         669062.5,
+         6610779.5
+        ],
+        [
+         669062.5,
+         6610780.5
+        ],
+        [
+         669061.5,
+         6610780.5
+        ],
+        [
+         669061.5,
+         6610781.5
+        ],
+        [
+         669060.5,
+         6610781.5
+        ],
+        [
+         669060.5,
+         6610784.5
+        ],
+        [
+         669057.5,
+         6610784.5
+        ],
+        [
+         669057.5,
+         6610783.5
+        ],
+        [
+         669056.5,
+         6610783.5
+        ],
+        [
+         669056.5,
+         6610781.5
+        ],
+        [
+         669057.5,
+         6610781.5
+        ],
+        [
+         669057.5,
+         6610779.5
+        ],
+        [
+         669059.5,
+         6610779.5
+        ],
+        [
+         669059.5,
+         6610775.5
+        ],
+        [
+         669061.5,
+         6610775.5
+        ],
+        [
+         669061.5,
+         6610773.5
+        ],
+        [
+         669060.5,
+         6610773.5
+        ],
+        [
+         669060.5,
+         6610772.5
+        ],
+        [
+         669059.5,
+         6610772.5
+        ],
+        [
+         669059.5,
+         6610771.5
+        ],
+        [
+         669060.5,
+         6610771.5
+        ],
+        [
+         669060.5,
+         6610770.5
+        ],
+        [
+         669061.5,
+         6610770.5
+        ],
+        [
+         669061.5,
+         6610769.5
+        ],
+        [
+         669065.5,
+         6610769.5
+        ],
+        [
+         669065.5,
+         6610768.5
+        ],
+        [
+         669066.5,
+         6610768.5
+        ],
+        [
+         669066.5,
+         6610746.5
+        ],
+        [
+         669054.5,
+         6610746.5
+        ],
+        [
+         669054.5,
+         6610748.5
+        ],
+        [
+         669053.5,
+         6610748.5
+        ],
+        [
+         669053.5,
+         6610750.5
+        ],
+        [
+         669051.5,
+         6610750.5
+        ],
+        [
+         669051.5,
+         6610751.5
+        ],
+        [
+         669050.5,
+         6610751.5
+        ],
+        [
+         669050.5,
+         6610753.5
+        ],
+        [
+         669049.5,
+         6610753.5
+        ],
+        [
+         669049.5,
+         6610754.5
+        ],
+        [
+         669048.5,
+         6610754.5
+        ],
+        [
+         669048.5,
+         6610755.5
+        ],
+        [
+         669047.5,
+         6610755.5
+        ],
+        [
+         669047.5,
+         6610756.5
+        ],
+        [
+         669046.5,
+         6610756.5
+        ],
+        [
+         669046.5,
+         6610758.5
+        ],
+        [
+         669045.5,
+         6610758.5
+        ],
+        [
+         669045.5,
+         6610757.5
+        ],
+        [
+         669044.5,
+         6610757.5
+        ],
+        [
+         669044.5,
+         6610755.5
+        ],
+        [
+         669045.5,
+         6610755.5
+        ],
+        [
+         669045.5,
+         6610753.5
+        ],
+        [
+         669046.5,
+         6610753.5
+        ],
+        [
+         669046.5,
+         6610751.5
+        ],
+        [
+         669045.5,
+         6610751.5
+        ],
+        [
+         669045.5,
+         6610750.5
+        ],
+        [
+         669044.5,
+         6610750.5
+        ],
+        [
+         669044.5,
+         6610747.5
+        ],
+        [
+         669042.5,
+         6610747.5
+        ],
+        [
+         669042.5,
+         6610746.5
+        ],
+        [
+         669033.5,
+         6610746.5
+        ],
+        [
+         669033.5,
+         6610747.5
+        ],
+        [
+         669034.5,
+         6610747.5
+        ],
+        [
+         669034.5,
+         6610748.5
+        ],
+        [
+         669035.5,
+         6610748.5
+        ],
+        [
+         669035.5,
+         6610749.5
+        ],
+        [
+         669036.5,
+         6610749.5
+        ],
+        [
+         669036.5,
+         6610751.5
+        ],
+        [
+         669037.5,
+         6610751.5
+        ],
+        [
+         669037.5,
+         6610752.5
+        ],
+        [
+         669038.5,
+         6610752.5
+        ],
+        [
+         669038.5,
+         6610753.5
+        ],
+        [
+         669035.5,
+         6610753.5
+        ],
+        [
+         669035.5,
+         6610752.5
+        ],
+        [
+         669034.5,
+         6610752.5
+        ],
+        [
+         669034.5,
+         6610750.5
+        ],
+        [
+         669033.5,
+         6610750.5
+        ],
+        [
+         669033.5,
+         6610748.5
+        ],
+        [
+         669032.5,
+         6610748.5
+        ],
+        [
+         669032.5,
+         6610746.5
+        ],
+        [
+         669026.5,
+         6610746.5
+        ],
+        [
+         669026.5,
+         6610786.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bbox": [
+    669706.5,
+    6611906.5,
+    669746.5,
+    6611946.5
+   ],
+   "photos": [
+    {
+     "date": "2021-04-18",
+     "pixelsSha256": "663f0c1d4145a0dbab44c92b2a8807f93ac418c3186aa0bd066d0fb10188fd6a",
+     "fieldSha256": "6dd4b42f915ba48bc68cbf08645a670a62f96e3cc702c34f017889e39f326212"
+    },
+    {
+     "date": "2025-06-14",
+     "pixelsSha256": "48415c82b7643cf2a047f7cedc9c8c816c42644815e190914ac3c486244585cc",
+     "fieldSha256": "1bfd5cc07b458bc4d1270d6edfbabc197671dec6e6db7036ee3895ee64953f47"
+    }
+   ],
+   "laserSha256": "d8097b9e1a4464b659f45c984879bf226d4a891c7e8016b1b191128242874a57",
+   "features": [
+    {
+     "id": "f15-canopy-01",
+     "hole": 4,
+     "treatment": "stand",
+     "completeCanopyOutline": true,
+     "independentHeight": {
+      "p95Metres": 19.57,
+      "date": "2021-04-17",
+      "source": "laser canopy model inside the outline"
+     },
+     "areaM2": 1200,
+     "note": "Continuous canopy in June 2025 by two independent readers of the dated sources (window f15); the outline is the 2021-04-17 laser's connected canopy of 3 m and more, gaps under 50 m2 traced over, with at least 80% of it inside each reader's line.",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         669722.5,
+         6611946.5
+        ],
+        [
+         669746.5,
+         6611946.5
+        ],
+        [
+         669746.5,
+         6611917.5
+        ],
+        [
+         669745.5,
+         6611917.5
+        ],
+        [
+         669745.5,
+         6611919.5
+        ],
+        [
+         669744.5,
+         6611919.5
+        ],
+        [
+         669744.5,
+         6611922.5
+        ],
+        [
+         669742.5,
+         6611922.5
+        ],
+        [
+         669742.5,
+         6611918.5
+        ],
+        [
+         669741.5,
+         6611918.5
+        ],
+        [
+         669741.5,
+         6611916.5
+        ],
+        [
+         669738.5,
+         6611916.5
+        ],
+        [
+         669738.5,
+         6611914.5
+        ],
+        [
+         669739.5,
+         6611914.5
+        ],
+        [
+         669739.5,
+         6611913.5
+        ],
+        [
+         669741.5,
+         6611913.5
+        ],
+        [
+         669741.5,
+         6611914.5
+        ],
+        [
+         669742.5,
+         6611914.5
+        ],
+        [
+         669742.5,
+         6611913.5
+        ],
+        [
+         669744.5,
+         6611913.5
+        ],
+        [
+         669744.5,
+         6611912.5
+        ],
+        [
+         669745.5,
+         6611912.5
+        ],
+        [
+         669745.5,
+         6611911.5
+        ],
+        [
+         669746.5,
+         6611911.5
+        ],
+        [
+         669746.5,
+         6611906.5
+        ],
+        [
+         669736.5,
+         6611906.5
+        ],
+        [
+         669736.5,
+         6611907.5
+        ],
+        [
+         669735.5,
+         6611907.5
+        ],
+        [
+         669735.5,
+         6611908.5
+        ],
+        [
+         669736.5,
+         6611908.5
+        ],
+        [
+         669736.5,
+         6611910.5
+        ],
+        [
+         669737.5,
+         6611910.5
+        ],
+        [
+         669737.5,
+         6611911.5
+        ],
+        [
+         669735.5,
+         6611911.5
+        ],
+        [
+         669735.5,
+         6611912.5
+        ],
+        [
+         669733.5,
+         6611912.5
+        ],
+        [
+         669733.5,
+         6611913.5
+        ],
+        [
+         669730.5,
+         6611913.5
+        ],
+        [
+         669730.5,
+         6611912.5
+        ],
+        [
+         669731.5,
+         6611912.5
+        ],
+        [
+         669731.5,
+         6611909.5
+        ],
+        [
+         669732.5,
+         6611909.5
+        ],
+        [
+         669732.5,
+         6611908.5
+        ],
+        [
+         669733.5,
+         6611908.5
+        ],
+        [
+         669733.5,
+         6611906.5
+        ],
+        [
+         669706.5,
+         6611906.5
+        ],
+        [
+         669706.5,
+         6611910.5
+        ],
+        [
+         669707.5,
+         6611910.5
+        ],
+        [
+         669707.5,
+         6611912.5
+        ],
+        [
+         669709.5,
+         6611912.5
+        ],
+        [
+         669709.5,
+         6611914.5
+        ],
+        [
+         669707.5,
+         6611914.5
+        ],
+        [
+         669707.5,
+         6611915.5
+        ],
+        [
+         669706.5,
+         6611915.5
+        ],
+        [
+         669706.5,
+         6611919.5
+        ],
+        [
+         669707.5,
+         6611919.5
+        ],
+        [
+         669707.5,
+         6611922.5
+        ],
+        [
+         669706.5,
+         6611922.5
+        ],
+        [
+         669706.5,
+         6611925.5
+        ],
+        [
+         669707.5,
+         6611925.5
+        ],
+        [
+         669707.5,
+         6611926.5
+        ],
+        [
+         669709.5,
+         6611926.5
+        ],
+        [
+         669709.5,
+         6611927.5
+        ],
+        [
+         669711.5,
+         6611927.5
+        ],
+        [
+         669711.5,
+         6611928.5
+        ],
+        [
+         669713.5,
+         6611928.5
+        ],
+        [
+         669713.5,
+         6611927.5
+        ],
+        [
+         669714.5,
+         6611927.5
+        ],
+        [
+         669714.5,
+         6611926.5
+        ],
+        [
+         669715.5,
+         6611926.5
+        ],
+        [
+         669715.5,
+         6611925.5
+        ],
+        [
+         669716.5,
+         6611925.5
+        ],
+        [
+         669716.5,
+         6611923.5
+        ],
+        [
+         669715.5,
+         6611923.5
+        ],
+        [
+         669715.5,
+         6611922.5
+        ],
+        [
+         669717.5,
+         6611922.5
+        ],
+        [
+         669717.5,
+         6611921.5
+        ],
+        [
+         669718.5,
+         6611921.5
+        ],
+        [
+         669718.5,
+         6611920.5
+        ],
+        [
+         669719.5,
+         6611920.5
+        ],
+        [
+         669719.5,
+         6611918.5
+        ],
+        [
+         669720.5,
+         6611918.5
+        ],
+        [
+         669720.5,
+         6611917.5
+        ],
+        [
+         669719.5,
+         6611917.5
+        ],
+        [
+         669719.5,
+         6611916.5
+        ],
+        [
+         669717.5,
+         6611916.5
+        ],
+        [
+         669717.5,
+         6611915.5
+        ],
+        [
+         669715.5,
+         6611915.5
+        ],
+        [
+         669715.5,
+         6611913.5
+        ],
+        [
+         669717.5,
+         6611913.5
+        ],
+        [
+         669717.5,
+         6611914.5
+        ],
+        [
+         669718.5,
+         6611914.5
+        ],
+        [
+         669718.5,
+         6611913.5
+        ],
+        [
+         669720.5,
+         6611913.5
+        ],
+        [
+         669720.5,
+         6611910.5
+        ],
+        [
+         669722.5,
+         6611910.5
+        ],
+        [
+         669722.5,
+         6611911.5
+        ],
+        [
+         669723.5,
+         6611911.5
+        ],
+        [
+         669723.5,
+         6611912.5
+        ],
+        [
+         669726.5,
+         6611912.5
+        ],
+        [
+         669726.5,
+         6611913.5
+        ],
+        [
+         669727.5,
+         6611913.5
+        ],
+        [
+         669727.5,
+         6611915.5
+        ],
+        [
+         669728.5,
+         6611915.5
+        ],
+        [
+         669728.5,
+         6611917.5
+        ],
+        [
+         669727.5,
+         6611917.5
+        ],
+        [
+         669727.5,
+         6611918.5
+        ],
+        [
+         669726.5,
+         6611918.5
+        ],
+        [
+         669726.5,
+         6611919.5
+        ],
+        [
+         669721.5,
+         6611919.5
+        ],
+        [
+         669721.5,
+         6611921.5
+        ],
+        [
+         669722.5,
+         6611921.5
+        ],
+        [
+         669722.5,
+         6611922.5
+        ],
+        [
+         669723.5,
+         6611922.5
+        ],
+        [
+         669723.5,
+         6611924.5
+        ],
+        [
+         669722.5,
+         6611924.5
+        ],
+        [
+         669722.5,
+         6611925.5
+        ],
+        [
+         669721.5,
+         6611925.5
+        ],
+        [
+         669721.5,
+         6611926.5
+        ],
+        [
+         669720.5,
+         6611926.5
+        ],
+        [
+         669720.5,
+         6611927.5
+        ],
+        [
+         669721.5,
+         6611927.5
+        ],
+        [
+         669721.5,
+         6611928.5
+        ],
+        [
+         669722.5,
+         6611928.5
+        ],
+        [
+         669722.5,
+         6611929.5
+        ],
+        [
+         669723.5,
+         6611929.5
+        ],
+        [
+         669723.5,
+         6611930.5
+        ],
+        [
+         669725.5,
+         6611930.5
+        ],
+        [
+         669725.5,
+         6611932.5
+        ],
+        [
+         669724.5,
+         6611932.5
+        ],
+        [
+         669724.5,
+         6611933.5
+        ],
+        [
+         669725.5,
+         6611933.5
+        ],
+        [
+         669725.5,
+         6611934.5
+        ],
+        [
+         669724.5,
+         6611934.5
+        ],
+        [
+         669724.5,
+         6611935.5
+        ],
+        [
+         669725.5,
+         6611935.5
+        ],
+        [
+         669725.5,
+         6611936.5
+        ],
+        [
+         669722.5,
+         6611936.5
+        ],
+        [
+         669722.5,
+         6611935.5
+        ],
+        [
+         669721.5,
+         6611935.5
+        ],
+        [
+         669721.5,
+         6611934.5
+        ],
+        [
+         669713.5,
+         6611934.5
+        ],
+        [
+         669713.5,
+         6611933.5
+        ],
+        [
+         669711.5,
+         6611933.5
+        ],
+        [
+         669711.5,
+         6611934.5
+        ],
+        [
+         669708.5,
+         6611934.5
+        ],
+        [
+         669708.5,
+         6611935.5
+        ],
+        [
+         669707.5,
+         6611935.5
+        ],
+        [
+         669707.5,
+         6611939.5
+        ],
+        [
+         669708.5,
+         6611939.5
+        ],
+        [
+         669708.5,
+         6611941.5
+        ],
+        [
+         669709.5,
+         6611941.5
+        ],
+        [
+         669709.5,
+         6611943.5
+        ],
+        [
+         669710.5,
+         6611943.5
+        ],
+        [
+         669710.5,
+         6611945.5
+        ],
+        [
+         669712.5,
+         6611945.5
+        ],
+        [
+         669712.5,
+         6611943.5
+        ],
+        [
+         669713.5,
+         6611943.5
+        ],
+        [
+         669713.5,
+         6611942.5
+        ],
+        [
+         669714.5,
+         6611942.5
+        ],
+        [
+         669714.5,
+         6611941.5
+        ],
+        [
+         669715.5,
+         6611941.5
+        ],
+        [
+         669715.5,
+         6611940.5
+        ],
+        [
+         669718.5,
+         6611940.5
+        ],
+        [
+         669718.5,
+         6611941.5
+        ],
+        [
+         669721.5,
+         6611941.5
+        ],
+        [
+         669721.5,
+         6611943.5
+        ],
+        [
+         669722.5,
+         6611943.5
+        ],
+        [
+         669722.5,
+         6611946.5
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

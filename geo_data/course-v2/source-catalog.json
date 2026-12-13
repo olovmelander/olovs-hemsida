@@ -289,6 +289,22 @@
         "reviewStatus": "pending",
         "notes": "Harvested 2026-11-26 into ignored tjustabuild/cache/club-sources/ with SHA-256 ledger. The club publishes no hole-by-hole card and no hole map."
       }
+    },
+    {
+      "id": "lantmateriet-geodetic-archive",
+      "provider": "Lantmäteriet",
+      "product": "Digitalt geodetiskt arkiv, national plan and height stations",
+      "homepage": "https://www.lantmateriet.se/dga",
+      "horizontalCrs": "EPSG:3006",
+      "verticalCrs": "EPSG:5613",
+      "licence": {
+        "id": "CC0-1.0",
+        "attribution": "Lantmäteriet, Digitalt geodetiskt arkiv.",
+        "redistribution": "Public-domain dedication, CC0 1.0.",
+        "derivatives": "Measurement and derived publication permitted.",
+        "reviewStatus": "approved",
+        "notes": "Lantmäteriet lists Stompunkt Direkt under CC0 in Avgifter och leveransinformation för geodata, p. 26, and the Hitta stompunkt application identifies its data as CC0."
+      }
     }
   ]
 }

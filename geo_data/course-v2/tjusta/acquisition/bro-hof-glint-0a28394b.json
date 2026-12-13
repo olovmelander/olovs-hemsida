@@ -1,0 +1,170 @@
+{
+  "method": "Fixed Bro Hof Stadium open-water camera at E649009 N6598363.69 toward the solar reflection. Change only the specular glint term in an isolated control. Differences count original 744 × 260 pixels with any RGB channel over threshold. The original photograph here is the original player render.",
+  "baseline": {
+    "name": "before",
+    "pose": {
+      "initial": {
+        "x": -85.5,
+        "y": -5.559999942779541,
+        "z": 204.80999999959022,
+        "distance": 36,
+        "bearing": -2.6590793585673165,
+        "tilt": 0.6088787167949744,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 1024,
+        "height": 720
+      },
+      "sun": [
+        -0.2653878923593595,
+        0.8202898491107474,
+        0.5066496126860499
+      ]
+    },
+    "settled": {
+      "x": -85.5,
+      "y": -5.559999942779541,
+      "z": 204.80999999959022,
+      "distance": 36,
+      "bearing": -2.6590793585673165,
+      "tilt": 0.6088787167949744,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 1024,
+      "height": 720
+    },
+    "sha": "e8f39579a3cdadabccf12f02df3537e724a8b3a82c4ed608646bf121b520c365"
+  },
+  "current": [
+    {
+      "name": "current",
+      "servedRendererDocument": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+      "pose": {
+        "initial": {
+          "x": -85.5,
+          "y": -5.559999942779541,
+          "z": 204.80999999959022,
+          "distance": 36,
+          "bearing": -2.6590793585673165,
+          "tilt": 0.6088787167949744,
+          "fov": 30,
+          "atEyeLevel": false,
+          "width": 1024,
+          "height": 720
+        },
+        "sun": [
+          -0.2653878923593595,
+          0.8202898491107474,
+          0.5066496126860499
+        ]
+      },
+      "settled": {
+        "x": -85.5,
+        "y": -5.559999942779541,
+        "z": 204.80999999959022,
+        "distance": 36,
+        "bearing": -2.6590793585673165,
+        "tilt": 0.6088787167949744,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 1024,
+        "height": 720
+      },
+      "sha": "6b8be378d92c9e1146761113d06274f10391a6477e7783286df46717c1f284fc"
+    },
+    {
+      "name": "repeat",
+      "servedRendererDocument": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+      "pose": {
+        "initial": {
+          "x": -85.5,
+          "y": -4.737517633963005,
+          "z": 204.80999999959022,
+          "distance": 36,
+          "bearing": -2.6590793585673165,
+          "tilt": 0.6088787167949744,
+          "fov": 30,
+          "atEyeLevel": false,
+          "width": 1024,
+          "height": 720
+        },
+        "sun": [
+          -0.2653878923593595,
+          0.8202898491107474,
+          0.5066496126860499
+        ]
+      },
+      "settled": {
+        "x": -85.5,
+        "y": -5.559999942779541,
+        "z": 204.80999999959022,
+        "distance": 36,
+        "bearing": -2.6590793585673165,
+        "tilt": 0.6088787167949744,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 1024,
+        "height": 720
+      },
+      "sha": "6b8be378d92c9e1146761113d06274f10391a6477e7783286df46717c1f284fc"
+    },
+    {
+      "name": "without-glint",
+      "servedRendererDocument": "bce8ba8fa55e860fe274bdc559376589dd3bd0e6d642a6eaee851a5253be7ba0",
+      "pose": {
+        "initial": {
+          "x": -85.5,
+          "y": -5.559999942779541,
+          "z": 204.80999999959022,
+          "distance": 36,
+          "bearing": -2.6590793585673165,
+          "tilt": 0.6088787167949744,
+          "fov": 30,
+          "atEyeLevel": false,
+          "width": 1024,
+          "height": 720
+        },
+        "sun": [
+          -0.2653878923593595,
+          0.8202898491107474,
+          0.5066496126860499
+        ]
+      },
+      "settled": {
+        "x": -85.5,
+        "y": -5.559999942779541,
+        "z": 204.80999999959022,
+        "distance": 36,
+        "bearing": -2.6590793585673165,
+        "tilt": 0.6088787167949744,
+        "fov": 30,
+        "atEyeLevel": false,
+        "width": 1024,
+        "height": 720
+      },
+      "sha": "da8d71ebdfe40193aea3447344208e13a6a46c18f330fb08aadf143ee0a16ccf"
+    }
+  ],
+  "pixelDifferences": {
+    "original": {
+      "over2": 3,
+      "over20": 0
+    },
+    "repeat": {
+      "over2": 0,
+      "over20": 0
+    },
+    "disableOnlyGlint": {
+      "over2": 120675,
+      "over20": 79361
+    }
+  },
+  "brightReflection": {
+    "method": "Pixels where disabling only glint changes an RGB channel by more than 20 levels. Compare membership and the colour of the original reflection.",
+    "original": 79361,
+    "current": 79361,
+    "changedMembership": 0,
+    "originalGlintPixelsChangedOver2": 0
+  },
+  "servedCandidate": "26547984d73dbdef4d51e5d150d48d9eba7930c08f9fe1919f9db943a6f1cead"
+}

@@ -1,0 +1,4949 @@
+{
+ "schemaVersion": 1,
+ "groundId": "tjusta",
+ "round": "r3",
+ "interpreter": "Round two's 22 plots: Codex, verbatim from round two (training only). Fresh windows: two blind reader agents (Claude, separate sessions), joined by rule. No field survey.",
+ "method": "Two readers a window, each alone with the dated sources only (April 2021 laser hillshade and height, April 2021 and June 2025 photos in colour and infrared with a 5 m grid and the numbered laser tops). No game picture, candidate table or other reader. Not a field check. Joined mechanically (see the woodland qualification's reconciliation).",
+ "windows": [
+  {
+   "window": "farm",
+   "review": "Negative plot. The upper rectangular return is bright stacked wrapped round bales in both photos. Lower rectilinear returns match trailers and storage bins. The access road and open yard are visible.",
+   "crowns": [],
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      9,
+      10,
+      16
+     ],
+     "reason": "June shrubs have colonized the southern storage margin. The older laser cannot distinguish individual growing stems from stored materials."
+    }
+   ]
+  },
+  {
+   "window": "south-group",
+   "review": "2021 woody structure is sparse. June 2025 has substantially more deciduous canopy. These temporal ambiguity boxes withhold current crowns whose height and centre cannot be established.",
+   "crowns": [
+    {
+     "at": [
+      0.5,
+      10
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      3,
+      18
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      9,
+      17
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      9,
+      11
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      4.5,
+      33
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      23,
+      32
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separate supported 2021 laser lobe and leaf-on rounded crown; leaf-off branch or no evergreen signature."
+    },
+    {
+     "at": [
+      30.5,
+      46
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Margin crowns intersect the plot."
+    },
+    {
+     "at": [
+      47.5,
+      43
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Margin crowns intersect the plot."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      13,
+      0,
+      45,
+      29
+     ],
+     "reason": "The stand closed after the 2021 laser. Individual 2025 crowns and present-day stem heights cannot be distinguished reliably here."
+    },
+    {
+     "box": [
+      8,
+      36,
+      45,
+      45
+     ],
+     "reason": "Reflectance and texture changed between flights; crown positions in the continuous 2025 cover are uncertain."
+    }
+   ]
+  },
+  {
+   "window": "rough-hedge",
+   "review": "April CIR resolves separate evergreen tops along the upper bank. June shows a considerably wider continuous hedge.",
+   "crowns": [
+    {
+     "at": [
+      0.7,
+      30
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      3.3,
+      25
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      7,
+      26
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      16,
+      23.5
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      26,
+      25
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      31.8,
+      17.4
+     ],
+     "stratum": "isolated",
+     "type": "conifer",
+     "note": "Separated dark, compact April crown over a raised laser return at the same position; June retains vegetation."
+    },
+    {
+     "at": [
+      39,
+      20
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Several tree lobes in the larger cluster along the eastern shore. Type is unresolved."
+    },
+    {
+     "at": [
+      41.4,
+      22.7
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Several tree lobes in the larger cluster along the eastern shore. Type is unresolved."
+    },
+    {
+     "at": [
+      44,
+      18.3
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Several tree lobes in the larger cluster along the eastern shore. Type is unresolved."
+    },
+    {
+     "at": [
+      46.5,
+      23
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Several tree lobes in the larger cluster along the eastern shore. Type is unresolved."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      0,
+      45,
+      6
+     ],
+     "reason": "Water and changing waterline are excluded from crown matching."
+    },
+    {
+     "box": [
+      29,
+      11,
+      34,
+      15
+     ],
+     "reason": "Low/shrubby irregular vegetation below distinct crown of the northward tree."
+    }
+   ]
+  },
+  {
+   "window": "planting",
+   "review": "The dark north–south water strip and west bank have no consistent treetops. No individual stems assigned within the indistinct northern lobe.",
+   "crowns": [
+    {
+     "at": [
+      20.5,
+      27.8
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      23.8,
+      31.7
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      27.5,
+      29.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      27,
+      23.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      31.7,
+      21.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      34.3,
+      18.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      34.5,
+      14.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separable canopy domes form a south-east line along the stream. Leafless branchwork in April and red-infrared foliage in June."
+    },
+    {
+     "at": [
+      28.7,
+      6.1
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Detached 2021 mound in the southeast remains a round deciduous crown in June."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      22.2,
+      34,
+      29.4,
+      39.6
+     ],
+     "reason": "Northern weak isolated laser returns do not separate reliably from the limb of the larger crown."
+    }
+   ]
+  },
+  {
+   "window": "road",
+   "review": "The diagonal linear features in April are shadows of bare deciduous roadside trees. Compare the crowns south of them with the laser.",
+   "crowns": [
+    {
+     "at": [
+      10.1,
+      2.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      11.3,
+      7.2
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      15.4,
+      1.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      21,
+      5.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      28,
+      7.6
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      32.5,
+      12.9
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      36.6,
+      8.2
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      35.2,
+      1.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      42,
+      12.2
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      23.8,
+      -1.7
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Distinct road-margin lobes in the laser with corresponding leafless April branch forms/June foliage; nearby road is clearly visible between crowns."
+    },
+    {
+     "at": [
+      23.3,
+      18.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "June shows a separate rounded crown on the far verge. The much older laser only has sparse returns here; height may be unscorable."
+    },
+    {
+     "at": [
+      41,
+      27.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "June shows a separate rounded crown on the far verge. The much older laser only has sparse returns here; height may be unscorable."
+    }
+   ],
+   "ambiguous": []
+  },
+  {
+   "window": "mixed",
+   "review": "The narrow road divides the stand diagonally. Numerous repeated crowns retain foliage in April.",
+   "crowns": [
+    {
+     "at": [
+      5.5,
+      35
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      1,
+      28.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      9.8,
+      29.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      12,
+      23.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      17.7,
+      33.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      17.8,
+      26.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      23.3,
+      38.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      28,
+      30.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      36.2,
+      33.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      5.3,
+      18.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      17.3,
+      16.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      22.4,
+      22
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      29,
+      19.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      27.2,
+      13.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      37.4,
+      17.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      5.3,
+      9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      10.4,
+      5.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      23.4,
+      9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      34.6,
+      8.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      21.5,
+      0.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      33.5,
+      -2.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      40.6,
+      4.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Distinct high lobe in the 2021 CHM, dark green foliage in April and localized red NIR response. June still shows a wooded canopy on either side of the road."
+    },
+    {
+     "at": [
+      3,
+      1
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly overlaps its neighbour or extends out of the plot; type is uncertain."
+    },
+    {
+     "at": [
+      29.2,
+      37.9
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly overlaps its neighbour or extends out of the plot; type is uncertain."
+    },
+    {
+     "at": [
+      40.8,
+      33
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly overlaps its neighbour or extends out of the plot; type is uncertain."
+    },
+    {
+     "at": [
+      0.2,
+      38.6
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly overlaps its neighbour or extends out of the plot; type is uncertain."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      12,
+      0,
+      17,
+      9
+     ],
+     "reason": "Road alignment cuts the canopy opening; apparent foliage at the margin may be overhang."
+    }
+   ]
+  },
+  {
+   "window": "north-edge",
+   "review": "The clearly paired dark April evergreens at the southern edge contrast with the surrounding leafless canopy.",
+   "crowns": [
+    {
+     "at": [
+      4.7,
+      36.6
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      16.4,
+      33.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      15.4,
+      26.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      20.7,
+      23.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      24.8,
+      18.8
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      15.8,
+      14.4
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      2.5,
+      13.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      3.3,
+      5.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      10.6,
+      2.4
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      36.8,
+      15.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      42.2,
+      16
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      42,
+      32
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Raised, rounded canopy lobe against stand opening. April exposes branches or their shadows and June fills the crown with leaves."
+    },
+    {
+     "at": [
+      23.7,
+      5.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "The two evergreen trees in the south are the strongest April CIR response and form two separable persistent June crowns."
+    },
+    {
+     "at": [
+      30.4,
+      7.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "The two evergreen trees in the south are the strongest April CIR response and form two separable persistent June crowns."
+    },
+    {
+     "at": [
+      29.2,
+      31.8
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Low/minor or partial boundary crown; species unresolved."
+    },
+    {
+     "at": [
+      -1.3,
+      20
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Low/minor or partial boundary crown; species unresolved."
+    },
+    {
+     "at": [
+      -1,
+      27.5
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Low/minor or partial boundary crown; species unresolved."
+    }
+   ],
+   "ambiguous": []
+  },
+  {
+   "window": "east-edge",
+   "review": "The northern canopy carries several retained evergreen crowns. The south contains a distinct individually separated mix.",
+   "crowns": [
+    {
+     "at": [
+      4.5,
+      31
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      10.5,
+      36
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      16,
+      35.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      20.7,
+      36
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      27.5,
+      30.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      32.6,
+      36
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      4.1,
+      14.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      9.2,
+      13.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      39.7,
+      3.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Visible separate canopy form with retained needles and local red response in leaf-off CIR, persisting to 2025."
+    },
+    {
+     "at": [
+      10.3,
+      25.9
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      16.4,
+      28.5
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      18.7,
+      21.5
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      23.4,
+      23.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      29.4,
+      18.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      34.1,
+      21.8
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      40.6,
+      25.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      16.7,
+      9.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      23.3,
+      8.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      32.8,
+      10.5
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      5,
+      4.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      13.2,
+      2.4
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      19.9,
+      0.8
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      30.4,
+      3.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      36,
+      0.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      39.8,
+      12.5
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Photo foliage present in June, yielding to leafless crowns in April. Crown is located from the matching laser lobe."
+    },
+    {
+     "at": [
+      3,
+      23.2
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Laser lobe partly crosses the plot edge or blends with its evergreen neighbour."
+    },
+    {
+     "at": [
+      10.1,
+      41
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Laser lobe partly crosses the plot edge or blends with its evergreen neighbour."
+    },
+    {
+     "at": [
+      22.8,
+      41
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Laser lobe partly crosses the plot edge or blends with its evergreen neighbour."
+    },
+    {
+     "at": [
+      39.3,
+      35.1
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Laser lobe partly crosses the plot edge or blends with its evergreen neighbour."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      6,
+      34,
+      11,
+      40
+     ],
+     "reason": "Interlocking upper larch/pine-like canopy; deciduous vs evergreen limits and subsidiary leaders uncertain."
+    }
+   ]
+  },
+  {
+   "window": "closed-west",
+   "review": "Closed evergreen stand. Tree-to-tree boundaries are weakest at the small south-central openings. No species assigned solely from canopy height.",
+   "crowns": [
+    {
+     "at": [
+      2.8,
+      36
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      8.6,
+      35.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      13.8,
+      36.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      17.7,
+      36.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      22.4,
+      34.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      30.4,
+      35.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      37.7,
+      35
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      3.3,
+      28.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      8.4,
+      29.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      12.5,
+      29.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      18.7,
+      28.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      24.8,
+      28.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      30.6,
+      28.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      36.2,
+      26
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      4.2,
+      22.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      9.5,
+      23.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      13.6,
+      23.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      20.6,
+      22
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      26,
+      22.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      31.9,
+      20.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      38.1,
+      21.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      1.5,
+      18.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      6.8,
+      16
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      13.6,
+      17.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      18,
+      18.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      22.2,
+      13.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      33.1,
+      15.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      39.4,
+      15.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      3.8,
+      10.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      9.2,
+      10.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      14.5,
+      10.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      20.4,
+      10.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      23.7,
+      6.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      28.1,
+      8.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      34.9,
+      10.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      39.6,
+      9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      3.6,
+      4.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      9.9,
+      2.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      14,
+      3.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      30.3,
+      4.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    },
+    {
+     "at": [
+      38.2,
+      4.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Locally separable leaders/crown centres in the dense stand, with foliage retained in April RGB/CIR and high canopy texture in both years. Multiple laser bumps on a crown are counted once."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      16.8,
+      0,
+      22.4,
+      6.5
+     ],
+     "reason": "Contiguous crowns at the southern edge obscure crown centre."
+    },
+    {
+     "box": [
+      24,
+      11,
+      30,
+      15
+     ],
+     "reason": "Canopy edge over small opening is not separable into supported individual crowns."
+    }
+   ]
+  },
+  {
+   "window": "thinned",
+   "review": "A substantial part of the evergreen stand in April 2021 was removed before June 2025. The remaining crowns are separated by turquoise/brown logging corridors. Felled stems are negative space.",
+   "crowns": [
+    {
+     "at": [
+      6.2,
+      38.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      15.1,
+      39.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      27.5,
+      40.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      39.8,
+      37.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      20.6,
+      33.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      27.2,
+      33
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      33.5,
+      29.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      7.2,
+      29.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      11.3,
+      27.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      2.5,
+      23.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      15,
+      23.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      20.4,
+      25.9
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      23.6,
+      26.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      31.7,
+      21.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      37.2,
+      24
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      6.3,
+      16.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      9.4,
+      10.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      24,
+      11.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      28.2,
+      13.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      37.1,
+      12.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      27.6,
+      5.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      9.2,
+      3.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Surviving textured red/purple June infrared crown on a 2021 evergreen canopy lobe. Shape and local shadow distinguish the crown from cut stems and exposed ground."
+    },
+    {
+     "at": [
+      20.5,
+      4.2
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Partial surviving crown at the edge or weak June foliage; species indeterminate."
+    },
+    {
+     "at": [
+      0.2,
+      27.9
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Partial surviving crown at the edge or weak June foliage; species indeterminate."
+    },
+    {
+     "at": [
+      32.5,
+      42
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Partial surviving crown at the edge or weak June foliage; species indeterminate."
+    },
+    {
+     "at": [
+      41.9,
+      1.3
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Partial surviving crown at the edge or weak June foliage; species indeterminate."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      10.4,
+      16,
+      24.5,
+      19.5
+     ],
+     "reason": "Narrow logging track with possible overhanging limbs; precise crown centres entering the track cannot be resolved."
+    }
+   ]
+  },
+  {
+   "window": "felled",
+   "review": "Extensive felling after April 2021. Piled pale trunks at about (8,28), (24,23), (31,6) and (11,1) and the open extraction track are deliberately left as negatives.",
+   "crowns": [
+    {
+     "at": [
+      0.7,
+      38.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      3.3,
+      35.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      8.8,
+      35.9
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      15.7,
+      37.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      16.4,
+      34.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      34.6,
+      37.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      0.5,
+      29.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      16.8,
+      26.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      11.5,
+      22.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      6.9,
+      21.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      2.9,
+      20
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      18.8,
+      17.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      24.4,
+      17.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      25.5,
+      13.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      36.3,
+      20.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      40.6,
+      19.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      6.5,
+      16.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      11.8,
+      13.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      6.9,
+      10.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      1.2,
+      7.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      10.5,
+      9.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      16.4,
+      11.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      18.5,
+      6.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      28.1,
+      1.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      34.8,
+      1.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      37.7,
+      7.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      38.6,
+      10.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Individual retained evergreen crown persists in the June infrared/RGB logging site. Pale, parallel timber piles and tracks between crowns are negatives."
+    },
+    {
+     "at": [
+      4.8,
+      1.3
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Foliage patch still visible in June but crown boundary and type are less certain."
+    },
+    {
+     "at": [
+      20.2,
+      5.1
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Foliage patch still visible in June but crown boundary and type are less certain."
+    },
+    {
+     "at": [
+      35.8,
+      33.2
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Foliage patch still visible in June but crown boundary and type are less certain."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      26,
+      29.5,
+      31,
+      38.4
+     ],
+     "reason": "Pale material, thin texture and highly disturbed surface; centre of a possible narrow surviving crown is unresolved."
+    }
+   ]
+  },
+  {
+   "window": "first-tee",
+   "review": "Paired roadside deciduous planting. A fine new or undersampled west-side tree has little 2021 height support.",
+   "crowns": [
+    {
+     "at": [
+      4.3,
+      1.9
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      16.4,
+      -1
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      18.4,
+      13.4
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      9.9,
+      28.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      21,
+      27.2
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      11.7,
+      42
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      24.1,
+      40.5
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      14.5,
+      55.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      26.5,
+      54.4
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      16.8,
+      68.7
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      29.2,
+      68.4
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Each separate roadside tree casts a discrete shadow. April shows bare twigs; June shows green foliage."
+    },
+    {
+     "at": [
+      8.2,
+      16.3
+     ],
+     "stratum": "isolated",
+     "type": "unknown",
+     "note": "Very small June shadow and crown on west verge; sparse/absent 2021 canopy return."
+    }
+   ],
+   "ambiguous": []
+  },
+  {
+   "window": "open-grass",
+   "review": "An isolated clump with separated centres and no surrounding stand.",
+   "crowns": [
+    {
+     "at": [
+      12.5,
+      11.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Three trunks with compact separate 2021 elevated returns in open grass. April crowns are bare; June crowns have grown and can still be resolved separately."
+    },
+    {
+     "at": [
+      15.4,
+      8.7
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Three trunks with compact separate 2021 elevated returns in open grass. April crowns are bare; June crowns have grown and can still be resolved separately."
+    },
+    {
+     "at": [
+      19.1,
+      18.3
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Three trunks with compact separate 2021 elevated returns in open grass. April crowns are bare; June crowns have grown and can still be resolved separately."
+    }
+   ],
+   "ambiguous": []
+  },
+  {
+   "window": "standing-east",
+   "review": "Standing conifer forest east of logging operations. This is the intact closed-stand evaluation plot, declared before any tuning or scoring.",
+   "crowns": [
+    {
+     "at": [
+      1.5,
+      37.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      5.3,
+      36.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      10.1,
+      36.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      16.4,
+      36.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      23.6,
+      40.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      1.7,
+      30.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      6.3,
+      32.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      10.7,
+      29.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      14.5,
+      32.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      17,
+      28.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      21,
+      31.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      27.9,
+      32.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      2.5,
+      23.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      8.2,
+      21.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      13.2,
+      22.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      18.7,
+      21.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      27,
+      23.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      2,
+      18.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      8.2,
+      17.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      12.5,
+      15.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      16.7,
+      13.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      21.5,
+      17.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      26.8,
+      16.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      4.3,
+      12.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      8.3,
+      12
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      21.5,
+      10.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      26,
+      12.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      2,
+      4.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      7.3,
+      5.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      11.3,
+      2.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      15.3,
+      4.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      20.7,
+      4.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    },
+    {
+     "at": [
+      26.3,
+      4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "One standing textured evergreen crown per local lobe supported by April RGB/CIR and June canopy. Red reflectance alone is insufficient to identify spruce or pine."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      23,
+      34,
+      27.7,
+      38.2
+     ],
+     "reason": "Opening between overhanging upper eastern crowns; subordinate centres cannot be resolved."
+    },
+    {
+     "box": [
+      11.1,
+      7.1,
+      15.8,
+      10.8
+     ],
+     "reason": "Small opening under indistinct adjoining crown margins."
+    }
+   ]
+  },
+  {
+   "window": "north-stand",
+   "review": "The northeast triangle is grass. The western cluster comprises multiple partially touching evergreen crowns with a persistent dark canopy boundary.",
+   "crowns": [
+    {
+     "at": [
+      1.7,
+      33.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      5.3,
+      30
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      11.3,
+      31.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      0.9,
+      22.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      5.4,
+      23.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      11.4,
+      24.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      1.8,
+      18.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      6.4,
+      19
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      10.4,
+      15.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      17,
+      18.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      21,
+      20.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      12.1,
+      10.6
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      1.7,
+      5.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      8.6,
+      2.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      13.2,
+      3.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      1,
+      -1.2
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct edge-stand lobe and retained foliage in April CIR/RGB. The June photo places the rough/open grass to the east."
+    },
+    {
+     "at": [
+      23.3,
+      8.5
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Separate southern-edge crown. Leaf-off crown silhouette contrasts with the evergreen stand; green in June."
+    },
+    {
+     "at": [
+      21.4,
+      -1.7
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Separate southern-edge crown. Leaf-off crown silhouette contrasts with the evergreen stand; green in June."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      27.6,
+      0,
+      33,
+      5
+     ],
+     "reason": "Small separate dark return near field edge cannot distinguish vegetation from an object."
+    }
+   ]
+  },
+  {
+   "window": "range-side",
+   "review": "Clustered mixed woodland has distinguishable sunlight/shadow margins, especially visible in April where some crowns are bare.",
+   "crowns": [
+    {
+     "at": [
+      2.6,
+      33.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      7,
+      28
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      11,
+      29.7
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      15,
+      34
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      2.2,
+      15.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      6.7,
+      12.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      10.1,
+      0.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      12.9,
+      8.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      15.9,
+      13.3
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      18.6,
+      12.8
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      19.1,
+      4.7
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      28.1,
+      2.9
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Separated rounded laser lobe and filled June canopy; leafless branch structure or weak vegetation in April."
+    },
+    {
+     "at": [
+      13,
+      22
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      17.7,
+      23.1
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      20.7,
+      31
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      24.8,
+      25.5
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      27.5,
+      26.8
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      31.6,
+      28.5
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      33.5,
+      18.1
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      26.5,
+      14.4
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      32.5,
+      13.3
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      25,
+      8.4
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      36.2,
+      3.4
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "April CIR and RGB show this crown retains foliage. Subsidiary leaders on a continuous lobe are counted as one."
+    },
+    {
+     "at": [
+      20.5,
+      36
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Boundary crown in an interlocking group. Date-to-date attribution of type uncertain."
+    },
+    {
+     "at": [
+      35.8,
+      33
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Boundary crown in an interlocking group. Date-to-date attribution of type uncertain."
+    },
+    {
+     "at": [
+      37.8,
+      23.7
+     ],
+     "stratum": "group",
+     "type": "unknown",
+     "note": "Boundary crown in an interlocking group. Date-to-date attribution of type uncertain."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      7,
+      0,
+      11.4,
+      3.2
+     ],
+     "reason": "Low irregular cover makes the exact stem location ambiguous."
+    }
+   ]
+  },
+  {
+   "window": "gully",
+   "review": "The diagonal linear mark is a ditch. The round June crown is distinct from its westward shadow; the fairway is open.",
+   "crowns": [
+    {
+     "at": [
+      37.4,
+      5.8
+     ],
+     "stratum": "isolated",
+     "type": "broadleaf",
+     "note": "Isolated rounded tree beside a diagonal ditch. Bare branching in April and one round leafy crown with a separate June shadow."
+    }
+   ],
+   "ambiguous": []
+  },
+  {
+   "window": "east-canopy",
+   "review": "A curving road passes beside, and in places below, the wooded edge. High returns are tied to the crowns, with separate ground showing in the arc of road.",
+   "crowns": [
+    {
+     "at": [
+      7,
+      34.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      11.3,
+      36.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      15.2,
+      33.6
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      19.9,
+      37
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      22,
+      30.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      28.9,
+      29.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      30.7,
+      31.9
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      27.2,
+      37.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      37.6,
+      32.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      39.9,
+      28.5
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      35.8,
+      22.4
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      36.3,
+      15.2
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      39.5,
+      16.3
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      32.5,
+      3.8
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      29,
+      0.4
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      22.7,
+      1.1
+     ],
+     "stratum": "edge",
+     "type": "broadleaf",
+     "note": "Laser lobe with bare crown or bare branches in April, green/ruby canopy visible in June. The road opening helps separate tree centres from shadows."
+    },
+    {
+     "at": [
+      0.5,
+      26.8
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      0.9,
+      23
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      6.8,
+      10.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      11.6,
+      3.7
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      15.2,
+      12.4
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      18.4,
+      16.3
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      18.3,
+      5.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      4.4,
+      -2.5
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      17.7,
+      29.1
+     ],
+     "stratum": "edge",
+     "type": "conifer",
+     "note": "Distinct raised canopy and persistent evergreen crown signature in April natural colour and infrared."
+    },
+    {
+     "at": [
+      20.4,
+      20.2
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Minor lobe, uncertain type, or a partial crown on the margin."
+    },
+    {
+     "at": [
+      31.7,
+      9.3
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Minor lobe, uncertain type, or a partial crown on the margin."
+    },
+    {
+     "at": [
+      28,
+      11.3
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Minor lobe, uncertain type, or a partial crown on the margin."
+    },
+    {
+     "at": [
+      40.6,
+      5.7
+     ],
+     "stratum": "edge",
+     "type": "unknown",
+     "note": "Minor lobe, uncertain type, or a partial crown on the margin."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      10.5,
+      27,
+      15.3,
+      29
+     ],
+     "reason": "Dense continuous foliage overlaps a smaller 2021 return. Individual centre is uncertain."
+    }
+   ]
+  },
+  {
+   "window": "practice-yard",
+   "review": "Negative work yard. Low rectangular laser returns align with trailers and containers in both campaigns; long dark adjacent marks are their cast shadows. Grass and paths occupy the north.",
+   "crowns": [],
+   "ambiguous": []
+  },
+  {
+   "window": "open-tee",
+   "review": "Open April field and path. June growth is strongly vegetated; the orthophoto alone does not establish a tree above the 3 m minimum.",
+   "crowns": [],
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      18,
+      23,
+      32
+     ],
+     "reason": "June vegetation varies considerably from April, with neither a separable crown centre, convincing cast shadow nor supporting laser height."
+    },
+    {
+     "box": [
+      12,
+      5,
+      24,
+      16
+     ],
+     "reason": "Distinct vegetation patch in June without survey height or separable tree silhouette."
+    }
+   ]
+  },
+  {
+   "window": "closed-eighth",
+   "review": "Standing and relatively tight evergreen cover on the eighth. The orange/brown marks between crowns do not each indicate an additional tree.",
+   "crowns": [
+    {
+     "at": [
+      3.2,
+      34.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      8.3,
+      34.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      13.2,
+      35.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      18.2,
+      33.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      23.6,
+      34.1
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      30.4,
+      34.7
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      5.3,
+      28.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      11.3,
+      29.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      16.4,
+      29.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      21.5,
+      27.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      26.8,
+      28.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      32.5,
+      23.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      1.8,
+      24.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      7,
+      23.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      11.2,
+      22.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      18.2,
+      21.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      23.2,
+      21.3
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      1.8,
+      17.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      10.6,
+      17.9
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      19.9,
+      17.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      15.4,
+      10.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      7.2,
+      10.5
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      3.4,
+      12.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      23.3,
+      12.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      31.8,
+      11.8
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      2.5,
+      5.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      12.4,
+      6.4
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      20.7,
+      4.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      25.8,
+      6.2
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      32.2,
+      6.6
+     ],
+     "stratum": "closed",
+     "type": "conifer",
+     "note": "Persistent textured needle-bearing crown in the two campaigns with its own local height lobe. Internal laser bumps sharing one continuous crown are grouped."
+    },
+    {
+     "at": [
+      3.1,
+      -0.4
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly outside the plot or overlaps a stronger neighbour."
+    },
+    {
+     "at": [
+      35.3,
+      32.4
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly outside the plot or overlaps a stronger neighbour."
+    },
+    {
+     "at": [
+      35.9,
+      17.7
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly outside the plot or overlaps a stronger neighbour."
+    },
+    {
+     "at": [
+      28.7,
+      18.3
+     ],
+     "stratum": "closed",
+     "type": "unknown",
+     "note": "Crown partly outside the plot or overlaps a stronger neighbour."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      12,
+      12,
+      17.2,
+      14.4
+     ],
+     "reason": "Overhanging branches at small canopy break obscure any subordinate crown."
+    }
+   ]
+  },
+  {
+   "window": "meadow-copse",
+   "review": "The strong April and June central tree has a broad sunlit lobe in the laser. Exposed rock remains visible near the northern margin.",
+   "crowns": [
+    {
+     "at": [
+      13.2,
+      15.2
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      16.1,
+      17.8
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      8,
+      2.1
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      7.1,
+      -0.6
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      23.5,
+      9.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      28.6,
+      8.2
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      34,
+      17.4
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      28.6,
+      2.5
+     ],
+     "stratum": "group",
+     "type": "broadleaf",
+     "note": "Rounded summer crown at the small grassy/rocky knoll. Leafless April branches are discernible separately from their long shadows."
+    },
+    {
+     "at": [
+      1.1,
+      3.8
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "Compact evergreen crown with retained April CIR response and matching June vegetation."
+    },
+    {
+     "at": [
+      16.6,
+      6.6
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "Compact evergreen crown with retained April CIR response and matching June vegetation."
+    },
+    {
+     "at": [
+      23.9,
+      18.4
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "Compact evergreen crown with retained April CIR response and matching June vegetation."
+    },
+    {
+     "at": [
+      23.4,
+      1.3
+     ],
+     "stratum": "group",
+     "type": "conifer",
+     "note": "Compact evergreen crown with retained April CIR response and matching June vegetation."
+    }
+   ],
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      23,
+      17,
+      34
+     ],
+     "reason": "New/lower woody vegetation in June in grass and exposed rock. The leaf-off laser does not resolve stems or heights in this part of the copse."
+    }
+   ]
+  },
+  {
+   "window": "f01",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (106 m2), 3 ambiguity boxes, one verified opening.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      24,
+      36,
+      26,
+      37
+     ],
+     "reason": "a piece of 2 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      12,
+      34.5,
+      20,
+      40
+     ],
+     "reason": "reader 1: pale grey-green lumpy patch with white specks in June 2025 (grey-pink in infrared), dry grass in April 2021 and nothing in the laser: a low thicket in flower, a brush heap or stones; cannot tell whether it is a bush of 2 m, nor whether it touches the crowns beside it"
+    },
+    {
+     "box": [
+      13.5,
+      35.5,
+      21,
+      40.5
+     ],
+     "reason": "reader 2: pale grey mottled patch north-west of the conifer in June 2025, partly in the conifer's shadow: reads as a heap of stones or cut brush, but low grey-leaved bushes cannot be ruled out; no laser top there in 2021"
+    }
+   ]
+  },
+  {
+   "window": "f02",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 2 agreed canopy outlines (115 m2), 3 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: small dense conifer (juniper or young spruce, about 6 m) north of the road; green in April 2021; in June 2025 its grey-green crown sits at about [9.5, 30.5] with a solid shadow 7 m long to the west-north-west; grass and road all round Reader 2: small evergreen (juniper-like) about 6 m, alone in grass north of the road; green in April 2021, in June 2025 its crown is dark grey-green and hard to see but its 8 m shadow to the west-north-west shows it still stands"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      10,
+      13,
+      11,
+      14
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      16,
+      0,
+      19.5,
+      5
+     ],
+     "reason": "reader 1: deep shadow in June 2025 where the broadleaf half meets the conifer half; the laser shows a bridge of crown here but the photo cannot show whether the crowns still touch or a narrow gap of ground separates two clumps"
+    },
+    {
+     "box": [
+      15.5,
+      0.5,
+      19.5,
+      6.5
+     ],
+     "reason": "reader 2: join between the broadleaf bushes (5, 6, 9) and the evergreen clump (4, 7, 8) lies in shadow in 2025; the laser shows a low saddle joining them, read as touching"
+    }
+   ]
+  },
+  {
+   "window": "f03",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 1 only reader 1 and 1 only reader 2 (not scored), 0 agreed canopy outlines (0 m2), 9 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: in the west margin: small dark compact bush about 3 m wide beside the rock, probably a juniper; dark in both June 2025 pictures with its shadow to the west, hidden in the big trees' shadow in April 2021 Reader 2: small dense bush or tree (3.7 m in 2021) on the rock in the west margin, dull grey-pink in 2025 infrared with its own shadow to the west; probably juniper; outside the square"
+    },
+    {
+     "at": [
+      8.5,
+      27
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Reader 1 only; not scored. bush about 2.5 m wide just north-east of the tree group, bright red in the 2025 infrared with a short shadow on its west side; only two low unnumbered laser specks here in 2021, so its height (about 2 m?) is uncertain; rock shows between it and the group"
+    },
+    {
+     "from": [
+      4,
+      5
+     ],
+     "type": "conifer",
+     "stratum": "edge",
+     "note": "Reader 2 only; not scored. wide grey-green crown about 11 m across on the rock knoll (laser lobe dE -2..10.5, dN 9.5..20); lit east flank seen as a grey-green veil in June 2025, shaded top dark red in infrared, long dark shadow to the west-north-west; green in April 2021 so read as a pine, type not certain"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      9,
+      12,
+      26
+     ],
+     "reason": "a canopy piece of 136 m2 the two readers' lines do not agree on (shares 1.00 and 0.00)"
+    },
+    {
+     "box": [
+      15,
+      0,
+      16,
+      1
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      6.5,
+      25,
+      10.5,
+      29
+     ],
+     "reason": "a single tree only reader 1 gave"
+    },
+    {
+     "box": [
+      4.25,
+      15.25,
+      8.25,
+      19.25
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      35.5,
+      20.5,
+      39.5,
+      25
+     ],
+     "reason": "reader 1: round bright-red clump about 3 m wide in the 2025 infrared where April 2021 shows a dark low thicket with no laser height; cannot tell whether it is a bush of 2 m or only tall herbs, no clear shadow"
+    },
+    {
+     "box": [
+      -1,
+      19.8,
+      8,
+      25.7
+     ],
+     "reason": "reader 2: tops 2 and 3: a dark conifer crown stood here in April 2021 (11.7 m, touching the tree of tops 4-5). In June 2025 no live crown shows at its place: its sunlit east half reads grey like the rock, the west half lies in the shadow of the southern tree, and the rock north-west of it is in full sun where its shadow should fall. Most likely felled or dead, but I cannot tell a removed tree from a bare dead one, nor fully rule out a crown displaced in the photo"
+    },
+    {
+     "box": [
+      5.5,
+      25.7,
+      11,
+      29.5
+     ],
+     "reason": "reader 2: bushes at the east edge of the rock: two low blobs in the 2021 laser (under 2 m, no top), leafy and larger in 2025 with a short shadow; cannot tell whether they reach 2 m"
+    },
+    {
+     "box": [
+      35,
+      19,
+      40,
+      25
+     ],
+     "reason": "reader 2: a low shrub patch in April 2021 (no laser top); in June 2025 a round bright-leaved blob about 2 m wide stands out of the meadow at about [38, 21.5]; height cannot be read, no clear shadow"
+    },
+    {
+     "box": [
+      41,
+      8,
+      46,
+      24
+     ],
+     "reason": "reader 2: east margin: bright round blobs and dark spots in the 2025 photos where the 2021 laser and photo show only grass; possibly young bushes grown since 2021, height unknown"
+    }
+   ]
+  },
+  {
+   "window": "f04",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 2 only reader 1 and 1 only reader 2 (not scored), 0 agreed canopy outlines (0 m2), 17 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      18
+     ],
+     "type": "broadleaf",
+     "stratum": "group",
+     "note": "Both readers. Reader 1: one large round crown about 10 m wide, bare twigs in April 2021, grey-green leaves in June 2025; shadow on every side (its own to the west-north-west, other trees' shadows north, east and south) Reader 2: one large round crown about 10-11 m wide, bare grey twigs in April 2021, grey-green and light pink in infrared in June 2025; ground or shadow on every side (its own long shadow to the west-north-west, bare ground to the south and south-east, shadow band of top 17 to the east)"
+    },
+    {
+     "from": [
+      6,
+      10
+     ],
+     "type": "unknown",
+     "stratum": "isolated",
+     "note": "Reader 1 only; not scored. clump of bushes about 4.5 by 6 m, some 4-5 m tall by its shadow to the west in 2025; bright (broadleaf-looking) in the 2025 infrared but dark and greenish in April 2021, where the end of top 18's shadow confuses it; the lush growth east of it looks low"
+    },
+    {
+     "from": [
+      15,
+      16
+     ],
+     "type": "unknown",
+     "stratum": "group",
+     "note": "Reader 1 only; not scored. bush clump about 4.5 by 6 m with a small bright broadleaf-looking crown at top 15 in 2025; looked green (evergreen) in April 2021; dry bare ground to the north, its own shadow to the west"
+    },
+    {
+     "at": [
+      32.5,
+      -3
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Reader 2 only; not scored. south margin: bright sunlit crown about 6 m wide in 2025 with its own shadow to the west; only a low unnumbered bush in the 2021 laser; may touch the shaded bushes just north of it"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      29,
+      10,
+      40
+     ],
+     "reason": "agreed canopy of 79 m2 with under 20 m of edge inside the window (15 m): no outline to judge"
+    },
+    {
+     "box": [
+      21,
+      35,
+      23,
+      38
+     ],
+     "reason": "a piece of 5 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      3,
+      24,
+      7,
+      28
+     ],
+     "reason": "a piece of 9 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      19.75,
+      34.75,
+      23.75,
+      38.75
+     ],
+     "reason": "a single tree only reader 1 gave"
+    },
+    {
+     "box": [
+      2.25,
+      24.75,
+      6.25,
+      28.75
+     ],
+     "reason": "a single tree only reader 1 gave"
+    },
+    {
+     "box": [
+      30.5,
+      -5,
+      34.5,
+      -1
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      25.5,
+      25.5,
+      40,
+      33.8
+     ],
+     "reason": "reader 1: deep shade of the tall trees to the east in June 2025: the clump of dense bushes the 2021 laser has at tops 11 and 14 (3-4 m) cannot be seen, standing or not; a brown patch with a white spot at about (37.5, 32.4) is not identified; the lit strip west of the shade (26-31 east) has pale rounded forms that may be young bushes or tall herbs"
+    },
+    {
+     "box": [
+      33.3,
+      38.2,
+      36,
+      40
+     ],
+     "reason": "reader 1: top 1: a pale grey lit spot about 1.5 m across in 2025 where the laser had a 3.8 m top; dead bush, stone or small structure, cannot tell"
+    },
+    {
+     "box": [
+      28.5,
+      0,
+      40,
+      12.5
+     ],
+     "reason": "reader 1: deep shadow of the tall trees in the south-east margin: a dark crown about 4 m wide shows at about (32, 6.5), where the 2021 laser had a low strip without a numbered top (evergreen in the April photo), and more dark shapes east and south of it that cannot be separated or typed"
+    },
+    {
+     "box": [
+      0,
+      7,
+      4.5,
+      13
+     ],
+     "reason": "reader 1: dense dark-green growth, vivid red in infrared, where April 2021 had only dry grass and the laser nothing; tall herbs or young scrub, height not readable"
+    },
+    {
+     "box": [
+      15,
+      11.5,
+      17.5,
+      14.5
+     ],
+     "reason": "reader 1: small round dark-green bush about 1.5 m across beside a patch of white flowers; mown grass there in April 2021; under or about 2 m, cannot tell"
+    },
+    {
+     "box": [
+      32,
+      26,
+      40.3,
+      33.2
+     ],
+     "reason": "reader 2: tops 11 and 14 (evergreen bushes about 4 m in 2021) lie in deep shadow of the east trees in June 2025; a sunlit brown-grey patch with a white dot at about [37, 32], without live leaves in infrared, sits on the north part of their 2021 laser blob: dead bush, bare rock or an object, cannot tell"
+    },
+    {
+     "box": [
+      33,
+      38.3,
+      36.5,
+      40
+     ],
+     "reason": "reader 2: top 1 was part of a dark evergreen clump in 2021; in June 2025 a pale grey patch without live leaves stands exactly there: dead bush, rock or cleared ground"
+    },
+    {
+     "box": [
+      29,
+      0,
+      37,
+      10.5
+     ],
+     "reason": "reader 2: low evergreen bushes without numbered tops (under 2 m in the 2021 laser) now show as dark crowns 3-4 m wide inside the deep shadow of tops 23/24; cannot tell their 2025 height nor whether they touch"
+    },
+    {
+     "box": [
+      8.5,
+      19,
+      15,
+      33
+     ],
+     "reason": "reader 2: dry grass and a ditch in April 2021 with no laser tops; in June 2025 dense lumpy bright growth: tall herbs or young bushes, height cannot be read"
+    },
+    {
+     "box": [
+      27.5,
+      32.5,
+      33,
+      40
+     ],
+     "reason": "reader 2: bank below the road: bare grass in 2021, lumpy light-green growth in 2025 right beside the bushes of top 6; tall herbs or young bushes, and partly in shadow of the top 7 clump"
+    },
+    {
+     "box": [
+      15,
+      8.5,
+      19,
+      15
+     ],
+     "reason": "reader 2: a whitish patch (flowers or stones) with a small round green crown beside it at about [16.5, 13] on what was mown grass in 2021; bush or herbs, cannot tell"
+    }
+   ]
+  },
+  {
+   "window": "f05",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 1 only reader 1 and 0 only reader 2 (not scored), 0 agreed canopy outlines (0 m2), 9 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      5
+     ],
+     "type": "conifer",
+     "stratum": "isolated",
+     "note": "Reader 1 only; not scored. margin, at the picture's south edge: bright red in the April 2021 infrared with a shadow to the NNW; in June 2025 a black patch lies WNW of it where its shadow would fall, so it seems to stand still. Crown itself mostly beyond the picture; not certain"
+    }
+   ],
+   "rejected": {
+    "2": "both readers: the tree of April 2021 no longer stands in June 2025",
+    "3": "both readers: the tree of April 2021 no longer stands in June 2025",
+    "4": "both readers: the tree of April 2021 no longer stands in June 2025"
+   },
+   "ambiguous": [
+    {
+     "box": [
+      32.75,
+      -7.25,
+      36.75,
+      -3.25
+     ],
+     "reason": "a single tree only reader 1 gave"
+    },
+    {
+     "box": [
+      7,
+      20,
+      12,
+      25.5
+     ],
+     "reason": "reader 1: round dense green clump about 4 m wide grown since April 2021 (bare ground then, no laser top), brightest red in the 2025 infrared; no clear shadow, so a bush of about 2 m or a stand of tall herbs: cannot tell height"
+    },
+    {
+     "box": [
+      13.5,
+      9.5,
+      18,
+      14.5
+     ],
+     "reason": "reader 1: round green clump about 4 m wide grown since 2021, no laser top and no clear shadow: bush or tall herbs"
+    },
+    {
+     "box": [
+      14,
+      1,
+      22,
+      9.5
+     ],
+     "reason": "reader 1: dense dark-green mass grown since 2021, darker on its west side (possibly a short shadow): young scrub or tall herbs, height unknown"
+    },
+    {
+     "box": [
+      25,
+      15.5,
+      33,
+      23
+     ],
+     "reason": "reader 1: darkest patches of the window in June 2025 (dark maroon in infrared): shadow of scrub about 2 m, a dense dark clump or a wet hollow; nothing there in 2021"
+    },
+    {
+     "box": [
+      14,
+      34.5,
+      21,
+      40
+     ],
+     "reason": "reader 1: bright red, dense patch in the 2025 infrared at the north side, grown since 2021: scrub or tall herbs, height unknown"
+    },
+    {
+     "box": [
+      10,
+      25,
+      40,
+      40
+     ],
+     "reason": "reader 2: dark green, finely mottled growth in June 2025 where the April 2021 laser found nothing of 2 m and the 2021 photo shows grey-purple dead stalks or twigs; it may be tall herbs and tussocks or young broadleaf scrub that has passed 2 m since; no separate crown and no cast shadow can be made out"
+    },
+    {
+     "box": [
+      26,
+      13,
+      40,
+      25
+     ],
+     "reason": "reader 2: a very dark round patch at about [29-33, 18-23] and a dark mass on the east side [36-40, 15-22], dark in infrared too: either shadows of bushes grown since 2021 or a wet hollow among lush herbs; nothing of 2 m here in the laser"
+    },
+    {
+     "box": [
+      14,
+      15,
+      23,
+      19
+     ],
+     "reason": "reader 2: two small dark spots just north-west of tops 2-4; could be the shadow of a small bush or remnant beside the vanished conifer, or only dark low growth"
+    }
+   ]
+  },
+  {
+   "window": "f06",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 1 only reader 2 (not scored), 0 agreed canopy outlines (0 m2), 6 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "at": [
+      4.5,
+      20
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Reader 2 only; not scored. one round crown about 5 m wide at the field edge with a 6 m shadow to the west-north-west in 2025; a small bare sapling with its own shadow in April 2021 (low unnumbered blob in the laser); field to the north, its shadow to the west, a dark rim between it and the bank scrub to the east and south"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      17,
+      9,
+      18,
+      10
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      26,
+      6,
+      34,
+      10
+     ],
+     "reason": "a piece of 19 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      2.5,
+      18,
+      6.5,
+      22
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      34,
+      10,
+      40,
+      19.5
+     ],
+     "reason": "reader 1: mosaic of small dark crowns, grey sparse growth (grey-mauve in the 2025 infrared) and white bare patches of 2-3 m; nothing here in the 2021 laser, and I cannot draw the gaps or tell which clumps reach 2 m"
+    },
+    {
+     "box": [
+      36.5,
+      9.5,
+      40,
+      18.2
+     ],
+     "reason": "reader 2: mottled pale ground with scattered small growth in June 2025, bare in 2021 and no laser tops: low plants or a few small bushes, height cannot be read"
+    },
+    {
+     "box": [
+      17.8,
+      7,
+      24.3,
+      10.6
+     ],
+     "reason": "reader 2: shore strip in the deep shadow of the bush clump of tops 2-6 in June 2025; cannot see whether bushes stand in it"
+    }
+   ]
+  },
+  {
+   "window": "f07",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (106 m2), 16 ambiguity boxes.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      0,
+      32,
+      10,
+      40
+     ],
+     "reason": "agreed canopy of 52 m2 with under 20 m of edge inside the window (17 m): no outline to judge"
+    },
+    {
+     "box": [
+      38,
+      36,
+      40,
+      40
+     ],
+     "reason": "a piece of 6 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      0,
+      14,
+      15,
+      30
+     ],
+     "reason": "a canopy piece of 103 m2 the two readers' lines do not agree on (shares 0.80 and 1.00)"
+    },
+    {
+     "box": [
+      3,
+      13,
+      7,
+      15
+     ],
+     "reason": "a piece of 6 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      16,
+      9,
+      17,
+      10
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      20,
+      9,
+      21,
+      10
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      0,
+      0,
+      8,
+      8
+     ],
+     "reason": "agreed canopy of 38 m2 with under 20 m of edge inside the window (9 m): no outline to judge"
+    },
+    {
+     "box": [
+      25,
+      0,
+      26,
+      1
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      8.5,
+      25.5,
+      16,
+      31.5
+     ],
+     "reason": "reader 1: tops 25 and 27 (bare broadleaves of 14 and 12 m in 2021): in June 2025 their places lie in a dark band beside a patch of grey dead twigs and one short white stem; cannot tell whether both still stand or one has come down"
+    },
+    {
+     "box": [
+      14.5,
+      31.5,
+      33,
+      40
+     ],
+     "reason": "reader 1: ground clear-felled shortly before April 2021 (bare, with slash and fresh stumps, nothing in the laser but the bank bush of top 19); in June 2025 it is dense young leafy growth between bare pale patches. The shadows it throws on the bare patches suggest about 1 to 2.5 m: cannot tell which of it is bush of 2 m or more, nor whether top 19 still stands"
+    },
+    {
+     "box": [
+      16.5,
+      19,
+      30.5,
+      31.5
+     ],
+     "reason": "reader 1: the same young growth on the felled ground, height not readable; holds top 35 (a single 17 m laser point, a thin bare stem with a long thin shadow in 2021) for which no crown can be found in 2025, and a low evergreen bush by the stream bank"
+    },
+    {
+     "box": [
+      24,
+      1.5,
+      37,
+      19
+     ],
+     "reason": "reader 1: the same young growth on the felled ground with a bare strip and a bare patch in it; height not readable (about 1 to 2.5 m by its shadows)"
+    },
+    {
+     "box": [
+      33,
+      19,
+      38.5,
+      24
+     ],
+     "reason": "reader 1: bank bushes of tops 36 and 39 (2.5 and 3.4 m in 2021): June 2025 shows pale stones and patchy green at the water's edge; cannot tell whether the bushes stand"
+    },
+    {
+     "box": [
+      37.5,
+      24.5,
+      40,
+      31.5
+     ],
+     "reason": "reader 1: tops 23 and 28, bushes of 6 to 7 m on the far bank in 2021: in June 2025 that bank is part green, part bare and pale at the picture's scale; cannot tell whether both stand or whether they touch the trees of the east margin"
+    },
+    {
+     "box": [
+      36,
+      27.5,
+      40,
+      33.5
+     ],
+     "reason": "reader 2: east bank at top 23 (6 m leafless tree in 2021): green in June 2025, but I cannot tell whether it is that tree still standing or low bank growth; no shadow falls where one could be read"
+    },
+    {
+     "box": [
+      33.5,
+      34,
+      37,
+      40
+     ],
+     "reason": "reader 2: east bank strip between the stream and the tall north-east clump: bare in the 2021 laser, green in 2025, and mostly hidden behind the leaning tall crowns"
+    }
+   ]
+  },
+  {
+   "window": "f08",
+   "review": "Two independent blind readings joined by rule: 2 single trees both readers gave, 0 only reader 1 and 3 only reader 2 (not scored), 1 agreed canopy outlines (59 m2), 11 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      1
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: leafy bush or small tree in the north margin at the pond's north-west shore; its crown is cut by the picture's edge, so I cannot see all round it Reader 2: north margin, north-west bank: crown about 7 m wide in 2025, runs out of the picture to the north"
+    },
+    {
+     "at": [
+      41.5,
+      36
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: bush just outside the east side, crown about 3 by 4.5 m reaching the window's edge at dE 40; a low laser blob (under 2 m) in 2021, in 2025 a lit crown with a shadow about 3.5 m long, so now about 2.5 m; in the margin Reader 2: east margin: sunlit leafy crown about 4 by 6 m in 2025 where the laser had a sapling under 2 m; stands in deep shadow, so its outline is uncertain"
+    },
+    {
+     "from": [
+      6
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Reader 2 only; not scored. pale grey-green willow on the south bank of the pond, bare twigs in April 2021 (3.2 m), by 2025 a crown about 6 m wide with a long shadow on the water; water, shadow and grass round it except at its south-west corner, where it comes within a metre of the tree in the south margin"
+    },
+    {
+     "at": [
+      18,
+      -2.5
+     ],
+     "type": "broadleaf",
+     "stratum": "isolated",
+     "note": "Reader 2 only; not scored. south margin: pale willow like top 6, a bush under 2 m in 2021 (laser blob without a numbered top), by 2025 a crown about 7 m wide whose north edge reaches the square"
+    },
+    {
+     "at": [
+      35.7,
+      -2
+     ],
+     "type": "conifer",
+     "stratum": "isolated",
+     "note": "Reader 2 only; not scored. south margin: small dark evergreen bush or young conifer, green in April 2021 (laser blob without a numbered top), still casting a shadow in 2025"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      21.25,
+      1.25,
+      25.25,
+      5.25
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      16,
+      -4.5,
+      20,
+      -0.5
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      33.7,
+      -4,
+      37.7,
+      0
+     ],
+     "reason": "a single tree only reader 2 gave"
+    },
+    {
+     "box": [
+      24,
+      16,
+      28.5,
+      20.5
+     ],
+     "reason": "reader 1: green plant patch about 3.5 m across standing in the water in June 2025, nothing there in 2021 (laser or photo); no shadow can be seen on the dark water, so I cannot tell whether it is low water plants, a planted raft or a bush of 2 m"
+    },
+    {
+     "box": [
+      1,
+      29,
+      6,
+      34.5
+     ],
+     "reason": "reader 1: round green bush about 3.5 m across on the west shore in June 2025, reeds only in 2021 and no laser top; it has a shaded side but only a short shadow, so I cannot settle whether it reaches 2 m"
+    },
+    {
+     "box": [
+      20.5,
+      0,
+      23,
+      2.5
+     ],
+     "reason": "reader 1: the point where the crown of top 6 meets the willow in the south margin; in colour and infrared they look joined, but the contact is one or two pixels wide and a narrow gap cannot be ruled out (top 6 would then be a single)"
+    },
+    {
+     "box": [
+      34,
+      23,
+      40,
+      33.5
+     ],
+     "reason": "reader 1: deep shadow in June 2025 thrown by tall trees east of the picture; the 2021 laser and photo show only grass and reeds here, but new bushes under the shadow could not be seen"
+    },
+    {
+     "box": [
+      24,
+      16,
+      28.5,
+      20.5
+     ],
+     "reason": "reader 2: leafy green patch about 3.5 m across standing in the water in June 2025, nothing there in 2021 and no laser top: floating or emergent water plants, or a young willow on a shoal; no shadow can be made out on the dark water"
+    },
+    {
+     "box": [
+      1,
+      29,
+      6,
+      34.5
+     ],
+     "reason": "reader 2: rounded dark green clump about 4 m wide on the west bank in June 2025, not there in April 2021 (no laser height): a young bush or only tall herbs; no clear shadow, so its height cannot be settled"
+    },
+    {
+     "box": [
+      20,
+      -1,
+      23,
+      2.5
+     ],
+     "reason": "reader 2: the crowns of top 6's willow and of the willow in the south margin come within about a metre of each other here; cannot tell whether they touch or a strip of bank lies between them"
+    },
+    {
+     "box": [
+      37.5,
+      30,
+      40,
+      40
+     ],
+     "reason": "reader 2: deep shadow on the east bank in June 2025 beside a young tree in the east margin (about [41, 36]); cannot tell how far its crown reaches into the square"
+    }
+   ]
+  },
+  {
+   "window": "f09",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (34 m2), 0 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "at": [
+      -2,
+      14.8
+     ],
+     "type": "unknown",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: in the west margin: small dark bush (juniper-like) about 2 m, black blob with its shadow in both photos (shadow north-north-west in 2021, west in 2025); only a low unnumbered laser speck, so about 2 m at most Reader 2: west margin, outside the window: one small dark bush (juniper-like) with a short shadow in both photos, about 2 m at most; the laser shows it under the top threshold"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": []
+  },
+  {
+   "window": "f10",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (55 m2), 2 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "at": [
+      10.3,
+      41.5
+     ],
+     "type": "unknown",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: small tree or bush in the north margin, about 2.5 m across with a 3-4 m shadow in June 2025; the laser shows it low, without a numbered top, and April 2021 a narrow solid shadow; outside the window Reader 2: small tree or bush in the north margin, a low laser blob without a number; dark shadow beside it in both years (about 3 m long in 2025, so roughly 2-3 m tall), leafy in June 2025; outside the square"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      26,
+      30,
+      27,
+      31
+     ],
+     "reason": "a piece of 1 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      27,
+      18.5,
+      35,
+      23.5
+     ],
+     "reason": "reader 2: just south of the group: a strip of dark purple-brown stems in April 2021 (no laser top, under 2 m) is lush bright-leaved growth in June 2025; could be young willow or other shrubs now over 2 m and joined to the group, or only tall herbs; no clear shadow to decide"
+    }
+   ]
+  },
+  {
+   "window": "f11",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (287 m2), 5 ambiguity boxes, one verified opening.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      33,
+      29,
+      40,
+      37
+     ],
+     "reason": "agreed canopy of 30 m2 with under 20 m of edge inside the window (16 m): no outline to judge"
+    },
+    {
+     "box": [
+      34,
+      23,
+      36,
+      24
+     ],
+     "reason": "a piece of 2 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      30.5,
+      13,
+      40,
+      30.5
+     ],
+     "reason": "reader 1: deep shade in June 2025 (shadow of the taller wood to the east-south-east) and in shadow in April 2021 too: cannot see whether the low bushes of tops 8, 9, 12 and 13 (3 to 6 m in 2021) still stand, nor whether the gaps the laser had here (about 31-36 E, 14-20 N) have closed. A pale sunlit patch at about 35.5-40 E, 27.5-31.5 N looks like bare ground or rock, not crown."
+    },
+    {
+     "box": [
+      31,
+      26,
+      37.5,
+      30
+     ],
+     "reason": "reader 2: tops 8 and 9: low growth (about 3 m in the 2021 laser) lying in deep shade in both photos; I could not see whether it still stands in June 2025 or how it joins its neighbours, and have left it inside the canopy line as the laser shows it"
+    },
+    {
+     "box": [
+      4,
+      3.5,
+      8,
+      7.5
+     ],
+     "reason": "reader 2: a small low blob in the 2021 laser (under 2 m, no number) on the open ground west of the road; in June 2025 it lies in the deep shadow of the wood and cannot be read, so whether a bush of 2 m or more stands there now is not settled"
+    }
+   ]
+  },
+  {
+   "window": "f12",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 3 agreed canopy outlines (746 m2), 10 ambiguity boxes.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      39,
+      16,
+      40,
+      20
+     ],
+     "reason": "a piece of 4 m2 inside a reader's line, too small to judge as canopy"
+    },
+    {
+     "box": [
+      6.5,
+      31.5,
+      10,
+      37.5
+     ],
+     "reason": "reader 1: tops 6, 9, 10: a tall leafless broadleaf (13-14 m, with a clear trunk shadow) stood here in April 2021; in June 2025 there is no sunlit leafy crown where it should show, only the shadow of the tree at top 11; felled, fallen or dead and still standing, cannot tell"
+    },
+    {
+     "box": [
+      23.5,
+      35.5,
+      28.5,
+      40
+     ],
+     "reason": "reader 1: brown and grey patch (dead wood or bare ground, grey-green in infrared) partly lit inside the shadow west of the conifer at top 8, where the 2021 laser has the west lobe of that crown; a dead or fallen tree or open ground, cannot tell"
+    },
+    {
+     "box": [
+      29.5,
+      19.5,
+      37.5,
+      24.5
+     ],
+     "reason": "reader 1: low scrub of 2021 (leafless bushes, 2-5 m by the laser, no numbered top) lies in the deep shadow of the tree at top 25 in June 2025; cannot see whether or how far it stands"
+    },
+    {
+     "box": [
+      20,
+      24.5,
+      25.5,
+      27.5
+     ],
+     "reason": "reader 1: a small dense shadow about 3 m long in the glade with something about 1.5 m wide at its east end near (24.2, 25.6), nothing there in 2021: a young tree or bush of about 2 m, or a small structure such as a hunting stand or feeder"
+    },
+    {
+     "box": [
+      5.5,
+      31,
+      10.5,
+      36.5
+     ],
+     "reason": "reader 2: tops 9 and 10 (tall bare broadleaf in 2021) sit at the edge of a dark gap between the lit crowns of top 5, top 4/6 and top 11 in June 2025; cannot tell whether these stems still stand in the shade of top 11 or are gone"
+    },
+    {
+     "box": [
+      33.5,
+      24.5,
+      40,
+      30.5
+     ],
+     "reason": "reader 2: tops 14 and 17 were one wide evergreen crown in 2021; in June 2025 the place is a dark band whose shape fits the shadow of the small conifer at top 18 falling on ground, with no lit crown where one is expected; leaning to gone but cannot settle it"
+    },
+    {
+     "box": [
+      20,
+      24,
+      25.5,
+      27.5
+     ],
+     "reason": "reader 2: new in 2025: a dark blob about 2.7 m long with a brighter green spot at its east end, nothing there in the 2021 photo or the laser; probably a bush or sapling of about 2 m with its shadow, but could be an object or an animal"
+    },
+    {
+     "box": [
+      17.5,
+      33.5,
+      20.5,
+      37.5
+     ],
+     "reason": "reader 2: the laser shows a low thing here in 2021 (under the top threshold); in 2025 it cannot be told from the herbs beside the crown of top 11, may now be a bush over 2 m"
+    },
+    {
+     "box": [
+      36,
+      17,
+      40,
+      24
+     ],
+     "reason": "reader 2: in the shadow of the tree at top 25 in 2025; the 2021 laser shows only a 1.5-2 m gap between the north-east group and the clump round top 25, cannot tell whether the crowns now touch or whether the strip of open ground at 28-38 E, 17-20 N still runs through"
+    }
+   ]
+  },
+  {
+   "window": "f13",
+   "review": "Two independent blind readings joined by rule: 1 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (100 m2), 2 ambiguity boxes, one verified opening.",
+   "crowns": [
+    {
+     "from": [
+      1
+     ],
+     "type": "conifer",
+     "stratum": "isolated",
+     "note": "Both readers. Reader 1: margin, north-west: evergreen in April 2021 (dark green, bright red in infrared), 5 m, crown about 5.5 m wide, 5 m clear of the group in the laser. In June 2025 a round grey-green crown of the same size stands west of the group with the group's shadow between them; the photo shows it about 4 m SSE of the top, at [1.5-7, 36-40.5], as it shows everything else displaced Reader 2: margin tree north-west of the square: dense evergreen crown in April 2021 (red in infrared, 5 m), a round grey-green crown about 5 m wide in June 2025 with shadow and the ditch round it; probably a young pine"
+    }
+   ],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      1,
+      35.5,
+      7.5,
+      40
+     ],
+     "reason": "reader 1: the June 2025 photo shows a round crown here where the 2021 laser and photo have bare ground; I read it as the crown of top 1 (true place about [0-5.5, 40.5-45], in the margin) shown about 4 m SSE, because the group and the ditch line are displaced the same way in this photo. If the photo were in place it would be a new single tree at about [4.2, 38.3]"
+    },
+    {
+     "box": [
+      0,
+      34,
+      9,
+      37.5
+     ],
+     "reason": "reader 2: lumpy green growth on the south bank of the ditch, partly inside the clump's long shadow in 2025: tall herbs or reed most likely, low bushes cannot be excluded; nothing of 2 m here in the 2021 laser"
+    }
+   ]
+  },
+  {
+   "window": "f14",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (1437 m2), 7 ambiguity boxes.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      19.5,
+      35,
+      24,
+      40
+     ],
+     "reason": "reader 1: top 20 (13 m) lies in deep shadow in both photos; the laser shows a real crown and I see no lit ground, but the tree itself cannot be seen in June 2025"
+    },
+    {
+     "box": [
+      20.5,
+      3.5,
+      24,
+      6.5
+     ],
+     "reason": "reader 1: top 89 (8 m) at the head of the south gap lies in deep shadow in June 2025; cannot see whether this small tree still stands or whether it touches the crowns north of it"
+    },
+    {
+     "box": [
+      28,
+      9,
+      31.5,
+      12.5
+     ],
+     "reason": "reader 1: top 79 (11 m, a bare broadleaf in April 2021) is in the shadow of the taller tree at top 76 in June 2025, with small gaps beside it; cannot see its crown"
+    },
+    {
+     "box": [
+      35,
+      23.5,
+      39,
+      27
+     ],
+     "reason": "reader 1: a small lit green spot in the shaded north-east gap in June 2025 where the 2021 laser has only low growth under 2 m; it may be a young tree that has grown past 2 m or a sun fleck on low vegetation"
+    },
+    {
+     "box": [
+      19.5,
+      35.5,
+      23.5,
+      40
+     ],
+     "reason": "reader 2: top 20 (13 m in the laser) lies in deep shadow in both photos; drawn as canopy on the laser's evidence, but the photos do not show whether its crown still stands"
+    },
+    {
+     "box": [
+      1.5,
+      18.5,
+      5.5,
+      22.5
+     ],
+     "reason": "reader 2: the tallest top of the west side, 58, sits on a dark patch in June 2025 and in April 2021: a dark spruce crown or a hole between crowns, the photos do not settle it; drawn as canopy on the laser's evidence"
+    },
+    {
+     "box": [
+      35.5,
+      23.5,
+      39,
+      26.5
+     ],
+     "reason": "reader 2: a small pale blob in the east glade in June 2025 over a low unnumbered blob in the laser: young tree, bush, rock or dead wood"
+    }
+   ]
+  },
+  {
+   "window": "f15",
+   "review": "Two independent blind readings joined by rule: 0 single trees both readers gave, 0 only reader 1 and 0 only reader 2 (not scored), 1 agreed canopy outlines (1200 m2), 2 ambiguity boxes.",
+   "crowns": [],
+   "rejected": {},
+   "ambiguous": [
+    {
+     "box": [
+      19,
+      11,
+      23.5,
+      16
+     ],
+     "reason": "reader 1: top 45: brownish patch in the 2025 colour photo that is grey-blue in the infrared, with a pale streak running west from it; brownish in April 2021 as well; a dead tree still standing or one that has fallen, cannot tell"
+    },
+    {
+     "box": [
+      7,
+      24.5,
+      17.5,
+      27.5
+     ],
+     "reason": "reader 1: the clearing lies in deep shadow in June 2025; in April 2021 its sunlit ground shows many small dark bushes or saplings with no laser height; cannot tell whether any has reached 2 m"
+    }
+   ]
+  }
+ ],
+ "woodlandQualification": {
+  "path": "geo_data/course-v2/tjusta/vegetation/review-2026-12-06/woodland-qualification-r3.json",
+  "sha256": "31ebc2c8b7120fe9b6832583a6f5f9372c29bbfcd28aa0d75638dc706cf4ecc1"
+ }
+}

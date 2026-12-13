@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "ground": "tjusta",
+  "hole": 8,
+  "archive": "829e0e15d57d-cZFqKg",
+  "servedPackSha256": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+  "reviewedGroundSha256": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+  "sourcePanelSha256": "e21e073d0703384ea60c7991b4b28c2ff01a588a2f4f6b202052fda2e93bdc1e",
+  "sourceReviewSha256": "798e4cc393d9f731e34be766e57cc2f6b643f4ecb29746e22becd1f27c7de243",
+  "flightWindows": [
+    {
+      "id": "course-2019",
+      "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5",
+      "captureUTCDates": [
+        "2019-07-20"
+      ],
+      "nativePixelM": 0.25
+    },
+    {
+      "id": "overview-2021",
+      "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35",
+      "captureUTCDates": [
+        "2021-04-18"
+      ],
+      "nativePixelM": 0.32
+    },
+    {
+      "id": "course-2023",
+      "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60",
+      "captureUTCDates": [
+        "2023-05-10"
+      ],
+      "nativePixelM": 0.25
+    },
+    {
+      "id": "overview-2025",
+      "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36",
+      "captureUTCDates": [
+        "2025-06-14"
+      ],
+      "nativePixelM": 0.32
+    },
+    {
+      "id": "mid-w-2025",
+      "sha256": "48edbea849d5986d47b06d361daba8faa557691923fcbb8e6ebf5899c20b52e3",
+      "captureUTCDates": [
+        "2025-06-14"
+      ],
+      "nativePixelM": 0.16
+    },
+    {
+      "id": "mid-e-2025",
+      "sha256": "075980abc0201eb6cee3804d8f95956b22324fb86d696237b96c3d62873cdf06",
+      "captureUTCDates": [
+        "2025-06-14"
+      ],
+      "nativePixelM": 0.16
+    }
+  ],
+  "grid": "EPSG:3006",
+  "originalWay": "w293867826",
+  "originalWayLengthM": 264.108,
+  "originalWayCoordinates": [
+    [
+      669154.85,
+      6610602.6
+    ],
+    [
+      669240.73,
+      6610675.19
+    ],
+    [
+      669256.98,
+      6610691.36
+    ],
+    [
+      669272.53,
+      6610783.48
+    ],
+    [
+      669283.34,
+      6610792.45
+    ],
+    [
+      669304.04,
+      6610797.32
+    ]
+  ],
+  "officialPanelExtentEPSG3006": [
+    669019.94,
+    6610594.12,
+    669432,
+    6610781.3
+  ],
+  "sampling": "0.2 m spacing along the original way and across a +/-9 m strip. Left normal is (-dNorth, dEast) using a +/-0.5 m central tangent. Bilinear native pixel-centre RGBI. June uses the published overview followed by both mid-course windows at their native resolution.",
+  "photoOverlay": {
+    "physicalSizePx": [
+      1440,
+      367
+    ],
+    "sourceSide": "left",
+    "annotationSide": "right",
+    "annotationObjectColours": {
+      "water": "#409dff",
+      "drainageContext": "#b79774"
+    },
+    "nativeMeasuredBlueStationM": [
+      [
+        0.0,
+        79.4
+      ],
+      [
+        141.0,
+        225.6
+      ]
+    ],
+    "exactColourMethod": "Test any exact blue pixel in a 5 by 5 native-pixel box around each projected 0.2 m way station, two pixels inside the frame. The first 225.6 m of the way meets that margin.",
+    "centralLengthWithoutAnyBlueM": 61.6,
+    "drawnFeatureInventory": [
+      {
+        "id": "w293867826",
+        "role": "blue centerline",
+        "sourceWayM": [
+          0,
+          78.49
+        ],
+        "inPanelGeometryM": 78.49
+      },
+      {
+        "id": "eighth-grassed-crossing",
+        "role": "tan contextual centerline",
+        "sourceWayM": [
+          78.49,
+          126
+        ],
+        "inPanelGeometryM": 47.51
+      },
+      {
+        "id": "eighth-vegetated-channel",
+        "role": "tan outline of measured vegetated bed",
+        "sourceWayM": [
+          126,
+          142
+        ],
+        "inPanelPerimeterM": 39.25
+      },
+      {
+        "id": "w293867826-from-142",
+        "role": "blue centerline",
+        "sourceWayM": [
+          142,
+          264.11
+        ],
+        "inPanelGeometryM": 84.59
+      }
+    ]
+  },
+  "spectralControls": [
+    {
+      "wayStationM": 50,
+      "leftNormalM": 0,
+      "easting": 669193.04,
+      "northing": 6610634.88,
+      "NIR_2019_2021_2023_2025": [
+        146,
+        73,
+        85,
+        91
+      ]
+    },
+    {
+      "wayStationM": 70,
+      "leftNormalM": 0,
+      "easting": 669208.31,
+      "northing": 6610647.79,
+      "NIR_2019_2021_2023_2025": [
+        159,
+        103,
+        79,
+        107
+      ]
+    },
+    {
+      "wayStationM": 85,
+      "leftNormalM": 0,
+      "easting": 669219.77,
+      "northing": 6610657.47,
+      "NIR_2019_2021_2023_2025": [
+        140,
+        117,
+        142,
+        139
+      ]
+    },
+    {
+      "wayStationM": 115,
+      "leftNormalM": 0,
+      "easting": 669242.54,
+      "northing": 6610676.99,
+      "NIR_2019_2021_2023_2025": [
+        152,
+        169,
+        136,
+        133
+      ]
+    },
+    {
+      "wayStationM": 123,
+      "leftNormalM": 0,
+      "easting": 669248.21,
+      "northing": 6610682.63,
+      "NIR_2019_2021_2023_2025": [
+        144,
+        166,
+        135,
+        133
+      ]
+    },
+    {
+      "wayStationM": 129.4,
+      "leftNormalM": 0,
+      "easting": 669252.75,
+      "northing": 6610687.15,
+      "NIR_2019_2021_2023_2025": [
+        189,
+        82,
+        82,
+        78
+      ]
+    },
+    {
+      "wayStationM": 137,
+      "leftNormalM": 0,
+      "easting": 669257.25,
+      "northing": 6610692.96,
+      "NIR_2019_2021_2023_2025": [
+        140,
+        84,
+        79,
+        67
+      ]
+    },
+    {
+      "wayStationM": 150,
+      "leftNormalM": 0,
+      "easting": 669259.41,
+      "northing": 6610705.78,
+      "NIR_2019_2021_2023_2025": [
+        131,
+        76,
+        71,
+        119
+      ]
+    },
+    {
+      "wayStationM": 185,
+      "leftNormalM": 0,
+      "easting": 669265.24,
+      "northing": 6610740.29,
+      "NIR_2019_2021_2023_2025": [
+        161,
+        116,
+        112,
+        119
+      ]
+    },
+    {
+      "wayStationM": 185,
+      "leftNormalM": 4,
+      "easting": 669261.3,
+      "northing": 6610740.96,
+      "NIR_2019_2021_2023_2025": [
+        61,
+        29,
+        31,
+        37
+      ]
+    },
+    {
+      "wayStationM": 192,
+      "leftNormalM": 0,
+      "easting": 669266.41,
+      "northing": 6610747.2,
+      "NIR_2019_2021_2023_2025": [
+        137,
+        115,
+        110,
+        117
+      ]
+    },
+    {
+      "wayStationM": 192,
+      "leftNormalM": 4,
+      "easting": 669262.46,
+      "northing": 6610747.86,
+      "NIR_2019_2021_2023_2025": [
+        63,
+        32,
+        54,
+        45
+      ]
+    }
+  ],
+  "sourceInterpretation": [
+    {
+      "wayStationM": [
+        30,
+        77
+      ],
+      "finding": "A separate straight-sided depression is visible across all four flights. Its summer floor is largely vegetated; the spring images show a textured bed."
+    },
+    {
+      "wayStationM": [
+        78.5,
+        126
+      ],
+      "finding": "Grass and a worn transverse path interrupt the depression. The photographed surfaces show no discernible uncovered water ribbon."
+    },
+    {
+      "wayStationM": [
+        126,
+        142
+      ],
+      "finding": "Distinct banks enclose a mottled bed; vegetation or sediment and shadow vary by year. The registered cross-section at 129.4 m spans 4.75 m between banks. No four-flight exposed-water width is established."
+    },
+    {
+      "wayStationM": [
+        144,
+        225.6
+      ],
+      "finding": "Woodland crowns obscure much of the original line in full leaf. The leaf-off flights show the drainage landform and patches of dark shade. At stations 185 through 197 a separate open lobe on the positive normal is visible, especially in spring; it verifies local water only."
+    }
+  ],
+  "limits": "Optical imagery cannot resolve flow beneath the canopy, partly buried drainage, annual intermittency or a continuous open-water surface. The source panel itself contains a gap in its blue water annotation. The numeric checks here concern the photographs and their overlay; renderer and card readouts require separately registered player projections."
+}

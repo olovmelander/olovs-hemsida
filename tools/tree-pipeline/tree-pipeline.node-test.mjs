@@ -2,21 +2,175 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { ROOT, chmGrid, configTemplate, createContext, haloWindow, loadGroundConfig, readGroundConfig, validateGroundConfig } from './config.mjs';
 import { HELD_OUT_GATE, assertHeldOutUnseen, evaluateGate, ownerExceptionFor, publicationVerdict, staleExceptions } from './gate.mjs';
 import { STAGES, STAGE_NAMES, firstIncompleteStage, missingPrerequisites, nextStage, stageIndex } from './stages.mjs';
-import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems } from './source-policy.mjs';
+import { forbiddenSource, laserPolicyProblems, orthoPolicyProblems, safeOrthoUrl, safeSurfaceUrl, surfacePolicyProblems, SENTINEL_COLLECTION, SENTINEL_REVIEW, sentinelBandUrl } from './source-policy.mjs';
+import { detectReviewCells, reviewPatches, woodlandChangeReview } from './woodland-change.mjs';
+import { gridPointInTile, summerEnd } from './sentinel-scenes.mjs';
+import { validateSourceCatalog } from '../../packages/course-geo/manifest.mjs';
 import { photoEvidenceKey, photoLabel, shadowEvidenceKey } from './crown-evidence.mjs';
-import { poleLike } from './candidates.mjs';
+
+import { lacksSparseCrownSupport, poleLike } from './candidates.mjs';
+import { crownPhotoDisc, crownPresence, meetsPresence } from './photo-presence.mjs';
+import { heldPhotoConflicts } from './photo-conflict-review.mjs';
+import { readUpperCrown } from './tree-segment-review.mjs';
+import { reconcileTopLoss, selectTopLossSheets, topLossDecisions, topLossStratum } from './top-loss-review.mjs';
+import { lostCrown, reviewSites } from './near-tree-review.mjs';
 import { leafOffClass, strataWarnings, stratumOf } from './detect.mjs';
 import { campaignSurfaces, terrainVerdict } from './canopy.mjs';
 import { composeByOwner, laserPartProblems, laserParts, partBoxes, partIndexAt, partOwners } from './laser-parts.mjs';
-import { mergeChecklist, openItems } from './review.mjs';
+import { mergeChecklist, openItems, orderScreens } from './review.mjs';
 import { publicationBlockers } from './publish.mjs';
 import { parseArgs } from '../tree-pipeline.mjs';
-import { sha256File } from './receipts.mjs';
+import { readReceipt, sha256File } from './receipts.mjs';
+import { sameVegetation, treePromotion } from './promotion.mjs';
+import { loadGround } from '../../packages/course-workflow/audit.mjs';
+import { readChunk } from '../../packages/course-v2/chunk-node.mjs';
+import { pairMostTrees } from './pairing.mjs';
+import { scoreWindows } from './benchmark.mjs';
+import { windowProblems } from './reference.mjs';
+import { matchOneToOne } from '../../packages/course-v2/vegetation/tree-detect-v2.mjs';
 
 const johannesberg = () => JSON.parse(JSON.stringify(readGroundConfig(ROOT, 'johannesberg')));
+
+test('Sentinel bands are anonymous, scene-bound and allowed only for post-photo woodland review', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT,'geo_data/course-v2/review-source-catalog.json')));
+  assert.deepEqual(validateSourceCatalog(catalog), []);
+  const product = catalog.products.find(p => p.id === 'copernicus-sentinel-2-l2a');
+  assert.equal(product.licence.attribution, 'Contains modified Copernicus Sentinel data <years>');
+  const id = 'S2C_33VXG_20250614_0_L2A';
+  const href = `https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/XG/2025/6/${id}/B04.tif`;
+  const item = { id, collection: SENTINEL_COLLECTION, assets: { red: { href } } };
+  assert.equal(sentinelBandUrl(item, 'red', SENTINEL_REVIEW).href, href);
+  for (const purpose of [undefined, 'place', 'size', 'type', 'move', 'edge', 'score', 'uncertain-ground'])
+    assert.throws(() => sentinelBandUrl(item, 'red', purpose), /restricted/);
+  assert.throws(() => sentinelBandUrl({ ...item, collection: 'sentinel-2-l1c' }, 'red', SENTINEL_REVIEW));
+  assert.throws(() => sentinelBandUrl(item, 'blue', SENTINEL_REVIEW));
+  for (const invalid of [href+'?token=a', href.replace('B04.tif', 'B11.tif'), href.replace('amazonaws.com', 'example.com')])
+    assert.throws(() => sentinelBandUrl({ ...item, assets: { red: { href: invalid } } }, 'red', SENTINEL_REVIEW));
+  assert.throws(() => safeOrthoUrl(href));
+  assert.throws(() => safeSurfaceUrl(href));
+  assert.ok(orthoPolicyProblems([{ collection: SENTINEL_COLLECTION }]).length);
+  assert.ok(laserPolicyProblems({ discovery: 'https://earth-search.aws.element84.com/v1', items: [] }, [id]).length);
+});
+
+test('woodland change needs clear forest on or after the photo and two distinct later observations', () => {
+  function scene(date, changed) {
+    return { date, red: changed.map(v => v ? 0.15 : 0.05), nir: changed.map(v => v ? 0.35 : 0.45),
+      swir: changed.map(v => v ? 0.25 : 0.1), scl: [4,5,4,4,4] };
+  }
+  const before = scene('2024-08-20',[0,0,0,0,0]), anchor = scene('2025-06-02',[0,0,1,0,0]);
+  const first = scene('2025-08-10',[1,0,1,1,0]), last = scene('2025-08-20',[1,1,1,1,0]);
+  first.scl[3] = 9;
+  const result = detectReviewCells({ before, anchor, after: [first,last] });
+  assert.deepEqual([...result.cells], [2,1,3,1,0]);
+  assert.deepEqual([...result.comparable], [1,1,1,0,1]);
+  assert.throws(() => detectReviewCells({ before, anchor, after: [first,first] }), /distinct/);
+  assert.equal(summerEnd('2026-03-15'), '2025-08-31');
+  assert.equal(summerEnd('2026-07-14'), '2026-07-14');
+  assert.deepEqual(gridPointInTile(600000,6600000,32633), [600000,6600000]);
+  // Independent PROJ transformation of the same EPSG:3006 coordinate.
+  for (const [epsg,e,n] of [[32632,938789.0893,6624365.2222],[32634,260675.7953,6606293.5500]]) {
+    const [east,north] = gridPointInTile(600000,6600000,epsg);
+    assert.ok(Math.hypot(east-e,north-n) < 0.1);
+  }
+});
+
+test('a woodland alert ends at occupied cells even where the neighbouring field has the same signal', () => {
+  const grid = { west: 0, north: 20, width: 7, height: 2 };
+  const tree = (easting,northing) => ({ easting,northing });
+  const population = { standTrees: [tree(5,15),tree(15,5),tree(25,5),tree(65,15)], records: [tree(15,5)] };
+  const { patches, comparedCells, occupiedCells } = reviewPatches(grid,new Uint8Array(14).fill(2),
+    [{ id:'hole/1', line:[[0,15],[10,15]] }],population,new Uint8Array(14).fill(1));
+  assert.equal(comparedCells,4);
+  assert.equal(occupiedCells,4);
+  assert.deepEqual(patches.map(p=>[p.status,p.areaM2,p.standTrees,p.individuals,p.besidePlayM2]),
+    [['repeated',300,3,1,300], ['small',100,1,0,100]]);
+  assert.deepEqual(patches[0].spans, [[0,0,0],[1,1,2]]);
+});
+
+test('a current woodland review replays offline and a newer course photo expires it without changing the saved evidence', async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'woodland-review-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const put = (name, data) => {
+    const file = path.join(root,name);
+    fs.mkdirSync(path.dirname(file),{ recursive: true });
+    fs.writeFileSync(file,JSON.stringify(data));
+    return file;
+  };
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT,'geo_data/course-v2/tjusta/vegetation/sentinel-woodland-review.json')));
+  const source = 'geo_data/course-v2/trial/source-manifest.json';
+  const inputs = record.inputs;
+  inputs.groundId = 'trial';
+  inputs.through = summerEnd(new Date().toISOString().slice(0,10));
+  inputs.photo = { date: '2025-06-14', file: source };
+  inputs.identities = [['trial-course','routing-id','ground-id']];
+  put(source,{ sources: [{ productId:'lantmateriet-ortofoto', capturedAt:inputs.photo.date }] });
+  put('apps/golf/public/courses/v2-index.json',{ courses: [{ slug:'trial-course',groundId:'trial',manifest:{url:'course.json'} }] });
+  put('apps/golf/public/course.json',{ routing:{url:'missing.bvch',sha256:'routing-id'},groundManifest:{sha256:'ground-id'} });
+  const saved = put('geo_data/course-v2/trial/vegetation/sentinel-woodland-review.json',record);
+  const previous = fs.readFileSync(saved);
+  assert.match(await woodlandChangeReview(root,'trial'), /woodland cells compared/);
+  put(source,{ sources: [{ productId:'lantmateriet-ortofoto', capturedAt:'2026-06-18' }] });
+  assert.match(await woodlandChangeReview(root,'trial'), /Review unavailable.*previous dated report is retained/);
+  assert.deepEqual(fs.readFileSync(saved),previous);
+});
+
+test('placed-tree review distinguishes the logged Tjusta crown from weak evidence and the living Bro Hof control', () => {
+  const compare = (n, before, after) => {
+    const locations = Array(n).fill([0, 0]);
+    return lostCrown({ locations, vegetated: before }, { locations, vegetated: after });
+  };
+  assert.equal(compare(14, 14, 0), true);
+  assert.equal(compare(9, 0, 9), false);
+  assert.equal(compare(47, 0, 5), false);
+  assert.equal(compare(1, 1, 0), false);
+});
+
+test('nearby flags share a location within a routing and repeatable ordering favours changes along play', () => {
+  const flag = (id, course, easting, distanceToPlay, priority) => ({
+    id, course, hole: 1, easting, northing: 1000, distanceToPlay, priority, treeIds: [id]
+  });
+  const flags = [flag('wood', 'A', 300, 70, 0.25), flag('open', 'A', 201, 6, 2),
+    flag('pair', 'A', 210, 9, 0.5), flag('other', 'B', 210, 9, 0.5)];
+  const sites = reviewSites(flags);
+  assert.deepEqual(sites.map(s => s.flags.map(f => f.id)), [['open', 'pair'], ['other'], ['wood']]);
+  assert.deepEqual(reviewSites([...flags].reverse()), sites);
+});
+
+test('promotion reports the actual benchmark and treats Bro Hof’s archived decision as generation-specific', () => {
+  const pub = 'apps/golf/public', where = { publicRoot: pub, candidateRoot: pub };
+  const production = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'course-workflows', id, 'production.json'))).vegetation;
+  // The automatic fallback applies to a machine-only profile. Tjusta's
+  // production profile now includes surveyed crowns and must enter the gate.
+  const machineOnly = { reviewMode: 'machine-v1' };
+  assert.equal(treePromotion(ROOT, 'tjusta', { ...where, vegetation: machineOnly }).status, 'automatic');
+  assert.deepEqual(treePromotion(ROOT, 'bro-hof', { ...where, vegetation: production('bro-hof') }), {
+    status: 'historical-acceptance', gate: 'FAIL', evidence: 'course-workflows/bro-hof/owner-acceptance.json' });
+  for (const [id, status, gate] of [['norrfallsviken', 'passed', 'PASS'], ['johannesberg', 'owner-exception', 'FAIL']]) {
+    const ctx = loadGroundConfig(ROOT, id), candidates = readReceipt(ctx, 'candidates').outputs.find(row => row.path.endsWith('/candidates.csv'));
+    const opts = { ...where, vegetation: { reviewed: { candidates } } };
+    const verdict = treePromotion(ROOT, id, opts);
+    assert.equal(verdict.status, status);
+    assert.equal(verdict.gate, gate);
+    assert.throws(() => treePromotion(ROOT, id, { ...where, vegetation: { reviewed: { candidates: { ...candidates, sha256: '0'.repeat(64) } } } }), /reviewed candidates/);
+  }
+  const review = JSON.parse(fs.readFileSync(path.join(ROOT, 'geo_data/course-v2/bro-hof/vegetation/review-2026-11-24/hold-review.json')));
+  const flag = Object.values(review.decisions).find(d => d.verdict === 'not-tree' && d.note?.includes('flagpole'));
+  assert.ok(flag.record);
+  for (const id of ['tjusta', 'bro-hof']) {
+    const previous = loadGround(ROOT, id).ground, candidate = structuredClone(previous);
+    const layer = candidate.tiles.find(t => t.layers.objects).layers.objects;
+    const read = ref => readChunk(fs.readFileSync(path.join(ROOT, pub, ref.url))).content.records;
+    const original = read(layer);
+    layer.sha256 = '0'.repeat(64);
+    // A changed non-tree object leaves the measured crowns intact.
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'building' }]), true);
+    assert.equal(sameVegetation(previous, candidate, read, () => [...original, { class: 'tree', id: flag.record }]), false);
+  }
+});
 const without = (problems, pattern) => problems.filter(p => !pattern.test(p));
 
 /* ---------------- config ---------------- */
@@ -89,6 +243,26 @@ test('owner exceptions must be the owner\'s, pin a benchmark and state the decis
   const terse = johannesberg();
   terse.ownerExceptions[0].decision = 'ok';
   assert.ok(validateGroundConfig(terse).some(p => /decision must state/.test(p)));
+  const outlines = johannesberg();
+  outlines.ownerExceptions[0].measured.canopyOutlines = { passed: 10, of: 14 };
+  assert.equal(validateGroundConfig(outlines).some(p => /canopyOutlines/.test(p)), false);
+  outlines.ownerExceptions[0].measured.canopyOutlines = { passed: 15, of: 14 };
+  assert.ok(validateGroundConfig(outlines).some(p => /canopyOutlines.*must restate/.test(p)));
+  outlines.ownerExceptions[0].measured.canopyOutlines = '10/14';
+  assert.ok(validateGroundConfig(outlines).some(p => /canopyOutlines.*must restate/.test(p)));
+  /* an exception may name the ground it releases, with what was reviewed after the round was scored */
+  const later = johannesberg();
+  const released = { groundManifest: `grounds/johannesberg/ground-v2-${'b'.repeat(64)}.json`, changedSince: 'Held crowns beside play were read one by one after the round was scored.', record: 'geo_data/course-v2/johannesberg/vegetation/review-2026-11-08/README.md' };
+  later.ownerExceptions[0].releasedGround = released;
+  assert.equal(validateGroundConfig(later).some(p => /releasedGround/.test(p)), false);
+  later.ownerExceptions[0].releasedGround = { ...released, groundManifest: 'grounds/johannesberg/ground-v2-latest.json' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.groundManifest/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, changedSince: 'reviewed' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.changedSince/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, record: '../elsewhere.json' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.record/.test(p)));
+  later.ownerExceptions[0].releasedGround = { ...released, acceptedBy: 'agent' };
+  assert.ok(validateGroundConfig(later).some(p => /releasedGround\.acceptedBy is not a known setting/.test(p)));
 });
 
 test('rounds: unique suffixes, a typed round starts from an earlier v2 round', () => {
@@ -106,7 +280,7 @@ test('rounds: unique suffixes, a typed round starts from an earlier v2 round', (
 /* ---------------- stage ordering ---------------- */
 
 test('the stages run in the declared order', () => {
-  assert.deepEqual(STAGE_NAMES, ['acquire', 'canopy', 'detect', 'verify', 'reference', 'photo-detect', 'benchmark', 'candidates', 'review', 'publish']);
+  assert.deepEqual(STAGE_NAMES, ['acquire', 'canopy', 'detect', 'verify', 'woods', 'reference', 'photo-detect', 'benchmark', 'candidates', 'review', 'publish']);
   assert.equal(stageIndex('acquire'), 0);
   assert.equal(nextStage('candidates').name, 'review');
   assert.equal(nextStage('publish'), null);
@@ -182,6 +356,12 @@ test('an owner exception covers only the benchmark it pinned', () => {
   const allowed = publicationVerdict(gate, ownerExceptionFor(config, gate, 'a'.repeat(64)));
   assert.equal(allowed.allowed, true);
   assert.equal(allowed.gate, 'FAIL');
+  assert.deepEqual(allowed.ownerException, { decidedOn: '2026-11-08', record: 'README.md' }, 'an exception that restates no outlines accepts none');
+  const withOutlines = { ...config.ownerExceptions[0], measured: { ...config.ownerExceptions[0].measured, canopyOutlines: { passed: 10, of: 14 } } };
+  assert.deepEqual(publicationVerdict(gate, withOutlines).ownerException.canopyOutlines, { passed: 10, of: 14 });
+  const namedGround = { ...config.ownerExceptions[0], releasedGround: { groundManifest: `grounds/test/ground-v2-${'b'.repeat(64)}.json`, changedSince: 'held crowns read after the round was scored', record: 'README.md' } };
+  assert.deepEqual(publicationVerdict(gate, namedGround).ownerException.releasedGround, { groundManifest: namedGround.releasedGround.groundManifest, record: 'README.md' });
+  assert.equal(allowed.ownerException.releasedGround, undefined, 'an exception that names no ground releases only the scored one');
   const blocked = publicationVerdict(gate, null);
   assert.equal(blocked.allowed, false);
   assert.match(blocked.note, /Stop and ask the owner/);
@@ -288,6 +468,21 @@ test('a terrain disagreement stops the canopy stage', () => {
   assert.equal(terrainVerdict({ samples: 100, medianMetres: 0.3, absoluteP95Metres: 0.4 }).stop, true);
   assert.equal(terrainVerdict({ samples: 100, medianMetres: 0.02, absoluteP95Metres: 0.6 }).stop, true);
   assert.equal(terrainVerdict({ samples: 0, medianMetres: null, absoluteP95Metres: null }).stop, true);
+});
+
+test('review sheets put pending crown edges nearest play first and keep verdicts and keys intact', () => {
+  const holes = [{ number: 2, line: [[0, 0], [10, 0], [10, 20]] }, { number: 3, line: [[20, 0], [20, 20]] }];
+  const row = { northing: 14, easting: 19, radiusMetres: 1, verdict: 'unreviewed' };
+  const rows = [{ ...row, key: 'b' }, { ...row, key: 'a' }, { ...row, key: 'c', easting: 7, radiusMetres: 5 },
+    { ...row, key: 'd', verdict: 'tree', radiusMetres: 6 }];
+  const sorted = orderScreens(rows, holes);
+  assert.deepEqual(sorted.map(t => t.key), ['c', 'a', 'b', 'd']);
+  assert.deepEqual(sorted.map(t => t.nearHole), [2, 3, 3, 3]);
+  assert.deepEqual(sorted.map(t => t.edgeMetres), [-2, 0, 0, -5]);
+  assert.equal(sorted[3].verdict, 'tree');
+  assert.deepEqual(orderScreens(rows, []).map(t => t.key), ['a', 'b', 'c', 'd']);
+  assert.equal(rows[0].key, 'b');
+  assert.ok(!('nearHole' in rows[0]));
 });
 
 test('the checklist keeps person and owner marks, and publication needs them all closed', () => {
@@ -575,7 +770,7 @@ test('Johannesberg: round 5 is scored once on Y1-Y8 and did not replace round 4 
 });
 
 test('the bank rule: valid settings only, never buildings; the hold review matches within 0.5 m', async () => {
-  const { heldVerdict } = await import('./candidates.mjs');
+  const { heldVerdict, reviewedVerdict } = await import('./candidates.mjs');
   const config = johannesberg();
   assert.deepEqual(validateGroundConfig(config, { groundId: 'johannesberg' }), []);
   assert.ok(config.holds.bank.surfaces.includes('water'));
@@ -590,6 +785,14 @@ test('the bank rule: valid settings only, never buildings; the hold review match
   assert.equal(heldVerdict(review, { easting: 100.04, northing: 200.01 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 100.4, northing: 200.2 })?.verdict, 'bank');
   assert.equal(heldVerdict(review, { easting: 101, northing: 200 }), null, 'a neighbour 1 m away is another crown');
+  const pinned = { decisions: { '100.0_200.0': {verdict: 'present', photos: [], easting: 100.04, northing: 200.01} } };
+  assert.equal(heldVerdict(pinned, { easting: 100.04, northing: 200.01 }).verdict, 'present');
+  assert.equal(heldVerdict(pinned, { easting: 100.03, northing: 200.01 }), null);
+  assert.equal(heldVerdict(pinned, { easting: 100.4, northing: 200.2 }), null);
+  assert.equal(reviewedVerdict(review, 101, 200)?.verdict, 'bank');
+  assert.equal(reviewedVerdict(pinned, 100.04, 200.01)?.verdict, 'present');
+  assert.equal(reviewedVerdict(pinned, 100.03, 200.01), null);
+  assert.equal(reviewedVerdict(pinned, 101, 200), null);
 });
 
 test('round 6: the width split never takes a top on a mapped building, and is published under the owner exception pinned to benchmark-r6', async () => {
@@ -740,4 +943,225 @@ test('two laser campaigns: no ground, height or canopy is averaged across the se
   const one = campaignSurfaces({ grid, ground1, points, parts: [parts[0]], readItems: [{ id: 'a', count: points.count }] });
   assert.equal(one.owner1, undefined);
   assert.deepEqual([...composeByOwner(Uint8Array.of(0, 1, 255), [Float32Array.of(1, 2, 3), Float32Array.of(4, 5, 6)], -9)], [1, 5, -9]);
+});
+
+test('the aerial surface height is compared with the registered ground terrain', async () => {
+  const { traceConfigForGround } = await import('./surface-models.mjs');
+  assert.equal(traceConfigForGround('tjusta'), 'tjustabuild/mapping/trace-config.json');
+  assert.equal(traceConfigForGround('bro-hof'), 'brohofbuild/mapping/trace-config.json');
+});
+
+test('leaf-on crown confirmation follows measured height displacement and preserves uncovered crowns', () => {
+  const size = 20;
+  const data = new Uint8Array(size * size * 4).fill(60);
+  for (let row = 0; row < size; row++) for (let column = 10; column < size; column++) {
+    data[(row * size + column) * 4 + 3] = 150;
+  }
+  const mosaic = { width: size, height: size, data, minEasting: 0, maxNorthing: size, pixelMetres: 1 };
+  const field = { bbox: [0, 0, size, size], blockMetres: size, columns: 1, rows: 1, blocks: [{kx: 0.4, ky: 0}] };
+  const evidence = { mosaic, field };
+  const crown = { easting: 7, northing: 10, height: 12, radius: 2 };
+  const rule = { displacementFraction: 1, ndvi: 0.08, minimumShare: 0.1 };
+  assert.equal(meetsPresence(crownPresence(evidence, crown, rule), rule), true);
+  assert.equal(meetsPresence(crownPresence(evidence, crown, { ...rule, displacementFraction: 0 }), rule), false);
+  assert.equal(meetsPresence(crownPresence(evidence, { ...crown, easting: 30 }, rule), rule), true);
+});
+
+test('the held queue distinguishes disagreement from missing coverage and includes both directions', () => {
+  const tree = (id, wideShare, share, pass, play = 'woodland', decision = 'hold') => ({
+    id, play, decision, source: 'detector', evidence: { photo: { vegetatedShare: wideShare },
+      lockedPhotoPresence: { vegetatedShare: share, meetsRule: pass } }
+  });
+  const result = heldPhotoConflicts([
+    tree('a', 0.095, 0.134, true), tree('b', 0.15, 0, false, 'near'),
+    tree('c', 0.15, 0.1, true), tree('d', 0, null, true), tree('e', null, 0, false),
+    tree('f', 0.1, 0.2, true, 'near', 'retain'), tree('g', 0, 0, false),
+    { source: 'published-record', decision: 'hold' }
+  ], 'photo');
+  assert.equal(result.detectors, 7);
+  assert.equal(result.compared, 5);
+  assert.deepEqual(result.rows.map(r => [r.id, r.direction, r.discs]), [['b', 'wide-only', null], ['a', 'crown-only', null]]);
+  const field = { bbox: [0, 0, 20, 20], blockMetres: 20, columns: 1, rows: 1, blocks: [{kx: 0.4, ky: -0.2, state: 'filled'}] };
+  const point = {easting: 10, northing: 10, height: 20, radius: 8}, rule = {displacementFraction: 0.5};
+  assert.deepEqual(crownPhotoDisc(field, point, rule), {easting: 14, northing: 8, radiusMetres: 4.5, registration: 'filled'});
+  assert.equal(crownPhotoDisc(field, {...point, easting: 21}, rule).registration, 'none');
+});
+
+test('both Tjusta tree samples retain failed gates and the second held-out holes are new', async () => {
+  const { gateReport } = await import('./benchmark.mjs');
+  const ctx = loadGroundConfig(ROOT, 'tjusta');
+  const data = file => JSON.parse(fs.readFileSync(ctx.reviewFile(file)));
+  const oldHoles = new Set(data('reference-windows.json').windows.flatMap(window => window.holes));
+  for (const window of data('reference-windows-r2.json').windows.filter(w => w.role === 'unseen')) {
+    assert.ok(window.holes.every(hole => !oldHoles.has(hole)));
+  }
+  assert.equal(evaluateGate(data('benchmark.json'), ctx.roundOf('r1')).status, 'FAIL');
+  assert.equal(evaluateGate(data('benchmark-r2.json'), ctx.roundOf('r2')).status, 'FAIL');
+  for (const roundId of ['r1', 'r2']) {
+    const current = loadGroundConfig(ROOT, 'tjusta', { round: roundId });
+    const report = gateReport(current);
+    assert.equal(report.verdict.allowed, false);
+    assert.equal(report.pending, null);
+    assert.equal(report.verdict.retainedGate.decidedOn, '2026-12-06');
+    assert.match(report.verdict.note, /keeps both 90% thresholds/);
+    const changed = structuredClone(current.config);
+    const decision = changed.ownerDecisions.find(d => d.status === 'retain-placement-gate');
+    decision.benchmarks.find(b => b.round === roundId).sha256 = '0'.repeat(64);
+    const superseded = gateReport({ ...current, config: changed });
+    assert.equal(superseded.verdict.allowed, false);
+    assert.equal(superseded.verdict.retainedGate, undefined);
+  }
+});
+
+test('a tree on a logging stack gets the reflectance of its own displaced crown; a neighbouring survivor stays green', () => {
+  const local = { width: 5, height: 5, originEasting: 0, originNorthing: 5, sampleSpacingMetres: 1,
+    values: new Float32Array(25) };
+  const owners = new Int32Array(25).fill(-1);
+  local.values[11] = 10;
+  local.values[12] = 12;
+  local.values[13] = 8;
+  owners[11] = owners[13] = 1;
+  owners[12] = 2;
+  const patch = { local, owners, edge: new Set() };
+  const mosaic = { width: 12, height: 8, minEasting: 0, maxNorthing: 8, pixelMetres: 1,
+    valid: new Uint8Array(96).fill(1), data: new Uint8Array(96 * 4).fill(60) };
+  const field = { bbox: [0, 0, 20, 20], blockMetres: 20, rows: 1, columns: 1,
+    blocks: [{kx: .1, ky: 0, state: 'filled'}] };
+  // The earlier crown and its neighbour are both green. Only the former
+  // loses its canopy in the later flight.
+  const spring = {field, mosaic: {...mosaic, data: Uint8Array.from(mosaic.data, (v, i) => i%4 === 3 ? 150 : v)}};
+  assert.equal(readUpperCrown(patch, 1, spring).vegetated, 2);
+  local.values[13] = 7; // A low branch of the old tree cannot speak for its top.
+  for (const x of [3,4]) mosaic.data[4*(5*12+x)+3] = 150;
+  const lost = readUpperCrown(patch, 1, {field, mosaic});
+  assert.deepEqual(lost.locations, [[2.5, 2.5]]);
+  assert.equal(lost.vegetated, 0);
+  assert.deepEqual(lost.registration, ['filled']);
+  assert.equal(readUpperCrown(patch, 2, {field, mosaic}).vegetated, 1);
+  assert.throws(() => readUpperCrown({...patch, edge: new Set([1])}, 1, spring), /complete/);
+  assert.throws(() => readUpperCrown(patch, 3, spring), /missing/);
+  assert.throws(() => readUpperCrown(patch, 1, {...spring,field:{...field,blocks:[]}}), /registration/);
+  assert.throws(() => readUpperCrown(patch, 1, {field,mosaic:{...mosaic,valid:new Uint8Array(96)}}), /coverage/);
+});
+
+test('the most-pairs rule pairs every tree that has a mark of its own, whatever order they are listed in', () => {
+  const at = (easting, northing = 0, more = {}) => ({ easting, northing, ...more });
+  /* Nearest first gives the middle tree to the right-hand mark and strands the left-hand one. */
+  const marks = [at(0), at(5)], trees = [at(3), at(8.5)];
+  assert.equal(matchOneToOne(marks, trees, 4).matches.length, 1);
+  const paired = pairMostTrees(marks, trees, 4);
+  assert.deepEqual(paired.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+  assert.deepEqual([paired.unmatchedReference, paired.unmatchedPredicted], [[], []]);
+  const reversed = pairMostTrees([...marks].reverse(), [...trees].reverse(), 4);
+  assert.deepEqual(reversed.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+  /* Nothing pairs beyond the radius, and no tree or mark is used twice. */
+  assert.equal(pairMostTrees([at(0)], [at(4.01)], 4).matches.length, 0);
+  assert.equal(pairMostTrees([at(0), at(1)], [at(0.5)], 4).matches.length, 1);
+  assert.deepEqual(pairMostTrees([], [at(0)], 4), { matches: [], unmatchedReference: [], unmatchedPredicted: [0] });
+  /* Of equally many pairs, the shortest total distance: 1 + 1 instead of 3 + 3. */
+  const tied = pairMostTrees([at(0), at(4)], [at(1), at(3)], 4);
+  assert.deepEqual(tied.matches.map(m => [m.ri, m.pi]).sort(), [[0, 0], [1, 1]]);
+});
+
+test('a tree outside the plot or an unscored mark is paired only where no counted one can take its place', () => {
+  const bbox = [0, 0, 20, 20];
+  const crown = (id, easting, northing, scored = true) => ({ id, window: 'p', scored, easting, northing, heightMetres: 9, radius: 2, stratum: 'edge', type: 'conifer' });
+  const tree = (id, easting, northing) => ({ id, kind: 'individual', easting, northing, radius: 2, height: 9 });
+  const reference = (crowns, rule = {}) => ({ windows: { matchingRule: { radiusMetres: 4, ...rule }, windows: [{ id: 'p', bbox, role: 'unseen' }] }, crowns, ambiguity: [], standCores: [] });
+  const count = (ref, trees, options) => { const s = scoreWindows(ref, new Map([['p', trees]]), ['p'], options); return [s.tp, s.extra, s.missed]; };
+  /* The mark is 2 m from a tree just outside the plot and 3 m from one inside it. */
+  const edge = [crown('m', 1, 10)], edgeTrees = [tree('outside', -1, 10), tree('inside', 4, 10)];
+  assert.deepEqual(count(reference(edge), edgeTrees), [1, 1, 0]);
+  assert.deepEqual(count(reference(edge, { pairing: 'most-pairs' }), edgeTrees), [1, 0, 0]);
+  assert.deepEqual(count(reference(edge), edgeTrees, { pairing: 'most-pairs' }), [1, 0, 0]);
+  /* With no tree inside, the one outside still saves the mark from being missed. */
+  assert.deepEqual(count(reference(edge, { pairing: 'most-pairs' }), [tree('outside', -1, 10)]), [1, 0, 0]);
+  /* One tree between a sapling's mark, 1 m away, and a scored mark, 3 m away. */
+  const sapling = [crown('small', 9, 10, false), crown('m', 13, 10)], between = [tree('t', 10, 10)];
+  assert.deepEqual(count(reference(sapling), between), [0, 0, 1]);
+  assert.deepEqual(count(reference(sapling, { pairing: 'most-pairs' }), between), [1, 0, 0]);
+  /* A real extra and a real miss stay what they are. */
+  assert.deepEqual(count(reference([crown('m', 5, 5)], { pairing: 'most-pairs' }), [tree('far', 15, 15)]), [0, 1, 1]);
+  assert.throws(() => count(reference(edge, { pairing: 'best-looking' }), edgeTrees), /unknown pairing rule/);
+  const declared = pairing => windowProblems({ matchingRule: { radiusMetres: 4, declaredBeforeScoring: true, pairing }, minimumScoredHeightMetres: 3, windows: [{ id: 'p', role: 'unseen', bbox }] }, { roles: ['unseen'] });
+  assert.ok(declared('best-looking').some(problem => /matchingRule\.pairing/.test(problem)));
+  assert.ok(!declared('most-pairs').some(problem => /matchingRule\.pairing/.test(problem)));
+});
+
+test('a zone is applied after pairing, so a tree whose mark lies just across its edge is not an extra', () => {
+  const bbox = [0, 0, 20, 20];
+  const reference = { windows: { matchingRule: { radiusMetres: 4, pairing: 'most-pairs' }, windows: [{ id: 'p', bbox, role: 'unseen' }] }, ambiguity: [], standCores: [],
+    crowns: [{ id: 'far', window: 'p', scored: true, easting: 11, northing: 10, heightMetres: 9, radius: 2 }, { id: 'near', window: 'p', scored: true, easting: 5, northing: 5, heightMetres: 9, radius: 2 }] };
+  const trees = new Map([['p', [{ id: 'a', kind: 'individual', easting: 9, northing: 10, radius: 2, height: 9 }, { id: 'b', kind: 'individual', easting: 5, northing: 6, radius: 2, height: 9 }, { id: 'c', kind: 'individual', easting: 3, northing: 15, radius: 2, height: 9 }]]]);
+  const zone = easting => easting < 10;
+  const whole = scoreWindows(reference, trees, ['p']);
+  assert.deepEqual([whole.tp, whole.extra, whole.missed], [2, 1, 0]);
+  /* Tree a is in the zone and its mark is not: it is paired, so it is neither an extra nor a match of the zone. */
+  const inZone = scoreWindows(reference, trees, ['p'], { counted: zone });
+  assert.deepEqual([inZone.tp, inZone.extra, inZone.missed], [1, 1, 0]);
+  /* Filtering to the zone before pairing, as the development counts did, calls tree a an extra. */
+  const before = scoreWindows({ ...reference, crowns: reference.crowns.filter(c => zone(c.easting)) }, new Map([['p', trees.get('p').filter(t => zone(t.easting))]]), ['p']);
+  assert.deepEqual([before.tp, before.extra, before.missed], [1, 2, 0]);
+});
+
+test('two sparse echoes in one measured pixel need crown texture or shade at the ground calibration', () => {
+  const pair = { nirTexture: 5, darkShare: 0.02, referenceNirTexture: 6, referenceDarkShare: 0.1 };
+  assert.equal(lacksSparseCrownSupport(pair), true);
+  assert.equal(lacksSparseCrownSupport({ ...pair, nirTexture: 6 }), false);
+  assert.equal(lacksSparseCrownSupport({ ...pair, darkShare: 0.1 }), false);
+  assert.equal(lacksSparseCrownSupport(undefined), false);
+  assert.equal(lacksSparseCrownSupport({ ...pair, nirTexture: null }), false);
+});
+
+test('top loss: the screen only chooses sheets, two readers decide, and a split, a doubt or dead wood changes nothing', () => {
+  const photo = (date, vegetated, cells) => ({ date, pixelsSha256: 'px' + date, fieldSha256: 'f' + date, cells, vegetated, registration: ['measured'] });
+  const tree = (id, decision, vegetated, cells = 20, extra = {}) => ({ id: 'tree-x-' + id, decision, hole: 11, easting: 668700.04, northing: 6611000.06 + Number(id),
+    bbox: [0, 0, 1, 1], patchSha256: 'patch', presence: photo('2025-06-14', vegetated, cells), photos: [photo('2021-04-18', cells, cells), photo('2025-06-14', vegetated, cells)], ...extra });
+  assert.equal(topLossStratum(tree('1', 'add', 2)), 'drawn-top-lost');
+  assert.equal(topLossStratum(tree('2', 'add', 10)), 'drawn-top-partial');
+  assert.equal(topLossStratum(tree('3', 'retain', 19)), 'drawn-top-live');
+  assert.equal(topLossStratum(tree('4', 'add', 10, 20, { shadowLeafOff: 0.8, shadowPresence: 0.05 })), 'drawn-shadow-lost');
+  assert.equal(topLossStratum(tree('5', 'add', 0, 3)), null, 'three cells carry no share');
+  assert.equal(topLossStratum(tree('6', 'add', 0, 3, { shadowLeafOff: 0.8, shadowPresence: 0 })), 'drawn-shadow-lost');
+  assert.equal(topLossStratum(tree('6', 'add', 0, 1, { wideShare: 0.18, shadowLeafOff: 0.2, shadowPresence: 0 })), 'drawn-wide-lost', 'a tree too small for a top share');
+  assert.equal(topLossStratum(tree('6', 'add', 10, 20, { wideShare: 0.18, shadowPresence: 0.4 })), 'drawn-top-partial', 'its own shadow still falls');
+  assert.equal(topLossStratum(tree('7', 'hold', 16)), 'held-top-live');
+  assert.equal(topLossStratum(tree('8', 'hold', 1)), 'held-top-lost');
+  assert.equal(topLossStratum(tree('9', 'hold', 10)), null);
+
+  const rows = [];
+  for (let i = 0; i < 12; i++) rows.push(tree(String(100 + i), 'add', 1));
+  for (let i = 0; i < 40; i++) rows.push(tree(String(200 + i), 'add', 20));
+  for (let i = 0; i < 20; i++) rows.push(tree(String(300 + i), 'add', 10));
+  rows.push(tree('400', 'hold', 18), tree('401', 'hold', 0));
+  const sheets = selectTopLossSheets(rows, { seed: 7 });
+  assert.deepEqual(selectTopLossSheets([...rows].reverse(), { seed: 7 }).map(s => [s.code, s.id]), sheets.map(s => [s.code, s.id]), 'the same seed gives the same sheets whatever the order');
+  assert.notDeepEqual(selectTopLossSheets(rows, { seed: 8 }).map(s => s.id), sheets.map(s => s.id));
+  const count = stratum => sheets.filter(s => s.stratum === stratum).length;
+  assert.deepEqual([count('drawn-top-lost'), count('held-top-live'), count('drawn-top-live'), count('drawn-top-partial'), count('held-top-lost')], [12, 1, 10, 5, 1], 'every chosen tree, with controls the screen did not choose');
+  assert.equal(new Set(sheets.map(s => s.code)).size, sheets.length);
+  assert.ok(sheets.every(s => !s.code.includes(s.id.slice(-3))), 'a code says nothing about its tree');
+
+  const pick = (stratum, n) => sheets.filter(s => s.stratum === stratum).slice(0, n);
+  const [felled, dead, split, weak, doubt] = pick('drawn-top-lost', 5), [stays] = pick('drawn-top-live', 1), [back] = pick('held-top-live', 1), [gone] = pick('held-top-lost', 1);
+  const said = (verdict, confidence = 'medium', note = 'note.') => ({ verdict, confidence, note });
+  const reader = (name, calls) => 'AB'.split('').filter(batch => sheets.some(s => s.batch === batch)).map(batch => ({ batch, reader: name,
+    readings: Object.fromEntries(sheets.filter(s => s.batch === batch).map(s => [s.code, calls[s.code] ?? said('unclear', 'low')])) }));
+  const first = { [felled.code]: said('absent', 'high', 'Bare soil at the mark.'), [dead.code]: said('standing-dead'), [split.code]: said('absent', 'high'), [weak.code]: said('absent', 'low'),
+    [doubt.code]: said('unclear', 'low'), [stays.code]: said('present', 'high'), [back.code]: said('present'), [gone.code]: said('absent') };
+  const second = { ...first, [felled.code]: said('absent', 'low', 'Logs.'), [split.code]: said('present', 'high') };
+  const { rows: joined, table } = reconcileTopLoss(sheets, [...reader('one', first), ...reader('two', second)]);
+  const outcome = sheet => joined.find(r => r.code === sheet.code).outcome;
+  assert.deepEqual([felled, dead, split, weak, doubt, stays, back, gone].map(outcome), ['absent', 'standing-dead', 'unresolved', 'unresolved', 'unresolved', 'present', 'present', 'absent']);
+  assert.deepEqual([table['drawn-top-lost'].absent, table['drawn-top-lost']['standing-dead'], table['drawn-top-live'].present], [1, 1, 1]);
+  assert.throws(() => reconcileTopLoss(sheets, [...reader('one', first), ...reader('one', second)]), /two different readers/);
+  assert.throws(() => reconcileTopLoss(sheets, reader('one', first)), /two different readers/);
+
+  const decisions = topLossDecisions(joined);
+  assert.equal(Object.keys(decisions).length, 2, 'only a drawn tree both call absent and a held tree both call present');
+  const removal = decisions[`${felled.easting.toFixed(1)}_${felled.northing.toFixed(1)}`], release = decisions[`${back.easting.toFixed(1)}_${back.northing.toFixed(1)}`];
+  assert.deepEqual([removal.kind, removal.verdict, removal.sourceTreeId, removal.patchSha256], ['spot', 'absent', felled.id, 'patch']);
+  assert.match(removal.note, /Bare soil at the mark\. Second reader: Logs\. Upper laser cells on vegetation 20\/20 on 2021-04-18 and 1\/20 on 2025-06-14/);
+  assert.deepEqual(removal.photos, [{ date: '2021-04-18', pixelsSha256: 'px2021-04-18', fieldSha256: 'f2021-04-18' }, { date: '2025-06-14', pixelsSha256: 'px2025-06-14', fieldSha256: 'f2025-06-14' }]);
+  assert.deepEqual([release.kind, release.verdict, release.sourceDates], ['no-vegetation', 'present', ['2021-04-18', '2025-06-14']]);
 });

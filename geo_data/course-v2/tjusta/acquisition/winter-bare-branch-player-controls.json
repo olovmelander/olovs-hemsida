@@ -1,0 +1,297 @@
+{
+  "sourceArchive": "e10cd314d426-JKlqYr",
+  "sourcePanel": "da4dd71829d27a9be4b7760597bb13e7e090aaddc2760371be0f30d849edd713",
+  "engineChange": "7be2d2e8",
+  "method": "Capture each fixed native camera twice, then suppress only near and distant deciduous impostors. A wood pixel differs from the suppressed control by over 20 in at least one sRGB channel. Dates and tree placement are identical. These pixel counts test rendering, separate from the independent placement benchmark.",
+  "controls": [
+    {
+      "course": "tjusta",
+      "version": "before",
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "camera": {
+        "pos": [
+          -42.3,
+          62,
+          -154.5
+        ],
+        "look": [
+          -8.7,
+          26.1,
+          -93.1
+        ],
+        "mode": "tee"
+      },
+      "compiledScripts": [
+        "/assets/main-DkwZCFYV.js",
+        "/assets/main-enxqCDvu.js"
+      ],
+      "hiddenGroups": 18,
+      "windowPixels": [
+        {
+          "bounds": [
+            420,
+            147,
+            447,
+            159
+          ],
+          "visible": [
+            149,
+            147
+          ]
+        },
+        {
+          "bounds": [
+            511,
+            129,
+            544,
+            144
+          ],
+          "visible": [
+            204,
+            203
+          ]
+        },
+        {
+          "bounds": [
+            415,
+            120,
+            625,
+            198
+          ],
+          "visible": [
+            2559,
+            2544
+          ]
+        }
+      ],
+      "dayRepeatChangeOver12": 15440,
+      "frameHashes": {
+        "day": "e340b3bd2d3172d47642a0348b01ee39e89f887204b7f65076104b37c14f3047",
+        "day-repeat": "0647807eea2f76e97b621dc7c729bff3dec1770b517d78a2ef0893eec94efeff",
+        "winter": "c67f4a2b7f7bf0b62628bfa9af86d23a26732cc64501a623e4d7a0abdc912302",
+        "winter-repeat": "ded0dccf88574f39ccb08ca278dafd738b3a8b7be4dc02fe75912e3ce78be37b",
+        "winter-hidden": "b686d35ab5152eb5d20f8da06ecabe54a4ca7d1e1581eb874b0f3b9c5d6f6f5b",
+        "return-day": "0568f8d7742160faef644014579fd0ac7b33bcaef5c036f0ac60461576da7ff8"
+      }
+    },
+    {
+      "course": "tjusta",
+      "version": "after",
+      "pack": "e24a8a4048844cd109bd34a818c09448784e492fed3c0847dc5f85de5df1874f",
+      "camera": {
+        "pos": [
+          -42.3,
+          62,
+          -154.5
+        ],
+        "look": [
+          -8.7,
+          26.1,
+          -93.1
+        ],
+        "mode": "tee"
+      },
+      "compiledScripts": [
+        "/assets/main-CjBoFJa_.js",
+        "/assets/main-Gvp6QQei.js"
+      ],
+      "hiddenGroups": 18,
+      "windowPixels": [
+        {
+          "bounds": [
+            420,
+            147,
+            447,
+            159
+          ],
+          "visible": [
+            18,
+            17
+          ]
+        },
+        {
+          "bounds": [
+            511,
+            129,
+            544,
+            144
+          ],
+          "visible": [
+            11,
+            11
+          ]
+        },
+        {
+          "bounds": [
+            415,
+            120,
+            625,
+            198
+          ],
+          "visible": [
+            233,
+            226
+          ]
+        }
+      ],
+      "dayRepeatChangeOver12": 19151,
+      "frameHashes": {
+        "day": "629fed8030358e1a6ab1a05a2db4fd3f15eaf89d97cf8adf9bf0a6de03a827ba",
+        "day-repeat": "6a5493c99e51bdb45b52cd9836540ee8a83f05663b355ca393eb34369bf58035",
+        "winter": "9bfc6c900c64944e2706ecf9a79a74ffbaeef433a8e6458ca77bd1f177e78264",
+        "winter-repeat": "52eccd5123612670740c5d011d81dd4504e396800b16815ec21596e3ebdedaca",
+        "winter-hidden": "6521dd56f34efecf8ec1cc37fd86aa0f078808bc510540459344263925ce1f68",
+        "return-day": "065dc853af39e1353ca5569e38d38ff079b668e1f7d3e08becf82da2c558e2b9"
+      }
+    },
+    {
+      "course": "bro-hof-stadium",
+      "version": "before",
+      "pack": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+      "camera": {
+        "pos": [
+          11.2,
+          22.4,
+          -180.2
+        ],
+        "look": [
+          23,
+          7.4,
+          -76.8
+        ],
+        "mode": "green"
+      },
+      "compiledScripts": [
+        "/assets/main-DkwZCFYV.js",
+        "/assets/main-enxqCDvu.js"
+      ],
+      "hiddenGroups": 18,
+      "windowPixels": [
+        {
+          "bounds": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "visible": [
+            14929,
+            14897
+          ]
+        }
+      ],
+      "dayRepeatChangeOver12": 4931,
+      "frameHashes": {
+        "day": "d876d12270f263befec338ea1f08d93441da5450cc8d31f90a1949bc35054590",
+        "day-repeat": "b4ab4f7690cc43487c0d7b4b4d62e3e7254115fe653f3be9ad30dfb7e0424cb9",
+        "winter": "9b7b88cc2311bb54baa226b59b91c69a30f9c961519ebaf3a82f11f5bcc279ad",
+        "winter-repeat": "a4bea21de44a618d32f44388381f2216f845ca79516bef74b730396c60ba093a",
+        "winter-hidden": "c4fd39380730cbccbc90853598ddd4e416645b1579f834c54e4b6496072292b8",
+        "return-day": "0166bca5df26251290925517be607e7460e9be7088129c7fa9f8fa3329daba5e"
+      }
+    },
+    {
+      "course": "bro-hof-stadium",
+      "version": "after",
+      "pack": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+      "camera": {
+        "pos": [
+          11.2,
+          22.4,
+          -180.2
+        ],
+        "look": [
+          23,
+          7.4,
+          -76.8
+        ],
+        "mode": "green"
+      },
+      "compiledScripts": [
+        "/assets/main-CjBoFJa_.js",
+        "/assets/main-Gvp6QQei.js"
+      ],
+      "hiddenGroups": 18,
+      "windowPixels": [
+        {
+          "bounds": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "visible": [
+            4394,
+            4320
+          ]
+        }
+      ],
+      "dayRepeatChangeOver12": 3663,
+      "frameHashes": {
+        "day": "f17a7cb5cfc58b8e909dd9edcb15242a2d57599fbb1305251fabe7c9b9dfec38",
+        "day-repeat": "6548cc58271aa586ab6bfdd17247d7acbc022642083c5d322b853260153e790b",
+        "winter": "4931ff837a5e3b744e617e3c322a806c573a19399da1ea1ebc620423ff6f70f7",
+        "winter-repeat": "2c230c786ad959f872bf4fdf5dfb5a2117ca88a571bdb5ba340d568e857007a0",
+        "winter-hidden": "cc826be3539e7a1faf7df4d0e8cac6cb38be561c83a786dd9b4210051ac0cd02",
+        "return-day": "5a032a40441015f0587cf1fa085892aeb836729f1e076eab6cbcfdda09570b95"
+      }
+    }
+  ],
+  "gpuAtlas": {
+    "day": [
+      {
+        "s": 1,
+        "width": 64,
+        "covered": 447,
+        "leaf": 402
+      },
+      {
+        "s": 2,
+        "width": 72,
+        "covered": 1078,
+        "leaf": 1043
+      },
+      {
+        "s": 3,
+        "width": 80,
+        "covered": 1172,
+        "leaf": 1116
+      },
+      {
+        "s": 4,
+        "width": 64,
+        "covered": 875,
+        "leaf": 816
+      }
+    ],
+    "winter": [
+      {
+        "s": 1,
+        "width": 64,
+        "covered": 447,
+        "leaf": 402
+      },
+      {
+        "s": 2,
+        "width": 72,
+        "covered": 126,
+        "leaf": 0
+      },
+      {
+        "s": 3,
+        "width": 80,
+        "covered": 132,
+        "leaf": 0
+      },
+      {
+        "s": 4,
+        "width": 64,
+        "covered": 108,
+        "leaf": 0
+      }
+    ],
+    "fourSampleControl": "Native 4× MSAA shows 145 wood pixels in the Tjusta cluster, compared with 2,538 when the original temporal pass treated each covered texel as opaque.",
+    "intermediate": "A fixed screen-space dither reduced the solid blocks but punctuated weak twigs. It was rejected after viewing at native size."
+  },
+  "conditions": "Static production assets on hardware WebGPU returned 404 for the account-health API in both builds. No player, material or shader errors were emitted. Separate Workers field checks exercise the backend."
+}

@@ -1,0 +1,688 @@
+{
+  "phase": "after-bake",
+  "identity": {
+    "source": "ae1c2dea5d20fc8ecca09ae8c8779d88e33c3ee5",
+    "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+    "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "mapRevision": "ade237dc5d93aef94c30e435980545e2bbe1d3e82d97d43362401bca95087d16",
+    "rendererBuild": "f82d733dfa060f44c1b42ec5ae950e6287dc419d97b0a571d1077d06442d7c43",
+    "candidateDigest": "26c51e2cf8f8eda35866e45c4785f24b0e166710b0b6b890f7dc6ef8888559b3",
+    "mapLand": "603efeadf02ba0df9780211715d1f4cfd78d840d20465fc0db28b6de13864f84",
+    "mapBuildings": "37131c9f09fdadf6ec8ed2b3280a61f1a8e4d4d2f6787984312c756dd9ef2dfc",
+    "views": "77bcd60809718d1139f7f5714d4ae4a69e6260f90242d9c383afd090851a82f3",
+    "sourceRowsSha256": "8e8464c458aa8d12ff919e6a9f6be1a11667e3fedcaca2f046f7365dcafacd70",
+    "servedMapModules": {
+      "assets/map-session-CV3-_vPT.js": "479adcdff9cc6addf147564d3ad328c3e818efec0570d982ff365ffb232071cf",
+      "assets/main-B9eub8j_.css": "1d40c878116f98dfa3834f06521b8c544cb0881c93474cd765a00901c26d6aa4",
+      "assets/main-BHBwysSy.css": "b5f5e5def49bcfc23337d3841e38f16cf2db9f21de9192c8cbea4eb6466545b2",
+      "assets/map-session-CtJZzIwQ.css": "e5979ee9529725d099b4acc50d975700c5753846fde00d9540a6cb2bec226477"
+    }
+  },
+  "coordinateSystem": "EPSG:3006",
+  "originalReference": {
+    "file": "map-native-banks.json",
+    "sha256": "605f93d389628a52fb29fea7f2a884de7fa02ff950dd1971ce15408f7745510a"
+  },
+  "camera": "Original native 412 × 915 map phone at device scale factor 2. Original CSS viewport, camera position, bearing, tilt, field of view and range restored exactly on all three holes.",
+  "measurement": "Project ±7 m along the final packed bank normals through the actual final terrain at 0.125 m intervals. Measure the same continuous blue component within 2 m of centre and the darkest turf pixel. H7 is repeated with only the terrain illumination multiplier fixed at 1. Raster filtering affects the display width.",
+  "packedSurveyPairs": 344,
+  "upstreamWayAtH15": "w293867826-from-142",
+  "results": {
+    "7": {
+      "columns": ["station", "easting", "northing", "bankReliefM", "previousDarkTurfG", "finalDarkTurfG", "finalUnshadedG", "blueM"],
+      "transects": [
+        ["H7-28", 669345.12, 6610809.85, 1.52, 71, 71, 99, 1.38],
+        ["H7-42", 669358.84, 6610812.63, 1.51, 80, 80, 112, 1.12],
+        ["H7-55", 669371.58, 6610815.21, 1.38, 76, 76, 101, 0.0],
+        ["H7-64", 669380.47, 6610816.59, 1.45, 83, 83, 112, 0.0],
+        ["H7-73.66", 669390.06, 6610817.73, 1.59, 97, 97, 140, 0.0],
+        ["H7-84", 669400.33, 6610818.95, 1.5, 79, 79, 117, 0.88],
+        ["H7-91", 669406.73, 6610821.25, 1.38, 64, 64, 94, 2.25]
+      ]
+    },
+    "13": {
+      "columns": ["station", "easting", "northing", "bankWidthM", "beforeCorrectionBlueM", "earlierCorrectedBlueM", "finalBlueM", "finalBluePx"],
+      "transects": [
+        ["H13-290-584.9", 668584.1, 6610572.49, 3.21, 10.12, 3.88, 3.88, 35.1],
+        ["H13-303-610.9", 668609.66, 6610567.71, 3.12, 10.0, 3.62, 3.62, 31.2],
+        ["H13-312-629.0", 668627.21, 6610563.61, 2.97, 9.75, 3.38, 3.38, 28.5],
+        ["H13-320-645.0", 668642.77, 6610559.75, 2.96, 9.88, 3.5, 3.5, 28.6],
+        ["H13-330-664.3", 668661.69, 6610555.99, 3.31, 10.5, 3.62, 3.62, 27.8]
+      ]
+    },
+    "15": {
+      "columns": ["station", "easting", "northing", "priorBlueM", "finalBlueM", "finalBluePx"],
+      "transects": [
+        ["between-ways-1", 669304.93, 6610797.78, 0.0, 0.0, 0.0],
+        ["between-ways-5", 669308.49, 6610799.6, 0.0, 0.0, 0.0],
+        ["between-ways-10", 669312.94, 6610801.87, 0.0, 0.0, 0.0],
+        ["between-ways-14", 669316.51, 6610803.69, 0.0, 0.0, 0.0],
+        ["turf-2", 669319.64, 6610804.69, 0.0, 0.0, 0.0],
+        ["turf-8", 669325.52, 6610805.88, 0.0, 0.0, 0.0],
+        ["turf-15", 669332.38, 6610807.27, 0.0, 0.0, 0.0],
+        ["turf-21", 669338.26, 6610808.46, 0.0, 0.0, 0.0],
+        ["open-2", 669343.16, 6610809.46, 2.25, 2.25, 14.0],
+        ["open-9", 669350.02, 6610810.85, 1.75, 1.75, 11.6],
+        ["open-15", 669355.9, 6610812.04, 1.62, 1.62, 10.3]
+      ]
+    }
+  },
+  "privateNativePngSha256": {
+    "after-native-h13.png": "a3b5e589e10a698f21283a66f00bb877d0a7557967d622eb153e9108f688405e",
+    "after-native-h15.png": "b5e45bb0d42bf5ce91a1ff9a1405b2eea8f621a020dd37c412afb0674a67bc63",
+    "after-native-h7.png": "d77bdd37ff3e40c4922b53cf94492b392628ed36758b3c096f02b42fa01f4092",
+    "neutral-native-h7.png": "f41714e894f8355e65f309b85ca2f0cef8c7afd316e986f7d4a96c222ab13230"
+  },
+  "privateDataSha256": {
+    "after-transects.json": "feedde4ec902adb28896030c2b3815ffd9450812e4cb3e5dfdd8c9f8ac47a15a",
+    "neutral-transects.json": "bf2d6d141b6260d6189c06144005015e12baaedd7f944cf72e02133516510c5d",
+    "results.json": "cc795b400d2e6bc33246d9d21537f2389a31aeda81404eca64c31b5498e32a6e"
+  },
+  "hole15LeftAndCrossing": {
+    "blindFinding": "Part of the west ditch looks straight on the phone and the break at the line of play is difficult to identify.",
+    "nativePanel": "tjusta-h15-map.jpg",
+    "nativeJpegSha256": "fdcd5da5aa2fe285a16f9c2a6c7bb0dcac78589843bde39b00511b90708b3014",
+    "photoPanelSha256": "75a7aecee12b26773284b071fd1c71ee488bfb944b307b878986799e43823ae9",
+    "panelPixelDimensions": [824, 1830],
+    "method": "After the normal phone map opens, move from hole 14 to 15 and let the view settle. Project every packed west-bank vertex and stations 2 m apart through the actual terrain. Test for blue within 1 m of the projected line on the original release JPEG. Read the colour category in the registered north-up photo panel.",
+    "camera": {
+      "x": 206.37905855442983,
+      "y": -12.73975582439636,
+      "z": 424.6768740339959,
+      "distance": 553.6431303199114,
+      "bearing": -0.404021084197296,
+      "tilt": 0.9,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 412,
+      "height": 915
+    },
+    "bank": {
+      "leftBend": [
+        {
+          "epsg3006": [669258.08, 6610697.89],
+          "chainMetres": 0,
+          "nativePixel": [-447.24, 1310.27],
+          "onScreen": false,
+          "sourcePanelBlueTanCounts": [2, 1],
+          "archivedMapPaintSeen": false
+        },
+        {
+          "epsg3006": [669272.53, 6610783.48],
+          "chainMetres": 86.801,
+          "nativePixel": [-63.05, 984.08],
+          "onScreen": false,
+          "sourcePanelBlueTanCounts": [7, 0],
+          "archivedMapPaintSeen": false
+        },
+        {
+          "epsg3006": [669283.34, 6610792.45],
+          "chainMetres": 100.848,
+          "nativePixel": [23.56, 968.17],
+          "onScreen": true,
+          "sourcePanelBlueTanCounts": [4, 0],
+          "archivedMapPaintSeen": true
+        },
+        {
+          "epsg3006": [669304.04, 6610797.32],
+          "chainMetres": 122.113,
+          "nativePixel": [152.09, 972.6],
+          "onScreen": true,
+          "sourcePanelBlueTanCounts": [3, 0],
+          "archivedMapPaintSeen": true
+        }
+      ],
+      "courseTurnDegrees": 67.18,
+      "x0Intersection": {
+        "chainMetres": 96.99,
+        "epsg3006": [669280.371, 6610789.986],
+        "insideLengthMetres": 25.12
+      },
+      "ordinaryWestBlueCentreStations": [12, 12],
+      "visibleWestSourcePanelCounts": [12, 12],
+      "routeCrossing": {
+        "epsg3006": [669321.313, 6610805.027],
+        "metresFromYellowTee": 144.85,
+        "distanceInto24mDryPart": 3.71,
+        "sourcePanelBlueTanCounts": [0, 3]
+      }
+    },
+    "sourceCutout": {
+      "epsg3006": [669242, 6610684, 669359, 6610823],
+      "acquired": [
+        {
+          "date": "2019-07-20",
+          "file": "course-2019.tif",
+          "sha256": "047966d7c0fcd9d598b382b50dcdbaa824de04098a75a51057ffc32a6e67b5a5"
+        },
+        {
+          "date": "2021-04-18",
+          "file": "overview-2021.tif",
+          "sha256": "e7422c4fec23fc629b34b940392f1d58559b7c01619716738e085c9251ffde35"
+        },
+        {
+          "date": "2023-05-10",
+          "file": "course-2023.tif",
+          "sha256": "bf5927d108d1b2a8271f1b65c84414849a34296b9edc7c8ef2419238e75fcb60"
+        },
+        {
+          "date": "2025-06-14",
+          "file": "overview-2025.tif",
+          "sha256": "dfe919e4a3436c5a40f57bacaab3b02aab6b60e876b4ac8c24b23595d0a01b36"
+        }
+      ],
+      "privateSourceOnlyCropSha256": "51961e94ffa7461c038c2ddd2894f8527c59adbcf6808924bb36d99a7a0cfd2f"
+    },
+    "privateProjectionSha256": "1137aee2def2813c20e0037062d4879f72815e78af4830b9de854e2e0cacc8cf",
+    "sightline": "The field-facing western stub continues into a bend at the left of the phone frame. The north-up photo includes the long southwest-running leg. The dated flights show a curved vegetation and drainage corridor in all four years. Leaves and shadow partly cover the western bed, so this check establishes its course and the visible blue paint, not a full-width open-water trace or summer hydroperiod. On all four dates the two ends of the crossing bracket a travelled or vegetated strip. The buried connection, if any, is unmeasured."
+  },
+  "hole8SourceAndView": {
+    "hole": 8,
+    "sourceSurveyFile": "hole-08-crossing.json",
+    "sourceSurveySha256": "f00f044f30adaa5e50aeb1ee3976d35a4e967f3b572cde40751dc95187e1a80d",
+    "actualReleaseMapJpegSha256": "6e0e93f792e190493e8574b209409f4bb5185fc9a034adba100ce5a3cdd70cd2",
+    "actualReleaseSourcePanelSha256": "34c081b0486aad11a399d7bdd5338b03b710677b6c15991352f54aa03702793a",
+    "photoPanelDimensions": [1440, 367],
+    "extentEPSG3006": [669019.94, 6610594.12, 669432, 6610781.3],
+    "viewportPixels": [824, 1830],
+    "sourceWay": "w293867826",
+    "actualMapCamera": {
+      "x": 102.1195532475374,
+      "y": -14.933246663915014,
+      "z": 566.9626930179866,
+      "distance": 517.8778701714734,
+      "bearing": 4.91383389355062,
+      "tilt": 0.9,
+      "fov": 30,
+      "atEyeLevel": false,
+      "width": 412,
+      "height": 915
+    },
+    "colours": {
+      "water": "#409dff",
+      "drainageContext": "#b79774"
+    },
+    "routeCrossing": [669252.7460074284, 6610687.1468517],
+    "originalWayChainAtCrossing": 129.4,
+    "sourceSurvey": {
+      "upstreamUnchangedM": [0, 78.5],
+      "grassedPathAndTransitionM": [78.5, 126],
+      "measuredVegetationM": [126, 142],
+      "bankPairs": 17,
+      "directlyCorroborated": 17,
+      "widthMinMedianMaxM": [3.49, 5.97, 7.24],
+      "widthAtCrossingM": 4.75,
+      "signedBanksAtCrossingM": [-2.94, 1.81],
+      "downstreamUnchangedM": [142, 264.108],
+      "independentControl": "The exposed pond lobe visible beside the line around chainage 185–197 lies outside this correction. The downstream way and previously mapped ponds keep their earlier geometry. Width, flow and continuity beneath the dense crowns are unresolved."
+    },
+    "sections": [
+      {
+        "id": "w293867826",
+        "contextOnly": false,
+        "startEndChainMetres": [0, 78.5],
+        "startEndEPSG3006": [
+          [669154.85, 6610602.6],
+          [669214.8, 6610653.27]
+        ],
+        "startEndPixels": [
+          [-160.6, 696.5],
+          [197.0, 875.1]
+        ],
+        "mapInFramePositiveBlueSamples": 20,
+        "mapInFrameInteriorSamples": 20,
+        "positiveSourceSamples": [
+          {
+            "sourceWayChainMetres": 4,
+            "epsg3006": [669157.905, 6610605.182],
+            "mapPixel": [-143.6, 704.7],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [961, 348],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 18,
+            "epsg3006": [669168.597, 6610614.219],
+            "mapPixel": [-83.0, 735.0],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [980, 332],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 32,
+            "epsg3006": [669179.29, 6610623.257],
+            "mapPixel": [-20.6, 768.7],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [998, 316],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 46,
+            "epsg3006": [669189.982, 6610632.294],
+            "mapPixel": [43.1, 801.1],
+            "onScreen": true,
+            "inMapBlue": true,
+            "sourcePanelPixel": [1017, 300],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 60,
+            "epsg3006": [669200.675, 6610641.331],
+            "mapPixel": [108.3, 833.6],
+            "onScreen": true,
+            "inMapBlue": true,
+            "sourcePanelPixel": [1036, 285],
+            "sourcePanelBlueTanCounts": [3, 0]
+          },
+          {
+            "sourceWayChainMetres": 74,
+            "epsg3006": [669211.367, 6610650.368],
+            "mapPixel": [175.3, 867.3],
+            "onScreen": true,
+            "inMapBlue": true,
+            "sourcePanelPixel": [1054, 269],
+            "sourcePanelBlueTanCounts": [6, 0]
+          }
+        ],
+        "measuredBankSourceCounts": null,
+        "matchedNormalApparentBlue": 20,
+        "matchedLabelsOffBlue": 20
+      },
+      {
+        "id": "eighth-grassed-crossing",
+        "contextOnly": true,
+        "startEndChainMetres": [78.5, 126.0],
+        "startEndEPSG3006": [
+          [669214.8, 6610653.27],
+          [669250.34, 6610684.75]
+        ],
+        "startEndPixels": [
+          [197.0, 875.1],
+          [444.0, 993.3]
+        ],
+        "mapInFramePositiveBlueSamples": 0,
+        "mapInFrameInteriorSamples": 22,
+        "positiveSourceSamples": [
+          {
+            "sourceWayChainMetres": 82.5,
+            "epsg3006": [669217.855, 6610655.852],
+            "mapPixel": [216.5, 882.6],
+            "onScreen": true,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1066, 259],
+            "sourcePanelBlueTanCounts": [0, 6]
+          },
+          {
+            "sourceWayChainMetres": 90.5,
+            "epsg3006": [669223.964, 6610661.017],
+            "mapPixel": [256.1, 901.9],
+            "onScreen": true,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1076, 250],
+            "sourcePanelBlueTanCounts": [0, 6]
+          },
+          {
+            "sourceWayChainMetres": 98.5,
+            "epsg3006": [669230.074, 6610666.182],
+            "mapPixel": [296.4, 920.8],
+            "onScreen": true,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1087, 241],
+            "sourcePanelBlueTanCounts": [0, 6]
+          },
+          {
+            "sourceWayChainMetres": 106.5,
+            "epsg3006": [669236.183, 6610671.346],
+            "mapPixel": [337.3, 938.6],
+            "onScreen": true,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1098, 232],
+            "sourcePanelBlueTanCounts": [0, 6]
+          },
+          {
+            "sourceWayChainMetres": 116.5,
+            "epsg3006": [669243.566, 6610678.011],
+            "mapPixel": [390.3, 963.2],
+            "onScreen": true,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1111, 220],
+            "sourcePanelBlueTanCounts": [0, 6]
+          }
+        ],
+        "measuredBankSourceCounts": null,
+        "matchedNormalApparentBlue": 0,
+        "matchedLabelsOffBlue": 0
+      },
+      {
+        "id": "eighth-vegetated-channel",
+        "contextOnly": true,
+        "startEndChainMetres": [126, 142.0],
+        "startEndEPSG3006": [
+          [669250.81, 6610684.26],
+          [669257.95, 6610697.91]
+        ],
+        "startEndPixels": [
+          [441.4, 995.1],
+          [542.4, 1014.2]
+        ],
+        "mapInFramePositiveBlueSamples": 12,
+        "mapInFrameInteriorSamples": 15,
+        "positiveSourceSamples": [],
+        "measuredBankSourceCounts": [
+          {
+            "pair": 0,
+            "leftRightBlueTanCounts": [
+              [0, 3],
+              [0, 5]
+            ],
+            "archivedMapPaintSeenAtMiddle": false,
+            "mapPixel": [441.4, 995.1],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 1,
+            "leftRightBlueTanCounts": [
+              [0, 4],
+              [0, 5]
+            ],
+            "archivedMapPaintSeenAtMiddle": false,
+            "mapPixel": [447.1, 999.0],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 2,
+            "leftRightBlueTanCounts": [
+              [0, 6],
+              [0, 6]
+            ],
+            "archivedMapPaintSeenAtMiddle": false,
+            "mapPixel": [452.8, 1002.0],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 3,
+            "leftRightBlueTanCounts": [
+              [0, 6],
+              [0, 6]
+            ],
+            "archivedMapPaintSeenAtMiddle": false,
+            "mapPixel": [459.5, 1004.0],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 4,
+            "leftRightBlueTanCounts": [
+              [0, 6],
+              [0, 5]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [463.7, 1007.3],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 5,
+            "leftRightBlueTanCounts": [
+              [0, 5],
+              [0, 4]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [469.9, 1008.9],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 6,
+            "leftRightBlueTanCounts": [
+              [0, 4],
+              [0, 5]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [477.7, 1009.4],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 7,
+            "leftRightBlueTanCounts": [
+              [0, 5],
+              [0, 4]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [485.0, 1010.0],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 8,
+            "leftRightBlueTanCounts": [
+              [0, 5],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [491.5, 1011.6],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 9,
+            "leftRightBlueTanCounts": [
+              [0, 2],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [496.7, 1012.6],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 10,
+            "leftRightBlueTanCounts": [
+              [0, 2],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [502.5, 1012.9],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 11,
+            "leftRightBlueTanCounts": [
+              [0, 5],
+              [0, 6]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [508.5, 1013.6],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 12,
+            "leftRightBlueTanCounts": [
+              [0, 3],
+              [0, 3]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [515.3, 1014.2],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 13,
+            "leftRightBlueTanCounts": [
+              [0, 3],
+              [0, 6]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [522.0, 1014.2],
+            "matchedNormalApparentBlue": false,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 14,
+            "leftRightBlueTanCounts": [
+              [0, 4],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [528.8, 1014.2],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 15,
+            "leftRightBlueTanCounts": [
+              [0, 3],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [535.6, 1014.3],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": false
+          },
+          {
+            "pair": 16,
+            "leftRightBlueTanCounts": [
+              [0, 4],
+              [0, 7]
+            ],
+            "archivedMapPaintSeenAtMiddle": true,
+            "mapPixel": [542.4, 1014.2],
+            "matchedNormalApparentBlue": true,
+            "matchedLabelsOffBlue": true
+          }
+        ],
+        "matchedNormalApparentBlue": 10,
+        "matchedLabelsOffBlue": 0
+      },
+      {
+        "id": "w293867826-from-142",
+        "contextOnly": false,
+        "startEndChainMetres": [142, 264.1],
+        "startEndEPSG3006": [
+          [669258.08, 6610697.89],
+          [669304.04, 6610797.32]
+        ],
+        "startEndPixels": [
+          [542.5, 1014.5],
+          [1306.3, 1117.9]
+        ],
+        "mapInFramePositiveBlueSamples": 20,
+        "mapInFrameInteriorSamples": 20,
+        "positiveSourceSamples": [
+          {
+            "sourceWayChainMetres": 146,
+            "epsg3006": [669258.746, 6610701.834],
+            "mapPixel": [569.7, 1012.9],
+            "onScreen": true,
+            "inMapBlue": true,
+            "sourcePanelPixel": [1137, 179],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 168,
+            "epsg3006": [669262.408, 6610723.527],
+            "mapPixel": [719.3, 1007.7],
+            "onScreen": true,
+            "inMapBlue": true,
+            "sourcePanelPixel": [1144, 141],
+            "sourcePanelBlueTanCounts": [4, 0]
+          },
+          {
+            "sourceWayChainMetres": 190,
+            "epsg3006": [669266.071, 6610745.22],
+            "mapPixel": [868.4, 1005.0],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1150, 103],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 212,
+            "epsg3006": [669269.733, 6610766.913],
+            "mapPixel": [1016.9, 1003.4],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1156, 65],
+            "sourcePanelBlueTanCounts": [6, 0]
+          },
+          {
+            "sourceWayChainMetres": 234.8,
+            "epsg3006": [669277.147, 6610787.311],
+            "mapPixel": [1166.0, 1019.6],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1169, 29],
+            "sourcePanelBlueTanCounts": null
+          },
+          {
+            "sourceWayChainMetres": 256.8,
+            "epsg3006": [669296.968, 6610795.656],
+            "mapPixel": [1274.0, 1093.5],
+            "onScreen": false,
+            "inMapBlue": false,
+            "sourcePanelPixel": [1204, 15],
+            "sourcePanelBlueTanCounts": null
+          }
+        ],
+        "measuredBankSourceCounts": null,
+        "matchedNormalApparentBlue": 20,
+        "matchedLabelsOffBlue": 20
+      }
+    ],
+    "sourceOnlyLimit": "The April 2021, May 2023 and June 2025 images support the turf crossing and vegetated channel. The July 2019 crossing is partly shaded. The 17 measured sections give bank positions. Open-water width beneath the vegetation and summer hydroperiod remain unmeasured.",
+    "archivedMaterialTest": "On the archived map at 824 by 1830 pixels, test the nearest section of the projected line for blue within one metre. In the actual dated JPEG-free PNG panel count exact category colours in a 3 × 3 pixel patch. For the surveyed vegetated bed measure both bank edges separately. The view and source controls retain distinct cover, daylight and spatial-resolution limits.",
+    "privateProjectionSha256": "c5860308fc29cf0394ae62858f96021d49bfb0a8c9c9a3e29fc38f4b36f2c6c8",
+    "matchedMapControl": {
+      "method": "Repeat the normal 824 by 1830 phone view, then hide only the map-marks layer at the identical camera. The navy 127 m range label overlays the surveyed crossing in the normal view and can satisfy a blue-pixel test. Compare corresponding station normals within 1 m of centre. Boundary pair 16 shares the start of the downstream wetted reach.",
+      "normalSha256": "49430117bbb326100485899ba3c9bff3d69f0eb93a8cd1f80393682fa06674c8",
+      "labelsOffSha256": "0c4513d52481eb3dabc0d4af95a37570daeed898ef14a7e0bef1bb290dbdaded",
+      "projectionSha256": "a60adf7276dc81fc3b6b63daf6147ac060bb098c277809259670bc3a7fb272b3"
+    },
+    "detailedTop": {
+      "camera": {
+        "pos": [99.6, 460.4, 558.7],
+        "look": [99.5, 14.4, 558.7],
+        "mode": "top"
+      },
+      "nativeFrame": [1280, 720],
+      "switchedStreamWaterMeshVertices": [12783],
+      "method": "First repeat the ordinary Detailed overhead, then switch off only the stream-water mesh at the same camera. Count responding pixels in each 7 by 7 box when the largest channel change is at least 15 and exceeds its same-camera repeat noise by at least 8.",
+      "columns": ["packedStream", "distanceAlongPackedPieceM", "x", "y", "respondingPixels", "sameCameraNoisePixelsAt15"],
+      "samples": [
+        ["w293867826", 40, 512, 304, 38, 0],
+        ["w293867826", 50, 526, 315, 40, 0],
+        ["w293867826", 60, 540, 326, 38, 0],
+        ["eighth-grassed-crossing", 6, 575, 354, 0, 0],
+        ["eighth-grassed-crossing", 24, 600, 374, 0, 0],
+        ["eighth-grassed-crossing", 39.95, 623, 391, 0, 0],
+        ["eighth-vegetated-channel", 3.05, 639, 402, 0, 0],
+        ["eighth-vegetated-channel", 8.36, 648, 406, 0, 0],
+        ["eighth-vegetated-channel", 13.01, 656, 407, 0, 0],
+        ["w293867826-from-142", 18, 694, 406, 21, 0],
+        ["w293867826-from-142", 54, 759, 404, 14, 0],
+        ["w293867826-from-142", 86.8, 818, 402, 23, 0],
+        ["w293867826-from-142", 100.8, 838, 418, 19, 0],
+        ["w293867826-from-142", 118.85, 852, 448, 19, 0]
+      ],
+      "hashes": {
+        "h8-top-normal.png": "77e4896607c88d595474d1567cbfb3f88d0aa2cd3d74f017df95661c567c8788",
+        "h8-top-repeat.png": "1ab83e3793a00990f4d71fe417644ae5cbc076bb4207456b2cc29137f57031ba",
+        "h8-top-without.png": "96443e625c7f061a5d0832bae3f14f7a54c6928cede3f6d65bfb3f711479d59e",
+        "h08-top.json": "311e63c6f8bf713ef09f234cbdaccffaf6eacfaea68b59fa3d8f1a765192ff2a",
+        "tjusta-h08-top.jpg": "702b8e5112dbb8818e2c611779de4035aad5e86512881f500fb45206adf19056"
+      },
+      "meanAbsoluteRgbDifferenceFromNativeJpeg": 2.895
+    },
+    "teeToCrossingM": 130.36,
+    "physicalFinding": "The photographed panel and the player retain a grassed crossing for 47.5 m of source way and a further 16 m with surveyed vegetated banks. All 34 measured bank ends have tan annotation and no blue. The wet line on each side follows the same source vertices in both modes. The downstream line changes direction beyond the crossing, where the normal Detailed top view also shows the bend. Seasonal open water under crowns remains unresolved."
+  }
+}

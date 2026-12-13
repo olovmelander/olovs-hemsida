@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectFlatWater, rasterFromRingTiles } from './v2-flat-water.mjs';
+import { detectFlatWater, mappedFields, rasterFromRingTiles } from './v2-flat-water.mjs';
 
 function raster(width, height, spacing, fill) {
   const heights = new Float32Array(width * height);
@@ -46,6 +46,10 @@ describe('flat water from the ground', () => {
     expect(water.isFlatAt(...at(45, 82))).toBe(false);
     /* the lake keeps its half on the field: a field's ring may run over a pond's edge */
     expect(water.isWaterAt(...at(45, 50))).toBe(true);
+    const island = [at(15, 65), at(75, 65), at(75, 97), at(15, 97)];
+    const fields = mappedFields([{ kind: 'farmland', ring: farmland, innerRings: [island] }]);
+    const insideHole = detectFlatWater({ raster: flats, minimumCells: 100, fields });
+    expect(insideHole.isWaterAt(...at(45, 82))).toBe(true);
   });
 
   it('refuses a gently sloping field, which is smooth everywhere but level nowhere', () => {

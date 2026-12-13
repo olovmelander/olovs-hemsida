@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "lotId": "w189730446",
+  "horizontalCrs": "EPSG:3006",
+  "captured": "2025-06-14",
+  "sourceId": "orto-o2-2025",
+  "source": "tjustabuild/cache/ortho/2025/north-w-2025.tif",
+  "sourceSha256": "5a9e61f9af0d828d77a255cea057bcd72bf899c45af5b2e2fe2597d6c32b043e",
+  "method": "Manual centres and unoriented long axes of distinguishable vehicle roofs on the native 0.16 m June orthophoto. The IDs identify observations on this date. Roof colour groups and vehicle axes are approximate. Individual makes, identities, exact dimensions, bay markings and heater posts are unmeasured. Vehicles hidden under canopy are omitted. The 10 May 2023 and 20 July 2019 photographs show lower occupancy. Both modes show this dated sample.",
+  "boundaryMethod": "Trace the visible edge between the bare parking surface and grass, retaining the existing OSM identity. The line closes across the open northeast and southern accesses. The former four-vertex footprint crossed both the eastern vehicle row and the western grass verge. Exact pavement material is unverified.",
+  "boundary": [
+    [
+      669075.36,
+      6611519.04
+    ],
+    [
+      669097.76,
+      6611513.92
+    ],
+    [
+      669104.48,
+      6611512.16
+    ],
+    [
+      669102.72,
+      6611504.0
+    ],
+    [
+      669101.28,
+      6611498.08
+    ],
+    [
+      669092.96,
+      6611455.52
+    ],
+    [
+      669089.6,
+      6611436.64
+    ],
+    [
+      669087.52,
+      6611425.12
+    ],
+    [
+      669084.48,
+      6611423.36
+    ],
+    [
+      669080.64,
+      6611424.16
+    ],
+    [
+      669059.2,
+      6611433.76
+    ],
+    [
+      669060.48,
+      6611441.76
+    ],
+    [
+      669065.6,
+      6611469.44
+    ],
+    [
+      669070.88,
+      6611496.48
+    ]
+  ],
+  "vehicles": [
+    {
+      "id": "parking-20250614-01",
+      "centre": [
+        669078.24,
+        6611515.68
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-02",
+      "centre": [
+        669077.44,
+        6611512.32
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-03",
+      "centre": [
+        669076.8,
+        6611508.8
+      ],
+      "axisBearingDegrees": 103,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-04",
+      "centre": [
+        669076.0,
+        6611505.44
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-05",
+      "centre": [
+        669075.36,
+        6611502.08
+      ],
+      "axisBearingDegrees": 105,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-06",
+      "centre": [
+        669074.72,
+        6611499.36
+      ],
+      "axisBearingDegrees": 105,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-07",
+      "centre": [
+        669074.08,
+        6611496.16
+      ],
+      "axisBearingDegrees": 106,
+      "roof": "red"
+    },
+    {
+      "id": "parking-20250614-08",
+      "centre": [
+        669098.4,
+        6611499.84
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-09",
+      "centre": [
+        669097.76,
+        6611496.48
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-10",
+      "centre": [
+        669097.28,
+        6611493.12
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-11",
+      "centre": [
+        669096.16,
+        6611487.36
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-12",
+      "centre": [
+        669095.68,
+        6611484.48
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-13",
+      "centre": [
+        669095.04,
+        6611481.28
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-14",
+      "centre": [
+        669092.64,
+        6611466.72
+      ],
+      "axisBearingDegrees": 103,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-15",
+      "centre": [
+        669090.4,
+        6611459.04
+      ],
+      "axisBearingDegrees": 103,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-16",
+      "centre": [
+        669089.92,
+        6611455.52
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-17",
+      "centre": [
+        669087.68,
+        6611444.48
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-18",
+      "centre": [
+        669087.04,
+        6611440.96
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-19",
+      "centre": [
+        669064.96,
+        6611447.68
+      ],
+      "axisBearingDegrees": 103,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-20",
+      "centre": [
+        669064.16,
+        6611444.8
+      ],
+      "axisBearingDegrees": 104,
+      "roof": "red"
+    },
+    {
+      "id": "parking-20250614-21",
+      "centre": [
+        669063.52,
+        6611441.92
+      ],
+      "axisBearingDegrees": 102,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-22",
+      "centre": [
+        669062.88,
+        6611438.56
+      ],
+      "axisBearingDegrees": 105,
+      "roof": "light"
+    },
+    {
+      "id": "parking-20250614-23",
+      "centre": [
+        669072.32,
+        6611431.68
+      ],
+      "axisBearingDegrees": 17,
+      "roof": "dark"
+    },
+    {
+      "id": "parking-20250614-24",
+      "centre": [
+        669077.28,
+        6611428.8
+      ],
+      "axisBearingDegrees": 15,
+      "roof": "dark"
+    }
+  ]
+}

@@ -49,7 +49,26 @@
         "heightScaleMetres": { "const": 0.25 },
         "rowOrder": { "const": "north-to-south" },
         "columnOrder": { "const": "west-to-east" },
-        "standRegistryVersion": { "type": "integer", "minimum": 1, "maximum": 65535 }
+        "standRegistryVersion": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "reviewedPlanting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["samplesPerCell", "allometry"],
+          "properties": {
+            "samplesPerCell": { "type": "integer", "minimum": 1, "maximum": 65536 },
+            "allometry": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["interceptMetres", "slope", "minimumRadius", "maximumRadius"],
+              "properties": {
+                "interceptMetres": { "type": "number" },
+                "slope": { "type": "number", "minimum": 0 },
+                "minimumRadius": { "type": "number", "minimum": 0.5, "maximum": 100 },
+                "maximumRadius": { "type": "number", "minimum": 0.5, "maximum": 100 }
+              }
+            }
+          }
+        }
       }
     },
     "decodedBytes": { "type": "integer", "minimum": 0, "maximum": 67108864 },
@@ -162,6 +181,14 @@
     {
       "type": "object",
       "required": ["standField"],
+      "if": { "properties": { "standField": { "type": "object", "properties": { "reviewedPlanting": true }, "required": ["reviewedPlanting"] } } },
+      "then": {
+        "properties": {
+          "requiredFeatures": { "type": "array", "contains": { "const": "stand-crown-allometry-v1" } },
+          "standField": { "type": "object", "properties": { "standRegistryVersion": { "const": 2 } } }
+        }
+      },
+      "else": { "properties": { "requiredFeatures": { "type": "array", "not": { "type": "array", "contains": { "const": "stand-crown-allometry-v1" } } } } },
       "properties": {
         "payloadFormat": { "const": "stand-field-u8-v1" },
         "kind": { "const": "stands" },

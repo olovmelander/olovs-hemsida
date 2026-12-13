@@ -105,6 +105,12 @@ async function range(url, headers, offset, length) {
   }
 }
 
+// Read-only historical panels use the same source checks, authentication and
+// retry limits. Their three-channel tiles never enter the RGBI analysis cache.
+export function archiveRange(href, offset, length) {
+  return range(safeOrthoUrl(href), requireCredentials(), offset, length);
+}
+
 async function fetchOrtho(ctx, headers, wanted) {
   const window = ctx.haloWindow;
   const bbox = [window.minEasting, window.minNorthing, window.maxEasting, window.maxNorthing];
@@ -258,11 +264,17 @@ export function verifyCache(ctx) {
     if (digest !== item.assets.data.sha256) problems.push(`laser ${id}: cached file does not match the pinned size and SHA-256`);
     laser.push({ itemId: id, bytes, verified: digest === item.assets.data.sha256 });
   }
-  const ortho = [];
+  const { ortho, problems: photoIssues } = verifyOrthoCache(ctx);
+  problems.push(...photoIssues);
+  return { ok: !problems.length, problems, laser, ortho };
+}
+
+export function verifyOrthoCache(ctx, campaigns = ctx.config.orthophotos.campaigns) {
+  const problems = [], ortho = [];
   const ledgerPath = path.join(ctx.paths.ortho, 'ledger.json');
   const ledger = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, 'utf8')) : null;
   if (!ledger) problems.push(`orthophoto ledger missing (${ctx.rel(ledgerPath)})`);
-  for (const campaign of ctx.config.orthophotos.campaigns) {
+  for (const campaign of campaigns) {
     const entry = ledger?.campaigns?.[campaign.key];
     if (!entry) { problems.push(`orthophoto ${campaign.key}: not in the ledger`); continue; }
     if (entry.collection !== campaign.collection || entry.date !== campaign.date) problems.push(`orthophoto ${campaign.key}: the ledger records ${entry.collection} ${entry.date}, the config ${campaign.collection} ${campaign.date}`);
@@ -288,7 +300,7 @@ export function verifyCache(ctx) {
     if (!mosaicOk) problems.push(`orthophoto ${campaign.key}: mosaic missing or not the recorded bytes`);
     ortho.push({ campaign: campaign.key, collection: campaign.collection, date: campaign.date, items: entry.items.length, tiles, badTiles: bad, mosaicVerified: mosaicOk });
   }
-  return { ok: !problems.length, problems, laser, ortho };
+  return { ok: !problems.length, problems, ortho };
 }
 
 export async function run(ctx, options) {

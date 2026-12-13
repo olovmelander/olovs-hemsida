@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "version": 1,
+    "method": "occupied-woodland-cells",
+    "groundId": "norrfallsviken",
+    "photo": {
+      "date": "2024-06-27",
+      "file": "geo_data/course-v2/norrfallsviken/source-manifest.json"
+    },
+    "through": "2026-08-31",
+    "identities": [
+      [
+        "norrfallsviken",
+        "b0eae2a79fa3cbf712b109bd4fa2344540591f8b2860c941d18abab23ce49abd",
+        "96c81584cf7b1f107c23c061ccefb8a2be57daf709e4632bb4d8748928fa9dc0"
+      ]
+    ],
+    "grid": {
+      "west": 678280,
+      "north": 6989500,
+      "width": 137,
+      "height": 187
+    },
+    "rule": {
+      "baselineNdvi": 0.7,
+      "baselineSwir": 0.15,
+      "ndviFall": 0.12,
+      "swirRise": 0.07,
+      "minimumRepeatedPixels": 3,
+      "cellMetres": 10,
+      "nearPlayMetres": 90,
+      "routingMarginMetres": 300
+    }
+  },
+  "purpose": "post-photo-woodland-change-review",
+  "collection": "sentinel-2-l2a",
+  "catalog": "https://earth-search.aws.element84.com/v1",
+  "attribution": "Contains modified Copernicus Sentinel data 2024, 2026",
+  "scenes": {
+    "before": {
+      "id": "S2B_33VXK_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9956
+    },
+    "onOrAfterPhoto": {
+      "id": "S2B_33VXK_20240627_0_L2A",
+      "date": "2024-06-27",
+      "epsg": 32633,
+      "clearFraction": 0.9956
+    },
+    "after": [
+      {
+        "id": "S2B_33VXK_20260823_0_L2A",
+        "date": "2026-08-23",
+        "epsg": 32633,
+        "clearFraction": 0.9382
+      },
+      {
+        "id": "S2B_33VXK_20260826_0_L2A",
+        "date": "2026-08-26",
+        "epsg": 32633,
+        "clearFraction": 0.9972
+      }
+    ]
+  },
+  "coverage": {
+    "occupiedCells": 26,
+    "comparedCells": 24
+  },
+  "scope": "EPSG:3006 routing envelope plus 300 m. Count 10 m changed cells containing a published woodland representative. This conservative footprint can omit gaps in sparse stands. Beside play is within 90 m of a routed hole line, estimated at cell centres. Stand and individual counts are from the published population before player surface exclusions.",
+  "footprint": "spans are inclusive [row,first column,last column] of alert pixels from the northwest grid corner, for locating a review.",
+  "patches": [
+
+  ]
+}

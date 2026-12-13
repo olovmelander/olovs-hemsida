@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "groundId": "tjusta",
+  "scope": "Local release candidate with both Bro Hof routings and the independent VeckefjÃ¤rden control.",
+  "loopback": "http://127.0.0.1:8846/",
+  "served": {
+    "entry": "/assets/main-Dl8zJqcT.js",
+    "candidateDigest": "23ef3b366825b2f0d8379f4469425024df4f6e78850efc2b43fb1366beaddbed",
+    "rendererBuild": "ad84bfdfc3434d51eea48bb3b37efb0d4c3822ff23fe9a960cd7efd7f13f4653",
+    "registeredWorkerProofSha256": "bc69f8250fd1847f3c837c40a2e26d68d027b76e7a7be34bc154eb108b0e8861",
+    "filesChecked": 105,
+    "bytesChecked": 67613194,
+    "distMatchesWorker": true,
+    "campus": {
+      "glbSha256": "0c0333781f3c70f302442bcf0e6ec88cac20f1182bf12643edce74e1ce82f670",
+      "lightweightSha256": "5d5391fdb3115474e58e0938bd77c68abe578fee01aea0e5a84cd8ac68c891b0",
+      "retainedBuildingReplacements": [
+        "w48232863",
+        "w48232860",
+        "w189730445",
+        "w293867832"
+      ],
+      "surveyedParts": {
+        "farm-silo": {
+          "node": "Tjusta-FarmSilo",
+          "lightweightFaces": 96,
+          "detailedTriangles": 96,
+          "topRh2000M": 33.85
+        },
+        "farm-silo-mast": {
+          "node": "Tjusta-FarmSiloMast",
+          "lightweightFaces": 106,
+          "detailedTriangles": 106,
+          "topRh2000M": 36.51
+        }
+      }
+    },
+    "fullAssetReceiptSha256": "302e3befac413024c4d8e42006000e89a44139fa719eaf590dc8118e7dc5f7fb",
+    "afterReceiptSha256": "6c2e3c6e68b19c0b5c689f7efbd4505187b9d26e34eac6ac5f52f19a7498cc53",
+    "beforeAfterAssetIdentity": true,
+    "d1Migrations": [
+      "0001_initial.sql",
+      "0002_active_rounds.sql",
+      "0003_social_and_course_stats.sql",
+      "0004_hcp_and_sharing.sql"
+    ]
+  },
+  "field": {
+    "browser": "Chromium SwiftShader",
+    "status": "passed",
+    "coverage": "Full walking-round and offline circuits on each routing, including a real Detailed first frame and saved-course restart.",
+    "routes": {
+      "tjusta": {
+        "pack": "864b64ea617c6844f50a908148c8d1ac00a29945808d978f4e28d292ddeae38f",
+        "course": "2b62c9e38c9b7a97eab8aaf8068c5520903a85ff215bea3455f061314757bc0a",
+        "ground": "e9a7d9372e7494c5dad301691944a4aa9e9a054a694505eb34a47c73162ee699",
+        "startup": "74d6b3031e14ab41831f5cb0a57a6becc5692b62405aa9fc0c8680e315355016",
+        "revision": "41718c486a7cda09c565ff090f49694c2ad1ab84613cc74d5287a03a30c2c9db",
+        "startupPackCount": 9,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 106.8,
+          "desktop": 93.6
+        },
+        "offlineSavedFiles": 403,
+        "offlineMetreTiles": 6,
+        "elapsedSeconds": 539,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "1dacd1fb914cd530665a302d28e9d53f3cf2407decab025715e4b2e791f63b2b",
+        "rawLogSha256": "fd3d0f167d956f64800100a6cfc8659bf944267d690beac802eb64f72bda427a"
+      },
+      "veckefjarden": {
+        "pack": "670762f057cad0b5bcfab957326b4da8ded3db6f4e812b6bb5cd43d88e503a86",
+        "course": "ea9f53a7864e04ee3e5faf2d88118bdb03ead085670c118a86cb460f288f9d33",
+        "ground": "2ca0c550716833617d657cf4242b2c96825036c83bf34fe317fd3a8ab27fbe83",
+        "startup": "eee3c83871d05e5c8083989d6d77aa1a8fa390779f6449345abb5f9f31afb0bc",
+        "revision": "4da1ba314e9e6fa10ea09ecf38fbda04646677c0828db7bf9ee55c057422af51",
+        "startupPackCount": 9,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 102.8,
+          "desktop": 105.1
+        },
+        "offlineSavedFiles": 393,
+        "offlineMetreTiles": 8,
+        "elapsedSeconds": 582,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "e959f4fd11b8def3a864f1a2d3e3a82dd6b5eeaeda6473aadd78cbc0bcffeed5",
+        "rawLogSha256": "86738e0f2b1073d69358f8f8d8ee2ec11817e2e01b85dd7b3e0e582f1dee89ed"
+      },
+      "bro-hof-stadium": {
+        "pack": "48b20b09264ddfd294db34121244b7827675baa2ba99401e4e2ef95fff8a4916",
+        "course": "f901bb9533fff11415e191d00ee0cea3c192c5425b5f6e55ebef647bb5590dae",
+        "ground": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+        "startup": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c",
+        "revision": "7c4686b96ebbefa258c61c9b8c81335267a9f5dfff3017099c4c1695cc1027ac",
+        "startupPackCount": 7,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 68.4,
+          "desktop": 59.5
+        },
+        "offlineSavedFiles": 391,
+        "offlineMetreTiles": 11,
+        "elapsedSeconds": 517,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "e3a9c83944f21c32d13b656555b82375f87c615cf4c083d9d3453286f902ee5b",
+        "rawLogSha256": "45ecae2e356682a42960f6b4f5d3f827ddd41465cb25ca386a11c331b2cad8c7"
+      },
+      "bro-hof-castle": {
+        "pack": "3c36d7584481ccf2f92d8fbc44cf7ad23ed78d66fc6da38844dc2ae8d86c0c93",
+        "course": "6af8096d350062a0c096150763c4fc0888fa63067c7f500d092989c3642d684e",
+        "ground": "a78474a435ddd7cd6198a7b86fb417d215e42d55c47316b1c5eddc0edafc36f4",
+        "startup": "ee2b91c8c2b53cb6281ca2ca5155b67248db080042f9ea0a7b011d8e0724eb5c",
+        "revision": "a5018bf53df341cdd8e0bcd5f047a4868cd1aeed658aafa7531d6c70612375ad",
+        "startupPackCount": 7,
+        "prepared": [
+          "preparedWater",
+          "preparedTint",
+          "preparedVista",
+          "preparedScatter"
+        ],
+        "softwareChecks": 195,
+        "firstFrameSeconds": {
+          "phone": 43.3,
+          "desktop": 60.4
+        },
+        "offlineSavedFiles": 502,
+        "offlineMetreTiles": 9,
+        "elapsedSeconds": 493,
+        "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+        "fieldReceiptSha256": "f1c5f1b023626c2e1a24fe35f2ced3fef2e33868fae265bcebc271c64b953180",
+        "rawLogSha256": "77eaff7c17aab54b7f04ba117b081007fa8941e6ee28e9911fd3720a30f84a78"
+      }
+    },
+    "firstStadiumRun": {
+      "status": "failed",
+      "receiptSha256": "9420dc2c9574bfc217b84d2072c9586f066ffb42ba17b6f3165d4bf2e0084c90",
+      "failures": [
+        "round: on its side the map comes to rest, with every tile it wants (1 frames in 1.5 s)"
+      ],
+      "fieldToolSha256": "140c18d0694ad4c862309223699460394e90ca6baaa5559e349872fa6b32d9d6",
+      "checksPassed": 194,
+      "checksAttempted": 195,
+      "focused": [
+        {
+          "simulatedAdditionalGpsAgeMs": 0,
+          "elapsedMs": 2223,
+          "frames": 0,
+          "busyTiles": false
+        },
+        {
+          "simulatedAdditionalGpsAgeMs": 8000,
+          "elapsedMs": 2178,
+          "frames": 1,
+          "busyTiles": false
+        },
+        {
+          "simulatedAdditionalGpsAgeMs": 0,
+          "elapsedMs": 2178,
+          "frames": 0,
+          "busyTiles": false
+        }
+      ],
+      "detailedProbeSha256": "0ef26c7396969956c3f6e884ca8817ca9a50ef516979826dd02de3eece9b96b4",
+      "interpretation": "The first tour rendered one frame in its 1.5-second idle window after rotation. In a separate same-asset phone test a single GPS expiry repaint reproduced that symptom with zero outstanding tiles; the initial tour did not record the cause of its frame. The subsequent complete tour used the unchanged tool and strict zero-frame requirement."
+    }
+  },
+  "live": {
+    "browser": "Chromium ANGLE D3D11",
+    "status": "passed",
+    "checkCount": 14,
+    "target": "tjusta",
+    "control": "veckefjarden",
+    "elapsedSeconds": 115,
+    "toolSha256": "99801cab5a9c99238efb925f1f953b0d86ea3427946f3ff439fd1cc414d6b9dc",
+    "receiptSha256": "f53ba1e17b923f8dd71cd5ed84167e6fa99c90b52b413ff9683f500256ba3449",
+    "rawLogSha256": "9f62840694121d97f7a51420165923c0f38b394e3d0be11e2d4caeda6a1235d2"
+  },
+  "before": {
+    "loopback": "http://127.0.0.1:8836/",
+    "previousRecord": "course-workflows/tjusta/local-worker-field-review-r3.json",
+    "previousRecordSha256": "68421f1c100fd268e0019da66b9b7517cb80ae67ae4e77a05cf08da147a055a9",
+    "pack": "4e6450e4b475508ccdd21d45eae4a06102cd0f0c453ffb0927e6e6a1e3b72092",
+    "course": "24c88d6f5d2b7bbf7fdd7840089409bc41e7cb53aff952d042ea075f2b02c8a2",
+    "ground": "b6f6c3e31264a4f36e11ba08bf3ed0bf53d247f525420e1b4e796afb8cb5b1d0",
+    "observation": "The preceding R3 generation passed all four local field tours and the Tjusta/Veckefjärden hardware control on its own registered asset graph."
+  }
+}
